@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup checklist that runs itself</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; } .good { color: var(--good); } .bad { color: var(--bad); } .warn { color: var(--warn); } .nm { font-weight: var(--fw-strong); }
+.wrap { max-width: 880px; margin: 0 auto; padding: 40px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; } .wrap :is(div, section):empty { display: none; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rows { border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: 14px 0; }
+.out { margin: 0; padding: 12px 14px; max-height: 190px; overflow: auto; background: var(--surface-2); border-radius: var(--r-md); font: 400 13px/20px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+@media (max-width: 640px) { .wrap { padding: 24px 16px 96px; } h1 { font-size: 22px; line-height: 28px; } }
+/* ---- this option ---- */
+.wrap { max-width: 720px; } .s { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; } .s .mk { height: 24px; display: grid; place-items: center; } .s .mk b { font-weight: var(--fw-regular); color: var(--text-muted); } .s.is-next .nm { font-weight: var(--fw-regular); color: var(--text-muted); } .s .more { grid-column: 2 / -1; display: grid; gap: 12px; margin-top: 8px; }
+.s .nm { line-height: 24px; } .ok { padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 id="h" tabindex="-1"></h1><p class="fine" id="sub"></p></div><div class="acts" id="top"></div></header>
+  <div id="done"></div>
+  <ol class="rows" id="list"></ol>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+/* draws a part again; the focus stays on the same control (data-f), or goes to the one named as next */
+function draw(el, html, next) {
+  const a = document.activeElement, had = el.contains(a) && a !== el, key = had ? a.id || a.dataset.f : ''; el.innerHTML = html; if (!had && !next) return;
+  const find = (k) => k && [...el.querySelectorAll('[id],[data-f]')].find((x) => (x.id || x.dataset.f) === k), to = (next && find(next)) || find(key); if (to) to.focus({ preventScroll: true });
+}
+const timers = new Set(), later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); return t; }, stopAll = () => { timers.forEach(clearTimeout); timers.clear(); };
+/* ---- this option ---- */
+const S = [
+  { id: 'tools', name: 'Check the tools', did: '5 tools found', sec: 2, log: ['git 2.47.1', 'node 22.12.0', 'npm 10.9.2', 'psql 16.4', 'pay-cli 3.2.0'] },
+  { id: 'pack', name: 'Install the packages', did: '412 packages', sec: 21, log: ['npm install', 'added 412 packages in 21 s', '0 known problems'] },
+  { id: 'env', name: 'Make the settings file', did: '.env made from .env.example', sec: 1, log: ['copied .env.example to .env', '11 of 12 values filled in'] },
+  { id: 'db', name: 'Create the database with sample orders', did: '200 orders, 60 products', sec: 6, log: ['starting database on port 5433', 'created 14 tables', 'added 60 products and 200 orders'] },
+  { id: 'run', name: 'Start the shop', did: 'localhost:5173', sec: 3, log: ['npm run dev', 'ready on http://localhost:5173'] }];
+let at = -1, mode = 'idle', openLog = null, answers = {};
+function show(next) {
+  const done = mode === 'done', st = S[at];
+  $('#h').textContent = done ? 'online-shop is running' : mode === 'idle' ? 'Set up online-shop' : mode === 'go' ? 'Setting up online-shop' : 'Set-up needs you';
+  $('#sub').textContent = done ? 'Set up in 33 seconds.' : mode === 'idle' ? 'Five steps, about a minute. Everything stays in this folder.' : `online-shop, step ${at + 1} of ${S.length}`;
+  draw($('#top'), mode === 'idle' ? '<button class="ui-btn ui-btn--primary" id="go">Start set-up</button>' : mode === 'go' ? '<button class="ui-btn" id="stop">Stop</button>' : mode === 'off' ? '<button class="ui-btn ui-btn--primary" id="go">Go on</button>' : '', next);
+  if (mode === 'off') { $('#h').textContent = 'Set-up is stopped'; }
+  draw($('#done'), done ? `<div class="ok"><div><p class="nm">The shop is open on this computer</p><p class="mono">http://localhost:5173</p></div><div class="acts"><button class="ui-btn" data-ui-copy="http://localhost:5173">Copy address</button><button class="ui-btn ui-btn--primary" id="see">Open the shop</button></div></div>` : '', next);
+  draw($('#list'), S.map((s, i) => {
+    const past = i < at || done, now = i === at && !done, wait = now && (mode === 'ask' || mode === 'fail');
+    const mk = past ? `<span class="good">${icon('check')}</span>` : now && mode === 'go' ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Working"></span>' : wait ? `<span class="${mode === 'fail' ? 'bad' : 'warn'}">${icon('alert')}</span>` : `<b>${i + 1}</b>`;
+    const ask = `<div class="ui-field"><label class="ui-label" for="key">Test key for payments</label><input class="ui-input" id="key" autocomplete="off" spellcheck="false" placeholder="test_" aria-describedby="keyh"><p class="ui-help" id="keyh">Malik Osei can give you one. It cannot take real money.</p><p class="ui-error" id="keye" hidden>${icon('alert', 'sm')}<span></span></p></div><div class="acts"><button class="ui-btn ui-btn--primary" id="use">Use this key</button><button class="ui-btn" id="skip">Go on without payments</button></div>`;
+    const fail = `<p>Port 5432 is used by the database of <b>billing-service</b>.</p><div class="acts"><button class="ui-btn ui-btn--primary" id="other">Use port 5433</button><button class="ui-btn" id="retry">Try again</button></div>`;
+    const log = openLog === s.id ? `<pre class="out" tabindex="0" id="log-${s.id}">${esc(s.log.join('\n'))}</pre>` : '';
+    const more = (wait ? (mode === 'ask' ? ask : fail) : '') + log;
+    return `<li class="s ${past || now ? '' : 'is-next'}"${now ? ' aria-current="step"' : ''}><span class="mk">${mk}</span><div><p class="nm">${s.name}</p>${past ? `<p class="fine">${s.id === 'env' && answers.skip ? 'Made without a payment key' : s.did}</p>` : ''}</div>${past ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-f="l-${s.id}" data-log="${s.id}" aria-expanded="${openLog === s.id}">${openLog === s.id ? 'Hide' : 'Output'}</button>` : '<span></span>'}${more ? `<div class="more">${more}</div>` : ''}</li>`; }).join(''), next);
+}
+function step() {
+  if (at >= S.length) { mode = 'done'; show('see'); $('#h').focus({ preventScroll: true }); ui.say('online-shop is running'); return; }
+  const s = S[at]; mode = 'go'; show('stop'); ui.say(s.name);
+  later(() => { if (s.id === 'env' && !answers.env) { mode = 'ask'; show('key'); ui.say('A test key is needed'); return; } if (s.id === 'db' && !answers.db) { mode = 'fail'; show('other'); ui.say('Port 5432 is taken'); return; } at++; step(); }, 1100);
+}
+const go = () => { if (at < 0) at = 0; stopAll(); step(); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const id = b.id;
+  if (id === 'go') go(); if (id === 'stop') { stopAll(); mode = 'off'; show('go'); } if (id === 'skip') { answers.env = answers.skip = true; go(); }
+  if (id === 'use') { const v = $('#key').value.trim(), bad = !v ? 'Paste the key, or go on without payments' : /^live/i.test(v) ? 'This is a key for real money. Use one that starts with test_' : !/^test_\w{4,}/.test(v) ? 'A test key starts with test_' : ''; $('#keye').hidden = !bad; $('#keye span').textContent = bad; $('#key').setAttribute('aria-invalid', String(!!bad)); if (bad) $('#key').focus(); else { answers.env = true; go(); } }
+  if (id === 'other') { answers.db = true; go(); } if (id === 'retry') { ui.toast('Port 5432 is still taken', { kind: 'warn' }); }
+  if (id === 'see') ui.toast('The shop opened in a new tab'); if (b.dataset.log) { openLog = openLog === b.dataset.log ? null : b.dataset.log; show(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'key') { e.preventDefault(); $('#use').click(); } });
+document.addEventListener('ui:state', () => { stopAll(); openLog = null; answers = {}; const s = ui.state; [at, mode] = { default: [3, 'fail'], start: [-1, 'idle'], question: [2, 'ask'], done: [5, 'done'] }[s] || [-1, 'idle']; if (s === 'default' || s === 'done') answers.env = true; show(); if (s === 'default') $('#h').textContent = 'Set-up needs you'; });
+</script>
+</body>
+</html>

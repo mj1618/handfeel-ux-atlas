@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run for a set time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  main.ui-page { margin-inline: auto; } h1[tabindex]:focus { outline: 0; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; padding-top: 16px; border-top: 1px dashed var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+  .dot { flex: none; width: 18px; height: 18px; border: 3px solid var(--text-muted); border-radius: 50%; } .dot.is-on { border-color: var(--good); background: var(--good); } .dot.is-wait { border-style: dashed; border-color: var(--accent); } .dot.is-bad { border-color: var(--bad); background: var(--bad); border-radius: 3px; } .dot.is-warn { border-color: var(--warn); background: var(--warn); border-radius: 3px; }
+  .big { min-height: 56px; font-size: var(--fs-16); }
+  .box { display: grid; gap: 20px; padding: 28px; border: 1px solid var(--line); border-radius: var(--r-lg); min-height: 372px; align-content: start; } .box h1 { margin: 0; font-size: var(--fs-16); } .sub { margin: 4px 0 0; color: var(--text-muted); } fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } legend { padding: 0; margin-bottom: 8px; font-weight: var(--fw-medium); }
+  .len { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .len label { position: relative; display: grid; place-items: center; min-height: 60px; padding: 4px 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-size: var(--fs-16); text-align: center; cursor: pointer; } .len label:hover { background: var(--wash-1); } .len input[type="radio"] { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; } .len label:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); font-weight: var(--fw-strong); } .len label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .own { display: flex; align-items: center; gap: 8px; margin-top: 12px; } .own .ui-control { width: 150px; } .clock { font-size: 56px; line-height: 64px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .run { display: grid; gap: 4px; } .run p { margin: 0; font-size: var(--fs-16); } .ends { display: flex; justify-content: space-between; gap: 12px; font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 640px) { .box { padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:560px">
+  <section class="box" aria-labelledby="nm">
+    <div><h1 id="nm">Water pump</h1><p class="sub" id="sub" role="status"></p></div>
+    <form id="ask" class="ui-stack"><fieldset><legend>Run now for</legend><div class="len" id="len"><label><input type="radio" name="n" value="15">15 min</label><label><input type="radio" name="n" value="30" checked>30 min</label><label><input type="radio" name="n" value="60">1 hour</label><label><input type="radio" name="n" value="120">2 hours</label><label><input type="radio" name="n" value="own">Other time</label><label><input type="radio" name="n" value="0">Until I stop it</label></div>
+      <div class="own" id="own" hidden><label class="ui-label" for="min">Minutes</label><div class="ui-control"><input class="ui-input ui-input--num" id="min" inputmode="numeric" value="45" maxlength="3"><span class="ui-control__affix">min</span></div><span class="ui-small ui-muted" id="lim">Up to 240</span></div></fieldset>
+      <button class="ui-btn ui-btn--primary ui-btn--block big" id="go"></button><p class="ui-small ui-muted" id="till" style="margin:0"></p></form>
+    <div id="on" class="ui-stack" hidden><div class="run"><p id="lab"></p><div class="clock" id="clock" role="timer"></div></div><div id="track"><progress class="ui-progress ui-progress--thick" id="bar" max="100" aria-label="Part of the run that is done"></progress><div class="ends"><span id="a"></span><span id="b"></span></div></div><div class="two"><button class="ui-btn big" id="stop">Stop now</button><button class="ui-btn big" id="more">15 min longer</button></div></div>
+  </section>
+  <p class="try">Try it: <button class="ui-btn ui-btn--sm" id="skip">Skip ahead 10 minutes</button></p>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state, put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+  let skip = 0, run = null, last = ''; const from = performance.now(), now = () => 10 * 3600 + 42 * 60 + skip + (performance.now() - from) / 1000;
+  const at = (s) => { const m = Math.floor(s / 60) % 1440; return `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`; }, mmss = (s) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600); return `${h ? `${h}:` : ''}${h ? String(Math.floor(s / 60) % 60).padStart(2, '0') : Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, words = (m) => m < 60 ? `${m} min` : `${Math.floor(m / 60)} ${m < 120 ? 'hour' : 'hours'}${m % 60 ? ` ${m % 60} min` : ''}`;
+  const pick = () => { const v = document.querySelector('[name="n"]:checked').value; if (v !== 'own') return Number(v); const n = $('min').value.trim(); return /^\d+$/.test(n) && +n >= 1 && +n <= 240 ? +n : null; };
+  function form() { const n = pick(); $('own').hidden = document.querySelector('[name="n"]:checked').value !== 'own'; $('min').setAttribute('aria-invalid', n === null); put($('go'), n ? `Start for ${words(n)}` : 'Start'); $('go').setAttribute('aria-disabled', n === null); put($('lim'), n === null ? 'Type 1 to 240' : 'Up to 240'); put($('till'), n === null ? '' : n ? `Stops by itself at ${at(now() + n * 60)}, then goes back to automatic.` : 'Does not stop by itself. You get a message every 2 hours.'); }
+  function paint() {
+    const t = now(); if (run?.end && t >= run.end) finish(true);
+    $('ask').hidden = !!run; $('on').hidden = !run;
+    if (!run) { put($('sub'), last || 'Not running. Automatic: starts when the tank is low.'); form(); return; }
+    put($('sub'), `Started by you at ${at(run.start)}`); const ran = t - run.start;
+    put($('lab'), run.end ? 'Stops by itself in' : 'Running for'); put($('clock'), mmss(run.end ? run.end - t : ran)); $('track').hidden = !run.end; $('more').hidden = !run.end; $('stop').style.gridColumn = run.end ? '' : '1 / -1';
+    if (run.end) { $('bar').value = ran / (run.end - run.start) * 100; put($('a'), `Has run ${mmss(ran)}`); put($('b'), `Stops at ${at(run.end)}`); $('more').setAttribute('aria-disabled', run.end - run.start + 900 > 240 * 60); }
+  }
+  function finish(self) { const m = Math.max(1, Math.round(((self ? run.end : now()) - run.start) / 60)), s = (self ? run.end : now()) - run.start; last = `${self ? 'Stopped by itself' : 'Stopped by you'} at ${at(self ? run.end : now())} after ${s < 60 ? `${Math.round(s)} seconds` : words(m)}. Automatic again.`; run = null; }
+  $('ask').onsubmit = (e) => { e.preventDefault(); const n = pick(); if (n === null) { $('min').focus(); return; } run = { start: now(), end: n ? now() + n * 60 : 0 }; last = ''; paint(); ui.settle($('on')); $('stop').focus(); };
+  $('ask').addEventListener('input', form); $('len').addEventListener('change', () => { if (pick() !== null && !$('own').hidden) $('min').select(); });
+  $('stop').onclick = () => { finish(false); paint(); ui.settle($('ask')); document.querySelector('[name="n"]:checked').focus(); };
+  $('more').onclick = () => { if ($('more').getAttribute('aria-disabled') === 'true') { ui.say('4 hours is the longest run'); return; } run.end += 900; paint(); ui.say(`Stops at ${at(run.end)}`); };
+  $('skip').onclick = () => { skip += 600; paint(); };
+  if (S === 'running') run = { start: now() - 252, end: now() + 1548 }; if (S === 'nearly-done') run = { start: now() - 1755, end: now() + 45 }; if (S === 'no-end') run = { start: now() - 4980, end: 0 }; if (S === 'finished') last = 'Stopped by itself at 10:40 am after 30 min. Automatic again.';
+  setInterval(paint, 500); paint();
+});
+</script>
+</body>
+</html>

@@ -77,6 +77,7 @@ Made for it. Ring on top, list below. The number is large enough to read with th
 - phone: This is a phone pattern: the web page can use it through the camera.
 - watch: Measures at the wrist by itself, asks only what you did.
 - desktop: Type the pulse, or count beats with a key.
+- Equivalent to [ECG strip viewer](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-charts/ecg-strip.md) in Medical charts of a patient’s values: One lead on a long strip you scroll, with an overview on top and buttons to the odd beats.
 
 ## Also consider
 

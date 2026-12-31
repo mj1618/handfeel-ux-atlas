@@ -68,6 +68,7 @@ Code first, then map and hours. Buttons side by side or one above the other.
 - phone: The code as a pass that comes up near the shop. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-atlas/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/wallet-card-stack/)
 - watch: Digits and last day, full screen.
 - kiosk: The locker asks for the same four digits.
+- Equivalent to [Prescription pick-up machine](https://mj1618.github.io/handfeel-ux-atlas/index/types/self-service-kiosks/prescription-pickup-machine.md) in Self-service kiosks: Type the code from your message and your date of birth, pay, and take your bag from the hatch.
 
 ## Also consider
 

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button table with a column for each app</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); font-size: var(--fs-14); line-height: var(--lh-14); }
+  h1, h2, h3, p, figure { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); }
+  .box { max-width: 1080px; margin: 0 auto; padding: 28px 32px; display: grid; gap: 20px; } .box > * { min-width: 0; }
+  @media (max-width: 859px) { .box { padding: 16px; gap: 16px; } h1 { font-size: 22px; } }
+  .wrap { overflow-x: auto; margin-inline: -4px; padding-inline: 4px; } table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; } thead th { font-weight: var(--fw-strong); vertical-align: bottom; padding-bottom: 10px; } thead th small { display: block; font-weight: 400; color: var(--text-muted); font-size: var(--fs-13); } tbody th { font-weight: var(--fw-medium); white-space: nowrap; } .all { background: var(--surface-2); }
+  .group th { color: var(--text-muted); font-weight: 400; font-size: var(--fs-13); padding-top: 18px; }
+  td .ui-select { width: 100%; min-width: 150px; } td select { width: 100%; } .same select { color: var(--text-muted); border-color: transparent; background-color: transparent; } .same select:hover { border-color: var(--line-press); } .own select { font-weight: var(--fw-strong); border-color: var(--accent); }
+  .appbar { display: none; } thead .ui-btn { margin: -4px 0 -4px 4px; vertical-align: middle; }
+  @media (max-width: 859px) { .appbar { display: block; } table, tbody, tr { display: block; } thead { display: none; } tr { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; border-bottom: 1px solid var(--line); } tr.group { display: block; } th, td { border: 0; } td { display: none; } .all { background: none; } td.show { display: block; } tbody th { padding-left: 0; white-space: normal; } td.show { padding-right: 0; } }
+</style>
+</head>
+<body>
+<main class="box">
+  <div class="ui-spread"><h1>Buttons for each app</h1><button class="ui-btn" type="button" data-ui-menu="add" data-ui-align="end"><i data-ui-icon="plus"></i>Add app</button></div>
+  <div class="appbar"><div class="ui-field"><label class="ui-label" for="which">Show buttons in</label><span class="ui-select"><select id="which"></select></span></div><p id="sum" class="ui-small ui-muted" style="margin-top:8px"></p></div>
+  <div class="wrap"><table id="tb"><thead id="th"></thead><tbody id="body"></tbody></table></div>
+</main>
+<div class="ui-menu" id="add" popover><div class="ui-menu__label">Apps on this computer</div><div id="more"></div></div>
+<div class="ui-menu" id="opt" popover><button class="ui-menu__item" data-o="same"><i data-ui-icon="undo"></i><span>Make all like “All apps”</span></button><button class="ui-menu__item" data-o="off"><i data-ui-icon="x"></i><span>Remove this app</span></button></div>
+<script>
+const ACTIONS = [['Edit', ['Undo', 'Redo', 'Copy', 'Paste', 'Save']], ['Draw', ['Bigger brush', 'Smaller brush', 'Pick a colour', 'Swap to eraser', 'Flip the canvas']], ['Move around', ['Pan the canvas', 'Zoom in', 'Zoom out', 'Next screen']], ['While held', ['Shift', 'Ctrl', 'Alt', 'Fine movement']], ['Mouse', ['Right click', 'Double click', 'Middle click']]];
+
+const $ = (id) => document.getElementById(id), esc = ui.escape, ROWS = [['Tablet', ['Key 1', 'Key 2', 'Key 3', 'Key 4', 'Key 5', 'Key 6']], ['Pen', ['Upper button', 'Lower button', 'Eraser end']]], KEYS = ROWS.flatMap((r) => r[1]);
+const BASE = { 'Key 1': 'Undo', 'Key 2': 'Redo', 'Key 3': 'Copy', 'Key 4': 'Pan the canvas', 'Key 5': 'Shift', 'Key 6': 'Save', 'Upper button': 'Right click', 'Lower button': 'Double click', 'Eraser end': 'Swap to eraser' };
+const FIRST = { 'Photo editor': { 'Key 2': 'Bigger brush', 'Key 3': 'Smaller brush', 'Lower button': 'Pick a colour' }, 'Drawing app': { 'Key 2': 'Bigger brush', 'Key 3': 'Smaller brush', 'Key 6': 'Flip the canvas' }, 'Web browser': { 'Eraser end': 'Nothing' } }, OTHER = ['3D modelling', 'Notes', 'Presentations', 'Spreadsheets', 'Video editor'];
+let all = { ...BASE }, apps = {}, see = 'all', target = '';
+const list = ACTIONS.flatMap(([g, l]) => `<optgroup label="${g}">${l.map((a) => `<option>${a}</option>`).join('')}</optgroup>`).join('') + '<option>Nothing</option>';
+const cell = (app, k) => { const own = app !== 'all' && apps[app][k]; return `<td class="${app === 'all' ? 'all' : own ? 'own' : 'same'} ${see === app ? 'show' : ''}" data-app="${esc(app)}"><span class="ui-select"><select data-k="${k}" aria-label="${k} in ${app === 'all' ? 'all apps' : esc(app)}">${app === 'all' ? '' : `<option value="">${esc(all[k])}</option>`}${list}</select></span></td>`; };
+const cols = () => ['all', ...Object.keys(apps)], count = (a) => { const n = Object.keys(apps[a]).length; return n ? `${n} of its own` : 'Same as all apps'; };
+function draw() {
+  $('th').innerHTML = '<tr><th scope="col"><span class="ui-sr">Button</span></th>' + cols().map((a) => (a === 'all' ? '<th scope="col" class="all">All apps<small>Unless an app differs</small></th>' : `<th scope="col">${esc(a)}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-ui-menu="opt" data-app="${esc(a)}" aria-label="Options for ${esc(a)}"><i data-ui-icon="more sm"></i></button><small>${count(a)}</small></th>`)).join('') + '</tr>';
+  $('body').innerHTML = ROWS.map(([g, l]) => `<tr class="group"><th colspan="${cols().length + 1}" scope="colgroup">${g}</th></tr>` + l.map((k) => `<tr><th scope="row">${k}</th>${cols().map((a) => cell(a, k)).join('')}</tr>`).join('')).join('');
+  document.querySelectorAll('td select').forEach((s) => { const a = s.closest('td').dataset.app; s.value = a === 'all' ? all[s.dataset.k] : apps[a][s.dataset.k] ?? ''; });
+  $('which').innerHTML = cols().map((a) => `<option value="${esc(a)}">${a === 'all' ? 'All apps' : esc(a)}</option>`).join(''); $('which').value = see;
+  $('sum').textContent = see === 'all' ? 'These count in every app, unless an app differs.' : `${count(see)}. Grey ones follow “All apps”.`;
+  $('more').innerHTML = [...OTHER, ...Object.keys(FIRST)].filter((a) => !apps[a]).map((a) => `<button class="ui-menu__item" data-add="${esc(a)}"><span>${esc(a)}</span></button>`).join('');
+}
+const snap = () => JSON.stringify([all, apps, see]), back = (s) => { [all, apps, see] = JSON.parse(s); if (see !== 'all' && !apps[see]) see = 'all'; draw(); };
+$('body').addEventListener('change', (e) => { const s = e.target, k = s.dataset.k, a = s.closest('td').dataset.app, was = snap(); if (a === 'all') all[k] = s.value; else if (!s.value || s.value === all[k]) delete apps[a][k]; else apps[a][k] = s.value; if (a === 'all') for (const x of Object.values(apps)) if (x[k] === all[k]) delete x[k]; draw(); document.querySelector(`td[data-app="${CSS.escape(a)}"] select[data-k="${k}"]`).focus(); ui.toast(a === 'all' ? `${k} is “${all[k]}” in every app that follows` : apps[a][k] ? `${k} is “${apps[a][k]}” in ${a} only` : `${k} follows “All apps” again`, { action: 'Undo', onAction: () => back(was) }); });
+$('which').addEventListener('change', () => { see = $('which').value; draw(); });
+$('more').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (!b) return; ui.hide($('add')); const n = b.dataset.add; apps[n] = {}; see = n; draw(); document.querySelector('.wrap').scrollLeft = 9999; document.querySelector(`td[data-app="${CSS.escape(n)}"] select`).focus(); ui.say(`${n} added. It follows all apps until you change something.`); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-ui-menu="opt"]'); if (b) target = b.dataset.app; }, true);
+$('opt').addEventListener('click', (e) => { const b = e.target.closest('[data-o]'); if (!b) return; ui.hide($('opt')); const was = snap(); if (b.dataset.o === 'same') apps[target] = {}; else { delete apps[target]; if (see === target) see = 'all'; } draw(); ui.toast(b.dataset.o === 'same' ? `${target} follows “All apps” now` : `${target} removed`, { action: 'Undo', onAction: () => back(was) }); });
+document.addEventListener('ui:state', () => { const s = ui.state; all = { ...BASE }; apps = s === 'no-apps' ? {} : structuredClone(FIRST); see = s === 'one-app' ? 'Photo editor' : 'all'; if (s === 'one-app') for (const a of Object.keys(apps)) if (a !== 'Photo editor') delete apps[a]; if (s === 'many-apps') for (const a of OTHER) apps[a] = {}; draw(); });
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power bank rental station</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* A machine's screen: large type, large targets, one question at a time */
+.k { min-height: 100dvh; padding: 24px; display: grid; gap: 24px; max-width: 1240px; margin: 0 auto; grid-template-columns: minmax(0, 1fr); }
+.k.has-machine { grid-template-columns: minmax(0, 1fr) 340px; }
+.k-screen { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; display: flex; flex-direction: column; min-width: 0; min-height: min(700px, calc(100dvh - 48px)); }
+.k-head { display: flex; align-items: center; gap: 12px; padding: 12px 12px 0 32px; min-height: 60px; color: var(--text-muted); font-size: 16px; }
+.k-head > span:first-child { flex: 1; min-width: 0; }
+.k-main { flex: 1; padding: 12px 32px 24px; min-width: 0; }
+.k-main h1 { font-size: 32px; line-height: 1.2; font-weight: 600; margin: 0 0 8px; letter-spacing: -.01em; text-wrap: balance; }
+.k-main h1:focus { outline: none; } .k-main > h1 + :not(.k-sub) { margin-top: 20px; }
+.k-sub { font-size: 20px; line-height: 1.4; color: var(--text-muted); margin: 0 0 24px; }
+.k-foot { display: flex; gap: 12px; align-items: center; padding: 16px 32px 24px; position: sticky; bottom: 0; background: var(--surface); border-radius: 0 0 16px 16px; z-index: 2; }
+.k-foot:empty { display: none; }
+.k-foot .is-end { margin-inline-start: auto; }
+.k-btn { font-size: 20px; min-height: 64px; height: auto; padding: 12px 28px; border-radius: 12px; white-space: normal; text-align: center; }
+.k-btn--quiet { min-height: 48px; font-size: 16px; padding: 8px 16px; border-radius: 10px; white-space: normal; height: auto; }
+.k-machine { background: var(--surface-2); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; min-width: 0; }
+.k-machine[hidden] { display: none; }
+.k-machine > p { margin: 0; color: var(--text); text-align: center; font-size: 16px; }
+.k-lines { list-style: none; margin: 0; padding: 0; font-size: 20px; }
+.k-lines li { display: flex; gap: 16px; justify-content: space-between; padding: 14px 0; border-top: 1px solid var(--line); }
+.k-lines li:first-child { border-top: 0; }
+.k-lines li > :last-child { flex: none; }
+.k-note { display: flex; gap: 12px; align-items: flex-start; font-size: 18px; margin: 0 0 20px; }
+.k-note svg { flex: none; margin-top: 3px; }
+.k-note--bad { color: var(--bad); } .k-note--good { color: var(--good); }
+/* the card reader */
+.k-reader { appearance: none; border: 0; background: none; padding: 0; width: 200px; max-width: 100%; border-radius: 20px; cursor: pointer; display: grid; gap: 14px; justify-items: center; font-size: 18px; font-weight: 600; }
+.k-reader svg { width: 100%; height: auto; display: block; }
+.k-reader:disabled { cursor: default; color: var(--text-muted); font-weight: 400; }
+.k-reader:not(:disabled) .rd-wave { animation: k-wave 1.8s infinite; }
+.rd-body { fill: var(--strong); } .rd-face { fill: color-mix(in oklab, var(--strong) 82%, var(--on-strong)); } .rd-wave { stroke: var(--on-strong); fill: none; stroke-width: 5; stroke-linecap: round; }
+@keyframes k-wave { 50% { opacity: .35; } }
+/* number pad */
+.k-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 340px; }
+.k-pad button { min-height: 68px; font-size: 26px; height: auto; border-radius: 12px; font-variant-numeric: tabular-nums; }
+.k-cells { display: flex; gap: 8px; margin: 0 0 20px; }
+.k-cells span { width: 48px; height: 60px; border: 1px solid var(--line-field); border-radius: 10px; display: grid; place-items: center; font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.k-cells span.is-next { border: 2px solid var(--accent); } .k-cells.is-bad span { border-color: var(--bad); }
+.k-cells i { width: 8px; }
+@media (max-width: 860px) {
+  .k { padding: 0; gap: 0; } .k.has-machine { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; }
+  .k-screen { border: 0; border-radius: 0; min-height: 0; } .k-foot { border-radius: 0; }
+  .k-machine { border-radius: 0; padding: 16px; gap: 12px; }
+}
+@media (max-width: 640px) {
+  .k-head > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .k-head { padding: 8px 8px 0 16px; } .k-main { padding: 8px 16px 16px; } .k-foot { padding: 12px 16px 16px; }
+  .k-main h1 { font-size: 26px; } .k-sub { font-size: 18px; margin-bottom: 16px; }
+  .k-btn { font-size: 18px; min-height: 56px; padding: 10px 18px; } .k-lines { font-size: 18px; }
+  .k-reader { width: 128px; } .k-pad { max-width: none; } .k-pad button { min-height: 58px; }
+  .k-cells { gap: 6px; } .k-cells span { flex: 1; width: auto; max-width: 48px; height: 54px; font-size: 24px; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .k-reader .rd-wave { animation: none !important; } }
+.k-head, .k-foot { display: none; } .k-screen { background: var(--strong); color: var(--on-strong); border: 0; border-radius: 28px; padding: 28px; } .k-main { padding: 0; display: flex; }
+.k.has-machine { grid-template-columns: minmax(0, 1fr) 380px; }
+.st { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; width: 100%; }
+.st-face { background: var(--surface); color: var(--text); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; min-width: 0; } .st-face h1 { font-size: 32px; margin: 0 0 6px; } .st-face p { margin: 0; font-size: 18px; line-height: 1.4; } .st-face .qr { width: min(100%, 230px); height: auto; margin: 22px 0; display: block; } .st-face .price { margin-top: auto; }
+.price b { font-size: 24px; display: block; }
+.slots { display: grid; gap: 12px; grid-template-rows: repeat(8, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.slot { appearance: none; border: 0; width: 100%; height: 100%; min-height: 62px; border-radius: 12px; background: color-mix(in oklab, var(--strong) 90%, var(--on-strong)); color: var(--on-strong); display: grid; grid-template-columns: 28px minmax(0, 1fr) 14px; gap: 12px; align-items: center; padding: 8px 16px 8px 14px; font-size: 18px; font-weight: 600; text-align: start; font-variant-numeric: tabular-nums; }
+.slot:not(:disabled) { cursor: pointer; } .slot .bank { height: 40px; border-radius: 8px; background: color-mix(in oklab, var(--strong) 72%, var(--on-strong)); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500; transition: transform .35s var(--ease-out); } .slot .hole { height: 40px; border-radius: 8px; border: 2px dashed color-mix(in oklab, var(--strong) 55%, var(--on-strong)); display: grid; place-items: center; font-size: 15px; font-weight: 500; }
+.slot .led { width: 14px; height: 14px; border-radius: 50%; background: color-mix(in oklab, var(--strong) 60%, var(--on-strong)); }
+.slot.is-lit { outline: 4px solid var(--on-strong); outline-offset: -4px; } .slot.is-lit .led { background: var(--on-strong); box-shadow: 0 0 0 5px color-mix(in oklab, var(--on-strong) 35%, transparent); animation: k-wave 1s infinite; } .slot.is-lit .bank { background: var(--surface); color: var(--text); transform: translateX(18px); }
+.slot:focus-visible { outline: 4px solid var(--surface); outline-offset: 2px; }
+.ph { width: 100%; max-width: 320px; min-height: 600px; border: 10px solid var(--strong); border-radius: 40px; background: var(--surface); padding: 32px 20px 20px; display: flex; flex-direction: column; } .ph h2 { font-size: 24px; line-height: 1.2; margin: 0 0 8px; font-weight: 600; } .ph h2:focus { outline: none; } .ph p { margin: 0 0 12px; font-size: 16px; line-height: 1.45; } .ph .end { margin-top: auto; display: grid; gap: 10px; } .ph .ui-btn { white-space: normal; height: auto; min-height: 52px; font-size: 17px; }
+.ph dl { margin: 8px 0 16px; font-size: 16px; } .ph dl div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); } .ph dt { color: var(--text-muted); } .ph dd { margin: 0; text-align: end; }
+.cam { width: 60%; margin: 40px auto; display: block; } .ph .huge { font-size: 88px; line-height: 1; font-weight: 600; margin: 24px 0 12px; font-variant-numeric: tabular-nums; } .ph .huge.t { font-size: 60px; }
+@media (max-width: 1060px) and (min-width: 861px) { .st { grid-template-columns: minmax(0, 1fr); } .slots { grid-template-rows: none; grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) { .k { padding: 12px; gap: 12px; grid-template-rows: auto auto !important; } .k.has-machine { grid-template-columns: minmax(0, 1fr); } .k-screen { padding: 14px; border-radius: 20px; } .st { grid-template-columns: minmax(0, 1fr); gap: 14px; } .st-face { padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr) 96px; column-gap: 12px; align-items: start; } .st-face .qr { width: 96px; margin: 0; grid-column: 2; grid-row: 1 / 4; } .st-face h1 { font-size: 22px; } .st-face p { font-size: 15px; } .price b { font-size: 17px; } .slots { grid-template-rows: none; grid-template-columns: 1fr 1fr; gap: 8px; } .slot { min-height: 48px; padding: 6px 12px 6px 10px; gap: 8px; grid-template-columns: 14px minmax(0, 1fr) 12px; font-size: 16px; } .slot .bank, .slot .hole { height: 32px; font-size: 14px; } .slot.is-lit .bank { transform: translateX(8px); }
+  .k-machine { background: none; padding: 0; justify-content: start; } .ph { max-width: none; min-height: 330px; border-width: 6px; border-radius: 24px; padding: 16px; } .cam { width: 110px; margin: 4px auto 16px; } .ph .huge { font-size: 60px; margin: 6px 0; } .ph .huge.t { font-size: 44px; } }
+@media (prefers-reduced-motion: reduce) { .slot.is-lit .led { animation: none; } .slot .bank { transition: none; } }
+</style>
+</head>
+<body>
+<main class="k" id="k">
+  <section class="k-screen" aria-label="Screen of the machine">
+    <div class="k-head" id="k-head"></div>
+    <div class="k-main" id="k-main"></div>
+    <div class="k-foot" id="k-foot"></div>
+  </section>
+  <aside class="k-machine" id="k-machine" aria-label="The machine" hidden></aside>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="idle" data-ui-strict aria-labelledby="idle-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="idle-t">Still there?</h2></div>
+  <div class="ui-dialog__body"><p style="font-size:18px;margin:0">Everything here is cleared in <b class="ui-num" id="idle-n">20</b> seconds.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn k-btn--quiet" data-ui-close="reset">Clear it now</button><button class="ui-btn ui-btn--primary k-btn--quiet" data-ui-close autofocus>Yes, carry on</button></div>
+</dialog>
+<script>
+const el = (id) => document.getElementById(id);
+const money = (n) => ui.money(n);
+const acts = {};          // what each data-do does
+let viewNow = '', homeView = '', jobs = [];
+const later = (ms, fn) => { const t = setTimeout(fn, ms); jobs.push(t); return t; };
+const stopJobs = () => { jobs.forEach((t) => { clearTimeout(t); clearInterval(t); }); jobs = []; };
+const btn = (what, words, kind = '', more = '') => `<button class="ui-btn k-btn ${kind}" data-do="${what}" ${more}>${words}</button>`;
+
+// Draws one screen. The same view drawn again keeps the focus; a new view starts at its heading.
+function show(v) {
+  const key = document.activeElement?.dataset?.do, fresh = v.view !== viewNow, first = !viewNow;
+  el('k-head').innerHTML = `<span>${v.head ?? place}</span><span id="k-aside">${v.aside ?? ''}</span>${v.view === homeView ? '' : '<button class="ui-btn ui-btn--ghost k-btn--quiet" data-do="reset">Start over</button>'}`;
+  el('k-main').innerHTML = (v.title ? `<h1 tabindex="-1">${v.title}</h1>` : '') + (v.sub ? `<p class="k-sub">${v.sub}</p>` : '') + (v.body ?? '');
+  el('k-foot').innerHTML = v.foot ?? '';
+  const m = el('k-machine'); m.hidden = !v.machine; m.innerHTML = v.machine ?? '';
+  el('k').classList.toggle('has-machine', !!v.machine);
+  viewNow = v.view;
+  if (first) return;
+  if (fresh) { scrollTo(0, 0); el('k-main').querySelector('h1')?.focus({ preventScroll: true }); ui.settle(el('k-foot')); ui.settle(el('k-main')); }
+  else if (key) { const same = document.querySelector(`#k [data-do="${CSS.escape(key)}"]:not(:disabled)`); (same || el('k-main').querySelector('h1'))?.focus({ preventScroll: true }); }
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]'); if (!b || b.disabled || b.getAttribute('aria-disabled') === 'true') return;
+  const [name, ...arg] = b.dataset.do.split(':'); acts[name]?.(arg.join(':'), b);
+});
+// digits on a real keyboard work the number pad too
+document.addEventListener('keydown', (e) => {
+  if (!acts.key || e.metaKey || e.ctrlKey || e.altKey || el('idle').open || !document.querySelector('[data-do="key:1"]')) return;
+  if (/^\d$/.test(e.key)) acts.key(e.key); else if (e.key === 'Backspace') { e.preventDefault(); acts.key('back'); }
+});
+const pad = () => `<div class="k-pad" role="group" aria-label="Number pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button class="ui-btn" data-do="key:${n}">${n}</button>`).join('')}<span></span><button class="ui-btn" data-do="key:0">0</button><button class="ui-btn" data-do="key:back" aria-label="Delete the last digit">${ui.icon('arrow-left')}</button></div>`;
+const cells = (text, parts, bad) => { let i = 0; return `<div class="k-cells ${bad ? 'is-bad' : ''}" role="img" aria-label="${text.length ? `Typed ${[...text].join(' ')}` : 'Nothing typed yet'}">${parts.map((n) => Array.from({ length: n }, () => { const c = text[i] ?? '', next = i === text.length; i++; return `<span class="${next ? 'is-next' : ''}">${c}</span>`; }).join('')).join('<i></i>')}</div>`; };
+const reader = (words = 'Hold your card here', on = true) => `<button class="k-reader" data-do="card" ${on ? '' : 'disabled'}><svg viewBox="0 0 200 170" aria-hidden="true"><rect class="rd-body" width="200" height="170" rx="22"/><rect class="rd-face" x="18" y="18" width="164" height="134" rx="12"/><g class="rd-wave"><path d="M76 64a34 34 0 0 1 0 42"/><path d="M94 52a54 54 0 0 1 0 66"/><path d="M112 40a74 74 0 0 1 0 90"/></g></svg><span>${words}</span></button>`;
+
+// Nobody has touched it for a minute: ask, then wipe it for the next person
+let quiet = 0, left = 20; const noIdle = new Set();
+['pointerdown', 'keydown'].forEach((t) => addEventListener(t, () => { quiet = 0; }, true));
+function askIdle() { left = 20; el('idle-n').textContent = left; ui.open('idle'); }
+setInterval(() => {
+  if (window.hf?.paused || window.hf?.preview) return;
+  if (el('idle').open) { left -= 1; el('idle-n').textContent = Math.max(left, 0); if (left <= 0) ui.close('idle', 'reset'); return; }
+  if (viewNow !== homeView && !noIdle.has(viewNow) && ++quiet >= 60) askIdle();
+}, 1000);
+el('idle').addEventListener('close', () => { quiet = 0; if (el('idle').returnValue === 'reset') acts.reset(); });
+
+const place = ''; homeView = 'any';
+const QR = (() => { const n = 25, inF = (r, c) => (r < 8 && c < 8) || (r < 8 && c > 16) || (r > 16 && c < 8), sq = []; let x = 21; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) { x = (x * 1103 + 12345) % 65536; if (!inF(r, c) && x % 100 < 48) sq.push(`M${c} ${r}h1v1h-1z`); } const f = (a, b) => `M${a} ${b}h7v7h-7zM${a + 1} ${b + 1}v5h5v-5zM${a + 2} ${b + 2}h3v3h-3z`; return `<svg class="qr" viewBox="0 0 25 25" role="img" aria-label="Code to scan with your phone"><path fill="currentColor" fill-rule="evenodd" d="${sq.join('')}${f(0, 0)}${f(18, 0)}${f(0, 18)}"/></svg>`; })();
+let o; const fresh = () => { o = { step: 'scan', slots: ['full', 'low', '', 'full', 'full', '', 'low', 'full'], lit: 0, min: 0 }; }; fresh();
+const price = (m) => Math.min(Math.ceil(Math.max(m, 1) / 30) * 2, 12);
+const SAY = { full: 'Ready', low: 'Charging' };
+const ready = () => o.slots.map((s, i) => (s === 'full' ? i + 1 : 0)).filter(Boolean);
+function station() {
+  const n = ready().length, free = o.slots.filter((s) => !s).length, out = ['out', 'jam'].includes(o.step);
+  const face = o.lit ? [`Take it from slot ${o.lit}`, 'Pull it straight out.'] : o.step === 'full' ? ['No free slot here', 'Your phone shows the nearest one.'] : out ? ['Bringing one back?', `Push it into any empty slot. ${free} are free.`] : !n ? ['All are charging', 'The first is ready at 2:40 pm.'] : ['Charge your phone', 'Scan, take a power bank, and bring it back to any station.'];
+  return `<div class="st"><div class="st-face"><h1 tabindex="-1">${face[0]}</h1><p>${face[1]}</p>${QR}<p class="price"><b>$2 for 30 minutes</b>At most $12 a day</p></div><ul class="slots">${o.slots.map((s, i) => { const lit = o.lit === i + 1, can = lit || (!s && out); return `<li><button class="slot ${lit ? 'is-lit' : ''}" data-do="slot:${i}" ${can ? '' : 'disabled'} aria-label="Slot ${i + 1}, ${lit ? 'lit, take the power bank' : s ? SAY[s].toLowerCase() : out ? 'empty, push the power bank in' : 'empty'}"><span>${i + 1}</span>${s ? `<span class="bank">${lit ? 'Take this one' : SAY[s]}</span>` : `<span class="hole">${out ? 'Push in here' : ''}</span>`}<span class="led"></span></button></li>`; }).join('')}</ul></div>`;
+}
+const dl = (rows) => `<dl>${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+const near = dl([['Central Library, 3 min walk', '4 free'], ['Harrow Street Cinema, 5 min', '2 free'], ['Ferry terminal, 9 min', '7 free']]);
+const t = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+const phone = {
+  scan: () => `<h2 tabindex="-1">Your phone</h2><p>The camera is enough. No app.</p><svg class="cam" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 28V8h20M72 8h20v20M92 72v20H72M28 92H8V72" fill="none" stroke="var(--text)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 30h14v14H30zM56 30h14v14H56zM30 56h14v14H30zM58 58h5v5h-5zM66 66h5v5h-5z" fill="var(--text-muted)"/></svg><div class="end">${btn('scan', 'Scan the code', 'ui-btn--primary')}</div>`,
+  none: () => `<h2 tabindex="-1">None is ready here</h2><p>The first one is ready at 2:40 pm. These stations have some now:</p>${dl([['Central Library, 3 min walk', '3 ready'], ['Harrow Street Cinema, 5 min', '6 ready']])}`,
+  offer: () => `<h2 tabindex="-1">Rent a power bank</h2>${dl([['Price', '$2 for 30 min'], ['Most you pay a day', '$12'], ['Not back after 5 days', '$35, then it is yours'], ['Pay with', 'Card ending 4471']])}<p>It has cables for USB-C and Lightning.</p><div class="end">${btn('rent', 'Rent for $2', 'ui-btn--primary')}</div>`,
+  take: () => `<h2 tabindex="-1">Take it from the lit slot</h2><p class="huge" aria-label="Slot ${o.lit}">${o.lit}</p><p>You pay from the moment it is out.</p><div class="end">${btn('stuck', 'It does not come out')}</div>`,
+  out: () => `<h2 tabindex="-1">You have a power bank</h2><p class="huge t">${t(o.min)}</p><p><b>${money(price(o.min))} so far.</b> ${o.min < 30 ? `The next $2 start in ${30 - o.min} minutes.` : ''}</p><p>Bring it back to any station: push it into an empty slot.</p><div class="end">${btn('skip', 'Demo: 40 minutes later')}${btn('near', o.near ? 'Hide the stations' : 'Where can it go back?', '', `aria-expanded="${!!o.near}"`)}</div>${o.near ? near : ''}`,
+  jam: () => `<h2 tabindex="-1">Not clicked in yet</h2><p>Your time is still running. Push it in until the light goes on, or try another slot.</p>`,
+  back: () => `<h2 tabindex="-1">It is back</h2><p class="huge t">${money(price(o.min))}</p><p>${o.min < 60 ? `${o.min} minutes` : `${t(o.min)} hours`}, charged to the card ending 4471.</p><div class="end">${btn('reset', 'Done', 'ui-btn--primary')}</div>`,
+  full: () => `<h2 tabindex="-1">Every slot is taken</h2><p><b>Your clock is stopped for 20 minutes</b>, so you can walk to one of these:</p>${near}`,
+};
+function draw() {
+  const old = viewNow, key = document.activeElement?.dataset?.do; homeView = o.step;
+  show({ view: o.step, body: station(), machine: `<section class="ph" id="ph" aria-label="Your phone">${phone[o.step]()}</section>` });
+  if (old && old !== o.step) { ui.settle(el('ph')); el('ph').querySelector('h2').focus({ preventScroll: true }); if (innerWidth <= 860) (o.lit ? el('k') : el('ph')).scrollIntoView({ block: o.lit ? 'start' : 'end' }); } else if (key) document.querySelector(`[data-do="${key}"]`)?.focus({ preventScroll: true });
+}
+Object.assign(acts, {
+  reset() { fresh(); draw(); }, scan() { o.step = ready().length ? 'offer' : 'none'; draw(); }, rent() { o.lit = ready().at(-1) === 8 && o.slots[4] === 'full' ? 5 : ready()[0]; o.step = 'take'; draw(); },
+  stuck() { o.slots[o.lit - 1] = 'low'; const n = ready()[0]; if (!n) { o.lit = 0; o.step = 'none'; return draw(); } const bad = o.lit; o.lit = n; draw(); ui.toast(`Slot ${bad} is reported. Take slot ${n} instead`, { kind: 'info', at: 'top' }); },
+  slot(i) { i = +i; if (o.lit === i + 1) { o.slots[i] = ''; o.lit = 0; o.min = 0; o.step = 'out'; return draw(); } if (o.step === 'out' && o.loose) { o.loose = false; o.step = 'jam'; return draw(); } o.slots[i] = 'low'; o.step = 'back'; draw(); },
+  skip() { o.min += 40; draw(); }, near() { o.near = !o.near; draw(); },
+});
+document.addEventListener('ui:state', () => {
+  fresh(); const s = ui.state; if (s === 'offer') o.step = 'offer'; if (s === 'take-the-lit-one') acts.rent(); if (s === 'out') { o.slots[4] = ''; o.min = 42; o.step = 'out'; } if (s === 'not-clicked-in') { o.slots[4] = ''; o.min = 42; o.step = 'jam'; } if (s === 'returned') { o.min = 42; o.step = 'back'; } if (s === 'station-full') { o.slots = ['full', 'low', 'full', 'full', 'low', 'full', 'low', 'full']; o.min = 42; o.step = 'full'; } if (s === 'none-ready') { o.slots = ['low', 'low', '', '', 'low', '', '', '']; o.step = 'none'; } draw();
+});
+</script>
+</body>
+</html>

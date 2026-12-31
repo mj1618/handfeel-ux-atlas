@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-03-09">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picking tally by picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden]{display:none!important}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}[tabindex="-1"]:focus{outline:0}
+body{background:var(--surface)}
+.pg{max-width:1080px;margin:0 auto;padding:var(--sp-5) var(--sp-6) 120px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--sp-2) var(--sp-8);margin-bottom:var(--sp-5)}.top h1{font-size:var(--fs-24);line-height:var(--lh-24)}.top>div{margin-inline-end:auto}.top p{color:var(--text-muted)}.top .n{margin:0;text-align:end}.top .n b{color:var(--text);font-size:32px;line-height:36px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.top .n span{display:block;color:var(--text-muted)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3)}
+.t{position:relative;display:grid;align-content:space-between;gap:var(--sp-2);min-height:136px;padding:var(--sp-4);border:1px solid var(--line-press);border-radius:16px;background:var(--surface);font:inherit;color:inherit;text-align:start;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}.t:hover{background:var(--wash-1)}.t:active{background:var(--wash-3)}.t:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.t .nm{font-size:var(--fs-16);line-height:22px;font-weight:var(--fw-medium);overflow-wrap:anywhere}.t .ct{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2)}.t .ct b{font-size:44px;line-height:46px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.t small{font-size:var(--fs-13);color:var(--text-muted);text-align:end}.t[aria-pressed=true],.t.hit{border-color:var(--accent);background:var(--wash-accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:3;border-top:1px solid var(--line);background:var(--surface)}.bar>div{max-width:1080px;margin:0 auto;padding:var(--sp-3) var(--sp-6);display:flex;align-items:center;gap:var(--sp-2);min-height:48px}.bar p{flex:1;min-width:0;font-size:var(--fs-16);line-height:22px}html{--bar-bottom:76px}
+.off{display:flex;align-items:center;gap:6px}
+.done{max-width:760px}.done h1{font-size:var(--fs-24);line-height:var(--lh-24);margin-bottom:4px}.done .lead{color:var(--text-muted);margin-bottom:var(--sp-5)}.done td .ui-stepper{margin-inline-start:auto;width:140px}
+@media(max-width:860px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.pg{padding:var(--sp-4) var(--sp-3) 150px}.top h1{font-size:var(--fs-20);line-height:24px}.top .n b{font-size:22px;line-height:24px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}.t{min-height:104px;padding:var(--sp-3)}.t .ct b{font-size:36px;line-height:38px}.bar>div{padding:var(--sp-2) var(--sp-3) var(--sp-3);flex-wrap:wrap}.bar p{flex-basis:100%;font-size:var(--fs-14);min-height:22px}.bar .ui-btn{flex:1}html{--bar-bottom:112px}}
+</style>
+</head>
+<body>
+<main class="pg" id="count"><header class="top"><div><h1>Home Block, Shiraz</h1><p>Today</p></div><p class="n"><b id="tot"></b><span id="kg"></span></p></header><div class="tiles" id="tiles"></div></main>
+<div class="bar" id="bar" data-ui-foot><div><p id="say" role="status"></p><button class="ui-btn ui-btn--lg" id="both" hidden></button><button class="ui-btn ui-btn--lg" id="undo"><i data-ui-icon="undo"></i>Undo</button><button class="ui-btn ui-btn--lg ui-btn--toggle" id="share" aria-pressed="false">Shared bucket</button><button class="ui-btn ui-btn--lg" id="fin">Finish</button></div></div>
+<main class="pg done" id="end" hidden><h1 id="eh" tabindex="-1">Check and save</h1><p class="lead" id="el"></p><div class="ui-tablewrap"><table class="ui-table"><thead><tr><th>Picker</th><th class="is-num">Buckets</th><th class="is-num">Weight</th></tr></thead><tbody id="rows"></tbody></table></div><div class="ui-row ui-row--wrap" style="margin-top:20px"><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Save to the harvest log</button><button class="ui-btn ui-btn--lg" id="go">Count more</button></div><p class="ui-small ui-muted" style="margin-top:24px">Example data. Names and amounts are invented.</p></main>
+<script>
+const $ = (i) => document.getElementById(i), D = ui.date, day = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${D.MONTHS[d.getMonth()]}`; }, n1 = (n) => n.toLocaleString('en-AU', { minimumFractionDigits: 1, maximumFractionDigits: 1 }), n0 = (n) => Math.round(n).toLocaleString('en-AU');
+/* tonnes; seen: how the estimate came about, newest last */
+const BLOCKS = [
+  { id: 'home', name: 'Home Block', kind: 'Shiraz', ha: 4.2, vines: 7560, last: 33.6, picked: 18.4, when: 'Picking now', seen: [['2026-12-11', 35.0, 'Bunches counted'], ['2027-02-16', 31.9, 'Bunches weighed']] },
+  { id: 'creek', name: 'Creek Block', kind: 'Shiraz', ha: 3.1, vines: 5580, last: 24.2, picked: 0, when: '2027-03-16', seen: [['2026-12-11', 24.0, 'Bunches counted'], ['2027-02-17', 26.0, 'Bunches weighed']] },
+  { id: 'east', name: 'East Slope', kind: 'Cabernet', ha: 3.8, vines: 6840, last: 26.2, picked: 0, when: '2027-03-30', seen: [['2026-12-12', 27.0, 'Same as last year']], old: 1 },
+  { id: 'top', name: 'Top Terrace', kind: 'Grenache', ha: 2.6, vines: 3900, last: 15.6, picked: 0, when: '2027-03-22', seen: [['2026-12-12', 16.8, 'Bunches counted'], ['2027-02-19', 17.4, 'Bunches weighed']] },
+  { id: 'oldg', name: 'Old Vines', kind: 'Grenache', ha: 1.4, vines: 1680, last: 5.9, picked: 0, when: '2027-03-24', seen: [['2026-12-12', 5.9, 'Bunches counted'], ['2027-02-19', 5.2, 'Hail on 3 February']] },
+  { id: 'new', name: 'New Planting', kind: 'Tempranillo', ha: 1.2, vines: 2640, last: null, picked: 0, when: '2027-04-06', seen: [['2027-02-20', 4.1, 'Bunches weighed']] },
+  { id: 'road', name: 'Road Block', kind: 'Chardonnay', ha: 3.5, vines: 6300, last: 31.5, picked: 29.2, when: 'Finished', seen: [['2026-12-10', 32.0, 'Bunches counted'], ['2027-02-02', 28.6, 'Bunches weighed']] },
+  { id: 'river', name: 'River Bend', kind: 'Chardonnay', ha: 2.2, vines: 3960, last: 18.9, picked: 14.6, when: 'Finished', seen: [['2026-12-10', 18.0, 'Bunches counted'], ['2027-02-02', 14.1, 'Bunches weighed']] }];
+const KG = 9.8, N = ['Ana Moreno', 'Bao Tran', 'Christopher Vandenberghe', 'Dita Kovac', 'Emeka Obi', 'Farida Rahimi', 'Gus Pellow', 'Hana Sato', 'Iwan Rees', 'Jo Lindqvist', 'Kiri Walker', 'Luca Ferri'], C0 = [38, 41, 29, 35, 44, 36, 31, 40, 27.5, 33.5, 37, 30], M0 = [41, 44, 43, 38, 44, 43, 40, 42, 36, 36, 43, 39];
+let c = ui.state === 'start' ? N.map(() => 0) : [...C0], tm = ui.state === 'start' ? N.map(() => '') : M0.map((m) => `11:${m} am`), log = [], share = false, pair = [], lastP = -1, lastT = 0, off = ui.state === 'no-signal';
+const t0 = performance.now(), now = () => { const m = 11 * 60 + 45 + Math.floor((performance.now() - t0) / 60000); return `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`; }, f = (n) => n % 1 ? `${Math.floor(n) || ''}½` : String(n), sum = () => c.reduce((a, b) => a + b, 0), ton = (n) => `about ${n0(n * KG)} kg`, first = (i) => N[i].split(' ')[0];
+$('tiles').innerHTML = N.map((n, i) => `<button class="t" data-i="${i}"><span class="nm">${n}</span><span class="ct"><b></b><small></small></span></button>`).join('');
+function paint() { [...$('tiles').children].forEach((b, i) => { b.querySelector('b').textContent = f(c[i]); b.querySelector('small').textContent = tm[i]; b.setAttribute('aria-label', `${N[i]}, ${c[i]} buckets`); share ? b.setAttribute('aria-pressed', pair.includes(i)) : b.removeAttribute('aria-pressed'); }); $('tot').textContent = `${f(sum())} ${sum() === 1 ? 'bucket' : 'buckets'}`; $('kg').textContent = sum() ? ton(sum()) : 'today'; $('undo').setAttribute('aria-disabled', !log.length); $('share').setAttribute('aria-pressed', share); }
+const say = (t) => { $('say').textContent = t; }, hint = () => off ? `No signal. ${f(sum())} buckets are kept on this tablet.` : 'One press for each bucket';
+function put(l, v) { log.push({ l, v, tm: l.map((i) => tm[i]) }); l.forEach((i) => { c[i] += v; tm[i] = now(); const b = $('tiles').children[i]; b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 450); }); paint(); say(`${l.map(first).join(' and ')} ${v < 1 ? 'half each' : '+1'}${off ? ', kept on this tablet' : ''}`); }
+const ask = (i) => { $('both').hidden = i < 0; if (i >= 0) { $('both').textContent = 'Count both'; $('both').dataset.i = i; } };
+$('tiles').onclick = (e) => { const b = e.target.closest('.t'); if (!b) return; const i = +b.dataset.i, t = performance.now();
+  if (share) { pair = pair.includes(i) ? pair.filter((x) => x !== i) : [...pair, i]; if (pair.length === 2) { const p = pair; pair = []; share = false; put(p, .5); } else { paint(); say(pair.length ? `${first(pair[0])} and who else?` : 'Press the two who filled it'); } return; }
+  if (i === lastP && t - lastT < 1200) { say(`${first(i)} was pressed twice. Counted once.`); ask(i); return; } lastP = i; lastT = t; ask(-1); put([i], 1); };
+$('both').onclick = () => { const i = +$('both').dataset.i; ask(-1); put([i], 1); $('tiles').children[i].focus(); };
+$('undo').onclick = () => { const x = log.pop(); if (!x) return; x.l.forEach((i, k) => { c[i] -= x.v; tm[i] = x.tm[k]; }); lastP = -1; ask(-1); paint(); say(`Taken back: ${x.l.map(first).join(' and ')}`); };
+$('share').onclick = () => { share = !share; pair = []; ask(-1); paint(); say(share ? 'Press the two who filled it' : hint()); };
+function rows() { $('rows').innerHTML = N.map((n, i) => [n, i]).sort((a, b) => c[b[1]] - c[a[1]]).map(([n, i]) => `<tr><td style="overflow-wrap:anywhere">${n}</td><td class="is-num"><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Half a bucket less for ${n}"><i data-ui-icon="minus sm"></i></button><input class="ui-input" type="number" min="0" step="0.5" value="${c[i]}" data-i="${i}" aria-label="Buckets of ${n}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="Half a bucket more for ${n}"><i data-ui-icon="plus sm"></i></button></div></td><td class="is-num" data-w="${i}">${n0(c[i] * KG)} kg</td></tr>`).join(''); lead(); }
+const lead = () => $('el').textContent = `Home Block, ${N.filter((_, i) => c[i]).length} pickers, ${f(sum())} buckets, ${ton(sum())} until the bins are weighed.`;
+$('rows').addEventListener('input', (e) => { const i = +e.target.dataset.i, v = +e.target.value; if (e.target.value === '' || v < 0) return; c[i] = v; document.querySelector(`[data-w="${i}"]`).textContent = `${n0(v * KG)} kg`; lead(); });
+const show = (end) => { $('count').hidden = $('bar').hidden = end; $('end').hidden = !end; document.documentElement.style.setProperty('--bar-bottom', end ? '0px' : ''); if (!end) document.documentElement.style.removeProperty('--bar-bottom'); };
+$('fin').onclick = () => { share = false; pair = []; ask(-1); rows(); show(true); $('eh').focus(); scrollTo(0, 0); ui.settle($('end')); }; $('go').onclick = () => { log = []; show(false); paint(); say(hint()); $('tiles').firstElementChild.focus(); ui.settle($('tiles')); };
+$('save').onclick = () => { $('save').classList.add('ui-btn--done'); $('save').setAttribute('aria-disabled', 'true'); $('save').innerHTML = ui.icon('check') + (off ? 'Kept, sent with signal' : 'Saved'); $('go').textContent = 'Count more'; ui.toast(off ? 'Kept on this tablet until there is signal' : `${f(sum())} buckets are in the harvest log`); };
+$('go').addEventListener('click', () => { $('save').classList.remove('ui-btn--done'); $('save').removeAttribute('aria-disabled'); $('save').textContent = 'Save to the harvest log'; });
+paint(); say(hint()); if (ui.state === 'shared-bucket') { share = true; pair = [1]; paint(); say('Bao and who else?'); } if (ui.state === 'finish') { rows(); show(true); }
+</script>
+</body>
+</html>

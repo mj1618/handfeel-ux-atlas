@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group maker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { background: var(--bg); }
+  .board { min-height: 100%; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-5) var(--sp-8) var(--sp-6); box-sizing: border-box; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); min-height: 36px; } .top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-3); } .muted { color: var(--text-muted); }
+  @media (max-width: 640px) { .board { padding: var(--sp-4); } }
+  /* this option */
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(200px, var(--w, 30%)), 1fr)); gap: var(--sp-4); align-content: stretch; min-width: 0; } .group { display: grid; align-content: start; gap: var(--sp-1); padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); min-width: 0; } .group.is-aim { background: var(--wash-accent); border-color: var(--accent); }
+  .group h2 { margin: 0; } .group h2 button { min-height: 32px; padding: 0; border: 0; background: none; color: var(--text-muted); font: 500 var(--fs-16)/24px var(--font-ui); text-align: left; } .picking .group h2 [data-far] { color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .kid { display: block; width: 100%; padding: 2px var(--sp-2); margin-left: calc(-1 * var(--sp-2)); border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: 600 clamp(20px, 2.1vw, 34px)/1.35 var(--font-ui); letter-spacing: -.015em; text-align: left; cursor: grab; touch-action: none; overflow-wrap: anywhere; } .kid:hover { background: var(--wash-1); } .kid[aria-pressed=true] { background: var(--accent); color: var(--on-accent); } .kid.is-drag { position: relative; z-index: 5; pointer-events: none; background: var(--surface-float); box-shadow: var(--shadow); cursor: grabbing; }
+  .size { display: flex; align-items: center; gap: var(--sp-3); } .size .ui-stepper { flex: none; width: 128px; } .chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .pairs { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; } .pairs li { display: flex; align-items: center; justify-content: space-between; } .add { display: grid; grid-template-columns: 1fr 1fr auto; gap: var(--sp-2); align-items: end; } .set { display: grid; gap: var(--sp-6); } .set h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-16); } .empty { display: grid; place-content: center; text-align: center; font-size: clamp(24px, 4vw, 52px); font-weight: 600; letter-spacing: -.02em; color: var(--text-muted); }
+  @media (max-width: 640px) { .groups { grid-template-columns: 1fr 1fr; gap: var(--sp-2); } .group { padding: var(--sp-2) var(--sp-3); gap: 0; } .group h2 button { min-height: 44px; } .kid { min-height: 44px; padding-block: 0; } .add { grid-template-columns: 1fr 1fr; } .add .ui-btn { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="board">
+  <header class="top"><h1 id="t" aria-live="polite"></h1><button class="ui-btn ui-btn--ghost" id="opts" data-ui-dialog="set"><i data-ui-icon="settings"></i>Set up</button></header>
+  <div class="groups" id="groups"></div>
+  <footer class="bar"><div class="size"><label for="n">In a group</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="n" type="number" min="2" max="12" value="4"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div><button class="ui-btn ui-btn--primary ui-btn--xl" id="go"></button></footer>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="set"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Set up groups</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body set"><section><h3>Keep apart</h3><p class="ui-help">The class never sees this. Freeze the projector, or do it before the lesson.</p><ul class="pairs" id="pairs"></ul><div class="add"><div class="ui-field"><label class="ui-label" for="a">Child</label><span class="ui-select"><select id="a"></select></span></div><div class="ui-field"><label class="ui-label" for="b">Not with</label><span class="ui-select"><select id="b"></select></span></div><button class="ui-btn ui-btn--lg" id="add">Add</button></div></section><section><h3>Here today</h3><div class="chips" id="here"></div></section></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></dialog>
+
+<script>
+  /* One invented class for every option: 4B, 24 children, on the screen at the front of the room. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const CLASS = ['Aaliyah', 'Ben', 'Chiara', 'Dev', 'Ella R.', 'Ella W.', 'Finn', 'Grace', 'Hamza', 'Isla', 'Jonah', 'Kiri', 'Leo', 'Maya', 'Noah', 'Olive', 'Priya', 'Quentin', 'Rosa', 'Sam', 'Tariq', 'Uma', 'Violet', 'Maximilian'];
+  const mix = (list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  /* this option */
+  let groups = [], away = new Set(), pairs = [['Finn', 'Leo'], ['Ella W.', 'Maya']], held = null; const size = $('#n'), here = () => CLASS.filter((n) => !away.has(n)), box = $('#groups');
+  const clash = (g) => pairs.filter(([a, b]) => g.some((l) => l.includes(a) && l.includes(b)));
+  /* Even groups: 23 children in fours are five groups of 4 and one of 3, never one child alone. Up to 300 tries to keep the pairs apart. */
+  function make() { const l = here(), n = Math.max(1, Math.round(l.length / clamp(+size.value || 4, 2, 12))); let best = null; for (let k = 0; k < 300; k++) { const m = mix(l), g = Array.from({ length: n }, (_, i) => m.filter((_, j) => j % n === i)), c = clash(g).length; if (!best || c < best[0]) best = [c, g]; if (!c) break; } groups = best[1]; held = null; draw(); if (best[0]) ui.toast('Not every pair could be kept apart. Try smaller groups.', { kind: 'warn' }); }
+  function draw(focus) {
+    const s = [...new Set(groups.map((g) => g.length))].sort((a, b) => b - a); $('#t').textContent = groups.length ? `${groups.length} ${groups.length === 1 ? 'group' : 'groups'} of ${s.length > 2 ? `${s.at(-1)} to ${s[0]}` : s.join(' or ')}` : `Class 4B, ${here().length} children here`; $('#go').textContent = groups.length ? 'Mix again' : 'Make groups';
+    const n = groups.length, cols = n <= 3 ? n : n <= 4 ? 2 : n <= 6 ? 3 : 4; box.style.setProperty('--w', `${100 / (cols || 1) - 4}%`); box.classList.toggle('picking', !!held); box.classList.toggle('empty', !n);
+    box.innerHTML = n ? groups.map((g, i) => `<section class="group" data-g="${i}"><h2><button type="button" data-to="${i}"${held && !g.includes(held) ? ' data-far' : ' tabindex="-1"'}>${held && !g.includes(held) ? `Move to group ${i + 1}` : `Group ${i + 1}`}</button></h2>${g.map((k) => `<button type="button" class="kid" data-k="${esc(k)}" aria-pressed="${k === held}">${esc(k)}</button>`).join('')}</section>`).join('') : 'Who works with whom?'; if (focus) $(`[data-k="${CSS.escape(focus)}"]`, box)?.focus();
+  }
+  const spot = (k) => groups.findIndex((g) => g.includes(k)), copy = () => groups.map((g) => [...g]);
+  function done(before, text, k) { draw(k); ui.toast(text, { action: 'Undo', onAction() { groups = before; draw(k); } }); }
+  function move(k, to) { const from = spot(k); held = null; if (from === to || to < 0) { draw(k); return; } const was = copy(); groups[from] = groups[from].filter((x) => x !== k); groups[to].push(k); if (!groups[from].length) groups.splice(from, 1); done(was, `${k} moved to group ${to + 1}`, k); }
+  function swap(a, b) { const x = spot(a), y = spot(b); held = null; if (x === y) { draw(b); return; } const was = copy(), i = groups[x].indexOf(a), j = groups[y].indexOf(b); groups[x][i] = b; groups[y][j] = a; done(was, `${a} and ${b} changed places`, a); }
+  /* Press a name, then another to swap, or a group to move. Or drag a name on to a group. */
+  let drag = null, skip = false;
+  box.addEventListener('click', (e) => { if (skip) { skip = false; return; } const k = e.target.closest('.kid')?.dataset.k, to = e.target.closest('[data-to]')?.dataset.to; if (k) { if (!held) { held = k; draw(k); } else if (held === k) { held = null; draw(k); } else swap(held, k); } else if (to !== undefined && held) move(held, +to); });
+  box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && held) { const k = held; held = null; draw(k); } });
+  box.addEventListener('pointerdown', (e) => { const el = e.target.closest('.kid'); skip = false; if (el && !e.button) drag = { el, x: e.clientX, y: e.clientY, id: e.pointerId, on: false }; });
+  document.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!drag.on && Math.hypot(dx, dy) > 6) { drag.on = true; drag.el.setPointerCapture(drag.id); drag.el.classList.add('is-drag'); } if (!drag.on) return; drag.el.style.translate = `${dx}px ${dy}px`; const g = document.elementsFromPoint(e.clientX, e.clientY).find((n) => n.classList?.contains('group')); $$('.group').forEach((n) => n.classList.toggle('is-aim', n === g)); drag.to = g ? +g.dataset.g : -1; });
+  const drop = (ok) => { if (!drag) return; const d = drag; drag = null; if (!d.on) return; skip = true; setTimeout(() => { skip = false; }, 50); held = null; if (ok) move(d.el.dataset.k, d.to ?? -1); else draw(); }; document.addEventListener('pointerup', () => drop(true)); document.addEventListener('pointercancel', () => drop(false));
+  $('#go').addEventListener('click', make); size.addEventListener('change', () => groups.length && make());
+  function panel() { $('#pairs').innerHTML = pairs.map((p, i) => `<li><span>${esc(p[0])} and ${esc(p[1])}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-del="${i}" aria-label="Remove ${esc(p.join(' and '))}">${ui.icon('x')}</button></li>`).join('') || '<li class="muted">Nobody yet</li>'; const o = CLASS.map((n) => `<option>${esc(n)}</option>`).join(''); if (!$('#a').options.length) { $('#a').innerHTML = o; $('#b').innerHTML = o; $('#b').selectedIndex = 1; $('#here').innerHTML = CLASS.map((n) => `<button type="button" class="ui-btn ui-btn--sm ui-btn--toggle" data-h="${esc(n)}">${esc(n)}</button>`).join(''); } $$('#here button').forEach((b) => b.setAttribute('aria-pressed', String(!away.has(b.dataset.h)))); }
+  $('#set').addEventListener('click', (e) => { const d = e.target.closest('[data-del]'), h = e.target.closest('[data-h]'); if (d) { pairs.splice(+d.dataset.del, 1); panel(); } if (h) { const n = h.dataset.h; if (away.has(n)) away.delete(n); else away.add(n); panel(); if (!groups.length) draw(); } if (e.target.closest('#add')) { const a = $('#a').value, b = $('#b').value; if (a === b || pairs.some((p) => p.includes(a) && p.includes(b))) return; pairs.push([a, b]); panel(); } });
+  /* Leaving the panel mixes again only when the groups on the screen no longer fit it. */
+  $('#set').addEventListener('close', () => { if (!groups.length) return; const on = groups.flat(); if (clash(groups).length || on.length !== here().length || on.some((n) => away.has(n))) make(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; away = new Set(s === 'uneven' ? ['Tariq'] : []); pairs = [['Finn', 'Leo'], ['Ella W.', 'Maya']]; size.value = s === 'pairs' ? 2 : 4; held = null; panel(); if (s === 'before') { groups = []; draw(); } else make(); if (s === 'name-picked') { held = groups[0][0]; draw(held); } if (s === 'keep-apart') queueMicrotask(() => ui.open('set')); });
+</script>
+</body>
+</html>

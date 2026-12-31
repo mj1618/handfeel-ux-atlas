@@ -1,0 +1,989 @@
+{
+ "id": "machine-controls",
+ "name": "Starting, setting and stopping machines",
+ "section": "dashboards",
+ "job": "Start, stop or change a machine from a screen, and be sure that it really did what you asked.",
+ "summary": "Seven controls for machines, from start and stop buttons to the emergency stop screen.",
+ "usefulness": 18,
+ "aka": [
+  "motor start panel",
+  "start stop control",
+  "machine control panel",
+  "HMI",
+  "SCADA controls",
+  "emergency stop",
+  "e-stop pressed",
+  "faceplate",
+  "loop control popup",
+  "set point",
+  "boost",
+  "timed run",
+  "hand off auto",
+  "HOA switch",
+  "command pending",
+  "turn and press to accept"
+ ],
+ "tags": [
+  "machine",
+  "motor",
+  "pump",
+  "start",
+  "stop",
+  "set point",
+  "interlock",
+  "factory",
+  "building"
+ ],
+ "decide": [
+  {
+   "if": "A person starts and stops a machine",
+   "use": "start-and-stop-buttons",
+   "because": "Everybody knows the two buttons, and the reason stands beside them."
+  },
+  {
+   "if": "Somebody runs it by hand for a while and may forget it",
+   "use": "run-for-a-set-time",
+   "because": "It stops by itself."
+  },
+  {
+   "if": "A wrong number costs product or hurts somebody",
+   "use": "set-value-then-confirm",
+   "because": "Nothing changes until the value is confirmed."
+  },
+  {
+   "if": "The machine is far away or answers slowly",
+   "use": "command-sent-and-confirmed",
+   "because": "It never shows as done what was only asked for."
+  },
+  {
+   "if": "It normally runs by itself",
+   "use": "hand-off-auto-switch",
+   "because": "The question is who decides, not only on or off."
+  },
+  {
+   "if": "There are real emergency stop buttons",
+   "use": "emergency-stop",
+   "because": "People need the place, the danger and the way back."
+  },
+  {
+   "if": "Trained operators tune many values all day",
+   "use": "faceplate",
+   "because": "The same small panel for every device."
+  }
+ ],
+ "compare": {
+  "criteria": [
+   "Shows",
+   "To act",
+   "When it fails",
+   "Skill needed",
+   "On a phone"
+  ],
+  "rows": {
+   "start-and-stop-buttons": [
+    "Real state and reason",
+    "One press",
+    "Fault, then reset",
+    "None",
+    "Very good"
+   ],
+   "run-for-a-set-time": [
+    "Time left",
+    "Length, then start",
+    "Stops anyway",
+    "None",
+    "Very good"
+   ],
+   "set-value-then-confirm": [
+    "Old, new, measured",
+    "Change, then confirm",
+    "Old value stays",
+    "Little",
+    "Very good"
+   ],
+   "command-sent-and-confirmed": [
+    "Asked beside real state",
+    "One press, then wait",
+    "Not known, or refused",
+    "Little",
+    "Good"
+   ],
+   "hand-off-auto-switch": [
+    "Who decides, and state",
+    "One press",
+    "Local switch wins",
+    "Little",
+    "Very good"
+   ],
+   "emergency-stop": [
+    "Which button, what is dangerous",
+    "Four steps in order",
+    "Stays stopped",
+    "Little",
+    "Good"
+   ],
+   "faceplate": [
+    "Value, set point, output, trend",
+    "Open, set",
+    "Limits named, not sent",
+    "Training",
+    "One at a time"
+   ]
+  }
+ },
+ "smallVariations": [
+  "Round green and red buttons as on the machine",
+  "A horn or a few seconds of warning before a start",
+  "Hold to start for dangerous machines",
+  "A key or code before starting",
+  "Slow and fast, or forward and backward beside Start",
+  "A slider or a dial instead of minus and plus",
+  "A faceplate that floats over a drawing or stays docked at the side",
+  "A note with a name when something is switched by hand"
+ ],
+ "pitfalls": [
+  "The screen says Running because Start was pressed. Show only what the machine reports",
+  "A grey Start button without the reason beside it",
+  "Start and Stop share one button that changes: a double press stops what it started",
+  "Resetting a fault or an emergency stop starts the machine",
+  "No signal looks like stopped. Say not known, and since when",
+  "A value is sent at every step of a slider",
+  "Something is left on by hand for months. Show it, or let it end by itself",
+  "A stop button on a web page is called emergency stop"
+ ],
+ "usedIn": [
+  "equipment-status",
+  "production-dashboards"
+ ],
+ "goesWith": [
+  "equipment-status",
+  "heating-controls",
+  "alert-watch",
+  "production-dashboards"
+ ],
+ "sources": [
+  {
+   "title": "Control your devices in VRM",
+   "url": "https://www.victronenergy.com/media/pg/VRM_Portal_manual/en/control-your-devices-in-vrm.html",
+   "publisher": "Victron Energy",
+   "howUsed": "Timed run of a generator: duration, start and stop, how long it has been running. Five seconds to cancel some other changes.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "SF_EmergencyStop",
+   "url": "https://help.plc.abb.com/sf_emergencystop.html",
+   "publisher": "ABB",
+   "howUsed": "The order: wait for release, wait for reset, then allow a start. It quotes IEC 60204-1: a reset only permits restarting.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Domestic hot water control",
+   "url": "https://support.google.com/googlenest/answer/9259578?hl=en",
+   "publisher": "Google",
+   "howUsed": "Boost for 30 min, 1 hr or 2 hr, then back to the schedule. The menu says Stop Boost while it runs.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How to boost hot water",
+   "url": "https://schneider-electric.zendesk.com/hc/en-gb/articles/360014423218-How-to-boost-hot-water",
+   "publisher": "Drayton by Schneider Electric",
+   "howUsed": "Choose the time, stop at any moment.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Resolving PCS7 FB1910 MotS motor feedback error on manual start",
+   "url": "https://industrialmonitordirect.com/blogs/knowledgebase/resolving-pcs7-fb1910-mots-motor-feedback-error-on-manual-start",
+   "publisher": "Industrial Monitor Direct",
+   "howUsed": "A motor that does not report back within a set time after Start is a fault. Manual and automatic, interlocks, faceplate.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Thruster command and feedback differences",
+   "url": "https://www.imca-int.com/resources/dp/dp-incidents/thruster-command-and-feedback-differences/",
+   "publisher": "IMCA",
+   "howUsed": "An incident where command and feedback disagreed: why both have to be visible.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "OpenBridge main engine component",
+   "url": "https://cdn.jsdelivr.net/npm/@oicl/openbridge-webcomponents-vue@1.0.1/navigation-instruments/main-engine/ObcMainEngine.vue.d.ts",
+   "publisher": "OpenBridge",
+   "howUsed": "Set point, being touched, and reached are three separate properties of one control.",
+   "accessed": "2026-12-31",
+   "verified": true
+  }
+ ],
+ "variants": [
+  {
+   "id": "start-and-stop-buttons",
+   "name": "Start and stop buttons",
+   "usefulness": 18,
+   "idea": "Two buttons that never move, the state above them, and the reason when it cannot start.",
+   "bestFor": "Any motor, pump, belt or fan that a person starts and stops from a screen.",
+   "avoidWhen": "The machine normally runs by itself: use Hand, off, auto. Or the link is slow: show asked and real state apart.",
+   "tradeoffs": {
+    "gains": [
+     "Known from the buttons on the machine",
+     "Stop is always in the same place",
+     "Says why it cannot start"
+    ],
+    "costs": [
+     "Two buttons per machine take room",
+     "Does not say who else may start it"
+    ]
+   },
+   "seenIn": [
+    "Rockwell PlantPAx motor (starts are blocked by permissives, interlocks stop it)",
+    "Siemens PCS 7 motor block (run feedback is watched)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Name of the machine, small",
+     "State as mark and word, the largest thing: empty ring Stopped, dashed ring Starting, full green circle Running, red square Fault, amber square No signal",
+     "One line with the reason or since when",
+     "Start at the left, Stop at the right, same size, 56 px high"
+    ],
+    "flow": [
+     "Press Start: the state turns to Starting, Start goes grey, Stop is live at once",
+     "The motor reports that it turns: Running, “Started by you, just now”",
+     "Press Stop: Stopping, then Stopped",
+     "After a fault the left button reads Reset fault. It only resets: a second press on Start is needed"
+    ],
+    "behaviour": [
+     "Running is shown only when the machine reports it, never because Start was pressed",
+     "Stop works during Starting and without a signal",
+     "Start needs no question. Stop needs none either",
+     "A greyed button can still be focused, and a press on it reads the reason aloud",
+     "What keeps it from starting stands on the panel, not in a tooltip. With several reasons show the first and count the rest",
+     "When a guard opens while it runs, it stops by itself and says so. Closing the guard does not start it again",
+     "After a reset the left button takes no press for 1 second, so a double press cannot start the motor"
+    ],
+    "states": [
+     "Default: four machines, running, stopped, blocked and in fault",
+     "Starting: waiting for the motor",
+     "No signal: state unknown, last known state and time, only Stop is live",
+     "No permission: both buttons grey, a line on top says whom to ask"
+    ],
+    "keyboard": [
+     "Tab: from button to button",
+     "Enter or Space: press",
+     "No single-letter shortcuts for starting"
+    ],
+    "phone": "Panels stand under each other, both buttons side by side at full width.",
+    "a11y": [
+     "The state is a live region",
+     "Buttons carry the machine’s name: “Start Mixer”",
+     "Start is described by the reason line",
+     "State is mark, shape and word, never colour alone"
+    ],
+    "copy": [
+     "“Cannot start: the guard door is open”",
+     "“Stopped by itself: the guard door was opened”",
+     "“Motor too hot, stopped by itself at 10:31 am”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same panel, with the buttons near the thumb"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "State and one Stop button. Starting stays on the larger screen"
+    }
+   ],
+   "alternatives": [
+    "hand-off-auto-switch",
+    "command-sent-and-confirmed",
+    "faceplate"
+   ],
+   "states": [
+    "default",
+    "starting",
+    "no-signal",
+    "no-permission"
+   ],
+   "height": 720,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "machine-controls/run-for-a-set-time",
+     "as": "alternative"
+    },
+    {
+     "ref": "machine-controls/emergency-stop",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/dashboards/machine-controls/start-and-stop-buttons.html",
+   "preview": "web/dashboards/machine-controls/previews/start-and-stop-buttons.jpg",
+   "previewSize": [
+    844,
+    615
+   ],
+   "previewPhone": "web/dashboards/machine-controls/previews/start-and-stop-buttons-phone.jpg"
+  },
+  {
+   "id": "run-for-a-set-time",
+   "name": "Run for a set time",
+   "usefulness": 17,
+   "idea": "Choose how long, start, and see the time left. It stops by itself.",
+   "bestFor": "Pumps, fans, heating, watering and generators that somebody runs by hand for a while and would forget.",
+   "avoidWhen": "It must run until a person has looked at the result.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody has to remember to stop it",
+     "The button says exactly what will happen",
+     "Goes back to automatic by itself"
+    ],
+    "costs": [
+     "One choice more before it starts",
+     "Wrong for work with an unknown end, hence “Until I stop it”"
+    ]
+   },
+   "seenIn": [
+    "Victron VRM (timed run of a generator with duration and running time)",
+    "Google Nest hot water boost (30 min, 1 hr, 2 hr)",
+    "Wiser Home hot water boost"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Name and what it does now",
+     "Six lengths as large choices: 15 min, 30 min, 1 hour, 2 hours, Other time, Until I stop it",
+     "Button with the length in it: “Start for 30 min”",
+     "Line below: when it stops, and that it goes back to automatic",
+     "While it runs: time left very large, a bar, how long it has run, when it stops, Stop now, 15 min longer"
+    ],
+    "flow": [
+     "30 min is chosen already. Press Start for 30 min",
+     "The choices give way to the time left, counting down each second",
+     "Press 15 min longer to move the end, or Stop now",
+     "At zero it stops and the choices are back, with one line on what happened"
+    ],
+    "behaviour": [
+     "Other time opens a field in minutes, 1 to 240",
+     "The longest run is 4 hours, also after adding time",
+     "Until I stop it counts up, has no bar, only a Stop button, and sends a message every 2 hours",
+     "The countdown belongs to the machine, not to the page: closing the page does not stop or prolong it",
+     "Stop now needs no question",
+     "The two buttons that appear take no press for half a second"
+    ],
+    "states": [
+     "Default: 30 min chosen",
+     "Running: 25:48 left",
+     "Nearly done: 0:45 left, 15 min longer is still there",
+     "No end: “Running for 1:23:00”",
+     "Finished: “Stopped by itself at 10:40 am after 30 min. Automatic again.”"
+    ],
+    "keyboard": [
+     "Arrow keys: change the length",
+     "Enter: start",
+     "Tab: to Stop now, which has the focus after starting"
+    ],
+    "phone": "The same, three choices in a row, buttons side by side.",
+    "a11y": [
+     "Lengths are radio buttons in a group named “Run now for”",
+     "The time left has the role timer and is not read out each second",
+     "Start, stop and end are announced"
+    ],
+    "copy": [
+     "“Start for 30 min”, never only “Start”",
+     "“Stops by itself at 11:12 am, then goes back to automatic.”",
+     "“Stopped by you at 10:50 am after 8 min.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A live activity on the lock screen with the time left and Stop"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Turn the crown for the minutes, press to start"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Run the pump for 20 minutes”, answered with the time it stops"
+    }
+   ],
+   "alternatives": [
+    "hand-off-auto-switch",
+    "start-and-stop-buttons"
+   ],
+   "states": [
+    "default",
+    "running",
+    "nearly-done",
+    "no-end",
+    "finished"
+   ],
+   "height": 600,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/dashboards/machine-controls/run-for-a-set-time.html",
+   "preview": "web/dashboards/machine-controls/previews/run-for-a-set-time.jpg",
+   "previewSize": [
+    544,
+    503
+   ],
+   "previewPhone": "web/dashboards/machine-controls/previews/run-for-a-set-time-phone.jpg"
+  },
+  {
+   "id": "set-value-then-confirm",
+   "name": "Set a value, then confirm",
+   "usefulness": 16,
+   "idea": "The new value waits in a dashed box until you confirm it. The old one stays in force.",
+   "bestFor": "Temperatures, speeds and pressures where a slip costs product or hurts somebody.",
+   "avoidWhen": "A slip is harmless and quickly undone, such as light or volume: apply at once.",
+   "tradeoffs": {
+    "gains": [
+     "A bump on the screen changes nothing",
+     "Old, new and measured value are in one picture",
+     "The button names the value it sends"
+    ],
+    "costs": [
+     "One press more for each change",
+     "Somebody may leave without confirming, so it has to say so"
+    ]
+   },
+   "seenIn": [
+    "Mindray ventilators and other medical devices (turn, then press to accept)",
+    "OpenBridge ship controls (set point, being changed, and reached are separate states)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Name and measured value, large, with “now, as set” or “now, on its way to 170°”",
+     "Minus, value, plus. The value can be typed",
+     "Scale with the usual range, the measured value as a bar, the set value as a pointer",
+     "One line that says what happens next",
+     "Set to 170° (filled) and Keep 160°. Both appear only when something was changed"
+    ],
+    "flow": [
+     "Press plus twice: the box turns dashed, “New, not sent yet”, 170",
+     "Press Set to 170°: the box is solid again and the measured value starts to move",
+     "Or press Keep 160°: back to the old value",
+     "When it arrives the line says “now, as set”"
+    ],
+    "behaviour": [
+     "Buttons go in steps of 5, arrow keys in steps of 1",
+     "Not confirmed within 60 seconds of the last change: the old value comes back and a line says so. The last 15 seconds are counted",
+     "Going back to the old value by hand also takes the buttons away",
+     "Outside the usual range (140 to 190°) it can still be set, with the consequence in words",
+     "Outside what the machine takes (120 to 200°) it cannot be sent",
+     "Typing never sends. Enter does, Escape keeps the old value"
+    ],
+    "states": [
+     "Default: 170 waits, 160 is in force",
+     "Outside the usual: 195 with the warning",
+     "On its way: 170 is set, 163 measured",
+     "Time ran out: “Still 160°. You did not confirm 170° within 60 seconds…”"
+    ],
+    "keyboard": [
+     "Up, Down: one degree",
+     "Enter: confirm",
+     "Escape: keep the old value"
+    ],
+    "phone": "Same order. Minus and plus are 60 px wide, the two answers side by side.",
+    "a11y": [
+     "The field’s label changes from “Set to” to “New, not sent yet”",
+     "The line below is a live region",
+     "Dashed line, words and a second pointer show a waiting value, not only colour"
+    ],
+    "copy": [
+     "“Set to 170°” and “Keep 160°”, never OK and Cancel",
+     "“Still 160°. Nothing was changed.”",
+     "“195° is hotter than usual. Thin film melts above 190°.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "device",
+     "ref": "",
+     "how": "A knob: turn to choose, push to confirm, and it falls back when nobody pushes"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Crown to choose, tap to confirm"
+    }
+   ],
+   "alternatives": [
+    "faceplate",
+    "command-sent-and-confirmed"
+   ],
+   "states": [
+    "default",
+    "outside-usual",
+    "on-its-way",
+    "time-ran-out"
+   ],
+   "height": 620,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/dashboards/machine-controls/set-value-then-confirm.html",
+   "preview": "web/dashboards/machine-controls/previews/set-value-then-confirm.jpg",
+   "previewSize": [
+    584,
+    508
+   ],
+   "previewPhone": "web/dashboards/machine-controls/previews/set-value-then-confirm-phone.jpg"
+  },
+  {
+   "id": "command-sent-and-confirmed",
+   "name": "Command sent, waiting for the machine",
+   "usefulness": 15,
+   "idea": "What you asked for and what the machine says stand side by side until they agree.",
+   "bestFor": "Machines behind a slow or shaky link: pumps in the field, other buildings, vehicles, gates.",
+   "avoidWhen": "The machine answers within a second: a Starting state on the button is enough.",
+   "tradeoffs": {
+    "gains": [
+     "Never shows a wish as a fact",
+     "“No answer” and “refused” look different",
+     "Nobody presses five times"
+    ],
+    "costs": [
+     "Two states to read instead of one",
+     "Needs an honest signal back from the machine"
+    ]
+   },
+   "seenIn": [
+    "Rockwell PlantPAx motor (fail to start and fail to stop alarms)",
+    "Siemens PCS 7 (fault when no run feedback comes in time)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Name",
+     "Left: “You asked for”, the state and when it was sent. Dashed while open",
+     "Middle: spinner, then = or ≠",
+     "Right: “The pump is”, the reported state and when it was reported",
+     "One line in words, and Ask the pump again when there was no answer",
+     "Start and Stop"
+    ],
+    "flow": [
+     "Press Start: left says Running, right still says Stopped",
+     "The pump has the command: right says Starting",
+     "The pump turns: right says Running, the sign turns to =",
+     "No answer: right turns to Not known, with the last known state and time"
+    ],
+    "behaviour": [
+     "Waiting for 3 seconds: “Still waiting. It usually answers within 3 seconds”",
+     "After 8 seconds without an answer it stops waiting. The command is not repeated by itself",
+     "“Ask the pump again” asks for the state. It does not send the command again",
+     "Pressing the other button while waiting replaces the command",
+     "A refusal comes with the reason from the machine"
+    ],
+    "states": [
+     "Default: Start was sent, waiting",
+     "Done: both say Running",
+     "No answer: Not known, Ask the pump again",
+     "Refused: “The pump refused to start: the tank is full.”"
+    ],
+    "keyboard": [
+     "Tab, Enter",
+     "Focus goes to the button for a second try after asking again"
+    ],
+    "phone": "The two states stand under each other with the sign in between.",
+    "a11y": [
+     "The line in words is the only live region, so each step is read once",
+     "The sign is hidden from screen readers",
+     "“Not known” is a word, not a missing value"
+    ],
+    "copy": [
+     "“Sent. Waiting for the pump to answer.”",
+     "“No answer after 8 seconds. The pump may have done it or not.”",
+     "“It did not start. The pump is stopped.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A message when the machine has answered, so nobody waits with the page open"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“I have asked the pump to start”, then a second message when it runs"
+    }
+   ],
+   "alternatives": [
+    "start-and-stop-buttons",
+    "buttons/reports-its-own-progress"
+   ],
+   "states": [
+    "default",
+    "done",
+    "no-answer",
+    "refused"
+   ],
+   "height": 600,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "machine-controls/set-value-then-confirm",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/dashboards/machine-controls/command-sent-and-confirmed.html",
+   "preview": "web/dashboards/machine-controls/previews/command-sent-and-confirmed.jpg",
+   "previewSize": [
+    744,
+    491
+   ],
+   "previewPhone": "web/dashboards/machine-controls/previews/command-sent-and-confirmed-phone.jpg"
+  },
+  {
+   "id": "hand-off-auto-switch",
+   "name": "Hand, off, auto switch",
+   "usefulness": 14,
+   "idea": "One switch with three places: on by hand, off, or let the machine decide.",
+   "bestFor": "Pumps, fans, heating and lights that normally run by themselves.",
+   "avoidWhen": "There is no automatic at all: two buttons are clearer.",
+   "tradeoffs": {
+    "gains": [
+     "Shows who decides, not only what it does",
+     "Off means off: nothing starts it",
+     "Explains a machine that stands still"
+    ],
+    "costs": [
+     "Left on by hand it is easily forgotten",
+     "Set and running are two things to understand"
+    ]
+   },
+   "seenIn": [
+    "Pump and fan panels in buildings (hand-off-auto switch)",
+    "Rockwell PlantPAx (hand, operator and program take turns in command)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Name and real state, large: Running or Not running",
+     "One line: why it runs or not, and what will change that",
+     "Three wide places: On by hand, Off stays off, Auto tank decides",
+     "What automatic looks at: the tank, with the lines where it starts and stops"
+    ],
+    "flow": [
+     "Press Off: it stops, and stays off whatever the tank says",
+     "Press On: it runs whatever the tank says",
+     "Press Auto: it does what the tank asks for, at once"
+    ],
+    "behaviour": [
+     "Auto starts below 40% and stops at 90%. Between the two it keeps doing what it does",
+     "On still stops at 95%, a safety limit, and says so",
+     "A switch on the machine itself wins. The screen then shows the place but cannot change it",
+     "Arrow keys do not switch: passing Off on the way would stop the machine",
+     "The mode survives a restart of the screen"
+    ],
+    "states": [
+     "Default: Auto, running because the tank was low",
+     "Auto waiting: not running, enough water",
+     "By hand: running until changed",
+     "Off",
+     "Switched at the pump: places grey, “Someone switched it off at the pump.”"
+    ],
+    "keyboard": [
+     "Tab: from place to place",
+     "Enter or Space: switch"
+    ],
+    "phone": "Three places across the full width, the tank small at the top right.",
+    "a11y": [
+     "A group of three buttons with aria-pressed, not radio buttons",
+     "The state is a live region",
+     "The tank level is also a number"
+    ],
+    "copy": [
+     "Under each place who decides: “by hand”, “stays off”, “tank decides”",
+     "“The tank has enough water. It starts by itself below 40%.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "home",
+     "ref": "",
+     "how": "The same three places on the wall thermostat or pump box"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A tile with the state, and the three places in its sheet"
+    }
+   ],
+   "alternatives": [
+    "start-and-stop-buttons",
+    "run-for-a-set-time",
+    "heating-controls/air-unit-diagram"
+   ],
+   "states": [
+    "default",
+    "auto-waiting",
+    "by-hand",
+    "off",
+    "switched-at-the-pump"
+   ],
+   "height": 560,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/dashboards/machine-controls/hand-off-auto-switch.html",
+   "preview": "web/dashboards/machine-controls/previews/hand-off-auto-switch.jpg",
+   "previewSize": [
+    704,
+    395
+   ],
+   "previewPhone": "web/dashboards/machine-controls/previews/hand-off-auto-switch-phone.jpg"
+  },
+  {
+   "id": "emergency-stop",
+   "name": "Emergency stop screen",
+   "usefulness": 13,
+   "idea": "Which red button was pressed, what still is dangerous, and four steps to run again.",
+   "bestFor": "Lines and halls with emergency stop buttons and a screen beside them.",
+   "avoidWhen": "As a way to stop: a screen never replaces the real red button.",
+   "tradeoffs": {
+    "gains": [
+     "Says at once which button and where",
+     "Steps tick themselves off when the machine notices",
+     "Resetting starts nothing"
+    ],
+    "costs": [
+     "Takes over the whole screen",
+     "Has to know every button by its place"
+    ]
+   },
+   "seenIn": [
+    "Safety blocks for emergency stops (ABB): wait for release, then for reset, then allow a start"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Red band over the full width: Emergency stop, which button, when",
+     "Four steps: Go and look, Release the red button, Reset, Start each machine",
+     "At the side: what is still dangerous (hot, under pressure), then what is stopped"
+    ],
+    "flow": [
+     "Somebody presses the real button: this screen takes over",
+     "Press I have checked after looking",
+     "Turn the real button: step 2 ticks itself",
+     "Press Reset: the red goes, the title says “Reset. Nothing has started”",
+     "Start each machine with its own button"
+    ],
+    "behaviour": [
+     "Reset works only when the check is done and every button is released",
+     "Reset never starts anything. Each machine needs its own start",
+     "Several buttons pressed: all places are named, and step 2 waits for all",
+     "The screen cannot be closed while a button is pressed",
+     "After Reset the focus goes to the title, not to a start button, and the start buttons take no press for 1 second",
+     "The time of the stop stays until the reset",
+     "Red is used for nothing else in the product"
+    ],
+    "states": [
+     "Default: pressed at the sealer",
+     "Two buttons pressed",
+     "Released: ready to reset",
+     "Reset done: three Start buttons",
+     "Running: all buttons ready"
+    ],
+    "keyboard": [
+     "Tab: only the live step and what is next",
+     "Enter: press. No shortcut for Reset"
+    ],
+    "phone": "Band on top, then what is still dangerous, then the steps, then what is stopped. Buttons stand below their step.",
+    "a11y": [
+     "The band is an alert and is read out at once",
+     "The current step has aria-current",
+     "Red comes with the stop sign and words"
+    ],
+    "copy": [
+     "“The button at the sealer was pressed. Everything stopped at 10:42:18 am.”",
+     "“Reset. Nothing has started”",
+     "Never “Error” or a code alone"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A message to the shift lead with place and time. No reset from there"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "The hall screen shows place and time in letters readable from 20 metres"
+    }
+   ],
+   "alternatives": [
+    "start-and-stop-buttons",
+    "equipment-status/fault-with-steps-to-fix"
+   ],
+   "states": [
+    "default",
+    "two-buttons",
+    "released",
+    "reset-done",
+    "running"
+   ],
+   "height": 700,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/dashboards/machine-controls/emergency-stop.html",
+   "preview": "web/dashboards/machine-controls/previews/emergency-stop.jpg",
+   "previewSize": [
+    924,
+    589
+   ],
+   "previewPhone": "web/dashboards/machine-controls/previews/emergency-stop-phone.jpg"
+  },
+  {
+   "id": "faceplate",
+   "name": "Faceplate",
+   "usefulness": 12,
+   "idea": "Press a device and its small panel opens: measured value, set point, output, Auto or Manual.",
+   "bestFor": "Plants and buildings with many controlled values and trained operators.",
+   "avoidWhen": "Untrained users, or a single value to set: use Set a value, then confirm.",
+   "tradeoffs": {
+    "gains": [
+     "Every device works the same way",
+     "The overview stays in view",
+     "Set point, output and trend in one place"
+    ],
+    "costs": [
+     "Has to be learnt",
+     "Small for a finger on a busy drawing"
+    ]
+   },
+   "seenIn": [
+    "Rockwell PlantPAx (faceplates for motors, valves and control loops)",
+    "Siemens PCS 7 (operator faceplates)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Overview: devices with value and mode",
+     "Panel: name, Keep open, Close",
+     "Tabs: Control, Trend, Limits",
+     "Control: bar with measured value and set point, bar with output in %, Auto or Manual, one field with Set",
+     "Trend: last 10 minutes, measured solid, set point dashed",
+     "Limits: lowest and highest set point, alarm, who changed it"
+    ],
+    "flow": [
+     "Press Sealer temperature: its panel opens beside the list",
+     "Type 170, press Set: the pointer jumps, output and value follow",
+     "Press Manual: the output stays where it is and the field now sets the output",
+     "Press another device: its panel takes the place of the first, unless Keep open is on"
+    ],
+    "behaviour": [
+     "Auto: the field sets the set point. Manual: it sets the output, 0 to 100%",
+     "Changing the mode never makes the output jump",
+     "A value outside the limits is not sent, and the line names the limits",
+     "The line below says from what to what: “Set from 160 to 170 °C.”",
+     "At most two panels side by side",
+     "Each opens on Control"
+    ],
+    "states": [
+     "Default: sealer open in Auto",
+     "By hand: Manual, output 62%, 9° too cold",
+     "Trend open",
+     "Two kept open",
+     "Closed: only the overview",
+     "No permission: everything can be read, nothing changed"
+    ],
+    "keyboard": [
+     "Enter on a device: open, focus in the panel",
+     "Arrow keys: tabs",
+     "Enter in the field: set",
+     "Escape: close, focus back on the device"
+    ],
+    "phone": "The panel is a sheet at the bottom, one at a time, without Keep open.",
+    "a11y": [
+     "Panels are dialogs that do not lock the page",
+     "Bars are also numbers",
+     "Mode buttons have aria-pressed"
+    ],
+    "copy": [
+     "Now, Set point, Output: the same words in every panel",
+     "“By hand now. The output stays at 70% until you change it.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Docked at the right side of the plant drawing"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A sheet from the bottom"
+    }
+   ],
+   "alternatives": [
+    "set-value-then-confirm",
+    "equipment-status/plant-drawing-with-live-values"
+   ],
+   "states": [
+    "default",
+    "by-hand",
+    "trend",
+    "two-kept-open",
+    "closed",
+    "no-permission"
+   ],
+   "height": 600,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "machine-controls/start-and-stop-buttons",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/dashboards/machine-controls/faceplate.html",
+   "preview": "web/dashboards/machine-controls/previews/faceplate.jpg",
+   "previewSize": [
+    844,
+    482
+   ],
+   "previewPhone": "web/dashboards/machine-controls/previews/faceplate-phone.jpg"
+  }
+ ],
+ "created": "2026-12-31",
+ "linkedFrom": [],
+ "path": "web/dashboards/machine-controls",
+ "doc": "index/types/machine-controls.md",
+ "devices": [],
+ "review": null
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price checker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .kiosk { width: 100%; max-width: 1100px; margin: 0 auto; min-height: 560px; border: 1px solid var(--line-press); border-radius: 20px; background: var(--surface); overflow: hidden; display: grid; } .kiosk > * { min-width: 0; }
+  .kiosk .ui-btn { border-radius: 14px; } .kiosk .ui-btn--xl { min-height: 60px; font-size: var(--fs-16); } .kiosk h1, .kiosk h2 { margin: 0; }
+  .art { width: 48px; height: 48px; flex: none; display: block; }
+  .try { width: 100%; max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .try > span { flex: 0 0 auto; margin-right: 4px; font-size: var(--fs-13); color: var(--text-muted); } .try .art { width: 28px; height: 28px; margin-left: -6px; }
+  @media (max-width: 720px) { .try > span { flex-basis: 100%; } .kiosk { border-radius: 14px; } }
+  .kiosk { position: relative; min-height: 580px; padding: 40px 48px 32px; grid-template-rows: 1fr auto; } .mid { display: grid; align-content: center; gap: 12px; } .mid.is-idle { justify-items: center; text-align: center; } .mid.is-idle > .ui-icon { width: 150px; height: 150px; stroke-width: 1; }
+  .mid h1 { font-size: 28px; line-height: 34px; } .mid.is-idle h1 { font-size: 48px; line-height: 54px; letter-spacing: -.02em; } .mid p { margin: 0; font-size: var(--fs-20); line-height: 28px; color: var(--text-muted); } .price { font-size: clamp(88px, 17vw, 200px); line-height: 1; font-weight: var(--fw-strong); letter-spacing: -.05em; font-variant-numeric: tabular-nums; } .price small { font-size: 28px; letter-spacing: 0; font-weight: var(--fw-regular); }
+  .who { display: flex; align-items: center; gap: 20px; } .who .art { width: 88px; height: 88px; } .deal { justify-self: start; padding: 10px 16px; border-radius: 10px; background: var(--text); color: var(--surface); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .left { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .left i { display: block; height: 100%; width: 100%; background: var(--line-field); transform-origin: left; } .left.is-run i { transition: transform 8s linear; transform: scaleX(0); } .down { display: grid; justify-items: center; color: var(--text-muted); }
+  @media (prefers-reduced-motion: reduce) { .left.is-run i { transition: none; transform: none; } }
+  @media (max-width: 720px) { .kiosk { padding: 24px 20px; min-height: 560px; } .who { gap: 12px; } .who .art { width: 64px; height: 64px; } .mid h1 { font-size: 22px; line-height: 28px; } .mid.is-idle h1 { font-size: 34px; line-height: 40px; } .price { font-size: 88px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide"><div class="kiosk"><div class="mid" id="mid" aria-live="polite"></div><div class="left" id="left" hidden><i></i></div></div>
+<div class="try" id="try"><span>Try it: scan</span></div></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  const mix = (c, n) => `color-mix(in oklab, var(${c}) ${n}%, var(--surface))`, LN = 'stroke="var(--text)" stroke-width="1.600" stroke-linejoin="round" stroke-linecap="round"';
+  const ART = {
+    milk: `<path d="M15 16l4-9h10l4 9v26H15z" fill="${mix('--c1', 12)}" ${LN}/><path d="M15 24h18v10H15z" fill="${mix('--c1', 70)}"/><path d="M15 16h18" fill="none" ${LN}/>`,
+    bread: `<path d="M7 24c0-8 8-12 17-12s17 4 17 12c0 3-2 4-3 5v8H10v-8c-1-1-3-2-3-5z" fill="${mix('--c4', 55)}" ${LN}/><path d="M18 18l4 7M26 18l4 7" fill="none" ${LN}/>`,
+    eggs: `<g fill="${mix('--c2', 22)}" ${LN}><ellipse cx="14" cy="22" rx="5" ry="7"/><ellipse cx="24" cy="22" rx="5" ry="7"/><ellipse cx="34" cy="22" rx="5" ry="7"/></g><path d="M5 24h38l-3 14H8z" fill="${mix('--text', 22)}" ${LN}/>`,
+    rice: `<path d="M12 8h24l-2 5c4 8 4 18 2 29H12c-2-11-2-21 2-29z" fill="${mix('--c6', 25)}" ${LN}/><rect x="16" y="20" width="16" height="13" rx="2" fill="var(--surface)" ${LN}/>`,
+    wine: `<path d="M21 5h6v11c0 3 5 4 5 10v17H16V26c0-6 5-7 5-10z" fill="${mix('--c5', 65)}" ${LN}/><path d="M16 28h16v9H16z" fill="var(--surface)" ${LN}/>`,
+    soap: `<path d="M20 6h9M23 6v6M18 12h12v5c3 2 4 4 4 8v18H14V25c0-4 1-6 4-8z" fill="${mix('--c6', 45)}" ${LN}/>`,
+    banana: `<path d="M10 9c-2 15 7 28 27 30 3 0 4-3 2-5-12-3-20-11-24-25-1-2-5-2-5 0z" fill="${mix('--c4', 70)}" ${LN}/><path d="M16 9c3 10 10 18 22 21" fill="none" ${LN}/>`,
+    tomato: `<circle cx="24" cy="27" r="15" fill="${mix('--bad', 65)}" ${LN}/><path d="M24 14l-7 3 4 1-1 5 4-4 4 4-1-5 4-1zM24 14V8" fill="${mix('--c6', 80)}" ${LN}/>`,
+    apple: `<path d="M24 16c-6-4-15-2-15 9 0 9 7 17 11 17 2 0 2-1 4-1s2 1 4 1c4 0 11-8 11-17 0-11-9-13-15-9z" fill="${mix('--c6', 50)}" ${LN}/><path d="M24 16c0-4 1-7 4-9" fill="none" ${LN}/>`,
+    potato: `<path d="M9 26c0-9 9-14 18-13 9 0 14 7 12 15-2 9-11 12-19 11-7 0-11-6-11-13z" fill="color-mix(in oklab, var(--c4) 45%, var(--surface-2))" ${LN}/><path d="M18 23h.1M27 20h.1M31 29h.1M20 32h.1" stroke-width="3" ${LN}/>`,
+    lemon: `<path d="M6 24c3-1 7-12 18-12s15 11 18 12c-3 1-7 12-18 12S9 25 6 24z" fill="${mix('--c4', 45)}" ${LN}/>`,
+    onion: `<path d="M24 7c0 7 14 9 14 20 0 8-7 13-14 13s-14-5-14-13C10 16 24 14 24 7z" fill="${mix('--c5', 30)}" ${LN}/><path d="M24 14c-6 8-6 18 0 26M24 14c6 8 6 18 0 26" fill="none" ${LN}/>`
+  };
+  const art = (k) => `<svg class="art" viewBox="0 0 48 48" aria-hidden="true">${ART[k]}</svg>`;
+  const G = { eggs: ['Free-range eggs, 12 pack', 7.2, '$0.60 per egg'], rice: ['Basmati rice, 5 kg', 14.8, '$2.96 per kg', '', 18.5], soap: ['Dish liquid, 900 mL', 4.8, '$5.33 per litre', '2 for $8.00'], banana: ['Bananas', 3.9, 'Weigh them at the checkout', '', 0, 'per kg'] };
+  let t, first = true; const L = $('left');
+  function idle(kind) { clearTimeout(t); L.hidden = true; L.className = 'left'; const m = $('mid'); m.className = 'mid is-idle'; m.innerHTML = kind === 'none' ? `${ui.icon('help')}<h1>We cannot find this price</h1><p>Try the barcode once more, or ask at the checkout.</p>` : kind === 'off' ? `${ui.icon('offline')}<h1>No prices right now</h1><p>Look at the shelf label, or ask at the checkout.</p>` : `${ui.icon('barcode')}<h1>Scan to see the price</h1><p>Hold the barcode to the red light below.</p>`; if (kind === 'none') t = setTimeout(idle, 8000); }
+  function show(k, hold) { clearTimeout(t); const [n, p, u, deal, was, per] = G[k], m = $('mid'); m.className = 'mid'; m.innerHTML = `<div class="who">${art(k)}<h1>${n}</h1></div><div class="price">${ui.money(p)}${per ? ` <small>${per}</small>` : ''}</div>${was ? `<div class="deal">Was ${ui.money(was)}. Until Sunday</div>` : deal ? `<div class="deal">${deal}</div>` : ''}<p>${u}</p>`; L.hidden = false; L.className = 'left'; if (!hold) run(); }
+  function run() { L.className = 'left'; void L.offsetWidth; L.className = 'left is-run'; clearTimeout(t); t = setTimeout(() => idle(), 8000); }
+  $('try').insertAdjacentHTML('beforeend', [['eggs', 'Eggs'], ['rice', 'Rice'], ['soap', 'Dish liquid'], ['banana', 'Bananas'], ['none', 'Unknown code']].map(([k, n]) => `<button class="ui-btn" data-w="${k}">${ART[k] ? art(k) : ''}${n}</button>`).join(''));
+  $('try').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; first = false; if (S === 'offline') idle('off'); else if (b.dataset.w === 'none') idle('none'); else show(b.dataset.w); });
+  // the first price waits until somebody is there, then goes like every other one
+  if (S === 'waiting') idle(); else if (S === 'not-found') { idle('none'); clearTimeout(t); } else if (S === 'offline') idle('off'); else { show({ offer: 'rice', 'by-weight': 'banana', 'two-for': 'soap' }[S] || 'eggs', true); addEventListener('pointermove', () => { if (first) { first = false; run(); } }, { once: true }); }
+});
+</script>
+</body>
+</html>

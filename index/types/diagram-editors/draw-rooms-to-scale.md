@@ -81,3 +81,4 @@ Tools in a row at the foot. A wall is drawn in one drag, and its length typed af
 
 - [Drag-and-drop diagram editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/shape-editor.md): Drag shapes from a list onto a surface and draw lines between them.
 - [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk, cabin or room and hold it, or plan who sits where.
+- Alternative to [Stage plot](https://mj1618.github.io/handfeel-ux-atlas/index/types/setlists-and-stage-plots/stage-plot.md) in Setlists and stage plots: Drag people, amplifiers, microphones and power onto a stage seen from above.

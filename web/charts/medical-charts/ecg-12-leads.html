@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECG viewer with 12 leads</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 300px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; font-variant-numeric: tabular-nums; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .plot { position: relative; min-width: 0; outline-offset: 4px; border-radius: var(--r-md); } .plot > svg { display: block; } .plot[tabindex] { cursor: crosshair; touch-action: pan-y; }
+  .ui-chart__tip { z-index: 4; pointer-events: none; width: max-content; max-width: 230px; } .ui-chart__tip p { margin: 0; color: var(--text-muted); } .ui-chart__tip b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; }
+  .t { font: 13px var(--font-ui); fill: var(--text-muted); font-variant-numeric: tabular-nums; } .t--k { fill: var(--text); font-weight: 600; } .t--m { text-anchor: middle; } .t--e { text-anchor: end; }
+  .rule { stroke: var(--text); stroke-width: 1; stroke-dasharray: 4 4; shape-rendering: crispEdges; } .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .key { display: inline-flex; align-items: center; gap: 6px; margin-right: var(--sp-4); } .key svg { flex: none; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4) var(--sp-4) var(--sp-6); } .head h1 { font-size: 22px; line-height: 28px; } }
+  /* this option */
+  .sheet { position: relative; background: color-mix(in oklab, var(--bad) 4%, var(--surface)); overflow: clip; } .sheet > svg { display: block; } .gs { fill: none; stroke: color-mix(in oklab, var(--bad) 17%, var(--surface)); stroke-width: 1; } .gl { fill: none; stroke: color-mix(in oklab, var(--bad) 40%, var(--surface)); stroke-width: 1; } .ecg { fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linejoin: round; }
+  .ln { font: 600 14px var(--font-ui); fill: var(--text); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+  .cal { position: absolute; inset: 0; pointer-events: none; } .cal button { position: absolute; border: 0; background: none; padding: 0; pointer-events: auto; touch-action: none; cursor: ew-resize; } .cal__l { top: 0; bottom: 0; width: 24px; margin-left: -12px; } .cal__l::before { content: ""; position: absolute; inset: 0 11px; background: var(--accent); } .cal__l::after { content: ""; position: absolute; left: 3px; bottom: 6px; width: 18px; height: 28px; border-radius: 9px; background: var(--accent); box-shadow: 0 0 0 2px var(--surface); } .cal button:focus-visible { outline: 0; } .cal__l:focus-visible::after { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--accent); }
+  .cal .cal__bar { top: 0; height: 44px; cursor: grab; z-index: 1; } .cal__bar::before { content: ""; position: absolute; inset: 20px 0 auto; height: 2px; background: var(--accent); } .cal__bar span { position: absolute; top: 7px; translate: -50% 0; padding: 0 10px; border-radius: var(--r-md); background: var(--accent); color: var(--on-accent); font: 600 14px/28px var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; } .cal .cal__bar:focus-visible span { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--accent); }
+  @media (pointer: coarse), (max-width: 640px) { .cal__l { width: 44px; margin-left: -22px; } .cal__l::before { inset: 0 21px; } .cal__l::after { left: 13px; } }
+  .vals { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-8); margin: 0; } .vals div { display: flex; gap: var(--sp-2); align-items: baseline; } .vals dt { color: var(--text-muted); } .vals dd { margin: 0; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .vals .is-bad dd { color: var(--bad); }
+  #sheet { height: var(--h, 440px); } .lead { position: absolute; border: 0; background: none; padding: 0; cursor: zoom-in; } .lead:hover { background: var(--wash-1); } .lead:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } #big { height: 340px; } .ui-dialog__head .ui-segment { margin-left: auto; }
+  @media (max-width: 700px) { #sheet .cal { display: none; } #big { height: 300px; } .vals { gap: var(--sp-1) var(--sp-6); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="t">72 beats a minute, regular</h1><p>Marion Kessler, 27 December 2026, 9:42 am. 10 seconds at rest.</p></div></header>
+  <div class="sheet" id="sheet"></div>
+  <dl class="vals" id="vals"></dl>
+  <p class="foot">Press a lead to see it large and measure in it. One large square is 0.2 seconds across and 0.5 mV up.</p>
+  <p class="foot">Example trace, not medical advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="dlg"><div class="ui-dialog__head"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Lead before"><i data-ui-icon="chevron-left"></i></button><h2 class="ui-dialog__title" id="dt" aria-live="polite"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Next lead"><i data-ui-icon="chevron-right"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close" style="margin-left:auto"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="sheet" id="big"></div></div></dialog>
+
+<script>
+  /* One invented patient of a clinic, Marion Kessler, 64. All four kinds of chart belong to her. Every value is made by rule. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), f1 = (n) => n.toFixed(1), mean = (a) => a.reduce((t, x) => t + x, 0) / a.length;
+  const dayText = (d, long) => `${ui.date.DAYS[d.getDay()].slice(0, long ? 9 : 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`, short = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+  const clock = (min) => { const m = Math.round(min), h = Math.floor(m / 60) % 24; return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; }, hour = (h) => `${h % 12 || 12} ${h % 24 < 12 ? 'am' : 'pm'}`;
+  const random = (seed) => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  /* A chart is drawn at its real width, so its words keep their size on a phone. */
+  function chart(el, draw) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('aria-hidden', 'true'); el.prepend(svg); let last = 0;
+    const paint = () => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; svg.setAttribute('width', w); svg.setAttribute('height', h); svg.innerHTML = draw(w, h); last = w; el.dispatchEvent(new Event('painted')); };
+    new ResizeObserver(() => { if (el.clientWidth !== last) paint(); }).observe(el); return paint;
+  }
+
+  /* A made-up heart trace. Each lead is a sum of five humps (P, Q, R, S, T), in millivolts and seconds from the R wave. */
+  const HUMPS = { I: [.1, -.05, .7, -.12, .2], II: [.15, -.06, 1.05, -.16, .29], V1: [.06, 0, .22, -1, -.06], V2: [.07, 0, .42, -1.45, .4], V3: [.08, 0, .75, -.95, .42], V4: [.09, -.05, 1.25, -.5, .4], V5: [.1, -.06, 1.2, -.22, .32], V6: [.1, -.07, .92, -.1, .26] };
+  { const mix = (a, b, k, m) => HUMPS[a].map((x, i) => x * k + HUMPS[b][i] * m); HUMPS.III = mix('II', 'I', 1, -1); HUMPS.aVR = mix('I', 'II', -.5, -.5); HUMPS.aVL = mix('I', 'II', 1, -.5); HUMPS.aVF = mix('II', 'I', 1, -.5); }
+  const SHAPE = [[-.15, .021], [-.026, .009], [0, .0115], [.028, .0105], [.25, .042]];
+  const beats = (seed, end, rr, early = []) => { const r = random(seed), out = []; let t = .42; for (let n = 0; t < end + 1; n++) { const e = early.includes(n); if (e) t -= rr * .36; out.push({ t, early: e }); t += rr * (e ? 1.36 : 1) + Math.sin(t * 1.6) * .02 + (r() - .5) * .012; } return out; };
+  const volt = (lead, t, list) => { let v = Math.sin(t * 2.1) * .012 + Math.sin(t * 47) * .006; for (const b of list) { const u = t - b.t; if (u < -.35 || u > .5) continue; const h = b.early ? [0, -.1, .8, -.75, -.4] : HUMPS[lead], wide = b.early ? 2.3 : 1; for (let i = 0; i < 5; i++) { const x = (u - SHAPE[i][0] * (i < 4 ? wide : 1.15)) / (SHAPE[i][1] * (i < 4 ? wide : 1.1)); if (x > -4 && x < 4) v += h[i] * Math.exp(-x * x / 2); } } return v; };
+  /* Paper: 1 mm is 0.04 seconds across and 0.1 millivolt up. 25 mm are one second, 10 mm one millivolt. */
+  const paper = (id, k) => `<defs><pattern id="${id}s" width="${k}" height="${k}" patternUnits="userSpaceOnUse"><path class="gs" d="M${k} 0H0V${k}"/></pattern><pattern id="${id}" width="${k * 5}" height="${k * 5}" patternUnits="userSpaceOnUse">${k > 2.4 ? `<rect width="${k * 5}" height="${k * 5}" fill="url(#${id}s)"/>` : ''}<path class="gl" d="M${k * 5} 0H0V${k * 5}"/></pattern></defs>`;
+  const trace = (lead, list, from, to, x, y, k) => { let d = ''; const step = Math.max(.004, .35 / (25 * k)); for (let t = from; t <= to; t += step) d += `${d ? 'L' : 'M'}${(x + (t - from) * 25 * k).toFixed(1)} ${(y - volt(lead, t, list) * 10 * k).toFixed(1)}`; return `<path class="ecg" d="${d}"/>`; };
+  /* Two measuring lines. Pull a line, or the bar between them to carry the same distance along. Arrow keys: 0.01 s, with Shift 0.1 s. */
+  function calipers(el, { from, to, px, start, words, rAF }) {
+    let a = start[0], b = start[1]; el.insertAdjacentHTML('beforeend', `<div class="cal"><button class="cal__bar" type="button" role="slider" aria-label="Both lines together" aria-valuemin="${from}" aria-valuemax="${to}"><span></span></button><button class="cal__l" type="button" role="slider" aria-label="First line" aria-valuemin="${from}" aria-valuemax="${to}"></button><button class="cal__l" type="button" role="slider" aria-label="Second line" aria-valuemin="${from}" aria-valuemax="${to}"></button></div>`);
+    const root = $('.cal', el), [bar, one, two] = $$('button', root), out = $('span', bar);
+    const put = () => { const lo = Math.min(a, b), hi = Math.max(a, b), w = (hi - lo) * px(); root.hidden = false; one.style.left = `${(a - from) * px()}px`; two.style.left = `${(b - from) * px()}px`; bar.style.left = `${(lo - from) * px()}px`; bar.style.width = `${w}px`; out.textContent = words(hi - lo); const ow = out.offsetWidth, mid = (lo - from) * px() + w / 2, max = (to - from) * px(); out.style.left = `${w / 2 + Math.max(0, ow / 2 - mid) - Math.max(0, mid + ow / 2 - max)}px`; [[one, a], [two, b], [bar, lo]].forEach(([n, v]) => { n.setAttribute('aria-valuenow', v.toFixed(2)); n.setAttribute('aria-valuetext', `${v.toFixed(2)} seconds, distance ${words(hi - lo)}`); }); };
+    const move = (which, da) => { if (which === bar) { const lo = Math.min(a, b), hi = Math.max(a, b), s = clamp(da, from - lo, to - hi); a += s; b += s; } else if (which === one) a = clamp(a + da, from, to); else b = clamp(b + da, from, to); put(); };
+    [bar, one, two].forEach((n) => { let x = null; n.addEventListener('pointerdown', (e) => { if (e.button) return; x = e.clientX; n.setPointerCapture(e.pointerId); n.focus({ preventScroll: true }); e.preventDefault(); }); n.addEventListener('pointermove', (e) => { if (x === null) return; const s = n === bar ? null : n === one ? a : b; move(n, (e.clientX - x) / px()); x = s === null || (n === one ? a : b) !== s ? e.clientX : x; }); const end = () => { x = null; }; n.addEventListener('pointerup', end); n.addEventListener('pointercancel', end);
+      n.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); move(n, d * (e.shiftKey ? .1 : .01)); }); });
+    return { put, set: (x, y) => { a = x; b = y; put(); }, get: () => [a, b] };
+  }
+  const gapWords = (s) => (s < .02 ? '0 s' : s < .35 ? `${s.toFixed(2)} s` : `${s.toFixed(2)} s, ${Math.round(60 / s)} a minute`);
+
+  /* this option */
+  const LEADS = [['I', 'aVR', 'V1', 'V4'], ['II', 'aVL', 'V2', 'V5'], ['III', 'aVF', 'V3', 'V6']], ORDER = ['I', 'II', 'III', 'aVR', 'aVL', 'aVF', 'V1', 'V2', 'V3', 'V4', 'V5', 'V6'], BEATS = beats(7, 10, .833), sheet = $('#sheet'), big = $('#big');
+  let k = 4, slow = false, now = 'II', off = null; const [R1, R2] = BEATS.slice(3, 9).map((b, i) => [b.t, BEATS[i + 4].t]).sort((a, b) => Math.abs(a[1] - a[0] - .833) - Math.abs(b[1] - b[0] - .833))[0];
+  const paint = chart(sheet, (w, h) => {
+    const phone = w < 640; k = w / (phone ? 125 : 250); const row = phone ? 26 : 29, rows = phone ? 6 : 3, H = Math.round((row * rows + 32) * k); if (Math.abs(H - h) > 1) { sheet.style.setProperty('--h', `${H}px`); $('svg', sheet).setAttribute('height', H); }
+    let s = `${paper('p', k)}<rect width="${w}" height="${H}" fill="url(#p)"/>`; const boxes = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < (phone ? 2 : 4); c++) { const lead = phone ? ORDER[c * 6 + r] : LEADS[r][c], x = c * 62.5 * k, from = phone ? 0 : c * 2.5, y = (row * r + 17) * k; boxes.push([lead, x, row * r * k + (r ? 3 * k : 0), 62.5 * k, row * k - (r ? 0 : 0)]); s += lead === off ? `<path class="ecg" stroke-dasharray="4 4" d="M${x} ${y}h${62.5 * k}"/><text class="t t--k halo" x="${x + 44}" y="${y - 8}">No contact</text>` : trace(lead, BEATS, from, from + 2.5, x, y, k); s += `${c ? `<path class="ecg" d="M${x} ${y - 5 * k}v${10 * k}" stroke-width="1"/>` : ''}<text class="ln" x="${x + 8}" y="${y - 10 * k + 4}">${lead}</text>`; }
+    const y = (row * rows + 19) * k; s += trace('II', BEATS, 0, phone ? 5 : 10, 0, y, k) + `<text class="ln" x="8" y="${y - 11 * k}">II, rhythm</text>`;
+    queueMicrotask(() => { const had = document.activeElement?.dataset?.lead; $$('.lead', sheet).forEach((b) => b.remove()); boxes.sort((a, b) => ORDER.indexOf(a[0]) - ORDER.indexOf(b[0])).forEach(([l, x, yy, bw, bh]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'lead'; b.dataset.lead = l; b.setAttribute('aria-label', `Lead ${l}, open large`); Object.assign(b.style, { left: `${x}px`, top: `${yy}px`, width: `${bw}px`, height: `${bh}px` }); sheet.insertBefore(b, $('.cal', sheet)); }); if (had) $(`.lead[data-lead="${had}"]`)?.focus(); cal.put(); }); return s;
+  });
+  const cal = calipers(sheet, { from: 0, to: 10, px: () => 25 * k, start: [R1, R2], words: gapWords });
+  let bk = 8; const paintBig = chart(big, (w, h) => { bk = w / 62.5; const y = h * .52; queueMicrotask(() => bigCal.put()); return `${paper('b', bk)}<rect width="${w}" height="${h}" fill="url(#b)"/>${trace(now, BEATS, 0, 2.5, 0, y, Math.min(bk, h / 30))}`; });
+  const bigCal = calipers(big, { from: 0, to: 2.5, px: () => 25 * bk, start: [BEATS[0].t, BEATS[1].t], words: gapWords });
+  const showLead = (l) => { now = l; $('#dt').textContent = `Lead ${l}`; paintBig(); };
+  sheet.addEventListener('click', (e) => { const b = e.target.closest('.lead'); if (!b) return; ui.open('dlg', b); showLead(b.dataset.lead); });
+  const step = (d) => showLead(ORDER[(ORDER.indexOf(now) + d + 12) % 12]); $('#prev').addEventListener('click', () => step(-1)); $('#next').addEventListener('click', () => step(1));
+  document.addEventListener('ui:state', () => {
+    off = ui.state === 'no-contact' ? 'V3' : null; $('#t').textContent = off ? 'Lead V3 has no contact' : '72 beats a minute, regular';
+    $('#vals').innerHTML = [['PR', '0.16 s', 'usually 0.12 to 0.20'], ['QRS', '0.09 s', 'up to 0.12'], ['QTc', '0.42 s', 'under 0.44']].map(([n, v, u]) => `<div><dt>${n}</dt><dd>${v}</dd><dt>${u}</dt></div>`).join(''); paint(); if (ui.state === 'lead-open') $('.lead[data-lead="V2"]') ? $('.lead[data-lead="V2"]').click() : setTimeout(() => $('.lead[data-lead="V2"]').click(), 60);
+  });
+</script>
+</body>
+</html>

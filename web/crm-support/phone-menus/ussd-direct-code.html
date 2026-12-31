@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USSD short code for one job</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.stage { min-height: 100vh; min-height: 100dvh; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 320px); gap: 24px 56px; justify-content: center; align-content: center; align-items: center; padding: 32px; }
+.scr { border: 1px solid var(--line-press); border-radius: 28px; padding: 28px; min-height: 540px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; background: var(--surface); }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.keys button { height: 76px; border: 1px solid var(--line-press); border-radius: 20px; background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-24); font-weight: var(--fw-medium); cursor: pointer; touch-action: manipulation; }
+.keys button:hover { background: var(--wash-1); } .keys button:active, .keys button.hit { background: var(--wash-3); }
+@media (max-width: 860px) { .stage { grid-template-columns: minmax(0, 440px); padding: 16px; gap: 16px; align-content: start; } .scr { min-height: 0; padding: 20px; border-radius: 20px; } .keys { gap: 8px; } .keys button { height: 56px; border-radius: 14px; } }
+.msg { white-space: pre-line; margin: 0; font-size: 20px; line-height: 1.5; flex: 1; outline: 0; }
+.dial { font-size: 32px; font-weight: var(--fw-medium); text-align: center; margin: auto; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.reply { display: grid; gap: 12px; }
+.reply output { display: block; border-bottom: 2px solid var(--line-field); min-height: 40px; font-size: var(--fs-24); line-height: 40px; font-variant-numeric: tabular-nums; }
+.reply .ui-row > * { flex: 1; }
+@media (max-width: 860px) { .msg { font-size: 18px; min-height: 216px; } .dial { font-size: 28px; min-height: 100px; display: grid; align-items: center; } }
+.stage { grid-template-columns: minmax(0, 300px) minmax(0, 380px) minmax(0, 280px); gap: 24px 40px; }
+.card { list-style: none; margin: 0; padding: 0; }
+.card button { display: grid; gap: 2px; width: 100%; min-height: 60px; padding: 10px 0; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.card b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; } .card button:hover b { text-decoration: underline; }
+.card i { font-style: normal; color: var(--accent); }
+.scr .dial { font-size: 36px; }
+@media (max-width: 1100px) { .stage { grid-template-columns: minmax(0, 380px) minmax(0, 280px); } .cardbox { grid-column: 1 / -1; order: 3; } }
+@media (max-width: 860px) { .stage { grid-template-columns: minmax(0, 440px); } .scr .dial { font-size: 28px; } .scr .msg { min-height: 120px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="cardbox"><h1 class="ui-heading">Codes for one job</h1><ul class="card" id="card"></ul></section>
+  <section class="scr" aria-label="Phone screen" id="scr"></section>
+  <section class="keys" id="keys" aria-label="Keypad"></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+function keypad(el, press) {
+  el.innerHTML = [...'123456789*0#'].map(k => `<button type="button" data-key="${k}" aria-label="${{ '*': 'Star', '#': 'Hash' }[k] || k}">${k}</button>`).join('');
+  el.addEventListener('click', e => { const b = e.target.closest('[data-key]'); if (b) press(b.dataset.key); });
+  addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey || e.key.length > 1) return; const b = $(`[data-key="${CSS.escape(e.key)}"]`, el); if (!b) return; e.preventDefault(); b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 140); press(e.key); });
+}
+// One text per screen, 182 characters at most. "end" closes the session.
+const CODE = '*384#', money = n => `$${(+n).toFixed(2)}`;
+const M = {
+  root: () => ['Northline Power', { 1: ['Power cut', 'cut'], 2: ['My bill', 'bill'], 3: ['Buy credit', 'buy'], 4: ['Send meter reading', 'read'], 5: ['Talk to a person', 'ring'], 9: ['More', 'more'] }],
+  more: () => ['Northline Power', { 6: ['Moving house', 'ring'], 7: ['Last 3 payments', 'last'], 0: ['Back', 'back'] }],
+  cut: () => ['Elm Street has no power. Back by 4:30 pm.', { 1: ['Text me when it is back', 'texted'], 2: ['I live elsewhere', 'ring'], 0: ['Back', 'back'] }],
+  bill: () => ['Bill $84.20, due 12 Jan', { 1: ['Pay it now', 'paybill'], 2: ['More time to pay', 'time'], 0: ['Back', 'back'] }],
+  buy: () => ['Credit for meter 4471', { 1: ['$10', 'ok', 10], 2: ['$25', 'ok', 25], 3: ['$50', 'ok', 50], 4: ['Other amount', 'amount'], 0: ['Back', 'back'] }],
+  amount: () => ['Type the amount in dollars, 5 to 200', { 0: ['Back', 'back'] }, v => v >= 5 && v <= 200 ? ['ok', v] : 'Only 5 to 200 dollars.'],
+  ok: v => [`Buy ${money(v)} credit for meter 4471 from mobile money?`, { 1: [`Pay ${money(v)}`, 'paid', v], 0: ['Back', 'back'] }],
+  paybill: () => ['Pay $84.20 from mobile money?', { 1: ['Pay $84.20', 'billpaid'], 0: ['Back', 'back'] }],
+  read: () => ['Type the 5 digits on your meter', { 0: ['Back', 'back'] }, v => !/^\d{5}$/.test(v) ? 'That is not 5 digits.' : v < 47960 ? 'Less than last time, 47960. Look again.' : ['readok', v]],
+  ring: () => ['We ring this phone within 10 minutes. It is free.', { 1: ['Yes, ring me', 'rings'], 0: ['Back', 'back'] }],
+  last: () => ['12 Dec $25.00\n30 Nov $84.20\n14 Nov $10.00', { 0: ['Back', 'back'] }],
+  paid: v => [`Paid ${money(v)}. It is on meter 4471. The receipt comes as a text.\n\nNext time dial *384*3*${v}#`],
+  billpaid: () => ['Paid $84.20. The receipt comes as a text.'], texted: () => ['Done. You get a text when the power is back.'], time: () => ['Done. You have until 26 Jan.'], readok: v => [`Reading ${v} saved. Your next bill uses it.`], rings: () => ['We ring you within 10 minutes. Keep your phone near.'] };
+const text = (n, v, pre) => { const [t, o] = M[n](v); return `${pre ? pre + '\n' : ''}${t}${o ? '\n' + Object.entries(o).sort((a, b) => (a[0] === '0') - (b[0] === '0') || a[0] - b[0]).map(([k, x]) => `${k} ${x[0]}`).join('\n') : ''}`; };
+const CARD = [['Is the power out?', '*384*1#'], ['See and pay my bill', '*384*2#'], ['Buy $25 credit', '*384*3*<i>25</i>#', '*384*3*25#'], ['Send meter reading 48213', '*384*4*<i>48213</i>#', '*384*4*48213#'], ['Ring me', '*384*5#']];
+$('#card').innerHTML = CARD.map(c => `<li><button type="button" data-c="${c[2] || c[1]}"><span>${c[0]}</span><b>${c[1]}</b></button></li>`).join('');
+let on, node, val, buf, pre;
+function draw(focus) {
+  const o = on && M[node](val)[1];
+  $('#scr').innerHTML = !on ? `<div class="dial" aria-label="Code to dial" role="status">${buf || '<span class="ui-muted ui-small">Type a code</span>'}</div><div class="reply"><div class="ui-row"><button class="ui-btn ui-btn--xl" id="del" ${buf ? '' : 'disabled'}>Delete</button><button class="ui-btn ui-btn--xl ui-btn--primary" id="go" ${buf ? '' : 'disabled'}><i data-ui-icon="phone"></i>Call</button></div></div>`
+    : `<p class="msg" role="status">${esc(text(node, val, pre)).replace(/\n\nNext time.*$/, '')}</p>${o ? `<div class="reply"><output aria-label="Your answer">${buf}</output><div class="ui-row"><button class="ui-btn ui-btn--xl" id="no">Cancel</button><button class="ui-btn ui-btn--xl ui-btn--primary" id="go">Send</button></div></div>` : '<button class="ui-btn ui-btn--xl" id="ok">OK</button>'}`;
+  if (focus) $(focus)?.focus();
+}
+function press(k) { if (on && !M[node](val)[1]) return; if (buf.length < 20) { buf += k; on ? $('#scr output').textContent = buf : draw(); } }
+function show(n, v, p = '') { node = n; val = v; pre = p; buf = ''; on = true; draw(M[n](v)[1] ? '#go' : '#ok'); }
+function call() {
+  const m = buf.match(/^\*384((?:\*\d+)*)#$/); if (!m) return show('root', 0, buf.startsWith('*384') ? 'Codes end with #. Choose here:' : 'We do not know that code. Choose here:');
+  const p = m[1].split('*').slice(1); if (!p.length) return show('root');
+  const n = { 1: 'cut', 2: 'bill', 3: 'buy', 4: 'read', 5: 'rings' }[p[0]]; if (!n) return show('root', 0, `There is no job ${p[0]}. Choose here:`);
+  if (n === 'buy' && p[1]) { const r = M.amount()[2](+p[1]); return Array.isArray(r) ? show('ok', +p[1]) : show('amount', 0, r); }
+  if (n === 'read' && p[1]) { const r = M.read()[2](p[1]); return Array.isArray(r) ? show(...r) : show('read', 0, r); }
+  show(n);
+}
+function send() { if (!on) return call(); const [, o, read] = M[node](val), x = o[buf]; if (!buf) return show(node, val, 'Type a number, then Send.'); if (x) return x[1] === 'back' ? show('root') : show(x[1], x[2]); if (read) { const r = read(buf); return Array.isArray(r) ? show(...r) : show(node, val, r); } show(node, val, `There is no ${buf}.`); }
+const close = () => { on = false; buf = ''; draw(); };
+$('#card').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; on = false; buf = b.dataset.c; draw('#go'); $('#scr').scrollIntoView({ block: 'nearest' }); };
+$('#scr').addEventListener('click', e => { const id = e.target.closest('button')?.id; if (id === 'go') { send(); ui.settle($('#scr'), 350); } if (id === 'no' || id === 'ok') close(); if (id === 'del') { buf = buf.slice(0, -1); draw(buf ? '#del' : ''); } });
+addEventListener('keydown', e => { if (e.key === 'Backspace') { e.preventDefault(); buf = buf.slice(0, -1); on ? ($('#scr output') && ($('#scr output').textContent = buf)) : draw(); } if (e.key === 'Enter' && !e.target.closest('button')) { e.preventDefault(); on && !M[node](val)[1] ? close() : (on || buf) && send(); } });
+keypad($('#keys'), press);
+document.addEventListener('ui:state', () => { const s = ui.state; on = false; pre = ''; buf = '*384*3*25#'; if (s === 'confirm') show('ok', 25); else if (s === 'done') show('paid', 25); else if (s === 'bad-amount') show('amount', 0, 'Only 5 to 200 dollars.'); else if (s === 'unknown-code') { buf = '*384*8#'; call(); } else draw(); });
+</script>
+</body>
+</html>

@@ -71,6 +71,6 @@ Search and tick samples, then take them out box by box in walking order. Best fo
 
 ## Often used with it
 
-[Meeting notes and action items](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md), [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md), [Risk registers and compliance checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md)
+[Meeting notes and action items](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md), [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md), [Risk registers and compliance checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Lab samples, tests and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-samples-and-tests.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=lab-notebooks-and-samples. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-notebooks-and-samples.json

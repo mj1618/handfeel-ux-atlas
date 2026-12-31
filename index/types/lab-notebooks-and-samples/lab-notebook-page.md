@@ -86,3 +86,4 @@ One column. The signatures come after the conclusion, so the page is read before
 - [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md): Get a document signed by the right people, in the right order, and see where it is stuck.
 - [Meeting notes and action items](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md): Know what was decided and who does what by when, without listening to the meeting again.
 - [Protocol runner, step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-notebooks-and-samples/protocol-runner.md): One step fills the screen with its amount, a tick for each tube and a timer that keeps running.
+- Alternative to [Lab sample record](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-samples-and-tests/lab-sample-record.md) in Lab samples, tests and results: One page per sample: the verdict and results first, then its place, portions, origin and history.

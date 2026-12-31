@@ -69,6 +69,7 @@ Plan above, list below. The open fault keeps its buttons under its sentence.
 
 ## Also consider
 
+- [Drawing check](https://mj1618.github.io/handfeel-ux-atlas/index/types/technical-schematics/check-the-drawing.md) in Technical schematics with standard signs: A numbered list of faults, each marked in the drawing, with the repair as a button.
 - [Interference check with a list of clashes](https://mj1618.github.io/handfeel-ux-atlas/index/types/putting-machine-parts-together/interference-check.md) in Putting machine parts together (CAD assembly): Every place where two parts overlap, numbered, with its size. Press one to see it and move the part.
 - [Panel schedule beside the plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/electrical-and-plumbing-plans/panel-schedule.md): Every circuit with its breaker and its load. Press one to see on the plan what it feeds.
 - Alternative to [Pipe layout drawn run by run](https://mj1618.github.io/handfeel-ux-atlas/index/types/electrical-and-plumbing-plans/pipe-layout.md): Start at an open end and press corner by corner. The pipe joins the next one of its kind.

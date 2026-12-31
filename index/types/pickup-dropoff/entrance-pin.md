@@ -77,3 +77,4 @@ Square map first, then entrances as buttons, then the field. The pin is 48 px wi
 - [Location card with directions](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/one-place.md) in Maps and locations: Address, opening hours and the way in as text, with one place on a map beside it.
 - [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md): Let someone give a correct address with little typing.
 - [Safe place and door code](https://mj1618.github.io/handfeel-ux-atlas/index/types/pickup-dropoff/safe-place-instructions.md): Pick one of six places, add a door code, and see the sentence the driver will read.
+- Alternative to [Prescription pick-up machine](https://mj1618.github.io/handfeel-ux-atlas/index/types/self-service-kiosks/prescription-pickup-machine.md) in Self-service kiosks: Type the code from your message and your date of birth, pay, and take your bag from the hatch.

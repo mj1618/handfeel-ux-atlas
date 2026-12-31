@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample register</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.id { display: inline-flex; align-items: center; gap: 4px; }
+.kid td:first-child { padding-left: 68px; }
+.ui-toolbar .ui-control { flex: 0 1 380px; }
+.tog { margin-left: -8px; }
+.tog svg { transition: transform var(--dur-1); } .tog[aria-expanded=true] svg { transform: rotate(90deg); }
+.gap { display: inline-block; width: 28px; }
+td .ui-link { font-weight: var(--fw-strong); padding-block: 4px; margin-block: -4px; }
+@media (max-width: 700px) { .kid td:first-child { padding-left: 0; } .gap { display: none; } .ui-toolbar .ui-control { flex: 1 1 100%; } .tog { margin-left: -12px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Samples</h1></div></header>
+  <div class="ui-toolbar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Number, batch, customer or place" aria-label="Find a sample" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <span class="ui-select"><select id="st" aria-label="Status"><option value="">Any status</option><option>In test</option><option>To check</option><option>Released</option><option>Thrown away</option></select></span></div>
+  <div id="listbox" class="ui-stack">
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Sample</th><th>Type</th><th>Parent</th><th>Place</th><th class="is-num">Left</th><th>Status</th><th><span class="ui-sr">Actions</span></th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="ui-row"><span class="ui-small ui-muted" id="count" role="status"></span><button class="ui-btn ui-btn--sm" id="more">Show 25 more</button></div>
+  </div>
+  <div class="ui-empty" id="none" hidden><h3 id="nt"></h3><p id="np"></p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show all samples</button></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="menu" popover><button class="ui-menu__item" data-a="split"><i data-ui-icon="layers"></i><span>Split into portions</span></button><button class="ui-menu__item" data-a="move"><i data-ui-icon="box"></i><span>Move</span></button><button class="ui-menu__item" data-a="print"><i data-ui-icon="printer"></i><span>Print label</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-a="bin"><i data-ui-icon="trash"></i><span>Throw away</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="split"><button class="ui-sheet__grip" type="button"></button><form method="dialog" id="sf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sh"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-fields">
+    <div class="ui-field is-half"><label class="ui-label" for="pn">Portions</label><input class="ui-input" id="pn" inputmode="numeric" value="2"></div>
+    <div class="ui-field is-half"><label class="ui-label" for="pa">Each</label><div class="ui-control"><input class="ui-input ui-input--num" id="pa" inputmode="numeric" value="50"><span class="ui-control__affix">g</span></div></div>
+    <div class="ui-field"><label class="ui-label" for="pp">Place</label><span class="ui-select"><select id="pp"><option>Fridge 2, shelf B</option><option>Freezer 1, box 14</option><option>Bench 3</option></select></span></div></div>
+    <p id="sleft" class="ui-help" role="status"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="sgo">Split and print labels</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--drawer" id="rec"><div class="ui-dialog__head"><h2 class="ui-dialog__title ui-num" id="rh"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="rb"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="move"><form method="dialog" id="mf"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mh"></h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="mp">New place</label><span class="ui-select"><select id="mp"><option>Fridge 2, shelf B</option><option>Freezer 1, box 14</option><option>Bench 3</option></select></span></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Move</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+// Example limits, made up for this demo
+const TESTS = [
+  { id: 'ph', name: 'pH', unit: '', lo: 4.0, hi: 4.6, dp: 2, days: 0 },
+  { id: 'fat', name: 'Fat', unit: '%', lo: 3.2, hi: 3.8, dp: 1, days: 1 },
+  { id: 'pro', name: 'Protein', unit: '%', lo: 4.0, hi: null, dp: 1, days: 1 },
+  { id: 'sol', name: 'Total solids', unit: '%', lo: 14.0, hi: 16.5, dp: 1, days: 1 },
+  { id: 'col', name: 'Coliforms', unit: 'CFU/g', lo: null, hi: 10, dp: 0, days: 2 }];
+const SAMPLES = [
+  { id: 'S-4181', name: 'Natural yoghurt 1 kg', batch: 'YN-2212', r: { ph: 4.31, fat: 3.5, pro: 4.4, sol: 15.2, col: 2 } },
+  { id: 'S-4182', name: 'Natural yoghurt 1 kg', batch: 'YN-2213', r: { ph: 4.28, fat: 3.1, pro: 4.3, sol: 14.6, col: 1 } },
+  { id: 'S-4183', name: 'Natural yoghurt 1 kg', batch: 'YN-2214', r: { ph: 4.35, fat: 3.4, pro: 4.5, sol: 15.0, col: 0 } },
+  { id: 'S-4184', name: 'Natural yoghurt 5 kg pail', batch: 'YP-0871', r: { ph: 4.40, fat: 3.6, pro: 4.4, sol: 15.4, col: 4 } },
+  { id: 'S-4185', name: 'Natural yoghurt 5 kg pail', batch: 'YP-0872', r: { ph: 4.37, fat: 3.5, pro: 4.2, sol: 15.1, col: 40 } },
+  { id: 'S-4186', name: 'Natural yoghurt 1 kg, tub returned by a customer', batch: 'YN-2198', r: { ph: 3.82, fat: 3.4, pro: 4.4, sol: 14.9, col: 3 } }];
+const limitText = t => t.lo == null ? `at most ${t.hi}` : t.hi == null ? `at least ${t.lo.toFixed(t.dp > 1 ? 1 : t.dp)}` : `${t.lo.toFixed(1)} to ${t.hi.toFixed(1)}`;
+const verdict = (t, v) => v == null ? '' : t.lo != null && v < t.lo ? 'Too low' : t.hi != null && v > t.hi ? 'Too high' : '';
+const show = (t, v) => v == null ? '' : v.toFixed(t.dp);
+const PL = ['Fridge 2, shelf B', 'Fridge 2, shelf C', 'Freezer 1, box 14', 'Bench 3', 'Fridge 1, shelf A'];
+const CU = [['Wattle Creek Dairy', 'Yoghurt', 'YN', 1000], ['Marsh Lane Juices', 'Apple juice', 'AJ', 750], ['Tide Street Smokehouse and Delicatessen', 'Smoked trout', 'ST', 200], ['Corner Oven Bakery', 'Flour', 'FL', 500]];
+let S = [], shown = 25, target;
+const open = new Set();
+function seed() {
+  S = []; let no = 4186;
+  for (let k = 0; k < 212; k++) {
+    const c = k < 6 ? CU[0] : CU[(k * 7 + 3) % 4], st = k < 4 ? 'In test' : k < 9 ? 'To check' : k % 17 === 0 ? 'In test' : k % 5 === 0 ? 'Thrown away' : 'Released';
+    S.push({ id: `S-${no}`, cust: c[0], type: c[1], batch: k < 6 ? SAMPLES[5 - k].batch : `${c[2]}-${2400 - k * 3}`, place: st === 'Thrown away' ? '' : PL[(k * 3) % 5], left: st === 'Thrown away' ? 0 : Math.round(c[3] * (0.35 + (k * 37 % 50) / 100) / 10) * 10, st });
+    no--;
+  }
+  const p = S.find(x => x.id === 'S-4182'); p.place = PL[0]; p.left = 640;
+  S.push({ id: 'S-4182-A', parent: 'S-4182', cust: p.cust, type: 'Yoghurt', batch: p.batch, place: 'Incubator 1', left: 25, st: 'In test' }, { id: 'S-4182-B', parent: 'S-4182', cust: p.cust, type: 'Yoghurt', batch: p.batch, place: 'Bench 3', left: 60, st: 'In test' });
+}
+const kids = id => S.filter(x => x.parent === id);
+function draw() {
+  const q = $('#q').value.trim(), f = $('#st').value;
+  const hit = x => (!f || x.st === f) && ui.matches(`${x.id} ${x.batch} ${x.cust} ${x.type} ${x.place}`, q);
+  const flat = !!(q || f), all = flat ? S.filter(hit).sort((a, b) => b.id.slice(0, 6).localeCompare(a.id.slice(0, 6)) || a.id.localeCompare(b.id)) : S.filter(x => !x.parent), part = all.slice(0, shown);
+  const m = t => q ? ui.mark(t, q) : esc(t);
+  const row = (x, kid) => { const ks = kids(x.id); return `<tr class="${kid ? 'kid' : ''}" data-id="${x.id}"><td data-m="title"><span class="id">${!flat && ks.length ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-btn--fold tog" data-tog aria-expanded="${open.has(x.id)}" aria-label="Portions of ${x.id}"><i data-ui-icon="chevron-right sm"></i></button>` : flat || kid ? '' : '<span class="gap"></span>'}<span class="ui-two"><span><button class="ui-link ui-link--quiet ui-num" data-open>${m(x.id)}</button></span><small>${x.parent ? `Portion of ${x.parent}` : m(x.cust)}, ${m(x.batch)}</small></span></span></td>
+    <td data-m="meta">${m(x.type)}</td><td>${x.parent ? `<button class="ui-link" data-par="${x.parent}">${x.parent}</button>` : ks.length ? `<span class="ui-muted">${ks.length} portions</span>` : ''}</td><td data-m="meta-end">${x.place ? m(x.place) : '<span class="ui-muted">None</span>'}</td><td class="is-num" data-m="end">${x.left ? x.left + ' g' : '0 g'}</td>
+    <td data-m="status"><span class="ui-status ${x.st === 'Released' ? 'ui-status--done' : x.st === 'Thrown away' ? 'ui-status--stopped' : 'ui-status--part'}">${x.st}</span></td><td data-m="status-end">${x.st === 'Thrown away' ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="menu" data-ui-align="end" aria-label="Actions for ${x.id}"><i data-ui-icon="more"></i></button>`}</td></tr>`; };
+  $('#tb').innerHTML = part.map(x => row(x) + (!flat && open.has(x.id) ? kids(x.id).map(k => row(k, 1)).join('') : '')).join('');
+  $('#listbox').hidden = !all.length; $('#none').hidden = !!all.length;
+  if (!all.length) { $('#nt').textContent = q ? `No sample matches "${q}"` : `No samples are "${f}"`; $('#np').textContent = q && f ? `Only samples that are "${f}" were searched.` : 'Check the number on the label.'; }
+  $('#count').textContent = `${part.length} of ${all.length}`; $('#more').hidden = part.length >= all.length;
+}
+$('#q').oninput = $('#st').onchange = () => { shown = 25; draw(); };
+$('#clear').onclick = () => { $('#q').value = ''; $('#st').value = ''; draw(); $('#q').focus(); };
+$('#more').onclick = () => { shown += 25; draw(); };
+$('#tb').onclick = e => {
+  const id = e.target.closest('tr')?.dataset.id, t = e.target.closest('[data-tog]'), p = e.target.closest('[data-par]');
+  if (t) { open.has(id) ? open.delete(id) : open.add(id); draw(); $(`[data-id="${id}"] [data-tog]`).focus(); }
+  if (p) { $('#q').value = p.dataset.par; $('#st').value = ''; draw(); $('#q').focus(); }
+  if (e.target.closest('[data-open]')) rec(S.find(x => x.id === id));
+  if (e.target.closest('[data-ui-menu]')) target = S.find(x => x.id === id);
+};
+$('#menu').onclick = e => {
+  const a = e.target.closest('[data-a]')?.dataset.a, x = target; if (!a) return; ui.hide($('#menu'));
+  if (a === 'print') ui.toast(`Label ${x.id} sent to the printer`);
+  if (a === 'bin') { const o = { ...x }; Object.assign(x, { st: 'Thrown away', place: '', left: 0 }); draw(); ui.toast(`${x.id} thrown away`, { action: 'Undo', onAction() { Object.assign(x, o); draw(); } }); }
+  if (a === 'move') { $('#mh').textContent = `Move ${x.id}`; $('#mp').value = PL.includes(x.place) ? x.place : 'Bench 3'; ui.open('move'); }
+  if (a === 'split') splitOpen();
+};
+function rec(x) { const ks = kids(x.id); $('#rh').textContent = x.id;
+  $('#rb').innerHTML = `<dl class="ui-dl ui-dl--rows">${[['Status', x.st], ['Place', x.place || 'None'], ['Left', `${x.left} g`], ['Type', x.type], ['Batch', x.batch], ['Customer', esc(x.cust)], x.parent ? ['Portion of', x.parent] : ['Portions', ks.map(k => k.id).join(', ') || 'None']].map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl>`; ui.open('rec'); }
+function splitOpen() { $('#sh').textContent = `Split ${target.id}`; $('#pn').value = 2; $('#pa').value = 50; left(); ui.open('split'); $('#pn').select(); }
+function left() { const n = +$('#pn').value, a = +$('#pa').value, r = target.left - n * a, ok = n >= 1 && n <= 26 && Number.isInteger(n) && a > 0 && r >= 0, h = $('#sleft');
+  h.className = ok ? 'ui-help' : 'ui-error'; h.textContent = !(n >= 1 && Number.isInteger(n) && a > 0) ? 'Give a number of portions and grams for each.' : n > 26 ? 'At most 26 portions, A to Z.' : r < 0 ? `That takes ${n * a} g, and only ${target.left} g are left.` : `${r} g stay in ${target.id}.`; return ok; }
+$('#pn').oninput = $('#pa').oninput = left;
+$('#sf').onsubmit = e => { if (!left()) { e.preventDefault(); return $('#pn').focus(); }
+  const n = +$('#pn').value, a = +$('#pa').value, had = kids(target.id).length, x = target; x.left -= n * a; const made = [];
+  for (let k = 0; k < n; k++) { const y = { ...x, id: `${x.id}-${String.fromCharCode(65 + had + k)}`, parent: x.id, place: $('#pp').value, left: a }; S.push(y); made.push(y); }
+  open.add(x.id); $('#q').value = ''; $('#st').value = ''; draw(); ui.toast(`${made[0].id}${n > 1 ? ' to ' + made[n - 1].id.slice(-1) : ''} made, ${n} ${n > 1 ? 'labels' : 'label'} printing`, { action: 'Undo', onAction() { S = S.filter(y => !made.includes(y)); x.left += n * a; draw(); } }); };
+$('#mf').onsubmit = () => { const x = target, was = x.place; x.place = $('#mp').value; draw(); ui.toast(`${x.id} is now in ${x.place}`, { action: 'Undo', onAction() { x.place = was; draw(); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; seed(); open.clear(); if (s !== 'collapsed') open.add('S-4182'); $('#q').value = s === 'search' ? 'fridge yn' : s === 'no-match' ? 'S-9914' : ''; draw(); target = S.find(x => x.id === 'S-4182'); if (s === 'split') addEventListener('load', splitOpen); });
+</script>
+</body>
+</html>

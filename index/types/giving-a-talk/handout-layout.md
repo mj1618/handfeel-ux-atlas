@@ -76,3 +76,4 @@ Layouts in one row to swipe, options, then the pages below each other. Print is 
 
 - [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md): Give somebody a page that is right on paper: complete, clear without the product, nothing cut off.
 - [Page setup and print layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md): Get a long or large document onto paper the way it should look.
+- Alternative to [Printed setlist](https://mj1618.github.io/handfeel-ux-atlas/index/types/setlists-and-stage-plots/printed-setlist.md) in Setlists and stage plots: One sheet for the floor, the letters as large as the page allows.

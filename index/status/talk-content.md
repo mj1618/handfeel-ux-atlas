@@ -648,14 +648,14 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Parts of a book `book-parts` | layout | 18 | mapped |  | 0 of 4 | Cover, opening pages, chapters and index in order |
 | Summary in cards `book-summary` | screen | 18 | built | `book-and-comic-readers` | 1 of 1 | The gist of a book in minutes |
 | Comments flying over the video `bullet-comments` | component | 18 | mapped |  | 0 of 2 | Reactions of others pass over the picture at that moment |
-| Classroom tools on a screen `classroom-tools` | component | 18 | mapped, brief ready |  | 0 of 4 | Timer, noise meter, name picker and groups |
+| Classroom tools on a screen `classroom-tools` | component | 18 | built | `classroom-tools` | 5 of 5 | Timer, noise meter, name picker and groups |
 | Comic reader `comic-reader` | screen | 18 | built | `book-and-comic-readers` | 4 of 5 | Read panel by panel or in one strip |
 | Applies to these places note `content-notice-region` | element | 18 | mapped |  | 0 of 0 | Say for which region a text holds |
-| Copies of my work found `copies-found-alert` | screen | 18 | mapped |  | 0 of 3 | Shows where a likely copy of a picture or text turned up, beside the original, and what to do |
+| Copies of my work found `copies-found-alert` | screen | 18 | built | `stolen-content-and-likeness` | 4 of 4 | Shows where a likely copy of a picture or text turned up, beside the original, and what to do |
 | Study notes layout `cornell-notes` | layout | 18 | mapped |  | 0 of 0 | Cues at the side, notes, summary below |
 | Crowd control for comments `crowd-control` | component | 18 | mapped |  | 0 of 2 | Folds away or holds comments from people who are not yet trusted in a community |
 | Custom emoji manager `custom-emoji-manager` | screen | 18 | mapped |  | 0 of 2 | Upload, name and remove a group's own small pictures, with places left |
-| Match screen and first line `dating-match` | component | 18 | mapped |  | 0 of 3 | Celebrate a mutual yes and start the talk |
+| Match screen and first line `dating-match` | component | 18 | built | `dating-apps` | 3 of 3 | Celebrate a mutual yes and start the talk |
 | Embargo notice `embargo` | component | 18 | mapped |  | 0 of 5 | Says that something may not be read, used or published before a set day and hour |
 | Announce to rooms at home `family-announcement` | component | 18 | mapped |  | 0 of 0 | One spoken or written note to every speaker |
 | Fan vote `fan-vote` | flow | 18 | built | `polls` | 1 of 1 | Pick one, share |
@@ -664,7 +664,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Technical details of a media file `media-information` | component | 18 | mapped |  | 0 of 3 | Shows codec, size, frame rate, sound tracks and live dropped frames |
 | Bring posts and followers over `move-from-other-network` | flow | 18 | mapped |  | 0 of 3 | Change network without starting from nothing |
 | Name pronunciation `name-pronunciation-recording` | component | 18 | mapped |  | 0 of 3 | Hear or record how a person says their own name |
-| People nearby `people-nearby` | screen | 18 | mapped |  | 0 of 3 | See who is around and open to contact |
+| People nearby `people-nearby` | screen | 18 | built | `dating-apps` | 2 of 4 | See who is around and open to contact |
 | Nudge a person `poke` | element | 18 | mapped |  | 0 of 0 | Get attention without words |
 | Private note on a friend `private-note-on-a-friend` | element | 18 | built | `saved-items-pages` | 1 of 2 | Write down who somebody in my friend list is; the friend never sees it |
 | Random item button `random-article` | element | 18 | built | `single-job-buttons` | 1 of 1 | Open something by chance |
@@ -672,11 +672,11 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Starter pack of people `starter-pack-of-people` | page | 18 | mapped |  | 0 of 2 | A shared list of people and feeds a newcomer can follow in one press |
 | Verse and poem text `verse-and-poem-text` | component | 18 | mapped |  | 0 of 0 | Keeps line breaks as written |
 | Working-out pad `working-out-pad` | component | 18 | mapped |  | 0 of 2 | Show how you got the answer |
-| AI likeness alert `ai-likeness-alert` | flow | 17 | mapped |  | 0 of 0 | Prove who you are once, then review AI-made videos that may show your face and report them |
+| AI likeness alert `ai-likeness-alert` | flow | 17 | built | `stolen-content-and-likeness` | 2 of 2 | Prove who you are once, then review AI-made videos that may show your face and report them |
 | Chord sheet `chord-sheet` | screen | 17 | mapped |  | 0 of 2 | Words and chords that move and change key |
-| Behaviour points `class-points` | component | 17 | mapped |  | 0 of 0 | Give points to a child or team |
+| Behaviour points `class-points` | component | 17 | built | `classroom-tools` | 2 of 2 | Give points to a child or team |
 | Turn a chat into a channel, or change who sees it `convert-channel` | component | 17 | mapped |  | 0 of 2 | Changes group chat to channel or private to public, and says who will see old messages |
-| Dating profile editor `dating-profile-editor` | flow | 17 | mapped |  | 0 of 2 | Photos in order, prompts and intentions |
+| Dating profile editor `dating-profile-editor` | flow | 17 | built | `dating-apps` | 2 of 2 | Photos in order, prompts and intentions |
 | What friends play `music-taste-profile` | page | 17 | mapped |  | 0 of 0 | See and compare what people listen to |
 | Practice logbook with sign-off `practice-logbook` | screen | 17 | mapped |  | 0 of 7 | Tasks done in real work, how many are required, and who saw and signed each |
 | All my activity `activity-lifestream` | screen | 16 | mapped |  | 0 of 0 | One stream of what a person did in many places |

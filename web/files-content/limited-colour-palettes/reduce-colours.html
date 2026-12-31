@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28" data-ui-toasts="left">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reduce the number of colours</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) var(--side, 400px); height: 100vh; height: 100dvh; min-height: 480px; }
+.pic { position: relative; min-width: 0; min-height: 0; display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: var(--surface-2); overflow: hidden; } .pic canvas { display: block; max-width: 100%; max-height: 100%; } .px { image-rendering: pixelated; }
+.panel { border-left: 1px solid var(--line); padding: 24px; overflow: auto; min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box; } .panel h1, .panel h2, .panel p { margin: 0; } .panel > * { flex: none; } .foot { margin-top: auto !important; }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; height: auto; min-height: 100dvh; align-content: start; } .pic { padding: 0; height: 272px; position: sticky; top: 0; z-index: 2; } .panel { border: 0; border-top: 1px solid var(--line); padding: 16px; overflow: visible; } }
+.app { --side: 336px; } .pic canvas { cursor: ew-resize; touch-action: pan-y; width: min(100%, calc((100vh - 48px) * 4 / 3)); height: auto; aspect-ratio: 4 / 3; } .wrap { position: relative; display: grid; width: 100%; justify-items: center; } .tag { position: absolute; bottom: 12px; padding: 4px 10px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font: 600 13px var(--font-ui); pointer-events: none; white-space: nowrap; }
+.knob { position: absolute; top: 0; height: 100%; width: 44px; margin-left: -22px; border: 0; padding: 0; background: none; cursor: ew-resize; touch-action: none; } .knob::before { content: ''; position: absolute; left: 21px; top: 0; bottom: 0; width: 2px; background: var(--surface); box-shadow: 0 0 0 1px var(--strong); } .knob::after { content: ''; position: absolute; left: 8px; top: calc(50% - 14px); width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; background: var(--surface); border: 2px solid var(--strong); } .knob:focus-visible { outline: 2px solid var(--accent); outline-offset: -8px; }
+.big { font-size: 32px; line-height: 40px; font-weight: 600; } .big small { font-size: 16px; font-weight: 400; } .strip { display: flex; height: 40px; border-radius: var(--r-md); overflow: hidden; box-shadow: 0 0 0 1px var(--line); } .strip i { flex: 1; } .counts { display: grid; grid-template-columns: repeat(6, 1fr); } .panel .ui-segment { display: flex; } .counts button, .dots button { flex: 1; min-width: 0; padding-inline: 2px; } .panel h2 { font-size: 14px; margin: 0 0 8px; }
+@media (max-width: 860px) { .pic canvas { width: auto; height: 272px; max-width: 100%; } .panel { gap: 16px; } .topline { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; } .big { font-size: 24px; line-height: 32px; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="pic" aria-label="Before and after"><div class="wrap" id="wrap"><canvas id="c" width="480" height="360" role="img" aria-label="A cup of coffee: the original on the left of the line, the reduced picture on the right"></canvas><span class="tag" id="t1">Original</span><span class="tag" id="t2"></span><button class="knob" id="knob" role="slider" aria-label="Line between original and result" aria-valuemin="0" aria-valuemax="100"></button></div></section>
+  <aside class="panel" aria-label="Reduce colours"><h1 class="ui-title">Reduce colours</h1>
+    <div><h2 id="h1">Number of colours</h2><span class="ui-segment counts" role="group" aria-labelledby="h1" id="n"></span></div>
+    <div class="ui-field"><label class="ui-label" for="from">Which colours</label><span class="ui-select"><select id="from"><option value="best">The ones that fit this picture best</option><option value="web">Web-safe colours</option><option value="shop">Bellbird Coffee, 6 brand colours</option><option value="bw">Black and white</option></select></span></div>
+    <div><h2 id="h2">Missing shades</h2><span class="ui-segment dots" role="group" aria-labelledby="h2" id="dots"><button data-value="none">Flat</button><button data-value="grid">Pattern</button><button data-value="spread">Fine dots</button></span></div>
+    <div><h2>Colours in the result</h2><div class="strip" id="strip"></div></div>
+    <div class="topline foot" aria-live="polite"><p class="big ui-num" id="size">&nbsp;</p><p class="ui-small ui-muted" id="was"></p></div>
+    <button class="ui-btn ui-btn--primary" id="go">Use this picture</button>
+  </aside>
+</main>
+<script>
+const TAU = Math.PI * 2, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t, $ = (id) => document.getElementById(id);
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), hex = (c) => '#' + c.map((v) => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, '0')).join('').toUpperCase();
+const readHex = (t) => { const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(t.trim()); return m ? rgb('#' + (m[1].length === 3 ? [...m[1]].map((c) => c + c).join('') : m[1])) : null; };
+/* colours as the eye sees them: L light, a and b the hue (CIELAB) */
+const lab = ([r, g, b]) => { const f = (v) => { v /= 255; return v > .04045 ? ((v + .055) / 1.055) ** 2.4 : v / 12.92; }, R = f(r), G = f(g), B = f(b), h = (t) => (t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116), x = h((.4124 * R + .3576 * G + .1805 * B) / .9505), y = h(.2126 * R + .7152 * G + .0722 * B), z = h((.0193 * R + .1192 * G + .9505 * B) / 1.089); return [116 * y - 16, 500 * (x - y), 200 * (y - z)]; };
+const unlab = ([L, a, b]) => { const y = (L + 16) / 116, f = (t) => (t ** 3 > .008856 ? t ** 3 : (t - 16 / 116) / 7.787), X = .9505 * f(y + a / 500), Y = f(y), Z = 1.089 * f(y - b / 200), g = (v) => 255 * (v > .0031308 ? 1.055 * v ** (1 / 2.4) - .055 : 12.92 * v); return [g(3.2406 * X - 1.5372 * Y - .4986 * Z), g(-.9689 * X + 1.8758 * Y + .0415 * Z), g(.0557 * X - .204 * Y + 1.057 * Z)].map((v) => clamp(v, 0, 255)); };
+const far = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]), nearest = (l, list) => { let b = 0, d = 1e9; list.forEach((q, i) => { const e = q ? far(l, q) : 1e9; if (e < d) { d = e; b = i; } }); return b; };
+/* ---- the picture: a cup of coffee in front of the sun, 4 wide and 3 high. Gives what is there and how light it is ---- */
+const PARTS = ['Background', 'Sun', 'Cup', 'Coffee', 'Table', 'Leaves', 'Steam', 'Stripe'];
+const LEAVES = [[.62, 2.02, -1.9, .5], [.36, 1.72, -2.5, .42], [.86, 1.62, -1.15, .44], [.5, 1.3, -1.8, .46], [.2, 1.12, -2.45, .36], [.82, 1.08, -1.1, .36], [3.62, 2.06, -1.2, .46], [3.42, 1.72, -1.95, .4], [3.84, 1.6, -1.2, .4]];
+function art(u, v) {
+  const cx = 1.92, w = (y) => .74 * Math.sqrt(Math.max(0, 1 - Math.max(0, (y - 1.28) / 1.13) ** 3.2)), round = (x, r) => clamp(.96 - .8 * ((x / r + .42) / 1.42) ** 2 * (x / r > -.42 ? 1 : .5), .05, 1);
+  const rx = (u - cx) / .74, ry = (v - 1.28) / .16, e = rx * rx + ry * ry; if (e < 1) { if (e > .84) return [2, .98]; const f = ((u - cx) / .66) ** 2 + ((v - 1.31) / .115) ** 2; if (f < 1) return [3, clamp(.42 + .5 * (1 - f) * (u < cx ? 1 : .55) + (f > .82 ? .25 : 0), 0, 1)]; return [2, clamp(.42 - .3 * rx, .1, .8)]; }
+  if (v > 1.28 && v < 2.41 && Math.abs(u - cx) < w(v)) return [v > 1.74 - .06 * (1 - rx * rx) + .06 && v < 1.95 + .05 * Math.sqrt(Math.max(0, 1 - rx * rx)) ? 7 : 2, round(u - cx, w(v))];
+  const hx = u - 2.68, hy = (v - 1.72) * .92, h = Math.hypot(hx, hy); if (h > .2 && h < .335 && u > cx + w(v) - .02) return [2, clamp(.75 - hx * 1.3 - Math.abs(h - .25) * 2.4, .1, 1)];
+  const sx = (u - cx) / 1.16, sy = (v - 2.42) / .2, s = sx * sx + sy * sy; if (s < 1) return [2, sy > .45 && s > .62 ? .3 : s > .5 ? .86 - .22 * sx : .5 - .2 * sx]; if (((u - cx - .08) / 1.2) ** 2 + ((v - 2.5) / .2) ** 2 < 1) return [4, .08];
+  for (const [x, y, a, r] of LEAVES) { const dx = u - x, dy = v - y, p = dx * Math.cos(a) + dy * Math.sin(a), q = -dx * Math.sin(a) + dy * Math.cos(a), t = p / r + .5; if (t > 0 && t < 1) { const half = .15 * Math.sin(Math.PI * t ** .8) * r / .42; if (Math.abs(q) < half) return [5, Math.abs(q) < .012 ? .95 : q > 0 ? .3 + .2 * t : .62 + .2 * t]; } }
+  if (Math.abs(u - .5 - .1 * Math.sin(v * 2)) < .016 && v > 1.2 && v < 2.5) return [5, .15]; if (Math.abs(u - 3.6 - .06 * Math.sin(v * 3)) < .016 && v > 1.7 && v < 2.5) return [5, .15];
+  if (v > 2.36) return [4, clamp(.92 - (v - 2.36) * .9 + .06 * Math.sin(u * 1.3), 0, 1)];
+  for (const [x, a, b, f] of [[1.62, .52, 1.06, 0], [1.94, .3, 1.02, 2], [2.24, .56, 1.06, 4]]) if (v > a && v < b) { const t = (v - a) / (b - a); if (Math.abs(u - x - .075 * Math.sin(v * 9 + f)) < .034 * Math.sin(Math.PI * t) ** .6) return [6, .6 + .4 * t]; }
+  if (Math.hypot(u - 2.62, v - 1.16) < .92) return [1, clamp(1 - (v - .24) / 1.84, 0, 1)]; return [0, clamp(1 - v / 2.4, 0, 1)];
+}
+/* what is at every pixel, once */
+function plot(w, h) { const part = new Uint8Array(w * h), shade = new Float32Array(w * h); for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) { const [p, s] = art((x + .5) / w * 4, (y + .5) / h * 3); part[i] = p; shade[i] = s; } return { w, h, part, shade }; }
+const ENDS = [['#F3C9A0', '#FBEBD3'], ['#E9682E', '#F9B54A'], ['#5E86A4', '#FAFBF7'], ['#3A1D14', '#9A5B34'], ['#7A3B2E', '#C9704A'], ['#17453A', '#7DB36A'], ['#FFF6E6', '#FFFFFF'], ['#0E3B52', '#2E8C9A']].map((p) => p.map((c) => lab(rgb(c))));
+const segment = (el, v) => el.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === String(v)));
+const comma = (n) => n.toLocaleString('en-AU');
+const W = 480, HH = 360, P = plot(W, HH), FULL = new Uint8ClampedArray(W * HH * 3), OK = new Float32Array(W * HH * 3); { let s = 3; for (let i = 0; i < W * HH; i++) { const p = P.part[i], t = P.shade[i]; s = (s * 16807) % 2147483647; const c = unlab(ENDS[p][0].map((v, k) => lerp(v, ENDS[p][1][k], t) + (k ? 0 : ((s / 2147483647) - .5) * 2.4))); FULL.set(c, i * 3); } for (let i = 0; i < W * HH; i++) OK.set(lab([FULL[i * 3], FULL[i * 3 + 1], FULL[i * 3 + 2]]), i * 3); }
+const COUNTS = [2, 4, 8, 16, 32, 64], BRAND = ['#17453A', '#F9B54A', '#E9682E', '#0E3B52', '#FBEBD3', '#FFFFFF'].map(rgb); let n = { 'two-colours': 2, 'fine-dots': 4 }[ui.state] || 8, from = ui.state === 'brand-colours' ? 'shop' : 'best', dots = { 'two-colours': 'spread', 'fine-dots': 'spread', 'brand-colours': 'grid' }[ui.state] || 'none', cutAt = .5, out = null, seq = 0;
+/* the best n colours: split the picture's colours where they differ most, then let each group settle on its middle */
+const memo = {}; function best(n) { if (memo[n]) return memo[n]; const S = []; for (let i = 0; i < W * HH; i += 23) S.push([OK[i * 3], OK[i * 3 + 1], OK[i * 3 + 2]]); const C = [S[0]], d = S.map((p) => far(p, C[0]) ** 2); let r = 11; while (C.length < n) { r = (r * 16807) % 2147483647; let t = r / 2147483647 * d.reduce((a, b) => a + b), k = 0; while (k < d.length - 1 && (t -= d[k]) > 0) k++; C.push(S[k]); S.forEach((p, i) => { d[i] = Math.min(d[i], far(p, S[k]) ** 2); }); }
+  for (let q = 0; q < 10; q++) { const A = C.map(() => [0, 0, 0, 0]); S.forEach((p) => { const a = A[nearest(p, C)]; a[0] += p[0]; a[1] += p[1]; a[2] += p[2]; a[3]++; }); A.forEach((a, i) => { if (a[3]) C[i] = [a[0] / a[3], a[1] / a[3], a[2] / a[3]]; }); } return (memo[n] = C.sort((a, b) => a[0] - b[0]).map(unlab)); }
+const web = (() => { const l = [], s = [0, 51, 102, 153, 204, 255]; for (const r of s) for (const g of s) for (const b of s) l.push([r, g, b]); return l; })(), B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+function choice() { if (from === 'best') return best(n); if (from === 'shop') return BRAND; if (from === 'bw') return [[0, 0, 0], [255, 255, 255]]; const L = web.map(lab), hit = new Uint32Array(216); for (let i = 0; i < W * HH; i += 11) hit[nearest([OK[i * 3], OK[i * 3 + 1], OK[i * 3 + 2]], L)]++; return [...hit.keys()].filter((i) => hit[i]).sort((a, b) => hit[b] - hit[a]).slice(0, n).map((i) => web[i]).sort((a, b) => lab(a)[0] - lab(b)[0]); }
+function reduce() { const pal = choice(), L = pal.map(lab), idx = new Uint8Array(W * HH), E = dots === 'spread' ? Float32Array.from(OK) : OK, cache = new Map(), step = 46 / Math.sqrt(pal.length);
+  for (let y = 0, i = 0; y < HH; y++) for (let x = 0; x < W; x++, i++) { let l = E[i * 3], a = E[i * 3 + 1], b = E[i * 3 + 2]; if (dots === 'grid') { l += (B4[(y & 3) * 4 + (x & 3)] / 15 - .5) * step; } const key = (Math.round(l * 1.5) << 20) ^ ((Math.round(a * 1.5) & 1023) << 10) ^ (Math.round(b * 1.5) & 1023); let k = cache.get(key); if (k === undefined) { k = nearest([l, a, b], L); cache.set(key, k); } idx[i] = k;
+    if (dots === 'spread') for (let c = 0; c < 3; c++) { const e = clamp(E[i * 3 + c] - L[k][c], -40, 40); if (x + 1 < W) E[(i + 1) * 3 + c] += e * .4375; if (y + 1 < HH) { if (x) E[(i + W - 1) * 3 + c] += e * .1875; E[(i + W) * 3 + c] += e * .3125; if (x + 1 < W) E[(i + W + 1) * 3 + c] += e * .0625; } } } return { pal, idx }; }
+/* the size of a real file: the numbers packed as tightly as this many colours allow, then compressed */
+async function weigh(bytes) { try { return (await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer()).byteLength; } catch { return null; } }
+const pack = ({ pal, idx }) => { const bits = pal.length <= 2 ? 1 : pal.length <= 4 ? 2 : pal.length <= 16 ? 4 : 8, per = 8 / bits, o = new Uint8Array(Math.ceil(W / per) * HH); for (let y = 0; y < HH; y++) for (let x = 0; x < W; x++) o[y * Math.ceil(W / per) + Math.floor(x / per)] |= idx[y * W + x] << (8 - bits - (x % per) * bits); return o; }, kb = (b) => (b < 10240 ? (b / 1024).toFixed(1) : Math.round(b / 1024)) + ' KB';
+const g = $('c').getContext('2d'); let full = null;
+function draw() { const im = g.createImageData(W, HH), D = im.data, x0 = Math.round(cutAt * W); for (let y = 0, i = 0; y < HH; y++) for (let x = 0; x < W; x++, i++) { const k = i * 4; if (x < x0) { D[k] = FULL[i * 3]; D[k + 1] = FULL[i * 3 + 1]; D[k + 2] = FULL[i * 3 + 2]; } else { const c = out.pal[out.idx[i]]; D[k] = c[0]; D[k + 1] = c[1]; D[k + 2] = c[2]; } D[k + 3] = 255; } g.putImageData(im, 0, 0); place(); }
+function place() { const c = $('c'), l = c.offsetLeft, w = c.offsetWidth, x = l + cutAt * w; $('knob').style.left = x + 'px'; $('knob').setAttribute('aria-valuenow', Math.round(cutAt * 100)); $('t1').style.left = l + 12 + 'px'; $('t2').style.right = $('wrap').offsetWidth - l - w + 12 + 'px'; $('t1').hidden = cutAt * w < 100; $('t2').hidden = (1 - cutAt) * w < 110; }
+async function show() { const me = ++seq; out = reduce(); const real = out.pal.length; segment($('n'), from === 'best' || from === 'web' ? n : 0); $('n').querySelectorAll('button').forEach((b) => { b.disabled = from === 'shop' || from === 'bw'; }); segment($('dots'), dots); $('from').value = from; $('t2').textContent = `${real} colours`; $('strip').innerHTML = out.pal.map((c) => `<i style="background:${hex(c)}" title="${hex(c)}"></i>`).join(''); draw(); full ??= await weigh(FULL); const b = await weigh(pack(out)); if (me !== seq) return; $('size').innerHTML = b ? `${kb(b)}` : '&nbsp;'; $('was').textContent = b && full ? `instead of ${kb(full)} in full colour` : ''; }
+$('n').innerHTML = COUNTS.map((c) => `<button data-value="${c}" aria-pressed="false">${c}</button>`).join(''); $('n').addEventListener('ui:change', (e) => { n = +e.detail.value; show(); }); $('dots').addEventListener('ui:change', (e) => { dots = e.detail.value; show(); }); $('from').onchange = (e) => { from = e.target.value; show(); };
+const slide = (e) => { const r = $('c').getBoundingClientRect(); cutAt = clamp((e.clientX - r.left) / r.width, 0, 1); draw(); }; for (const el of [$('knob'), $('c')]) { let on = false; el.addEventListener('pointerdown', (e) => { on = true; el.setPointerCapture(e.pointerId); slide(e); }); el.addEventListener('pointermove', (e) => on && slide(e)); ['pointerup', 'pointercancel'].forEach((k) => el.addEventListener(k, () => { on = false; })); }
+$('knob').addEventListener('keydown', (e) => { const d = { ArrowLeft: -.05, ArrowRight: .05, Home: -1, End: 1 }[e.key]; if (d) { e.preventDefault(); cutAt = clamp(cutAt + d, 0, 1); draw(); } });
+$('go').onclick = () => { const a = cutAt; cutAt = 0; draw(); ui.toast(`The picture now has ${out.pal.length} colours`, { action: 'Undo', onAction() { cutAt = a; draw(); } }); }; new ResizeObserver(place).observe($('wrap')); show();
+</script>
+</body>
+</html>

@@ -82,3 +82,4 @@ The model stays on top while the list scrolls below it.
 - [Walk-through tour](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/walk-through.md): Stand in the room, drag to look around, and press a circle on the floor to walk on.
 - [Floor plan with rooms](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/floor-plan-with-rooms.md): Press a room on the plan to see its photo and size, and where the photo was taken.
 - Alternative to [Peel off the layers (3D anatomy)](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/peel-off-the-layers.md): A slider takes off skin, then muscles, then bones. Press an organ to read its name.
+- Alternative to [Point cloud viewer (LiDAR scan)](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-view-modes/point-cloud-viewer.md) in 3D view modes: Turn a scan made of points. Colour it by photo, height or kind, and hide kinds you do not need.

@@ -76,6 +76,7 @@ The settings on top, the whole page below them, Print at the bottom edge. Fillin
 - desktop: A PDF with fields to type in, printed only for the signature.
 - Equivalent to [Worksheet maker with answer sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/worksheet-with-answer-sheet.md) in Quiz builders and training lists: Choose kind, level and number. A sheet of fresh tasks appears, and the answers print on their own page.
 - Equivalent to [Wound assessment form](https://mj1618.github.io/handfeel-ux-atlas/index/types/wound-and-therapy-records/wound-assessment-form.md) in Wound photos and therapy progress: Size, tissue, fluid and skin, with last week’s answer beside each and a score that adds up.
+- Equivalent to [Test result entry worksheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-samples-and-tests/result-entry-worksheet.md) in Lab samples, tests and results: Samples down, tests across, limits in the headings. A value outside them turns red as you leave it.
 
 ## Also consider
 

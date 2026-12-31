@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Best photo test</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden]{display:none!important}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}[tabindex="-1"]:focus{outline:0}
+body{background:var(--surface)}
+.pg{max-width:880px;margin:0 auto;padding:var(--sp-10) var(--sp-8) var(--sp-16)}
+h1{font-size:28px;line-height:36px;letter-spacing:-.02em;text-wrap:balance}.lead{margin-top:var(--sp-2);color:var(--text-muted);max-width:56ch}
+.duel{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:var(--sp-6);margin:var(--sp-8) 0 var(--sp-6)}
+.duel figure{display:grid;gap:var(--sp-3);align-content:start}.duel .ph{aspect-ratio:4/5;border-radius:16px;overflow:hidden}.ph svg{display:block;width:100%;height:100%}.duel .win .ph{box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--accent)}
+.duel figcaption{display:grid}.duel figcaption b{font-size:var(--fs-32);line-height:var(--lh-32);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.duel figcaption span{color:var(--text-muted)}.duel .win span{color:var(--text)}
+.go{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.all{margin-top:var(--sp-12);max-width:640px}.all h2{font-size:var(--fs-16);line-height:var(--lh-16);margin-bottom:var(--sp-3)}.row{display:grid;grid-template-columns:20px 44px minmax(0,150px) minmax(60px,1fr) 44px;gap:var(--sp-3);align-items:center;padding:var(--sp-2) 0;border-bottom:1px solid var(--line)}.row .ph{width:44px;height:55px;border-radius:var(--r-md);overflow:hidden}.row .n{color:var(--text-muted);font-variant-numeric:tabular-nums}.row .v{text-align:end;font-variant-numeric:tabular-nums}.bar{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}.bar i{display:block;height:100%;border-radius:4px;background:color-mix(in oklab,var(--text) 34%,var(--surface))}.row.is-top .bar i{background:var(--accent)}.row.is-top b{font-weight:var(--fw-strong)}.row b{font-weight:var(--fw-regular)}
+.auto{margin-top:var(--sp-8);max-width:544px}.run{max-width:460px;margin-top:var(--sp-6);display:grid;gap:var(--sp-2)}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--sp-3);margin:var(--sp-8) 0 var(--sp-6);max-width:640px}.strip .ph{aspect-ratio:4/5;border-radius:var(--r-lg);overflow:hidden}
+@media(max-width:640px){.pg{padding:var(--sp-6) var(--sp-4) var(--sp-10)}h1{font-size:22px;line-height:30px}.duel{gap:var(--sp-4);margin:var(--sp-5) 0}.go .ui-btn--primary{width:100%}.row{grid-template-columns:14px 44px minmax(0,1fr) 44px}.row .bar{grid-column:3;grid-row:2;align-self:start}.row .n,.row .ph,.row .v{grid-row:1/3}.row b{align-self:end}.row{gap:4px var(--sp-3)}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main class="pg">
+  <h1 id="h" tabindex="-1"></h1><p class="lead" id="lead"></p>
+  <div id="duel" class="duel"></div><div id="strip" class="strip" hidden></div>
+  <div class="run" id="run" hidden><progress class="ui-progress ui-progress--thick" max="300" value="140" aria-label="People asked"></progress><p class="ui-small ui-muted">140 of 300 people. Result on Wednesday.</p></div>
+  <div class="go" id="go"></div>
+  <label class="ui-choice auto" id="auto" hidden><input class="ui-switch" type="checkbox" role="switch" id="sw"><span class="ui-choice__text"><span>Always show my best photo first</span><span class="ui-small ui-muted">Tested again when you add a photo.</span></span></label>
+  <section class="all" id="all" hidden><h2>Said yes when this photo came first</h2><ol id="rows"></ol></section>
+</main>
+<script>
+const $ = (i) => document.getElementById(i), K = (l, c, h) => `oklch(${l} ${c} ${h})`;
+/* drawn people, so that everybody can be told apart: skin, hair, cut, shirt, place */
+const HB = { long: 'M70 236Q62 88 120 86t50 150Q120 252 70 236z', bob: 'M72 188Q62 88 120 86t48 102q-8 12-18 2H90q-10 10-18-2z', scarf: 'M58 250Q58 84 120 82t62 168q-62 20-124 0z' };
+const HF = { cut: 'M79 152Q72 90 120 89t41 63Q160 126 141 115 112 126 93 117 82 130 79 152z', beard: 'M80 154Q82 201 120 203t40-49Q152 178 136 174 120 168 104 174 88 178 80 154z' };
+const PLACE = {
+  park: `<rect width="240" height="300" fill="${K(.9, .05, 230)}"/><circle cx="196" cy="54" r="22" fill="${K(.95, .08, 95)}"/><path d="M0 170q60-46 130-14t110-20v164H0z" fill="${K(.78, .09, 145)}"/><path d="M0 214q80-30 240 0v86H0z" fill="${K(.68, .1, 145)}"/><path d="M30 178v-44M30 142c-22 0-22-50 0-50s22 50 0 50" stroke="${K(.45, .06, 60)}" stroke-width="5" fill="${K(.6, .1, 150)}"/>`,
+  city: `<rect width="240" height="300" fill="${K(.87, .03, 60)}"/>${[0, 1, 2].map((i) => [0, 1, 2].map((j) => `<rect x="${14 + i * 80}" y="${16 + j * 84}" width="50" height="60" rx="3" fill="${K(.76 + ((i + j) % 2) * .08, .04, 235)}"/>`).join('')).join('')}<path d="M0 252h240v48H0z" fill="${K(.7, .02, 60)}"/>`,
+  kitchen: `<rect width="240" height="300" fill="${K(.93, .04, 85)}"/><path d="M0 74h240" stroke="${K(.62, .07, 60)}" stroke-width="9"/><path d="M18 70V40h28v30zM58 70V50h20v20zM176 70V34h20v36zM206 70V46h26v24z" fill="${K(.68, .11, 35)}"/><path d="M0 232h240v68H0z" fill="${K(.75, .05, 60)}"/>`,
+  beach: `<rect width="240" height="300" fill="${K(.91, .05, 220)}"/><path d="M0 150h240v70H0z" fill="${K(.72, .09, 225)}"/><path d="M0 206q70-16 130 0t110-4v98H0z" fill="${K(.89, .06, 85)}"/><circle cx="52" cy="60" r="20" fill="${K(.95, .09, 85)}"/>`,
+  books: `<rect width="240" height="300" fill="${K(.58, .06, 55)}"/>${[0, 1, 2].map((r) => Array.from({ length: 14 }, (_, i) => `<rect x="${6 + i * 17}" y="${18 + r * 92 + (i * 7 + r * 5) % 18}" width="13" height="${66 - (i * 7 + r * 5) % 18}" fill="${K(.62 + (i * 5 % 4) * .07, .09, (i * 67 + r * 40) % 360)}"/>`).join('') + `<rect y="${84 + r * 92}" width="240" height="7" fill="${K(.42, .05, 55)}"/>`).join('')}`,
+  night: `<rect width="240" height="300" fill="${K(.33, .06, 280)}"/><path d="M0 40q60 40 120 14t120 10" fill="none" stroke="${K(.55, .05, 280)}" stroke-width="2"/>${[14, 48, 84, 120, 158, 196, 228].map((x, i) => `<circle cx="${x}" cy="${[50, 63, 65, 57, 52, 57, 64][i]}" r="6" fill="${K(.88, .12, 85)}"/>`).join('')}<path d="M0 250h240v50H0z" fill="${K(.27, .05, 280)}"/>`,
+  hills: `<rect width="240" height="300" fill="${K(.88, .06, 50)}"/><path d="M0 170L62 78l50 70 44-52 84 90v114H0z" fill="${K(.62, .07, 265)}"/><path d="M0 220q90-50 240-6v86H0z" fill="${K(.5, .07, 160)}"/>`,
+  wall: `<rect width="240" height="300" fill="${K(.84, .07, 25)}"/><circle cx="186" cy="90" r="96" fill="${K(.88, .06, 40)}"/>` };
+const SKIN = [K(.88, .045, 60), K(.8, .065, 58), K(.68, .08, 55), K(.52, .07, 50), K(.42, .06, 45)], HAIR = [K(.24, .02, 50), K(.4, .07, 50), K(.74, .1, 78), K(.55, .13, 42), K(.82, .01, 90)], SHIRT = [K(.5, .1, 250), K(.62, .14, 30), K(.5, .09, 160), K(.45, .09, 310), K(.76, .12, 78), K(.95, .01, 90)];
+function body([s, h, cut, t], x = {}) {
+  const skin = SKIN[s], hair = HAIR[h], ink = K(.25, .03, 40), curls = cut === 'curl' ? [[86, 130, 17], [92, 108, 19], [112, 94, 20], [134, 95, 20], [150, 110, 18], [155, 132, 16]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}"/>`).join('') : '';
+  return `<g fill="${cut === 'scarf' ? SHIRT[h] : hair}">${HB[cut] ? `<path d="${HB[cut]}"/>` : ''}${cut === 'bun' ? '<circle cx="120" cy="80" r="19"/>' : ''}${curls}</g><path d="M22 300q4-74 72-80h52q68 6 72 80z" fill="${SHIRT[t]}"/><path d="M103 186h34v34q-17 18-34 0z" fill="${skin}"/><path d="M103 196q17 14 34 0v8q-17 14-34 0z" fill="${K(.3, .05, 40)}" opacity=".18"/><ellipse cx="120" cy="150" rx="${cut === 'scarf' ? 36 : 40}" ry="47" fill="${skin}"/>${cut === 'scarf' ? '' : `<circle cx="80" cy="154" r="7" fill="${skin}"/><circle cx="160" cy="154" r="7" fill="${skin}"/>`}<g fill="${hair}">${cut === 'beard' ? `<path d="${HF.beard}"/>` : ''}${/short|long|bun|bob/.test(cut) ? `<path d="${HF.cut}"/>` : ''}${cut === 'curl' ? '<circle cx="100" cy="112" r="13"/><circle cx="122" cy="107" r="14"/><circle cx="142" cy="113" r="12"/>' : ''}</g>${x.shades ? `<g fill="${ink}"><rect x="86" y="142" width="30" height="20" rx="8"/><rect x="124" y="142" width="30" height="20" rx="8"/><path d="M112 148h16v4h-16z"/></g>` : `<g fill="${ink}"><circle cx="104" cy="153" r="3.6"/><circle cx="136" cy="153" r="3.6"/></g><path d="M96 141q8-5 15-1M129 140q8-4 15 1" fill="none" stroke="${hair}" stroke-width="3" stroke-linecap="round"/>`}<path d="M106 176q14 13 28 0" fill="none" stroke="${ink}" stroke-width="3.4" stroke-linecap="round"/><path d="M120 157q-5 8 1 9" fill="none" stroke="${K(.35, .06, 40)}" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>`;
+}
+const DOG = `<g transform="translate(150 196)"><path d="M6 104q-4-60 34-62t38 62z" fill="${K(.72, .08, 65)}"/><ellipse cx="38" cy="38" rx="28" ry="26" fill="${K(.78, .08, 68)}"/><path d="M14 20q-18 8-10 40 12-4 14-24zM62 20q18 8 10 40-12-4-14-24z" fill="${K(.5, .07, 50)}"/><circle cx="28" cy="34" r="3.4" fill="${K(.2, .02, 40)}"/><circle cx="48" cy="34" r="3.4" fill="${K(.2, .02, 40)}"/><ellipse cx="38" cy="46" rx="6" ry="4.500" fill="${K(.2, .02, 40)}"/></g>`;
+const pic = (look, o = {}) => `<svg viewBox="${o.face ? '58 82 124 124' : o.bust ? '26 52 188 188' : '0 0 240 300'}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PLACE[o.place || look[4]]}<g${o.far ? ' transform="translate(54 118) scale(.55 .6)"' : ''}>${body(o.shirt == null ? look : [look[0], look[1], look[2], o.shirt], o)}</g>${o.dog ? DOG : ''}</svg>`;
+const P = Object.fromEntries([
+  ['rosa', 'Rosa', 34, 'Under 1 km', 'Vet nurse', 'Something serious', [2, 1, 'bun', 4, 'park'], 1],
+  ['tomas', 'Tomas', 37, 'About 2 km', 'Builds stairs', 'Not sure yet', [0, 1, 'beard', 2, 'city'], 1],
+  ['noor', 'Noor', 30, 'About 2 km', 'Architect', 'Something serious', [1, 3, 'scarf', 5, 'books'], 0],
+  ['ailsa', 'Ailsa', 31, 'About 3 km', 'Teaches chemistry', 'Something serious', [0, 3, 'curl', 0, 'beach'], 1],
+  ['dee', 'Dee', 35, 'About 4 km', 'Runs a bookshop', 'New friends', [4, 0, 'curl', 1, 'books'], 0],
+  ['joon', 'Joon', 32, 'About 4 km', 'Sound engineer', 'Something relaxed', [1, 0, 'short', 3, 'night'], 1],
+  ['lena', 'Lena', 33, 'About 5 km', 'Draws maps', 'New friends', [0, 2, 'long', 2, 'hills'], 0],
+  ['sam', 'Bartholomew-James', 40, 'About 5 km', 'Night train driver', 'Something serious', [3, 0, 'beard', 4, 'kitchen'], 0],
+  ['priya', 'Priya', 36, 'About 8 km', 'Tax adviser', 'Something serious', [2, 0, 'long', 1, 'wall'], 1],
+  ['callum', 'Callum', 39, 'About 8 km', 'Cooks for a school', 'Something relaxed', [0, 3, 'short', 0, 'kitchen'], 0],
+  ['marta', 'Marta', 38, 'About 12 km', 'Physiotherapist', 'New friends', [1, 4, 'bob', 3, 'beach'], 0],
+  ['ike', 'Ike', 35, 'About 12 km', 'Bike mechanic', 'Something serious', [4, 0, 'short', 5, 'city'], 0],
+].map(([id, name, age, km, job, want, look, on]) => [id, { id, name, age, km, job, want, look, on }]));
+const ME = [1, 1, 'bob', 2, 'wall'];
+const F = { a: ['Portrait', {}, 11], c: ['With the dog', { place: 'park', shirt: 0, dog: 1 }, 19], b: ['At the beach', { place: 'beach', shirt: 4 }, 14], d: ['In the kitchen', { place: 'kitchen', shirt: 1 }, 9], f: ['Sunglasses', { place: 'city', shirt: 5, shades: 1 }, 6] };
+let order = ['a', 'b', 'c', 'd', 'f'], mode = { running: 'run', 'not-started': 'off', 'no-winner': 'tie', 'winner-first': 'done' }[ui.state] || 'win', before = null;
+const im = (k) => `<div class="ph">${pic(ME, F[k][1])}</div>`, pc = (k) => mode === 'tie' ? { a: 14, c: 15, b: 14, d: 13, f: 11 }[k] : F[k][2];
+const btn = (id, t, c = '') => `<button class="ui-btn ${c}" id="${id}">${t}</button>`;
+function draw(focus) {
+  const on = (id, v) => $(id).hidden = !v; on('duel', mode === 'win' || mode === 'tie'); on('strip', /run|off|done/.test(mode)); on('run', mode === 'run'); on('all', /win|tie|done/.test(mode)); on('auto', /win|done/.test(mode));
+  const T = { win: ['Put the photo with the dog first', 'It got nearly twice as many yeses as your first photo now. 300 people near you saw one or the other.'], done: ['Your best photo comes first', 'The photo with the dog. Everybody new sees it before the others.'], tie: ['No clear winner', 'Your two best photos did equally well with 300 people. Keep the one you like more.'], run: ['Finding your best photo', 'People near you see your photos in a different order. You need not do anything.'], off: ['Which photo should come first?', 'We show each of your photos first to some people near you, and count who says yes. It takes about three days.'] }[mode];
+  $('h').textContent = T[0]; $('lead').textContent = T[1];
+  $('duel').innerHTML = [[order[0], 'First now'], ['c', mode === 'tie' ? 'The dog' : 'Your best']].map(([k, t], i) => `<figure class="${i && mode === 'win' ? 'win' : ''}">${im(k)}<figcaption><b>${pc(k)}%</b><span>said yes. ${t}</span></figcaption></figure>`).join('');
+  $('strip').innerHTML = order.map(im).join('');
+  $('go').innerHTML = { win: btn('do', 'Put it first', 'ui-btn--primary ui-btn--lg') + btn('no', 'Keep my order', 'ui-btn--lg'), tie: btn('more', 'Ask 300 more people', 'ui-btn--lg'), run: btn('stop', 'Stop the test', 'ui-btn--lg'), off: btn('start', 'Start the test', 'ui-btn--primary ui-btn--lg'), done: btn('undo', 'Back to my order', 'ui-btn--lg') }[mode];
+  const best = Object.keys(F).sort((x, y) => pc(y) - pc(x)); $('rows').innerHTML = best.map((k, i) => `<li class="row ${!i && mode !== 'tie' ? 'is-top' : ''}"><span class="n">${i + 1}</span>${im(k)}<b>${F[k][0]}</b><span class="bar"><i style="width:${pc(k) * 5}%"></i></span><span class="v">${pc(k)}%</span></li>`).join('');
+  if (focus) $('h').focus();
+}
+$('go').onclick = (e) => { const id = e.target.closest('button')?.id; if (!id) return;
+  if (id === 'do') { before = [...order]; order = ['c', ...order.filter((k) => k !== 'c')]; mode = 'done'; } if (id === 'undo') { order = before || ['a', 'b', 'c', 'd', 'f']; mode = 'win'; $('sw').checked = false; } if (id === 'no') return ui.toast('Your order stays as it is. The result is kept here.');
+  if (id === 'start' || id === 'more') mode = 'run'; if (id === 'stop') mode = 'off'; draw(true); ui.settle($('go')); };
+$('sw').onchange = () => { if ($('sw').checked && mode === 'win') { before = [...order]; order = ['c', ...order.filter((k) => k !== 'c')]; mode = 'done'; draw(); $('sw').focus(); } };
+if (mode === 'done') order = ['c', 'a', 'b', 'd', 'f'];
+draw();
+</script>
+</body>
+</html>

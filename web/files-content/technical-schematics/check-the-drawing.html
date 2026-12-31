@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check the drawing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } p { text-wrap: pretty; }
+h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+.sheet { display: block; width: 100%; height: auto; background: var(--surface); border-radius: var(--r-lg); box-shadow: 0 0 0 1px var(--line); user-select: none; -webkit-user-select: none; font-family: var(--font-ui); }
+.sheet text, .mini text { font-size: 15px; fill: var(--text); stroke: none; font-variant-numeric: tabular-nums; } .sheet .tag { font-weight: 600; } .sheet .in { font-size: 14px; font-weight: 600; text-anchor: middle; } .sheet .flag { font-size: 14px; text-anchor: middle; }
+.sy { fill: var(--surface); stroke: var(--text); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; } .sy .no { fill: none; } .sy .ink { fill: var(--text); }
+.pipe { fill: none; stroke: var(--text); stroke-width: 2.4; stroke-linejoin: round; } .arrow { fill: var(--text); } .sig { fill: none; stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 6 4; } .hit { fill: none; stroke: transparent; stroke-width: 31; } .node > .pad { fill: transparent; stroke: none; }
+.node, .line { cursor: pointer; outline: none; } .node .ring { fill: none; stroke: none; } .node:hover .ring { stroke: var(--line-field); stroke-width: 1.5; } .node:focus-visible .ring, .node.is-on .ring { stroke: var(--accent); stroke-width: 2.5; } .line:hover .pipe { stroke-width: 4; } .line.is-on .pipe, .line:focus-visible .pipe { stroke: var(--accent); stroke-width: 4.5; }
+.mini * { vector-effect: non-scaling-stroke; }
+@media (max-width: 900px) { .sheet text { font-size: 13.5px; } .sheet .in, .sheet .flag { font-size: 13px; } }
+.sheet:focus { outline: none; }
+.app { box-sizing: border-box; min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 16px 28px; padding: 24px 28px; align-content: start; } h1 { font-size: var(--fs-24); line-height: 32px; } .app > div { min-width: 0; }
+.list { list-style: none; padding: 0; margin-top: 16px; border-top: 1px solid var(--line); } .list > li { border-bottom: 1px solid var(--line); } .hd { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; width: 100%; padding: 13px 4px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .hd:hover { background: var(--wash-1); } .hd b { font-weight: 500; line-height: 24px; } li.is-on .hd b { font-weight: 600; }
+.nr { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); font-size: var(--fs-13); font-weight: 600; font-variant-numeric: tabular-nums; } li.is-on .nr { background: var(--bad); color: var(--surface); }
+.why { padding: 0 4px 16px 42px; display: grid; gap: 14px; } .why p { color: var(--text-muted); } .left { margin-top: 20px; } .left summary { cursor: pointer; min-height: 32px; } .left ul { list-style: none; padding: 0; } .left li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; } .left small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+.fault { cursor: pointer; } .fault circle { fill: none; stroke: var(--bad); stroke-width: 2; } .fault .n { fill: var(--surface); } .fault text { fill: var(--bad); font-size: 14px; font-weight: 700; text-anchor: middle; } .fault.is-on .o { stroke-width: 5; } .fault.is-on .n { fill: var(--bad); } .fault.is-on text { fill: var(--surface); }
+.ok { display: grid; gap: 12px; justify-items: start; margin-top: 12px; }
+@media (max-width: 900px) { .app { grid-template-columns: minmax(0, 1fr); padding: 0 16px 32px; gap: 14px; } .pic { order: -1; position: sticky; top: 0; z-index: 2; margin: 0 -16px; padding: 12px 16px 8px; background: var(--bg); } .sheet { max-width: 560px; margin: 0 auto; } h1 { font-size: 22px; line-height: 28px; } .why .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <div><h1 id="ti" tabindex="-1"></h1><ol class="list" id="list"></ol><div class="ok" id="ok" hidden><p class="ui-muted">Every pipe ends at a part, sizes match, and no tag is used twice.</p><button class="ui-btn" id="again">Check again</button></div><details class="left" id="left" hidden><summary></summary><ul></ul></details></div>
+  <div class="pic"><svg class="sheet" id="cv" role="group" aria-label="Drawing with the faults marked"></svg></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const NARROW = matchMedia('(max-width: 900px)').matches, TALL = NARROW || !!window.UPRIGHT, W = TALL ? 380 : 960; let H = TALL ? 620 : 510;
+/* symbols, drawn around 0,0. io: ports as [x, y]; box: half width and half height */
+const BOW = 'M-16 -10V10L16 -10V10Z';
+const SY = {
+  vessel: { n: 'Tank', p: 'T', box: [38, 72], io: { in: [0, -72], out: [0, 72], left: [-38, 0], right: [38, 0] }, need: ['in', 'out'], d: '<path d="M-38 -54C-38 -78 38 -78 38 -54V54C38 78 -38 78 -38 54Z"/><path class="no" d="M-38 -54H38M-38 54H38"/>' },
+  pump: { n: 'Pump', p: 'P', inline: 1, box: [24, 24], io: { in: [-24, 0], out: [24, 0] }, d: '<circle r="24"/><path class="no" d="M-8 -22.6L24 0L-8 22.6"/>' },
+  exch: { n: 'Heat exchanger', p: 'E', inline: 1, box: [30, 30], io: { in: [-30, 0], out: [30, 0], top: [0, -30], bottom: [0, 30] }, d: '<circle r="30"/><path class="no" d="M-30 0H-15L-7 -13L7 13L15 0H30"/>' },
+  gate: { n: 'Gate valve', p: 'HV', inline: 1, box: [16, 12], io: { in: [-16, 0], out: [16, 0] }, d: `<path d="${BOW}"/>` },
+  check: { n: 'Check valve', p: 'NRV', inline: 1, box: [16, 12], io: { in: [-16, 0], out: [16, 0] }, d: '<path d="M-16 -10H16V10H-16Z" stroke="none"/><path class="no" d="M-16 -11V11M16 -11V11M-16 -10L16 10"/><path class="ink" d="M16 10L6 8.5L10 2Z"/>' },
+  control: { n: 'Control valve', p: 'FV', inline: 1, box: [16, 26], bot: 12, io: { in: [-16, 0], out: [16, 0], top: [0, -26] }, d: `<path d="${BOW}"/><path d="M0 0V-15"/><path d="M-11 -15a11 11 0 0 1 22 0Z"/>` },
+  inst: { n: 'Instrument', p: 'TI', box: [23, 23], io: { c: [0, 0] }, d: '<circle r="23"/>' },
+  flag: { n: 'In or out', p: '', box: [48, 15], io: { in: [-48, 0], out: [48, 0] }, d: '<path d="M-48 -15H36L48 0L36 15H-48Z"/>' },
+  tee: { n: 'Branch', p: '', inline: 1, box: [5, 5], io: { in: [0, 0], out: [0, 0], up: [0, 0], down: [0, 0] }, need: [], d: '<circle class="ink" r="4"/>' }
+};
+const symbol = (t, size = 44) => { const s = SY[t], m = Math.max(...s.box) + 5; return `<svg class="mini sy" width="${size}" height="${size}" viewBox="${-m} ${-m} ${2 * m} ${2 * m}" aria-hidden="true">${s.d}</svg>`; };
+const P = (w, t) => TALL ? t : w;
+/* the shared plant: water from the tank is heated by steam and goes to the wash line */
+const plant = () => ({
+  nodes: [
+    { id: 'Cold water', t: 'flag', nm: 'Cold water', x: P(60, 52), y: P(110, 50), io: 'out' },
+    { id: 'LV-101', t: 'control', nm: 'Fills the tank', sz: 'DN 50', x: P(180, 150), y: P(110, 50) },
+    { id: 'T-101', t: 'vessel', nm: 'Water tank', sz: '4,000 L', x: P(300, 250), y: P(240, 162) },
+    { id: 'P-101', t: 'pump', nm: 'Wash water pump', sz: '7.5 kW', x: P(410, 52), y: P(400, 410) },
+    { id: 'HV-101', t: 'gate', nm: 'Closes off the heater', sz: 'DN 50', x: P(560, 180), y: P(400, 410) },
+    { id: 'E-101', t: 'exch', nm: 'Water heater', sz: '180 kW', x: P(680, 285), y: P(400, 410) },
+    { id: 'Steam', t: 'flag', nm: 'Steam', x: P(480, 80), y: P(200, 325), io: 'out' },
+    { id: 'TV-101', t: 'control', nm: 'Steam to the heater', sz: 'DN 40', x: P(600, 190), y: P(200, 325) },
+    { id: 'Condensate', t: 'flag', nm: 'Condensate', x: P(890, 190), y: P(476, 476), io: 'in', r: P(0, 180) },
+    { id: 'Wash line', t: 'flag', nm: 'Wash line', x: P(890, 60), y: P(400, 545), io: 'in', r: P(0, 180) },
+    { id: 'LIC-101', t: 'inst', nm: 'Tank level', room: 1, x: P(400, 340), y: P(240, 162) },
+    { id: 'PI-101', t: 'inst', nm: 'Pump pressure', x: P(484, 116), y: P(320, 480) },
+    { id: 'TIC-101', t: 'inst', nm: 'Water temperature', room: 1, x: P(760, 344), y: P(110, 270) },
+    { id: 'FI-101', t: 'inst', nm: 'Flow to the wash line', x: P(800, 200), y: P(320, 590) }
+  ],
+  pipes: [
+    { id: '1001', sz: 'DN 50', md: 'Cold water', a: 'Cold water.out', b: 'LV-101.in' },
+    { id: '1002', sz: 'DN 50', md: 'Cold water', a: 'LV-101.out', b: 'T-101.in', pts: P([[300, 110]], [[250, 50]]) },
+    { id: '1003', sz: 'DN 65', md: 'Cold water', a: 'T-101.out', b: 'P-101.in', pts: P([[300, 400]], [[250, 262], [14, 262], [14, 410]]) },
+    { id: '1004', sz: 'DN 50', md: 'Cold water', a: 'P-101.out', b: 'HV-101.in' },
+    { id: '1005', sz: 'DN 50', md: 'Cold water', a: 'HV-101.out', b: 'E-101.in' },
+    { id: '1006', sz: 'DN 50', md: 'Hot water', a: 'E-101.out', b: 'Wash line.in', pts: P([], [[344, 410], [344, 545]]) },
+    { id: '2001', sz: 'DN 40', md: 'Steam', a: 'Steam.out', b: 'TV-101.in' },
+    { id: '2002', sz: 'DN 40', md: 'Steam', a: 'TV-101.out', b: 'E-101.top', pts: P([[680, 200]], [[285, 325]]) },
+    { id: '2003', sz: 'DN 25', md: 'Condensate', a: 'E-101.bottom', b: 'Condensate.in', pts: P([[680, 476]], [[285, 476]]) }
+  ],
+  sigs: [
+    { a: 'LIC-101', b: 'T-101.right' }, { a: 'LIC-101', b: 'LV-101.top', pts: P([[400, 50], [180, 50]], [[340, 13], [150, 13]]) },
+    { a: 'PI-101', at: P([484, 400], [116, 410]) }, { a: 'TIC-101', at: P([760, 400], [344, 410]) },
+    { a: 'TIC-101', b: 'TV-101.top', pts: P([[600, 110]], [[190, 270]]) }, { a: 'FI-101', at: P([800, 400], [200, 545]) }
+  ]
+});
+let doc = plant();
+const node = (id, d = doc) => d.nodes.find(n => n.id === id);
+const rot = ([x, y], r = 0) => r === 90 ? [-y, x] : r === 180 ? [-x, -y] : r === 270 ? [y, -x] : [x, y];
+const cut = ref => { const i = ref.lastIndexOf('.'); return [ref.slice(0, i), ref.slice(i + 1)]; };
+const port = ref => { const [id, k] = cut(ref), n = node(id); if (!n) return null; const o = rot(SY[n.t].io[k], n.r); return [n.x + o[0], n.y + o[1]]; };
+const facing = ref => { const [id, k] = cut(ref), n = node(id), v = { in: [-1, 0], out: [1, 0], left: [-1, 0], right: [1, 0], top: [0, -1], bottom: [0, 1], up: [0, -1], down: [0, 1], c: [0, 0] }; let d = v[k]; if (n.t === 'vessel') d = { in: [0, -1], out: [0, 1], left: [-1, 0], right: [1, 0] }[k]; return rot(d, n.r); };
+const tidy = pts => pts.filter((p, i) => !i || p[0] !== pts[i - 1][0] || p[1] !== pts[i - 1][1]).filter((p, i, a) => !(i && i < a.length - 1 && ((a[i - 1][0] === p[0] && p[0] === a[i + 1][0]) || (a[i - 1][1] === p[1] && p[1] === a[i + 1][1]))));
+function route(a, da, b, db) {
+  if ((a[1] === b[1] && da[0] === -db[0] && da[0] && (b[0] - a[0]) * da[0] >= 0) || (a[0] === b[0] && da[1] === -db[1] && da[1] && (b[1] - a[1]) * da[1] >= 0)) return [a, b];
+  const p = [a[0] + da[0] * 20, a[1] + da[1] * 20], q = [b[0] + db[0] * 20, b[1] + db[1] * 20], mx = Math.round((p[0] + q[0]) / 2), my = Math.round((p[1] + q[1]) / 2);
+  let m;
+  if (da[0] && db[0]) m = da[0] === -db[0] && (q[0] - p[0]) * da[0] >= 0 ? [[mx, p[1]], [mx, q[1]]] : [[p[0], my], [q[0], my]];
+  else if (da[1] && db[1]) m = da[1] === -db[1] && (q[1] - p[1]) * da[1] >= 0 ? [[p[0], my], [q[0], my]] : [[mx, p[1]], [mx, q[1]]];
+  else m = da[0] ? ((q[0] - p[0]) * da[0] >= 0 ? [[q[0], p[1]]] : [[p[0], q[1]]]) : ((q[1] - p[1]) * da[1] >= 0 ? [[p[0], q[1]]] : [[q[0], p[1]]]);
+  return tidy([a, p, ...m, q, b]);
+}
+const run = l => { const a = port(l.a), b = port(l.b); return l.pts ? tidy([a, ...l.pts, b]) : route(a, facing(l.a), b, facing(l.b)); };
+const dPath = pts => 'M' + pts.map(p => p.join(' ')).join('L');
+const segs = pts => pts.slice(1).map((q, i) => ({ p: pts[i], q, i, len: Math.abs(q[0] - pts[i][0]) + Math.abs(q[1] - pts[i][1]), flat: q[1] === pts[i][1] }));
+const arrow = pts => { const s = segs(pts).sort((a, b) => b.len - a.len)[0]; if (!s || s.len < 26) return ''; const x = (s.p[0] + s.q[0]) / 2, y = (s.p[1] + s.q[1]) / 2, an = Math.atan2(s.q[1] - s.p[1], s.q[0] - s.p[0]) * 180 / Math.PI; return `<path class="arrow" d="M-6 -6L7 0L-6 6Z" transform="translate(${x} ${y}) rotate(${an})"/>`; };
+const near = (pts, x, y) => segs(pts).map(s => { const nx = s.flat ? Math.min(Math.max(x, Math.min(s.p[0], s.q[0])), Math.max(s.p[0], s.q[0])) : s.p[0], ny = s.flat ? s.p[1] : Math.min(Math.max(y, Math.min(s.p[1], s.q[1])), Math.max(s.p[1], s.q[1])); return { s, x: nx, y: ny, dist: Math.hypot(nx - x, ny - y) }; }).sort((a, b) => a.dist - b.dist)[0];
+const kind = n => n.t === 'inst' ? spell(n.id) : SY[n.t].n;
+/* what the letters of an instrument mean */
+const FIRST = { T: 'Temperature', P: 'Pressure', F: 'Flow', L: 'Level' }, THEN = { I: 'shows', C: 'controls', T: 'sends on', R: 'records' };
+const spell = tag => { const [a, ...b] = tag.split('-')[0]; return (FIRST[a] || a) + ': ' + b.map(c => THEN[c] || c).join(' and '); };
+const tagOf = n => n.tag || n.id;
+function label(n) {
+  const vert = n.r === 90 || n.r === 270;
+  if (n.t === 'flag') return `<text class="flag" x="${n.r === 180 ? 5 : -5}" y="4.5">${esc(tagOf(n))}</text>`;
+  if (n.t === 'inst') { const [a, b = ''] = n.id.split('-'); return `${n.room ? '<path class="sy" d="M-23 0H23"/>' : ''}<text class="in" y="-4">${esc(a)}</text><text class="in" y="${n.room ? 14 : 12}">${esc(b)}</text>`; }
+  if (n.t === 'vessel') return `<text class="tag" text-anchor="middle" y="5">${esc(tagOf(n))}</text>`;
+  if (n.t === 'exch') return `<text class="tag" text-anchor="middle" x="${TALL ? -44 : 53}" y="${TALL ? 34 : -20}">${esc(tagOf(n))}</text>`;
+  if (n.t === 'tee') return '';
+  return vert ? `<text class="tag" ${n.x > W - 75 ? 'x="-18" text-anchor="end"' : 'x="18"'} y="5">${esc(tagOf(n))}</text>` : `<text class="tag" text-anchor="middle" y="${(SY[n.t].bot ?? SY[n.t].box[1]) + 22}">${esc(tagOf(n))}</text>${n.t === 'box' ? `<text text-anchor="middle" y="5">${esc(n.nm.slice(0, 9))}</text>` : ''}`;
+}
+function sigPath(s) { const n = node(s.a), e = s.b ? port(s.b) : s.at; if (!n || !e) return ''; const mid = s.pts || (n.x === e[0] || n.y === e[1] ? [] : s.b ? [[e[0], n.y]] : [[n.x, e[1]]]); return dPath(tidy([[n.x, n.y], ...mid, e])); }
+/* o: pick(id) class for a part, line(id) class for a pipe, extra(n) more marks on a part, over: marks on top */
+function draw(svg, o = {}) {
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); const had = document.activeElement?.closest?.('[data-n],[data-l]'), key = had && svg.contains(had) ? (had.dataset.n ? `[data-n="${CSS.escape(had.dataset.n)}"]` : `[data-l="${CSS.escape(had.dataset.l)}"]`) : null;
+  const lines = !!o.lines;
+  svg.innerHTML = `<g>${doc.sigs.map(s => `<path class="sig" d="${sigPath(s)}"/>`).join('')}</g>` +
+    doc.pipes.map(l => { const pts = run(l), d = dPath(pts); return `<g class="line ${o.line?.(l) || ''}" data-l="${esc(l.id)}"${lines ? ` tabindex="${o.tab ?? 0}" role="button" aria-label="Pipe ${esc(l.id)}, ${esc(l.sz || 'no size')}, from ${esc(cut(l.a)[0])} to ${esc(cut(l.b)[0])}"` : ''}><path class="hit" d="${d}"/><path class="pipe" d="${d}"/>${arrow(pts)}</g>`; }).join('') +
+    doc.nodes.map(n => { const s = SY[n.t], q = n.r === 90 || n.r === 270, w = q ? s.box[1] : s.box[0], h = q ? s.box[0] : s.box[1]; return `<g class="node ${o.pick?.(n) || ''}" data-n="${esc(n.id)}" transform="translate(${n.x} ${n.y})" role="button" tabindex="${o.tab ?? 0}" aria-label="${esc(n.id)}, ${esc(kind(n))}${n.nm && n.nm !== n.id ? ', ' + esc(n.nm) : ''}${o.say?.(n) || ''}"${o.pressed ? ` aria-pressed="${!!o.pressed(n)}"` : ''}><rect class="pad" x="${-Math.max(w, 20)}" y="${-Math.max(h, 20)}" width="${2 * Math.max(w, 20)}" height="${2 * Math.max(h, 20)}"/><rect class="ring" x="${-w - 7}" y="${-h - 7}" width="${2 * w + 14}" height="${h + (q ? h : s.bot ?? h) + 14}" rx="8"/><g class="sy" transform="rotate(${n.r || 0})">${s.d}</g>${label(n)}${o.extra?.(n) || ''}</g>`; }).join('') + (o.over?.() || '');
+  if (key) $(key, svg)?.focus({ preventScroll: true });
+}
+/* one tab stop; arrow keys go to the nearest part that way */
+function walk(svg, choose) {
+  const set = id => $$('.node', svg).forEach(g => g.tabIndex = g.dataset.n === id ? 0 : -1);
+  svg.addEventListener('click', e => { const g = e.target.closest('.node'); if (g) { set(g.dataset.n); choose(g.dataset.n); } });
+  svg.addEventListener('keydown', e => {
+    const g = e.target.closest('.node'); if (!g) return; const v = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key], c = node(g.dataset.n);
+    if (v) { e.preventDefault(); const to = doc.nodes.filter(n => n !== c).map(n => { const dx = n.x - c.x, dy = n.y - c.y, f = dx * v[0] + dy * v[1], s = Math.abs(dx * v[1] + dy * v[0]); return { n, f, k: f + s * 2.2 }; }).filter(q => q.f > 8).sort((a, b) => a.k - b.k)[0]; if (to) { set(to.n.id); $(`[data-n="${CSS.escape(to.n.id)}"]`, svg).focus(); } }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(g.dataset.n); }
+  });
+  return set;
+}
+const crop = (svg, x, y, h = 210) => { if (NARROW) { svg.setAttribute('viewBox', `0 ${Math.min(Math.max(y - h / 2, 0), H - h)} ${W} ${h}`); } };
+const g10 = v => Math.round(v / 10) * 10;
+const nextTag = p => { let i = 101; while (node(`${p}-${i}`)) i++; return `${p}-${i}`; };
+/* signal lines keep to the nearest pipe after a change */
+function settle() { for (const s of doc.sigs) if (s.at) { const b = doc.pipes.map(l => near(run(l), ...s.at)).sort((a, b) => a.dist - b.dist)[0]; if (b) s.at = [b.x, b.y]; } }
+const onPipe = (x, y, skip) => { const b = doc.pipes.filter(l => l !== skip).map(l => ({ l, ...near(run(l), x, y) })).filter(b => b.s).sort((a, b) => a.dist - b.dist)[0]; return b && b.dist < 26 ? b : null; };
+function join(n, hit) {   // put a part into a pipe: the pipe becomes two
+  const l = hit.l, pts = run(l), s = hit.s, half = SY[n.t].box[0], dir = s.flat ? Math.sign(s.q[0] - s.p[0]) : Math.sign(s.q[1] - s.p[1]);
+  const lo = s.flat ? Math.min(s.p[0], s.q[0]) : Math.min(s.p[1], s.q[1]), v = s.flat ? hit.x : hit.y, fit = Math.min(Math.max(g10(v), lo + half + 4), lo + s.len - half - 4);
+  if (s.len < 2 * half + 8) return false;
+  n.x = s.flat ? fit : s.p[0]; n.y = s.flat ? s.p[1] : fit; n.r = s.flat ? (dir > 0 ? 0 : 180) : (dir > 0 ? 90 : 270);
+  const id = String(Math.max(...doc.pipes.map(p => +p.id || 0)) + 1), k = doc.pipes.indexOf(l);
+  doc.pipes.splice(k, 1, { ...l, b: n.id + '.in', pts: pts.slice(1, s.i + 1) }, { ...l, id, a: n.id + '.out', pts: pts.slice(s.i + 1, -1) }); return true;
+}
+const at = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
+const cv = $('#cv');
+/* put five usual faults into the drawing */
+{ const l = doc.pipes.find(p => p.id === '1003'), pts = run(l), s = segs(pts)[1], n = { id: 'NRV-101', t: 'check', nm: 'Stops the water running back', sz: 'DN 65', x: 0, y: 0 }; doc.nodes.push(n); join(n, { l, s, x: P(343, 130), y: s.p[1] }); n.back = 1; }
+node('TV-101').tag = 'LV-101'; node('HV-101').sz = 'DN 40'; doc.pipes = doc.pipes.filter(l => l.id !== '2003'); doc.sigs = doc.sigs.filter(s => s.a !== 'FI-101');
+const usedP = r => doc.pipes.some(l => l.a === r || l.b === r), left = {};
+/* the rules: run again after every change */
+function check() {
+  const f = [], N = doc.nodes;
+  for (const n of N) if (n.t === 'exch' && usedP(n.id + '.top') && !usedP(n.id + '.bottom')) f.push({ k: 'end:' + n.id, at: [n.x, n.y + 34], r: 18, t: 'Steam has no way out of the heater', w: `${n.id} has an open end below. A drain to Condensate was drawn beside it but not joined.`, b: 'Join to Condensate', msg: 'Joined to Condensate', fix() { doc.pipes.push({ id: '2003', sz: 'DN 25', md: 'Condensate', a: n.id + '.bottom', b: 'Condensate.in', pts: P([[680, 476]], [[285, 476]]) }); } });
+  for (const n of N) if (n.t === 'check' && n.back) f.push({ k: 'dir:' + n.id, at: [n.x, n.y], r: 22, t: 'Check valve points against the flow', w: `${n.id} lets water through only from the pump to the tank. The pipe runs the other way.`, b: 'Turn it round', msg: `${n.id} turned round`, fix() { delete n.back; } });
+  const tags = {}; for (const n of N) { const k = tagOf(n); if (tags[k]) { const nt = n.id !== k ? n.id : nextTag(SY[n.t].p); f.push({ k: 'tag:' + n.id, at: [n.x, n.y - 5], r: 25, t: `Two valves are called ${k}`, w: `One fills the tank, the other lets steam to the heater. ${nt} is free.`, b: `Call the steam valve ${nt}`, msg: `The steam valve is now ${nt}`, fix() { n.tag = nt; } }); } tags[k] = 1; }
+  for (const n of N) if (n.t === 'gate') { const l = doc.pipes.find(p => p.b === n.id + '.in'); if (l && l.sz !== n.sz) f.push({ k: 'size:' + n.id, at: [n.x, n.y], r: 22, t: `${n.id} is smaller than its pipe`, w: `The valve is ${n.sz}, pipe ${l.id} is ${l.sz}.`, b: `Make the valve ${l.sz}`, msg: `${n.id} is now ${l.sz}`, fix() { n.sz = l.sz; } }); }
+  for (const n of N) if (n.t === 'inst' && !doc.sigs.some(s => s.a === n.id)) f.push({ k: 'sig:' + n.id, at: [n.x, n.y], r: 31, t: `${n.id} measures nothing`, w: 'The flow meter is not joined to any pipe. Pipe 1006 runs beside it.', b: 'Join to pipe 1006', msg: `${n.id} joined to pipe 1006`, fix() { const p = near(run(doc.pipes.find(l => l.id === '1006')), n.x, n.y); doc.sigs.push({ a: n.id, at: [p.x, p.y] }); } });
+  return f;
+}
+let on = null, asking = false; const nr = {}; let cnt = 0;
+const todo = () => check().filter(f => !left[f.k]);
+function paint() {
+  const fs = todo(); draw(cv, { tab: -1, over: () => fs.map(f => `<g class="fault ${f.k === on ? 'is-on' : ''}" data-f="${f.k}"><circle class="o" cx="${f.at[0]}" cy="${f.at[1]}" r="${f.r}" fill="transparent" pointer-events="all"/><circle class="n" cx="${f.at[0] + f.r * .75}" cy="${f.at[1] - f.r * .75}" r="12"/><text x="${f.at[0] + f.r * .75}" y="${f.at[1] - f.r * .75 + 5}">${nr[f.k]}</text></g>`).join('') });
+  doc.nodes.filter(n => n.back).forEach(n => { const g = $(`[data-n="${n.id}"] .sy`, cv); g.setAttribute('transform', `rotate(${(n.r + 180) % 360})`); }); $$('.node', cv).forEach(g => { g.removeAttribute('role'); g.removeAttribute('tabindex'); g.style.cursor = 'default'; });
+  const f = fs.find(x => x.k === on); if (f) crop(cv, 0, f.at[1]);
+}
+function render(focus) {
+  const fs = todo(); fs.forEach(f => nr[f.k] = nr[f.k] || ++cnt); if (!fs.some(f => f.k === on)) { on = fs[0]?.k || null; asking = false; }
+  const h = fs.length ? `${fs.length} ${fs.length === 1 ? 'thing' : 'things'} to fix` : 'Nothing left to fix'; if ($('#ti').textContent !== h) $('#ti').textContent = h;
+  $('#list').hidden = !fs.length; $('#ok').hidden = !!fs.length;
+  $('#list').innerHTML = fs.map(f => `<li class="${f.k === on ? 'is-on' : ''}"><button class="hd" data-f="${f.k}" aria-expanded="${f.k === on}"><span class="nr">${nr[f.k]}</span><b>${esc(f.t)}</b></button>${f.k === on ? `<div class="why"><p>${esc(f.w)}</p>${asking ? `<form class="ui-stack ui-stack--sm" id="lf"><div class="ui-field"><label class="ui-label" for="rs">Why is this right?</label><input class="ui-input" id="rs" autocomplete="off" aria-describedby="re"><p class="ui-error" id="re" hidden>Write a few words, so that nobody asks again</p></div><div class="ui-row"><button class="ui-btn ui-btn--primary">Leave as it is</button><button class="ui-btn" type="button" id="no">Cancel</button></div></form>` : `<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="fix">${esc(f.b)}</button><button class="ui-btn ui-btn--ghost" id="lv">Leave it</button></div>`}</div>` : ''}</li>`).join('');
+  const ks = Object.keys(left), L = $('#left'); L.hidden = !ks.length; $('summary', L).textContent = `${ks.length} left as it is`; $('ul', L).innerHTML = ks.map(k => `<li><span>${esc(left[k].t)}<small>${esc(left[k].r)}</small></span><button class="ui-btn ui-btn--sm" data-back="${k}">Put back</button></li>`).join('');
+  paint(); if (focus) (typeof focus === 'string' ? $(focus) : $(`.hd[data-f="${on}"]`) || $('#ti'))?.focus({ preventScroll: true });
+}
+const undoable = (text, before) => ui.toast(text, { action: 'Undo', ms: 8000, onAction() { doc = JSON.parse(before.d); Object.keys(left).forEach(k => delete left[k]); Object.assign(left, before.l); on = before.on; render(true); } });
+const before = () => ({ d: JSON.stringify(doc), l: { ...left }, on });
+$('#list').addEventListener('click', e => {
+  const h = e.target.closest('.hd'), f = todo().find(x => x.k === on); if (h) { on = h.dataset.f; asking = false; return render(true); }
+  if (e.target.closest('#fix')) { const b = before(); f.fix(); render(true); ui.settle($('#list')); undoable(f.msg, b); } else if (e.target.closest('#lv')) { asking = true; render('#rs'); } else if (e.target.closest('#no')) { asking = false; render('#lv'); }
+});
+$('#list').addEventListener('submit', e => { e.preventDefault(); const f = todo().find(x => x.k === on), r = $('#rs').value.trim(); if (!r) { $('#re').hidden = false; $('#rs').setAttribute('aria-invalid', 'true'); return $('#rs').focus(); } const b = before(); left[f.k] = { t: f.t, r }; asking = false; render(true); undoable('Left as it is', b); });
+$('#list').addEventListener('keydown', e => { if (e.key === 'Escape' && asking) { asking = false; return render('#lv'); } const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d || !e.target.closest('.hd')) return; e.preventDefault(); const fs = todo(), i = fs.findIndex(f => f.k === on) + d; if (fs[i]) { on = fs[i].k; asking = false; render(true); } });
+$('#left').addEventListener('click', e => { const b = e.target.closest('[data-back]'); if (b) { on = b.dataset.back; delete left[on]; render(true); } });
+cv.addEventListener('click', e => { const g = e.target.closest('.fault'); if (g) { on = g.dataset.f; asking = false; render(true); } });
+$('#again').onclick = e => { const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast(todo().length ? 'New faults found' : 'Checked again. Nothing to fix.'); render(); }, 600); };
+if (ui.state === 'leave-with-a-reason') { asking = true; } check().forEach(f => nr[f.k] = nr[f.k] || ++cnt); if (ui.state === 'leave-with-a-reason') on = check().find(f => f.k.startsWith('size')).k;
+if (ui.state === 'nothing-to-fix') { let g = 0; while (check().length && g++ < 9) check()[0].fix(); }
+if (ui.state === 'one-left-as-it-is') { const f = check().find(f => f.k.startsWith('size')); left[f.k] = { t: f.t, r: 'Chosen on purpose, slows the water' }; $('#left').open = true; }
+render();
+</script>
+</body>
+</html>

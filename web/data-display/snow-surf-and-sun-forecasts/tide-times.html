@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tide times with curve and moon</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); font-size: var(--fs-14); line-height: var(--lh-14); }
+  h1, h2, h3, p, figure { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); }
+  .box { max-width: 1080px; margin: 0 auto; padding: 28px 32px; display: grid; gap: 20px; } .box > * { min-width: 0; }
+  @media (max-width: 859px) { .box { padding: 16px; gap: 16px; } h1 { font-size: 22px; } }
+  .now h1 { font-size: 40px; line-height: 46px; letter-spacing: -.01em; } .now p { color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; margin-top: 4px; }
+  .plot { position: relative; } .plot svg { display: block; width: 100%; height: 230px; overflow: visible; } .water { fill: color-mix(in oklab, var(--c1) 20%, var(--surface)); } .ok { fill: color-mix(in oklab, var(--good) 26%, var(--surface)); } .top { fill: none; stroke: var(--c1); stroke-width: 3; vector-effect: non-scaling-stroke; } .lim { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 5 5; vector-effect: non-scaling-stroke; } .plot { border-bottom: 1px solid var(--line-press); }
+  .tk { position: absolute; transform: translate(-50%, 0); text-align: center; font-size: var(--fs-13); line-height: 17px; white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; } .tk b { display: block; font-size: var(--fs-14); } .cur { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--text); pointer-events: none; } .cur i { position: absolute; left: -7px; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: var(--text); border: 3px solid var(--surface); } .plot input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: ew-resize; } .plot:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; } .limt { position: absolute; right: 0; font-size: var(--fs-13); background: var(--surface); padding: 0 4px; border-radius: 4px; transform: translateY(-50%); pointer-events: none; }
+  .hours { display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-13); margin-top: 6px; } .read { margin-top: 6px; min-height: 24px; } .read b { font-variant-numeric: tabular-nums; }
+  .need { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; border-block: 1px solid var(--line); padding: 14px 0; } .need p { flex: 1 1 240px; font-size: var(--fs-16); } .need .ui-stepper { width: 132px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); font-weight: 400; } thead th { color: var(--text-muted); font-size: var(--fs-13); } tbody th { font-weight: var(--fw-medium); padding-left: 0; white-space: nowrap; } td small { color: var(--text-muted); font-size: var(--fs-13); } .moon { display: inline-block; vertical-align: -5px; margin-right: 8px; } .big td, .big th { }
+  .foot { color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 859px) { .now h1 { font-size: 30px; line-height: 36px; } .plot svg { height: 190px; } .tk { font-size: var(--fs-12); } table, tbody { display: block; } thead { display: none; } tr { display: grid; grid-template-columns: 1fr 1fr; padding: 10px 0; border-bottom: 1px solid var(--line); gap: 2px 12px; } th, td { border: 0; padding: 2px 0; } tbody th { grid-column: 1; } td.mo { grid-column: 2; grid-row: 1; text-align: right; } td.w { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="box">
+  <header class="now"><h1 id="say"></h1><p id="sub"></p></header>
+  <div><div class="plot" id="plot"><svg viewBox="0 0 960 230" preserveAspectRatio="none" aria-hidden="true"><path class="water" id="water"/><g id="oks"></g><path class="top" id="top"/><path class="lim" id="lim"/></svg><div id="tks"></div><span class="limt" id="limt"></span><span class="cur" id="cur"><i id="dot"></i></span><input type="range" id="t" min="0" max="24" step="0.1" aria-label="Time of day"></div><div class="hours" aria-hidden="true"><span>midnight</span><span>6 am</span><span>noon</span><span>6 pm</span><span>midnight</span></div><p class="read" id="read"></p></div>
+  <div class="need"><span class="ui-segment" role="group" aria-label="Water I need" id="side"><button type="button" aria-pressed="true" data-value="below">Less than</button><button type="button" aria-pressed="false" data-value="above">More than</button></span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Lower"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="lv" type="number" min="0.5" max="6.5" step="0.5" value="2" aria-label="Metres of water"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="Higher"><i data-ui-icon="plus sm"></i></button></div><span>m of water</span><p id="fit" aria-live="polite"></p></div>
+  <table><thead><tr><th scope="col">Day</th><th scope="col">Moon</th><th scope="col">High tide</th><th scope="col">Low tide</th><th scope="col" id="wh"></th></tr></thead><tbody id="week"></tbody></table>
+  <p class="foot">Portlowen harbour. Example data, not for navigation.</p>
+</main>
+<script>
+/* Example tide for an invented harbour: two highs and two lows a day, larger around full and new moon. Hours count from midnight today. */
+const LAG = 6.9, moonAge = (h) => ((ui.date.today().getTime() / 36e5 + h - Date.UTC(2000, 0, 6, 18, 14) / 36e5) / 24 % 29.530588 + 29.530588) % 29.530588, range = (h) => 1.95 + .75 * Math.cos(4 * Math.PI * (moonAge(h) - 1.8) / 29.530588), tide = (h) => 3.6 + range(h) * Math.cos(2 * Math.PI * (h - LAG) / 12.42);
+function turns(a, b) { const out = []; for (let n = Math.ceil((a - LAG) / 6.21); LAG + n * 6.21 < b; n++) { const h = LAG + n * 6.21; out.push({ h, high: n % 2 === 0, m: tide(h) }); } return out; }
+const hm = (h) => { let m = Math.round(((h % 24) + 24) % 24 * 60); if (m === 1440) m = 0; const k = Math.floor(m / 60); return `${k % 12 || 12}:${String(m % 60).padStart(2, '0')} ${k < 12 ? 'am' : 'pm'}`; }, lng = (h) => { const m = Math.round(h * 60), k = Math.floor(m / 60); return k ? `${k} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`; };
+
+const $ = (id) => document.getElementById(id); let now = 11.6, t = now, side = 'below', lv = 2; const Y = (m) => 205 - m * 25.5, TODAY = ui.date.today();
+const good = (m) => (side === 'below' ? m < lv : m > lv);
+function spans(a, b) { const out = []; let s = null; for (let h = a; h <= b + 1e-6; h += 1 / 60) { const g = good(tide(h)); if (g && s === null) s = h; if (!g && s !== null) { out.push([s, h]); s = null; } } if (s !== null) out.push([s, b]); return out; }
+const say2 = ([a, b], d) => { const A = hm(a), B = hm(b), s = a - d * 24 < .02, e = d * 24 + 24 - b < .02; return s && e ? 'all day' : s ? `until ${B}` : e ? `from ${A}` : `${A.slice(-2) === B.slice(-2) ? A.slice(0, -3) : A} to ${B}`; };
+function moon(age) { const f = age / 29.530588, k = Math.cos(2 * Math.PI * f), wax = f < .5, r = 9, sweep = (wax ? 1 : 0); return `<svg class="moon" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="oklch(.36 .03 270)" stroke="var(--line-field)"/><path d="M11 2A9 9 0 0 ${sweep} 11 20A${(Math.abs(k) * r).toFixed(2)} 9 0 0 ${(k > 0) === wax ? 0 : 1} 11 2Z" fill="oklch(.94 .05 95)"/></svg>`; }
+const phase = (a) => (a < 1 || a > 28.5 ? 'New moon' : a < 6.4 ? 'Growing crescent' : a < 8.4 ? 'Half moon' : a < 13.8 ? 'Nearly full' : a < 15.8 ? 'Full moon' : a < 21.1 ? 'Shrinking' : a < 23.1 ? 'Half moon' : 'Thin crescent');
+function draw() {
+  let d = ''; for (let h = 0; h <= 24; h += .2) d += `${h ? 'L' : 'M'}${(h * 40).toFixed(0)} ${Y(tide(h)).toFixed(1)}`; $('top').setAttribute('d', d); $('water').setAttribute('d', d + 'V230H0Z'); $('lim').setAttribute('d', `M0 ${Y(lv)}H960`);
+  $('oks').innerHTML = spans(0, 24).map(([a, b]) => { let p = `M${a * 40} 230`; for (let h = a; h < b; h += .1) p += `L${(h * 40).toFixed(1)} ${Y(tide(h)).toFixed(1)}`; return `<path class="ok" d="${p}L${b * 40} ${Y(tide(b))}V230Z"/>`; }).join('');
+  const H = $('plot').clientHeight / 230; $('limt').style.top = Y(lv) * H + 'px'; $('limt').textContent = `${lv.toFixed(1)} m`; $('tks').innerHTML = turns(0, 24).map((x) => `<span class="tk" style="left:${Math.max(9, Math.min(91, x.h / .24))}%;top:${Y(x.m) * H + (x.high ? -42 : 7)}px"><b>${hm(x.h)}</b>${x.m.toFixed(1)} m</span>`).join('');
+  const n = turns(now + .01, now + 14), a = n[0], b = n[1]; $('say').textContent = `${a.high ? 'High' : 'Low'} tide at ${hm(a.h)}`; $('sub').textContent = `In ${lng(a.h - now)}, ${a.m.toFixed(1)} m. After that the water ${a.high ? 'falls' : 'rises'} until ${hm(b.h)}.`;
+  $('wh').textContent = `${side === 'below' ? 'Less' : 'More'} than ${lv.toFixed(1)} m, in daylight`; const s = spans(now, 24); $('fit').innerHTML = s.length ? `<b>Today: ${s.map((x) => (x[0] - now < .02 ? `now until ${hm(x[1])}` : say2(x, 0))).join(' and ')}</b>` : 'Not any more today';
+  $('week').innerHTML = Array.from({ length: 7 }, (_, i) => { const q = ui.date.addDays(TODAY, i), x = turns(i * 24, i * 24 + 24), f = (hi) => x.filter((v) => v.high === hi).map((v) => `${hm(v.h)} <small>${v.m.toFixed(1)} m</small>`).join(', '), ag = moonAge(i * 24 + 12), w = spans(i * 24 + 8, i * 24 + 16.6).filter(([p, r]) => r - p > .25); return `<tr><th scope="row">${i ? `${ui.date.DAYS[q.getDay()].slice(0, 3)} ${q.getDate()} ${ui.date.MONTHS[q.getMonth()].slice(0, 3)}` : 'Today'}</th><td class="mo">${moon(ag)}${phase(ag)}</td><td>${f(true)}</td><td>${f(false)}</td><td class="w">${w.length ? `<b>${w.map(([p, r]) => say2([p, r], i)).join(', ')}</b>` : '<small>Not in daylight</small>'}</td></tr>`; }).join(''); move();
+}
+function move() { const H = $('plot').clientHeight / 230; $('t').value = t; $('cur').style.left = t / .24 + '%'; $('dot').style.top = Y(tide(t)) * H + 'px'; const up = tide(t + .05) > tide(t); $('read').innerHTML = `<b>${Math.abs(t - now) < .06 ? 'Now, ' : ''}${hm(t)}:</b> ${tide(t).toFixed(1)} m and ${up ? 'rising' : 'falling'}`; $('t').setAttribute('aria-valuetext', $('read').textContent); }
+$('t').addEventListener('input', () => { t = +$('t').value; move(); }); $('side').addEventListener('ui:change', (e) => { side = e.detail.value; draw(); }); $('lv').addEventListener('input', () => { const v = parseFloat($('lv').value); if (v >= .5 && v <= 6.5) { lv = v; draw(); } }); $('lv').addEventListener('change', () => { const v = parseFloat($('lv').value); lv = Math.max(.5, Math.min(6.5, Number.isNaN(v) ? lv : v)); $('lv').value = lv; draw(); }); new ResizeObserver(draw).observe($('plot'));
+document.addEventListener('ui:state', () => { const s = ui.state; now = s === 'evening' ? 18.5 : 11.6; t = now; side = s === 'deep-water' ? 'above' : 'below'; lv = s === 'deep-water' ? 4 : 2; $('lv').value = lv; for (const b of $('side').children) b.setAttribute('aria-pressed', b.dataset.value === side); draw(); }); draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picture schedule</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; background: var(--bg); font-size: 20px; } h1, h2, p, ul, ol { margin: 0; padding: 0; } ul, ol { list-style: none; } [hidden] { display: none !important; }
+  button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .app { box-sizing: border-box; height: 100dvh; min-height: 600px; max-width: 1400px; margin: 0 auto; padding: 20px 32px 32px; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 16px; }
+  .app > * { min-width: 0; min-height: 0; } .bar { display: flex; align-items: center; justify-content: space-between; min-height: 80px; gap: 12px; }
+  /* Everything a child presses is a picture, 76 px or more, that gives way under the finger */
+  .tile { --c: var(--c1); position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: 4px; min-width: 0; min-height: 0; padding: 14px 14px 12px; border: 0; border-radius: 32px; background: color-mix(in oklab, var(--c) 22%, var(--surface)); color: var(--text); font: inherit; font-weight: 600; line-height: 26px; cursor: pointer; transition: scale var(--dur-2) var(--ease-spring), background var(--dur-1); }
+  .tile .pic { width: 100%; height: 100%; min-height: 0; } .tile:hover { background: color-mix(in oklab, var(--c) 34%, var(--surface)); } .tile:active { scale: .96; }
+  .tile:focus-visible, .rd:focus-visible { outline: 5px solid var(--accent); outline-offset: 4px; } .cap { overflow-wrap: anywhere; }
+  .rd { display: grid; place-items: center; flex: none; width: 76px; height: 76px; padding: 0; border: 0; border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; box-shadow: inset 0 0 0 2px var(--line-press); transition: scale var(--dur-2) var(--ease-spring); } .rd:active { scale: .94; } .rd .pic { width: 62px; height: 62px; } .rd svg.big { width: 44px; height: 44px; }
+  .adult { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 22px; background: none; color: var(--text-muted); font: 500 14px/20px var(--font-ui); cursor: pointer; } .adult:hover { background: var(--wash-2); color: var(--text); }
+  .pic { display: block; overflow: visible; } .c1 { --c: var(--c1); } .c2 { --c: var(--c2); } .c3 { --c: var(--c3); } .c4 { --c: var(--c4); } .c5 { --c: var(--c5); } .c6 { --c: var(--c6); }
+  .pic .a { fill: var(--c1); } .pic .b { fill: var(--c2); } .pic .c { fill: var(--c3); } .pic .d { fill: color-mix(in oklab, var(--c4) 78%, var(--surface)); } .pic .e { fill: var(--c5); } .pic .f { fill: var(--c6); } .pic .w { fill: var(--paper); } .pic .k { fill: var(--ink); } .pic .n { fill: color-mix(in oklab, var(--c2) 52%, var(--c4)); } .pic .m { fill: color-mix(in oklab, var(--c2) 28%, var(--paper)); } .pic .g { fill: color-mix(in oklab, var(--ink) 22%, var(--paper)); }
+  .pic .ln { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; } .pic .lw { fill: none; stroke: var(--paper); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  :root { --paper: #fff; --ink: #1c2428; } .grid { --paper: color-mix(in oklab, #1c2428 9%, #fff); } [tabindex="-1"]:focus { outline: none; } .rd .ui-icon { width: 36px; height: 36px; }
+  /* While the voice says its name, a picture nods. That also helps when the sound is off */
+  .is-said .pic { animation: nod .5s var(--ease-out) 2; transform-origin: 50% 80%; } @keyframes nod { 30% { transform: rotate(-4deg) scale(1.05); } 70% { transform: rotate(4deg) scale(1.05); } }
+  @media (max-width: 640px) { body { font-size: 18px; } .app { min-height: 620px; padding: 10px 14px 18px; gap: 10px; } .tile { border-radius: 26px; padding: 10px 10px 8px; line-height: 24px; } .rd { box-shadow: inset 0 0 0 2px var(--line-press); } }
+  @media (prefers-reduced-motion: reduce) { .is-said .pic { animation: none; } .tile, .rd { transition: none; } }
+  .gate { width: min(440px, calc(100vw - 28px)); padding: 24px; border: 0; border-radius: 24px; box-sizing: border-box; } .gate form { display: grid; gap: 12px; } .gate .g-in { display: grid; gap: 8px; } .gate h2 { font-size: 16px; line-height: 22px; font-weight: 500; color: var(--text-muted); } .gate label { font-size: 28px; line-height: 36px; font-weight: 600; } .g-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } .g-row .ui-input { font-size: 22px; } .gate .ui-error { min-height: 20px; }
+  .app { grid-template-rows: auto minmax(0, 1fr) auto; } .bar .rd[aria-pressed="true"] { box-shadow: inset 0 0 0 5px var(--c2); } .bar > div { display: flex; gap: 14px; }
+  .todo { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: stretch; gap: 16px; align-self: center; height: min(100%, 330px); } .todo .tile { --c: var(--c1); padding: 14px 10px; font-size: 18px; line-height: 23px; } .todo .tile .cap { min-height: 46px; display: grid; align-content: center; } .todo .tile:first-child { box-shadow: inset 0 0 0 6px var(--c2); background: color-mix(in oklab, var(--c2) 12%, var(--surface)); }
+  .won { grid-column: 1 / -1; display: grid; place-content: center; justify-items: center; gap: 8px; font-size: 32px; line-height: 40px; font-weight: 600; } .won .pic { width: min(36dvh, 280px); height: auto; margin: auto; }
+  .done { display: flex; align-items: center; gap: 14px; min-height: 124px; padding: 14px 20px; border-radius: 32px; border: 4px dashed color-mix(in oklab, var(--good) 60%, var(--surface)); box-sizing: border-box; } .done > .tk { display: grid; place-items: center; flex: none; width: 72px; height: 72px; border-radius: 50%; background: var(--good); color: var(--surface); } .done > .tk svg { width: 46px; height: 46px; }
+  .put { display: flex; flex-wrap: wrap; gap: 12px; min-width: 0; } .put button { width: 88px; height: 88px; padding: 10px; border: 0; border-radius: 26px; background: color-mix(in oklab, var(--good) 18%, var(--surface)); cursor: pointer; } .put button:focus-visible { outline: 5px solid var(--accent); outline-offset: 3px; }
+  .pick { padding: 24px; display: grid; gap: 16px; font-size: 14px; line-height: 20px; } .pick h2 { font-size: 20px; line-height: 28px; } .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; } .grid button { position: relative; display: grid; justify-items: center; gap: 4px; padding: 10px 6px; border: 1px solid var(--line-press); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; } .grid button[aria-pressed="true"] { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); background: var(--wash-accent); } .grid .pic { width: 56px; height: 56px; } .grid b { position: absolute; left: 6px; top: 6px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--primary); color: var(--on-primary); }
+  @media (max-width: 640px) { .app { height: auto; min-height: 100dvh; } .todo { grid-auto-flow: row; grid-auto-columns: auto; align-self: start; height: auto; gap: 10px; } .todo .tile { grid-template-rows: none; grid-template-columns: 76px minmax(0, 1fr); align-items: center; justify-items: start; gap: 16px; text-align: left; font-size: 20px; padding: 7px 18px; } .todo .tile .pic { height: 76px; } .done { min-height: 92px; padding: 10px 14px; gap: 10px; border-radius: 26px; } .done > .tk { width: 52px; height: 52px; } .done > .tk svg { width: 34px; height: 34px; } .put { gap: 8px; } .put button { width: 58px; height: 58px; padding: 6px; border-radius: 18px; } }
+</style>
+</head>
+<body>
+<main class="app"><h1 class="ui-sr" id="h" tabindex="-1"></h1>
+  <div class="bar"><div role="group" aria-label="Which part of the day" id="when"><button class="rd" type="button" data-w="day" aria-label="Morning"></button><button class="rd" type="button" data-w="night" aria-label="Evening"></button></div><button class="adult" type="button" id="edit"><i data-ui-icon="lock sm"></i>Change pictures</button></div>
+  <div class="todo" id="todo" role="group" aria-label="Still to do"></div>
+  <div class="done"><span class="tk" aria-hidden="true"></span><div class="put" id="put" role="group" aria-label="Done"></div></div>
+</main>
+<dialog class="ui-dialog" id="pick" aria-labelledby="p-t"><div class="pick"><h2 id="p-t">Press the pictures in their order</h2><div class="grid" id="grid"></div><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="ok">Show these</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* Pictures drawn for this demo, 200 by 200. One thing each, large and plain, so a child can name it. */
+const ART = {
+  book: '<path class="c" d="M18 46q42-16 82 8 40-24 82-8v112q-42-14-82 10-40-24-82-10z"/><path class="w" d="M30 40q38-12 70 10v104q-34-20-70-10zM170 40q-38-12-70 10v104q34-20 70-10z"/><path class="d" d="m66 66 7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z"/><path class="ln" style="stroke-width:5;opacity:.35" d="M118 78q18-8 36-6M118 98q18-8 36-6M118 118q18-8 36-6"/>',
+  drum: '<path class="b" d="M34 84h132v64q0 26-66 26t-66-26z"/><path class="lw" d="m38 92 28 72 34-70 34 70 28-72"/><ellipse class="w" cx="100" cy="84" rx="66" ry="24"/><ellipse class="m" cx="100" cy="84" rx="50" ry="16"/><path class="ln" style="stroke-width:9" d="m44 24 40 50M158 20l-42 54"/><circle class="d" cx="84" cy="74" r="10"/><circle class="d" cx="116" cy="74" r="10"/>',
+  paint: '<path class="w" d="M34 28h132v144H34z"/><path class="a" d="M34 28h132v74q-30 14-66 0t-66 0z"/><circle class="d" cx="134" cy="58" r="17"/><path class="f" d="M34 126q40-34 76-6t56-6v58H34z"/><path class="e" d="m148 176 34-88 16 7-36 86-18 14z"/><path class="m" d="m148 176 14 5-18 14z"/>',
+  puzzle: '<path class="f" d="M38 62h38c-10-32 48-32 38 0h38v36c32-10 32 46 0 36v40h-40c10-30-46-30-36 0H38v-38c-30 10-30-46 0-36z"/><circle class="w" cx="80" cy="104" r="7"/><circle class="w" cx="112" cy="104" r="7"/><path class="lw" d="M80 124q16 14 32 0"/>',
+  bear: '<circle class="n" cx="52" cy="50" r="26"/><circle class="n" cx="148" cy="50" r="26"/><circle class="m" cx="52" cy="50" r="13"/><circle class="m" cx="148" cy="50" r="13"/><circle class="n" cx="100" cy="104" r="74"/><ellipse class="m" cx="100" cy="128" rx="38" ry="30"/><ellipse class="k" cx="100" cy="114" rx="14" ry="10"/><circle class="k" cx="70" cy="92" r="8"/><circle class="k" cx="130" cy="92" r="8"/><path class="ln" style="stroke-width:5" d="M84 134q8 10 16 0 8 10 16 0"/>',
+  cat: '<path class="g" d="m34 24 44 26h44l44-26-4 76q6 74-62 74T38 100z"/><path class="m" d="m46 46 22 14-18 18zM154 46l-22 14 18 18z"/><ellipse class="f" cx="72" cy="98" rx="13" ry="15"/><ellipse class="f" cx="128" cy="98" rx="13" ry="15"/><ellipse class="k" cx="72" cy="98" rx="5" ry="12"/><ellipse class="k" cx="128" cy="98" rx="5" ry="12"/><path class="e" d="M90 118h20l-10 12z"/><path class="ln" style="stroke-width:4" d="M100 130v8m0 0q-10 12-20 2m20-2q10 12 20 2M58 126l-34-6M58 136l-32 8M142 126l34-6M142 136l32 8"/>',
+  fish: '<path class="b" d="M140 100q30-40 50-38-12 38 0 76-20 2-50-38z"/><path class="b" d="M12 104q42-62 96-52 34 8 52 50-20 46-56 54-52 6-92-52z"/><path class="w" d="M92 52q22 50 0 104l22-5q20-48 0-97z"/><circle class="w" cx="52" cy="92" r="13"/><circle class="k" cx="50" cy="92" r="7"/>',
+  boat: '<path class="b" d="M20 128h160l-26 44H46z"/><path class="g" d="M94 20h8v108h-8z"/><path class="d" d="M108 26q52 34 56 90h-56z"/><path class="a" d="M88 40v76H40q6-48 48-76z"/><path class="lw" style="stroke:var(--c1);stroke-width:9" d="M10 184q15-14 30 0t30 0 30 0 30 0 30 0 30 0"/>',
+  moon: '<path class="d" d="M128 22a82 82 0 1 0 50 112A74 74 0 0 1 128 22z"/><path class="ln" style="stroke-width:5" d="M54 104q10 10 20 0M96 124q10 10 20 0"/><path class="d" d="m160 50 6 14 15 2-11 10 3 15-13-8-14 8 3-15-11-10 15-2z"/>',
+  bird: '<path class="a" d="M36 104q0-62 60-62 52 0 56 56l36 22-40 10q-14 40-58 38-54-4-54-64z"/><path class="c" d="M88 98q46-8 62 24-30 32-62-24z"/><circle class="w" cx="74" cy="80" r="12"/><circle class="k" cx="72" cy="80" r="6"/><path class="d" d="M42 82 12 98l30 12z"/><path class="ln" style="stroke-width:5" d="M88 168v20M108 168v20"/>',
+  house: '<path class="m" d="M38 90h124v88H38z"/><path class="b" d="m100 20 88 76h-24l-64-54-64 54H12z"/><path class="b" d="M100 24 28 88h144z"/><path class="c" d="M84 126h34v52H84z"/><path class="a" d="M52 108h22v24H52zM128 108h22v24h-22z"/><circle class="d" cx="110" cy="152" r="4"/>',
+  car: '<path class="b" d="M14 108q0-18 24-22l20-36q4-8 14-8h52q10 0 18 10l26 34q20 4 20 24v28H14z"/><path class="w" d="M56 84 72 56h22v28zM104 56h20l20 28h-40z"/><circle class="k" cx="56" cy="142" r="23"/><circle class="k" cx="146" cy="142" r="23"/><circle class="g" cx="56" cy="142" r="10"/><circle class="g" cx="146" cy="142" r="10"/>',
+  flower: '<path class="f" d="M94 104h12v84H94z"/><path class="f" d="M100 160q34-34 56-18-16 34-56 18z"/><g class="e"><circle cx="100" cy="42" r="26"/><circle cx="138" cy="68" r="26"/><circle cx="124" cy="110" r="26"/><circle cx="76" cy="110" r="26"/><circle cx="62" cy="68" r="26"/></g><circle class="d" cx="100" cy="80" r="24"/>',
+  sun: '<g class="d"><circle cx="100" cy="100" r="52"/><path d="M92 10h16v28H92zM92 162h16v28H92zM10 92h28v16H10zM162 92h28v16h-28z"/><path d="M92 10h16v28H92zM92 162h16v28H92zM10 92h28v16H10zM162 92h28v16h-28z" transform="rotate(45 100 100)"/></g><circle class="k" cx="82" cy="92" r="6"/><circle class="k" cx="118" cy="92" r="6"/><path class="ln" d="M80 112q20 20 40 0"/>',
+  brush: '<path class="a" d="m24 158 96-96 20 20-96 96q-12 10-22 0-8-10 2-20z"/><path class="a" d="m96 72 34-34 38 38-34 34z"/><path class="w" d="m124 32 18-18 50 50-18 18z"/><path class="e" d="M138 16q2-14 14-10 4-10 14-4 10 4 6 12 12-2 14 8 8 2 6 12 8 8-2 14-8 8-14 0z"/><path class="ln" style="stroke:color-mix(in oklab, var(--ink) 26%, var(--paper));stroke-width:4" d="m132 40 18-18M146 54l18-18M160 68l18-18"/>',
+  shirt: '<path class="e" d="M66 30 14 60l18 42 24-10v82h88V92l24 10 18-42-52-30q-10 22-34 22T66 30z"/><path class="d" d="M56 110h88v16H56z"/><path class="lw" d="M66 30q10 22 34 22t34-22"/>',
+  bowl: '<path class="d" d="M46 84q10-34 54-34t54 34z"/><circle class="e" cx="78" cy="72" r="11"/><circle class="c" cx="104" cy="64" r="11"/><circle class="e" cx="128" cy="76" r="10"/><path class="a" d="M18 88h164q-4 62-56 78H74Q22 150 18 88z"/><path class="ln" style="stroke:var(--ink);stroke-width:8" d="m150 84 26-54"/><ellipse class="g" cx="178" cy="26" rx="12" ry="17" transform="rotate(26 178 26)"/><path class="w" d="M36 104h128l-4 12H40z"/>',
+  shoe: '<path class="b" d="M20 62q26 12 50-4l40 46 52 16q24 8 24 34H18q-8-46 2-92z"/><path class="w" d="M16 148h172v10q0 10-10 10H26q-10 0-10-10z"/><path class="lw" d="m74 92 22-14M88 106l20-14M104 116l16-15"/><circle class="d" cx="44" cy="112" r="14"/>',
+  bag: '<path class="ln" style="stroke:var(--c6);stroke-width:12" d="M74 44q0-26 26-26t26 26"/><path class="f" d="M38 84q0-46 62-46t62 46v82q0 14-14 14H52q-14 0-14-14z"/><path class="w" d="M56 112h88v48H56z"/><path class="d" d="M56 112h88v12H56zM92 118h16v18H92z"/><path class="lw" d="M66 78h68"/>',
+  blocks: '<path class="a" d="M16 104h76v76H16z"/><path class="b" d="M106 104h76v76h-76z"/><path class="d" d="M60 20h76v76H60z"/><circle class="w" cx="54" cy="142" r="20"/><path class="w" d="m144 122 22 40h-44zM80 40h36v36H80z"/>',
+  bath: '<g class="w"><circle cx="70" cy="82" r="22"/><circle cx="104" cy="74" r="26"/><circle cx="136" cy="84" r="20"/><circle cx="122" cy="40" r="10"/><circle cx="84" cy="34" r="7"/></g><path class="a" d="M12 92h176v12q0 56-48 60H60q-48-4-48-60z"/><path class="g" d="M54 160h16v20H54zM130 160h16v20h-16z"/><path class="d" d="M144 78q0-22 18-22 14 0 14 14h12l-10 10q0 12-12 12h-22z"/><circle class="k" cx="164" cy="68" r="3"/>',
+  bed: '<path class="n" d="M12 44h16v136H12zM172 92h16v88h-16z"/><path class="n" d="M12 142h176v18H12z"/><path class="w" d="M30 96h50v46H30z"/><path class="c" d="M66 108q0-18 18-18h70q20 0 20 20v34H66z"/><circle class="m" cx="58" cy="94" r="18"/><path class="ln" style="stroke-width:4" d="M48 94q4 4 8 0M62 94q4 4 8 0"/><path class="d" d="m116 104 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z"/>',
+  swing: '<path class="ln" style="stroke:var(--c2);stroke-width:11" d="M20 178 52 26h96l32 152"/><path class="ln" style="stroke-width:5" d="M82 28 70 128M122 28l-12 100"/><path class="d" d="M58 124h66v14H58z"/><path class="f" d="M8 174h184v12H8z"/>',
+  tablet: '<path class="k" d="M20 40h160q10 0 10 10v100q0 10-10 10H20q-10 0-10-10V50q0-10 10-10z"/><path class="a" d="M24 54h152v92H24z"/><path class="w" d="m84 74 44 26-44 26z"/>',
+  star: '<path class="d" d="m100 14 26 56 60 8-44 42 11 60-53-29-53 29 11-60-44-42 60-8z"/><circle class="k" cx="82" cy="98" r="6"/><circle class="k" cx="118" cy="98" r="6"/><path class="ln" d="M82 116q18 16 36 0"/>'
+};
+const pic = (n, cls = '') => `<svg class="pic ${cls}" viewBox="0 0 200 200" aria-hidden="true">${ART[n]}</svg>`;
+const TICK = '<svg class="big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 5 5L20 6"/></svg>', HOME = '<svg class="big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v10h12V10"/></svg>', BACK = '<svg class="big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7"/></svg>', LOCK = '<i data-ui-icon="lock sm"></i>';
+/* The voice of the device reads a few words. It stops itself when the next thing is pressed */
+const voice = { on: true }; let nodding;
+function speak(text, el) {
+  clearTimeout(nodding); $$('.is-said').forEach(x => x.classList.remove('is-said')); if (el) { void el.offsetWidth; el.classList.add('is-said'); nodding = setTimeout(() => el.classList.remove('is-said'), 1100); }
+  document.documentElement.dataset.said = text;
+  if (!voice.on || !('speechSynthesis' in window)) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-AU'; u.rate = .9; speechSynthesis.speak(u); } catch { /* no voice on this device: the picture still nods */ }
+}
+/* The gate for grown-ups: a sum a child of this age cannot do. Three wrong answers close it for half a minute */
+const gate = { kind: 'sum', wrong: 0, until: 0 };
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'], some = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+function ask() {
+  if (gate.kind === 'words') { const d = [some(1, 9), some(0, 9), some(0, 9)]; gate.answer = d.join(''); $('#g-q').textContent = `Type ${d.map(n => WORDS[n]).join(', ')}`; }
+  else { const a = some(6, 9), b = some(6, 9); gate.answer = String(a * b); $('#g-q').textContent = `What is ${a} × ${b}?`; }
+  $('#g-a').value = '';
+}
+function openGate(then, by) {
+  let d = $('#gate'); if (!d) { document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog gate" id="gate" aria-labelledby="g-t"><form method="dialog" id="g-f"><button class="rd" type="button" id="g-back" aria-label="Back to the pictures">${BACK}</button><div class="g-in"><h2 id="g-t">For grown-ups</h2><label for="g-a" id="g-q"></label><div class="g-row"><input class="ui-input ui-input--xl" id="g-a" inputmode="numeric" autocomplete="off" maxlength="4" aria-describedby="g-e"><button class="ui-btn ui-btn--primary ui-btn--xl">Open</button></div><p class="ui-error" id="g-e" role="alert"></p></div></form></dialog>`); d = $('#gate');
+    $('#g-back').onclick = () => d.close(); d.addEventListener('close', () => gate.by?.focus?.({ preventScroll: true }));
+    $('#g-f').addEventListener('submit', e => { e.preventDefault(); const v = $('#g-a').value.trim(); if (v === gate.answer) { gate.wrong = 0; gate.by = null; d.close(); gate.then(); return; }
+      gate.wrong++; if (gate.wrong >= 3) { gate.wrong = 0; gate.until = Date.now() + 30000; rest(); return; } ask(); $('#g-e').textContent = v ? 'That was not right. Here is a new one.' : 'Type the answer first.'; $('#g-a').focus(); }); }
+  gate.then = then; gate.by = by; $('#g-e').textContent = ''; d.showModal(); rest(); if (!$('#g-a').disabled) { ask(); $('#g-a').focus(); }
+  speak('This is for grown-ups. Press the arrow to go back.');
+}
+function rest() { const d_ = $('#g-f'), left = Math.ceil((gate.until - Date.now()) / 1000), off = left > 0; $('#g-a').disabled = $('#g-f .ui-btn').disabled = off; clearTimeout(gate.tick); if (off) { if (!d_.contains(document.activeElement) || document.activeElement === $('#g-a')) $('#g-back').focus(); $('#g-q').textContent = 'Three wrong answers'; $('#g-e').textContent = `Try again in ${left} seconds.`; gate.tick = setTimeout(rest, 1000); } else if ($('#g-q').textContent === 'Three wrong answers') { $('#g-e').textContent = ''; ask(); $('#g-a').focus(); } }
+const ALL = { shirt: 'Get dressed', bowl: 'Breakfast', brush: 'Brush teeth', shoe: 'Shoes on', bag: 'Take your bag', blocks: 'Tidy up', bath: 'Bath', book: 'Story', bed: 'Go to bed', swing: 'Playground', cat: 'Feed the cat', tablet: 'Tablet' };
+const PLAN = { day: ['shirt', 'bowl', 'brush', 'shoe', 'bag'], night: ['blocks', 'bath', 'brush', 'book', 'bed'] }; let w = 'day', done = { day: [], night: [] };
+$('.tk').innerHTML = TICK; $('[data-w=day]').innerHTML = pic('sun'); $('[data-w=night]').innerHTML = pic('moon');
+function draw() {
+  const D = done[w], T = PLAN[w].filter(p => !D.includes(p)); $$('#when button').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === w)); $('#h').textContent = w === 'day' ? "Mia's morning" : "Mia's evening";
+  $('#todo').innerHTML = T.length ? T.map((p, i) => `<button type="button" class="tile" data-p="${p}" ${i ? '' : 'aria-current="step"'}>${pic(p)}<span class="cap">${ALL[p]}</span></button>`).join('') : `<div class="won">${pic('star')}<span>All done</span></div>`;
+  $('#put').innerHTML = D.map(p => `<button type="button" data-p="${p}" aria-label="${ALL[p]}, done. Put it back">${pic(p)}</button>`).join('');
+}
+/* The picture flies from where it was to where it is now, so nobody has to look for it */
+function move(p, change) {
+  const from = $(`[data-p="${p}"]`).getBoundingClientRect(); change(); draw(); const el = $(`[data-p="${p}"]`), to = el.getBoundingClientRect();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) el.animate([{ transformOrigin: '0 0', transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`, zIndex: 5 }, { transformOrigin: '0 0', transform: 'none', zIndex: 5 }], { duration: 420, easing: 'cubic-bezier(.3, 0, .2, 1)' });
+  ui.settle($('#todo'), 500);
+}
+$('#todo').addEventListener('click', e => { const b = e.target.closest('.tile'); if (!b) return; const p = b.dataset.p; move(p, () => done[w].push(p)); const n = $('#todo .tile'); (n || $('#h')).focus({ preventScroll: true }); speak(n ? `${ALL[p]}, done. Next: ${n.textContent}` : 'All done. Well done, Mia.', n || $('.won')); });
+$('#put').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const p = b.dataset.p; move(p, () => { done[w] = done[w].filter(x => x !== p); }); $(`#todo [data-p="${p}"]`).focus({ preventScroll: true }); speak(ALL[p]); });
+$('#when').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; w = b.dataset.w; draw(); speak(w === 'day' ? 'Good morning' : 'Good evening', b); });
+let order = []; function choose() { $('#grid').innerHTML ||= Object.entries(ALL).map(([p, n]) => `<button type="button" data-p="${p}">${pic(p)}<span>${n}</span><b hidden></b></button>`).join(''); $$('#grid button').forEach(b => { const n = order.indexOf(b.dataset.p); b.setAttribute('aria-pressed', n >= 0); $('b', b).hidden = n < 0; $('b', b).textContent = n + 1; }); const ok = $('#ok'); ok.disabled = !order.length; ok.textContent = order.length === 1 ? 'Show this picture' : `Show these ${order.length || ''} pictures`.replace('  ', ' '); }
+$('#grid').addEventListener('click', e => { const p = e.target.closest('button')?.dataset.p; if (!p) return; if (order.includes(p)) order = order.filter(x => x !== p); else if (order.length < 6) order.push(p); else ui.toast('Six pictures are enough for one part of the day'); choose(); });
+$('#edit').onclick = e => openGate(() => { order = [...PLAN[w]]; choose(); $('#pick').showModal(); ui.settle($('#pick')); }, e.currentTarget);
+$('#ok').onclick = () => { PLAN[w] = order; done[w] = done[w].filter(p => order.includes(p)); $('#pick').close(); draw(); $('#h').focus({ preventScroll: true }); };
+document.addEventListener('ui:state', () => { const s = ui.state; w = s === 'evening' ? 'night' : 'day'; done = { day: s === 'nothing-done-yet' ? [] : s === 'all-done' ? [...PLAN.day] : ['shirt', 'bowl'], night: ['blocks'] }; draw(); if (s === 'choose-pictures') queueMicrotask(() => { order = [...PLAN.day]; choose(); $('#pick').showModal(); }); });
+</script>
+</body>
+</html>

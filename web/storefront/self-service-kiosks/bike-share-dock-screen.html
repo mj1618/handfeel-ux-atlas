@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bike share dock screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* A machine's screen: large type, large targets, one question at a time */
+.k { min-height: 100dvh; padding: 24px; display: grid; gap: 24px; max-width: 1240px; margin: 0 auto; grid-template-columns: minmax(0, 1fr); }
+.k.has-machine { grid-template-columns: minmax(0, 1fr) 340px; }
+.k-screen { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; display: flex; flex-direction: column; min-width: 0; min-height: min(700px, calc(100dvh - 48px)); }
+.k-head { display: flex; align-items: center; gap: 12px; padding: 12px 12px 0 32px; min-height: 60px; color: var(--text-muted); font-size: 16px; }
+.k-head > span:first-child { flex: 1; min-width: 0; }
+.k-main { flex: 1; padding: 12px 32px 24px; min-width: 0; }
+.k-main h1 { font-size: 32px; line-height: 1.2; font-weight: 600; margin: 0 0 8px; letter-spacing: -.01em; text-wrap: balance; }
+.k-main h1:focus { outline: none; } .k-main > h1 + :not(.k-sub) { margin-top: 20px; }
+.k-sub { font-size: 20px; line-height: 1.4; color: var(--text-muted); margin: 0 0 24px; }
+.k-foot { display: flex; gap: 12px; align-items: center; padding: 16px 32px 24px; position: sticky; bottom: 0; background: var(--surface); border-radius: 0 0 16px 16px; z-index: 2; }
+.k-foot:empty { display: none; }
+.k-foot .is-end { margin-inline-start: auto; }
+.k-btn { font-size: 20px; min-height: 64px; height: auto; padding: 12px 28px; border-radius: 12px; white-space: normal; text-align: center; }
+.k-btn--quiet { min-height: 48px; font-size: 16px; padding: 8px 16px; border-radius: 10px; white-space: normal; height: auto; }
+.k-machine { background: var(--surface-2); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; min-width: 0; }
+.k-machine[hidden] { display: none; }
+.k-machine > p { margin: 0; color: var(--text); text-align: center; font-size: 16px; }
+.k-lines { list-style: none; margin: 0; padding: 0; font-size: 20px; }
+.k-lines li { display: flex; gap: 16px; justify-content: space-between; padding: 14px 0; border-top: 1px solid var(--line); }
+.k-lines li:first-child { border-top: 0; }
+.k-lines li > :last-child { flex: none; }
+.k-note { display: flex; gap: 12px; align-items: flex-start; font-size: 18px; margin: 0 0 20px; }
+.k-note svg { flex: none; margin-top: 3px; }
+.k-note--bad { color: var(--bad); } .k-note--good { color: var(--good); }
+/* the card reader */
+.k-reader { appearance: none; border: 0; background: none; padding: 0; width: 200px; max-width: 100%; border-radius: 20px; cursor: pointer; display: grid; gap: 14px; justify-items: center; font-size: 18px; font-weight: 600; }
+.k-reader svg { width: 100%; height: auto; display: block; }
+.k-reader:disabled { cursor: default; color: var(--text-muted); font-weight: 400; }
+.k-reader:not(:disabled) .rd-wave { animation: k-wave 1.8s infinite; }
+.rd-body { fill: var(--strong); } .rd-face { fill: color-mix(in oklab, var(--strong) 82%, var(--on-strong)); } .rd-wave { stroke: var(--on-strong); fill: none; stroke-width: 5; stroke-linecap: round; }
+@keyframes k-wave { 50% { opacity: .35; } }
+/* number pad */
+.k-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 340px; }
+.k-pad button { min-height: 68px; font-size: 26px; height: auto; border-radius: 12px; font-variant-numeric: tabular-nums; }
+.k-cells { display: flex; gap: 8px; margin: 0 0 20px; }
+.k-cells span { width: 48px; height: 60px; border: 1px solid var(--line-field); border-radius: 10px; display: grid; place-items: center; font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.k-cells span.is-next { border: 2px solid var(--accent); } .k-cells.is-bad span { border-color: var(--bad); }
+.k-cells i { width: 8px; }
+@media (max-width: 860px) {
+  .k { padding: 0; gap: 0; } .k.has-machine { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; }
+  .k-screen { border: 0; border-radius: 0; min-height: 0; } .k-foot { border-radius: 0; }
+  .k-machine { border-radius: 0; padding: 16px; gap: 12px; }
+}
+@media (max-width: 640px) {
+  .k-head > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .k-head { padding: 8px 8px 0 16px; } .k-main { padding: 8px 16px 16px; } .k-foot { padding: 12px 16px 16px; }
+  .k-main h1 { font-size: 26px; } .k-sub { font-size: 18px; margin-bottom: 16px; }
+  .k-btn { font-size: 18px; min-height: 56px; padding: 10px 18px; } .k-lines { font-size: 18px; }
+  .k-reader { width: 128px; } .k-pad { max-width: none; } .k-pad button { min-height: 58px; }
+  .k-cells { gap: 6px; } .k-cells span { flex: 1; width: auto; max-width: 48px; height: 54px; font-size: 24px; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .k-reader .rd-wave { animation: none !important; } }
+.k, .k.has-machine { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; } .k-screen { min-height: 440px; }
+.bikes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .bikes button { min-height: 190px; height: auto; border-radius: 16px; display: grid; justify-items: start; align-content: center; gap: 4px; padding: 20px 28px; font-size: 26px; font-weight: 600; white-space: normal; text-align: start; } .bikes svg { width: 110px; height: auto; margin-bottom: 8px; } .bikes small { font-size: 18px; font-weight: 400; color: var(--text-muted); line-height: 1.35; } .bikes button:disabled small { color: var(--text-muted); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 32px; align-items: center; }
+.code { font-size: 104px; line-height: 1.05; font-weight: 600; letter-spacing: .12em; margin: 4px 0 12px; font-variant-numeric: tabular-nums; }
+.k-machine { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px; padding: 20px 24px; }
+.docks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; } .dock { appearance: none; border: 0; background: none; width: 100%; padding: 0; display: grid; justify-items: center; gap: 4px; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; border-radius: 10px; } .dock:not(:disabled) { cursor: pointer; }
+.dock .bay { width: 100%; height: 104px; display: grid; align-items: end; justify-items: center; } .dock .bay svg { height: 100px; width: 100%; } .post { width: 100%; max-width: 62px; min-height: 40px; border-radius: 8px; background: var(--strong); color: var(--on-strong); display: grid; place-items: center; } .dock small { font-size: 14px; font-weight: 400; min-height: 20px; color: var(--text); white-space: nowrap; }
+.dock.is-on .post { background: var(--primary); color: var(--on-primary); outline: 4px solid var(--accent); outline-offset: 3px; } .dock.is-green .post { background: var(--good); color: var(--surface); outline-color: var(--good); }
+.keys { width: 212px; background: var(--strong); color: var(--on-strong); border-radius: 14px; padding: 14px; display: grid; gap: 10px; } .keys p { margin: 0; font-size: 15px; display: flex; justify-content: space-between; } .keys .dots { font-size: 22px; letter-spacing: .2em; min-height: 30px; font-weight: 600; } .keys div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .keys button { min-height: 56px; border: 0; border-radius: 10px; background: color-mix(in oklab, var(--strong) 78%, var(--on-strong)); color: var(--on-strong); font-size: 24px; font-weight: 600; cursor: pointer; } .keys button:focus-visible { outline: 3px solid var(--on-strong); }
+.light { width: 16px; height: 16px; border-radius: 50%; background: color-mix(in oklab, var(--strong) 60%, var(--on-strong)); display: inline-block; } .light.is-red { background: color-mix(in oklab, var(--bad) 70%, var(--on-strong)); } .light.is-green { background: color-mix(in oklab, var(--good) 60%, var(--on-strong)); }
+.near { font-size: 20px; }
+@media (max-width: 860px) { .k-screen { min-height: 0; } .k-machine { grid-template-columns: minmax(0, 1fr); padding: 12px 16px 16px; gap: 14px; } .docks { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; } .dock .bay { height: 58px; } .dock .bay svg { height: 56px; } .post { min-height: 34px; } .keys { width: 100%; } .split { grid-template-columns: minmax(0, 1fr); gap: 12px; } .split .k-reader { margin: 0 auto; } }
+@media (max-width: 640px) { .bikes { gap: 12px; } .bikes button { min-height: 170px; padding: 14px; font-size: 20px; } .bikes svg { width: 76px; } .bikes small { font-size: 15px; } .code { font-size: 62px; } .k-foot { flex-wrap: wrap; } .dock small { font-size: 14px; } }
+</style>
+</head>
+<body>
+<main class="k" id="k">
+  <section class="k-screen" aria-label="Screen of the machine">
+    <div class="k-head" id="k-head"></div>
+    <div class="k-main" id="k-main"></div>
+    <div class="k-foot" id="k-foot"></div>
+  </section>
+  <aside class="k-machine" id="k-machine" aria-label="The machine" hidden></aside>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="idle" data-ui-strict aria-labelledby="idle-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="idle-t">Still there?</h2></div>
+  <div class="ui-dialog__body"><p style="font-size:18px;margin:0">Everything here is cleared in <b class="ui-num" id="idle-n">20</b> seconds.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn k-btn--quiet" data-ui-close="reset">Clear it now</button><button class="ui-btn ui-btn--primary k-btn--quiet" data-ui-close autofocus>Yes, carry on</button></div>
+</dialog>
+<script>
+const el = (id) => document.getElementById(id);
+const money = (n) => ui.money(n);
+const acts = {};          // what each data-do does
+let viewNow = '', homeView = '', jobs = [];
+const later = (ms, fn) => { const t = setTimeout(fn, ms); jobs.push(t); return t; };
+const stopJobs = () => { jobs.forEach((t) => { clearTimeout(t); clearInterval(t); }); jobs = []; };
+const btn = (what, words, kind = '', more = '') => `<button class="ui-btn k-btn ${kind}" data-do="${what}" ${more}>${words}</button>`;
+
+// Draws one screen. The same view drawn again keeps the focus; a new view starts at its heading.
+function show(v) {
+  const key = document.activeElement?.dataset?.do, fresh = v.view !== viewNow, first = !viewNow;
+  el('k-head').innerHTML = `<span>${v.head ?? place}</span><span id="k-aside">${v.aside ?? ''}</span>${v.view === homeView ? '' : '<button class="ui-btn ui-btn--ghost k-btn--quiet" data-do="reset">Start over</button>'}`;
+  el('k-main').innerHTML = (v.title ? `<h1 tabindex="-1">${v.title}</h1>` : '') + (v.sub ? `<p class="k-sub">${v.sub}</p>` : '') + (v.body ?? '');
+  el('k-foot').innerHTML = v.foot ?? '';
+  const m = el('k-machine'); m.hidden = !v.machine; m.innerHTML = v.machine ?? '';
+  el('k').classList.toggle('has-machine', !!v.machine);
+  viewNow = v.view;
+  if (first) return;
+  if (fresh) { scrollTo(0, 0); el('k-main').querySelector('h1')?.focus({ preventScroll: true }); ui.settle(el('k-foot')); ui.settle(el('k-main')); }
+  else if (key) { const same = document.querySelector(`#k [data-do="${CSS.escape(key)}"]:not(:disabled)`); (same || el('k-main').querySelector('h1'))?.focus({ preventScroll: true }); }
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]'); if (!b || b.disabled || b.getAttribute('aria-disabled') === 'true') return;
+  const [name, ...arg] = b.dataset.do.split(':'); acts[name]?.(arg.join(':'), b);
+});
+// digits on a real keyboard work the number pad too
+document.addEventListener('keydown', (e) => {
+  if (!acts.key || e.metaKey || e.ctrlKey || e.altKey || el('idle').open || !document.querySelector('[data-do="key:1"]')) return;
+  if (/^\d$/.test(e.key)) acts.key(e.key); else if (e.key === 'Backspace') { e.preventDefault(); acts.key('back'); }
+});
+const pad = () => `<div class="k-pad" role="group" aria-label="Number pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button class="ui-btn" data-do="key:${n}">${n}</button>`).join('')}<span></span><button class="ui-btn" data-do="key:0">0</button><button class="ui-btn" data-do="key:back" aria-label="Delete the last digit">${ui.icon('arrow-left')}</button></div>`;
+const cells = (text, parts, bad) => { let i = 0; return `<div class="k-cells ${bad ? 'is-bad' : ''}" role="img" aria-label="${text.length ? `Typed ${[...text].join(' ')}` : 'Nothing typed yet'}">${parts.map((n) => Array.from({ length: n }, () => { const c = text[i] ?? '', next = i === text.length; i++; return `<span class="${next ? 'is-next' : ''}">${c}</span>`; }).join('')).join('<i></i>')}</div>`; };
+const reader = (words = 'Hold your card here', on = true) => `<button class="k-reader" data-do="card" ${on ? '' : 'disabled'}><svg viewBox="0 0 200 170" aria-hidden="true"><rect class="rd-body" width="200" height="170" rx="22"/><rect class="rd-face" x="18" y="18" width="164" height="134" rx="12"/><g class="rd-wave"><path d="M76 64a34 34 0 0 1 0 42"/><path d="M94 52a54 54 0 0 1 0 66"/><path d="M112 40a74 74 0 0 1 0 90"/></g></svg><span>${words}</span></button>`;
+
+// Nobody has touched it for a minute: ask, then wipe it for the next person
+let quiet = 0, left = 20; const noIdle = new Set();
+['pointerdown', 'keydown'].forEach((t) => addEventListener(t, () => { quiet = 0; }, true));
+function askIdle() { left = 20; el('idle-n').textContent = left; ui.open('idle'); }
+setInterval(() => {
+  if (window.hf?.paused || window.hf?.preview) return;
+  if (el('idle').open) { left -= 1; el('idle-n').textContent = Math.max(left, 0); if (left <= 0) ui.close('idle', 'reset'); return; }
+  if (viewNow !== homeView && !noIdle.has(viewNow) && ++quiet >= 60) askIdle();
+}, 1000);
+el('idle').addEventListener('close', () => { quiet = 0; if (el('idle').returnValue === 'reset') acts.reset(); });
+
+const place = 'Harrow Street bike station'; homeView = 'pick';
+const bikeSide = (el2) => `<svg viewBox="0 0 110 66" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="44" r="18"/><circle cx="88" cy="44" r="18"/><path d="M22 44l16-26h32l18 26M38 18l14 26h-30M52 44l18-26M34 10h12M70 18l-3-11h11"/>${el2 ? '<path d="M56 22l-6 10h8l-5 10" stroke="var(--accent)"/>' : ''}</svg>`;
+const bikeFront = (e, broken) => `<svg viewBox="0 0 40 80" aria-hidden="true" fill="none" stroke="${broken ? 'var(--text-muted)' : 'var(--text)'}" stroke-width="4" stroke-linecap="round"><path d="M6 14h28M20 14v22"/><rect x="15" y="36" width="10" height="42" rx="5"/>${e ? '<path d="M22 18l-6 9h8l-5 9" stroke="var(--accent)" stroke-width="3.5"/>' : ''}</svg>`;
+const start = () => ['c', '', 'c', 'x', 'c', 'e', 'c', '', 'c', 'e', 'c', ''].map((k) => ({ k, bat: k === 'e' ? 80 : 0 }));
+const KIND = { c: ['Classic bike', 4.5, '$4.50 for 45 minutes'], e: ['Electric bike', 4.5, '$4.50 and $0.30 a minute'] };
+const CODE = '23113';
+let o; const fresh = () => { o = { d: start(), at: -1, kind: 'c', typed: '', light: '', min: 5 }; o.d[9].bat = 55; }; fresh();
+const count = (k) => o.d.filter((x) => x.k === k).length;
+const pickBest = (k) => { let b = -1; o.d.forEach((x, i) => { if (x.k === k && (b < 0 || x.bat > o.d[b].bat)) b = i; }); return b; };
+function docks() {
+  const inCode = ['code', 'wrong'].includes(viewNext), giving = viewNext === 'riding';
+  return `<ul class="docks" aria-label="Docks">${o.d.map((x, i) => { const on = o.at === i && viewNext !== 'pick', green = on && o.light === 'green', can = green || (giving && !x.k) || (!giving && o.light !== 'green' && (x.k === 'c' || x.k === 'e') && (!inCode || x.k === o.kind)); const say = x.k === 'c' ? 'classic bike' : x.k === 'e' ? `electric bike, ${x.bat} % charged` : x.k === 'x' ? 'out of order' : 'empty'; return `<li><button class="dock ${on ? 'is-on' : ''} ${green ? 'is-green' : ''}" data-do="dock:${i}" ${can ? '' : 'disabled'} aria-label="Dock ${i + 1}, ${say}${green ? ', unlocked, pull the bike out' : ''}" ${on ? 'aria-current="true"' : ''}><span class="bay">${x.k ? bikeFront(x.k === 'e', x.k === 'x') : ''}</span><span class="post">${i + 1}</span><small>${x.k === 'e' ? `${x.bat} %` : x.k === 'x' ? 'Broken' : giving && !x.k ? 'Free' : ''}</small></button></li>`; }).join('')}</ul>${inCode || o.light === 'green' ? `<div class="keys" role="group" aria-label="Keys on dock ${o.at + 1}"><p><span>Dock ${o.at + 1}</span><span class="light ${o.light ? `is-${o.light}` : ''}" role="img" aria-label="${o.light === 'green' ? 'Green light' : o.light === 'red' ? 'Red light' : 'Light off'}"></span></p><p class="dots">${o.light === 'green' ? 'Unlocked' : (o.typed || '').padEnd(5, '·')}</p><div>${[1, 2, 3].map((n) => `<button data-do="k:${n}" ${o.light === 'green' ? 'disabled' : ''}>${n}</button>`).join('')}</div></div>` : ''}`;
+}
+let viewNext = 'pick'; const put = (v) => { viewNext = v.view; show({ ...v, machine: docks() }); };
+const near = (w) => `<ul class="k-lines near"><li><span>Central Library, 3 min walk</span><b>${w === 'bikes' ? '9 bikes' : '6 free docks'}</b></li><li><span>Ferry terminal, 6 min walk</span><b>${w === 'bikes' ? '14 bikes' : '11 free docks'}</b></li></ul>`;
+const name = () => KIND[o.kind][0].toLowerCase();
+const views = {
+  pick() {
+    const c = count('c'), e = count('e'); if (!c && !e) return put({ view: 'pick', title: 'No bikes here right now', sub: 'These stations have some.', body: near('bikes') });
+    put({ view: 'pick', title: 'Take a bike', body: `<div class="bikes">${['c', 'e'].map((k) => `<button class="ui-btn" data-do="kind:${k}" ${count(k) ? '' : 'disabled'}>${bikeSide(k === 'e')}${KIND[k][0]}<small>${KIND[k][2]}<br>${count(k) ? `${count(k)} here` : 'None here now'}</small></button>`).join('')}</div>`, foot: btn('help', 'My bike does not lock') });
+  },
+  pay() { put({ view: 'pay', title: `${KIND[o.kind][0]}, dock ${o.at + 1}`, sub: `${KIND[o.kind][2]}${o.kind === 'e' ? `. Charged ${o.d[o.at].bat} %, good for about ${Math.round(o.d[o.at].bat * 0.5)} km` : ', then $0.20 a minute'}.`, body: `<div class="split"><ul class="k-lines"><li><span>Held on your card until the bike is back</span><b class="ui-num">$50.00</b></li><li><span>Return it to</span><b>Any station</b></li></ul>${reader(o.busy ? 'Checking your card' : `Hold your card here`, !o.busy)}</div>`, foot: btn('home', 'Back') }); },
+  code(bad) { put({ view: bad ? 'wrong' : 'code', title: bad ? 'Red light: that was not the code' : `Type this on dock ${o.at + 1}`, body: `<p class="code" aria-label="${[...CODE].join(' ')}">${CODE}</p><p class="k-sub" style="margin:0">${bad ? `Type it again on dock ${o.at + 1}. Red twice? Try another ${name()}.` : `The keys are on the dock itself. It opens any ${name()} here for 5 minutes.`}</p>`, foot: btn('print', o.print ? `${ui.icon('check')}Printed` : 'Print the code', '', o.print ? 'aria-disabled="true"' : '') }); },
+  green() { put({ view: 'green', title: `Green light: pull the bike out of dock ${o.at + 1}`, sub: 'Take the handlebar and pull it straight back.' }); },
+  riding() { put({ view: 'riding', title: 'Have a good ride', sub: 'Bring it back to any station. Push it into a free dock until the light is green.', foot: btn('reset', 'Done', 'ui-btn--primary') }); },
+  returned() { put({ view: 'returned', title: 'Your bike is back', sub: `Green light on dock ${o.at + 1}. The $50.00 on your card is free again.`, foot: btn('reset', 'Done', 'ui-btn--primary') }); },
+  full() { put({ view: 'full', title: 'No free dock here', sub: 'Hold the card you paid with to the reader for 15 more minutes, free of charge.', body: `<div class="split">${near('docks')}${reader(o.more ? '15 minutes added' : 'Hold your card here', !o.more)}</div>`, foot: btn('home', 'Back') }); },
+  help() { put({ view: 'help', title: 'Is the light on the dock green?', sub: 'Then the bike is locked, and you have stopped paying.', body: `<p class="k-sub">No green light? Pull the bike back and push it in harder, or use another dock. Still nothing? Call us: we stop the clock while you talk.</p>`, foot: btn('home', 'Back') + btn('call', `${ui.icon('phone')}Call for help`, 'is-end') + btn('nodock', 'There is no free dock') }); },
+};
+Object.assign(acts, {
+  reset() { stopJobs(); fresh(); views.pick(); }, home() { acts.reset(); }, kind(k) { o.kind = k; o.at = pickBest(k); views.pay(); }, help() { views.help(); }, call() { ui.toast('Calling 24-hour help', { kind: 'info' }); }, nodock() { o.d.forEach((x) => { if (!x.k) x.k = 'c'; }); views.full(); }, print() { o.print = true; views.code(); },
+  card() { if (viewNow === 'full') { o.more = true; return views.full(); } o.busy = true; views.pay(); later(1000, () => { o.busy = false; views.code(); }); },
+  dock(i) { i = +i; const x = o.d[i];
+    if (viewNow === 'riding') { x.k = o.kind; x.bat = 40; o.at = i; o.light = ''; return views.returned(); }
+    if (viewNow === 'green') { x.k = ''; o.light = ''; o.at = -1; return views.riding(); }
+    o.at = i; if (['code', 'wrong'].includes(viewNow)) { o.typed = ''; o.light = ''; return views.code(); } o.kind = x.k; views.pay(); },
+  k(n) { if (o.typed.length > 4) return; o.light = ''; o.typed += n; views.code(viewNow === 'wrong' && o.typed.length < 5); if (o.typed.length === 5) later(500, () => { const ok = o.typed === CODE; o.typed = ''; o.light = ok ? 'green' : 'red'; ok ? views.green() : views.code(true); }); },
+});
+addEventListener('keydown', (e) => { if (/^[123]$/.test(e.key) && !el('idle').open && document.querySelector('[data-do="k:1"]:not(:disabled)')) acts.k(e.key); });
+document.addEventListener('ui:state', () => {
+  stopJobs(); fresh(); const s = ui.state; if (s === 'default') return views.pick(); if (s === 'no-bikes') { o.d.forEach((x) => { if (x.k !== 'x') x.k = ''; }); return views.pick(); } if (s === 'docks-full') return acts.nodock(); if (s === 'does-not-lock') return views.help();
+  o.kind = 'c'; o.at = 6; if (s === 'pay') return views.pay(); if (s === 'code') return views.code(); if (s === 'wrong-code') { o.light = 'red'; return views.code(true); } o.light = 'green'; if (s === 'unlocked') return views.green(); o.light = ''; o.d[6].k = ''; o.at = -1; if (s === 'riding') return views.riding(); });
+</script>
+</body>
+</html>

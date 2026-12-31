@@ -91,3 +91,4 @@ One column. What happens then and the field for the number come after the form.
 - [Removal notice with appeal](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/removal-notice-and-appeal.md): “Your post was removed”: which words, which rule, who decided, fix it or object.
 - [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md): See what is kept about me, change what it is used for, and get a copy or have it deleted.
 - [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
+- Alternative to [Removal request (takedown notice)](https://mj1618.github.io/handfeel-ux-atlas/index/types/stolen-content-and-likeness/removal-request.md) in Stolen work and fake videos of you: Confirm, sign and choose now or in 7 days. The letter they will get is written beside it.

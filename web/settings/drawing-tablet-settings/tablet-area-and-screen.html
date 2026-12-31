@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablet area and screen mapping</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); font-size: var(--fs-14); line-height: var(--lh-14); }
+  h1, h2, h3, p, figure { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); }
+  .box { max-width: 1080px; margin: 0 auto; padding: 28px 32px; display: grid; gap: 20px; } .box > * { min-width: 0; }
+  @media (max-width: 859px) { .box { padding: 16px; gap: 16px; } h1 { font-size: 22px; } }
+  .say { display: flex; gap: 8px 16px; align-items: center; flex-wrap: wrap; min-height: 44px; } .say p { flex: 1 1 260px; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .say .bad { color: var(--warn); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; align-items: end; } .two h2 { font-size: var(--fs-16); margin-bottom: 10px; } .two > * { min-width: 0; }
+  .tab { position: relative; aspect-ratio: 224 / 140; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface-2); touch-action: none; } .area { position: absolute; border: 2px solid var(--accent); background: color-mix(in oklab, var(--accent) 10%, var(--surface)); border-radius: 4px; cursor: move; } .area:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .hd { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); } .hd::before { content: ""; position: absolute; inset: -14px; } .hd[data-h="nw"] { left: -9px; top: -9px; cursor: nwse-resize; } .hd[data-h="ne"] { right: -9px; top: -9px; cursor: nesw-resize; } .hd[data-h="sw"] { left: -9px; bottom: -9px; cursor: nesw-resize; } .hd[data-h="se"] { right: -9px; bottom: -9px; cursor: nwse-resize; }
+  .o { position: absolute; left: 50%; top: 50%; border: 3px solid var(--text); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; } .o.bad { border-color: var(--warn); }
+  .scr { position: relative; display: flex; gap: 4px; } .mon { flex: 1; aspect-ratio: 16 / 9; border: 1px solid var(--line-field); border-radius: 6px; background: var(--surface-2); display: flex; align-items: flex-end; padding: 8px 10px; color: var(--text-muted); font: inherit; font-size: var(--fs-13); text-align: left; cursor: pointer; } .mon.on { background: color-mix(in oklab, var(--accent) 10%, var(--surface)); border: 2px solid var(--accent); color: var(--text); } .one .mon { }
+  .set { display: grid; grid-template-columns: repeat(2, auto) 1fr; gap: 16px 32px; align-items: end; border-top: 1px solid var(--line); padding-top: 20px; } .set .ui-field { margin: 0; } .size { display: flex; gap: 12px; } .size .ui-field { width: 116px; } .set .ui-choice { align-self: center; }
+  @media (max-width: 859px) { .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } .set { grid-template-columns: minmax(0, 1fr); } .say p { font-size: 18px; } .tab { margin-inline: 9px; } }
+</style>
+</head>
+<body>
+<main class="box">
+  <h1>Tablet area and screen</h1>
+  <div class="say"><p id="say" aria-live="polite"></p><button class="ui-btn ui-btn--primary" type="button" id="fix">Match the screen’s shape</button></div>
+  <div class="two"><section aria-labelledby="t1"><h2 id="t1">Part of the tablet you draw on</h2><div class="tab" id="tab"><div class="area" id="area" tabindex="0" role="group" aria-label="Drawing area. Arrows move it, Shift and arrows change its size."><span class="hd" data-h="nw"></span><span class="hd" data-h="ne"></span><span class="hd" data-h="sw"></span><span class="hd" data-h="se"></span><span class="o" id="o1"></span></div></div></section>
+  <section aria-labelledby="t2"><h2 id="t2">Screen it reaches</h2><div class="scr" id="scr"><button type="button" class="mon" data-s="1">Screen 1</button><button type="button" class="mon" data-s="2">Screen 2</button><span class="o" id="o2"></span></div></section></div>
+  <div class="set"><div class="ui-field"><span class="ui-label" id="sl">The pen reaches</span><span class="ui-segment" role="group" aria-labelledby="sl" id="reach"><button type="button" aria-pressed="true" data-value="1">Screen 1</button><button type="button" aria-pressed="false" data-value="2">Screen 2</button><button type="button" aria-pressed="false" data-value="both">Both</button></span></div>
+    <div class="size"><div class="ui-field"><label class="ui-label" for="w">Width</label><div class="ui-control"><input class="ui-input ui-input--num" id="w" inputmode="numeric"><span class="ui-control__affix">mm</span></div></div><div class="ui-field"><label class="ui-label" for="h">Height</label><div class="ui-control"><input class="ui-input ui-input--num" id="h" inputmode="numeric"><span class="ui-control__affix">mm</span></div></div></div>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="keep"><span>Keep the screen’s shape</span></label></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), TW = 224, TH = 140, MIN = 40; let a = { x: 0, y: 0, w: TW, h: TH }, reach = '1', keep = false;
+const ratio = () => (reach === 'both' ? 32 / 9 : 16 / 9), cl = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+function fitTo() { const r = ratio(); let w = a.w, h = w / r; if (h > a.h + .01 && a.h * r >= MIN && a.h * r <= TW) { h = a.h; w = h * r; } if (h > TH) { h = TH; w = h * r; } const cx = a.x + a.w / 2, cy = a.y + a.h / 2; a = { w, h, x: cl(cx - w / 2, 0, TW - w), y: cl(cy - h / 2, 0, TH - h) }; }
+function show() {
+  const s = $('area').style; s.left = a.x / TW * 100 + '%'; s.top = a.y / TH * 100 + '%'; s.width = a.w / TW * 100 + '%'; s.height = a.h / TH * 100 + '%';
+  const tw = $('tab').clientWidth, C = Math.min(48, a.h * .55), d = C / TW * tw; $('o1').style.width = $('o1').style.height = d + 'px';
+  const mons = [...$('scr').querySelectorAll('.mon')]; mons.forEach((m) => { const on = reach === 'both' || m.dataset.s === reach; m.classList.toggle('on', on); m.setAttribute('aria-pressed', on); });
+  const box = $('scr').getBoundingClientRect(), on = mons.filter((m) => m.classList.contains('on')).map((m) => m.getBoundingClientRect()), L = Math.min(...on.map((r) => r.left)), R = Math.max(...on.map((r) => r.right)), sw = R - L, sh = on[0].height, o = $('o2').style; o.width = C / a.w * sw + 'px'; o.height = C / a.h * sh + 'px'; o.left = (L + R) / 2 - box.left + 'px'; o.top = '50%';
+  const k = ratio() / (a.w / a.h), off = Math.abs(k - 1) > .02, pc = Math.round(Math.abs(k > 1 ? k - 1 : 1 / k - 1) * 100), t = !off ? 'Circles stay round' : `Circles come out ${pc >= 100 ? `${(k > 1 ? k : 1 / k).toFixed(1)} times` : `${pc} %`} too ${k > 1 ? 'wide' : 'tall'}`; if ($('say').textContent !== t) $('say').textContent = t; $('say').classList.toggle('bad', off); $('o2').classList.toggle('bad', off); $('fix').hidden = !off;
+  for (const [id, v] of [['w', a.w], ['h', a.h]]) if (document.activeElement !== $(id)) $(id).value = Math.round(v); $('keep').checked = keep; for (const b of $('reach').children) b.setAttribute('aria-pressed', b.dataset.value === reach);
+}
+let drag = null; $('area').addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); $('area').focus({ focusVisible: false }); $('area').setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY, a: { ...a }, h: e.target.dataset.h }; });
+$('area').addEventListener('pointermove', (e) => { if (!drag) return; const k = TW / $('tab').clientWidth, dx = (e.clientX - drag.x) * k, dy = (e.clientY - drag.y) * k, b = drag.a, h = drag.h; if (!h) { a.x = cl(b.x + dx, 0, TW - b.w); a.y = cl(b.y + dy, 0, TH - b.h); return show(); }
+  const west = h.includes('w'), north = h.includes('n'), maxW = west ? b.x + b.w : TW - b.x, maxH = north ? b.y + b.h : TH - b.y; let w = cl(b.w + (west ? -dx : dx), MIN, maxW), q = cl(b.h + (north ? -dy : dy), MIN * .5, maxH); if (keep) { q = w / ratio(); if (q > maxH) { q = maxH; w = q * ratio(); } }
+  a = { w, h: q, x: west ? b.x + b.w - w : b.x, y: north ? b.y + b.h - q : b.y }; show(); });
+const end = () => { drag = null; }; $('area').addEventListener('pointerup', end); $('area').addEventListener('pointercancel', end);
+$('area').addEventListener('keydown', (e) => { const d = { ArrowLeft: [-2, 0], ArrowRight: [2, 0], ArrowUp: [0, -2], ArrowDown: [0, 2] }[e.key]; if (!d) return; e.preventDefault(); if (e.shiftKey) size(a.w + (keep && d[1] ? d[1] * ratio() : d[0]), a.h + d[1], d[0] ? 'w' : 'h'); else { a.x = cl(a.x + d[0], 0, TW - a.w); a.y = cl(a.y + d[1], 0, TH - a.h); show(); } });
+function size(w, h, by) { w = cl(w, MIN, TW); h = cl(h, MIN * .5, TH); if (keep) { if (by === 'h') w = h * ratio(); else h = w / ratio(); if (h > TH) { h = TH; w = h * ratio(); } if (w > TW) { w = TW; h = w / ratio(); } } a = { w, h, x: cl(a.x, 0, TW - w), y: cl(a.y, 0, TH - h) }; show(); }
+for (const id of ['w', 'h']) $(id).addEventListener('change', () => { const v = parseFloat($(id).value); if (v > 0) size(id === 'w' ? v : a.w, id === 'h' ? v : a.h, id); $(id).value = Math.round(a[id]); });
+$('keep').addEventListener('change', () => { keep = $('keep').checked; if (keep) fitTo(); show(); });
+$('fix').addEventListener('click', () => { const was = { a: { ...a }, keep }; keep = true; fitTo(); show(); $('keep').focus(); ui.toast('The area now has the shape of the screen', { action: 'Undo', onAction() { a = was.a; keep = was.keep; show(); } }); });
+const setReach = (v) => { reach = v; if (keep) { a.w = Math.max(a.w, TW * .9); a.x = 0; fitTo(); } show(); }; $('reach').addEventListener('ui:change', (e) => setReach(e.detail.value)); $('scr').addEventListener('click', (e) => { const m = e.target.closest('.mon'); if (m) setReach(m.dataset.s); });
+new ResizeObserver(show).observe($('tab'));
+document.addEventListener('ui:state', () => { const s = ui.state; reach = s === 'both-screens' ? 'both' : '1'; keep = s === 'same-shape' || s === 'small-area'; a = s === 'small-area' ? { x: 56, y: 38, w: 112, h: 63 } : { x: 0, y: 0, w: TW, h: TH }; if (s === 'same-shape') fitTo(); show(); });
+show();
+</script>
+</body>
+</html>

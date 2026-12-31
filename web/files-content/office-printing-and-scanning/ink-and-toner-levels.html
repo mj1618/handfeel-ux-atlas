@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ink and toner levels</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  main.ui-page { margin-inline: auto; } h1[tabindex]:focus { outline: 0; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; padding-top: 16px; border-top: 1px dashed var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+  .dot { flex: none; width: 18px; height: 18px; border: 3px solid var(--text-muted); border-radius: 50%; } .dot.is-on { border-color: var(--good); background: var(--good); } .dot.is-wait { border-style: dashed; border-color: var(--accent); } .dot.is-bad { border-color: var(--bad); background: var(--bad); border-radius: 3px; } .dot.is-warn { border-color: var(--warn); background: var(--warn); border-radius: 3px; }
+  .big { min-height: 56px; font-size: var(--fs-16); }
+  /* ink is shown in the colour of the ink, in every theme */
+  .c { --ink: #00a0d6; } .m { --ink: #d6197f; } .y { --ink: #f5d000; } .k { --ink: #2b2b2e; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 24px; min-height: 64px; } .head > div { flex: 1 1 320px; min-width: 0; } h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; } .head p { margin: 4px 0 0; }
+  .inks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; } .ink { display: grid; justify-items: center; gap: 4px; text-align: center; min-width: 0; } .tube { position: relative; width: 100%; max-width: 132px; height: 220px; margin-bottom: 8px; overflow: hidden; border: 2px solid var(--line-field); border-radius: 10px; background: var(--surface); } .tube i { position: absolute; inset: auto 0 0; background: var(--ink); border-top: 2px solid var(--line-field); transition: height .5s var(--ease-out); } .tube u { position: absolute; left: 0; right: 0; bottom: 10%; border-top: 2px dashed var(--text-muted); } .tube.is-none { border-style: dashed; display: grid; place-items: center; font-size: var(--fs-32); color: var(--text-muted); }
+  .ink b { font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; } .ink span { font-size: var(--fs-14); } .ink small { font-size: var(--fs-13); color: var(--text-muted); min-height: 36px; } .ink.is-low b, .ink.is-low small { color: var(--bad); } .ink.is-sent small { color: var(--text); }
+  @media (max-width: 640px) { .inks { gap: 10px; } .tube { height: 150px; } .ink small { overflow-wrap: anywhere; } .head .ui-btn { width: 100%; } .ink b { font-size: var(--fs-20); } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:760px">
+  <span class="ui-segment" role="group" aria-label="Printer" id="who" style="justify-self:start"><button data-value="0" aria-pressed="true">2nd floor</button><button data-value="1" aria-pressed="false">Reception</button><button data-value="2" aria-pressed="false">Warehouse</button></span>
+  <div class="head"><div><h1 id="h" role="status"></h1><p id="p"></p></div><button class="ui-btn ui-btn--primary big" id="order" data-ui-dialog="buy"></button></div>
+  <ul class="inks" id="inks"></ul>
+  <p class="ui-small ui-muted" style="margin:0">Levels are estimates by the printer. The dashed line is 10%, a good time to order.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="buy" aria-labelledby="bt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><dl class="ui-dl ui-dl--rows"><div><dt>Fits</dt><dd id="fits"></dd></div><div><dt>Lasts</dt><dd>About 2,300 pages</dd></div><div><dt>Arrives</dt><dd>Tomorrow, Tuesday 29 December</dd></div></dl><div class="ui-field"><label class="ui-label" for="q">How many</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="q" type="number" min="1" max="6" value="1"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" data-ui-close="yes" id="pay"></button></div></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state, N = { c: 'Cyan', m: 'Magenta', y: 'Yellow', k: 'Black' }, DAY = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const P = [{ name: '2nd floor', day: 70, v: { c: [62, 1430], m: [48, 1100], y: [6, 140], k: [35, 1220] }, sent: {} }, { name: 'Reception', day: 20, v: { c: [81, 1860], m: [77, 1770], y: [70, 1610], k: [54, 1890] }, sent: {} }, { name: 'Warehouse', day: 45, v: { k: [23, 800] }, sent: {} }];
+  let at = 0; if (S === 'ordered') P[0].sent.y = 1; if (S === 'empty') P[0].v.k = [0, 0]; if (S === 'all-fine') P[0].v.y = [58, 1330]; if (S === 'level-unknown') P[0].v.m = [null, null];
+  const when = (n, d) => { const x = Math.floor(n / d); return x < 1 ? 'today' : x < 6 ? `on ${DAY[x]}` : `in ${x < 14 ? `${x} days` : `${Math.round(x / 7)} weeks`}`; };
+  const worst = (p) => Object.keys(p.v).filter((k) => p.v[k][0] !== null).sort((a, b) => (!!p.sent[a] - !!p.sent[b]) || p.v[a][1] - p.v[b][1])[0];
+  function draw() {
+    const p = P[at], k = worst(p), [pc, n] = p.v[k], name = N[k], sent = p.sent[k], late = Object.keys(p.v).find((x) => p.v[x][0] !== null && p.v[x][0] <= 10), unknown = Object.keys(p.v).find((x) => p.v[x][0] === null), low = pc <= 10 && !sent;
+    $('h').textContent = low ? (pc === 0 ? `${name} is empty` : `${name} runs out ${when(n, p.day)}`) : late ? `${N[late]} is ordered` : 'Enough of everything';
+    $('p').textContent = low ? (pc === 0 ? 'This printer cannot print until it is changed.' : `About ${n} pages left, at ${p.day} pages a day.`) : late ? `Arrives tomorrow, Tuesday. Then ${name.toLowerCase()} is next, ${when(n, p.day)}.` : `${name} is the first to run out, ${when(n, p.day)}.`; if (unknown && !low) $('p').textContent += ` ${N[unknown]} does not report a level.`;
+    $('order').textContent = `Order ${name.toLowerCase()}`; $('order').classList.toggle('ui-btn--primary', low); $('order').dataset.k = k;
+    $('inks').innerHTML = Object.keys(p.v).map((x) => { const [a, b] = p.v[x], no = a === null; return `<li class="ink ${x} ${a !== null && a <= 10 && !p.sent[x] ? 'is-low' : ''} ${p.sent[x] ? 'is-sent' : ''}"><div class="tube ${no ? 'is-none' : ''}">${no ? '?' : `<i style="height:${a}%"></i><u></u>`}</div><span>${N[x]}</span><b>${no ? 'Not known' : `${a}%`}</b><small>${p.sent[x] ? `${p.sent[x]} on the way, here Tuesday` : no ? 'Cartridge of another maker' : a === 0 ? 'Change it now' : `about ${b.toLocaleString('en-AU')} pages`}</small></li>`; }).join('');
+  }
+  const pay = () => { $('pay').textContent = `Order for ${ui.money(94 * (+$('q').value || 1))}`; };
+  $('buy').addEventListener('ui:open', () => { const k = $('order').dataset.k; $('bt').textContent = `Order ${N[k].toLowerCase()} toner`; $('fits').textContent = `${P[at].name} printer`; $('q').value = 1; pay(); }); $('q').addEventListener('input', pay); $('q').addEventListener('change', pay);
+  $('buy').addEventListener('close', () => { if ($('buy').returnValue !== 'yes') return; const p = P[at], k = $('order').dataset.k; p.sent[k] = +$('q').value || 1; draw(); ui.toast(`${N[k]} ordered, arrives Tuesday`, { action: 'Undo', ms: 10000, onAction() { delete p.sent[k]; draw(); } }); });
+  $('who').addEventListener('ui:change', (e) => { at = +e.detail.value; draw(); });
+  draw();
+});
+</script>
+</body>
+</html>

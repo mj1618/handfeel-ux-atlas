@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copied text, sentence beside sentence</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .wrap { max-width: 1160px; margin: 0 auto; padding: 28px 32px 0; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: flex-start; } h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .head p { margin: 4px 0 0; overflow-wrap: anywhere; } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.jump { display: flex; align-items: center; gap: 4px; margin: 20px 0 0; } .jump p { margin: 0 8px 0 0; min-width: 0; } .key { margin-left: auto; display: flex; gap: 16px; align-items: center; } .key span::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 6px; border-radius: 3px; vertical-align: -2px; } .key .k1::before { background: color-mix(in oklab, var(--c2) 30%, var(--surface)); } .key .k2::before { background: color-mix(in oklab, var(--c4) 16%, var(--surface)); border-bottom: 2px solid var(--c4); }
+.two { display: grid; grid-template-columns: 1fr 1fr; margin-top: 12px; border-top: 1px solid var(--line-press); } .col { min-width: 0; padding: 16px 32px 40px 0; } .col + .col { padding: 16px 0 40px 32px; border-left: 1px solid var(--line); }
+.col > p.by { margin: 0 0 12px; overflow-wrap: anywhere; } .text { font-size: var(--fs-16); line-height: 28px; max-width: 58ch; } .text p { margin: 0 0 16px; }
+.hit { padding: 3px 1px; border: 0; background: color-mix(in oklab, var(--c2) 24%, var(--surface)); color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; } .hit.near { background: color-mix(in oklab, var(--c4) 16%, var(--surface)); }
+.hit.near i { font-style: normal; border-bottom: 2px solid var(--c4); } .hit.is-on { outline: 2px solid var(--text); outline-offset: 1px; } .hit:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.mine-now { display: none; } .ans { margin: 20px 0 0; }
+@media (max-width: 760px) { .wrap { padding: 20px 16px 0; } .key { display: none; } .two { display: block; } .col:first-child { display: none; } .col + .col { padding: 16px 0 24px; border: 0; } .acts { width: 100%; } .acts .ui-btn { flex: 1 1 auto; } .jump { margin-top: 16px; } .jump p { flex: 1; }
+  .mine-now { display: block; position: sticky; bottom: 0; margin: 0 -16px; padding: 12px 16px 16px; background: var(--surface); border-top: 1px solid var(--line-press); min-height: 116px; } .mine-now b { display: block; font-size: var(--fs-13); } .mine-now p { margin: 4px 0 0; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="head"><div><h1 id="ttl"></h1><p class="ui-muted" id="sub"></p></div><div class="acts" id="acts"></div></div>
+  <div class="ans" id="ans" hidden></div>
+  <div class="jump"><p aria-live="polite" id="pos"></p><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" data-ui-tip="Match before" data-ui-key="k" data-ui-tip-key="k"><i data-ui-icon="chevron-up"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" data-ui-tip="Next match" data-ui-key="j" data-ui-tip-key="j"><i data-ui-icon="chevron-down"></i></button><div class="key ui-small"><span class="k1">Same</span><span class="k2">Reworded</span></div></div>
+  <div class="two"><section class="col" aria-label="Your text"><p class="by"><b>Yours</b> <span class="ui-small ui-muted">Published 4 February 2026</span></p><div class="text" id="mine"></div></section><section class="col" aria-label="Their text"><p class="by"><b>Theirs</b> <span class="ui-small ui-muted" id="by"></span></p><div class="text" id="theirs"></div></section></div>
+  <div class="mine-now" id="now"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), E = ui.escape;
+// [text, number of the match, or nothing]; a list per paragraph
+const MINE = [[['A plate rarely breaks in the middle.', 1], ['It breaks at the rim, because that is where the box gets hit.', 2], ['So the rim is what you wrap first.', 3]], [['Stand plates on their edge, never flat.', 4], ['Put a finger of space between each one and fill it with crumpled paper.', 5], ['We tried this with 200 parcels last winter.'], ['Three plates broke.']], [['Close the box and shake it gently.', 6], ['If you hear anything move, open it and add more paper.', 7], ['Write “This side up” on two sides, not on the lid.', 8]]];
+const THEIRS = [[['Sending crockery by post is a worry for many shops.'], ['A plate rarely breaks in the middle.', 1], ['It breaks at the rim, because that is where the box gets hit.', 2], ['The rim is therefore what you should wrap first.', 3]], [['Stand plates on their edge, never flat.', 4], ['Leave a finger of space between each one and fill it with crumpled newspaper.', 5], ['Bubble wrap is fine as well.']], [['Close the box and shake it gently.', 6], ['If you hear anything move, open it and add more paper.', 7], ['Write “This side up” on two sides, not on the lid.', 8]]];
+const flat = t => Object.fromEntries(t.flat().filter(x => x[1]).map(([s, n]) => [n, s])), M = flat(MINE), T = flat(THEIRS), total = 8, near = n => M[n] !== T[n];
+function diff(a, b) { // words of b that are not in a, in order
+  const A = a.split(' '), B = b.split(' '), L = Array.from({ length: A.length + 1 }, () => Array(B.length + 1).fill(0)), w = x => x.toLowerCase().replace(/\W/g, '');
+  for (let i = A.length; i--;) for (let j = B.length; j--;) L[i][j] = w(A[i]) === w(B[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  let i = 0, out = []; for (let j = 0; j < B.length;) { if (i < A.length && w(A[i]) === w(B[j])) { out.push(E(B[j])); i++; j++; } else if (i < A.length && L[i + 1][j] >= L[i][j + 1]) i++; else { out.push(`<i>${E(B[j])}</i>`); j++; } } return out.join(' ');
+}
+const html = (t, other) => t.map(p => `<p>${p.map(([s, n]) => n ? `<span role="button" tabindex="0" class="hit${near(n) ? ' near' : ''}" data-n="${n}" aria-label="${E(s)} ${near(n) ? 'Reworded' : 'Same'}">${near(n) ? diff(other[n], s) : E(s)}</span>` : E(s)).join(' ')}</p>`).join('');
+$('mine').innerHTML = html(MINE, T); $('theirs').innerHTML = html(THEIRS, M);
+let cur = 1;
+function go(n, by) { cur = (n + total - 1) % total + 1; document.querySelectorAll('.hit').forEach(h => { const on = +h.dataset.n === cur; h.classList.toggle('is-on', on); on ? h.setAttribute('aria-current', 'true') : h.removeAttribute('aria-current'); });
+  $('pos').innerHTML = `Match <b>${cur}</b> of ${total}`; $('now').innerHTML = `<b>${near(cur) ? 'You wrote' : 'The same words in yours'}</b><p>${near(cur) ? diff(T[cur], M[cur]).replaceAll('<i>', '<mark>').replaceAll('</i>', '</mark>') : E(M[cur])}</p>`;
+  if (by) $('theirs').querySelector(`[data-n="${cur}"]`).scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+$('next').onclick = () => go(cur + 1, 1); $('prev').onclick = () => go(cur - 1, 1);
+document.addEventListener('click', e => { const h = e.target.closest('.hit'); if (h) go(+h.dataset.n); });
+document.addEventListener('keydown', e => { const h = e.target.closest?.('.hit'); if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); go(+h.dataset.n); } });
+function say(kind) { const t = { remove: ['Removal asked today', 'We look at the page every day and tell you when the text is gone.'], link: ['Asked for a link to yours today', 'We tell you when your name and a link appear on the page.'], ok: ['Allowed', 'You are not asked about this page again.'] }[kind];
+  $('acts').hidden = true; $('ans').hidden = false; $('ans').innerHTML = `<div class="ui-alert">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title" tabindex="-1" id="at">${t[0]}</p><p>${t[1]}</p></div><button class="ui-btn ui-btn--sm" id="undo">Undo</button></div>`; $('at').focus(); $('at').style.outline = 'none'; $('undo').onclick = () => { $('ans').hidden = true; $('acts').hidden = false; $('acts').firstElementChild.focus(); }; }
+$('acts').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) say(b.dataset.k); });
+document.addEventListener('ui:state', () => { const s = ui.state, credit = s === 'names-you';
+  $('ttl').textContent = '8 of your 10 sentences are on their page'; $('by').textContent = credit ? 'Shop Letter, 22 December, “first published by Priya Raghunathan”' : 'Shop Letter, 22 December 2026';
+  $('sub').innerHTML = credit ? '<a class="ui-link" href="#p">shopletter.example/packing-plates</a> names you and links to your text.' : '<a class="ui-link" href="#p">shopletter.example/packing-plates</a> does not name you.';
+  if (credit) $('ttl').textContent = '8 sentences are yours, and they say so';
+  $('acts').innerHTML = credit ? '<button class="ui-btn ui-btn--primary" data-k="ok">It is allowed</button><button class="ui-btn" data-k="remove">Ask for removal</button>' : '<button class="ui-btn ui-btn--primary" data-k="remove">Ask for removal</button><button class="ui-btn" data-k="link">Ask for a link</button><button class="ui-btn" data-k="ok">It is allowed</button>';
+  go(s === 'reworded' ? 5 : 1); if (s === 'asked') say('remove');
+  if (s === 'text-gone') { $('ttl').textContent = 'The copied text is gone'; $('sub').innerHTML = 'Their page changed on 27 December. Below is what we saved on 22 December.'; $('acts').innerHTML = '<button class="ui-btn ui-btn--primary" data-k="ok">Close this case</button>'; } });
+document.addEventListener('click', e => { if (e.target.closest('a[href="#p"]')) { e.preventDefault(); ui.toast('This would open their page in a new tab'); } });
+</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test request form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 1080px; margin-inline: auto; }
+.grid { width: 100%; border-collapse: collapse; }
+.grid th { text-align: left; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); padding: 0 6px 8px; vertical-align: bottom; }
+.grid td { padding: 8px 6px; border-top: 1px solid var(--line); }
+.grid .t { text-align: center; width: 76px; }
+.grid th.t label { display: grid; justify-items: center; gap: 6px; cursor: pointer; }
+.grid td.t label { display: inline-grid; place-items: center; min-width: 40px; min-height: 36px; cursor: pointer; }
+.grid td.t span { display: none; }
+.grid td.b { width: 130px; } .grid td.x { width: 40px; }
+.grid th:first-child, .grid td:first-child { padding-left: 0; }
+.more { margin-top: 4px; }
+.when { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; max-width: 760px; align-items: start; }
+.send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.done { max-width: 560px; }
+.num { font-size: var(--fs-32); line-height: 1.2; font-weight: var(--fw-strong); }
+@media (max-width: 760px) {
+  .grid thead { display: none; }
+  .grid, .grid tbody { display: block; }
+  .grid tr { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .grid td { border: 0; padding: 0; }
+  .grid td.n { flex: 1 1 100%; } .grid td.b { flex: 1 1 calc(100% - 60px); width: auto; } .grid td.x { width: 44px; }
+  .grid tr { position: relative; }
+  .grid td.t { width: auto; order: 5; }
+  .grid td.t label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); }
+  .grid td.t span { display: inline; }
+  .when { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .send .ui-btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <form id="form" class="ui-stack ui-stack--lg" novalidate>
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>New test request</h1></div>
+      <p class="ui-pagehead__lead">From Wattle Creek Dairy to Harrow Food Lab</p></header>
+    <section>
+      <table class="grid"><thead><tr><th>Sample</th><th>Batch</th></tr></thead><tbody id="rows"></tbody></table>
+      <p class="ui-error" id="rowerr" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+      <button class="ui-btn more" type="button" id="add"><i data-ui-icon="plus"></i>Add a sample</button>
+    </section>
+    <section class="when">
+      <div class="ui-field"><label class="ui-label" for="why">Reason</label>
+        <span class="ui-select"><select id="why"><option>Routine check</option><option>Customer complaint</option><option>New recipe</option><option>Repeat of an earlier test</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="due">Results needed by</label>
+        <div class="ui-control" data-ui-date id="duebox"><input class="ui-input" id="due" data-value="2027-01-04" data-min="2026-12-28" aria-describedby="dueh"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div>
+        <p class="ui-help" id="dueh"></p></div>
+      <div class="ui-field" id="wrongf" hidden><label class="ui-label" for="wrong">What was wrong?</label><input class="ui-input" id="wrong" placeholder="Sour taste, opened on the day of purchase"></div>
+    </section>
+    <div class="send"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send request</button><span id="sum" class="ui-muted" aria-live="polite"></span></div>
+    <p class="ui-small ui-muted">Example data. The days per test are made up.</p>
+  </form>
+  <section class="done ui-stack" id="done" hidden>
+    <div><h1 class="ui-title" tabindex="-1" style="outline:0">Request sent. Write this number on the parcel:</h1><p class="num ui-num">R-1207</p></div>
+    <dl class="ui-dl ui-dl--rows" id="recap"></dl>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary"><i data-ui-icon="printer"></i>Print the parcel slip</button><button class="ui-btn" id="again">Ask for the same tests again</button></div>
+  </section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+// Example limits, made up for this demo
+const TESTS = [
+  { id: 'ph', name: 'pH', unit: '', lo: 4.0, hi: 4.6, dp: 2, days: 0 },
+  { id: 'fat', name: 'Fat', unit: '%', lo: 3.2, hi: 3.8, dp: 1, days: 1 },
+  { id: 'pro', name: 'Protein', unit: '%', lo: 4.0, hi: null, dp: 1, days: 1 },
+  { id: 'sol', name: 'Total solids', unit: '%', lo: 14.0, hi: 16.5, dp: 1, days: 1 },
+  { id: 'col', name: 'Coliforms', unit: 'CFU/g', lo: null, hi: 10, dp: 0, days: 2 }];
+const SAMPLES = [
+  { id: 'S-4181', name: 'Natural yoghurt 1 kg', batch: 'YN-2212', r: { ph: 4.31, fat: 3.5, pro: 4.4, sol: 15.2, col: 2 } },
+  { id: 'S-4182', name: 'Natural yoghurt 1 kg', batch: 'YN-2213', r: { ph: 4.28, fat: 3.1, pro: 4.3, sol: 14.6, col: 1 } },
+  { id: 'S-4183', name: 'Natural yoghurt 1 kg', batch: 'YN-2214', r: { ph: 4.35, fat: 3.4, pro: 4.5, sol: 15.0, col: 0 } },
+  { id: 'S-4184', name: 'Natural yoghurt 5 kg pail', batch: 'YP-0871', r: { ph: 4.40, fat: 3.6, pro: 4.4, sol: 15.4, col: 4 } },
+  { id: 'S-4185', name: 'Natural yoghurt 5 kg pail', batch: 'YP-0872', r: { ph: 4.37, fat: 3.5, pro: 4.2, sol: 15.1, col: 40 } },
+  { id: 'S-4186', name: 'Natural yoghurt 1 kg, tub returned by a customer', batch: 'YN-2198', r: { ph: 3.82, fat: 3.4, pro: 4.4, sol: 14.9, col: 3 } }];
+const limitText = t => t.lo == null ? `at most ${t.hi}` : t.hi == null ? `at least ${t.lo.toFixed(t.dp > 1 ? 1 : t.dp)}` : `${t.lo.toFixed(1)} to ${t.hi.toFixed(1)}`;
+const verdict = (t, v) => v == null ? '' : t.lo != null && v < t.lo ? 'Too low' : t.hi != null && v > t.hi ? 'Too high' : '';
+const show = (t, v) => v == null ? '' : v.toFixed(t.dp);
+const rows = $('#rows'); let n = 0;
+$('.grid thead tr').insertAdjacentHTML('beforeend', TESTS.map(t => `<th class="t"><label>${t.name}<input class="ui-check" type="checkbox" data-all="${t.id}" aria-label="${t.name} for all samples"></label></th>`).join('') + '<th><span class="ui-sr">Remove</span></th>');
+function add(name, batch, tests, focus) {
+  n++;
+  const last = rows.lastElementChild;
+  tests = tests || (last ? TESTS.filter(t => $(`[data-t=${t.id}]`, last).checked).map(t => t.id) : TESTS.map(t => t.id));
+  rows.insertAdjacentHTML('beforeend', `<tr><td class="n"><input class="ui-input" data-f="name" aria-label="Sample ${n}, what it is" placeholder="What is it?" value="${esc(name || '')}"></td>
+    <td class="b"><input class="ui-input" data-f="batch" aria-label="Sample ${n}, batch" placeholder="Batch" value="${esc(batch || '')}"></td>
+    ${TESTS.map(t => `<td class="t"><label><input class="ui-check" type="checkbox" data-t="${t.id}" aria-label="${t.name}, sample ${n}" ${tests.includes(t.id) ? 'checked' : ''}><span aria-hidden="true">${t.name}</span></label></td>`).join('')}
+    <td class="x"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-x aria-label="Remove sample ${n}"><i data-ui-icon="x"></i></button></td></tr>`);
+  if (focus) $('[data-f=name]', rows.lastElementChild).focus();
+  update();
+}
+const day = d => `${ui.date.DAYS[d.getDay()]} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`;
+const D = d => ({ iso: ui.date.iso(d), text: day(d) });
+let earliest;
+function update() {
+  const used = new Set($$('[data-t]:checked', rows).map(c => c.dataset.t)), slow = TESTS.filter(t => used.has(t.id)).sort((a, b) => b.days - a.days)[0];
+  TESTS.forEach(t => { const all = $$(`[data-t=${t.id}]`, rows), on = all.filter(c => c.checked).length, h = $(`[data-all=${t.id}]`); h.checked = on && on === all.length; h.indeterminate = on > 0 && on < all.length; });
+  const s = rows.children.length, k = $$('[data-t]:checked', rows).length;
+  $('#sum').textContent = `${s} ${s === 1 ? 'sample' : 'samples'}, ${k} ${k === 1 ? 'test' : 'tests'}`;
+  earliest = slow ? D(ui.date.addDays(ui.date.today(), 1 + slow.days)) : null;
+  dueNote();
+}
+function dueNote() {
+  const v = $('#duebox').uiValue || $('#due').dataset.value, h = $('#dueh'), slow = earliest && v < earliest.iso;
+  h.className = slow ? 'ui-error' : 'ui-help';
+  $('#due').toggleAttribute('aria-invalid', !!slow); if (slow) $('#due').setAttribute('aria-invalid', 'true');
+  h.textContent = !earliest ? '' : slow ? `Too early for these tests. ${earliest.text} is the first day.` : `The first possible day is ${earliest.text}.`;
+}
+rows.addEventListener('change', update);
+document.addEventListener('change', e => { const t = e.target.dataset?.all; if (t) { $$(`[data-t=${t}]`, rows).forEach(c => c.checked = e.target.checked); update(); } });
+rows.addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (!b) return; const tr = b.closest('tr'), next = tr.nextSibling;
+  tr.remove(); if (!rows.children.length) add('', '', null, true); else $('[data-f=name]', rows.lastElementChild).focus(); update();
+  ui.toast('Sample removed', { action: 'Undo', onAction() { rows.insertBefore(tr, next); update(); } }); });
+$('#add').onclick = () => add('', '', null, true);
+$('#duebox').addEventListener('ui:change', dueNote);
+$('#why').onchange = () => $('#wrongf').hidden = $('#why').value !== 'Customer complaint';
+$('#form').onsubmit = e => {
+  e.preventDefault();
+  const bad = $$('tr', rows).map(tr => !$('[data-f=name]', tr).value.trim() ? [$('[data-f=name]', tr), 'Say what each sample is, for example Natural yoghurt 1 kg.'] : !$('[data-t]:checked', tr) ? [$('[data-t]', tr), `Tick at least one test for ${$('[data-f=name]', tr).value}.`] : null).filter(Boolean)[0];
+  $('#rowerr').hidden = !bad; $$('[aria-invalid]', rows).forEach(x => x.removeAttribute('aria-invalid'));
+  if (bad) { $('#rowerr span').textContent = bad[1]; bad[0].setAttribute('aria-invalid', 'true'); bad[0].focus(); return; }
+  if ($('#due').getAttribute('aria-invalid') === 'true') return $('#due').focus();
+  sent();
+};
+function sent() {
+  const d = $('#duebox').uiValue || '2027-01-04';
+  $('#recap').innerHTML = `<div><dt>Samples</dt><dd>${$('#sum').textContent}</dd></div><div><dt>Reason</dt><dd>${esc($('#why').value)}</dd></div><div><dt>Results by</dt><dd>${day(ui.date.fromIso(d))}</dd></div><div><dt>Next</dt><dd>Keep the samples cold. The courier comes today at 3 pm.</dd></div>`;
+  $('#form').hidden = true; $('#done').hidden = false; $('#done h1').focus(); scrollTo(0, 0);
+}
+$('#again').onclick = () => { $('#done').hidden = true; $('#form').hidden = false; $$('[data-f=batch]', rows).forEach(i => i.value = ''); $('[data-f=batch]', rows).focus(); };
+function start(s) {
+  rows.innerHTML = ''; n = 0; $('#form').hidden = false; $('#done').hidden = true;
+  if (s === 'empty') add('', '');
+  else { add('Natural yoghurt 1 kg', 'YN-2212', ['ph', 'fat', 'pro', 'sol', 'col']); add('Natural yoghurt 1 kg', 'YN-2213', ['ph', 'fat', 'pro', 'sol', 'col']); add('Natural yoghurt 5 kg pail', 'YP-0871', ['ph', 'fat', 'col']); }
+  queueMicrotask(() => { if (s === 'too-early') { $('#duebox').uiSet?.('2026-12-29'); $('#due').dataset.value = '2026-12-29'; dueNote(); } if (s === 'complaint') { $('#why').value = 'Customer complaint'; $('#wrongf').hidden = false; } if (s === 'sent') sent(); });
+}
+document.addEventListener('ui:state', () => start(ui.state));
+addEventListener('load', () => { if (ui.state === 'too-early') { $('#duebox').uiSet('2026-12-29'); dueNote(); } });
+</script>
+</body>
+</html>

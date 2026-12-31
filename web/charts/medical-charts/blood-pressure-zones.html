@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood pressure zones chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 300px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; font-variant-numeric: tabular-nums; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .plot { position: relative; min-width: 0; outline-offset: 4px; border-radius: var(--r-md); } .plot > svg { display: block; } .plot[tabindex] { cursor: crosshair; touch-action: pan-y; }
+  .ui-chart__tip { z-index: 4; pointer-events: none; width: max-content; max-width: 230px; } .ui-chart__tip p { margin: 0; color: var(--text-muted); } .ui-chart__tip b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; }
+  .t { font: 13px var(--font-ui); fill: var(--text-muted); font-variant-numeric: tabular-nums; } .t--k { fill: var(--text); font-weight: 600; } .t--m { text-anchor: middle; } .t--e { text-anchor: end; }
+  .rule { stroke: var(--text); stroke-width: 1; stroke-dasharray: 4 4; shape-rendering: crispEdges; } .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .key { display: inline-flex; align-items: center; gap: 6px; margin-right: var(--sp-4); } .key svg { flex: none; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4) var(--sp-4) var(--sp-6); } .head h1 { font-size: 22px; line-height: 28px; } }
+  /* this option */
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--sp-8); align-items: start; } #plot { height: 460px; }
+  .z { stroke: var(--surface); stroke-width: 2; } .z--high { fill: color-mix(in oklab, var(--bad) 24%, var(--surface)); } .z--raised { fill: color-mix(in oklab, var(--warn) 22%, var(--surface)); } .z--ideal { fill: color-mix(in oklab, var(--good) 22%, var(--surface)); } .z--low { fill: color-mix(in oklab, var(--info) 18%, var(--surface)); }
+  .zn { font: 600 14px var(--font-ui); fill: var(--text); } .zr { font: 13px var(--font-ui); fill: var(--text); } .d { fill: var(--text); stroke: var(--surface); stroke-width: 1.5; } .d--old { fill: var(--surface); stroke: var(--text); } .is-off { opacity: .16; }
+  .zones { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; } .zones button { width: 100%; min-height: 48px; display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-3); border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .zones button:hover { background: var(--wash-1); } .zones button[aria-pressed=true] { background: var(--wash-accent); } .zones i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--line-field); } .zones b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; }
+  .zones .z--high { background: color-mix(in oklab, var(--bad) 24%, var(--surface)); } .zones .z--raised { background: color-mix(in oklab, var(--warn) 22%, var(--surface)); } .zones .z--ideal { background: color-mix(in oklab, var(--good) 22%, var(--surface)); } .zones .z--low { background: color-mix(in oklab, var(--info) 18%, var(--surface)); }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } #plot { height: 380px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div></header>
+  <div class="two"><div class="plot" id="plot" aria-label="Blood pressure readings by zone"></div>
+    <div><ul class="zones" id="zones" aria-label="Zones"></ul><p class="foot" style="margin-top:var(--sp-4)"><span class="key"><svg width="12" height="12" aria-hidden="true"><circle class="d" cx="6" cy="6" r="5"/></svg>Last 7 days</span><span class="key"><svg width="12" height="12" aria-hidden="true"><circle class="d d--old" cx="6" cy="6" r="4.5"/></svg>Before</span></p></div></div>
+  <p class="foot">Example data, not medical advice.</p>
+</main>
+
+<script>
+  /* One invented patient of a clinic, Marion Kessler, 64. All four kinds of chart belong to her. Every value is made by rule. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), f1 = (n) => n.toFixed(1), mean = (a) => a.reduce((t, x) => t + x, 0) / a.length;
+  const dayText = (d, long) => `${ui.date.DAYS[d.getDay()].slice(0, long ? 9 : 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`, short = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+  const clock = (min) => { const m = Math.round(min), h = Math.floor(m / 60) % 24; return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; }, hour = (h) => `${h % 12 || 12} ${h % 24 < 12 ? 'am' : 'pm'}`;
+  const random = (seed) => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  /* A chart is drawn at its real width, so its words keep their size on a phone. */
+  function chart(el, draw) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('aria-hidden', 'true'); el.prepend(svg); let last = 0;
+    const paint = () => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; svg.setAttribute('width', w); svg.setAttribute('height', h); svg.innerHTML = draw(w, h); last = w; el.dispatchEvent(new Event('painted')); };
+    new ResizeObserver(() => { if (el.clientWidth !== last) paint(); }).observe(el); return paint;
+  }
+
+  /* Reading values: a mouse reads, a press keeps the value, arrow keys walk from one to the next. One stop for Tab. */
+  function reader(el, { count, near, at, html, text, page = 7 }) {
+    const tip = document.createElement('div'); tip.className = 'ui-chart__tip'; tip.hidden = true; el.append(tip);
+    let i = -1, kept = false; el.tabIndex = 0; el.setAttribute('role', 'slider'); el.setAttribute('aria-valuemin', 1);
+    const mark = () => { $('svg > .mark', el)?.remove(); if (i < 0 || i >= count()) { tip.hidden = true; return; } const p = at(i); $('svg', el).insertAdjacentHTML('beforeend', `<g class="mark">${p.draw}</g>`); tip.innerHTML = html(i); tip.hidden = false; const w = tip.offsetWidth, h = tip.offsetHeight; let y = p.y - h - 14; if (y < 0) y = p.low !== undefined ? p.low + 14 : p.y + 14; tip.style.left = `${clamp(p.x - w / 2, 0, el.clientWidth - w)}px`; tip.style.top = `${y}px`; };
+    const aria = () => { el.setAttribute('aria-valuemax', count()); el.setAttribute('aria-valuenow', Math.max(1, i + 1)); el.setAttribute('aria-valuetext', text(Math.max(0, i))); };
+    const set = (k, keep) => { i = k; kept = keep; mark(); if (k >= 0) aria(); }, spot = (e) => { const r = el.getBoundingClientRect(); return near(e.clientX - r.left, e.clientY - r.top); };
+    el.addEventListener('pointermove', (e) => { if (e.target.closest('button')) return; if (e.pointerType === 'mouse' && !kept || e.pointerType !== 'mouse' && e.buttons) set(spot(e), e.pointerType !== 'mouse'); });
+    el.addEventListener('pointerleave', () => { if (!kept) set(-1); });
+    el.addEventListener('click', (e) => { if (e.target.closest('button')) return; const k = spot(e); set(k, !(kept && k === i && e.pointerType === 'mouse')); });
+    el.addEventListener('keydown', (e) => { if (e.target !== el) return; const n = count(), d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: page, PageDown: -page }[e.key]; if (e.key === 'Escape') { set(-1); return; } if (!d && e.key !== 'Home' && e.key !== 'End') return; e.preventDefault(); set(e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : i < 0 ? (d > 0 ? 0 : n - 1) : clamp(i + d, 0, n - 1), true); });
+    el.addEventListener('painted', mark); aria(); return { clear: () => { set(-1); aria(); }, set: (k) => set(k, true) };
+  }
+
+  /* Four weeks of readings at home, morning and evening. New tablets from 14 December. */
+  const TOP = 135, LOW = 85, START = ui.date.fromIso('2026-11-30'), CHANGE = 14;
+  const READINGS = (() => { const r = random(64), out = []; for (let d = 0; d < 28; d++) for (const pm of [0, 1]) { if ((d === 6 && pm) || d === 16 && !pm) continue; const ease = d < CHANGE ? 0 : Math.min(1, (d - CHANGE + 1) / 6), n = () => (r() + r() + r() - 1.5) * 8; out.push({ d, pm, date: ui.date.addDays(START, d), hi: Math.round(146 - pm * 10 - ease * 13 + n()), lo: Math.round(90 - pm * 5 - ease * 7 + n() * .7), pulse: Math.round(70 + n()), at: (pm ? 1230 : 425) + Math.round(r() * 35) }); } return out; })();
+  const isHigh = (x) => x.hi >= TOP || x.lo >= LOW, avg = (l) => `${Math.round(mean(l.map((x) => x.hi)))}/${Math.round(mean(l.map((x) => x.lo)))}`, when = (x) => `${dayText(x.date)}, ${clock(x.at)}`;
+
+  /* this option */
+  /* From the outside in: the higher of the two values decides the zone. */
+  const ZONES = [['high', 'High', '135/85 or more', 110, 180], ['raised', 'Slightly raised', 'from 120/80', 85, 135], ['ideal', 'Ideal', 'from 90/60', 80, 120], ['low', 'Low', 'under 90/60', 60, 90]], X0 = 40, Y0 = 70;
+  const zoneOf = (r) => [...ZONES].reverse().find((z) => z[0] === 'high' || r.lo < z[3] && r.hi < z[4])[0];
+  let list = READINGS, only = null, geo = [];
+  const paint = chart($('#plot'), (w, h) => {
+    const L = 40, B = 44, x = (v) => L + (w - L) * (v - X0) / (110 - X0), y = (v) => 4 + (h - B - 4) * (180 - v) / (180 - Y0); let s = '';
+    ZONES.forEach(([id, name, range, a, b]) => { s += `<rect class="z z--${id}" x="${L}" y="${y(b)}" width="${x(a) - L}" height="${y(Y0) - y(b)}"/><text class="zn" x="${L + 10}" y="${y(b) + 21}">${name}</text>${id === 'low' ? '' : `<text class="zr" x="${L + 10}" y="${y(b) + 38}">${range}</text>`}`; });
+    [80, 100, 120, 140, 160, 180].forEach((v) => { s += `<text class="t t--e" x="${L - 8}" y="${clamp(y(v) + 4, 12, h)}">${v}</text>`; }); [40, 50, 60, 70, 80, 90, 100].forEach((v) => { s += `<text class="t t--m" x="${x(v) + (v === 40 ? 6 : 0)}" y="${h - B + 18}">${v}</text>`; });
+    s += `<text class="t t--e" x="${w}" y="${h - 4}">Lower value</text><text class="t" x="0" y="${h - 4}">Upper value, up the side</text>`;
+    geo = list.map((r) => ({ r, x: x(r.lo), y: y(r.hi) })); geo.forEach((g) => { s += `<circle class="d${g.r.d < 21 ? ' d--old' : ''}${only && zoneOf(g.r) !== only ? ' is-off' : ''}" cx="${g.x}" cy="${g.y}" r="${g.r.d < 21 ? 4.5 : 6}"/>`; }); return s;
+  });
+  const read = reader($('#plot'), { count: () => Math.max(1, geo.length), near: (x, y) => geo.reduce((b, g, i) => { const d = Math.hypot(g.x - x, g.y - y) + (only && zoneOf(g.r) !== only ? 500 : 0); return d < b[1] ? [i, d] : b; }, [0, 1e9])[0], at: (i) => ({ ...geo[i], draw: `<circle cx="${geo[i].x}" cy="${geo[i].y}" r="9" fill="none" stroke="var(--text)" stroke-width="2.5"/>` }),
+    html: (i) => { const r = geo[i].r; return `<b>${r.hi}/${r.lo}</b><p>${ZONES.find((z) => z[0] === zoneOf(r))[1]}</p><p>${when(r)}</p>`; }, text: (i) => { const r = (geo[i] || { r: READINGS[0] }).r; return `${when(r)}: ${r.hi} over ${r.lo}, ${ZONES.find((z) => z[0] === zoneOf(r))[1]}`; } });
+  function draw() {
+    const week = list.filter((r) => r.d > 20), h = week.filter((r) => zoneOf(r) === 'high').length, old = list.filter((r) => r.d > 6 && r.d < 14), oh = old.filter((r) => zoneOf(r) === 'high').length;
+    $('#t').textContent = week.length ? `${h} of the last ${week.length} readings are high` : `${list.length} readings, ${list.filter(isHigh).length} of them high`; $('#sub').textContent = week.length ? `Two weeks earlier it was ${oh} of ${old.length}. Measured at home by Marion Kessler.` : 'The first three days. Two weeks say more than single dots.';
+    $('#zones').innerHTML = ZONES.map(([id, name, range]) => `<li><button type="button" data-z="${id}" aria-pressed="${only === id}"><i class="z--${id}"></i><span class="ui-two"><span>${name}</span><small>${range}</small></span><b>${list.filter((r) => zoneOf(r) === id).length}</b></button></li>`).join('');
+    read.clear(); paint();
+  }
+  $('#zones').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; only = only === b.dataset.z ? null : b.dataset.z; $$('#zones button').forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.z === only))); read.clear(); paint(); });
+  document.addEventListener('ui:state', () => { list = ui.state === 'first-days' ? READINGS.slice(0, 6) : READINGS; only = ui.state === 'one-zone' ? 'high' : null; draw(); if (ui.state === 'reading-open') read.set(geo.length - 1); });
+</script>
+</body>
+</html>

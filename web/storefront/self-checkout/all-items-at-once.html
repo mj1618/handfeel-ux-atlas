@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout that sees all items at once</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .kiosk { width: 100%; max-width: 1100px; margin: 0 auto; min-height: 560px; border: 1px solid var(--line-press); border-radius: 20px; background: var(--surface); overflow: hidden; display: grid; } .kiosk > * { min-width: 0; }
+  .kiosk .ui-btn { border-radius: 14px; } .kiosk .ui-btn--xl { min-height: 60px; font-size: var(--fs-16); } .kiosk h1, .kiosk h2 { margin: 0; }
+  .art { width: 48px; height: 48px; flex: none; display: block; }
+  .try { width: 100%; max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .try > span { flex: 0 0 auto; margin-right: 4px; font-size: var(--fs-13); color: var(--text-muted); } .try .art { width: 28px; height: 28px; margin-left: -6px; }
+  @media (max-width: 720px) { .try > span { flex-basis: 100%; } .kiosk { border-radius: 14px; } }
+  .run { grid-template-columns: minmax(0, 1.4fr) 340px; } .tray { position: relative; margin: 24px; border-radius: 18px; background: var(--surface-2); min-height: 500px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 16px; } .tray button { display: grid; place-content: center; justify-items: center; gap: 4px; min-width: 0; padding: 8px 4px; border: 2px solid transparent; border-radius: 14px; background: none; color: inherit; font: inherit; cursor: pointer; } .tray button[data-i] { border-color: var(--good); } .tray button:hover { background: var(--wash-1); } .tray button.is-q { border: 3px dashed var(--warn); background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .tray button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; } .tray .art { width: 104px; height: 104px; } .tray b { font-size: var(--fs-14); font-weight: var(--fw-medium); } .tray .ui-num { font-size: var(--fs-16); font-weight: var(--fw-strong); } .pile { position: relative; width: 150px; height: 104px; } .pile .art { position: absolute; top: 0; left: 0; } .pile .art + .art { left: 44px; top: 8px; }
+  .r { padding: 28px; display: flex; flex-direction: column; gap: 12px; background: var(--surface); border-left: 1px solid var(--line-press); } .r p { margin: 0; font-size: var(--fs-16); color: var(--text-muted); } .r .tot { font-size: 60px; line-height: 66px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .r .warnp { color: var(--text); font-weight: var(--fw-medium); } .r .ui-btn { width: 100%; } .r .pay { height: 88px; font-size: var(--fs-20); margin-top: auto; }
+  .one { place-content: center; justify-items: center; gap: 16px; padding: 32px 20px; text-align: center; } .one h1 { font-size: 40px; line-height: 46px; letter-spacing: -.02em; } .one p { margin: 0; font-size: var(--fs-16); color: var(--text-muted); } .one > .ui-icon { width: 88px; height: 88px; }
+  .pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .pick button { display: grid; justify-items: center; gap: 6px; padding: 14px 6px; border: 1px solid var(--line-press); border-radius: 12px; background: var(--surface); color: inherit; font: inherit; cursor: pointer; } .pick button:hover { background: var(--wash-1); } .pick button:focus-visible { outline: 3px solid var(--accent); } .pick small { color: var(--text-muted); }
+  @media (max-width: 720px) { .run { grid-template-columns: minmax(0, 1fr); } .tray { margin: 12px; min-height: 330px; padding: 8px; gap: 8px; } .tray .art { width: 60px; height: 60px; } .tray b { font-size: var(--fs-13); } .pile { width: 90px; height: 64px; } .pile .art + .art { left: 28px; } .r { border-left: 0; padding: 4px 16px 16px; } .r .tot { font-size: 48px; line-height: 52px; } .r .pay { height: 64px; } .one h1 { font-size: 30px; line-height: 36px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide"><div class="kiosk" id="k"></div><div class="try" id="try"></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg"><div class="ui-dialog__head"><h2 class="ui-dialog__title">What is this?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="pick" id="pick"></div></div></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  const mix = (c, n) => `color-mix(in oklab, var(${c}) ${n}%, var(--surface))`, LN = 'stroke="var(--text)" stroke-width="1.600" stroke-linejoin="round" stroke-linecap="round"';
+  const ART = {
+    milk: `<path d="M15 16l4-9h10l4 9v26H15z" fill="${mix('--c1', 12)}" ${LN}/><path d="M15 24h18v10H15z" fill="${mix('--c1', 70)}"/><path d="M15 16h18" fill="none" ${LN}/>`,
+    bread: `<path d="M7 24c0-8 8-12 17-12s17 4 17 12c0 3-2 4-3 5v8H10v-8c-1-1-3-2-3-5z" fill="${mix('--c4', 55)}" ${LN}/><path d="M18 18l4 7M26 18l4 7" fill="none" ${LN}/>`,
+    eggs: `<g fill="${mix('--c2', 22)}" ${LN}><ellipse cx="14" cy="22" rx="5" ry="7"/><ellipse cx="24" cy="22" rx="5" ry="7"/><ellipse cx="34" cy="22" rx="5" ry="7"/></g><path d="M5 24h38l-3 14H8z" fill="${mix('--text', 22)}" ${LN}/>`,
+    rice: `<path d="M12 8h24l-2 5c4 8 4 18 2 29H12c-2-11-2-21 2-29z" fill="${mix('--c6', 25)}" ${LN}/><rect x="16" y="20" width="16" height="13" rx="2" fill="var(--surface)" ${LN}/>`,
+    wine: `<path d="M21 5h6v11c0 3 5 4 5 10v17H16V26c0-6 5-7 5-10z" fill="${mix('--c5', 65)}" ${LN}/><path d="M16 28h16v9H16z" fill="var(--surface)" ${LN}/>`,
+    soap: `<path d="M20 6h9M23 6v6M18 12h12v5c3 2 4 4 4 8v18H14V25c0-4 1-6 4-8z" fill="${mix('--c6', 45)}" ${LN}/>`,
+    banana: `<path d="M10 9c-2 15 7 28 27 30 3 0 4-3 2-5-12-3-20-11-24-25-1-2-5-2-5 0z" fill="${mix('--c4', 70)}" ${LN}/><path d="M16 9c3 10 10 18 22 21" fill="none" ${LN}/>`,
+    tomato: `<circle cx="24" cy="27" r="15" fill="${mix('--bad', 65)}" ${LN}/><path d="M24 14l-7 3 4 1-1 5 4-4 4 4-1-5 4-1zM24 14V8" fill="${mix('--c6', 80)}" ${LN}/>`,
+    apple: `<path d="M24 16c-6-4-15-2-15 9 0 9 7 17 11 17 2 0 2-1 4-1s2 1 4 1c4 0 11-8 11-17 0-11-9-13-15-9z" fill="${mix('--c6', 50)}" ${LN}/><path d="M24 16c0-4 1-7 4-9" fill="none" ${LN}/>`,
+    potato: `<path d="M9 26c0-9 9-14 18-13 9 0 14 7 12 15-2 9-11 12-19 11-7 0-11-6-11-13z" fill="color-mix(in oklab, var(--c4) 45%, var(--surface-2))" ${LN}/><path d="M18 23h.1M27 20h.1M31 29h.1M20 32h.1" stroke-width="3" ${LN}/>`,
+    lemon: `<path d="M6 24c3-1 7-12 18-12s15 11 18 12c-3 1-7 12-18 12S9 25 6 24z" fill="${mix('--c4', 45)}" ${LN}/>`,
+    onion: `<path d="M24 7c0 7 14 9 14 20 0 8-7 13-14 13s-14-5-14-13C10 16 24 14 24 7z" fill="${mix('--c5', 30)}" ${LN}/><path d="M24 14c-6 8-6 18 0 26M24 14c6 8 6 18 0 26" fill="none" ${LN}/>`
+  };
+  const art = (k) => `<svg class="art" viewBox="0 0 48 48" aria-hidden="true">${ART[k]}</svg>`;
+  const G = { milk: ['Milk', 3.9], bread: ['Sourdough', 6.5], eggs: ['Eggs', 7.2], soap: ['Dish liquid', 4.8], tomato: ['Tomatoes', 3.55], apple: ['Green apples', 2.32], onion: ['Red onions', 1.65], lemon: ['Lemons', 2.4] };
+  let tray = S === 'empty-tray' ? [] : [{ k: 'milk' }, { k: 'bread' }, { k: 'eggs' }, { k: 'soap' }, { k: 'apple' }], mode = S === 'pay' ? 'pay' : S === 'paid' ? 'paid' : 'run', cur = 0;
+  if (S === 'not-sure') tray[4].q = true; if (S === 'covered') tray[2] = { pile: ['eggs', 'lemon'] };
+  const sum = () => tray.reduce((s, x) => s + (x.k && !x.q ? G[x.k][1] : 0), 0);
+  function draw(focus) {
+    const k = $('k'), q = tray.filter((x) => x.q).length, pile = tray.some((x) => x.pile), n = tray.length + (pile ? 1 : 0); k.className = `kiosk ${mode === 'run' && tray.length ? 'run' : 'one'}`;
+    if (mode === 'pay') k.innerHTML = `${ui.icon('card')}<p>${n} items</p><h1 class="ui-num">${ui.money(sum())}</h1><p>Hold your card or phone to the reader.</p><button class="ui-btn ui-btn--xl" data-a="back">Go back</button>`;
+    else if (mode === 'paid') k.innerHTML = `${ui.icon('check-circle')}<h1>Paid ${ui.money(sum())}</h1><p>Take your things.</p><button class="ui-btn ui-btn--xl" data-a="done">Print a receipt</button>`;
+    else if (!tray.length) k.innerHTML = `${ui.icon('arrow-down')}<h1>Put everything on the tray</h1><p>Side by side, all at once. No scanning.</p>`;
+    else k.innerHTML = `<div class="tray" role="group" aria-label="On the tray">${tray.map((x, i) => x.pile ? `<button class="is-q" data-p="${i}"><span class="pile">${x.pile.map(art).join('')}</span><b>Move these apart</b></button>` : `<button data-i="${i}" class="${x.q ? 'is-q' : ''}">${art(x.k)}<b>${x.q ? 'What is this?' : G[x.k][0]}</b>${x.q ? '' : `<span class="ui-num">${ui.money(G[x.k][1])}</span>`}</button>`).join('')}</div>
+      <div class="r"><p>${n} items</p><div class="tot" role="status">${ui.money(sum())}</div><p class="${q || pile ? 'warnp' : ''}">${pile ? 'Two things cover each other. Move them apart.' : q ? 'One is not clear. Press it to say what it is.' : 'Something wrong? Press it.'}</p><button class="ui-btn ui-btn--primary pay" data-a="pay" ${q || pile ? 'disabled' : ''}>Pay</button><button class="ui-btn ui-btn--xl" data-a="help">Get help</button></div>`;
+    const T = mode === 'pay' ? [['ok', 'Hold the card']] : mode === 'run' ? tray.length ? [...(pile ? [['apart', 'Move them apart']] : []), ...(tray.length < 6 ? [['lemon', 'Add lemons']] : []), ['clear', 'Take everything off']] : [['all', 'Put 5 things on the tray']] : []; $('try').innerHTML = T.length ? `<span>Try it:</span>${T.map(([a, t]) => `<button class="ui-btn" data-w="${a}">${t}</button>`).join('')}` : '';
+    if (focus) (k.querySelector('.is-q, .ui-btn--primary:not(:disabled), .ui-btn') || $('try').querySelector('button'))?.focus();
+  }
+  const apart = () => { const i = tray.findIndex((x) => x.pile); if (i > -1) tray.splice(i, 1, ...tray[i].pile.map((k) => ({ k }))); };
+  $('try').addEventListener('click', (e) => { const w = e.target.closest('button')?.dataset.w; if (!w) return; if (w === 'ok') mode = 'paid'; if (w === 'all') tray = ['milk', 'bread', 'eggs', 'soap', 'apple'].map((k) => ({ k, q: k === 'apple' })); if (w === 'lemon') tray.push({ k: 'lemon' }); if (w === 'clear') tray = []; if (w === 'apart') apart(); draw(true); if (w === 'ok') ui.settle($('k')); });
+  $('k').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a; if (b.dataset.p) return ui.toast('Move them on the tray, not on the screen', { at: 'top center' }); if (b.dataset.i) { cur = +b.dataset.i; const o = [tray[cur].k, 'apple', 'tomato', 'onion', 'lemon', 'bread', 'soap'].filter((x, i, l) => l.indexOf(x) === i).slice(0, 6); $('pick').innerHTML = o.map((k) => `<button data-k="${k}">${art(k)}<span>${G[k][0]}</span><small class="ui-num">${ui.money(G[k][1])}</small></button>`).join(''); return ui.open('dlg', b); }
+    if (a === 'help') return ui.toast('Help is coming', { at: 'top center' }); if (a === 'pay') mode = 'pay'; if (a === 'back') mode = 'run'; if (a === 'done') { mode = 'run'; tray = []; ui.toast('Your receipt is below', { at: 'top center' }); } draw(true); ui.settle($('k')); });
+  $('pick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; tray[cur] = { k: b.dataset.k }; ui.close('dlg'); draw(); setTimeout(() => $('k').querySelector('.pay:not(:disabled)')?.focus(), 30); });
+  draw();
+});
+</script>
+</body>
+</html>

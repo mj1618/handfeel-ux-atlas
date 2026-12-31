@@ -72,6 +72,7 @@ Widgets first, then lock screen, then watch, in one column.
 - watch: Comes up by itself when low. See [Watch smart stack](https://mj1618.github.io/handfeel-ux-atlas/components/watch/watch-smart-stack/component.json): Turn the crown on the watch face for a pile of small cards, with what matters right now on top. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/watch-smart-stack/)
 - phone: Widget on the home screen. See [Figures on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/stat-tiles-on-phone/component.json): Keep figures as home screen widgets, tap one for its last 7 days, hold it to change what it shows. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/stat-tiles-on-phone/)
 - eink: A small display on the fridge. See [Figures on e-paper](https://mj1618.github.io/handfeel-ux-atlas/components/eink/stat-tiles-on-eink/component.json): Read one calm sheet each morning: a sentence that says what matters, then four figures against last year. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/eink/stat-tiles-on-eink/)
+- Equivalent to [Blood glucose day chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-charts/blood-glucose-day.md) in Medical charts of a patient’s values: One day as a line over a target band, with meals and insulin below on the same clock.
 
 ## Also consider
 

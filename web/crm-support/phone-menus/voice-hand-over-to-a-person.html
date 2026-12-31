@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice hand over to a person</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.two { min-height: 100vh; min-height: 100dvh; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 480px); gap: 32px 64px; justify-content: center; align-content: center; padding: 32px; }
+.side { display: flex; flex-direction: column; gap: 16px; min-width: 0; min-height: 520px; }
+.side > h2 { font-size: var(--fs-14); margin: 0; color: var(--text-muted); font-weight: var(--fw-medium); }
+.talk { display: grid; gap: 12px; align-content: start; }
+.talk p { margin: 0; font-size: var(--fs-16); line-height: 1.5; } .talk .me { justify-self: end; background: var(--wash-accent); padding: 10px 14px; border-radius: 16px; max-width: 85%; }
+.now { font-size: var(--fs-24); line-height: 1.3; font-weight: var(--fw-strong); margin: 0; }
+.told { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: 16px; }
+.told li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 12px 16px; } .told li + li { border-top: 1px solid var(--line); } .told li span:first-child { color: var(--text-muted); }
+.say { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.say .ui-btn { flex: 1 1 auto; }
+.two .talk { min-height: 0; }
+.case { border: 1px solid var(--line-press); border-radius: 28px; padding: 28px; display: grid; gap: 20px; align-content: start; flex: 1; }
+.case.off { border-style: dashed; place-content: center; text-align: center; color: var(--text-muted); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 560px); padding: 16px; align-content: start; } .side { min-height: 0; } .case { padding: 20px; border-radius: 20px; } .now { font-size: var(--fs-20); } }
+</style>
+</head>
+<body>
+<main class="two">
+  <section class="side"><h2 id="ch">The caller hears</h2><div class="talk" id="talk" aria-live="polite"></div><div class="say" id="say" role="group" aria-label="The caller says"></div></section>
+  <section class="side"><h2 id="ah">Renee in Billing sees</h2><div class="case" id="case" aria-live="polite"></div></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), esc = ui.escape;
+let step, told, ok, fix;
+const facts = () => [['Problem', told.problem], ['Already said', 'The December reading was an estimate'], ['Wants', told.wants]];
+const list = f => `<ul class="told">${f.map(x => `<li><span>${x[0]}</span><span>${esc(x[1])}</span></li>`).join('')}</ul>`;
+const T = {
+  ask: () => ['<p class="now">Hello Marcus, this is the Northline voice assistant. What is it about?</p>', [['“My bill has doubled”', 'answer'], ['“A person, please”', 'person']]],
+  answer: () => ['<p class="me">My bill has doubled</p><p class="now">December is $168.40, November was $84.20. The December reading was an estimate. I cannot change a bill, but Renee in Billing can.</p>', [['“Put me through”', 'pass'], ['“No, thank you”', 'bye']]],
+  person: () => ['<p class="me">A person, please</p><p class="now">Of course. In a few words, what is it about? Then you do not have to say it twice.</p>', [['“My bill has doubled”', 'pass'], ['“Just put me through”', 'blank']]],
+  pass: () => [`<p class="now">I am passing you to Renee in Billing. I told her this. Is it right?</p>${list(facts())}`, [['“Yes, that is right”', 'yes'], ['“No, that is not it”', 'fix']]],
+  fix: () => ['<p class="now">Sorry. What should Renee know instead?</p><form id="ff" class="ui-stack"><div class="ui-field"><label class="ui-label" for="fx">The caller says</label><input class="ui-input ui-input--xl" id="fx" placeholder="I also paid twice in November"></div><button class="ui-btn ui-btn--lg">Tell Renee</button></form>', []],
+  yes: () => ['<p class="now">Thank you. Renee picks up in about a minute. Stay on the line.</p>', [['“I cannot wait”', 'ring']]],
+  blank: () => ['<p class="now">I am passing you to Billing now. Renee knows your name, not the reason.</p>', [['“I cannot wait”', 'ring']]],
+  busy: () => ['<p class="now">Nobody in Billing is free. It takes about 8 minutes. Renee gets my notes either way.</p>', [['“Ring me back”', 'ring'], ['“I will wait”', 'yes']]],
+  ring: () => ['<p class="now">Renee rings you at about 1:48 pm on the number you are calling from. She has my notes.</p>', []],
+  live: () => [told.problem !== fresh().problem ? `<p class="now">“Hello Marcus, this is Renee. My notes say: ${esc(told.problem)}. Let me look at that with you.”</p>` : '<p class="now">“Hello Marcus, this is Renee. I see your bill has doubled because the reading was an estimate. I can put that right.”</p>', []],
+  bye: () => ['<p class="now">All right. Goodbye, Marcus.</p>', []] };
+function draw(focus) {
+  if (step === 'live' && told.none) T.live2 = () => ['<p class="now">“Hello Marcus, this is Renee from Billing. What can I do for you?”</p>', []];
+  const [h, s] = (step === 'live' && told.none ? T.live2 : T[step])(); $('#talk').innerHTML = h;
+  $('#say').innerHTML = s.map((x, i) => `<button class="ui-btn ui-btn--xl ui-btn--wrap" data-go="${x[1]}">${x[0]}</button>`).join('') + (['live', 'ring', 'bye'].includes(step) ? '<button class="ui-btn ui-btn--ghost" data-go="ask">Start again</button>' : '');
+  const c = $('#case'), shown = ['pass', 'fix', 'yes', 'blank', 'busy', 'ring', 'live'].includes(step); c.className = 'case' + (shown ? '' : ' off');
+  c.innerHTML = !shown ? 'No call yet' : `<div><h1 class="ui-title">Marcus Bell</h1><p class="ui-muted" style="margin:4px 0 0">${{ live: 'On the line with you', ring: 'Wants a call at 1:48 pm', busy: 'Waiting, you are on another call' }[step] || 'On the line, waiting for you'}. Account checked.</p></div>
+    ${list(told.none ? [['Problem', 'Not said']] : facts())}
+    ${told.none ? '' : `<p class="ui-row" style="margin:0">${ok ? `${ui.icon('check')}<span>The caller said this is right</span>` : `<span class="ui-muted">${step === 'fix' ? 'The caller is changing this' : 'The caller has not confirmed this yet'}</span>`}</p>`}
+    ${told.none ? '' : `<details class="ui-small"><summary style="cursor:pointer;min-height:28px">What was said, 40 seconds</summary><p>Marcus: “My bill has doubled.”<br>Assistant: “December is $168.40, November was $84.20. The December reading was an estimate.”<br>Marcus: “Put me through.”</p></details>`}
+    ${step === 'live' ? '<button class="ui-btn ui-btn--xl" data-go="bye">End the call</button>' : `<button class="ui-btn ui-btn--primary ui-btn--xl" data-go="live">${step === 'ring' ? 'Ring Marcus' : 'Take the call'}</button>`}`;
+  $('#ff')?.addEventListener('submit', e => { e.preventDefault(); const v = $('#fx').value.trim(); if (!v) return $('#fx').focus(); told.problem = v; ok = false; go('pass'); });
+  if (focus) ($('#fx') || $('#say button') || $('#case button'))?.focus({ preventScroll: true });
+}
+function go(s) { if (s === 'ask') { told = fresh(); ok = false; } if (s === 'blank') told.none = 1; if (s === 'yes' && step === 'pass') ok = true; step = s; draw(1); ui.settle($('.two'), 350); }
+const fresh = () => ({ problem: 'Bill went from $84.20 to $168.40', wants: 'A corrected bill' });
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+document.addEventListener('ui:state', () => { const s = ui.state; told = fresh(); ok = ['nobody-free', 'connected', 'ring-back'].includes(s); step = { first: 'ask', correct: 'fix', 'nobody-free': 'busy', connected: 'live', 'ring-back': 'ring', 'no-reason': 'blank' }[s] || 'pass'; if (s === 'no-reason') told.none = 1; draw(); });
+</script>
+</body>
+</html>

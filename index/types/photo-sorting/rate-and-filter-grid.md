@@ -77,3 +77,4 @@ Two photos in a row. The bar with Keep, Reject, stars and labels stays at the bo
 
 - [Stars, flags and colour labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting/stars-flags-and-labels.md): One large photo at a time: a key keeps, rejects or rates it, and the next one comes.
 - [Photo grid with drag select](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries/photo-grid-drag-select.md) in Personal photo libraries: Photos by day, newest first. Drag over them to tick many, or tick a whole day.
+- Alternative to [Virtual copies in the filmstrip](https://mj1618.github.io/handfeel-ux-atlas/index/types/raw-photo-developing/virtual-copies.md) in Raw photo developing: One press adds a second version of the photo to the strip. It uses the same file.

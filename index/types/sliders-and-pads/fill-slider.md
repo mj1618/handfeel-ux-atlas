@@ -80,3 +80,4 @@ The picture is on top, so the hand does not cover it. Bars are 240 px high. The 
 - [Slider with number input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/slider-with-number.md) in Number, money and slider fields: Drag for a rough number or type the exact one; the result updates as you go.
 - [XY pad](https://mj1618.github.io/handfeel-ux-atlas/index/types/sliders-and-pads/xy-pad.md): Drag one point on a square: across sets one value, up and down the other.
 - [Slider on a curve](https://mj1618.github.io/handfeel-ux-atlas/index/types/sliders-and-pads/curve-slider.md): The track is a curve of the result, and the handle rides on it.
+- Alternative to [Controls beside the result](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-notebooks/controls-beside-the-result.md) in Data notebooks: Move a slider in the notebook and the figure and chart next to it follow.

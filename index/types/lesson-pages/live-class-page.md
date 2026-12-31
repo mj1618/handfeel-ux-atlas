@@ -105,6 +105,7 @@ The stage runs edge to edge with the captions below it. The four controls fit in
 - [Recording with chapters](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
 - [Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md): Read what was said, find the answer that counts, and add mine.
 - Alternative to [Live quiz with a host](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/live-quiz.md) in Quizzes and tests: A host runs the questions on a big screen, and everybody answers on their own phone.
+- Alternative to [Classroom screen with several tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/classroom-tools/classroom-screen.md) in Classroom tools for the big screen: Put task, timer, noise, names, groups or dice on one screen from a bar at the bottom.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECG strip viewer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 300px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; font-variant-numeric: tabular-nums; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .plot { position: relative; min-width: 0; outline-offset: 4px; border-radius: var(--r-md); } .plot > svg { display: block; } .plot[tabindex] { cursor: crosshair; touch-action: pan-y; }
+  .ui-chart__tip { z-index: 4; pointer-events: none; width: max-content; max-width: 230px; } .ui-chart__tip p { margin: 0; color: var(--text-muted); } .ui-chart__tip b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; }
+  .t { font: 13px var(--font-ui); fill: var(--text-muted); font-variant-numeric: tabular-nums; } .t--k { fill: var(--text); font-weight: 600; } .t--m { text-anchor: middle; } .t--e { text-anchor: end; }
+  .rule { stroke: var(--text); stroke-width: 1; stroke-dasharray: 4 4; shape-rendering: crispEdges; } .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .key { display: inline-flex; align-items: center; gap: 6px; margin-right: var(--sp-4); } .key svg { flex: none; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4) var(--sp-4) var(--sp-6); } .head h1 { font-size: 22px; line-height: 28px; } }
+  /* this option */
+  .sheet { position: relative; background: color-mix(in oklab, var(--bad) 4%, var(--surface)); overflow: clip; } .sheet > svg { display: block; } .gs { fill: none; stroke: color-mix(in oklab, var(--bad) 17%, var(--surface)); stroke-width: 1; } .gl { fill: none; stroke: color-mix(in oklab, var(--bad) 40%, var(--surface)); stroke-width: 1; } .ecg { fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linejoin: round; }
+  .ln { font: 600 14px var(--font-ui); fill: var(--text); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+  .cal { position: absolute; inset: 0; pointer-events: none; } .cal button { position: absolute; border: 0; background: none; padding: 0; pointer-events: auto; touch-action: none; cursor: ew-resize; } .cal__l { top: 0; bottom: 0; width: 24px; margin-left: -12px; } .cal__l::before { content: ""; position: absolute; inset: 0 11px; background: var(--accent); } .cal__l::after { content: ""; position: absolute; left: 3px; bottom: 6px; width: 18px; height: 28px; border-radius: 9px; background: var(--accent); box-shadow: 0 0 0 2px var(--surface); } .cal button:focus-visible { outline: 0; } .cal__l:focus-visible::after { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--accent); }
+  .cal .cal__bar { top: 0; height: 44px; cursor: grab; z-index: 1; } .cal__bar::before { content: ""; position: absolute; inset: 20px 0 auto; height: 2px; background: var(--accent); } .cal__bar span { position: absolute; top: 7px; translate: -50% 0; padding: 0 10px; border-radius: var(--r-md); background: var(--accent); color: var(--on-accent); font: 600 14px/28px var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; } .cal .cal__bar:focus-visible span { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--accent); }
+  @media (pointer: coarse), (max-width: 640px) { .cal__l { width: 44px; margin-left: -22px; } .cal__l::before { inset: 0 21px; } .cal__l::after { left: 13px; } }
+  .map { position: relative; height: 56px; border: 1px solid var(--line-press); border-radius: var(--r-md); touch-action: none; cursor: pointer; overflow: clip; } .map svg { display: block; } .map .ecg { stroke-width: 1; stroke: var(--text-muted); } .win { position: absolute; top: 0; bottom: 0; background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); border-radius: var(--r-md); pointer-events: none; } .spot { fill: var(--bad); }
+  .roll { overflow-x: auto; overflow-y: clip; overscroll-behavior-x: contain; outline-offset: 2px; } .roll .sheet { height: 260px; } .early { fill: color-mix(in oklab, var(--bad) 16%, transparent); } .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+  .live { position: relative; } .live .sheet { height: 260px; } .live progress { width: 100%; }
+  @media (max-width: 640px) { .roll .sheet, .live .sheet { height: 260px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div><div class="tools"><button class="ui-btn" id="new"><i data-ui-icon="heart"></i>New recording</button></div></header>
+  <section id="done" style="display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-4)">
+    <div class="map" id="map" aria-hidden="true"><div class="win" id="win"></div></div>
+    <div class="roll" id="roll" tabindex="0" role="region" aria-label="The strip, 30 seconds. Arrow keys scroll."><div class="sheet" id="strip"></div></div>
+    <div class="bar"><span class="ui-btn-group" id="jump"><button class="ui-btn" id="prev"><i data-ui-icon="chevron-left sm"></i>Early beat before</button><button class="ui-btn" id="next">Next early beat<i data-ui-icon="chevron-right sm"></i></button></span><p class="foot">Pull the lines to measure.</p></div>
+  </section>
+  <section class="live" id="live" hidden><div class="sheet" id="sweep"></div><progress class="ui-progress" id="prog" max="30" value="0" aria-label="Seconds recorded"></progress></section>
+  <p class="foot">Example trace, not medical advice.</p>
+</main>
+
+<script>
+  /* One invented patient of a clinic, Marion Kessler, 64. All four kinds of chart belong to her. Every value is made by rule. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), f1 = (n) => n.toFixed(1), mean = (a) => a.reduce((t, x) => t + x, 0) / a.length;
+  const dayText = (d, long) => `${ui.date.DAYS[d.getDay()].slice(0, long ? 9 : 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`, short = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+  const clock = (min) => { const m = Math.round(min), h = Math.floor(m / 60) % 24; return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; }, hour = (h) => `${h % 12 || 12} ${h % 24 < 12 ? 'am' : 'pm'}`;
+  const random = (seed) => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  /* A chart is drawn at its real width, so its words keep their size on a phone. */
+  function chart(el, draw) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('aria-hidden', 'true'); el.prepend(svg); let last = 0;
+    const paint = () => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; svg.setAttribute('width', w); svg.setAttribute('height', h); svg.innerHTML = draw(w, h); last = w; el.dispatchEvent(new Event('painted')); };
+    new ResizeObserver(() => { if (el.clientWidth !== last) paint(); }).observe(el); return paint;
+  }
+
+  /* A made-up heart trace. Each lead is a sum of five humps (P, Q, R, S, T), in millivolts and seconds from the R wave. */
+  const HUMPS = { I: [.1, -.05, .7, -.12, .2], II: [.15, -.06, 1.05, -.16, .29], V1: [.06, 0, .22, -1, -.06], V2: [.07, 0, .42, -1.45, .4], V3: [.08, 0, .75, -.95, .42], V4: [.09, -.05, 1.25, -.5, .4], V5: [.1, -.06, 1.2, -.22, .32], V6: [.1, -.07, .92, -.1, .26] };
+  { const mix = (a, b, k, m) => HUMPS[a].map((x, i) => x * k + HUMPS[b][i] * m); HUMPS.III = mix('II', 'I', 1, -1); HUMPS.aVR = mix('I', 'II', -.5, -.5); HUMPS.aVL = mix('I', 'II', 1, -.5); HUMPS.aVF = mix('II', 'I', 1, -.5); }
+  const SHAPE = [[-.15, .021], [-.026, .009], [0, .0115], [.028, .0105], [.25, .042]];
+  const beats = (seed, end, rr, early = []) => { const r = random(seed), out = []; let t = .42; for (let n = 0; t < end + 1; n++) { const e = early.includes(n); if (e) t -= rr * .36; out.push({ t, early: e }); t += rr * (e ? 1.36 : 1) + Math.sin(t * 1.6) * .02 + (r() - .5) * .012; } return out; };
+  const volt = (lead, t, list) => { let v = Math.sin(t * 2.1) * .012 + Math.sin(t * 47) * .006; for (const b of list) { const u = t - b.t; if (u < -.35 || u > .5) continue; const h = b.early ? [0, -.1, .8, -.75, -.4] : HUMPS[lead], wide = b.early ? 2.3 : 1; for (let i = 0; i < 5; i++) { const x = (u - SHAPE[i][0] * (i < 4 ? wide : 1.15)) / (SHAPE[i][1] * (i < 4 ? wide : 1.1)); if (x > -4 && x < 4) v += h[i] * Math.exp(-x * x / 2); } } return v; };
+  /* Paper: 1 mm is 0.04 seconds across and 0.1 millivolt up. 25 mm are one second, 10 mm one millivolt. */
+  const paper = (id, k) => `<defs><pattern id="${id}s" width="${k}" height="${k}" patternUnits="userSpaceOnUse"><path class="gs" d="M${k} 0H0V${k}"/></pattern><pattern id="${id}" width="${k * 5}" height="${k * 5}" patternUnits="userSpaceOnUse">${k > 2.4 ? `<rect width="${k * 5}" height="${k * 5}" fill="url(#${id}s)"/>` : ''}<path class="gl" d="M${k * 5} 0H0V${k * 5}"/></pattern></defs>`;
+  const trace = (lead, list, from, to, x, y, k) => { let d = ''; const step = Math.max(.004, .35 / (25 * k)); for (let t = from; t <= to; t += step) d += `${d ? 'L' : 'M'}${(x + (t - from) * 25 * k).toFixed(1)} ${(y - volt(lead, t, list) * 10 * k).toFixed(1)}`; return `<path class="ecg" d="${d}"/>`; };
+  /* Two measuring lines. Pull a line, or the bar between them to carry the same distance along. Arrow keys: 0.01 s, with Shift 0.1 s. */
+  function calipers(el, { from, to, px, start, words, rAF }) {
+    let a = start[0], b = start[1]; el.insertAdjacentHTML('beforeend', `<div class="cal"><button class="cal__bar" type="button" role="slider" aria-label="Both lines together" aria-valuemin="${from}" aria-valuemax="${to}"><span></span></button><button class="cal__l" type="button" role="slider" aria-label="First line" aria-valuemin="${from}" aria-valuemax="${to}"></button><button class="cal__l" type="button" role="slider" aria-label="Second line" aria-valuemin="${from}" aria-valuemax="${to}"></button></div>`);
+    const root = $('.cal', el), [bar, one, two] = $$('button', root), out = $('span', bar);
+    const put = () => { const lo = Math.min(a, b), hi = Math.max(a, b), w = (hi - lo) * px(); root.hidden = false; one.style.left = `${(a - from) * px()}px`; two.style.left = `${(b - from) * px()}px`; bar.style.left = `${(lo - from) * px()}px`; bar.style.width = `${w}px`; out.textContent = words(hi - lo); const ow = out.offsetWidth, mid = (lo - from) * px() + w / 2, max = (to - from) * px(); out.style.left = `${w / 2 + Math.max(0, ow / 2 - mid) - Math.max(0, mid + ow / 2 - max)}px`; [[one, a], [two, b], [bar, lo]].forEach(([n, v]) => { n.setAttribute('aria-valuenow', v.toFixed(2)); n.setAttribute('aria-valuetext', `${v.toFixed(2)} seconds, distance ${words(hi - lo)}`); }); };
+    const move = (which, da) => { if (which === bar) { const lo = Math.min(a, b), hi = Math.max(a, b), s = clamp(da, from - lo, to - hi); a += s; b += s; } else if (which === one) a = clamp(a + da, from, to); else b = clamp(b + da, from, to); put(); };
+    [bar, one, two].forEach((n) => { let x = null; n.addEventListener('pointerdown', (e) => { if (e.button) return; x = e.clientX; n.setPointerCapture(e.pointerId); n.focus({ preventScroll: true }); e.preventDefault(); }); n.addEventListener('pointermove', (e) => { if (x === null) return; const s = n === bar ? null : n === one ? a : b; move(n, (e.clientX - x) / px()); x = s === null || (n === one ? a : b) !== s ? e.clientX : x; }); const end = () => { x = null; }; n.addEventListener('pointerup', end); n.addEventListener('pointercancel', end);
+      n.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); move(n, d * (e.shiftKey ? .1 : .01)); }); });
+    return { put, set: (x, y) => { a = x; b = y; put(); }, get: () => [a, b] };
+  }
+  const gapWords = (s) => (s < .02 ? '0 s' : s < .35 ? `${s.toFixed(2)} s` : `${s.toFixed(2)} s, ${Math.round(60 / s)} a minute`);
+
+  /* this option */
+  const LEN = 30, K = 4.4, PX = 25 * K; let list = beats(21, LEN, .87, [9, 24]), taken = '27 December 2026, 9:42 am'; const roll = $('#roll'), strip = $('#strip'), map = $('#map'); strip.style.width = `${LEN * PX}px`;
+  const inside = () => list.filter((b) => b.t < LEN), early = () => inside().filter((b) => b.early);
+  const paint = chart(strip, (w, h) => { let s = `${paper('p', K)}<rect width="${w}" height="${h}" fill="url(#p)"/>`; const y = h * .62; early().forEach((b) => { s += `<rect class="early" x="${(b.t - .13) * PX}" y="0" width="${.45 * PX}" height="${h}"/><text class="t t--k t--m halo" x="${(b.t + .09) * PX}" y="${h - 50}">Early beat</text>`; }); s += trace('II', list, 0, LEN, 0, y, K); for (let t = 0; t < LEN; t += 5) s += `<text class="t t--k halo" x="${t * PX + 6}" y="${h - 8}">${t} s</text>`; return s; });
+  const cal = calipers(strip, { from: 0, to: LEN, px: () => PX, start: [list[1].t, list[2].t], words: gapWords });
+  const paintMap = chart(map, (w, h) => trace('II', list, 0, LEN, 0, h * .72, w / (LEN * 25)).replace(/ (-?[\d.]+)(?=L|")/g, (_, v) => ` ${((v - h * .72) * 2.4 + h * .72).toFixed(1)}`) + early().map((b) => `<circle class="spot" cx="${(b.t + .08) / LEN * w}" cy="8" r="4"/>`).join(''));
+  const win = () => { const w = map.clientWidth; $('#win').style.left = `${roll.scrollLeft / (LEN * PX) * w}px`; $('#win').style.width = `${Math.min(1, roll.clientWidth / (LEN * PX)) * w}px`; const mid = roll.scrollLeft / PX + roll.clientWidth / PX / 2; $('#prev').disabled = !early().some((b) => b.t < mid - .6); $('#next').disabled = !early().some((b) => b.t > mid + .6); };
+  roll.addEventListener('scroll', win); new ResizeObserver(win).observe(roll);
+  const to = (t, smooth) => roll.scrollTo({ left: t * PX - roll.clientWidth / 2, behavior: smooth && !hf.reducedMotion ? 'smooth' : 'instant' });
+  { let on = false; const at = (e) => { const r = map.getBoundingClientRect(); to((e.clientX - r.left) / r.width * LEN); }; map.addEventListener('pointerdown', (e) => { on = true; map.setPointerCapture(e.pointerId); at(e); }); map.addEventListener('pointermove', (e) => on && at(e)); ['pointerup', 'pointercancel'].forEach((n) => map.addEventListener(n, () => { on = false; })); }
+  /* A jump also lays the lines on the short gap before the early beat, so the figure answers "how early". */
+  const jump = (d) => { const mid = roll.scrollLeft / PX + roll.clientWidth / PX / 2, l = early().filter((b) => (d > 0 ? b.t > mid + .6 : b.t < mid - .6)), b = d > 0 ? l[0] : l.at(-1); if (!b) return; cal.set(list[list.indexOf(b) - 1].t, b.t); to(b.t - .2, true); ui.say(`Early beat at ${b.t.toFixed(1)} seconds`); };
+  $('#prev').addEventListener('click', () => jump(-1)); $('#next').addEventListener('click', () => jump(1));
+  /* Recording: the line is drawn from left to right and starts again over the old one, with a gap in front of the pen. */
+  let time = 0, last = 0, run = 0, slowly = 0, liveBeats = []; const sweep = $('#sweep');
+  const paintLive = chart(sweep, (w, h) => { const k = w < 560 ? 3.6 : 4.4, span = w / (25 * k), y = h * .62, x = time % span, turn = time - x; let s = `${paper('v', k)}<rect width="${w}" height="${h}" fill="url(#v)"/>`; if (x > .05) s += trace('II', liveBeats, turn, time, 0, y, k); const gap = x + .35; if (turn > 0 && gap < span) s += trace('II', liveBeats, turn - span + gap, turn, gap * 25 * k, y, k); return `${s}<circle cx="${x * 25 * k}" cy="${y - volt('II', time, liveBeats) * 10 * k}" r="5" fill="var(--accent)"/>`; });
+  function tick(now) { if (!run) return; run = requestAnimationFrame(tick); const dt = Math.min(.1, (now - last) / 1000); last = now; if (hf.paused) return; time += dt; if (hf.reducedMotion && (slowly += dt) < 1) return; slowly = 0; if (time >= LEN) { finish(); return; } paintLive(); $('#prog').value = time; const rest = `${Math.ceil(LEN - time)} s`; if ($('#t').textContent !== `Keep still, ${rest} to go`) $('#t').textContent = `Keep still, ${rest} to go`; }
+  function start(from) { time = from; liveBeats = beats(33, LEN, .82, [15]); $('#done').hidden = true; $('#live').hidden = false; $('#sub').textContent = 'Rest your arm on the table.'; $('#new').innerHTML = 'Cancel'; $('#t').textContent = `Keep still, ${Math.ceil(LEN - from)} s to go`; paintLive(); last = performance.now(); cancelAnimationFrame(run); run = requestAnimationFrame(tick); ui.say('Recording, 30 seconds'); }
+  function stop() { cancelAnimationFrame(run); run = 0; $('#done').hidden = false; $('#live').hidden = true; $('#new').innerHTML = `${ui.icon('heart')}New recording`; show(); }
+  function finish() { list = liveBeats; taken = 'just now'; stop(); ui.say($('#t').textContent); }
+  function show() { const n = early().length; $('#t').textContent = n ? `${['No', 'One', 'Two'][n]} early ${n === 1 ? 'beat' : 'beats'} in 30 seconds` : 'Regular for 30 seconds'; $('#sub').textContent = `${Math.round(60 / ((inside().at(-1).t - inside()[0].t) / (inside().length - 1)))} beats a minute. Marion Kessler, ${taken}.`; $('#jump').hidden = !n; roll.scrollLeft = 0; paint(); paintMap(); cal.set(list[1].t, list[2].t); win(); }
+  $('#new').addEventListener('click', () => (run ? stop() : start(0)));
+  document.addEventListener('ui:state', () => { cancelAnimationFrame(run); run = 0; $('#live').hidden = true; $('#done').hidden = false; list = beats(21, LEN, .87, ui.state === 'regular' ? [] : [9, 24]); if (ui.state === 'recording') { show(); start(9); return; } show(); if (ui.state === 'early-beat') jump(1); });
+</script>
+</body>
+</html>

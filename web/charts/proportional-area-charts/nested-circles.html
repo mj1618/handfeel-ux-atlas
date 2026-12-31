@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nested circles</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ul, ol, dl, dd { margin: 0; padding: 0; } ul, ol { list-style: none; }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .top > * { min-width: 0; max-width: 100%; }
+  .top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .fig { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .line { min-height: 24px; padding-top: var(--sp-3); border-top: 1px solid var(--line); font-size: var(--fs-14); line-height: 24px; color: var(--text-muted); } .line b { color: var(--text); font-weight: var(--fw-strong); }
+  .s1 { --c: var(--c1); } .s2 { --c: var(--c2); } .s3 { --c: var(--c3); } .s4 { --c: var(--c4); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); gap: var(--sp-5); } .tools, .tools .ui-segment { width: 100%; } .tools .ui-segment button { flex: 1; } }
+  .nest { position: relative; } .nest svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .nest .sh { stroke: var(--surface); stroke-width: 2; cursor: pointer; } .nest .sh.is-on { stroke: var(--text); stroke-width: 3; }
+  .lead { fill: none; stroke: var(--line-field); } .dot { fill: var(--text); }
+  .lb { position: absolute; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--sp-5); align-items: baseline; padding: 6px 10px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; line-height: 24px; cursor: pointer; font-size: var(--fs-16); }
+  .lb:hover { background: var(--wash-1); } .lb[aria-pressed="true"] { background: var(--wash-2); } .lb b { font-variant-numeric: tabular-nums; text-align: right; font-weight: var(--fw-strong); } .lb small { grid-column: 2; min-width: 84px; text-align: right; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; line-height: 18px; }
+  @media (max-width: 640px) { .lb { grid-template-columns: minmax(0, 1fr); padding: 2px 6px; font-size: var(--fs-14); line-height: 18px; min-height: 44px; align-content: center; } .lb b { text-align: left; } .lb small { display: none; } .lb b em { font-style: normal; font-weight: var(--fw-regular); color: var(--text-muted); } } @media (min-width: 641px) { .lb b em { display: none; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="top"><h1>One visit in 28 becomes an order</h1><div class="tools"><span class="ui-segment" id="shape" role="group" aria-label="Shape"><button type="button" data-value="circle" aria-pressed="true">Circles</button><button type="button" data-value="square" aria-pressed="false">Squares</button></span></div></header>
+  <div class="nest" id="nest" role="group" aria-label="From visit to order. Each is a part of the one before"></div>
+  <p class="line" id="line" aria-live="polite"></p>
+</main>
+<script>
+/* Sales of an invented homewares shop in 2026, in thousands of dollars. All options of this type use this shop. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], sum = l => l.reduce((a, b) => a + b, 0);
+const cash = k => k >= 1000 ? `$${Math.round(k / 10) / 100}m` : `$${Math.round(k)}k`, num = n => n.toLocaleString('en-AU');
+/* A segment shows what the script chose, also after a state was opened by its address */
+const pressed = (seg, value) => $$('button', seg).forEach(b => b.setAttribute('aria-pressed', b.dataset.value === value));
+/* Redraw when the width changes, and only then */
+function onWidth(el, draw) { let was = 0; new ResizeObserver(() => { const w = Math.round(el.clientWidth); if (w && w !== was) { was = w; draw(); } }).observe(el); }
+/* One tab stop for a group of parts; the arrow keys go from one to the next */
+function arrows(box, sel) { box.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], l = $$(sel, box), i = l.indexOf(e.target.closest(sel)); if (i < 0 || !(d || e.key === 'Home' || e.key === 'End')) return; e.preventDefault(); const n = e.key === 'Home' ? 0 : e.key === 'End' ? l.length - 1 : Math.max(0, Math.min(l.length - 1, i + d)); l.forEach((x, j) => { x.tabIndex = j === n ? 0 : -1; }); l[n].focus(); }); }
+/* Visits to the online shop in 2026. Every amount is a part of the one above it. */
+const nest = $('#nest'), ALL = [['Visits', 1240000, 'visits'], ['Looked at a product', 412000, 'visits with a product'], ['Put it in the basket', 118000, 'baskets'], ['Ordered', 44050, 'orders'], ['Ordered again', 12400, 'repeat orders']];
+let D = ALL, shape = 'circle', base = 0; const pct = (a, b) => { const p = a / b * 100; return p >= 10 ? Math.round(p) : +p.toFixed(1); };
+/* Depth is one colour, darker the further in: the order is the message, not five categories */
+const tint = i => `color-mix(in oklab, var(--c1) ${[16, 34, 54, 76, 100][Math.min(4, Math.round(i * 4 / (D.length - 1)))]}%, var(--surface))`;
+function build() { pressed($('#shape'), shape); nest.innerHTML = '<svg aria-hidden="true"></svg>' + D.map(([n, v]) => `<button type="button" class="lb" aria-pressed="false"><span>${n}</span><b>${num(v)}<em></em></b><small></small></button>`).join(''); draw(); words(); }
+function draw() {
+  const W = nest.clientWidth, phone = innerWidth <= 640; if (!W) return; const S = phone ? Math.min(W * .5, 230) : 400, f = shape === 'circle' ? 1 : Math.sqrt(Math.PI) / 2, row = phone ? 48 : 56, H = Math.max(S, row * D.length) + 4;
+  nest.style.height = `${H}px`; const y0 = H - 2, left = phone ? S + 14 : Math.min(S + 96, W - 330), lw = phone ? W - left : Math.min(W - left, 380);
+  const size = D.map(d => Math.sqrt(d[1] / D[0][1]) * S * f), want = size.map(s => y0 - s), at = []; want.forEach((y, i) => { at[i] = Math.max(i ? at[i - 1] + row : row / 2, y + (i ? 0 : 20)); });
+  /* Labels stand at the top edge of their shape; where two would touch they move apart, and the last ones push back up */
+  for (let i = D.length - 1, lim = H - row / 2; i >= 0; i--) { at[i] = Math.min(at[i], lim); lim = at[i] - row; }
+  $('svg', nest).innerHTML = D.map((d, i) => { const s = size[i]; return shape === 'circle' ? `<circle class="sh" data-i="${i}" cx="${S / 2}" cy="${y0 - s / 2}" r="${s / 2}" style="fill:${tint(i)}"/>` : `<rect class="sh" data-i="${i}" x="0" y="${y0 - s}" width="${s}" height="${s}" rx="2" style="fill:${tint(i)}"/>`; }).join('') + D.map((d, i) => { const s = size[i], x = shape === 'circle' ? S / 2 : s - 6, y = y0 - s + (shape === 'circle' ? 5 : 6), knee = left - (phone ? 8 : 26); return `<path class="lead" d="M${x} ${y}L${knee} ${at[i]}H${left - 2}"/><circle class="dot" cx="${x}" cy="${y}" r="2.5"/>`; }).join('');
+  $$('.lb', nest).forEach((b, i) => { b.style.cssText = `left:${left}px;width:${lw}px;top:${at[i] - (phone ? 22 : 18)}px`; }); mark();
+}
+function mark() { $$('.sh', nest).forEach((s, i) => s.classList.toggle('is-on', i === base && base > 0)); }
+function words() {
+  const b = D[base]; $$('.lb', nest).forEach((el, i) => { const t = i > base ? `${pct(D[i][1], b[1])}%` : ''; el.setAttribute('aria-pressed', base > 0 && i === base); $('small', el).textContent = t && `${t} of ${base ? 'these' : 'visits'}`; $('em', el).textContent = t && `  ${t}`; }); mark();
+  $('#line').innerHTML = base ? `<b>${num(b[1])} ${b[2]}</b>: ${pct(b[1], D[0][1])}% of all visits.${D[base + 1] ? ` ${pct(D[base + 1][1], b[1])}% of them went on.` : ''}` : 'The area is the amount. Press a circle to count from there.'.replace('circle', shape);
+}
+const pick = i => { base = base === i ? 0 : i; words(); };
+nest.addEventListener('click', e => { const s = e.target.closest('.sh'), l = e.target.closest('.lb'); if (s) pick(+s.dataset.i); else if (l) pick($$('.lb', nest).indexOf(l)); });
+$('#shape').addEventListener('ui:change', e => { shape = e.detail.value; draw(); words(); });
+document.addEventListener('ui:state', () => { shape = ui.state === 'squares' ? 'square' : 'circle'; D = ui.state === 'nearly-the-same' ? [...ALL.slice(0, 4), ['Delivered', 43200, 'delivered orders'], ALL[4]] : ALL; base = ui.state === 'counted-from-the-basket' ? 2 : 0; build(); });
+onWidth(nest, () => nest.children.length && draw());
+</script>
+</body>
+</html>

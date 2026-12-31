@@ -77,6 +77,7 @@ Strip of four lines at 18 px between the faces and the buttons. Settings come up
 - desktop: The operating system captions any sound in a bar above all windows.
 - spatial: The words float beside the person who speaks.
 - watch: The last sentence on the wrist, as a glance.
+- Equivalent to [Voice hand over to a person](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-menus/voice-hand-over-to-a-person.md) in Phone menus and getting through to a person: The bot says who it passes you to and what it told them; that person sees it before saying hello.
 
 ## Also consider
 

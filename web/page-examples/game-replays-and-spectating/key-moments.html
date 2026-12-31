@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Key moments of a match</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The game: a picture that fills the screen, and what stands around it. Colours come from the tokens. */
+body { margin: 0; }
+.gm { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100dvh; min-height: 480px; background: var(--surface); }
+.st { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: color-mix(in oklab, var(--c6) 60%, var(--surface)); }
+.st > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.st > canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.pn { background: var(--surface); color: var(--text); border-radius: 12px; }
+.sc { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 6px 16px; font-size: 16px; line-height: 28px; font-weight: 600; white-space: nowrap; }
+.sc b { font-size: 24px; font-variant-numeric: tabular-nums; } .sc i { width: 12px; height: 12px; border-radius: 4px; } .sc small { font-size: 14px; font-weight: 500; color: var(--text-muted); font-variant-numeric: tabular-nums; padding-left: 12px; border-left: 1px solid var(--line); }
+.ta { background: oklch(from var(--c1) .58 .15 h); } .tb { background: oklch(from var(--c2) .68 .17 h); }
+@media (max-width: 640px) { .sc { top: 12px; gap: 8px; padding: 4px 12px; font-size: 14px; } .sc b { font-size: 20px; } .sc small { padding-left: 8px; } }
+/* This screen */
+.km { display: grid; grid-template-columns: minmax(0, 1fr) 380px; height: 100dvh; min-height: 480px; background: var(--surface); } .km > * { min-width: 0; min-height: 0; }
+.cap { position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 12px 16px 16px; } .cap .ln { display: flex; align-items: center; gap: 8px; } .cap h2 { flex: 1; min-width: 0; margin: 0; font-size: 20px; line-height: 28px; letter-spacing: -.01em; } .cap h2 small { display: block; font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0; color: var(--text-muted); }
+.sg { display: flex; gap: 4px; margin-bottom: 8px; } .sg i { flex: 1; height: 4px; border-radius: 2px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-press); overflow: hidden; } .sg i::after { content: ""; display: block; height: 100%; width: calc(var(--k, 0) * 100%); background: var(--primary); }
+.li { display: flex; flex-direction: column; border-left: 1px solid var(--line); } .li header { padding: 20px 20px 12px; } .li h2 { margin: 0 0 12px; font-size: 20px; line-height: 28px; } .li .top { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+.li ol { flex: 1; min-height: 0; overflow: auto; margin: 0; padding: 0 12px 16px; list-style: none; }
+.mo { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; padding: 8px; border: 0; border-radius: 10px; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .mo:hover { background: var(--wash-1); } .mo[aria-current] { background: var(--wash-accent); } .mo:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.mo canvas { display: block; width: 112px; height: 63px; border-radius: 6px; } .mo b { display: block; font-size: 16px; line-height: 24px; font-weight: 600; } .mo span span { display: block; font-size: 14px; line-height: 20px; color: var(--text-muted); } .mo > .ui-icon { color: var(--accent); }
+.cover { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; background: color-mix(in oklab, var(--surface) 84%, transparent); } .cover[hidden] { display: none; } .cover h2 { margin: 0; font-size: 28px; line-height: 36px; letter-spacing: -.02em; } .cover p { margin: 0; max-width: 40ch; } .cover div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+.none .li, .none .cap { display: none; } .none { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 860px) { .km { grid-template-columns: minmax(0, 1fr); grid-template-rows: 46dvh minmax(0, 1fr); } .none { grid-template-rows: minmax(0, 1fr); } .li { border-left: 0; } .li header { padding: 12px 16px 8px; } .li h2 { display: none; } .li ol { padding: 0 8px 16px; } .cap { left: 0; right: 0; bottom: 0; border-radius: 0; border-bottom: 1px solid var(--line); padding: 8px 16px 10px; } }
+</style>
+</head>
+<body>
+<main class="km" id="km"><h1 class="ui-sr">Key moments of Northside against Harbour</h1>
+  <section class="st" aria-label="The moment"><canvas id="cv" role="img" aria-label="Picture of the moment"></canvas><div class="pn sc"><i class="ta"></i>Northside <b id="score">0 : 0</b> Harbour<i class="tb"></i></div>
+    <div class="pn cap" id="cap"><div class="sg" id="sg" aria-hidden="true"></div><div class="ln"><h2 id="ti"></h2><button class="ui-btn ui-btn--icon ui-btn--lg" id="play" type="button"></button><button class="ui-btn ui-btn--lg" id="keep" type="button" aria-pressed="false"></button><button class="ui-btn ui-btn--lg" id="next" type="button" data-ui-tip-key="n">Next</button></div></div>
+    <div class="cover" id="cover" hidden></div></section>
+  <aside class="li" aria-label="Key moments"><header><h2>Key moments</h2><div class="top"><span class="ui-segment" role="group" aria-label="Show" id="show"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="goal">Goals</button><button aria-pressed="false" data-value="me">With you</button></span><button class="ui-btn ui-btn--primary" id="all" type="button"></button></div></header><ol id="list"></ol></aside>
+</main>
+<script>
+/* ---- a small camera and drawing kit: metres in, pixels out. The invented game, the same in every option ---- */
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, k) => a + (b - a) * k, ease = (k) => k * k * (3 - 2 * k);
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const turn = (a, b, k) => a + (((b - a) % TAU + TAU * 1.5) % TAU - Math.PI) * k;
+const P = {};
+function palette() {
+  const probe = document.body.appendChild(document.createElement('i')), c = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  c.canvas.width = c.canvas.height = 1;
+  const read = (v) => { probe.style.color = v; c.clearRect(0, 0, 1, 1); c.fillStyle = getComputedStyle(probe).color; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  const day = (v) => `color-mix(in oklab, ${v} 86%, var(--surface))`;
+  const all = { grass: day('oklch(from var(--c6) .74 .12 h)'), grass2: day('oklch(from var(--c6) .70 .125 h)'), far: day('oklch(from var(--c6) .66 .10 h)'), hill: day('oklch(from var(--c6) .72 .07 h)'), hill2: day('oklch(from var(--c1) .78 .05 h)'), leaf: day('oklch(from var(--c6) .52 .11 h)'), leaf2: day('oklch(from var(--c6) .60 .12 h)'), wood: day('oklch(from var(--c2) .48 .05 h)'), sky: day('oklch(from var(--c1) .80 .08 h)'), sky2: day('oklch(from var(--c1) .93 .035 h)'), line: 'oklch(from var(--c1) .97 .01 h)', dark: 'oklch(from var(--c1) .24 .02 h)', a: 'oklch(from var(--c1) .58 .15 h)', b: 'oklch(from var(--c2) .68 .17 h)', gold: 'oklch(from var(--c4) .82 .15 h)', plum: 'oklch(from var(--c5) .60 .16 h)', green: 'oklch(from var(--c6) .56 .16 h)', stone: day('oklch(from var(--c1) .72 .015 h)'), path: day('oklch(from var(--c4) .80 .06 h)'), red: 'oklch(from var(--bad) .60 .20 h)' };
+  for (const k in all) P[k] = read(all[k]);
+  probe.remove();
+}
+const css = (c, a = 1) => `rgb(${c[0] | 0} ${c[1] | 0} ${c[2] | 0} / ${a})`, mix = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
+
+/* c: { x, y, z } looked at, yaw (90 degrees looks away along y), pitch (above 0 looks down), dist, fov, roll */
+function camera(c, w, h) {
+  const cp = Math.cos(c.pitch), sp = Math.sin(c.pitch), cy = Math.cos(c.yaw), sy = Math.sin(c.yaw), cr = Math.cos(c.roll || 0), sr = Math.sin(c.roll || 0);
+  const f = [cy * cp, sy * cp, -sp], r = [sy, -cy, 0], u = [cy * sp, sy * sp, cp], eye = [c.x - f[0] * c.dist, c.y - f[1] * c.dist, Math.max(.35, c.z - f[2] * c.dist)];
+  const F = Math.min(h * .5, w * .44) / Math.tan(c.fov / 2);
+  const view = (x, y, z) => { const a = x - eye[0], b = y - eye[1], d = z - eye[2]; return [a * r[0] + b * r[1], a * u[0] + b * u[1] + d * u[2], a * f[0] + b * f[1] + d * f[2]]; };
+  const flat = (v) => { const s = F / v[2]; return [w / 2 + (v[0] * cr - v[1] * sr) * s, h / 2 - (v[0] * sr + v[1] * cr) * s, s, v[2]]; };
+  const at = (x, y, z) => flat(view(x, y, z));
+  /* where a pixel meets the ground */
+  const ground = (px, py) => { const X = (px - w / 2) / F, Y = -(py - h / 2) / F, a = X * cr + Y * sr, b = -X * sr + Y * cr, d = [0, 1, 2].map((i) => f[i] + r[i] * a + u[i] * b); if (d[2] > -.02) return null; const k = -eye[2] / d[2]; return [eye[0] + d[0] * k, eye[1] + d[1] * k]; };
+  return { w, h, F, eye, view, flat, at, ground, pitch: c.pitch, roll: c.roll || 0, yaw: c.yaw };
+}
+function poly(g, K, pts, fill) {
+  const v = pts.map((p) => K.view(p[0], p[1], p[2] || 0)), out = [], near = .25;
+  for (let i = 0; i < v.length; i++) { const a = v[i], b = v[(i + 1) % v.length]; if (a[2] > near) out.push(a); if ((a[2] > near) !== (b[2] > near)) { const k = (near - a[2]) / (b[2] - a[2]); out.push([lerp(a[0], b[0], k), lerp(a[1], b[1], k), near + .001]); } }
+  if (out.length < 3) return;
+  g.beginPath(); out.forEach((p, i) => { const q = K.flat(p); g[i ? 'lineTo' : 'moveTo'](q[0], q[1]); }); g.closePath(); g.fillStyle = fill; g.fill();
+}
+const strip = (g, K, a, b, wide, fill, z = .01) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, x = -(b[1] - a[1]) / l * wide / 2, y = (b[0] - a[0]) / l * wide / 2; poly(g, K, [[a[0] + x, a[1] + y, z], [b[0] + x, b[1] + y, z], [b[0] - x, b[1] - y, z], [a[0] - x, a[1] - y, z]], fill); };
+const disc = (g, K, x, y, r, fill, z = .02) => poly(g, K, Array.from({ length: 18 }, (_, i) => [x + Math.cos(i / 18 * TAU) * r, y + Math.sin(i / 18 * TAU) * r, z]), fill);
+const ring = (g, K, x, y, r, wide, fill, n = 30, part = 1) => { for (let i = 0; i < n * part; i++) { const a = i / n * TAU, b = (i + 1.06) / n * TAU, R = r + wide; poly(g, K, [[x + Math.cos(a) * r, y + Math.sin(a) * r, .02], [x + Math.cos(b) * r, y + Math.sin(b) * r, .02], [x + Math.cos(b) * R, y + Math.sin(b) * R, .02], [x + Math.cos(a) * R, y + Math.sin(a) * R, .02]], fill); } };
+function backdrop(g, K) {
+  const { w, h } = K, R = w + h;
+  g.save(); g.translate(w / 2, h / 2); g.rotate(-K.roll); const y = -Math.tan(clamp(K.pitch, -1.5, 1.5)) * K.F;
+  const s = g.createLinearGradient(0, y - h * .8, 0, y); s.addColorStop(0, css(P.sky)); s.addColorStop(1, css(P.sky2)); g.fillStyle = s; g.fillRect(-R, y - 4 * R, 2 * R, 4 * R + 1);
+  g.fillStyle = css(P.far); g.fillRect(-R, y, 2 * R, 6 * R); g.restore();
+  if (K.pitch > .9) return;
+  const sky = (a, z) => K.view(K.eye[0] + Math.cos(a) * 400, K.eye[1] + Math.sin(a) * 400, z);
+  for (const [a, e, k] of [[.6, 120, 1], [1.5, 95, .8], [2.3, 135, 1.2], [3.6, 100, 1], [4.6, 125, .9], [5.5, 100, 1.1]]) { const v = sky(a, e); if (v[2] < 40) continue; const q = K.flat(v), r = 15 * k * q[2]; g.fillStyle = css(mix(P.sky2, P.line, .7)); g.beginPath(); for (const [dx, dy, z] of [[-1.4, .1, .7], [-.5, -.35, 1], [.6, -.15, .85], [1.5, .15, .6]]) { g.moveTo(q[0] + (dx + z) * r, q[1] + dy * r); g.arc(q[0] + dx * r, q[1] + dy * r, z * r, 0, TAU); } g.fill(); }
+  for (const [col, amp, l, s0] of [[P.hill2, 46, 2.1, 1], [P.hill, 26, 3.7, 4]]) { g.beginPath(); let on = 0, last; for (let d = 1.35; d >= -1.35; d -= .045) { const a = K.yaw + d, v = sky(a, amp * (1.05 + .55 * Math.sin(a * l + s0) + .3 * Math.sin(a * 7 + s0))); if (v[2] < 30) continue; const q = K.flat(v), b = K.flat(sky(a, 0)); if (!on++) g.moveTo(b[0], b[1] + 2); g.lineTo(q[0], q[1]); last = b; } if (last) { g.lineTo(last[0], last[1] + 2); g.fillStyle = css(col); g.fill(); } }
+}
+/* everything that stands: { x, y, draw(g, K) }, farthest first */
+const tree = (x, y, k = 1, kind = 0) => ({ x, y, r: 2 * k, draw(g, K) {
+  const a = K.at(x, y, 0), b = K.at(x, y, 1.6 * k); disc(g, K, x + .4, y - .3, 1.5 * k, css(P.dark, .14)); g.lineCap = 'butt'; g.strokeStyle = css(P.wood); g.lineWidth = .45 * k * a[2]; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+  const blob = (z, r, c, dx = 0) => { const q = K.at(x + dx, y, z * k); g.fillStyle = css(c); g.beginPath(); g.arc(q[0], q[1], r * k * q[2], 0, TAU); g.fill(); };
+  if (kind) { blob(2.2, 1.25, P.leaf); blob(3.3, .95, P.leaf); blob(4.2, .6, P.leaf2); } else { blob(2.7, 1.55, P.leaf); blob(3.4, 1.15, P.leaf2, -.35); } } });
+const box = (x, y, hx, hy, hz, c, z0 = 0) => ({ x, y, draw(g, K) { const e = K.eye, q = [[-hx, -hy], [hx, -hy], [hx, hy], [-hx, hy]].map(([a, b]) => [x + a, y + b]);
+  [[0, 1, .12], [1, 2, .24], [2, 3, .12], [3, 0, .24]].forEach(([i, j, s]) => { const mx = (q[i][0] + q[j][0]) / 2, my = (q[i][1] + q[j][1]) / 2; if ((e[0] - mx) * (mx - x) + (e[1] - my) * (my - y) > 0) poly(g, K, [[...q[i], z0], [...q[j], z0], [...q[j], hz], [...q[i], hz]], css(mix(c, P.dark, s))); });
+  if (e[2] > hz) poly(g, K, q.map((p) => [...p, hz]), css(c)); } });
+/* m: { x, y, face, run (phase), pace 0-1, col, no, lift, down } */
+function figure(g, K, m) {
+  const { x, y, face: f } = m, z = m.lift || 0, c = Math.cos(f), s = Math.sin(f), q = (a, b, h) => K.at(x + c * a - s * b, y + s * a + c * b, h + z);
+  disc(g, K, x, y, .52 - Math.min(.2, z * .15), css(P.dark, .22));
+  const S = K.at(x, y, .9 + z)[2], line = (a, b, w, col) => { g.lineCap = 'round'; g.strokeStyle = col; g.lineWidth = w * S; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1] + .01); g.stroke(); };
+  const edge = css(mix(m.col, P.dark, .62)), base = css(m.col), light = css(mix(m.col, P.line, .28));
+  if (m.down) { const a = q(-.45, 0, .38), b = q(.45, 0, .38); line(a, b, .92, edge); line(a, b, .8, css(mix(m.col, P.stone, .35))); const h = q(.62, 0, .5); line(q(.6, .16, .55), q(.6, -.16, .55), .24, css(P.dark)); return; }
+  const sw = Math.sin(m.run || 0) * .34 * (m.pace || 0), up = Math.cos(m.run || 0) * .2 * (m.pace || 0), bob = Math.abs(Math.sin(m.run || 0)) * .07 * (m.pace || 0);
+  line(q(sw - .02, .2, .12 + Math.max(0, up)), q(sw + .14, .2, .12 + Math.max(0, up)), .27, css(P.dark)); line(q(-sw - .02, -.2, .12 + Math.max(0, -up)), q(-sw + .14, -.2, .12 + Math.max(0, -up)), .27, css(P.dark));
+  const hand = (side, k) => { const h = m.cheer ? 1.75 + .1 * Math.sin((m.run || 0) * 2 + side) : .78; line(q(0, side * .42, m.cheer ? 1.25 : 1.0), q(k, side * .55, h), .24, edge); line(q(0, side * .42, m.cheer ? 1.25 : 1.0), q(k, side * .55, h), .15, light); };
+  const toEye = Math.atan2(K.eye[1] - y, K.eye[0] - x), left = Math.sin(toEye - f) > 0; hand(left ? -1 : 1, left ? sw : -sw);
+  const lo = K.at(x, y, .58 + z + bob), hi = K.at(x, y, 1.3 + z + bob); line(lo, hi, .98, edge); line(lo, hi, .86, base);
+  const hl = K.at(x, y, 1.42 + z + bob); g.fillStyle = css(P.line, .22); g.beginPath(); g.ellipse(hl[0] - .12 * S, hl[1] - .16 * S, .2 * S, .12 * S, -.4, 0, TAU); g.fill();
+  const on = (a, r, h) => K.at(x + Math.cos(f + a) * r, y + Math.sin(f + a) * r, h + z + bob), seen = (a) => Math.cos(toEye - f - a) > .12;
+  if (m.no && Math.cos(toEye - f - Math.PI) > .3) { const n = on(Math.PI, .4, .92); g.save(); g.translate(n[0], n[1]); g.rotate(-K.roll); g.scale(Math.max(.4, Math.cos(toEye - f - Math.PI)), 1); g.fillStyle = css(P.line); g.font = `800 ${(.5 * S).toFixed(1)}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(m.no, 0, 0); g.restore(); }
+  const arc = []; for (let a = -.85; a <= .86; a += .17) if (seen(a)) arc.push(on(a, .42, 1.3));
+  if (arc.length > 1) { g.lineCap = g.lineJoin = 'round'; g.strokeStyle = css(P.dark); g.lineWidth = .34 * S; g.beginPath(); arc.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](p[0], p[1])); g.stroke(); g.fillStyle = css(P.line); for (const a of [-.32, .32]) if (seen(a)) { const e = on(a, .46, 1.3); g.beginPath(); g.ellipse(e[0], e[1], .055 * S, m.cheer ? .03 * S : .09 * S, 0, 0, TAU); g.fill(); } }
+  hand(left ? 1 : -1, left ? -sw : sw);
+}
+let FONT = 'system-ui, sans-serif';
+function tag(g, K, m, text, o = {}) {
+  const p = K.at(m.x, m.y, (m.lift || 0) + (m.down ? 1.3 : 2.2)); if (p[3] < 3) return;
+  const size = o.size || 13; g.font = `600 ${size}px ${FONT}`; const w = g.measureText(text).width + size * 1.1, h = size * 1.65, x = p[0] - w / 2, y = p[1] - h;
+  g.fillStyle = o.fill || css(P.dark, .82); g.beginPath(); g.roundRect(x, y, w, h, h / 2); g.fill(); g.fillStyle = o.ink || css(P.line); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, p[0], y + h / 2 + .5);
+}
+function stand(g, K, things, near = .8) {
+  const l = things.map((o) => [K.view(o.x, o.y, .8)[2], o]).filter((o) => o[0] > Math.max(near, o[1].r ? o[1].r + 1 : 0)).sort((a, b) => b[0] - a[0]);
+  for (const [, o] of l) o.draw(g, K);
+}
+/* a canvas as sharp as the screen, drawn again when its size or the theme changes */
+function surface(cv, draw) {
+  const s = { w: 0, h: 0, g: cv.getContext('2d'), draw() { if (!s.w) return; const d = s.d; s.g.setTransform(d, 0, 0, d, 0, 0); draw(s.g, s.w, s.h); } };
+  const fit = () => { const r = cv.getBoundingClientRect(); s.w = r.width; s.h = r.height; s.d = Math.min(2, devicePixelRatio || 1) * Math.min(1, 1500 / (r.width || 1)); cv.width = Math.round(s.w * s.d); cv.height = Math.round(s.h * s.d); s.draw(); };
+  new ResizeObserver(fit).observe(cv); fit(); return s;
+}
+/* calls tick(seconds) on every picture, unless the page is told to rest */
+function loop(tick) { let last = 0; const f = (n) => { const d = Math.min(.05, (n - last) / 1000 || 0); last = n; if (!hf.paused) tick(d); requestAnimationFrame(f); }; requestAnimationFrame(f); }
+const glide = (a, b, k) => ({ x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), z: lerp(a.z, b.z, k), yaw: turn(a.yaw, b.yaw, k), pitch: lerp(a.pitch, b.pitch, k), dist: lerp(a.dist, b.dist, k), fov: lerp(a.fov, b.fov, k), roll: lerp(a.roll || 0, b.roll || 0, k) });
+const mmss = (s) => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.floor(Math.max(0, s) % 60)).padStart(2, '0')}`;
+/* drag, pinch, wheel and press on a picture */
+function look(cv, o) {
+  const f = new Map(); let moved = 0, span = 0;
+  cv.addEventListener('pointerdown', (e) => { if (e.button === 1) return; cv.setPointerCapture(e.pointerId); f.set(e.pointerId, [e.clientX, e.clientY]); if (f.size === 1) moved = 0; });
+  cv.addEventListener('pointermove', (e) => { const p = f.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; p[0] = e.clientX; p[1] = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
+    if (f.size === 2) { const [a, b] = [...f.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (span) o.zoom?.(span / d); span = d; o.pan?.(dx / 2, dy / 2); } else if (moved > 6) (e.shiftKey || e.buttons === 2) && o.pan ? o.pan(dx, dy) : o.drag?.(dx, dy); });
+  const up = (e) => { if (!f.delete(e.pointerId)) return; span = 0; if (moved <= 6 && e.type === 'pointerup' && !e.button) { const r = cv.getBoundingClientRect(); o.tap?.(e.clientX - r.left, e.clientY - r.top); } };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('contextmenu', (e) => e.preventDefault());
+  cv.addEventListener('wheel', (e) => { e.preventDefault(); o.zoom?.(Math.exp(e.deltaY * .0015)); }, { passive: false });
+}
+/* single keys for the whole screen; a field, a dialog or a focused button keeps its own */
+const keys = (find) => document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || document.querySelector('dialog[open]') || e.target.closest('select, input:not([type=range]), textarea')) return; const k = e.key.toLowerCase(), own = e.target.closest('button, a, summary') ? [' ', 'enter'] : e.target.closest('[role=slider], [type=range], [role=radio]') ? ['arrowleft', 'arrowright', 'arrowup', 'arrowdown', 'home', 'end'] : []; if (own.includes(k)) return; const f = find(k, e); if (f) { e.preventDefault(); f(); } });
+const text = (el, v) => { if (el.textContent !== v) el.textContent = v; };
+const BARS = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12M13 4v12" stroke-width="3"/></svg>';
+/* every state of the demo by its name, now and when it is switched */
+const states = (start) => { let was; const go = () => { if (ui.state === was) return; was = ui.state; start(was); }; go(); document.addEventListener('ui:state', go); };
+palette(); FONT = getComputedStyle(document.body).fontFamily;
+
+/* ---- the match: three against three, three minutes, worked out once so every second can be shown again ---- */
+const TEAMS = ['Northside', 'Harbour'], WHO = ['Mia Chen', 'Jonas Okafor', 'Priya Nair', 'Tom Ellery', 'Sofia Reyes', 'Max Lindqvist'].map((name, i) => ({ i, name, no: i + 1, first: name.split(' ')[0], team: i < 3 ? 0 : 1 }));
+const LONG = 180, HZ = 20, HX = 22, HY = 12;
+const M = (() => {
+  let seed = 43; const rnd = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const home = [[-6, 5], [-5, -5], [-19.5, 0], [6, -5], [5, 5], [19.5, 0]], N = LONG * HZ + 1, ps = home.map(([x, y], i) => ({ x, y, vx: 0, vy: 0, face: i < 3 ? 0 : Math.PI, run: 0, w: rnd() * 9 }));
+  const rec = new Float32Array(N * 40), ev = [], score = [0, 0], own = []; let ball = { x: 0, y: 0, z: .35 }, who = 0, hold = 1.4, fly = null, dead = 0, lastPass = -1;
+  const kick = (tm) => { ps.forEach((p, i) => { [p.x, p.y] = home[i]; p.vx = p.vy = 0; p.face = i < 3 ? 0 : Math.PI; }); who = tm ? 3 : 0; ps[who].x = tm ? .8 : -.8; ps[who].y = 0; hold = 1.2; fly = null; };
+  kick(0);
+  for (let n = 0; n < N; n++) {
+    const t = n / HZ, dt = 1 / HZ;
+    if (dead > 0) { dead -= dt; if (dead <= 0) kick(1 - ev.at(-1).team); }
+    const side = who > -1 ? +(who > 2) : fly ? fly.team : 0;
+    ps.forEach((p, i) => {
+      const tm = +(i > 2), d = tm ? -1 : 1, keeper = i % 3 === 2; let tx, ty, v = 5;
+      if (dead > 0) { const g = ev.at(-1); if (tm === g.team) { const a = i * 2.1; tx = ps[g.p].x + (i === g.p ? 0 : Math.cos(a) * 1.7); ty = ps[g.p].y + (i === g.p ? 0 : Math.sin(a) * 1.7); if (keeper) { tx = d * 2; ty = 3; } } else { tx = p.x; ty = p.y; v = 1; } }
+      else if (keeper && who !== i) { tx = -d * 20.6; ty = clamp(ball.y * .32, -2.6, 2.6); v = 4.6; }
+      else if (who === i) { tx = d * 19; ty = clamp(p.y + Math.sin(t * .9 + p.w) * 7, -9, 9); v = keeper ? 2 : 5.2; }
+      else if (fly && fly.to === i) { tx = fly.x; ty = fly.y; v = 7; }
+      else if (side === tm) { tx = clamp(ball.x + d * (5 + 3 * Math.sin(t * .5 + p.w)), -18, 18); ty = (i % 3 ? -1 : 1) * (5.4 + 2 * Math.sin(t * .7 + p.w)); }
+      else { const near = [0, 1].map((k) => k + tm * 3).sort((a, b) => Math.hypot(ps[a].x - ball.x, ps[a].y - ball.y) - Math.hypot(ps[b].x - ball.x, ps[b].y - ball.y))[0] === i; tx = near ? ball.x - d * .6 : lerp(ball.x, -d * 17, .55); ty = near ? ball.y : ball.y * .4 + 2 * Math.sin(t * .6 + p.w); v = near ? 4.8 : 4.2; }
+      let ax = tx - p.x, ay = ty - p.y; const l = Math.hypot(ax, ay) || 1, sp = Math.min(v, l * 2.6); ax = ax / l * sp; ay = ay / l * sp;
+      ps.forEach((o, j) => { if (j === i) return; const x = p.x - o.x, y = p.y - o.y, r = Math.hypot(x, y) || .1; if (r < 1.5) { ax += x / r * (1.5 - r) * 5; ay += y / r * (1.5 - r) * 5; } });
+      p.vx = lerp(p.vx, ax, .16); p.vy = lerp(p.vy, ay, .16); p.x = clamp(p.x + p.vx * dt, -21.4, 21.4); p.y = clamp(p.y + p.vy * dt, -11.4, 11.4);
+      const s = Math.hypot(p.vx, p.vy); p.run += s * dt * 3.1; p.pace = Math.min(1, s / 3.2);
+      p.face = turn(p.face, s > .8 && who !== -2 ? Math.atan2(p.vy, p.vx) : Math.atan2(ball.y - p.y, ball.x - p.x), .2);
+    });
+    if (dead <= 0 && who > -1) {
+      const p = ps[who], tm = +(who > 2), d = tm ? -1 : 1, keeper = who % 3 === 2; hold -= dt; ball = { x: p.x + Math.cos(p.face) * .85, y: p.y + Math.sin(p.face) * .85, z: .35 };
+      const range = Math.hypot(d * HX - p.x, p.y), foe = [0, 1].map((k) => k + (tm ? 0 : 3)).find((k) => Math.hypot(ps[k].x - ball.x, ps[k].y - ball.y) < 1.15);
+      if (foe !== undefined && !keeper && rnd() < .035) { who = foe; hold = .8 + rnd(); lastPass = -1; own.push([t, who]); }
+      else if (!keeper && range < 12.5 && hold < .5 && rnd() < .13) { const r = rnd(), res = r < .34 ? 'goal' : r < .84 ? 'save' : 'wide', y = res === 'wide' ? (rnd() < .5 ? -1 : 1) * (3.8 + rnd()) : (rnd() < .5 ? -1 : 1) * (.7 + rnd() * 1.7); fly = { sx: ball.x, sy: ball.y, x: d * (res === 'save' ? 20.4 : res === 'goal' ? 22.9 : 21.7), y, z: .5 + rnd() * 1.5, arc: .5 + rnd() * .8, t0: t, dur: range / 21, res, team: tm, by: who, to: res === 'save' ? (tm ? 2 : 5) : -1, help: lastPass }; who = -1; }
+      else if (hold <= 0) { const mates = [0, 1].map((k) => k + tm * 3).filter((k) => k !== who), to = mates.sort((a, b) => (ps[b].x - ps[a].x) * d)[rnd() < .7 ? 0 : mates.length - 1], dist = Math.hypot(ps[to].x - ball.x, ps[to].y - ball.y), dur = Math.max(.35, dist / 14); fly = { sx: ball.x, sy: ball.y, x: clamp(ps[to].x + ps[to].vx * dur * .8, -20, 20), y: clamp(ps[to].y + ps[to].vy * dur * .8, -10.5, 10.5), z: .35, arc: dist > 12 ? 2.6 : .25, t0: t, dur, team: tm, by: who, to }; lastPass = who; who = -1; }
+    } else if (fly) {
+      const k = Math.min(1, (t - fly.t0) / fly.dur); ball = { x: lerp(fly.sx, fly.x, k), y: lerp(fly.sy, fly.y, k), z: lerp(.35, fly.z, k) + fly.arc * 4 * k * (1 - k) };
+      if (k >= 1 && dead <= 0) {
+        if (fly.res === 'goal') { score[fly.team]++; ev.push({ t, kind: 'goal', p: fly.by, help: fly.help, team: fly.team, score: [...score] }); dead = 5; ball.z = .4; fly.arc = 0; fly.z = .4; }
+        else { const to = fly.res ? (fly.team ? 2 : 5) : fly.to; if (fly.res) ev.push({ t, kind: fly.res, p: fly.res === 'save' ? to : fly.by, by: fly.by, team: +(to > 2), score: [...score] }); who = to; hold = to % 3 === 2 ? 1.4 : .9 + rnd() * 1.5; own.push([t, who]); fly = null; }
+      }
+    }
+    ps.forEach((p, i) => rec.set([p.x, p.y, Math.cos(p.face), Math.sin(p.face), p.run, p.pace || 0], n * 40 + i * 6)); rec.set([ball.x, ball.y, ball.z, dead > 0 ? 1 : 0], n * 40 + 36);
+  }
+  const at = (t) => {
+    const f = clamp(t, 0, LONG - .001) * HZ, n = Math.floor(f), k = f - n, a = n * 40, jump = Math.abs(rec[a + 36] - rec[a + 76]) > 3, v = (j) => jump ? rec[a + j] : lerp(rec[a + j], rec[a + 40 + j], k), g = ev.findLast((e) => e.kind === 'goal' && e.t <= t), party = g && t - g.t < 5 ? t - g.t : -1;
+    return { t, goal: party >= 0 ? g : null, party, ball: { x: v(36), y: v(37), z: v(38) }, p: WHO.map((w) => ({ x: v(w.i * 6), y: v(w.i * 6 + 1), face: Math.atan2(v(w.i * 6 + 3), v(w.i * 6 + 2)), run: v(w.i * 6 + 4), pace: v(w.i * 6 + 5), no: w.no, team: w.team, cheer: party > .3 && g.team === w.team, lift: party > .3 && g.team === w.team && w.i % 3 !== 2 ? Math.abs(Math.sin(party * 5 + w.i)) * .5 : 0 })) };
+  };
+  return { ev, at, score: (t) => ev.findLast((e) => e.kind === 'goal' && e.t <= t)?.score || [0, 0], hasBall: (t) => own.findLast((o) => o[0] <= t)?.[1] ?? 0, tally: (i, t, kind) => ev.filter((e) => e.t <= t && e.kind === kind && e.p === i).length };
+})();
+const TREES = Array.from({ length: 44 }, (_, i) => { const a = i / 44 * TAU + Math.sin(i * 9) * .05, k = 1 + (i * 7 % 5) * .16; return tree(Math.cos(a) * (32 + i * 13 % 7), Math.sin(a) * (23 + i * 11 % 7), k * 1.15, i % 3 === 0 ? 1 : 0); });
+function pitchGround(g, K) {
+  const L = css(P.line, .85); for (let i = 0; i < 11; i++) poly(g, K, [[-HX + i * 4, -HY], [-HX + i * 4 + 4.03, -HY], [-HX + i * 4 + 4.03, HY], [-HX + i * 4, HY]], css(i % 2 ? P.grass : P.grass2));
+  const l = (a, b) => strip(g, K, a, b, .16, L); l([-HX, -HY], [HX, -HY]); l([-HX, HY], [HX, HY]); l([-HX, -HY], [-HX, HY]); l([HX, -HY], [HX, HY]); l([0, -HY], [0, HY]); ring(g, K, 0, 0, 4, .16, L); disc(g, K, 0, 0, .3, L);
+  for (const s of [-1, 1]) { l([s * HX, -6], [s * 16, -6]); l([s * 16, -6], [s * 16, 6]); l([s * 16, 6], [s * HX, 6]); }
+}
+function goalPosts(s) { return { x: s * 22.6, y: 0, draw(g, K) { const net = css(P.line, .28), bar = css(P.line), e = s * HX, b = s * 23.6; poly(g, K, [[b, -3, 0], [b, 3, 0], [b, 3, 2.2], [b, -3, 2.2]], net); poly(g, K, [[e, -3, 0], [b, -3, 0], [b, -3, 2.2], [e, -3, 2.6]], net); poly(g, K, [[e, 3, 0], [b, 3, 0], [b, 3, 2.2], [e, 3, 2.6]], net); poly(g, K, [[e, -3, 2.6], [e, 3, 2.6], [b, 3, 2.2], [b, -3, 2.2]], net);
+  const pts = [[e, -3, 0], [e, -3, 2.6], [e, 3, 2.6], [e, 3, 0]].map((p) => K.view(...p)); if (pts.some((p) => p[2] < .3)) return; const q = pts.map(K.flat); g.lineCap = g.lineJoin = 'round'; for (const [w, c] of [[.3, css(mix(P.line, P.dark, .5))], [.2, bar]]) { g.strokeStyle = c; g.lineWidth = w * q[1][2]; g.beginPath(); q.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](p[0], p[1])); g.stroke(); } } }; }
+const BOARDS = [], GOALS = [goalPosts(-1), goalPosts(1)];
+for (let x = -20; x <= 20; x += 4) for (const y of [-12.9, 12.9]) BOARDS.push([x, y, 2, .12]); for (const x of [-22.9, 22.9]) for (const y of [-10.5, -7.5, -4.5, 4.5, 7.5, 10.5]) BOARDS.push([x, y, .12, 1.5]);
+const ballThing = (b) => ({ x: b.x, y: b.y, draw(g, K) { disc(g, K, b.x, b.y, .3, css(P.dark, .25)); const p = K.at(b.x, b.y, b.z), r = .36 * p[2]; g.fillStyle = css(P.dark); g.beginPath(); g.arc(p[0], p[1], r * 1.13, 0, TAU); g.fill(); g.fillStyle = css(P.line); g.beginPath(); g.arc(p[0], p[1], r, 0, TAU); g.fill(); g.strokeStyle = css(P.gold); g.lineWidth = r * .36; g.beginPath(); g.arc(p[0] - r * .1, p[1] + r * .05, r * .56, .4 + b.x, 3.4 + b.x); g.stroke(); } });
+function confetti(g, K, s) { const k = s.party, e = s.goal, X = e.team ? -20 : 20; for (let i = 0; i < 90; i++) { const a = i * 2.4, r = 1 + (i % 9) * .75 * Math.min(1, k * 1.4), z = 1 + (3 + i % 5) * k * 1.8 - 1.7 * k * k * (1 + (i % 3) * .1); if (z < 0) continue; const v = K.view(X + Math.cos(a) * r, Math.sin(a) * r * 1.3, z); if (v[2] < .6) continue; const p = K.flat(v), w = .17 * p[2]; g.save(); g.translate(p[0], p[1]); g.rotate(a + k * 4); g.fillStyle = css([P.gold, P.line, e.team ? P.b : P.a][i % 3]); g.fillRect(-w / 2, -w / 4, w, w / 2 * (1 + Math.sin(k * 9 + i)) / 1.4); g.restore(); } }
+/* o: names 'all' | 'none', mark: player number to ring, mask(thing) to leave things out, bare: only what stands */
+function drawMatch(g, w, h, s, cam, o = {}) {
+  const K = camera(cam, w, h), inside = Math.abs(K.eye[0]) < 25 && Math.abs(K.eye[1]) < 15;
+  if (!o.bare) { g.clearRect(0, 0, w, h); backdrop(g, K); pitchGround(g, K); }
+  if (o.mark >= 0) ring(g, K, s.p[o.mark].x, s.p[o.mark].y, .72, .13, css(P.gold), 24);
+  const men = s.p.map((p, i) => ({ x: p.x, y: p.y, man: i, draw: () => figure(g, K, { ...p, col: p.team ? P.b : P.a }) }));
+  const things = [...(cam.pitch > 1.1 ? [] : TREES.filter((t) => inside || K.view(t.x, t.y, 0)[2] > cam.dist * .8)), ...GOALS, ...BOARDS.map(([x, y, a, b]) => box(x, y, a, b, .75, P.stone)), ...(o.nobody ? [] : men), ballThing(s.ball)];
+  stand(g, K, o.mask ? things.filter((t) => o.mask(t, K)) : things);
+  if (s.party >= 0 && !o.noParty) confetti(g, K, s);
+  if (o.names !== 'none' && !o.nobody) s.p.forEach((p, i) => { if (K.view(p.x, p.y, 1)[2] > .8 && i !== o.unnamed) tag(g, K, p, WHO[i].first, { size: o.size || 13, ...(i === o.mark ? { fill: css(P.gold), ink: css(P.dark) } : {}) }); });
+  return K;
+}
+/* the places a camera can be. Each is worked out from the time alone, so jumping never leaves it behind */
+const around = (t, r, n, f) => { const l = []; for (let i = -n; i <= n; i++) l.push(f(M.at(clamp(t + i / n * r, 0, LONG)))); return l; }, mean = (l) => l.reduce((a, b) => a + b, 0) / l.length;
+const cutSafe = (t, r) => { const g = M.ev.find((e) => e.kind === 'goal' && Math.abs(t - e.t - 5) < r); return g ? Math.max(.05, Math.abs(t - g.t - 5) - .06) : r; };
+const CAMS = {
+  ball: (t) => { const l = around(t, cutSafe(t, .9), 4, (s) => s.ball); return { x: mean(l.map((b) => b.x)) * .86, y: mean(l.map((b) => b.y)) * .35, z: .4, yaw: Math.PI / 2, pitch: .52, dist: 21, fov: .82, roll: 0 }; },
+  player: (t, i) => { const l = around(t, cutSafe(t, .8), 4, (s) => s.p[i]), n = M.at(t).p[i]; return { x: n.x, y: n.y, z: 1.5, yaw: Math.atan2(mean(l.map((p) => Math.sin(p.face))), mean(l.map((p) => Math.cos(p.face)))), pitch: .3, dist: 7, fov: .95, roll: 0 }; },
+  above: () => ({ x: 0, y: 0, z: 0, yaw: Math.PI / 2, pitch: 1.5, dist: 34, fov: .9, roll: 0 }),
+  party: (t, e) => { const p = M.at(t).p[e.p]; return { x: p.x, y: p.y, z: 1.2, yaw: (e.team ? 0 : Math.PI) + .5 + (t - e.t) * .16, pitch: .16, dist: 7.5, fov: .85, roll: 0 }; }
+};
+
+/* which figure is at this point of the picture */
+const manAt = (K, s, x, y) => { const l = s.p.map((p, i) => { const q = K.at(p.x, p.y, 1 + p.lift); return [Math.hypot(q[0] - x, q[1] - y), i, q[2]]; }).filter((q) => q[0] < Math.max(26, q[2])).sort((a, b) => a[0] - b[0]); return l.length ? l[0][1] : -1; };
+
+/* ---- this option ---- */
+const ME = 1, say = { goal: 'Goal', save: 'Save', wide: 'Just wide' }, name = (i) => i === ME ? 'you' : WHO[i].name;
+const ALL = M.ev.filter((e) => e.kind === 'goal' || [80.5, 149.7, 164.6].some((v) => Math.abs(e.t - v) < .2)).map((e, id) => ({ id, e, from: e.t - 4.5, to: e.t + (e.kind === 'goal' ? 3.2 : 1.6), kept: false, title: `${say[e.kind]}, ${name(e.p)}`, sub: e.kind === 'goal' ? `now ${e.score.join(' : ')}${e.help > -1 && e.help !== e.p ? `, pass from ${e.help === ME ? 'you' : WHO[e.help].first}` : ''}` : e.kind === 'save' ? `shot by ${name(e.by)}` : `still ${e.score.join(' : ')}`, me: [e.p, e.help, e.by].includes(ME) }));
+WHO[ME].first = 'You';
+let L = ALL, n = 0, t = ALL[0].from, on = false, reel = true, filter = 'all', now;
+const cv = $('#cv');
+const want = (m, v) => m.e.kind === 'goal' && v > m.e.t + .35 ? CAMS.party(v, m.e) : { ...CAMS.ball(v), dist: 15, pitch: .42 };
+const pic = surface(cv, (g, w, h) => { const m = L[n]; now ||= want(m, t); drawMatch(g, w, h, M.at(t), now, { mark: m.e.p, size: w < 600 ? 12 : 14 }); });
+const cut = (m) => m.to - m.from;
+function rows() {
+  $('#list').innerHTML = L.map((m, i) => `<li><button class="mo" type="button" data-i="${i}"><canvas aria-hidden="true"></canvas><span><b>${m.title}</b><span>${mmss(m.e.t)}, ${m.sub}</span></span>${m.kept ? '<i data-ui-icon="bookmark" aria-hidden="true"></i><span class="ui-sr">kept</span>' : ''}</button></li>`).join('');
+  $$('.mo').forEach((b, i) => { const m = L[i]; surface($('canvas', b), (g, w, h) => drawMatch(g, w, h, M.at(m.e.t + (m.e.kind === 'goal' ? .1 : -.15)), { ...CAMS.ball(m.e.t), dist: 11, pitch: .36 }, { names: 'none' })); });
+  $('#sg').innerHTML = L.map(() => '<i></i>').join(''); text($('#all'), `Play all, ${mmss(L.reduce((a, m) => a + cut(m), 0))}`);
+}
+function show() {
+  const m = L[n]; text($('#score'), M.score(t).join(' : ')); $('#ti').innerHTML = `${m.title}<small>${mmss(m.e.t)}, ${m.sub}</small>`; $$('.mo').forEach((b, i) => { if (i === n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  const k = $('#keep'); k.setAttribute('aria-pressed', m.kept); k.innerHTML = ui.icon(m.kept ? 'check' : 'bookmark') + (m.kept ? 'Kept' : 'Keep'); $('#next').hidden = n === L.length - 1;
+}
+const bar = () => $$('#sg i').forEach((el, i) => el.style.setProperty('--k', i < n ? 1 : i > n ? 0 : clamp((t - L[n].from) / cut(L[n]), 0, 1)));
+function play(v) { on = v; const b = $('#play'); b.innerHTML = v ? BARS : ui.icon('play'); b.setAttribute('aria-label', v ? 'Pause' : 'Play'); }
+function go(i, all = reel) { n = i; reel = all; t = L[i].from; now = null; $('#cover').hidden = true; $('#cap').hidden = false; show(); bar(); pic.draw(); $$('.mo')[i].scrollIntoView({ block: 'nearest' }); }
+function end() { play(false); const c = $('#cover'); c.innerHTML = `<h2>${TEAMS[0]} won ${M.score(LONG).join(' : ')}</h2><p>That was ${filter === 'goal' ? 'every goal' : filter === 'me' ? 'everything with you in it' : 'the best of it'}.</p><div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-a="again">Watch again</button><button class="ui-btn ui-btn--lg" type="button" data-a="full">Whole match, 3:00</button></div>`; c.hidden = false; $('#cap').hidden = true; ui.settle(c); ui.say(`${TEAMS[0]} won ${M.score(LONG).join(' to ')}`); }
+$('#cover').onclick = (e) => { const a = e.target.dataset.a; if (a === 'again') { go(0, true); play(true); $('#play').focus(); } if (a === 'full') ui.toast('Opens the replay with the time bar'); };
+$('#list').onclick = (e) => { const b = e.target.closest('.mo'); if (b) { go(+b.dataset.i, true); play(true); } };
+$('#all').onclick = () => { go(0, true); play(true); }; $('#play').onclick = () => play(!on); $('#next').onclick = () => { if (n < L.length - 1) { go(n + 1); play(true); if ($('#next').hidden) $('#play').focus(); } };
+$('#keep').onclick = () => { const m = L[n]; m.kept = !m.kept; rows(); show(); bar(); ui.toast(m.kept ? 'Kept in your clips. The others go in 24 hours' : 'No longer kept', { replace: true }); };
+const only = (v) => { filter = v; L = ALL.filter((m) => v === 'all' || (v === 'goal' ? m.e.kind === 'goal' : m.me)); rows(); go(0); };
+$('#show').addEventListener('ui:change', (e) => { only(e.detail.value); play(!still.matches); });
+keys((k) => $('#km').matches('.none') ? null : { ' ': () => $('#play').click(), n: () => $('#next').click(), b: () => { go(Math.max(0, n - 1)); play(true); }, k: () => $('#keep').click(), arrowleft: () => { t = Math.max(L[n].from, t - 2); now = null; pic.draw(); bar(); }, arrowright: () => { t = Math.min(L[n].to - .1, t + 2); now = null; pic.draw(); bar(); } }[k]);
+loop((d) => { if ($('#km').matches('.none') || !$('#cover').hidden) return; const m = L[n]; if (on) { t += d; if (t >= m.to) { if (n < L.length - 1) { go(n + 1); return; } t = m.to; end(); return; } text($('#score'), M.score(t).join(' : ')); bar(); } const w = want(m, t); now = now ? glide(now, w, still.matches ? 1 : Math.min(1, d * 6)) : w; pic.draw(); });
+hf.on('theme', () => { palette(); rows(); show(); pic.draw(); });
+states((s) => {
+  $('#km').classList.toggle('none', s === 'nothing-found'); only(s === 'goals-only' ? 'goal' : 'all'); $$('#show button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === filter)); play(!still.matches);
+  if (s === 'finished') { go(L.length - 1); t = L[n].to; end(); }
+  if (s === 'nothing-found') { play(false); $('.sc').hidden = true; const c = $('#cover'); c.innerHTML = '<h2>Nothing stood out this time</h2><p>The match ended 0 : 0 after 40 seconds, because Harbour left.</p><div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-a="full">Watch it all, 0:40</button></div>'; c.hidden = false; } else { $('.sc').hidden = false; if (s === 'default') { t = L[0].e.t - 1.2; now = null; } }
+});
+</script>
+</body>
+</html>

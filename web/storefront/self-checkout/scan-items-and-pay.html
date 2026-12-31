@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-checkout: scan items and pay</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .kiosk { width: 100%; max-width: 1100px; margin: 0 auto; min-height: 560px; border: 1px solid var(--line-press); border-radius: 20px; background: var(--surface); overflow: hidden; display: grid; } .kiosk > * { min-width: 0; }
+  .kiosk .ui-btn { border-radius: 14px; } .kiosk .ui-btn--xl { min-height: 60px; font-size: var(--fs-16); } .kiosk h1, .kiosk h2 { margin: 0; }
+  .art { width: 48px; height: 48px; flex: none; display: block; }
+  .try { width: 100%; max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .try > span { flex: 0 0 auto; margin-right: 4px; font-size: var(--fs-13); color: var(--text-muted); } .try .art { width: 28px; height: 28px; margin-left: -6px; }
+  @media (max-width: 720px) { .try > span { flex-basis: 100%; } .kiosk { border-radius: 14px; } }
+  .run { grid-template-columns: minmax(0, 1fr) 340px; } .left { display: flex; flex-direction: column; min-height: 0; } .right { padding: 28px; background: var(--surface-2); display: flex; flex-direction: column; gap: 12px; }
+  .bag { margin: 0; padding: 0 24px; list-style: none; overflow: auto; max-height: 560px; } .bag li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto 48px; gap: 14px; align-items: center; min-height: 76px; border-bottom: 1px solid var(--line); } .bag b, .bag small { display: block; } .bag small { color: var(--text-muted); font-size: var(--fs-13); } .bag .ui-num { font-size: var(--fs-16); font-weight: var(--fw-medium); } .bag li:first-child b { font-size: var(--fs-20); line-height: var(--lh-20); }
+  .msg { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 18px 24px; background: color-mix(in oklab, var(--warn) 14%, var(--surface)); border-bottom: 1px solid var(--line-press); } .msg[hidden] { display: none; } .msg div { flex: 1 1 220px; } .msg b { display: block; font-size: var(--fs-20); line-height: var(--lh-20); } .msg .ui-btn { height: 52px; }
+  .tot { margin-bottom: auto; } .tot span { display: block; font-size: var(--fs-16); color: var(--text-muted); } .tot b { font-size: 56px; line-height: 64px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .right .ui-btn { width: 100%; } .right .pay { height: 88px; font-size: var(--fs-20); margin-bottom: 8px; }
+  .one { place-content: center; justify-items: center; text-align: center; gap: 16px; padding: 32px 20px; } .one h1 { font-size: 40px; line-height: 46px; letter-spacing: -.02em; } .one p { margin: 0; font-size: var(--fs-16); color: var(--text-muted); } .one > .ui-icon { width: 88px; height: 88px; } .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: min(480px, 100%); } .ways .ui-btn { height: 96px; font-size: var(--fs-20); min-width: 0; white-space: normal; }
+  .pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .pick button { display: grid; justify-items: center; gap: 6px; padding: 14px 6px; border: 1px solid var(--line-press); border-radius: 12px; background: var(--surface); color: inherit; font: inherit; cursor: pointer; } .pick button:hover { background: var(--wash-1); } .pick button:focus-visible { outline: 3px solid var(--accent); }
+  @media (max-width: 720px) { .run { grid-template-columns: minmax(0, 1fr); min-height: 0; } .bag { padding: 0 14px; max-height: 330px; } .bag li { grid-template-columns: 40px minmax(0, 1fr) auto 44px; gap: 10px; min-height: 66px; } .bag .art { width: 40px; height: 40px; } .bag li:first-child b { font-size: var(--fs-16); } .right { padding: 16px; display: grid; grid-template-columns: 1fr 1fr; } .tot { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; } .tot b { font-size: 40px; line-height: 44px; } .right .pay { grid-column: 1 / -1; height: 64px; margin: 0; order: 0; } .right .ui-btn { padding-inline: 6px; } .one h1 { font-size: 30px; line-height: 36px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide"><div class="kiosk" id="k"></div><div class="try" id="try"></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="find"><div class="ui-dialog__head"><h2 class="ui-dialog__title">What do you have?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="pick" id="pick"></div></div></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  const mix = (c, n) => `color-mix(in oklab, var(${c}) ${n}%, var(--surface))`, LN = 'stroke="var(--text)" stroke-width="1.600" stroke-linejoin="round" stroke-linecap="round"';
+  const ART = {
+    milk: `<path d="M15 16l4-9h10l4 9v26H15z" fill="${mix('--c1', 12)}" ${LN}/><path d="M15 24h18v10H15z" fill="${mix('--c1', 70)}"/><path d="M15 16h18" fill="none" ${LN}/>`,
+    bread: `<path d="M7 24c0-8 8-12 17-12s17 4 17 12c0 3-2 4-3 5v8H10v-8c-1-1-3-2-3-5z" fill="${mix('--c4', 55)}" ${LN}/><path d="M18 18l4 7M26 18l4 7" fill="none" ${LN}/>`,
+    eggs: `<g fill="${mix('--c2', 22)}" ${LN}><ellipse cx="14" cy="22" rx="5" ry="7"/><ellipse cx="24" cy="22" rx="5" ry="7"/><ellipse cx="34" cy="22" rx="5" ry="7"/></g><path d="M5 24h38l-3 14H8z" fill="${mix('--text', 22)}" ${LN}/>`,
+    rice: `<path d="M12 8h24l-2 5c4 8 4 18 2 29H12c-2-11-2-21 2-29z" fill="${mix('--c6', 25)}" ${LN}/><rect x="16" y="20" width="16" height="13" rx="2" fill="var(--surface)" ${LN}/>`,
+    wine: `<path d="M21 5h6v11c0 3 5 4 5 10v17H16V26c0-6 5-7 5-10z" fill="${mix('--c5', 65)}" ${LN}/><path d="M16 28h16v9H16z" fill="var(--surface)" ${LN}/>`,
+    soap: `<path d="M20 6h9M23 6v6M18 12h12v5c3 2 4 4 4 8v18H14V25c0-4 1-6 4-8z" fill="${mix('--c6', 45)}" ${LN}/>`,
+    banana: `<path d="M10 9c-2 15 7 28 27 30 3 0 4-3 2-5-12-3-20-11-24-25-1-2-5-2-5 0z" fill="${mix('--c4', 70)}" ${LN}/><path d="M16 9c3 10 10 18 22 21" fill="none" ${LN}/>`,
+    tomato: `<circle cx="24" cy="27" r="15" fill="${mix('--bad', 65)}" ${LN}/><path d="M24 14l-7 3 4 1-1 5 4-4 4 4-1-5 4-1zM24 14V8" fill="${mix('--c6', 80)}" ${LN}/>`,
+    apple: `<path d="M24 16c-6-4-15-2-15 9 0 9 7 17 11 17 2 0 2-1 4-1s2 1 4 1c4 0 11-8 11-17 0-11-9-13-15-9z" fill="${mix('--c6', 50)}" ${LN}/><path d="M24 16c0-4 1-7 4-9" fill="none" ${LN}/>`,
+    potato: `<path d="M9 26c0-9 9-14 18-13 9 0 14 7 12 15-2 9-11 12-19 11-7 0-11-6-11-13z" fill="color-mix(in oklab, var(--c4) 45%, var(--surface-2))" ${LN}/><path d="M18 23h.1M27 20h.1M31 29h.1M20 32h.1" stroke-width="3" ${LN}/>`,
+    lemon: `<path d="M6 24c3-1 7-12 18-12s15 11 18 12c-3 1-7 12-18 12S9 25 6 24z" fill="${mix('--c4', 45)}" ${LN}/>`,
+    onion: `<path d="M24 7c0 7 14 9 14 20 0 8-7 13-14 13s-14-5-14-13C10 16 24 14 24 7z" fill="${mix('--c5', 30)}" ${LN}/><path d="M24 14c-6 8-6 18 0 26M24 14c6 8 6 18 0 26" fill="none" ${LN}/>`
+  };
+  const art = (k) => `<svg class="art" viewBox="0 0 48 48" aria-hidden="true">${ART[k]}</svg>`;
+  const G = { milk: ['Full cream milk', '2 L', 3.9], bread: ['Sourdough loaf', '750 g', 6.5], eggs: ['Free-range eggs', '12 pack', 7.2], rice: ['Basmati rice', '5 kg', 14.8], soap: ['Dish liquid', '900 mL', 4.8], wine: ['Shiraz', '750 mL', 16], banana: ['Bananas', '0.842 kg at $3.90 per kg', 3.28], lemon: ['Lemons', '3 at $0.80 each', 2.4], apple: ['Green apples', '0.610 kg at $4.50 per kg', 2.75] };
+  let items = S === 'start' ? [] : ['banana', 'milk', 'bread', 'eggs', 'soap'].map((k) => ({ k, n: 1 })), mode = { start: 'start', pay: 'pay', declined: 'declined', paid: 'paid' }[S] || 'run', trouble = S === 'bag-problem' ? 'extra' : '', help = S === 'help-coming', last = '', back;
+  const sum = () => items.reduce((s, x) => s + x.n * G[x.k][2], 0), count = () => items.reduce((s, x) => s + x.n, 0);
+  const MSG = { extra: ['Something extra is in the bag area', 'Take out what you have not scanned.', '<button class="ui-btn" data-a="clear">I took it out</button><button class="ui-btn" data-a="help">Get help</button>'], bag: ['Put the rice in the bag', 'Too heavy? Leave it in your trolley.', '<button class="ui-btn" data-a="skip">Leave it in the trolley</button>'], id: ['Staff will check your ID for the wine', 'Go on scanning. Somebody is on the way.', ''] };
+  function draw(focus) {
+    const k = $('k'); k.className = `kiosk ${mode === 'run' ? 'run' : 'one'}`;
+    if (mode === 'start') k.innerHTML = `${ui.icon('barcode')}<h1>Scan your first item</h1><p>Hold the barcode to the glass below.</p><button class="ui-btn ui-btn--xl" data-a="find">No barcode?</button>`;
+    if (mode === 'pay') k.innerHTML = `<p>To pay</p><h1 class="ui-num">${ui.money(sum())}</h1><div class="ways"><button class="ui-btn ui-btn--primary" data-a="card">Card or phone</button><button class="ui-btn" data-a="cash">Cash</button></div><button class="ui-btn ui-btn--xl" data-a="run">Go on shopping</button>`;
+    if (mode === 'card' || mode === 'cash') k.innerHTML = `${ui.icon(mode === 'card' ? 'card' : 'cash')}<h1>${mode === 'card' ? 'Hold your card to the reader' : `Put in ${ui.money(Math.round(sum() * 20) / 20)}`}</h1><p>${mode === 'card' ? ui.money(sum()) : 'Notes below, coins on the right. Rounded to 5 cents.'}</p><button class="ui-btn ui-btn--xl" data-a="pay">Pay another way</button>`;
+    if (mode === 'declined') k.innerHTML = `${ui.icon('x-circle')}<h1>The card was declined</h1><p>Nothing was paid. Your items are still here.</p><div class="ways"><button class="ui-btn ui-btn--primary" data-a="card">Try a card again</button><button class="ui-btn" data-a="cash">Pay cash</button></div><button class="ui-btn ui-btn--xl" data-a="help">Get help</button>`;
+    if (mode === 'paid') k.innerHTML = `${ui.icon('check-circle')}<h1>Paid ${ui.money(sum())}</h1><p>Take your bags. Do you want a receipt?</p><div class="ways"><button class="ui-btn" data-a="print">Print</button><button class="ui-btn" data-a="none">No receipt</button></div>`;
+    if (mode === 'run') { const m = help ? ['Help is coming', 'Stay here. You can go on scanning.', '<button class="ui-btn" data-a="nohelp">I do not need help</button>'] : MSG[trouble], wait = items.some((x) => x.k === 'wine'), stop = trouble === 'extra' || trouble === 'bag';
+      k.innerHTML = `<div class="left"><div class="msg" role="status" ${m ? '' : 'hidden'}>${m ? `<div><b>${m[0]}</b>${m[1]}</div>${m[2]}` : ''}</div><ul class="bag" aria-label="Your items" tabindex="0">${items.map((x, i) => `<li>${art(x.k)}<span><b>${G[x.k][0]}${x.n > 1 ? `, ${x.n} ×` : ''}</b><small>${G[x.k][1]}${x.k === 'wine' ? ', ID check' : ''}</small></span><span class="ui-num">${ui.money(x.n * G[x.k][2])}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" data-x="${i}" aria-label="Take off ${G[x.k][0]}">${ui.icon('x')}</button></li>`).join('')}</ul></div>
+      <div class="right"><div class="tot"><span>${count()} item${count() === 1 ? '' : 's'}</span><b>${ui.money(sum())}</b></div><button class="ui-btn ui-btn--primary pay" data-a="pay" ${stop || wait ? 'disabled' : ''}>${wait ? 'Waiting for ID check' : 'Pay'}</button><button class="ui-btn ui-btn--xl" data-a="find" ${stop ? 'disabled' : ''}>No barcode</button><button class="ui-btn ui-btn--xl" data-a="help" ${help ? 'disabled' : ''}>Get help</button></div>`; }
+    tries(); if (focus) (k.querySelector('[data-a="pay"]:not(:disabled), .ui-btn--primary:not(:disabled), .ui-btn:not(:disabled)'))?.focus();
+  }
+  function tries() { const b = (a, t, i) => `<button class="ui-btn" data-w="${a}">${i || ''}${t}</button>`; const list = mode === 'card' ? [['tap', 'Hold a good card'], ['bad', 'Hold a card that is declined']] : mode === 'cash' ? [['tap', 'Put in the money']] : mode === 'start' || mode === 'run' ? [['milk', 'Milk'], ['eggs', 'Eggs'], ['rice', 'Rice, 5 kg'], ['wine', 'Wine'], ...(trouble === 'bag' ? [['bagged', 'Put rice in the bag']] : []), ...(items.some((x) => x.k === 'wine') ? [['idok', 'Staff checks ID']] : [])] : []; $('try').innerHTML = list.length ? `<span>Try it: ${mode === 'run' || mode === 'start' ? 'scan' : 'do'}</span>${list.map(([a, t]) => b(a, t, ART[a] ? art(a) : '')).join('')}` : ''; }
+  const add = (k) => { const x = items.findIndex((y) => y.k === k); if (x === 0) items[0].n++; else if (x > 0) { const [y] = items.splice(x, 1); y.n++; items.unshift(y); } else items.unshift({ k, n: 1 }); mode = 'run'; if (k === 'rice') trouble = 'bag'; else if (k === 'wine') trouble = 'id'; else if (trouble !== 'id') trouble = ''; draw(); ui.say(`${G[k][0]}, ${ui.money(G[k][2])}. Total ${ui.money(sum())}`); };
+  $('try').addEventListener('click', (e) => { const w = e.target.closest('button')?.dataset.w; if (!w) return; if (w === 'tap') { mode = 'paid'; draw(true); ui.settle($('k')); finish(); } else if (w === 'bad') { mode = 'declined'; draw(true); ui.settle($('k')); } else if (w === 'bagged') { trouble = ''; draw(); } else if (w === 'idok') { items.forEach((x) => { if (x.k === 'wine') { x.k = 'wineok'; } }); G.wineok = G.wine; ART.wineok = ART.wine; trouble = ''; draw(); } else if (trouble === 'extra' || trouble === 'bag') { ui.toast('First do what the screen asks', { at: 'top center' }); return; } else add(w); if (!document.activeElement || document.activeElement === document.body) $('try').querySelector(`[data-w="${w}"]`)?.focus(); });
+  const finish = () => { clearTimeout(back); back = setTimeout(() => { if (mode === 'paid') reset(); }, 15000); }, reset = () => { clearTimeout(back); items = []; mode = 'start'; trouble = ''; help = false; draw(); };
+  $('k').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.x) { const i = +b.dataset.x, [x] = items.splice(i, 1); if (!items.length) mode = 'start'; if (x.k === 'wine' || x.k === 'rice') trouble = ''; draw(); ($('k').querySelectorAll('[data-x]')[Math.min(i, items.length - 1)] || $('k').querySelector('.ui-btn'))?.focus(); ui.toast(`${G[x.k][0]} is off your list`, { action: 'Undo', onAction() { items.splice(i, 0, x); mode = 'run'; if (x.k === 'wine') trouble = 'id'; draw(); }, at: 'top center' }); return; }
+    const a = b.dataset.a; ui.toast.clear(); if (a === 'find') return ui.open('find', b); if (a === 'help') { help = true; mode = 'run'; } if (a === 'nohelp') help = false; if (a === 'clear' || a === 'skip') trouble = ''; if (a === 'print' || a === 'none') { reset(); ui.toast(a === 'print' ? 'Your receipt is below' : 'Thank you', { at: 'top center' }); return $('k').querySelector('.ui-btn').focus(); } if (['pay', 'card', 'cash', 'run'].includes(a)) mode = a; draw(true); ui.settle($('k')); });
+  $('pick').innerHTML = ['banana', 'lemon', 'apple'].map((k) => `<button data-k="${k}">${art(k)}${G[k][0]}</button>`).join(''); $('pick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { ui.close('find'); add(b.dataset.k); } });
+  draw();
+});
+</script>
+</body>
+</html>

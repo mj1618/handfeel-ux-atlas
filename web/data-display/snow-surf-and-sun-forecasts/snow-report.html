@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snow report with lifts and runs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); font-size: var(--fs-14); line-height: var(--lh-14); }
+  h1, h2, h3, p, figure { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); }
+  .box { max-width: 1080px; margin: 0 auto; padding: 28px 32px; display: grid; gap: 20px; } .box > * { min-width: 0; }
+  @media (max-width: 859px) { .box { padding: 16px; gap: 16px; } h1 { font-size: 22px; } }
+  .mk { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: var(--surface); font-size: var(--fs-13); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .mk.blue { background: color-mix(in oklab, var(--c1) 88%, var(--text)); } .mk.red { background: var(--bad); } .mk.black { background: var(--text); } .mk.lift { border-radius: 6px; background: var(--surface); color: var(--text); border: 1px solid var(--line-field); }
+
+  .top h1 { font-size: 28px; line-height: 34px; } .top p { color: var(--text-muted); }
+  .figs { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; margin: 0; border-block: 1px solid var(--line-press); } .figs > div { padding: 16px 20px; border-left: 1px solid var(--line); min-width: 0; } .figs > div:first-child { border: 0; padding-left: 0; } .figs dt { color: var(--text-muted); } .figs dd { margin: 0; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .figs dd small { font-size: var(--fs-14); font-weight: 400; color: var(--text-muted); } .figs div:first-child dd { font-size: 44px; line-height: 48px; } .figs span { color: var(--text-muted); font-size: var(--fs-13); display: block; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; } .bar h2 { font-size: var(--fs-20); flex: 1 1 160px; } .areas { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; align-items: start; } .areas h3 { font-size: var(--fs-16); display: flex; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line-press); } .areas h3 span { color: var(--text-muted); font-weight: 400; font-size: var(--fs-13); } .areas ul { list-style: none; margin: 0; padding: 0; } .areas li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); }
+  .areas li small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .st { display: inline-flex; gap: 6px; align-items: center; text-align: right; } .st.open { color: var(--good); } .shut .nm, .st.shut { color: var(--text-muted); } .st.soon { color: var(--warn); } .st > span { max-width: 150px; }
+  @media (max-width: 859px) { .areas { grid-template-columns: minmax(0, 1fr); } .figs { grid-template-columns: 1fr 1fr; } .figs > div { padding: 12px 0 12px 16px; } .figs > div:nth-child(odd) { border-left: 0; padding-left: 0; } .figs > div:nth-child(n+3) { border-top: 1px solid var(--line); } .figs div:first-child dd { font-size: 34px; line-height: 40px; } .figs dd { font-size: 24px; line-height: 40px; } .top h1 { font-size: 24px; line-height: 30px; } .st > span { max-width: 118px; } }
+</style>
+</head>
+<body>
+<main class="box">
+  <header class="top"><h1 id="say"></h1><p id="when"></p></header>
+  <div class="ui-alert ui-alert--warn" id="old" hidden><i data-ui-icon="clock"></i><div class="ui-alert__body"><p class="ui-alert__title">This is yesterday’s report</p><p>The new one usually comes at 8 am. Lifts and runs may have changed.</p></div></div>
+  <dl class="figs"><div><dt>New snow, 24 hours</dt><dd id="f0"></dd><span id="s0"></span></div><div><dt>Snow depth</dt><dd id="f1"></dd><span id="s1"></span></div><div><dt>Lifts open</dt><dd id="f2"></dd><span id="s2"></span></div><div><dt>Runs open</dt><dd id="f3"></dd><span id="s3"></span></div></dl>
+  <div class="bar"><h2>Lifts and runs</h2><span class="ui-segment" role="group" aria-label="Difficulty" id="kind"><button type="button" aria-pressed="true" data-value="all">All</button><button type="button" aria-pressed="false" data-value="blue">Easy</button><button type="button" aria-pressed="false" data-value="red">Medium</button><button type="button" aria-pressed="false" data-value="black">Hard</button></span><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="only"><span>Open only</span></label></div>
+  <div class="areas" id="areas"></div>
+</main>
+<script>
+/* Example data for an invented ski area. Lifts and runs: number, name, kind, length, side of the mountain, path on the map */
+const LIFTS = [{ id: 'A', name: 'Village Gondola', area: 'Village', to: 'to 1,900 m', p: [[450, 500], [430, 300]] }, { id: 'B', name: 'Summit Chair', area: 'Summit', to: 'to 2,650 m', p: [[430, 300], [470, 95]] }, { id: 'C', name: 'East Chair', area: 'East side', to: 'to 2,300 m', p: [[640, 380], [725, 165]] }, { id: 'D', name: 'West Drag', area: 'West side', to: 'to 2,150 m', p: [[270, 380], [205, 215]] }, { id: 'E', name: 'Practice Lift', area: 'Village', to: 'beginners', p: [[540, 505], [604, 448]] }];
+const RUNS = [[1, 'Valley Run', 'blue', 3.2, 'Village', 'M430 300C330 340 350 400 395 430S440 470 450 500'], [2, 'Home Trail', 'blue', 2.8, 'Village', 'M430 300C520 340 530 390 490 420S470 470 452 500'], [3, 'Practice Slope', 'blue', 0.6, 'Village', 'M604 448C610 490 580 505 540 505'], [4, 'Forest Way', 'blue', 2.4, 'Village', 'M640 380C640 430 570 430 530 455S480 490 452 500'], [10, 'Sunrise', 'blue', 3.9, 'Summit', 'M470 95C560 110 590 170 540 210S480 270 430 300'], [11, 'Eagle', 'red', 2.7, 'Summit', 'M470 95C510 150 440 180 465 225S450 280 430 300'], [12, 'North Face', 'black', 1.9, 'Summit', 'M470 95C390 110 350 170 385 215S410 280 430 300'], [20, 'East Bowl', 'red', 2.6, 'East side', 'M725 165C790 200 770 260 730 290S690 360 640 380'], [21, 'The Gully', 'black', 1.4, 'East side', 'M725 165C690 200 640 230 650 280S630 350 640 380'], [22, 'Sunny Side', 'blue', 4.1, 'East side', 'M725 165C850 190 850 280 815 330S720 400 640 380'], [30, 'West Ridge', 'red', 2.2, 'West side', 'M205 215C120 250 130 310 175 335S240 370 270 380'], [31, 'Meadow', 'blue', 2.5, 'West side', 'M205 215C290 240 290 290 255 320S255 360 270 380'], [32, 'Link to village', 'blue', 2.0, 'West side', 'M270 380C300 440 360 450 390 475S430 495 450 500']].map(([n, name, kind, km, area, d]) => ({ n, name, kind, km, area, d }));
+const KIND = { blue: 'Easy', red: 'Medium', black: 'Hard' };
+/* what is not simply open */
+const DAY = { usual: { 12: 'Closed: avalanche work', 21: 'Opens 10:30 am', 32: 'Closed: not enough snow' }, wind: { B: 'Closed: strong wind', C: 'On hold: wind', D: 'Closed: strong wind', 10: 'Closed: lift is shut', 11: 'Closed: lift is shut', 12: 'Closed: lift is shut', 20: 'On hold: wind', 21: 'On hold: wind', 22: 'On hold: wind', 30: 'Closed: lift is shut', 31: 'Closed: lift is shut', 32: 'Closed: not enough snow' } }, FRESH = [1, 2, 3, 10, 11, 20, 22, 31];
+const stateOf = (x, day) => { const t = day[x.id ?? x.n]; return !t ? 'open' : t.startsWith('Closed') ? 'shut' : 'soon'; };
+
+const $ = (id) => document.getElementById(id); let day = DAY.usual, kind = 'all', only = false;
+const ICON = { open: 'check', shut: 'x', soon: 'clock' };
+function row(x) { const s = stateOf(x, day), t = day[x.id ?? x.n], lift = !!x.id, [word, why] = (t ?? 'Open').split(': '); return `<li class="${s}"><span class="mk ${lift ? 'lift' : x.kind}">${x.id ?? x.n}</span><span class="nm">${x.name}<small>${lift ? (x.to === 'beginners' ? 'Lift for beginners' : `Lift ${x.to}`) : `${KIND[x.kind]}, ${x.km.toFixed(1)} km${s !== 'shut' && FRESH.includes(x.n) ? ', groomed' : ''}`}${why ? `. ${why[0].toUpperCase() + why.slice(1)}` : ''}</small></span><span class="st ${s}">${ui.icon(ICON[s], 'sm')}<span>${word}</span></span></li>`; }
+function draw() {
+  const areas = ['Summit', 'East side', 'Village', 'West side']; const html = areas.map((a) => { const lifts = LIFTS.filter((l) => l.area === a), runs = RUNS.filter((r) => r.area === a), all = [...lifts, ...runs], show = all.filter((x) => (kind === 'all' || x.id || x.kind === kind) && (!only || stateOf(x, day) === 'open')); if (!show.some((x) => x.n)) return ''; const open = runs.filter((r) => stateOf(r, day) === 'open').length; return `<section><h3>${a}<span>${open} of ${runs.length} runs open</span></h3><ul>${show.map(row).join('')}</ul></section>`; }).join('');
+  $('areas').innerHTML = html || `<div class="ui-empty"><p>No ${KIND[kind]?.toLowerCase() ?? ''} run is open right now.</p></div>`;
+}
+function show() {
+  const s = ui.state, wind = s === 'wind', old = s === 'old-report'; day = wind ? DAY.wind : DAY.usual; only = s === 'open-only'; $('only').checked = only; const lo = LIFTS.filter((l) => stateOf(l, day) === 'open').length, ro = RUNS.filter((r) => stateOf(r, day) === 'open'), sum = (l) => l.reduce((a, r) => a + r.km, 0);
+  $('say').textContent = wind ? 'Only the village is open, because of wind' : old ? 'Yesterday: open on all sides, with 6 cm of new snow' : 'Open on all sides, with fresh snow'; $('when').textContent = old ? 'Larch Valley, reported yesterday at 8:10 am' : 'Larch Valley, reported today at 8:10 am'; $('old').hidden = !old;
+  $('f0').innerHTML = old ? '6 cm' : wind ? '3 cm' : '18 cm'; $('s0').textContent = old ? 'Last fall on 27 December' : wind ? 'Blown off the ridges' : 'Dry powder above 1,900 m'; $('f1').innerHTML = '164 cm'; $('s1').textContent = 'at the top, 62 cm in the village'; $('f2').innerHTML = `${lo} <small>of ${LIFTS.length}</small>`; $('s2').textContent = 'until 4 pm'; $('f3').innerHTML = `${ro.length} <small>of ${RUNS.length}</small>`; $('s3').textContent = `${sum(ro).toFixed(1)} of ${sum(RUNS).toFixed(1)} km`; draw();
+}
+$('kind').addEventListener('ui:change', (e) => { kind = e.detail.value; draw(); }); $('only').addEventListener('change', () => { only = $('only').checked; draw(); });
+document.addEventListener('ui:state', show); show();
+</script>
+</body>
+</html>

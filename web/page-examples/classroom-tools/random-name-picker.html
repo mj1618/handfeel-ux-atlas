@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random name picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { background: var(--bg); }
+  .board { min-height: 100%; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-5) var(--sp-8) var(--sp-6); box-sizing: border-box; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); min-height: 36px; } .top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-3); } .muted { color: var(--text-muted); }
+  @media (max-width: 640px) { .board { padding: var(--sp-4); } }
+  /* this option */
+  .stage { display: grid; place-items: center; min-height: 0; container-type: size; text-align: center; } .name { font-size: clamp(44px, 17cqw, 60cqh); line-height: 1.05; font-weight: 700; letter-spacing: -.04em; overflow-wrap: anywhere; max-width: 100%; } .name.is-long { font-size: clamp(40px, 13cqw, 60cqh); } .name.is-hint { font-size: clamp(28px, 6cqw, 72px); letter-spacing: -.02em; color: var(--text-muted); font-weight: 600; } .name.is-new { animation: land .3s var(--ease-out); } @keyframes land { from { scale: .9; opacity: 0; } }
+  .wheel { position: relative; width: min(100cqw, 100cqh); aspect-ratio: 1; } .wheel svg { width: 100%; height: 100%; display: block; } .wheel text { font: 600 9px var(--font-ui); fill: var(--text); } .wheel .w { stroke: var(--surface); stroke-width: 1; } .wheel.is-stop .w.is-hit { fill: var(--accent); } .wheel.is-stop text.is-hit { fill: var(--on-accent); } #spin { transform-origin: 100px 100px; } .pin { fill: var(--text); }
+  .names { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-1); margin: 0; padding: 0; list-style: none; } .names button { min-height: 36px; padding: 0 12px; border: 1px solid var(--line-press); border-radius: 18px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; } .names button:hover { background: var(--wash-1); } .names .was { border-color: transparent; background: var(--surface-2); color: var(--text-muted); } .names .was::before { content: "✓ "; } .names .away { border-style: dashed; color: var(--text-muted); text-decoration: line-through; } .low { display: grid; gap: var(--sp-5); }
+  @media (max-width: 640px) { .stage { min-height: 300px; } .names button { min-height: 44px; } #bar .ui-btn--primary { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="board">
+  <header class="top"><h1 id="t" aria-live="polite"></h1><span class="ui-segment" id="how" role="group" aria-label="Show"><button type="button" data-value="name" aria-pressed="true">Name</button><button type="button" data-value="wheel" aria-pressed="false">Wheel</button></span></header>
+  <div class="stage" id="stage"></div>
+  <div class="low"><div class="bar" id="bar"><button class="ui-btn ui-btn--primary ui-btn--xl" id="pick">Pick a name</button><button class="ui-btn ui-btn--xl" id="skip">Not here today</button><button class="ui-btn ui-btn--xl" id="again">Put back</button></div><ul class="names" id="names" aria-label="Class 4B. Press a name to change whether it can be picked."></ul></div>
+</main>
+
+<script>
+  /* One invented class for every option: 4B, 24 children, on the screen at the front of the room. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const CLASS = ['Aaliyah', 'Ben', 'Chiara', 'Dev', 'Ella R.', 'Ella W.', 'Finn', 'Grace', 'Hamza', 'Isla', 'Jonah', 'Kiri', 'Leo', 'Maya', 'Noah', 'Olive', 'Priya', 'Quentin', 'Rosa', 'Sam', 'Tariq', 'Uma', 'Violet', 'Maximilian'];
+  const mix = (list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  /* this option */
+  /* in: can be picked. was: had a turn. away: not here today. Nobody comes twice before everybody has had a turn. */
+  let kids = {}, now = null, wheel = false, busy = false, turn = 0; const left = () => CLASS.filter((n) => kids[n] === 'in' && n !== now), here = () => CLASS.filter((n) => kids[n] !== 'away');
+  const names = () => { $('#names').innerHTML = CLASS.map((n) => `<li><button type="button" class="${kids[n]}" data-n="${esc(n)}" aria-label="${esc(n)}, ${{ in: 'can be picked', was: 'had a turn', away: 'not here today' }[kids[n]]}">${esc(n)}</button></li>`).join(''); };
+  function words() { const n = left().length + (now && kids[now] === 'in' ? 1 : 0), done = !n && !now; $('#t').textContent = busy ? 'Picking' : n ? `${n} of ${here().length} still to have a turn` : 'Everybody has had a turn'; $('#pick').textContent = busy ? 'Picking' : n ? (now ? 'Next name' : 'Pick a name') : 'Start again'; $('#skip').hidden = $('#again').hidden = !now || busy; return done; }
+  const big = (text, cls = '') => { $('#stage').innerHTML = `<div class="name ${cls}${text.length > 8 ? ' is-long' : ''}">${esc(text)}</div>`; };
+  function drawWheel(list, hit) { const n = list.length, s = 360 / n, C = ['--c1', '--c2', '--c3', '--c4', '--c5']; const p = (a) => `${(100 + 94 * Math.sin(a * Math.PI / 180)).toFixed(2)} ${(100 - 94 * Math.cos(a * Math.PI / 180)).toFixed(2)}`; $('#stage').innerHTML = `<div class="wheel${hit ? ' is-stop' : ''}" role="img" aria-label="Wheel with ${n} names"><svg viewBox="0 0 200 200"><g id="spin" style="transform:rotate(${turn}deg)">${n === 1 ? '<circle class="w" cx="100" cy="100" r="94" fill="var(--surface-2)"/>' : list.map((x, i) => `<path class="w${x === hit ? ' is-hit' : ''}" fill="color-mix(in oklab, var(${C[i % (n % 5 === 1 && i === n - 1 ? 3 : 5) + (n % 5 === 1 && i === n - 1 ? 1 : 0)] || '--c2'}) 26%, var(--surface))" d="M100 100L${p(i * s)}A94 94 0 ${s > 180 ? 1 : 0} 1 ${p((i + 1) * s)}Z"/>`).join('')}${list.map((x, i) => `<text class="${x === hit ? 'is-hit' : ''}" x="188" y="103" text-anchor="end" transform="rotate(${(i + .5) * s - 90} 100 100)">${esc(x)}</text>`).join('')}</g><circle cx="100" cy="100" r="9" fill="var(--surface)" stroke="var(--line-press)"/><path class="pin" d="M100 14L93 0H107Z"/></svg></div>`; }
+  function rest() { if (wheel && !now) { const l = left(); if (l.length) drawWheel(l); else big('That was everybody', 'is-hint'); } else if (now) big(now, 'is-new'); else big(left().length ? 'Who is next?' : 'That was everybody', 'is-hint'); words(); names(); }
+  function land(n) { busy = false; now = n; kids[n] = 'was'; ui.say(n); }
+  async function pick() {
+    if (busy) return; if (!left().length) { CLASS.forEach((n) => { if (kids[n] === 'was') kids[n] = 'in'; }); now = null; rest(); return; }
+    const list = left(), hit = list[Math.floor(Math.random() * list.length)]; now = null; busy = true; words(); names();
+    if (wheel) { turn %= 360; drawWheel(list); const s = 360 / list.length, i = list.indexOf(hit), to = turn - turn % 360 + 360 * 4 - (i + .5) * s + (Math.random() - .5) * s * .6, g = $('#spin'), a = g.animate([{ transform: `rotate(${turn}deg)` }, { transform: `rotate(${to}deg)` }], { duration: hf.reducedMotion ? 1 : 3200, easing: 'cubic-bezier(.12,.7,.12,1)', fill: 'forwards' }); await a.finished; turn = to; drawWheel(list, hit); await new Promise((r) => setTimeout(r, 900)); land(hit); rest(); }
+    else { const quick = hf.reducedMotion ? 0 : 9; for (let k = 0; k < quick; k++) { big(list[(k * 7 + 3) % list.length], 'is-roll'); $('.name').setAttribute('aria-hidden', 'true'); await new Promise((r) => setTimeout(r, 45 + k * k * 2.2)); } land(hit); rest(); }
+  }
+  $('#pick').addEventListener('click', pick);
+  $('#skip').addEventListener('click', () => { const n = now; kids[n] = 'away'; now = null; pick(); ui.toast(`${n} is marked as not here`, { action: 'Undo', onAction() { kids[n] = 'in'; names(); words(); } }); });
+  $('#again').addEventListener('click', () => { kids[now] = 'in'; now = null; rest(); $('#pick').focus(); });
+  $('#names').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || busy) return; const n = b.dataset.n; kids[n] = { in: 'was', was: 'away', away: 'in' }[kids[n]]; if (now === n) now = null; rest(); $(`[data-n="${CSS.escape(n)}"]`).focus(); });
+  $('#how').addEventListener('ui:change', (e) => { wheel = e.detail.value === 'wheel'; if (!busy) { now = null; rest(); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; busy = false; turn = 0; now = null; wheel = s === 'wheel'; $$('#how button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.value === 'wheel') === wheel))); kids = Object.fromEntries(CLASS.map((n, i) => [n, s === 'everybody-had-a-turn' ? 'was' : s === 'wheel' ? (i % 2 ? 'was' : 'in') : [1, 6, 11, 18].includes(i) ? 'was' : i === 20 ? 'away' : 'in'])); if (s === 'default') { now = 'Priya'; kids.Priya = 'was'; } if (s === 'long-name') { now = 'Maximilian'; kids[now] = 'was'; } rest(); });
+</script>
+</body>
+</html>

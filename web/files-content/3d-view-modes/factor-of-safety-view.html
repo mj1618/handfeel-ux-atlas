@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factor of safety view</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 336px; height: 100vh; height: 100dvh; min-height: 480px; }
+.stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: linear-gradient(var(--surface), var(--surface-2)); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; outline: none; }
+.stage:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); } .stage.is-turning { cursor: grabbing; }
+.stage > canvas, .stage > .over { position: absolute; inset: 0; width: 100%; height: 100%; } .over { pointer-events: none; }
+.over text { font: 600 13px var(--font-ui); fill: var(--on-strong); font-variant-numeric: tabular-nums; } .over .plate { fill: var(--strong); } .over .lead { stroke: var(--strong); stroke-width: 1.5; fill: none; }
+.name { position: absolute; left: 24px; top: 20px; margin: 0; pointer-events: none; }
+.zoom { position: absolute; left: 24px; bottom: 24px; background: var(--surface-float); border-radius: var(--r-md); }
+.panel { border-left: 1px solid var(--line); padding: 24px; overflow: auto; min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box; } .panel h2, .panel p, .panel h1 { margin: 0; } .panel > * { flex: none; }
+.foot { margin-top: auto !important; }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; } .panel { border-left: 0; border-top: 1px solid var(--line); padding: 16px; max-height: 54dvh; gap: 16px; } .name { left: 16px; top: 16px; } .zoom { left: 16px; bottom: 16px; } }
+.verdict { display: grid; gap: 4px; } .verdict h2 { font-size: 24px; line-height: 32px; font-weight: 600; } .verdict p { display: flex; gap: 8px; } .verdict svg { flex: none; } .is-ok svg { color: var(--good); } .is-close svg { color: var(--warn); } .is-bad svg { color: var(--bad); }
+.places { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; } .places button { width: 100%; display: grid; grid-template-columns: 24px 1fr auto; gap: 8px; align-items: center; min-height: 48px; border: 0; border-radius: var(--r-md); background: none; font: inherit; color: inherit; text-align: left; padding: 4px 8px; cursor: pointer; margin: 0; } .places button:hover { background: var(--wash-1); } .places button[aria-current=true] { background: var(--wash-accent); } .places button:focus-visible { outline: 2px solid var(--accent); }
+.places .no { width: 22px; height: 22px; border-radius: 50%; background: var(--strong); color: var(--on-strong); display: grid; place-items: center; font: 600 12px var(--font-ui); } .places b { font-variant-numeric: tabular-nums; } .panel h3 { font-size: 14px; margin: 0 0 8px; } .ui-segment { display: flex; } .ui-segment button { flex: 1; }
+.key { position: absolute; right: 24px; top: 20px; display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 13px; } .key li { display: flex; align-items: center; gap: 8px; } .key i { width: 14px; height: 14px; border-radius: 3px; } .k0 { background: rgb(200 36 36); } .k1 { background: rgb(240 176 50); } .k2 { background: rgb(196 201 208); }
+.over .ring { fill: none; stroke: var(--strong); stroke-width: 2; } .over .ring + .plate + text { font-size: 12px; }
+@media (max-width: 860px) { .key { top: 44px; left: 16px; right: 16px; display: flex; flex-wrap: wrap; gap: 4px 12px; } .verdict h2 { font-size: 20px; line-height: 26px; } .places button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="stage" id="v" tabindex="0" role="application" aria-roledescription="3D model" aria-label="Shelf bracket. Only the places that are close to their limit have a colour. Arrow keys turn it.">
+    <h1 class="ui-title name">Shelf bracket</h1><ul class="key"><li><i class="k0"></i>Will bend</li><li><i class="k1"></i>Too close</li><li><i class="k2"></i>Strong enough</li></ul></section>
+  <aside class="panel" aria-label="Will it hold?">
+    <div class="verdict" id="verdict" aria-live="polite"></div>
+    <div class="ui-field"><label class="ui-label" for="kg">Load on the shelf <span class="ui-label__hint ui-num" id="kgv"></span></label><input class="ui-range" type="range" id="kg" min="5" max="80" step="5"></div>
+    <div><h3 id="ml">Made of</h3><span class="ui-segment" role="group" aria-labelledby="ml" id="mat"><button data-value="steel" aria-pressed="true">Steel</button><button data-value="alu" aria-pressed="false">Aluminium</button><button data-value="plastic" aria-pressed="false">Plastic</button></span></div>
+    <div><h3>Weakest places</h3><ol class="places" id="places"></ol></div>
+    <p class="foot ui-small ui-muted">Example figures, not an engineering calculation.</p>
+  </aside>
+</main>
+<script>
+/* ---- a small 3D view drawn in script: millimetres (or metres), x towards you, y across, z up ---- */
+const TAU = Math.PI * 2, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t;
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a) => mul(a, 1 / (Math.hypot(...a) || 1));
+const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)');
+/* a colour token as three numbers */
+const token = (() => { const e = document.createElement('i'), g = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true }); return (n) => { document.body.append(e); e.style.color = `var(${n})`; g.clearRect(0, 0, 1, 1); g.fillStyle = getComputedStyle(e).color; g.fillRect(0, 0, 1, 1); e.remove(); return [...g.getImageData(0, 0, 1, 1).data].slice(0, 3); }; })();
+/* a mesh is a set of patches: f(u, v) gives a point, nu by nv squares */
+function Mesh() {
+  const P = [], N = [], part = [], names = [], seg = [];
+  const m = { names, seg, id(n) { let i = names.indexOf(n); if (i < 0) i = names.push(n) - 1; return i; },
+    patch(name, f, nu, nv, rims = 'abcd') {
+      const id = m.id(name), e = 1e-3, at = [];
+      for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const u = i / nu, v = j / nv, us = u > .5 ? -e : e, vs = v > .5 ? -e : e, p = f(u, v); let n = cross(mul(sub(f(u + us, v), p), 1 / us), mul(sub(f(u, v + vs), p), 1 / vs)); if (Math.hypot(...n) < 1e-7) n = cross(mul(sub(f(u + us, clamp(v, .02, .98)), f(u, clamp(v, .02, .98))), 1 / us), mul(sub(f(clamp(u, .02, .98), v + vs), f(clamp(u, .02, .98), v)), 1 / vs)); at.push([p, unit(n)]); }
+      const w = nu + 1, tri = (a, b, c) => { P.push(...a[0], ...b[0], ...c[0]); N.push(...a[1], ...b[1], ...c[1]); part.push(id); };
+      for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = at[j * w + i], b = at[j * w + i + 1], c = at[(j + 1) * w + i + 1], d = at[(j + 1) * w + i]; tri(a, b, c); tri(a, c, d); }
+      const line = (a, b, k) => seg.push({ a: a[0], b: b[0], id, rim: k });
+      for (let j = 0; j <= nv; j++) for (let i = 0; i < nu; i++) line(at[j * w + i], at[j * w + i + 1], j === 0 ? rims.includes('a') : j === nv && rims.includes('b'));
+      for (let i = 0; i <= nu; i++) for (let j = 0; j < nv; j++) line(at[j * w + i], at[(j + 1) * w + i], i === 0 ? rims.includes('c') : i === nu && rims.includes('d'));
+      return m; },
+    box(name, x, y, z, step = 20) { const n = (r) => Math.max(1, Math.round((r[1] - r[0]) / step)), L = (r, t) => lerp(r[0], r[1], t);
+      for (const k of [0, 1]) { m.patch(name, (u, v) => [L(x, u), L(y, v), z[k]], n(x), n(y)); m.patch(name, (u, v) => [L(x, u), y[k], L(z, v)], n(x), n(z)); m.patch(name, (u, v) => [x[k], L(y, u), L(z, v)], n(y), n(z)); } return m; },
+    /* an outline of [radius, height] turned round an axis */
+    turn(name, o, axis, prof, n = 28) { const a = Math.abs(axis[2]) > .9 ? [1, 0, 0] : [0, 0, 1], X = unit(cross(axis, a)), Y = cross(axis, X);
+      for (let i = 0; i < prof.length - 1; i++) { const [r0, h0] = prof[i], [r1, h1] = prof[i + 1]; m.patch(name, (u, v) => { const r = lerp(r0, r1, v), h = lerp(h0, h1, v); return add(add(o, mul(axis, h)), add(mul(X, r * Math.cos(u * TAU)), mul(Y, r * Math.sin(u * TAU)))); }, n, 1, 'ab'); } return m; },
+    done() { m.P = new Float32Array(P); m.N = new Float32Array(N); m.part = Uint8Array.from(part); m.D = m.P; m.n = part.length; return m; } };
+  return m;
+}
+/* which triangle is in front at each pixel, and where on it */
+function raster(m, hide, cam, w, h, out) {
+  const { R, U, V, T, s, cx, cy } = cam, D = m.D, { Z, ID, B0, B1 } = out; Z.fill(-1e9); ID.fill(-1);
+  const tx = dot(T, R), ty = dot(T, U), tz = dot(T, V), X = (k) => cx + s * (D[k] * R[0] + D[k + 1] * R[1] + D[k + 2] * R[2] - tx), Y = (k) => cy - s * (D[k] * U[0] + D[k + 1] * U[1] + D[k + 2] * U[2] - ty), Q = (k) => D[k] * V[0] + D[k + 1] * V[1] + D[k + 2] * V[2] - tz;
+  for (let t = 0; t < m.n; t++) { if (hide && hide.has(m.part[t])) continue;
+    const k = t * 9, ax = X(k), ay = Y(k), bx = X(k + 3), by = Y(k + 3), qx = X(k + 6), qy = Y(k + 6), A = (bx - ax) * (qy - ay) - (by - ay) * (qx - ax); if (Math.abs(A) < 1e-6) continue;
+    const x0 = Math.max(0, Math.ceil(Math.min(ax, bx, qx) - .5)), x1 = Math.min(w - 1, Math.floor(Math.max(ax, bx, qx) - .5)), y0 = Math.max(0, Math.ceil(Math.min(ay, by, qy) - .5)), y1 = Math.min(h - 1, Math.floor(Math.max(ay, by, qy) - .5)); if (x0 > x1 || y0 > y1) continue;
+    const az = Q(k), bz = Q(k + 3), qz = Q(k + 6), d0 = (by - qy) / A, d1 = (qy - ay) / A;
+    for (let y = y0; y <= y1; y++) { const py = y + .5; let px = x0 + .5, w0 = ((bx - px) * (qy - py) - (by - py) * (qx - px)) / A, w1 = ((qx - px) * (ay - py) - (qy - py) * (ax - px)) / A, i = y * w + x0;
+      for (let x = x0; x <= x1; x++, i++, w0 += d0, w1 += d1) { if (w0 < -1e-4 || w1 < -1e-4 || w0 + w1 > 1.0001) continue; const z = w0 * az + w1 * bz + (1 - w0 - w1) * qz; if (z > Z[i]) { Z[i] = z; ID[i] = t; B0[i] = w0; B1[i] = w1; } } } }
+}
+const buffers = (n) => ({ Z: new Float32Array(n), ID: new Int32Array(n), B0: new Float32Array(n), B1: new Float32Array(n) });
+const camera = (yaw, pitch) => { const a = Math.cos(yaw), b = Math.sin(yaw), c = Math.cos(pitch), d = Math.sin(pitch); return { V: [c * a, c * b, d], R: [-b, a, 0], U: [-d * a, -d * b, c] }; };
+/* The view: draws, turns, zooms, moves, and says what is under the pointer.
+   o: mesh + shade(c) or cloud(me, cam, w, h, q, img, B); lines(line); after(me); w, h = what has to fit */
+function makeView(stage, o) {
+  const cv = document.createElement('canvas'), over = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), g = cv.getContext('2d'); cv.setAttribute('aria-hidden', 'true'); over.setAttribute('aria-hidden', 'true'); over.setAttribute('class', 'over'); stage.prepend(cv, over);
+  const me = { stage, over, mesh: o.mesh, hide: new Set(), yaw: o.yaw, pitch: o.pitch, zoom: o.zoom || 1, T: [...o.target], W: 1, H: 1, q: 1, moving: false, buf: null };
+  let cam, img, frame = 0, still = 0; const c = { t: 0, part: 0, x: 0, y: 0, z: 0, nx: 0, ny: 0, nz: 0, r: 0, g: 0, b: 0, V: null };
+  const setCam = (q) => { const b = camera(me.yaw, me.pitch); cam = { ...b, T: me.T, s: Math.min(me.W / o.w, me.H / o.h) * me.zoom * q, cx: me.W * q / 2, cy: me.H * q / 2 }; };
+  me.project = (p) => { const s = cam.s / me.q, d = sub(p, me.T); return [me.W / 2 + s * dot(d, cam.R), me.H / 2 - s * dot(d, cam.U), dot(d, cam.V)]; };
+  me.scale = () => cam.s / me.q; me.cam = () => cam;
+  me.seen = (p, room = 2) => { const [x, y, z] = me.project(p), i = Math.floor(y * me.q) * cv.width + Math.floor(x * me.q); return x > 0 && y > 0 && x < me.W && y < me.H && me.buf.Z[i] < z + room; };
+  me.at = (x, y) => { const px = Math.floor(x * me.q), py = Math.floor(y * me.q); if (px < 0 || py < 0 || px >= cv.width || py >= cv.height) return null; const i = py * cv.width + px, t = me.buf.ID[i]; if (t < 0) return null; if (!o.mesh) return { i: t }; const k = t * 9, P = me.mesh.P, a = me.buf.B0[i], b = me.buf.B1[i], d = 1 - a - b; return { t, part: me.mesh.part[t], p: [0, 1, 2].map((j) => a * P[k + j] + b * P[k + 3 + j] + d * P[k + 6 + j]) }; };
+  function line(a, b, rgb, alpha = 1, test = true, thick = 1) { /* into the picture, behind what is in front of it */
+    const w = cv.width, h = cv.height, D = img.data, Z = me.buf.Z, q = me.q, A = me.project(a), B = me.project(b), n = Math.ceil(Math.max(Math.abs(A[0] - B[0]), Math.abs(A[1] - B[1])) * q) + 1, bias = 1.6 / me.scale() + (o.bias || .5), r = Math.max(1, Math.round(thick * q)); if (n > 9000) return;
+    for (let i = 0; i <= n; i++) { const t = i / n, x = Math.round(lerp(A[0], B[0], t) * q), y = Math.round(lerp(A[1], B[1], t) * q), z = lerp(A[2], B[2], t); for (let v = 0; v < r; v++) for (let u = 0; u < r; u++) { const X = x + u, Y = y + v; if (X < 0 || Y < 0 || X >= w || Y >= h) continue; const j = Y * w + X; if (test && Z[j] > z + bias) continue; const k = j * 4, al = D[k + 3] / 255, out = alpha + al * (1 - alpha); for (let m = 0; m < 3; m++) D[k + m] = (rgb[m] * alpha + D[k + m] * al * (1 - alpha)) / out; D[k + 3] = out * 255; } } }
+  function draw(q) {
+    me.q = q; const w = Math.max(1, Math.round(me.W * q)), h = Math.max(1, Math.round(me.H * q)); if (cv.width !== w || cv.height !== h || !me.buf) { cv.width = w; cv.height = h; me.buf = buffers(w * h); img = g.createImageData(w, h); } else img.data.fill(0);
+    setCam(q); const { Z, ID, B0, B1 } = me.buf, D = img.data;
+    if (o.mesh) { raster(me.mesh, me.hide, cam, w, h, me.buf); o.before?.(me); const { P, N, part } = me.mesh, V = cam.V; c.V = V;
+      for (let i = 0; i < w * h; i++) { const t = ID[i]; if (t < 0) continue; const k = t * 9, a = B0[i], b = B1[i], d = 1 - a - b; c.t = t; c.part = part[t]; c.i = i;
+        c.x = a * P[k] + b * P[k + 3] + d * P[k + 6]; c.y = a * P[k + 1] + b * P[k + 4] + d * P[k + 7]; c.z = a * P[k + 2] + b * P[k + 5] + d * P[k + 8]; let nx = a * N[k] + b * N[k + 3] + d * N[k + 6], ny = a * N[k + 1] + b * N[k + 4] + d * N[k + 7], nz = a * N[k + 2] + b * N[k + 5] + d * N[k + 8]; if (nx * V[0] + ny * V[1] + nz * V[2] < 0) { nx = -nx; ny = -ny; nz = -nz; } c.nx = nx; c.ny = ny; c.nz = nz; c.a = 255;
+        o.shade(c); const j = i * 4; D[j] = c.r; D[j + 1] = c.g; D[j + 2] = c.b; D[j + 3] = c.a; } }
+    else o.cloud(me, cam, w, h, q, D, me.buf);
+    o.lines?.(line, me); g.putImageData(img, 0, 0); over.innerHTML = o.after?.(me) || ''; me.onDraw?.(me);
+  }
+  me.ask = (moving) => { if (moving) me.moving = true; clearTimeout(still); if (!frame) frame = requestAnimationFrame(() => { frame = 0; draw(me.moving ? 1 : 2); }); if (me.moving) still = setTimeout(() => { me.moving = false; me.ask(); }, 160); };
+  me.size = () => { const r = stage.getBoundingClientRect(); me.W = Math.max(1, r.width); me.H = Math.max(1, r.height); if (r.width) draw(2); }; new ResizeObserver(me.size).observe(stage); me.size();
+  let trip = 0; me.fly = (to, ms = 450) => { cancelAnimationFrame(trip); const from = { yaw: me.yaw, pitch: me.pitch, zoom: me.zoom, T: [...me.T] }, end = { ...from, ...to }; end.yaw = from.yaw + Math.atan2(Math.sin(end.yaw - from.yaw), Math.cos(end.yaw - from.yaw)); const t0 = performance.now(); if (calm.matches) ms = 0;
+    const step = (now) => { const k = ms ? clamp((now - t0) / ms, 0, 1) : 1, e = 1 - (1 - k) ** 3; me.yaw = lerp(from.yaw, end.yaw, e); me.pitch = lerp(from.pitch, end.pitch, e); me.zoom = lerp(from.zoom, end.zoom, e); me.T = from.T.map((v, i) => lerp(v, end.T[i], e)); me.ask(true); if (k < 1) trip = requestAnimationFrame(step); }; ms ? (trip = requestAnimationFrame(step)) : step(t0); };
+  me.home = () => me.fly({ yaw: o.yaw, pitch: o.pitch, zoom: o.zoom || 1, T: [...o.target] });
+  const turn = (dx, dy) => { cancelAnimationFrame(trip); me.yaw -= dx; me.pitch = clamp(me.pitch + dy, o.low ?? -1.4, 1.57); me.ask(true); }, zoom = (k) => { cancelAnimationFrame(trip); me.zoom = clamp(me.zoom * k, .5, 9); me.ask(true); };
+  const slide = (dx, dy) => { cancelAnimationFrame(trip); const s = me.scale(); me.T = add(me.T, add(mul(cam.R, -dx / s), mul(cam.U, dy / s))); me.ask(true); }; me.zoomBy = zoom;
+  const down = new Map(); let gone = 0;
+  stage.addEventListener('pointerdown', (e) => { if (e.target.closest('button, .ui-menu, .ui-segment, [data-own]')) return; stage.setPointerCapture(e.pointerId); down.set(e.pointerId, [e.clientX, e.clientY]); gone = 0; stage.classList.add('is-turning'); });
+  stage.addEventListener('pointermove', (e) => { const was = down.get(e.pointerId); if (!was) { if (e.pointerType === 'mouse' && !e.buttons) { const r = stage.getBoundingClientRect(); o.hover?.(e.target.closest('button, .ui-menu, [data-own]') ? null : me.at(e.clientX - r.left, e.clientY - r.top)); } return; } const dx = e.clientX - was[0], dy = e.clientY - was[1]; gone += Math.abs(dx) + Math.abs(dy);
+    if (down.size === 2) { const o2 = [...down].find(([k]) => k !== e.pointerId)[1], a = Math.hypot(was[0] - o2[0], was[1] - o2[1]), b = Math.hypot(e.clientX - o2[0], e.clientY - o2[1]); if (a > 10) zoom(b / a); slide(dx / 2, dy / 2); } else if (gone > 4) (e.shiftKey || e.buttons === 4 || e.buttons === 2 ? slide : (x, y) => turn(x * .009, y * .009))(dx, dy); down.set(e.pointerId, [e.clientX, e.clientY]); });
+  const up = (e) => { if (!down.delete(e.pointerId)) return; if (!down.size) stage.classList.remove('is-turning'); if (e.type === 'pointerup' && gone <= 4 && !down.size) { const r = stage.getBoundingClientRect(); o.press?.(me.at(e.clientX - r.left, e.clientY - r.top)); } };
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up); stage.addEventListener('pointerleave', () => o.hover?.(null)); stage.addEventListener('contextmenu', (e) => e.preventDefault());
+  stage.addEventListener('wheel', (e) => { e.preventDefault(); zoom(Math.exp(-e.deltaY * .0015)); }, { passive: false });
+  stage.addEventListener('keydown', (e) => { if (e.target !== stage || e.metaKey || e.ctrlKey || e.altKey) return; const a = { ArrowLeft: [.12, 0], ArrowRight: [-.12, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key]; if (a) turn(...a); else if (e.key === '+' || e.key === '=') zoom(1.2); else if (e.key === '-') zoom(1 / 1.2); else if (e.key === '0') me.home(); else return; e.preventDefault(); });
+  const z = document.createElement('span'); z.className = 'ui-btn-group zoom'; z.setAttribute('role', 'group'); z.setAttribute('aria-label', 'Zoom'); z.innerHTML = `<button class="ui-btn ui-btn--icon" aria-label="Zoom in">${ui.icon('plus')}</button><button class="ui-btn ui-btn--icon" aria-label="Zoom out">${ui.icon('minus')}</button><button class="ui-btn ui-btn--icon" aria-label="Back to the first view">${ui.icon('home')}</button>`; stage.append(z); z.children[0].onclick = () => zoom(1.25); z.children[1].onclick = () => zoom(.8); z.children[2].onclick = () => me.home();
+  window.hf?.on?.('theme', () => { o.theme?.(); me.ask(); }); return me;
+}
+/* a small dark label with a line to its place */
+const flag = (x, y, text, dx = 0, dy = -34, W = 9999) => { const w = text.length * 7.4 + 18, lx = clamp(x + dx, w / 2 + 6, W - w / 2 - 6), ly = Math.max(16, y + dy); return `<path class="lead" d="M${x} ${y}L${lx} ${ly}"/><circle cx="${x}" cy="${y}" r="4" class="plate"/><rect class="plate" x="${lx - w / 2}" y="${ly - 13}" width="${w}" height="26" rx="6"/><text x="${lx}" y="${ly + 4.5}" text-anchor="middle">${text}</text>`; };
+/* ---- the model: one shelf bracket, 196 mm deep, 190 mm high ---- */
+const GUS = 110, LEN = 196, TOP = 155, HIGH = 190, under = (x) => 150 - 118 * (1 - clamp(x / GUS, 0, 1)) ** 1.7, HOLES = [[174, 0], [18, 0]];
+function bracket(o = {}) {
+  const m = Mesh(), n = 'Bracket'; m.box(n, [0, 6], [-24, 24], [0, HIGH], 8);
+  m.patch(n, (u, v) => [lerp(6, LEN, u), lerp(-20, 20, v), TOP], 32, 8); m.patch(n, (u, v) => [lerp(6, LEN, u), lerp(-20, 20, v), 150], 32, 8);
+  for (const s of [-20, 20]) m.patch(n, (u, v) => [lerp(6, LEN, u), s, lerp(150, TOP, v)], 32, 1); m.patch(n, (u, v) => [LEN, lerp(-20, 20, u), lerp(150, TOP, v)], 6, 1);
+  const X = (u) => lerp(6, GUS, u), lip = (z0, z1, x0, x1) => m.box(o.lip || n, [x0, x1], [-20, 20], [z0, z1], 8); lip(TOP, 170, o.thin ? 194.8 : 192, LEN);
+  for (const s of [-4, 4]) m.patch(o.web || n, (u, v) => [X(u), s, lerp(150, under(X(u)), v)], 18, 10, s < 0 ? '' : '');
+  for (const d of [0, 5]) m.patch(n, (u, v) => [X(u), lerp(-13, 13, v), under(X(u)) - d], 24, 6); for (const s of [-13, 13]) m.patch(n, (u, v) => [X(u), s, under(X(u)) - 5 * v], 24, 1);
+  if (!o.bare) for (const [z] of HOLES) m.turn('Screws', [6, 0, z], [1, 0, 0], [[8, 0], [6.5, 3.6], [0, 4]], 24);
+  return m.done();
+}
+/* made-up figures that behave like a real result: pull in MPa and sag in mm, for a load in kg at the front */
+const EDGE = 186;
+function pull(x, y, z, kg) { /* thin arm in front, deep brace behind, and more where the shape changes at once */
+  const F = kg * 9.81; let s; if (z > 149.9 || (x > 6 && x >= GUS)) { const M = F * Math.max(0, EDGE - x) + 1, near = x >= GUS ? 1 : Math.exp(-(GUS - x) / 11), face = clamp(Math.abs(z - 152.5) / 2.5, .12, 1); s = near * M / 167 * face + (1 - near) * F * .034 * (1.15 - x / GUS * .3); if (x < 14) s += F * .05 * (1 - (x - 6) / 8); }
+  else if (x > 6.05) { const h = (z - under(x)) / (150 - under(x) + 1); s = F * (.034 + .1 * (1 - clamp(h, 0, 1)) ** 3 * (1 - .35 * x / GUS)) + F * .24 * Math.exp(-(GUS - x) / 9) * (1 - .2 * h); }
+  else { s = F * .02 + F * .06 * Math.exp(-(((z - 40) / 22) ** 2)) * Math.exp(-((y / 14) ** 2)); }
+  const top = Math.hypot(y, z - 174); if (x < 7) s += F * .34 * Math.exp(-Math.max(0, top - 7) / 7) + F * .07 * Math.exp(-Math.max(0, Math.hypot(y, z - 18) - 7) / 7); return s; }
+const sag = (x, kg) => { const F = kg * 9.81, a = x / GUS; if (x <= GUS) return F * .0002 * a * a; const t = x - GUS, L = EDGE - GUS, u = Math.min(t, L); return F * .0002 * (1 + 2 * t / GUS) + F * (u * u * (3 * L - u) / 6 + Math.max(0, t - L) * L * L / 2) / (210000 * 417); };
+/* move every corner down by sag times k */
+function bend(m, kg, k) { const D = new Float32Array(m.P); for (let i = 0; i < D.length; i += 3) D[i + 2] -= sag(m.P[i], kg) * k; m.D = D; }
+const lightOn = (c) => .62 + .26 * Math.max(0, c.nx * .45 + c.ny * -.4 + c.nz * .8) + .2 * Math.max(0, c.nx * c.V[0] + c.ny * c.V[1] + c.nz * c.V[2]);
+const SPOTS = [{ k: 'tip', name: 'Arm, where the brace ends', p: [GUS + 1, 0, TOP], look: { yaw: .75, pitch: .62, T: [112, 0, 150], zoom: 2 } }, { k: 'screw', name: 'Around the top screw', p: [6.5, 8, 174], look: { yaw: .45, pitch: .12, T: [6, 0, 168], zoom: 2.3 } }, { k: 'foot', name: 'Lower end of the brace', p: [16, 0, under(16) - 5], look: { yaw: .6, pitch: -.45, T: [20, 0, 50], zoom: 2 } }];
+const MATS = { steel: ['steel', 235], alu: ['aluminium', 150], plastic: ['plastic', 45] }, WANT = 2;
+let kg = { 'will-bend': 60, 'strong-enough': 20 }[ui.state] || 35, mat = ui.state === 'plastic' ? 'plastic' : 'steel', now = null;
+const M = bracket(), SCREW = M.names.indexOf('Screws'), worst = SPOTS.map((s) => ({ ...s, at: pull(...s.p, 1) }));
+const view = makeView($('v'), { mesh: M, w: 330, h: innerWidth < 860 ? 310 : 250, yaw: .72, pitch: .38, target: [84, 0, innerWidth < 860 ? 108 : 88], bias: .3,
+  shade(c) { const l = lightOn(c), f = c.part === SCREW ? 9 : MATS[mat][1] / pull(c.x, c.y, c.z, kg); const k = f < 1 ? [208, 38, 38] : f < WANT ? [246, 182, 54] : c.part === SCREW ? [168, 172, 178] : [204, 208, 214]; c.r = k[0] * l; c.g = k[1] * l; c.b = k[2] * l; },
+  lines(line) { for (const s of M.seg) if (s.rim) line(s.a, s.b, [40, 44, 50], .55); },
+  after(me) { return worst.map((s, i) => { const [x, y] = me.project(s.p), vis = me.seen(s.p, 3); return `<g><circle class="ring" cx="${x}" cy="${y}" r="${now === s.k ? 26 : 20}"${vis ? '' : ' stroke-dasharray="4 4"'}/><circle class="plate" cx="${x + 20}" cy="${y - 20}" r="11"/><text x="${x + 20}" y="${y - 15.5}" text-anchor="middle">${i + 1}</text></g>`; }).join(''); },
+  press(h) { if (!h) return; let b = null, d = 30; worst.forEach((s) => { const n = Math.hypot(...sub(h.p, s.p)); if (n < d) { d = n; b = s; } }); if (b) pick(b.k); } });
+const times = (f) => (f >= 10 ? 'over 10' : f.toFixed(1)), safe = () => Math.floor(MATS[mat][1] / WANT / worst[0].at / 5) * 5;
+function show() { const f = MATS[mat][1] / (worst[0].at * kg), s = safe(), [c, h, p, i] = f < 1 ? ['is-bad', `Bends under ${kg} kg`, `It would stay bent. Up to ${s} kg is safe in ${MATS[mat][0]}.`, 'x-circle'] : f < WANT ? ['is-close', `Holds ${kg} kg, but only just`, `It could take ${times(f)} times that before it bends. For ${WANT} times, stay at ${s} kg.`, 'alert'] : ['is-ok', `Holds ${kg} kg safely`, `It could take ${times(f)} times that before it bends. ${WANT} times is enough.`, 'check-circle'];
+  if (!s && f < WANT) { $('verdict').innerHTML = `<h2>${h}</h2><p class="${c}">${ui.icon(i)}<span>In ${MATS[mat][0]}, not even 5 kg is safe.</span></p>`; } else $('verdict').innerHTML = `<h2>${h}</h2><p class="${c}">${ui.icon(i)}<span>${p}</span></p>`;
+  $('kg').value = kg; $('kgv').textContent = kg + ' kg'; document.querySelectorAll('#mat button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === mat));
+  worst.forEach((w, n) => { const b = $('places').children[n].firstChild, v = MATS[mat][1] / (w.at * kg); b.lastChild.textContent = times(v) + ' times'; b.lastChild.style.color = v < 1 ? 'var(--bad)' : ''; b.setAttribute('aria-current', now === w.k); }); view.ask(); }
+const pick = (k) => { now = now === k ? null : k; if (now) view.fly(worst.find((s) => s.k === k).look); else view.home(); show(); };
+$('places').innerHTML = worst.map((w, i) => `<li><button type="button" data-k="${w.k}"><span class="no">${i + 1}</span><span>${w.name}</span><b></b></button></li>`).join(''); $('places').onclick = (e) => { const b = e.target.closest('button'); if (b) pick(b.dataset.k); };
+$('kg').oninput = (e) => { kg = +e.target.value; show(); }; $('mat').addEventListener('ui:change', (e) => { mat = e.detail.value; show(); }); show();
+</script>
+</body>
+</html>

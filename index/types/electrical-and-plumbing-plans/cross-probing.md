@@ -69,3 +69,4 @@ Diagram above, plan below, each half the height.
 ## Also consider
 
 - [Drawing beside the 3D model](https://mj1618.github.io/handfeel-ux-atlas/index/types/cad-viewers/drawing-beside-3d-model.md) in CAD viewers with measuring: Press a size on the drawing, and the 3D model turns and shows what it means.
+- [Technical schematics with standard signs](https://mj1618.github.io/handfeel-ux-atlas/index/types/technical-schematics.md): Draw how a plant or a circuit is joined up, with the standard signs of the trade and a name for every part.

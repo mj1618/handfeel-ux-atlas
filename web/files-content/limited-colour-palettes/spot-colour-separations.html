@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28" data-ui-toasts="left">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot colour separations</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) var(--side, 400px); height: 100vh; height: 100dvh; min-height: 480px; }
+.pic { position: relative; min-width: 0; min-height: 0; display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: var(--surface-2); overflow: hidden; } .pic canvas { display: block; max-width: 100%; max-height: 100%; } .px { image-rendering: pixelated; }
+.panel { border-left: 1px solid var(--line); padding: 24px; overflow: auto; min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box; } .panel h1, .panel h2, .panel p { margin: 0; } .panel > * { flex: none; } .foot { margin-top: auto !important; }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; height: auto; min-height: 100dvh; align-content: start; } .pic { padding: 0; height: 272px; position: sticky; top: 0; z-index: 2; } .panel { border: 0; border-top: 1px solid var(--line); padding: 16px; overflow: visible; } }
+.app { --side: 384px; } .pic { background: var(--surface-2); } .pic canvas { width: min(100%, calc((100vh - 48px) * 4 / 3)); aspect-ratio: 4 / 3; height: auto; box-shadow: var(--shadow); } .films { display: none; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; width: 100%; } .is-films .films { display: grid; } .is-films #c { display: none; } .films figure { margin: 0; background: #fff; box-shadow: 0 0 0 1px var(--line); } .films canvas { width: 100% !important; box-shadow: none; } .films figcaption { padding: 6px 10px; font: 600 13px var(--font-ui); color: #111; border-top: 1px solid #ddd; }
+.sum h1 { font-size: 24px; line-height: 32px; } .rows { list-style: none; margin: 0; padding: 0; } .rows li { display: grid; grid-template-columns: 40px 32px minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 60px; border-top: 1px solid var(--line); } .rows li:last-child { border-bottom: 1px solid var(--line); } .rows i.k { height: 32px; border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px var(--line); } .rows .off i.k { visibility: hidden; } .panel .ui-segment { display: flex; } .panel .ui-segment button { flex: 1; } .rows li.gone { grid-template-columns: 40px 32px minmax(0, 1fr) auto; }
+@media (max-width: 860px) { .pic canvas { width: auto; height: 272px; max-width: 100%; } .is-films { height: auto; position: static; padding: 12px; } .films { grid-template-columns: 1fr 1fr; gap: 8px; } .films canvas { height: auto; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="pic" id="pic" aria-label="Design"><canvas id="c" width="1200" height="900" role="img" aria-label="A cup of coffee in front of the sun, printed on a cotton bag"></canvas><div class="films" id="films"></div></section>
+  <aside class="panel" aria-label="Inks"><div class="sum" aria-live="polite"><h1 id="head"></h1><p class="ui-muted" id="price"></p></div>
+    <span class="ui-segment" role="group" aria-label="Show" id="view"><button data-value="print" aria-pressed="true">Printed</button><button data-value="films" aria-pressed="false">Each ink alone</button></span>
+    <ul class="rows" id="rows"></ul>
+    <p class="ui-small ui-muted">Each ink needs its own screen, so fewer inks cost less.</p></aside>
+</main>
+<div class="ui-menu ui-menu--sheet" id="menu" popover></div>
+<script>
+const TAU = Math.PI * 2, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t, $ = (id) => document.getElementById(id);
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), hex = (c) => '#' + c.map((v) => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, '0')).join('').toUpperCase();
+const readHex = (t) => { const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(t.trim()); return m ? rgb('#' + (m[1].length === 3 ? [...m[1]].map((c) => c + c).join('') : m[1])) : null; };
+/* colours as the eye sees them: L light, a and b the hue (CIELAB) */
+const lab = ([r, g, b]) => { const f = (v) => { v /= 255; return v > .04045 ? ((v + .055) / 1.055) ** 2.4 : v / 12.92; }, R = f(r), G = f(g), B = f(b), h = (t) => (t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116), x = h((.4124 * R + .3576 * G + .1805 * B) / .9505), y = h(.2126 * R + .7152 * G + .0722 * B), z = h((.0193 * R + .1192 * G + .9505 * B) / 1.089); return [116 * y - 16, 500 * (x - y), 200 * (y - z)]; };
+const unlab = ([L, a, b]) => { const y = (L + 16) / 116, f = (t) => (t ** 3 > .008856 ? t ** 3 : (t - 16 / 116) / 7.787), X = .9505 * f(y + a / 500), Y = f(y), Z = 1.089 * f(y - b / 200), g = (v) => 255 * (v > .0031308 ? 1.055 * v ** (1 / 2.4) - .055 : 12.92 * v); return [g(3.2406 * X - 1.5372 * Y - .4986 * Z), g(-.9689 * X + 1.8758 * Y + .0415 * Z), g(.0557 * X - .204 * Y + 1.057 * Z)].map((v) => clamp(v, 0, 255)); };
+const far = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]), nearest = (l, list) => { let b = 0, d = 1e9; list.forEach((q, i) => { const e = q ? far(l, q) : 1e9; if (e < d) { d = e; b = i; } }); return b; };
+/* ---- the picture: a cup of coffee in front of the sun, 4 wide and 3 high. Gives what is there and how light it is ---- */
+const PARTS = ['Background', 'Sun', 'Cup', 'Coffee', 'Table', 'Leaves', 'Steam', 'Stripe'];
+const LEAVES = [[.62, 2.02, -1.9, .5], [.36, 1.72, -2.5, .42], [.86, 1.62, -1.15, .44], [.5, 1.3, -1.8, .46], [.2, 1.12, -2.45, .36], [.82, 1.08, -1.1, .36], [3.62, 2.06, -1.2, .46], [3.42, 1.72, -1.95, .4], [3.84, 1.6, -1.2, .4]];
+function art(u, v) {
+  const cx = 1.92, w = (y) => .74 * Math.sqrt(Math.max(0, 1 - Math.max(0, (y - 1.28) / 1.13) ** 3.2)), round = (x, r) => clamp(.96 - .8 * ((x / r + .42) / 1.42) ** 2 * (x / r > -.42 ? 1 : .5), .05, 1);
+  const rx = (u - cx) / .74, ry = (v - 1.28) / .16, e = rx * rx + ry * ry; if (e < 1) { if (e > .84) return [2, .98]; const f = ((u - cx) / .66) ** 2 + ((v - 1.31) / .115) ** 2; if (f < 1) return [3, clamp(.42 + .5 * (1 - f) * (u < cx ? 1 : .55) + (f > .82 ? .25 : 0), 0, 1)]; return [2, clamp(.42 - .3 * rx, .1, .8)]; }
+  if (v > 1.28 && v < 2.41 && Math.abs(u - cx) < w(v)) return [v > 1.74 - .06 * (1 - rx * rx) + .06 && v < 1.95 + .05 * Math.sqrt(Math.max(0, 1 - rx * rx)) ? 7 : 2, round(u - cx, w(v))];
+  const hx = u - 2.68, hy = (v - 1.72) * .92, h = Math.hypot(hx, hy); if (h > .2 && h < .335 && u > cx + w(v) - .02) return [2, clamp(.75 - hx * 1.3 - Math.abs(h - .25) * 2.4, .1, 1)];
+  const sx = (u - cx) / 1.16, sy = (v - 2.42) / .2, s = sx * sx + sy * sy; if (s < 1) return [2, sy > .45 && s > .62 ? .3 : s > .5 ? .86 - .22 * sx : .5 - .2 * sx]; if (((u - cx - .08) / 1.2) ** 2 + ((v - 2.5) / .2) ** 2 < 1) return [4, .08];
+  for (const [x, y, a, r] of LEAVES) { const dx = u - x, dy = v - y, p = dx * Math.cos(a) + dy * Math.sin(a), q = -dx * Math.sin(a) + dy * Math.cos(a), t = p / r + .5; if (t > 0 && t < 1) { const half = .15 * Math.sin(Math.PI * t ** .8) * r / .42; if (Math.abs(q) < half) return [5, Math.abs(q) < .012 ? .95 : q > 0 ? .3 + .2 * t : .62 + .2 * t]; } }
+  if (Math.abs(u - .5 - .1 * Math.sin(v * 2)) < .016 && v > 1.2 && v < 2.5) return [5, .15]; if (Math.abs(u - 3.6 - .06 * Math.sin(v * 3)) < .016 && v > 1.7 && v < 2.5) return [5, .15];
+  if (v > 2.36) return [4, clamp(.92 - (v - 2.36) * .9 + .06 * Math.sin(u * 1.3), 0, 1)];
+  for (const [x, a, b, f] of [[1.62, .52, 1.06, 0], [1.94, .3, 1.02, 2], [2.24, .56, 1.06, 4]]) if (v > a && v < b) { const t = (v - a) / (b - a); if (Math.abs(u - x - .075 * Math.sin(v * 9 + f)) < .034 * Math.sin(Math.PI * t) ** .6) return [6, .6 + .4 * t]; }
+  if (Math.hypot(u - 2.62, v - 1.16) < .92) return [1, clamp(1 - (v - .24) / 1.84, 0, 1)]; return [0, clamp(1 - v / 2.4, 0, 1)];
+}
+/* what is at every pixel, once */
+function plot(w, h) { const part = new Uint8Array(w * h), shade = new Float32Array(w * h); for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) { const [p, s] = art((x + .5) / w * 4, (y + .5) / h * 3); part[i] = p; shade[i] = s; } return { w, h, part, shade }; }
+const ENDS = [['#F3C9A0', '#FBEBD3'], ['#E9682E', '#F9B54A'], ['#5E86A4', '#FAFBF7'], ['#3A1D14', '#9A5B34'], ['#7A3B2E', '#C9704A'], ['#17453A', '#7DB36A'], ['#FFF6E6', '#FFFFFF'], ['#0E3B52', '#2E8C9A']].map((p) => p.map((c) => lab(rgb(c))));
+const segment = (el, v) => el.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === String(v)));
+const comma = (n) => n.toLocaleString('en-AU');
+/* ---- an ink book, made up: 12 families, each in 7 depths, clear and muted ---- */
+const FAMILIES = [['yellow', 88, 78, 86], ['orange', 62, 72, 70], ['red', 32, 68, 50], ['pink', 2, 62, 62], ['purple', 318, 50, 48], ['violet', 296, 52, 44], ['blue', 268, 48, 48], ['sky blue', 238, 40, 62], ['teal', 205, 36, 52], ['green', 152, 46, 54], ['olive', 112, 48, 56], ['brown', 58, 34, 42]], DEPTH = ['pale', 'light', 'soft', '', 'strong', 'deep', 'dark'];
+const INKS = FAMILIES.flatMap(([name, h, c, l], f) => [0, 1].flatMap((dull) => DEPTH.map((d, i) => { const L = i < 3 ? lerp(94, l, (i + .6) / 3.2) : lerp(l, 16, (i - 3) / 3.6), C = c * [.28, .55, .82, 1, 1.02, .86, .6][i] * (dull ? .5 : 1), a = h / 360 * TAU, w = [dull ? 'muted' : '', d, name].filter(Boolean).join(' '), on = hex(unlab([L, C * Math.cos(a), C * Math.sin(a)])), raw = hex(unlab([Math.min(95, L * .9 + 10), C * .74 * Math.cos(a), C * .74 * Math.sin(a) + 1.5])); return { code: 'HB ' + ((f + 1) * 100 + dull * 10 + i + 1), name: w[0].toUpperCase() + w.slice(1), family: name, C: on, U: raw }; })));
+[['HB 1301', 'Warm black', '#231F20', '#3E3A39'], ['HB 1302', 'Cool grey', '#8A9096', '#9BA0A3'], ['HB 1303', 'Light grey', '#D3D6D8', '#D6D7D5'], ['HB 1304', 'Opaque white', '#FBFBF9', '#F6F4EE'], ['HB 1305', 'Slate', '#4B545C', '#626A6F'], ['HB 1306', 'Stone', '#B8B0A4', '#BDB6AB'], ['HB 1307', 'Charcoal', '#33383D', '#4B4F52']].forEach(([code, name, C, U]) => INKS.push({ code, name, family: 'grey', C, U }));
+const ink = (code) => INKS.find((i) => i.code === code);
+const W = 1200, H = 900, P = plot(W, H), PAPER = [243, 234, 216], BAGS = 200;
+/* what each ink covers, 0 to 1: the drawing in five layers */
+const LAYERS = [{ code: 'HB 104', what: 'Sun', f: (p) => (p === 1 ? 1 : 0) }, { code: 'HB 204', what: 'Lower sun, table', f: (p, s) => (p === 1 ? clamp(1.15 - s * 1.35, 0, 1) : p === 4 ? .5 + .4 * (1 - s) : 0) }, { code: 'HB 705', what: 'Cup, stripe', f: (p, s) => (p === 7 ? .95 : p === 2 ? clamp(.62 - s * .72, 0, .6) : 0) }, { code: 'HB 1005', what: 'Leaves', f: (p, s) => (p === 5 ? (s > .5 ? .55 : 1) : 0) }, { code: 'HB 1205', what: 'Coffee', f: (p, s) => (p === 3 ? 1 - s * .35 : p === 4 && s < .2 ? .8 : 0) }];
+const COV = LAYERS.map((l) => { const a = new Float32Array(W * H); let n = 0; for (let i = 0; i < W * H; i++) { a[i] = l.f(P.part[i], P.shade[i]); n += a[i]; } l.area = n / W / H; return a; });
+/* to: which ink really prints a layer; -1 leaves it out */
+let to = { 'two-inks': [1, 1, 2, 2, 2], 'one-ink': [2, 2, 2, 2, 2] }[ui.state] || [0, 1, 2, 3, 4], hide = new Set(ui.state === 'one-hidden' ? [0] : []), view = ui.state === 'each-ink-alone' ? 'films' : 'print'; const DEEP = [.45, .7, .85, .85, 1], inks = () => [...new Set(to)].filter((k) => k >= 0).sort(), price = (n) => 2.4 + n * .55 + n * 42 / BAGS;
+const ANG = [.0, .26, .79, 1.31, .52].map((a) => [Math.cos(a), Math.sin(a)]), CELL = TAU / 8.5;
+/* how much of ink k lies at a pixel, once layers have moved to it: a borrowed dark ink prints a light layer as a tint */
+const amount = (k, i) => { let v = 0; for (let l = 0; l < 5; l++) if (to[l] === k) v = Math.max(v, l === k ? COV[l][i] : COV[l][i] * clamp(DEEP[l] / DEEP[k], .25, 1)); return v; };
+const dot = (k, x, y, v) => { if (v <= .02) return 0; if (v >= .97) return 1; const [c, s] = ANG[k], a = (x * c + y * s) * CELL, b = (y * c - x * s) * CELL; return clamp((v - (.5 + (Math.cos(a) + Math.cos(b)) / 4)) * 5 + .5, 0, 1); };
+function draw() { const g = $('c').getContext('2d'), im = g.createImageData(W, H), D = im.data, on = inks().filter((k) => !hide.has(k)), C = on.map((k) => rgb(ink(LAYERS[k].code).U).map((v) => v / 255)); for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) { let r = PAPER[0], gg = PAPER[1], b = PAPER[2]; for (let n = 0; n < on.length; n++) { const d = dot(on[n], x, y, amount(on[n], i)); if (d) { r *= 1 - d + d * C[n][0]; gg *= 1 - d + d * C[n][1]; b *= 1 - d + d * C[n][2]; } } const j = i * 4; D[j] = r; D[j + 1] = gg; D[j + 2] = b; D[j + 3] = 255; } g.putImageData(im, 0, 0); }
+function films() { $('films').innerHTML = inks().map((k) => `<figure><canvas width="600" height="450" role="img" aria-label="What ${ink(LAYERS[k].code).name} prints"></canvas><figcaption>${ink(LAYERS[k].code).code} U, ${ink(LAYERS[k].code).name}</figcaption></figure>`).join(''); [...$('films').querySelectorAll('canvas')].forEach((c, n) => { const k = inks()[n], g = c.getContext('2d'), im = g.createImageData(600, 450); for (let y = 0, j = 0; y < 450; y++) for (let x = 0; x < 600; x++, j += 4) { const v = 255 - 235 * dot(k, x * 2, y * 2, amount(k, y * 2 * W + x * 2)); im.data.set([v, v, v, 255], j); } g.putImageData(im, 0, 0); }); }
+function show() { const l = inks(), p = price(l.length), was = price(5); $('head').textContent = `${l.length} ${l.length === 1 ? 'ink' : 'inks'}, ${ui.money(p)} a bag`; $('price').textContent = l.length < 5 ? `Saves ${ui.money((was - p) * BAGS)} on ${BAGS} bags` : `For ${BAGS} cotton bags`; $('pic').classList.toggle('is-films', view === 'films'); segment($('view'), view); view === 'films' ? films() : draw();
+  $('rows').innerHTML = LAYERS.map((L, k) => { const t = to[k], own = t === k, i = ink(LAYERS[t < 0 ? k : t].code), off = !own || view === 'films'; return `<li class="${t < 0 ? 'off' : ''}"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-eye="${k}" aria-label="${hide.has(k) ? 'Show' : 'Hide'} ${i.name.toLowerCase()}"${off ? ' hidden' : ''}>${ui.icon(hide.has(k) ? 'eye-off' : 'eye')}</button>${off ? '<span></span>' : ''}<i class="k" style="background:${i.U}"></i><span class="ui-two"><span>${L.what}</span><small>${t < 0 ? 'Not printed, the bag shows' : own ? `${i.code} U, ${i.name}` : `Printed with ${i.name.toLowerCase()}`}</small></span><button class="ui-btn ui-btn--sm" data-m="${k}" aria-haspopup="menu" aria-label="Ink for ${L.what}">Change</button></li>`; }).join(''); }
+let of = 0; $('rows').onclick = (e) => { const y = e.target.closest('[data-eye]'), m = e.target.closest('[data-m]'); if (y) { const k = +y.dataset.eye; hide.has(k) ? hide.delete(k) : hide.add(k); show(); $('rows').querySelector(`[data-eye="${k}"]`).focus(); } if (m) { of = +m.dataset.m; const uses = to.some((t, k) => t === of && k !== of), item = (v, t, c) => `<button class="ui-menu__item" role="menuitemradio" data-v="${v}" aria-checked="${to[of] === v}"><i data-ui-icon="check"></i>${c ? `<i style="width:18px;height:18px;border-radius:4px;background:${c};box-shadow:inset 0 0 0 1px var(--line)"></i>` : ''}<span>${t}</span></button>`; $('menu').innerHTML = `<div class="ui-menu__label">Print ${LAYERS[of].what.toLowerCase()} with</div>` + item(of, `Its own ink, ${ink(LAYERS[of].code).name.toLowerCase()}`, ink(LAYERS[of].code).U) + inks().filter((k) => k !== of).map((k) => item(k, ink(LAYERS[k].code).name, ink(LAYERS[k].code).U)).join('') + '<div class="ui-menu__sep"></div>' + item(-1, 'Nothing, let the bag show'); ui.enhance?.($('menu')); $('menu').querySelectorAll('i[data-ui-icon]').forEach((i) => { i.outerHTML = ui.icon('check'); }); ui.show($('menu'), m, { align: 'end' }); $('menu').querySelector('[aria-checked=true]')?.focus(); } };
+$('menu').onclick = (e) => { const b = e.target.closest('[data-v]'); if (!b) return; const v = +b.dataset.v, was = [...to]; ui.hide($('menu')); if (v === to[of]) return; const lone = to[of] === of && v !== of && to.some((t, k) => t === of && k !== of); to = to.map((t, k) => (k === of ? v : lone && t === of ? v : t)); hide.clear(); if (!inks().length) { to = was; ui.toast('At least one ink has to stay'); return; } show(); $('rows').querySelector(`[data-m="${of}"]`)?.focus(); const n = inks().length; ui.toast(`Now ${n} ${n === 1 ? 'ink' : 'inks'}`, { action: 'Undo', onAction() { to = was; show(); } }); };
+$('view').addEventListener('ui:change', (e) => { view = e.detail.value; show(); }); show();
+</script>
+</body>
+</html>

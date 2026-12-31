@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood glucose day chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 300px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; font-variant-numeric: tabular-nums; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .plot { position: relative; min-width: 0; outline-offset: 4px; border-radius: var(--r-md); } .plot > svg { display: block; } .plot[tabindex] { cursor: crosshair; touch-action: pan-y; }
+  .ui-chart__tip { z-index: 4; pointer-events: none; width: max-content; max-width: 230px; } .ui-chart__tip p { margin: 0; color: var(--text-muted); } .ui-chart__tip b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; }
+  .t { font: 13px var(--font-ui); fill: var(--text-muted); font-variant-numeric: tabular-nums; } .t--k { fill: var(--text); font-weight: 600; } .t--m { text-anchor: middle; } .t--e { text-anchor: end; }
+  .rule { stroke: var(--text); stroke-width: 1; stroke-dasharray: 4 4; shape-rendering: crispEdges; } .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .key { display: inline-flex; align-items: center; gap: 6px; margin-right: var(--sp-4); } .key svg { flex: none; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4) var(--sp-4) var(--sp-6); } .head h1 { font-size: 22px; line-height: 28px; } }
+  /* this option */
+  #plot { height: 430px; } .band { fill: color-mix(in oklab, var(--good) 13%, var(--surface)); } .g { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; stroke: var(--text); } .g--hi { stroke: var(--warn); } .g--lo { stroke: var(--bad); }
+  .f--hi { fill: color-mix(in oklab, var(--warn) 22%, var(--surface)); } .f--lo { fill: color-mix(in oklab, var(--bad) 24%, var(--surface)); } .off { fill: var(--surface-2); } .after { fill: var(--wash-accent); }
+  .ev { position: absolute; display: grid; justify-items: center; align-content: center; width: 52px; min-height: 40px; margin-left: -26px; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: 13px/16px var(--font-ui); font-variant-numeric: tabular-nums; cursor: pointer; white-space: nowrap; } .ev:hover { background: var(--wash-1); } .ev[aria-pressed=true] { background: var(--wash-accent); }
+  .ev i { width: 9px; height: 9px; margin-bottom: 3px; background: var(--text); } .ev--meal i { border-radius: 50%; } .ev--dose i { rotate: 45deg; background: none; border: 2px solid var(--text); }
+  .day { display: flex; align-items: center; gap: var(--sp-1); } .day b { min-width: 104px; text-align: center; font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { #plot { height: 400px; } .ev { width: 44px; min-height: 44px; margin-left: -22px; } .day { width: 100%; justify-content: space-between; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="t" aria-live="polite"></h1><p id="sub"></p></div>
+    <div class="day"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="back" aria-label="Day before"><i data-ui-icon="chevron-left"></i></button><b id="date"></b><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Next day"><i data-ui-icon="chevron-right"></i></button></div></header>
+  <div class="plot" id="plot" aria-label="Glucose over the day"></div>
+  <p class="foot">Example data, not medical advice.</p>
+</main>
+
+<script>
+  /* One invented patient of a clinic, Marion Kessler, 64. All four kinds of chart belong to her. Every value is made by rule. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), f1 = (n) => n.toFixed(1), mean = (a) => a.reduce((t, x) => t + x, 0) / a.length;
+  const dayText = (d, long) => `${ui.date.DAYS[d.getDay()].slice(0, long ? 9 : 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`, short = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+  const clock = (min) => { const m = Math.round(min), h = Math.floor(m / 60) % 24; return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; }, hour = (h) => `${h % 12 || 12} ${h % 24 < 12 ? 'am' : 'pm'}`;
+  const random = (seed) => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  /* A chart is drawn at its real width, so its words keep their size on a phone. */
+  function chart(el, draw) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('aria-hidden', 'true'); el.prepend(svg); let last = 0;
+    const paint = () => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; svg.setAttribute('width', w); svg.setAttribute('height', h); svg.innerHTML = draw(w, h); last = w; el.dispatchEvent(new Event('painted')); };
+    new ResizeObserver(() => { if (el.clientWidth !== last) paint(); }).observe(el); return paint;
+  }
+
+  /* Reading values: a mouse reads, a press keeps the value, arrow keys walk from one to the next. One stop for Tab. */
+  function reader(el, { count, near, at, html, text, page = 7 }) {
+    const tip = document.createElement('div'); tip.className = 'ui-chart__tip'; tip.hidden = true; el.append(tip);
+    let i = -1, kept = false; el.tabIndex = 0; el.setAttribute('role', 'slider'); el.setAttribute('aria-valuemin', 1);
+    const mark = () => { $('svg > .mark', el)?.remove(); if (i < 0 || i >= count()) { tip.hidden = true; return; } const p = at(i); $('svg', el).insertAdjacentHTML('beforeend', `<g class="mark">${p.draw}</g>`); tip.innerHTML = html(i); tip.hidden = false; const w = tip.offsetWidth, h = tip.offsetHeight; let y = p.y - h - 14; if (y < 0) y = p.low !== undefined ? p.low + 14 : p.y + 14; tip.style.left = `${clamp(p.x - w / 2, 0, el.clientWidth - w)}px`; tip.style.top = `${y}px`; };
+    const aria = () => { el.setAttribute('aria-valuemax', count()); el.setAttribute('aria-valuenow', Math.max(1, i + 1)); el.setAttribute('aria-valuetext', text(Math.max(0, i))); };
+    const set = (k, keep) => { i = k; kept = keep; mark(); if (k >= 0) aria(); }, spot = (e) => { const r = el.getBoundingClientRect(); return near(e.clientX - r.left, e.clientY - r.top); };
+    el.addEventListener('pointermove', (e) => { if (e.target.closest('button')) return; if (e.pointerType === 'mouse' && !kept || e.pointerType !== 'mouse' && e.buttons) set(spot(e), e.pointerType !== 'mouse'); });
+    el.addEventListener('pointerleave', () => { if (!kept) set(-1); });
+    el.addEventListener('click', (e) => { if (e.target.closest('button')) return; const k = spot(e); set(k, !(kept && k === i && e.pointerType === 'mouse')); });
+    el.addEventListener('keydown', (e) => { if (e.target !== el) return; const n = count(), d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: page, PageDown: -page }[e.key]; if (e.key === 'Escape') { set(-1); return; } if (!d && e.key !== 'Home' && e.key !== 'End') return; e.preventDefault(); set(e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : i < 0 ? (d > 0 ? 0 : n - 1) : clamp(i + d, 0, n - 1), true); });
+    el.addEventListener('painted', mark); aria(); return { clear: () => { set(-1); aria(); }, set: (k) => set(k, true) };
+  }
+
+  /* Two weeks of a glucose sensor, a value every 5 minutes, in mmol/L. Meals and insulin are invented. Friday 18 December: the sensor was off for three hours. */
+  const LO = 3.9, HI = 10, FIRST = ui.date.fromIso('2026-12-14');
+  const DAYS14 = Array.from({ length: 14 }, (_, d) => {
+    const r = random(500 + d * 17), j = (n) => (r() - .5) * 2 * n, rise = (t, t0, peak) => { const x = (t - t0) / peak; return x <= 0 ? 0 : (x * Math.exp(1 - x)) ** 1.8; };
+    const late = [5, 6, 12, 13].includes(d), meals = [['Breakfast', (late ? 510 : 445) + j(20), 45 + Math.round(j(2)) * 5, 7.4 + j(1.6), 74], ['Lunch', 760 + j(25), 55 + Math.round(j(2)) * 5, 4 + j(1.6), 70], ['Dinner', 1125 + j(30), 65 + Math.round(j(3)) * 5, 5.4 + j(2), 95]].map(([name, at, carbs, up, peak]) => ({ name, at: Math.round(at), carbs, up, peak }));
+    const doses = meals.map((m) => ({ at: m.at - 10, units: Math.round(m.carbs / 10), name: 'Mealtime insulin' })).concat({ at: 1320 + Math.round(j(15)), units: 16, name: 'Long-acting insulin' }), night = 6.7 + j(1.2), low = [1, 4, 9, 13].includes(d) ? 3.3 + r() * .4 : .8, a = r() * 6;
+    const values = Array.from({ length: 289 }, (_, i) => { const t = i * 5; if (d === 4 && t > 1230 && t < 1410) return null; return clamp(night + Math.sin(t / 95 + a) * .45 + Math.sin(t / 31 + a * 2) * .18 + 1.1 * Math.exp(-(((t - 400) / 90) ** 2)) + meals.reduce((s, m) => s + m.up * rise(t, m.at + 8, m.peak), 0) - low * Math.exp(-(((t - 990) / 55) ** 2)), 2.8, 16.8); });
+    return { date: ui.date.addDays(FIRST, d), meals, doses, values };
+  });
+  const share = (vals, test) => { const v = vals.filter((x) => x !== null); return Math.round(v.filter(test).length / v.length * 100); }, inTarget = (v) => v >= LO && v <= HI;
+
+  /* this option */
+  let d = 13, open = null, X = () => 0, Y = () => 0, box = {}; const el = $('#plot'), TOPV = 17;
+  const day = () => DAYS14[d], events = () => [...day().meals.map((m) => ({ ...m, kind: 'meal', say: `${m.name}, ${m.carbs} grams of carbohydrate`, label: `${m.carbs} g` })), ...day().doses.map((m) => ({ ...m, kind: 'dose', say: `${m.name}, ${m.units} units`, label: `${m.units} units` }))];
+  const paint = chart(el, (w, h) => {
+    const L = 34, top = 22, bottom = h - 128, small = w < 560, v = day().values; X = (m) => L + (w - L) * m / 1440; Y = (g) => bottom - (bottom - top) * (g - 2) / (TOPV - 2); box = { L, top, bottom, w, h };
+    const runs = []; let run = []; v.forEach((g, i) => { if (g === null) { if (run.length) runs.push(run); run = []; } else run.push([X(i * 5), Y(g)]); }); if (run.length) runs.push(run);
+    const line = runs.map((r) => 'M' + r.map((p) => p.map((n) => n.toFixed(1)).join(' ')).join('L')).join(''), under = (y) => runs.map((r) => `M${r[0][0]} ${y}L${r.map((p) => p.map((n) => n.toFixed(1)).join(' ')).join('L')}L${r.at(-1)[0]} ${y}Z`).join('');
+    let s = `<defs><clipPath id="hi"><rect x="0" y="0" width="${w}" height="${Y(HI)}"/></clipPath><clipPath id="lo"><rect x="0" y="${Y(LO)}" width="${w}" height="${bottom - Y(LO)}"/></clipPath></defs><rect class="band" x="${L}" y="${Y(HI)}" width="${w - L}" height="${Y(LO) - Y(HI)}"/>`;
+    if (open) s += `<rect class="after" x="${X(open.at)}" y="${top}" width="${X(Math.min(1440, open.at + 120)) - X(open.at)}" height="${bottom - top}"/>`;
+    [15, HI, LO].forEach((g) => { s += `<line class="${g === 15 ? 'ui-chart__grid' : 'rule'}" x1="${L}" x2="${w}" y1="${Y(g)}" y2="${Y(g)}"/><text class="t t--e${g === 15 ? '' : ' t--k'}" x="${L - 8}" y="${Y(g) + 4}">${g}</text>`; });
+    for (let m = 0; m <= 24; m += small ? 6 : 3) s += `<text class="t ${m === 0 ? '' : m === 24 ? 't--e' : 't--m'}" x="${X(m * 60)}" y="${bottom + 20}">${hour(m % 24)}</text>`;
+    const gap = v.findIndex((g) => g === null); if (gap > 0) { const n = v.filter((g) => g === null).length, a = X(gap * 5), b = X((gap + n) * 5); s += `<rect class="off" x="${a}" y="${top}" width="${b - a}" height="${bottom - top}"/><text class="t t--m" x="${(a + b) / 2}" y="${top + 18}">${small ? 'Off' : 'Sensor off'}</text>`; }
+    s += `<path class="f--hi" clip-path="url(#hi)" d="${under(Y(HI))}"/><path class="f--lo" clip-path="url(#lo)" d="${under(Y(LO))}"/><path class="g" d="${line}"/><path class="g g--hi" clip-path="url(#hi)" d="${line}"/><path class="g g--lo" clip-path="url(#lo)" d="${line}"/>`;
+    const mx = v.indexOf(Math.max(...v)), ok = v.map((g) => g ?? 99), mn = ok.indexOf(Math.min(...ok)); if (v[mx] > HI) s += `<text class="t t--k t--m halo" x="${clamp(X(mx * 5), L + 40, w - 40)}" y="${Y(v[mx]) - 10}">${f1(v[mx])}</text>`; if (v[mn] < LO) s += `<text class="t t--k t--m halo" x="${clamp(X(mn * 5), L + 40, w - 40)}" y="${Y(v[mn]) + 20}">${f1(v[mn])}</text>`;
+    s += `<text class="t" x="${L}" y="${bottom + 52}">Meals</text><text class="t" x="${L}" y="${bottom + 98}">Insulin</text><line class="ui-chart__grid" x1="${L}" x2="${w}" y1="${bottom + 80.5}" y2="${bottom + 80.5}"/>`; return s;
+  });
+  /* Meals and doses are buttons under the line: a press shades the two hours after it. */
+  el.addEventListener('painted', () => { const had = document.activeElement?.dataset?.e; $$('.ev', el).forEach((b) => b.remove()); events().forEach((e, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = `ev ev--${e.kind}`; b.dataset.e = i; b.setAttribute('aria-pressed', String(!!open && open.i === i)); b.setAttribute('aria-label', `${clock(e.at)}: ${e.say}`); b.innerHTML = `<i></i>${box.w < 560 ? e.label.replace(' units', ' u') : e.label}`; b.style.left = `${clamp(X(e.at), 76, box.w - 26)}px`; b.style.top = `${box.bottom + (e.kind === 'meal' ? 30 : 84)}px`; el.append(b); }); if (had !== undefined) $(`.ev[data-e="${had}"]`, el)?.focus(); });
+  const at5 = (i) => clamp(i, 0, 288), read = reader(el, { count: () => 289, page: 12, near: (x) => at5(Math.round((x - box.L) / (box.w - box.L) * 288)), at: (i) => { const g = day().values[i], x = X(i * 5); return { x, y: g === null ? box.top + 60 : Y(g), low: g === null ? undefined : Y(g), draw: `<line x1="${x}" x2="${x}" y1="${box.top}" y2="${box.bottom}" stroke="var(--text)"/>${g === null ? '' : `<circle cx="${x}" cy="${Y(g)}" r="6" fill="var(--text)" stroke="var(--surface)" stroke-width="2"/>`}` }; },
+    html: (i) => { const g = day().values[i]; return g === null ? `<b>No value</b><p>${clock(i * 5)}, sensor off</p>` : `<b>${f1(g)}</b><p>${clock(i * 5)}, ${g > HI ? 'high' : g < LO ? 'low' : 'in target'}</p>`; }, text: (i) => { const g = day().values[i]; return `${clock(i * 5)}: ${g === null ? 'no value' : `${f1(g)}, ${g > HI ? 'high' : g < LO ? 'low' : 'in target'}`}`; } });
+  function words() {
+    const v = day().values; $('#date').textContent = d === 13 ? 'Yesterday' : dayText(day().date); $('#back').disabled = d === 0; $('#next').disabled = d === 13; $('#t').textContent = `In target ${share(v, inTarget)}% of the day`;
+    if (open) { const after = v.slice(Math.round(open.at / 5), Math.round((open.at + 120) / 5) + 1).filter((g) => g !== null), top = Math.max(...after), i = v.indexOf(top); $('#sub').textContent = `${open.say} at ${clock(open.at)}. Highest in the two hours after: ${f1(top)} at ${clock(i * 5)}.`; return; }
+    const hi = share(v, (g) => g > HI), lo = share(v, (g) => g < LO); $('#sub').textContent = `${hi}% high, ${lo ? `${lo}% low` : 'never low'}. Target 3.9 to 10 mmol/L.${v.includes(null) ? ' Three hours have no values.' : ''}`;
+  }
+  const go = (n) => { d = clamp(n, 0, 13); open = null; read.clear(); words(); paint(); };
+  $('#back').addEventListener('click', () => go(d - 1)); $('#next').addEventListener('click', () => go(d + 1));
+  el.addEventListener('click', (e) => { const b = e.target.closest('.ev'); if (!b) return; const i = +b.dataset.e; open = open && open.i === i ? null : { ...events()[i], i }; read.clear(); words(); paint(); });
+  document.addEventListener('ui:state', () => { go(ui.state === 'sensor-off' ? 4 : ui.state === 'no-low' ? 7 : 13); if (ui.state === 'after-a-meal') $('.ev--meal', el)?.click(); });
+</script>
+</body>
+</html>

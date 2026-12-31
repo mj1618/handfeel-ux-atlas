@@ -74,3 +74,4 @@ Name and figure on one line, the pictures below across the whole width, each at 
 - [Stretched picture chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/pictogram-charts/stretched-picture-chart.md): A bar chart in which the bar is part of a picture, such as the load of a truck.
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
 - [Waffle chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/pictogram-charts/waffle-chart.md): 100 squares in a grid. Each is 1%, so a share can be counted.
+- Alternative to [Proportional area chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/proportional-area-charts/proportional-area-chart.md) in Charts that compare by area: One circle or square per amount, side by side. The area is the amount.

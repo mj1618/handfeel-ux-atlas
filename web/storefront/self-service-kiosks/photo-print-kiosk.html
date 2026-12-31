@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo print kiosk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* A machine's screen: large type, large targets, one question at a time */
+.k { min-height: 100dvh; padding: 24px; display: grid; gap: 24px; max-width: 1240px; margin: 0 auto; grid-template-columns: minmax(0, 1fr); }
+.k.has-machine { grid-template-columns: minmax(0, 1fr) 340px; }
+.k-screen { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; display: flex; flex-direction: column; min-width: 0; min-height: min(700px, calc(100dvh - 48px)); }
+.k-head { display: flex; align-items: center; gap: 12px; padding: 12px 12px 0 32px; min-height: 60px; color: var(--text-muted); font-size: 16px; }
+.k-head > span:first-child { flex: 1; min-width: 0; }
+.k-main { flex: 1; padding: 12px 32px 24px; min-width: 0; }
+.k-main h1 { font-size: 32px; line-height: 1.2; font-weight: 600; margin: 0 0 8px; letter-spacing: -.01em; text-wrap: balance; }
+.k-main h1:focus { outline: none; } .k-main > h1 + :not(.k-sub) { margin-top: 20px; }
+.k-sub { font-size: 20px; line-height: 1.4; color: var(--text-muted); margin: 0 0 24px; }
+.k-foot { display: flex; gap: 12px; align-items: center; padding: 16px 32px 24px; position: sticky; bottom: 0; background: var(--surface); border-radius: 0 0 16px 16px; z-index: 2; }
+.k-foot:empty { display: none; }
+.k-foot .is-end { margin-inline-start: auto; }
+.k-btn { font-size: 20px; min-height: 64px; height: auto; padding: 12px 28px; border-radius: 12px; white-space: normal; text-align: center; }
+.k-btn--quiet { min-height: 48px; font-size: 16px; padding: 8px 16px; border-radius: 10px; white-space: normal; height: auto; }
+.k-machine { background: var(--surface-2); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; min-width: 0; }
+.k-machine[hidden] { display: none; }
+.k-machine > p { margin: 0; color: var(--text); text-align: center; font-size: 16px; }
+.k-lines { list-style: none; margin: 0; padding: 0; font-size: 20px; }
+.k-lines li { display: flex; gap: 16px; justify-content: space-between; padding: 14px 0; border-top: 1px solid var(--line); }
+.k-lines li:first-child { border-top: 0; }
+.k-lines li > :last-child { flex: none; }
+.k-note { display: flex; gap: 12px; align-items: flex-start; font-size: 18px; margin: 0 0 20px; }
+.k-note svg { flex: none; margin-top: 3px; }
+.k-note--bad { color: var(--bad); } .k-note--good { color: var(--good); }
+/* the card reader */
+.k-reader { appearance: none; border: 0; background: none; padding: 0; width: 200px; max-width: 100%; border-radius: 20px; cursor: pointer; display: grid; gap: 14px; justify-items: center; font-size: 18px; font-weight: 600; }
+.k-reader svg { width: 100%; height: auto; display: block; }
+.k-reader:disabled { cursor: default; color: var(--text-muted); font-weight: 400; }
+.k-reader:not(:disabled) .rd-wave { animation: k-wave 1.8s infinite; }
+.rd-body { fill: var(--strong); } .rd-face { fill: color-mix(in oklab, var(--strong) 82%, var(--on-strong)); } .rd-wave { stroke: var(--on-strong); fill: none; stroke-width: 5; stroke-linecap: round; }
+@keyframes k-wave { 50% { opacity: .35; } }
+/* number pad */
+.k-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 340px; }
+.k-pad button { min-height: 68px; font-size: 26px; height: auto; border-radius: 12px; font-variant-numeric: tabular-nums; }
+.k-cells { display: flex; gap: 8px; margin: 0 0 20px; }
+.k-cells span { width: 48px; height: 60px; border: 1px solid var(--line-field); border-radius: 10px; display: grid; place-items: center; font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.k-cells span.is-next { border: 2px solid var(--accent); } .k-cells.is-bad span { border-color: var(--bad); }
+.k-cells i { width: 8px; }
+@media (max-width: 860px) {
+  .k { padding: 0; gap: 0; } .k.has-machine { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; }
+  .k-screen { border: 0; border-radius: 0; min-height: 0; } .k-foot { border-radius: 0; }
+  .k-machine { border-radius: 0; padding: 16px; gap: 12px; }
+}
+@media (max-width: 640px) {
+  .k-head > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .k-head { padding: 8px 8px 0 16px; } .k-main { padding: 8px 16px 16px; } .k-foot { padding: 12px 16px 16px; }
+  .k-main h1 { font-size: 26px; } .k-sub { font-size: 18px; margin-bottom: 16px; }
+  .k-btn { font-size: 18px; min-height: 56px; padding: 10px 18px; } .k-lines { font-size: 18px; }
+  .k-reader { width: 128px; } .k-pad { max-width: none; } .k-pad button { min-height: 58px; }
+  .k-cells { gap: 6px; } .k-cells span { flex: 1; width: auto; max-width: 48px; height: 54px; font-size: 24px; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .k-reader .rd-wave { animation: none !important; } }
+.join { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; align-items: center; margin: 12px 0 32px; }
+.qr { width: 100%; height: auto; display: block; background: var(--surface); color: var(--text); }
+.join ol { margin: 0; padding: 0; list-style: none; counter-reset: n; font-size: 22px; line-height: 1.35; display: grid; gap: 20px; } .join li { counter-increment: n; display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: start; } .join li::before { content: counter(n); font-weight: 600; color: var(--text-muted); }
+.other { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font-size: 18px; color: var(--text-muted); }
+.ph { width: 200px; border: 8px solid var(--strong); border-radius: 30px; background: var(--surface); aspect-ratio: 1 / 1.9; display: flex; flex-direction: column; gap: 12px; padding: 24px 12px 14px; justify-content: space-between; } .ph p { margin: 0; font-size: 15px; } .ph .ui-btn { width: 100%; white-space: normal; height: auto; min-height: 48px; font-size: 16px; }
+.cam { width: 100%; max-width: 130px; margin: 0 auto; display: block; } .mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; } .mini svg { width: 100%; aspect-ratio: 1; display: block; }
+.grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 14px; list-style: none; margin: 0; padding: 0; }
+.shot { appearance: none; position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 8px; background: none; cursor: pointer; } .shot svg.pic { width: 100%; aspect-ratio: 4 / 3; display: block; border-radius: 8px; }
+.shot[aria-pressed=true] { outline: 4px solid var(--accent); outline-offset: 0; } .shot:focus-visible { outline: 4px solid var(--accent); outline-offset: 4px; }
+.shot .tag { position: absolute; top: 8px; right: 8px; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 99px; background: var(--primary); color: var(--on-primary); font-weight: 600; font-size: 17px; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.under { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; } .under .ui-btn { height: auto; min-height: 44px; padding: 4px; font-size: 16px; }
+.wait { aspect-ratio: 4 / 3; border-radius: 8px; background: var(--surface-2); }
+.k-top { display: flex; gap: 12px 24px; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; } .k-top h1 { margin: 0; }
+.edit { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; } .crop { position: relative; overflow: hidden; border-radius: 8px; } .crop svg { width: 100%; display: block; aspect-ratio: 4 / 3; } .crop i { position: absolute; left: 0; right: 0; background: color-mix(in oklab, var(--strong) 72%, transparent); } .crop b { position: absolute; left: 0; right: 0; border: 3px solid var(--on-strong); }
+.sizes { display: grid; gap: 10px; border: 0; padding: 0; margin: 0 0 20px; } .sizes button { display: flex; justify-content: space-between; gap: 12px; align-items: center; min-height: 60px; height: auto; font-size: 18px; border-radius: 12px; padding: 8px 18px; width: 100%; } .sizes button[aria-pressed=true] { border: 2px solid var(--accent); background: var(--wash-accent); }
+.copies { display: flex; align-items: center; justify-content: space-between; font-size: 18px; } .copies span { display: flex; gap: 8px; align-items: center; } .copies .ui-btn { width: 52px; height: 52px; padding: 0; border-radius: 12px; } .copies b { min-width: 32px; text-align: center; font-size: 22px; }
+.sum { font-size: 20px; } .sum small { display: block; font-size: 16px; color: var(--text-muted); }
+.bar { height: 12px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin: 8px 0 24px; } .bar i { display: block; height: 100%; background: var(--primary); transition: width .4s; }
+.tray { position: relative; width: 240px; max-width: 100%; height: 230px; border-bottom: 14px solid var(--strong); border-radius: 0 0 10px 10px; } .tray svg { position: absolute; left: 12%; width: 76%; aspect-ratio: 3 / 2; border: 6px solid var(--surface); box-shadow: 0 1px 4px color-mix(in oklab, var(--text) 30%, transparent); animation: drop .5s var(--ease-out); }
+@keyframes drop { from { transform: translateY(-90px); clip-path: inset(100% 0 0 0); } }
+@media (max-width: 1000px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .edit { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+@media (max-width: 640px) { .join { grid-template-columns: 112px minmax(0, 1fr); gap: 16px; margin: 8px 0 16px; } .join ol { font-size: 17px; gap: 8px; } .join li { grid-template-columns: 22px minmax(0, 1fr); } .other { font-size: 16px; gap: 8px; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .ph { width: 100%; aspect-ratio: auto; border-width: 5px; border-radius: 20px; padding: 12px; } .mini { grid-template-columns: repeat(7, 1fr); } .cam { max-width: 72px; } .sum { font-size: 18px; } .tray { height: 150px; width: 170px; } }
+@media (prefers-reduced-motion: reduce) { .tray svg { animation: none; } .bar i { transition: none; } }
+</style>
+</head>
+<body>
+<main class="k" id="k">
+  <section class="k-screen" aria-label="Screen of the machine">
+    <div class="k-head" id="k-head"></div>
+    <div class="k-main" id="k-main"></div>
+    <div class="k-foot" id="k-foot"></div>
+  </section>
+  <aside class="k-machine" id="k-machine" aria-label="The machine" hidden></aside>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="idle" data-ui-strict aria-labelledby="idle-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="idle-t">Still there?</h2></div>
+  <div class="ui-dialog__body"><p style="font-size:18px;margin:0">Everything here is cleared in <b class="ui-num" id="idle-n">20</b> seconds.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn k-btn--quiet" data-ui-close="reset">Clear it now</button><button class="ui-btn ui-btn--primary k-btn--quiet" data-ui-close autofocus>Yes, carry on</button></div>
+</dialog>
+<script>
+const el = (id) => document.getElementById(id);
+const money = (n) => ui.money(n);
+const acts = {};          // what each data-do does
+let viewNow = '', homeView = '', jobs = [];
+const later = (ms, fn) => { const t = setTimeout(fn, ms); jobs.push(t); return t; };
+const stopJobs = () => { jobs.forEach((t) => { clearTimeout(t); clearInterval(t); }); jobs = []; };
+const btn = (what, words, kind = '', more = '') => `<button class="ui-btn k-btn ${kind}" data-do="${what}" ${more}>${words}</button>`;
+
+// Draws one screen. The same view drawn again keeps the focus; a new view starts at its heading.
+function show(v) {
+  const key = document.activeElement?.dataset?.do, fresh = v.view !== viewNow, first = !viewNow;
+  el('k-head').innerHTML = `<span>${v.head ?? place}</span><span id="k-aside">${v.aside ?? ''}</span>${v.view === homeView ? '' : '<button class="ui-btn ui-btn--ghost k-btn--quiet" data-do="reset">Start over</button>'}`;
+  el('k-main').innerHTML = (v.title ? `<h1 tabindex="-1">${v.title}</h1>` : '') + (v.sub ? `<p class="k-sub">${v.sub}</p>` : '') + (v.body ?? '');
+  el('k-foot').innerHTML = v.foot ?? '';
+  const m = el('k-machine'); m.hidden = !v.machine; m.innerHTML = v.machine ?? '';
+  el('k').classList.toggle('has-machine', !!v.machine);
+  viewNow = v.view;
+  if (first) return;
+  if (fresh) { scrollTo(0, 0); el('k-main').querySelector('h1')?.focus({ preventScroll: true }); ui.settle(el('k-foot')); ui.settle(el('k-main')); }
+  else if (key) { const same = document.querySelector(`#k [data-do="${CSS.escape(key)}"]:not(:disabled)`); (same || el('k-main').querySelector('h1'))?.focus({ preventScroll: true }); }
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]'); if (!b || b.disabled || b.getAttribute('aria-disabled') === 'true') return;
+  const [name, ...arg] = b.dataset.do.split(':'); acts[name]?.(arg.join(':'), b);
+});
+// digits on a real keyboard work the number pad too
+document.addEventListener('keydown', (e) => {
+  if (!acts.key || e.metaKey || e.ctrlKey || e.altKey || el('idle').open || !document.querySelector('[data-do="key:1"]')) return;
+  if (/^\d$/.test(e.key)) acts.key(e.key); else if (e.key === 'Backspace') { e.preventDefault(); acts.key('back'); }
+});
+const pad = () => `<div class="k-pad" role="group" aria-label="Number pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button class="ui-btn" data-do="key:${n}">${n}</button>`).join('')}<span></span><button class="ui-btn" data-do="key:0">0</button><button class="ui-btn" data-do="key:back" aria-label="Delete the last digit">${ui.icon('arrow-left')}</button></div>`;
+const cells = (text, parts, bad) => { let i = 0; return `<div class="k-cells ${bad ? 'is-bad' : ''}" role="img" aria-label="${text.length ? `Typed ${[...text].join(' ')}` : 'Nothing typed yet'}">${parts.map((n) => Array.from({ length: n }, () => { const c = text[i] ?? '', next = i === text.length; i++; return `<span class="${next ? 'is-next' : ''}">${c}</span>`; }).join('')).join('<i></i>')}</div>`; };
+const reader = (words = 'Hold your card here', on = true) => `<button class="k-reader" data-do="card" ${on ? '' : 'disabled'}><svg viewBox="0 0 200 170" aria-hidden="true"><rect class="rd-body" width="200" height="170" rx="22"/><rect class="rd-face" x="18" y="18" width="164" height="134" rx="12"/><g class="rd-wave"><path d="M76 64a34 34 0 0 1 0 42"/><path d="M94 52a54 54 0 0 1 0 66"/><path d="M112 40a74 74 0 0 1 0 90"/></g></svg><span>${words}</span></button>`;
+
+// Nobody has touched it for a minute: ask, then wipe it for the next person
+let quiet = 0, left = 20; const noIdle = new Set();
+['pointerdown', 'keydown'].forEach((t) => addEventListener(t, () => { quiet = 0; }, true));
+function askIdle() { left = 20; el('idle-n').textContent = left; ui.open('idle'); }
+setInterval(() => {
+  if (window.hf?.paused || window.hf?.preview) return;
+  if (el('idle').open) { left -= 1; el('idle-n').textContent = Math.max(left, 0); if (left <= 0) ui.close('idle', 'reset'); return; }
+  if (viewNow !== homeView && !noIdle.has(viewNow) && ++quiet >= 60) askIdle();
+}, 1000);
+el('idle').addEventListener('close', () => { quiet = 0; if (el('idle').returnValue === 'reset') acts.reset(); });
+
+const place = 'Photo prints'; homeView = 'connect';
+const SIZES = [['10 × 15 cm', 0.35, 1.5], ['13 × 18 cm', 1.2, 1.385], ['20 × 30 cm', 6, 1.5]];
+const mix = (a, b, p) => `color-mix(in oklab, var(--${a}) ${p}%, var(--${b}))`;
+// fourteen drawn holiday photos
+const WHAT = ['Beach at noon', 'Hills in the evening', 'Nan and Leo', 'Birthday cake', 'Harbour with a boat', 'Leo on the beach', 'City at night', 'Sunflower', 'Hills at noon', 'Three friends', 'Boat in the evening', 'Nan at the harbour', 'Beach in the evening', 'City at noon'];
+const SMALL = 7;
+function pic(i, cls = 'pic', extra = '') {
+  const w = WHAT[i], eve = /evening/.test(w), night = /night/.test(w), sky = night ? mix('c3', 'strong', 35) : eve ? mix('c2', 'surface', 60) : mix('c1', 'surface', 38 + (i % 3) * 6);
+  const sun = `<circle cx="${28 + (i * 23) % 70}" cy="${eve ? 40 : 18}" r="9" fill="${night ? 'var(--surface)' : mix('c4', 'surface', 75)}"/>`;
+  const man = (x, y, s, c, hair) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-17 44V20q17-16 34 0v24z" fill="${c}"/><circle r="11" fill="${mix('c4', 'surface', 45)}"/><path d="M-11-1a11 11 0 0 1 22 0q-11-9-22 0z" fill="${hair}"/><path d="M-4 4q4 4 8 0" stroke="${mix('strong', 'surface', 70)}" fill="none" stroke-width="1.5"/></g>`;
+  const sea = `<path d="M0 50h120v40H0z" fill="${eve ? mix('c1', 'c2', 65) : mix('c1', 'surface', 80)}"/>`, sand = `<path d="M0 68q60-12 120 4v18H0z" fill="${mix('c4', 'surface', 45)}"/>`;
+  const boat = `<path d="M${40 + i * 2} 52h36l-6 9H${46 + i * 2}z" fill="${mix('c2', 'strong', 75)}"/><path d="M${57 + i * 2} 22v28h18z" fill="var(--surface)"/>`;
+  let s = `<rect width="120" height="90" fill="${sky}"/>${sun}`;
+  if (/Hills/.test(w)) s += `<path d="M0 62l34-30 26 24 24-18 36 28v24H0z" fill="${mix('c6', 'surface', 60)}"/><path d="M0 74q40-20 120 2v14H0z" fill="${mix('c6', 'strong', 72)}"/>`;
+  if (/[Bb]each/.test(w)) s += sea + sand + (/Leo/.test(w) ? '' : `<path d="M84 74V46" stroke="${mix('strong', 'surface', 60)}" stroke-width="2"/><path d="M66 50q18-18 36 0z" fill="var(--c2)"/>`);
+  if (/[Hh]arbour|Boat/.test(w)) s += sea + boat;
+  if (/City/.test(w)) s += [[4, 34, 18], [24, 48, 16], [42, 26, 20], [64, 40, 18], [84, 30, 16], [102, 46, 16]].map(([x, y, b]) => `<path d="M${x} ${y}h${b}v60h-${b}z" fill="${night ? mix('c3', 'strong', 60) : mix('c3', 'surface', 45)}"/>${[0, 1, 2].map((k) => `<path d="M${x + 4} ${y + 8 + k * 11}h${b - 8}" stroke="${mix('c4', 'surface', 60)}" stroke-width="3"/>`).join('')}`).join('');
+  if (/cake/.test(w)) s = `<rect width="120" height="90" fill="${mix('c5', 'surface', 30)}"/><path d="M0 70h120v20H0z" fill="${mix('c4', 'strong', 60)}"/><rect x="30" y="40" width="60" height="30" rx="4" fill="var(--surface)"/><path d="M30 50q8 10 15 0t15 0 15 0 15 0V40H30z" fill="var(--c5)"/>${[44, 60, 76].map((x) => `<path d="M${x} 40V26" stroke="var(--c1)" stroke-width="3"/><circle cx="${x}" cy="22" r="3.5" fill="var(--c4)"/>`).join('')}`;
+  if (/Sunflower/.test(w)) s = `<rect width="120" height="90" fill="${mix('c6', 'surface', 45)}"/><path d="M60 45v45" stroke="${mix('c6', 'strong', 70)}" stroke-width="5"/>${Array.from({ length: 12 }, (_, k) => `<ellipse cx="60" cy="18" rx="7" ry="15" fill="${mix('c4', 'surface', 85)}" transform="rotate(${k * 30} 60 42)"/>`).join('')}<circle cx="60" cy="42" r="13" fill="${mix('c2', 'strong', 55)}"/>`;
+  const g = 'var(--surface-2)', d = mix('strong', 'c2', 75);
+  if (/Nan and/.test(w)) s += `<path d="M0 60h120v30H0z" fill="${mix('c6', 'surface', 60)}"/>` + man(44, 42, 1.1, 'var(--c5)', g) + man(80, 52, 0.85, 'var(--c1)', d);
+  if (/Leo on/.test(w)) s += man(62, 50, 0.9, 'var(--c2)', d);
+  if (/Nan at/.test(w)) s += man(34, 44, 1.05, 'var(--c5)', g);
+  if (/Three/.test(w)) s += `<path d="M0 64h120v26H0z" fill="${mix('c6', 'surface', 55)}"/>` + man(30, 44, 1, 'var(--c1)', d) + man(60, 38, 1.05, 'var(--c4)', mix('c2', 'strong', 50)) + man(90, 45, 1, 'var(--c6)', d);
+  return `<svg class="${cls}" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" ${extra}>${s}</svg>`;
+}
+const QR = (() => { const n = 25, inF = (r, c) => (r < 8 && c < 8) || (r < 8 && c > 16) || (r > 16 && c < 8), sq = []; let x = 7; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) { x = (x * 1103 + 12345) % 65536; if (!inF(r, c) && x % 100 < 48) sq.push(`M${c} ${r}h1v1h-1z`); } const f = (a, b) => `M${a} ${b}h7v7h-7zM${a + 1} ${b + 1}v5h5v-5zM${a + 2} ${b + 2}h3v3h-3z`; return `<svg class="qr" viewBox="-1 -1 27 27" role="img" aria-label="Code to scan with your phone"><path fill="currentColor" fill-rule="evenodd" d="${sq.join('')}${f(0, 0)}${f(18, 0)}${f(0, 18)}"/></svg>`; })();
+let o; const fresh = () => { o = { got: 0, sel: {}, edit: null, done: 0 }; }; fresh();
+const prints = () => Object.values(o.sel).reduce((s, p) => s + p.n, 0), cost = () => Object.values(o.sel).reduce((s, p) => s + p.n * SIZES[p.size][1], 0);
+const mins = () => Math.max(1, Math.ceil(prints() * 12 / 60)), nP = (n) => `${n} print${n === 1 ? '' : 's'}`;
+const owed = () => order().slice(o.done).reduce((s, i) => s + SIZES[o.sel[i].size][1], 0);
+const order = () => Object.entries(o.sel).flatMap(([i, p]) => Array(p.n).fill(+i));
+const views = {
+  connect(how) {
+    show({ view: 'connect', head: `${place}, ready in minutes`, title: 'Print photos from your phone', sub: 'From $0.35 each. No app needed.',
+      body: `<div class="join">${QR}<ol><li>Scan this with your phone’s camera</li><li>Choose your photos there</li><li>They appear on this screen</li></ol></div><div class="other"><span>Or use</span><button class="ui-btn k-btn--quiet" data-do="plug:cable">Phone cable</button><button class="ui-btn k-btn--quiet" data-do="plug:card">Memory card</button></div>${how ? `<p class="k-note" role="status" style="margin-top:20px">${ui.icon('info')}<span>${how === 'cable' ? 'Plug the cable under the screen into your phone, then allow photos.' : 'Push the card into the slot under the screen.'}</span></p>` : ''}`,
+      machine: `<div class="ph"><p><b>Your phone</b></p>${o.scan ? `<div class="mini">${WHAT.map((_, i) => pic(i, '')).join('')}</div>` : '<svg class="cam" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 28V8h20M72 8h20v20M92 72v20H72M28 92H8V72" fill="none" stroke="var(--text)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 30h14v14H30zM56 30h14v14H56zM30 56h14v14H30zM58 58h5v5h-5zM66 66h5v5h-5z" fill="var(--text-muted)"/></svg>'}${o.scan ? '<button class="ui-btn ui-btn--primary" data-do="send">Send 14 photos</button>' : '<button class="ui-btn" data-do="scan">Scan the code</button>'}</div>` });
+  },
+  choose() {
+    const n = prints(), all = o.got === WHAT.length;
+    show({ view: 'choose', head: place, body: `<div class="k-top"><h1 tabindex="-1">Press the photos you want</h1>${all ? `<button class="ui-btn k-btn--quiet" data-do="${n ? 'none' : 'all'}">${n ? 'Choose none' : 'Choose all 14'}</button>` : `<span class="k-sub" style="margin:0" role="status">${o.got} of 14 arrived</span>`}</div><ul class="grid">${WHAT.map((w, i) => { const p = o.sel[i]; return i >= o.got ? '<li><div class="wait"></div></li>' : `<li><button class="shot" data-do="pick:${i}" aria-pressed="${!!p}" aria-label="${w}${p ? `, ${p.n} chosen, ${SIZES[p.size][0]}` : ''}">${pic(i)}${p ? `<span class="tag">${p.n > 1 ? `${p.n} ×` : ui.icon('check')}</span>` : ''}</button>${p ? `<div class="under"><button class="ui-btn" data-do="add:${i}" aria-label="One more of ${w}">+ 1</button><button class="ui-btn" data-do="edit:${i}" aria-label="Size of ${w}">Size</button></div>` : ''}</li>`; }).join('')}</ul>`,
+      foot: `<span class="sum" role="status">${n ? `${nP(n)}, ${money(cost())}<small>Ready in about ${mins()} min</small>` : 'Nothing chosen yet'}</span>${btn('pay', 'Print these', 'ui-btn--primary is-end', n ? '' : 'disabled')}` });
+  },
+  edit() {
+    const i = o.edit, p = o.sel[i], keep = (4 / 3) / SIZES[p.size][2] * 100, top = (100 - keep) * p.cut / 100, small = i === SMALL && p.size > 0;
+    show({ view: 'edit', head: place, title: 'Size and copies', body: `<div class="edit"><div><div class="crop">${pic(i, '')}<i style="top:0;height:${top}%"></i><b style="top:${top}%;height:${keep}%"></b><i style="top:${top + keep}%;bottom:0"></i></div><div class="ui-field" style="margin-top:16px"><label class="ui-label" for="cut" style="font-size:18px">Move the part that is printed</label><input class="ui-range" type="range" id="cut" value="${p.cut}" min="0" max="100"></div></div>
+      <div><div class="sizes" role="group" aria-label="Size">${SIZES.map((s, k) => `<button class="ui-btn" data-do="size:${k}" aria-pressed="${p.size === k}"><span>${s[0]}</span><span class="ui-num">${money(s[1])}</span></button>`).join('')}</div>${small ? `<p class="k-note" role="status">${ui.icon('alert')}<span>This photo is small and will look blurred at ${SIZES[p.size][0]}.</span></p>` : ''}<div class="copies">Copies<span><button class="ui-btn" data-do="less" aria-label="One copy fewer">${ui.icon('minus')}</button><b aria-live="polite">${p.n}</b><button class="ui-btn" data-do="more" aria-label="One copy more" ${p.n > 19 ? 'disabled' : ''}>${ui.icon('plus')}</button></span></div></div></div>`,
+      foot: btn('drop', 'Do not print this') + btn('back', 'Done', 'ui-btn--primary is-end') });
+  },
+  pay() { show({ view: 'pay', head: place, title: `Pay ${money(cost())}`, sub: `${nP(prints())}, ready in about ${mins()} min.`, body: `<ul class="k-lines">${SIZES.map((s, k) => { const n = Object.values(o.sel).filter((p) => p.size === k).reduce((a, p) => a + p.n, 0); return n ? `<li><span>${n} × ${s[0]}</span><span class="ui-num">${money(n * s[1])}</span></li>` : ''; }).join('')}</ul>`, foot: btn('back', 'Back to the photos'), machine: reader(o.busy ? 'Checking your card' : undefined, !o.busy) }); },
+  printing(out) {
+    noIdle.add('printing').add('out'); const all = order(), n = all.length, left = n - o.done, over = !left;
+    show({ view: over ? 'done' : out ? 'out' : 'printing', head: place, title: over ? `Take your ${nP(n)}` : out ? `The paper ran out after ${nP(o.done)}` : `Printing ${o.done + 1} of ${n}`,
+      sub: over ? 'Your photos are now deleted from this machine.' : out ? `Staff have been called. ${left === 1 ? 'The last one prints' : `The other ${left} print`} as soon as there is paper.` : `About ${Math.max(1, Math.ceil(left * 12 / 60))} min left. Please stay here.`,
+      body: over ? '' : `<div class="bar" role="progressbar" aria-label="Prints done" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${o.done}"><i style="width:${o.done / n * 100}%"></i></div>${out ? `<p class="k-note">${ui.icon('receipt')}<span>In a hurry? Get ${money(owed())} back for the prints you do not have.</span></p>` : ''}`,
+      foot: over ? btn('reset', 'Done', 'ui-btn--primary') : out ? btn('refund', 'Refund the rest') + btn('resume', 'Paper is in, carry on', 'is-end') : '', machine: `<div class="tray">${all.slice(0, o.done).slice(-6).map((i, k, a) => pic(i, '', `style="bottom:${4 + k * 9}px;transform:rotate(${(i % 5) - 2}deg);${k < a.length - 1 ? 'animation:none' : ''}"`)).join('')}</div><p>Prints come out here</p>` });
+  },
+};
+function run() { views.printing(); later(900, () => { o.done++; if (o.done < prints() && !(o.jam && o.done === 5)) run(); else { views.printing(o.done < prints()); if (o.done >= prints()) later(25000, acts.reset); } }); }
+function arrive() { if (o.got >= 14) return views.choose(); o.got++; if (['choose', 'connect'].includes(viewNow) || !viewNow) views.choose(); later(220, arrive); }
+Object.assign(acts, {
+  reset() { stopJobs(); fresh(); views.connect(); }, scan() { o.scan = true; views.connect(); }, send() { arrive(); }, plug(h) { views.connect(h); later(2200, arrive); },
+  pick(i) { if (o.sel[i]) delete o.sel[i]; else o.sel[i] = { n: 1, size: 0, cut: 50 }; views.choose(); }, add(i) { o.sel[i].n = Math.min(20, o.sel[i].n + 1); views.choose(); },
+  all() { WHAT.forEach((_, i) => { o.sel[i] ??= { n: 1, size: 0, cut: 50 }; }); views.choose(); }, none() { o.sel = {}; views.choose(); },
+  edit(i) { o.edit = +i; views.edit(); }, size(k) { o.sel[o.edit].size = +k; views.edit(); }, more() { o.sel[o.edit].n++; views.edit(); }, less() { const p = o.sel[o.edit]; if (p.n > 1) p.n--; views.edit(); }, drop() { delete o.sel[o.edit]; views.choose(); }, back() { views.choose(); },
+  pay() { views.pay(); }, card() { o.busy = true; views.pay(); later(1000, () => { o.busy = false; run(); }); }, resume() { o.jam = false; run(); }, refund() { const back = money(owed()); show({ view: 'done', head: place, title: `${back} is on its way back`, sub: `To the same card, in 2 to 3 days. Take your ${nP(o.done)}. Your photos are deleted from this machine.`, foot: btn('reset', 'Done', 'ui-btn--primary') }); },
+});
+document.addEventListener('input', (e) => { if (e.target.id !== 'cut') return; const p = o.sel[o.edit]; p.cut = +e.target.value; const keep = (4 / 3) / SIZES[p.size][2] * 100, top = (100 - keep) * p.cut / 100, [a, b, c] = document.querySelectorAll('.crop i, .crop b'); a.style.height = b.style.top = `${top}%`; c.style.top = `${top + keep}%`; });
+document.addEventListener('ui:state', () => {
+  stopJobs(); fresh(); const s = ui.state; if (s === 'default') return views.connect();
+  if (s === 'arriving') { o.got = 5; return views.choose(); }
+  o.got = 14; [0, 2, 3, 5, 9].forEach((i, k) => { o.sel[i] = { n: k === 1 ? 3 : 1, size: k === 4 ? 1 : 0, cut: 50 }; });
+  if (s === 'choose') return views.choose(); if (s === 'size') { o.sel[SMALL] = { n: 1, size: 2, cut: 50 }; o.edit = SMALL; return views.edit(); }
+  if (s === 'pay') return views.pay(); if (s === 'printing') { o.done = 3; return run(); } if (s === 'out-of-paper') { o.done = 5; return views.printing(true); } if (s === 'done') { o.done = prints(); return views.printing(); }
+});
+</script>
+</body>
+</html>

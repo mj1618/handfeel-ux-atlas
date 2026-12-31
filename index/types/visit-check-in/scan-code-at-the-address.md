@@ -76,3 +76,4 @@ Made for it: camera picture across the width, the large button under it.
 
 - [Scan people in at the door](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/scan-at-the-door.md) in Checking people in at the door: Scan a card and the screen says "Come in" in green, or in red why not.
 - [Clock-in kiosk](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/clock-in-here.md) in Time tracking and timesheets: Tap your name on a shared tablet, enter a PIN, and press one large button.
+- Alternative to [Sample login with labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-samples-and-tests/sample-login.md) in Lab samples, tests and results: Scan each tub as it arrives, note temperature and condition, and print its label with the new number.

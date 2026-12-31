@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper jam guide</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  main.ui-page { margin-inline: auto; } h1[tabindex]:focus { outline: 0; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; padding-top: 16px; border-top: 1px dashed var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+  .dot { flex: none; width: 18px; height: 18px; border: 3px solid var(--text-muted); border-radius: 50%; } .dot.is-on { border-color: var(--good); background: var(--good); } .dot.is-wait { border-style: dashed; border-color: var(--accent); } .dot.is-bad { border-color: var(--bad); background: var(--bad); border-radius: 3px; } .dot.is-warn { border-color: var(--warn); background: var(--warn); border-radius: 3px; }
+  .big { min-height: 56px; font-size: var(--fs-16); }
+  .panel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; align-items: center; padding: 24px 28px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); min-height: 440px; } .pic { width: 100%; height: auto; max-height: 400px; color: var(--text); } .pic .b { fill: var(--surface-2); stroke: var(--text-muted); stroke-width: 2.5; } .pic .in { fill: var(--text-muted); } .pic .hot { fill: var(--accent); fill-opacity: .18; stroke: var(--accent); stroke-width: 3.5; } .pic .paper { fill: var(--surface); stroke: var(--text); stroke-width: 2.5; stroke-linejoin: round; } .pic .go { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  #door { transform-origin: 312px 196px; } #door.is-open { transform: rotate(52deg); } #tray.is-open { transform: translate(-46px, 26px); } .a-door #door { animation: open 2.6s ease-in-out infinite; } .a-close #door { animation: open 2.6s ease-in-out infinite reverse; } .a-pull #sheet { animation: pull 2.6s ease-in-out infinite; } .a-door #sheet { transform: scaleX(.4); transform-origin: 292px 120px; } .acts .ui-btn--primary { min-width: 160px; } .a-tray #tray { animation: tray 2.6s ease-in-out infinite; } .a-push #tray { animation: tray 2.6s ease-in-out infinite reverse; } .a-tpull #sheet2 { animation: tpull 2.6s ease-in-out infinite; }
+  @keyframes open { 0%, 20% { transform: rotate(0); } 70%, 100% { transform: rotate(52deg); } } @keyframes pull { 0%, 20% { transform: none; } 75%, 90% { transform: translate(104px, -14px); opacity: 1; } 100% { transform: translate(112px, -14px); opacity: 0; } } @keyframes tray { 0%, 20% { transform: none; } 70%, 100% { transform: translate(-46px, 26px); } } @keyframes tpull { 0%, 20% { transform: none; } 75%, 100% { transform: translate(-70px, -50px); } }
+  @media (prefers-reduced-motion: reduce) { .pic * { animation: none !important; } }
+  .now { display: grid; gap: 12px; align-content: center; } .now h1 { margin: 0; font-size: var(--fs-32); line-height: 40px; } .now p { margin: 0; font-size: var(--fs-16); line-height: 24px; } .count { display: flex; gap: 6px; align-items: center; color: var(--text-muted); font-size: var(--fs-14) !important; } .count i { width: 28px; height: 6px; border-radius: 3px; background: var(--line-press); } .count i.is-done { background: var(--accent); } .count span { margin-left: 8px; } .care { display: flex; gap: 8px; color: var(--warn); font-weight: var(--fw-medium); } .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; } .say { min-height: 24px; color: var(--bad); }
+  @media (max-width: 760px) { .panel { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 12px; } .pic { max-height: 250px; } .now h1 { font-size: var(--fs-24); line-height: 32px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:900px">
+  <div class="panel">
+    <svg class="pic" id="pic" viewBox="0 0 460 350" role="img" aria-labelledby="alt"><title id="alt"></title>
+      <path class="b" d="M66 30h236a8 8 0 0 1 8 8v18H58V38a8 8 0 0 1 8-8z"/><path class="b" d="M58 56h254v266H58z"/><rect class="b" x="78" y="66" width="70" height="26" rx="4"/><path class="in" d="M78 104h196v44H78z"/><path class="paper" d="M92 138h150l14 10H78z" stroke-width="1.5"/>
+      <path class="in" id="hole" d="M294 72h18v124h-18z"/><g id="tray2box"><path class="in" d="M70 212h230v40H70z"/></g><g id="sheet2" hidden><path class="paper" d="M96 214l70 4 40-6 60 6-6 18-80-2-60 4-32-6z"/></g><g id="tray"><rect class="b" id="tf" x="70" y="210" width="230" height="44" rx="4"/><path d="M160 232h50" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g><rect class="b" x="70" y="264" width="230" height="44" rx="4"/><path d="M160 286h50" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <g id="sheet"><path class="paper" d="M290 88l30-5 6 24-8 16 10 20-6 22-34 5 6-26-8-18 8-18z"/><path d="M298 106l18-3M297 128l20 0M300 150l18-3" stroke="currentColor" stroke-width="2"/></g>
+      <g id="door"><rect class="b" id="df" x="306" y="70" width="16" height="126" rx="4"/><path d="M326 92v26" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g>
+      <path class="go" id="arrow"/>
+    </svg>
+    <section class="now" aria-live="polite"><p class="count" id="count"></p><h1 id="h"></h1><p id="p"></p><p class="care" id="care" hidden><i data-ui-icon="alert"></i><span>The roller inside is hot. Touch only the paper.</span></p><p class="say" id="say"></p><div class="acts"><button class="ui-btn ui-btn--primary big" id="next">Next</button><button class="ui-btn ui-btn--ghost big" id="back">Back</button></div></section>
+  </div>
+  <p class="try" id="try">Try it, at the printer: <button class="ui-btn ui-btn--sm" id="do"></button></p>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state, is = { door: false, paper: true, tray: false, paper2: S === 'two-places', torn: S === 'piece-left-inside' };
+  const STEP = {
+    door: ['Open the door on the right', 'Pull the black handle to the right.', 'Open the door', () => { is.door = true; }, () => is.door, 'The printer says the door is still closed.', 'M372 84c28 14 44 38 46 64M400 132l18 18 14-22', 'df'],
+    pull: ['Pull the paper out', 'Slowly, with both hands, so that it does not tear.', 'Pull the paper out', () => { is.paper = false; }, () => !is.paper, 'The printer still feels paper there.', 'M352 46h66M398 28l22 18-22 18', ''],
+    piece: ['A piece is still inside', 'Look behind the door, near the top. Pull the small piece out.', 'Take the piece out', () => { is.torn = false; }, () => !is.torn, 'The printer still feels paper there.', 'M352 46h66M398 28l22 18-22 18', ''],
+    close: ['Close the door', 'Push until it clicks.', 'Close the door', () => { is.door = false; }, () => !is.door, 'The printer says the door is still open.', 'M418 150c-4-28-20-48-46-62M384 104l-14-18 24-6', 'df'],
+    tray: ['Pull out tray 1', 'It is the upper one. Pull it towards you.', 'Pull out tray 1', () => { is.tray = true; }, () => is.tray, 'The printer says the tray is still in.', 'M44 214l-20 34M20 222l2 28 26-10', 'tf'],
+    tpull: ['Take the bent sheet out', 'It lies on top, at the back. Leave the flat ones.', 'Take the sheet out', () => { is.paper2 = false; }, () => !is.paper2, 'The printer still feels paper there.', 'M44 240L30 200M16 216l12-20 22 10', ''],
+    push: ['Push tray 1 back in', 'Until it stops.', 'Push the tray in', () => { is.tray = false; }, () => !is.tray, 'The printer says the tray is still out.', 'M24 248l20-34M18 226l28-14 2 28', 'tf'] };
+  const ORDER = ['door', 'pull', ...(is.torn ? ['piece'] : []), 'close', ...(is.paper2 ? ['tray', 'tpull', 'push'] : [])]; let at = 0, tries = 0;
+  if (S === 'piece-left-inside') { is.door = true; is.paper = false; at = 2; } if (S === 'cleared') { is.paper = false; at = ORDER.length; }
+  const text = (id, t) => { if ($(id).textContent !== t) $(id).textContent = t; };
+  function draw(note) {
+    const k = ORDER[at], s = STEP[k], end = !s; $('pic').setAttribute('class', `pic ${{ door: 'a-door', close: 'a-close', pull: 'a-pull', piece: 'a-pull', tray: 'a-tray', push: 'a-push', tpull: 'a-tpull' }[k] || ''}`);
+    $('door').classList.toggle('is-open', is.door); $('tray').classList.toggle('is-open', is.tray); $('sheet').toggleAttribute('hidden', !is.paper && !is.torn); $('sheet').style.display = is.paper || is.torn ? '' : 'none'; $('sheet').style.scale = !is.paper && is.torn ? '.55' : ''; $('sheet').style.transformOrigin = '306px 90px'; $('sheet2').style.display = is.paper2 && is.tray ? '' : 'none'; $('sheet2').removeAttribute('hidden');
+    ['df', 'tf'].forEach((x) => { $(x).setAttribute('class', !end && s[7] === x ? 'hot' : 'b'); }); $('arrow').setAttribute('d', end ? 'M352 120l22 24 46-54' : s[6]);
+    $('count').innerHTML = end ? '' : `${ORDER.map((_, i) => `<i class="${i <= at ? 'is-done' : ''}"></i>`).join('')}<span>Step ${at + 1} of ${ORDER.length}</span>`;
+    text('h', end ? 'The paper is out' : s[0]); text('p', end ? 'Your print goes on by itself: page 8 of 12, Lease agreement.' : s[1]); text('alt', end ? 'The printer, closed and ready' : `The printer. ${s[0]}`); $('care').hidden = !['pull', 'piece'].includes(k); text('say', note || '');
+    text('next', end ? 'Close' : 'Next'); $('back').hidden = end || at === 0; $('try').hidden = end; if (!end) text('do', s[2]);
+  }
+  const go = () => { at++; tries = 0; draw(); ui.settle($('next')); };
+  $('do').onclick = () => { STEP[ORDER[at]][3](); text('say', ''); go(); };
+  $('next').onclick = () => { const s = STEP[ORDER[at]]; if (!s) { ui.toast('This screen closes. The printer shows its home screen again.'); return; } if (s[4]()) go(); else { tries++; draw(tries < 3 ? s[5] : `${s[5]} Call the front desk: extension 20.`); } };
+  $('back').onclick = () => { at--; tries = 0; draw(); };
+  draw();
+});
+</script>
+</body>
+</html>

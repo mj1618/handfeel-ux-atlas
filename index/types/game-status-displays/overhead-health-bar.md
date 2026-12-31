@@ -74,5 +74,6 @@ Smaller letters and shorter bars. Choose "when hurt" on phones: with every plate
 
 - [Lock-on and target frame](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/lock-on-target.md): One press holds a target: brackets around it, its name and life on top, and every hit goes there.
 - [Health bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/health-bar.md) in Game screens: Shows how much life is left. The same value as a bar, as hearts, in parts or as a number.
+- Alternative to [Party frames](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-play-in-games/party-frames.md) in Team status and quick messages in games: A short list of your team mates at the edge: name, life and what is wrong. Press one to help.
 - Alternative to [Hit marker](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-game-alerts/hit-marker.md) in Hits, damage and news during a game: A small cross flashes at the aim the moment a shot lands. Its shape says what kind of hit.
 - Alternative to [Damage numbers](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-game-alerts/damage-numbers.md) in Hits, damage and news during a game: The amount jumps off the target at each hit, or adds up to one number above it.

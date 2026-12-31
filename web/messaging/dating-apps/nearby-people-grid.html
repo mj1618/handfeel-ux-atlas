@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nearby people grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden]{display:none!important}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}[tabindex="-1"]:focus{outline:0}
+body{background:var(--surface)}
+.pg{max-width:1120px;margin:0 auto;padding:var(--sp-6) var(--sp-8) var(--sp-16)}
+.top{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center;margin-bottom:var(--sp-5)}.top h1{font-size:var(--fs-24);line-height:var(--lh-24);margin-inline-end:auto}
+.bar{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-bottom:var(--sp-5)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--sp-5) var(--sp-4)}
+.who{display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:start;cursor:pointer;border-radius:16px}.who .ph{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--surface-2)}.ph svg{display:block;width:100%;height:100%}.who:hover .ph::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px var(--accent)}.who:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.nm{display:flex;align-items:center;gap:6px;margin-top:var(--sp-2);font-size:var(--fs-16);line-height:var(--lh-16);min-width:0}.nm b{font-weight:var(--fw-strong);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.on{flex:none;width:9px;height:9px;border-radius:50%;background:var(--good)}.who small{font-size:var(--fs-13);color:var(--text-muted);display:block}
+.prof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-6)}.prof .ph{aspect-ratio:4/5;border-radius:16px;overflow:hidden}.prof h2{font-size:var(--fs-24);line-height:var(--lh-24);overflow-wrap:anywhere}.prof h2 span{font-weight:var(--fw-regular)}.prof .t{display:flex;flex-direction:column}.prof .t>p{color:var(--text-muted);margin-top:2px}.prof .ans{margin-top:var(--sp-6)}.ans small{font-size:var(--fs-13);color:var(--text-muted)}.ans p{font-size:18px;line-height:26px}.act{margin-top:auto;padding-top:var(--sp-6);display:grid;gap:var(--sp-2)}.act p{font-size:var(--fs-13);color:var(--text-muted)}
+#pb{padding-top:var(--sp-6)}.x{position:absolute;right:12px;top:12px;z-index:1}
+@media(max-width:640px){.pg{padding:var(--sp-4) var(--sp-3) var(--sp-10)}.top{gap:0;margin-bottom:var(--sp-2)}.top h1{width:100%}.top .ui-btn{margin-inline-start:-14px;color:var(--text-muted)}.bar{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*var(--sp-3));padding:4px var(--sp-3);scrollbar-width:none}.bar>*{flex:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-4) var(--sp-2)}.who .ph,.who{border-radius:12px}.prof{grid-template-columns:minmax(0,1fr);gap:var(--sp-4)}.prof .ph{aspect-ratio:4/3}.prof .ans{margin-top:var(--sp-4)}}
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="top"><h1>People nearby</h1><button class="ui-btn ui-btn--ghost" data-ui-popover="me" data-ui-align="end"><i data-ui-icon="map-pin"></i><span id="mel">Others see: about 2 km</span></button></header>
+  <div class="bar" id="bar" role="group" aria-label="Filter">
+    <button class="ui-btn ui-btn--toggle" id="on" data-ui-press aria-pressed="false">Online now</button>
+    <button class="ui-btn" data-ui-menu="wm"><span data-ui-label id="wl">Looking for anything</span><i data-ui-icon="chevron-down sm"></i></button>
+    <button class="ui-btn" data-ui-menu="km"><span data-ui-label id="kl">Within 15 km</span><i data-ui-icon="chevron-down sm"></i></button>
+    <button class="ui-btn ui-btn--ghost" id="clear" hidden>Clear</button></div>
+  <ul class="grid" id="grid" aria-label="People, nearest first"></ul>
+  <div class="ui-empty" id="none" hidden><i data-ui-icon="search"></i><h3 id="nh"></h3><p id="np"></p><div class="ui-empty__actions"><button class="ui-btn" id="wide"></button></div></div>
+  <div class="ui-empty" id="ask" hidden><i data-ui-art="people"></i><h3>Turn on location to see who is near</h3><p>Others only see a rough distance, never where you are.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="allow">Turn on location</button><button class="ui-btn" id="sub">Choose a suburb instead</button></div></div>
+</main>
+<div class="ui-menu" id="wm" popover></div><div class="ui-menu" id="km" popover></div>
+<div class="ui-popover ui-popover--sheet" id="me" popover aria-label="What others see"><fieldset class="ui-choices" id="mine"><legend>How far away others see you</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="about 2 km" checked><span class="ui-choice__text"><span>Rough distance</span><span class="ui-small ui-muted">“About 2 km”, never a point on a map</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="only your city"><span class="ui-choice__text"><span>Only my city</span><span class="ui-small ui-muted">You stay in the grid, further down</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="nothing"><span class="ui-choice__text"><span>Do not show me</span><span class="ui-small ui-muted">You can look, nobody sees you</span></span></label></fieldset></div>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="p" aria-labelledby="pn"><button class="ui-sheet__grip" type="button"></button><button class="ui-btn ui-btn--ghost ui-btn--icon x" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button><div class="ui-dialog__body" id="pb"></div></dialog>
+<div class="ui-menu ui-menu--sheet" id="safe" popover><button class="ui-menu__item" data-s="Hidden from each other"><i data-ui-icon="eye-off"></i><span>Hide us from each other</span></button><button class="ui-menu__item ui-menu__item--danger" data-s="Reported and hidden"><i data-ui-icon="flag"></i><span>Report this profile</span></button></div>
+<script>
+const $ = (i) => document.getElementById(i), K = (l, c, h) => `oklch(${l} ${c} ${h})`;
+/* drawn people, so that everybody can be told apart: skin, hair, cut, shirt, place */
+const HB = { long: 'M70 236Q62 88 120 86t50 150Q120 252 70 236z', bob: 'M72 188Q62 88 120 86t48 102q-8 12-18 2H90q-10 10-18-2z', scarf: 'M58 250Q58 84 120 82t62 168q-62 20-124 0z' };
+const HF = { cut: 'M79 152Q72 90 120 89t41 63Q160 126 141 115 112 126 93 117 82 130 79 152z', beard: 'M80 154Q82 201 120 203t40-49Q152 178 136 174 120 168 104 174 88 178 80 154z' };
+const PLACE = {
+  park: `<rect width="240" height="300" fill="${K(.9, .05, 230)}"/><circle cx="196" cy="54" r="22" fill="${K(.95, .08, 95)}"/><path d="M0 170q60-46 130-14t110-20v164H0z" fill="${K(.78, .09, 145)}"/><path d="M0 214q80-30 240 0v86H0z" fill="${K(.68, .1, 145)}"/><path d="M30 178v-44M30 142c-22 0-22-50 0-50s22 50 0 50" stroke="${K(.45, .06, 60)}" stroke-width="5" fill="${K(.6, .1, 150)}"/>`,
+  city: `<rect width="240" height="300" fill="${K(.87, .03, 60)}"/>${[0, 1, 2].map((i) => [0, 1, 2].map((j) => `<rect x="${14 + i * 80}" y="${16 + j * 84}" width="50" height="60" rx="3" fill="${K(.76 + ((i + j) % 2) * .08, .04, 235)}"/>`).join('')).join('')}<path d="M0 252h240v48H0z" fill="${K(.7, .02, 60)}"/>`,
+  kitchen: `<rect width="240" height="300" fill="${K(.93, .04, 85)}"/><path d="M0 74h240" stroke="${K(.62, .07, 60)}" stroke-width="9"/><path d="M18 70V40h28v30zM58 70V50h20v20zM176 70V34h20v36zM206 70V46h26v24z" fill="${K(.68, .11, 35)}"/><path d="M0 232h240v68H0z" fill="${K(.75, .05, 60)}"/>`,
+  beach: `<rect width="240" height="300" fill="${K(.91, .05, 220)}"/><path d="M0 150h240v70H0z" fill="${K(.72, .09, 225)}"/><path d="M0 206q70-16 130 0t110-4v98H0z" fill="${K(.89, .06, 85)}"/><circle cx="52" cy="60" r="20" fill="${K(.95, .09, 85)}"/>`,
+  books: `<rect width="240" height="300" fill="${K(.58, .06, 55)}"/>${[0, 1, 2].map((r) => Array.from({ length: 14 }, (_, i) => `<rect x="${6 + i * 17}" y="${18 + r * 92 + (i * 7 + r * 5) % 18}" width="13" height="${66 - (i * 7 + r * 5) % 18}" fill="${K(.62 + (i * 5 % 4) * .07, .09, (i * 67 + r * 40) % 360)}"/>`).join('') + `<rect y="${84 + r * 92}" width="240" height="7" fill="${K(.42, .05, 55)}"/>`).join('')}`,
+  night: `<rect width="240" height="300" fill="${K(.33, .06, 280)}"/><path d="M0 40q60 40 120 14t120 10" fill="none" stroke="${K(.55, .05, 280)}" stroke-width="2"/>${[14, 48, 84, 120, 158, 196, 228].map((x, i) => `<circle cx="${x}" cy="${[50, 63, 65, 57, 52, 57, 64][i]}" r="6" fill="${K(.88, .12, 85)}"/>`).join('')}<path d="M0 250h240v50H0z" fill="${K(.27, .05, 280)}"/>`,
+  hills: `<rect width="240" height="300" fill="${K(.88, .06, 50)}"/><path d="M0 170L62 78l50 70 44-52 84 90v114H0z" fill="${K(.62, .07, 265)}"/><path d="M0 220q90-50 240-6v86H0z" fill="${K(.5, .07, 160)}"/>`,
+  wall: `<rect width="240" height="300" fill="${K(.84, .07, 25)}"/><circle cx="186" cy="90" r="96" fill="${K(.88, .06, 40)}"/>` };
+const SKIN = [K(.88, .045, 60), K(.8, .065, 58), K(.68, .08, 55), K(.52, .07, 50), K(.42, .06, 45)], HAIR = [K(.24, .02, 50), K(.4, .07, 50), K(.74, .1, 78), K(.55, .13, 42), K(.82, .01, 90)], SHIRT = [K(.5, .1, 250), K(.62, .14, 30), K(.5, .09, 160), K(.45, .09, 310), K(.76, .12, 78), K(.95, .01, 90)];
+function body([s, h, cut, t], x = {}) {
+  const skin = SKIN[s], hair = HAIR[h], ink = K(.25, .03, 40), curls = cut === 'curl' ? [[86, 130, 17], [92, 108, 19], [112, 94, 20], [134, 95, 20], [150, 110, 18], [155, 132, 16]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}"/>`).join('') : '';
+  return `<g fill="${cut === 'scarf' ? SHIRT[h] : hair}">${HB[cut] ? `<path d="${HB[cut]}"/>` : ''}${cut === 'bun' ? '<circle cx="120" cy="80" r="19"/>' : ''}${curls}</g><path d="M22 300q4-74 72-80h52q68 6 72 80z" fill="${SHIRT[t]}"/><path d="M103 186h34v34q-17 18-34 0z" fill="${skin}"/><path d="M103 196q17 14 34 0v8q-17 14-34 0z" fill="${K(.3, .05, 40)}" opacity=".18"/><ellipse cx="120" cy="150" rx="${cut === 'scarf' ? 36 : 40}" ry="47" fill="${skin}"/>${cut === 'scarf' ? '' : `<circle cx="80" cy="154" r="7" fill="${skin}"/><circle cx="160" cy="154" r="7" fill="${skin}"/>`}<g fill="${hair}">${cut === 'beard' ? `<path d="${HF.beard}"/>` : ''}${/short|long|bun|bob/.test(cut) ? `<path d="${HF.cut}"/>` : ''}${cut === 'curl' ? '<circle cx="100" cy="112" r="13"/><circle cx="122" cy="107" r="14"/><circle cx="142" cy="113" r="12"/>' : ''}</g>${x.shades ? `<g fill="${ink}"><rect x="86" y="142" width="30" height="20" rx="8"/><rect x="124" y="142" width="30" height="20" rx="8"/><path d="M112 148h16v4h-16z"/></g>` : `<g fill="${ink}"><circle cx="104" cy="153" r="3.6"/><circle cx="136" cy="153" r="3.6"/></g><path d="M96 141q8-5 15-1M129 140q8-4 15 1" fill="none" stroke="${hair}" stroke-width="3" stroke-linecap="round"/>`}<path d="M106 176q14 13 28 0" fill="none" stroke="${ink}" stroke-width="3.4" stroke-linecap="round"/><path d="M120 157q-5 8 1 9" fill="none" stroke="${K(.35, .06, 40)}" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>`;
+}
+const DOG = `<g transform="translate(150 196)"><path d="M6 104q-4-60 34-62t38 62z" fill="${K(.72, .08, 65)}"/><ellipse cx="38" cy="38" rx="28" ry="26" fill="${K(.78, .08, 68)}"/><path d="M14 20q-18 8-10 40 12-4 14-24zM62 20q18 8 10 40-12-4-14-24z" fill="${K(.5, .07, 50)}"/><circle cx="28" cy="34" r="3.4" fill="${K(.2, .02, 40)}"/><circle cx="48" cy="34" r="3.4" fill="${K(.2, .02, 40)}"/><ellipse cx="38" cy="46" rx="6" ry="4.500" fill="${K(.2, .02, 40)}"/></g>`;
+const pic = (look, o = {}) => `<svg viewBox="${o.face ? '58 82 124 124' : o.bust ? '26 52 188 188' : '0 0 240 300'}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PLACE[o.place || look[4]]}<g${o.far ? ' transform="translate(54 118) scale(.55 .6)"' : ''}>${body(o.shirt == null ? look : [look[0], look[1], look[2], o.shirt], o)}</g>${o.dog ? DOG : ''}</svg>`;
+const P = Object.fromEntries([
+  ['rosa', 'Rosa', 34, 'Under 1 km', 'Vet nurse', 'Something serious', [2, 1, 'bun', 4, 'park'], 1],
+  ['tomas', 'Tomas', 37, 'About 2 km', 'Builds stairs', 'Not sure yet', [0, 1, 'beard', 2, 'city'], 1],
+  ['noor', 'Noor', 30, 'About 2 km', 'Architect', 'Something serious', [1, 3, 'scarf', 5, 'books'], 0],
+  ['ailsa', 'Ailsa', 31, 'About 3 km', 'Teaches chemistry', 'Something serious', [0, 3, 'curl', 0, 'beach'], 1],
+  ['dee', 'Dee', 35, 'About 4 km', 'Runs a bookshop', 'New friends', [4, 0, 'curl', 1, 'books'], 0],
+  ['joon', 'Joon', 32, 'About 4 km', 'Sound engineer', 'Something relaxed', [1, 0, 'short', 3, 'night'], 1],
+  ['lena', 'Lena', 33, 'About 5 km', 'Draws maps', 'New friends', [0, 2, 'long', 2, 'hills'], 0],
+  ['sam', 'Bartholomew-James', 40, 'About 5 km', 'Night train driver', 'Something serious', [3, 0, 'beard', 4, 'kitchen'], 0],
+  ['priya', 'Priya', 36, 'About 8 km', 'Tax adviser', 'Something serious', [2, 0, 'long', 1, 'wall'], 1],
+  ['callum', 'Callum', 39, 'About 8 km', 'Cooks for a school', 'Something relaxed', [0, 3, 'short', 0, 'kitchen'], 0],
+  ['marta', 'Marta', 38, 'About 12 km', 'Physiotherapist', 'New friends', [1, 4, 'bob', 3, 'beach'], 0],
+  ['ike', 'Ike', 35, 'About 12 km', 'Bike mechanic', 'Something serious', [4, 0, 'short', 5, 'city'], 0],
+].map(([id, name, age, km, job, want, look, on]) => [id, { id, name, age, km, job, want, look, on }]));
+const ME = [1, 1, 'bob', 2, 'wall'];
+const SAY = { rosa: ['My perfect Sunday', 'Three cafés and a long walk between them'], tomas: ['Ask me about', 'Every bridge in town, by name'], noor: ['People always ask me about', 'Why old houses creak'], ailsa: ['Let us try together', 'A choir. I sing in the car, and only there'], dee: ['You will find me on a Friday evening', 'At a film, on my own, very happy'], joon: ['I am surprisingly good at', 'Guessing a song from its first second'], lena: ['Something I changed my mind about', 'Camping'], sam: ['My perfect Sunday', 'Breakfast when everybody else has dinner'], priya: ['We will get along if', 'You want the window seat but offer it to me'], callum: ['The best thing I cook', 'Lentils for four hundred'], marta: ['Let us try together', 'A swim before work, once'], ike: ['Ask me about', 'The noise your bike makes'] };
+const far = (p) => +(p.km.match(/\d+/)[0]) * (p.km[0] === 'U' ? .5 : 1), all = Object.values(P), hid = new Set(), sent = new Set(); let want = '', km = 15, cur = '';
+const opt = (m, l, f) => $(m).innerHTML = l.map(([v, t], i) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${!i}" data-v="${v}">${ui.icon('check')}<span>${t}</span></button>`).join('');
+opt('wm', [['', 'Looking for anything'], ['Something serious', 'Something serious'], ['Something relaxed', 'Something relaxed'], ['New friends', 'New friends']]); opt('km', [[15, 'Within 15 km'], [5, 'Within 5 km'], [2, 'Within 2 km']]);
+function draw() {
+  const only = $('on').getAttribute('aria-pressed') === 'true', l = all.filter((p) => !hid.has(p.id) && (!only || p.on) && (!want || p.want === want) && far(p) <= km), off = ui.state === 'location-off' && !draw.ok;
+  $('grid').innerHTML = off ? '' : l.map((p) => `<li><button class="who" data-p="${p.id}" aria-label="${p.name}, ${p.age}, ${p.km}${p.on ? ', online' : ''}${sent.has(p.id) ? ', you said hello' : ''}"><div class="ph">${pic(p.look, { bust: 1 })}</div><span class="nm"><b>${p.name}</b><span>${p.age}</span>${p.on ? '<span class="on"></span>' : ''}</span><small>${sent.has(p.id) ? 'You said hello' : p.km}</small></button></li>`).join('');
+  $('ask').hidden = !off; $('bar').hidden = off; $('none').hidden = off || !!l.length; $('nh').textContent = `Nobody ${only ? 'online ' : ''}within ${km} km${want ? ` is looking for ${want.toLowerCase()}` : ''}`; $('np').textContent = km < 15 ? 'There may be people a little further away.' : 'Look for everybody, or try again this evening.'; $('wide').textContent = km < 15 ? 'Look within 15 km' : 'Show everybody';
+  $('clear').hidden = !only && !want && km === 15;
+}
+$('on').addEventListener('click', () => setTimeout(draw)); $('wm').onclick = (e) => { const b = e.target.closest('[data-v]'); if (b) { want = b.dataset.v; draw(); } }; $('km').onclick = (e) => { const b = e.target.closest('[data-v]'); if (b) { km = +b.dataset.v; draw(); } };
+function set(m, l, v) { document.querySelectorAll(`#${m} [data-v]`).forEach((b) => { const s = b.dataset.v === String(v); b.setAttribute('aria-checked', s); if (s) $(l).textContent = b.textContent.trim(); }); }
+const reset = () => { want = ''; km = 15; $('on').setAttribute('aria-pressed', 'false'); set('wm', 'wl', ''); set('km', 'kl', 15); draw(); $('on').focus(); };
+$('clear').onclick = reset; $('wide').onclick = () => { if (km < 15) { km = 15; set('km', 'kl', 15); draw(); document.querySelector('.who')?.focus(); } else reset(); };
+$('mine').onchange = (e) => { $('mel').textContent = e.target.value === 'nothing' ? 'Others do not see you' : 'Others see: ' + e.target.value; };
+$('allow').onclick = $('sub').onclick = (e) => { draw.ok = 1; if (e.currentTarget.id === 'sub') { ui.toast('Shown as seen from Brunswick'); } draw(); document.querySelector('.who').focus(); };
+$('grid').onclick = (e) => { const b = e.target.closest('[data-p]'); if (b) { show(b.dataset.p); ui.open('p', b); } };
+function show(id) { cur = id; const p = P[id], s = SAY[id]; $('pb').innerHTML = `<div class="prof"><div class="ph">${pic(p.look)}</div><div class="t"><h2 id="pn">${p.name}, <span>${p.age}</span></h2><p>${p.job}</p><p>${p.km}${p.on ? ', online now' : ''}</p><p>${p.want}</p><div class="ans"><small>${s[0]}</small><p>${s[1]}</p></div><div class="act" id="act"></div></div></div>`; act(); }
+function act() { const p = P[cur]; $('act').innerHTML = sent.has(cur) ? `<b tabindex="-1" id="ok">You said hello</b><p>A chat opens when ${p.name} answers.</p><button class="ui-btn ui-btn--lg" id="un">Take it back</button>` : `<button class="ui-btn ui-btn--primary ui-btn--lg" id="hi" autofocus>Say hello</button><button class="ui-btn ui-btn--ghost" data-ui-menu="safe">Hide or report</button>`; }
+$('pb').onclick = (e) => { const id = e.target.closest('button')?.id; if (id === 'hi') { sent.add(cur); act(); $('ok').focus(); ui.settle($('act')); draw(); } if (id === 'un') { sent.delete(cur); act(); $('hi').focus(); ui.settle($('act')); draw(); } };
+$('safe').onclick = (e) => { const s = e.target.closest('[data-s]')?.dataset.s; if (!s) return; const id = cur; ui.hide($('safe')); hid.add(id); ui.close('p'); draw(); ui.toast(s, { action: 'Undo', onAction() { hid.delete(id); draw(); } }); };
+if (ui.state === 'nobody') { km = 2; want = 'New friends'; addEventListener('load', () => { set('km', 'kl', 2); set('wm', 'wl', want); }); }
+draw(); if (ui.state === 'profile') addEventListener('load', () => { show('rosa'); ui.open('p', document.querySelector('[data-p=rosa]')); });
+</script>
+</body>
+</html>

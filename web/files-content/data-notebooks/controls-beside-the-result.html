@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controls beside the result</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.nb { max-width: 1240px; margin: 0 auto; padding: 0 32px 64px; }
+.nb-top { display: flex; gap: 8px 12px; align-items: center; padding: 20px 0 16px; flex-wrap: wrap; } .nb-top h1 { font-size: 24px; line-height: 1.25; font-weight: 600; margin: 0; flex: 1 1 320px; min-width: 0; text-wrap: balance; }
+.cell { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 12px; margin-bottom: 20px; min-width: 0; }
+.gut { display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: 6px; } .gut span { font: 12px/1.4 var(--font-mono); color: var(--text-muted); }
+.ed { position: relative; display: grid; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); } .ed:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.ed pre, .ed textarea { grid-area: 1 / 1; margin: 0; padding: 11px 14px; font: 14px/22px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; letter-spacing: 0; border: 0; min-width: 0; width: 100%; }
+.ed textarea { background: none; color: transparent; caret-color: var(--text); resize: none; overflow: hidden; outline: none; display: block; } .ed textarea::selection { background: color-mix(in oklab, var(--accent) 25%, transparent); }
+.ed pre { pointer-events: none; color: var(--text); } .ed .s { color: var(--good); } .ed .n { color: var(--accent); } .ed .c { color: var(--text-muted); } .ed .v { background: var(--wash-accent); border-radius: 3px; box-shadow: 0 0 0 2px var(--wash-accent); }
+.old { display: none; align-items: center; gap: 8px; font-size: 13px; color: var(--warn); margin: 6px 0 0 14px; } .old svg { flex: none; } .cell.is-old .old { display: flex; }
+.out { padding: 12px 14px 0; font-size: 16px; min-width: 0; } .out:empty { display: none; } .out p { margin: 0; } .out .num { font: 14px/22px var(--font-mono); } .out .say { font-size: 20px; line-height: 1.35; font-weight: 600; text-wrap: balance; }
+.out .ui-table th, .out .ui-table td { white-space: nowrap; } .out .ui-tablewrap { max-width: 560px; } .out .foot { font-size: 13px; color: var(--text-muted); margin-top: 6px; }
+.err { border-radius: 8px; background: color-mix(in oklab, var(--bad) 8%, var(--surface)); padding: 12px 14px; font-size: 14px; line-height: 1.5; } .err b { color: var(--bad); }
+.hb { display: grid; grid-template-columns: max-content minmax(0, 1fr) 40px; gap: 8px 12px; align-items: center; margin: 0; font-size: 14px; max-width: 620px; } .hb dt { color: var(--text-muted); } .hb dd { margin: 0; } .hb .b { height: 20px; border-radius: 0 4px 4px 0; background: var(--c1); min-width: 2px; } .hb .v { font-variant-numeric: tabular-nums; text-align: end; }
+.nb-end { padding-left: 56px; }
+@media (max-width: 860px) { .nb { padding: 0 16px 48px; } }
+@media (max-width: 640px) { .nb-top { padding-top: 12px; } .nb-top h1 { font-size: 22px; flex-basis: 100%; } .cell { grid-template-columns: minmax(0, 1fr); } .gut { flex-direction: row; padding: 0 0 4px; gap: 8px; } .ed pre, .ed textarea { font-size: 16px; line-height: 24px; padding: 11px 12px; } .out { padding-inline: 2px; } .nb-end { padding-left: 0; } }
+.pair { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 0 32px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; margin-bottom: 24px; } .side { display: grid; gap: 24px; align-content: start; }
+.ctl label, .ctl .lab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 16px; font-weight: 500; margin-bottom: 8px; } .ctl output { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; } .ctl .ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); } .back { justify-self: start; }
+.big { font-size: 48px; line-height: 1.1; font-weight: 600; margin: 0; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .bigsub { font-size: 16px; margin: 4px 0 24px; min-height: 46px; } .bigsub span { display: block; color: var(--text-muted); } .hb { font-size: 15px; max-width: none; }
+.is-wait .res { color: var(--text-muted); } .waitline { display: none; font-size: 14px; align-items: center; gap: 8px; } .is-wait .waitline { display: flex; }
+.cell { grid-template-columns: 76px minmax(0, 1fr); margin-bottom: 12px; } .gut { padding-top: 12px; } .gut button { display: none; } .gut .n { font-family: var(--font-ui); } .cell.is-lit .ed { border-color: var(--accent); }
+h2 { font-size: 16px; margin: 0 0 12px; font-weight: 600; }
+@media (max-width: 860px) { .pair { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 20px 0; } .big { font-size: 38px; } .bigsub { margin-bottom: 16px; } .res { order: -1; } .side { gap: 16px; } }
+@media (max-width: 640px) { .cell { grid-template-columns: minmax(0, 1fr); } .gut { padding-top: 0; } .gut .n:empty { display: none; } .hb { gap: 6px 10px; } .hb .b { height: 14px; } }
+</style>
+</head>
+<body>
+<main class="nb" id="nb">
+  <header class="nb-top"><h1>From which amount should delivery be free?</h1></header>
+  <section class="pair" id="pair" aria-label="Controls and result"><div class="side" id="side"></div><div class="res" id="res"></div></section>
+  <h2>The code behind it</h2><div id="cells"></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), esc = ui.escape;
+/* A small language that looks like Python: enough to really run the cells of this notebook. */
+class Fl { constructor(v) { this.v = v; } valueOf() { return this.v; } }                    // a number with a point
+class Table { constructor(cols, rows) { this.cols = cols; this.rows = rows; } }
+class Column { constructor(name, vals, idx) { this.name = name; this.vals = vals; this.idx = idx; } }
+class Control { constructor(kind, o) { this.kind = kind; Object.assign(this, o); } }
+class PyErr extends Error { constructor(kind, msg, line) { super(msg); this.kind = kind; this.line = line; } }
+const bad = (k, m) => { throw new PyErr(k, m); };
+const val = (x) => (x instanceof Control ? x.value : x), isNum = (x) => typeof x === 'number' || x instanceof Fl;
+const RE = /(\s+)|(#.*)|(f?"(?:[^"\\]|\\.)*"|f?'(?:[^'\\]|\\.)*')|(\d+\.\d*|\d+)|([A-Za-z_]\w*)|(==|!=|<=|>=|\/\/|\*\*|[-+*\/%<>=()[\]{},.:&|])|(.)/gy;
+function lex(src) { const out = []; let line = 1; RE.lastIndex = 0; for (let m; RE.lastIndex < src.length && (m = RE.exec(src));) { const k = ['ws', 'com', 'str', 'num', 'name', 'op', 'odd'][m.slice(1).findIndex((x) => x !== undefined)]; out.push({ k, t: m[0], line, at: m.index }); line += m[0].split('\n').length - 1; } return out; }
+const paint = (src, mark) => lex(src).map((t) => `${t.k === 'str' ? '<span class="s">' : t.k === 'num' ? '<span class="n">' : t.k === 'com' ? '<span class="c">' : mark && t.k === 'name' && t.t === mark ? '<span class="v">' : '<span>'}${esc(t.t)}</span>`).join('') + '\n';
+function statements(src) { const list = []; let cur = [], deep = 0; for (const t of lex(src)) { if (t.k === 'odd') throw new PyErr('SyntaxError', `${t.t} cannot stand here`, t.line); if (/^[([{]$/.test(t.t)) deep++; if (/^[)\]}]$/.test(t.t)) deep--; if (t.k === 'com') continue; if (t.k === 'ws') { if (t.t.includes('\n') && deep <= 0 && cur.length) { list.push(cur); cur = []; } continue; } cur.push(t); } if (cur.length) list.push(cur); return list; }
+const BP = { or: 1, and: 2, '==': 4, '!=': 4, '<': 4, '>': 4, '<=': 4, '>=': 4, '|': 5, '&': 6, '+': 7, '-': 7, '*': 8, '/': 8, '//': 8, '%': 8, '**': 10 };
+function run1(toks, env) { // reads and works out one line
+  let i = 0; const peek = () => toks[i]?.t, line = toks[0].line;
+  const need = (t) => { if (peek() !== t) throw new PyErr('SyntaxError', `${t} is missing`, line); i++; };
+  const list = (end) => { const a = [], kw = {}; while (peek() !== end) { if (i >= toks.length) throw new PyErr('SyntaxError', `${end} is missing`, line); if (toks[i].k === 'name' && toks[i + 1]?.t === '=') { const k = toks[i].t; i += 2; kw[k] = expr(0); } else a.push(expr(0)); if (peek() === ',') i++; else if (peek() !== end) throw new PyErr('SyntaxError', peek() ? `a comma is missing before ${peek()}` : `${end} is missing`, line); } i++; return [a, kw]; };
+  const text = (s) => { const f = s[0] === 'f', inner = s.slice(f ? 2 : 1, -1); return f ? inner.replace(/\{([^}:]+)(?::([^}]+))?\}/g, (_, e, spec) => { const v = val(run1(lex(e).filter((t) => t.k !== 'ws'), env)); return spec ? (+v).toLocaleString('en-AU', { minimumFractionDigits: +(spec.match(/\.(\d)/)?.[1] ?? 0), maximumFractionDigits: +(spec.match(/\.(\d)/)?.[1] ?? 0) }).replace('-', '−') : show(v, true); }) : inner; };
+  function atom() {
+    const t = toks[i++]; if (!t) throw new PyErr('SyntaxError', 'something is missing at the end of the line', line);
+    if (t.k === 'num') return t.t.includes('.') ? new Fl(+t.t) : +t.t; if (t.k === 'str') return text(t.t);
+    if (t.t === '-') { const v = val(expr(9)); return v instanceof Fl ? new Fl(-v) : -v; } if (t.t === 'not') return !val(expr(3));
+    if (t.t === '(') { const v = expr(0); need(')'); return v; } if (t.t === '[') return list(']')[0];
+    if (t.t === '{') { const o = {}; while (peek() !== '}') { const k = expr(0); need(':'); o[k] = expr(0); if (peek() === ',') i++; } i++; return o; }
+    if (t.k === 'name') { if (t.t === 'True') return true; if (t.t === 'False') return false; if (t.t in env) return env[t.t]; if (t.t in FN) return FN[t.t]; throw new PyErr('NameError', `Nothing is called ${t.t} yet`, t.line); }
+    throw new PyErr('SyntaxError', `${t.t} cannot stand here`, t.line);
+  }
+  function expr(min) {
+    let l = atom();
+    for (;;) { const t = peek(); if (t === '(') { i++; const [a, kw] = list(')'); if (typeof l !== 'function') bad('TypeError', 'this is not a function'); l = l(a, kw); } else if (t === '[') { i++; const k = expr(0); need(']'); l = item(val(l), val(k)); } else if (t === '.') { i++; l = attr(val(l), toks[i++]?.t); } else if (t in BP && BP[t] >= min && BP[t] > 0) { if (BP[t] < min) break; i++; l = op(t, val(l), val(expr(BP[t] + 1))); } else break; }
+    return l;
+  }
+  if (toks[0].k === 'name' && toks[1]?.t === '=') { const name = toks[0].t; i = 2; const v = expr(0); if (i < toks.length) throw new PyErr('SyntaxError', `${toks[i].t} cannot stand here`, line); env[name] = v; return undefined; }
+  const v = expr(0); if (i < toks.length) throw new PyErr('SyntaxError', `${toks[i].t} cannot stand here`, line); return v;
+}
+const CMP = { '==': (a, b) => a === b, '!=': (a, b) => a !== b, '<': (a, b) => a < b, '>': (a, b) => a > b, '<=': (a, b) => a <= b, '>=': (a, b) => a >= b };
+const raw = (x) => (x instanceof Fl ? x.v : x);
+function op(o, a, b) {
+  if (a instanceof Column || b instanceof Column) { const c = a instanceof Column ? a : b; return new Column(c.name, c.vals.map((_, i) => op(o, a instanceof Column ? a.vals[i] : a, b instanceof Column ? b.vals[i] : b)), c.idx); }
+  if (o in CMP) return CMP[o](raw(a), raw(b)); if (o === 'and' || o === '&') return a && b; if (o === 'or' || o === '|') return a || b;
+  if (o === '+' && typeof a === 'string' && typeof b === 'string') return a + b;
+  if (!isNum(a) || !isNum(b)) bad('TypeError', `${kind(a)} and ${kind(b)} do not go together with ${o}`);
+  if ('/%'.includes(o[0]) && +b === 0) bad('ZeroDivisionError', 'a number cannot be divided by 0');
+  const v = { '+': () => a + +b, '-': () => a - b, '*': () => a * b, '/': () => a / b, '//': () => Math.floor(a / b), '%': () => a % b, '**': () => a ** b }[o](); return o === '/' || a instanceof Fl || b instanceof Fl ? new Fl(Math.round(v * 1e6) / 1e6) : v;
+}
+function item(o, k) {
+  if (o instanceof Table) { if (k instanceof Column) return new Table(o.cols, o.rows.filter((_, i) => k.vals[i])); const c = o.cols.indexOf(k); if (c < 0) bad('KeyError', `The table has no column "${k}". It has ${o.cols.join(', ')}`); return new Column(k, o.rows.map((r) => r[c])); }
+  if (o instanceof Column) { const at = o.idx ? o.idx.indexOf(k) : k; return o.vals[at] ?? bad('KeyError', `"${k}" is not in it`); }
+  if (Array.isArray(o)) return o.at(+k) ?? bad('IndexError', 'the list is not that long'); if (typeof o === 'object' && o) return k in o ? o[k] : bad('KeyError', `"${k}" is not in it`); return bad('TypeError', `${kind(o)} has nothing inside`);
+}
+const flo = (v) => new Fl(Math.round(v * 100) / 100), agg = { sum: (a) => { const s = a.reduce((x, y) => x + +y, 0); return a.some((x) => x instanceof Fl) ? flo(s) : s; }, mean: (a) => flo(a.reduce((x, y) => x + +y, 0) / (a.length || 1)), max: (a) => a.reduce((x, y) => (+y > +x ? y : x)), min: (a) => a.reduce((x, y) => (+y < +x ? y : x)), count: (a) => a.length };
+function attr(o, n) {
+  if (o instanceof Column) { if (n in agg) return () => (o.vals.length || n === 'sum' || n === 'count' ? agg[n](o.vals) : bad('ValueError', 'there are no rows')); if (n === 'head') return ([k = 5]) => new Column(o.name, o.vals.slice(0, k), o.idx?.slice(0, k)); if (n === 'sort_values') return (_, kw) => { const p = o.vals.map((v, i) => [v, o.idx?.[i] ?? i]).sort((a, b) => (kw.ascending === false ? b[0] - a[0] : a[0] - b[0])); return new Column(o.name, p.map((x) => x[0]), p.map((x) => x[1])); }; }
+  if (o instanceof Table) { if (n === 'head') return ([k = 5]) => new Table(o.cols, Object.assign(o.rows.slice(0, k), { of: o.rows.length })); if (n === 'columns') return [...o.cols]; if (n === 'sort_values') return ([c], kw) => { const i = o.cols.indexOf(c); if (i < 0) bad('KeyError', `The table has no column "${c}"`); return new Table(o.cols, [...o.rows].sort((a, b) => (raw(a[i]) < raw(b[i]) ? -1 : 1) * (kw.ascending === false ? -1 : 1))); }; if (n === 'groupby') return ([c]) => ({ by: c, of: o, toString: () => 'groups' }); }
+  if (o?.of instanceof Table && n in agg) bad('TypeError', 'choose a column first, for example ["total"]');
+  return bad('AttributeError', `${kind(o)} has no ${n}`);
+}
+const oldItem = item; item = function (o, k) { // orders.groupby("state")["total"].sum()
+  if (o?.by && o.of instanceof Table) { const keys = item(o.of, o.by).vals, vals = item(o.of, k).vals, idx = [...new Set(keys)].sort(); return new Proxy({}, { get: (_, n) => (n === 'grouped' ? (f) => new Column(k, idx.map((g) => agg[f](vals.filter((_, i) => keys[i] === g))), idx) : undefined) }); } return oldItem(o, k);
+};
+const oldAttr = attr; attr = function (o, n) { const g = o && typeof o === 'object' && !(o instanceof Fl) && o.grouped; return typeof g === 'function' ? (n in agg ? () => g(n) : bad('AttributeError', `groups have no ${n}`)) : oldAttr(o, n); };
+// 240 orders of one month, always the same ones
+const STATES = ['NSW', 'NSW', 'NSW', 'VIC', 'VIC', 'QLD', 'QLD', 'WA', 'SA'], RATE = { NSW: 7.4, VIC: 8.1, QLD: 9.2, WA: 13.6, SA: 9.9 };
+const ORDERS = (() => { let s = 11; const r = () => (s = (s * 48271) % 2147483647) / 2147483647, rows = []; for (let i = 0; i < 240; i++) { const st = STATES[Math.floor(r() * 9)], n = 1 + Math.floor(r() * r() * 6), total = 14 + n * 17 + r() * 62; rows.push([20411 + i, `${1 + Math.floor(i / 8.6)} Dec`, st, n, new Fl(Math.round(total * 20) / 20), new Fl(Math.round((RATE[st] + n * 0.45 + r() * 1.5) * 100) / 100)]); } return new Table(['order', 'date', 'state', 'items', 'total', 'delivery'], rows); })();
+const SHOP = { name: 'Harrow Street Homewares', currency: 'AUD', delivery: { fee: new Fl(9.5), days: 3, carriers: [{ name: 'Northline Parcels', states: ['NSW', 'VIC', 'QLD'] }, { name: 'Coastway Freight', states: ['WA', 'SA'] }] }, open: true };
+let changed = {}; // what people set on the controls
+const FN = {
+  read_csv: ([f]) => (f === 'december_orders.csv' ? ORDERS : bad('FileNotFoundError', `There is no file ${f}. The project has december_orders.csv`)), read_json: ([f]) => (f === 'shop.json' ? SHOP : bad('FileNotFoundError', `There is no file ${f}. The project has shop.json`)),
+  len: ([x]) => (x instanceof Table ? x.rows.length : x instanceof Column ? x.vals.length : x?.length ?? Object.keys(x ?? {}).length), round: ([x, d]) => (d ? flo(+x) : Math.round(+val(x))), sum: ([x]) => agg.sum(x instanceof Column ? x.vals : x), max: (a) => agg.max(a.length > 1 ? a : a[0]), min: (a) => agg.min(a.length > 1 ? a : a[0]), abs: ([x]) => (x instanceof Fl ? new Fl(Math.abs(x)) : Math.abs(x)), print: ([x]) => x,
+  bar: ([c]) => ({ chart: c instanceof Column ? c : bad('TypeError', 'bar needs one value for each name') }),
+  slider: ([lo, hi], kw) => new Control('slider', { lo: +lo, hi: +hi, step: +(kw.step ?? 1), start: kw.value ?? lo, value: kw.value ?? lo, label: kw.label, prefix: kw.prefix ?? '' }), dropdown: ([opts], kw) => new Control('dropdown', { opts, start: kw.value ?? opts[0], value: kw.value ?? opts[0], label: kw.label }),
+};
+const kind = (x) => (x instanceof Table ? 'table' : x instanceof Column ? 'column' : x instanceof Control ? x.kind : x instanceof Fl ? 'decimal' : typeof x === 'number' ? 'number' : typeof x === 'string' ? 'text' : typeof x === 'boolean' ? 'yes/no' : Array.isArray(x) ? 'list' : typeof x === 'function' ? 'function' : 'group');
+function show(x, plain) { x = val(x); if (x instanceof Table) return `${x.rows.length} rows, ${x.cols.length} columns`; if (x instanceof Column) return `${x.vals.length} values`; if (x instanceof Fl) return Number.isInteger(x.v) ? `${x.v}.0` : String(x.v); if (typeof x === 'string') return plain ? x : `"${x}"`; if (typeof x === 'boolean') return x ? 'True' : 'False'; if (Array.isArray(x)) return `${x.length} item${x.length === 1 ? '' : 's'}`; if (x && typeof x === 'object') return `${Object.keys(x).length} entries`; return String(x); }
+const bars = (c) => { const top = Math.max(1, ...c.vals.map(Number)); return `<dl class="hb">${c.vals.map((v, i) => `<dt>${esc(c.idx?.[i] ?? i)}</dt><dd><div class="b" style="width:${v / top * 100}%"></div></dd><dd class="v">${show(v)}</dd>`).join('')}</dl>`; };
+const grid = (t, max = 6) => `<div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Table"><table class="ui-table ui-table--compact"><thead><tr>${t.cols.map((c, i) => `<th class="${isNum(t.rows[0]?.[i]) ? 'is-num' : ''}">${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.slice(0, max).map((r) => `<tr>${r.map((v) => `<td class="${isNum(v) ? 'is-num' : ''}">${v instanceof Fl ? v.v.toFixed(2) : esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const output = (v) => { if (v === undefined || v instanceof Control) return ''; if (v?.chart) return bars(v.chart); if (v instanceof Table) return grid(v) + (v.rows.length > 6 || v.rows.of > v.rows.length ? `<p class="foot">First ${Math.min(6, v.rows.length)} of ${v.rows.of ?? v.rows.length} rows</p>` : ''); if (v instanceof Column) return bars(v); if (typeof v === 'string') return `<p class="say">${esc(v)}</p>`; return `<p class="num">${esc(show(v))}</p>`; };
+const HELP = { NameError: 'Run the cell that sets it, or check the spelling.' };
+const fail = (e) => `<div class="err" role="alert"><b>${esc(e.message)}</b><br>${e.kind}${e.line ? `, line ${e.line}` : ''}. ${HELP[e.kind] ?? ''}</div>`;
+const names = (src) => { const t = lex(src).filter((x) => x.k !== 'ws' && x.k !== 'com'), sets = new Set(), uses = new Set(); t.forEach((x, i) => { if (x.k === 'str' && x.t[0] === 'f') for (const m of x.t.matchAll(/\{([^}:]+)/g)) lex(m[1]).forEach((y) => { if (y.k === 'name') uses.add(y.t); }); if (x.k !== 'name' || t[i - 1]?.t === '.') return; const first = !i || t[i - 1].line !== x.line; if (first && t[i + 1]?.t === '=') sets.add(x.t); else if (t[i + 1]?.t !== '=' && !(x.t in FN)) uses.add(x.t); }); sets.forEach((s) => uses.delete(s)); return { sets, uses }; };
+
+/* The notebook: cells, what each made, and what is out of date */
+const START = ['orders = read_csv("december_orders.csv")\nshop = read_json("shop.json")\norders.head(4)', 'free_from = 80\nfee = shop["delivery"]["fee"]', 'paying = orders[orders["total"] < free_from]\nincome = len(paying) * fee\ncost = orders["delivery"].sum()', 'gap = cost - income\nf"Delivery costs the shop ${gap:,.0f} in December"', '# orders that pay for delivery, by state\nbar(paying.groupby("state")["total"].count())'];
+const book = { cells: [], env: {}, ver: {}, was: {}, count: 0 };
+let ids = 0; const cell = (src) => ({ id: ++ids, src, ran: null, n: 0, out: '', seen: {}, err: null });
+function runCell(c) {
+  const before = { ...book.env }; let last; c.err = null;
+  try { for (const s of statements(c.src)) last = run1(s, book.env); } catch (e) { if (!(e instanceof PyErr)) throw e; c.err = e; }
+  const { sets, uses } = names(c.src); if (c.made) c.made.forEach((n) => { if (!sets.has(n) && !book.cells.some((o) => o !== c && o.made?.has(n))) { delete book.env[n]; book.ver[n] = (book.ver[n] || 0) + 1; } }); c.made = sets;
+  sets.forEach((n) => { if (n in book.env && (show(before[n]) !== show(book.env[n]) || !(n in before) || c.src !== c.ran)) { if (n in before && show(before[n]) !== show(book.env[n])) book.was[n] = show(before[n]); else delete book.was[n]; book.ver[n] = (book.ver[n] || 0) + 1; } });
+  c.value = last; c.out = c.err ? fail(c.err) : output(last); c.ran = c.src; c.n = ++book.count; c.seen = Object.fromEntries([...uses].map((n) => [n, book.ver[n] || 0]));
+}
+function oldCells() { // edited, or built on something that has changed since
+  const old = new Map(), dirty = new Map(); for (let round = 0; round < book.cells.length; round++) for (const c of book.cells) { if (old.has(c)) continue; const { sets } = names(c.src); let why = ''; if (c.ran === null) continue; if (c.src !== c.ran) why = 'Changed, not run yet'; else { const n = Object.keys(c.seen).find((k) => (book.ver[k] || 0) !== c.seen[k] || (dirty.has(k) && dirty.get(k) !== c)); if (n) why = (book.ver[n] || 0) !== c.seen[n] ? `Made before ${n} changed` : `Uses ${n}, which is out of date`; } if (why) { old.set(c, why); sets.forEach((s) => dirty.set(s, c)); } } return old;
+}
+const cellHtml = (c) => `<section class="cell" data-id="${c.id}" aria-label="Cell ${book.cells.indexOf(c) + 1}"><div class="gut"><button class="ui-btn ui-btn--icon ui-btn--ghost" data-run="${c.id}" aria-label="Run cell ${book.cells.indexOf(c) + 1}">${ui.icon('play')}</button><span class="n"></span></div><div style="min-width:0"><div class="ed"><pre aria-hidden="true"></pre><textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" rows="1" aria-label="Code of cell ${book.cells.indexOf(c) + 1}">${esc(c.src)}</textarea></div><p class="old">${ui.icon('refresh', 'sm')}<span></span></p><div class="out"></div></div></section>`;
+let markName = '';
+function sync(c, all) { // writes what changed around the text box, never the text box itself
+  const el = $(`.cell[data-id="${c.id}"]`); if (!el) return; $('pre', el).innerHTML = paint(c.src, markName); const ta = $('textarea', el); if (ta.value !== c.src) ta.value = c.src;
+  if (all) $('.out', el).innerHTML = c.out; $('.gut .n', el).textContent = c.n ? `[${c.n}]` : '[ ]';
+}
+function syncOld() { const old = oldCells(); book.cells.forEach((c) => { const el = $(`.cell[data-id="${c.id}"]`); if (!el) return; el.classList.toggle('is-old', old.has(c)); $('.old span', el).textContent = old.get(c) ?? ''; }); return old; }
+
+const SRC = ['free_from = slider(40, 160, value=80, step=5, label="Free from", prefix="$")\nfee = slider(5, 15, value=9.50, step=0.5, label="Delivery fee", prefix="$")\nstate = dropdown(["All states", "NSW", "QLD", "SA", "VIC", "WA"], label="State")', 'orders = read_csv("december_orders.csv")', 'here = orders[(orders["state"] == state) | (state == "All states")]\npaying = here[here["total"] < free_from]', 'gap = here["delivery"].sum() - len(paying) * fee', 'bar(paying.groupby("state")["total"].count())'];
+let first = null, timer, slow = false, lit = [];
+const $$ = (n) => +val(book.env[n]), cash = (n) => `${n < 0 ? '−' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-AU')}`;
+const show2 = (c, v) => (c.kind === 'slider' ? c.prefix + (Number.isInteger(+v) ? +v : (+v).toFixed(2)) : v);
+const ctls = () => Object.entries(book.env).filter(([, v]) => v instanceof Control);
+function side() { $('#side').innerHTML = ctls().map(([n, c]) => (c.kind === 'slider' ? `<div class="ctl"><label for="c-${n}">${esc(c.label ?? n)}<output id="o-${n}">${show2(c, c.value)}</output></label><input class="ui-range" type="range" id="c-${n}" data-c="${n}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${+c.value}"><div class="ends"><span>${show2(c, c.lo)}</span><span>${show2(c, c.hi)}</span></div></div>` : `<div class="ctl"><label for="c-${n}">${esc(c.label ?? n)}</label><span class="ui-select"><select id="c-${n}" data-c="${n}">${c.opts.map((x) => `<option ${x === c.value ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></span></div>`)).join('') + '<button class="ui-btn back" id="back" hidden>Back to the start values</button>' ; }
+function result() {
+  const err = book.cells.find((c) => c.err), g = 'gap' in book.env && !err ? $$('gap') : null; if (err) { $('#res').innerHTML = fail(err.err); return; }
+  first ??= g; const moved = ctls().some(([, c]) => String(+c.value || c.value) !== String(+c.start || c.start)), n = book.env.here.rows.length, p = book.env.paying.rows.length, d = Math.round(g) - Math.round(first);
+  $('#res').innerHTML = `<p class="big">${cash(Math.abs(g))}</p><p class="bigsub">${g < 0 ? 'earned on delivery in December' : 'what delivery costs the shop in December'}<span>${moved ? (d ? `${cash(Math.abs(d))} ${d < 0 ? 'better' : 'worse'} than with the start values` : 'Same as with the start values') : `${p} of ${n} orders pay for delivery`}</span></p><p class="waitline"><span class="ui-spinner ui-spinner--sm"></span>Working it out again</p><h2>Orders that pay for delivery</h2>${p ? book.cells[4].out : '<p>None. Every order is delivered free.</p>'}`; $('#back').hidden = !moved;
+}
+function rerun(name) { // only the cells that use it, in the order they depend on each other
+  lit = []; const todo = new Set([name]); for (const c of book.cells.slice(1)) { const { sets, uses } = names(c.src); if ([...uses].some((u) => todo.has(u))) { runCell(c); lit.push(c); sets.forEach((s) => todo.add(s)); } } paintCells(); result();
+}
+function paintCells() { document.querySelectorAll('.cell').forEach((el, i) => { const c = book.cells[i]; $('.n', el).textContent = lit.includes(c) ? 'Ran now' : ''; el.classList.toggle('is-lit', lit.includes(c)); }); }
+$('#side').addEventListener('input', (e) => { const n = e.target.dataset.c; if (!n) return; const c = book.env[n], v = e.target.value; c.value = c.kind === 'slider' ? (Number.isInteger(c.step) ? +v : new Fl(+v)) : v; if (c.kind === 'slider') $(`#o-${n}`).textContent = show2(c, c.value); if (!slow) return rerun(n); clearTimeout(timer); $('#pair').classList.add('is-wait'); });
+$('#side').addEventListener('change', (e) => { const n = e.target.dataset.c; if (!n) return; if (slow) { clearTimeout(timer); timer = setTimeout(() => { $('#pair').classList.remove('is-wait'); rerun(n); }, 1200); } ui.say(`${$('.big')?.textContent ?? ''} ${$('.bigsub')?.firstChild.textContent ?? ''}`); });
+$('#side').addEventListener('click', (e) => { if (e.target.id !== 'back') return; ctls().forEach(([, c]) => { c.value = c.start; }); side(); rerun('free_from'); rerun('state'); $('#side input').focus(); });
+document.addEventListener('input', (e) => { const el = e.target.closest?.('.cell'); if (!el) return; const c = book.cells.find((x) => x.id === +el.dataset.id); c.src = e.target.value; sync(c); syncOld(); });
+document.addEventListener('keydown', (e) => { const el = e.target.closest?.('.cell'); if (!el || e.key !== 'Enter' || !(e.shiftKey || e.ctrlKey || e.metaKey)) return; e.preventDefault(); const c = book.cells.find((x) => x.id === +el.dataset.id); runCell(c); if (c === book.cells[0]) { first = null; side(); } lit = [c]; book.cells.slice(1).forEach((x) => { if (x !== c) { runCell(x); lit.push(x); } }); book.cells.forEach((x) => sync(x)); syncOld(); paintCells(); result(); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; clearTimeout(timer); slow = s === 'slow-to-work-out'; first = null; lit = []; book.env = {}; book.ver = {}; book.cells = SRC.map(cell); book.cells.forEach(runCell); $('#cells').innerHTML = book.cells.map(cellHtml).join(''); book.cells.forEach((c) => sync(c)); side(); result(); paintCells();
+  if (s === 'moved') { book.env.free_from.value = 120; side(); rerun('free_from'); } if (s === 'nobody-pays') { book.env.free_from.value = 40; book.env.state.value = 'SA'; side(); rerun('state'); } if (slow) { book.env.free_from.value = 120; side(); $('#pair').classList.add('is-wait'); $('#back').hidden = false; timer = setTimeout(() => { $('#pair').classList.remove('is-wait'); rerun('free_from'); }, 6000); }
+  if (s === 'error') { const c = book.cells[3]; c.src = c.src.replace('fee', 'feee'); runCell(c); sync(c); result(); }
+});
+</script>
+</body>
+</html>

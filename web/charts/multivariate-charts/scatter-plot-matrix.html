@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scatter plot matrix</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } [hidden] { display: none !important; }
+.demo { max-width: 1040px; margin: 0 auto; padding: 28px 32px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; } .demo > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; } .head > div:first-child { flex: 1 1 320px; min-width: 0; } h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; } .fine { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .plot { position: relative; user-select: none; -webkit-user-select: none; border-radius: var(--r-sm); } .plot > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; } .mark { font: var(--fw-strong) 13px var(--font-ui); fill: var(--text); font-variant-numeric: tabular-nums; } .ui-chart__tip { z-index: 3; max-width: min(240px, calc(100% - 8px)); }
+.key { display: flex; flex-wrap: wrap; gap: 8px; } .key i { width: 10px; height: 10px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1.5px var(--line-field); } .key [aria-pressed="true"] i { background: var(--_s); box-shadow: none; }
+@media (max-width: 640px) { .demo { padding: 20px 16px 32px; } }
+/* ---- this option ---- */
+.plot { height: 620px; touch-action: pan-y; cursor: crosshair; } .cell { fill: none; stroke: var(--line-press); } .cell.is-top { stroke: var(--text); stroke-width: 2; } .cell.is-now { stroke: var(--accent); stroke-width: 2; } .p { fill: var(--c1); fill-opacity: .6; } .p.is-out { fill: var(--line-press); fill-opacity: .5; } .p.is-in { fill-opacity: 1; } .p.is-hot { fill: var(--text); fill-opacity: 1; stroke: var(--surface); stroke-width: 1.5; } .box { fill: color-mix(in oklab, var(--accent) 14%, transparent); stroke: var(--accent); }
+#sub b { color: var(--text); } #sub .ui-btn { margin-left: 4px; } #m { display: none; }
+@media (max-width: 700px) { #m { display: grid; } .plot { height: 520px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="h"></h1><p class="fine" id="sub">Every small chart holds the same 36 stores. Drag a box around some.</p></div><div class="ui-field" id="m"><label class="ui-label" for="with">Compare everything with</label><span class="ui-select"><select id="with"></select></span></div></header>
+  <div class="plot" id="plot"><svg aria-hidden="true"></svg><div class="ui-chart__tip" hidden></div></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+/* 36 stores of one homeware chain, the same in every option */
+const GROUPS = ['Shopping centre', 'High street', 'Retail park'], MANY = ['Shopping centres', 'High streets', 'Retail parks'], whole = (n) => Math.round(n).toLocaleString('en-AU'), pc = (n) => `${n.toFixed(1)}%`;
+const M = { vis: { name: 'Visitors a day', lo: 0, hi: 1600, f: whole }, buy: { name: 'Visitors who buy', lo: 10, hi: 60, f: (n) => `${Math.round(n)}%` }, sale: { name: 'Average sale', lo: 30, hi: 130, f: (n) => `$${Math.round(n)}` }, ret: { name: 'Returned', lo: 2, hi: 14, f: pc }, staff: { name: 'Staff cost', lo: 10, hi: 28, f: pc }, mar: { name: 'Profit margin', lo: 0, hi: 16, f: pc } };
+const margin = (v, s) => { const a = v / 1600, b = (s - 30) / 100; return -5 + 36 * (1 - Math.exp(-2.4 * a)) * (1 - Math.exp(-1.8 * (b + .25))) - 4 * a * a; };
+const STORES = (() => { let q = 20261228; const r = () => { q = (q * 1664525 + 1013904223) >>> 0; return q / 4294967296; }, n = (m, d) => m + d * (r() + r() + r() - 1.5) * 1.5;
+  const base = [[1080, 230, 22, 4, 49, 9, 7.6, 1.5, 17.5, 2], [540, 170, 31, 5, 63, 11, 5, 1.2, 21.5, 2.4], [400, 130, 43, 6, 95, 14, 9.2, 1.7, 14, 1.6]], names = ['Altona Bundoora Carnegie Doncaster Epping Frankston Glenroy Keysborough Lalor Mentone Nunawading Preston', 'Brunswick Carlton Fitzroy Hampton Kew Malvern Northcote Prahran Richmond Seddon Williamstown Yarraville', 'Ballarat Bendigo Cranbourne Dandenong Geelong Hoppers_Crossing Melton Mildura Pakenham Shepparton Traralgon Warrnambool'];
+  return names.flatMap((l, g) => l.split(' ').map((name) => { const b = base[g], s = { name: name.replace('_', ' '), g, vis: Math.round(n(b[0], b[1])), buy: n(b[2], b[3]), sale: n(b[4], b[5]), ret: n(b[6], b[7]), staff: n(b[8], b[9]) }; s.mar = clamp(margin(s.vis, s.sale) + n(0, .9), .6, 15.4); return s; })); })();
+const tipAt = (tip, x, y, W, H, html) => { tip.hidden = false; tip.innerHTML = html; const w = tip.offsetWidth, h = tip.offsetHeight; tip.style.left = `${clamp(x + 14 + w > W ? x - w - 14 : x + 14, 0, Math.max(0, W - w))}px`; tip.style.top = `${clamp(y - h - 10 < 0 ? y + 14 : y - h - 10, 0, Math.max(0, H - h))}px`; };
+const local = (el, e) => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+const text = (x, y, t, c = 'ui-chart__tick', a = 'middle', more = '') => `<text x="${x}" y="${y}" class="${c}" text-anchor="${a}" ${more}>${esc(t)}</text>`;
+/* ---- this option ---- */
+const plot = $('#plot'), svg = $('svg', plot), tip = $('.ui-chart__tip'), K = ['vis', 'buy', 'sale', 'ret', 'mar']; let W = 0, H = 0, cells = [], sel = null, hot = null, box = null, now = null, base = 'mar', walk = null, big = null;
+const avg = (a) => a.reduce((t, v) => t + v, 0) / a.length, link = (a, b) => { const x = STORES.map((s) => s[a]), y = STORES.map((s) => s[b]), mx = avg(x), my = avg(y); return x.reduce((t, v, i) => t + (v - mx) * (y[i] - my), 0) / Math.sqrt(x.reduce((t, v) => t + (v - mx) ** 2, 0) * y.reduce((t, v) => t + (v - my) ** 2, 0)); };
+const PAIRS = K.flatMap((a, i) => K.slice(i + 1).map((b) => ({ a, b, r: link(a, b) }))).sort((p, q) => Math.abs(q.r) - Math.abs(p.r)), TOP = PAIRS[0], low = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+$('#with').innerHTML = K.map((k) => `<option value="${k}">${M[k].name}</option>`).join(''); $('#h').textContent = `Strongest link: ${low(M[TOP.a].name)} and ${low(M[TOP.b].name)}`;
+const small = () => W < 640, px = (c, s) => c.x + 8 + (s[c.kx] - M[c.kx].lo) / (M[c.kx].hi - M[c.kx].lo) * (c.w - 16), py = (c, s) => c.y + c.h - 8 - (s[c.ky] - M[c.ky].lo) / (M[c.ky].hi - M[c.ky].lo) * (c.h - 16);
+function lay() { cells = []; if (small()) { const o = K.filter((k) => k !== base), w = (W - 12) / 2, h = (H - 2 * 52) / 2; o.forEach((k, i) => cells.push({ kx: k, ky: base, x: (i % 2) * (w + 12), y: 24 + Math.floor(i / 2) * (h + 52), w, h })); } else { const w = (W - 32) / 5, h = (H - 76) / 4; K.forEach((ky, r) => K.forEach((kx, c) => { if (c < r) cells.push({ kx, ky, x: c * (w + 8), y: 52 + (r - 1) * (h + 8), w, h }); })); const b = big || TOP; cells.push({ kx: b.a, ky: b.b, big: true, x: 3 * (w + 8) - w * .25, y: 28, w: W - 3 * (w + 8) + w * .25 - 2, h: 2 * h - 30 }); } }
+function draw() {
+  W = plot.clientWidth; H = plot.clientHeight; if (!W) return; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); lay(); let s = ''; const isTop = (c) => (c.kx === TOP.a && c.ky === TOP.b) || (c.kx === TOP.b && c.ky === TOP.a);
+  if (small()) cells.forEach((c) => { s += text(c.x, c.y - 8, M[c.kx].name, 'mark', 'start') + text(c.x, c.y + c.h + 15, M[c.kx].f(M[c.kx].lo), 'ui-chart__tick', 'start') + text(c.x + c.w, c.y + c.h + 15, M[c.kx].f(M[c.kx].hi), 'ui-chart__tick', 'end'); });
+  else { const w = (W - 32) / 5, h = (H - 76) / 4; K.forEach((k, i) => { const x = i * (w + 8), y = i ? 52 + (i - 1) * (h + 8) : 44 - h; s += text(x + 10, y + h - 30, M[k].name, 'mark', 'start') + text(x + 10, y + h - 12, `${M[k].f(M[k].lo)} to ${M[k].f(M[k].hi)}`, 'ui-chart__tick', 'start'); }); }
+  cells.forEach((c, i) => { if (c.big) { const x = M[c.kx], y = M[c.ky]; s += text(c.x, 16, y.name, 'mark', 'start') + text(c.x + c.w, c.y + c.h + 36, x.name, 'mark', 'end'); [0, .5, 1].forEach((t) => { const v = x.lo + t * (x.hi - x.lo), u = y.lo + t * (y.hi - y.lo); s += text(c.x + 8 + t * (c.w - 16), c.y + c.h + 17, x.f(v), 'ui-chart__tick', ['start', 'middle', 'end'][t * 2]) + text(c.x - 8, c.y + c.h - 4 - t * (c.h - 16), y.f(u), 'ui-chart__tick', 'end'); }); } const same = big ? c.kx === big.a && c.ky === big.b : isTop(c); s += `<rect class="cell${!c.big && same && !small() ? ' is-top' : ''}${walk && now === i ? ' is-now' : ''}" x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="4"/>`; const dot = (o, k) => `<circle class="p ${k}" cx="${px(c, o).toFixed(1)}" cy="${py(c, o).toFixed(1)}" r="${k === 'is-hot' ? 6 : c.big ? 5 : 3.25}"/>`; STORES.forEach((o) => { if (sel && !sel.has(o)) s += dot(o, 'is-out'); }); STORES.forEach((o) => { if (!sel || sel.has(o)) s += dot(o, sel ? 'is-in' : ''); }); if (hot) s += dot(hot, 'is-hot'); });
+  if (box) { const c = cells[box.i]; s += `<rect class="box" x="${Math.min(box.x1, box.x2)}" y="${Math.min(box.y1, box.y2)}" width="${Math.abs(box.x2 - box.x1)}" height="${Math.abs(box.y2 - box.y1)}"/>`; void c; }
+  svg.innerHTML = s; const n = sel ? [...sel] : [], html = !sel ? 'Every small chart holds the same 36 stores. Drag a box around some.' : `${n.length ? `<b>${n.length} ${n.length === 1 ? 'store' : 'stores'}:</b> ${n.slice(0, 12).map((o) => esc(o.name)).join(', ')}${n.length > 12 ? ` and ${n.length - 12} more` : ''}` : '<b>No store in the box.</b> Drag a larger one.'} <button class="ui-btn ui-btn--link ui-btn--sm" id="clear">Show all</button>`; if ($('#sub').dataset.h !== html) { $('#sub').dataset.h = html; $('#sub').innerHTML = html; }
+}
+const cellAt = (x, y) => cells.findIndex((c) => x >= c.x && x <= c.x + c.w && y >= c.y && y <= c.y + c.h), dotIn = (i, x, y, d = 12) => { let b = null; STORES.forEach((o) => { const g = Math.hypot(px(cells[i], o) - x, py(cells[i], o) - y); if (g < d) { d = g; b = o; } }); return b; };
+const heat = (o, i) => { hot = o; draw(); if (o && i >= 0) { const c = cells[i]; tipAt(tip, px(c, o), py(c, o), W, H, `<b>${esc(o.name)}</b><div class="ui-s0">${M[c.kx].name}<b>${M[c.kx].f(o[c.kx])}</b></div><div class="ui-s0">${M[c.ky].name}<b>${M[c.ky].f(o[c.ky])}</b></div>`); } else tip.hidden = true; };
+plot.addEventListener('pointerdown', (e) => { if (e.button) return; const [x, y] = local(plot, e), i = cellAt(x, y); if (i < 0) return; walk = null; heat(null); box = { i, x1: x, y1: y, x2: x, y2: y, id: e.pointerId }; plot.setPointerCapture(e.pointerId); });
+plot.addEventListener('pointermove', (e) => { const [x, y] = local(plot, e); if (box) { const c = cells[box.i]; box.x2 = clamp(x, c.x, c.x + c.w); box.y2 = clamp(y, c.y, c.y + c.h); if (box.on || Math.hypot(box.x2 - box.x1, box.y2 - box.y1) > 5) { box.on = true; const [a, b] = [box.x1, box.x2].sort((p, q) => p - q), [t, u] = [box.y1, box.y2].sort((p, q) => p - q); sel = new Set(STORES.filter((o) => px(c, o) >= a && px(c, o) <= b && py(c, o) >= t && py(c, o) <= u)); draw(); } } else if (e.pointerType === 'mouse') { const i = cellAt(x, y), o = i < 0 ? null : dotIn(i, x, y); if (o !== hot) heat(o, i); } });
+plot.addEventListener('pointerup', (e) => { if (!box) return; const b = box; box = b.on ? { ...b } : null; if (!b.on) { const o = dotIn(b.i, b.x1, b.y1, 18); sel = o ? new Set([o]) : null; if (!cells[b.i].big) big = { a: cells[b.i].kx, b: cells[b.i].ky }; } draw(); box = null; if (!b.on && sel) heat([...sel][0], b.i); }); plot.addEventListener('pointercancel', () => { box = null; draw(); }); plot.addEventListener('pointerleave', () => { if (!box) heat(null); });
+Object.entries({ role: 'application', tabindex: 0, 'aria-label': 'Scatter plot matrix of 36 stores. Left and right go from store to store, up and down from chart to chart' }).forEach(([a, v]) => plot.setAttribute(a, v));
+plot.addEventListener('keydown', (e) => { if (e.key === 'Escape') { sel = null; walk = null; heat(null); return; } const c = () => cells[now], dx = { ArrowRight: 1, ArrowLeft: -1 }[e.key], dy = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!dx && !dy && e.key !== 'Enter') return; e.preventDefault(); if (now === null || now >= cells.length) now = 0; const first = !walk; if (dy && !first) now = (now + dy + cells.length) % cells.length; const row = [...STORES].sort((a, b) => a[c().kx] - b[c().kx]); let i = first ? 0 : row.indexOf(walk); if (dx && !first) i = clamp(i + dx, 0, 35); if (e.key === 'Enter' && walk) { sel = new Set([walk]); if (!c().big) big = { a: c().kx, b: c().ky }; } if (e.shiftKey && dx) sel = new Set([...(sel || [walk]), row[i]].filter(Boolean)); walk = row[i]; heat(walk, now); ui.say(tip.textContent); });
+plot.addEventListener('blur', () => { walk = null; heat(null); }); $('#sub').onclick = (e) => { if (!e.target.closest('#clear')) return; sel = null; draw(); plot.focus({ preventScroll: true }); walk = null; ui.say('All 36 stores'); }; $('#with').onchange = (e) => { base = e.target.value; draw(); };
+document.addEventListener('ui:state', () => { base = 'mar'; big = null; $('#with').value = base; const s = ui.state; sel = s === 'some-chosen' ? new Set(STORES.filter((o) => o.mar >= 9)) : s === 'one-store' ? new Set([STORES.find((o) => o.name === 'Geelong')]) : null; hot = null; draw(); }); new ResizeObserver(draw).observe(plot);
+</script>
+</body>
+</html>

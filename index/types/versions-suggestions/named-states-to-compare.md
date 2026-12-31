@@ -80,3 +80,5 @@ Side by side becomes a row to swipe, with the edge of the next page in view. The
 
 - [Version history](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/version-history.md): Pick an earlier version from a list, see what changed, and restore all or one paragraph.
 - [Side-by-side diff](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/side-by-side-diff.md): Old version left, new version right, line by line, with unchanged lines folded away.
+- Alternative to [Virtual copies in the filmstrip](https://mj1618.github.io/handfeel-ux-atlas/index/types/raw-photo-developing/virtual-copies.md) in Raw photo developing: One press adds a second version of the photo to the strip. It uses the same file.
+- Alternative to [Duplicate manager: versions of one photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/raw-photo-developing/duplicate-manager.md) in Raw photo developing: A list of all versions beside the photo. Hold one to look, press one to work on it.

@@ -70,6 +70,7 @@ Results and signature come first, the page stands below in small.
 
 - phone: Results first, page below.
 - desktop: Page left, results right.
+- Equivalent to [Lab sample record](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-samples-and-tests/lab-sample-record.md) in Lab samples, tests and results: One page per sample: the verdict and results first, then its place, portions, origin and history.
 
 ## Also consider
 

@@ -88,3 +88,4 @@ The table scrolls sideways under the same headings, with 148 px of the name fixe
 - [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/sort-and-compare.md): Click a column header to sort. Header, first column and totals stay in view.
 - Alternative to [Values far from the rest](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning/values-far-from-the-rest.md) in Data cleaning and extraction: Odd amounts, furthest off first, each beside its usual range. Keep, correct or leave out.
+- Alternative to [Variables table](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-notebooks/variables-table.md) in Data notebooks: A table beside the notebook lists every name, its kind and its value right now.

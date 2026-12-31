@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test result entry worksheet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 1120px; margin-inline: auto; }
+.ws { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.ws th, .ws td { border: 1px solid var(--line); padding: 0; }
+.ws thead th { padding: 10px 12px; text-align: right; vertical-align: bottom; font-weight: var(--fw-strong); }
+.ws thead th:first-child { width: 280px; text-align: left; }
+.ws thead small { display: block; font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); }
+.ws tbody th { padding: 8px 12px; text-align: left; font-weight: var(--fw-regular); }
+.ws td { position: relative; height: 56px; }
+.ws input { width: 100%; height: 56px; border: 0; background: none; color: inherit; font: inherit; font-variant-numeric: tabular-nums; text-align: right; padding: 0 12px; border-radius: 0; }
+.ws input:hover { background: var(--wash-1); }
+.ws input:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ws td.bad input { color: var(--bad); font-weight: var(--fw-strong); padding-bottom: 16px; }
+.ws td.odd input { padding-bottom: 16px; }
+.ws td small { position: absolute; right: 12px; bottom: 7px; font-size: var(--fs-12); line-height: 1.2; color: var(--bad); pointer-events: none; }
+.ws td.odd small { color: var(--warn); }
+.ctl th, .ctl td { background: var(--surface-2); }
+.pick { display: none; }
+.end { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+@media (max-width: 760px) {
+  .pick { display: block; } .ws thead th:first-child { width: auto; }
+  .ws th[data-c], .ws td[data-c] { display: none; } .ws [data-c].on { display: table-cell; width: 42%; }
+  .ws, .ws th, .ws td { border-inline: 0; } .ws tbody th, .ws thead th:first-child { padding-left: 0; }
+  .ws td input { border: 1px solid var(--line-field); border-radius: var(--r-md); height: 52px; margin: 4px 0; background: var(--surface); }
+  .ws td.on.bad input { border-color: var(--bad); }
+  .end .ui-btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Worksheet 318</h1></div><p class="ui-pagehead__lead">Natural yoghurt, 6 samples. Tom Achterberg, 28 December.</p></header>
+  <div id="note"></div>
+  <div class="ui-field pick"><label class="ui-label" for="col">Test</label><span class="ui-select"><select id="col"></select></span></div>
+  <table class="ws" id="ws"></table>
+  <div class="end"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Send for checking</button><span class="ui-muted" id="left" role="status"></span></div>
+  <p class="ui-small ui-muted">Example data. The limits are made up.</p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+// Example limits, made up for this demo
+const TESTS = [
+  { id: 'ph', name: 'pH', unit: '', lo: 4.0, hi: 4.6, dp: 2, days: 0 },
+  { id: 'fat', name: 'Fat', unit: '%', lo: 3.2, hi: 3.8, dp: 1, days: 1 },
+  { id: 'pro', name: 'Protein', unit: '%', lo: 4.0, hi: null, dp: 1, days: 1 },
+  { id: 'sol', name: 'Total solids', unit: '%', lo: 14.0, hi: 16.5, dp: 1, days: 1 },
+  { id: 'col', name: 'Coliforms', unit: 'CFU/g', lo: null, hi: 10, dp: 0, days: 2 }];
+const SAMPLES = [
+  { id: 'S-4181', name: 'Natural yoghurt 1 kg', batch: 'YN-2212', r: { ph: 4.31, fat: 3.5, pro: 4.4, sol: 15.2, col: 2 } },
+  { id: 'S-4182', name: 'Natural yoghurt 1 kg', batch: 'YN-2213', r: { ph: 4.28, fat: 3.1, pro: 4.3, sol: 14.6, col: 1 } },
+  { id: 'S-4183', name: 'Natural yoghurt 1 kg', batch: 'YN-2214', r: { ph: 4.35, fat: 3.4, pro: 4.5, sol: 15.0, col: 0 } },
+  { id: 'S-4184', name: 'Natural yoghurt 5 kg pail', batch: 'YP-0871', r: { ph: 4.40, fat: 3.6, pro: 4.4, sol: 15.4, col: 4 } },
+  { id: 'S-4185', name: 'Natural yoghurt 5 kg pail', batch: 'YP-0872', r: { ph: 4.37, fat: 3.5, pro: 4.2, sol: 15.1, col: 40 } },
+  { id: 'S-4186', name: 'Natural yoghurt 1 kg, tub returned by a customer', batch: 'YN-2198', r: { ph: 3.82, fat: 3.4, pro: 4.4, sol: 14.9, col: 3 } }];
+const limitText = t => t.lo == null ? `at most ${t.hi}` : t.hi == null ? `at least ${t.lo.toFixed(t.dp > 1 ? 1 : t.dp)}` : `${t.lo.toFixed(1)} to ${t.hi.toFixed(1)}`;
+const verdict = (t, v) => v == null ? '' : t.lo != null && v < t.lo ? 'Too low' : t.hi != null && v > t.hi ? 'Too high' : '';
+const show = (t, v) => v == null ? '' : v.toFixed(t.dp);
+const CTRL = { ph: [4.0, 0.05], fat: [3.5, 0.1], pro: [4.2, 0.1], sol: [15.0, 0.2], col: [0, 0] };
+const POSS = { ph: [0, 14], fat: [0, 100], pro: [0, 100], sol: [0, 100], col: [0, 1e9] };
+let done = false;
+const ROWS = [{ id: 'ctl' }, ...SAMPLES], key = (r, t) => `${r}|${t}`;
+$('#ws').innerHTML = `<caption class="ui-sr">Results by sample and test. Enter goes down, Tab goes right.</caption><thead><tr><th scope="col">Sample</th>${TESTS.map(t => `<th scope="col" data-c="${t.id}">${t.name}<small>${limitText(t)} ${t.unit}</small></th>`).join('')}</tr></thead><tbody>
+  ${ROWS.map((s, r) => `<tr class="${r ? '' : 'ctl'}"><th scope="row"><span class="ui-two ui-two--wrap">${r ? `<span class="ui-strong ui-num">${s.id}</span><small>${esc(s.name)}, ${s.batch}</small>` : '<span class="ui-strong">Control</span><small>Known sample, tested first</small>'}</span></th>
+  ${TESTS.map((t, c) => `<td data-c="${t.id}"><input data-r="${r}" data-k="${c}" inputmode="decimal" autocomplete="off" aria-label="${t.name}, ${r ? s.id : 'control'}" ${r ? '' : `placeholder="should be ${show(t, CTRL[t.id][0])}"`}><small></small></td>`).join('')}</tr>`).join('')}</tbody>`;
+$('#col').innerHTML = TESTS.map(t => `<option value="${t.id}">${t.name}, ${limitText(t)} ${t.unit}</option>`).join('');
+const col = c => { $$('[data-c]').forEach(x => x.classList.toggle('on', x.dataset.c === c)); $('#col').value = c; };
+$('#col').onchange = e => { col(e.target.value); $(`td.on input`).focus(); };
+const inp = (r, k) => $(`#ws input[data-r="${r}"][data-k="${k}"]`);
+function judge(i) {
+  const t = TESTS[i.dataset.k], ctl = i.dataset.r === '0', raw = i.value.trim().replace(',', '.'), td = i.parentNode, m = $('small', td);
+  const less = /^<\s*\d+$/.test(raw), v = less ? 0 : parseFloat(raw); let cls = '', msg = '';
+  if (raw && (!/^(<\s*)?\d*\.?\d+$/.test(raw))) { cls = 'odd'; msg = 'Numbers only'; }
+  else if (raw && (v < POSS[t.id][0] || v > POSS[t.id][1])) { cls = 'odd'; msg = 'Decimal point?'; }
+  else if (raw && ctl && Math.abs(v - CTRL[t.id][0]) > CTRL[t.id][1] + 1e-9) { cls = 'bad'; msg = `Should be ${show(t, CTRL[t.id][0])}`; }
+  else if (raw && !ctl) { msg = verdict(t, v); cls = msg ? 'bad' : ''; }
+  td.className = `${td.classList.contains('on') ? 'on ' : ''}${cls}`; m.textContent = msg; i.toggleAttribute('data-stop', cls === 'odd' || (ctl && cls === 'bad'));
+  if (cls === 'odd') i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid');
+  if (msg) ui.say(`${t.name}, ${ctl ? 'control' : ROWS[i.dataset.r].id}: ${msg}`);
+}
+function sum() {
+  const all = $$('#ws input'), empty = all.filter(i => !i.value.trim()).length, c = all.filter(i => i.dataset.r === '0' && i.hasAttribute('data-stop'));
+  if ($('#left')) $('#left').textContent = done ? '' : empty ? `${empty} of ${all.length} fields are empty` : 'All filled in';
+  $('#note').innerHTML = c.length && !done ? `<div class="ui-alert ui-alert--bad"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The ${c.map(i => TESTS[i.dataset.k].name.replace(/^[A-Z](?=[a-z])/, x => x.toLowerCase())).join(' and ')} control is off</p><p>Results in this column do not count until the control is right. Test it again.</p></div></div>` : '';
+}
+$('#ws').addEventListener('change', e => { const i = e.target, t = TESTS[i.dataset.k], raw = i.value.trim().replace(',', '.'); if (/^\d*\.?\d+$/.test(raw)) { const w = (+raw).toFixed(Math.max(t.dp, (raw.split('.')[1] || '').length)); if (w !== i.value) ui.write(i, w); } judge(i); sum(); });
+$('#ws').addEventListener('keydown', e => { const i = e.target; if (!i.dataset.k) return; let r = +i.dataset.r, k = +i.dataset.k;
+  if (e.key === 'Enter' || e.key === 'ArrowDown') r += e.shiftKey ? -1 : 1; else if (e.key === 'ArrowUp') r--; else if (e.key === 'ArrowRight' && i.selectionEnd === i.value.length) k++; else if (e.key === 'ArrowLeft' && i.selectionStart === 0) k--; else return;
+  if (r > SAMPLES.length && e.key === 'Enter') { r = 0; k++; if (TESTS[k] && innerWidth <= 760) col(TESTS[k].id); } const n = inp(r, k); if (n && n.offsetParent) { e.preventDefault(); n.focus(); n.select(); } });
+$('#ws').addEventListener('focusin', e => e.target.select?.());
+const END = $('.end').innerHTML;
+$('#go').onclick = send;
+function send() {
+  const stop = $('#ws [data-stop]'), empty = $$('#ws input').find(i => !i.value.trim()), i = stop || empty;
+  if (i) { col(TESTS[i.dataset.k].id); i.focus(); $('#left').textContent = stop ? 'This value cannot be right. Check it first.' : `${TESTS[i.dataset.k].name} for ${+i.dataset.r ? ROWS[i.dataset.r].id : 'the control'} is empty. Type a result.`; return; }
+  sent();
+}
+function sent() { done = true; const n = $$('#ws tbody tr:not(.ctl) td.bad').length; $$('#ws input').forEach(i => i.readOnly = true); $('.end').innerHTML = `<p class="ui-row" role="status" style="margin:0"><i data-ui-icon="check"></i><span><b>Sent to Priya Nair for checking.</b> ${n} of 30 results are outside the limits.</span></p><button class="ui-btn" id="back">Take it back</button>`; $('#back').onclick = () => { done = false; $$('#ws input').forEach(i => i.readOnly = false); $('.end').innerHTML = END; $('#go').onclick = send; sum(); }; sum(); }
+document.addEventListener('ui:state', () => { const s = ui.state, full = s === 'sent' || s === 'complete';
+  $$('#ws input').forEach(i => { const t = TESTS[i.dataset.k], r = +i.dataset.r; const v = r ? ROWS[r].r[t.id] : CTRL[t.id][0]; i.value = s === 'empty' ? '' : full || i.dataset.k < 2 || (i.dataset.k == 2 && r < 4) ? show(t, v) : ''; });
+  if (s === 'control-off') inp(0, 1).value = '3.9'; if (s === 'typing-mistake') inp(3, 0).value = '43.50';
+  $$('#ws input').forEach(judge); col(s === 'control-off' || s === 'default' ? 'fat' : 'ph'); sum(); if (s === 'sent') sent(); });
+</script>
+</body>
+</html>

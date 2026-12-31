@@ -83,6 +83,8 @@ The map takes the top 42%. List, vehicle and ride use the lower part, with the m
 - watch: Time, cost and "Slow zone" while riding, End ride at the end.
 - kiosk: At a docking station: how many bikes and free docks, pay by card, get a code.
 - car: Not while driving; shared cars are unlocked from the phone.
+- Equivalent to [Power bank rental station](https://mj1618.github.io/handfeel-ux-atlas/index/types/self-service-kiosks/power-bank-rental-station.md) in Self-service kiosks: Scan with your phone, take the power bank from the lit slot, bring it back to any station.
+- Equivalent to [Bike share dock screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/self-service-kiosks/bike-share-dock-screen.md) in Self-service kiosks: Choose a bike, pay, and type the short code on the numbered dock to unlock it.
 
 ## Also consider
 

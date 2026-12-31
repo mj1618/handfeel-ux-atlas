@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set a value, then confirm</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  main.ui-page { margin-inline: auto; } h1[tabindex]:focus { outline: 0; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; padding-top: 16px; border-top: 1px dashed var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+  .dot { flex: none; width: 18px; height: 18px; border: 3px solid var(--text-muted); border-radius: 50%; } .dot.is-on { border-color: var(--good); background: var(--good); } .dot.is-wait { border-style: dashed; border-color: var(--accent); } .dot.is-bad { border-color: var(--bad); background: var(--bad); border-radius: 3px; } .dot.is-warn { border-color: var(--warn); background: var(--warn); border-radius: 3px; }
+  .big { min-height: 56px; font-size: var(--fs-16); }
+  .box { display: grid; gap: 24px; padding: 28px; border: 1px solid var(--line); border-radius: var(--r-lg); } .box h1 { margin: 0; font-size: var(--fs-16); } .now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 4px 0 0; } .now b { font-size: var(--fs-32); line-height: 40px; font-variant-numeric: tabular-nums; }
+  .edit { display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; gap: 12px; } .edit .ui-btn { height: 88px; } .val { display: grid; align-content: center; height: 88px; border: 2px solid var(--line-field); border-radius: var(--r-lg); text-align: center; } .val.is-new { border: 3px dashed var(--accent); background: var(--wash-accent); } .val label { font-size: var(--fs-13); color: var(--text-muted); } .val div { display: flex; justify-content: center; align-items: baseline; gap: 4px; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); } .val input { width: 3.2ch; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: right; font-variant-numeric: tabular-nums; outline: 0; } .val:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .scale { position: relative; height: 74px; margin-inline: 12px; } .scale > div { position: absolute; top: 34px; left: 0; right: 0; height: 8px; border-radius: 4px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); } .scale > div i { position: absolute; top: 0; bottom: 0; left: 25%; right: 12.5%; background: color-mix(in oklab, var(--good) 40%, var(--surface)); } .scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; font-size: var(--fs-12); } .scale .p-now { top: 26px; width: 4px; height: 24px; border-radius: 2px; background: var(--text); transition: left .5s linear; } .scale .p-set { top: 4px; font-size: var(--fs-13); font-weight: var(--fw-strong); transition: left .15s; } .scale .p-set::after { content: ""; display: block; margin: 2px auto 0; width: 0; border: 6px solid transparent; border-top-color: currentColor; border-bottom: 0; } .scale .p-set.is-new { color: var(--accent); } .scale .end { top: 52px; color: var(--text-muted); }
+  .foot { min-height: 104px; display: grid; gap: 12px; align-content: start; } .foot p { margin: 0; font-size: var(--fs-16); } .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .hint { color: var(--warn); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .box { padding: 16px; } .edit { grid-template-columns: 60px minmax(0, 1fr) 60px; gap: 8px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:600px">
+  <section class="box" aria-labelledby="nm">
+    <div><h1 id="nm">Sealer temperature</h1><p class="now"><b id="now"></b><span class="ui-muted" id="aim"></span></p></div>
+    <div class="edit"><button class="ui-btn" id="less" aria-label="5 degrees less"><i data-ui-icon="minus"></i></button><div class="val" id="val"><label for="v" id="cap"></label><div><input id="v" inputmode="numeric" maxlength="3" autocomplete="off"><span>°C</span></div></div><button class="ui-btn" id="more" aria-label="5 degrees more"><i data-ui-icon="plus"></i></button></div>
+    <div class="scale" aria-hidden="true"><div><i></i></div><span class="p-set" id="pset"></span><span class="p-now" id="pnow"></span><span class="end" style="left:0">120°</span><span class="end" style="left:56.25%">usual 140 to 190°</span><span class="end" style="left:100%">200°</span></div>
+    <div class="foot"><p role="status" id="say"></p><div class="acts" id="acts"><button class="ui-btn ui-btn--primary big" id="set"></button><button class="ui-btn big" id="keep"></button></div></div>
+  </section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state, LO = 120, HI = 200, put = (el, t) => { if (el.textContent !== t) el.textContent = t; }, x = (n) => `${(n - LO) / (HI - LO) * 100}%`;
+  let set = 160, now = 160, next = null, left = 60, note = '', bad = '';
+  if (S === 'default') next = 170; if (S === 'outside-usual') next = 195; if (S === 'on-its-way') { set = 170; now = 163; } if (S === 'time-ran-out') note = 'Still 160°. You did not confirm 170° within 60 seconds, so nothing was changed.';
+  function paint(typing) {
+    const isNew = next !== null; put($('now'), `${Math.round(now)}°C`); put($('aim'), Math.abs(now - set) < 1 ? `now, as set` : `now, on its way to ${set}°`);
+    $('val').classList.toggle('is-new', isNew); put($('cap'), isNew ? 'New, not sent yet' : 'Set to'); if (!typing) $('v').value = isNew ? next : set;
+    $('pset').style.left = x(isNew ? next : set); put($('pset'), `${isNew ? next : set}°`); $('pset').classList.toggle('is-new', isNew); $('pnow').style.left = x(now);
+    $('acts').hidden = !isNew; put($('set'), `Set to ${next}°`); put($('keep'), `Keep ${set}°`);
+    $('less').setAttribute('aria-disabled', (next ?? set) <= LO); $('more').setAttribute('aria-disabled', (next ?? set) >= HI);
+    const odd = isNew && (next < 140 || next > 190); $('say').classList.toggle('hint', !!bad || odd); put($('say'), bad || (odd ? `${next}° is ${next > 190 ? 'hotter' : 'cooler'} than usual. ${next > 190 ? 'Thin film melts above 190°.' : 'Bags may not close below 140°.'}` : isNew ? `Goes back to ${set}° ${left > 15 ? 'if you do not confirm' : `in ${left} seconds`}.` : Math.abs(now - set) >= 1 ? `Sent. ${set}° in about ${Math.max(1, Math.ceil(Math.abs(set - now) * 1.5))} seconds.` : note || 'Change it with the buttons, or type.'));
+  }
+  const change = (n, typing) => { bad = ''; note = ''; left = 60; n = Math.max(LO, Math.min(HI, n)); next = n === set ? null : n; paint(typing); };
+  const step = (d) => change((next ?? set) + d);
+  const confirm = () => { if (next === null || bad) return; set = next; next = null; note = ''; paint(); $('more').focus(); };
+  const drop = () => { next = null; bad = ''; note = `Still ${set}°. Nothing was changed.`; paint(); if (document.activeElement !== $('v')) $('more').focus(); };
+  $('less').onclick = () => step(-5); $('more').onclick = () => step(5); $('set').onclick = confirm; $('keep').onclick = drop;
+  $('v').onfocus = () => $('v').select(); $('v').onclick = () => { if (next === null && !bad) $('v').select(); };
+  $('v').oninput = () => { const n = Number($('v').value); left = 60; if (!$('v').value || Number.isNaN(n) || n < LO || n > HI) { next = null; bad = $('v').value.length > 2 || Number.isNaN(n) ? `The sealer takes ${LO} to ${HI}°.` : ''; paint(true); } else change(n, true); };
+  $('v').onblur = () => { if (bad) bad += ` Still ${set}°.`; paint(); };
+  $('v').onkeydown = (e) => { if (e.key === 'Enter') confirm(); else if (e.key === 'Escape') drop(); else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); step(e.key === 'ArrowUp' ? 1 : -1); } };
+  setInterval(() => { let late = false; if (next !== null && --left <= 0) { late = true; note = `Still ${set}°. You did not confirm ${next}° within 60 seconds, so nothing was changed.`; next = null; left = 60; } if (Math.abs(set - now) > 0.4) now += Math.sign(set - now) * 0.7; else now = set; paint(!late && document.activeElement === $('v')); }, 1000);
+  paint();
+});
+</script>
+</body>
+</html>

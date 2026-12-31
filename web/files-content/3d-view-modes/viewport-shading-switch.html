@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viewport shading switch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 336px; height: 100vh; height: 100dvh; min-height: 480px; }
+.stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: linear-gradient(var(--surface), var(--surface-2)); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; outline: none; }
+.stage:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); } .stage.is-turning { cursor: grabbing; }
+.stage > canvas, .stage > .over { position: absolute; inset: 0; width: 100%; height: 100%; } .over { pointer-events: none; }
+.over text { font: 600 13px var(--font-ui); fill: var(--on-strong); font-variant-numeric: tabular-nums; } .over .plate { fill: var(--strong); } .over .lead { stroke: var(--strong); stroke-width: 1.5; fill: none; }
+.name { position: absolute; left: 24px; top: 20px; margin: 0; pointer-events: none; }
+.zoom { position: absolute; left: 24px; bottom: 24px; background: var(--surface-float); border-radius: var(--r-md); }
+.panel { border-left: 1px solid var(--line); padding: 24px; overflow: auto; min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box; } .panel h2, .panel p, .panel h1 { margin: 0; } .panel > * { flex: none; }
+.foot { margin-top: auto !important; }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; } .panel { border-left: 0; border-top: 1px solid var(--line); padding: 16px; max-height: 54dvh; gap: 16px; } .name { left: 16px; top: 16px; } .zoom { left: 16px; bottom: 16px; } }
+.app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 24px; border-bottom: 1px solid var(--line); } .bar h1 { margin: 0 auto 0 0; }
+.modes button { display: inline-flex; align-items: center; gap: 8px; } .modes svg { width: 18px; height: 18px; flex: none; }
+#ov { padding: 12px 16px; width: 272px; box-sizing: border-box; } #ov .ui-choices { margin-top: 4px; }
+.says { position: absolute; left: 24px; top: 16px; margin: 0; pointer-events: none; }
+.count { position: absolute; right: 24px; top: 16px; margin: 0; display: grid; grid-template-columns: auto auto; gap: 2px 16px; pointer-events: none; } .count dd { margin: 0; text-align: right; } .count[hidden] { display: none; }
+@media (max-width: 860px) { .app { grid-template-rows: minmax(0, 1fr) auto; } .stage { order: -1; } .bar { padding: 12px 16px 16px; border-bottom: 0; border-top: 1px solid var(--line); } .bar h1 { display: none; } .modes { flex: 1 0 100%; display: flex; } .modes button { flex: 1; flex-direction: column; gap: 2px; padding: 6px 2px; height: auto; min-height: 52px; min-width: 0; font-size: 12px; justify-content: center; } .bar > .ui-btn { flex: 1; } .says { left: 16px; max-width: calc(100% - 32px); } .count { right: 16px; top: 44px; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="bar" role="toolbar" aria-label="How the model is drawn"><h1 class="ui-title">Wall shelf</h1>
+    <span class="ui-segment modes" role="group" aria-label="Shading" id="modes">
+      <button data-value="wire" aria-pressed="false" aria-keyshortcuts="1"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="9" cy="9" r="7.5"/><ellipse cx="9" cy="9" rx="3.4" ry="7.5"/><path d="M1.5 9h15M2.8 5h12.4M2.8 13h12.4"/></svg>Wireframe</button>
+      <button data-value="solid" aria-pressed="true" aria-keyshortcuts="2"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="currentColor"/></svg>Solid</button>
+      <button data-value="material" aria-pressed="false" aria-keyshortcuts="3"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor"/><path d="M9 1.5a7.5 7.5 0 0 1 0 15zM1.5 9H9V1.5A7.5 7.5 0 0 0 1.5 9z" fill="currentColor"/></svg>Material</button>
+      <button data-value="render" aria-pressed="false" aria-keyshortcuts="4"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor"/><path d="M14.3 3.7A7.5 7.5 0 1 1 3.7 14.3C10 14.500 14.500 10 14.300 3.700z" fill="currentColor"/></svg>Rendered</button></span>
+    <button class="ui-btn ui-btn--toggle" id="xray" aria-pressed="false" aria-keyshortcuts="x">See through</button>
+    <button class="ui-btn" id="ovb" data-ui-popover="ov" data-ui-align="end">Show <i data-ui-icon="chevron-down sm"></i></button>
+  </div>
+  <section class="stage" id="v" tabindex="0" role="application" aria-roledescription="3D model" aria-label="Wall shelf. Arrow keys turn it, 1 to 4 change how it is drawn, X sees through it, Z goes to wireframe and back.">
+    <p class="says ui-small ui-muted" id="says" aria-live="polite"></p><dl class="count ui-small ui-num" id="count" hidden></dl></section>
+</main>
+<div class="ui-popover" id="ov" popover aria-label="Show on top of the model"><b>Show on top of the model</b><div class="ui-choices" id="list"></div></div>
+<script>
+/* ---- a small 3D view drawn in script: millimetres (or metres), x towards you, y across, z up ---- */
+const TAU = Math.PI * 2, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t;
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a) => mul(a, 1 / (Math.hypot(...a) || 1));
+const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)');
+/* a colour token as three numbers */
+const token = (() => { const e = document.createElement('i'), g = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true }); return (n) => { document.body.append(e); e.style.color = `var(${n})`; g.clearRect(0, 0, 1, 1); g.fillStyle = getComputedStyle(e).color; g.fillRect(0, 0, 1, 1); e.remove(); return [...g.getImageData(0, 0, 1, 1).data].slice(0, 3); }; })();
+/* a mesh is a set of patches: f(u, v) gives a point, nu by nv squares */
+function Mesh() {
+  const P = [], N = [], part = [], names = [], seg = [];
+  const m = { names, seg, id(n) { let i = names.indexOf(n); if (i < 0) i = names.push(n) - 1; return i; },
+    patch(name, f, nu, nv, rims = 'abcd') {
+      const id = m.id(name), e = 1e-3, at = [];
+      for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const u = i / nu, v = j / nv, us = u > .5 ? -e : e, vs = v > .5 ? -e : e, p = f(u, v); let n = cross(mul(sub(f(u + us, v), p), 1 / us), mul(sub(f(u, v + vs), p), 1 / vs)); if (Math.hypot(...n) < 1e-7) n = cross(mul(sub(f(u + us, clamp(v, .02, .98)), f(u, clamp(v, .02, .98))), 1 / us), mul(sub(f(clamp(u, .02, .98), v + vs), f(clamp(u, .02, .98), v)), 1 / vs)); at.push([p, unit(n)]); }
+      const w = nu + 1, tri = (a, b, c) => { P.push(...a[0], ...b[0], ...c[0]); N.push(...a[1], ...b[1], ...c[1]); part.push(id); };
+      for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = at[j * w + i], b = at[j * w + i + 1], c = at[(j + 1) * w + i + 1], d = at[(j + 1) * w + i]; tri(a, b, c); tri(a, c, d); }
+      const line = (a, b, k) => seg.push({ a: a[0], b: b[0], id, rim: k });
+      for (let j = 0; j <= nv; j++) for (let i = 0; i < nu; i++) line(at[j * w + i], at[j * w + i + 1], j === 0 ? rims.includes('a') : j === nv && rims.includes('b'));
+      for (let i = 0; i <= nu; i++) for (let j = 0; j < nv; j++) line(at[j * w + i], at[(j + 1) * w + i], i === 0 ? rims.includes('c') : i === nu && rims.includes('d'));
+      return m; },
+    box(name, x, y, z, step = 20) { const n = (r) => Math.max(1, Math.round((r[1] - r[0]) / step)), L = (r, t) => lerp(r[0], r[1], t);
+      for (const k of [0, 1]) { m.patch(name, (u, v) => [L(x, u), L(y, v), z[k]], n(x), n(y)); m.patch(name, (u, v) => [L(x, u), y[k], L(z, v)], n(x), n(z)); m.patch(name, (u, v) => [x[k], L(y, u), L(z, v)], n(y), n(z)); } return m; },
+    /* an outline of [radius, height] turned round an axis */
+    turn(name, o, axis, prof, n = 28) { const a = Math.abs(axis[2]) > .9 ? [1, 0, 0] : [0, 0, 1], X = unit(cross(axis, a)), Y = cross(axis, X);
+      for (let i = 0; i < prof.length - 1; i++) { const [r0, h0] = prof[i], [r1, h1] = prof[i + 1]; m.patch(name, (u, v) => { const r = lerp(r0, r1, v), h = lerp(h0, h1, v); return add(add(o, mul(axis, h)), add(mul(X, r * Math.cos(u * TAU)), mul(Y, r * Math.sin(u * TAU)))); }, n, 1, 'ab'); } return m; },
+    done() { m.P = new Float32Array(P); m.N = new Float32Array(N); m.part = Uint8Array.from(part); m.D = m.P; m.n = part.length; return m; } };
+  return m;
+}
+/* which triangle is in front at each pixel, and where on it */
+function raster(m, hide, cam, w, h, out) {
+  const { R, U, V, T, s, cx, cy } = cam, D = m.D, { Z, ID, B0, B1 } = out; Z.fill(-1e9); ID.fill(-1);
+  const tx = dot(T, R), ty = dot(T, U), tz = dot(T, V), X = (k) => cx + s * (D[k] * R[0] + D[k + 1] * R[1] + D[k + 2] * R[2] - tx), Y = (k) => cy - s * (D[k] * U[0] + D[k + 1] * U[1] + D[k + 2] * U[2] - ty), Q = (k) => D[k] * V[0] + D[k + 1] * V[1] + D[k + 2] * V[2] - tz;
+  for (let t = 0; t < m.n; t++) { if (hide && hide.has(m.part[t])) continue;
+    const k = t * 9, ax = X(k), ay = Y(k), bx = X(k + 3), by = Y(k + 3), qx = X(k + 6), qy = Y(k + 6), A = (bx - ax) * (qy - ay) - (by - ay) * (qx - ax); if (Math.abs(A) < 1e-6) continue;
+    const x0 = Math.max(0, Math.ceil(Math.min(ax, bx, qx) - .5)), x1 = Math.min(w - 1, Math.floor(Math.max(ax, bx, qx) - .5)), y0 = Math.max(0, Math.ceil(Math.min(ay, by, qy) - .5)), y1 = Math.min(h - 1, Math.floor(Math.max(ay, by, qy) - .5)); if (x0 > x1 || y0 > y1) continue;
+    const az = Q(k), bz = Q(k + 3), qz = Q(k + 6), d0 = (by - qy) / A, d1 = (qy - ay) / A;
+    for (let y = y0; y <= y1; y++) { const py = y + .5; let px = x0 + .5, w0 = ((bx - px) * (qy - py) - (by - py) * (qx - px)) / A, w1 = ((qx - px) * (ay - py) - (qy - py) * (ax - px)) / A, i = y * w + x0;
+      for (let x = x0; x <= x1; x++, i++, w0 += d0, w1 += d1) { if (w0 < -1e-4 || w1 < -1e-4 || w0 + w1 > 1.0001) continue; const z = w0 * az + w1 * bz + (1 - w0 - w1) * qz; if (z > Z[i]) { Z[i] = z; ID[i] = t; B0[i] = w0; B1[i] = w1; } } } }
+}
+const buffers = (n) => ({ Z: new Float32Array(n), ID: new Int32Array(n), B0: new Float32Array(n), B1: new Float32Array(n) });
+const camera = (yaw, pitch) => { const a = Math.cos(yaw), b = Math.sin(yaw), c = Math.cos(pitch), d = Math.sin(pitch); return { V: [c * a, c * b, d], R: [-b, a, 0], U: [-d * a, -d * b, c] }; };
+/* The view: draws, turns, zooms, moves, and says what is under the pointer.
+   o: mesh + shade(c) or cloud(me, cam, w, h, q, img, B); lines(line); after(me); w, h = what has to fit */
+function makeView(stage, o) {
+  const cv = document.createElement('canvas'), over = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), g = cv.getContext('2d'); cv.setAttribute('aria-hidden', 'true'); over.setAttribute('aria-hidden', 'true'); over.setAttribute('class', 'over'); stage.prepend(cv, over);
+  const me = { stage, over, mesh: o.mesh, hide: new Set(), yaw: o.yaw, pitch: o.pitch, zoom: o.zoom || 1, T: [...o.target], W: 1, H: 1, q: 1, moving: false, buf: null };
+  let cam, img, frame = 0, still = 0; const c = { t: 0, part: 0, x: 0, y: 0, z: 0, nx: 0, ny: 0, nz: 0, r: 0, g: 0, b: 0, V: null };
+  const setCam = (q) => { const b = camera(me.yaw, me.pitch); cam = { ...b, T: me.T, s: Math.min(me.W / o.w, me.H / o.h) * me.zoom * q, cx: me.W * q / 2, cy: me.H * q / 2 }; };
+  me.project = (p) => { const s = cam.s / me.q, d = sub(p, me.T); return [me.W / 2 + s * dot(d, cam.R), me.H / 2 - s * dot(d, cam.U), dot(d, cam.V)]; };
+  me.scale = () => cam.s / me.q; me.cam = () => cam;
+  me.seen = (p, room = 2) => { const [x, y, z] = me.project(p), i = Math.floor(y * me.q) * cv.width + Math.floor(x * me.q); return x > 0 && y > 0 && x < me.W && y < me.H && me.buf.Z[i] < z + room; };
+  me.at = (x, y) => { const px = Math.floor(x * me.q), py = Math.floor(y * me.q); if (px < 0 || py < 0 || px >= cv.width || py >= cv.height) return null; const i = py * cv.width + px, t = me.buf.ID[i]; if (t < 0) return null; if (!o.mesh) return { i: t }; const k = t * 9, P = me.mesh.P, a = me.buf.B0[i], b = me.buf.B1[i], d = 1 - a - b; return { t, part: me.mesh.part[t], p: [0, 1, 2].map((j) => a * P[k + j] + b * P[k + 3 + j] + d * P[k + 6 + j]) }; };
+  function line(a, b, rgb, alpha = 1, test = true, thick = 1) { /* into the picture, behind what is in front of it */
+    const w = cv.width, h = cv.height, D = img.data, Z = me.buf.Z, q = me.q, A = me.project(a), B = me.project(b), n = Math.ceil(Math.max(Math.abs(A[0] - B[0]), Math.abs(A[1] - B[1])) * q) + 1, bias = 1.6 / me.scale() + (o.bias || .5), r = Math.max(1, Math.round(thick * q)); if (n > 9000) return;
+    for (let i = 0; i <= n; i++) { const t = i / n, x = Math.round(lerp(A[0], B[0], t) * q), y = Math.round(lerp(A[1], B[1], t) * q), z = lerp(A[2], B[2], t); for (let v = 0; v < r; v++) for (let u = 0; u < r; u++) { const X = x + u, Y = y + v; if (X < 0 || Y < 0 || X >= w || Y >= h) continue; const j = Y * w + X; if (test && Z[j] > z + bias) continue; const k = j * 4, al = D[k + 3] / 255, out = alpha + al * (1 - alpha); for (let m = 0; m < 3; m++) D[k + m] = (rgb[m] * alpha + D[k + m] * al * (1 - alpha)) / out; D[k + 3] = out * 255; } } }
+  function draw(q) {
+    me.q = q; const w = Math.max(1, Math.round(me.W * q)), h = Math.max(1, Math.round(me.H * q)); if (cv.width !== w || cv.height !== h || !me.buf) { cv.width = w; cv.height = h; me.buf = buffers(w * h); img = g.createImageData(w, h); } else img.data.fill(0);
+    setCam(q); const { Z, ID, B0, B1 } = me.buf, D = img.data;
+    if (o.mesh) { raster(me.mesh, me.hide, cam, w, h, me.buf); o.before?.(me); const { P, N, part } = me.mesh, V = cam.V; c.V = V;
+      for (let i = 0; i < w * h; i++) { const t = ID[i]; if (t < 0) continue; const k = t * 9, a = B0[i], b = B1[i], d = 1 - a - b; c.t = t; c.part = part[t]; c.i = i;
+        c.x = a * P[k] + b * P[k + 3] + d * P[k + 6]; c.y = a * P[k + 1] + b * P[k + 4] + d * P[k + 7]; c.z = a * P[k + 2] + b * P[k + 5] + d * P[k + 8]; let nx = a * N[k] + b * N[k + 3] + d * N[k + 6], ny = a * N[k + 1] + b * N[k + 4] + d * N[k + 7], nz = a * N[k + 2] + b * N[k + 5] + d * N[k + 8]; if (nx * V[0] + ny * V[1] + nz * V[2] < 0) { nx = -nx; ny = -ny; nz = -nz; } c.nx = nx; c.ny = ny; c.nz = nz; c.a = 255;
+        o.shade(c); const j = i * 4; D[j] = c.r; D[j + 1] = c.g; D[j + 2] = c.b; D[j + 3] = c.a; } }
+    else o.cloud(me, cam, w, h, q, D, me.buf);
+    o.lines?.(line, me); g.putImageData(img, 0, 0); over.innerHTML = o.after?.(me) || ''; me.onDraw?.(me);
+  }
+  me.ask = (moving) => { if (moving) me.moving = true; clearTimeout(still); if (!frame) frame = requestAnimationFrame(() => { frame = 0; draw(me.moving ? 1 : 2); }); if (me.moving) still = setTimeout(() => { me.moving = false; me.ask(); }, 160); };
+  me.size = () => { const r = stage.getBoundingClientRect(); me.W = Math.max(1, r.width); me.H = Math.max(1, r.height); if (r.width) draw(2); }; new ResizeObserver(me.size).observe(stage); me.size();
+  let trip = 0; me.fly = (to, ms = 450) => { cancelAnimationFrame(trip); const from = { yaw: me.yaw, pitch: me.pitch, zoom: me.zoom, T: [...me.T] }, end = { ...from, ...to }; end.yaw = from.yaw + Math.atan2(Math.sin(end.yaw - from.yaw), Math.cos(end.yaw - from.yaw)); const t0 = performance.now(); if (calm.matches) ms = 0;
+    const step = (now) => { const k = ms ? clamp((now - t0) / ms, 0, 1) : 1, e = 1 - (1 - k) ** 3; me.yaw = lerp(from.yaw, end.yaw, e); me.pitch = lerp(from.pitch, end.pitch, e); me.zoom = lerp(from.zoom, end.zoom, e); me.T = from.T.map((v, i) => lerp(v, end.T[i], e)); me.ask(true); if (k < 1) trip = requestAnimationFrame(step); }; ms ? (trip = requestAnimationFrame(step)) : step(t0); };
+  me.home = () => me.fly({ yaw: o.yaw, pitch: o.pitch, zoom: o.zoom || 1, T: [...o.target] });
+  const turn = (dx, dy) => { cancelAnimationFrame(trip); me.yaw -= dx; me.pitch = clamp(me.pitch + dy, o.low ?? -1.4, 1.57); me.ask(true); }, zoom = (k) => { cancelAnimationFrame(trip); me.zoom = clamp(me.zoom * k, .5, 9); me.ask(true); };
+  const slide = (dx, dy) => { cancelAnimationFrame(trip); const s = me.scale(); me.T = add(me.T, add(mul(cam.R, -dx / s), mul(cam.U, dy / s))); me.ask(true); }; me.zoomBy = zoom;
+  const down = new Map(); let gone = 0;
+  stage.addEventListener('pointerdown', (e) => { if (e.target.closest('button, .ui-menu, .ui-segment, [data-own]')) return; stage.setPointerCapture(e.pointerId); down.set(e.pointerId, [e.clientX, e.clientY]); gone = 0; stage.classList.add('is-turning'); });
+  stage.addEventListener('pointermove', (e) => { const was = down.get(e.pointerId); if (!was) { if (e.pointerType === 'mouse' && !e.buttons) { const r = stage.getBoundingClientRect(); o.hover?.(e.target.closest('button, .ui-menu, [data-own]') ? null : me.at(e.clientX - r.left, e.clientY - r.top)); } return; } const dx = e.clientX - was[0], dy = e.clientY - was[1]; gone += Math.abs(dx) + Math.abs(dy);
+    if (down.size === 2) { const o2 = [...down].find(([k]) => k !== e.pointerId)[1], a = Math.hypot(was[0] - o2[0], was[1] - o2[1]), b = Math.hypot(e.clientX - o2[0], e.clientY - o2[1]); if (a > 10) zoom(b / a); slide(dx / 2, dy / 2); } else if (gone > 4) (e.shiftKey || e.buttons === 4 || e.buttons === 2 ? slide : (x, y) => turn(x * .009, y * .009))(dx, dy); down.set(e.pointerId, [e.clientX, e.clientY]); });
+  const up = (e) => { if (!down.delete(e.pointerId)) return; if (!down.size) stage.classList.remove('is-turning'); if (e.type === 'pointerup' && gone <= 4 && !down.size) { const r = stage.getBoundingClientRect(); o.press?.(me.at(e.clientX - r.left, e.clientY - r.top)); } };
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up); stage.addEventListener('pointerleave', () => o.hover?.(null)); stage.addEventListener('contextmenu', (e) => e.preventDefault());
+  stage.addEventListener('wheel', (e) => { e.preventDefault(); zoom(Math.exp(-e.deltaY * .0015)); }, { passive: false });
+  stage.addEventListener('keydown', (e) => { if (e.target !== stage || e.metaKey || e.ctrlKey || e.altKey) return; const a = { ArrowLeft: [.12, 0], ArrowRight: [-.12, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key]; if (a) turn(...a); else if (e.key === '+' || e.key === '=') zoom(1.2); else if (e.key === '-') zoom(1 / 1.2); else if (e.key === '0') me.home(); else return; e.preventDefault(); });
+  const z = document.createElement('span'); z.className = 'ui-btn-group zoom'; z.setAttribute('role', 'group'); z.setAttribute('aria-label', 'Zoom'); z.innerHTML = `<button class="ui-btn ui-btn--icon" aria-label="Zoom in">${ui.icon('plus')}</button><button class="ui-btn ui-btn--icon" aria-label="Zoom out">${ui.icon('minus')}</button><button class="ui-btn ui-btn--icon" aria-label="Back to the first view">${ui.icon('home')}</button>`; stage.append(z); z.children[0].onclick = () => zoom(1.25); z.children[1].onclick = () => zoom(.8); z.children[2].onclick = () => me.home();
+  window.hf?.on?.('theme', () => { o.theme?.(); me.ask(); }); return me;
+}
+/* a small dark label with a line to its place */
+const flag = (x, y, text, dx = 0, dy = -34, W = 9999) => { const w = text.length * 7.4 + 18, lx = clamp(x + dx, w / 2 + 6, W - w / 2 - 6), ly = Math.max(16, y + dy); return `<path class="lead" d="M${x} ${y}L${lx} ${ly}"/><circle cx="${x}" cy="${y}" r="4" class="plate"/><rect class="plate" x="${lx - w / 2}" y="${ly - 13}" width="${w}" height="26" rx="6"/><text x="${lx}" y="${ly + 4.5}" text-anchor="middle">${text}</text>`; };
+/* ---- the model: a wall shelf, 600 mm wide, with two brackets, a mug and three books ---- */
+const GUS = 110, under = (x) => 150 - 110 * (1 - clamp(x / GUS, 0, 1)) ** 1.7;
+const SHELF = (() => {
+  const m = Mesh();
+  for (const [n, y] of [['Left bracket', -200], ['Right bracket', 200]]) { m.box(n, [0, 6], [y - 22, y + 22], [20, 158], 24); m.box(n, [6, 196], [y - 18, y + 18], [150, 158], 24);
+    for (const s of [-4, 4]) m.patch(n, (u, v) => [lerp(6, GUS, u), y + s, lerp(150, under(lerp(6, GUS, u)), v)], 9, 3);
+    m.patch(n, (u, v) => [lerp(6, GUS, u), lerp(y - 13, y + 13, v), under(lerp(6, GUS, u)) - 4], 9, 2); m.patch(n, (u, v) => [lerp(6, GUS, u), lerp(y - 13, y + 13, v), under(lerp(6, GUS, u))], 9, 2);
+    for (const s of [-13, 13]) m.patch(n, (u, v) => [lerp(6, GUS, u), y + s, under(lerp(6, GUS, u)) - 4 * v], 9, 1);
+    for (const z of [32, 132]) m.turn('Screws', [6, y + (z > 100 ? 13 : 0), z], [1, 0, 0], [[5, 0], [4, 3], [0, 3.4]], 12); }
+  m.box('Board', [0, 210], [-300, 300], [158, 180], 42);
+  m.turn('Mug', [105, -95, 180], [0, 0, 1], [[0, 0], [34, 0], [38, 4], [41, 88], [37, 88], [34, 8], [0, 7]], 28);
+  m.patch('Mug', (u, v) => { const t = lerp(-1.35, 1.35, u), c = [105, -95 - 40 - 24 * Math.cos(t), 226 + 27 * Math.sin(t)], n = [0, -Math.cos(t), Math.sin(t)], a = v * TAU; return add(c, add(mul(n, 5.5 * Math.cos(a)), [5.5 * Math.sin(a), 0, 0])); }, 12, 8, '');
+  m.box('Order book', [22, 172], [70, 98], [180, 385], 40); m.box('Price list', [22, 160], [99, 118], [180, 366], 40); m.box('Catalogue', [22, 182], [119, 160], [180, 402], 40);
+  m.patch('Wall', (u, v) => [-.5, lerp(-900, 900, u), lerp(-500, 1000, v)], 1, 1);
+  return m.done();
+})();
+const SAYS = { wire: 'Every line of the mesh, also those behind', solid: 'Plain clay, to judge the shape', material: 'Colours and surfaces, evenly lit', render: 'With light and shadow, as in a photo' };
+const HELP = [['grid', 'Grid', '100 mm squares on the wall'], ['edges', 'Mesh edges', 'The squares the surface is made of'], ['outline', 'Outlines', 'Where one surface ends'], ['axes', 'Axes', 'Red is out, green across, blue up'], ['sizes', 'Sizes', 'Width, depth and height'], ['count', 'Counts', 'Parts, faces and points']];
+let mode = { wireframe: 'wire', material: 'material', rendered: 'render' }[ui.state] || 'solid', last = 'solid', xray = ui.state === 'see-through', on = new Set(['grid', 'outline']); if (ui.state === 'all-overlays') on = new Set(HELP.map((h) => h[0]));
+const COLOUR = { 'Left bracket': [52, 58, 66], 'Right bracket': [52, 58, 66], Screws: [186, 188, 190], Mug: [226, 116, 78], 'Order book': [38, 84, 124], 'Price list': [232, 226, 212], Catalogue: [88, 130, 104], Wall: [232, 229, 222] };
+const NAMES = SHELF.names, WALL = NAMES.indexOf('Wall'), BOARD = NAMES.indexOf('Board'), MUG = NAMES.indexOf('Mug'), BOOKS = ['Order book', 'Price list', 'Catalogue'].map((n) => NAMES.indexOf(n)), hash = (n) => { const x = Math.sin(n * 127.1) * 43758.5; return x - Math.floor(x); }, soft = (x) => { const i = Math.floor(x), f = x - i; return lerp(hash(i), hash(i + 1), f * f * (3 - 2 * f)); };
+const LIGHT = unit([.75, -.52, .85]), SUN = { ...camera(Math.atan2(LIGHT[1], LIGHT[0]), Math.asin(LIGHT[2])), T: [60, 0, 200], s: 1, cx: 512, cy: 512 }, dark = buffers(1024 * 1024); raster(SHELF, new Set([WALL]), SUN, 1024, 1024, dark);
+function lit(x, y, z) { const d = [x - SUN.T[0], y - SUN.T[1], z - SUN.T[2]], u = SUN.cx + dot(d, SUN.R), v = SUN.cy - dot(d, SUN.U), w = dot(d, SUN.V); let n = 0; for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const a = Math.round(u + i * 2.2), b = Math.round(v + j * 2.2); if (a < 0 || b < 0 || a > 1023 || b > 1023 || dark.Z[b * 1024 + a] < w + 7) n++; } return n / 25; }
+function surface(c) { let k = COLOUR[NAMES[c.part]]; if (c.part === BOARD) { const g = soft(c.x * .11 + 2.2 * soft(c.y * .008) + 9) * .6 + soft(c.x * .55 + 3 * soft(c.y * .012)) * .4; k = [lerp(166, 206, g), lerp(118, 160, g), lerp(74, 108, g)]; } else if (BOOKS.includes(c.part) && c.x < 158 && Math.abs(c.nx) < .5 && c.nz > .5) k = [240, 236, 226]; else if (BOOKS.includes(c.part) && c.nx > .5 && c.z > 300 && c.z < 316) k = k.map((v) => lerp(v, v > 150 ? 60 : 245, .75)); return k; }
+let clay = token('--text-muted'), ink = token('--text'), accent = token('--accent'), pale;
+const theme = () => { ink = token('--text'); accent = token('--accent'); pale = ink[0] > 128; }; theme();
+function shade(c) { const { nx, ny, nz } = c; if (mode === 'wire') { c.a = 0; return; }
+  if (mode === 'solid') { const l = .5 + .3 * Math.max(0, nx * .5 + ny * -.45 + nz * .75) + .22 * Math.max(0, nx * c.V[0] + ny * c.V[1] + nz * c.V[2]); c.r = 206 * l + 12; c.g = 210 * l + 12; c.b = 216 * l + 14; }
+  else { const k = surface(c); let l, s = 0; if (mode === 'material') l = .72 + .2 * nz + .14 * nx - .06 * ny; else { const d = Math.max(0, nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2]), sh = d > 0 ? lit(c.x + nx * 2, c.y + ny * 2, c.z + nz * 2) : 0; l = .48 + .12 * nz + .74 * d * sh; if (c.part === MUG || c.part < 3) { const h = unit(add(LIGHT, c.V)); s = 150 * sh * Math.max(0, nx * h[0] + ny * h[1] + nz * h[2]) ** (c.part === MUG ? 60 : 24) * (c.part === MUG ? 1 : .4); } } c.r = k[0] * l + s; c.g = k[1] * l + s; c.b = k[2] * l + s * .92; }
+  if (xray) c.a = 88; }
+const view = makeView($('v'), { mesh: SHELF, w: innerWidth < 860 ? 640 : 760, h: 500, yaw: .62, pitch: .3, target: [90, 0, 205], theme, shade,
+  before(me) { mode === 'render' && !xray ? me.hide.delete(WALL) : me.hide.add(WALL); },
+  lines(line, me) { const test = !(xray || mode === 'wire');
+    if (on.has('grid') && mode !== 'render') { for (let y = -400; y <= 400; y += 100) line([0, y, 0], [0, y, 450], ink, y ? .13 : .3, true); for (let z = 0; z <= 450; z += 50) if (z % 100 === 0) line([0, -400, z], [0, 400, z], ink, z ? .13 : .3, true); }
+    for (const s of SHELF.seg) { if (s.id === WALL) continue; if (mode === 'wire') line(s.a, s.b, ink, s.rim ? .8 : .38, false); else if (on.has('outline') && s.rim && mode !== 'render') line(s.a, s.b, xray ? ink : [30, 34, 40], xray ? .55 : .7, test); else if (on.has('edges')) line(s.a, s.b, accent, .6, test); }
+    if (on.has('axes')) { line([0, 0, 0], [170, 0, 0], [214, 62, 52], 1, false, 2); line([0, 0, 0], [0, 170, 0], [40, 148, 84], 1, false, 2); line([0, 0, 0], [0, 0, 130], [52, 110, 220], 1, false, 2); } },
+  after(me) { if (!on.has('sizes')) return ''; const D = (a, b, t) => { const p = me.project(a), q = me.project(b), x = (p[0] + q[0]) / 2, y = (p[1] + q[1]) / 2, w = t.length * 7.4 + 14; return `<path class="lead" d="M${p[0]} ${p[1]}L${q[0]} ${q[1]}"/><rect class="plate" x="${x - w / 2}" y="${y - 12}" width="${w}" height="24" rx="5"/><text x="${x}" y="${y + 4.500}" text-anchor="middle">${t}</text>`; }; return D([225, -300, 140], [225, 300, 140], '600 mm') + D([0, 318, 169], [210, 318, 169], '210 mm') + D([0, -325, 20], [0, -325, 180], '160 mm'); } });
+function show() { document.querySelectorAll('#modes button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === mode)); $('xray').setAttribute('aria-pressed', xray); $('xray').disabled = mode === 'wire'; $('says').textContent = SAYS[mode]; $('count').hidden = !on.has('count'); view.ask(); }
+const go = (m) => { if (m !== mode && m === 'wire') last = mode; mode = m; show(); };
+$('count').innerHTML = [['Parts', 8], ['Faces', (SHELF.n - 2) / 2], ['Triangles', SHELF.n - 2], ['Edges', SHELF.seg.filter((s) => s.id !== WALL).length]].map(([a, b]) => `<dt class="ui-muted">${a}</dt><dd>${b.toLocaleString('en-AU')}</dd>`).join('');
+$('list').innerHTML = HELP.map(([k, n, h]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${k}"${on.has(k) ? ' checked' : ''}><span class="ui-choice__text"><span>${n}</span><span class="ui-small ui-muted">${h}</span></span></label>`).join('');
+$('list').addEventListener('change', (e) => { e.target.checked ? on.add(e.target.value) : on.delete(e.target.value); show(); });
+$('modes').addEventListener('ui:change', (e) => go(e.detail.value)); $('xray').onclick = () => { xray = !xray; show(); };
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || e.target.matches('input')) return; const m = { 1: 'wire', 2: 'solid', 3: 'material', 4: 'render' }[e.key]; if (m) go(m); else if (e.key === 'x' && mode !== 'wire') { xray = !xray; show(); } else if (e.key === 'z') go(mode === 'wire' ? last : 'wire'); });
+show();
+</script>
+</body>
+</html>

@@ -80,3 +80,4 @@ Seven narrow bars fit in the width. A tap sets the height, the line can be dragg
 - [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md): Let a business say when it is open and when people can book.
 - [Ask for more time](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/ask-for-more-time.md): The child asks for 15, 30 or 60 minutes with a reason; the parent answers with one press.
 - Alternative to [Rules by time of day](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/rules-by-time-of-day.md): School, homework, dinner and bedtime each have their own rules, and switch by themselves through the week.
+- Alternative to [Grown-up area behind a sum](https://mj1618.github.io/handfeel-ux-atlas/index/types/apps-for-young-children/grown-up-area.md) in Apps for children who cannot read yet: A small lock opens a sum only an adult can do. Behind it are time, pictures and voice.

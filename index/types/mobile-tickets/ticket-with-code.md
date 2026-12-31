@@ -72,6 +72,7 @@ One ticket fills the width, with the code in the upper half. The full screen cov
 - watch: Only the code, bright, and the seat after a scan. It comes up by itself near the start time.
 - phone: A pass in the phone’s own wallet, which shows on the locked screen on the day. See [Add to wallet button](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards/add-to-wallet-button.md) in Loyalty and membership cards: One button on the ticket, after buying or in the email puts the pass in the phone.
 - kiosk: The scanner at the door: a large yes or no, and the seat. See [Scan people in at the door](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/scan-at-the-door.md) in Checking people in at the door: Scan a card and the screen says "Come in" in green, or in red why not.
+- Equivalent to [Cinema ticket kiosk](https://mj1618.github.io/handfeel-ux-atlas/index/types/self-service-kiosks/cinema-ticket-kiosk.md) in Self-service kiosks: Press a film time, take the seats it picked, add snacks, pay, and the tickets print.
 
 ## Also consider
 

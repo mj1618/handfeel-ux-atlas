@@ -80,3 +80,5 @@ The picture stays at the top while the rows scroll, and the two buttons stand at
 - [Soft proof view](https://mj1618.github.io/handfeel-ux-atlas/index/types/print-colours/soft-proof-view.md): One picture, split: left as on screen, right as it will be printed. Drag the line.
 - [Colour pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md): Let someone choose a colour that fits, or enter an exact one.
 - [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md): Let someone find the right logo, colour and font, and use them correctly.
+- Alternative to [Spot colour library (ink book)](https://mj1618.github.io/handfeel-ux-atlas/index/types/limited-colour-palettes/spot-colour-library.md) in Limited colours and printing inks: A book of printing inks to leaf through or search by code, for coated and uncoated paper.
+- Alternative to [Nearest spot colour (screen colour to ink)](https://mj1618.github.io/handfeel-ux-atlas/index/types/limited-colour-palettes/nearest-spot-colour.md) in Limited colours and printing inks: Give a screen colour and see it edge to edge with the closest ink, and how much it differs.

@@ -84,3 +84,4 @@ The drawing scrolls and opens at the chosen step. Signs in a row at the foot. In
 
 - [Swimlane flow chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/swimlanes.md): One lane per person or team; drag a step to another lane to give it to them.
 - [Flowchart maker with plus buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/flowchart-maker.md): Press a plus to add the next step; the chart arranges itself, down or across.
+- Alternative to [Pipe and instrument drawing](https://mj1618.github.io/handfeel-ux-atlas/index/types/technical-schematics/pipe-and-instrument-drawing.md) in Technical schematics with standard signs: Drag standard symbols into a drawing. On a pipe they join in and get a tag.

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share localhost with one link</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; } .good { color: var(--good); } .bad { color: var(--bad); } .warn { color: var(--warn); } .nm { font-weight: var(--fw-strong); }
+.wrap { max-width: 880px; margin: 0 auto; padding: 40px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; } .wrap :is(div, section):empty { display: none; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rows { border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: 14px 0; }
+.out { margin: 0; padding: 12px 14px; max-height: 190px; overflow: auto; background: var(--surface-2); border-radius: var(--r-md); font: 400 13px/20px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+@media (max-width: 640px) { .wrap { padding: 24px 16px 96px; } h1 { font-size: 22px; line-height: 28px; } }
+/* ---- this option ---- */
+.wrap { max-width: 640px; } .link { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 20px; background: var(--surface-2); border-radius: var(--r-lg); } .link .a { font: 500 16px/24px var(--font-mono); overflow-wrap: anywhere; flex: 1 1 260px; min-width: 0; }
+.live { display: flex; gap: 8px; align-items: center; } .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--good); flex: none; } .dot.is-off { background: var(--warn); }
+.set { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .v { display: grid; grid-template-columns: 70px minmax(0, 1fr) auto; gap: 2px 16px; } .rows > .v { padding: 10px 0; } .pick .ui-choice { width: 100%; }
+@media (max-width: 640px) { .set { grid-template-columns: minmax(0, 1fr); } .link .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section id="off" class="ui-stack ui-stack--lg" hidden>
+    <div><h1>Show what runs on this computer</h1><p class="fine">Others open it in a browser. Nothing is uploaded.</p></div>
+    <div class="ui-choices ui-choices--list pick" role="radiogroup" aria-label="What to share" id="apps"></div>
+    <div class="acts"><button class="ui-btn ui-btn--primary" id="make">Create link</button></div>
+  </section>
+  <section id="on" class="ui-stack ui-stack--lg">
+    <header class="head"><div><h1 class="live"><span class="dot" id="dot"></span><span id="h"></span></h1><p class="fine" id="sub"></p></div><button class="ui-btn" id="stop">Stop sharing</button></header>
+    <div id="msg"></div>
+    <div class="link"><span class="a" id="a"></span><button class="ui-btn ui-btn--primary" id="copy" data-ui-copy="#a"><i data-ui-icon="copy"></i>Copy link</button></div>
+    <div class="set"><div class="ui-field"><label class="ui-label" for="who">Who can open it</label><span class="ui-select"><select id="who"><option value="all">Anyone with the link</option><option value="pw">Anyone with link and password</option><option value="team">Only my team, signed in</option></select></span><p class="ui-help" id="pw" hidden>Password: <b class="mono" id="pwt">river-cup-42</b> <button class="ui-btn ui-btn--link ui-btn--sm" data-ui-copy="#pwt">Copy</button></p></div>
+      <div class="ui-field"><label class="ui-label" for="until">Stops by itself</label><span class="ui-select"><select id="until"><option value="1">In 1 hour</option><option value="2" selected>In 2 hours</option><option value="8">Tonight, 11 pm</option><option value="0">Only when I stop it</option></select></span></div></div>
+    <section><h2>Visits</h2><p class="fine" id="nov">Nobody has opened the link yet.</p><ul class="rows" id="log" aria-label="Visits, newest first" style="margin-top:10px"></ul></section>
+  </section>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+/* draws a part again; the focus stays on the same control (data-f), or goes to the one named as next */
+function draw(el, html, next) {
+  const a = document.activeElement, had = el.contains(a) && a !== el, key = had ? a.id || a.dataset.f : ''; el.innerHTML = html; if (!had && !next) return;
+  const find = (k) => k && [...el.querySelectorAll('[id],[data-f]')].find((x) => (x.id || x.dataset.f) === k), to = (next && find(next)) || find(key); if (to) to.focus({ preventScroll: true });
+}
+const timers = new Set(), later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); return t; }, stopAll = () => { timers.forEach(clearTimeout); timers.clear(); };
+/* ---- this option ---- */
+const APPS = [[5173, 'Shop', 'localhost:5173'], [8025, 'Test mailbox', 'localhost:8025']], LEFT = { 1: 'Stops in 1 hour', 2: 'Stops in 1 h 42 min', 8: 'Stops tonight at 11 pm', 0: 'Runs until you stop it' };
+const V = [['2:41 pm', '/checkout', 'Phone, Melbourne', 500], ['2:40 pm', '/basket', 'Phone, Melbourne', 200], ['2:38 pm', '/', 'Phone, Melbourne', 200], ['2:21 pm', '/products/blue-bowl', 'Laptop, Sydney', 200]];
+let app = APPS[0], visits, on, down, fresh;
+$('#apps').innerHTML = APPS.map(([p, n, a], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="app" value="${i}"${i ? '' : ' checked'}><span class="ui-choice__text"><span>${n}</span><span class="fine mono">${a}</span></span></label>`).join('');
+function show() { $('#off').hidden = on; $('#on').hidden = !on; if (!on) return;
+  $('#h').textContent = down ? 'The link works, your shop does not' : `Your ${app[1].toLowerCase()} is online`; $('#dot').classList.toggle('is-off', down); $('#sub').textContent = `${app[2]} on this computer. ${fresh && $('#until').value === '2' ? 'Stops in 2 hours' : LEFT[$('#until').value]}.`; $('#a').textContent = `https://quiet-maple-${app[0]}.tunnel.example`; $('#pw').hidden = $('#who').value !== 'pw';
+  draw($('#msg'), down ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Nothing answers on ${app[2]}</p><p>Start it again. Visitors see “Back in a moment” and get in as soon as it runs.</p></div></div>` : '');
+  $('#nov').hidden = visits.length > 0; $('#log').innerHTML = visits.map(([t, p, w, c]) => `<li class="v"><span class="fine ui-num">${t}</span><span class="mono">${p}</span><span class="${c >= 400 ? 'bad' : 'fine'}">${c >= 400 ? `Error ${c}` : 'Opened'}</span><span></span><span class="fine">${w}</span></li>`).join(''); }
+const start = () => { on = fresh = true; down = false; visits = []; $('#until').value = '2'; show(); $('#copy').focus(); ui.say('The link is ready'); later(() => { if (!on) return; visits.unshift(['Now', '/', 'Phone, Melbourne', 200]); show(); ui.say('First visit'); }, 4000); };
+$('#make').onclick = (e) => { app = APPS[+$('input[name=app]:checked').value]; const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); later(() => { b.removeAttribute('aria-busy'); start(); }, 900); };
+$('#stop').onclick = () => { stopAll(); on = false; show(); $('#make').focus(); ui.toast('Sharing stopped. The link is dead', { action: 'Undo', onAction() { on = true; show(); $('#copy').focus(); } }); };
+$('#who').onchange = () => { show(); ui.say($('#who').selectedOptions[0].text); }; $('#until').onchange = show;
+document.addEventListener('ui:state', () => { stopAll(); const s = ui.state; on = s !== 'off'; fresh = s === 'nobody-yet'; down = s === 'app-stopped'; visits = s === 'nobody-yet' ? [] : V.slice(); app = APPS[0]; $('#who').value = s === 'password' ? 'pw' : 'all'; show(); });
+</script>
+</body>
+</html>

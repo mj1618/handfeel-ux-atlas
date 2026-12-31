@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room scenes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pill { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 6px 20px; border-radius: 16px; overflow: hidden; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-press); min-width: 0; }
+  .pill::before { content: ''; position: absolute; inset: 0 auto 0 0; width: calc(var(--v, 0) * 1%); background: var(--fill, color-mix(in oklab, var(--c2) 30%, var(--surface))); box-shadow: inset 0 -6px 0 var(--text); }
+  .pill.is-off::before { display: none; }
+  .pill span { position: relative; min-width: 0; font-weight: var(--fw-medium); } .pill output { position: relative; flex: none; font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .pill input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; appearance: none; background: transparent; cursor: ew-resize; touch-action: pan-y; outline: 0; }
+  .pill input::-webkit-slider-thumb { appearance: none; width: 8px; height: 64px; background: transparent; } .pill input::-moz-range-thumb { width: 8px; height: 64px; border: 0; background: transparent; }
+  .pill:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .cool { --fill: color-mix(in oklab, var(--c1) 26%, var(--surface)); }
+  .set { width: 100%; max-width: 860px; margin: 16px auto; display: grid; gap: 28px; } .set h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+  .sc { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; } .sc button { display: grid; align-content: space-between; justify-items: start; min-height: 150px; padding: 16px; border: 1px solid var(--line-press); border-radius: 16px; background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-16); font-weight: var(--fw-strong); text-align: left; cursor: pointer; } .sc button:hover { background: var(--wash-1); } .sc button .ui-icon { width: 32px; height: 32px; } .sc button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; } .sc button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: transparent; } .sc small { display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .now { display: grid; gap: 12px; } .now > div:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 44px; } .now h2 { margin: 0; flex: 1 1 200px; font-size: var(--fs-16); line-height: var(--lh-16); }
+  @media (max-width: 720px) { .set { margin: 0; gap: 20px; } .sc { grid-template-columns: 1fr 1fr; gap: 10px; } .sc button { min-height: 92px; padding: 12px 14px; } .sc button:last-child { grid-column: 1 / -1; min-height: 64px; display: flex; align-items: center; justify-content: flex-start; gap: 12px; } .sc button .ui-icon { width: 26px; height: 26px; } .now h2 { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><section class="set" aria-labelledby="h"><h1 id="h">Living room</h1>
+  <div class="sc" id="sc" role="group" aria-label="Scenes"></div>
+  <div class="now"><div><h2 id="what" role="status"></h2><button class="ui-btn" id="back" hidden>Put back</button><button class="ui-btn" id="keep" hidden>Save change</button></div><div class="now" id="rows"></div></div>
+</section></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  const svg = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">${d}</svg>`;
+  const ICON = { light: ui.icon('bulb'), blind: svg('<path d="M3 3h14M4.5 3v10.5h11V3M4.5 6.5h11M4.5 10h11M10 13.500v3"/>'), fan: svg('<circle cx="10" cy="10" r="1.600"/><path d="M10 8.400C8 5 9.500 2.500 12 2.700c2 .2 1.700 3.300-.8 6.300M11.400 10.800c3.900 0 5.300 2.500 3.900 4.500-1.200 1.700-3.700-.1-5-3.700M8.600 10.800c-2 3.400-4.900 3.400-5.900 1.100-.9-1.900 2-3.100 5.800-2.500"/>') };
+  const film = ICON.light && svg('<rect x="3" y="4.500" width="14" height="11" rx="1.500"/><path d="m8.500 7.500 4 2.500-4 2.500z"/>'), rise = svg('<path d="M2.500 15.500h15M5.500 15.500a4.500 4.500 0 0 1 9 0M10 4v3.500M3.800 8.300l2 2M16.200 8.300l-2 2"/>');
+  const SC = [{ n: 'Morning', i: rise, v: [60, 100, 0] }, { n: 'Day', i: ui.icon('sun'), v: [0, 70, 1] }, { n: 'Evening', i: ui.icon('bulb'), v: [40, 0, 0] }, { n: 'Film', i: film, v: [10, 0, 1] }, { n: 'All off', i: ui.icon('moon'), v: [0, 0, 0] }];
+  const DEV = ['Lights', 'Blinds', 'Fan'], FAN = ['Off', 'Low', 'Medium', 'High']; let at = S === 'all-off' ? 4 : 2, v = [...SC[at].v], fail = S === 'part-failed'; if (S === 'changed') v[0] = 65; if (fail) v[1] = 100;
+  const word = (j, n) => j === 0 ? n ? `${n}%` : 'Off' : j === 1 ? n === 0 ? 'Closed' : n === 100 ? 'Open' : `${n}% open` : FAN[n];
+  $('sc').innerHTML = SC.map((s, i) => `<button data-s="${i}">${s.i}<span>${s.n}<small></small></span></button>`).join('');
+  $('rows').innerHTML = DEV.map((d, j) => `<label class="pill ${j ? 'cool' : ''}"><span>${d}</span><output></output><input type="range" min="0" max="${j === 2 ? 3 : 100}" step="${j === 2 ? 1 : 5}" data-j="${j}" aria-label="${d}"></label>`).join('');
+  function draw() {
+    const same = v.every((n, j) => n === SC[at].v[j]); [...$('sc').children].forEach((b, i) => { b.setAttribute('aria-pressed', i === at); const t = i === at ? fail ? 'Blinds did not move' : same ? 'On now' : 'Changed' : ''; b.querySelector('small').textContent = t; });
+    $('rows').querySelectorAll('.pill').forEach((p, j) => { const i = p.querySelector('input'); i.value = v[j]; i.setAttribute('aria-valuetext', word(j, v[j])); p.style.setProperty('--v', j === 2 ? v[j] * 33.34 : v[j]); p.classList.toggle('is-off', !v[j]); p.querySelector('output').textContent = word(j, v[j]); });
+    const t = fail ? 'The blinds did not answer. Everything else is done.' : same ? `${SC[at].n} sets` : `${SC[at].n}, changed by hand`; if ($('what').textContent !== t) $('what').textContent = t; $('back').textContent = fail ? 'Try again' : 'Put back'; $('back').hidden = same; $('keep').hidden = same || fail;
+  }
+  $('sc').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; at = +b.dataset.s; v = [...SC[at].v]; fail = false; draw(); });
+  $('rows').addEventListener('input', (e) => { v[e.target.dataset.j] = +e.target.value; if (e.target.dataset.j === '1') fail = false; draw(); });
+  const home = () => $('sc').children[at].focus();
+  $('back').addEventListener('click', () => { v = [...SC[at].v]; fail = false; draw(); home(); });
+  $('keep').addEventListener('click', () => { const was = [...SC[at].v], i = at; SC[i].v = [...v]; draw(); home(); ui.toast(`${SC[i].n} is saved with this change`, { action: 'Undo', onAction() { SC[i].v = was; draw(); } }); });
+  draw();
+});
+</script>
+</body>
+</html>

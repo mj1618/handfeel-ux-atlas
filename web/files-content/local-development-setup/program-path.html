@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program path setting</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; } .good { color: var(--good); } .bad { color: var(--bad); } .warn { color: var(--warn); } .nm { font-weight: var(--fw-strong); }
+.wrap { max-width: 880px; margin: 0 auto; padding: 40px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; } .wrap :is(div, section):empty { display: none; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rows { border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: 14px 0; }
+.out { margin: 0; padding: 12px 14px; max-height: 190px; overflow: auto; background: var(--surface-2); border-radius: var(--r-md); font: 400 13px/20px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+@media (max-width: 640px) { .wrap { padding: 24px 16px 96px; } h1 { font-size: 22px; line-height: 28px; } }
+/* ---- this option ---- */
+.wrap { max-width: 680px; } .c { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 12px; padding: 14px 16px; border: 1px solid var(--line-press); margin-top: -1px; cursor: pointer; align-items: start; } .c:first-of-type { border-radius: var(--r-md) var(--r-md) 0 0; } .c.is-last { border-radius: 0 0 var(--r-md) var(--r-md); } .c:has(input:checked) { background: var(--wash-accent); } .c input[type=radio] { margin-top: 2px; } .c .v { text-align: right; }
+.own { grid-column: 2 / -1; margin-top: 10px; display: grid; gap: 8px; cursor: default; } .own .line { display: flex; gap: 8px; } .own .line .ui-input { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: var(--fs-13); } .res { display: flex; gap: 8px; align-items: start; flex-wrap: wrap; font-size: var(--fs-13); line-height: 20px; } .res .ui-icon { flex: none; margin-top: 2px; }
+.now { display: flex; gap: 10px; align-items: center; } @media (max-width: 640px) { .own .line { flex-wrap: wrap; } .own .line .ui-input { flex-basis: 100%; font-size: 16px; } .own { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1>Which <span class="mono" style="font-size:inherit">node</span> to use</h1><p class="fine">online-shop needs version 22 or newer. Your other projects keep theirs.</p></header>
+  <fieldset id="set"><legend class="ui-sr">Program for node</legend><div id="found"></div>
+    <div class="c is-last" id="ownrow"><input class="ui-radio" type="radio" name="p" value="own" id="r-own"><label for="r-own">Another path</label><span class="v" id="ownv"></span>
+      <div class="own" id="own" hidden><div class="line"><input class="ui-input" id="path" aria-label="Path to node" spellcheck="false" autocomplete="off" aria-describedby="res"><button class="ui-btn ui-btn--lg" id="file" type="button"><i data-ui-icon="folder"></i>Choose file</button></div><div class="res" id="res" aria-live="polite"></div></div></div></fieldset>
+  <p class="now" id="now" role="status"></p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="pick" aria-labelledby="pickh"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pickh">Choose the program</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p class="mono fine">~/tools/node-24/bin</p><ul class="ui-list" id="files"></ul></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+/* draws a part again; the focus stays on the same control (data-f), or goes to the one named as next */
+function draw(el, html, next) {
+  const a = document.activeElement, had = el.contains(a) && a !== el, key = had ? a.id || a.dataset.f : ''; el.innerHTML = html; if (!had && !next) return;
+  const find = (k) => k && [...el.querySelectorAll('[id],[data-f]')].find((x) => (x.id || x.dataset.f) === k), to = (next && find(next)) || find(key); if (to) to.focus({ preventScroll: true });
+}
+const timers = new Set(), later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); return t; }, stopAll = () => { timers.forEach(clearTimeout); timers.clear(); };
+/* ---- this option ---- */
+const DISK = { '~/tools/node-24/bin/node': '24.2.0', '~/.versions/node/22.12.0/bin/node': '22.12.0', '/usr/local/bin/node': '18.19.0', '/opt/node-20/bin/node': '20.11.1' }, DIRS = { '~/tools/node-24': '~/tools/node-24/bin/node', '~/tools/node-24/bin': '~/tools/node-24/bin/node', '/opt/node-20': '/opt/node-20/bin/node' };
+let copies, sel, saved;
+const fits = (v) => +v.split('.')[0] >= 22, tag = (v) => `<span class="ui-num">${v}</span>`;
+function drawFound() {
+  const best = copies.find((p) => fits(DISK[p]));
+  const rows = [{ v: 'auto', t: 'Automatic', s: best ? `The newest that fits: <span class="mono">${best}</span>` : 'No copy on this computer fits', n: best ? DISK[best] : '' }, ...copies.map((p) => ({ v: p, t: `<span class="mono">${p}</span>`, s: fits(DISK[p]) ? '' : '<span class="warn">Too old for this project</span>', n: DISK[p] }))];
+  $('#found').innerHTML = rows.map((r, i) => `<label class="c"><input class="ui-radio" type="radio" name="p" value="${r.v}"${r.v === sel ? ' checked' : ''}><span>${r.t}${r.s ? `<br><span class="fine">${r.s}</span>` : ''}</span><span class="v">${r.n ? tag(r.n) : ''}</span></label>`).join('');
+}
+function check(text) { const p = text.trim().replace(/\/+$/, '').replace(/^["']|["']$/g, '');
+  if (!p) return { ok: false, html: '<span class="fine">For example ~/tools/node-24/bin/node</span>', quiet: true };
+  if (DIRS[p]) return { ok: false, html: `<span class="bad">${icon('alert', 'sm')}</span><span>This is a folder. The program is <span class="mono">${DIRS[p]}</span></span><button class="ui-btn ui-btn--sm" type="button" data-use="${DIRS[p]}">Use it</button>` };
+  const v = DISK[p]; if (!v) return { ok: false, html: `<span class="bad">${icon('alert', 'sm')}</span><span>Nothing there. In a terminal, <span class="mono">which node</span> shows the path.</span>` };
+  return fits(v) ? { ok: true, p, v, html: `<span class="good">${icon('check', 'sm')}</span><span>It runs. Version ${v} fits.</span>` } : { ok: true, p, v, html: `<span class="warn">${icon('alert', 'sm')}</span><span>It runs, but version ${v} is too old for this project.</span>` };
+}
+function result() { const r = check($('#path').value); $('#res').innerHTML = r.html; $('#path').setAttribute('aria-invalid', String(!r.ok && !r.quiet)); $('#ownv').innerHTML = r.ok ? tag(r.v) : ''; return r; }
+function now() { const best = copies.find((p) => fits(DISK[p])), p = saved === 'auto' ? best : saved, v = p && DISK[p]; $('#now').innerHTML = !p ? `<span class="bad">${icon('alert')}</span><span>No program is in use. online-shop cannot start.</span>` : `<span class="${fits(v) ? 'good' : 'warn'}">${icon(fits(v) ? 'check-circle' : 'alert')}</span><span>In use: node ${v}</span>`; }
+function save(v, quiet) { const old = saved; if (v === old) return; saved = v; now(); if (!quiet) ui.toast('Saved. It counts from the next start', { action: 'Undo', onAction() { saved = old; set(old); now(); } }); }
+function set(v) { const own = !(v === 'auto' || copies.includes(v)); sel = own ? 'own' : v; $$('input[name=p]').forEach((r) => { r.checked = r.value === sel; }); $('#own').hidden = !own; if (own) { $('#path').value = v === 'own' ? '' : v; result(); } }
+$('#set').addEventListener('change', (e) => { if (e.target.name !== 'p') return; sel = e.target.value; $('#own').hidden = sel !== 'own'; if (sel === 'own') { const r = result(); if (r.ok) save(r.p); else $('#path').focus(); } else save(sel); });
+$('#path').addEventListener('change', () => { const r = result(); if (r.ok) save(r.p); });
+$('#path').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const r = result(); if (r.ok) save(r.p); } });
+$('#path').addEventListener('input', () => { $('#path').removeAttribute('aria-invalid'); $('#res').innerHTML = '<span class="fine">Checked when you press Enter or leave the field</span>'; });
+const use = (p) => { ui.write($('#path'), p); const r = result(); if (r.ok) save(r.p); };
+$('#res').addEventListener('click', (e) => { const b = e.target.closest('[data-use]'); if (b) { use(b.dataset.use); $('#path').focus(); } });
+$('#ownrow').addEventListener('click', (e) => { if (e.target.id === 'ownrow') $('#r-own').click(); });
+$('#file').onclick = () => { $('#files').innerHTML = ['node', 'npm', 'npx'].map((f) => `<li><button class="ui-list__row" type="button" data-file="${f}" ${f === 'node' ? 'autofocus' : 'disabled'} style="width:100%">${icon('file')}<span class="ui-list__main" style="text-align:start">${f}</span><span class="fine">${f === 'node' ? '24.2.0' : 'Not node'}</span></button></li>`).join(''); ui.open('pick', $('#file')); };
+$('#files').addEventListener('click', (e) => { if (e.target.closest('[data-file=node]')) { ui.close('pick'); use('~/tools/node-24/bin/node'); } });
+document.addEventListener('ui:state', () => { const s = ui.state; copies = s === 'none-fits' ? ['/usr/local/bin/node', '/opt/node-20/bin/node'] : ['~/.versions/node/22.12.0/bin/node', '/usr/local/bin/node', '/opt/node-20/bin/node']; saved = 'auto'; sel = 'auto'; drawFound();
+  if (s === 'own-path') { saved = '~/tools/node-24/bin/node'; set(saved); } else if (s === 'folder' || s === 'not-there') { set('own'); $('#path').value = s === 'folder' ? '~/tools/node-24' : '~/tools/node-23/bin/node'; result(); } else set('auto'); now(); });
+</script>
+</body>
+</html>

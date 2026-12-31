@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tip feel slider with a test area</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); font-size: var(--fs-14); line-height: var(--lh-14); }
+  h1, h2, h3, p, figure { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); }
+  .box { max-width: 1080px; margin: 0 auto; padding: 28px 32px; display: grid; gap: 20px; } .box > * { min-width: 0; }
+  @media (max-width: 859px) { .box { padding: 16px; gap: 16px; } h1 { font-size: 22px; } }
+  .pad { position: relative; border: 1px solid var(--line-field); border-radius: var(--r-lg); overflow: hidden; color: var(--text); background: var(--surface); }
+  .pad canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+  .pad .hint { position: absolute; left: 14px; top: 10px; right: 90px; color: var(--text-muted); font-size: var(--fs-13); pointer-events: none; } .pad .clear { position: absolute; right: 8px; top: 6px; } .pad.is-rub .hint, .pad.is-rub .ends { color: var(--text); }
+
+  .box { max-width: 800px; } .pad { height: 320px; } .ends { position: absolute; inset: auto 16px 10px; display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-13); pointer-events: none; }
+  .set { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; } .set input { width: 100%; } .set > span { font-weight: var(--fw-medium); }
+  .say { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; min-height: 44px; flex-wrap: wrap; } .say p { flex: 1 1 240px; } .say b { font-weight: var(--fw-strong); }
+  @media (max-width: 639px) { .pad { height: 260px; } }
+</style>
+</head>
+<body>
+<main class="box">
+  <div class="ui-spread"><h1 id="h">Tip feel</h1><span class="ui-segment" role="group" aria-label="Which end of the pen" id="end"><button type="button" aria-pressed="true" data-value="tip">Tip</button><button type="button" aria-pressed="false" data-value="eraser">Eraser</button></span></div>
+  <div class="ui-alert ui-alert--warn" data-ui-when="no-pen" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The tablet is not connected</p><p>Plug it in or turn on its Bluetooth. What you set here is kept for it.</p></div></div>
+  <div class="pad"><canvas id="pad" role="img" aria-label="Test area with two example lines"></canvas><p class="hint" id="hint">Draw here to try it</p><button class="ui-btn ui-btn--ghost ui-btn--sm clear" type="button" id="clear">Clear</button><div class="ends" aria-hidden="true"><span>Light</span><span>Hard</span></div></div>
+  <div class="set"><span>Soft</span><input class="ui-range" type="range" id="feel" min="1" max="7" step="1" value="4" aria-label="Tip feel"><span>Firm</span>
+    <div class="say"><p id="say" aria-live="polite"></p><button class="ui-btn" type="button" id="reset">Back to medium</button></div></div>
+</main>
+<script>
+/* A drawing pad. It keeps the raw pressure of every stroke, so a new setting redraws the lines that are already there. */
+function makePad(cv, o) {
+  const cx = cv.getContext('2d'); let strokes = [], cur = null, last = null, P = 0; const W = o.width ?? 20;
+  function draw() {
+    const r = cv.getBoundingClientRect(), k = devicePixelRatio || 1; if (!r.width) return; const w = Math.round(r.width * k), h = Math.round(r.height * k); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    cx.setTransform(k, 0, 0, k, 0, 0); cx.clearRect(0, 0, r.width, r.height); const ink = getComputedStyle(cv).color; cx.lineCap = 'round'; cx.strokeStyle = ink;
+    const paint = (list) => { for (const s of list) { const at = (p) => (s.rel ? [p[0] * r.width, p[1] * r.height] : p); for (let i = 1; i < s.pts.length; i++) { const v = o.feel((s.pts[i - 1][2] + s.pts[i][2]) / 2); if (v <= .004) continue; const a = at(s.pts[i - 1]), b = at(s.pts[i]); cx.lineWidth = .7 + v * W; cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke(); } } };
+    if (o.ghost) { paint(o.ghost()); cx.globalAlpha = .84; cx.fillStyle = getComputedStyle(cv.parentElement).backgroundColor; cx.fillRect(0, 0, r.width, r.height); cx.globalAlpha = 1; }
+    if (o.rubber?.()) { cx.globalAlpha = .28; cx.fillStyle = ink; cx.fillRect(0, 0, r.width, r.height); cx.globalAlpha = 1; cx.globalCompositeOperation = 'destination-out'; }
+    paint(strokes);
+    cx.globalCompositeOperation = 'source-over';
+  }
+  const pt = (e) => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (e.pointerType === 'pen' && e.pressure) P = e.pressure; else if (last) { const v = Math.hypot(x - last.x, y - last.y) / Math.max(1, e.timeStamp - last.t); P += (Math.max(.06, Math.min(1, 1.02 - v * .75)) - P) * .22; } else P = .35; last = { x, y, t: e.timeStamp }; return [x, y, P]; };
+  cv.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch {} last = null; if (o.first) { o.first(e.pointerType); o.first = null; } cur = { pts: [pt(e)] }; strokes.push(cur); });
+  cv.addEventListener('pointermove', (e) => { if (!cur) return; for (const x of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) cur.pts.push(pt(x)); o.live?.(P); draw(); });
+  const end = () => { if (!cur) return; const s = cur; cur = null; o.live?.(null); if (s.pts.length < 4) strokes.pop(); else o.done?.(s); }; cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  new ResizeObserver(draw).observe(cv); globalThis.hf?.on?.('theme', () => requestAnimationFrame(draw));
+  return { draw, clear() { strokes = []; draw(); }, set(list) { strokes = list; draw(); }, get strokes() { return strokes; } };
+}
+/* an example that is there from the start: one line from light to hard, one line that swells and thins */
+const line = (fn, n = 90) => ({ rel: true, pts: Array.from({ length: n + 1 }, (_, i) => fn(i / n)) });
+const examples = () => [line((t) => [.07 + t * .86, .4 - Math.sin(t * 6.283) * .1, t]), line((t) => [.07 + t * .86, .72 + Math.sin(t * 18.85) * .11, .5 - .42 * Math.cos(t * 18.85)], 220)];
+
+const $ = (id) => document.getElementById(id), val = { tip: 4, eraser: 4 }; let end = 'tip';
+const WORDS = [['Very soft', 'a light touch already gives a thick line.'], ['Soft', 'thick lines need little strength.'], ['A little soft', 'thick lines come a bit sooner.'], ['Medium', 'the line follows your hand evenly.'], ['A little firm', 'thin lines are easier to hold.'], ['Firm', 'thick lines need a firm press.'], ['Very firm', 'only a strong press gives a thick line.']];
+const feel = (p) => Math.pow(Math.max(0, Math.min(1, p)), Math.pow(2, (val[end] - 4) * .62));
+const pad = makePad($('pad'), { feel, rubber: () => end === 'eraser',
+  first(kind) { if (kind !== 'pen') document.getElementById('hint').textContent = 'No pen here, so a slow stroke counts as hard and a fast one as light.'; },
+});
+function show() { const v = val[end], [a, b] = WORDS[v - 1]; $('feel').value = v; $('feel').setAttribute('aria-valuetext', a); const t = `<b>${a}:</b> ${end === 'eraser' ? b.replaceAll('lines', 'strokes').replaceAll('line', 'stroke').replaceAll('thick', 'wide').replaceAll('thin', 'narrow') : b}`; if ($('say').innerHTML !== t) $('say').innerHTML = t; $('reset').style.visibility = v === 4 ? 'hidden' : ''; $('h').textContent = end === 'tip' ? 'Tip feel' : 'Eraser feel'; $('feel').setAttribute('aria-label', $('h').textContent); $('pad').parentElement.classList.toggle('is-rub', end === 'eraser'); pad.draw(); }
+$('feel').addEventListener('input', () => { val[end] = +$('feel').value; show(); });
+$('reset').addEventListener('click', () => { val[end] = 4; show(); $('feel').focus(); });
+$('clear').addEventListener('click', () => { if ($('clear').textContent === 'Clear') { pad.clear(); $('clear').textContent = 'Show example'; } else { pad.set(examples()); $('clear').textContent = 'Clear'; } });
+$('end').addEventListener('ui:change', (e) => { end = e.detail.value; show(); });
+pad.set(examples());
+document.addEventListener('ui:state', () => { const s = ui.state; val.tip = s === 'soft' ? 1 : s === 'firm' ? 7 : 4; val.eraser = 3; end = s === 'eraser' ? 'eraser' : 'tip'; for (const b of $('end').children) b.setAttribute('aria-pressed', b.dataset.value === end); show(); });
+show();
+</script>
+</body>
+</html>

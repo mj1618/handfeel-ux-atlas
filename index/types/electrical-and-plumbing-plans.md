@@ -70,6 +70,6 @@ Tick what should be connected. Three routes appear with length, corners and hole
 
 ## Often used with it
 
-[3D models and floor plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md), [Diagram editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md), [Rulers, guides, snapping and exact sizes](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides.md), [CAD viewers with measuring](https://mj1618.github.io/handfeel-ux-atlas/index/types/cad-viewers.md)
+[3D models and floor plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md), [Technical schematics with standard signs](https://mj1618.github.io/handfeel-ux-atlas/index/types/technical-schematics.md), [Diagram editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md), [Rulers, guides, snapping and exact sizes](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides.md), [CAD viewers with measuring](https://mj1618.github.io/handfeel-ux-atlas/index/types/cad-viewers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=electrical-and-plumbing-plans. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/electrical-and-plumbing-plans.json

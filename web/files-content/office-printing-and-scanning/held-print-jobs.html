@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Held print jobs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  main.ui-page { margin-inline: auto; } h1[tabindex]:focus { outline: 0; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; padding-top: 16px; border-top: 1px dashed var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+  .dot { flex: none; width: 18px; height: 18px; border: 3px solid var(--text-muted); border-radius: 50%; } .dot.is-on { border-color: var(--good); background: var(--good); } .dot.is-wait { border-style: dashed; border-color: var(--accent); } .dot.is-bad { border-color: var(--bad); background: var(--bad); border-radius: 3px; } .dot.is-warn { border-color: var(--warn); background: var(--warn); border-radius: 3px; }
+  .big { min-height: 56px; font-size: var(--fs-16); }
+  .panel { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); min-height: 480px; display: grid; } .in { padding: 24px 28px; min-width: 0; }
+  .lock { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 24px 48px; align-items: center; } .badge { display: grid; justify-items: center; gap: 16px; text-align: center; } .badge svg { width: 150px; height: 120px; color: var(--accent); } .badge h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; } .badge p { margin: 0; color: var(--text-muted); }
+  .pads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .pads .ui-btn { height: 60px; font-size: var(--fs-20); } .dots { display: flex; justify-content: center; gap: 14px; height: 24px; margin: 8px 0 16px; } .dots i { width: 14px; height: 14px; border: 2px solid var(--line-field); border-radius: 50%; } .dots i.is-full { background: var(--text); border-color: var(--text); } .perr { min-height: 20px; margin: 0 0 8px; text-align: center; font-size: var(--fs-13); } .perr.is-bad { color: var(--bad); }
+  .list { display: grid; grid-template-rows: auto 1fr auto; } .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .top h1 { margin: 0; font-size: var(--fs-20); } .jobs { margin: 12px 0; padding: 0; list-style: none; } .jobs li { border-bottom: 1px solid var(--line); } .job { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; min-height: 68px; padding: 8px 4px; cursor: pointer; } .job input { width: 24px; height: 24px; } .job b { font-size: var(--fs-16); overflow-wrap: anywhere; } .job small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .job span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; } .job.is-off { cursor: default; } .job small.is-warn { color: var(--warn); }
+  .acts { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; } .work { display: grid; place-content: center; justify-items: center; gap: 16px; text-align: center; padding: 24px; } .work h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; } .work p { margin: 0; } .work progress { width: min(360px, 70vw); }
+  @media (max-width: 700px) { .in { padding: 16px; } .lock { grid-template-columns: minmax(0, 1fr); gap: 16px; } .badge svg { width: 100px; height: 80px; } .pads .ui-btn { height: 52px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:860px">
+  <div class="panel">
+    <section class="in lock" id="lock" hidden><div class="badge"><svg viewBox="0 0 150 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="30" width="62" height="78" rx="8"/><path d="M36 30v-9h18v9"/><circle cx="45" cy="60" r="10"/><path d="M29 92c2-10 9-14 16-14s14 4 16 14"/><path d="M94 52a24 24 0 0 1 0 34M108 40a42 42 0 0 1 0 58M122 28a60 60 0 0 1 0 82"/></svg><h1>Hold your badge here</h1><p>Your pages wait until you are at the printer.</p></div>
+      <div><p class="perr" id="perr" role="status"></p><div class="dots" id="dots" role="img"></div><div class="pads" id="pads"></div></div></section>
+    <section class="in list" id="list" hidden><div class="top"><h1 id="hi"></h1><button class="ui-btn" id="out"><i data-ui-icon="logout"></i>Sign out</button></div><ul class="jobs" id="jobs"></ul><div class="acts"><button class="ui-btn ui-btn--primary big" id="print"></button><button class="ui-btn big" id="del"><i data-ui-icon="trash"></i>Delete</button></div></section>
+    <section class="in work" id="none" hidden><h1>Nothing is waiting for you, Priya</h1><p class="ui-muted">Jobs are kept until 6 pm of the day you sent them.</p><button class="ui-btn big" id="out2">Sign out</button></section>
+    <section class="in work" id="work" hidden><h1 id="wh" role="status"></h1><p id="wp" class="ui-num"></p><progress class="ui-progress ui-progress--thick" id="bar" aria-label="Printing"></progress><button class="ui-btn big" id="stop">Stop</button></section>
+  </div>
+  <p class="try" id="try">Try it: <button class="ui-btn ui-btn--sm" id="tap">Hold a badge to the printer</button><span>or PIN 4826</span></p>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  let jobs = [['Lease agreement Harbour Street.pdf', 12, 'Black, both sides', '10:31 am'], ['Budget 2027 draft 3.xlsx', 4, 'Colour, one side', '10:29 am'], ['Site plan level 2.pdf', 1, 'Colour, A3', '9:12 am', 'No A3 paper here. Print it on floor 3'], ['Welcome pack for new team members and contractors, January 2027.docx', 26, 'Colour, both sides', '8:47 am']].map(([name, n, how, at, no], id) => ({ id, name, n, how, at, no, on: !no && id < 2 })), pin = '', tries = 0, idle, timer;
+  if (S === 'empty') jobs = [];
+  const show = (id) => { ['lock', 'list', 'none', 'work'].forEach((k) => { $(k).hidden = k !== id; }); $('try').hidden = id !== 'lock'; clearTimeout(idle); if (id === 'list' || id === 'none') idle = setTimeout(() => { lock('Signed out, because nobody pressed anything for a minute.'); }, 60000); };
+  $('pads').innerHTML = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'x', '0'].map((k) => k === 'x' ? `<button class="ui-btn ui-btn--ghost" data-k="x" aria-label="Take the last digit away">${ui.icon('arrow-left')}</button>` : `<button class="ui-btn" data-k="${k}">${k}</button>`).join('');
+  const dots = () => { $('dots').innerHTML = [0, 1, 2, 3].map((i) => `<i class="${i < pin.length ? 'is-full' : ''}"></i>`).join(''); $('dots').setAttribute('aria-label', `${pin.length} of 4 digits`); };
+  const say = (t, bad) => { $('perr').textContent = t; $('perr').classList.toggle('is-bad', !!bad); };
+  function lock(t) { pin = ''; dots(); show('lock'); say(t || 'or type your PIN'); }
+  function key(k) { if (k === 'x') pin = pin.slice(0, -1); else if (pin.length < 4) pin += k; dots(); if (pin.length < 4) { if (pin.length) say('or type your PIN'); return; } setTimeout(() => { if (pin === '4826') enter(); else { pin = ''; dots(); tries++; say(tries < 3 ? 'That PIN is not right. Try again.' : 'Still not right. Use your badge, or ask reception for a new PIN.', true); } }, 200); }
+  function enter() { pin = ''; tries = 0; draw(); if (jobs.length) { ui.settle($('list')); $('hi').tabIndex = -1; $('hi').focus({ preventScroll: true }); } }
+  function draw() {
+    if (!jobs.length) { show('none'); return; } show('list'); $('hi').textContent = `${jobs.length} ${jobs.length === 1 ? 'job' : 'jobs'} waiting, Priya`;
+    $('jobs').innerHTML = jobs.map((j) => `<li><label class="job ${j.no ? 'is-off' : ''}"><input class="ui-check" type="checkbox" data-id="${j.id}" ${j.on ? 'checked' : ''} ${j.no ? 'data-no' : ''}><span><b>${ui.escape(j.name)}</b><small class="${j.no ? 'is-warn' : ''}">${j.no || `${j.how}, sent ${j.at}`}</small></span><span>${j.n} ${j.n === 1 ? 'page' : 'pages'}</span></label></li>`).join(''); count();
+  }
+  function count() { const on = jobs.filter((j) => j.on), can = on.filter((j) => !j.no), p = can.reduce((a, j) => a + j.n, 0); $('print').textContent = can.length ? `Print ${can.length} ${can.length === 1 ? 'job' : 'jobs'}, ${p} ${p === 1 ? 'page' : 'pages'}` : on.length ? 'Cannot be printed here' : 'Choose what to print'; $('print').setAttribute('aria-disabled', !can.length); $('del').setAttribute('aria-disabled', !on.length); }
+  $('jobs').onchange = (e) => { jobs.find((j) => j.id === +e.target.dataset.id).on = e.target.checked; count(); show('list'); };
+  $('print').onclick = () => {
+    if ($('print').getAttribute('aria-disabled') === 'true') return; const go = jobs.filter((j) => j.on && !j.no), all = go.reduce((a, j) => a + j.n, 0); let done = 0; show('work'); $('bar').hidden = false; $('stop').textContent = 'Stop'; $('bar').max = all; ui.settle($('work')); $('stop').focus();
+    const step = () => { let left = done, cur = go[0]; for (const j of go) { cur = j; if (left < j.n) break; left -= j.n; } $('wh').textContent = `Printing ${cur.name}`; $('wp').textContent = `Page ${Math.min(done + 1, all)} of ${all}`; $('bar').value = done; if (done >= all) { clearInterval(timer); jobs = jobs.filter((j) => !go.includes(j)); $('wh').textContent = `Take your ${all} ${all === 1 ? 'page' : 'pages'}`; $('wp').textContent = jobs.length ? `${jobs.length} ${jobs.length === 1 ? 'job is' : 'jobs are'} still waiting.` : 'Nothing else is waiting.'; $('bar').hidden = true; $('stop').textContent = jobs.length ? 'Back to my jobs' : 'Sign out'; idle = setTimeout(() => lock('Signed out. Did you take your pages?'), 15000); return true; } done++; };
+    clearInterval(timer); step(); timer = setInterval(step, all > 20 ? 130 : 260);
+  };
+  $('stop').onclick = () => { clearInterval(timer); if ($('stop').textContent === 'Sign out') lock(); else { draw(); ui.settle($('list')); if ($('stop').textContent === 'Stop') ui.toast('Stopped. Pages not printed are still waiting.'); } };
+  $('del').onclick = () => { if ($('del').getAttribute('aria-disabled') === 'true') return; const keep = jobs, gone = jobs.filter((j) => j.on); jobs = jobs.filter((j) => !j.on); draw(); ui.toast(`Deleted ${gone.length} ${gone.length === 1 ? 'job' : 'jobs'}`, { action: 'Undo', ms: 10000, onAction() { jobs = keep; draw(); } }); };
+  $('pads').onclick = (e) => { const b = e.target.closest('[data-k]'); if (b) key(b.dataset.k); }; $('tap').onclick = enter; $('out').onclick = $('out2').onclick = () => { ui.toast.clear(); lock(); };
+  document.addEventListener('keydown', (e) => { if ($('lock').hidden) return; if (/^[0-9]$/.test(e.key)) key(e.key); if (e.key === 'Backspace') key('x'); });
+  if (S === 'signed-out') lock(); else if (S === 'wrong-pin') { lock(); tries = 1; say('That PIN is not right. Try again.', true); } else draw(); if (S === 'printing') $('print').click();
+});
+</script>
+</body>
+</html>

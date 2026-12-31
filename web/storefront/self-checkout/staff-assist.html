@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-checkout staff mode</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .kiosk { width: 100%; max-width: 1100px; margin: 0 auto; min-height: 560px; border: 1px solid var(--line-press); border-radius: 20px; background: var(--surface); overflow: hidden; display: grid; } .kiosk > * { min-width: 0; }
+  .kiosk .ui-btn { border-radius: 14px; } .kiosk .ui-btn--xl { min-height: 60px; font-size: var(--fs-16); } .kiosk h1, .kiosk h2 { margin: 0; }
+  .art { width: 48px; height: 48px; flex: none; display: block; }
+  .try { width: 100%; max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .try > span { flex: 0 0 auto; margin-right: 4px; font-size: var(--fs-13); color: var(--text-muted); } .try .art { width: 28px; height: 28px; margin-left: -6px; }
+  @media (max-width: 720px) { .try > span { flex-basis: 100%; } .kiosk { border-radius: 14px; } }
+  .kiosk { grid-template-rows: auto 1fr; } .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 24px; background: var(--strong); color: var(--on-strong); } .bar b { font-size: var(--fs-16); } .bar[hidden] { display: none; }
+  .work { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } .fix { padding: 28px; display: grid; gap: 28px; align-content: start; } .job { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 4px 18px; align-items: start; padding-bottom: 28px; border-bottom: 1px solid var(--line-press); } .job .art { width: 72px; height: 72px; grid-row: 1 / 3; } .job h2 { font-size: 24px; line-height: 30px; } .job p { margin: 2px 0 0; font-size: var(--fs-16); color: var(--text-muted); } .job div { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; } .job .ui-btn { height: 64px; font-size: var(--fs-16); white-space: normal; min-width: 0; }
+  .list { padding: 20px 24px; background: var(--surface-2); min-width: 0; } .list h3 { margin: 0 0 6px; display: flex; justify-content: space-between; font-size: var(--fs-16); } .list ul { margin: 0; padding: 0; list-style: none; } .list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; min-height: 60px; border-top: 1px solid var(--line-press); } .list li.is-void { color: var(--text-muted); } .list li.is-void b, .list li.is-void .ui-num { text-decoration: line-through; } .list b, .list small { display: block; } .list small { color: var(--text-muted); font-size: var(--fs-13); } .list .ui-btn { height: 44px; min-width: 64px; border-radius: 10px; }
+  .clear { display: grid; justify-items: start; gap: 14px; } .clear .ui-icon { width: 56px; height: 56px; } .clear h2 { font-size: 28px; line-height: 34px; } .clear p { margin: 0; font-size: var(--fs-16); color: var(--text-muted); } .clear .ui-btn--primary { height: 76px; padding-inline: 32px; font-size: var(--fs-20); }
+  .one { grid-row: 1 / -1; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 32px 20px; text-align: center; } .one h1 { font-size: 40px; line-height: 46px; letter-spacing: -.02em; } .one p { margin: 0; font-size: var(--fs-16); color: var(--text-muted); } .one > .ui-icon { width: 88px; height: 88px; }
+  .why { display: grid; gap: 8px; } .why .ui-btn { height: 56px; justify-content: flex-start; } .why[hidden] { display: none; }
+  @media (max-width: 720px) { .work { grid-template-columns: minmax(0, 1fr); } .bar { padding-left: 16px; } .fix { padding: 16px; gap: 16px; } .job { padding-bottom: 16px; grid-template-columns: 52px minmax(0, 1fr); } .job .art { width: 52px; height: 52px; } .job h2 { font-size: 20px; line-height: 26px; } .list { padding: 14px 16px; } .one h1 { font-size: 30px; line-height: 36px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide"><div class="kiosk" id="k"></div><div class="try" id="try"></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="why" id="acts"><button class="ui-btn" data-go="void">Take it off the list</button><button class="ui-btn" data-go="price">Change the price</button></div>
+  <form id="pf" hidden><div class="ui-field"><label class="ui-label" for="np">New price</label><div class="ui-control ui-control--xl"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="np" inputmode="decimal" autocomplete="off" aria-describedby="ne"></div><p class="ui-error" id="ne" hidden><span>Write an amount, such as 5.90</span></p></div></form>
+  <div class="why" id="rs" hidden><p id="rt" style="margin:12px 0 4px;font-weight:600">Why?</p><div class="why" id="rb"></div></div></div></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  const mix = (c, n) => `color-mix(in oklab, var(${c}) ${n}%, var(--surface))`, LN = 'stroke="var(--text)" stroke-width="1.600" stroke-linejoin="round" stroke-linecap="round"';
+  const ART = {
+    milk: `<path d="M15 16l4-9h10l4 9v26H15z" fill="${mix('--c1', 12)}" ${LN}/><path d="M15 24h18v10H15z" fill="${mix('--c1', 70)}"/><path d="M15 16h18" fill="none" ${LN}/>`,
+    bread: `<path d="M7 24c0-8 8-12 17-12s17 4 17 12c0 3-2 4-3 5v8H10v-8c-1-1-3-2-3-5z" fill="${mix('--c4', 55)}" ${LN}/><path d="M18 18l4 7M26 18l4 7" fill="none" ${LN}/>`,
+    eggs: `<g fill="${mix('--c2', 22)}" ${LN}><ellipse cx="14" cy="22" rx="5" ry="7"/><ellipse cx="24" cy="22" rx="5" ry="7"/><ellipse cx="34" cy="22" rx="5" ry="7"/></g><path d="M5 24h38l-3 14H8z" fill="${mix('--text', 22)}" ${LN}/>`,
+    rice: `<path d="M12 8h24l-2 5c4 8 4 18 2 29H12c-2-11-2-21 2-29z" fill="${mix('--c6', 25)}" ${LN}/><rect x="16" y="20" width="16" height="13" rx="2" fill="var(--surface)" ${LN}/>`,
+    wine: `<path d="M21 5h6v11c0 3 5 4 5 10v17H16V26c0-6 5-7 5-10z" fill="${mix('--c5', 65)}" ${LN}/><path d="M16 28h16v9H16z" fill="var(--surface)" ${LN}/>`,
+    soap: `<path d="M20 6h9M23 6v6M18 12h12v5c3 2 4 4 4 8v18H14V25c0-4 1-6 4-8z" fill="${mix('--c6', 45)}" ${LN}/>`,
+    banana: `<path d="M10 9c-2 15 7 28 27 30 3 0 4-3 2-5-12-3-20-11-24-25-1-2-5-2-5 0z" fill="${mix('--c4', 70)}" ${LN}/><path d="M16 9c3 10 10 18 22 21" fill="none" ${LN}/>`,
+    tomato: `<circle cx="24" cy="27" r="15" fill="${mix('--bad', 65)}" ${LN}/><path d="M24 14l-7 3 4 1-1 5 4-4 4 4-1-5 4-1zM24 14V8" fill="${mix('--c6', 80)}" ${LN}/>`,
+    apple: `<path d="M24 16c-6-4-15-2-15 9 0 9 7 17 11 17 2 0 2-1 4-1s2 1 4 1c4 0 11-8 11-17 0-11-9-13-15-9z" fill="${mix('--c6', 50)}" ${LN}/><path d="M24 16c0-4 1-7 4-9" fill="none" ${LN}/>`,
+    potato: `<path d="M9 26c0-9 9-14 18-13 9 0 14 7 12 15-2 9-11 12-19 11-7 0-11-6-11-13z" fill="color-mix(in oklab, var(--c4) 45%, var(--surface-2))" ${LN}/><path d="M18 23h.1M27 20h.1M31 29h.1M20 32h.1" stroke-width="3" ${LN}/>`,
+    lemon: `<path d="M6 24c3-1 7-12 18-12s15 11 18 12c-3 1-7 12-18 12S9 25 6 24z" fill="${mix('--c4', 45)}" ${LN}/>`,
+    onion: `<path d="M24 7c0 7 14 9 14 20 0 8-7 13-14 13s-14-5-14-13C10 16 24 14 24 7z" fill="${mix('--c5', 30)}" ${LN}/><path d="M24 14c-6 8-6 18 0 26M24 14c6 8 6 18 0 26" fill="none" ${LN}/>`
+  };
+  const art = (k) => `<svg class="art" viewBox="0 0 48 48" aria-hidden="true">${ART[k]}</svg>`;
+  const items = [['wine', 'Shiraz', '750 mL', 16], ['rice', 'Basmati rice', '5 kg', 14.8], ['banana', 'Bananas', '0.842 kg', 3.28], ['milk', 'Full cream milk', '2 L', 3.9], ['bread', 'Sourdough loaf', '750 g', 6.5]].map(([k, n, s, p]) => ({ k, n, s, p }));
+  const JOB = { id: { k: 'wine', h: 'Shiraz: look at the ID', p: 'Is the customer old enough to buy it?', yes: 'ID is fine', no: 'No, take it off' }, weight: { k: 'banana', h: 'Bananas: the weight is wrong', p: 'Weighed as 0.842 kg. The bag has 1.310 kg.', yes: 'It is fine', no: 'Take them off' } };
+  let jobs = { 'one-to-clear': ['id'], 'nothing-to-clear': [], default: ['id', 'weight'] }[S] || ['id', 'weight'], mode = S === 'customer-waits' ? 'wait' : S === 'handed-back' ? 'cust' : 'staff', cur = 0, act = '';
+  const sum = () => items.reduce((s, x) => s + (x.off ? 0 : x.p), 0);
+  function draw(focus) {
+    const k = $('k');
+    if (mode === 'wait') k.innerHTML = `<div class="one">${ui.icon('users')}<h1>Somebody is coming to help</h1><p>You can go on scanning. Paying waits until then.</p></div>`;
+    else if (mode === 'cust') k.innerHTML = `<div class="one"><p>${items.filter((x) => !x.off).length} items, checked</p><h1 class="ui-num">${ui.money(sum())}</h1><button class="ui-btn ui-btn--primary ui-btn--xl" data-a="cpay">Pay</button></div>`;
+    else k.innerHTML = `<div class="bar"><b>Staff: Dana Whitlock, checkout 4</b><button class="ui-btn ui-btn--lg" data-a="out">Sign out</button></div><div class="work"><div class="fix">${jobs.map((j) => `<section class="job">${art(JOB[j].k)}<h2>${JOB[j].h}</h2><p>${JOB[j].p}</p><div><button class="ui-btn ${j === jobs[0] ? 'ui-btn--primary' : ''}" data-yes="${j}">${JOB[j].yes}</button><button class="ui-btn" data-no="${j}">${JOB[j].no}</button></div></section>`).join('') || `<section class="clear">${ui.icon('check-circle')}<h2>Nothing left to clear</h2><p>The customer can pay now.</p><button class="ui-btn ui-btn--primary" data-a="back">Give back to customer</button></section>`}</div>
+      <div class="list"><h3><span>${items.filter((x) => !x.off).length} items</span><span class="ui-num">${ui.money(sum())}</span></h3><ul>${items.map((x, i) => `<li class="${x.off ? 'is-void' : ''}"><span><b>${x.n}</b><small>${x.off ? `Off: ${x.off}` : x.was ? `Was ${ui.money(x.was)}: ${x.why}` : x.s}</small></span><span class="ui-num">${ui.money(x.p)}</span><button class="ui-btn" data-i="${i}" aria-label="${x.off ? 'Put back' : 'Fix'} ${x.n}">${x.off ? 'Put back' : 'Fix'}</button></li>`).join('')}</ul></div></div>`;
+    $('try').innerHTML = mode === 'wait' ? '<span>Try it:</span><button class="ui-btn" data-w="badge">Dana holds her badge to the reader</button>' : mode === 'cust' ? '<span>Try it:</span><button class="ui-btn" data-w="badge">Staff badge again</button>' : '';
+    if (focus) (k.querySelector('.ui-btn--primary') || $('try').querySelector('button'))?.focus();
+  }
+  const off = (x, why) => { x.off = why; jobs = jobs.filter((j) => JOB[j].k !== x.k); };
+  $('try').addEventListener('click', (e) => { if (e.target.closest('button')) { mode = 'staff'; draw(true); ui.settle($('k')); } });
+  $('k').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.yes || d.no) { const j = d.yes || d.no, was = [...jobs], x = items.find((y) => y.k === JOB[j].k); if (d.no) off(x, j === 'id' ? 'no ID' : 'wrong weight'); else jobs = jobs.filter((y) => y !== j); draw(true); ui.settle($('k')); return ui.toast(d.yes ? `${x.n} approved` : `${x.n} taken off`, { action: 'Undo', onAction() { jobs = was; delete x.off; draw(); } }); }
+    if (d.i) { const x = items[d.i]; cur = +d.i; if (x.off) { delete x.off; const j = x.k === 'wine' ? 'id' : ''; if (j) jobs.unshift(j); draw(); return $('k').querySelector(`[data-i="${cur}"]`).focus(); } $('dt').textContent = `${x.n}, ${ui.money(x.p)}`; $('acts').hidden = false; $('pf').hidden = $('rs').hidden = $('ne').hidden = true; return ui.open('dlg', b); }
+    if (d.a === 'back') mode = 'cust'; if (d.a === 'out') mode = jobs.length ? 'wait' : 'cust'; if (d.a === 'cpay') return ui.toast('The customer pays as usual'); draw(true); ui.settle($('k')); });
+  let idle; const awake = () => { clearTimeout(idle); idle = setTimeout(() => { if (mode !== 'staff') return; if ($('dlg').open) ui.close('dlg'); mode = jobs.length ? 'wait' : 'cust'; draw(); ui.toast('Staff mode closed after a minute without a touch'); }, 60000); }; for (const n of ['pointerdown', 'keydown']) addEventListener(n, awake); awake();
+  const RE = { void: ['Does not want it', 'Scanned twice', 'Damaged', 'Not allowed to buy it'], price: ['Shelf shows another price', 'Damaged', 'Short date'] };
+  $('acts').addEventListener('click', (e) => { act = e.target.closest('button')?.dataset.go; if (!act) return; $('acts').hidden = true; $('rs').hidden = false; $('pf').hidden = act !== 'price'; $('rt').textContent = act === 'price' ? 'Save it because' : 'Why take it off?'; $('rb').innerHTML = RE[act].map((r) => `<button class="ui-btn" data-r="${r}">${r}</button>`).join(''); if (act === 'price') { $('np').value = items[cur].p.toFixed(2); $('np').focus(); $('np').select(); } else $('rb').firstChild.focus(); ui.settle($('rs')); });
+  $('pf').addEventListener('submit', (e) => { e.preventDefault(); $('rb').firstChild.focus(); });
+  $('rb').addEventListener('click', (e) => { const r = e.target.closest('button')?.dataset.r; if (!r) return; const x = items[cur], was = [...jobs]; if (act === 'price') { const n = Number($('np').value.replace(/[$,\s]/g, '')); if (!$('np').value.trim() || !(n >= 0) || n > 999) { $('ne').hidden = false; $('np').setAttribute('aria-invalid', 'true'); return $('np').focus(); } $('np').removeAttribute('aria-invalid'); const old = [x.p, x.was, x.why]; x.was = x.was || x.p; x.p = Math.round(n * 100) / 100; x.why = r.toLowerCase(); if (x.p === x.was) { delete x.was; } ui.close('dlg'); draw(); ui.toast(`${x.n} is now ${ui.money(x.p)}`, { action: 'Undo', onAction() { [x.p, x.was, x.why] = old; draw(); } }); } else { off(x, r.toLowerCase()); ui.close('dlg'); draw(); ui.toast(`${x.n} taken off`, { action: 'Undo', onAction() { delete x.off; jobs = was; draw(); } }); } setTimeout(() => $('k').querySelector(`[data-i="${cur}"]`)?.focus(), 30); });
+  if (S === 'taken-off') { off(items[1], 'scanned twice'); } if (S === 'price-changed') { items[4].was = 6.5; items[4].p = 4.9; items[4].why = 'short date'; }
+  draw();
+});
+</script>
+</body>
+</html>

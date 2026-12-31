@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart shopping cart screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .kiosk { width: 100%; max-width: 1100px; margin: 0 auto; min-height: 560px; border: 1px solid var(--line-press); border-radius: 20px; background: var(--surface); overflow: hidden; display: grid; } .kiosk > * { min-width: 0; }
+  .kiosk .ui-btn { border-radius: 14px; } .kiosk .ui-btn--xl { min-height: 60px; font-size: var(--fs-16); } .kiosk h1, .kiosk h2 { margin: 0; }
+  .art { width: 48px; height: 48px; flex: none; display: block; }
+  .try { width: 100%; max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .try > span { flex: 0 0 auto; margin-right: 4px; font-size: var(--fs-13); color: var(--text-muted); } .try .art { width: 28px; height: 28px; margin-left: -6px; }
+  @media (max-width: 720px) { .try > span { flex-basis: 100%; } .kiosk { border-radius: 14px; } }
+  .kiosk, .try { max-width: 940px; } .run { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } .a { padding: 28px; display: flex; flex-direction: column; gap: 14px; background: var(--surface-2); } .a .tot { font-size: 72px; line-height: 76px; font-weight: var(--fw-strong); letter-spacing: -.04em; font-variant-numeric: tabular-nums; } .a > p { margin: 0; font-size: var(--fs-16); color: var(--text-muted); } .a .pay { height: 84px; font-size: var(--fs-20); margin-top: auto; }
+  .offer { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-press); } .offer .art { width: 56px; height: 56px; } .offer b, .offer small { display: block; } .offer small { font-size: var(--fs-14); color: var(--text-muted); }
+  .b { display: flex; flex-direction: column; min-height: 0; } .new { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 16px; align-items: center; min-height: 128px; padding: 16px 24px; border-bottom: 1px solid var(--line-press); } .new .art { width: 88px; height: 88px; } .new h2 { font-size: 24px; line-height: 30px; } .new small { color: var(--text-muted); font-size: var(--fs-14); } .new .ui-num { font-size: 24px; font-weight: var(--fw-strong); } .new.is-out .art { filter: grayscale(1); }
+  .in { margin: 0; padding: 0 24px; list-style: none; overflow: auto; max-height: 420px; } .in li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; min-height: 64px; border-bottom: 1px solid var(--line); font-size: var(--fs-16); } .in .art { width: 44px; height: 44px; }
+  .one { place-content: center; justify-items: center; gap: 16px; padding: 32px 20px; text-align: center; } .one h1 { font-size: 40px; line-height: 46px; letter-spacing: -.02em; } .one p { margin: 0; font-size: var(--fs-16); color: var(--text-muted); max-width: 44ch; } .one > .ui-icon { width: 88px; height: 88px; } .one .ui-btn--primary { height: 76px; padding-inline: 40px; font-size: var(--fs-20); } .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: min(560px, 100%); } .three button { display: grid; justify-items: center; gap: 8px; padding: 18px 6px; border: 1px solid var(--line-press); border-radius: 14px; background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-16); font-weight: var(--fw-strong); cursor: pointer; } .three button:hover { background: var(--wash-1); } .three button:focus-visible { outline: 3px solid var(--accent); } .three .art { width: 72px; height: 72px; } .free { background: color-mix(in oklab, var(--good) 14%, var(--surface)); }
+  @media (max-width: 720px) { .run { grid-template-columns: minmax(0, 1fr); } .b { order: -1; } .new { grid-template-columns: 56px minmax(0, 1fr) auto; min-height: 88px; padding: 12px 16px; } .new .art { width: 56px; height: 56px; } .new h2, .new .ui-num { font-size: var(--fs-20); line-height: 26px; } .in { padding: 0 16px; max-height: 196px; } .a { padding: 16px; gap: 10px; } .a .tot { font-size: 52px; line-height: 56px; } .a .pay { height: 64px; } .one h1 { font-size: 30px; line-height: 36px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide"><div class="kiosk" id="k"></div><div class="try" id="try"></div></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  const mix = (c, n) => `color-mix(in oklab, var(${c}) ${n}%, var(--surface))`, LN = 'stroke="var(--text)" stroke-width="1.600" stroke-linejoin="round" stroke-linecap="round"';
+  const ART = {
+    milk: `<path d="M15 16l4-9h10l4 9v26H15z" fill="${mix('--c1', 12)}" ${LN}/><path d="M15 24h18v10H15z" fill="${mix('--c1', 70)}"/><path d="M15 16h18" fill="none" ${LN}/>`,
+    bread: `<path d="M7 24c0-8 8-12 17-12s17 4 17 12c0 3-2 4-3 5v8H10v-8c-1-1-3-2-3-5z" fill="${mix('--c4', 55)}" ${LN}/><path d="M18 18l4 7M26 18l4 7" fill="none" ${LN}/>`,
+    eggs: `<g fill="${mix('--c2', 22)}" ${LN}><ellipse cx="14" cy="22" rx="5" ry="7"/><ellipse cx="24" cy="22" rx="5" ry="7"/><ellipse cx="34" cy="22" rx="5" ry="7"/></g><path d="M5 24h38l-3 14H8z" fill="${mix('--text', 22)}" ${LN}/>`,
+    rice: `<path d="M12 8h24l-2 5c4 8 4 18 2 29H12c-2-11-2-21 2-29z" fill="${mix('--c6', 25)}" ${LN}/><rect x="16" y="20" width="16" height="13" rx="2" fill="var(--surface)" ${LN}/>`,
+    wine: `<path d="M21 5h6v11c0 3 5 4 5 10v17H16V26c0-6 5-7 5-10z" fill="${mix('--c5', 65)}" ${LN}/><path d="M16 28h16v9H16z" fill="var(--surface)" ${LN}/>`,
+    soap: `<path d="M20 6h9M23 6v6M18 12h12v5c3 2 4 4 4 8v18H14V25c0-4 1-6 4-8z" fill="${mix('--c6', 45)}" ${LN}/>`,
+    banana: `<path d="M10 9c-2 15 7 28 27 30 3 0 4-3 2-5-12-3-20-11-24-25-1-2-5-2-5 0z" fill="${mix('--c4', 70)}" ${LN}/><path d="M16 9c3 10 10 18 22 21" fill="none" ${LN}/>`,
+    tomato: `<circle cx="24" cy="27" r="15" fill="${mix('--bad', 65)}" ${LN}/><path d="M24 14l-7 3 4 1-1 5 4-4 4 4-1-5 4-1zM24 14V8" fill="${mix('--c6', 80)}" ${LN}/>`,
+    apple: `<path d="M24 16c-6-4-15-2-15 9 0 9 7 17 11 17 2 0 2-1 4-1s2 1 4 1c4 0 11-8 11-17 0-11-9-13-15-9z" fill="${mix('--c6', 50)}" ${LN}/><path d="M24 16c0-4 1-7 4-9" fill="none" ${LN}/>`,
+    potato: `<path d="M9 26c0-9 9-14 18-13 9 0 14 7 12 15-2 9-11 12-19 11-7 0-11-6-11-13z" fill="color-mix(in oklab, var(--c4) 45%, var(--surface-2))" ${LN}/><path d="M18 23h.1M27 20h.1M31 29h.1M20 32h.1" stroke-width="3" ${LN}/>`,
+    lemon: `<path d="M6 24c3-1 7-12 18-12s15 11 18 12c-3 1-7 12-18 12S9 25 6 24z" fill="${mix('--c4', 45)}" ${LN}/>`,
+    onion: `<path d="M24 7c0 7 14 9 14 20 0 8-7 13-14 13s-14-5-14-13C10 16 24 14 24 7z" fill="${mix('--c5', 30)}" ${LN}/><path d="M24 14c-6 8-6 18 0 26M24 14c6 8 6 18 0 26" fill="none" ${LN}/>`
+  };
+  const art = (k) => `<svg class="art" viewBox="0 0 48 48" aria-hidden="true">${ART[k]}</svg>`;
+  const G = { milk: ['Full cream milk', '2 L', 3.9], bread: ['Sourdough loaf', '750 g', 6.5], eggs: ['Free-range eggs', '12 pack', 7.2], banana: ['Bananas', '0.842 kg at $3.90 per kg', 3.28], soap: ['Dish liquid', '900 mL', 4.8], soap2: ['Dish liquid', 'Second one, 2 for $8.00', 3.2], rice: ['Basmati rice', '5 kg', 14.8], tomato: ['Tomatoes', '0.515 kg at $6.90 per kg', 3.55], apple: ['Green apples', '0.515 kg at $4.50 per kg', 2.32], onion: ['Red onions', '0.515 kg at $3.20 per kg', 1.65] };
+  let items = S === 'start' ? [] : ['bread', 'milk', 'eggs', 'banana', 'soap'], out = '', mode = { start: 'start', 'not-recognised': 'what', pay: 'pay', 'pay-and-leave': 'paid', 'spot-check': 'check' }[S] || 'run', offer = S !== 'over-budget', budget = S === 'over-budget' ? 25 : 40;
+  ART.soap2 = ART.soap;
+  const sum = () => items.reduce((s, k) => s + G[k][2], 0);
+  function draw(focus) {
+    const k = $('k'); k.className = `kiosk ${mode === 'run' ? 'run' : 'one'}${mode === 'paid' ? ' free' : ''}`;
+    if (mode === 'run') { const x = out || items[0], g = G[x], left = budget - sum();
+      k.innerHTML = `<div class="a"><p>${items.length} item${items.length === 1 ? '' : 's'}</p><div class="tot">${ui.money(sum())}</div><p>${left < 0 ? `<b style="color:var(--bad)">${ui.money(-left)} over your ${ui.money(budget).replace('.00', '')}</b>` : `${ui.money(left)} left of your ${ui.money(budget).replace('.00', '')}`}</p>${offer ? `<div class="offer">${art('soap')}<div><b>Dish liquid, 2 for $8.00</b><small>On this aisle, right side</small></div></div>` : ''}<button class="ui-btn ui-btn--primary pay" data-a="pay" ${items.length ? '' : 'disabled'}>Pay and leave</button></div>
+      <div class="b"><div class="new ${out ? 'is-out' : ''}" role="status">${x ? `${art(x)}<div><h2>${g[0]}</h2><small>${out ? 'Taken out' : g[1]}</small></div><span class="ui-num">${out ? ui.money(-g[2]) : ui.money(g[2])}</span>` : ''}</div><ul class="in" tabindex="0" aria-label="In your cart">${items.slice(out ? 0 : 1).map((i) => `<li>${art(i)}<span>${G[i][0]}</span><span class="ui-num">${ui.money(G[i][2])}</span></li>`).join('')}</ul></div>`; }
+    if (mode === 'start') k.innerHTML = `${ui.icon('cart')}<h1>Put things in the cart</h1><p>They are added by themselves. Pay here at the end and walk out.</p><button class="ui-btn ui-btn--primary" data-a="begin">Start shopping</button>`;
+    if (mode === 'what') k.innerHTML = `<h1>What did you put in?</h1><p>It weighs 0.515 kg.</p><div class="three">${['tomato', 'apple', 'onion'].map((i) => `<button data-k="${i}">${art(i)}${G[i][0]}</button>`).join('')}</div><button class="ui-btn ui-btn--xl" data-a="takeout">I take it out again</button>`;
+    if (mode === 'pay') k.innerHTML = `${ui.icon('card')}<p>${items.length} items</p><h1 class="ui-num">${ui.money(sum())}</h1><p>Hold your card or phone to the handle.</p><button class="ui-btn ui-btn--xl" data-a="back">Go on shopping</button>`;
+    if (mode === 'paid') k.innerHTML = `${ui.icon('check-circle')}<h1>Paid. You can leave</h1><p>Go out by any door. The receipt for ${ui.money(sum())} is in your shop account.</p><button class="ui-btn ui-btn--xl" data-a="new">Done</button>`;
+    if (mode === 'check') k.innerHTML = `${ui.icon('user')}<h1>We look at 3 things first</h1><p>Paid ${ui.money(sum())}. This happens now and then. Dana comes to you, it takes a minute.</p>`;
+    const T = mode === 'run' ? [['+rice', 'Put in rice'], ['+soap', 'Put in dish liquid'], ['+?', 'Put in loose tomatoes'], ...(items.length ? [['-', `Take out ${G[items[0]][0].toLowerCase()}`]] : [])] : mode === 'pay' ? [['ok', 'Hold the card']] : mode === 'check' ? [['ok', 'Dana has looked']] : []; $('try').innerHTML = T.length ? `<span>Try it:</span>${T.map(([a, t]) => `<button class="ui-btn" data-w="${a}">${t}</button>`).join('')}` : '';
+    if (focus) (k.querySelector('.ui-btn--primary:not(:disabled), .three button, .ui-btn:not(:disabled)') || $('try').querySelector('button'))?.focus();
+  }
+  const add = (i) => { items.unshift(i); out = ''; mode = 'run'; if (i[0] === 's') offer = false; ui.say(`${G[i][0]} added. ${ui.money(sum())}`); };
+  $('try').addEventListener('click', (e) => { const w = e.target.closest('button')?.dataset.w; if (!w) return; if (w === '+?') { mode = 'what'; return draw(true); } if (w[0] === '+') add(w === '+soap' && items.includes('soap') ? 'soap2' : w.slice(1)); if (w === '-') { out = items.shift(); ui.say(`${G[out][0]} taken out`); } if (w === 'ok') { mode = 'paid'; draw(true); return ui.settle($('k')); } draw(); ($('try').querySelector(`[data-w="${w}"]`) || $('try').querySelector('button'))?.focus(); });
+  $('k').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k) { add(b.dataset.k); draw(true); return ui.settle($('k')); } const a = b.dataset.a; if (a === 'pay') mode = 'pay'; if (a === 'back' || a === 'takeout' || a === 'begin') mode = 'run'; if (a === 'new') { items = []; out = ''; offer = true; mode = 'start'; } draw(true); ui.settle($('k')); });
+  draw();
+});
+</script>
+</body>
+</html>

@@ -80,3 +80,4 @@ Two photos wide with the buttons below each. The limits open one at a time.
 - [Stars, flags and colour labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting/stars-flags-and-labels.md): One large photo at a time: a key keeps, rejects or rates it, and the next one comes.
 - [Compare similar shots side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting/compare-similar-shots.md): Shots of the same thing next to each other; zoom one and all show the same spot.
 - [Duplicate and replaced files](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-files.md): Decide which file stays when a copy, or a newer version of the same file, turns up.
+- Alternative to [Noise reduction with a 100% preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/raw-photo-developing/noise-reduction-preview.md) in Raw photo developing: A window at full size, before and after a line, while sliders take the noise out.

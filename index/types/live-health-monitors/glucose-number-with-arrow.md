@@ -78,6 +78,7 @@ Ring on top, graph below, then sensor and target. Everything important is on the
 - watch: Number and arrow on the watch face. See [Watch complication](https://mj1618.github.io/handfeel-ux-atlas/components/watch/watch-complication/component.json): A small live value from an app on the watch face: read it at a glance, tap it to open the app. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/watch-complication/)
 - car: Number and direction only, read out when low. See [Figures in a car](https://mj1618.github.io/handfeel-ux-atlas/components/car/stat-tiles-on-car/component.json): See one rounded figure beside the route with one word for good or bad, or have it read aloud. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/stat-tiles-on-car/)
 - home: A number by the bed at night. See [Figures on a home display](https://mj1618.github.io/handfeel-ux-atlas/components/home/stat-tiles-on-home/component.json): See from across the kitchen what power costs now, today and this month, and if that is usual. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/home/stat-tiles-on-home/)
+- Equivalent to [Blood glucose day chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-charts/blood-glucose-day.md) in Medical charts of a patient’s values: One day as a line over a target band, with meals and insulin below on the same clock.
 
 ## Also consider
 

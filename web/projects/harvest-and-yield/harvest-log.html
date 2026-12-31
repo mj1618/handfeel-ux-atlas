@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-03-09">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harvest log</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden]{display:none!important}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}[tabindex="-1"]:focus{outline:0}
+body{background:var(--surface)}
+.pg{max-width:1080px;margin:0 auto;padding:var(--sp-6) var(--sp-8) var(--sp-16)}
+.top{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center;margin-bottom:var(--sp-5)}.top h1{font-size:var(--fs-24);line-height:var(--lh-24)}.top>div{margin-inline-end:auto}.top p{color:var(--text-muted)}
+.g td{display:table-cell}.g .s{float:inline-end;font-variant-numeric:tabular-nums}
+.wt{font-weight:var(--fw-strong)}.C{color:var(--warn)}
+tbody tr[data-i]{cursor:pointer}.nm{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:start;cursor:pointer;min-height:24px}.nm:hover{text-decoration:underline}
+.net{display:flex;align-items:baseline;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-lg);background:var(--surface-2)}.net b{font-size:var(--fs-24);line-height:var(--lh-24);font-variant-numeric:tabular-nums}.net span{color:var(--text-muted)}
+.bars{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden;min-width:100px}.bars i{display:block;height:100%;background:var(--accent)}
+.note{margin-top:var(--sp-8);font-size:var(--fs-13);color:var(--text-muted)}
+@media(max-width:640px){.pg{padding:var(--sp-4) var(--sp-4) 96px}.nm{min-height:44px;margin:-8px 0}.top .ui-btn--primary{position:fixed;left:16px;right:16px;bottom:16px;z-index:4;min-height:48px;box-shadow:var(--shadow)}html{--bar-bottom:72px}}
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="top"><div><h1>Harvest log</h1><p id="lead"></p></div><button class="ui-btn ui-btn--primary" id="add" data-ui-key="n"><i data-ui-icon="plus"></i>Record picking</button></header>
+  <div class="ui-tabs" role="tablist" aria-label="Show" id="tabs"><button class="ui-tab" role="tab" aria-controls="pan" data-value="day">By day</button><button class="ui-tab" role="tab" aria-controls="pan" data-value="block">By block</button></div>
+  <div id="pan" style="margin-top:16px"></div>
+  <p class="note">Example data. Amounts are invented.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="d" data-ui-strict aria-labelledby="dh"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dh"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><form id="f" novalidate><div class="ui-fields">
+    <div class="ui-field"><label class="ui-label" for="b">Block</label><span class="ui-select"><select id="b"></select></span></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="g">On the scale</label><div class="ui-control"><input class="ui-input ui-input--num" id="g" inputmode="numeric" autocomplete="off" aria-describedby="ge"><span class="ui-control__affix">kg</span></div></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="n">Bins</label><input class="ui-input ui-input--num" id="n" inputmode="numeric" autocomplete="off"></div>
+    <p class="ui-error" id="ge" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+    <div class="net" aria-live="polite"><b id="net"></b><span id="neth"></span></div>
+    <div class="ui-field is-half"><span class="ui-label" id="ql">Quality</span><span class="ui-segment" role="group" aria-labelledby="ql" id="q" style="justify-self:start"><button type="button" aria-pressed="true" data-value="A">A</button><button type="button" aria-pressed="false" data-value="B">B</button><button type="button" aria-pressed="false" data-value="C">C</button></span></div>
+    <div class="ui-field is-half"><label class="ui-label" for="s">Sugar <span class="ui-label__hint">Optional</span></label><div class="ui-control"><input class="ui-input ui-input--num" id="s" inputmode="decimal" autocomplete="off"><span class="ui-control__affix">°Bé</span></div></div>
+    <div class="ui-field is-half"><label class="ui-label" for="c">Crew</label><span class="ui-select"><select id="c"><option>Own crew</option><option>Moreno Contracting</option><option>Machine</option></select></span></div>
+    <div class="ui-field is-half"><label class="ui-label" for="p">People</label><input class="ui-input ui-input--num" id="p" inputmode="numeric" autocomplete="off"></div>
+  </div></form></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" id="del" hidden>Delete</button><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ok" form="f">Save</button></div></dialog>
+<script>
+const $ = (i) => document.getElementById(i), D = ui.date, day = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${D.MONTHS[d.getMonth()]}`; }, n1 = (n) => n.toLocaleString('en-AU', { minimumFractionDigits: 1, maximumFractionDigits: 1 }), n0 = (n) => Math.round(n).toLocaleString('en-AU');
+/* tonnes; seen: how the estimate came about, newest last */
+const BLOCKS = [
+  { id: 'home', name: 'Home Block', kind: 'Shiraz', ha: 4.2, vines: 7560, last: 33.6, picked: 18.4, when: 'Picking now', seen: [['2026-12-11', 35.0, 'Bunches counted'], ['2027-02-16', 31.9, 'Bunches weighed']] },
+  { id: 'creek', name: 'Creek Block', kind: 'Shiraz', ha: 3.1, vines: 5580, last: 24.2, picked: 0, when: '2027-03-16', seen: [['2026-12-11', 24.0, 'Bunches counted'], ['2027-02-17', 26.0, 'Bunches weighed']] },
+  { id: 'east', name: 'East Slope', kind: 'Cabernet', ha: 3.8, vines: 6840, last: 26.2, picked: 0, when: '2027-03-30', seen: [['2026-12-12', 27.0, 'Same as last year']], old: 1 },
+  { id: 'top', name: 'Top Terrace', kind: 'Grenache', ha: 2.6, vines: 3900, last: 15.6, picked: 0, when: '2027-03-22', seen: [['2026-12-12', 16.8, 'Bunches counted'], ['2027-02-19', 17.4, 'Bunches weighed']] },
+  { id: 'oldg', name: 'Old Vines', kind: 'Grenache', ha: 1.4, vines: 1680, last: 5.9, picked: 0, when: '2027-03-24', seen: [['2026-12-12', 5.9, 'Bunches counted'], ['2027-02-19', 5.2, 'Hail on 3 February']] },
+  { id: 'new', name: 'New Planting', kind: 'Tempranillo', ha: 1.2, vines: 2640, last: null, picked: 0, when: '2027-04-06', seen: [['2027-02-20', 4.1, 'Bunches weighed']] },
+  { id: 'road', name: 'Road Block', kind: 'Chardonnay', ha: 3.5, vines: 6300, last: 31.5, picked: 29.2, when: 'Finished', seen: [['2026-12-10', 32.0, 'Bunches counted'], ['2027-02-02', 28.6, 'Bunches weighed']] },
+  { id: 'river', name: 'River Bend', kind: 'Chardonnay', ha: 2.2, vines: 3960, last: 18.9, picked: 14.6, when: 'Finished', seen: [['2026-12-10', 18.0, 'Bunches counted'], ['2027-02-02', 14.1, 'Bunches weighed']] }];
+const BIN = 45, nm = (id) => BLOCKS.find((b) => b.id === id);
+/* date, time, block, net kg, bins, grade, sugar, crew, people */
+let L = [['2027-03-09', '10:40 am', 'home', 4120, 10, 'A', 13.4, 'Own crew', 8], ['2027-03-09', '8:15 am', 'home', 3860, 9, 'A', 13.3, 'Own crew', 8], ['2027-03-08', '1:05 pm', 'home', 5240, 12, 'B', 13.1, 'Moreno Contracting', 14], ['2027-03-08', '9:30 am', 'home', 5180, 12, 'A', 13.2, 'Moreno Contracting', 14], ['2027-03-01', '11:20 am', 'river', 7420, 17, 'C', 12.0, 'Moreno Contracting', 16], ['2027-03-01', '7:50 am', 'river', 7180, 17, 'B', 12.2, 'Moreno Contracting', 16], ['2027-02-25', '6:40 am', 'road', 9300, 0, 'A', 12.4, 'Machine', 2], ['2027-02-24', '6:30 am', 'road', 10060, 0, 'A', 12.5, 'Machine', 2], ['2027-02-23', '6:35 am', 'road', 9840, 0, 'B', 12.3, 'Machine', 2]].map(([d, t, b, kg, bins, q, s, c, p], i) => ({ i, d, t, b, kg, bins, q, s, c, p }));
+if (ui.state === 'first-day') L = []; if (ui.state === 'weight-missing') L[0].kg = null;
+let view = ui.state === 'by-block' ? 'block' : 'day', cur = null, id = 100;
+const ql = { A: 'Clean', B: 'Some damage', C: 'Much damage' };
+function draw() {
+  const sum = L.reduce((s, x) => s + (x.kg || 0), 0), miss = L.filter((x) => x.kg == null).length;
+  $('lead').textContent = L.length ? `${n1(sum / 1000)} t since ${day(L.at(-1).d)}${miss ? `, ${miss} weight missing` : ''}` : 'Harvest 2027'; $('tabs').hidden = !L.length;
+  if (!L.length) { $('pan').innerHTML = `<div class="ui-empty">${ui.art('box')}<h3>Nothing picked yet</h3><p>Each load gets one line: block, weight, quality and who picked it.</p></div>`; return; }
+  if (view === 'day') $('pan').innerHTML = `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Block</th><th class="is-num">Weight</th><th>Quality</th><th>Crew</th><th class="is-num">Time</th></tr></thead><tbody>${[...new Set(L.map((x) => x.d))].map((d) => { const l = L.filter((x) => x.d === d); return `<tr class="ui-table__group"><td colspan="5"><b>${d === '2027-03-09' ? 'Today' : d === '2027-03-08' ? 'Yesterday' : `${D.DAYS[D.fromIso(d).getDay()]} ${day(d)}`}</b> ${n1(l.reduce((s, x) => s + (x.kg || 0), 0) / 1000)} t</td></tr>` + l.map((x) => `<tr data-i="${x.i}"><td data-m="title"><button class="nm" aria-label="${nm(x.b).name}, ${x.t}: change"><span class="ui-two"><span>${nm(x.b).name}</span><small>${nm(x.b).kind}</small></span></button></td><td class="is-num wt" data-m="end">${x.kg == null ? '<span class="ui-badge ui-badge--warn">Add weight</span>' : `${n0(x.kg)} kg`}</td><td data-m="status"><span class="${x.q}">${x.q}, ${ql[x.q].toLowerCase()}</span>${x.s ? `<span class="ui-muted">, ${n1(x.s)} °Bé</span>` : ''}</td><td data-m="meta">${x.c}, ${x.p} people</td><td class="is-num ui-muted" data-m="meta-end">${x.t}</td></tr>`).join(''); }).join('')}</tbody></table></div>`;
+  else $('pan').innerHTML = `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Block</th><th class="is-num">Picked</th><th>Of the estimate</th><th>Quality</th><th class="is-num">Weighed in</th></tr></thead><tbody>${[...new Set(L.map((x) => x.b))].map((k) => { const l = L.filter((x) => x.b === k), kg = l.reduce((s, x) => s + (x.kg || 0), 0), e = nm(k).seen.at(-1)[1], pc = Math.round(kg / e / 10); return `<tr><td data-m="title"><span class="ui-two"><span>${nm(k).name}</span><small>${nm(k).kind}</small></span></td><td class="is-num wt" data-m="end">${n1(kg / 1000)} t</td><td data-m="status"><div class="ui-row"><span class="bars" style="flex:1" aria-hidden="true"><i style="width:${Math.min(100, pc)}%"></i></span><span class="ui-num">${pc}% of ${n1(e)} t</span></div></td><td data-m="meta">${['A', 'B', 'C'].map((q) => [q, l.filter((x) => x.q === q).reduce((s, x) => s + (x.kg || 0), 0)]).filter((x) => x[1]).map(([q, w]) => `${Math.round(w / kg * 100)}% ${q}`).join(', ')}</td><td class="is-num" data-m="meta-end">${l.length} loads</td></tr>`; }).join('')}</tbody></table></div>`;
+}
+$('tabs').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
+$('b').innerHTML = BLOCKS.map((b) => `<option value="${b.id}">${b.name}, ${b.kind}</option>`).join('');
+const num = (i) => { const s = $(i).value.replace(/[, ]/g, ''); return s === '' ? null : +s; }, grade = () => $('q').querySelector('[aria-pressed=true]').dataset.value;
+function net() { const g = num('g'), n = num('n') || 0; const v = g == null || isNaN(g) ? null : g - n * BIN; $('net').textContent = v == null ? '– kg' : `${n0(v)} kg`; $('neth').textContent = n ? `net, ${n} bins at ${BIN} kg taken off` : 'net'; return v; }
+function err(t) { $('ge').hidden = !t; $('ge').lastElementChild.textContent = t || ''; t ? $('g').setAttribute('aria-invalid', 'true') : $('g').removeAttribute('aria-invalid'); }
+$('g').oninput = $('n').oninput = () => { net(); err(''); warned = false; }; $('c').onchange = () => { if ($('c').value === 'Machine') { $('p').value = 2; $('n').value = 0; net(); } };
+let warned = false;
+function form(x, by) { cur = x; warned = false; err(''); const l = L[0]; $('dh').textContent = x ? `${nm(x.b).name}, ${day(x.d)}, ${x.t}` : 'Record picking'; $('b').value = x ? x.b : l ? l.b : 'road'; $('g').value = x ? x.kg == null ? '' : n0(x.kg + x.bins * BIN) : ''; $('n').value = x ? x.bins : 10; $('s').value = x && x.s ? n1(x.s) : ''; $('c').value = x ? x.c : l ? l.c : 'Own crew'; $('p').value = x ? x.p : l ? l.p : 8; $('q').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === (x ? x.q : 'A'))); $('del').hidden = !x; $('ok').textContent = x ? 'Save changes' : 'Save picking'; net(); ui.open('d', by); $('g').focus(); }
+$('add').onclick = () => form(null, $('add')); $('pan').onclick = (e) => { const r = e.target.closest('[data-i]'); if (r) form(L.find((x) => x.i === +r.dataset.i), r.querySelector('.nm')); };
+$('f').onsubmit = (e) => { e.preventDefault(); const v = net(), bins = num('n') || 0; if (v == null || !(v > 0)) { err(num('g') == null ? 'Write what the scale says, such as 4,570.' : 'The bins alone weigh more than this.'); return $('g').focus(); } if (bins && v / bins > 650 && !warned) { warned = true; err(`${n0(v / bins)} kg in each bin is a lot. Check, or save again to keep it.`); return $('g').focus(); }
+  const o = { b: $('b').value, kg: v, bins, q: grade(), s: num('s') || 0, c: $('c').value, p: num('p') || 0 }, was = cur ? { ...cur } : null; let x = cur; if (cur) Object.assign(cur, o); else { x = { i: id++, d: '2027-03-09', t: '11:55 am', ...o }; L.unshift(x); } view = 'day'; const t = $('tabs').firstElementChild; if (t.getAttribute('aria-selected') !== 'true') t.click(); ui.close('d'); draw(); document.querySelector(`[data-i="${x.i}"] .nm`).focus(); ui.toast(`${nm(x.b).name}, ${n0(v)} kg saved`, { action: 'Undo', onAction() { was ? Object.assign(x, was) : L.splice(L.indexOf(x), 1); draw(); } }); };
+$('del').onclick = () => { const k = L.indexOf(cur), x = cur; L.splice(k, 1); ui.close('d'); draw(); $('add').focus(); ui.toast('Picking deleted', { action: 'Undo', onAction() { L.splice(k, 0, x); draw(); } }); };
+if (view === 'block') $('tabs').lastElementChild.setAttribute('aria-selected', 'true');
+draw(); if (ui.state === 'record') addEventListener('load', () => { form(null, $('add')); $('g').value = '4,570'; net(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tournament format calculator</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .wrap { max-width: 960px; margin: 0 auto; padding: 28px 32px 48px; }
+.in { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; padding-bottom: 28px; } .in .ui-stepper { width: 100%; }
+.ans { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .ans + p { margin: 4px 0 24px; }
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); } .row { display: grid; grid-template-columns: 228px minmax(0, 1fr) 132px; gap: 8px 24px; align-items: center; padding: 16px 12px; margin: 0 -12px; border-bottom: 1px solid var(--line); } .row.best { background: var(--wash-accent); } .row h3 { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); } .row p { margin: 0; } .row .ui-btn { justify-self: end; }
+.day { position: relative; height: 46px; } .day .rail { position: absolute; left: 0; top: 4px; height: 14px; border-radius: 3px; background: var(--surface-2); width: var(--limit); } .best .day .rail { background: color-mix(in oklab, var(--accent) 14%, var(--surface)); } .day .seg { position: absolute; top: 4px; height: 14px; background: var(--accent); left: var(--a); width: calc(var(--w) - 2px); border-radius: 3px; } .day .seg.fin { background: var(--text); } .day .seg.over { background: var(--bad); } .day .end { position: absolute; top: 22px; left: var(--e); transform: translateX(-100%); white-space: nowrap; font-variant-numeric: tabular-nums; } .day .end.lo { transform: none; left: 0; } .day .lim { position: absolute; left: var(--limit); top: 0; height: 22px; border-left: 2px solid var(--text); }
+.late { color: var(--bad); font-weight: var(--fw-medium); } .key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 12px 0 0; } .key span::before { content: ""; display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; background: var(--accent); } .key .f::before { background: var(--text); } .key .l::before { width: 2px; height: 14px; vertical-align: -2px; background: var(--text); }
+.got { display: grid; gap: 20px; } .got h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .got h1:focus { outline: none; } .stages { max-width: 560px; }
+@media (max-width: 760px) { .wrap { padding: 20px 16px 40px; } .in { grid-template-columns: 1fr 1fr; gap: 12px 16px; } .in > :nth-child(3) { grid-column: 1 / -1; } .ans { font-size: 22px; line-height: 28px; } .row { grid-template-columns: minmax(0, 1fr) auto; } .day { grid-column: 1 / -1; grid-row: 2; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div id="calc"><form class="in" id="in" aria-label="Your day">
+  <div class="ui-field"><label class="ui-label" for="n">Teams</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One team fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="n" type="number" min="4" max="24" value="12"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One team more"><i data-ui-icon="plus sm"></i></button></div></div>
+  <div class="ui-field"><label class="ui-label" for="c">Courts</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One court fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="c" type="number" min="1" max="8" value="3"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One court more"><i data-ui-icon="plus sm"></i></button></div></div>
+  <div class="ui-field"><label class="ui-label" for="l">Game and change</label><span class="ui-select"><select id="l"><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="25" selected>25 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option></select></span></div>
+  <div class="ui-field"><label class="ui-label" for="s">From</label><span class="ui-select"><select id="s"></select></span></div><div class="ui-field"><label class="ui-label" for="e">Until</label><span class="ui-select"><select id="e"></select></span></div></form>
+  <div aria-live="polite"><h1 class="ans" id="ans"></h1><p class="ui-muted" id="why"></p></div><ul class="rows" id="rows"></ul><p class="key ui-small ui-muted"><span>First games</span><span class="f">Finals</span><span class="l">You have to stop</span></p></div>
+  <div class="got" id="got" hidden></div></main>
+<script>
+// Teams, strongest first, and the maths of a tournament
+const TEAMS = ['Fitzroy', 'Brunswick', 'Carlton Blue', 'Northcote', 'Preston', 'Coburg', 'Richmond', 'Thornbury', 'Footscray', 'Kew', 'Carlton White', 'Essendon'];
+const clock = m => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')}`, clockap = m => clock(m) + (m < 720 ? ' am' : ' pm');
+function rounds(list) { // circle method: the first stays, the others move on one place; an empty place is a rest
+  const a = [...list]; if (a.length % 2) a.push(null); const out = [];
+  for (let r = 0; r < a.length - 1; r++) { const x = []; for (let i = 0; i < a.length / 2; i++) { const p = a[i], q = a[a.length - 1 - i]; x.push(r % 2 && !i ? [q, p] : [p, q]); } out.push(x); a.splice(1, 0, a.pop()); }
+  return out;
+}
+const seedOrder = size => { let o = [1]; while (o.length < size) o = o.flatMap((s, i) => i % 2 ? [o.length * 2 + 1 - s, s] : [s, o.length * 2 + 1 - s]); return o; };
+const RNAME = n => ({ 1: 'Final', 2: 'Semi-final', 4: 'Quarter-final' }[n] || `Round of ${n * 2}`);
+function games(format, teams, big) { // a list of { stage, a, b, phase }; phase n starts when phase n-1 is over
+  const n = teams.length, out = [], add = (phase, stage, a, b, wait) => out.push({ phase, stage, a, b, wait });
+  if (n < 2) return { list: out, groups: [] };
+  if (format === 'league') { rounds(teams).forEach((r, i) => r.forEach(([a, b]) => a && b && add(0, 'Round ' + (i + 1), a, b))); return { list: out, groups: [] }; }
+  if (format === 'knockout') {
+    let size = 2; while (size < n) size *= 2; let row = seedOrder(size).map(s => teams[s - 1] || null), phase = 0;
+    while (row.length > 1) { const next = [], first = !phase && row.length > 8, name = first ? 'First round, game' : RNAME(row.length / 2); let k = 0; for (let i = 0; i < row.length; i += 2) { const [a, b] = [row[i], row[i + 1]]; if (!b) next.push(a); else if (!a) next.push(b); else { k++; add(phase, row.length > 2 && row.length / 2 > 1 ? `${name} ${k}` : name, a, b, true); next.push(`Winner ${first ? 'game' : name.replace('Quarter-final', 'QF').replace('Semi-final', 'SF').replace(/Round of (\d+)/, 'R$1')} ${k}`); } } if (row.length === 4 && n > 3) { phase++; add(phase, '3rd place', 'Loser SF 1', 'Loser SF 2'); phase--; } row = next; phase++; }
+    return { list: out, groups: [] };
+  }
+  const g = n < 6 ? 1 : n < 9 || big ? 2 : 4, groups = Array.from({ length: g }, () => []); teams.forEach((t, i) => { const r = Math.floor(i / g), c = i % g; groups[r % 2 ? g - 1 - c : c].push(t); });
+  const rr = groups.map(rounds); for (let r = 0; r < Math.max(...rr.map(x => x.length)); r++) rr.forEach((x, i) => (x[r] || []).forEach(([a, b]) => a && b && add(0, 'Group ' + 'ABCD'[i], a, b)));
+  let p = 1; if (g === 4) { [['1st A', '2nd B'], ['1st C', '2nd D'], ['1st B', '2nd A'], ['1st D', '2nd C']].forEach(([a, b], i) => add(p, 'Quarter-final ' + (i + 1), a, b)); p++; }
+  if (g > 1) { const s = g === 4 ? [['Winner QF 1', 'Winner QF 2'], ['Winner QF 3', 'Winner QF 4']] : [['1st A', '2nd B'], ['1st B', '2nd A']]; s.forEach(([a, b], i) => add(p, 'Semi-final ' + (i + 1), a, b)); p++; add(p, '3rd place', 'Loser SF 1', 'Loser SF 2'); add(p, 'Final', 'Winner SF 1', 'Winner SF 2'); } else if (n > 2) add(p, 'Final', '1st', '2nd');
+  return { list: out, groups };
+}
+function lay(list, courts) { // gives every game a slot and a court: nobody twice at once, the longest rested first, the final alone at the end
+  const last = {}, todo = [...list]; let slot = 0; const phases = [...new Set(list.map(g => g.phase))].sort((a, b) => a - b);
+  for (const ph of phases) { let left = todo.filter(g => g.phase === ph); while (left.length) { const busy = new Set(); for (let c = 0; c < courts; c++) { const can = left.filter(g => !busy.has(g.a) && !busy.has(g.b)); if (!can.length) break; const rest = g => Math.min(slot - (last[g.a] ?? -9), slot - (last[g.b] ?? -9)); const g = can.find(x => rest(x) > 1) || can[0]; g.slot = slot; g.court = c; busy.add(g.a); busy.add(g.b); last[g.a] = last[g.b] = slot; left = left.filter(x => x !== g); } slot++; } }
+  return slot;
+}
+const $ = id => document.getElementById(id), opt = (a, b, v) => { let h = ''; for (let m = a; m <= b; m += 60) h += `<option value="${m}"${m === v ? ' selected' : ''}>${clockap(m)}</option>`; return h; }; $('s').innerHTML = opt(420, 1080, 540); $('e').innerHTML = opt(600, 1320, 1020); let got = null, R = [];
+const val = id => +$(id).value || 0, names = n => Array.from({ length: n }, (_, i) => 'Team ' + (i + 1));
+function swiss(n) { const r = Math.ceil(Math.log2(n)), out = []; for (let p = 0; p < r; p++) for (let i = 0; i < Math.floor(n / 2); i++) out.push({ phase: p, stage: `Round ${p + 1}`, a: `${p}a${i}`, b: `${p}b${i}` }); return out; }
+function all() { const n = Math.max(4, Math.min(24, val('n'))), c = Math.max(1, Math.min(8, val('c'))), T = names(n), from = val('s'), until = val('e'), len = val('l');
+  const F = [['ko', 'Knockout', 'Lose once and you are out', games('knockout', T).list, 1]]; const small = games('groups', T), size = g => { const s = g.groups.map(x => x.length), a = Math.min(...s), b = Math.max(...s); return a === b ? `${a}` : `${a} or ${b}`; };
+  if (small.groups.length > 1) F.push(['gr', `${small.groups.length === 4 ? 'Four' : 'Two'} groups of ${size(small)}, then finals`, 'The best two of each group go on', small.list, Math.min(...small.groups.map(x => x.length)) - 1]);
+  F.push(['sw', `${Math.ceil(Math.log2(n))} rounds of equals (Swiss)`, 'Winners meet winners, nobody is out', swiss(n), Math.ceil(Math.log2(n)) - (n % 2)]);
+  if (n > 8) { const big = games('groups', T, true); F.push(['bg', `Two groups of ${size(big)}, then finals`, 'The best two of each group go on', big.list, Math.min(...big.groups.map(x => x.length)) - 1]); }
+  F.push(['rr', 'Everybody plays everybody', 'No final, the table decides', games('league', T).list, n - 1]);
+  return F.map(([id, name, note, list, min]) => { const slots = lay(list, c), end = from + slots * len, fs = id === 'ko' ? Math.min(...list.filter(g => /Semi|Final|3rd/.test(g.stage)).map(g => g.slot)) : Math.min(slots, ...list.filter(g => g.phase && id !== 'sw').map(g => g.slot)); return { id, name, note, n: list.length, min, end, list, fin: from + fs * len, ok: end <= until }; }).sort((a, b) => a.n - b.n); }
+function draw() { R = all(); const from = val('s'), until = val('e'), fit = R.filter(r => r.ok), best = fit.length && fit.reduce((a, b) => b.min > a.min || (b.min === a.min && b.id === 'gr') ? b : a), span = Math.max(until, Math.min(until + 180, Math.max(...R.map(r => r.end)))) - from, pc = m => Math.max(0, Math.min(100, (m - from) / span * 100));
+  const bad = until <= from; $('ans').textContent = bad ? 'The end is before the start' : best ? best.name : 'No format fits this day'; $('why').textContent = bad ? 'Choose a later time under Until.' : best ? `Every team plays at least ${best.min} ${best.min === 1 ? 'game' : 'games'}, and you are done at ${clockap(best.end)}.` : `The shortest needs until ${clockap(R[0].end)}. Add a court, or play shorter games.`; $('rows').hidden = bad;
+  $('rows').innerHTML = R.map(r => { const e = pc(r.end), over = r.end > until, s = (a, b, k = '') => b > a ? `<span class="seg ${k}" style="--a:${a}%;--w:${b - a}%"></span>` : '', L = pc(until), segs = (a, b, k) => s(a, Math.min(b, L), k) + s(Math.max(a, L), b, 'over'), days = Math.floor(r.end / 1440); return `<li class="row${r === best ? ' best' : ''}"><div><h3>${r.name}</h3><p class="ui-small ui-muted">${r.note}</p></div><div class="day" style="--limit:${L}%"><span class="rail"></span>${segs(0, pc(r.fin))}${segs(pc(r.fin), e, 'fin')}<span class="lim"></span><span class="end ui-small${e < 52 ? ' lo' : ''}" style="--e:${e}%">${r.n} games, <span${over ? ' class="late"' : ''}>${days ? 'more than a day' : `done at ${clockap(r.end)}`}</span></span></div><button class="ui-btn${r === best ? ' ui-btn--primary' : ''}" data-r="${r.id}"${over ? ' disabled' : ''}>${over ? 'Too long' : 'Use this'}<span class="ui-sr">: ${r.name}</span></button></li>`; }).join(''); }
+function use(id, focus) { got = R.find(r => r.id === id); const by = {}; got.list.forEach(g => { const k = g.stage.replace(/[, ]+(game )?\d+$/, m => got.id === 'sw' || got.id === 'rr' ? m : '').replace(/^Group .*/, 'Group games').replace(/^3rd place$/, 'Final').replace(/^Final$/, 'Final'), x = got.id === 'rr' ? 'All games' : k; (by[x] ||= []).push(g); }); const from = val('s'), len = val('l');
+  $('calc').hidden = true; $('got').hidden = false; $('got').innerHTML = `<div><h1 tabindex="-1" id="gh">${got.name}</h1><p class="ui-muted" style="margin:4px 0 0">${val('n')} teams, ${got.n} games, done at ${clockap(got.end)}</p></div><ul class="ui-list ui-list--flush stages">${Object.entries(by).map(([k, l]) => `<li class="ui-list__row"><span class="ui-two"><span>${k === 'Final' && l.length > 1 ? 'Final and 3rd place' : k.replace(/(Quarter|Semi)-final$/, '$1-finals')}</span><small>${l.length} ${l.length === 1 ? 'game' : 'games'}</small></span><span class="ui-list__end ui-num">${clockap(from + Math.min(...l.map(g => g.slot)) * len)} to ${clockap(from + (Math.max(...l.map(g => g.slot)) + 1) * len)}</span></li>`).join('')}</ul><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="names">Enter the team names</button><button class="ui-btn" id="back">Choose another format</button></div>`; if (focus) { $('gh').focus(); ui.settle($('got')); } }
+$('in').addEventListener('input', draw); $('in').addEventListener('submit', e => e.preventDefault());
+$('rows').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) use(b.dataset.r, true); });
+$('got').addEventListener('click', e => { if (e.target.closest('#back')) { $('got').hidden = true; $('calc').hidden = false; draw(); $('rows').querySelector(`[data-r="${got.id}"]`).focus(); } if (e.target.closest('#names')) ui.toast('This would open the list of teams'); });
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'short-day') { $('s').value = 780; $('e').value = 1020; } if (s === 'nothing-fits') { $('s').value = 840; $('e').value = 960; $('c').value = 1; } if (s === 'odd-number') { $('n').value = 7; $('c').value = 2; } draw(); if (s === 'chosen') use('gr'); });
+</script>
+</body>
+</html>

@@ -63,6 +63,6 @@ The machine runs through one turn. A curve shows how close things come, and wher
 
 ## Often used with it
 
-[3D modelling tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling.md), [CAD viewers with measuring](https://mj1618.github.io/handfeel-ux-atlas/index/types/cad-viewers.md), [3D scene editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors.md), [Exact drawing and geometry](https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing.md)
+[3D modelling tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling.md), [CAD viewers with measuring](https://mj1618.github.io/handfeel-ux-atlas/index/types/cad-viewers.md), [3D scene editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors.md), [Technical schematics with standard signs](https://mj1618.github.io/handfeel-ux-atlas/index/types/technical-schematics.md), [Exact drawing and geometry](https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=putting-machine-parts-together. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/putting-machine-parts-together.json

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Result review and release</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 960px; margin-inline: auto; }
+.look { list-style: none; margin: 0; padding: 0; }
+.look li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; padding: 16px 0; border-top: 1px solid var(--line); }
+.big { font-size: var(--fs-24); line-height: 1.2; font-weight: var(--fw-strong); color: var(--bad); }
+.done .big { color: inherit; }
+.ok { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; border-block: 1px solid var(--line); padding: 16px 0; }
+.ok h2 { margin: 0; }
+.fin { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+.act.one > span { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
+.whyr { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; }
+.whyr .ui-field { flex: 1 1 260px; }
+@media (max-width: 700px) { .look li { grid-template-columns: minmax(0, 1fr) auto; } .look .act { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; } .look .act.one { grid-template-columns: 1fr auto; } .val { text-align: right; } .fin .ui-btn, .ok > .ui-btn { width: 100%; } .ok > div { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h"></h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div id="own" class="ui-alert ui-alert--warn" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p class="ui-alert__title">You typed these results</p><p>Somebody else has to check them. Priya Nair and Sanjay Bose can.</p></div><button class="ui-btn ui-btn--sm" id="ask">Ask Priya</button></div>
+  <ul class="look" id="look"></ul>
+  <section id="inside"><div class="ok"><div><h2 class="ui-title" id="okh"></h2><button class="ui-btn ui-btn--link" id="see" aria-expanded="false" aria-controls="tablebox">See them</button></div><button class="ui-btn" id="all"></button></div>
+    <div id="tablebox" class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Results inside the limits" hidden><table class="ui-table ui-table--compact" id="tab"></table></div></section>
+  <div class="fin"><button class="ui-btn ui-btn--lg" id="rel"></button><span class="ui-muted" id="why" role="status"></span></div>
+  <p class="ui-small ui-muted">Example data. The limits are made up.</p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+// Example limits, made up for this demo
+const TESTS = [
+  { id: 'ph', name: 'pH', unit: '', lo: 4.0, hi: 4.6, dp: 2, days: 0 },
+  { id: 'fat', name: 'Fat', unit: '%', lo: 3.2, hi: 3.8, dp: 1, days: 1 },
+  { id: 'pro', name: 'Protein', unit: '%', lo: 4.0, hi: null, dp: 1, days: 1 },
+  { id: 'sol', name: 'Total solids', unit: '%', lo: 14.0, hi: 16.5, dp: 1, days: 1 },
+  { id: 'col', name: 'Coliforms', unit: 'CFU/g', lo: null, hi: 10, dp: 0, days: 2 }];
+const SAMPLES = [
+  { id: 'S-4181', name: 'Natural yoghurt 1 kg', batch: 'YN-2212', r: { ph: 4.31, fat: 3.5, pro: 4.4, sol: 15.2, col: 2 } },
+  { id: 'S-4182', name: 'Natural yoghurt 1 kg', batch: 'YN-2213', r: { ph: 4.28, fat: 3.1, pro: 4.3, sol: 14.6, col: 1 } },
+  { id: 'S-4183', name: 'Natural yoghurt 1 kg', batch: 'YN-2214', r: { ph: 4.35, fat: 3.4, pro: 4.5, sol: 15.0, col: 0 } },
+  { id: 'S-4184', name: 'Natural yoghurt 5 kg pail', batch: 'YP-0871', r: { ph: 4.40, fat: 3.6, pro: 4.4, sol: 15.4, col: 4 } },
+  { id: 'S-4185', name: 'Natural yoghurt 5 kg pail', batch: 'YP-0872', r: { ph: 4.37, fat: 3.5, pro: 4.2, sol: 15.1, col: 40 } },
+  { id: 'S-4186', name: 'Natural yoghurt 1 kg, tub returned by a customer', batch: 'YN-2198', r: { ph: 3.82, fat: 3.4, pro: 4.4, sol: 14.9, col: 3 } }];
+const limitText = t => t.lo == null ? `at most ${t.hi}` : t.hi == null ? `at least ${t.lo.toFixed(t.dp > 1 ? 1 : t.dp)}` : `${t.lo.toFixed(1)} to ${t.hi.toFixed(1)}`;
+const verdict = (t, v) => v == null ? '' : t.lo != null && v < t.lo ? 'Too low' : t.hi != null && v > t.hi ? 'Too high' : '';
+const show = (t, v) => v == null ? '' : v.toFixed(t.dp);
+const PREV = { 'S-4182|fat': 'Last five: 3.3, 3.4, 3.2, 3.5, 3.3', 'S-4185|col': 'Last five: 1, 0, 4, 2, 3', 'S-4186|ph': 'Last five: 4.29, 4.31, 4.35, 4.28, 4.33' };
+let L, okd, own, released, none;
+const total = SAMPLES.length * TESTS.length;
+function draw(focus) {
+  const open = L.filter(x => !x.d).length, again = L.filter(x => x.d === 'again'), n = total - L.length, hold = [...new Set(again.map(x => x.s.id))], can = SAMPLES.length - hold.length;
+  $('#h').textContent = released ? `${released} reports released` : open ? `${open} ${open === 1 ? 'result needs' : 'results need'} a decision` : okd ? 'All results are checked' : L.length ? 'The rest is inside the limits' : 'Everything is inside the limits';
+  $('#lead').textContent = `Worksheet 318, natural yoghurt. ${own ? 'Typed by you' : 'Typed by Tom Achterberg'}.`;
+  $('#own').hidden = !own;
+  $('#look').innerHTML = L.map((x, k) => { const id = `${x.s.id}, ${x.t.name}`; return `<li class="${x.d ? 'done' : ''}"><span class="ui-two ui-two--wrap"><span><b class="ui-num">${x.s.id}</b> ${x.t.name}</span><small>${esc(x.s.name)}, ${x.s.batch}<br>${PREV[x.s.id + '|' + x.t.id]}</small></span>
+    <span class="val"><span class="big ui-num">${show(x.t, x.v)} ${x.t.unit}</span><br><span class="ui-small ui-muted">${verdict(x.t, x.v)}, limit ${limitText(x.t)}</span></span>
+    ${x.d ? `<span class="act one ui-row"><span><i data-ui-icon="${x.d === 'again' ? 'refresh' : 'check'} sm"></i> ${x.d === 'again' ? 'Test again' : 'Accepted'}</span>${released ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-u="${k}" aria-label="Undo for ${id}">Undo</button>`}</span>` : x.ask ? '' : `<span class="act ui-row"><button class="ui-btn" data-again="${k}" ${own ? 'disabled' : ''} aria-label="Test again: ${id}">Test again</button><button class="ui-btn" data-acc="${k}" ${own ? 'disabled' : ''} aria-label="Accept ${id}">Accept</button></span>`}
+    ${x.ask ? `<form class="whyr" data-form="${k}"><div class="ui-field"><label class="ui-label" for="r${k}">Why is it right?</label><input class="ui-input" id="r${k}" placeholder="Measured twice, same value"></div><button class="ui-btn ui-btn--primary ui-btn--lg">Accept ${show(x.t, x.v)} ${x.t.unit}</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-u="${k}">Cancel</button></form>` : x.d === 'ok' ? `<span class="ui-small ui-muted" style="grid-column:1/-1">Your note on the report: ${esc(x.why)}</span>` : ''}</li>`; }).join('');
+  $('#okh').innerHTML = okd ? `<span class="ui-row"><i data-ui-icon="check"></i>${n} inside the limits, accepted</span>` : `${n} results are inside the limits`;
+  $('#all').hidden = okd && !!released; $('#all').disabled = own; $('#all').textContent = okd ? 'Undo' : `Accept all ${n}`; $('#all').className = 'ui-btn' + (okd ? ' ui-btn--ghost' : own ? '' : ' ui-btn--primary');
+  const ready = !open && okd && !own, r = $('#rel');
+  r.hidden = !!released || !can; r.className = 'ui-btn ui-btn--lg' + (ready ? ' ui-btn--primary' : ''); r.disabled = !ready; r.textContent = `Release ${can} ${can === 1 ? 'report' : 'reports'}`;
+  $('#why').innerHTML = released ? `Sent to quality@wattlecreek.example. ${hold.length ? `${hold.join(' and ')} ${hold.length > 1 ? 'wait' : 'waits'} for the new test.` : ''}` : own ? '' : !ready ? (open ? 'Possible when every result has a decision' : `Accept the ${n} first`) : !can ? 'Every sample waits for a new test' : hold.length ? `${hold.join(' and ')} ${hold.length > 1 ? 'wait' : 'waits'} for the new test` : 'They go to Wattle Creek Dairy at once';
+  if (focus) $(focus)?.focus({ preventScroll: true });
+}
+$('#tab').innerHTML = `<thead><tr><th class="is-pin">Sample</th>${TESTS.map(t => `<th class="is-num">${t.name}</th>`).join('')}</tr></thead><tbody>${SAMPLES.map(s => `<tr><td class="is-pin ui-num">${s.id}</td>${TESTS.map(t => `<td class="is-num">${show(t, s.r[t.id])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+$('#see').onclick = e => { const b = $('#tablebox'); b.hidden = !b.hidden; e.currentTarget.setAttribute('aria-expanded', !b.hidden); e.currentTarget.textContent = b.hidden ? 'See them' : 'Hide them'; };
+const nextFocus = () => { const k = L.findIndex(x => !x.d); return k >= 0 ? `[data-again="${k}"]` : okd ? '#rel' : '#all'; };
+$('#look').onclick = e => { const b = e.target.closest('button'); if (!b) return; const { again, acc, u } = b.dataset;
+  if (again) { L[again].d = 'again'; ui.say('Marked to test again'); draw(nextFocus()); ui.settle($('#look')); } if (acc) { L[acc].ask = true; draw(`#r${acc}`); } if (u) { Object.assign(L[u], { d: '', ask: false }); draw(`[data-again="${u}"]`); } };
+$('#look').onsubmit = e => { e.preventDefault(); const k = e.target.dataset.form, i = $('input', e.target); if (!i.value.trim()) { i.setAttribute('aria-invalid', 'true'); return i.focus(); } Object.assign(L[k], { d: 'ok', ask: false, why: i.value.trim() }); draw(nextFocus()); };
+$('#all').onclick = () => { okd = !okd; draw(okd ? nextFocus() : '#all'); if (okd) ui.settle($('.fin')); };
+$('#rel').onclick = () => { released = SAMPLES.length - new Set(L.filter(x => x.d === 'again').map(x => x.s.id)).size; draw(); $('#h').tabIndex = -1; $('#h').style.outline = 0; $('#h').focus(); scrollTo(0, 0);
+  ui.toast(`${released} reports go out in a minute`, { action: 'Undo', ms: 10000, onAction() { released = 0; draw('#rel'); } }); };
+$('#ask').onclick = e => { e.currentTarget.outerHTML = '<span class="ui-small">Priya has been asked</span>'; };
+document.addEventListener('ui:state', () => { const s = ui.state; own = s === 'own-results'; okd = released = 0;
+  L = s === 'all-inside' ? [] : SAMPLES.flatMap(x => TESTS.filter(t => verdict(t, x.r[t.id])).map(t => ({ s: x, t, v: x.r[t.id] })));
+  if (s === 'ready' || s === 'released') { Object.assign(L[0], { d: 'ok', why: 'Measured twice, same value' }); L[1].d = 'again'; Object.assign(L[2], { d: 'ok', why: 'Tub was opened by the customer' }); okd = true; } if (s === 'released') released = 5; draw(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weigh loose items yourself</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .kiosk { width: 100%; max-width: 1100px; margin: 0 auto; min-height: 560px; border: 1px solid var(--line-press); border-radius: 20px; background: var(--surface); overflow: hidden; display: grid; } .kiosk > * { min-width: 0; }
+  .kiosk .ui-btn { border-radius: 14px; } .kiosk .ui-btn--xl { min-height: 60px; font-size: var(--fs-16); } .kiosk h1, .kiosk h2 { margin: 0; }
+  .art { width: 48px; height: 48px; flex: none; display: block; }
+  .try { width: 100%; max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .try > span { flex: 0 0 auto; margin-right: 4px; font-size: var(--fs-13); color: var(--text-muted); } .try .art { width: 28px; height: 28px; margin-left: -6px; }
+  @media (max-width: 720px) { .try > span { flex-basis: 100%; } .kiosk { border-radius: 14px; } }
+  .kiosk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .plate { display: grid; align-content: center; justify-items: center; gap: 4px; padding: 28px; background: var(--surface-2); text-align: center; } .plate .art { width: 210px; height: 210px; } .plate .kg { font-size: 56px; line-height: 64px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .plate .none { width: 210px; height: 210px; display: grid; place-content: center; justify-items: center; border: 2px dashed var(--line-field); border-radius: 50%; } .plate .none .ui-icon { width: 56px; height: 56px; } .plate p { margin: 0; min-height: 22px; color: var(--text-muted); }
+  .do { padding: 32px; display: flex; flex-direction: column; gap: 18px; justify-content: center; } .do h1 { font-size: 28px; line-height: 34px; letter-spacing: -.01em; } .do p { margin: 0; color: var(--text-muted); font-size: var(--fs-16); } .do .ui-btn--primary { height: 76px; font-size: var(--fs-20); }
+  .price { font-size: 88px; line-height: 92px; font-weight: var(--fw-strong); letter-spacing: -.04em; font-variant-numeric: tabular-nums; } .minor { display: flex; flex-wrap: wrap; gap: 10px; } .minor .ui-btn { flex: 1 1 160px; }
+  .guess { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .guess button { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 100px; padding: 12px; border: 1px solid var(--line-press); border-radius: 14px; background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-16); font-weight: var(--fw-strong); text-align: left; cursor: pointer; } .guess button:hover { background: var(--wash-1); } .guess button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; } .guess .art { width: 64px; height: 64px; } .guess small { display: block; font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 720px) { .kiosk { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; } .plate { grid-template-columns: 96px auto; column-gap: 16px; justify-content: center; padding: 16px; } .plate .art, .plate .none { width: 96px; height: 96px; grid-row: 1 / 3; } .plate .none .ui-icon { width: 32px; height: 32px; } .plate .kg { font-size: 40px; line-height: 44px; align-self: end; } .plate p { align-self: start; text-align: left; } .plate .kg { justify-self: start; } .plate p { justify-self: start; } .do { padding: 20px 16px; } .price { font-size: 64px; line-height: 68px; } .guess { gap: 8px; } .guess button { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; } .guess .art { width: 48px; height: 48px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide"><div class="kiosk"><div class="plate"><div id="pic" style="display:contents"></div><output class="kg" id="kg"></output><p id="st" role="status"></p></div><div class="do" id="do"></div></div><div class="try" id="try"><span>Try it: on the scale</span><button class="ui-btn" data-w="banana">Bananas</button><button class="ui-btn" data-w="tomato">Tomatoes</button><button class="ui-btn" data-w="lemon">Lemons</button><button class="ui-btn" data-w="">Take it off</button></div></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  const mix = (c, n) => `color-mix(in oklab, var(${c}) ${n}%, var(--surface))`, LN = 'stroke="var(--text)" stroke-width="1.600" stroke-linejoin="round" stroke-linecap="round"';
+  const ART = {
+    milk: `<path d="M15 16l4-9h10l4 9v26H15z" fill="${mix('--c1', 12)}" ${LN}/><path d="M15 24h18v10H15z" fill="${mix('--c1', 70)}"/><path d="M15 16h18" fill="none" ${LN}/>`,
+    bread: `<path d="M7 24c0-8 8-12 17-12s17 4 17 12c0 3-2 4-3 5v8H10v-8c-1-1-3-2-3-5z" fill="${mix('--c4', 55)}" ${LN}/><path d="M18 18l4 7M26 18l4 7" fill="none" ${LN}/>`,
+    eggs: `<g fill="${mix('--c2', 22)}" ${LN}><ellipse cx="14" cy="22" rx="5" ry="7"/><ellipse cx="24" cy="22" rx="5" ry="7"/><ellipse cx="34" cy="22" rx="5" ry="7"/></g><path d="M5 24h38l-3 14H8z" fill="${mix('--text', 22)}" ${LN}/>`,
+    rice: `<path d="M12 8h24l-2 5c4 8 4 18 2 29H12c-2-11-2-21 2-29z" fill="${mix('--c6', 25)}" ${LN}/><rect x="16" y="20" width="16" height="13" rx="2" fill="var(--surface)" ${LN}/>`,
+    wine: `<path d="M21 5h6v11c0 3 5 4 5 10v17H16V26c0-6 5-7 5-10z" fill="${mix('--c5', 65)}" ${LN}/><path d="M16 28h16v9H16z" fill="var(--surface)" ${LN}/>`,
+    soap: `<path d="M20 6h9M23 6v6M18 12h12v5c3 2 4 4 4 8v18H14V25c0-4 1-6 4-8z" fill="${mix('--c6', 45)}" ${LN}/>`,
+    banana: `<path d="M10 9c-2 15 7 28 27 30 3 0 4-3 2-5-12-3-20-11-24-25-1-2-5-2-5 0z" fill="${mix('--c4', 70)}" ${LN}/><path d="M16 9c3 10 10 18 22 21" fill="none" ${LN}/>`,
+    tomato: `<circle cx="24" cy="27" r="15" fill="${mix('--bad', 65)}" ${LN}/><path d="M24 14l-7 3 4 1-1 5 4-4 4 4-1-5 4-1zM24 14V8" fill="${mix('--c6', 80)}" ${LN}/>`,
+    apple: `<path d="M24 16c-6-4-15-2-15 9 0 9 7 17 11 17 2 0 2-1 4-1s2 1 4 1c4 0 11-8 11-17 0-11-9-13-15-9z" fill="${mix('--c6', 50)}" ${LN}/><path d="M24 16c0-4 1-7 4-9" fill="none" ${LN}/>`,
+    potato: `<path d="M9 26c0-9 9-14 18-13 9 0 14 7 12 15-2 9-11 12-19 11-7 0-11-6-11-13z" fill="color-mix(in oklab, var(--c4) 45%, var(--surface-2))" ${LN}/><path d="M18 23h.1M27 20h.1M31 29h.1M20 32h.1" stroke-width="3" ${LN}/>`,
+    lemon: `<path d="M6 24c3-1 7-12 18-12s15 11 18 12c-3 1-7 12-18 12S9 25 6 24z" fill="${mix('--c4', 45)}" ${LN}/>`,
+    onion: `<path d="M24 7c0 7 14 9 14 20 0 8-7 13-14 13s-14-5-14-13C10 16 24 14 24 7z" fill="${mix('--c5', 30)}" ${LN}/><path d="M24 14c-6 8-6 18 0 26M24 14c6 8 6 18 0 26" fill="none" ${LN}/>`
+  };
+  const art = (k) => `<svg class="art" viewBox="0 0 48 48" aria-hidden="true">${ART[k]}</svg>`;
+  const F = { banana: ['Bananas', 3.9], tomato: ['Tomatoes', 6.9], apple: ['Green apples', 4.5], potato: ['Potatoes', 2.8], onion: ['Red onions', 3.2], lemon: ['Lemons', 0.8, 'each'] }, KG = { banana: .842, tomato: .515, lemon: .312 }, NEAR = { banana: ['banana', 'lemon', 'potato', 'apple'], tomato: ['tomato', 'apple', 'onion', 'potato'], lemon: ['lemon', 'banana', 'potato', 'apple'] };
+  let on = S === 'empty-scale' ? '' : S === 'by-piece' ? 'lemon' : 'banana', kg = KG[on] || 0, item = ['which-item', 'all-items', 'empty-scale', 'moving'].includes(S) ? '' : on, box = S === 'own-container' ? .12 : 0, n = 3, all = S === 'all-items', still = S !== 'moving', t, added = 0; if (S === 'too-light') kg = .004;
+  const net = () => Math.max(0, kg - box), cost = () => F[item][2] ? n * F[item][1] : Math.round(net() * F[item][1] * 100) / 100, w = (x) => `${x.toFixed(3)} kg`;
+  function plate() { $('pic').innerHTML = on ? art(on) : `<div class="none">${ui.icon('arrow-down')}</div>`; $('kg').textContent = w(net()); $('st').textContent = !on ? 'The scale is empty' : !still ? 'Hold still' : box ? `Without your container, ${w(box)}` : ''; }
+  function draw(focus) {
+    plate(); const d = $('do'), li = (k) => `<button data-k="${k}">${art(k)}<span>${F[k][0]}<small>${ui.money(F[k][1])} ${F[k][2] || 'per kg'}</small></span></button>`;
+    if (!on) d.innerHTML = `<h1>${added ? 'Added. Put the next thing on the scale' : 'Put your fruit or vegetables on the scale'}</h1><p>One kind at a time.</p>`;
+    else if (kg < .01) d.innerHTML = '<h1>Too light to weigh</h1><p>Put more on the scale, or ask us to weigh it by hand.</p><button class="ui-btn ui-btn--xl" data-a="help">Get help</button>';
+    else if (!item) d.innerHTML = `<h1>What is it?</h1><div class="guess">${(all ? Object.keys(F) : NEAR[on]).map(li).join('')}</div>${all ? '' : '<button class="ui-btn ui-btn--xl" data-a="all">Something else</button>'}`;
+    else if (F[item][2]) d.innerHTML = `<h1>${F[item][0]}</h1><div class="price" id="pr">${ui.money(cost())}</div><p>${ui.money(F[item][1])} each. How many?</p><div class="minor" role="group" aria-label="How many"><button class="ui-btn ui-btn--xl" data-n="-1" aria-label="One fewer" ${n < 2 ? 'disabled' : ''}>${ui.icon('minus')}</button><output style="align-self:center;min-width:40px;text-align:center;font-size:24px;font-weight:600">${n}</output><button class="ui-btn ui-btn--xl" data-n="1" aria-label="One more">${ui.icon('plus')}</button></div><button class="ui-btn ui-btn--primary" data-a="add">Add to my items</button><button class="ui-btn ui-btn--xl" data-a="other">Not ${F[item][0].toLowerCase()}</button>`;
+    else d.innerHTML = `<h1>${F[item][0]}</h1><div class="price" id="pr">${ui.money(cost())}</div><p id="how">${w(net())} at ${ui.money(F[item][1])} per kg</p><button class="ui-btn ui-btn--primary" data-a="add" ${still ? '' : 'disabled'}>Add to my items</button><div class="minor"><button class="ui-btn ui-btn--xl" data-a="other">Not ${F[item][0].toLowerCase()}</button><button class="ui-btn ui-btn--xl ui-btn--toggle" data-a="box" aria-pressed="${!!box}">I use my own container</button></div>`;
+    $('try').querySelectorAll('button').forEach((b) => { b.disabled = b.dataset.w === on; }); if (focus) (d.querySelector(focus) || d.querySelector('button'))?.focus();
+  }
+  function put(k) { clearInterval(t); on = k; item = ''; all = false; box = 0; n = 3; if (!k) { kg = 0; still = true; return draw(); } still = false; let i = 0; const end = KG[k]; kg = end * .6; draw(); t = setInterval(() => { i++; kg = i > 7 ? end : end * (1 + Math.sin(i * 1.9) * .3 / i); if (i > 7) { still = true; clearInterval(t); } if (item && still) draw(); else { plate(); if (item && $('pr') && !F[item][2]) { $('pr').textContent = ui.money(cost()); $('how').textContent = `${w(net())} at ${ui.money(F[item][1])} per kg`; } } }, 130); }
+  $('try').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { put(b.dataset.w); if (b.disabled) $('try').querySelector('button:not(:disabled)').focus(); } });
+  $('do').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k) { item = b.dataset.k; draw('[data-a="add"]'); return ui.settle($('do')); } if (b.dataset.n) { n = Math.max(1, Math.min(50, n + +b.dataset.n)); return draw(`[data-n="${b.dataset.n}"]:not(:disabled)`); }
+    const a = b.dataset.a; if (a === 'all') { all = true; draw('button'); } if (a === 'other') { item = ''; all = false; draw('button'); } if (a === 'box') { box = box ? 0 : .12; draw('[data-a="box"]'); } if (a === 'help') ui.toast('Help is coming', { at: 'top center' });
+    if (a === 'add') { const was = [on, kg, item, box, n], txt = `${F[item][0]}, ${ui.money(cost())}, added`; added++; clearInterval(t); on = ''; kg = 0; item = ''; box = 0; draw(); $('try').querySelector('button:not(:disabled)').focus(); ui.toast(txt, { kind: 'good', at: 'top center', action: 'Undo', onAction() { [on, kg, item, box, n] = was; added--; draw(); } }); } });
+  draw();
+});
+</script>
+</body>
+</html>

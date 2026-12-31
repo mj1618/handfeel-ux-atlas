@@ -682,7 +682,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | In-game chat box `in-game-chat-box` | component | 18 | mapped |  | 0 of 0 | Words between players, by channel |
 | In-game overlay `in-game-overlay` | component | 18 | built | `game-launchers` | 4 of 4 | Friends, web and recording over any game |
 | Insert effects rack `insert-effects-rack` | component | 18 | built | `synths-and-sound-effects` | 1 of 1 | Effects in order, each with on and off |
-| Insert or overwrite switch `insert-or-overwrite-mode` | element | 18 | mapped |  | 0 of 2 | Says if a clip put on the timeline pushes others back or covers what is there |
+| Insert or overwrite switch `insert-or-overwrite-mode` | element | 18 | built | `film-timeline-editing` | 2 of 2 | Says if a clip put on the timeline pushes others back or covers what is there |
 | Interaction prompt `interaction-prompt` | component | 18 | built | `game-screens` | 1 of 4 | Which button does what here |
 | Interference check `interference-check` | component | 18 | built | `putting-machine-parts-together` | 2 of 2 | List and colour places where parts collide |
 | Jigsaw board `jigsaw-board` | component | 18 | built | `jigsaw-and-tile-puzzles` | 2 of 2 | Drag and turn pieces |
@@ -714,70 +714,70 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Motion path `motion-path` | component | 18 | mapped |  | 0 of 0 | The line a thing moves along, on the canvas |
 | Motion tracking `motion-tracking` | component | 18 | mapped |  | 0 of 0 | Follow a thing so words stick to it |
 | Name entry `name-entry` | component | 18 | reviewed | `daisywheel-text-entry` | 0 of 2 | Type a name with few buttons |
-| Noise reduction preview `noise-reduction-preview` | component | 18 | mapped |  | 0 of 0 | Full-size window while cleaning grain |
+| Noise reduction preview `noise-reduction-preview` | component | 18 | built | `raw-photo-developing` | 2 of 2 | Full-size window while cleaning grain |
 | Note highway `note-highway` | component | 18 | mapped |  | 0 of 0 | Notes travel to a line; hit them in time |
 | Object counter by photo `object-counter-by-photo` | component | 18 | mapped |  | 0 of 0 | Counts the same things in a picture; correct by tapping |
 | Objective complete banner `objective-complete-banner` | component | 18 | mapped |  | 0 of 0 | Goal done, next goal |
 | Odds table and button `odds-table-and-button` | component | 18 | mapped |  | 0 of 2 | Prices of outcomes that change and lock |
 | On-picture adjustment `on-picture-adjustment` | component | 18 | mapped |  | 0 of 0 | Drag on a spot to change the slider that belongs to it |
 | Overlay and alert editor for streams `overlay-and-alert-editor-for-streams` | component | 18 | mapped |  | 0 of 0 | Place chat and thank-you messages over the picture |
-| Palette editor for indexed colour `palette-editor-for-indexed-colour` | component | 18 | mapped |  | 0 of 0 | A fixed list of colours the picture may use |
+| Palette editor for indexed colour `palette-editor-for-indexed-colour` | component | 18 | built | `limited-colour-palettes` | 3 of 3 | A fixed list of colours the picture may use |
 | Panorama stitching `panorama-stitching` | component | 18 | mapped |  | 0 of 0 | Join shots into a wide one |
 | Parking sign explainer `parking-sign-explainer` | component | 18 | mapped |  | 0 of 0 | Reads a sign and says if you may park |
-| Party frames `party-frames` | component | 18 | mapped |  | 0 of 0 | Life and state of team mates |
+| Party frames `party-frames` | component | 18 | built | `team-play-in-games` | 2 of 2 | Life and state of team mates |
 | Patch notes page `patch-notes-page` | page | 18 | reviewed | `changelog-pages` | 0 of 0 | All changes, by figure or part |
 | Patchbay `patchbay` | component | 18 | mapped |  | 0 of 0 | Grid or cables that join outputs to inputs |
-| Photo mode `photo-mode` | screen | 18 | mapped |  | 0 of 0 | Freeze the game and take a picture |
+| Photo mode `photo-mode` | screen | 18 | built | `game-replays-and-spectating` | 1 of 1 | Freeze the game and take a picture |
 | Photo stack `photo-stack` | component | 18 | mapped |  | 0 of 0 | Near-identical shots folded under one |
 | Picture in picture layout `picture-in-picture-layout` | component | 18 | mapped |  | 0 of 0 | Several films in one frame |
-| Pipe and instrument drawing `pipe-and-instrument-drawing` | screen | 18 | mapped |  | 0 of 2 | A plant drawn with standard signs |
+| Pipe and instrument drawing `pipe-and-instrument-drawing` | screen | 18 | built | `technical-schematics` | 4 of 4 | A plant drawn with standard signs |
 | Pitch correction editor `pitch-correction-editor` | component | 18 | mapped |  | 0 of 0 | Sung notes as shapes to drag |
 | Play time limits for children `play-time-limits-for-children` | component | 18 | built | `parental-controls` | 1 of 1 | How long a child may play, and a warning before the end |
-| Point cloud viewer `point-cloud-viewer` | screen | 18 | mapped |  | 0 of 0 | Turn and colour millions of scanned points |
+| Point cloud viewer `point-cloud-viewer` | screen | 18 | built | `3d-view-modes` | 2 of 2 | Turn and colour millions of scanned points |
 | Practice mode `practice-mode` | screen | 18 | mapped |  | 0 of 0 | Try moves with numbers shown |
-| Pressure curve editor `pressure-curve-editor` | component | 18 | mapped |  | 0 of 0 | Bend a curve until the pen feels right |
+| Pressure curve editor `pressure-curve-editor` | component | 18 | built | `drawing-tablet-settings` | 3 of 3 | Bend a curve until the pen feels right |
 | Previous view `previous-view` | element | 18 | mapped |  | 0 of 0 | Go back to the part and zoom of a drawing seen before |
 | Pronunciation editor `pronunciation-editor` | component | 18 | mapped |  | 0 of 0 | Tell a voice how to say a name |
 | Property measure from air `property-measure-from-air` | component | 18 | mapped |  | 0 of 0 | Trace a lawn or roof to get a price |
-| Quick chat `quick-chat` | component | 18 | mapped |  | 0 of 2 | Ready phrases while playing |
-| Raw photo developing `raw-photo-developing` | screen | 18 | mapped, brief ready |  | 0 of 0 | Edit full camera data with profile and noise settings |
+| Quick chat `quick-chat` | component | 18 | built | `team-play-in-games` | 3 of 4 | Ready phrases while playing |
+| Raw photo developing `raw-photo-developing` | screen | 18 | built | `raw-photo-developing` | 1 of 1 | Edit full camera data with profile and noise settings |
 | Reading speed warning `reading-speed-warning` | component | 18 | mapped |  | 0 of 0 | Marks captions too fast or too long to read |
 | Render window `render-window` | component | 18 | mapped |  | 0 of 0 | The finished picture forms bit by bit with time left |
-| Replay viewer `replay-viewer` | screen | 18 | mapped |  | 0 of 0 | Watch a game again with a time bar |
+| Replay viewer `replay-viewer` | screen | 18 | built | `game-replays-and-spectating` | 3 of 3 | Watch a game again with a time bar |
 | Resource bar `resource-bar` | component | 18 | mapped |  | 0 of 0 | What you own and how fast it grows |
 | Sampler editor `sampler-editor` | component | 18 | built | `spinning-loop-reels` | 0 of 0 | Spread recordings over keys |
 | Screen capture picker `screen-capture-picker` | component | 18 | built | `screenshot-tools` | 1 of 4 | Choose window, area or whole screen to grab |
 | Selection filter `selection-filter` | component | 18 | mapped |  | 0 of 0 | Tick which kinds of things a click may choose |
 | Server browser `server-browser` | screen | 18 | built | `multiplayer-lobbies` | 1 of 1 | Find a room by map, players and delay |
 | Session recording timeline `session-recording-timeline` | component | 18 | built | `video-recording` | 1 of 1 | Marks on a running recording to keep a part |
-| Setlist and stage prompt `setlist-and-stage-prompt` | component | 18 | mapped |  | 0 of 0 | Songs in order with big words |
+| Setlist and stage prompt `setlist-and-stage-prompt` | component | 18 | built | `setlists-and-stage-plots` | 4 of 4 | Songs in order with big words |
 | Sliding tile puzzle `sliding-tile-puzzle` | component | 18 | mapped |  | 0 of 0 | Slide to put in order |
-| Snow report and piste status `snow-report-and-piste-status` | page | 18 | mapped |  | 0 of 1 | Snow depth, new snow, open lifts and slopes |
+| Snow report and piste status `snow-report-and-piste-status` | page | 18 | built | `snow-surf-and-sun-forecasts` | 2 of 2 | Snow depth, new snow, open lifts and slopes |
 | Song sections lane `song-sections-lane` | component | 18 | mapped |  | 0 of 0 | Coloured blocks for verse and chorus |
-| Source and program monitors `source-and-program-monitors` | layout | 18 | mapped |  | 0 of 0 | Raw clip on one side, the edit on the other |
+| Source and program monitors `source-and-program-monitors` | layout | 18 | built | `film-timeline-editing` | 1 of 1 | Raw clip on one side, the edit on the other |
 | Species sightings map `species-sightings-map` | page | 18 | mapped |  | 0 of 0 | Where animals or plants were seen or move |
-| Spectator view `spectator-view` | screen | 18 | mapped |  | 0 of 0 | Watch others play |
+| Spectator view `spectator-view` | screen | 18 | built | `game-replays-and-spectating` | 2 of 2 | Watch others play |
 | Spectrum analyser `spectrum-analyser` | component | 18 | mapped |  | 0 of 0 | Live curve from low to high |
-| Spot colour library `spot-colour-library` | component | 18 | mapped |  | 0 of 0 | Search printed ink codes |
+| Spot colour library `spot-colour-library` | component | 18 | built | `limited-colour-palettes` | 3 of 3 | Search printed ink codes |
 | Spot the difference `spot-the-difference` | screen | 18 | mapped |  | 0 of 0 | Two pictures, press what is not the same |
 | Spring settings `spring-settings` | component | 18 | mapped |  | 0 of 0 | Set a bouncy movement by feel |
 | Stabilise footage control `stabilise-footage-control` | component | 18 | mapped |  | 0 of 0 | Steady a shaky shot, seeing what is cropped |
-| Stage plot `stage-plot` | component | 18 | mapped |  | 0 of 0 | Where people, amps and microphones stand |
-| Stress result view `stress-result-view` | component | 18 | mapped |  | 0 of 0 | A model coloured by strain with a scale |
-| Sun position and golden hour `sun-position-and-golden-hour` | component | 18 | mapped |  | 0 of 0 | Where the sun rises and sets |
-| Surf and tide forecast `surf-and-tide-forecast` | page | 18 | mapped |  | 0 of 2 | Waves, wind and water height by hour |
-| Symbol chooser `symbol-chooser` | component | 18 | mapped |  | 0 of 0 | Search parts with drawing and preview |
-| Tablet button setup `tablet-button-setup` | component | 18 | mapped |  | 0 of 0 | Give the pen and tablet buttons their jobs |
-| Take picker `take-picker` | component | 18 | mapped |  | 0 of 1 | Several takes in one place, choose the best |
+| Stage plot `stage-plot` | component | 18 | built | `setlists-and-stage-plots` | 2 of 2 | Where people, amps and microphones stand |
+| Stress result view `stress-result-view` | component | 18 | built | `3d-view-modes` | 2 of 2 | A model coloured by strain with a scale |
+| Sun position and golden hour `sun-position-and-golden-hour` | component | 18 | built | `snow-surf-and-sun-forecasts` | 3 of 3 | Where the sun rises and sets |
+| Surf and tide forecast `surf-and-tide-forecast` | page | 18 | built | `snow-surf-and-sun-forecasts` | 4 of 4 | Waves, wind and water height by hour |
+| Symbol chooser `symbol-chooser` | component | 18 | built | `technical-schematics` | 1 of 1 | Search parts with drawing and preview |
+| Tablet button setup `tablet-button-setup` | component | 18 | built | `drawing-tablet-settings` | 3 of 3 | Give the pen and tablet buttons their jobs |
+| Take picker `take-picker` | component | 18 | built | `film-timeline-editing` | 2 of 2 | Several takes in one place, choose the best |
 | Annotation timeline with layers `tiered-annotation-timeline` | component | 18 | mapped |  | 0 of 2 | Write what is said or done in rows by speaker or subject, each piece tied to a stretch of time |
 | Tile map editor `tile-map-editor` | screen | 18 | built | `level-and-game-editors` | 1 of 1 | Paint ground and walls by layer |
-| Track header `track-header` | component | 18 | mapped |  | 0 of 0 | Name, mute, lock and height of a track |
+| Track header `track-header` | component | 18 | built | `film-timeline-editing` | 1 of 1 | Name, mute, lock and height of a track |
 | Trading card scanner `trading-card-scanner` | component | 18 | mapped |  | 0 of 0 | A photo of a card gives its name and price |
 | Turn status banner `turn-status-banner` | component | 18 | mapped |  | 0 of 0 | Whose turn it is and what must be done |
 | Upgrade and enchant screen `upgrade-and-enchant-screen` | screen | 18 | mapped |  | 0 of 0 | Make a thing better, with cost and odds |
 | Variable width stroke `variable-width-stroke` | component | 18 | mapped |  | 0 of 0 | Pull a line thicker or thinner along its length |
-| Viewport shading switch `viewport-shading-switch` | component | 18 | mapped |  | 0 of 0 | How the space is drawn while working |
-| Virtual copies `virtual-copies` | component | 18 | mapped |  | 0 of 0 | Several edits of one picture without copying the file |
+| Viewport shading switch `viewport-shading-switch` | component | 18 | built | `3d-view-modes` | 2 of 2 | How the space is drawn while working |
+| Virtual copies `virtual-copies` | component | 18 | built | `raw-photo-developing` | 2 of 2 | Several edits of one picture without copying the file |
 | Virtual tour editor `virtual-tour-editor` | screen | 18 | mapped |  | 0 of 0 | Join round photos with arrows |
 | Warp and liquify `warp-and-liquify` | component | 18 | mapped |  | 0 of 0 | Push and bend parts of a picture |
 | Waypoint editor `waypoint-editor` | component | 18 | mapped |  | 0 of 0 | Add named marks to a route |

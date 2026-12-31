@@ -71,3 +71,4 @@ The picture is on top without lines. Below it the labels in two columns with the
 
 - [Key bindings list](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/key-bindings-list.md): A list of actions with their keys; press one, then press the key you want instead.
 - [Controller button hints](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/button-hints.md) in Game screens: Shows the sign of the button on the device in your hands, and changes when you pick up another.
+- Alternative to [Buttons on a picture of the tablet (express keys)](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tablet-settings/buttons-on-a-picture.md) in Pen and drawing tablet settings: The tablet and pen are drawn with a label at each button. Press a label to give it another job.

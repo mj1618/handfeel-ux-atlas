@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USSD menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.stage { min-height: 100vh; min-height: 100dvh; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 320px); gap: 24px 56px; justify-content: center; align-content: center; align-items: center; padding: 32px; }
+.scr { border: 1px solid var(--line-press); border-radius: 28px; padding: 28px; min-height: 540px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; background: var(--surface); }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.keys button { height: 76px; border: 1px solid var(--line-press); border-radius: 20px; background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-24); font-weight: var(--fw-medium); cursor: pointer; touch-action: manipulation; }
+.keys button:hover { background: var(--wash-1); } .keys button:active, .keys button.hit { background: var(--wash-3); }
+@media (max-width: 860px) { .stage { grid-template-columns: minmax(0, 440px); padding: 16px; gap: 16px; align-content: start; } .scr { min-height: 0; padding: 20px; border-radius: 20px; } .keys { gap: 8px; } .keys button { height: 56px; border-radius: 14px; } }
+.msg { white-space: pre-line; margin: 0; font-size: 20px; line-height: 1.5; flex: 1; outline: 0; }
+.dial { font-size: 32px; font-weight: var(--fw-medium); text-align: center; margin: auto; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.reply { display: grid; gap: 12px; }
+.reply output { display: block; border-bottom: 2px solid var(--line-field); min-height: 40px; font-size: var(--fs-24); line-height: 40px; font-variant-numeric: tabular-nums; }
+.reply .ui-row > * { flex: 1; }
+@media (max-width: 860px) { .msg { font-size: 18px; min-height: 216px; } .dial { font-size: 28px; min-height: 100px; display: grid; align-items: center; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="scr" aria-label="Phone screen" id="scr"></section>
+  <section class="keys" id="keys" aria-label="Keypad"></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+function keypad(el, press) {
+  el.innerHTML = [...'123456789*0#'].map(k => `<button type="button" data-key="${k}" aria-label="${{ '*': 'Star', '#': 'Hash' }[k] || k}">${k}</button>`).join('');
+  el.addEventListener('click', e => { const b = e.target.closest('[data-key]'); if (b) press(b.dataset.key); });
+  addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey || e.key.length > 1) return; const b = $(`[data-key="${CSS.escape(e.key)}"]`, el); if (!b) return; e.preventDefault(); b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 140); press(e.key); });
+}
+// One text per screen, 182 characters at most. "end" closes the session.
+const CODE = '*384#', money = n => `$${(+n).toFixed(2)}`;
+const M = {
+  root: () => ['Northline Power', { 1: ['Power cut', 'cut'], 2: ['My bill', 'bill'], 3: ['Buy credit', 'buy'], 4: ['Send meter reading', 'read'], 5: ['Talk to a person', 'ring'], 9: ['More', 'more'] }],
+  more: () => ['Northline Power', { 6: ['Moving house', 'ring'], 7: ['Last 3 payments', 'last'], 0: ['Back', 'back'] }],
+  cut: () => ['Elm Street has no power. Back by 4:30 pm.', { 1: ['Text me when it is back', 'texted'], 2: ['I live elsewhere', 'ring'], 0: ['Back', 'back'] }],
+  bill: () => ['Bill $84.20, due 12 Jan', { 1: ['Pay it now', 'paybill'], 2: ['More time to pay', 'time'], 0: ['Back', 'back'] }],
+  buy: () => ['Credit for meter 4471', { 1: ['$10', 'ok', 10], 2: ['$25', 'ok', 25], 3: ['$50', 'ok', 50], 4: ['Other amount', 'amount'], 0: ['Back', 'back'] }],
+  amount: () => ['Type the amount in dollars, 5 to 200', { 0: ['Back', 'back'] }, v => v >= 5 && v <= 200 ? ['ok', v] : 'Only 5 to 200 dollars.'],
+  ok: v => [`Buy ${money(v)} credit for meter 4471 from mobile money?`, { 1: [`Pay ${money(v)}`, 'paid', v], 0: ['Back', 'back'] }],
+  paybill: () => ['Pay $84.20 from mobile money?', { 1: ['Pay $84.20', 'billpaid'], 0: ['Back', 'back'] }],
+  read: () => ['Type the 5 digits on your meter', { 0: ['Back', 'back'] }, v => !/^\d{5}$/.test(v) ? 'That is not 5 digits.' : v < 47960 ? 'Less than last time, 47960. Look again.' : ['readok', v]],
+  ring: () => ['We ring this phone within 10 minutes. It is free.', { 1: ['Yes, ring me', 'rings'], 0: ['Back', 'back'] }],
+  last: () => ['12 Dec $25.00\n30 Nov $84.20\n14 Nov $10.00', { 0: ['Back', 'back'] }],
+  paid: v => [`Paid ${money(v)}. It is on meter 4471. The receipt comes as a text.\n\nNext time dial *384*3*${v}#`],
+  billpaid: () => ['Paid $84.20. The receipt comes as a text.'], texted: () => ['Done. You get a text when the power is back.'], time: () => ['Done. You have until 26 Jan.'], readok: v => [`Reading ${v} saved. Your next bill uses it.`], rings: () => ['We ring you within 10 minutes. Keep your phone near.'] };
+const text = (n, v, pre) => { const [t, o] = M[n](v); return `${pre ? pre + '\n' : ''}${t}${o ? '\n' + Object.entries(o).sort((a, b) => (a[0] === '0') - (b[0] === '0') || a[0] - b[0]).map(([k, x]) => `${k} ${x[0]}`).join('\n') : ''}`; };
+const IDLE = 60; // seconds without a key, then the network closes the session
+let on, node, val, buf, pre, back, kept, idle;
+function draw(focus) {
+  const o = on && M[node](val)[1];
+  $('#scr').innerHTML = !on ? `${pre ? `<p class="msg" role="status" style="flex:0 1 auto">${pre}</p>` : ''}<div class="dial" aria-label="Number to dial" role="status">${buf || '<span class="ui-muted ui-small">Type *384#</span>'}</div><div class="reply"><div class="ui-row"><button class="ui-btn ui-btn--xl" id="del" ${buf ? '' : 'disabled'}>Delete</button><button class="ui-btn ui-btn--xl ui-btn--primary" id="go" ${buf ? '' : 'disabled'}><i data-ui-icon="phone"></i>Call</button></div></div>`
+    : `<span class="ui-muted ui-num">*384#</span><p class="msg" id="msg" role="status">${esc(text(node, val, pre))}</p>${o ? `<div class="reply"><output aria-label="Your answer">${buf}</output><div class="ui-row"><button class="ui-btn ui-btn--xl" id="no">Cancel</button><button class="ui-btn ui-btn--xl ui-btn--primary" id="go">Send</button></div></div>` : '<button class="ui-btn ui-btn--xl" id="ok">OK</button>'}`;
+  if (focus) $(focus)?.focus();
+}
+const typed = () => { const o = $('#scr output, #scr .dial'); if (on) o.textContent = buf; else draw(); };
+function press(k) { idle = 0; if (on && !M[node](val)[1]) return; if (buf.length < 16) { buf += k; typed(); } }
+function show(n, v, p = '') { node = n; val = v; pre = p; buf = ''; draw('#go'); if (!M[n](v)[1]) { kept = null; draw('#ok'); } }
+function send() {
+  idle = 0; if (!on) return call(); const b = buf, [, o, read] = M[node](val), x = o[b];
+  if (!b) return show(node, val, 'Type a number, then Send.');
+  if (x) { if (x[1] === 'back') { const [n, v] = back.pop() || ['root']; return show(n, v); } if (node !== 'go') back.push([node, val]); return show(x[1], x[2]); }
+  if (read) { const r = read(b); if (Array.isArray(r)) { back.push([node, val]); return show(...r); } return show(node, val, r); }
+  show(node, val, `There is no ${b}.`);
+}
+function call() { if (buf !== CODE) { pre = `${buf} is not a code we know. Dial *384#`; buf = ''; return draw(); } on = true; idle = 0;
+  if (kept) { const [n, v] = kept; M.go = () => ['Go on where you stopped?', { 1: ['Yes', n, v], 2: ['Main menu', 'root'] }]; back = []; return show('go'); } back = []; show('root'); }
+function close(p) { on = false; pre = p; buf = ''; draw(); }
+$('#scr').addEventListener('click', e => { const id = e.target.closest('button')?.id; if (id === 'go') { send(); ui.settle($('#scr'), 250); } if (id === 'no') { kept = null; close('Closed. Nothing was paid.'); } if (id === 'ok') close(''); if (id === 'del') { buf = buf.slice(0, -1); draw(buf ? '#del' : ''); } });
+addEventListener('keydown', e => { if (e.key === 'Backspace') { e.preventDefault(); buf = buf.slice(0, -1); typed(); } if (e.key === 'Enter' && !e.target.closest('button')) { e.preventDefault(); on && !M[node](val)[1] ? close('') : (on || buf) && send(); } });
+keypad($('#keys'), press);
+setInterval(() => { if (on && M[node](val)[1] && !window.hf?.paused && ++idle >= IDLE) timeout(); }, 1000);
+function timeout() { kept = ['root', 'go'].includes(node) ? null : [node, val]; close('Session ended. Nothing was paid.\nDial *384# to go on.'); }
+document.addEventListener('ui:state', () => { const s = ui.state; on = true; back = []; kept = null; buf = ''; pre = ''; idle = 0;
+  if (s === 'dial') { on = false; buf = CODE; } else if (s === 'confirm') { back = [['root'], ['buy']]; node = 'ok'; val = 25; } else if (s === 'done') { node = 'paid'; val = 25; } else if (s === 'wrong-number') { node = 'root'; pre = 'There is no 8.'; } else if (s === 'timed-out') { node = 'ok'; val = 25; timeout(); return; } else node = 'root'; draw(); });
+</script>
+</body>
+</html>

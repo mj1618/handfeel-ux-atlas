@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specification limits</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 1080px; margin-inline: auto; }
+.lim { width: 100%; border-collapse: collapse; }
+.lim th { text-align: left; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); padding: 0 12px 8px 0; }
+.lim td { border-top: 1px solid var(--line); padding: 12px 12px 12px 0; vertical-align: middle; }
+.lim .v { width: 116px; } .lim .name { width: 150px; } .lim .s { padding-right: 0; }
+.strip { display: block; width: 100%; height: 40px; overflow: visible; }
+.strip .band { fill: color-mix(in oklab, var(--accent) 13%, var(--surface)); }
+.strip .edge { stroke: var(--accent); stroke-width: 2; }
+.strip circle { fill: var(--text-muted); } .strip .out { fill: var(--bad); }
+.say { margin: 2px 0 0; font-size: var(--fs-13); min-height: 18px; color: var(--text-muted); } .say.bad { color: var(--bad); font-weight: var(--fw-medium); }
+.top { max-width: 320px; } .lim .ui-input { width: 100%; }
+.lim .lb { display: none; }
+@media (max-width: 760px) {
+  .lim, .lim tbody { display: block; } .lim thead { display: none; }
+  .lim tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .lim td { border: 0; padding: 0; width: auto; } .lim td.name, .lim td.s { grid-column: 1 / -1; width: auto; }
+  .lim .lb { display: block; font-size: var(--fs-13); color: var(--text-muted); margin-bottom: 4px; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Limits</h1></div></header>
+  <div class="ui-field top"><label class="ui-label" for="prod">Product</label><span class="ui-select"><select id="prod"><option value="nat">Natural yoghurt</option><option value="new">Oat drink (new)</option></select></span></div>
+  <form id="f" novalidate class="ui-stack">
+    <table class="lim"><thead><tr><th>Test</th><th>Lowest</th><th>Highest</th><th id="sh">Last 20 results</th></tr></thead><tbody id="tb"></tbody></table>
+    <div class="ui-savebar" id="bar" hidden><p id="msg"></p><button class="ui-btn" type="button" id="undo">Discard</button><button class="ui-btn ui-btn--primary" id="save">Save as version 4</button></div>
+  </form>
+  <p class="ui-small ui-muted" id="ver" role="status"></p>
+</main>
+<dialog class="ui-dialog" id="from"><form method="dialog" id="ff"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Save new limits</h2></div><div class="ui-dialog__body ui-stack"><ul id="chg" style="margin:0;padding-left:20px"></ul>
+  <div class="ui-field"><label class="ui-label" for="day">Count for samples that arrive from</label><div class="ui-control" data-ui-date id="dbox"><input class="ui-input" id="day" data-value="2026-12-29" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help">Older samples keep the limits they were tested against.</p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save limits</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+// Example limits, made up for this demo
+const TESTS = [
+  { id: 'ph', name: 'pH', unit: '', lo: 4.0, hi: 4.6, dp: 2, days: 0 },
+  { id: 'fat', name: 'Fat', unit: '%', lo: 3.2, hi: 3.8, dp: 1, days: 1 },
+  { id: 'pro', name: 'Protein', unit: '%', lo: 4.0, hi: null, dp: 1, days: 1 },
+  { id: 'sol', name: 'Total solids', unit: '%', lo: 14.0, hi: 16.5, dp: 1, days: 1 },
+  { id: 'col', name: 'Coliforms', unit: 'CFU/g', lo: null, hi: 10, dp: 0, days: 2 }];
+const SAMPLES = [
+  { id: 'S-4181', name: 'Natural yoghurt 1 kg', batch: 'YN-2212', r: { ph: 4.31, fat: 3.5, pro: 4.4, sol: 15.2, col: 2 } },
+  { id: 'S-4182', name: 'Natural yoghurt 1 kg', batch: 'YN-2213', r: { ph: 4.28, fat: 3.1, pro: 4.3, sol: 14.6, col: 1 } },
+  { id: 'S-4183', name: 'Natural yoghurt 1 kg', batch: 'YN-2214', r: { ph: 4.35, fat: 3.4, pro: 4.5, sol: 15.0, col: 0 } },
+  { id: 'S-4184', name: 'Natural yoghurt 5 kg pail', batch: 'YP-0871', r: { ph: 4.40, fat: 3.6, pro: 4.4, sol: 15.4, col: 4 } },
+  { id: 'S-4185', name: 'Natural yoghurt 5 kg pail', batch: 'YP-0872', r: { ph: 4.37, fat: 3.5, pro: 4.2, sol: 15.1, col: 40 } },
+  { id: 'S-4186', name: 'Natural yoghurt 1 kg, tub returned by a customer', batch: 'YN-2198', r: { ph: 3.82, fat: 3.4, pro: 4.4, sol: 14.9, col: 3 } }];
+const limitText = t => t.lo == null ? `at most ${t.hi}` : t.hi == null ? `at least ${t.lo.toFixed(t.dp > 1 ? 1 : t.dp)}` : `${t.lo.toFixed(1)} to ${t.hi.toFixed(1)}`;
+const verdict = (t, v) => v == null ? '' : t.lo != null && v < t.lo ? 'Too low' : t.hi != null && v > t.hi ? 'Too high' : '';
+const show = (t, v) => v == null ? '' : v.toFixed(t.dp);
+const PAST = { ph: [4.28, 4.31, 4.35, 4.4, 4.22, 4.3, 4.33, 4.37, 4.41, 4.25, 4.29, 4.36, 4.44, 4.32, 4.19, 4.38, 4.27, 4.34, 4.3, 4.46], fat: [3.5, 3.3, 3.4, 3.6, 3.5, 3.4, 3.2, 3.5, 3.6, 3.7, 3.3, 3.4, 3.5, 3.2, 3.6, 3.5, 3.1, 3.4, 3.5, 3.6], pro: [4.4, 4.3, 4.5, 4.4, 4.2, 4.6, 4.3, 4.4, 4.1, 4.5, 4.4, 4.3, 4.2, 4.4, 4.5, 4.3, 4.6, 4.4, 4.2, 4.3], sol: [15.2, 14.6, 15, 15.4, 15.1, 14.9, 14.4, 15.3, 15.7, 14.8, 15, 15.2, 16, 14.7, 15.1, 15.5, 14.9, 15.3, 15, 15.6], col: [2, 1, 0, 4, 40, 3, 0, 1, 6, 2, 0, 3, 5, 1, 0, 2, 8, 1, 0, 4] };
+const AX = { ph: [3.7, 4.9], fat: [2.8, 4.2], pro: [3.6, 5], sol: [13, 17.5], col: [0, 45] };
+let saved, version, isNew;
+const f = (t, v) => v == null ? '' : v.toFixed(t.id === 'col' ? 0 : t.id === 'ph' ? 2 : 1);
+const read = i => { const s = i.value.trim().replace(',', '.'); return s === '' ? null : /^\d*\.?\d+$/.test(s) ? +s : NaN; };
+const now = t => ({ lo: read($(`#lo-${t.id}`)), hi: read($(`#hi-${t.id}`)) });
+const outs = (t, l) => PAST[t.id].filter(v => (l.lo != null && v < l.lo) || (l.hi != null && v > l.hi)).length;
+function build() {
+  $('#sh').textContent = isNew ? '' : 'Last 20 results';
+  $('#tb').innerHTML = TESTS.map(t => `<tr><td class="name"><b>${t.name}</b> <span class="ui-muted">${t.unit}</span></td>${['lo', 'hi'].map(k => `<td class="v"><label class="lb" for="${k}-${t.id}">${k === 'lo' ? 'Lowest' : 'Highest'}</label><input class="ui-input ui-input--num" id="${k}-${t.id}" data-t="${t.id}" inputmode="decimal" placeholder="no limit" aria-label="${t.name}, ${k === 'lo' ? 'lowest' : 'highest'}" aria-describedby="s-${t.id}" value="${f(t, saved[t.id][k])}"></td>`).join('')}<td class="s"><svg class="strip" id="g-${t.id}" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"></svg><p class="say" id="s-${t.id}"></p></td></tr>`).join('');
+  TESTS.forEach(draw); bar();
+}
+function draw(t) {
+  const l = now(t), [a, b] = AX[t.id], g = $(`#g-${t.id}`), w = g.clientWidth || 400, x = v => 6 + (Math.min(b, Math.max(a, v)) - a) / (b - a) * (w - 12), say = $(`#s-${t.id}`);
+  const wrong = Number.isNaN(l.lo) || Number.isNaN(l.hi) ? 'Numbers only, for example 3.2' : l.lo != null && l.hi != null && l.lo >= l.hi ? 'The lowest value must be below the highest' : '';
+  ['lo', 'hi'].forEach(k => { const i = $(`#${k}-${t.id}`); if (wrong && (!Number.isNaN(l.lo) && !Number.isNaN(l.hi) || Number.isNaN(l[k]))) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); });
+  if (isNew) { g.innerHTML = ''; g.style.display = 'none'; say.className = 'say' + (wrong ? ' bad' : ''); say.textContent = wrong; return !!wrong; }
+  g.setAttribute('viewBox', `0 0 ${w} 40`);
+  if (!wrong) { const lo = l.lo == null ? 0 : x(l.lo), hi = l.hi == null ? w : x(l.hi), seen = {};
+    g.innerHTML = (l.lo == null && l.hi == null ? '' : `<rect class="band" x="${lo}" y="2" width="${Math.max(0, hi - lo)}" height="36"/>`) + (l.lo == null ? '' : `<path class="edge" d="M${lo} 2v36"/>`) + (l.hi == null ? '' : `<path class="edge" d="M${hi} 2v36"/>`) +
+      PAST[t.id].map(v => { const k = Math.round(x(v) / 7), n = seen[k] = (seen[k] || 0) + 1; return `<circle class="${(l.lo != null && v < l.lo) || (l.hi != null && v > l.hi) ? 'out' : ''}" cx="${x(v)}" cy="${35 - (n - 1) * 6.4}" r="3"/>`; }).join(''); }
+  const o = outs(t, l), was = outs(t, saved[t.id]), ch = l.lo !== saved[t.id].lo || l.hi !== saved[t.id].hi;
+  say.className = 'say' + (wrong || (ch && o > was) ? ' bad' : ''); say.textContent = wrong || (ch ? `${o} of 20 would be outside, ${was} before` : l.lo == null && l.hi == null ? 'No limit' : o ? `${o} outside` : 'All inside');
+  return !!wrong;
+}
+const changes = () => TESTS.filter(t => { const l = now(t); return !(Object.is(l.lo, saved[t.id].lo) && Object.is(l.hi, saved[t.id].hi)); });
+function bar() { const c = changes(), n = version + 1; $('#bar').hidden = !c.length; $('#msg').textContent = `${c.map(t => t.name).join(', ')} changed`; $('#save').textContent = `Save as version ${n}`;
+  $('#ver').textContent = !version ? 'No limits yet. Results are shown without a verdict until you save the first ones.' : `Version ${version}${version === 3 && !isNew ? ', saved by Priya Nair on 4 May 2026' : ', saved by you just now'}. Example data, the limits are made up.`; }
+$('#tb').addEventListener('input', e => { const t = TESTS.find(t => t.id === e.target.dataset.t); const l = now(t); if (!Number.isNaN(l.lo) && !Number.isNaN(l.hi)) draw(t); bar(); });
+$('#tb').addEventListener('change', e => draw(TESTS.find(t => t.id === e.target.dataset.t)));
+$('#undo').onclick = () => { build(); $('#lo-ph').focus(); };
+$('#f').onsubmit = e => { e.preventDefault(); const bad = TESTS.filter(draw); if (bad.length) return $('[aria-invalid]').focus();
+  $('#chg').innerHTML = changes().map(t => { const l = now(t), T = o => o.lo == null && o.hi == null ? 'no limit' : o.lo == null ? `at most ${f(t, o.hi)}` : o.hi == null ? `at least ${f(t, o.lo)}` : `${f(t, o.lo)} to ${f(t, o.hi)}`; return `<li>${t.name}: ${T(saved[t.id])} becomes <b>${T(l)} ${t.unit}</b></li>`; }).join(''); ui.open('from'); };
+$('#ff').onsubmit = () => { const n = {}; TESTS.forEach(t => n[t.id] = now(t)); saved = n; version++; build(); ui.toast('New limits saved'); };
+$('#prod').onchange = () => start($('#prod').value === 'new');
+function start(n) { isNew = n; version = n ? 0 : 3; saved = {}; TESTS.forEach(t => saved[t.id] = n ? { lo: null, hi: null } : { lo: t.lo, hi: t.hi }); $('#prod').value = n ? 'new' : 'nat'; build(); }
+addEventListener('resize', () => TESTS.forEach(draw));
+document.addEventListener('ui:state', () => { const s = ui.state; start(s === 'no-limits'); if (s === 'changed') { $('#lo-fat').value = '3.4'; draw(TESTS[1]); bar(); } if (s === 'wrong-order') { $('#lo-fat').value = '4.2'; draw(TESTS[1]); bar(); } });
+</script>
+</body>
+</html>

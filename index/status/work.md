@@ -369,7 +369,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Birthdays and gift ideas `birthday-reminders` | screen | 17 | mapped |  | 0 of 2 | Who is next and what to give |
 | Challenge with friends `friends-challenge` | screen | 17 | built | `workout-plans` | 1 of 3 | A shared goal with days left and ranks |
 | Lab worklist `lab-worklist` | screen | 17 | mapped |  | 0 of 1 | Tests due by bench, rush first |
-| Routine player `routine-player` | screen | 17 | mapped |  | 0 of 2 | Leads through a chain of steps with time for each |
+| Routine player `routine-player` | screen | 17 | built | `apps-for-young-children` | 3 of 3 | Leads through a chain of steps with time for each |
 | Shot and asset tracker `shot-tracker` | screen | 17 | mapped |  | 0 of 2 | Scenes or assets by stage with people and pictures |
 | Strategy map `strategy-map` | screen | 17 | mapped |  | 0 of 3 | Goals linked by cause across money, customers, process and people |
 | Bakery production sheet `bake-plan` | screen | 15 | mapped |  | 0 of 2 | Doughs, trays and oven times for the night |

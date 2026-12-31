@@ -74,6 +74,6 @@ All goes dark except a circle around the pointer, or one row of a table. Best fo
 
 ## Often used with it
 
-[Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Page setup and print layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md), [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md), [Video recording](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md)
+[Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Page setup and print layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md), [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md), [Video recording](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md), [Setlists and stage plots](https://mj1618.github.io/handfeel-ux-atlas/index/types/setlists-and-stage-plots.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=giving-a-talk. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/giving-a-talk.json

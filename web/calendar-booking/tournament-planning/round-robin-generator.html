@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round robin generator</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 32px 48px; display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 40px; align-items: start; } .left { display: grid; gap: 20px; position: sticky; top: 28px; } textarea.ui-textarea { min-height: 236px; line-height: 24px; field-sizing: content; max-height: 60vh; }
+.head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 16px; } h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .head div { display: flex; gap: 8px; }
+.rounds { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px 40px; } .rounds h2 { margin: 0; padding-bottom: 6px; font-size: var(--fs-14); line-height: var(--lh-14); border-bottom: 1px solid var(--line-press); } .rounds ul { list-style: none; margin: 0; padding: 0; } .rounds li { display: grid; grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr); gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .rounds li > :nth-child(2) { color: var(--text-muted); text-align: center; } .rounds li > :first-child { text-align: right; } .rounds li.rest { display: block; color: var(--text-muted); }
+@media (max-width: 760px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 40px; gap: 28px; } .left { position: static; } textarea.ui-textarea { min-height: 170px; max-height: 260px; } .rounds { grid-template-columns: minmax(0, 1fr); } .head div { width: 100%; } .head .ui-btn { flex: 1; } }
+@media print { .left, .head div { display: none; } .wrap { display: block; padding: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap"><form class="left" id="f" aria-label="Teams"><div class="ui-field"><label class="ui-label" for="t">Teams, one per line</label><textarea class="ui-textarea" id="t" spellcheck="false" aria-describedby="th te"></textarea><p class="ui-help" id="th"></p><p class="ui-error" id="te" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+  <div class="ui-field"><span class="ui-label" id="hl">Every pair meets</span><span class="ui-segment" role="group" aria-labelledby="hl" id="tw" style="justify-self:start"><button type="button" aria-pressed="true" data-value="1">Once</button><button type="button" aria-pressed="false" data-value="2">Home and away</button></span></div></form>
+  <section aria-label="Rounds"><div id="out"></div></section></main>
+<script>
+// Teams, strongest first, and the maths of a tournament
+const TEAMS = ['Fitzroy', 'Brunswick', 'Carlton Blue', 'Northcote', 'Preston', 'Coburg', 'Richmond', 'Thornbury', 'Footscray', 'Kew', 'Carlton White', 'Essendon'];
+const clock = m => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')}`, clockap = m => clock(m) + (m < 720 ? ' am' : ' pm');
+function rounds(list) { // circle method: the first stays, the others move on one place; an empty place is a rest
+  const a = [...list]; if (a.length % 2) a.push(null); const out = [];
+  for (let r = 0; r < a.length - 1; r++) { const x = []; for (let i = 0; i < a.length / 2; i++) { const p = a[i], q = a[a.length - 1 - i]; x.push(r % 2 && !i ? [q, p] : [p, q]); } out.push(x); a.splice(1, 0, a.pop()); }
+  return out;
+}
+const seedOrder = size => { let o = [1]; while (o.length < size) o = o.flatMap((s, i) => i % 2 ? [o.length * 2 + 1 - s, s] : [s, o.length * 2 + 1 - s]); return o; };
+const RNAME = n => ({ 1: 'Final', 2: 'Semi-final', 4: 'Quarter-final' }[n] || `Round of ${n * 2}`);
+function games(format, teams, big) { // a list of { stage, a, b, phase }; phase n starts when phase n-1 is over
+  const n = teams.length, out = [], add = (phase, stage, a, b, wait) => out.push({ phase, stage, a, b, wait });
+  if (n < 2) return { list: out, groups: [] };
+  if (format === 'league') { rounds(teams).forEach((r, i) => r.forEach(([a, b]) => a && b && add(0, 'Round ' + (i + 1), a, b))); return { list: out, groups: [] }; }
+  if (format === 'knockout') {
+    let size = 2; while (size < n) size *= 2; let row = seedOrder(size).map(s => teams[s - 1] || null), phase = 0;
+    while (row.length > 1) { const next = [], first = !phase && row.length > 8, name = first ? 'First round, game' : RNAME(row.length / 2); let k = 0; for (let i = 0; i < row.length; i += 2) { const [a, b] = [row[i], row[i + 1]]; if (!b) next.push(a); else if (!a) next.push(b); else { k++; add(phase, row.length > 2 && row.length / 2 > 1 ? `${name} ${k}` : name, a, b, true); next.push(`Winner ${first ? 'game' : name.replace('Quarter-final', 'QF').replace('Semi-final', 'SF').replace(/Round of (\d+)/, 'R$1')} ${k}`); } } if (row.length === 4 && n > 3) { phase++; add(phase, '3rd place', 'Loser SF 1', 'Loser SF 2'); phase--; } row = next; phase++; }
+    return { list: out, groups: [] };
+  }
+  const g = n < 6 ? 1 : n < 9 || big ? 2 : 4, groups = Array.from({ length: g }, () => []); teams.forEach((t, i) => { const r = Math.floor(i / g), c = i % g; groups[r % 2 ? g - 1 - c : c].push(t); });
+  const rr = groups.map(rounds); for (let r = 0; r < Math.max(...rr.map(x => x.length)); r++) rr.forEach((x, i) => (x[r] || []).forEach(([a, b]) => a && b && add(0, 'Group ' + 'ABCD'[i], a, b)));
+  let p = 1; if (g === 4) { [['1st A', '2nd B'], ['1st C', '2nd D'], ['1st B', '2nd A'], ['1st D', '2nd C']].forEach(([a, b], i) => add(p, 'Quarter-final ' + (i + 1), a, b)); p++; }
+  if (g > 1) { const s = g === 4 ? [['Winner QF 1', 'Winner QF 2'], ['Winner QF 3', 'Winner QF 4']] : [['1st A', '2nd B'], ['1st B', '2nd A']]; s.forEach(([a, b], i) => add(p, 'Semi-final ' + (i + 1), a, b)); p++; add(p, '3rd place', 'Loser SF 1', 'Loser SF 2'); add(p, 'Final', 'Winner SF 1', 'Winner SF 2'); } else if (n > 2) add(p, 'Final', '1st', '2nd');
+  return { list: out, groups };
+}
+function lay(list, courts) { // gives every game a slot and a court: nobody twice at once, the longest rested first, the final alone at the end
+  const last = {}, todo = [...list]; let slot = 0; const phases = [...new Set(list.map(g => g.phase))].sort((a, b) => a - b);
+  for (const ph of phases) { let left = todo.filter(g => g.phase === ph); while (left.length) { const busy = new Set(); for (let c = 0; c < courts; c++) { const can = left.filter(g => !busy.has(g.a) && !busy.has(g.b)); if (!can.length) break; const rest = g => Math.min(slot - (last[g.a] ?? -9), slot - (last[g.b] ?? -9)); const g = can.find(x => rest(x) > 1) || can[0]; g.slot = slot; g.court = c; busy.add(g.a); busy.add(g.b); last[g.a] = last[g.b] = slot; left = left.filter(x => x !== g); } slot++; } }
+  return slot;
+}
+const $ = id => document.getElementById(id), E = ui.escape; let twice = false;
+const read = () => $('t').value.split('\n').map(x => x.trim()).filter(Boolean);
+function make(l) { let r = rounds(l); if (twice) r = r.concat(r.map(x => x.map(([a, b]) => [b, a]))); return r; }
+function draw() { const l = read(), seen = new Set(), dup = l.find(x => { const k = x.toLowerCase(); if (seen.has(k)) return true; seen.add(k); }), many = l.length > 24, msg = dup ? `${dup} is there twice` : many ? '24 teams is the most here' : ''; $('te').hidden = !msg; $('te').lastElementChild.textContent = msg; $('t').setAttribute('aria-invalid', !!msg); $('th').textContent = `${l.length} ${l.length === 1 ? 'team' : 'teams'}`; if (msg) return;
+  if (l.length < 2) { $('out').innerHTML = `<div class="ui-empty">${ui.art('people')}<h3>${l.length ? 'Add one more team' : 'Type or paste your teams'}</h3><p>The rounds appear here at once.</p>${l.length ? '' : '<div class="ui-empty__actions"><button class="ui-btn" id="try">Try it with 6 teams</button></div>'}</div>`; return; }
+  const r = make(l), n = r.flat().filter(x => x[0] && x[1]).length; $('out').innerHTML = `<div class="head"><h1 aria-live="polite">${r.length} ${r.length === 1 ? 'round' : 'rounds'}, ${n} ${n === 1 ? 'game' : 'games'}</h1><div><button class="ui-btn" id="print">${ui.icon('printer')}Print</button><button class="ui-btn ui-btn--primary" id="copy">${ui.icon('copy')}Copy list</button></div></div><div class="rounds">${r.map((g, i) => `<section><h2>Round ${i + 1}</h2><ul>${g.filter(x => x[0] && x[1]).map(([a, b]) => `<li><span>${E(a)}</span><span>v</span><span>${E(b)}</span></li>`).join('')}${g.filter(x => !x[0] || !x[1]).map(x => `<li class="rest">${E(x[0] || x[1])} rests</li>`).join('')}</ul></section>`).join('')}</div>`; }
+$('t').addEventListener('input', draw); $('f').addEventListener('submit', e => e.preventDefault()); $('tw').addEventListener('ui:change', e => { twice = e.detail.value === '2'; draw(); });
+$('out').addEventListener('click', e => { if (e.target.closest('#try')) { ui.write($('t'), TEAMS.slice(0, 6).join('\n')); draw(); $('t').focus(); } if (e.target.closest('#print')) print(); if (e.target.closest('#copy')) { const text = make(read()).map((g, i) => `Round ${i + 1}\n` + g.map(([a, b]) => a && b ? `${a} v ${b}` : `${a || b} rests`).join('\n')).join('\n\n'); (navigator.clipboard?.writeText(text) || Promise.reject()).then(() => ui.toast('All rounds copied as text'), () => ui.toast('Copying is blocked here. Use Print instead', { kind: 'warn' })); } });
+document.addEventListener('ui:state', () => { const s = ui.state, T = TEAMS.map(t => t.replace(' Blue', '')).filter(t => t !== 'Carlton White'); $('t').value = (s === 'no-teams' ? [] : s === 'odd-number' ? T.slice(0, 7) : s === 'twenty-teams' ? [...T, 'Sunshine', 'St Kilda', 'Port Melbourne United', 'Hawthorn', 'Altona', 'Reservoir', 'Moonee Ponds', 'Yarraville', 'Williamstown'] : s === 'name-twice' ? [...T.slice(0, 6), 'kew', 'Kew'] : T.slice(0, 6)).join('\n'); if (s === 'home-and-away') { twice = true; [...$('tw').children].forEach((b, i) => b.setAttribute('aria-pressed', !!i)); } draw(); });
+</script>
+</body>
+</html>

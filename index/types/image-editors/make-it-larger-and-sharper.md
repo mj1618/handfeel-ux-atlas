@@ -84,3 +84,4 @@ The photo stays on top with the line under the finger. Sizes, made-up detail and
 - [Old photo repair](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/old-photo-repair.md): One press mends scratches and adds colour; compare with the original and refuse any repair.
 - [Crop, rotate and resize](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/crop-rotate-resize.md): Drag a frame over the photo, turn it straight, and save it at the size you need.
 - [Before and after comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
+- Alternative to [Noise reduction with a 100% preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/raw-photo-developing/noise-reduction-preview.md) in Raw photo developing: A window at full size, before and after a line, while sliders take the noise out.

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light dimmer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .room { width: 100%; max-width: 680px; margin: 24px auto; display: grid; gap: 28px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; } .top h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .top p { margin: 2px 0 0; color: var(--text-muted); }
+  .rows { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; } .rows li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; }
+  .sw { width: 64px; height: 64px; display: grid; place-items: center; border: 1px solid var(--line-press); border-radius: 50%; background: var(--surface); color: var(--text-muted); cursor: pointer; } .sw .ui-icon { width: 26px; height: 26px; } .sw[aria-pressed="true"] { background: color-mix(in oklab, var(--c2) 30%, var(--surface)); color: var(--text); border-color: var(--text); } .sw:hover { border-color: var(--text); } .sw:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; } .sw:disabled { cursor: default; border-style: dashed; }
+  .pill { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 6px 20px; border-radius: 16px; overflow: hidden; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-press); min-width: 0; }
+  .pill::before { content: ''; position: absolute; inset: 0 auto 0 0; width: calc(var(--v, 0) * 1%); background: var(--fill, color-mix(in oklab, var(--c2) 30%, var(--surface))); box-shadow: inset 0 -6px 0 var(--text); }
+  .pill.is-off::before { display: none; }
+  .pill span { position: relative; min-width: 0; font-weight: var(--fw-medium); } .pill output { position: relative; flex: none; font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .pill input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; appearance: none; background: transparent; cursor: ew-resize; touch-action: pan-y; outline: 0; }
+  .pill input::-webkit-slider-thumb { appearance: none; width: 8px; height: 64px; background: transparent; } .pill input::-moz-range-thumb { width: 8px; height: 64px; border: 0; background: transparent; }
+  .pill:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .cool { --fill: color-mix(in oklab, var(--c1) 26%, var(--surface)); }
+  .gone { min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 12px 10px 20px; border: 1px dashed var(--line-press); border-radius: 16px; } .gone small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .tone { border: 0; margin: 0; padding: 0; min-width: 0; } .tone legend { padding: 0; margin-bottom: 10px; font-weight: var(--fw-strong); } .tone > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .tone label { position: relative; display: grid; justify-items: center; gap: 6px; padding: 10px 4px; border: 1px solid var(--line-press); border-radius: 12px; cursor: pointer; } .tone input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; } .tone i { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-press); background: var(--t); } .tone label:has(:checked) { box-shadow: inset 0 0 0 2px var(--accent); border-color: transparent; font-weight: var(--fw-strong); } .tone label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 640px) { .room { margin-top: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><section class="room" aria-labelledby="h">
+  <div class="top"><div><h1 id="h">Living room</h1><p id="sum" role="status"></p></div><button class="ui-btn ui-btn--xl" id="all"></button></div>
+  <ul class="rows" id="rows"></ul>
+  <fieldset class="tone" id="tone"><legend>Colour of the light</legend><div></div></fieldset>
+</section></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  const L = [{ id: 'ceil', name: 'Ceiling lights', on: true, v: 70 }, { id: 'floor', name: 'Floor lamp', on: true, v: 40 }, { id: 'read', name: 'Reading lamp', on: false, v: 55 }];
+  if (S === 'all-off') L.forEach((l) => { l.on = false; }); if (S === 'not-answering') L[1].gone = true; if (S === 'full') L.forEach((l) => { l.on = true; l.v = 100; });
+  const TONES = [['Candle', 'color-mix(in oklab, var(--c2) 55%, var(--surface))'], ['Warm', 'color-mix(in oklab, var(--c4) 38%, var(--surface))'], ['Neutral', 'light-dark(var(--surface), var(--text))'], ['Daylight', 'color-mix(in oklab, var(--c1) 30%, var(--surface))']];
+  let before = L.filter((l) => l.on).map((l) => l.id); if (!before.length) before = ['ceil', 'floor'];
+  document.querySelector('#tone div').innerHTML = TONES.map(([n, c], i) => `<label><input type="radio" name="tone" ${i === 1 ? 'checked' : ''}><i style="--t:${c}"></i><span>${n}</span></label>`).join('');
+  function rows() {
+    $('rows').innerHTML = L.map((l) => l.gone ? `<li><button class="sw" disabled aria-label="${l.name}, not answering">${ui.icon('bulb')}</button><div class="gone"><span><b>${l.name}</b><small>Not answering. Is it off at the wall?</small></span><button class="ui-btn" data-retry="${l.id}">Try again</button></div></li>`
+      : `<li><button class="sw" data-sw="${l.id}" aria-label="${l.name}">${ui.icon('bulb')}</button><label class="pill"><span>${l.name}</span><output></output><input type="range" min="0" max="100" data-l="${l.id}" aria-label="${l.name}, brightness"></label></li>`).join(''); draw();
+  }
+  function draw() {
+    for (const l of L) { const i = document.querySelector(`[data-l="${l.id}"]`); if (!i) continue; const p = i.parentElement; document.querySelector(`[data-sw="${l.id}"]`).setAttribute('aria-pressed', l.on); i.value = l.on ? l.v : 0; i.setAttribute('aria-valuetext', l.on ? `${l.v}%` : 'Off'); p.style.setProperty('--v', l.v); p.classList.toggle('is-off', !l.on); p.querySelector('output').textContent = l.on ? `${l.v}%` : 'Off'; }
+    const n = L.filter((l) => l.on && !l.gone).length; $('sum').textContent = n ? `${n} of ${L.length} lights on` : 'All lights are off'; $('all').textContent = n ? 'All off' : 'On again';
+  }
+  $('rows').addEventListener('input', (e) => { const l = L.find((x) => x.id === e.target.dataset.l); l.on = true; l.v = Math.max(1, +e.target.value); draw(); });
+  $('rows').addEventListener('keydown', (e) => { const l = L.find((x) => x.id === e.target.dataset.l); if (!l) return; const d = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5, PageUp: 20, PageDown: -20 }[e.key]; if (!d) return; e.preventDefault(); if (l.on) l.v = Math.max(1, Math.min(100, l.v === 1 && d > 0 ? d : l.v + d)); l.on = true; draw(); });
+  $('rows').addEventListener('click', (e) => { const s = e.target.closest('[data-sw]'), r = e.target.closest('[data-retry]'); if (s) { const l = L.find((x) => x.id === s.dataset.sw); l.on = !l.on; draw(); } if (r) { r.setAttribute('aria-busy', 'true'); setTimeout(() => { const l = L.find((x) => x.id === r.dataset.retry); l.gone = false; rows(); document.querySelector(`[data-l="${l.id}"]`).focus(); ui.say(`${l.name} is back`); }, 900); } });
+  $('all').addEventListener('click', () => { const on = L.filter((l) => l.on); if (on.length) { before = on.map((l) => l.id); on.forEach((l) => { l.on = false; }); } else L.forEach((l) => { l.on = before.includes(l.id); }); draw(); });
+  rows();
+});
+</script>
+</body>
+</html>

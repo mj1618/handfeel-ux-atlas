@@ -82,3 +82,4 @@ One column: settings first, the guest view below. In a product this is a sheet, 
 - [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
 - [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed or which way is better, say yes or no, and go back if needed.
 - Alternative to [Clickable prototype](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/clickable-prototype.md): Drawn screens in a phone frame that you press through; places that work light up.
+- Alternative to [Share localhost with one link](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-development-setup/share-local-address.md) in Setting up a project on your computer: One link to what runs on your computer, with who may open it and when it stops.

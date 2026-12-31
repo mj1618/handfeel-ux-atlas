@@ -82,3 +82,4 @@ The box comes first. The path stands on top and “Other box” opens the tree a
 
 - [Freezer map as a picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-notebooks-and-samples/freezer-map.md): A picture of the open freezer. Each box shows how full it is; press one to look inside.
 - [Sample search with pick list](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-notebooks-and-samples/sample-pick-list.md): Search and tick samples, then take them out box by box in walking order.
+- Alternative to [Sample tracking with chain of custody](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-samples-and-tests/sample-tracking.md) in Lab samples, tests and results: See who has each sample now and every hand it went through, with a mark where nobody signed.

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scripts shared in a project file</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; } .good { color: var(--good); } .bad { color: var(--bad); } .warn { color: var(--warn); } .nm { font-weight: var(--fw-strong); }
+.wrap { max-width: 880px; margin: 0 auto; padding: 40px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; } .wrap :is(div, section):empty { display: none; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rows { border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: 14px 0; }
+.out { margin: 0; padding: 12px 14px; max-height: 190px; overflow: auto; background: var(--surface-2); border-radius: var(--r-md); font: 400 13px/20px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+@media (max-width: 640px) { .wrap { padding: 24px 16px 96px; } h1 { font-size: 22px; line-height: 28px; } }
+/* ---- this option ---- */
+.r { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 6px 24px; align-items: start; } .r .nm { line-height: 32px; } .r .val { display: grid; gap: 6px; padding-top: 6px; } .r .ui-textarea { font-family: var(--font-mono); font-size: var(--fs-13); line-height: 20px; min-height: 0; field-sizing: content; } .cmd { white-space: pre-wrap; } .was { text-decoration: line-through; color: var(--text-muted); }
+.look { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 14px; } .look pre { margin: 0; }
+@media (max-width: 640px) { .r { grid-template-columns: minmax(0, 1fr) auto; } .r .val { grid-column: 1 / -1; grid-row: 2; padding: 0; } .r .ui-textarea { font-size: 16px; line-height: 24px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1>Scripts</h1><p class="fine" id="sub"></p></div><button class="ui-btn" id="file"><i data-ui-icon="file"></i>Open project.json</button></header>
+  <div id="top"></div>
+  <ul class="rows" id="list" aria-label="Scripts"></ul>
+</main>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="raw" aria-labelledby="rawh"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rawh">project.json</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p class="fine">It lies in the project folder and goes to everybody with the code.</p><div class="ui-code"><pre id="json" tabindex="0"></pre></div></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+/* draws a part again; the focus stays on the same control (data-f), or goes to the one named as next */
+function draw(el, html, next) {
+  const a = document.activeElement, had = el.contains(a) && a !== el, key = had ? a.id || a.dataset.f : ''; el.innerHTML = html; if (!had && !next) return;
+  const find = (k) => k && [...el.querySelectorAll('[id],[data-f]')].find((x) => (x.id || x.dataset.f) === k), to = (next && find(next)) || find(key); if (to) to.focus({ preventScroll: true });
+}
+const timers = new Set(), later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); return t; }, stopAll = () => { timers.forEach(clearTimeout); timers.clear(); };
+/* ---- this option ---- */
+const NAMES = { setup: ['Set-up', 'When a copy is made'], run: ['Run', 'When you press Run'], clean: ['Clean-up', 'Before a copy is removed'] };
+const NEW = 'npm install\nnpm run db:create\nnpm run images:download', OLD = 'npm install\nnpm run db:create';
+let team, mine, ask, broken, none, edit, moved;
+const json = () => JSON.stringify({ scripts: Object.fromEntries(Object.entries(team).map(([k, v]) => [k, v.split('\n')])) }, null, 2);
+const typeIn = () => { show('ed'); const t = $('#ed'); t.setSelectionRange(t.value.length, t.value.length); };
+function show(next) {
+  $('#sub').textContent = none ? 'Not shared yet' : 'From project.json, the same for everybody on online-shop'; $('#file').hidden = none;
+  draw($('#top'), none ? `<div class="ui-empty"><i data-ui-art="files"></i><h3>These scripts are only on this computer</h3><p>Put them into project.json and everybody gets them with the code.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="make">Share with the team</button></div></div>`
+    : broken ? `<div class="ui-alert ui-alert--bad">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">project.json has a mistake in line 6</p><p>A comma is missing at the end. Until it is mended, the version from 12 December is used.</p></div><button class="ui-btn ui-btn--sm" id="mend">Add the comma</button></div>`
+    : ask ? `<section class="look"><div><h2>Set-up has changed. Let it run?</h2><p class="fine">Malik Osei added a line yesterday, 4:12 pm. It runs with your rights on this computer.</p></div><div class="ui-code"><pre tabindex="0" aria-label="What changed"><code>npm install\nnpm run db:create\n<span class="is-add">npm run images:download</span></code></pre></div><div class="acts"><button class="ui-btn ui-btn--primary" id="yes">Allow this version</button><button class="ui-btn" id="keep">Keep the old one for me</button></div></section>`
+    : moved ? `<div class="ui-alert ui-alert--info">${icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">project.json is changed on this computer</p><p>Your team gets it when you commit and push it.</p></div><button class="ui-btn ui-btn--sm" id="diff">See the file</button></div>` : '', next);
+  draw($('#list'), Object.entries(NAMES).map(([k, [n, when]]) => { const own = mine[k] !== undefined, on = edit === k, held = ask && k === 'setup';
+    const val = on ? `<label class="ui-sr" for="ed">${n}, only for me</label><textarea class="ui-textarea" id="ed" rows="2" spellcheck="false">${esc(own ? mine[k] : team[k])}</textarea><div class="acts"><button class="ui-btn ui-btn--primary" data-do="save">Use for me</button><button class="ui-btn" data-do="cancel">Cancel</button></div>`
+      : own ? `<p class="mono cmd">${esc(mine[k])}</p>${none ? '' : `<p class="mono cmd was"><span class="ui-sr">Instead of </span>${esc(team[k])}</p>`}` : `<p class="mono cmd">${esc(held ? OLD : team[k])}</p>`;
+    const act = on || none ? '' : own ? `<button class="ui-btn ui-btn--sm" data-f="m-${k}" data-do="more" data-ui-menu="more" data-ui-align="end">Only for me${icon('chevron-down', 'sm')}</button>` : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-f="m-${k}" data-do="edit" aria-label="Change ${n} for me">Change for me</button>`;
+    return `<li class="r" data-k="${k}"><p class="nm">${n}</p><div class="val">${val}<p class="fine">${when}</p></div><div>${act}</div></li>`; }).join(''), next);
+}
+let cur;
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const id = b.id, d = b.dataset.do, k = b.closest('[data-k]')?.dataset.k;
+  if (id === 'yes') { ask = false; show('m-setup'); ui.toast('Set-up may run. You are asked again when it changes', { kind: 'good' }); }
+  if (id === 'keep') { ask = false; mine.setup = OLD; show('m-setup'); ui.toast('You keep the old set-up. Your team has the new one'); }
+  if (id === 'mend') { broken = false; team.setup = NEW; show('m-setup'); ui.toast('project.json works again', { kind: 'good' }); }
+  if (id === 'make') { none = false; Object.assign(team, mine); mine = {}; moved = true; show('diff'); ui.say('project.json made'); }
+  if (id === 'file' || id === 'diff') { $('#json').textContent = json(); ui.open('raw', b); }
+  if (d === 'edit') { edit = k; typeIn(); } if (d === 'cancel') { edit = null; show(`m-${k}`); }
+  if (d === 'save') { const v = $('#ed').value.trim(); edit = null; if (v === team[k] || (!v && mine[k] === undefined)) delete mine[k]; else mine[k] = v; show(`m-${k}`); ui.say(mine[k] === undefined ? 'Same as the team' : 'Changed only for you'); }
+  if (d === 'more') cur = k;
+  if (b.dataset.m) { ui.hide($('#more')); const old = mine[cur], was = team[cur], key = cur; if (b.dataset.m === 'edit') { edit = key; typeIn(); return; } delete mine[key]; if (b.dataset.m === 'share') { team[key] = old; moved = true; } show(`m-${key}`); ui.toast(b.dataset.m === 'share' ? `${NAMES[key][0]} written to project.json` : 'Back to the script of the team', { action: 'Undo', onAction() { mine[key] = old; team[key] = was; if (b.dataset.m === 'share') moved = false; show(`m-${key}`); } }); } });
+document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu" id="more" popover><button class="ui-menu__item" data-m="edit">${icon('edit')}<span>Change it</span></button><button class="ui-menu__item" data-m="back">${icon('undo')}<span>Back to the team’s</span></button><button class="ui-menu__item" data-m="share">${icon('users')}<span>Share with the team</span></button></div>`);
+document.addEventListener('ui:state', () => { const s = ui.state; team = { setup: NEW, run: 'npm run dev -- --port $PORT', clean: 'npm run db:drop' }; mine = { run: 'npm run dev -- --port $PORT --open' }; ask = s === 'default'; broken = s === 'broken-file'; none = s === 'not-shared'; moved = s === 'to-commit'; edit = null; if (broken) team.setup = OLD; if (none) mine = { ...team }; if (moved) { team.run = mine.run; mine = {}; } show(); });
+</script>
+</body>
+</html>

@@ -72,6 +72,6 @@ One word and a colour for the air in a room, then the cause and one thing to do.
 
 ## Often used with it
 
-[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Heating and building controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/heating-controls.md), [Equipment and machine status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md)
+[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Heating and building controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/heating-controls.md), [Equipment and machine status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Light, blind and fan controls for a room](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-blind-and-fan-controls.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=smart-home-devices. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices.json

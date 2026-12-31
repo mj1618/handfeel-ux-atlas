@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start and stop buttons</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  main.ui-page { margin-inline: auto; } h1[tabindex]:focus { outline: 0; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; padding-top: 16px; border-top: 1px dashed var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+  .dot { flex: none; width: 18px; height: 18px; border: 3px solid var(--text-muted); border-radius: 50%; } .dot.is-on { border-color: var(--good); background: var(--good); } .dot.is-wait { border-style: dashed; border-color: var(--accent); } .dot.is-bad { border-color: var(--bad); background: var(--bad); border-radius: 3px; } .dot.is-warn { border-color: var(--warn); background: var(--warn); border-radius: 3px; }
+  .big { min-height: 56px; font-size: var(--fs-16); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } .m { display: grid; grid-template-rows: auto auto 1fr auto; gap: 4px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .m h2 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-regular); color: var(--text-muted); } .state { display: flex; align-items: center; gap: 12px; margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .why { margin: 0 0 12px; min-height: 40px; font-size: var(--fs-14); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .two .ui-btn { min-width: 0; }
+  @media (max-width: 640px) { .grid { grid-template-columns: minmax(0, 1fr); gap: 16px; } .m { padding: 16px; } .why { min-height: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:860px">
+  <h1 class="ui-title">Packing line 1</h1>
+  <p class="ui-alert ui-alert--warn" id="note" hidden></p>
+  <div class="grid" id="grid"></div>
+  <p class="try">Try it: <button class="ui-btn ui-btn--sm" id="door">Close the sealer’s door</button></p>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state, view = S === 'no-permission', lost = S === 'no-signal';
+  const LOOK = { on: ['is-on', 'Running'], off: ['', 'Stopped'], starting: ['is-wait', 'Starting'], stopping: ['is-wait', 'Stopping'], blocked: ['', 'Stopped'], fault: ['is-bad', 'Fault'], unknown: ['is-warn', 'No signal'] };
+  const M = [
+    { id: 'conveyor', name: 'Conveyor', s: 'on', why: 'Since 7:02 am' },
+    { id: 'mixer', name: 'Mixer', s: S === 'starting' ? 'starting' : 'off', why: S === 'starting' ? 'Waiting for the motor to turn' : 'Ready to start' },
+    { id: 'sealer', name: 'Sealer', s: 'blocked', why: 'Cannot start: the guard door is open' },
+    { id: 'pump', name: 'Water pump', s: 'fault', why: 'Motor too hot, stopped by itself at 10:31 am' }];
+  if (lost) Object.assign(M[1], { s: 'unknown', why: 'Last heard at 10:38 am, when it was running' });
+  $('grid').innerHTML = M.map((m) => `<section class="m" data-id="${m.id}" aria-labelledby="n-${m.id}"><h2 id="n-${m.id}">${m.name}</h2><p class="state" role="status"><i class="dot"></i><span></span></p><p class="why" id="w-${m.id}"></p><div class="two"><button class="ui-btn big" data-do="start" aria-describedby="w-${m.id}"></button><button class="ui-btn big" data-do="stop" aria-label="Stop ${m.name}">Stop</button></div></section>`).join('');
+  const put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+  function paint(m) {
+    const c = document.querySelector(`[data-id="${m.id}"]`), [k, word] = LOOK[m.s], a = c.querySelector('[data-do="start"]'), b = c.querySelector('[data-do="stop"]');
+    c.querySelector('.dot').className = `dot ${k}`; put(c.querySelector('.state span'), word); put(c.querySelector('.why'), m.why);
+    put(a, m.s === 'fault' ? 'Reset fault' : 'Start'); a.setAttribute('aria-label', m.s === 'fault' ? `Reset the fault of ${m.name}` : `Start ${m.name}`);
+    const canStart = !view && ['off', 'fault'].includes(m.s), canStop = !view && ['on', 'starting', 'unknown'].includes(m.s);
+    a.setAttribute('aria-disabled', !canStart); b.setAttribute('aria-disabled', !canStop); a.classList.toggle('ui-btn--primary', canStart && m.s === 'off');
+  }
+  const go = (m, s, why) => { m.s = s; m.why = why; paint(m); };
+  $('grid').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do]'); if (!b) return; const m = M.find((x) => x.id === b.closest('.m').dataset.id);
+    if (b.getAttribute('aria-disabled') === 'true') { ui.say(m.why); return; }
+    clearTimeout(m.t);
+    if (b.dataset.do === 'stop') { go(m, 'stopping', 'Slowing down'); m.t = setTimeout(() => go(m, 'off', 'Stopped by you, just now'), 1200); }
+    else if (m.s === 'fault') { go(m, 'off', 'Fault reset. Ready to start'); ui.settle(b, 1000); }
+    else { go(m, 'starting', 'Waiting for the motor to turn'); m.t = setTimeout(() => go(m, 'on', 'Started by you, just now'), 2200); }
+  });
+  $('door').onclick = () => { const m = M[2], open = m.s === 'blocked'; clearTimeout(m.t); open ? go(m, 'off', 'Ready to start') : go(m, 'blocked', m.s === 'off' ? 'Cannot start: the guard door is open' : 'Stopped by itself: the guard door was opened'); $('door').textContent = open ? 'Open the sealer’s door' : 'Close the sealer’s door'; };
+  if (view) { $('note').hidden = false; $('note').textContent = 'You can watch this line. Starting and stopping needs the operator role: ask Dana Whitlock.'; }
+  M.forEach(paint);
+});
+</script>
+</body>
+</html>

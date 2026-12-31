@@ -81,3 +81,4 @@ Text about 28 px over the full width, your picture small in the corner, Record a
 - [Teleprompter](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording/teleprompter.md): Your script rolls past at a speed you set while the camera records you.
 - [Record scene by scene](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording/record-scene-by-scene.md): The script is cut into scenes; record each one, and repeat only the one that went wrong.
 - [Broadcast studio with scenes and guests](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/broadcast-studio.md) in Publishing a video, podcast or live stream: Guests wait off stage; press a scene or a person to change what viewers see.
+- Alternative to [Gig mode with big words](https://mj1618.github.io/handfeel-ux-atlas/index/types/setlists-and-stage-plots/gig-mode.md) in Setlists and stage plots: One song in huge letters on a dark screen. A pedal or a press anywhere goes on.

@@ -76,6 +76,8 @@ This is made for the phone. Camera on top, the bag under it, sum and Pay fixed a
 - kiosk: A fixed self-checkout: put things on the counter, scan, pay at the machine, with a light that calls staff. See [Kiosk payment step](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/kiosk-payment-step/component.json): See the total and hold your card on the reader, go back to the order, or pay at the counter. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/kiosk-payment-step/)
 - handheld: A scanner from a rack at the door, paid at a machine near the exit.
 - till: Staff scan the code on the phone and the whole bag is at the till. See [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md): Ring up a sale for the person at the counter, take the money, and close the cash drawer.
+- Equivalent to [Self-checkout: scan and pay](https://mj1618.github.io/handfeel-ux-atlas/index/types/self-checkout/scan-items-and-pay.md) in Self-checkout in a shop: Scan things one by one, see the list and the total grow, then press Pay.
+- Equivalent to [Smart shopping cart screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/self-checkout/smart-cart-screen.md) in Self-checkout in a shop: A screen on the trolley adds up what you put in. Pay there and walk out.
 
 ## Also consider
 

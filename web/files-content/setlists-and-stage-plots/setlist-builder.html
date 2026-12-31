@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setlist builder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; } body { margin: 0; background: var(--bg); } h1, h2, p, ul, ol { margin: 0; } ul, ol { list-style: none; padding: 0; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+.app { box-sizing: border-box; max-width: 1180px; margin: 0 auto; padding: 24px 32px 48px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px 48px; align-items: start; } .top { grid-column: 1 / -1; display: flex; gap: 16px; align-items: end; } .top > div { flex: 1; min-width: 0; } .top p { color: var(--text-muted); }
+.fit { display: grid; gap: 8px; padding: 0 0 16px; } .fit b { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; } .fit.is-over b { color: var(--bad); } .track { position: relative; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; } .track i { position: absolute; inset: 0 auto 0 0; background: color-mix(in oklab, var(--text) 62%, var(--surface)); } .track u { position: absolute; top: 0; bottom: 0; right: 0; background: var(--bad); } .fit small { font-size: var(--fs-13); color: var(--text-muted); }
+.set { border-top: 1px solid var(--line); position: relative; } .row { display: grid; grid-template-columns: 32px 24px minmax(0, 1fr) 44px 40px 52px 36px; gap: 0 10px; align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); background: var(--bg); position: relative; } .row > * { min-width: 0; } .row b { font-weight: 600; } .num { text-align: right; font-variant-numeric: tabular-nums; } .q { color: var(--text-muted); }
+.grip { display: grid; place-items: center; height: 44px; border: 0; background: none; color: var(--text-muted); cursor: grab; touch-action: none; border-radius: var(--r-md); } .grip:hover { background: var(--wash-1); color: var(--text); } .row.is-up { z-index: 3; box-shadow: var(--shadow); background: var(--surface-float); border-radius: var(--r-md); } .set.is-drag { user-select: none; -webkit-user-select: none; } .set.is-drag .row:not(.is-up) { transition: transform var(--dur-2) var(--ease-out); }
+.row.is-out .end { color: var(--bad); font-weight: 600; } .enc { background: var(--surface-2); min-height: 44px; } .enc span { font-weight: 600; }
+.lib { display: grid; gap: 12px; } .lib h2 { font-size: var(--fs-16); line-height: 24px; } .lib ul { border-top: 1px solid var(--line); } .lib li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 56px; border-bottom: 1px solid var(--line); } .lib li.none { padding: 16px 0; color: var(--text-muted); } .void { padding: 40px 0; text-align: center; display: grid; gap: 4px; }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } .top { align-items: center; } .row { grid-template-columns: 44px 22px minmax(0, 1fr) 48px 44px; gap: 0 6px; min-height: 60px; } .row .k, .row .bp { display: none; } .grip { height: 56px; } .fit { position: sticky; top: 0; z-index: 4; background: var(--bg); padding: 10px 0; } }
+@media (min-width: 861px) { .sub { display: none; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top"><div><h1>Riverside Hall</h1><p>Friday 8 January, on stage at 8:30 pm</p></div><button class="ui-btn" id="undo" data-ui-key="mod+z" disabled><i data-ui-icon="undo"></i>Undo</button></header>
+  <section aria-label="Setlist"><div class="fit" id="fit" role="status"></div><ol class="set" id="set"></ol></section>
+  <section class="lib" aria-label="Songs to add"><h2>Add a song</h2><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Title, key, slow, fast" aria-label="Find a song"></div><ul id="lib"></ul></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* title, key, beats a minute, seconds, who starts or what to mind, words with chords; # marks a chorus */
+const SONGS = [
+  ['Open the Windows', 'G', 124, 215, 'Tom counts in', '[G]Morning came in sideways\n[C]Coffee on the floor\n[G]Somebody was singing\n[D]Right outside the door\n\n#[C]Open the windows\n[G]Let the whole street in\n[D]We have been so quiet\n[G]Now we can begin\n\n[G]Pulled the heavy curtain\n[C]Dust went up like snow\n[G]You were on the corner\n[D]Waving down below'],
+  ['Long Way to Monday', 'D', 118, 230, 'Malik starts alone', '[D]Friday had a full tank\n[A]Saturday had none\n[Bm]We were pushing uphill\n[G]Laughing at the sun\n\n#[D]It is a long way to Monday\n[A]Take the slower road\n[Bm]Nobody is waiting\n[G]For anything we owe\n\n[D]Map was on the back seat\n[A]Upside down for hours\n[Bm]Found a town with one shop\n[G]Selling bread and flowers'],
+  ['Paper Boats', 'A', 96, 245, 'Ana, quiet', '[A]Fold it once, fold it twice\n[E]Set it on the stream\n[F#m]Every word I never sent\n[D]Sails away from me\n\n#[A]Paper boats, paper boats\n[E]Further than I know\n[F#m]If you find one, write your name\n[D]Then let it go\n\n[A]Rain came down on Sunday night\n[E]Rivers in the street\n[F#m]One came back the other way\n[D]Stopped beside my feet'],
+  ['Second Cup', 'C', 108, 200, 'Priya starts on bass', '[C]You say you are leaving\n[Am]Sit back down again\n[F]There is still some coffee\n[G]Stay until it ends\n\n#[C]Second cup, second cup\n[Am]Nothing we must do\n[F]Clock can keep its hands down\n[G]I am here with you\n\n[C]Toast is getting colder\n[Am]Radio is low\n[F]One more little story\n[G]Then you really go'],
+  ['Harbour Street', 'E', 132, 225, 'All in together', '[E]Lights along the water\n[A]Half of them are ours\n[E]Dancing on the ferry\n[B]Counting all the bars\n\n#[A]Meet me down on Harbour Street\n[E]Where the music is loud\n[A]You will know me by the feet\n[B]Moving through the crowd\n\n[E]Someone lost a jacket\n[A]Someone found a song\n[E]Someone said it is over\n[B]Someone got it wrong'],
+  ['Slow Train Home', 'F', 72, 310, 'No drums until verse 2', '[F]Last one from the city\n[Dm]Only seven on\n[Bb]Heads against the windows\n[C]Yellow stations gone\n\n#[F]Slow train, slow train\n[Dm]Take the time you need\n[Bb]Someone left the porch light\n[C]Burning there for me\n\n[F]Every field is sleeping\n[Dm]Every road is white\n[Bb]I can hear the wheels say\n[C]Not too far tonight'],
+  ['Hold the Line Open', 'Bm', 104, 240, 'Malik, long solo after chorus 2', '[Bm]Two rings and I waited\n[G]Three and you were there\n[D]Neither of us talking\n[A]Only winter air\n\n#[Bm]Hold the line open\n[G]I can hear you breathe\n[D]Say it when you want to\n[A]I will not leave\n\n[Bm]All the words we practised\n[G]Never sound the same\n[D]So we count to seven\n[A]And I say your name'],
+  ['Nothing on the Radio', 'G', 138, 185, 'Tom counts in fast', '[G]Turn it left, turn it right\n[C]Static and the news\n[G]Forty miles of hot road\n[D]Nothing we would choose\n\n#[G]Nothing on the radio\n[C]So we sing it loud\n[G]Wrong words, right tune\n[D]Window all the way down\n\n[G]You take the high part\n[C]I will take the low\n[G]Dog in the back seat\n[D]Joins us when we go'],
+  ['Yellow Coat', 'D', 126, 220, 'Priya and Tom start', '[D]Everyone in grey again\n[G]Platform number nine\n[D]Then a yellow raincoat\n[A]Came and stood in line\n\n#[G]Yellow coat, yellow coat\n[D]Brightest thing in town\n[G]All the rain in this place\n[A]Cannot wash you down\n\n[D]Never got to ask you\n[G]Never got the train\n[D]Now I check the forecast\n[A]Hoping it will rain'],
+  ['Last One Dancing', 'A', 128, 260, 'Clap with the crowd at the end', '[A]Chairs are on the tables\n[D]Lights are coming on\n[A]Band is packing cables\n[E]Everybody gone\n\n#[D]You are the last one dancing\n[A]Do not stop for me\n[D]I will keep on playing\n[E]Quietly in E\n\n[A]Someone has the broom out\n[D]Someone has the keys\n[A]Give us five more minutes\n[E]Make it ten more, please'],
+  ['Leave a Light On', 'C', 84, 270, 'Imogen alone, then all', '[C]If you come back late\n[G]If you come back wet\n[Am]I have not locked up\n[F]I am not gone yet\n\n#[C]Leave a light on\n[G]I will leave one too\n[Am]Small one by the window\n[F]So the dark can see you through\n\n[C]No need to explain it\n[G]No need for the bell\n[Am]Kettle is still singing\n[F]Everything is well'],
+  ['Blue Door', 'Em', 110, 205, 'Ana starts', ''], ['Count Me In', 'E', 140, 175, 'Tom counts in fast', ''], ['Rain on Thursday', 'Am', 78, 255, 'Quiet', ''], ['Two Tickets', 'G', 120, 210, 'Malik starts alone', ''], ['Same Old Road', 'D', 100, 235, 'All in together', '']
+].map(([t, k, b, s, n, w], id) => ({ id, t, k, b, s, n, w }));
+const SET = [0, 1, 2, 3, 4, 5, 7, 8, 9, 10], GAP = 30;
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+let set = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 'E', 10], slot = 45, hist = [];
+if (ui.state === 'fits') set = set.filter(x => x !== 6); if (ui.state === 'empty') set = []; if (ui.state === 'searching') $('#q').value = 'slow';
+const secs = l => l.filter(x => x !== 'E').reduce((s, x, i) => s + SONGS[x].s + (i ? GAP : 0), 0), mood = b => b < 90 ? 'slow' : b < 115 ? 'medium' : 'fast';
+const keep = () => hist.push([...set]);
+function fit() {
+  const s = secs(set), over = s - slot * 60, m = Math.max(1, Math.round(Math.abs(over) / 60)), t = over > 30 ? `${m} ${m === 1 ? 'minute' : 'minutes'} too long` : over > -31 ? 'Fits exactly' : `Fits, ${m} ${m === 1 ? 'minute' : 'minutes'} free`, w = Math.max(s, slot * 60);
+  const f = $('#fit'); f.classList.toggle('is-over', over > 30); f.innerHTML = `<b>${set.length ? t : slot + ' minutes to fill'}</b><div class="track"><i style="width:${Math.min(s, slot * 60) / w * 100}%"></i>${over > 0 ? `<u style="width:${over / w * 100}%"></u>` : ''}</div><small>${mmss(s)} of ${slot}:00, with 30 seconds between songs</small>`;
+}
+function rows() {
+  let n = 0, t = 0; $('#set').innerHTML = set.map((x, i) => {
+    if (x === 'E') return `<li class="row enc" data-i="${i}"><button class="grip" aria-label="Move the encore line. Up and down keys"><i data-ui-icon="grip"></i></button><span></span><span>Encore</span><span class="k"></span><span class="bp"></span><span></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-off aria-label="Take the encore line off"><i data-ui-icon="x sm"></i></button></li>`;
+    const s = SONGS[x]; t += (n ? GAP : 0) + s.s; n++; const out = t > slot * 60 + 30;
+    return `<li class="row ${out ? 'is-out' : ''}" data-i="${i}"><button class="grip" aria-label="Move ${esc(s.t)}, number ${n}. Up and down keys"><i data-ui-icon="grip"></i></button><span class="q num">${n}</span><span class="ui-two"><b>${esc(s.t)}</b><small class="sub">${s.k} · ${s.b} · ${mood(s.b)}</small></span><span class="k" title="Key">${s.k}</span><span class="num q bp" title="Beats a minute">${s.b}</span><span class="num end">${mmss(s.s)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-off aria-label="Take ${esc(s.t)} off"><i data-ui-icon="x sm"></i></button></li>`; }).join('') || '<li class="void"><b>No songs yet</b><span class="ui-muted">Add the first one from the list of songs.</span></li>';
+  fit(); $('#undo').disabled = !hist.length;
+}
+function lib() {
+  const q = $('#q').value.trim(), hit = s => !q || ui.matches(`${s.t} ${s.k} ${s.b} ${mood(s.b)}`, q), line = (s, end) => `<li><span class="ui-two"><span>${q ? ui.mark(s.t, q) : esc(s.t)}</span><small>${s.k} · ${s.b}, ${mood(s.b)} · ${mmss(s.s)}</small></span>${end}</li>`;
+  $('#lib').innerHTML = SONGS.filter(s => !set.includes(s.id) && hit(s)).map(s => line(s, `<button class="ui-btn" data-add="${s.id}" aria-label="Add ${esc(s.t)}">Add</button>`)).join('') + (q ? SONGS.filter(s => set.includes(s.id) && hit(s)).map(s => line(s, '<span class="ui-muted ui-small">In the set</span>')).join('') : '') || `<li class="none">${q ? `No song matches “${esc(q)}”` : 'Every song is in the set'}</li>`;
+}
+const all = () => { rows(); lib(); }, grip = i => $(`.row[data-i="${i}"] .grip`);
+$('#q').oninput = lib;
+$('#lib').onclick = e => { const b = e.target.closest('[data-add]'); if (!b) return; const li = [...$('#lib').children].indexOf(b.closest('li')); keep(); const en = set.indexOf('E'), id = +b.dataset.add; en < 0 ? set.push(id) : set.splice(en, 0, id); all(); ($$('#lib button')[li] || $('#q')).focus({ preventScroll: true }); ui.say(`${SONGS[id].t} added${en < 0 ? '' : ' before the encore'}`); $(`.row[data-i="${set.indexOf(id)}"]`).animate?.([{ background: 'var(--wash-accent)' }, {}], 900); };
+$('#set').onclick = e => { const b = e.target.closest('[data-off]'); if (!b) return; const i = +b.closest('.row').dataset.i, x = set[i]; keep(); set.splice(i, 1); all(); ui.settle($('#set')); ($(`.row[data-i="${Math.min(i, set.length - 1)}"] [data-off]`) || $('#q')).focus({ preventScroll: true }); ui.say(`${x === 'E' ? 'Encore line' : SONGS[x].t} taken off. ${$('#fit b').textContent}`); };
+$('#undo').onclick = () => { if (hist.length) { set = hist.pop(); all(); ui.say('Taken back'); } };
+$('#set').addEventListener('keydown', e => { const g = e.target.closest('.grip'), d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!g || !d) return; e.preventDefault(); const i = +g.closest('.row').dataset.i, j = i + d; if (j < 0 || j >= set.length) return; keep();[set[i], set[j]] = [set[j], set[i]]; all(); grip(j).focus(); ui.say(`Place ${j + 1} of ${set.length}`); });
+let d = null;
+$('#set').addEventListener('pointerdown', e => { const g = e.target.closest('.grip'); if (!g || e.button) return; const el = g.closest('.row'), L = $$('#set .row'); d = { el, i: +el.dataset.i, j: +el.dataset.i, y: e.pageY, id: e.pointerId, tops: L.map(r => r.offsetTop), hs: L.map(r => r.offsetHeight), L }; g.setPointerCapture(e.pointerId); el.classList.add('is-up'); $('#set').classList.add('is-drag'); });
+$('#set').addEventListener('pointermove', e => { if (!d || e.pointerId !== d.id) return; if (e.clientY > innerHeight - 50) scrollBy(0, 12); else if (e.clientY < 90) scrollBy(0, -12); const dy = e.pageY - d.y, c = d.tops[d.i] + d.hs[d.i] / 2 + dy; d.el.style.transform = `translateY(${dy}px)`; let j = 0; d.tops.forEach((t, k) => { if (k !== d.i && c > t + d.hs[k] / 2) j++; }); d.j = j; d.L.forEach((r, k) => { if (k !== d.i) r.style.transform = k > d.i && k <= j ? `translateY(${-d.hs[d.i]}px)` : k < d.i && k >= j ? `translateY(${d.hs[d.i]}px)` : ''; }); });
+const drop = ok => { if (!d) return; const { i, j } = d; d = null; $('#set').classList.remove('is-drag'); if (ok && i !== j) { keep(); const [x] = set.splice(i, 1); set.splice(j, 0, x); } all(); grip(ok ? j : i)?.focus({ preventScroll: true }); };
+$('#set').addEventListener('pointerup', () => drop(true)); $('#set').addEventListener('pointercancel', () => drop(false)); addEventListener('keydown', e => { if (e.key === 'Escape' && d) drop(false); });
+all();
+</script>
+</body>
+</html>

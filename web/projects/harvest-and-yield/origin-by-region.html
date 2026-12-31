@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-03-09">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Origin of a lot, rolled up by region</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden]{display:none!important}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}[tabindex="-1"]:focus{outline:0}
+body{background:var(--surface)}
+.pg{max-width:920px;margin:0 auto;padding:var(--sp-6) var(--sp-8) var(--sp-16)}
+.top{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center}.top p{margin-inline-end:auto;color:var(--text-muted)}.top p b{color:var(--text)}.top label{display:flex;align-items:center;gap:var(--sp-2);color:var(--text-muted)}
+.may{margin:var(--sp-5) 0 var(--sp-6)}.may p{color:var(--text-muted)}.may h1{font-size:40px;line-height:48px;letter-spacing:-.03em;text-wrap:balance}
+.tree{border-top:1px solid var(--line);--at:85%}.n{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,300px) 64px;gap:var(--sp-4);align-items:center;min-height:52px;border-bottom:1px solid var(--line);padding:var(--sp-1) var(--sp-2) var(--sp-1) calc(var(--d)*24px);border-radius:0;outline-offset:-2px}[role=treeitem]{outline:0}[role=treeitem][aria-expanded]>.n{cursor:pointer}[role=treeitem]>.n:hover{background:var(--wash-1)}[role=treeitem]:focus-visible>.n{outline:2px solid var(--accent)}
+.nm{display:flex;align-items:center;gap:var(--sp-2);min-width:0}.nm svg,.nm .sp{flex:none;width:16px;height:16px}[aria-expanded=true]>.n .nm>svg{transform:rotate(90deg)}.nm .ui-two{min-width:0}.nm .ui-two>span{white-space:normal;overflow-wrap:anywhere}.nm small{white-space:normal!important}
+.is-may>.n .ui-two>span{font-weight:var(--fw-strong)}.is-best>.n{background:var(--wash-accent)}
+.mt{position:relative;height:10px;border-radius:5px;background:var(--surface-2)}.mt i{display:block;height:100%;border-radius:5px;background:color-mix(in oklab,var(--text) 34%,var(--surface))}.is-may>.n .mt i{background:color-mix(in oklab,var(--accent) 60%,var(--surface))}.is-best>.n .mt i{background:var(--accent)}.reg>.n .mt::after{content:"";position:absolute;left:var(--at);top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:var(--text)}.v{text-align:end;font-variant-numeric:tabular-nums}.is-may>.n .v{font-weight:var(--fw-strong)}
+.miss small{color:var(--warn)!important}.note{margin-top:var(--sp-8);font-size:var(--fs-13);color:var(--text-muted);max-width:70ch}
+@media(max-width:640px){.pg{padding:var(--sp-4) var(--sp-4) var(--sp-10)}.may h1{font-size:28px;line-height:34px}.n{grid-template-columns:minmax(0,1fr) 56px;gap:2px var(--sp-3);padding:10px var(--sp-2) 12px calc(var(--d)*14px)}.n .mt{grid-column:1/-1;margin-inline-start:24px}.v{grid-row:1;grid-column:2}}
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="top"><p><b>Valley Red</b>, lot VR26-04, <span id="tl"></span></p><label>Needed from one region <span class="ui-select ui-select--sm"><select id="min"><option value="0.85">85%</option><option value="0.95">95%</option><option value="1">All of it</option></select></span></label></header>
+  <section class="may" aria-live="polite"><p id="mp"></p><h1 id="say"></h1></section>
+  <ul class="tree" id="tree" role="tree" aria-label="Regions, largest first"></ul>
+  <p class="note">85% is the share in the Wine Australia Regulations. Other countries differ. The wine and its regions are invented.</p>
+</main>
+<script>
+const $ = (i) => document.getElementById(i), D = ui.date, day = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${D.MONTHS[d.getMonth()]}`; }, n1 = (n) => n.toLocaleString('en-AU', { minimumFractionDigits: 1, maximumFractionDigits: 1 }), n0 = (n) => Math.round(n).toLocaleString('en-AU');
+/* tonnes; seen: how the estimate came about, newest last */
+const BLOCKS = [
+  { id: 'home', name: 'Home Block', kind: 'Shiraz', ha: 4.2, vines: 7560, last: 33.6, picked: 18.4, when: 'Picking now', seen: [['2026-12-11', 35.0, 'Bunches counted'], ['2027-02-16', 31.9, 'Bunches weighed']] },
+  { id: 'creek', name: 'Creek Block', kind: 'Shiraz', ha: 3.1, vines: 5580, last: 24.2, picked: 0, when: '2027-03-16', seen: [['2026-12-11', 24.0, 'Bunches counted'], ['2027-02-17', 26.0, 'Bunches weighed']] },
+  { id: 'east', name: 'East Slope', kind: 'Cabernet', ha: 3.8, vines: 6840, last: 26.2, picked: 0, when: '2027-03-30', seen: [['2026-12-12', 27.0, 'Same as last year']], old: 1 },
+  { id: 'top', name: 'Top Terrace', kind: 'Grenache', ha: 2.6, vines: 3900, last: 15.6, picked: 0, when: '2027-03-22', seen: [['2026-12-12', 16.8, 'Bunches counted'], ['2027-02-19', 17.4, 'Bunches weighed']] },
+  { id: 'oldg', name: 'Old Vines', kind: 'Grenache', ha: 1.4, vines: 1680, last: 5.9, picked: 0, when: '2027-03-24', seen: [['2026-12-12', 5.9, 'Bunches counted'], ['2027-02-19', 5.2, 'Hail on 3 February']] },
+  { id: 'new', name: 'New Planting', kind: 'Tempranillo', ha: 1.2, vines: 2640, last: null, picked: 0, when: '2027-04-06', seen: [['2027-02-20', 4.1, 'Bunches weighed']] },
+  { id: 'road', name: 'Road Block', kind: 'Chardonnay', ha: 3.5, vines: 6300, last: 31.5, picked: 29.2, when: 'Finished', seen: [['2026-12-10', 32.0, 'Bunches counted'], ['2027-02-02', 28.6, 'Bunches weighed']] },
+  { id: 'river', name: 'River Bend', kind: 'Chardonnay', ha: 2.2, vines: 3960, last: 18.9, picked: 14.6, when: 'Finished', seen: [['2026-12-10', 18.0, 'Bunches counted'], ['2027-02-02', 14.1, 'Bunches weighed']] }];
+/* one wine, five sources. Regions are invented */
+const LOT = { code: 'VR26-04', name: 'Valley Red', src: [
+  { id: 'SH26-01', kind: 'Shiraz', year: 2026, place: 'Merrow Valley', from: 'Home Block', l: 6200 }, { id: 'SH26-03', kind: 'Shiraz', year: 2026, place: 'Ashby Hills', from: 'Bought from P. Lindqvist', l: 3100 }, { id: 'SH25-09', kind: 'Shiraz', year: 2025, place: 'Merrow Valley', from: 'Creek Block', l: 1500 }, { id: 'GR26-02', kind: 'Grenache', year: 2026, place: 'Merrow Valley', from: 'Top Terrace', l: 900 }, { id: 'MB25-04', kind: 'Malbec', year: 2025, place: 'Gilbert Plains', from: 'Bought from Ostrava Farms', l: 700 }] };
+const IN = { 'Merrow Valley': 'Southern Ranges', 'Ashby Hills': 'Southern Ranges', 'Gilbert Plains': 'South Australia', 'Southern Ranges': 'South Australia', 'South Australia': 'Australia' }, up = (p) => p ? [p, ...up(IN[p])] : [];
+const lit = (l, f) => l.reduce((s, x) => s + (!f || f(x) ? x.l : 0), 0), pct = (v) => `${(Math.floor(v * 1000) / 10).toLocaleString('en-AU', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
+let min = ui.state === 'stricter-rule' ? .95 : .85; const S = LOT.src.map((x) => ({ ...x })); if (ui.state === 'one-region') { S.forEach((x) => x.place = 'Merrow Valley'); S[1].from = 'River Block'; S[4].from = 'East Slope'; } if (ui.state === 'origin-missing') { S[1].place = ''; }
+const open = new Set(ui.state === 'all-open' ? ['Australia', 'South Australia', 'Southern Ranges', 'Merrow Valley', 'Ashby Hills', 'Gilbert Plains'] : ['Australia', 'South Australia', 'Southern Ranges']); $('min').value = String(min);
+const T = lit(S), inn = (p) => (x) => up(x.place).includes(p), kids = (p) => [...new Set([...Object.keys(IN).filter((k) => IN[k] === p)])].map((k) => [k, lit(S, inn(k))]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]);
+let foc = 'Australia';
+function node(p, d) {
+  const l = lit(S, inn(p)), v = l / T, own = S.filter((x) => x.place === p).sort((a, b) => b.l - a.l), may = v >= min, o = open.has(p);
+  return `<li role="treeitem" class="reg ${may ? 'is-may' : ''} ${p === top1 ? 'is-best' : ''}" data-p="${p}" aria-expanded="${o}" aria-level="${d + 1}" tabindex="${foc === p ? 0 : -1}" aria-label="${p}, ${pct(v)}, ${may ? 'may be named' : 'too little to name'}"><div class="n" style="--d:${d}"><span class="nm">${ui.icon('chevron-right', 'sm')}<span class="ui-two"><span>${p}</span><small>${may ? 'May be named' : `${n0((min * T) - l)} L short`}</small></span></span><span class="mt" aria-hidden="true"><i style="width:${v * 100}%"></i></span><span class="v">${pct(v)}</span></div>${o ? `<ul role="group">${kids(p).map(([k]) => node(k, d + 1)).join('')}${own.map((x) => leaf(x, d + 1)).join('')}</ul>` : ''}</li>`;
+}
+const leaf = (x, d, miss) => `<li role="treeitem" class="${miss ? 'miss' : ''}" data-p="${x.id}" aria-level="${d + 1}" tabindex="${foc === x.id ? 0 : -1}" aria-label="${x.id}, ${x.from}, ${pct(x.l / T)}"><div class="n" style="--d:${d}"><span class="nm"><span class="sp"></span><span class="ui-two"><span>${miss ? 'Origin not recorded' : x.from}</span><small>${x.id}, ${x.kind} ${x.year}, ${n0(x.l)} L${miss ? '. Counts for no region' : ''}</small></span></span><span class="mt" aria-hidden="true"><i style="width:${x.l / T * 100}%"></i></span><span class="v">${pct(x.l / T)}</span></div></li>`;
+let top1 = '';
+function draw(f) {
+  const all = [...new Set(S.flatMap((x) => up(x.place)))].map((p) => [p, lit(S, inn(p)) / T, up(p).length]).filter((x) => x[1] >= min).sort((a, b) => b[2] - a[2]); top1 = all[0]?.[0] || '';
+  $('tl').textContent = `${n0(T)} L`; $('mp').textContent = top1 ? 'The closest region the label may name' : 'No region reaches the share'; $('say').textContent = top1 ? `${top1}, ${pct(all[0][1])}` : 'Name no region yet'; $('tree').style.setProperty('--at', min * 100 + '%');
+  $('tree').innerHTML = node('Australia', 0) + S.filter((x) => !x.place).map((x) => leaf(x, 0, 1)).join(''); if (f) $('tree').querySelector(`[data-p="${foc}"]`)?.focus();
+}
+$('min').onchange = () => { min = +$('min').value; draw(); };
+const flip = (p, to) => { const o = to ?? !open.has(p); o ? open.add(p) : open.delete(p); foc = p; draw(true); };
+$('tree').onclick = (e) => { const li = e.target.closest('[role=treeitem]'); if (!li) return; if (li.hasAttribute('aria-expanded')) flip(li.dataset.p); else { foc = li.dataset.p; draw(true); } };
+$('tree').onkeydown = (e) => { const l = [...$('tree').querySelectorAll('[role=treeitem]')], li = document.activeElement.closest('[role=treeitem]'), i = l.indexOf(li); if (i < 0) return; const x = li.getAttribute('aria-expanded'), go = (n) => { if (n) { foc = n.dataset.p; l.forEach((y) => y.tabIndex = y === n ? 0 : -1); n.focus(); } }; const k = { ArrowDown: () => go(l[i + 1]), ArrowUp: () => go(l[i - 1]), Home: () => go(l[0]), End: () => go(l.at(-1)), ArrowRight: () => x === 'false' ? flip(li.dataset.p, true) : x && go(l[i + 1]), ArrowLeft: () => x === 'true' ? flip(li.dataset.p, false) : go(li.parentNode.closest('[role=treeitem]')), Enter: () => x && flip(li.dataset.p), ' ': () => x && flip(li.dataset.p) }[e.key]; if (k) { e.preventDefault(); e.stopPropagation(); k(); } };
+draw();
+</script>
+</body>
+</html>

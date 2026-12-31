@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambulatory glucose profile</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 300px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; font-variant-numeric: tabular-nums; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .plot { position: relative; min-width: 0; outline-offset: 4px; border-radius: var(--r-md); } .plot > svg { display: block; } .plot[tabindex] { cursor: crosshair; touch-action: pan-y; }
+  .ui-chart__tip { z-index: 4; pointer-events: none; width: max-content; max-width: 230px; } .ui-chart__tip p { margin: 0; color: var(--text-muted); } .ui-chart__tip b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; }
+  .t { font: 13px var(--font-ui); fill: var(--text-muted); font-variant-numeric: tabular-nums; } .t--k { fill: var(--text); font-weight: 600; } .t--m { text-anchor: middle; } .t--e { text-anchor: end; }
+  .rule { stroke: var(--text); stroke-width: 1; stroke-dasharray: 4 4; shape-rendering: crispEdges; } .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .key { display: inline-flex; align-items: center; gap: 6px; margin-right: var(--sp-4); } .key svg { flex: none; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4) var(--sp-4) var(--sp-6); } .head h1 { font-size: 22px; line-height: 28px; } }
+  /* this option */
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: var(--sp-8); } #plot { height: 420px; }
+  .band { fill: color-mix(in oklab, var(--good) 13%, var(--surface)); } .p90 { fill: var(--c1); opacity: .16; } .p50 { fill: var(--c1); opacity: .32; } .med { fill: none; stroke: var(--c1); stroke-width: 3; stroke-linejoin: round; } .each { fill: none; stroke: var(--text-muted); stroke-width: 1; opacity: .4; } .each.is-on { stroke: var(--c1); stroke-width: 3; opacity: 1; }
+  .tir { display: grid; align-content: start; gap: var(--sp-3); } .tir h2 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-medium); } .stack { display: grid; grid-template-columns: 28px 1fr; gap: var(--sp-4); height: 340px; } .col { display: flex; flex-direction: column; gap: 2px; border-radius: var(--r-sm); overflow: hidden; } .col i { min-height: 0; } .stack ul { margin: 0; padding: 0; list-style: none; display: grid; align-content: space-between; } .stack li { display: grid; grid-template-columns: 12px 1fr; gap: 0 var(--sp-2); align-items: baseline; } .stack li i { width: 12px; height: 12px; border-radius: 3px; } .stack b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .stack small { grid-column: 2; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .vh { background: var(--warn); } .hi { background: color-mix(in oklab, var(--warn) 45%, var(--surface)); } .ok { background: color-mix(in oklab, var(--good) 45%, var(--surface)); } .lo { background: var(--bad); }
+  .days { display: flex; flex-wrap: wrap; gap: var(--sp-1); } .days button { min-width: 44px; min-height: 40px; padding: 0 6px; border: 0; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); font: 13px/16px var(--font-ui); cursor: pointer; } .days button:hover { background: var(--wash-3); } .days button[aria-pressed=true] { background: var(--primary); color: var(--on-primary); }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } #plot { height: 330px; } .stack { height: 260px; } .days button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div>
+    <span class="ui-segment" id="how" role="group" aria-label="Show"><button type="button" data-value="typical" aria-pressed="true">Typical day</button><button type="button" data-value="each" aria-pressed="false">All 14 days</button></span></header>
+  <div class="two"><div><div class="plot" id="plot" aria-label="Glucose by time of day, 14 days"></div>
+      <div class="days" id="days" role="group" aria-label="Pick a day" hidden></div></div>
+    <section class="tir"><h2>Time in range</h2><div class="stack" id="stack"></div></section></div>
+  <p class="foot" id="foot"><span class="key"><svg width="20" height="12" aria-hidden="true"><path class="med" d="M0 6H20"/></svg>Middle value</span><span class="key"><svg width="20" height="12" aria-hidden="true"><rect class="p90" width="20" height="12"/><rect class="p50" width="20" height="12"/></svg>Half of all days</span><span class="key"><svg width="20" height="12" aria-hidden="true"><rect class="p90" width="20" height="12"/></svg>Nearly all days (5 to 95%)</span></p>
+  <p class="foot">Example data, not medical advice.</p>
+</main>
+
+<script>
+  /* One invented patient of a clinic, Marion Kessler, 64. All four kinds of chart belong to her. Every value is made by rule. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), f1 = (n) => n.toFixed(1), mean = (a) => a.reduce((t, x) => t + x, 0) / a.length;
+  const dayText = (d, long) => `${ui.date.DAYS[d.getDay()].slice(0, long ? 9 : 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`, short = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+  const clock = (min) => { const m = Math.round(min), h = Math.floor(m / 60) % 24; return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; }, hour = (h) => `${h % 12 || 12} ${h % 24 < 12 ? 'am' : 'pm'}`;
+  const random = (seed) => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  /* A chart is drawn at its real width, so its words keep their size on a phone. */
+  function chart(el, draw) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('aria-hidden', 'true'); el.prepend(svg); let last = 0;
+    const paint = () => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; svg.setAttribute('width', w); svg.setAttribute('height', h); svg.innerHTML = draw(w, h); last = w; el.dispatchEvent(new Event('painted')); };
+    new ResizeObserver(() => { if (el.clientWidth !== last) paint(); }).observe(el); return paint;
+  }
+
+  /* Reading values: a mouse reads, a press keeps the value, arrow keys walk from one to the next. One stop for Tab. */
+  function reader(el, { count, near, at, html, text, page = 7 }) {
+    const tip = document.createElement('div'); tip.className = 'ui-chart__tip'; tip.hidden = true; el.append(tip);
+    let i = -1, kept = false; el.tabIndex = 0; el.setAttribute('role', 'slider'); el.setAttribute('aria-valuemin', 1);
+    const mark = () => { $('svg > .mark', el)?.remove(); if (i < 0 || i >= count()) { tip.hidden = true; return; } const p = at(i); $('svg', el).insertAdjacentHTML('beforeend', `<g class="mark">${p.draw}</g>`); tip.innerHTML = html(i); tip.hidden = false; const w = tip.offsetWidth, h = tip.offsetHeight; let y = p.y - h - 14; if (y < 0) y = p.low !== undefined ? p.low + 14 : p.y + 14; tip.style.left = `${clamp(p.x - w / 2, 0, el.clientWidth - w)}px`; tip.style.top = `${y}px`; };
+    const aria = () => { el.setAttribute('aria-valuemax', count()); el.setAttribute('aria-valuenow', Math.max(1, i + 1)); el.setAttribute('aria-valuetext', text(Math.max(0, i))); };
+    const set = (k, keep) => { i = k; kept = keep; mark(); if (k >= 0) aria(); }, spot = (e) => { const r = el.getBoundingClientRect(); return near(e.clientX - r.left, e.clientY - r.top); };
+    el.addEventListener('pointermove', (e) => { if (e.target.closest('button')) return; if (e.pointerType === 'mouse' && !kept || e.pointerType !== 'mouse' && e.buttons) set(spot(e), e.pointerType !== 'mouse'); });
+    el.addEventListener('pointerleave', () => { if (!kept) set(-1); });
+    el.addEventListener('click', (e) => { if (e.target.closest('button')) return; const k = spot(e); set(k, !(kept && k === i && e.pointerType === 'mouse')); });
+    el.addEventListener('keydown', (e) => { if (e.target !== el) return; const n = count(), d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: page, PageDown: -page }[e.key]; if (e.key === 'Escape') { set(-1); return; } if (!d && e.key !== 'Home' && e.key !== 'End') return; e.preventDefault(); set(e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : i < 0 ? (d > 0 ? 0 : n - 1) : clamp(i + d, 0, n - 1), true); });
+    el.addEventListener('painted', mark); aria(); return { clear: () => { set(-1); aria(); }, set: (k) => set(k, true) };
+  }
+
+  /* Two weeks of a glucose sensor, a value every 5 minutes, in mmol/L. Meals and insulin are invented. Friday 18 December: the sensor was off for three hours. */
+  const LO = 3.9, HI = 10, FIRST = ui.date.fromIso('2026-12-14');
+  const DAYS14 = Array.from({ length: 14 }, (_, d) => {
+    const r = random(500 + d * 17), j = (n) => (r() - .5) * 2 * n, rise = (t, t0, peak) => { const x = (t - t0) / peak; return x <= 0 ? 0 : (x * Math.exp(1 - x)) ** 1.8; };
+    const late = [5, 6, 12, 13].includes(d), meals = [['Breakfast', (late ? 510 : 445) + j(20), 45 + Math.round(j(2)) * 5, 7.4 + j(1.6), 74], ['Lunch', 760 + j(25), 55 + Math.round(j(2)) * 5, 4 + j(1.6), 70], ['Dinner', 1125 + j(30), 65 + Math.round(j(3)) * 5, 5.4 + j(2), 95]].map(([name, at, carbs, up, peak]) => ({ name, at: Math.round(at), carbs, up, peak }));
+    const doses = meals.map((m) => ({ at: m.at - 10, units: Math.round(m.carbs / 10), name: 'Mealtime insulin' })).concat({ at: 1320 + Math.round(j(15)), units: 16, name: 'Long-acting insulin' }), night = 6.7 + j(1.2), low = [1, 4, 9, 13].includes(d) ? 3.3 + r() * .4 : .8, a = r() * 6;
+    const values = Array.from({ length: 289 }, (_, i) => { const t = i * 5; if (d === 4 && t > 1230 && t < 1410) return null; return clamp(night + Math.sin(t / 95 + a) * .45 + Math.sin(t / 31 + a * 2) * .18 + 1.1 * Math.exp(-(((t - 400) / 90) ** 2)) + meals.reduce((s, m) => s + m.up * rise(t, m.at + 8, m.peak), 0) - low * Math.exp(-(((t - 990) / 55) ** 2)), 2.8, 16.8); });
+    return { date: ui.date.addDays(FIRST, d), meals, doses, values };
+  });
+  const share = (vals, test) => { const v = vals.filter((x) => x !== null); return Math.round(v.filter(test).length / v.length * 100); }, inTarget = (v) => v >= LO && v <= HI;
+
+  /* this option */
+  let each = false, pick = 13, use = DAYS14, box = {}, X = () => 0, Y = () => 0; const el = $('#plot'), all = () => use.flatMap((d) => d.values);
+  const quant = (a, p) => { const i = (a.length - 1) * p, k = Math.floor(i); return a[k] + (a[Math.min(k + 1, a.length - 1)] - a[k]) * (i - k); };
+  let Q = []; const work = () => { Q = Array.from({ length: 97 }, (_, i) => { const l = use.flatMap((d) => [-2, -1, 0, 1, 2].map((k) => d.values[clamp(i * 3 + k, 0, 288)])).filter((g) => g !== null).sort((a, b) => a - b); return [.05, .25, .5, .75, .95].map((p) => quant(l, p)); }); }; work();
+  const paint = chart(el, (w, h) => {
+    const L = 34, top = 8, bottom = h - 28, small = w < 560; X = (m) => L + (w - L) * m / 1440; Y = (g) => bottom - (bottom - top) * (g - 2) / 16; box = { L, w, top, bottom };
+    const path = (l) => l.map((g, i) => `${i ? 'L' : 'M'}${X(i * 15).toFixed(1)} ${Y(g).toFixed(1)}`).join(''), area = (a, b) => `${path(Q.map((q) => q[b]))}${Q.map((q, i) => `L${X((96 - i) * 15).toFixed(1)} ${Y(Q[96 - i][a]).toFixed(1)}`).join('')}Z`;
+    let s = `<rect class="band" x="${L}" y="${Y(HI)}" width="${w - L}" height="${Y(LO) - Y(HI)}"/><line class="ui-chart__grid" x1="${L}" x2="${w}" y1="${Y(15)}" y2="${Y(15)}"/><text class="t t--e" x="${L - 8}" y="${Y(15) + 4}">15</text>`;
+    if (each) use.map((d, i) => [d, i]).sort((a, b) => (a[1] === pick) - (b[1] === pick)).forEach(([d, i]) => { let up = true; s += `<path class="each${i === pick ? ' is-on' : ''}" d="${d.values.map((g, k) => { if (g === null) { up = true; return ''; } const c = `${up ? 'M' : 'L'}${X(k * 5).toFixed(1)} ${Y(g).toFixed(1)}`; up = false; return c; }).join('')}"/>`; });
+    else s += `<path class="p90" d="${area(0, 4)}"/><path class="p50" d="${area(1, 3)}"/><path class="med" d="${path(Q.map((q) => q[2]))}"/>`;
+    [HI, LO].forEach((g) => { s += `<line class="rule" x1="${L}" x2="${w}" y1="${Y(g)}" y2="${Y(g)}"/><text class="t t--e t--k" x="${L - 8}" y="${Y(g) + 4}">${g}</text>`; });
+    for (let m = 0; m <= 24; m += small ? 6 : 3) s += `<text class="t ${m === 0 ? '' : m === 24 ? 't--e' : 't--m'}" x="${X(m * 60)}" y="${bottom + 20}">${hour(m % 24)}</text>`; return s;
+  });
+  const val = (i) => (each ? use[pick].values[i * 3] : Q[i][2]), read = reader(el, { count: () => 97, page: 4, near: (x) => clamp(Math.round((x - box.L) / (box.w - box.L) * 96), 0, 96), at: (i) => { const g = val(i), x = X(i * 15); return { x, y: g === null ? 60 : Y(g), low: g === null ? undefined : Y(g), draw: `<line x1="${x}" x2="${x}" y1="${box.top}" y2="${box.bottom}" stroke="var(--text)"/>${g === null ? '' : `<circle cx="${x}" cy="${Y(g)}" r="6" fill="var(--c1)" stroke="var(--surface)" stroke-width="2"/>`}` }; },
+    html: (i) => (each ? `<b>${val(i) === null ? 'No value' : f1(val(i))}</b><p>${dayText(use[pick].date)}, ${clock(i * 15)}</p>` : `<b>${f1(Q[i][2])}</b><p>${clock(i * 15)}, middle value</p><p>Half between ${f1(Q[i][1])} and ${f1(Q[i][3])}</p>`), text: (i) => `${clock(i * 15)}: ${val(i) === null ? 'no value' : f1(val(i))}` });
+  function draw() {
+    work(); const over = Q.map((q, i) => (q[2] > HI ? i : -1)).filter((i) => i >= 0); let a = over[0], b = a; while (over.includes(b + 1)) b++;
+    const v = all(), T = [['vh', 'Very high', 'over 13.9', share(v, (g) => g > 13.9), 'under 5%'], ['hi', 'High', '10.1 to 13.9', share(v, (g) => g > HI && g <= 13.9), ''], ['ok', 'In target', '3.9 to 10', share(v, inTarget), 'over 70%'], ['lo', 'Low', 'under 3.9', share(v, (g) => g < LO), 'under 4%']];
+    $('#t').textContent = use.length < 14 ? `Only ${use.length} days so far` : over.length ? `Usually high from ${clock(a * 15)} to ${clock(b * 15)}` : 'Usually in target all day'; $('#sub').textContent = use.length < 14 ? 'A typical day needs 14 days of values. Until then look at each day.' : `${T[2][3]}% of the time in target over 14 days. The goal is more than 70%.`;
+    $('#stack').innerHTML = `<div class="col" aria-hidden="true">${T.map(([c, , , p]) => (p ? `<i class="${c}" style="flex:${p}"></i>` : '')).join('')}</div><ul>${T.map(([c, n, r, p, goal]) => `<li><i class="${c}"></i><span><b>${p}%</b> ${n}</span><small>${r}${goal ? `, goal ${goal}` : ''}</small></li>`).join('')}</ul>`;
+    $('#days').hidden = !each; $('#foot').hidden = each; $('#days').innerHTML = use.map((x, i) => `<button type="button" data-d="${i}" aria-pressed="${i === pick}" aria-label="${dayText(x.date, true)}">${ui.date.DAYS[x.date.getDay()].slice(0, 3)}<br>${x.date.getDate()}</button>`).join(''); read.clear(); paint();
+  }
+  $('#how').addEventListener('ui:change', (e) => { each = e.detail.value === 'each'; draw(); });
+  $('#days').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; pick = +b.dataset.d; $$('#days button').forEach((k) => k.setAttribute('aria-pressed', String(k === b))); read.clear(); paint(); });
+  document.addEventListener('ui:state', () => { use = ui.state === 'too-few-days' ? DAYS14.slice(0, 5) : DAYS14; each = ui.state === 'all-days' || use.length < 14; pick = use.length - 1; $('#how').hidden = use.length < 14; $$('#how button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.value === 'each') === each))); draw(); });
+</script>
+</body>
+</html>

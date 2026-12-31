@@ -72,6 +72,7 @@ The amount and the button stand under each other over the full width. Plus and m
 - phone: Full width, with a light tap felt at each step.
 - kiosk: Large plus and minus, or put it on the scale beside the screen.
 - voice: "Six slices of ham": it repeats the grams and about the price.
+- Equivalent to [Weigh item screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/self-checkout/weigh-item.md) in Self-checkout in a shop: Put it on the scale, press its picture, see weight and price at once.
 
 ## Also consider
 

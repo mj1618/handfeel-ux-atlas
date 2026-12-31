@@ -73,6 +73,7 @@ The choices come first, the sheet below them, and the two buttons stay at the bo
 
 - phone: The same, with the share sheet for the PDF.
 - paper: Two A4 sheets, black and white. See [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md): Give somebody a page that is right on paper: complete, clear without the product, nothing cut off.
+- Equivalent to [Blood pressure chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-charts/blood-pressure-over-time.md) in Medical charts of a patient’s values: Each reading is a bar from the upper to the lower value, with both limits drawn through.
 
 ## Also consider
 

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dating profile editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden]{display:none!important}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}[tabindex="-1"]:focus{outline:0}
+body{background:var(--surface)}
+.pg{max-width:1040px;margin:0 auto;padding:var(--sp-6) var(--sp-8) var(--sp-16)}
+.top{display:flex;align-items:center;gap:var(--sp-3);min-height:40px;margin-bottom:var(--sp-6)}.top h1{font-size:var(--fs-24);line-height:var(--lh-24)}.top .ui-segment{display:none;margin-inline-start:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:var(--sp-16);align-items:start}
+section+section{margin-top:var(--sp-10)}.sec{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--sp-3);margin-bottom:var(--sp-3)}.sec h2{font-size:var(--fs-16);line-height:var(--lh-16)}.sec p{font-size:var(--fs-13);color:var(--text-muted)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);position:relative}
+.shot{position:relative;aspect-ratio:4/5;border:0;padding:0;border-radius:var(--r-lg);overflow:hidden;background:var(--surface-2);cursor:grab;font:inherit;color:inherit;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.shot svg{display:block;width:100%;height:100%;pointer-events:none}.shot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.shot.drag{z-index:3;cursor:grabbing;box-shadow:var(--shadow);touch-action:none}.shot.ease{transition:transform .2s var(--ease-out)}
+.tag{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:var(--r-sm);background:var(--surface);color:var(--text);font-size:var(--fs-12);line-height:18px;font-weight:var(--fw-medium)}
+.shot.add{cursor:pointer;display:grid;place-content:center;justify-items:center;gap:var(--sp-1);background:none;border:1px dashed var(--line-field);color:var(--text-muted);font-size:var(--fs-13)}.shot.add:hover{background:var(--wash-1)}.shot.add svg{width:20px;height:20px}
+.ask{display:grid;gap:var(--sp-2)}.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--sp-3);align-items:center;width:100%;padding:var(--sp-3) var(--sp-4);border:1px solid var(--line-press);border-radius:var(--r-lg);background:none;font:inherit;color:inherit;text-align:start;cursor:pointer;min-height:64px}.q:hover{background:var(--wash-1)}.q small{font-size:var(--fs-13);color:var(--text-muted);grid-column:1}.q b{font-weight:var(--fw-regular);font-size:var(--fs-16);line-height:var(--lh-16);grid-column:1;overflow-wrap:anywhere}.q svg{grid-column:2;grid-row:1/3;color:var(--text-muted)}.q.none{border-style:dashed;border-color:var(--line-field);color:var(--text-muted)}
+.look{position:sticky;top:var(--sp-6)}.look>p{font-size:var(--fs-13);color:var(--text-muted);margin-bottom:var(--sp-3)}
+.card{border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px var(--line),var(--shadow);background:var(--surface);max-height:640px;overflow-y:auto}.card>svg,.card .ph svg{display:block;width:100%;height:100%}.ph{aspect-ratio:4/5;background:var(--surface-2);display:grid;place-items:center;color:var(--text-muted)}.in{padding:var(--sp-4) var(--sp-5) var(--sp-5)}.in h3{font-size:var(--fs-20);line-height:var(--lh-20)}.in h3 span{font-weight:var(--fw-regular)}.in>p{color:var(--text-muted)}.in small{display:block;font-size:var(--fs-13);color:var(--text-muted)}.in div{margin-top:var(--sp-5)}.in div p{font-size:18px;line-height:26px;color:var(--text);overflow-wrap:anywhere}
+.themes{display:grid;gap:var(--sp-1);margin-top:var(--sp-4)}.th{display:block;width:100%;min-height:44px;padding:var(--sp-2) var(--sp-3);margin-inline:calc(-1*var(--sp-3));width:calc(100% + 2*var(--sp-3));border:0;border-radius:var(--r-md);background:none;font:inherit;color:inherit;text-align:start;cursor:pointer}.th:hover{background:var(--wash-1)}.th[disabled]{color:var(--text-muted);cursor:default;background:none}
+.roll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2)}.roll .shot{cursor:pointer}
+#cnt{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.pg{padding:var(--sp-4) var(--sp-4) var(--sp-12)}.top .ui-segment{display:inline-flex}.two{grid-template-columns:minmax(0,1fr)}.two[data-v=edit] .look,.two[data-v=see] .ed{display:none}.look{max-width:360px;margin:0 auto;width:100%}.card{max-height:none}.shots{gap:var(--sp-2)}.look>p{display:none}}
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="top"><h1>Your profile</h1><span class="ui-small ui-muted" id="saved" role="status"></span><span class="ui-segment" role="group" aria-label="View" id="seg"><button aria-pressed="true" data-value="edit">Edit</button><button aria-pressed="false" data-value="see">Preview</button></span></header>
+  <div class="two" id="two" data-v="edit">
+    <div class="ed">
+      <section aria-labelledby="h1"><div class="sec"><h2 id="h1">Photos</h2><p id="ph1">Drag to change the order.</p></div><div class="shots" id="shots"></div><div class="ui-error" id="bad" hidden style="margin-top:12px"><i data-ui-icon="alert sm"></i><span>Photo 3 is only visible to you: no face can be seen. Use another one.</span></div></section>
+      <section aria-labelledby="h2"><div class="sec"><h2 id="h2">Three answers</h2><p>Give people something to write about.</p></div><div class="ask" id="ask"></div></section>
+      <section aria-labelledby="h3"><div class="sec"><h2 id="h3">What are you looking for?</h2></div><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="h3" id="want"></div><label class="ui-choice" style="margin-top:16px"><input class="ui-switch" type="checkbox" role="switch" id="show" checked><span>Show this on my profile</span></label></section>
+    </div>
+    <aside class="look" aria-label="How others see you"><p>How others see you</p><article class="card" id="card" tabindex="0" aria-label="Your profile card"></article></aside>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="pm" popover><button class="ui-menu__item" data-do="first"><i data-ui-icon="star"></i><span>Make it the first photo</span></button><button class="ui-menu__item" data-do="up"><i data-ui-icon="arrow-left"></i><span>Move forward</span></button><button class="ui-menu__item" data-do="down"><i data-ui-icon="arrow-right"></i><span>Move back</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="del"><i data-ui-icon="trash"></i><span>Remove photo</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="pick"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add a photo</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="roll" id="roll"></div></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="qd" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="qh">Choose a question</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div id="s1"><div class="ui-tabs" role="tablist" aria-label="Theme" id="tabs"><button class="ui-tab" role="tab" aria-controls="themes" data-value="0">About me</button><button class="ui-tab" role="tab" aria-controls="themes" data-value="1">A good day</button><button class="ui-tab" role="tab" aria-controls="themes" data-value="2">Together</button></div><div class="themes" id="themes"></div></div>
+  <form id="s2" hidden><div class="ui-field"><label class="ui-label" for="ans" id="ql"></label><textarea class="ui-textarea" id="ans" maxlength="150" rows="3" aria-describedby="tip cnt"></textarea><p class="ui-help" style="display:flex;gap:12px"><span id="tip"></span><span id="cnt"></span></p></div></form></div>
+  <div class="ui-dialog__foot" id="qf" hidden><button class="ui-btn is-start" id="other">Other question</button><button class="ui-btn ui-btn--primary" id="qs">Save answer</button></div></dialog>
+<script>
+const $ = (i) => document.getElementById(i), K = (l, c, h) => `oklch(${l} ${c} ${h})`;
+/* drawn people, so that everybody can be told apart: skin, hair, cut, shirt, place */
+const HB = { long: 'M70 236Q62 88 120 86t50 150Q120 252 70 236z', bob: 'M72 188Q62 88 120 86t48 102q-8 12-18 2H90q-10 10-18-2z', scarf: 'M58 250Q58 84 120 82t62 168q-62 20-124 0z' };
+const HF = { cut: 'M79 152Q72 90 120 89t41 63Q160 126 141 115 112 126 93 117 82 130 79 152z', beard: 'M80 154Q82 201 120 203t40-49Q152 178 136 174 120 168 104 174 88 178 80 154z' };
+const PLACE = {
+  park: `<rect width="240" height="300" fill="${K(.9, .05, 230)}"/><circle cx="196" cy="54" r="22" fill="${K(.95, .08, 95)}"/><path d="M0 170q60-46 130-14t110-20v164H0z" fill="${K(.78, .09, 145)}"/><path d="M0 214q80-30 240 0v86H0z" fill="${K(.68, .1, 145)}"/><path d="M30 178v-44M30 142c-22 0-22-50 0-50s22 50 0 50" stroke="${K(.45, .06, 60)}" stroke-width="5" fill="${K(.6, .1, 150)}"/>`,
+  city: `<rect width="240" height="300" fill="${K(.87, .03, 60)}"/>${[0, 1, 2].map((i) => [0, 1, 2].map((j) => `<rect x="${14 + i * 80}" y="${16 + j * 84}" width="50" height="60" rx="3" fill="${K(.76 + ((i + j) % 2) * .08, .04, 235)}"/>`).join('')).join('')}<path d="M0 252h240v48H0z" fill="${K(.7, .02, 60)}"/>`,
+  kitchen: `<rect width="240" height="300" fill="${K(.93, .04, 85)}"/><path d="M0 74h240" stroke="${K(.62, .07, 60)}" stroke-width="9"/><path d="M18 70V40h28v30zM58 70V50h20v20zM176 70V34h20v36zM206 70V46h26v24z" fill="${K(.68, .11, 35)}"/><path d="M0 232h240v68H0z" fill="${K(.75, .05, 60)}"/>`,
+  beach: `<rect width="240" height="300" fill="${K(.91, .05, 220)}"/><path d="M0 150h240v70H0z" fill="${K(.72, .09, 225)}"/><path d="M0 206q70-16 130 0t110-4v98H0z" fill="${K(.89, .06, 85)}"/><circle cx="52" cy="60" r="20" fill="${K(.95, .09, 85)}"/>`,
+  books: `<rect width="240" height="300" fill="${K(.58, .06, 55)}"/>${[0, 1, 2].map((r) => Array.from({ length: 14 }, (_, i) => `<rect x="${6 + i * 17}" y="${18 + r * 92 + (i * 7 + r * 5) % 18}" width="13" height="${66 - (i * 7 + r * 5) % 18}" fill="${K(.62 + (i * 5 % 4) * .07, .09, (i * 67 + r * 40) % 360)}"/>`).join('') + `<rect y="${84 + r * 92}" width="240" height="7" fill="${K(.42, .05, 55)}"/>`).join('')}`,
+  night: `<rect width="240" height="300" fill="${K(.33, .06, 280)}"/><path d="M0 40q60 40 120 14t120 10" fill="none" stroke="${K(.55, .05, 280)}" stroke-width="2"/>${[14, 48, 84, 120, 158, 196, 228].map((x, i) => `<circle cx="${x}" cy="${[50, 63, 65, 57, 52, 57, 64][i]}" r="6" fill="${K(.88, .12, 85)}"/>`).join('')}<path d="M0 250h240v50H0z" fill="${K(.27, .05, 280)}"/>`,
+  hills: `<rect width="240" height="300" fill="${K(.88, .06, 50)}"/><path d="M0 170L62 78l50 70 44-52 84 90v114H0z" fill="${K(.62, .07, 265)}"/><path d="M0 220q90-50 240-6v86H0z" fill="${K(.5, .07, 160)}"/>`,
+  wall: `<rect width="240" height="300" fill="${K(.84, .07, 25)}"/><circle cx="186" cy="90" r="96" fill="${K(.88, .06, 40)}"/>` };
+const SKIN = [K(.88, .045, 60), K(.8, .065, 58), K(.68, .08, 55), K(.52, .07, 50), K(.42, .06, 45)], HAIR = [K(.24, .02, 50), K(.4, .07, 50), K(.74, .1, 78), K(.55, .13, 42), K(.82, .01, 90)], SHIRT = [K(.5, .1, 250), K(.62, .14, 30), K(.5, .09, 160), K(.45, .09, 310), K(.76, .12, 78), K(.95, .01, 90)];
+function body([s, h, cut, t], x = {}) {
+  const skin = SKIN[s], hair = HAIR[h], ink = K(.25, .03, 40), curls = cut === 'curl' ? [[86, 130, 17], [92, 108, 19], [112, 94, 20], [134, 95, 20], [150, 110, 18], [155, 132, 16]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}"/>`).join('') : '';
+  return `<g fill="${cut === 'scarf' ? SHIRT[h] : hair}">${HB[cut] ? `<path d="${HB[cut]}"/>` : ''}${cut === 'bun' ? '<circle cx="120" cy="80" r="19"/>' : ''}${curls}</g><path d="M22 300q4-74 72-80h52q68 6 72 80z" fill="${SHIRT[t]}"/><path d="M103 186h34v34q-17 18-34 0z" fill="${skin}"/><path d="M103 196q17 14 34 0v8q-17 14-34 0z" fill="${K(.3, .05, 40)}" opacity=".18"/><ellipse cx="120" cy="150" rx="${cut === 'scarf' ? 36 : 40}" ry="47" fill="${skin}"/>${cut === 'scarf' ? '' : `<circle cx="80" cy="154" r="7" fill="${skin}"/><circle cx="160" cy="154" r="7" fill="${skin}"/>`}<g fill="${hair}">${cut === 'beard' ? `<path d="${HF.beard}"/>` : ''}${/short|long|bun|bob/.test(cut) ? `<path d="${HF.cut}"/>` : ''}${cut === 'curl' ? '<circle cx="100" cy="112" r="13"/><circle cx="122" cy="107" r="14"/><circle cx="142" cy="113" r="12"/>' : ''}</g>${x.shades ? `<g fill="${ink}"><rect x="86" y="142" width="30" height="20" rx="8"/><rect x="124" y="142" width="30" height="20" rx="8"/><path d="M112 148h16v4h-16z"/></g>` : `<g fill="${ink}"><circle cx="104" cy="153" r="3.6"/><circle cx="136" cy="153" r="3.6"/></g><path d="M96 141q8-5 15-1M129 140q8-4 15 1" fill="none" stroke="${hair}" stroke-width="3" stroke-linecap="round"/>`}<path d="M106 176q14 13 28 0" fill="none" stroke="${ink}" stroke-width="3.4" stroke-linecap="round"/><path d="M120 157q-5 8 1 9" fill="none" stroke="${K(.35, .06, 40)}" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>`;
+}
+const DOG = `<g transform="translate(150 196)"><path d="M6 104q-4-60 34-62t38 62z" fill="${K(.72, .08, 65)}"/><ellipse cx="38" cy="38" rx="28" ry="26" fill="${K(.78, .08, 68)}"/><path d="M14 20q-18 8-10 40 12-4 14-24zM62 20q18 8 10 40-12-4-14-24z" fill="${K(.5, .07, 50)}"/><circle cx="28" cy="34" r="3.4" fill="${K(.2, .02, 40)}"/><circle cx="48" cy="34" r="3.4" fill="${K(.2, .02, 40)}"/><ellipse cx="38" cy="46" rx="6" ry="4.500" fill="${K(.2, .02, 40)}"/></g>`;
+const pic = (look, o = {}) => `<svg viewBox="${o.face ? '58 82 124 124' : o.bust ? '26 52 188 188' : '0 0 240 300'}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PLACE[o.place || look[4]]}<g${o.far ? ' transform="translate(54 118) scale(.55 .6)"' : ''}>${body(o.shirt == null ? look : [look[0], look[1], look[2], o.shirt], o)}</g>${o.dog ? DOG : ''}</svg>`;
+const P = Object.fromEntries([
+  ['rosa', 'Rosa', 34, 'Under 1 km', 'Vet nurse', 'Something serious', [2, 1, 'bun', 4, 'park'], 1],
+  ['tomas', 'Tomas', 37, 'About 2 km', 'Builds stairs', 'Not sure yet', [0, 1, 'beard', 2, 'city'], 1],
+  ['noor', 'Noor', 30, 'About 2 km', 'Architect', 'Something serious', [1, 3, 'scarf', 5, 'books'], 0],
+  ['ailsa', 'Ailsa', 31, 'About 3 km', 'Teaches chemistry', 'Something serious', [0, 3, 'curl', 0, 'beach'], 1],
+  ['dee', 'Dee', 35, 'About 4 km', 'Runs a bookshop', 'New friends', [4, 0, 'curl', 1, 'books'], 0],
+  ['joon', 'Joon', 32, 'About 4 km', 'Sound engineer', 'Something relaxed', [1, 0, 'short', 3, 'night'], 1],
+  ['lena', 'Lena', 33, 'About 5 km', 'Draws maps', 'New friends', [0, 2, 'long', 2, 'hills'], 0],
+  ['sam', 'Bartholomew-James', 40, 'About 5 km', 'Night train driver', 'Something serious', [3, 0, 'beard', 4, 'kitchen'], 0],
+  ['priya', 'Priya', 36, 'About 8 km', 'Tax adviser', 'Something serious', [2, 0, 'long', 1, 'wall'], 1],
+  ['callum', 'Callum', 39, 'About 8 km', 'Cooks for a school', 'Something relaxed', [0, 3, 'short', 0, 'kitchen'], 0],
+  ['marta', 'Marta', 38, 'About 12 km', 'Physiotherapist', 'New friends', [1, 4, 'bob', 3, 'beach'], 0],
+  ['ike', 'Ike', 35, 'About 12 km', 'Bike mechanic', 'Something serious', [4, 0, 'short', 5, 'city'], 0],
+].map(([id, name, age, km, job, want, look, on]) => [id, { id, name, age, km, job, want, look, on }]));
+const ME = [1, 1, 'bob', 2, 'wall'];
+const PH = { a: ['Portrait', {}], b: ['At the beach', { place: 'beach', shirt: 4 }], c: ['With the dog', { place: 'park', shirt: 0, dog: 1 }], d: ['In the kitchen', { place: 'kitchen', shirt: 1 }], e: ['In the hills', { place: 'hills', shirt: 3, far: 1 }], f: ['Sunglasses', { place: 'city', shirt: 5, shades: 1 }], g: ['In the evening', { place: 'night', shirt: 4 }], h: ['At the bookshop', { place: 'books', shirt: 2 }] };
+const Q = [['I am the one who', 'People always ask me about', 'Something I changed my mind about', 'I am surprisingly good at'], ['My perfect Sunday', 'The best thing I cook', 'You will find me on a Friday evening'], ['Let us try together', 'We will get along if', 'A first date I would like', 'Ask me about']];
+const WANT = [['Something serious', 'A relationship'], ['Something relaxed', 'Dates, and see what comes'], ['New friends', 'No dating'], ['Not sure yet', '']];
+let photos = ['a', 'c', 'b', 'd'], qa = [['My perfect Sunday', 'The market early, soup for six, nobody leaves before ten'], ['We will get along if', 'You also read the last page first'], null], want = 0, cur = null, slot = 0, theme = 0, chosen = '';
+const im = (k) => pic(ME, PH[k][1]), saved = () => { $('saved').textContent = 'Saved'; };
+function drawPhotos(focus) {
+  $('shots').innerHTML = Array.from({ length: 6 }, (_, i) => photos[i] ? `<button class="shot" data-k="${photos[i]}" aria-label="Photo ${i + 1}${i ? '' : ', shown first'}: ${PH[photos[i]][0]}" aria-haspopup="menu" aria-describedby="ph1">${im(photos[i])}${i ? '' : '<span class="tag">First</span>'}</button>` : `<button class="shot add" data-add aria-label="Add photo ${i + 1}">${ui.icon('plus')}${i === photos.length ? '<span>Add photo</span>' : ''}</button>`).join('');
+  if (focus) document.querySelector(`[data-k="${focus}"]`)?.focus(); see();
+}
+function drawAsk(f) { $('ask').innerHTML = qa.map((x, i) => x ? `<button class="q" data-q="${i}"><small>${x[0]}</small><b>${ui.escape(x[1])}</b>${ui.icon('edit')}</button>` : `<button class="q none" data-q="${i}"><b>Answer a question</b>${ui.icon('plus')}</button>`).join(''); if (f != null) document.querySelector(`[data-q="${f}"]`).focus(); see(); }
+function see() {
+  const a = qa.filter(Boolean), rest = photos.slice(1), blocks = []; for (let i = 0; i < Math.max(a.length, rest.length); i++) { if (a[i]) blocks.push(`<div class="in" style="padding-top:0"><div><small>${a[i][0]}</small><p>${ui.escape(a[i][1])}</p></div></div>`); if (rest[i]) blocks.push(`<div class="ph">${im(rest[i])}</div>`); }
+  $('card').innerHTML = `<div class="ph">${photos[0] ? im(photos[0]) : 'Your first photo'}</div><div class="in"><h3>Imogen, <span>35</span></h3><p>${$('show').checked && want != null ? WANT[want][0] : 'Gardener'}</p></div>${blocks.join('')}`;
+}
+function move(k, to) { const i = photos.indexOf(k); to = Math.max(0, Math.min(photos.length - 1, to)); if (to === i) return false; photos.splice(i, 1); photos.splice(to, 0, k); saved(); ui.say(`${PH[k][0]} is now photo ${to + 1}`); return true; }
+/* drag: a mouse after 6 px, a finger after a quarter of a second */
+let d = null, eat = false;
+$('shots').addEventListener('pointerdown', (e) => { const t = e.target.closest('[data-k]'); if (!t || e.button) return; d = { t, k: t.dataset.k, x: e.clientX, y: e.clientY, on: false, id: e.pointerId }; if (e.pointerType !== 'mouse') d.hold = setTimeout(() => d && start(), 250); });
+function start() { d.on = true; d.t.classList.add('drag'); try { d.t.setPointerCapture(d.id); } catch { } d.slots = [...document.querySelectorAll('.shot[data-k]')].map((x) => ({ el: x, r: x.getBoundingClientRect() })); d.sy = scrollY; d.from = d.to = d.slots.findIndex((s) => s.el === d.t); d.t.style.transform = 'scale(1.04)'; }
+addEventListener('pointermove', (e) => {
+  if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y;
+  if (!d.on) { if (Math.hypot(dx, dy) < 6) return; if (e.pointerType === 'mouse') start(); else { clearTimeout(d.hold); d = null; return; } }
+  d.t.style.transform = `translate(${dx}px,${dy + scrollY - d.sy}px) scale(1.04)`;
+  const y = e.clientY + scrollY - d.sy; let best = 0, m = 1e9; d.slots.forEach((s, i) => { const q = Math.hypot(e.clientX - s.r.left - s.r.width / 2, y - s.r.top - s.r.height / 2); if (q < m) { m = q; best = i; } });
+  if (best !== d.to) { d.to = best; d.slots.forEach((s, i) => { if (i === d.from) return; let n = i; if (d.from < best && i > d.from && i <= best) n--; if (d.from > best && i < d.from && i >= best) n++; s.el.classList.add('ease'); s.el.style.transform = n === i ? '' : `translate(${d.slots[n].r.left - s.r.left}px,${d.slots[n].r.top - s.r.top}px)`; }); }
+});
+const drop = (ok) => { if (!d) return; clearTimeout(d.hold); const x = d; d = null; if (!x.on) return; eat = true; setTimeout(() => eat = false, 50); if (ok) move(x.k, x.to); drawPhotos(x.k); };
+addEventListener('pointerup', () => drop(true)); addEventListener('pointercancel', () => drop(false));
+addEventListener('touchmove', (e) => { if (d && d.on) e.preventDefault(); }, { passive: false }); $('shots').addEventListener('contextmenu', (e) => e.preventDefault());
+$('shots').addEventListener('click', (e) => { if (eat) return; const t = e.target.closest('.shot'); if (!t) return; if ('add' in t.dataset) return openRoll(t); cur = t.dataset.k; const i = photos.indexOf(cur), it = (n) => document.querySelector(`#pm [data-do=${n}]`); it('first').hidden = it('up').hidden = !i; it('down').hidden = i === photos.length - 1; ui.show($('pm'), t); });
+$('shots').addEventListener('keydown', (e) => { const t = e.target.closest('[data-k]'); if (!t || !e.shiftKey || !/^Arrow/.test(e.key)) return; e.preventDefault(); const n = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3 }[e.key]; if (move(t.dataset.k, photos.indexOf(t.dataset.k) + n)) drawPhotos(t.dataset.k); });
+$('pm').addEventListener('click', (e) => { const a = e.target.closest('[data-do]')?.dataset.do; if (!a) return; ui.hide($('pm')); const i = photos.indexOf(cur); if (a === 'del') { const k = cur; photos.splice(i, 1); saved(); drawPhotos(photos[Math.max(0, i - 1)]); ui.toast('Photo removed', { action: 'Undo', onAction() { photos.splice(i, 0, k); drawPhotos(k); } }); if (!photos.length) $('shots').firstChild.focus(); } else { move(cur, a === 'first' ? 0 : i + (a === 'up' ? -1 : 1)); drawPhotos(cur); } });
+function openRoll(b) { $('roll').innerHTML = Object.keys(PH).filter((k) => !photos.includes(k)).map((k) => `<button class="shot" data-new="${k}" aria-label="${PH[k][0]}">${im(k)}</button>`).join(''); ui.open('pick', b); }
+$('roll').onclick = (e) => { const k = e.target.closest('[data-new]')?.dataset.new; if (!k) return; photos.push(k); ui.close('pick'); saved(); drawPhotos(k); };
+$('ask').onclick = (e) => { const b = e.target.closest('[data-q]'); if (!b) return; slot = +b.dataset.q; ui.open('qd', b); qa[slot] ? write(qa[slot][0]) : choose(); };
+function choose() { $('s1').hidden = false; $('s2').hidden = $('qf').hidden = true; $('qh').textContent = 'Choose a question'; list(); }
+function list() { $('themes').innerHTML = Q[theme].map((q) => { const used = qa.some((x, i) => x && x[0] === q && i !== slot); return `<button class="th" ${used ? 'disabled' : ''}>${q}${used ? ' (answered)' : ''}</button>`; }).join(''); }
+$('tabs').addEventListener('ui:change', (e) => { theme = +e.detail.value; list(); });
+$('themes').onclick = (e) => { const b = e.target.closest('.th'); if (b) write(b.textContent); };
+const tips = () => { const n = $('ans').value.trim().length; $('cnt').textContent = `${150 - $('ans').value.length} left`; $('tip').textContent = n && n < 20 ? 'Add a detail somebody can ask about.' : 'One real detail is enough.'; };
+function write(q) { chosen = q; $('s1').hidden = true; $('s2').hidden = $('qf').hidden = false; $('qh').textContent = 'Your answer'; $('ql').textContent = q; $('ans').value = qa[slot] ? qa[slot][1] : ''; tips(); $('ans').removeAttribute('aria-invalid'); $('ans').focus(); }
+$('ans').oninput = tips; $('other').onclick = choose; $('s2').onsubmit = (e) => { e.preventDefault(); keep(); }; $('qs').onclick = keep;
+function keep() { const v = $('ans').value.trim(); if (!v) { $('ans').setAttribute('aria-invalid', 'true'); $('tip').textContent = 'Write an answer first.'; $('ans').focus(); return; } qa[slot] = [chosen, v]; ui.close('qd'); saved(); drawAsk(slot); }
+function drawWant() { $('want').innerHTML = WANT.map((w, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${i}" ${want === i ? 'checked' : ''}><span class="ui-choice__text"><span>${w[0]}</span>${w[1] ? `<span class="ui-small ui-muted">${w[1]}</span>` : ''}</span></label>`).join(''); }
+$('want').onchange = (e) => { want = +e.target.value; saved(); see(); }; $('show').onchange = () => { saved(); see(); };
+$('seg').addEventListener('ui:change', (e) => { $('two').dataset.v = e.detail.value; });
+if (ui.state === 'new') { photos = []; qa = [null, null, null]; want = null; }
+if (ui.state === 'photo-refused') { photos = ['a', 'c', 'e', 'd']; $('bad').hidden = false; }
+drawPhotos(); drawAsk(); drawWant(); see();
+if (ui.state === 'choose-question') addEventListener('load', () => document.querySelector('[data-q="2"]').click());
+</script>
+</body>
+</html>

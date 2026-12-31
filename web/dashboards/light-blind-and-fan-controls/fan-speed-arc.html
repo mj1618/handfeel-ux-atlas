@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fan speed control</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .both { width: 100%; max-width: 960px; margin: 16px auto; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 64px; align-items: start; } .both h1, .both h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .both header p { margin: 2px 0 0; color: var(--text-muted); }
+  .arc { position: relative; max-width: 400px; margin: 12px auto 0; } .arc > svg { display: block; width: 100%; touch-action: none; cursor: pointer; border-radius: 32px; } .arc > svg path { fill: none; stroke-width: 34; stroke: var(--surface-2); } .arc > svg path.is-on { stroke: var(--primary); } .arc > svg path.is-edge { stroke: var(--line-field); stroke-width: 36; } .arc > svg:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; } .arc text { fill: var(--text-muted); font-size: 13px; text-anchor: middle; }
+  .mid { position: absolute; inset: 23%; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; display: grid; place-content: center; justify-items: center; cursor: pointer; } .mid:hover { background: var(--wash-1); } .mid:focus-visible { outline: 3px solid var(--accent); } .mid b { font-size: 60px; line-height: 64px; letter-spacing: -.03em; } .mid.is-word b { font-size: 40px; } .mid span { color: var(--text-muted); } .mid .ui-icon { width: 30px; height: 30px; } .mid.is-spin .ui-icon { animation: turn var(--t, 2s) linear infinite; } @keyframes turn { to { transform: rotate(360deg); } } @media (prefers-reduced-motion: reduce) { .mid.is-spin .ui-icon { animation: none; } }
+  .more { display: grid; gap: 14px; max-width: 400px; margin: 8px auto 0; } .more > div, .more > label { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; } .more .ui-select { width: 150px; }
+  .bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-items: end; margin-top: 28px; } .bar button { display: grid; gap: 8px; align-content: end; min-height: 170px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; border-radius: 8px; } .bar button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; } .bar i { display: block; height: calc(24px + var(--h) * 34px); border-radius: 8px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-field); } .bar button.is-on i { background: var(--primary); box-shadow: none; } .bar button:hover i { outline: 2px solid var(--line-field); } .bar [aria-checked="true"] span { font-weight: var(--fw-strong); } .bar button.is-none i { background: none; box-shadow: none; border-bottom: 4px solid var(--line-field); border-radius: 0; }
+  @media (max-width: 760px) { .both { grid-template-columns: minmax(0, 1fr); gap: 36px; margin: 0; } .arc { max-width: 310px; margin-top: 0; } .bar { margin-top: 0; } .bar button { min-height: 130px; } .bar i { height: calc(16px + var(--h) * 24px); } }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="both">
+  <section aria-labelledby="h1"><header><h1 id="h1">Ceiling fan</h1><p id="note" role="status"></p></header>
+    <div class="arc"><svg id="arc" viewBox="0 0 320 290" role="slider" tabindex="0" aria-label="Ceiling fan speed" aria-valuemin="0" aria-valuemax="6"></svg><button class="mid" id="mid"></button></div>
+    <div class="more"><label><span>Breeze <span class="ui-small ui-muted">speed goes up and down</span></span><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="breeze"></label>
+      <div><label for="off">Turn off after</label><span class="ui-select"><select id="off"><option>Never</option><option>1 hour</option><option>2 hours</option><option>4 hours</option></select></span></div></div></section>
+  <section aria-labelledby="h2"><header><h2 id="h2">Bathroom fan</h2><p id="bn" role="status"></p></header><div class="bar" id="bar" role="radiogroup" aria-labelledby="h2"></div></section>
+</div></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  const svg = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">${d}</svg>`;
+  const ICON = { light: ui.icon('bulb'), blind: svg('<path d="M3 3h14M4.5 3v10.5h11V3M4.5 6.5h11M4.5 10h11M10 13.500v3"/>'), fan: svg('<circle cx="10" cy="10" r="1.600"/><path d="M10 8.400C8 5 9.500 2.500 12 2.700c2 .2 1.700 3.300-.8 6.300M11.400 10.800c3.900 0 5.300 2.500 3.900 4.500-1.200 1.700-3.700-.1-5-3.700M8.600 10.800c-2 3.400-4.900 3.400-5.900 1.100-.9-1.900 2-3.100 5.800-2.500"/>') };
+  const MAX = 6, WORD = ['Off', 'Very low', 'Low', 'Medium', 'High', 'Very high', 'Highest']; let v = { off: 0, highest: 6 }[S] ?? 3, last = v || 3, b = S === 'off' ? 0 : 1; const gone = S === 'not-answering'; if (S === 'breeze') $('breeze').checked = true;
+  const pt = (a, r) => [160 + r * Math.cos(a * Math.PI / 180), 155 + r * Math.sin(a * Math.PI / 180)].map((n) => n.toFixed(1)).join(' '), FROM = 140, SPAN = 260, ONE = SPAN / MAX;
+  const seg = (i) => { const a = FROM + i * ONE + 2.2, z = FROM + (i + 1) * ONE - 2.2; return `M${pt(a, 120)}A120 120 0 0 1 ${pt(z, 120)}`; };
+  $('arc').innerHTML = Array.from({ length: MAX }, (_, i) => `<path class="is-edge" d="${seg(i)}"/><path data-s="${i + 1}" d="${seg(i)}"/>`).join('') + `<text x="66" y="262">1</text><text x="254" y="262">${MAX}</text>`;
+  const BAR = ['Off', 'Low', 'Medium', 'High']; $('bar').innerHTML = BAR.map((n, i) => `<button role="radio" data-b="${i}" class="${i ? '' : 'is-none'}"><i style="--h:${i}"></i><span>${n}</span></button>`).join('');
+  $('mid').innerHTML = `${ICON.fan}<b></b><span></span>`;
+  function draw() {
+    $('arc').querySelectorAll('[data-s]').forEach((p) => p.classList.toggle('is-on', !gone && +p.dataset.s <= v)); $('arc').setAttribute('aria-valuenow', v); $('arc').setAttribute('aria-valuetext', v ? `${v} of ${MAX}, ${WORD[v]}` : 'Off'); $('arc').setAttribute('aria-disabled', gone);
+    const m = $('mid'); m.classList.toggle('is-word', !v || gone); m.classList.toggle('is-spin', !!v && !gone); m.style.setProperty('--t', `${(2.6 - v * .33).toFixed(2)}s`); m.children[1].textContent = gone ? '?' : v || 'Off'; m.children[2].textContent = gone ? '' : v ? WORD[v] : 'Press to turn on'; m.setAttribute('aria-label', v ? `Turn the ceiling fan off` : 'Turn the ceiling fan on'); m.disabled = gone;
+    const o = $('off').value, t = gone ? 'Not answering since 6:12 pm. Is it off at the wall?' : v ? `On${o === 'Never' ? '' : `, off in ${o}`}` : 'Off'; if ($('note').textContent !== t) $('note').textContent = t; $('off').disabled = $('breeze').disabled = gone || !v;
+    $('bar').querySelectorAll('button').forEach((x, i) => { x.classList.toggle('is-on', i > 0 && i <= b); x.setAttribute('aria-checked', i === b); x.tabIndex = i === b ? 0 : -1; }); const y = b ? 'On, off by itself in 20 min' : 'Off'; if ($('bn').textContent !== y) $('bn').textContent = y;
+  }
+  const set = (n) => { if (gone) return; v = Math.max(0, Math.min(MAX, n)); if (v) last = v; draw(); };
+  const at = (e) => { const r = $('arc').getBoundingClientRect(), k = 320 / r.width, x = (e.clientX - r.left) * k - 160, y = (e.clientY - r.top) * k - 155; let a = Math.atan2(y, x) * 180 / Math.PI; if (a < 90) a += 360; const d = a - FROM; return d < 0 ? 1 : d >= SPAN ? MAX : Math.floor(d / ONE) + 1; };
+  let drag = false; const A = $('arc'); A.addEventListener('pointerdown', (e) => { if (e.button) return; drag = true; A.setPointerCapture(e.pointerId); set(at(e)); }); A.addEventListener('pointermove', (e) => { if (!drag) return; const n = at(e); if (Math.abs(n - v) < 4) set(n); }); for (const n of ['pointerup', 'pointercancel']) A.addEventListener(n, () => { drag = false; });
+  A.addEventListener('keydown', (e) => { const n = { ArrowUp: v + 1, ArrowRight: v + 1, ArrowDown: v - 1, ArrowLeft: v - 1, Home: 0, End: MAX }[e.key]; if (n !== undefined) { e.preventDefault(); set(n); } else if (/^[0-6]$/.test(e.key)) set(+e.key); });
+  $('mid').addEventListener('click', () => set(v ? 0 : last)); $('off').addEventListener('change', draw);
+  $('bar').addEventListener('click', (e) => { const x = e.target.closest('button'); if (x) { b = +x.dataset.b; draw(); } });
+  $('bar').addEventListener('keydown', (e) => { const n = { ArrowRight: b + 1, ArrowUp: b + 1, ArrowLeft: b - 1, ArrowDown: b - 1, Home: 0, End: 3 }[e.key]; if (n === undefined) return; e.preventDefault(); b = Math.max(0, Math.min(3, n)); draw(); $('bar').children[b].focus(); });
+  draw();
+});
+</script>
+</body>
+</html>

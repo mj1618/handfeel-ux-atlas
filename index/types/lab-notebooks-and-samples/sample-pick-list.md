@@ -82,3 +82,4 @@ Rows become cards with the place in one line. A bar at the bottom has the count 
 - [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md): Get every order packed, sent and settled on time, and notice the few that need a decision.
 - [Freezer map as a picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-notebooks-and-samples/freezer-map.md): A picture of the open freezer. Each box shows how full it is; press one to look inside.
 - [Freezer tree with box grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-notebooks-and-samples/freezer-storage-tree.md): Freezer, shelf, rack and box in a tree at the left; the 81 places of the box at the right.
+- Alternative to [Sample register](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-samples-and-tests/sample-register.md) in Lab samples, tests and results: All samples in one list with number, type, parent, place, amount left and status.

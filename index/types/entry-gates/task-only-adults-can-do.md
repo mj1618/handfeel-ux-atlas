@@ -87,3 +87,4 @@ The same window. The two buttons are 108 px wide and 28 px apart, for two thumbs
 - [Age check by date of birth](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/age-by-birth-date.md): Asks when you were born, without saying which age is needed.
 - [Parental controls and child accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md): Decide what a child may do, for how long and with whom, and change it easily.
 - [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md): Prove it is really you, with something besides a password.
+- Alternative to [Grown-up area behind a sum](https://mj1618.github.io/handfeel-ux-atlas/index/types/apps-for-young-children/grown-up-area.md) in Apps for children who cannot read yet: A small lock opens a sum only an adult can do. Behind it are time, pictures and voice.

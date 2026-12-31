@@ -65,6 +65,6 @@ Bend two lines along the edges of an open book and get two flat pages. Best for:
 
 ## Often used with it
 
-[File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md)
+[File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md), [Shared office printers and scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/office-printing-and-scanning.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=scan-clean-up. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/scan-clean-up.json

@@ -73,6 +73,7 @@ Amount under the headline, rows with a smaller picture, and the order button ove
 - phone: Share a file or photo to the shop from any app; the same list opens.
 - kiosk: Copy shop screen: scan the code with your phone, send the file, choose on the big screen.
 - desktop: Print shop as a printer in the print dialog.
+- Equivalent to [Photo print kiosk](https://mj1618.github.io/handfeel-ux-atlas/index/types/self-service-kiosks/photo-print-kiosk.md) in Self-service kiosks: Scan a code to send photos from your phone, press the ones you want, pay and wait for the prints.
 
 ## Also consider
 

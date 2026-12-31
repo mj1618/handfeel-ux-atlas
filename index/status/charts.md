@@ -315,9 +315,9 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Sensor graph in step with video `sensor-graph-with-video` | component | 19 | built | `media-players` | 1 of 2 | Measured values as lines under a film, with one marker moving through both |
 | Arrival forecast `arrival-forecast` | component | 18 | mapped |  | 0 of 2 | When it will arrive, and how sure that is |
 | Battery level chart `battery-level-chart` | component | 18 | mapped |  | 0 of 2 | Charge through the day and what used it |
-| Blood glucose day chart `blood-glucose-day-chart` | component | 18 | mapped |  | 0 of 3 | Sugar over the day with target band, meals and doses |
-| Blood pressure chart `blood-pressure-chart` | component | 18 | mapped |  | 0 of 3 | Upper and lower values over time by zone |
-| Bubble chart over time `bubble-chart-over-time` | component | 18 | mapped |  | 0 of 2 | Dots that move as the years play |
+| Blood glucose day chart `blood-glucose-day-chart` | component | 18 | built | `medical-charts` | 3 of 3 | Sugar over the day with target band, meals and doses |
+| Blood pressure chart `blood-pressure-chart` | component | 18 | built | `medical-charts` | 2 of 3 | Upper and lower values over time by zone |
+| Bubble chart over time `bubble-chart-over-time` | component | 18 | built | `multivariate-charts` | 2 of 2 | Dots that move as the years play |
 | Calories left ring `calories-left-ring` | component | 18 | built | `health-diaries` | 1 of 4 | Eaten, burned and left for the day |
 | Capability map `capability-map` | component | 18 | mapped |  | 0 of 2 | What a business can do, in boxes, coloured by state |
 | Customer lifetime value chart `customer-lifetime-value-chart` | component | 18 | mapped |  | 0 of 2 | What a customer brings in as months pass, by starting group |
@@ -326,10 +326,10 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Listening and watching stats `listening-and-watching-stats` | screen | 18 | mapped |  | 0 of 2 | Top songs, shows and minutes of a person |
 | Macro bars `macro-bars` | component | 18 | built | `health-diaries` | 1 of 4 | Protein, carbs and fat against goals |
 | Map of where reports gather `map-of-where-reports-gather` | screen | 18 | built | `map-layers` | 1 of 4 | Shades a map by how many reports or events happened there |
-| Marimekko chart `marimekko-chart` | component | 18 | mapped |  | 0 of 2 | Parts of a whole where width and height both count |
+| Marimekko chart `marimekko-chart` | component | 18 | built | `proportional-area-charts` | 2 of 2 | Parts of a whole where width and height both count |
 | Match statistics `match-statistics` | component | 18 | built | `status-trackers` | 1 of 4 | Two sides' numbers facing each other |
 | Model explanation chart `model-explanation-chart` | component | 18 | mapped |  | 0 of 2 | How each input pushed one prediction up or down |
-| Parallel coordinates `parallel-coordinates` | component | 18 | mapped |  | 0 of 2 | Many measures per item as lines across several scales |
+| Parallel coordinates `parallel-coordinates` | component | 18 | built | `multivariate-charts` | 2 of 2 | Many measures per item as lines across several scales |
 | Process mining map `process-mining-map` | screen | 18 | mapped |  | 0 of 2 | The real paths of cases through a process, with count and time |
 | Public health dashboard `public-health-dashboard` | page | 18 | mapped |  | 0 of 3 | Cases, trends and maps by area |
 | Radial bar chart `radial-bar-chart` | component | 18 | mapped |  | 0 of 2 | Bars bent round a circle, or standing on it |
@@ -337,15 +337,15 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Streamgraph `streamgraph` | component | 18 | mapped |  | 0 of 2 | Flowing bands around a middle line |
 | Strip plot `strip-plot` | component | 18 | mapped |  | 0 of 3 | Every value as one dot, moved a little so none hide |
 | Survival curve `survival-curve` | component | 18 | built | `funnel-retention-charts` | 0 of 2 | Share still alive or working as time passes |
-| Audiogram `audiogram` | component | 17 | mapped |  | 0 of 1 | Hearing level by pitch for both ears |
+| Audiogram `audiogram` | component | 17 | built | `medical-charts` | 1 of 1 | Hearing level by pitch for both ears |
 | Chart drawing tools `chart-drawing-tools` | component | 17 | mapped |  | 0 of 5 | Draw lines, levels, shapes and notes on a price chart |
 | Competitor price calendar `competitor-price-calendar` | component | 17 | mapped |  | 0 of 3 | Your price among rivals, by day |
-| Contour plot `contour-plot` | component | 17 | mapped |  | 0 of 2 | Lines of equal value over two scales |
+| Contour plot `contour-plot` | component | 17 | built | `multivariate-charts` | 2 of 2 | Lines of equal value over two scales |
 | Cumulative distribution curve `cumulative-distribution-curve` | component | 17 | mapped |  | 0 of 3 | Share of items at or below each value |
-| ECG viewer `ecg-viewer` | component | 17 | mapped |  | 0 of 5 | ECG on gridded paper with measuring lines |
+| ECG viewer `ecg-viewer` | component | 17 | built | `medical-charts` | 2 of 5 | ECG on gridded paper with measuring lines |
 | Machine state strip `machine-state-strip` | component | 17 | built | `equipment-status` | 1 of 3 | Running, stopped and waiting over a shift |
 | Prerequisite map `prerequisite-map` | component | 17 | mapped |  | 0 of 3 | Which courses must come before which, and which are open to you now |
-| Proportional area chart `proportional-area-chart` | component | 17 | mapped |  | 0 of 3 | Compare amounts by size of circles or squares |
+| Proportional area chart `proportional-area-chart` | component | 17 | built | `proportional-area-charts` | 3 of 3 | Compare amounts by size of circles or squares |
 | Ridgeline chart `ridgeline-chart` | component | 17 | mapped |  | 0 of 2 | Many spreads, one behind the other |
 | Technical indicators `technical-indicators` | component | 17 | mapped |  | 0 of 3 | Averages and oscillators over or under a price |
 | Tide chart `tide-chart` | component | 17 | mapped |  | 0 of 3 | High and low water through the day |

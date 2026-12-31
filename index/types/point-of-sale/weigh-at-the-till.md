@@ -79,6 +79,7 @@ Goods in two columns, then the scale, then the sale below. With a scale on Bluet
 - kiosk: Customers press a picture, weigh it themselves and get a label.
 - tablet: Beside the counter scale, large enough to read for both sides.
 - phone: For a market stall, with a scale on Bluetooth.
+- Equivalent to [Weigh item screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/self-checkout/weigh-item.md) in Self-checkout in a shop: Put it on the scale, press its picture, see weight and price at once.
 
 ## Also consider
 

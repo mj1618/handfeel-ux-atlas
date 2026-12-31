@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printed setlist for the floor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; } body { margin: 0; background: var(--bg); } h1, p, ol { margin: 0; }
+.app { box-sizing: border-box; min-height: 100vh; display: grid; grid-template-columns: 300px minmax(0, 1fr); } .side { padding: 24px; background: var(--surface); border-right: 1px solid var(--line); display: grid; gap: 22px; align-content: start; } h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } #mm { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.desk { display: grid; place-items: center; padding: 24px; min-width: 0; } 
+.paper { --paper: var(--surface); --ink: var(--text); padding: 0; box-sizing: border-box; position: relative; width: min(100%, 474px); aspect-ratio: 210 / 297; background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1px var(--line), var(--shadow); container-type: inline-size; overflow: hidden; font-family: var(--font-ui); } .in { position: absolute; inset: 0; padding: 4.5cqw 5.5cqw; display: flex; flex-direction: column; } .hd { font-size: 2.7cqw; line-height: 1.3; display: flex; justify-content: space-between; gap: 2cqw; padding-bottom: 1cqw; }
+.songs { list-style: none; padding: 0; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; } .songs li { display: flex; align-items: baseline; gap: 2cqw; white-space: nowrap; font-size: calc(var(--f) * 1cqw); line-height: 1.12; } .songs .line { border-top: .7cqw solid; height: 0; margin: .6cqw 0; }
+.nm { flex: none; font: inherit; font-weight: 750; letter-spacing: -.02em; border: 0; background: none; color: inherit; padding: 0 .1em; margin-left: -.1em; cursor: text; text-align: left; border-radius: 4px; } .nm:hover { background: color-mix(in oklab, var(--ink) 9%, var(--paper)); } .nm:focus-visible { outline: 3px solid var(--accent); } .ex { margin-left: auto; font-size: .52em; font-weight: 650; text-align: right; }
+.edit { font: inherit; font-weight: 750; letter-spacing: -.02em; width: 100%; min-width: 0; border: 0; border-radius: 4px; background: var(--paper); color: var(--ink); outline: 3px solid var(--accent); padding: 0 .1em; margin-left: -.1em; }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); align-content: start; } .side { border: 0; border-bottom: 1px solid var(--line); padding: 16px; gap: 14px; } .desk { padding: 16px 16px 32px; } }
+@media print { @page { size: A4; margin: 0; } .side { display: none; } .app { display: block; } .desk { padding: 0; display: block; } .paper { width: 210mm; box-shadow: none; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="side" aria-label="What to print"><h1>Print the setlist</h1>
+    <div class="ui-field"><label class="ui-label" for="who">Copy for</label><span class="ui-select"><select id="who" aria-describedby="wh"><option value="all">Everyone</option><option value="voc">Imogen, vocals</option><option value="gtr">Malik, guitar</option><option value="dr">Tom, drums</option></select></span><p class="ui-help" id="wh"></p></div>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="up"><span>Capital letters</span></label>
+    <button class="ui-btn ui-btn--primary ui-btn--lg" id="go"><i data-ui-icon="printer"></i>Print</button><p id="mm" role="status"></p></section>
+  <section class="desk" aria-label="The sheet"><div class="ui-paper paper"><div class="in"><div class="hd"><span>Riverside Hall</span><span id="hw"></span><span>Fri 8 Jan, 8:30 pm</span></div><ol class="songs" id="ol"></ol></div></div></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* title, key, beats a minute, seconds, who starts or what to mind, words with chords; # marks a chorus */
+const SONGS = [
+  ['Open the Windows', 'G', 124, 215, 'Tom counts in', '[G]Morning came in sideways\n[C]Coffee on the floor\n[G]Somebody was singing\n[D]Right outside the door\n\n#[C]Open the windows\n[G]Let the whole street in\n[D]We have been so quiet\n[G]Now we can begin\n\n[G]Pulled the heavy curtain\n[C]Dust went up like snow\n[G]You were on the corner\n[D]Waving down below'],
+  ['Long Way to Monday', 'D', 118, 230, 'Malik starts alone', '[D]Friday had a full tank\n[A]Saturday had none\n[Bm]We were pushing uphill\n[G]Laughing at the sun\n\n#[D]It is a long way to Monday\n[A]Take the slower road\n[Bm]Nobody is waiting\n[G]For anything we owe\n\n[D]Map was on the back seat\n[A]Upside down for hours\n[Bm]Found a town with one shop\n[G]Selling bread and flowers'],
+  ['Paper Boats', 'A', 96, 245, 'Ana, quiet', '[A]Fold it once, fold it twice\n[E]Set it on the stream\n[F#m]Every word I never sent\n[D]Sails away from me\n\n#[A]Paper boats, paper boats\n[E]Further than I know\n[F#m]If you find one, write your name\n[D]Then let it go\n\n[A]Rain came down on Sunday night\n[E]Rivers in the street\n[F#m]One came back the other way\n[D]Stopped beside my feet'],
+  ['Second Cup', 'C', 108, 200, 'Priya starts on bass', '[C]You say you are leaving\n[Am]Sit back down again\n[F]There is still some coffee\n[G]Stay until it ends\n\n#[C]Second cup, second cup\n[Am]Nothing we must do\n[F]Clock can keep its hands down\n[G]I am here with you\n\n[C]Toast is getting colder\n[Am]Radio is low\n[F]One more little story\n[G]Then you really go'],
+  ['Harbour Street', 'E', 132, 225, 'All in together', '[E]Lights along the water\n[A]Half of them are ours\n[E]Dancing on the ferry\n[B]Counting all the bars\n\n#[A]Meet me down on Harbour Street\n[E]Where the music is loud\n[A]You will know me by the feet\n[B]Moving through the crowd\n\n[E]Someone lost a jacket\n[A]Someone found a song\n[E]Someone said it is over\n[B]Someone got it wrong'],
+  ['Slow Train Home', 'F', 72, 310, 'No drums until verse 2', '[F]Last one from the city\n[Dm]Only seven on\n[Bb]Heads against the windows\n[C]Yellow stations gone\n\n#[F]Slow train, slow train\n[Dm]Take the time you need\n[Bb]Someone left the porch light\n[C]Burning there for me\n\n[F]Every field is sleeping\n[Dm]Every road is white\n[Bb]I can hear the wheels say\n[C]Not too far tonight'],
+  ['Hold the Line Open', 'Bm', 104, 240, 'Malik, long solo after chorus 2', '[Bm]Two rings and I waited\n[G]Three and you were there\n[D]Neither of us talking\n[A]Only winter air\n\n#[Bm]Hold the line open\n[G]I can hear you breathe\n[D]Say it when you want to\n[A]I will not leave\n\n[Bm]All the words we practised\n[G]Never sound the same\n[D]So we count to seven\n[A]And I say your name'],
+  ['Nothing on the Radio', 'G', 138, 185, 'Tom counts in fast', '[G]Turn it left, turn it right\n[C]Static and the news\n[G]Forty miles of hot road\n[D]Nothing we would choose\n\n#[G]Nothing on the radio\n[C]So we sing it loud\n[G]Wrong words, right tune\n[D]Window all the way down\n\n[G]You take the high part\n[C]I will take the low\n[G]Dog in the back seat\n[D]Joins us when we go'],
+  ['Yellow Coat', 'D', 126, 220, 'Priya and Tom start', '[D]Everyone in grey again\n[G]Platform number nine\n[D]Then a yellow raincoat\n[A]Came and stood in line\n\n#[G]Yellow coat, yellow coat\n[D]Brightest thing in town\n[G]All the rain in this place\n[A]Cannot wash you down\n\n[D]Never got to ask you\n[G]Never got the train\n[D]Now I check the forecast\n[A]Hoping it will rain'],
+  ['Last One Dancing', 'A', 128, 260, 'Clap with the crowd at the end', '[A]Chairs are on the tables\n[D]Lights are coming on\n[A]Band is packing cables\n[E]Everybody gone\n\n#[D]You are the last one dancing\n[A]Do not stop for me\n[D]I will keep on playing\n[E]Quietly in E\n\n[A]Someone has the broom out\n[D]Someone has the keys\n[A]Give us five more minutes\n[E]Make it ten more, please'],
+  ['Leave a Light On', 'C', 84, 270, 'Imogen alone, then all', '[C]If you come back late\n[G]If you come back wet\n[Am]I have not locked up\n[F]I am not gone yet\n\n#[C]Leave a light on\n[G]I will leave one too\n[Am]Small one by the window\n[F]So the dark can see you through\n\n[C]No need to explain it\n[G]No need for the bell\n[Am]Kettle is still singing\n[F]Everything is well'],
+  ['Blue Door', 'Em', 110, 205, 'Ana starts', ''], ['Count Me In', 'E', 140, 175, 'Tom counts in fast', ''], ['Rain on Thursday', 'Am', 78, 255, 'Quiet', ''], ['Two Tickets', 'G', 120, 210, 'Malik starts alone', ''], ['Same Old Road', 'D', 100, 235, 'All in together', '']
+].map(([t, k, b, s, n, w], id) => ({ id, t, k, b, s, n, w }));
+const SET = [0, 1, 2, 3, 4, 5, 7, 8, 9, 10], GAP = 30;
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+const WHO = { all: ['', 'Title and key'], voc: ['Imogen', 'Titles only', () => ''], gtr: ['Malik', 'Key, and where he starts', s => `${s.k}${/^Malik/.test(s.n) ? ', you start' : ''}`], dr: ['Tom', 'Tempo, and where he counts in', s => `${s.b}${/^Tom counts/.test(s.n) ? ', count in' : /^No drums/.test(s.n) ? ', verse 2' : ''}`] };
+let who = 'all', up = false; const short = {}; if (ui.state === 'drummer') who = 'dr'; if (ui.state === 'singer') who = 'voc'; if (ui.state === 'long-title') SONGS[1].t = 'It Is Such a Long Way to Monday Morning'; if (ui.state === 'capital-letters') up = true;
+$('#who').value = who; $('#up').checked = up;
+const nameOf = s => { const n = short[s.id] ?? s.t; return up ? n.toUpperCase() : n; };
+function draw() {
+  const ex = WHO[who][2] || (s => s.k); $('#hw').textContent = WHO[who][0]; $('#wh').textContent = WHO[who][1];
+  $('#ol').innerHTML = SET.map((x, j) => (j === SET.length - 1 ? '<li class="line" aria-label="Encore"></li>' : '') + `<li><button class="nm" data-id="${x}" aria-label="${esc(nameOf(SONGS[x]))}. Change the words on paper">${esc(nameOf(SONGS[x]))}</button><span class="ex">${esc(ex(SONGS[x]))}</span></li>`).join(''); size();
+}
+/* the largest letters at which the longest title and all lines still fit */
+function size() { const ol = $('#ol'), W = ol.clientWidth, H = ol.clientHeight; let f = 11.5; const fits = v => { ol.style.setProperty('--f', v); return $$('li:not(.line)', ol).every(l => l.scrollWidth <= W + 1) && $$('li', ol).reduce((h, l) => h + l.offsetHeight, 0) + 8 <= H; }; while (f > 3 && !fits(f)) f -= .1; const long = Object.keys(short).length ? '' : f < 6 ? ' Press the longest title to shorten it.' : ' Press a title to shorten it.'; $('#mm').textContent = `Letters ${Math.round(f * 2.1 * .72)} mm high on A4.${long}`; }
+$('#who').onchange = e => { who = e.target.value; draw(); }; $('#up').onchange = e => { up = e.target.checked; draw(); };
+let close = null; const edit = id => { const b = $(`.nm[data-id="${id}"]`), s = SONGS[id], i = document.createElement('input'); i.className = 'edit'; i.value = short[id] ?? s.t; i.setAttribute('aria-label', `Words on paper for ${s.t}`); b.replaceWith(i); i.focus(); i.select(); let done = false;
+  const end = (ok, foc) => { if (done) return; done = true; const v = i.value.trim(); if (ok) { if (!v || v === s.t) delete short[id]; else short[id] = v; } close = null; draw(); if (foc) $(`.nm[data-id="${id}"]`).focus(); }; close = end; i.onblur = () => end(true); i.onkeydown = k => { if (k.key === 'Enter' || k.key === 'Escape') { k.preventDefault(); end(k.key === 'Enter', 1); } }; };
+$('#ol').onclick = e => { const b = e.target.closest('.nm'); if (b) edit(+b.dataset.id); };
+/* with one title still open, a press on another one keeps the first and opens the second */
+$('#ol').addEventListener('pointerdown', e => { const b = e.target.closest('.nm'); if (b && close) { e.preventDefault(); const id = +b.dataset.id; close(true); edit(id); } }); $('#ol').addEventListener('mousedown', e => { if (close && !e.target.closest('.edit')) e.preventDefault(); });
+$('#go').onclick = () => window.print(); draw(); addEventListener('resize', () => { if (!$('.edit')) size(); });
+</script>
+</body>
+</html>

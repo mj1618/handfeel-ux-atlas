@@ -71,3 +71,4 @@ Two bars in a line. The three buttons stand at the bottom above the keyboard, be
 
 - [Tap along to time the lyrics](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/tap-along-lyrics.md): The song plays. Tap as each line starts, and the line gets its time.
 - [Score editor with note palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/click-on-the-staff.md): Choose a note length above, then press the line or space where the note goes.
+- Alternative to [Gig mode with big words](https://mj1618.github.io/handfeel-ux-atlas/index/types/setlists-and-stage-plots/gig-mode.md) in Setlists and stage plots: One song in huge letters on a dark screen. A pedal or a press anywhere goes on.

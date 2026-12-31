@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28" data-ui-toasts="left">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour table for an indexed picture</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) var(--side, 400px); height: 100vh; height: 100dvh; min-height: 480px; }
+.pic { position: relative; min-width: 0; min-height: 0; display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: var(--surface-2); overflow: hidden; } .pic canvas { display: block; max-width: 100%; max-height: 100%; } .px { image-rendering: pixelated; }
+.panel { border-left: 1px solid var(--line); padding: 24px; overflow: auto; min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box; } .panel h1, .panel h2, .panel p { margin: 0; } .panel > * { flex: none; } .foot { margin-top: auto !important; }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; height: auto; min-height: 100dvh; align-content: start; } .pic { padding: 0; height: 272px; position: sticky; top: 0; z-index: 2; } .panel { border: 0; border-top: 1px solid var(--line); padding: 16px; overflow: visible; } }
+.pic canvas { width: min(100%, calc((100vh - 48px) * 4 / 3)); aspect-ratio: 4 / 3; height: auto; cursor: crosshair; touch-action: none; box-shadow: 0 0 0 1px var(--line); }
+.table { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; } .table button { aspect-ratio: 1; border: 0; margin: 0; padding: 0; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 22%, transparent); cursor: pointer; position: relative; display: grid; place-items: center; min-width: 0; font: 600 12px var(--font-ui); } .table button[aria-pressed=true] { outline: 3px solid var(--accent); outline-offset: 2px; } .table button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; } .table .none { background: none; box-shadow: none; border: 1px dashed var(--line-field); color: var(--text-muted); cursor: default; }
+.many .table { grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3px; } .many .table button { border-radius: 3px; font-size: 0; }
+.now { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; } .now i { height: 56px; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line); } .now h2 { font-size: 16px; } .sl { display: grid; grid-template-columns: 88px minmax(0, 1fr) 40px; gap: 4px 12px; align-items: center; } .sl output { text-align: right; } .hexrow { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; } .hexrow .ui-field { flex: 1; min-width: 120px; } .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+@media (max-width: 860px) { .pic canvas { width: auto; height: 272px; max-width: 100%; } .many .table { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="pic" aria-label="Picture"><canvas class="px" id="c" width="96" height="72" role="img" aria-label="A cup of coffee in front of the sun, drawn with the colours of the table"></canvas></section>
+  <aside class="panel" id="panel" aria-label="Colour table">
+    <div class="head"><h1 class="ui-title">Colour table</h1><span class="ui-small ui-muted ui-num" id="count"></span></div>
+    <div class="table" id="table" role="group" aria-label="Colours of the picture"></div>
+    <div class="now"><i id="chip"></i><div><h2 id="who"></h2><p class="ui-small ui-muted" id="use"></p></div></div>
+    <div class="sl" id="sl"></div>
+    <div class="hexrow"><div class="ui-field"><label class="ui-label" for="hex">Colour code</label><input class="ui-input" id="hex" spellcheck="false" autocomplete="off" aria-describedby="hexe"></div><button class="ui-btn ui-btn--lg ui-btn--danger-quiet" id="del">Remove colour</button></div><p class="ui-error" id="hexe" hidden></p>
+    <div class="head foot"><span class="ui-segment" role="group" aria-label="Press on the picture to" id="tool"><button data-value="pick" aria-pressed="true">Find colour</button><button data-value="draw" aria-pressed="false">Draw</button></span><button class="ui-btn" id="undo" disabled><i data-ui-icon="undo"></i>Undo</button></div>
+  </aside>
+</main>
+<script>
+const TAU = Math.PI * 2, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t, $ = (id) => document.getElementById(id);
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), hex = (c) => '#' + c.map((v) => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, '0')).join('').toUpperCase();
+const readHex = (t) => { const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(t.trim()); return m ? rgb('#' + (m[1].length === 3 ? [...m[1]].map((c) => c + c).join('') : m[1])) : null; };
+/* colours as the eye sees them: L light, a and b the hue (CIELAB) */
+const lab = ([r, g, b]) => { const f = (v) => { v /= 255; return v > .04045 ? ((v + .055) / 1.055) ** 2.4 : v / 12.92; }, R = f(r), G = f(g), B = f(b), h = (t) => (t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116), x = h((.4124 * R + .3576 * G + .1805 * B) / .9505), y = h(.2126 * R + .7152 * G + .0722 * B), z = h((.0193 * R + .1192 * G + .9505 * B) / 1.089); return [116 * y - 16, 500 * (x - y), 200 * (y - z)]; };
+const unlab = ([L, a, b]) => { const y = (L + 16) / 116, f = (t) => (t ** 3 > .008856 ? t ** 3 : (t - 16 / 116) / 7.787), X = .9505 * f(y + a / 500), Y = f(y), Z = 1.089 * f(y - b / 200), g = (v) => 255 * (v > .0031308 ? 1.055 * v ** (1 / 2.4) - .055 : 12.92 * v); return [g(3.2406 * X - 1.5372 * Y - .4986 * Z), g(-.9689 * X + 1.8758 * Y + .0415 * Z), g(.0557 * X - .204 * Y + 1.057 * Z)].map((v) => clamp(v, 0, 255)); };
+const far = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]), nearest = (l, list) => { let b = 0, d = 1e9; list.forEach((q, i) => { const e = q ? far(l, q) : 1e9; if (e < d) { d = e; b = i; } }); return b; };
+/* ---- the picture: a cup of coffee in front of the sun, 4 wide and 3 high. Gives what is there and how light it is ---- */
+const PARTS = ['Background', 'Sun', 'Cup', 'Coffee', 'Table', 'Leaves', 'Steam', 'Stripe'];
+const LEAVES = [[.62, 2.02, -1.9, .5], [.36, 1.72, -2.5, .42], [.86, 1.62, -1.15, .44], [.5, 1.3, -1.8, .46], [.2, 1.12, -2.45, .36], [.82, 1.08, -1.1, .36], [3.62, 2.06, -1.2, .46], [3.42, 1.72, -1.95, .4], [3.84, 1.6, -1.2, .4]];
+function art(u, v) {
+  const cx = 1.92, w = (y) => .74 * Math.sqrt(Math.max(0, 1 - Math.max(0, (y - 1.28) / 1.13) ** 3.2)), round = (x, r) => clamp(.96 - .8 * ((x / r + .42) / 1.42) ** 2 * (x / r > -.42 ? 1 : .5), .05, 1);
+  const rx = (u - cx) / .74, ry = (v - 1.28) / .16, e = rx * rx + ry * ry; if (e < 1) { if (e > .84) return [2, .98]; const f = ((u - cx) / .66) ** 2 + ((v - 1.31) / .115) ** 2; if (f < 1) return [3, clamp(.42 + .5 * (1 - f) * (u < cx ? 1 : .55) + (f > .82 ? .25 : 0), 0, 1)]; return [2, clamp(.42 - .3 * rx, .1, .8)]; }
+  if (v > 1.28 && v < 2.41 && Math.abs(u - cx) < w(v)) return [v > 1.74 - .06 * (1 - rx * rx) + .06 && v < 1.95 + .05 * Math.sqrt(Math.max(0, 1 - rx * rx)) ? 7 : 2, round(u - cx, w(v))];
+  const hx = u - 2.68, hy = (v - 1.72) * .92, h = Math.hypot(hx, hy); if (h > .2 && h < .335 && u > cx + w(v) - .02) return [2, clamp(.75 - hx * 1.3 - Math.abs(h - .25) * 2.4, .1, 1)];
+  const sx = (u - cx) / 1.16, sy = (v - 2.42) / .2, s = sx * sx + sy * sy; if (s < 1) return [2, sy > .45 && s > .62 ? .3 : s > .5 ? .86 - .22 * sx : .5 - .2 * sx]; if (((u - cx - .08) / 1.2) ** 2 + ((v - 2.5) / .2) ** 2 < 1) return [4, .08];
+  for (const [x, y, a, r] of LEAVES) { const dx = u - x, dy = v - y, p = dx * Math.cos(a) + dy * Math.sin(a), q = -dx * Math.sin(a) + dy * Math.cos(a), t = p / r + .5; if (t > 0 && t < 1) { const half = .15 * Math.sin(Math.PI * t ** .8) * r / .42; if (Math.abs(q) < half) return [5, Math.abs(q) < .012 ? .95 : q > 0 ? .3 + .2 * t : .62 + .2 * t]; } }
+  if (Math.abs(u - .5 - .1 * Math.sin(v * 2)) < .016 && v > 1.2 && v < 2.5) return [5, .15]; if (Math.abs(u - 3.6 - .06 * Math.sin(v * 3)) < .016 && v > 1.7 && v < 2.5) return [5, .15];
+  if (v > 2.36) return [4, clamp(.92 - (v - 2.36) * .9 + .06 * Math.sin(u * 1.3), 0, 1)];
+  for (const [x, a, b, f] of [[1.62, .52, 1.06, 0], [1.94, .3, 1.02, 2], [2.24, .56, 1.06, 4]]) if (v > a && v < b) { const t = (v - a) / (b - a); if (Math.abs(u - x - .075 * Math.sin(v * 9 + f)) < .034 * Math.sin(Math.PI * t) ** .6) return [6, .6 + .4 * t]; }
+  if (Math.hypot(u - 2.62, v - 1.16) < .92) return [1, clamp(1 - (v - .24) / 1.84, 0, 1)]; return [0, clamp(1 - v / 2.4, 0, 1)];
+}
+/* what is at every pixel, once */
+function plot(w, h) { const part = new Uint8Array(w * h), shade = new Float32Array(w * h); for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) { const [p, s] = art((x + .5) / w * 4, (y + .5) / h * 3); part[i] = p; shade[i] = s; } return { w, h, part, shade }; }
+const ENDS = [['#F3C9A0', '#FBEBD3'], ['#E9682E', '#F9B54A'], ['#5E86A4', '#FAFBF7'], ['#3A1D14', '#9A5B34'], ['#7A3B2E', '#C9704A'], ['#17453A', '#7DB36A'], ['#FFF6E6', '#FFFFFF'], ['#0E3B52', '#2E8C9A']].map((p) => p.map((c) => lab(rgb(c))));
+const segment = (el, v) => el.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === String(v)));
+const comma = (n) => n.toLocaleString('en-AU');
+const MAX = ui.state === '64-colours' ? 64 : 16, P = plot(96, 72), N = 96 * 72;
+/* how many steps from dark to light each part gets */
+const STEPS = MAX === 64 ? [8, 10, 12, 7, 8, 9, 2, 6] : [1, 2, 3, 2, 2, 2, 1, 2], START = []; let pal = [], idx = new Uint8Array(N), sel = 0, tool = 'pick', past = [];
+STEPS.forEach((n, p) => { START.push(pal.length); for (let i = 0; i < n; i++) pal.push(unlab(ENDS[p][0].map((v, k) => lerp(v, ENDS[p][1][k], n === 1 ? .75 : i / (n - 1))))); });
+for (let i = 0; i < N; i++) { const p = P.part[i], n = STEPS[p], e = MAX === 64 ? ((i % 96 + (i / 96 | 0)) % 2 - .5) / n * .6 : 0; idx[i] = START[p] + clamp(Math.floor((P.shade[i] + e) * n), 0, n - 1); }
+sel = START[7] + 1; if (ui.state === 'unused-colour') { pal[pal.length] = rgb('#E3B7D2'); sel = pal.length - 1; }
+const g = $('c').getContext('2d'), hsl = ([r, g, b]) => { r /= 255; g /= 255; b /= 255; const M = Math.max(r, g, b), m = Math.min(r, g, b), l = (M + m) / 2, d = M - m; let h = 0; if (d) h = M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4; return [h * 60, d ? d / (1 - Math.abs(2 * l - 1)) * 100 : 0, l * 100]; }, unhsl = ([h, s, l]) => { s /= 100; l /= 100; const a = s * Math.min(l, 1 - l), f = (n) => { const k = (n + h / 30) % 12; return 255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))); }; return [f(0), f(8), f(4)]; };
+let H = hsl(pal[sel]), flash = 0; const used = () => { const n = new Uint32Array(pal.length); for (const i of idx) n[i]++; return n; };
+/* the picture holds only numbers; the table says what colour each number is */
+function draw(lit) { const im = g.createImageData(96, 72); for (let i = 0; i < N; i++) { let c = pal[idx[i]]; if (lit && idx[i] !== sel) c = c.map((v) => lerp(v, 235, .78)); im.data.set([c[0], c[1], c[2], 255], i * 4); } g.putImageData(im, 0, 0); }
+function table() { $('panel').classList.toggle('many', MAX === 64); $('table').innerHTML = Array.from({ length: MAX }, (_, i) => (pal[i] ? `<button type="button" data-i="${i}" aria-label="Colour ${i}, ${hex(pal[i])}"></button>` : i === pal.length ? `<button type="button" class="none" data-add style="cursor:pointer" aria-label="Add a colour">${ui.icon('plus', 'sm')}</button>` : '<span></span>')).join(''); paint(); }
+function paint() { $('table').querySelectorAll('[data-i]').forEach((b) => { const i = +b.dataset.i; b.style.background = hex(pal[i]); b.style.color = lab(pal[i])[0] > 49.5 ? '#000' : '#fff'; b.textContent = i; b.setAttribute('aria-pressed', i === sel); b.setAttribute('aria-label', `Colour ${i}, ${hex(pal[i])}`); }); }
+function info() { const n = used()[sel], share = n / N * 100; $('who').textContent = 'Colour ' + sel; $('use').textContent = n ? `${share < 1 ? 'Less than 1' : Math.round(share)} % of the picture` : 'Not used in the picture'; $('chip').style.background = hex(pal[sel]); $('count').textContent = `${pal.length} of ${MAX} colours`; if (document.activeElement !== $('hex')) $('hex').value = hex(pal[sel]); $('del').disabled = pal.length < 3; $('undo').disabled = !past.length; [...$('sl').querySelectorAll('input')].forEach((r, i) => { if (+r.value !== Math.round(H[i])) r.value = Math.round(H[i]); r.closest('div').querySelectorAll('output')[i].textContent = Math.round(H[i]); }); }
+$('sl').innerHTML = [['Hue', 360], ['Strength', 100], ['Lightness', 100]].map(([n, m], i) => `<label class="ui-label" for="s${i}">${n}</label><input class="ui-range" type="range" id="s${i}" max="${m}"><output class="ui-small ui-num"></output>`).join('');
+const save = () => { past.push([pal.map((c) => [...c]), idx.slice(), sel]); if (past.length > 50) past.shift(); };
+function choose(i, lit = true) { sel = i; H = hsl(pal[i]); bad(''); paint(); info(); clearTimeout(flash); draw(lit); if (lit) flash = setTimeout(() => draw(), 900); }
+function bad(t) { $('hexe').hidden = !t; $('hexe').innerHTML = t ? `${ui.icon('alert', 'sm')}<span>${t}</span>` : ''; t ? $('hex').setAttribute('aria-invalid', 'true') : $('hex').removeAttribute('aria-invalid'); }
+function recolour(c) { pal[sel] = c; clearTimeout(flash); draw(); paint(); info(); }
+$('table').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if ('add' in b.dataset) { save(); pal.push([...pal[sel]]); sel = pal.length - 1; table(); info(); $('table').querySelector(`[data-i="${sel}"]`).focus(); ui.say('Added a copy of the colour'); } else choose(+b.dataset.i); };
+$('table').addEventListener('keydown', (e) => { const i = [...$('table').children].indexOf(document.activeElement), n = getComputedStyle($('table')).gridTemplateColumns.split(' ').length, d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -n, ArrowDown: n }[e.key]; if (d === undefined || i < 0) return; e.preventDefault(); $('table').children[i + d]?.focus?.(); });
+let sliding = false; $('sl').addEventListener('input', (e) => { if (!sliding) { save(); sliding = true; } H[+e.target.id[1]] = +e.target.value; recolour(unhsl(H)); }); $('sl').addEventListener('change', () => { sliding = false; });
+$('hex').addEventListener('change', (e) => { const c = readHex(e.target.value); if (!c) { bad('Write it like #1F6F8B'); return; } bad(''); save(); H = hsl(c); recolour(c); ui.write(e.target, hex(c)); });
+$('del').onclick = () => { save(); const l = pal.map(lab), to = nearest(l[sel], l.map((x, i) => (i === sel ? null : x))), was = sel, n = used()[sel]; for (let i = 0; i < N; i++) { if (idx[i] === was) idx[i] = to; if (idx[i] > was) idx[i]--; } pal.splice(was, 1); sel = to > was ? to - 1 : to; table(); choose(sel, false); ui.toast(n ? `Colour ${was} removed. Colour ${sel}, the closest, took its place` : `Colour ${was} removed`, { action: 'Undo', onAction: undo }); };
+function undo() { const s = past.pop(); if (!s) return; [pal, idx, sel] = s; table(); choose(sel, false); } $('undo').onclick = undo; document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z') && !e.target.matches('#hex')) { e.preventDefault(); undo(); } });
+$('tool').addEventListener('ui:change', (e) => { tool = e.detail.value; });
+let last = null; const spot = (e) => { const r = $('c').getBoundingClientRect(); return [clamp(Math.floor((e.clientX - r.left) / r.width * 96), 0, 95), clamp(Math.floor((e.clientY - r.top) / r.height * 72), 0, 71)]; }, dab = ([x, y]) => { const [a, b] = last || [x, y], n = Math.max(1, Math.abs(x - a), Math.abs(y - b)); for (let k = 0; k <= n; k++) idx[Math.round(lerp(b, y, k / n)) * 96 + Math.round(lerp(a, x, k / n))] = sel; last = [x, y]; draw(); };
+$('c').addEventListener('pointerdown', (e) => { const [x, y] = spot(e); if (tool === 'pick') { choose(idx[y * 96 + x]); return; } save(); $('c').setPointerCapture(e.pointerId); last = null; dab([x, y]); }); $('c').addEventListener('pointermove', (e) => { if (last) dab(spot(e)); }); ['pointerup', 'pointercancel'].forEach((k) => $('c').addEventListener(k, () => { if (last) { last = null; info(); } }));
+table(); choose(sel, false);
+</script>
+</body>
+</html>

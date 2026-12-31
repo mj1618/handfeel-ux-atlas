@@ -81,3 +81,4 @@ Groups stand below one another at full width. Fewer names fit, so press a circle
 - [Treemap with drill-down](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/blocks-you-enter.md): Larger share, larger block. Press a block to see what is inside it.
 - [Top N with others](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/top-few-and-the-rest.md): The largest few have a bar each; everything else is summed in one grey bar you can open.
 - [Radar, Sankey, Venn, diverging and state charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md): See a profile, a flow, an overlap, a gap to plan or the times something was down, at a glance.
+- Alternative to [Proportional area chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/proportional-area-charts/proportional-area-chart.md) in Charts that compare by area: One circle or square per amount, side by side. The area is the amount.

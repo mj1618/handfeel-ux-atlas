@@ -463,14 +463,14 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Trust this project `workspace-trust-prompt` | component | 19 | built | `dangerous-command-warnings` | 2 of 2 | Open strange files safely until trusted |
 | Talking avatar video maker `avatar-video-maker` | screen | 18 | mapped |  | 0 of 2 | A made-up speaker reads a script |
 | Certificate details `certificate-viewer` | component | 18 | mapped |  | 0 of 2 | Who signed, for whom and until when |
-| Needed command tools and their state `command-tools-status` | component | 18 | mapped |  | 0 of 2 | Which outside command programs are found on this machine, their version, and how to install or update |
+| Needed command tools and their state `command-tools-status` | component | 18 | built | `local-development-setup` | 3 of 3 | Which outside command programs are found on this machine, their version, and how to install or update |
 | Timeline of my computer work for an AI `computer-work-timeline-for-ai` | screen | 18 | mapped |  | 0 of 3 | Private record of apps and steps used, so an AI can find things again or say where you stopped |
 | Copy live data to a test environment `copy-environment` | flow | 18 | mapped |  | 0 of 3 | Refresh a test copy from the real one, choosing what comes along and what is masked |
 | GraphQL explorer `graphql-explorer` | screen | 18 | mapped |  | 0 of 2 | Tick fields to build a question to an API |
 | Job matrix `job-matrix` | component | 18 | mapped |  | 0 of 2 | Same job over versions and systems |
 | Model routing rules `model-routing` | screen | 18 | mapped |  | 0 of 2 | Which model answers which kind of request, and what if it fails |
 | Operations notebook `operations-notebook` | component | 18 | built | `work-handovers` | 1 of 1 | Timed notes with pictures of what the screen showed |
-| Open ports and tunnels `port-forwarding` | component | 18 | mapped |  | 0 of 2 | Reach something that runs on another machine, or show yours |
+| Open ports and tunnels `port-forwarding` | component | 18 | built | `local-development-setup` | 2 of 2 | Reach something that runs on another machine, or show yours |
 | Query plan `query-plan` | component | 18 | built | `performance-profiling` | 1 of 4 | Why a query is slow |
 | Release calendar and freeze `release-calendar` | screen | 18 | mapped |  | 0 of 2 | When releases may go out and when not |
 | Repository insights `repository-insights` | screen | 18 | mapped |  | 0 of 1 | Who works on it, how much, and who visits |
@@ -478,7 +478,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Script library and run `script-library` | screen | 18 | mapped |  | 0 of 0 | Pick a script and machines, see results |
 | App store listing editor `store-listing-editor` | screen | 18 | mapped |  | 0 of 2 | Texts, pictures and languages of an app page |
 | Change that may have caused it `suspect-change` | component | 18 | built | `error-tracking` | 1 of 3 | Point from a fault to the likely change |
-| Variables list `variables-explorer` | component | 18 | mapped |  | 0 of 2 | Names, kinds and values right now |
+| Variables list `variables-explorer` | component | 18 | built | `data-notebooks` | 2 of 2 | Names, kinds and values right now |
 | AI pointer on a shared page `ai-pointer-presence` | component | 17 | built | `agent-controls` | 1 of 3 | Show where an AI is working among people |
 | Answer drawn as a map of ideas `answer-as-diagram` | component | 17 | mapped |  | 0 of 2 | See a long answer as linked points |
 | Answer time and speed `answer-timing` | element | 17 | built | `ai-run-traces` | 1 of 3 | How long an answer took and how fast it came |
@@ -496,9 +496,9 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Say what a command will do `git-readback` | component | 17 | built | `dangerous-command-warnings` | 1 of 3 | The effect of a risky step in words before it runs |
 | Graph database explorer `graph-database-explorer` | screen | 17 | mapped |  | 0 of 0 | Query, then open nodes to follow links |
 | JSON as a diagram `json-diagram` | component | 17 | mapped |  | 0 of 2 | See nested data as boxes and lines |
-| Set-up, run and clean-up scripts `lifecycle-scripts` | component | 17 | mapped |  | 0 of 2 | Commands a project runs when a working copy is made, started and removed |
+| Set-up, run and clean-up scripts `lifecycle-scripts` | component | 17 | built | `local-development-setup` | 2 of 2 | Commands a project runs when a working copy is made, started and removed |
 | Load test report `load-test-report` | screen | 17 | mapped |  | 0 of 2 | How speed holds when many people come |
-| Controls in a notebook `notebook-inputs` | component | 17 | mapped |  | 0 of 2 | Move a slider and results follow |
+| Controls in a notebook `notebook-inputs` | component | 17 | built | `data-notebooks` | 2 of 2 | Move a slider and results follow |
 | Prompt checker `prompt-linting` | component | 17 | mapped |  | 0 of 2 | Mark unclear parts of a prompt before it is sent |
 | Queries of an app `query-panel` | component | 17 | mapped |  | 0 of 1 | Data calls an app makes, with test and result |
 | Resources of an app `resource-tree` | component | 17 | mapped |  | 0 of 1 | What belongs to an app and what is ill |

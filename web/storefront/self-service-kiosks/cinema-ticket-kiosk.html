@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinema ticket kiosk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* A machine's screen: large type, large targets, one question at a time */
+.k { min-height: 100dvh; padding: 24px; display: grid; gap: 24px; max-width: 1240px; margin: 0 auto; grid-template-columns: minmax(0, 1fr); }
+.k.has-machine { grid-template-columns: minmax(0, 1fr) 340px; }
+.k-screen { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; display: flex; flex-direction: column; min-width: 0; min-height: min(700px, calc(100dvh - 48px)); }
+.k-head { display: flex; align-items: center; gap: 12px; padding: 12px 12px 0 32px; min-height: 60px; color: var(--text-muted); font-size: 16px; }
+.k-head > span:first-child { flex: 1; min-width: 0; }
+.k-main { flex: 1; padding: 12px 32px 24px; min-width: 0; }
+.k-main h1 { font-size: 32px; line-height: 1.2; font-weight: 600; margin: 0 0 8px; letter-spacing: -.01em; text-wrap: balance; }
+.k-main h1:focus { outline: none; } .k-main > h1 + :not(.k-sub) { margin-top: 20px; }
+.k-sub { font-size: 20px; line-height: 1.4; color: var(--text-muted); margin: 0 0 24px; }
+.k-foot { display: flex; gap: 12px; align-items: center; padding: 16px 32px 24px; position: sticky; bottom: 0; background: var(--surface); border-radius: 0 0 16px 16px; z-index: 2; }
+.k-foot:empty { display: none; }
+.k-foot .is-end { margin-inline-start: auto; }
+.k-btn { font-size: 20px; min-height: 64px; height: auto; padding: 12px 28px; border-radius: 12px; white-space: normal; text-align: center; }
+.k-btn--quiet { min-height: 48px; font-size: 16px; padding: 8px 16px; border-radius: 10px; white-space: normal; height: auto; }
+.k-machine { background: var(--surface-2); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; min-width: 0; }
+.k-machine[hidden] { display: none; }
+.k-machine > p { margin: 0; color: var(--text); text-align: center; font-size: 16px; }
+.k-lines { list-style: none; margin: 0; padding: 0; font-size: 20px; }
+.k-lines li { display: flex; gap: 16px; justify-content: space-between; padding: 14px 0; border-top: 1px solid var(--line); }
+.k-lines li:first-child { border-top: 0; }
+.k-lines li > :last-child { flex: none; }
+.k-note { display: flex; gap: 12px; align-items: flex-start; font-size: 18px; margin: 0 0 20px; }
+.k-note svg { flex: none; margin-top: 3px; }
+.k-note--bad { color: var(--bad); } .k-note--good { color: var(--good); }
+/* the card reader */
+.k-reader { appearance: none; border: 0; background: none; padding: 0; width: 200px; max-width: 100%; border-radius: 20px; cursor: pointer; display: grid; gap: 14px; justify-items: center; font-size: 18px; font-weight: 600; }
+.k-reader svg { width: 100%; height: auto; display: block; }
+.k-reader:disabled { cursor: default; color: var(--text-muted); font-weight: 400; }
+.k-reader:not(:disabled) .rd-wave { animation: k-wave 1.8s infinite; }
+.rd-body { fill: var(--strong); } .rd-face { fill: color-mix(in oklab, var(--strong) 82%, var(--on-strong)); } .rd-wave { stroke: var(--on-strong); fill: none; stroke-width: 5; stroke-linecap: round; }
+@keyframes k-wave { 50% { opacity: .35; } }
+/* number pad */
+.k-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 340px; }
+.k-pad button { min-height: 68px; font-size: 26px; height: auto; border-radius: 12px; font-variant-numeric: tabular-nums; }
+.k-cells { display: flex; gap: 8px; margin: 0 0 20px; }
+.k-cells span { width: 48px; height: 60px; border: 1px solid var(--line-field); border-radius: 10px; display: grid; place-items: center; font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.k-cells span.is-next { border: 2px solid var(--accent); } .k-cells.is-bad span { border-color: var(--bad); }
+.k-cells i { width: 8px; }
+@media (max-width: 860px) {
+  .k { padding: 0; gap: 0; } .k.has-machine { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; }
+  .k-screen { border: 0; border-radius: 0; min-height: 0; } .k-foot { border-radius: 0; }
+  .k-machine { border-radius: 0; padding: 16px; gap: 12px; }
+}
+@media (max-width: 640px) {
+  .k-head > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .k-head { padding: 8px 8px 0 16px; } .k-main { padding: 8px 16px 16px; } .k-foot { padding: 12px 16px 16px; }
+  .k-main h1 { font-size: 26px; } .k-sub { font-size: 18px; margin-bottom: 16px; }
+  .k-btn { font-size: 18px; min-height: 56px; padding: 10px 18px; } .k-lines { font-size: 18px; }
+  .k-reader { width: 128px; } .k-pad { max-width: none; } .k-pad button { min-height: 58px; }
+  .k-cells { gap: 6px; } .k-cells span { flex: 1; width: auto; max-width: 48px; height: 54px; font-size: 24px; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .k-reader .rd-wave { animation: none !important; } }
+.films { list-style: none; margin: 0; padding: 0; }
+.films li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.films li:first-child { border-top: 0; }
+.films h2 { font-size: 22px; line-height: 1.25; margin: 0; font-weight: 600; } .films p { margin: 2px 0 0; color: var(--text-muted); font-size: 16px; }
+.poster { width: 64px; height: 86px; border-radius: 6px; display: block; }
+.times { display: flex; gap: 10px; flex-wrap: wrap; }
+.times button { min-width: 116px; min-height: 64px; height: auto; border-radius: 12px; display: grid; gap: 0; padding: 8px 14px; font-size: 20px; line-height: 1.25; font-weight: 600; font-variant-numeric: tabular-nums; }
+.times small { font-size: 14px; font-weight: 400; color: var(--text-muted); }
+.k-top { display: flex; gap: 16px; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; } .k-top h1 { margin: 0; }
+.pick { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: start; }
+.count { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 0; font-size: 20px; border-top: 1px solid var(--line); } .count:first-child { border-top: 0; }
+.count small { display: block; color: var(--text-muted); font-size: 16px; }
+.pm { display: flex; align-items: center; gap: 6px; } .pm b { min-width: 28px; text-align: center; font-size: 22px; font-variant-numeric: tabular-nums; }
+.pm button { width: 52px; height: 52px; border-radius: 12px; padding: 0; }
+.seats { width: 100%; max-width: 540px; margin: 0 auto; } .scr { height: 6px; background: var(--line-field); border-radius: 99px; margin: 0 8% 4px; } .scr + p { text-align: center; font-size: 14px; color: var(--text-muted); margin: 0 0 10px; }
+.row { display: grid; grid-template-columns: 20px repeat(5, minmax(0, 1fr)) 14px repeat(5, minmax(0, 1fr)); gap: 5px; margin-bottom: 5px; align-items: center; font-size: 14px; color: var(--text-muted); }
+.seat { appearance: none; aspect-ratio: 1; max-height: 44px; width: 100%; border: 1.5px solid var(--line-field); background: var(--surface); border-radius: 8px 8px 5px 5px; cursor: pointer; padding: 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+.seat:disabled { background: var(--surface-2); border-color: transparent; cursor: default; } .seat[aria-pressed=true] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); font-weight: 600; }
+.food { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; } .food .count { border-top: 0; border-bottom: 1px solid var(--line); }
+.slip { background: var(--surface); border-radius: 0 0 8px 8px; padding: 18px; width: 220px; font-size: 16px; box-shadow: 0 1px 4px color-mix(in oklab, var(--text) 25%, transparent); animation: out .7s var(--ease-out); } .slip b { font-size: 20px; display: block; }
+.slot { width: 260px; max-width: 100%; height: 14px; border-radius: 99px; background: var(--strong); margin-bottom: -20px; } .big { font-size: 24px; line-height: 1.5; margin: 0 0 20px; } .big b { font-weight: 600; }
+@keyframes out { from { clip-path: inset(0 0 100% 0); transform: translateY(-40px); } }
+@media (max-width: 1000px) { .pick { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+@media (max-width: 640px) {
+  .films li { grid-template-columns: 48px minmax(0, 1fr); gap: 12px; } .poster { width: 48px; height: 64px; } .times { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .times button { min-width: 0; padding: 6px 4px; font-size: 18px; min-height: 58px; }
+  .films h2 { font-size: 19px; } .food { grid-template-columns: minmax(0, 1fr); } .count { padding: 8px 0; font-size: 18px; } .row { gap: 3px; } .pick .count { padding: 5px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .slip { animation: none; } }
+</style>
+</head>
+<body>
+<main class="k" id="k">
+  <section class="k-screen" aria-label="Screen of the machine">
+    <div class="k-head" id="k-head"></div>
+    <div class="k-main" id="k-main"></div>
+    <div class="k-foot" id="k-foot"></div>
+  </section>
+  <aside class="k-machine" id="k-machine" aria-label="The machine" hidden></aside>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="idle" data-ui-strict aria-labelledby="idle-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="idle-t">Still there?</h2></div>
+  <div class="ui-dialog__body"><p style="font-size:18px;margin:0">Everything here is cleared in <b class="ui-num" id="idle-n">20</b> seconds.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn k-btn--quiet" data-ui-close="reset">Clear it now</button><button class="ui-btn ui-btn--primary k-btn--quiet" data-ui-close autofocus>Yes, carry on</button></div>
+</dialog>
+<script>
+const el = (id) => document.getElementById(id);
+const money = (n) => ui.money(n);
+const acts = {};          // what each data-do does
+let viewNow = '', homeView = '', jobs = [];
+const later = (ms, fn) => { const t = setTimeout(fn, ms); jobs.push(t); return t; };
+const stopJobs = () => { jobs.forEach((t) => { clearTimeout(t); clearInterval(t); }); jobs = []; };
+const btn = (what, words, kind = '', more = '') => `<button class="ui-btn k-btn ${kind}" data-do="${what}" ${more}>${words}</button>`;
+
+// Draws one screen. The same view drawn again keeps the focus; a new view starts at its heading.
+function show(v) {
+  const key = document.activeElement?.dataset?.do, fresh = v.view !== viewNow, first = !viewNow;
+  el('k-head').innerHTML = `<span>${v.head ?? place}</span><span id="k-aside">${v.aside ?? ''}</span>${v.view === homeView ? '' : '<button class="ui-btn ui-btn--ghost k-btn--quiet" data-do="reset">Start over</button>'}`;
+  el('k-main').innerHTML = (v.title ? `<h1 tabindex="-1">${v.title}</h1>` : '') + (v.sub ? `<p class="k-sub">${v.sub}</p>` : '') + (v.body ?? '');
+  el('k-foot').innerHTML = v.foot ?? '';
+  const m = el('k-machine'); m.hidden = !v.machine; m.innerHTML = v.machine ?? '';
+  el('k').classList.toggle('has-machine', !!v.machine);
+  viewNow = v.view;
+  if (first) return;
+  if (fresh) { scrollTo(0, 0); el('k-main').querySelector('h1')?.focus({ preventScroll: true }); ui.settle(el('k-foot')); ui.settle(el('k-main')); }
+  else if (key) { const same = document.querySelector(`#k [data-do="${CSS.escape(key)}"]:not(:disabled)`); (same || el('k-main').querySelector('h1'))?.focus({ preventScroll: true }); }
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]'); if (!b || b.disabled || b.getAttribute('aria-disabled') === 'true') return;
+  const [name, ...arg] = b.dataset.do.split(':'); acts[name]?.(arg.join(':'), b);
+});
+// digits on a real keyboard work the number pad too
+document.addEventListener('keydown', (e) => {
+  if (!acts.key || e.metaKey || e.ctrlKey || e.altKey || el('idle').open || !document.querySelector('[data-do="key:1"]')) return;
+  if (/^\d$/.test(e.key)) acts.key(e.key); else if (e.key === 'Backspace') { e.preventDefault(); acts.key('back'); }
+});
+const pad = () => `<div class="k-pad" role="group" aria-label="Number pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button class="ui-btn" data-do="key:${n}">${n}</button>`).join('')}<span></span><button class="ui-btn" data-do="key:0">0</button><button class="ui-btn" data-do="key:back" aria-label="Delete the last digit">${ui.icon('arrow-left')}</button></div>`;
+const cells = (text, parts, bad) => { let i = 0; return `<div class="k-cells ${bad ? 'is-bad' : ''}" role="img" aria-label="${text.length ? `Typed ${[...text].join(' ')}` : 'Nothing typed yet'}">${parts.map((n) => Array.from({ length: n }, () => { const c = text[i] ?? '', next = i === text.length; i++; return `<span class="${next ? 'is-next' : ''}">${c}</span>`; }).join('')).join('<i></i>')}</div>`; };
+const reader = (words = 'Hold your card here', on = true) => `<button class="k-reader" data-do="card" ${on ? '' : 'disabled'}><svg viewBox="0 0 200 170" aria-hidden="true"><rect class="rd-body" width="200" height="170" rx="22"/><rect class="rd-face" x="18" y="18" width="164" height="134" rx="12"/><g class="rd-wave"><path d="M76 64a34 34 0 0 1 0 42"/><path d="M94 52a54 54 0 0 1 0 66"/><path d="M112 40a74 74 0 0 1 0 90"/></g></svg><span>${words}</span></button>`;
+
+// Nobody has touched it for a minute: ask, then wipe it for the next person
+let quiet = 0, left = 20; const noIdle = new Set();
+['pointerdown', 'keydown'].forEach((t) => addEventListener(t, () => { quiet = 0; }, true));
+function askIdle() { left = 20; el('idle-n').textContent = left; ui.open('idle'); }
+setInterval(() => {
+  if (window.hf?.paused || window.hf?.preview) return;
+  if (el('idle').open) { left -= 1; el('idle-n').textContent = Math.max(left, 0); if (left <= 0) ui.close('idle', 'reset'); return; }
+  if (viewNow !== homeView && !noIdle.has(viewNow) && ++quiet >= 60) askIdle();
+}, 1000);
+el('idle').addEventListener('close', () => { quiet = 0; if (el('idle').returnValue === 'reset') acts.reset(); });
+
+const place = 'Harrow Street Cinema'; homeView = 'films';
+const FILMS = [
+  ['The Night Ferry', 'M, 1 h 58 min', [['6:10 pm', 2, 41], ['7:30 pm', 4, 62], ['8:45 pm', 2, 0]], 0],
+  ['Paper Planets', 'PG, 1 h 42 min', [['5:50 pm', 1, 6], ['6:20 pm', 3, 38]], 1],
+  ['Grandmother’s Getaway', 'PG, 1 h 35 min', [['6:00 pm', 5, 57], ['8:10 pm', 1, 44]], 2],
+  ['Second Harvest', 'MA, 2 h 12 min', [['6:45 pm', 3, 29], ['9:00 pm', 4, 66]], 3],
+  ['Harbour Choir, live on stage', 'Concert, 2 h with a break', [['7:00 pm', 6, 18]], 4]];
+const KINDS = [['adult', 'Adult', 19], ['child', 'Child', 13, 'Under 15'], ['conc', 'Concession', 15, 'With a card']];
+const FOOD = [['corn', 'Popcorn, medium', 8.5], ['cornl', 'Popcorn, large', 10.5], ['drink', 'Soft drink', 5.5], ['water', 'Water', 4], ['ice', 'Choc-top ice cream', 6.5], ['nachos', 'Nachos with salsa', 9]];
+const ART = ['<circle cx="44" cy="20" r="8" fill="var(--surface)"/><path d="M0 56h64v30H0z" fill="color-mix(in oklab,var(--c1) 50%,var(--strong))"/><path d="M10 50h40l-6 12H16zM22 40h16v10H22z" fill="var(--surface)"/>', '<circle cx="24" cy="34" r="15" fill="var(--c4)"/><ellipse cx="24" cy="34" rx="25" ry="6" fill="none" stroke="var(--surface)" stroke-width="3" transform="rotate(-20 24 34)"/><circle cx="50" cy="66" r="7" fill="var(--c2)"/>', '<circle cx="32" cy="30" r="17" fill="var(--c4)"/><path d="M0 60q16-12 32 0t32 0v26H0z" fill="var(--c1)"/><path d="M20 86l6-26h12l6 26z" fill="var(--surface)"/>', '<path d="M0 50l64-12v48H0z" fill="var(--c4)"/><path d="M12 86V44m13 42V40m13 46V37m13 49V34" stroke="color-mix(in oklab,var(--c4) 50%,var(--strong))" stroke-width="4"/>', '<g fill="var(--surface)"><circle cx="16" cy="40" r="7"/><circle cx="32" cy="34" r="7"/><circle cx="48" cy="40" r="7"/><path d="M6 86V60q10-14 20 0v26zM38 86V60q10-14 20 0v26zM22 86V54q10-14 20 0v32z"/></g>'];
+const TONE = ['var(--c1)', 'var(--c3)', 'var(--c2)', 'color-mix(in oklab, var(--c6) 70%, var(--strong))', 'var(--c5)'];
+const poster = (i) => `<svg class="poster" viewBox="0 0 64 86" aria-hidden="true"><rect width="64" height="86" fill="${TONE[i]}"/>${ART[i]}</svg>`;
+const ROWS = 'ABCDEFG';
+let o;
+const fresh = () => { o = { film: 0, time: 0, n: { adult: 2, child: 0, conc: 0 }, food: {}, chosen: [], code: '', taken: new Set(), end: 0, tries: 0 }; };
+fresh();
+const session = () => FILMS[o.film][2][o.time];
+const people = () => KINDS.reduce((s, k) => s + o.n[k[0]], 0);
+const ticketSum = () => KINDS.reduce((s, k) => s + o.n[k[0]] * k[2], 0);
+const foodSum = () => FOOD.reduce((s, f) => s + (o.food[f[0]] || 0) * f[2], 0);
+const total = () => ticketSum() + foodSum();
+
+function fill(free) { // who is already sitting where: the front and the edges stay free longest
+  o.taken = new Set(); const all = []; for (let r = 0; r < 7; r++) for (let c = 1; c <= 10; c++) all.push(ROWS[r] + c);
+  all.sort((a, b) => ((a.charCodeAt(0) * 37 + +a.slice(1) * 53) % 71) - ((b.charCodeAt(0) * 37 + +b.slice(1) * 53) % 71));
+  all.slice(0, Math.max(0, 70 - free)).forEach((s) => o.taken.add(s));
+}
+const isFree = (s) => !o.taken.has(s);
+function runAt(row, col, n) { // n free seats side by side in this row that include col, as close to the middle as can be
+  let best = null; for (let a = Math.max(1, col - n + 1); a <= col && a + n - 1 <= 10; a++) { const run = Array.from({ length: n }, (_, i) => row + (a + i)); if (run.every(isFree)) { const off = Math.abs(a + (n - 1) / 2 - 5.5) + (n < 6 && a < 6 && a + n > 6 ? 3 : 0); if (!best || off < best.off) best = { run, off }; } } return best;
+}
+function bestSeats() {
+  const n = people(); let best = null; o.apart = false;
+  'EDFCGBA'.split('').forEach((row, i) => { for (let c = 1; c <= 10; c++) { const r = runAt(row, c, n); if (r && (!best || r.off + i * 1.2 < best.v)) best = { v: r.off + i * 1.2, run: r.run }; } });
+  if (best) o.chosen = best.run; else { o.apart = true; o.chosen = 'EDFCGBA'.split('').flatMap((r) => Array.from({ length: 10 }, (_, i) => r + (i + 1))).filter(isFree).slice(0, n); }
+}
+const clock = () => { const s = Math.max(0, Math.round((o.end - Date.now()) / 1000)); return `Seats held for <b class="ui-num">${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}</b>`; };
+setInterval(() => { if (o.end && ['snacks', 'pay', 'declined'].includes(viewNow)) { if (Date.now() > o.end) { o.end = 0; bestSeats(); return views.seats('The 7 minutes were up, so the seats were let go. These are free now.'); } el('k-aside').innerHTML = clock(); } }, 1000);
+const pm = (id, name, n, max) => `<span class="pm"><button class="ui-btn" data-do="less:${id}" aria-label="One ${name} fewer" ${n ? '' : 'disabled'}>${ui.icon('minus')}</button><b aria-live="polite">${n}</b><button class="ui-btn" data-do="more:${id}" aria-label="One ${name} more" ${max ? 'disabled' : ''}>${ui.icon('plus')}</button></span>`;
+const what = () => `${FILMS[o.film][0]}, ${session()[0]}`;
+
+const views = {
+  films() {
+    show({ view: 'films', head: `${place}, today`, aside: '<span class="ui-num" style="padding-right:20px">5:38 pm</span>',
+      body: `<div class="k-top"><h1 tabindex="-1">What are you seeing?</h1><button class="ui-btn k-btn--quiet" data-do="collect">${ui.icon('download')}Collect booked tickets</button></div><ul class="films">${FILMS.map((f, i) => `<li>${poster(f[3])}<div><h2>${f[0]}</h2><p>${f[1]}</p></div><div class="times">${f[2].map((t, j) => `<button class="ui-btn" data-do="time:${i},${j}" ${t[2] ? '' : 'disabled'} aria-label="${f[0]}, ${t[0]}, ${t[2] ? `screen ${t[1]}, ${t[2]} seats left` : 'full'}">${t[0]}<small>${!t[2] ? 'Full' : t[2] < 10 ? `${t[2]} seats left` : `Screen ${t[1]}`}</small></button>`).join('')}</div></li>`).join('')}</ul>` });
+  },
+  seats(note) {
+    const n = people(), miss = n - o.chosen.length, room = session()[2];
+    show({ view: 'seats', head: what(), title: 'Tickets and seats',
+      body: `${note || (o.apart && !miss) ? `<p class="k-note" role="status">${ui.icon('info')}<span>${note || `No ${n} seats together are left. These are the best single ones.`}</span></p>` : ''}<div class="pick"><div>${KINDS.map((k) => `<div class="count"><span>${k[1]}<small>${money(k[2])}${k[3] ? `, ${k[3].toLowerCase()}` : ''}</small></span>${pm(k[0], k[1].toLowerCase(), o.n[k[0]], n >= Math.min(8, room))}</div>`).join('')}</div>
+      <div class="seats"><div class="scr"></div><p>Screen ${session()[1]}</p>${[...ROWS].map((r) => `<div class="row" role="group" aria-label="Row ${r}"><span>${r}</span>${Array.from({ length: 10 }, (_, i) => { const s = r + (i + 1), on = o.chosen.includes(s); return `${i === 5 ? '<span></span>' : ''}<button class="seat" data-do="seat:${s}" aria-pressed="${on}" aria-label="Seat ${s}${isFree(s) ? '' : ', taken'}" ${isFree(s) ? '' : 'disabled'}>${on ? i + 1 : ''}</button>`; }).join('')}</div>`).join('')}</div></div>`,
+      foot: `<button class="ui-btn k-btn" data-do="home">Back</button>${btn('snacks', !n ? 'Choose a ticket' : miss ? `Choose ${miss} more seat${miss > 1 ? 's' : ''}` : `Take seat${n > 1 ? 's' : ''} ${seatText()}`, 'ui-btn--primary is-end', !n || miss ? 'disabled' : '')}` });
+  },
+  snacks() {
+    show({ view: 'snacks', head: what(), aside: clock(), title: 'Anything to eat or drink?', sub: 'Ready at the counter when you get there.',
+      body: `<div class="food">${FOOD.map((f) => `<div class="count"><span>${f[1]}<small>${money(f[2])}</small></span>${pm(f[0], f[1].toLowerCase(), o.food[f[0]] || 0, (o.food[f[0]] || 0) > 8)}</div>`).join('')}</div>`,
+      foot: btn('seats', 'Back') + btn('pay', foodSum() ? `Pay ${money(total())}` : `No snacks, pay ${money(total())}`, 'ui-btn--primary is-end') });
+  },
+  pay(bad) {
+    noIdle.delete('pay');
+    show({ view: bad ? 'declined' : 'pay', head: what(), aside: clock(), title: bad ? 'That card was declined' : `Pay ${money(total())}`, sub: bad ? `Nothing was charged and your seats are still held. Try another card for ${money(total())}.` : 'Hold your card or phone on the reader.',
+      body: `<ul class="k-lines">${KINDS.filter((k) => o.n[k[0]]).map((k) => `<li><span>${o.n[k[0]]} × ${k[1]}</span><span class="ui-num">${money(o.n[k[0]] * k[2])}</span></li>`).join('')}${FOOD.filter((f) => o.food[f[0]]).map((f) => `<li><span>${o.food[f[0]]} × ${f[1]}</span><span class="ui-num">${money(o.food[f[0]] * f[2])}</span></li>`).join('')}<li><span>Seats</span><span>${seatText()}</span></li></ul>`,
+      foot: btn('snacks', 'Back'), machine: reader(o.busy ? 'Checking your card' : 'Hold your card here', !o.busy) });
+  },
+  tickets(booked) {
+    o.end = 0; const n = booked ? 2 : people(), s = session();
+    show({ view: 'tickets', head: place, title: `Take your ${n > 1 ? `${n} tickets` : 'ticket'}`, body: `<p class="big"><b>Screen ${s[1]}</b>, ${s[0]}<br><b>Seat${n > 1 ? 's' : ''} ${seatText()}</b></p>${foodSum() ? '<p class="k-note">' + ui.icon('info') + '<span>Snacks: say <b>order 47</b> at the counter.</span></p>' : ''}`,
+      foot: btn('reset', 'Done', 'ui-btn--primary'), machine: `<div class="slot"></div><div class="slip"><b>${FILMS[o.film][0]}</b>Mon 28 December, ${s[0]}<br>Screen ${s[1]}, ${seatText()}</div><p>Tickets come out here</p>` });
+    later(25000, acts.reset);
+  },
+  collect(bad) {
+    show({ view: 'collect', title: 'Type your booking code', sub: bad ? '' : 'Six digits, in the email. For example 482 913.', body: `${bad ? `<p class="k-note k-note--bad" role="alert">${ui.icon('alert')}<span>No booking has the code ${o.code.replace(/(...)/, '$1 ')}. Check the email and type it again.</span></p>` : ''}${cells(bad ? '' : o.code, [3, 3], bad)}${pad()}`, foot: btn('home', 'Back') });
+    if (bad) o.code = '';
+  },
+};
+function seatText() { const by = {}; o.chosen.forEach((s) => (by[s[0]] ??= []).push(+s.slice(1))); return Object.entries(by).map(([r, c]) => { c.sort((a, b) => a - b); return c.length > 2 && c.at(-1) - c[0] === c.length - 1 ? `${r}${c[0]} to ${r}${c.at(-1)}` : c.map((x) => r + x).join(', '); }).join(', '); }
+Object.assign(acts, {
+  reset() { stopJobs(); fresh(); views.films(); }, home() { fresh(); views.films(); }, collect() { views.collect(); }, seats() { views.seats(); },
+  time(a) { [o.film, o.time] = a.split(',').map(Number); fill(session()[2]); if (session()[2] < 2) o.n.adult = 1; bestSeats(); views.seats(); },
+  more(id) { if (id in o.n) { o.n[id]++; bestSeats(); views.seats(); } else { o.food[id] = (o.food[id] || 0) + 1; views.snacks(); } },
+  less(id) { if (id in o.n) { o.n[id]--; bestSeats(); views.seats(); } else { o.food[id]--; views.snacks(); } },
+  seat(s) { // the group moves together; press one of your own seats to place people one by one
+    const n = people(); o.apart = false;
+    if (o.chosen.includes(s)) o.chosen = o.chosen.filter((x) => x !== s);
+    else if (o.chosen.length < n) o.chosen.push(s);
+    else { const r = n && runAt(s[0], +s.slice(1), n); if (r) o.chosen = r.run; else if (n) o.chosen = [...o.chosen.slice(1), s]; }
+    views.seats();
+  },
+  snacks() { if (!o.end) o.end = Date.now() + 7 * 60000; views.snacks(); }, pay() { views.pay(); },
+  card() { o.busy = true; views.pay(viewNow === 'declined'); later(1100, () => { o.busy = false; if (o.decline) { o.decline = false; views.pay(true); } else views.tickets(); }); },
+  key(k) { if (k === 'back') o.code = o.code.slice(0, -1); else if (o.code.length < 6) o.code += k; if (o.code.length < 6) return views.collect(); views.collect(); later(350, () => { if (o.code === '482913') { o.chosen = ['D5', 'D6']; o.film = 2; o.time = 0; views.tickets(true); } else views.collect(true); }); },
+});
+document.addEventListener('ui:state', () => {
+  stopJobs(); fresh(); const s = ui.state, go = (f, t) => acts.time(`${f},${t}`);
+  if (s === 'default') return views.films();
+  if (s === 'collect') return views.collect();
+  go(s === 'nearly-full' ? 1 : 0, 0);
+  if (s === 'nearly-full') { o.n = { adult: 2, child: 2, conc: 0 }; bestSeats(); return views.seats(); }
+  if (s === 'seats') return; acts.snacks(); if (s === 'snacks') return;
+  o.food = { corn: 1, drink: 2 };
+  if (s === 'pay') return views.pay(); if (s === 'declined') return views.pay(true); if (s === 'tickets') return views.tickets();
+  if (s === 'still-there') { views.pay(); queueMicrotask(askIdle); }
+});
+</script>
+</body>
+</html>

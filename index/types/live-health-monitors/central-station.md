@@ -75,6 +75,7 @@ One bed below the other without waves, and beds with an alarm on top. The large 
 - tv: The same grid on a wall, without buttons. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/)
 - phone: The alarm of your own beds, with I am going. See [Watch notification](https://mj1618.github.io/handfeel-ux-atlas/components/watch/watch-notification/component.json): An alert on the wrist: who and what for two seconds, then the details with buttons to answer. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/watch-notification/)
 - tablet: Six beds of one nurse.
+- Equivalent to [ECG strip viewer](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-charts/ecg-strip.md) in Medical charts of a patient’s values: One lead on a long strip you scroll, with an overview on top and buttons to the odd beats.
 
 ## Also consider
 

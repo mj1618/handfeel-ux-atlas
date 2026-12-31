@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind position slider</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .win { position: relative; overflow: hidden; border: 10px solid var(--surface); outline: 2px solid var(--text); border-radius: 4px; background: linear-gradient(color-mix(in oklab, var(--c1) 34%, var(--surface)), color-mix(in oklab, var(--c1) 10%, var(--surface)) 68%, color-mix(in oklab, var(--c6) 45%, var(--surface)) 68.500%); }
+  .win > i { position: absolute; inset: 0 0 auto; height: calc(100% - var(--p, 0) * 1%); min-height: 8px; background: repeating-linear-gradient(var(--slat) 0 10px, color-mix(in oklab, var(--text) 26%, var(--surface)) 10px 12px); border-bottom: 5px solid var(--text); --slat: color-mix(in oklab, var(--text) 10%, var(--surface)); }
+  .set { width: 100%; max-width: 860px; margin: 16px auto; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+  .big { height: 440px; cursor: ns-resize; touch-action: none; user-select: none; border-width: 14px; } .big:focus-visible { box-shadow: 0 0 0 5px var(--accent); }
+  .big > i { min-height: 12px; } .big > i::after { content: ''; position: absolute; left: 50%; bottom: -14px; width: 88px; height: 24px; margin-left: -44px; border-radius: 12px; background: var(--text) linear-gradient(var(--surface) 0 0) center / 32px 3px no-repeat; }
+  .goal { position: absolute; left: 0; right: 0; top: calc(100% - var(--g) * 1%); border-top: 3px dashed var(--accent); } .goal[hidden] { display: none; } .goal b { position: absolute; right: 8px; top: 6px; padding: 2px 8px; border-radius: 6px; background: var(--primary); color: var(--on-primary); font-size: var(--fs-13); } .goal.is-low b { top: auto; bottom: 8px; }
+  .say h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .say output { display: block; margin-top: 6px; font-size: 64px; line-height: 68px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .say > p { margin: 6px 0 24px; min-height: 22px; color: var(--text-muted); } .say > p.is-bad { color: var(--bad); font-weight: var(--fw-medium); }
+  .btns { display: grid; gap: 10px; max-width: 260px; } .btns .ui-btn { height: 56px; font-size: var(--fs-16); }
+  @media (max-width: 720px) { .set { grid-template-columns: minmax(0, 1fr); gap: 20px; margin: 0; } .big { height: 330px; } .say { display: contents; } .say h1 { order: -2; text-align: center; } .say output { order: -1; margin: -16px 0 0; text-align: center; font-size: 44px; line-height: 48px; } .say > p { margin: 0; text-align: center; } .btns { max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); } .btns .ui-btn { padding-inline: 4px; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><section class="set" aria-labelledby="h">
+  <div class="win big" id="win" role="slider" tabindex="0" aria-orientation="vertical" aria-labelledby="h" aria-valuemin="0" aria-valuemax="100"><i></i><div class="goal" id="goal" hidden><b></b></div></div>
+  <div class="say"><h1 id="h">Living room, left window</h1><output id="now"></output><p id="note" role="status"></p>
+    <div class="btns"><button class="ui-btn" id="open">Open</button><button class="ui-btn" id="stop">Stop</button><button class="ui-btn" id="close">Close</button></div></div>
+</section></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  const start = { closed: 0, open: 100, blocked: 35, moving: 70 }; let pos = start[S] ?? 60, goal = pos, drag = false, bad = '';
+  const word = (p) => p <= 0 ? 'Closed' : p >= 100 ? 'Open' : `${Math.round(p)}% open`;
+  function draw() {
+    const w = $('win'), move = Math.abs(goal - pos) > .5; w.style.setProperty('--p', pos); w.style.setProperty('--g', goal);
+    $('goal').hidden = !(move || drag); $('goal').classList.toggle('is-low', goal < 12); $('goal').firstElementChild.textContent = word(goal);
+    $('now').textContent = word(drag ? goal : pos); w.setAttribute('aria-valuenow', Math.round(goal)); w.setAttribute('aria-valuetext', word(goal));
+    const t = bad || (drag ? 'Let go to move the blind' : move ? `Moving to ${word(goal).toLowerCase()}` : 'Drag the blind up or down'); if ($('note').textContent !== t) $('note').textContent = t; $('note').classList.toggle('is-bad', !!bad);
+    $('stop').disabled = !move; $('open').disabled = !move && pos >= 100; $('close').disabled = !move && pos <= 0;
+  }
+  // the motor: 25% of the window in a second
+  setInterval(() => { if (drag || Math.abs(goal - pos) <= .5) return; const d = Math.sign(goal - pos) * 2.5; pos = Math.abs(goal - pos) <= 2.5 ? goal : pos + d; if (S === 'blocked' && d < 0 && pos < 35) { pos = goal = 35; bad = 'Something is in the way. The blind stopped.'; } draw(); }, 100);
+  const go = (g) => { bad = ''; goal = Math.max(0, Math.min(100, g)); draw(); };
+  const at = (e) => { const r = $('win').getBoundingClientRect(), p = 100 - (e.clientY - r.top - 14) / (r.height - 28) * 100; return p < 4 ? 0 : p > 96 ? 100 : Math.round(p / 5) * 5; };
+  const w = $('win'); let was = pos;
+  w.addEventListener('pointerdown', (e) => { if (e.button) return; w.setPointerCapture(e.pointerId); was = goal; drag = true; go(at(e)); });
+  w.addEventListener('pointermove', (e) => { if (drag) go(at(e)); });
+  w.addEventListener('pointerup', () => { drag = false; draw(); }); w.addEventListener('pointercancel', () => { drag = false; go(was); });
+  w.addEventListener('keydown', (e) => { const g = { ArrowUp: goal + 5, ArrowRight: goal + 5, ArrowDown: goal - 5, ArrowLeft: goal - 5, PageUp: goal + 25, PageDown: goal - 25, Home: 0, End: 100 }[e.key]; if (g !== undefined) { e.preventDefault(); go(g); } if (e.key === 'Escape' && !$('stop').disabled) halt(); });
+  const halt = () => { goal = pos = Math.round(pos); draw(); w.focus({ preventScroll: true }); };
+  $('open').addEventListener('click', () => { go(100); $('stop').focus(); }); $('close').addEventListener('click', () => { go(0); $('stop').focus(); }); $('stop').addEventListener('click', halt);
+  if (S === 'moving') goal = 20; if (S === 'blocked') bad = 'Something is in the way. The blind stopped.';
+  draw();
+});
+</script>
+</body>
+</html>

@@ -85,3 +85,4 @@ The list with indents takes the place of the map. Try a call and the settings op
 - [Calls outside opening hours](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/calls-when-closed.md): A week plan shows when calls ring the team and where they go when closed, with a switch for today.
 - [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
 - [Blind transfer with quick connects](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/blind-transfer.md): Saved teams, people and numbers with their wait; one press sends the caller on.
+- Alternative to [Press 1 phone menu (IVR)](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-menus/keypad-menu.md) in Phone menus and getting through to a person: A voice reads up to five choices; press the number on the keypad, or 0 for a person.

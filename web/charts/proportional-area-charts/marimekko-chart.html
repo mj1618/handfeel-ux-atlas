@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marimekko chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ul, ol, dl, dd { margin: 0; padding: 0; } ul, ol { list-style: none; }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .top > * { min-width: 0; max-width: 100%; }
+  .top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .fig { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .line { min-height: 24px; padding-top: var(--sp-3); border-top: 1px solid var(--line); font-size: var(--fs-14); line-height: 24px; color: var(--text-muted); } .line b { color: var(--text); font-weight: var(--fw-strong); }
+  .s1 { --c: var(--c1); } .s2 { --c: var(--c2); } .s3 { --c: var(--c3); } .s4 { --c: var(--c4); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); gap: var(--sp-5); } .tools, .tools .ui-segment { width: 100%; } .tools .ui-segment button { flex: 1; } }
+  .key { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .key button { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px; border: 1px solid var(--line-press); border-radius: 99px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; } .key button:hover { background: var(--wash-1); }
+  .key i { width: 12px; height: 12px; border-radius: 3px; background: color-mix(in oklab, var(--c) 62%, var(--surface)); } .key button[aria-pressed="true"] { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); font-weight: var(--fw-medium); }
+  .mk { position: relative; } .hd { position: absolute; line-height: 20px; } .hd b { display: block; font-weight: var(--fw-strong); } .hd span { display: block; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  .cell { position: absolute; padding: 0; border: 1px solid var(--surface); border-radius: 0; background: color-mix(in oklab, var(--c) 27%, var(--surface)); color: var(--text); font: inherit; line-height: 18px; cursor: pointer; overflow: hidden; transition: left var(--dur-3) var(--ease-out), top var(--dur-3) var(--ease-out); font-variant-numeric: tabular-nums; }
+  .cell b { font-size: var(--fs-16); font-weight: var(--fw-strong); } .cell span { display: block; font-size: var(--fs-13); } .cell.is-off { background: var(--surface-2); } .cell.is-hit { background: color-mix(in oklab, var(--c) 52%, var(--surface)); }
+  .cell:hover, .cell.is-on { box-shadow: inset 0 0 0 2px var(--text); z-index: 1; } .cell:focus-visible { outline: 3px solid var(--accent); outline-offset: -1px; z-index: 2; }
+  @media (max-width: 640px) { .key button { min-height: 44px; } } @media (prefers-reduced-motion: reduce) { .cell { transition: none; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="top"><h1 id="t"></h1><div class="tools"><span class="ui-segment" id="by" role="group" aria-label="Columns"><button type="button" data-value="range" aria-pressed="true">By range</button><button type="button" data-value="country" aria-pressed="false">By country</button></span></div></header>
+  <div class="key" id="key" role="group" aria-label="Where it was sold. Press one to put it on the base line"></div>
+  <div class="mk" id="mk" role="group" aria-label="Sales by column and place sold"></div>
+  <p class="line" id="line" aria-live="polite"></p>
+</main>
+<script>
+/* Sales of an invented homewares shop in 2026, in thousands of dollars. All options of this type use this shop. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], sum = l => l.reduce((a, b) => a + b, 0);
+const cash = k => k >= 1000 ? `$${Math.round(k / 10) / 100}m` : `$${Math.round(k)}k`, num = n => n.toLocaleString('en-AU');
+/* A segment shows what the script chose, also after a state was opened by its address */
+const pressed = (seg, value) => $$('button', seg).forEach(b => b.setAttribute('aria-pressed', b.dataset.value === value));
+/* Redraw when the width changes, and only then */
+function onWidth(el, draw) { let was = 0; new ResizeObserver(() => { const w = Math.round(el.clientWidth); if (w && w !== was) { was = w; draw(); } }).observe(el); }
+/* One tab stop for a group of parts; the arrow keys go from one to the next */
+function arrows(box, sel) { box.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], l = $$(sel, box), i = l.indexOf(e.target.closest(sel)); if (i < 0 || !(d || e.key === 'Home' || e.key === 'End')) return; e.preventDefault(); const n = e.key === 'Home' ? 0 : e.key === 'End' ? l.length - 1 : Math.max(0, Math.min(l.length - 1, i + d)); l.forEach((x, j) => { x.tabIndex = j === n ? 0 : -1; }); l[n].focus(); }); }
+const PARTS = ['Online shop', 'Stores', 'Marketplaces', 'Trade'], mk = $('#mk'), DATA = {
+  range: [['Kitchen and dining', [1130, 707, 377, 141]], ['Bed and bath', [1116, 360, 270, 54]], ['Living', [481, 604, 55, 233]], ['Lighting', [365, 125, 71, 329]]],
+  country: [['Australia', [1738, 1480, 292, 690]], ['New Zealand', [631, 316, 161, 42]], ['UK', [440, 0, 180, 0]], ['Singapore', [180, 0, 105, 25]], ['Japan', [72, 0, 24, 0]], ['Fiji', [31, 0, 11, 0]]] };
+const HEAD = { range: 'Trade buys over a third of all lighting', country: 'Outside Australia, more than half is sold online' };
+let by = 'range', hit = -1, on = null, cols = [];
+/* Columns under 5% of the whole are joined, so every column can carry its name */
+function join(list) { const T = sum(list.flatMap(c => c[1])), big = list.filter(c => sum(c[1]) / T >= .05), few = list.filter(c => sum(c[1]) / T < .05); return few.length < 2 ? list : [...big, [`${few.length} others`, PARTS.map((_, i) => sum(few.map(c => c[1][i]))), few.map(c => c[0]).join(', ').replace(/, ([^,]*)$/, ' and $1')]]; }
+function build() {
+  cols = join(DATA[by]); on = null; $('#t').textContent = HEAD[by]; pressed($('#by'), by);
+  mk.innerHTML = cols.map(([n, v], c) => `<div class="hd" data-c="${c}"><b>${n}</b><span>${cash(sum(v))}</span></div>`).join('') + cols.map(([n, v], c) => v.map((x, p) => x ? `<button type="button" class="cell s${p + 1}" data-c="${c}" data-p="${p}" tabindex="${c || p ? -1 : 0}" aria-label="${n}, ${PARTS[p]}: ${cash(x)}, ${Math.round(x / sum(v) * 100)}%"></button>` : '').join('')).join('');
+  draw(); tell();
+}
+function draw() {
+  const W = mk.clientWidth, phone = innerWidth <= 640, T = sum(cols.flatMap(c => c[1])); if (!W) return;
+  const head = phone ? 92 : 52, L = phone ? W - head : W, H = phone ? 480 : 380, order = [0, 1, 2, 3]; if (hit >= 0) { order.splice(hit, 1); order.unshift(hit); }
+  mk.style.height = `${phone ? H : H + head}px`; let at = 0;
+  cols.forEach(([, v], c) => { const S = sum(v), wide = S / T * (phone ? H : W), hd = $(`.hd[data-c="${c}"]`); let up = 0;
+    hd.style.cssText = phone ? `top:${at}px;left:0;width:${head - 8}px` : `left:${at}px;top:0;width:${wide - 8}px`;
+    for (const p of order) { const el = $(`.cell[data-c="${c}"][data-p="${p}"]`); if (!el) continue; const long = v[p] / S * (phone ? L : H);
+      /* On a computer columns stand and parts grow up from the base line; on a phone the whole chart lies on its side */
+      el.style.cssText = phone ? `top:${at}px;left:${head + up}px;height:${wide}px;width:${long}px` : `left:${at}px;top:${head + H - up - long}px;width:${wide}px;height:${long}px`;
+      const w = phone ? long : wide, h = phone ? wide : long, pc = `${Math.round(v[p] / S * 100)}%`; el.innerHTML = w >= 40 && h >= 22 ? `<b>${pc}</b>${w >= 104 && h >= 48 ? `<span>${PARTS[p]}</span>` : ''}` : '';
+      el.classList.toggle('is-off', hit >= 0 && p !== hit); el.classList.toggle('is-hit', p === hit); up += long; }
+    at += wide; });
+  $('#key').innerHTML ||= PARTS.map((n, p) => `<button type="button" class="s${p + 1}" aria-pressed="false"><i></i>${n}</button>`).join(''); $$('#key button').forEach((b, p) => b.setAttribute('aria-pressed', p === hit));
+}
+function tell() {
+  const l = $('#line'), T = sum(cols.flatMap(c => c[1])); $$('.cell', mk).forEach(e => e.classList.toggle('is-on', !!on && +e.dataset.c === on[0] && +e.dataset.p === on[1]));
+  if (on) { const [n, v, who] = cols[on[0]], x = v[on[1]]; l.innerHTML = `<b>${n}, ${PARTS[on[1]].toLowerCase()}: ${cash(x)}.</b> ${Math.round(x / sum(v) * 100)}% of ${who || n.replace(/^[A-Z](?=[a-z])/, by === 'range' ? m => m.toLowerCase() : m => m)}, ${+(x / T * 100).toFixed(1)}% of all sales.`; }
+  else if (hit >= 0) l.innerHTML = `<b>${PARTS[hit]}: ${cash(sum(cols.map(c => c[1][hit])))}</b>, ${Math.round(sum(cols.map(c => c[1][hit])) / T * 100)}% of all sales.`;
+  else l.innerHTML = `<b>Width</b> is how much was sold, <b>height</b> is where. Together ${cash(T)}.`.replace('Width', innerWidth <= 640 ? 'Height' : 'Width').replace(/height/, innerWidth <= 640 ? 'width' : 'height');
+}
+const pick = e => { const el = e.target.closest('.cell'); if (el) { on = [+el.dataset.c, +el.dataset.p]; tell(); } };
+mk.addEventListener('click', pick); mk.addEventListener('pointerover', e => e.pointerType === 'mouse' && pick(e)); mk.addEventListener('focusin', pick); mk.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !mk.contains(document.activeElement)) { on = null; tell(); } }); arrows(mk, '.cell');
+$('#key').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = $$('#key button').indexOf(b); hit = hit === i ? -1 : i; on = null; draw(); tell(); });
+$('#by').addEventListener('ui:change', e => { by = e.detail.value; build(); });
+document.addEventListener('ui:state', () => { by = ui.state === 'small-columns-joined' ? 'country' : 'range'; hit = ui.state === 'one-part-on-the-base-line' ? 3 : -1; build(); });
+onWidth(mk, () => { if (cols.length) { draw(); tell(); } });
+</script>
+</body>
+</html>

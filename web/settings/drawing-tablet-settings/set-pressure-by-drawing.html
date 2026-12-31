@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set the pressure by drawing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); font-size: var(--fs-14); line-height: var(--lh-14); }
+  h1, h2, h3, p, figure { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); }
+  .box { max-width: 1080px; margin: 0 auto; padding: 28px 32px; display: grid; gap: 20px; } .box > * { min-width: 0; }
+  @media (max-width: 859px) { .box { padding: 16px; gap: 16px; } h1 { font-size: 22px; } }
+  .pad { position: relative; border: 1px solid var(--line-field); border-radius: var(--r-lg); overflow: hidden; color: var(--text); background: var(--surface); }
+  .pad canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+  .pad .hint { position: absolute; left: 14px; top: 10px; right: 90px; color: var(--text-muted); font-size: var(--fs-13); pointer-events: none; } .pad .clear { position: absolute; right: 8px; top: 6px; } .pad.is-rub .hint, .pad.is-rub .ends { color: var(--text); }
+
+  .box { max-width: 860px; } .steps { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; } .steps li { flex: 1; min-width: 0; padding-top: 8px; border-top: 3px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); } .steps li.is-on { border-color: var(--accent); color: var(--text); font-weight: var(--fw-strong); } .ask h1:focus { outline: none; } .steps li.is-done { border-color: var(--accent); }
+  .ask h1 { font-size: 28px; line-height: 34px; } .ask p { color: var(--text-muted); margin-top: 4px; } .pad { height: 320px; } .foot { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; } .foot .count { flex: 1 1 160px; } .dots { display: inline-flex; gap: 6px; vertical-align: -1px; margin-right: 8px; } .dots i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line-field); } .dots i.on { background: var(--accent); border-color: var(--accent); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .pair h2 { font-size: var(--fs-16); margin-bottom: 8px; } .pair .pad { height: 270px; } .pair .was canvas { cursor: default; } .was { color: var(--text-muted); } .was h2 { font-weight: var(--fw-regular); } .kinds { position: absolute; left: 12px; inset-block: 0; display: grid; align-items: center; color: var(--text-muted); font-size: var(--fs-13); pointer-events: none; }
+  @media (max-width: 639px) { .pair { gap: 12px; } .pad { height: 280px; } .pair .pad { height: 230px; } .ask h1 { font-size: 24px; line-height: 30px; } .foot .ui-btn--primary { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="box">
+  <ol class="steps" id="steps" aria-label="Steps"><li>Light</li><li>Normal</li><li>Hard</li><li>Result</li></ol>
+  <section id="ask" class="ui-stack"><div class="ask"><h1 id="q" tabindex="-1"></h1><p id="why"></p></div>
+    <div class="pad"><canvas id="pad" role="img" aria-label="Drawing area"></canvas><p class="hint" id="hint">No pen? A fast stroke counts as light, a slow one as hard.</p></div>
+    <div class="foot"><p class="count" id="count" aria-live="polite"></p><button class="ui-btn ui-btn--ghost" type="button" id="fill">Use example lines</button><button class="ui-btn ui-btn--primary" type="button" id="next" disabled>Next</button></div></section>
+  <section id="res" class="ui-stack" hidden><div class="ask"><h1 id="rq" tabindex="-1">This fits your hand</h1><p id="rwhy"></p></div>
+    <div class="ui-alert ui-alert--warn" id="alike" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Your light and hard lines were almost the same</p><p>Press as hard as you would to fill an area, then the pen can tell them apart.</p></div><button class="ui-btn ui-btn--sm" type="button" id="redo">Draw the hard lines again</button></div>
+    <div class="pair" id="pair"><div class="was"><h2>Before</h2><div class="pad"><canvas id="a" role="img" aria-label="Your lines with the old setting"></canvas></div></div><div><h2>After</h2><div class="pad"><canvas id="b" role="img" aria-label="Your lines with the new setting"></canvas></div></div></div>
+    <div class="foot"><span class="ui-btn-group" id="tune"><button class="ui-btn" type="button" id="less"><i data-ui-icon="minus sm"></i>Thinner</button><button class="ui-btn" type="button" id="more"><i data-ui-icon="plus sm"></i>Thicker</button></span><button class="ui-btn ui-btn--ghost" type="button" id="again">Start again</button><span style="flex:1"></span><button class="ui-btn ui-btn--primary" type="button" id="use">Use this setting</button></div></section>
+</main>
+<script>
+/* A drawing pad. It keeps the raw pressure of every stroke, so a new setting redraws the lines that are already there. */
+function makePad(cv, o) {
+  const cx = cv.getContext('2d'); let strokes = [], cur = null, last = null, P = 0; const W = o.width ?? 20;
+  function draw() {
+    const r = cv.getBoundingClientRect(), k = devicePixelRatio || 1; if (!r.width) return; const w = Math.round(r.width * k), h = Math.round(r.height * k); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    cx.setTransform(k, 0, 0, k, 0, 0); cx.clearRect(0, 0, r.width, r.height); const ink = getComputedStyle(cv).color; cx.lineCap = 'round'; cx.strokeStyle = ink;
+    const paint = (list) => { for (const s of list) { const at = (p) => (s.rel ? [p[0] * r.width, p[1] * r.height] : p); for (let i = 1; i < s.pts.length; i++) { const v = o.feel((s.pts[i - 1][2] + s.pts[i][2]) / 2); if (v <= .004) continue; const a = at(s.pts[i - 1]), b = at(s.pts[i]); cx.lineWidth = .7 + v * W; cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke(); } } };
+    if (o.ghost) { paint(o.ghost()); cx.globalAlpha = .84; cx.fillStyle = getComputedStyle(cv.parentElement).backgroundColor; cx.fillRect(0, 0, r.width, r.height); cx.globalAlpha = 1; }
+    if (o.rubber?.()) { cx.globalAlpha = .28; cx.fillStyle = ink; cx.fillRect(0, 0, r.width, r.height); cx.globalAlpha = 1; cx.globalCompositeOperation = 'destination-out'; }
+    paint(strokes);
+    cx.globalCompositeOperation = 'source-over';
+  }
+  const pt = (e) => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (e.pointerType === 'pen' && e.pressure) P = e.pressure; else if (last) { const v = Math.hypot(x - last.x, y - last.y) / Math.max(1, e.timeStamp - last.t); P += (Math.max(.06, Math.min(1, 1.02 - v * .75)) - P) * .22; } else P = .35; last = { x, y, t: e.timeStamp }; return [x, y, P]; };
+  cv.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch {} last = null; if (o.first) { o.first(e.pointerType); o.first = null; } cur = { pts: [pt(e)] }; strokes.push(cur); });
+  cv.addEventListener('pointermove', (e) => { if (!cur) return; for (const x of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) cur.pts.push(pt(x)); o.live?.(P); draw(); });
+  const end = () => { if (!cur) return; const s = cur; cur = null; o.live?.(null); if (s.pts.length < 4) strokes.pop(); else o.done?.(s); }; cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  new ResizeObserver(draw).observe(cv); globalThis.hf?.on?.('theme', () => requestAnimationFrame(draw));
+  return { draw, clear() { strokes = []; draw(); }, set(list) { strokes = list; draw(); }, get strokes() { return strokes; } };
+}
+/* an example that is there from the start: one line from light to hard, one line that swells and thins */
+const line = (fn, n = 90) => ({ rel: true, pts: Array.from({ length: n + 1 }, (_, i) => fn(i / n)) });
+const examples = () => [line((t) => [.07 + t * .86, .4 - Math.sin(t * 6.283) * .1, t]), line((t) => [.07 + t * .86, .72 + Math.sin(t * 18.85) * .11, .5 - .42 * Math.cos(t * 18.85)], 220)];
+/* a smooth curve through the points that never goes down (monotone cubic) */
+function curve(pts) {
+  const n = pts.length, d = [], m = []; for (let i = 0; i < n - 1; i++) d.push((pts[i + 1][1] - pts[i][1]) / (pts[i + 1][0] - pts[i][0])); m[0] = d[0]; m[n - 1] = d[n - 2]; for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+  for (let i = 0; i < n - 1; i++) { if (!d[i]) { m[i] = m[i + 1] = 0; continue; } const a = m[i] / d[i], b = m[i + 1] / d[i], s = a * a + b * b; if (s > 9) { const t = 3 / Math.sqrt(s); m[i] = t * a * d[i]; m[i + 1] = t * b * d[i]; } }
+  return (x) => { if (x <= pts[0][0]) return pts[0][1]; if (x >= pts[n - 1][0]) return pts[n - 1][1]; let i = 0; while (x > pts[i + 1][0]) i++; const h = pts[i + 1][0] - pts[i][0], t = (x - pts[i][0]) / h, t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * pts[i][1] + (t3 - 2 * t2 + t) * h * m[i] + (3 * t2 - 2 * t3) * pts[i + 1][1] + (t3 - t2) * h * m[i + 1]; };
+}
+
+const $ = (id) => document.getElementById(id);
+const ASK = [['Draw three light lines', 'As light as for a first sketch.'], ['Draw three normal lines', 'The way you write a note.'], ['Draw three hard lines', 'As hard as you like to press, no harder.']];
+let step = 0, lines = [[], [], []], tune = 0, f = (x) => x;
+const pad = makePad($('pad'), { feel: (p) => p, ghost: () => sample(step, [.09, .27, .55][step]).slice(Math.min(3, lines[step].length)), done(s) { if (lines[step].length < 3) lines[step].push(s); else { lines[step].shift(); lines[step].push(s); pad.set([...lines[step]]); } count(); pad.draw(); } });
+const A = makePad($('a'), { feel: (p) => p }), B = makePad($('b'), { feel: (p) => f(p * 100) / 100 });
+/* middle pressure of a set of lines, without the first and last bit of each */
+const middle = (set) => { const v = set.flatMap((s) => s.pts.slice(Math.floor(s.pts.length * .15), Math.ceil(s.pts.length * .85)).map((p) => p[2])).sort((a, b) => a - b); return v[v.length >> 1] ?? .5; };
+function count() { const n = Math.min(3, lines[step].length); $('count').innerHTML = `<span class="dots" aria-hidden="true">${[0, 1, 2].map((i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>${n === 3 ? 'Done. A new line replaces the oldest.' : `${n} of 3 lines`}`; $('next').disabled = n < 3; }
+function go(n, focus = true) {
+  step = n; $('ask').hidden = n > 2; $('res').hidden = n < 3; [...$('steps').children].forEach((li, i) => { li.className = i < n ? 'is-done' : i === n ? 'is-on' : ''; if (i === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+  if (n < 3) { $('q').textContent = ASK[n][0]; $('why').textContent = ASK[n][1]; $('next').textContent = n === 2 ? 'Show result' : 'Next'; pad.set([...lines[n]]); count(); if (focus) { $('q').focus(); ui.settle($('ask')); } return; }
+  tune = 0; result(); if (focus) { $('rq').focus(); ui.settle($('res')); }
+}
+/* the same lines, squeezed into three rows, so before and after can be compared */
+function rows() { return lines.flatMap((set, k) => { const s = set[set.length - 1], xs = s.pts.map((p) => p[0]), ys = s.pts.map((p) => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0, z = Math.min(.78 / (w || 1), .2 / (h || 1) * (s.rel ? 1 : 1.2), s.rel ? 9 : 1); return [{ rel: true, pts: s.pts.map((p) => [.5 + (p[0] - x0 - w / 2) * z, .2 + k * .3 + (p[1] - y0 - h / 2) * z, p[2]]) }]; }); }
+function result() {
+  const [l, n, h] = lines.map(middle).map((v) => v * 100), alike = h - l < 14; $('alike').hidden = !alike; $('pair').hidden = $('tune').hidden = $('use').hidden = alike; $('rq').textContent = alike ? 'One more try' : 'This fits your hand'; $('rwhy').hidden = alike;
+  if (alike) return; const x1 = Math.min(l, n - 5), x3 = Math.max(h, n + 5), up = tune * 9; f = curve([[Math.max(0, x1 * .35), 0], [Math.max(3, x1), Math.max(3, 10 + up / 2)], [n, Math.max(12, Math.min(88, 45 + up))], [Math.min(100, x3), 100]].concat(x3 < 99 ? [[100.5, 100]] : []));
+  $('rwhy').textContent = `You press ${n < 38 ? 'lightly' : n > 62 ? 'hard' : 'about as most people do'}, so ${n < 38 ? 'the pen now answers sooner' : n > 62 ? 'the pen now leaves more room for strong lines' : 'only the ends of the range changed'}.`; const r = rows(); A.set(r); B.set(r); $('less').disabled = tune <= -3; $('more').disabled = tune >= 3; const u = $('use'); if (u.dataset.done) { delete u.dataset.done; u.className = 'ui-btn ui-btn--primary'; u.textContent = 'Use this setting'; }
+}
+const sample = (k, level) => Array.from({ length: 3 }, (_, i) => line((t) => [.12 + t * .76, .3 + i * .22 + Math.sin(t * 9 + i) * .035, level * (.72 + .28 * Math.sin(Math.min(1, t * 6) * 1.57)) * (t > .9 ? (1 - t) * 6 + .4 : 1)], 60));
+$('fill').addEventListener('click', () => { lines[step] = sample(step, [.09, .27, .55][step]); pad.set([...lines[step]]); count(); $('next').focus(); });
+$('next').addEventListener('click', () => go(step + 1)); $('again').addEventListener('click', () => { lines = [[], [], []]; go(0); }); $('redo').addEventListener('click', () => { lines[2] = []; go(2); });
+$('less').addEventListener('click', () => { tune--; result(); }); $('more').addEventListener('click', () => { tune++; result(); });
+$('use').addEventListener('click', () => { if ($('use').dataset.done) return; $('use').dataset.done = 1; $('use').className = 'ui-btn ui-btn--done'; $('use').innerHTML = `${ui.icon('check')}In use for all tools`; ui.toast('Pen pressure changed', { kind: 'good', action: 'Undo', onAction: result }); });
+document.addEventListener('ui:state', () => { const s = ui.state, all = [sample(0, .09), sample(1, .27), sample(2, .55)]; lines = s === 'default' ? [[], [], []] : s === 'last-step' ? [all[0], all[1], []] : s === 'too-alike' ? [sample(0, .3), sample(1, .33), sample(2, .36)] : all; go(s === 'default' ? 0 : s === 'last-step' ? 2 : 3, false); });
+go(0, false);
+</script>
+</body>
+</html>

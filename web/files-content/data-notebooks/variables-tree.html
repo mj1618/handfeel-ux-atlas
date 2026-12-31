@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variables tree that opens</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.nb { max-width: 1240px; margin: 0 auto; padding: 0 32px 64px; }
+.nb-top { display: flex; gap: 8px 12px; align-items: center; padding: 20px 0 16px; flex-wrap: wrap; } .nb-top h1 { font-size: 24px; line-height: 1.25; font-weight: 600; margin: 0; flex: 1 1 320px; min-width: 0; text-wrap: balance; }
+.cell { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 12px; margin-bottom: 20px; min-width: 0; }
+.gut { display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: 6px; } .gut span { font: 12px/1.4 var(--font-mono); color: var(--text-muted); }
+.ed { position: relative; display: grid; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); } .ed:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.ed pre, .ed textarea { grid-area: 1 / 1; margin: 0; padding: 11px 14px; font: 14px/22px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; letter-spacing: 0; border: 0; min-width: 0; width: 100%; }
+.ed textarea { background: none; color: transparent; caret-color: var(--text); resize: none; overflow: hidden; outline: none; display: block; } .ed textarea::selection { background: color-mix(in oklab, var(--accent) 25%, transparent); }
+.ed pre { pointer-events: none; color: var(--text); } .ed .s { color: var(--good); } .ed .n { color: var(--accent); } .ed .c { color: var(--text-muted); } .ed .v { background: var(--wash-accent); border-radius: 3px; box-shadow: 0 0 0 2px var(--wash-accent); }
+.old { display: none; align-items: center; gap: 8px; font-size: 13px; color: var(--warn); margin: 6px 0 0 14px; } .old svg { flex: none; } .cell.is-old .old { display: flex; }
+.out { padding: 12px 14px 0; font-size: 16px; min-width: 0; } .out:empty { display: none; } .out p { margin: 0; } .out .num { font: 14px/22px var(--font-mono); } .out .say { font-size: 20px; line-height: 1.35; font-weight: 600; text-wrap: balance; }
+.out .ui-table th, .out .ui-table td { white-space: nowrap; } .out .ui-tablewrap { max-width: 560px; } .out .foot { font-size: 13px; color: var(--text-muted); margin-top: 6px; }
+.err { border-radius: 8px; background: color-mix(in oklab, var(--bad) 8%, var(--surface)); padding: 12px 14px; font-size: 14px; line-height: 1.5; } .err b { color: var(--bad); }
+.hb { display: grid; grid-template-columns: max-content minmax(0, 1fr) 40px; gap: 8px 12px; align-items: center; margin: 0; font-size: 14px; max-width: 620px; } .hb dt { color: var(--text-muted); } .hb dd { margin: 0; } .hb .b { height: 20px; border-radius: 0 4px 4px 0; background: var(--c1); min-width: 2px; } .hb .v { font-variant-numeric: tabular-nums; text-align: end; }
+.nb-end { padding-left: 56px; }
+@media (max-width: 860px) { .nb { padding: 0 16px 48px; } }
+@media (max-width: 640px) { .nb-top { padding-top: 12px; } .nb-top h1 { font-size: 22px; flex-basis: 100%; } .cell { grid-template-columns: minmax(0, 1fr); } .gut { flex-direction: row; padding: 0 0 4px; gap: 8px; } .ed pre, .ed textarea { font-size: 16px; line-height: 24px; padding: 11px 12px; } .out { padding-inline: 2px; } .nb-end { padding-left: 0; } }
+.nb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; } .nb-top { grid-column: 1 / -1; } .cell { grid-template-columns: 36px minmax(0, 1fr); gap: 0 8px; } .out .ui-tablewrap { max-width: 100%; }
+.vars { position: sticky; top: 16px; align-self: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; max-height: calc(100vh - 32px); overflow: auto; display: flex; flex-direction: column; min-width: 0; }
+.vars h2 { font-size: 20px; margin: 0; font-weight: 600; padding: 14px 16px 10px; }
+.tree { list-style: none; margin: 0; padding: 0 8px 8px; } .tree ul { list-style: none; margin: 0 0 0 17px; padding: 0 0 0 7px; border-left: 1px solid var(--line); }
+.tr { display: grid; grid-template-columns: 20px minmax(0, auto) minmax(0, 1fr); gap: 6px; align-items: baseline; min-height: 34px; padding: 6px 8px 6px 4px; border-radius: 6px; cursor: pointer; font-size: 14px; line-height: 22px; } .tr:hover { background: var(--wash-1); }
+li[role=treeitem] { outline: none; } li[role=treeitem]:focus-visible > .tr { box-shadow: 0 0 0 2px var(--accent); } li[aria-selected=true] > .tr { background: var(--wash-accent); }
+.tr svg { align-self: center; transition: transform .15s; } li[aria-expanded=true] > .tr > svg { transform: rotate(90deg); } .tr b { font: 600 14px/22px var(--font-mono); overflow-wrap: anywhere; } .tr .vv { font-family: var(--font-mono); overflow-wrap: anywhere; } .tr .vv.q { font-family: var(--font-ui); color: var(--text-muted); }
+.path { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); padding: 12px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; } .path code { flex: 1 1 180px; font: 14px/1.4 var(--font-mono); overflow-wrap: anywhere; min-width: 0; }
+.tabs2 { display: none; }
+@media (max-width: 1000px) { .nb { grid-template-columns: minmax(0, 1fr); } .tabs2 { display: flex; width: 100%; } .tabs2 button { flex: 1; } .nb[data-view=code] .vars, .nb[data-view=vars] #cells { display: none; } .vars { position: static; max-height: none; } .path { bottom: 0; } }
+@media (max-width: 640px) { .cell { grid-template-columns: minmax(0, 1fr); } .tr { min-height: 44px; padding-block: 11px; } }
+@media (prefers-reduced-motion: reduce) { .tr svg { transition: none; } }
+</style>
+</head>
+<body>
+<main class="nb" id="nb" data-view="vars">
+  <header class="nb-top"><h1>From which amount should delivery be free?</h1><span class="ui-segment tabs2" role="group" aria-label="View"><button aria-pressed="false" data-value="code">Notebook</button><button aria-pressed="true" data-value="vars">Variables</button></span></header>
+  <div id="cells" style="min-width:0"></div>
+  <aside class="vars" aria-label="Variables"><h2 id="vh">Variables</h2><ul class="tree" role="tree" aria-labelledby="vh" id="tree"></ul><div class="path" id="path" hidden><code id="code"></code><button class="ui-btn ui-btn--sm" id="copy">Copy</button><button class="ui-btn ui-btn--sm ui-btn--primary" id="put">Use in a new cell</button></div></aside>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), esc = ui.escape;
+/* A small language that looks like Python: enough to really run the cells of this notebook. */
+class Fl { constructor(v) { this.v = v; } valueOf() { return this.v; } }                    // a number with a point
+class Table { constructor(cols, rows) { this.cols = cols; this.rows = rows; } }
+class Column { constructor(name, vals, idx) { this.name = name; this.vals = vals; this.idx = idx; } }
+class Control { constructor(kind, o) { this.kind = kind; Object.assign(this, o); } }
+class PyErr extends Error { constructor(kind, msg, line) { super(msg); this.kind = kind; this.line = line; } }
+const bad = (k, m) => { throw new PyErr(k, m); };
+const val = (x) => (x instanceof Control ? x.value : x), isNum = (x) => typeof x === 'number' || x instanceof Fl;
+const RE = /(\s+)|(#.*)|(f?"(?:[^"\\]|\\.)*"|f?'(?:[^'\\]|\\.)*')|(\d+\.\d*|\d+)|([A-Za-z_]\w*)|(==|!=|<=|>=|\/\/|\*\*|[-+*\/%<>=()[\]{},.:&|])|(.)/gy;
+function lex(src) { const out = []; let line = 1; RE.lastIndex = 0; for (let m; RE.lastIndex < src.length && (m = RE.exec(src));) { const k = ['ws', 'com', 'str', 'num', 'name', 'op', 'odd'][m.slice(1).findIndex((x) => x !== undefined)]; out.push({ k, t: m[0], line, at: m.index }); line += m[0].split('\n').length - 1; } return out; }
+const paint = (src, mark) => lex(src).map((t) => `${t.k === 'str' ? '<span class="s">' : t.k === 'num' ? '<span class="n">' : t.k === 'com' ? '<span class="c">' : mark && t.k === 'name' && t.t === mark ? '<span class="v">' : '<span>'}${esc(t.t)}</span>`).join('') + '\n';
+function statements(src) { const list = []; let cur = [], deep = 0; for (const t of lex(src)) { if (t.k === 'odd') throw new PyErr('SyntaxError', `${t.t} cannot stand here`, t.line); if (/^[([{]$/.test(t.t)) deep++; if (/^[)\]}]$/.test(t.t)) deep--; if (t.k === 'com') continue; if (t.k === 'ws') { if (t.t.includes('\n') && deep <= 0 && cur.length) { list.push(cur); cur = []; } continue; } cur.push(t); } if (cur.length) list.push(cur); return list; }
+const BP = { or: 1, and: 2, '==': 4, '!=': 4, '<': 4, '>': 4, '<=': 4, '>=': 4, '|': 5, '&': 6, '+': 7, '-': 7, '*': 8, '/': 8, '//': 8, '%': 8, '**': 10 };
+function run1(toks, env) { // reads and works out one line
+  let i = 0; const peek = () => toks[i]?.t, line = toks[0].line;
+  const need = (t) => { if (peek() !== t) throw new PyErr('SyntaxError', `${t} is missing`, line); i++; };
+  const list = (end) => { const a = [], kw = {}; while (peek() !== end) { if (i >= toks.length) throw new PyErr('SyntaxError', `${end} is missing`, line); if (toks[i].k === 'name' && toks[i + 1]?.t === '=') { const k = toks[i].t; i += 2; kw[k] = expr(0); } else a.push(expr(0)); if (peek() === ',') i++; else if (peek() !== end) throw new PyErr('SyntaxError', peek() ? `a comma is missing before ${peek()}` : `${end} is missing`, line); } i++; return [a, kw]; };
+  const text = (s) => { const f = s[0] === 'f', inner = s.slice(f ? 2 : 1, -1); return f ? inner.replace(/\{([^}:]+)(?::([^}]+))?\}/g, (_, e, spec) => { const v = val(run1(lex(e).filter((t) => t.k !== 'ws'), env)); return spec ? (+v).toLocaleString('en-AU', { minimumFractionDigits: +(spec.match(/\.(\d)/)?.[1] ?? 0), maximumFractionDigits: +(spec.match(/\.(\d)/)?.[1] ?? 0) }).replace('-', '−') : show(v, true); }) : inner; };
+  function atom() {
+    const t = toks[i++]; if (!t) throw new PyErr('SyntaxError', 'something is missing at the end of the line', line);
+    if (t.k === 'num') return t.t.includes('.') ? new Fl(+t.t) : +t.t; if (t.k === 'str') return text(t.t);
+    if (t.t === '-') { const v = val(expr(9)); return v instanceof Fl ? new Fl(-v) : -v; } if (t.t === 'not') return !val(expr(3));
+    if (t.t === '(') { const v = expr(0); need(')'); return v; } if (t.t === '[') return list(']')[0];
+    if (t.t === '{') { const o = {}; while (peek() !== '}') { const k = expr(0); need(':'); o[k] = expr(0); if (peek() === ',') i++; } i++; return o; }
+    if (t.k === 'name') { if (t.t === 'True') return true; if (t.t === 'False') return false; if (t.t in env) return env[t.t]; if (t.t in FN) return FN[t.t]; throw new PyErr('NameError', `Nothing is called ${t.t} yet`, t.line); }
+    throw new PyErr('SyntaxError', `${t.t} cannot stand here`, t.line);
+  }
+  function expr(min) {
+    let l = atom();
+    for (;;) { const t = peek(); if (t === '(') { i++; const [a, kw] = list(')'); if (typeof l !== 'function') bad('TypeError', 'this is not a function'); l = l(a, kw); } else if (t === '[') { i++; const k = expr(0); need(']'); l = item(val(l), val(k)); } else if (t === '.') { i++; l = attr(val(l), toks[i++]?.t); } else if (t in BP && BP[t] >= min && BP[t] > 0) { if (BP[t] < min) break; i++; l = op(t, val(l), val(expr(BP[t] + 1))); } else break; }
+    return l;
+  }
+  if (toks[0].k === 'name' && toks[1]?.t === '=') { const name = toks[0].t; i = 2; const v = expr(0); if (i < toks.length) throw new PyErr('SyntaxError', `${toks[i].t} cannot stand here`, line); env[name] = v; return undefined; }
+  const v = expr(0); if (i < toks.length) throw new PyErr('SyntaxError', `${toks[i].t} cannot stand here`, line); return v;
+}
+const CMP = { '==': (a, b) => a === b, '!=': (a, b) => a !== b, '<': (a, b) => a < b, '>': (a, b) => a > b, '<=': (a, b) => a <= b, '>=': (a, b) => a >= b };
+const raw = (x) => (x instanceof Fl ? x.v : x);
+function op(o, a, b) {
+  if (a instanceof Column || b instanceof Column) { const c = a instanceof Column ? a : b; return new Column(c.name, c.vals.map((_, i) => op(o, a instanceof Column ? a.vals[i] : a, b instanceof Column ? b.vals[i] : b)), c.idx); }
+  if (o in CMP) return CMP[o](raw(a), raw(b)); if (o === 'and' || o === '&') return a && b; if (o === 'or' || o === '|') return a || b;
+  if (o === '+' && typeof a === 'string' && typeof b === 'string') return a + b;
+  if (!isNum(a) || !isNum(b)) bad('TypeError', `${kind(a)} and ${kind(b)} do not go together with ${o}`);
+  if ('/%'.includes(o[0]) && +b === 0) bad('ZeroDivisionError', 'a number cannot be divided by 0');
+  const v = { '+': () => a + +b, '-': () => a - b, '*': () => a * b, '/': () => a / b, '//': () => Math.floor(a / b), '%': () => a % b, '**': () => a ** b }[o](); return o === '/' || a instanceof Fl || b instanceof Fl ? new Fl(Math.round(v * 1e6) / 1e6) : v;
+}
+function item(o, k) {
+  if (o instanceof Table) { if (k instanceof Column) return new Table(o.cols, o.rows.filter((_, i) => k.vals[i])); const c = o.cols.indexOf(k); if (c < 0) bad('KeyError', `The table has no column "${k}". It has ${o.cols.join(', ')}`); return new Column(k, o.rows.map((r) => r[c])); }
+  if (o instanceof Column) { const at = o.idx ? o.idx.indexOf(k) : k; return o.vals[at] ?? bad('KeyError', `"${k}" is not in it`); }
+  if (Array.isArray(o)) return o.at(+k) ?? bad('IndexError', 'the list is not that long'); if (typeof o === 'object' && o) return k in o ? o[k] : bad('KeyError', `"${k}" is not in it`); return bad('TypeError', `${kind(o)} has nothing inside`);
+}
+const flo = (v) => new Fl(Math.round(v * 100) / 100), agg = { sum: (a) => { const s = a.reduce((x, y) => x + +y, 0); return a.some((x) => x instanceof Fl) ? flo(s) : s; }, mean: (a) => flo(a.reduce((x, y) => x + +y, 0) / (a.length || 1)), max: (a) => a.reduce((x, y) => (+y > +x ? y : x)), min: (a) => a.reduce((x, y) => (+y < +x ? y : x)), count: (a) => a.length };
+function attr(o, n) {
+  if (o instanceof Column) { if (n in agg) return () => (o.vals.length || n === 'sum' || n === 'count' ? agg[n](o.vals) : bad('ValueError', 'there are no rows')); if (n === 'head') return ([k = 5]) => new Column(o.name, o.vals.slice(0, k), o.idx?.slice(0, k)); if (n === 'sort_values') return (_, kw) => { const p = o.vals.map((v, i) => [v, o.idx?.[i] ?? i]).sort((a, b) => (kw.ascending === false ? b[0] - a[0] : a[0] - b[0])); return new Column(o.name, p.map((x) => x[0]), p.map((x) => x[1])); }; }
+  if (o instanceof Table) { if (n === 'head') return ([k = 5]) => new Table(o.cols, Object.assign(o.rows.slice(0, k), { of: o.rows.length })); if (n === 'columns') return [...o.cols]; if (n === 'sort_values') return ([c], kw) => { const i = o.cols.indexOf(c); if (i < 0) bad('KeyError', `The table has no column "${c}"`); return new Table(o.cols, [...o.rows].sort((a, b) => (raw(a[i]) < raw(b[i]) ? -1 : 1) * (kw.ascending === false ? -1 : 1))); }; if (n === 'groupby') return ([c]) => ({ by: c, of: o, toString: () => 'groups' }); }
+  if (o?.of instanceof Table && n in agg) bad('TypeError', 'choose a column first, for example ["total"]');
+  return bad('AttributeError', `${kind(o)} has no ${n}`);
+}
+const oldItem = item; item = function (o, k) { // orders.groupby("state")["total"].sum()
+  if (o?.by && o.of instanceof Table) { const keys = item(o.of, o.by).vals, vals = item(o.of, k).vals, idx = [...new Set(keys)].sort(); return new Proxy({}, { get: (_, n) => (n === 'grouped' ? (f) => new Column(k, idx.map((g) => agg[f](vals.filter((_, i) => keys[i] === g))), idx) : undefined) }); } return oldItem(o, k);
+};
+const oldAttr = attr; attr = function (o, n) { const g = o && typeof o === 'object' && !(o instanceof Fl) && o.grouped; return typeof g === 'function' ? (n in agg ? () => g(n) : bad('AttributeError', `groups have no ${n}`)) : oldAttr(o, n); };
+// 240 orders of one month, always the same ones
+const STATES = ['NSW', 'NSW', 'NSW', 'VIC', 'VIC', 'QLD', 'QLD', 'WA', 'SA'], RATE = { NSW: 7.4, VIC: 8.1, QLD: 9.2, WA: 13.6, SA: 9.9 };
+const ORDERS = (() => { let s = 11; const r = () => (s = (s * 48271) % 2147483647) / 2147483647, rows = []; for (let i = 0; i < 240; i++) { const st = STATES[Math.floor(r() * 9)], n = 1 + Math.floor(r() * r() * 6), total = 14 + n * 17 + r() * 62; rows.push([20411 + i, `${1 + Math.floor(i / 8.6)} Dec`, st, n, new Fl(Math.round(total * 20) / 20), new Fl(Math.round((RATE[st] + n * 0.45 + r() * 1.5) * 100) / 100)]); } return new Table(['order', 'date', 'state', 'items', 'total', 'delivery'], rows); })();
+const SHOP = { name: 'Harrow Street Homewares', currency: 'AUD', delivery: { fee: new Fl(9.5), days: 3, carriers: [{ name: 'Northline Parcels', states: ['NSW', 'VIC', 'QLD'] }, { name: 'Coastway Freight', states: ['WA', 'SA'] }] }, open: true };
+let changed = {}; // what people set on the controls
+const FN = {
+  read_csv: ([f]) => (f === 'december_orders.csv' ? ORDERS : bad('FileNotFoundError', `There is no file ${f}. The project has december_orders.csv`)), read_json: ([f]) => (f === 'shop.json' ? SHOP : bad('FileNotFoundError', `There is no file ${f}. The project has shop.json`)),
+  len: ([x]) => (x instanceof Table ? x.rows.length : x instanceof Column ? x.vals.length : x?.length ?? Object.keys(x ?? {}).length), round: ([x, d]) => (d ? flo(+x) : Math.round(+val(x))), sum: ([x]) => agg.sum(x instanceof Column ? x.vals : x), max: (a) => agg.max(a.length > 1 ? a : a[0]), min: (a) => agg.min(a.length > 1 ? a : a[0]), abs: ([x]) => (x instanceof Fl ? new Fl(Math.abs(x)) : Math.abs(x)), print: ([x]) => x,
+  bar: ([c]) => ({ chart: c instanceof Column ? c : bad('TypeError', 'bar needs one value for each name') }),
+  slider: ([lo, hi], kw) => new Control('slider', { lo: +lo, hi: +hi, step: +(kw.step ?? 1), start: kw.value ?? lo, value: kw.value ?? lo, label: kw.label, prefix: kw.prefix ?? '' }), dropdown: ([opts], kw) => new Control('dropdown', { opts, start: kw.value ?? opts[0], value: kw.value ?? opts[0], label: kw.label }),
+};
+const kind = (x) => (x instanceof Table ? 'table' : x instanceof Column ? 'column' : x instanceof Control ? x.kind : x instanceof Fl ? 'decimal' : typeof x === 'number' ? 'number' : typeof x === 'string' ? 'text' : typeof x === 'boolean' ? 'yes/no' : Array.isArray(x) ? 'list' : typeof x === 'function' ? 'function' : 'group');
+function show(x, plain) { x = val(x); if (x instanceof Table) return `${x.rows.length} rows, ${x.cols.length} columns`; if (x instanceof Column) return `${x.vals.length} values`; if (x instanceof Fl) return Number.isInteger(x.v) ? `${x.v}.0` : String(x.v); if (typeof x === 'string') return plain ? x : `"${x}"`; if (typeof x === 'boolean') return x ? 'True' : 'False'; if (Array.isArray(x)) return `${x.length} item${x.length === 1 ? '' : 's'}`; if (x && typeof x === 'object') return `${Object.keys(x).length} entries`; return String(x); }
+const bars = (c) => { const top = Math.max(1, ...c.vals.map(Number)); return `<dl class="hb">${c.vals.map((v, i) => `<dt>${esc(c.idx?.[i] ?? i)}</dt><dd><div class="b" style="width:${v / top * 100}%"></div></dd><dd class="v">${show(v)}</dd>`).join('')}</dl>`; };
+const grid = (t, max = 6) => `<div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Table"><table class="ui-table ui-table--compact"><thead><tr>${t.cols.map((c, i) => `<th class="${isNum(t.rows[0]?.[i]) ? 'is-num' : ''}">${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.slice(0, max).map((r) => `<tr>${r.map((v) => `<td class="${isNum(v) ? 'is-num' : ''}">${v instanceof Fl ? v.v.toFixed(2) : esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const output = (v) => { if (v === undefined || v instanceof Control) return ''; if (v?.chart) return bars(v.chart); if (v instanceof Table) return grid(v) + (v.rows.length > 6 || v.rows.of > v.rows.length ? `<p class="foot">First ${Math.min(6, v.rows.length)} of ${v.rows.of ?? v.rows.length} rows</p>` : ''); if (v instanceof Column) return bars(v); if (typeof v === 'string') return `<p class="say">${esc(v)}</p>`; return `<p class="num">${esc(show(v))}</p>`; };
+const HELP = { NameError: 'Run the cell that sets it, or check the spelling.' };
+const fail = (e) => `<div class="err" role="alert"><b>${esc(e.message)}</b><br>${e.kind}${e.line ? `, line ${e.line}` : ''}. ${HELP[e.kind] ?? ''}</div>`;
+const names = (src) => { const t = lex(src).filter((x) => x.k !== 'ws' && x.k !== 'com'), sets = new Set(), uses = new Set(); t.forEach((x, i) => { if (x.k === 'str' && x.t[0] === 'f') for (const m of x.t.matchAll(/\{([^}:]+)/g)) lex(m[1]).forEach((y) => { if (y.k === 'name') uses.add(y.t); }); if (x.k !== 'name' || t[i - 1]?.t === '.') return; const first = !i || t[i - 1].line !== x.line; if (first && t[i + 1]?.t === '=') sets.add(x.t); else if (t[i + 1]?.t !== '=' && !(x.t in FN)) uses.add(x.t); }); sets.forEach((s) => uses.delete(s)); return { sets, uses }; };
+
+/* The notebook: cells, what each made, and what is out of date */
+const START = ['orders = read_csv("december_orders.csv")\nshop = read_json("shop.json")\norders.head(4)', 'free_from = 80\nfee = shop["delivery"]["fee"]', 'paying = orders[orders["total"] < free_from]\nincome = len(paying) * fee\ncost = orders["delivery"].sum()', 'gap = cost - income\nf"Delivery costs the shop ${gap:,.0f} in December"', '# orders that pay for delivery, by state\nbar(paying.groupby("state")["total"].count())'];
+const book = { cells: [], env: {}, ver: {}, was: {}, count: 0 };
+let ids = 0; const cell = (src) => ({ id: ++ids, src, ran: null, n: 0, out: '', seen: {}, err: null });
+function runCell(c) {
+  const before = { ...book.env }; let last; c.err = null;
+  try { for (const s of statements(c.src)) last = run1(s, book.env); } catch (e) { if (!(e instanceof PyErr)) throw e; c.err = e; }
+  const { sets, uses } = names(c.src); if (c.made) c.made.forEach((n) => { if (!sets.has(n) && !book.cells.some((o) => o !== c && o.made?.has(n))) { delete book.env[n]; book.ver[n] = (book.ver[n] || 0) + 1; } }); c.made = sets;
+  sets.forEach((n) => { if (n in book.env && (show(before[n]) !== show(book.env[n]) || !(n in before) || c.src !== c.ran)) { if (n in before && show(before[n]) !== show(book.env[n])) book.was[n] = show(before[n]); else delete book.was[n]; book.ver[n] = (book.ver[n] || 0) + 1; } });
+  c.value = last; c.out = c.err ? fail(c.err) : output(last); c.ran = c.src; c.n = ++book.count; c.seen = Object.fromEntries([...uses].map((n) => [n, book.ver[n] || 0]));
+}
+function oldCells() { // edited, or built on something that has changed since
+  const old = new Map(), dirty = new Map(); for (let round = 0; round < book.cells.length; round++) for (const c of book.cells) { if (old.has(c)) continue; const { sets } = names(c.src); let why = ''; if (c.ran === null) continue; if (c.src !== c.ran) why = 'Changed, not run yet'; else { const n = Object.keys(c.seen).find((k) => (book.ver[k] || 0) !== c.seen[k] || (dirty.has(k) && dirty.get(k) !== c)); if (n) why = (book.ver[n] || 0) !== c.seen[n] ? `Made before ${n} changed` : `Uses ${n}, which is out of date`; } if (why) { old.set(c, why); sets.forEach((s) => dirty.set(s, c)); } } return old;
+}
+const cellHtml = (c) => `<section class="cell" data-id="${c.id}" aria-label="Cell ${book.cells.indexOf(c) + 1}"><div class="gut"><button class="ui-btn ui-btn--icon ui-btn--ghost" data-run="${c.id}" aria-label="Run cell ${book.cells.indexOf(c) + 1}">${ui.icon('play')}</button><span class="n"></span></div><div style="min-width:0"><div class="ed"><pre aria-hidden="true"></pre><textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" rows="1" aria-label="Code of cell ${book.cells.indexOf(c) + 1}">${esc(c.src)}</textarea></div><p class="old">${ui.icon('refresh', 'sm')}<span></span></p><div class="out"></div></div></section>`;
+let markName = '';
+function sync(c, all) { // writes what changed around the text box, never the text box itself
+  const el = $(`.cell[data-id="${c.id}"]`); if (!el) return; $('pre', el).innerHTML = paint(c.src, markName); const ta = $('textarea', el); if (ta.value !== c.src) ta.value = c.src;
+  if (all) $('.out', el).innerHTML = c.out; $('.gut .n', el).textContent = c.n ? `[${c.n}]` : '[ ]';
+}
+function syncOld() { const old = oldCells(); book.cells.forEach((c) => { const el = $(`.cell[data-id="${c.id}"]`); if (!el) return; el.classList.toggle('is-old', old.has(c)); $('.old span', el).textContent = old.get(c) ?? ''; }); return old; }
+
+let open = new Set(), sel = '', more = {};
+class Range { constructor(col) { this.col = col; } }
+// what is inside a value: [label, value, how to write it]
+function kids(v) {
+  v = val(v);
+  if (v instanceof Table) return v.cols.map((c) => [c, item(v, c), `["${c}"]`]);
+  if (v instanceof Column) { const num = isNum(v.vals[0]); if (v.idx) return v.vals.map((x, i) => [v.idx[i], x, `["${v.idx[i]}"]`]); const list = v.vals.map((x, i) => [i, x, `[${i}]`]); return num && v.vals.length ? [['smallest', agg.min(v.vals), '.min()'], ['average', agg.mean(v.vals), '.mean()'], ['largest', agg.max(v.vals), '.max()'], ...list] : list; }
+  if (Array.isArray(v)) return v.map((x, i) => [i, x, `[${i}]`]); if (v && typeof v === 'object' && !(v instanceof Fl)) return Object.entries(v).map(([k, x]) => [k, x, `["${k}"]`]); return null;
+}
+const short = (v) => { v = val(v); if (v instanceof Column) { const n = v.vals.length; return isNum(v.vals[0]) ? `${n} numbers` : `${n} texts, such as ${v.vals[0]}`; } return show(v); };
+function node(label, v, path, level) {
+  const k = kids(v), isOpen = open.has(path), step = 12, max = more[path] || step, list = isOpen && k ? k : [];
+  return `<li role="treeitem" tabindex="-1" data-path="${esc(path)}" aria-label="${esc(`${label}, ${short(v)}`)}" aria-level="${level}" aria-selected="${sel === path}" ${k?.length ? `aria-expanded="${isOpen}"` : ''}><div class="tr">${k?.length ? ui.icon('chevron-right', 'sm') : '<span></span>'}<b>${esc(label)}</b><span class="vv ${k ? 'q' : ''}">${esc(short(v))}</span></div>${list.length ? `<ul role="group">${list.slice(0, max).map(([l, x, p]) => node(l, x, path + p, level + 1)).join('')}${list.length > max ? `<li role="treeitem" tabindex="-1" data-more="${esc(path)}" aria-label="${list.length - max} more" aria-level="${level + 1}"><div class="tr"><span></span><span class="ui-link">${list.length - max} more</span></div></li>` : ''}</ul>` : ''}</li>`;
+}
+const items = () => [...document.querySelectorAll('#tree [role=treeitem]')];
+function tree(focus) {
+  const vars = Object.keys(book.env); $('#tree').innerHTML = vars.length ? vars.map((n) => node(n, book.env[n], n, 1)).join('') : '<li role="none" style="padding:12px 8px 20px" class="ui-muted">Nothing yet. Run a cell to fill this list.</li>';
+  const at = items().find((i) => i.dataset.path === sel) ?? items()[0]; if (at) at.tabIndex = 0; if (focus && at) at.focus({ preventScroll: false });
+  $('#path').hidden = !sel; $('#code').textContent = sel;
+}
+function pick(li, toggle) { if (li.dataset.more !== undefined) { more[li.dataset.more] = (more[li.dataset.more] || 12) + 50; sel = li.dataset.more; return tree(true); } sel = li.dataset.path; if (toggle && li.hasAttribute('aria-expanded')) open.has(sel) ? open.delete(sel) : open.add(sel); tree(true); }
+$('#tree').addEventListener('click', (e) => { e.stopPropagation(); const li = e.target.closest('[role=treeitem]'); if (li) pick(li, true); });
+$('#tree').addEventListener('keydown', (e) => {
+  const li = e.target.closest('[role=treeitem]'); if (!li || e.metaKey || e.ctrlKey || e.altKey) return; const all = items(), i = all.indexOf(li), go = (x) => { if (x) { li.tabIndex = -1; x.tabIndex = 0; x.focus(); if (x.dataset.path) { document.querySelectorAll('#tree [aria-selected=true]').forEach((y) => y.setAttribute('aria-selected', false)); x.setAttribute('aria-selected', true); sel = x.dataset.path; $('#path').hidden = false; $('#code').textContent = sel; } } }, ex = li.getAttribute('aria-expanded');
+  const K = { ArrowDown: () => go(all[i + 1]), ArrowUp: () => go(all[i - 1]), Home: () => go(all[0]), End: () => go(all.at(-1)), ArrowRight: () => (ex === 'false' ? pick(li, true) : ex && go(all[i + 1])), ArrowLeft: () => (ex === 'true' ? pick(li, true) : go(li.parentElement.closest('[role=treeitem]'))), Enter: () => pick(li, true), ' ': () => pick(li, true) }[e.key];
+  if (K) { e.preventDefault(); e.stopPropagation(); K(); } else if (e.key.length === 1) { const t = [...all.slice(i + 1), ...all.slice(0, i)].find((x) => $('b', x)?.textContent.toLowerCase().startsWith(e.key.toLowerCase())); if (t) go(t); }
+});
+$('#copy').onclick = async () => { try { await navigator.clipboard.writeText(sel); } catch { /* no clipboard here */ } ui.toast(`Copied ${sel}`); };
+$('#put').onclick = () => { const c = cell(sel); book.cells.push(c); runCell(c); draw(); flip('code'); const t = $(`.cell[data-id="${c.id}"] textarea`); t.focus(); t.setSelectionRange(c.src.length, c.src.length); t.closest('.cell').scrollIntoView({ block: 'center' }); };
+const all = () => { book.cells.forEach((c) => sync(c, true)); syncOld(); tree(); };
+function draw() { $('#cells').innerHTML = book.cells.map(cellHtml).join(''); all(); }
+function go(c) { runCell(c); let n; while ((n = [...oldCells().keys()].find((x) => x.src === x.ran && !x.err))) runCell(n); if (sel && !(sel.match(/^\w+/)[0] in book.env)) sel = ''; all(); }
+document.addEventListener('input', (e) => { const el = e.target.closest?.('.cell'); if (!el) return; const c = book.cells.find((x) => x.id === +el.dataset.id); c.src = e.target.value; sync(c); syncOld(); });
+document.addEventListener('keydown', (e) => { const el = e.target.closest?.('.cell'); if (el && e.target.tagName === 'TEXTAREA' && e.key === 'Enter' && (e.shiftKey || e.ctrlKey || e.metaKey)) { e.preventDefault(); go(book.cells.find((x) => x.id === +el.dataset.id)); if (e.shiftKey) $('textarea', el.nextElementSibling ?? el).focus(); } });
+document.addEventListener('click', (e) => { const r = e.target.closest('[data-run]'); if (r) go(book.cells.find((c) => c.id === +r.dataset.run)); });
+const flip = (v) => { $('#nb').dataset.view = v; document.querySelectorAll('.tabs2 button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+$('.tabs2').addEventListener('ui:change', (e) => { $('#nb').dataset.view = e.detail.value; });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; open = new Set(); sel = ''; more = {}; book.env = {}; book.ver = {}; book.cells = START.map(cell); if (s !== 'nothing-yet') book.cells.forEach(runCell);
+  if (s === 'default') { open = new Set(['shop', 'shop["delivery"]', 'shop["delivery"]["carriers"]']); sel = 'shop["delivery"]["fee"]'; } if (s === 'long-list') { open = new Set(['orders', 'orders["total"]']); sel = 'orders["total"]'; } draw();
+});
+</script>
+</body>
+</html>

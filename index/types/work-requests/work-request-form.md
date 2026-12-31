@@ -88,3 +88,4 @@ One column, kinds below each other, Send across the whole width.
 - [Create task and create project forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation.md): Start a task or a project with as little as is needed, and fill in the rest later.
 - [Feedback widgets and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md): Let people tell the makers what is good, wrong or missing, in a few seconds.
 - Alternative to [System change with risk and time slot](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests/change-in-a-safe-window.md): Say what could go wrong, then take a free slot in a calendar that shows clashes and closed days.
+- Alternative to [Test request form](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-samples-and-tests/test-request.md) in Lab samples, tests and results: A row per sample and a box to tick per test, with the reason and the day you need the results.

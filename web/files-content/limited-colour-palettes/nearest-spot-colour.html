@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28" data-ui-toasts="left">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nearest spot colour</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) var(--side, 400px); height: 100vh; height: 100dvh; min-height: 480px; }
+.pic { position: relative; min-width: 0; min-height: 0; display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: var(--surface-2); overflow: hidden; } .pic canvas { display: block; max-width: 100%; max-height: 100%; } .px { image-rendering: pixelated; }
+.panel { border-left: 1px solid var(--line); padding: 24px; overflow: auto; min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box; } .panel h1, .panel h2, .panel p { margin: 0; } .panel > * { flex: none; } .foot { margin-top: auto !important; }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; height: auto; min-height: 100dvh; align-content: start; } .pic { padding: 0; height: 272px; position: sticky; top: 0; z-index: 2; } .panel { border: 0; border-top: 1px solid var(--line); padding: 16px; overflow: visible; } }
+.app { display: block; height: auto; max-width: 880px; margin: auto; padding: 32px 24px; box-sizing: border-box; min-height: 0; } .app h1 { margin: 0 0 20px; } .ask { display: flex; gap: 16px 24px; align-items: end; flex-wrap: wrap; margin-bottom: 24px; } .ask .ui-field { width: 180px; } .code { position: relative; } .code i { position: absolute; left: 8px; top: 8px; bottom: 8px; aspect-ratio: 1; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line); } .code input { padding-left: 44px; width: 100%; } .from { display: grid; gap: 6px; } .quick { display: flex; gap: 6px; } .quick button { width: 36px; height: 36px; border: 0; margin: 0; padding: 0; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 20%, transparent); cursor: pointer; } .quick button[aria-pressed=true], .quick button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; } .ask .ui-segment { margin-left: auto; }
+.match { display: grid; grid-template-columns: 1fr 1fr; border-radius: var(--r-lg); overflow: hidden; height: 232px; box-shadow: 0 0 0 1px var(--line); } .match div { padding: 16px; display: flex; flex-direction: column; justify-content: end; min-width: 0; } .match b { font-size: 20px; line-height: 28px; } .match span { font-size: 13px; }
+.says { display: flex; align-items: center; gap: 12px 16px; margin: 20px 0 28px; flex-wrap: wrap; } .says h2 { font-size: 20px; line-height: 28px; margin: 0; } .says p { margin: 0; } .says > div { flex: 1 1 280px; }
+.near { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 8px; } .near button { border: 0; margin: 0; padding: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); min-width: 0; } .near i { display: block; height: 64px; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 16%, transparent); } .near [aria-pressed=true] i, .near button:focus-visible i { outline: 3px solid var(--accent); outline-offset: 2px; } .near button:focus-visible { outline: 0; } .near b, .near small { display: block; } .near b { font-size: 13px; padding-top: 6px; } .near small { font-size: 12px; color: var(--text-muted); } h3 { font-size: 14px; margin: 0; } .note { margin: 32px 0 0; }
+@media (max-width: 860px) { .app { padding: 16px; } .ask .ui-segment { margin: 0; flex: 1 0 100%; display: flex; } .ask .ui-segment button { flex: 1; } .ask .ui-field { width: 100%; } .quick button { width: 40px; height: 40px; } .quick { flex-wrap: wrap; } .match { height: 180px; } .match div { padding: 12px; } .match b { font-size: 16px; line-height: 22px; } .says .ui-btn { flex: 1 0 100%; } .near { gap: 8px; } .near b { font-size: 12px; letter-spacing: -.02em; } }
+</style>
+</head>
+<body>
+<main class="app"><h1 class="ui-title">Find the closest ink</h1>
+  <div class="ask"><div class="ui-field"><label class="ui-label" for="hex">Colour on screen</label><span class="code"><i id="dot"></i><input class="ui-input" id="hex" spellcheck="false" autocomplete="off" aria-describedby="err"></span><p class="ui-error" id="err" hidden></p></div>
+    <div class="from"><span class="ui-label" id="ql">Or from the design</span><span class="quick" id="quick" role="group" aria-labelledby="ql"></span></div>
+    <span class="ui-segment" role="group" aria-label="Paper" id="paper"><button data-value="C" aria-pressed="true">Coated paper</button><button data-value="U" aria-pressed="false">Uncoated paper</button></span></div>
+  <div class="match"><div id="mineC"><b id="mineT"></b><span>Yours, on screen</span></div><div id="inkC"><b id="inkT"></b><span id="inkN"></span></div></div>
+  <div class="says"><div aria-live="polite"><h2 id="verdict"></h2><p class="ui-muted" id="why"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="use"></button></div>
+  <h3 id="nh">The five closest</h3><div class="near" id="near" role="group" aria-labelledby="nh"></div>
+  <p class="note ui-small ui-muted">Example ink codes. Check a printed swatch before you order.</p>
+</main>
+<script>
+const TAU = Math.PI * 2, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t, $ = (id) => document.getElementById(id);
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), hex = (c) => '#' + c.map((v) => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, '0')).join('').toUpperCase();
+const readHex = (t) => { const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(t.trim()); return m ? rgb('#' + (m[1].length === 3 ? [...m[1]].map((c) => c + c).join('') : m[1])) : null; };
+/* colours as the eye sees them: L light, a and b the hue (CIELAB) */
+const lab = ([r, g, b]) => { const f = (v) => { v /= 255; return v > .04045 ? ((v + .055) / 1.055) ** 2.4 : v / 12.92; }, R = f(r), G = f(g), B = f(b), h = (t) => (t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116), x = h((.4124 * R + .3576 * G + .1805 * B) / .9505), y = h(.2126 * R + .7152 * G + .0722 * B), z = h((.0193 * R + .1192 * G + .9505 * B) / 1.089); return [116 * y - 16, 500 * (x - y), 200 * (y - z)]; };
+const unlab = ([L, a, b]) => { const y = (L + 16) / 116, f = (t) => (t ** 3 > .008856 ? t ** 3 : (t - 16 / 116) / 7.787), X = .9505 * f(y + a / 500), Y = f(y), Z = 1.089 * f(y - b / 200), g = (v) => 255 * (v > .0031308 ? 1.055 * v ** (1 / 2.4) - .055 : 12.92 * v); return [g(3.2406 * X - 1.5372 * Y - .4986 * Z), g(-.9689 * X + 1.8758 * Y + .0415 * Z), g(.0557 * X - .204 * Y + 1.057 * Z)].map((v) => clamp(v, 0, 255)); };
+const far = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]), nearest = (l, list) => { let b = 0, d = 1e9; list.forEach((q, i) => { const e = q ? far(l, q) : 1e9; if (e < d) { d = e; b = i; } }); return b; };
+/* ---- the picture: a cup of coffee in front of the sun, 4 wide and 3 high. Gives what is there and how light it is ---- */
+const PARTS = ['Background', 'Sun', 'Cup', 'Coffee', 'Table', 'Leaves', 'Steam', 'Stripe'];
+const LEAVES = [[.62, 2.02, -1.9, .5], [.36, 1.72, -2.5, .42], [.86, 1.62, -1.15, .44], [.5, 1.3, -1.8, .46], [.2, 1.12, -2.45, .36], [.82, 1.08, -1.1, .36], [3.62, 2.06, -1.2, .46], [3.42, 1.72, -1.95, .4], [3.84, 1.6, -1.2, .4]];
+function art(u, v) {
+  const cx = 1.92, w = (y) => .74 * Math.sqrt(Math.max(0, 1 - Math.max(0, (y - 1.28) / 1.13) ** 3.2)), round = (x, r) => clamp(.96 - .8 * ((x / r + .42) / 1.42) ** 2 * (x / r > -.42 ? 1 : .5), .05, 1);
+  const rx = (u - cx) / .74, ry = (v - 1.28) / .16, e = rx * rx + ry * ry; if (e < 1) { if (e > .84) return [2, .98]; const f = ((u - cx) / .66) ** 2 + ((v - 1.31) / .115) ** 2; if (f < 1) return [3, clamp(.42 + .5 * (1 - f) * (u < cx ? 1 : .55) + (f > .82 ? .25 : 0), 0, 1)]; return [2, clamp(.42 - .3 * rx, .1, .8)]; }
+  if (v > 1.28 && v < 2.41 && Math.abs(u - cx) < w(v)) return [v > 1.74 - .06 * (1 - rx * rx) + .06 && v < 1.95 + .05 * Math.sqrt(Math.max(0, 1 - rx * rx)) ? 7 : 2, round(u - cx, w(v))];
+  const hx = u - 2.68, hy = (v - 1.72) * .92, h = Math.hypot(hx, hy); if (h > .2 && h < .335 && u > cx + w(v) - .02) return [2, clamp(.75 - hx * 1.3 - Math.abs(h - .25) * 2.4, .1, 1)];
+  const sx = (u - cx) / 1.16, sy = (v - 2.42) / .2, s = sx * sx + sy * sy; if (s < 1) return [2, sy > .45 && s > .62 ? .3 : s > .5 ? .86 - .22 * sx : .5 - .2 * sx]; if (((u - cx - .08) / 1.2) ** 2 + ((v - 2.5) / .2) ** 2 < 1) return [4, .08];
+  for (const [x, y, a, r] of LEAVES) { const dx = u - x, dy = v - y, p = dx * Math.cos(a) + dy * Math.sin(a), q = -dx * Math.sin(a) + dy * Math.cos(a), t = p / r + .5; if (t > 0 && t < 1) { const half = .15 * Math.sin(Math.PI * t ** .8) * r / .42; if (Math.abs(q) < half) return [5, Math.abs(q) < .012 ? .95 : q > 0 ? .3 + .2 * t : .62 + .2 * t]; } }
+  if (Math.abs(u - .5 - .1 * Math.sin(v * 2)) < .016 && v > 1.2 && v < 2.5) return [5, .15]; if (Math.abs(u - 3.6 - .06 * Math.sin(v * 3)) < .016 && v > 1.7 && v < 2.5) return [5, .15];
+  if (v > 2.36) return [4, clamp(.92 - (v - 2.36) * .9 + .06 * Math.sin(u * 1.3), 0, 1)];
+  for (const [x, a, b, f] of [[1.62, .52, 1.06, 0], [1.94, .3, 1.02, 2], [2.24, .56, 1.06, 4]]) if (v > a && v < b) { const t = (v - a) / (b - a); if (Math.abs(u - x - .075 * Math.sin(v * 9 + f)) < .034 * Math.sin(Math.PI * t) ** .6) return [6, .6 + .4 * t]; }
+  if (Math.hypot(u - 2.62, v - 1.16) < .92) return [1, clamp(1 - (v - .24) / 1.84, 0, 1)]; return [0, clamp(1 - v / 2.4, 0, 1)];
+}
+/* what is at every pixel, once */
+function plot(w, h) { const part = new Uint8Array(w * h), shade = new Float32Array(w * h); for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) { const [p, s] = art((x + .5) / w * 4, (y + .5) / h * 3); part[i] = p; shade[i] = s; } return { w, h, part, shade }; }
+const ENDS = [['#F3C9A0', '#FBEBD3'], ['#E9682E', '#F9B54A'], ['#5E86A4', '#FAFBF7'], ['#3A1D14', '#9A5B34'], ['#7A3B2E', '#C9704A'], ['#17453A', '#7DB36A'], ['#FFF6E6', '#FFFFFF'], ['#0E3B52', '#2E8C9A']].map((p) => p.map((c) => lab(rgb(c))));
+const segment = (el, v) => el.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === String(v)));
+const comma = (n) => n.toLocaleString('en-AU');
+/* ---- an ink book, made up: 12 families, each in 7 depths, clear and muted ---- */
+const FAMILIES = [['yellow', 88, 78, 86], ['orange', 62, 72, 70], ['red', 32, 68, 50], ['pink', 2, 62, 62], ['purple', 318, 50, 48], ['violet', 296, 52, 44], ['blue', 268, 48, 48], ['sky blue', 238, 40, 62], ['teal', 205, 36, 52], ['green', 152, 46, 54], ['olive', 112, 48, 56], ['brown', 58, 34, 42]], DEPTH = ['pale', 'light', 'soft', '', 'strong', 'deep', 'dark'];
+const INKS = FAMILIES.flatMap(([name, h, c, l], f) => [0, 1].flatMap((dull) => DEPTH.map((d, i) => { const L = i < 3 ? lerp(94, l, (i + .6) / 3.2) : lerp(l, 16, (i - 3) / 3.6), C = c * [.28, .55, .82, 1, 1.02, .86, .6][i] * (dull ? .5 : 1), a = h / 360 * TAU, w = [dull ? 'muted' : '', d, name].filter(Boolean).join(' '), on = hex(unlab([L, C * Math.cos(a), C * Math.sin(a)])), raw = hex(unlab([Math.min(95, L * .9 + 10), C * .74 * Math.cos(a), C * .74 * Math.sin(a) + 1.5])); return { code: 'HB ' + ((f + 1) * 100 + dull * 10 + i + 1), name: w[0].toUpperCase() + w.slice(1), family: name, C: on, U: raw }; })));
+[['HB 1301', 'Warm black', '#231F20', '#3E3A39'], ['HB 1302', 'Cool grey', '#8A9096', '#9BA0A3'], ['HB 1303', 'Light grey', '#D3D6D8', '#D6D7D5'], ['HB 1304', 'Opaque white', '#FBFBF9', '#F6F4EE'], ['HB 1305', 'Slate', '#4B545C', '#626A6F'], ['HB 1306', 'Stone', '#B8B0A4', '#BDB6AB'], ['HB 1307', 'Charcoal', '#33383D', '#4B4F52']].forEach(([code, name, C, U]) => INKS.push({ code, name, family: 'grey', C, U }));
+const ink = (code) => INKS.find((i) => i.code === code);
+const DESIGN = ['#006D77', '#F28C28', '#1D4E89', '#7A3B2E', '#C3CED8', '#17453A']; let my = ui.state === 'nothing-close' ? '#00FF38' : '#006D77', paper = ui.state === 'uncoated' ? 'U' : 'C', at = 0, list = [];
+/* difference between two colours: the straight distance in CIELAB */
+function show() { const l = lab(rgb(my)); list = INKS.map((i) => ({ i, d: far(lab(rgb(i[paper])), l) })).sort((a, b) => a.d - b.d).slice(0, 5); const { i, d } = list[at], on = (c) => (lab(rgb(c))[0] > 49.5 ? '#000' : '#fff'), side = lab(rgb(i[paper])), dl = side[0] - l[0], dc = Math.hypot(side[1], side[2]) - Math.hypot(l[1], l[2]), how = [Math.abs(dl) > 1.5 && (dl > 0 ? 'lighter' : 'darker'), Math.abs(dc) > 2.5 && (dc > 0 ? 'stronger' : 'duller')].filter(Boolean);
+  $('dot').style.background = $('mineC').style.background = my; $('mineC').style.color = on(my); $('mineT').textContent = my; $('inkC').style.background = i[paper]; $('inkC').style.color = on(i[paper]); $('inkT').textContent = `${i.code} ${paper}`; $('inkN').textContent = i.name;
+  $('verdict').textContent = d < 2 ? 'Looks the same' : d < 6 ? 'Very close' : d < 12 ? 'You will see the difference' : at ? 'Far from your colour' : 'No ink comes close'; $('why').textContent = (how.length ? `The ink is a little ${how.join(' and ')}. ` : '').replace('a little ', d > 12 ? 'clearly ' : 'a little ') + `Difference ${d.toFixed(1)}.${d > 12 ? ' Screens glow; ink on paper cannot.' : ''}`;
+  $('use').textContent = d > 12 ? `Use ${i.code} ${paper} anyway` : `Use ${i.code} ${paper}`; $('use').classList.toggle('ui-btn--primary', d <= 12); $('near').innerHTML = list.map((x, k) => `<button type="button" data-k="${k}" aria-pressed="${k === at}" aria-label="${x.i.code} ${paper}, ${x.i.name}, difference ${x.d.toFixed(1)}"><i style="background:linear-gradient(to right,${my} 50%,${x.i[paper]} 50%)"></i><b class="ui-num">${x.i.code}</b><small class="ui-num">${x.d.toFixed(1)}</small></button>`).join(''); $('quick').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === my)); }
+$('quick').innerHTML = DESIGN.map((c) => `<button type="button" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join(''); const oops = (t) => { $('err').hidden = !t; $('err').textContent = t; t ? $('hex').setAttribute('aria-invalid', 'true') : $('hex').removeAttribute('aria-invalid'); };
+$('hex').value = my; $('hex').addEventListener('input', (e) => { const c = e.target.value.trim().length >= 6 && readHex(e.target.value); if (c) { my = hex(c); at = 0; oops(''); show(); } }); $('hex').addEventListener('change', (e) => { const c = readHex(e.target.value); if (!c) return oops('Write it like #1F6C80'); oops(''); my = hex(c); at = 0; ui.write(e.target, my); show(); });
+$('quick').onclick = (e) => { const b = e.target.closest('button'); if (b) { my = b.dataset.c; at = 0; ui.write($('hex'), my); oops(''); show(); } }; $('near').onclick = (e) => { const b = e.target.closest('button'); if (b) { at = +b.dataset.k; show(); $('near').children[at].focus(); } }; $('paper').addEventListener('ui:change', (e) => { paper = e.detail.value; at = 0; show(); });
+$('use').onclick = () => { const i = list[at].i; ui.toast(`${my} now prints as ${i.code} ${paper}`, { action: 'Undo', onAction() {} }); }; segment($('paper'), paper); show();
+</script>
+</body>
+</html>

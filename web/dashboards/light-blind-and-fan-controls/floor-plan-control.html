@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floor plan with lights, blinds and fans</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pill { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 6px 20px; border-radius: 16px; overflow: hidden; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-press); min-width: 0; }
+  .pill::before { content: ''; position: absolute; inset: 0 auto 0 0; width: calc(var(--v, 0) * 1%); background: var(--fill, color-mix(in oklab, var(--c2) 30%, var(--surface))); box-shadow: inset 0 -6px 0 var(--text); }
+  .pill.is-off::before { display: none; }
+  .pill span { position: relative; min-width: 0; font-weight: var(--fw-medium); } .pill output { position: relative; flex: none; font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .pill input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; appearance: none; background: transparent; cursor: ew-resize; touch-action: pan-y; outline: 0; }
+  .pill input::-webkit-slider-thumb { appearance: none; width: 8px; height: 64px; background: transparent; } .pill input::-moz-range-thumb { width: 8px; height: 64px; border: 0; background: transparent; }
+  .pill:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .cool { --fill: color-mix(in oklab, var(--c1) 26%, var(--surface)); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .top h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .top p { margin: 0; color: var(--text-muted); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; align-items: start; } .cols > * { min-width: 0; }
+  .plan { display: grid; height: 520px; grid-template-columns: 5fr 4fr 3fr; grid-template-rows: 6fr 5fr; grid-template-areas: "a a b" "c d e"; border: 5px solid var(--text); gap: 4px; background: var(--text); }
+  .rm { position: relative; min-width: 0; background: color-mix(in oklab, var(--c2) calc(var(--lit, 0) * .3%), var(--surface)); } .rm.is-pick { box-shadow: inset 0 0 0 3px var(--accent); }
+  .rm > button.nm { position: absolute; inset: 0; width: 100%; padding: 12px 14px; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; display: flex; align-items: flex-start; cursor: pointer; } .nm:hover { background: var(--wash-1); } .nm:focus-visible, .dv:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; } .nm:focus-visible { outline-offset: -8px; }
+  .dv { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 2px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-13); font-variant-numeric: tabular-nums; cursor: pointer; border-radius: 12px; min-width: 56px; } .dv i { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line-field); background: var(--surface); color: var(--text-muted); } .dv .ui-icon { width: 24px; height: 24px; } .dv:hover i { border-color: var(--text); } .dv[aria-pressed="true"] i { background: var(--text); border-color: var(--text); color: var(--surface); } .dv.is-blind i { border-radius: 10px; } .dv.is-gone i { border-style: dashed; } .dv.is-gone span { color: var(--bad); font-weight: var(--fw-medium); }
+  .side h2 { margin: 0 0 16px; font-size: var(--fs-20); line-height: var(--lh-20); } .side .rows { display: grid; gap: 12px; } .side .pill { min-height: 60px; } .side p { margin: 16px 0 0; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 20px; } .plan { height: 430px; grid-template-columns: 1fr 1fr; grid-template-rows: 5fr 5fr 3.6fr; grid-template-areas: "a a" "b c" "d e"; border-width: 4px; } .rm > button.nm { padding: 8px 10px; font-size: var(--fs-13); } .dv i { width: 44px; height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <div class="top"><div><h1>Home</h1><p id="sum" role="status"></p></div><button class="ui-btn ui-btn--xl" id="all">All lights off</button></div>
+  <div class="cols"><div class="plan" id="plan"></div><section class="side" aria-labelledby="rn"><h2 id="rn"></h2><div class="rows" id="rows"></div><p class="ui-small ui-muted">Press a sign on the plan to switch it. Press a room to dim.</p></section></div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  const svg = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">${d}</svg>`;
+  const ICON = { light: ui.icon('bulb'), blind: svg('<path d="M3 3h14M4.5 3v10.5h11V3M4.5 6.5h11M4.5 10h11M10 13.500v3"/>'), fan: svg('<circle cx="10" cy="10" r="1.600"/><path d="M10 8.400C8 5 9.500 2.500 12 2.700c2 .2 1.700 3.300-.8 6.300M11.400 10.800c3.900 0 5.300 2.500 3.900 4.500-1.200 1.700-3.700-.1-5-3.700M8.600 10.800c-2 3.400-4.900 3.400-5.900 1.100-.9-1.900 2-3.100 5.800-2.500"/>') };
+  const R = [{ a: 'a', n: 'Living room', d: [['light', 'Ceiling lights', 70, 46, 48], ['light', 'Floor lamp', 40, 14, 68], ['blind', 'Blinds', 60, 72, 24], ['fan', 'Ceiling fan', 0, 86, 68]] }, { a: 'b', n: 'Kitchen', d: [['light', 'Worktop lights', 0, 30, 68], ['blind', 'Blind', 100, 72, 46]] }, { a: 'c', n: 'Bedroom', d: [['light', 'Bedside lamp', 0, 28, 58], ['blind', 'Blinds', 0, 72, 58]] }, { a: 'd', n: 'Bathroom', d: [['light', 'Mirror light', 100, 28, 58], ['fan', 'Fan', 33, 72, 58]] }, { a: 'e', n: 'Hall', d: [['light', 'Hall light', 0, 50, 58]] }]
+    .map((r) => ({ ...r, d: r.d.map(([k, n, v, x, y]) => ({ k, n, v, x, y, last: v || (k === 'fan' ? 50 : k === 'blind' ? 100 : 80) })) }));
+  let pick = S === 'bedroom' ? 2 : 0; if (S === 'all-off') R.forEach((r) => r.d.forEach((d) => { if (d.k !== 'blind') d.v = 0; })); if (S === 'not-answering') R[0].d[1].gone = true;
+  const word = (d) => d.gone ? 'No answer' : d.k === 'blind' ? (d.v === 0 ? 'Closed' : d.v === 100 ? 'Open' : `${d.v}% open`) : !d.v ? 'Off' : d.k === 'fan' ? ['Low', 'Medium', 'High'][Math.round(d.v / 33.3) - 1] || 'Medium' : `${d.v}%`;
+  $('plan').innerHTML = R.map((r, i) => `<div class="rm" style="grid-area:${r.a}"><button class="nm" data-r="${i}" aria-label="${r.n}, show its controls">${r.n}</button>${r.d.map((d, j) => `<button class="dv is-${d.k}" data-r="${i}" data-d="${j}" style="--x:${d.x}%;--y:${d.y}%"><i>${ICON[d.k]}</i><span></span></button>`).join('')}</div>`).join('');
+  function side() { const r = R[pick]; $('rn').textContent = r.n; $('rows').innerHTML = r.d.map((d, j) => `<label class="pill ${d.k === 'light' ? '' : 'cool'}"><span>${d.n}</span><output></output><input type="range" min="0" max="100" step="${d.k === 'fan' ? 33.33 : 5}" data-j="${j}" aria-label="${d.n}" ${d.gone ? 'disabled' : ''}></label>`).join(''); draw(); }
+  function draw() {
+    [...$('plan').children].forEach((m, i) => { const r = R[i], l = r.d.filter((d) => d.k === 'light' && !d.gone); m.style.setProperty('--lit', l.reduce((s, d) => s + d.v, 0) / l.length || 0); m.classList.toggle('is-pick', i === pick); m.firstChild.setAttribute('aria-pressed', i === pick); m.querySelectorAll('.dv').forEach((b, j) => { const d = r.d[j]; b.setAttribute('aria-pressed', d.v > 0 && !d.gone); b.classList.toggle('is-gone', !!d.gone); b.setAttribute('aria-label', `${d.n}, ${r.n}, ${word(d)}`); b.lastChild.textContent = word(d); }); });
+    $('rows').querySelectorAll('.pill').forEach((p, j) => { const d = R[pick].d[j], i = p.querySelector('input'); i.value = d.v; i.setAttribute('aria-valuetext', word(d)); p.style.setProperty('--v', d.v); p.classList.toggle('is-off', !d.v || !!d.gone); p.querySelector('output').textContent = word(d); });
+    const n = R.flatMap((r) => r.d).filter((d) => d.k === 'light' && d.v && !d.gone).length, t = n ? `${n} light${n > 1 ? 's' : ''} on` : 'All lights are off'; if ($('sum').textContent !== t) $('sum').textContent = t; $('all').disabled = !n;
+  }
+  $('plan').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.r; if (b.dataset.d) { const d = R[i].d[b.dataset.d]; if (d.gone) ui.toast(`${d.n} is not answering. Is it off at the wall?`, { kind: 'bad' }); else { if (d.v) { d.last = d.v; d.v = 0; } else d.v = d.last; } } if (i !== pick) { pick = i; side(); } else draw(); });
+  $('rows').addEventListener('input', (e) => { const d = R[pick].d[e.target.dataset.j]; d.v = Math.round(+e.target.value); if (d.v) d.last = d.v; draw(); });
+  $('all').addEventListener('click', () => { const on = R.flatMap((r) => r.d).filter((d) => d.k === 'light' && d.v && !d.gone).map((d) => [d, d.v]); on.forEach(([d]) => { d.last = d.v; d.v = 0; }); draw(); ui.toast(`${on.length} light${on.length > 1 ? 's' : ''} turned off`, { action: 'Undo', onAction() { on.forEach(([d, v]) => { d.v = v; }); draw(); } }); });
+  side();
+});
+</script>
+</body>
+</html>

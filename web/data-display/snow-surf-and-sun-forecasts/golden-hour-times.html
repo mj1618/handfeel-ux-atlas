@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden hour, sunrise and sunset times</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); font-size: var(--fs-14); line-height: var(--lh-14); }
+  h1, h2, h3, p, figure { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); }
+  .box { max-width: 1080px; margin: 0 auto; padding: 28px 32px; display: grid; gap: 20px; } .box > * { min-width: 0; }
+  @media (max-width: 859px) { .box { padding: 16px; gap: 16px; } h1 { font-size: 22px; } }
+  .now { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: end; } .now > div { flex: 1 1 380px; min-width: 0; } .now h1 { font-size: 40px; line-height: 46px; letter-spacing: -.01em; } .now p { color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; margin-top: 4px; }
+  .sky { position: relative; height: 168px; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line-press); } .band { position: absolute; inset-block: 0; } .band.night { background: color-mix(in oklab, var(--c3) 45%, oklch(.2 0 0)); } .band.blue { background: color-mix(in oklab, var(--c1) 72%, var(--c3)); } .band.gold { background: color-mix(in oklab, var(--c4) 62%, oklch(.93 .06 85)); } .band.day { background: color-mix(in oklab, var(--c1) 15%, oklch(.97 .01 230)); }
+  .sky svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .path { fill: none; stroke: oklch(1 0 0 / .85); stroke-width: 2; vector-effect: non-scaling-stroke; } .hz { stroke: oklch(1 0 0 / .8); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 4 4; } .path.k { stroke: oklch(.3 .03 250 / .6); stroke-width: 5; }
+  .thumb { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: oklch(.9 .16 92); border: 3px solid oklch(.32 .03 80); pointer-events: none; } .thumb.low { background: oklch(.6 .03 260); } .rule { position: absolute; inset-block: 0; width: 2px; margin-left: -1px; background: oklch(.25 0 0 / .8); box-shadow: 0 0 0 1px oklch(1 0 0 / .6); pointer-events: none; }
+  .sky input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; } .sky:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .hours { display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-13); margin-top: 6px; } .read { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; min-height: 32px; margin-top: 8px; } .read b { font-variant-numeric: tabular-nums; }
+  .two { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 24px 40px; } .two h2 { font-size: var(--fs-16); padding-bottom: 8px; border-bottom: 1px solid var(--line-press); } .two ul { list-style: none; margin: 0; padding: 0; } .two li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 40px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; } .dot { width: 12px; height: 12px; border-radius: 3px; } .dot.gold { background: var(--c4); } .dot.blue { background: var(--c1); } .dot.none { }
+  .next button { width: 100%; display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 40px; border: 0; font-variant-numeric: tabular-nums; background: none; font: inherit; color: inherit; text-align: left; padding: 0 8px; margin: 0; cursor: pointer; border-radius: var(--r-md); } .next li { display: block; } .next button:hover { background: var(--wash-1); } .next button[aria-current="true"] { background: var(--wash-accent); font-weight: var(--fw-medium); } .next small { color: var(--text-muted); font-size: var(--fs-13); } .next .good { color: var(--good); }
+  .foot { color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 859px) { .now h1 { font-size: 30px; line-height: 36px; } .now .ui-btn { flex: 1 1 100%; } .two { grid-template-columns: minmax(0, 1fr); } .sky { height: 140px; } }
+</style>
+</head>
+<body>
+<main class="box">
+  <header class="now"><div><h1 id="say"></h1><p id="sub"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="bell"><i data-ui-icon="bell"></i><span>Remind me 30 min before</span></button></header>
+  <div><div class="sky" id="sky"><div id="bands"></div><svg viewBox="0 0 1440 168" preserveAspectRatio="none" aria-hidden="true"><path class="hz" id="hz" d="M0 100H1440"/><path class="path k" id="path2"/><path class="path" id="path"/></svg><span class="rule" id="rule"></span><span class="thumb" id="thumb"></span><input type="range" id="t" min="0" max="1439" step="5" aria-label="Time of day"></div>
+  <div class="hours" aria-hidden="true"><span>midnight</span><span>6 am</span><span>noon</span><span>6 pm</span><span>midnight</span></div><div class="read"><span id="read" aria-live="off"></span><button class="ui-btn ui-btn--sm" type="button" id="back" hidden>Back to now</button></div></div>
+  <div class="two"><section><h2>Morning</h2><ul id="am"></ul></section><section><h2>Evening</h2><ul id="pm"></ul></section><section class="next"><h2>Next evenings</h2><ul id="next"></ul></section></div>
+  <p class="foot" id="foot"></p>
+</main>
+<script>
+/* Where the sun is, worked out from date, time and place (general solar position equations). Minutes count from midnight, local time. */
+const rad = Math.PI / 180, dayNo = (d) => Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 1)) / 864e5) + 1;
+function sun(d, min, at) {
+  const g = 2 * Math.PI / 365 * (dayNo(d) - 1 + (min / 60 - at.off - 12) / 24), eq = 229.18 * (.000075 + .001868 * Math.cos(g) - .032077 * Math.sin(g) - .014615 * Math.cos(2 * g) - .040849 * Math.sin(2 * g)), dec = .006918 - .399912 * Math.cos(g) + .070257 * Math.sin(g) - .006758 * Math.cos(2 * g) + .000907 * Math.sin(2 * g) - .002697 * Math.cos(3 * g) + .00148 * Math.sin(3 * g);
+  const ha = ((min + eq + 4 * at.lon - 60 * at.off) / 4 - 180) * rad, la = at.lat * rad, alt = Math.asin(Math.sin(la) * Math.sin(dec) + Math.cos(la) * Math.cos(dec) * Math.cos(ha)), az = Math.atan2(-Math.sin(ha), Math.tan(dec) * Math.cos(la) - Math.sin(la) * Math.cos(ha)); return { alt: alt / rad, az: (az / rad + 360) % 360, dec: dec / rad };
+}
+/* the minutes at which the sun passes a height, going up and going down */
+function pass(d, h, at) { let up = null, down = null, a = sun(d, 0, at).alt; for (let m = 1; m <= 1440; m++) { const b = sun(d, m, at).alt; if (a < h && b >= h && up === null) up = m; if (a >= h && b < h) down = m; a = b; } return { up, down }; }
+const clock = (m) => { m = (Math.round(m) + 1440) % 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const long = (m) => { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h ? `${h} h${r ? ` ${r} min` : ''}` : `${r} min`; };
+const PLACE = { name: 'Portlowen harbour', lat: 50.4, lon: -5.1 }, zone = (d) => { const last = (m) => { const e = new Date(d.getFullYear(), m + 1, 0); return new Date(d.getFullYear(), m, e.getDate() - e.getDay()); }; return d >= last(2) && d < last(9) ? 1 : 0; }, put = (d, p = PLACE) => ({ ...p, off: p.off ?? zone(d) });
+
+const $ = (id) => document.getElementById(id), GOLD = [-4, 6], BLUE = [-8, -4], TODAY = ui.date.today(), SKY = [['Some cloud', 0], ['Overcast', -1], ['Clear', 1], ['Some cloud', 0], ['Rain', -1], ['Clear', 1], ['Some cloud', 0]];
+let day = TODAY, place = PLACE, now = 13 * 60 + 20, t = now, ring = false;
+const DN = (d) => { const n = Math.round((d - TODAY) / 864e5); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+function times(d) { const at = put(d, place); return { rise: pass(d, -.833, at), lo: pass(d, GOLD[0], at), hi: pass(d, GOLD[1], at), deep: pass(d, BLUE[0], at), top: Math.max(...Array.from({ length: 145 }, (_, i) => sun(d, i * 10, at).alt)) }; }
+const kindOf = (a) => (a >= GOLD[1] ? 'day' : a >= GOLD[0] ? 'gold' : a >= BLUE[0] ? 'blue' : 'night');
+function draw() {
+  const at = put(day, place), x = times(day), isToday = +day === +TODAY; let html = '', from = 0, k = kindOf(sun(day, 0, at).alt), d = '';
+  for (let m = 2; m <= 1440; m += 2) { const n = m === 1440 ? '' : kindOf(sun(day, m, at).alt); if (n !== k) { html += `<div class="band ${k}" style="left:${from / 14.4}%;width:${(m - from) / 14.4 + .05}%"></div>`; from = m; k = n; } } $('bands').innerHTML = html;
+  for (let m = 0; m <= 1440; m += 10) d += `${m ? 'L' : 'M'}${m} ${y(sun(day, m, at).alt).toFixed(1)}`; $('path').setAttribute('d', d); $('path2').setAttribute('d', d); $('next').parentElement.hidden = x.rise.up === null;
+  const g0 = x.hi.down ?? x.lo.up, g1 = x.lo.down, set = x.rise.down; let h, s; const cur = isToday && g0 !== null && now >= g0 && now < g1;
+  if (x.top < BLUE[0]) { h = 'Dark all day'; s = 'The sun stays far below the horizon.'; } else if (x.rise.up === null && x.top < 0) { h = 'The sun does not rise'; s = `Soft light between ${clock(x.lo.up ?? x.deep.up)} and ${clock(x.lo.down ?? x.deep.down)}, no direct sun.`; }
+  else if (x.lo.down === null || x.hi.down === null && x.top > 6) { h = `Sunset at ${clock(set)}`; s = 'It stays light through the night.'; } else if (cur) { h = `Golden hour until ${clock(g1)}`; s = `${long(g1 - now)} left. Sunset at ${clock(set)}.`; } else { h = `Golden hour from ${clock(g0)}`; s = `Until ${clock(g1)}, with sunset at ${clock(set)}.${isToday && now < g0 ? ` Starts in ${long(g0 - now)}.` : ''}`; }
+  $('say').textContent = h; $('sub').textContent = `${isToday ? '' : DN(day) + '. '}${s}`; $('bell').hidden = cur || x.rise.up === null; $('bell').querySelector('span').textContent = ring ? `Reminder at ${clock(g0 - 30)}` : 'Remind me 30 min before'; $('bell').className = `ui-btn ui-btn--lg ${ring ? 'ui-btn--done' : 'ui-btn--primary'}`;
+  const li = (c, n, a, b) => (a === null || b === null || a === undefined ? '' : `<li><span class="dot ${c}"></span><span>${n}</span><span>${b === undefined ? `<b>${clock(a)}</b>` : `${clock(a).replace(/ (am|pm)/, clock(a).slice(-2) === clock(b).slice(-2) ? '' : ' $1')} to ${clock(b)}`}</span></li>`), none = '<li><span></span><span>Nothing on this day</span></li>';
+  $('am').innerHTML = li('blue', 'Blue hour', x.deep.up, x.lo.up) + li('gold', 'Golden hour', x.lo.up, x.hi.up) + li('none', 'Sunrise', x.rise.up) || none; $('pm').innerHTML = li('gold', 'Golden hour', x.hi.down, x.lo.down) + li('none', 'Sunset', x.rise.down) + li('blue', 'Blue hour', x.lo.down, x.deep.down) || none;
+  if (!$('next').children.length || $('next').dataset.for !== `${+base}${place.name}`) { $('next').dataset.for = `${+base}${place.name}`; $('next').innerHTML = SKY.slice(0, 6).map(([w, g], i) => { const q = ui.date.addDays(base, i), z = times(q); return `<li><button type="button" data-d="${ui.date.iso(q)}"><span>${DN(q)}</span><small class="${g > 0 ? 'good' : ''}">${w}</small><span>${z.hi.down === null || z.lo.down === null ? '' : clock(z.hi.down)}</span></button></li>`; }).join(''); }
+  for (const b of $('next').querySelectorAll('button')) b.setAttribute('aria-current', b.dataset.d === ui.date.iso(day)); $('foot').textContent = `${place.name}. Golden hour: sun between 6° above and 4° below the horizon. Blue hour: 4° to 8° below. Example weather.`; move();
+}
+const y = (a) => 100 - a * 1.35; let base = TODAY;
+function move() { const at = put(day, place), p = sun(day, t, at), k = kindOf(p.alt), left = t / 14.4 + '%'; $('t').value = t; $('rule').style.left = $('thumb').style.left = left; $('thumb').style.top = Math.max(16, Math.min(152, y(p.alt) * $('sky').clientHeight / 168)) + 'px'; $('thumb').classList.toggle('low', p.alt < -.8); const same = +day === +TODAY && t === now; $('read').innerHTML = `<b>${same ? 'Now, ' : ''}${clock(t)}</b> ${{ day: 'Daylight', gold: 'Golden light', blue: 'Blue light', night: 'Night' }[k]}, sun ${Math.abs(Math.round(p.alt))}° ${p.alt < 0 ? 'below' : 'above'} the horizon`; $('t').setAttribute('aria-valuetext', $('read').textContent); $('back').hidden = same; }
+$('t').addEventListener('input', () => { t = +$('t').value; move(); }); $('back').addEventListener('click', () => { day = TODAY; t = now; draw(); $('t').focus(); });
+$('next').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; day = ui.date.fromIso(b.dataset.d); ring = false; const x = times(day); t = +day === +TODAY ? now : Math.round((x.rise.down ?? 720) / 5) * 5; draw(); });
+$('bell').addEventListener('click', () => { ring = !ring; draw(); if (ring) ui.toast('We will remind you 30 minutes before', { kind: 'good' }); });
+document.addEventListener('ui:state', () => { const s = ui.state; place = s === 'no-sunrise' ? { name: 'Nordvik', lat: 69.6, lon: 19, off: 1 } : PLACE; base = s === 'summer' ? new Date(2027, 5, 21) : TODAY; day = base; now = s === 'golden-now' ? 15 * 60 + 50 : 13 * 60 + 20; t = s === 'summer' ? 21 * 60 : now; ring = false; draw(); });
+new ResizeObserver(move).observe($('sky')); draw();
+</script>
+</body>
+</html>

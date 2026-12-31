@@ -77,6 +77,7 @@ The camera takes the upper half. After a find it gets smaller and the answer com
 
 - watch: No camera. The last things you scanned, with a message when a price falls.
 - kiosk: A reader on the wall of the shop, with its own price first.
+- Equivalent to [Price checker](https://mj1618.github.io/handfeel-ux-atlas/index/types/self-checkout/price-checker.md) in Self-checkout in a shop: Scan a barcode and read one large price. It clears itself after 8 seconds.
 
 ## Also consider
 

@@ -82,3 +82,4 @@ Products two in a row. On the product page the picture is small on top, and tota
 - [Upload a file first](https://mj1618.github.io/handfeel-ux-atlas/index/types/print-orders/upload-file-first.md): Drop your file, and it lists the products that fit it, with a price each.
 - [Size, colour and option pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md): Choose the exact version of a product and see which ones can be had.
 - [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md): Get visitors quickly to a product they want, or show new ones what the shop sells.
+- Alternative to [Photo print kiosk](https://mj1618.github.io/handfeel-ux-atlas/index/types/self-service-kiosks/photo-print-kiosk.md) in Self-service kiosks: Scan a code to send photos from your phone, press the ones you want, pay and wait for the prints.

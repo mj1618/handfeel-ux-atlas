@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage plot</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; } body { margin: 0; background: var(--bg); } h1, h2, p, ul, ol { margin: 0; } h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+.stage { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; font-family: var(--font-ui); } .stage:focus { outline: none; } .stage text { font-size: var(--fs, 17px); fill: var(--text); } .stage .dir { fill: var(--text-muted); font-size: calc(var(--fs) * .9); } .stage .aud { font-weight: 600; } .stage .nm { paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; } .stage .who { font-weight: 650; }
+.floor { fill: var(--surface); stroke: var(--line-field); stroke-width: 1.5; } .grid { fill: none; stroke: var(--line); } .edge { fill: none; stroke: var(--text); stroke-width: 5; }
+.gl { fill: var(--surface); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .gl .no { fill: none; } .gl .ink { fill: var(--text); stroke: none; } .gl .rug { fill: var(--surface-2); stroke: var(--line-field); stroke-dasharray: 6 5; } .gl .cy { fill: color-mix(in oklab, var(--text) 9%, var(--surface)); }
+.gl .disc { fill: var(--accent); stroke: none; } .gl .bust { fill: var(--on-accent); stroke: none; }
+.it { cursor: grab; outline: none; } .it .pad { fill: transparent; } .it .ring { fill: none; stroke: none; } .it:hover .ring { stroke: var(--line-field); stroke-width: 2; } .it.is-out .ring { stroke: var(--bad); stroke-width: 3; stroke-dasharray: 7 5; } .it:focus-visible .ring, .it.is-on .ring { stroke: var(--accent); stroke-width: 3.5; stroke-dasharray: none; }
+.app { min-height: 100vh; min-height: 100dvh; display: grid; grid-template: auto minmax(0, 1fr) / 184px minmax(0, 1fr) 256px; background: var(--surface); } .top { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 10px 20px; border-bottom: 1px solid var(--line); } .top h1 { flex: 1; min-width: 0; }
+.pal { padding: 16px 12px; border-right: 1px solid var(--line); } .pal h2, .side h2 { font-size: var(--fs-16); line-height: 24px; } .pal h2 { padding: 0 6px 8px; } .pal ul { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; } .pal button { width: 100%; min-height: 84px; display: grid; justify-items: center; align-content: center; gap: 4px; padding: 6px 2px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 16px; cursor: grab; touch-action: pan-x; } .pal button:hover { background: var(--wash-1); border-color: var(--line-press); } .pal svg { pointer-events: none; }
+.mid { min-width: 0; padding: 14px 20px 20px; background: var(--bg); display: grid; align-content: start; justify-items: center; } .stage { touch-action: none; max-width: calc((100vh - 110px) * 1.22); } .ghost { position: fixed; z-index: 50; pointer-events: none; transform: translate(-50%, -50%); } .guide { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 8 6; }
+.side { padding: 16px 20px; border-left: 1px solid var(--line); display: grid; align-content: start; gap: 16px; } .side .read { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .side .warn { color: var(--bad); } .thumb { display: none; }
+@media (max-width: 900px) { .app { grid-template: auto auto auto auto / minmax(0, 1fr); } .top { padding: 8px 12px 8px 16px; } #print span { display: none; } .pal { grid-row: 2; padding: 0; border: 0; border-bottom: 1px solid var(--line); overflow-x: auto; } .pal h2 { display: none; } .pal ul { display: flex; width: max-content; padding: 6px 10px; } .pal li { width: 80px; } .pal button { min-height: 72px; } .mid { padding: 8px 12px; } .stage { max-width: 600px; } .side { border: 0; border-top: 1px solid var(--line); padding: 16px 16px 32px; } .thumb { position: sticky; bottom: 0; display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: var(--surface); border-top: 1px solid var(--line); } .thumb b { flex: 1; min-width: 0; } }
+@media print { @page { size: A4 landscape; } .pal, .side, .top .ui-btn, .thumb { display: none !important; } .app { display: block; } .mid { background: none; padding: 0; } .stage { max-width: none; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top"><h1 class="ui-truncate">Riverside Hall, 8 January</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-key="mod+z" data-ui-tip-side="bottom"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom"><i data-ui-icon="redo"></i></button><button class="ui-btn ui-btn--primary" id="print" aria-label="Print or PDF"><i data-ui-icon="printer"></i><span>Print or PDF</span></button></header>
+  <section class="pal" aria-label="Things to add"><h2>Add</h2><ul id="pal"></ul></section>
+  <section class="mid" aria-label="Stage"><svg class="stage" id="st" role="group" aria-label="Stage from above"></svg></section>
+  <aside class="side" id="side" aria-label="Details"></aside>
+  <div class="thumb" id="thumb" hidden><b class="ui-truncate" id="tn"></b><button class="ui-btn ui-btn--icon" id="tt" aria-label="Turn"><i data-ui-icon="refresh"></i></button><button class="ui-btn" id="td">Delete</button><button class="ui-btn" id="tm">Name</button></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const NARROW = matchMedia('(max-width: 900px)').matches; let SW = 8, SD = 6;   // the stage in metres
+/* seen from above, 100 units to a metre. w, h in metres; n is the usual name */
+const ST = {
+  person: { n: 'Person', w: .56, h: .56, d: '<path class="disc" d="M-7 24L0 34L7 24Z"/><circle class="disc" r="27"/><circle class="bust" cy="-7" r="8.5"/><path class="bust" d="M-16 17C-16 0 16 0 16 17Z"/>' },
+  mic: { n: 'Vocal mic', w: .3, h: .4, d: '<path class="no" d="M0 4V-18M-11 -18H11"/><circle class="ink" cy="8" r="8"/>' },
+  drums: { n: 'Drum kit', w: 2, h: 1.7, d: '<rect class="rug" x="-100" y="-85" width="200" height="170" rx="6"/><circle cy="26" r="34"/><circle cx="-24" cy="-14" r="17"/><circle cx="22" cy="-14" r="17"/><circle cx="-54" cy="20" r="19"/><circle cx="58" cy="8" r="23"/><circle class="cy" cx="-66" cy="-34" r="23"/><circle class="cy" cx="62" cy="-42" r="25"/><circle class="cy" cx="-80" cy="54" r="16"/><circle cy="-56" r="13"/>' },
+  amp: { n: 'Amplifier', w: .7, h: .4, d: '<rect x="-35" y="-20" width="70" height="40" rx="3"/><path class="no" d="M-28 12H28M-28 6H28"/>' },
+  keys: { n: 'Keyboard', w: 1.3, h: .42, d: '<rect x="-65" y="-21" width="130" height="42" rx="3"/><path class="no" d="M-65 -2H65M-49 -21V-2M-33 -21V-2M-17 -21V-2M-1 -21V-2M15 -21V-2M31 -21V-2M47 -21V-2"/>' },
+  wedge: { n: 'Monitor', w: .62, h: .42, d: '<path d="M-31 21H31L22 -21H-22Z"/><path class="no" d="M-20 -12H20"/>' },
+  di: { n: 'DI box', w: .36, h: .28, d: '<rect x="-18" y="-14" width="36" height="28" rx="3"/><path class="no" d="M-10 -6V6M-10 -6C0 -6 0 6 -10 6M6 -6V6"/>' },
+  power: { n: 'Power', w: .32, h: .32, d: '<rect x="-16" y="-16" width="32" height="32" rx="4"/><path class="ink" d="M3 -11L-8 2H-1L-3 11L8 -3H1Z"/>' }
+};
+const glyph = (t, s = 44) => { const k = ST[t], m = Math.max(k.w, k.h) * 50 + 4; return `<svg class="gl" width="${s}" height="${s}" viewBox="${-m} ${-m} ${2 * m} ${2 * m}" aria-hidden="true">${k.d}</svg>`; };
+/* x from the left side seen by the audience, y from the back; r in degrees, 0 faces the audience */
+let items = [
+  { id: 'drums', t: 'drums', x: 4, y: 1.1, n: 'Tom' }, { id: 'p-tom', t: 'power', x: 5.5, y: .5, n: '' },
+  { id: 'bassamp', t: 'amp', x: 2, y: .75, n: 'Bass amp' }, { id: 'priya', t: 'person', x: 2, y: 2, n: 'Priya', w: 'bass' }, { id: 'p-bass', t: 'power', x: 1.25, y: .75, n: '' },
+  { id: 'gtramp', t: 'amp', x: 6.5, y: .75, n: 'Guitar amp' }, { id: 'malik', t: 'person', x: 6.5, y: 2.75, n: 'Malik', w: 'guitar' }, { id: 'mic-malik', t: 'mic', x: 6.5, y: 3.6, n: 'Malik' }, { id: 'w-malik', t: 'wedge', x: 6.5, y: 4.4, n: 'Mix 2', r: 180 },
+  { id: 'keys', t: 'keys', x: 1.25, y: 3.75, n: 'Keyboard' }, { id: 'ana', t: 'person', x: 1.25, y: 3.1, n: 'Ana', w: 'keys' }, { id: 'mic-ana', t: 'mic', x: 2.15, y: 3.4, n: 'Ana' }, { id: 'w-ana', t: 'wedge', x: 1.25, y: 4.75, n: 'Mix 3', r: 180 },
+  { id: 'imogen', t: 'person', x: 4, y: 3.6, n: 'Imogen', w: 'vocals, guitar' }, { id: 'mic-imogen', t: 'mic', x: 4, y: 4.45, n: 'Imogen' }, { id: 'w-imogen', t: 'wedge', x: 4, y: 5.4, n: 'Mix 1', r: 180 }, { id: 'di-ac', t: 'di', x: 4.75, y: 4.4, n: 'Acoustic guitar' }
+];
+const item = id => items.find(i => i.id === id), called = i => i.t === 'mic' ? `Mic ${i.n}`.trim() : i.t === 'wedge' ? `Monitor ${i.n}` : i.t === 'drums' ? `Drum kit${i.n ? ', ' + i.n : ''}` : i.t === 'person' ? i.n || 'Person' : i.n || ST[i.t].n;
+const FS = () => (NARROW ? 27 : window.STAGE_TEXT || 17) * SW / 8;
+function stage(svg, o = {}) {
+  const w = SW * 100, d = SD * 100, fs = FS(), m = fs * 1.9; const a = Math.min(-6, ...items.map(i => (i.x - ST[i.t].w / 2) * 100 - 16)), b = Math.max(w + 6, ...items.map(i => (i.x + ST[i.t].w / 2) * 100 + 16)); svg.setAttribute('viewBox', `${a} ${-m} ${b - a} ${d + m * 2}`); svg.style.setProperty('--fs', fs + 'px');
+  const was = svg.contains(document.activeElement) && document.activeElement.dataset?.i;
+  svg.innerHTML = `<rect class="floor" width="${w}" height="${d}"/>${o.grid === false ? '' : `<path class="grid" d="${Array.from({ length: SW - 1 }, (_, i) => `M${(i + 1) * 100} 0V${d}`).join('')}${Array.from({ length: SD - 1 }, (_, i) => `M0 ${(i + 1) * 100}H${w}`).join('')}"/>`}<path class="edge" d="M0 ${d}H${w}"/>
+    <text class="dir" x="2" y="${-fs * .6}">${NARROW ? 'Stage right' : "Stage right (the players' right)"}</text><text class="dir" text-anchor="end" x="${w - 2}" y="${-fs * .6}">${NARROW ? 'Stage left' : "Stage left (the players' left)"}</text><text class="aud" text-anchor="middle" x="${w / 2}" y="${d + fs * 1.3}">Audience</text>` +
+    items.map(i => { const k = ST[i.t], r = i.r || 0, s = NARROW && k.w < .5 ? 1.35 : 1, hw = Math.max(k.w * 50 * s, NARROW ? 34 : 18), hh = Math.max(k.h * 50 * s, NARROW ? 34 : 18), side = r % 180 ? k.w * 50 : k.h * 50, out = i.x - k.w / 2 < -.05 || i.x + k.w / 2 > SW + .05 || i.y - k.h / 2 < -.05 || i.y + k.h / 2 > SD + .05; i.out = out;
+      const txt = i.t === 'mic' || i.t === 'power' || i.t === 'di' ? '' : i.t === 'wedge' ? i.n : i.t === 'drums' ? i.n : i.t === 'person' ? i.n : NARROW && i.t === 'amp' ? i.n.split(' ')[0] : i.n, up = i.t === 'person', ly = i.t === 'drums' ? k.h * 50 - 8 : up ? -k.h * 50 - 4 : side + fs * .95;
+      return `<g class="it t-${i.t} ${o.on?.(i) ? 'is-on' : ''} ${out ? 'is-out' : ''} ${o.cls?.(i) || ''}" data-i="${i.id}" transform="translate(${i.x * 100} ${i.y * 100})" tabindex="${o.tab ?? 0}" role="button" aria-label="${esc(called(i))}${out ? ', off the stage' : ''}${o.say?.(i) || ''}"><rect class="pad" x="${-hw}" y="${-hh}" width="${2 * hw}" height="${2 * hh}"/><g class="gl" transform="rotate(${r}) scale(${s})">${k.d}</g><rect class="ring" x="${-hw - 5}" y="${-hh - 5}" width="${2 * hw + 10}" height="${2 * hh + 10}" rx="8"/>${txt ? `<text class="nm ${up ? 'who' : ''}" text-anchor="middle" y="${ly}">${esc(txt)}</text>` : ''}${o.extra?.(i) || ''}</g>`; }).join('') + (o.over?.() || '');
+  if (was) $(`[data-i="${CSS.escape(was)}"]`, svg)?.focus({ preventScroll: true });
+}
+const st = $('#st'), side = $('#side'); let sel = null, hist = [], fut = [], drag = null, line = null, pull = null, pulled = 0;
+$('#pal').innerHTML = ['person', 'mic', 'wedge', 'drums', 'amp', 'keys', 'di', 'power'].map(t => `<li><button type="button" data-t="${t}">${glyph(t)}<span>${ST[t].n}</span></button></li>`).join('');
+const snap = () => JSON.stringify({ items, SW, SD }), load = s => ({ items, SW, SD } = JSON.parse(s)), keep = () => { hist.push(snap()); fut = []; };
+const q = v => Math.round(v * 4) / 4, m1 = v => (Math.round(v * 100) / 100).toString();
+const where = i => { const a = i.x - SW / 2; return `${m1(SD - i.y)} m from the front, ${Math.abs(a) < .02 ? 'in the middle' : `${m1(Math.abs(a))} m to stage ${a < 0 ? 'right' : 'left'}`}`; };
+function paint() { stage(st, { on: i => i.id === sel, over: () => line ? `<path class="guide" d="${line}"/>` : '' }); $('#undo').disabled = !hist.length; $('#redo').disabled = !fut.length; $('#thumb').hidden = !sel; if (sel) $('#tn').textContent = called(item(sel)); }
+function panel() {
+  const i = sel && item(sel), out = items.filter(x => x.out);
+  if (i) side.innerHTML = `<div><h2>${ST[i.t].n}</h2><p class="read" id="wh">${where(i)}</p></div>${i.t === 'power' ? '' : `<div class="ui-field"><label class="ui-label" for="nm">${i.t === 'wedge' ? 'Monitor mix' : i.t === 'mic' || i.t === 'di' ? 'For' : 'Name'}</label><input class="ui-input" id="nm" value="${esc(i.n)}" autocomplete="off"></div>`}${i.t === 'person' ? `<div class="ui-field"><label class="ui-label" for="w">Plays</label><input class="ui-input" id="w" value="${esc(i.w || '')}" autocomplete="off"></div>` : ''}<div class="ui-row ui-row--wrap"><button class="ui-btn" id="turn"><i data-ui-icon="refresh"></i>Turn</button><button class="ui-btn" id="copy">Copy</button><button class="ui-btn ui-btn--danger-quiet" id="del">Delete</button></div>`;
+  else { const f = (id, l, v, a, b) => `<div class="ui-field"><label class="ui-label" for="${id}">${l}</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One metre less"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="${id}" type="number" min="${a}" max="${b}" value="${v}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One metre more"><i data-ui-icon="plus sm"></i></button></div></div>`;
+    side.innerHTML = `<div><h2>Stage of this hall</h2><p class="read ${out.length ? 'warn' : ''}" id="off">${offText(out)}</p></div>${f('sw', 'Width in metres', SW, 4, 14)}${f('sd', 'Depth in metres', SD, 3, 10)}`; }
+}
+const offText = out => out.length ? `${out.map(called).slice(0, 3).join(', ')}${out.length > 3 ? ` and ${out.length - 3} more` : ''} ${out.length === 1 ? 'does' : 'do'} not fit.` : items.length ? 'Everything fits.' : 'Empty. Start with the people.';
+const all = () => { paint(); panel(); };
+function pick(id, foc) { sel = id; all(); if (foc && id) $(`[data-i="${CSS.escape(id)}"]`, st).focus({ preventScroll: true }); }
+const at = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(st.getScreenCTM().inverse()); return [p.x / 100, p.y / 100]; };
+function add(t, x, y) { keep(); let c = 1; while (item(t + c)) c++; const name = t === 'person' ? 'New person' : t === 'wedge' ? `Mix ${items.filter(i => i.t === 'wedge').length + 1}` : t === 'amp' ? 'Amplifier' : t === 'keys' ? 'Keyboard' : ''; const n = { id: t + c, t, x: q(x), y: q(y), n: name, r: t === 'wedge' ? 180 : 0 }; items.push(n); fence(n); pick(n.id, true); ui.say(`${ST[t].n} added, ${where(n)}`); if (t === 'person' && !NARROW) { $('#nm').focus(); $('#nm').select(); } }
+const fence = i => { const k = ST[i.t]; i.x = Math.min(Math.max(i.x, k.w / 2), SW - k.w / 2); i.y = Math.min(Math.max(i.y, k.h / 2), SD - k.h / 2); };
+const del = () => { if (!sel) return; const n = called(item(sel)); keep(); items = items.filter(i => i.id !== sel); sel = null; all(); ui.say(n + ' deleted'); }, turn = () => { keep(); const i = item(sel); i.r = ((i.r || 0) + 45) % 360; paint(); };
+st.addEventListener('pointerdown', e => { if (e.button) return; const g = e.target.closest('.it'); if (!g) return pick(null); const i = item(g.dataset.i), [x, y] = at(e); st.setPointerCapture(e.pointerId); drag = { i, dx: i.x - x, dy: i.y - y, x, y, was: snap() }; pick(i.id, true); });
+st.addEventListener('pointermove', e => { if (!drag) return; const [x, y] = at(e), i = drag.i; if (!drag.go && Math.hypot(x - drag.x, y - drag.y) < .08) return; if (!drag.go) { drag.go = 1; hist.push(drag.was); fut = []; } i.x = q(x + drag.dx); i.y = q(y + drag.dy);
+  /* line up with the middle or with another person or thing */
+  line = null; const o = [SW / 2, ...items.filter(j => j !== i && j.t !== 'power').map(j => j.x)].find(v => Math.abs(v - (x + drag.dx)) < .13); if (o != null) i.x = o; fence(i); if (o != null && Math.abs(i.x - o) < .01) line = `M${o * 100} 0V${SD * 100}`; paint(); setW(); });
+const setW = () => { const w = $('#wh'); if (w && sel) w.textContent = where(item(sel)); }, up = () => { if (!drag) return; drag = null; line = null; paint(); }; st.addEventListener('pointerup', up); st.addEventListener('pointercancel', () => { if (drag?.go) load(hist.pop()); drag = null; line = null; all(); });
+st.addEventListener('focusin', e => { const g = e.target.closest('.it'); if (g && !drag && g.dataset.i !== sel && g.matches(':focus-visible')) pick(g.dataset.i); });
+st.addEventListener('keydown', e => { if (!sel) return; const v = { ArrowRight: [.25, 0], ArrowLeft: [-.25, 0], ArrowDown: [0, .25], ArrowUp: [0, -.25] }[e.key], i = item(sel); if (v) { e.preventDefault(); if (!e.repeat) keep(); i.x += v[0]; i.y += v[1]; fence(i); paint(); setW(); ui.say(where(i)); } else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); del(); st.setAttribute('tabindex', '-1'); st.focus({ preventScroll: true }); } else if (e.key === 'r' && !e.metaKey && !e.ctrlKey) turn(); else if (e.key === 'Enter') { e.preventDefault(); $('input, button', side)?.focus(); } });
+addEventListener('keydown', e => { if (e.key === 'Escape' && sel) { const k = sel; if (e.target.closest('#side')) $(`[data-i="${CSS.escape(k)}"]`, st).focus(); else pick(null); } });
+$('#pal').addEventListener('pointerdown', e => { const b = e.target.closest('[data-t]'); if (b && !e.button) pull = { t: b.dataset.t, x: e.clientX, y: e.clientY, id: e.pointerId }; });
+addEventListener('pointermove', e => { if (!pull || pull.id !== e.pointerId) return; if (!pull.g) { if (Math.hypot(e.clientX - pull.x, e.clientY - pull.y) < 6) return; pull.g = document.createElement('div'); pull.g.className = 'ghost'; pull.g.innerHTML = glyph(pull.t, Math.max(ST[pull.t].w, ST[pull.t].h) * 100 * (st.getScreenCTM()?.a || 1) + 8); document.body.append(pull.g); } pull.g.style.left = e.clientX + 'px'; pull.g.style.top = e.clientY + 'px'; });
+addEventListener('pointerup', e => { const p = pull; pull = null; if (!p?.g) return; p.g.remove(); pulled = Date.now(); const [x, y] = at(e); if (x > -.2 && x < SW + .2 && y > -.2 && y < SD + .2) add(p.t, x, y); }); addEventListener('pointercancel', () => { pull?.g?.remove(); pull = null; });
+/* a press alone puts it on the nearest free spot in the middle */
+$('#pal').addEventListener('click', e => { const t = e.target.closest('[data-t]')?.dataset.t; if (!t || Date.now() - pulled < 300) return; const k = ST[t]; let best = null; for (let y = k.h / 2; y <= SD - k.h / 2; y += .25) for (let x = k.w / 2; x <= SW - k.w / 2; x += .25) { const free = items.every(i => Math.abs(i.x - x) > (ST[i.t].w + k.w) / 2 + .45 || Math.abs(i.y - y) > (ST[i.t].h + k.h) / 2 + .2), d = Math.hypot(x - SW / 2, y - SD * .6); if (free && (!best || d < best.d)) best = { x, y, d }; } add(t, best?.x ?? SW / 2, best?.y ?? SD / 2); });
+side.addEventListener('change', e => { const id = e.target.id, v = e.target.value.trim(); if (id === 'nm' || id === 'w') { const i = item(sel); if ((i[id === 'nm' ? 'n' : 'w'] || '') === v) return; keep(); i[id === 'nm' ? 'n' : 'w'] = v; paint(); } });
+side.addEventListener('input', e => { const v = +e.target.value; if ((e.target.id === 'sw' && v >= 4 && v <= 14) || (e.target.id === 'sd' && v >= 3 && v <= 10)) { if ((e.target.id === 'sw' ? SW : SD) === v) return; keep(); if (e.target.id === 'sw') { const d = (v - SW) / 2; items.forEach(i => i.x += d); SW = v; } else { items.forEach(i => i.y = i.y * v / SD); SD = v; } paint(); const out = items.filter(i => i.out); $('#off').textContent = offText(out); $('#off').classList.toggle('warn', !!out.length); } });
+side.addEventListener('click', e => { const b = e.target.closest('button')?.id; if (b === 'del') del(); if (b === 'turn') turn(); if (b === 'copy') { const i = item(sel); keep(); const n = { ...i, id: i.t + Date.now() % 1e6, x: i.x + .75 > SW - ST[i.t].w / 2 ? i.x - .75 : i.x + .75 }; items.push(n); fence(n); pick(n.id, true); } });
+$('#tt').onclick = turn; $('#td').onclick = del; $('#tm').onclick = () => { side.scrollIntoView({ block: 'end' }); ($('#nm') || $('#turn')).focus({ preventScroll: true }); };
+const back = (a, b) => { if (!a.length) return; b.push(snap()); load(a.pop()); sel = null; all(); }; $('#undo').onclick = () => back(hist, fut); $('#redo').onclick = () => back(fut, hist); $('#print').onclick = () => { sel = null; all(); window.print(); };
+if (ui.state === 'person-chosen') sel = 'imogen'; if (ui.state === 'empty') items = []; if (ui.state === 'stage-too-small') { SW = 6; SD = 4; items.forEach(i => { i.x -= 1; i.y = i.y * 2 / 3; }); }
+all(); if (ui.state === 'stage-too-small') panel();
+</script>
+</body>
+</html>

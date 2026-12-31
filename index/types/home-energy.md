@@ -73,6 +73,6 @@ The day as a clock face with 24 hours; cheap times are thick green arcs. Best fo
 
 ## Often used with it
 
-[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Utility bills and phone plan usage](https://mj1618.github.io/handfeel-ux-atlas/index/types/utility-and-phone-bills.md), [Heating and building controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/heating-controls.md), [Equipment and machine status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md), [Carbon footprint calculators and breakdowns](https://mj1618.github.io/handfeel-ux-atlas/index/types/carbon-footprint-calculators.md)
+[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Utility bills and phone plan usage](https://mj1618.github.io/handfeel-ux-atlas/index/types/utility-and-phone-bills.md), [Heating and building controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/heating-controls.md), [Equipment and machine status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md), [Carbon footprint calculators and breakdowns](https://mj1618.github.io/handfeel-ux-atlas/index/types/carbon-footprint-calculators.md), [Light, blind and fan controls for a room](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-blind-and-fan-controls.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=home-energy. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy.json

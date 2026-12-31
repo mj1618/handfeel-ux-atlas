@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set-up, run and clean-up scripts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; } .good { color: var(--good); } .bad { color: var(--bad); } .warn { color: var(--warn); } .nm { font-weight: var(--fw-strong); }
+.wrap { max-width: 880px; margin: 0 auto; padding: 40px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; } .wrap :is(div, section):empty { display: none; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rows { border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: 14px 0; }
+.out { margin: 0; padding: 12px 14px; max-height: 190px; overflow: auto; background: var(--surface-2); border-radius: var(--r-md); font: 400 13px/20px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+@media (max-width: 640px) { .wrap { padding: 24px 16px 96px; } h1 { font-size: 22px; line-height: 28px; } }
+/* ---- this option ---- */
+.m { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 8px 32px; padding: 24px 0; border-top: 1px solid var(--line); } .m > div { min-width: 0; } .m .right { display: grid; gap: 10px; } .m .ui-textarea { font-family: var(--font-mono); font-size: var(--fs-13); line-height: 20px; min-height: 0; field-sizing: content; resize: vertical; white-space: pre; overflow-x: auto; overflow-wrap: normal; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .bar .r { display: flex; gap: 6px; align-items: center; font-size: var(--fs-13); } .sug { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .vars { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .vars .ui-btn { font-family: var(--font-mono); font-size: 12px; }
+@media (max-width: 640px) { .m { grid-template-columns: minmax(0, 1fr); } .m .ui-textarea { font-size: 16px; line-height: 24px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1>Scripts</h1><p class="fine">Commands that run by themselves for each working copy of online-shop</p></header>
+  <form id="form"><div id="ms"></div>
+    <div class="m"><div><h2>Values you can use</h2><p class="fine">Each copy gets its own.</p></div><div class="vars" id="vars"></div></div>
+    <div class="ui-savebar" id="bar" hidden><p>Scripts not saved yet</p><button class="ui-btn" type="button" id="undo">Discard</button><button class="ui-btn ui-btn--primary">Save</button></div></form>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+/* draws a part again; the focus stays on the same control (data-f), or goes to the one named as next */
+function draw(el, html, next) {
+  const a = document.activeElement, had = el.contains(a) && a !== el, key = had ? a.id || a.dataset.f : ''; el.innerHTML = html; if (!had && !next) return;
+  const find = (k) => k && [...el.querySelectorAll('[id],[data-f]')].find((x) => (x.id || x.dataset.f) === k), to = (next && find(next)) || find(key); if (to) to.focus({ preventScroll: true });
+}
+const timers = new Set(), later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); return t; }, stopAll = () => { timers.forEach(clearTimeout); timers.clear(); };
+/* ---- this option ---- */
+const M = [
+  { id: 'setup', name: 'Set-up', when: 'Once, when a copy is made', text: 'npm install\ncp "$MAIN_FOLDER/.env" .env\nnpm run db:create', out: ['npm install', '  added 412 packages in 21 s', 'cp "$MAIN_FOLDER/.env" .env', 'npm run db:create', '  14 tables, 200 sample orders'], ok: 'Worked in 29 s', sug: [['npm install', 'package file found'], ['cp "$MAIN_FOLDER/.env" .env', '.env is not in the code history']] },
+  { id: 'run', name: 'Run', when: 'Each time you press Run', text: 'npm run dev -- --port $PORT', out: ['npm run dev -- --port 5180', '  ready on http://localhost:5180'], ok: 'Started on port 5180', long: true, sug: [['npm run dev -- --port $PORT', 'dev script found']] },
+  { id: 'clean', name: 'Clean-up', when: 'Before a copy is removed', text: 'npm run db:drop', out: ['npm run db:drop', '  removed database shop_checkout_fix'], ok: 'Worked in 2 s', sug: [['npm run db:drop', 'removes the copy’s database']] }];
+const VARS = [['$PORT', 'A free port, now 5180'], ['$COPY_NAME', 'Now checkout-fix'], ['$COPY_FOLDER', 'Folder of the copy'], ['$MAIN_FOLDER', 'Folder of the project itself']];
+let saved = {}, runs = {}, last = 'run';
+$('#ms').innerHTML = M.map((m) => `<section class="m" data-id="${m.id}"><div><h2><label for="t-${m.id}">${m.name}</label></h2><p class="fine" id="w-${m.id}">${m.when}</p></div><div class="right"><textarea class="ui-textarea" id="t-${m.id}" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="w-${m.id}" placeholder="Nothing runs"></textarea><div class="sug" id="s-${m.id}" hidden></div><div class="bar" id="b-${m.id}"></div><div id="o-${m.id}" hidden></div></div></section>`).join('');
+$('#vars').innerHTML = VARS.map(([v, t]) => `<button class="ui-btn ui-btn--sm" type="button" data-var="${v}" data-ui-tip="${t}" aria-label="Put in ${v}: ${t}">${v}</button>`).join('');
+const box = (id) => $(`#t-${id}`), changed = () => M.some((m) => box(m.id).value !== saved[m.id]);
+function bar(m) { const r = runs[m.id], has = box(m.id).value.trim();
+  const st = !r ? '' : r.st === 'go' ? `<span class="r"><span class="ui-spinner ui-spinner--sm" role="img" aria-label="Running"></span>Running in checkout-fix</span>` : r.st === 'ok' ? `<span class="r"><span class="good">${icon('check', 'sm')}</span>${m.ok}</span>` : r.st === 'bad' ? `<span class="r"><span class="bad">${icon('x-circle', 'sm')}</span>Stopped at line ${r.line}</span>` : '<span class="r fine">Stopped</span>';
+  const live = r && (r.st === 'go' || (r.st === 'ok' && m.long));
+  draw($(`#b-${m.id}`), has ? `<button class="ui-btn ui-btn--sm" type="button" data-f="try-${m.id}" data-try="${m.id}" aria-label="${live ? 'Stop' : 'Try'} ${m.name}">${live ? 'Stop' : 'Try it'}</button>${st}` : '');
+  const o = $(`#o-${m.id}`); o.hidden = !r || !has; if (!o.hidden) { if (!o.firstChild) o.innerHTML = `<pre class="out" tabindex="0" role="region" aria-label="Output of ${m.name}"></pre>`; const p = o.firstChild; p.innerHTML = r.lines.map((l) => `<span class="${l.startsWith('!') ? 'bad' : ''}">${esc(l.replace(/^!/, ''))}</span>`).join('\n') || 'Waiting for output'; p.scrollTop = p.scrollHeight; }
+  const s = $(`#s-${m.id}`), want = !has; if (s.hidden === want) { s.hidden = !want; s.innerHTML = want ? m.sug.map(([c, why]) => `<button class="ui-btn ui-btn--sm ui-btn--wrap" type="button" data-add="${m.id}" data-cmd="${esc(c)}">${icon('plus', 'sm')}<span class="mono">${esc(c)}</span></button><span class="fine">${why}</span>`).join('') : ''; } }
+const all = () => { M.forEach(bar); $('#bar').hidden = !changed(); };
+function lines(m) { const t = box(m.id).value; if (t === m.text) return { out: m.out }; const out = []; let n = 0; for (const l of t.split('\n')) { n++; if (!l.trim() || l.trim().startsWith('#')) continue; out.push(l); const first = l.trim().split(/\s+/)[0]; if (!/^(npm|npx|node|cp|mkdir|echo|git|psql|rm|cd|ln)$/.test(first) && !/=/.test(first)) { out.push(`!  ${first}: command not found`); return { out, line: n }; } } return { out }; }
+function tryIt(m) { const { out, line } = lines(m), r = runs[m.id] = { st: 'go', lines: [] }; bar(m); ui.say(`${m.name} is running`);
+  out.forEach((l, i) => { r.t = later(() => { if (runs[m.id] !== r || r.st !== 'go') return; r.lines.push(l); if (i === out.length - 1) { r.st = line ? 'bad' : 'ok'; r.line = line; ui.say(line ? `${m.name} stopped at line ${line}` : m.ok); } bar(m); }, 500 * (i + 1)); }); }
+$('#form').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.try) { const m = M.find((x) => x.id === b.dataset.try), r = runs[m.id]; if (b.textContent === 'Stop') { r.st = 'off'; bar(m); } else tryIt(m); }
+  if (b.dataset.add) { const t = box(b.dataset.add); t.focus(); ui.write(t, b.dataset.cmd); t.dispatchEvent(new Event('input', { bubbles: true })); t.focus(); }
+  if (b.dataset.var) { const t = box(last); t.focus(); document.execCommand('insertText', false, b.dataset.var); }
+  if (b.id === 'undo') { M.forEach((m) => { box(m.id).value = saved[m.id]; }); all(); ui.say('Changes discarded'); } });
+$('#form').addEventListener('focusin', (e) => { if (e.target.id?.startsWith('t-')) last = e.target.id.slice(2); });
+$('#form').addEventListener('input', (e) => { const m = M.find((x) => `t-${x.id}` === e.target.id); if (!m) return; if (runs[m.id] && runs[m.id].st !== 'go') { delete runs[m.id]; } all(); });
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); M.forEach((m) => { saved[m.id] = box(m.id).value; }); all(); ui.toast('Saved. New copies use these scripts', { kind: 'good' }); });
+document.addEventListener('ui:state', () => { stopAll(); runs = {}; const s = ui.state; M.forEach((m) => { box(m.id).value = saved[m.id] = s === 'empty' ? '' : m.text; });
+  if (s === 'default') runs.setup = { st: 'ok', lines: M[0].out };
+  if (s === 'running') { const r = runs.setup = { st: 'go', lines: M[0].out.slice(0, 1) }; void r; }
+  if (s === 'failed') { box('setup').value = saved.setup = 'npm install\ndb-tool create shop\nnpm run db:sample'; runs.setup = { st: 'bad', line: 2, lines: ['npm install', '  added 412 packages in 21 s', 'db-tool create shop', '!  db-tool: command not found'] }; }
+  if (s === 'unsaved') box('run').value = 'npm run dev -- --port $PORT --open'; all(); });
+</script>
+</body>
+</html>

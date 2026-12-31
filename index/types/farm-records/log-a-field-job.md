@@ -83,3 +83,5 @@ Made for it. Five tiles in two rows, the sentence and the button stay at the bot
 
 - [Field record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-records/field-record-page.md): One field on one page: when it may be picked, every job this season, and the crops before.
 - [Farm diary and spray records](https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-records/spray-diary.md): Every job on all fields in one list. Press a figure for only sprays, harvests or gaps.
+- Alternative to [Harvest log](https://mj1618.github.io/handfeel-ux-atlas/index/types/harvest-and-yield/harvest-log.md) in Harvest forecasts and picking records: One line for each load: block, weight, quality and crew, grouped by day or by block.
+- Alternative to [Picking tally by picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/harvest-and-yield/picking-tally-by-picker.md) in Harvest forecasts and picking records: A wall of names. Press a name for each bucket and see the count grow.

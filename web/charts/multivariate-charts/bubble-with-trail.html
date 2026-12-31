@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bubble chart with a trail behind one dot</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } [hidden] { display: none !important; }
+.demo { max-width: 1040px; margin: 0 auto; padding: 28px 32px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; } .demo > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; } .head > div:first-child { flex: 1 1 320px; min-width: 0; } h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; } .fine { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .plot { position: relative; user-select: none; -webkit-user-select: none; border-radius: var(--r-sm); } .plot > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; } .mark { font: var(--fw-strong) 13px var(--font-ui); fill: var(--text); font-variant-numeric: tabular-nums; } .ui-chart__tip { z-index: 3; max-width: min(240px, calc(100% - 8px)); }
+.key { display: flex; flex-wrap: wrap; gap: 8px; } .key i { width: 10px; height: 10px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1.5px var(--line-field); } .key [aria-pressed="true"] i { background: var(--_s); box-shadow: none; }
+@media (max-width: 640px) { .demo { padding: 20px 16px 32px; } }
+/* ---- this option ---- */
+.plot { height: 460px; touch-action: pan-y; } .o { fill: var(--line-press); fill-opacity: .4; } .seg { stroke: var(--_s); stroke-linecap: round; } .st { fill: var(--surface); stroke: var(--_s); stroke-width: 2.5; } .end { fill: var(--_s); fill-opacity: .75; stroke: var(--surface); stroke-width: 1.5; } .st.is-hot { fill: var(--_s); } .pick { display: flex; flex-wrap: wrap; gap: 12px; flex: 0 1 340px; } .pick .ui-field { flex: 1 1 130px; } @media (max-width: 640px) { .plot { height: 400px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="h"></h1><p class="fine" id="sub"></p></div><div class="pick"><div class="ui-field"><label class="ui-label" for="a">Store</label><span class="ui-select"><select id="a"></select></span></div><div class="ui-field"><label class="ui-label" for="b">Compare with</label><span class="ui-select"><select id="b"></select></span></div></div></header>
+  <div class="plot" id="plot"><svg aria-hidden="true"></svg><div class="ui-chart__tip" hidden></div></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+/* 36 stores of one homeware chain, the same in every option */
+const GROUPS = ['Shopping centre', 'High street', 'Retail park'], MANY = ['Shopping centres', 'High streets', 'Retail parks'], whole = (n) => Math.round(n).toLocaleString('en-AU'), pc = (n) => `${n.toFixed(1)}%`;
+const M = { vis: { name: 'Visitors a day', lo: 0, hi: 1600, f: whole }, buy: { name: 'Visitors who buy', lo: 10, hi: 60, f: (n) => `${Math.round(n)}%` }, sale: { name: 'Average sale', lo: 30, hi: 130, f: (n) => `$${Math.round(n)}` }, ret: { name: 'Returned', lo: 2, hi: 14, f: pc }, staff: { name: 'Staff cost', lo: 10, hi: 28, f: pc }, mar: { name: 'Profit margin', lo: 0, hi: 16, f: pc } };
+const margin = (v, s) => { const a = v / 1600, b = (s - 30) / 100; return -5 + 36 * (1 - Math.exp(-2.4 * a)) * (1 - Math.exp(-1.8 * (b + .25))) - 4 * a * a; };
+const STORES = (() => { let q = 20261228; const r = () => { q = (q * 1664525 + 1013904223) >>> 0; return q / 4294967296; }, n = (m, d) => m + d * (r() + r() + r() - 1.5) * 1.5;
+  const base = [[1080, 230, 22, 4, 49, 9, 7.6, 1.5, 17.5, 2], [540, 170, 31, 5, 63, 11, 5, 1.2, 21.5, 2.4], [400, 130, 43, 6, 95, 14, 9.2, 1.7, 14, 1.6]], names = ['Altona Bundoora Carnegie Doncaster Epping Frankston Glenroy Keysborough Lalor Mentone Nunawading Preston', 'Brunswick Carlton Fitzroy Hampton Kew Malvern Northcote Prahran Richmond Seddon Williamstown Yarraville', 'Ballarat Bendigo Cranbourne Dandenong Geelong Hoppers_Crossing Melton Mildura Pakenham Shepparton Traralgon Warrnambool'];
+  return names.flatMap((l, g) => l.split(' ').map((name) => { const b = base[g], s = { name: name.replace('_', ' '), g, vis: Math.round(n(b[0], b[1])), buy: n(b[2], b[3]), sale: n(b[4], b[5]), ret: n(b[6], b[7]), staff: n(b[8], b[9]) }; s.mar = clamp(margin(s.vis, s.sale) + n(0, .9), .6, 15.4); return s; })); })();
+const tipAt = (tip, x, y, W, H, html) => { tip.hidden = false; tip.innerHTML = html; const w = tip.offsetWidth, h = tip.offsetHeight; tip.style.left = `${clamp(x + 14 + w > W ? x - w - 14 : x + 14, 0, Math.max(0, W - w))}px`; tip.style.top = `${clamp(y - h - 10 < 0 ? y + 14 : y - h - 10, 0, Math.max(0, H - h))}px`; };
+const local = (el, e) => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+const text = (x, y, t, c = 'ui-chart__tick', a = 'middle', more = '') => `<text x="${x}" y="${y}" class="${c}" text-anchor="${a}" ${more}>${esc(t)}</text>`;
+/* 14 stores, 2016 to 2026 */
+const Y0 = 2016, Y1 = 2026, B = ['Altona', 'Doncaster', 'Epping', 'Frankston', 'Preston', 'Brunswick', 'Carlton', 'Malvern', 'Richmond', 'Yarraville', 'Ballarat', 'Geelong', 'Mildura', 'Warrnambool'].map((n, j) => { const s = STORES.find((x) => x.name === n), years = [];
+  for (let y = Y0; y <= Y1; y++) { const k = (Y1 - y) / 10, w = Math.sin(j * 2.3 + y * 1.1) * .035 * Math.min(1, k * 4), dip = { 2020: [.52, .58, .86], 2021: [.7, .74, .97] }[y]?.[s.g] ?? 1, v = s.vis * (1 + [.32, -.12, -.52][s.g] * k + w) * dip, a = s.sale * (1 - [.26, .36, .3][s.g] * k - w * .6); years.push({ y, vis: v, sale: a, sum: v * s.buy / 100 * a * 360 / 1e6 }); } return { ...s, years }; });
+const at = (s, y) => { const i = clamp(Math.floor(y - Y0), 0, 9), t = y - Y0 - i, a = s.years[i], b = s.years[i + 1]; return { vis: a.vis + (b.vis - a.vis) * t, sale: a.sale + (b.sale - a.sale) * t, sum: a.sum + (b.sum - a.sum) * t }; };
+let W = 0, H = 0; const L = 48, T = 14, R = 14, BT = 46, XM = 1800, YL = 30, YH = 118;
+const X = (v) => L + v / XM * (W - L - R), Y = (v) => H - BT - (v - YL) / (YH - YL) * (H - T - BT), rad = (m) => Math.sqrt(m) * (W < 560 ? 6.6 : 11), mill = (m) => `$${m.toFixed(1)}m`;
+const frame = () => { let s = ''; for (let v = 40; v <= 100; v += 20) s += `<line class="ui-chart__grid" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/>${text(L - 8, Y(v) + 4, `$${v}`, 'ui-chart__tick', 'end')}`; for (let v = 0; v <= XM; v += W < 560 ? 600 : 300) s += text(X(v), H - BT + 18, whole(v)); return `${s}<line class="ui-chart__base" x1="${L}" x2="${W - R}" y1="${H - BT}" y2="${H - BT}"/>${text(W - R, H - 6, 'Visitors a day', 'ui-chart__label', 'end')}${text(L, T - 2, 'Average sale', 'ui-chart__label halo', 'start')}`; };
+/* ---- this option ---- */
+const plot = $('#plot'), svg = $('svg', plot), tip = $('.ui-chart__tip'), names = B.map((s) => s.name).sort(), get = (n) => B.find((s) => s.name === n) || null; let a = get('Geelong'), b = null, hot = null;
+$('#a').innerHTML = names.map((n) => `<option>${n}</option>`).join(''); $('#b').innerHTML = `<option value="">Nobody</option>${names.map((n) => `<option>${n}</option>`).join('')}`;
+const spots = (s) => s.years.map((d) => ({ s, d, x: X(d.vis), y: Y(d.sale) }));
+function trail(s, c) { const p = spots(s); let o = '', used = []; const free = (x, y) => used.every(([u, v]) => Math.abs(u - x) > 34 || Math.abs(v - y) > 15);
+  p.forEach((q, i) => { if (i) o += `<line class="seg ${c}" x1="${p[i - 1].x}" y1="${p[i - 1].y}" x2="${q.x}" y2="${q.y}" stroke-width="${1.5 + i * .3}" stroke-opacity="${.35 + i * .065}"/>`; });
+  const e = p[10], r = rad(e.d.sum); o += `<circle class="end ${c}" cx="${e.x}" cy="${e.y}" r="${r}"/>`; p.slice(0, 10).forEach((q, i) => { o += `<circle class="st ${c}${hot?.s === s && hot.i === i ? ' is-hot' : ''}" cx="${q.x}" cy="${q.y}" r="${hot?.s === s && hot.i === i ? 7 : 4.5}"/>`; });
+  const up = e.y - r - 10 > 24; o += text(clamp(e.x, L + 50, W - 52), up ? e.y - r - 8 : e.y + r + 18, `${s.name} 2026`, 'mark halo'); used.push([e.x, up ? e.y - r - 8 : e.y + r + 18]); [0, 4, 5, 2, 7].forEach((i) => { const q = p[i], ok = ([x, y]) => free(x, y) && Math.hypot(x - e.x, y - e.y) > r + 14 && p.every((z) => Math.abs(z.x - x) > 20 || Math.abs(z.y - y + 4) > 12), c2 = [[q.x, q.y + 20], [q.x, q.y - 11], [q.x + 27, q.y + 4], [q.x - 27, q.y + 4]].find(ok); if (c2) { const [x, y] = c2; used.push(c2); o += text(x, y, `${q.d.y}`, 'ui-chart__label halo'); } }); return o; }
+function draw() {
+  W = plot.clientWidth; H = plot.clientHeight; if (!W) return; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); let s = frame(); B.forEach((x) => { if (x !== a && x !== b) { const d = x.years[10]; s += `<circle class="o" cx="${X(d.vis)}" cy="${Y(d.sale)}" r="${rad(d.sum)}"/>`; } }); if (b) s += trail(b, 'ui-s2'); s += trail(a, 'ui-s1'); svg.innerHTML = s;
+  const f = a.years[0], l = a.years[10], w = (x, y) => y > x * 1.03 ? 'more' : y < x * .97 ? 'fewer' : 'as many'; $('#h').textContent = b ? `${a.name} and ${b.name} since 2016` : `${a.name}: ${w(f.vis, l.vis)} visitors${l.sale > f.sale ? `, each sale $${Math.round(l.sale - f.sale)} larger` : ''}`; $('#sub').textContent = 'One point per year. Grey: the other stores in 2026.';
+  const i = hot?.i ?? 10, q = hot ? spots(hot.s)[i] : null, d = (hot?.s || a).years[i]; plot.setAttribute('aria-valuenow', d.y); plot.setAttribute('aria-valuetext', `${(hot?.s || a).name} ${d.y}: ${whole(d.vis)} visitors a day, $${Math.round(d.sale)} average sale, ${mill(d.sum)} sold`);
+  if (q) tipAt(tip, q.x, q.y, W, H, `<b>${esc(q.s.name)}, ${q.d.y}</b><div class="ui-s0">Visitors a day<b>${whole(q.d.vis)}</b></div><div class="ui-s0">Average sale<b>$${Math.round(q.d.sale)}</b></div><div class="ui-s0">Sold<b>${mill(q.d.sum)}</b></div>`); else tip.hidden = true;
+}
+Object.entries({ role: 'slider', tabindex: 0, 'aria-label': 'Year on the trail', 'aria-valuemin': Y0, 'aria-valuemax': Y1 }).forEach(([k, v]) => plot.setAttribute(k, v));
+const go = (h) => { if (h?.s !== hot?.s || h?.i !== hot?.i) { hot = h; draw(); } }, near = (e) => { const [x, y] = local(plot, e); let best = null, d = 34; [a, b].filter(Boolean).forEach((s) => spots(s).forEach((q, i) => { const g = Math.hypot(q.x - x, q.y - y); if (g < d) { d = g; best = { s, i }; } })); return best; };
+const grey = (e) => { const [x, y] = local(plot, e); return B.filter((s) => s !== a && s !== b).map((s) => ({ s, d: s.years[10] })).sort((p, q) => p.d.sum - q.d.sum).find(({ d }) => Math.hypot(X(d.vis) - x, Y(d.sale) - y) <= Math.max(14, rad(d.sum)))?.s; };
+plot.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const n = near(e); plot.style.cursor = !n && grey(e) ? 'pointer' : ''; go(n); }); plot.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(null); });
+plot.addEventListener('click', (e) => { const n = near(e); if (n) return go(n); const s = grey(e); if (s) set(s, b); else go(null); }); plot.addEventListener('blur', () => go(null)); plot.addEventListener('focus', () => { if (plot.matches(':focus-visible')) go({ s: a, i: 10 }); });
+plot.addEventListener('keydown', (e) => { const h = hot || { s: a, i: 10 }, to = { ArrowRight: h.i + 1, ArrowUp: h.i + 1, ArrowLeft: h.i - 1, ArrowDown: h.i - 1, Home: 0, End: 10 }[e.key]; if (to !== undefined) { e.preventDefault(); go({ s: h.s, i: clamp(to, 0, 10) }); } else if (e.key === 'Enter' && b) go({ s: h.s === a ? b : a, i: h.i }); else if (e.key === 'Escape') go(null); });
+function set(x, y) { a = x; b = y === x ? null : y; hot = null; $('#a').value = a.name; $('#b').value = b ? b.name : ''; $$('#b option').forEach((o) => { o.disabled = o.value === a.name; }); draw(); }
+$('#a').onchange = (e) => set(get(e.target.value), b); $('#b').onchange = (e) => set(a, get(e.target.value));
+document.addEventListener('ui:state', () => { const s = ui.state; set(get(s === 'turned-back' ? 'Doncaster' : 'Geelong'), s === 'two-stores' ? get('Doncaster') : null); }); new ResizeObserver(draw).observe(plot);
+</script>
+</body>
+</html>

@@ -69,6 +69,7 @@ Three photos in a row, small photos of 68 px in the strip, which scrolls sideway
 
 - phone: Numbers on the photos in the picker, with the strip above the keyboard area.
 - tablet: Drag photos from the grid into the strip.
+- Equivalent to [Photo print kiosk](https://mj1618.github.io/handfeel-ux-atlas/index/types/self-service-kiosks/photo-print-kiosk.md) in Self-service kiosks: Scan a code to send photos from your phone, press the ones you want, pay and wait for the prints.
 
 ## Also consider
 

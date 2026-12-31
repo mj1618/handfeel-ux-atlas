@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press 1 phone menu (IVR)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.stage { min-height: 100vh; min-height: 100dvh; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 320px); gap: 24px 56px; justify-content: center; align-content: center; align-items: center; padding: 32px; }
+.scr { border: 1px solid var(--line-press); border-radius: 28px; padding: 28px; min-height: 540px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; background: var(--surface); }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.keys button { height: 76px; border: 1px solid var(--line-press); border-radius: 20px; background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-24); font-weight: var(--fw-medium); cursor: pointer; touch-action: manipulation; }
+.keys button:hover { background: var(--wash-1); } .keys button:active, .keys button.hit { background: var(--wash-3); }
+@media (max-width: 860px) { .stage { grid-template-columns: minmax(0, 440px); padding: 16px; gap: 16px; align-content: start; } .scr { min-height: 0; padding: 20px; border-radius: 20px; } .keys { gap: 8px; } .keys button { height: 56px; border-radius: 14px; } }
+.who { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.who b { font-size: var(--fs-16); } .hears { flex: 1; }
+.hears p { margin: 0 0 14px; font-size: var(--fs-16); line-height: 1.4; }
+.hears ol { list-style: none; margin: 0; padding: 0; }
+.hears li { display: grid; grid-template-columns: minmax(0, 1fr) 40px; gap: 12px; align-items: center; min-height: 48px; padding: 2px 12px; margin-inline: -12px; border-radius: var(--r-md); font-size: var(--fs-16); }
+.hears li b { font-size: var(--fs-24); text-align: right; }
+.hears .is-now { background: var(--wash-accent); }
+@media (max-width: 860px) { .hears li { min-height: 40px; } .hears p { margin-bottom: 8px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="scr" aria-label="The call">
+    <div class="who"><b>Northline Power</b><span class="ui-muted ui-num" id="time"></span></div>
+    <div class="hears" id="hears" aria-live="polite"></div>
+    <div class="ui-row"><button class="ui-btn ui-btn--danger ui-btn--lg" id="end"><i data-ui-icon="phone"></i><span>Hang up</span></button></div>
+  </section>
+  <section class="keys" id="keys" aria-label="Keypad"></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+function keypad(el, press) {
+  el.innerHTML = [...'123456789*0#'].map(k => `<button type="button" data-key="${k}" aria-label="${{ '*': 'Star', '#': 'Hash' }[k] || k}">${k}</button>`).join('');
+  el.addEventListener('click', e => { const b = e.target.closest('[data-key]'); if (b) press(b.dataset.key); });
+  addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey || e.key.length > 1) return; const b = $(`[data-key="${CSS.escape(e.key)}"]`, el); if (!b) return; e.preventDefault(); b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 140); press(e.key); });
+}
+const N = {
+  root: { say: 'Welcome to Northline Power.', o: [['a power cut', '1', 'cut'], ['bills and payments', '2', 'bill'], ['meter credit', '3', 'credit'], ['moving house', '4', 'move'], ['a person, at any time', '0', 'person']] },
+  cut: { say: 'We know about the power cut in Elm Street. It should be back by 4:30 pm.', o: [['a text when it is back', '1', 'text'], ['another street', '2', 'person'], ['the main menu', '#', 'root']] },
+  bill: { say: 'Your bill is $84.20. It is due on 12 January.', o: [['To pay by card', '1', 'paid'], ['more time to pay', '2', 'time'], ['the main menu', '#', 'root']] },
+  credit: { say: 'Your meter has $6.10 left. That is about two days.', o: [['To add $25', '1', 'added'], ['another amount', '2', 'person'], ['the main menu', '#', 'root']] },
+  move: { say: 'We need your new address, so a person takes this down.', o: [['a person', '0', 'person'], ['the main menu', '#', 'root']] },
+  person: { say: 'You are number 4 in the queue. It takes about 6 minutes.', o: [['To be rung back and keep your place', '1', 'ring'], ['the main menu', '#', 'root']], wait: 1 },
+  text: { say: 'Done. You get a text when Elm Street has power again.', o: [['the main menu', '#', 'root']] },
+  paid: { say: 'Thank you. $84.20 was taken from the card ending 4471.', o: [['the main menu', '#', 'root']] },
+  time: { say: 'Done. You now have until 26 January.', o: [['the main menu', '#', 'root']] },
+  added: { say: 'Done. $25 is on your meter.', o: [['the main menu', '#', 'root']] },
+  ring: { say: 'We ring you at about 1:46 pm. You can hang up now.', o: [['the main menu', '#', 'root']] } };
+let at, line, pre, quiet, sec, ended, tick = 0;
+function draw() {
+  const n = N[at];
+  $('#hears').innerHTML = ended ? `<p><b>Call ended</b></p>` : `<p class="${line < 0 ? 'ui-strong' : ''}">${pre ? `<b>${pre}</b> ` : ''}${n.say}</p><ol>${n.o.map((x, i) => `<li class="${i === line ? 'is-now' : ''}"><span>${x[0].startsWith('To ') ? x[0] : `For ${x[0]}`}, press</span><b>${x[1]}</b></li>`).join('')}</ol>`;
+  $('#end').className = `ui-btn ui-btn--lg ${ended ? 'ui-btn--primary' : 'ui-btn--danger'}`; $('#end span').textContent = ended ? 'Call again' : 'Hang up';
+}
+const mark = () => { $$('#hears li').forEach((l, i) => l.classList.toggle('is-now', i === line)); $('#hears p')?.classList.toggle('ui-strong', line < 0); };
+function go(n, p = '') { at = n; pre = p; line = -1; tick = 0; draw(); }
+function press(k) {
+  if (ended) return; const x = N[at].o.find(x => x[1] === k);
+  if (x) { quiet = 0; go(x[2]); } else if (k === '0' && at !== 'person') { quiet = 0; go('person'); } else if (k === '*') go(at); else if (k === '#') go('root'); else go(at, `There is no choice ${k} here.`);
+}
+keypad($('#keys'), press);
+$('#end').onclick = () => { ended = !ended; if (!ended) { sec = 0; quiet = 0; go('root'); } else draw(); };
+const clock = () => $('#time').textContent = ended ? '' : `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+setInterval(() => { if (ended || window.hf?.paused) return clock(); sec++; tick++; clock();
+  if (tick % 3 === 0 && line < N[at].o.length) { line++; mark(); }
+  if (line >= N[at].o.length && tick > N[at].o.length * 3 + 10 && !N[at].wait) { quiet++; if (quiet > 1) { quiet = 0; go('person', 'I put you through to a person.'); } else go(at, 'I did not hear a key.'); } }, 1000);
+document.addEventListener('ui:state', () => { const s = ui.state; ended = false; sec = 9; quiet = 0; go({ 'power-cut': 'cut', queue: 'person', bill: 'bill' }[s] || 'root', s === 'wrong-key' ? 'There is no choice 7 here.' : s === 'no-key' ? 'I did not hear a key.' : ''); if (s === 'default') { line = 1; tick = 6; mark(); } clock(); });
+</script>
+</body>
+</html>

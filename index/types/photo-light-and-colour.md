@@ -80,6 +80,6 @@ One slider clears mist and dull air. A second one says how far into the distance
 
 ## Often used with it
 
-[Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Personal photo libraries](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md), [Presets and copied settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/presets-and-copied-settings.md), [Photo sorting and keywords](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting.md), [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md)
+[Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Personal photo libraries](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md), [Presets and copied settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/presets-and-copied-settings.md), [Photo sorting and keywords](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting.md), [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md), [Raw photo developing](https://mj1618.github.io/handfeel-ux-atlas/index/types/raw-photo-developing.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=photo-light-and-colour. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour.json

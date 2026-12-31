@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI likeness alert: videos that may show your face</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.face { --dk: light-dark(var(--text), var(--bg)); display: block; width: 100%; height: 100%; }
+.face .room { fill: color-mix(in oklab, var(--c1) 22%, var(--surface)); } .face .room2 { fill: color-mix(in oklab, var(--c4) 30%, var(--surface)); } .face .room3 { fill: color-mix(in oklab, var(--c3) 45%, var(--surface)); } .face .shape { fill: color-mix(in oklab, var(--text) 9%, transparent); }
+.face .skin { fill: color-mix(in oklab, var(--c2) 44%, var(--surface)); } .face .shade { fill: color-mix(in oklab, var(--c2) 60%, var(--surface)); } .face .hair { fill: color-mix(in oklab, var(--c2) 22%, var(--dk)); } .face .hair2 { fill: color-mix(in oklab, var(--c4) 70%, var(--surface)); }
+.face .eye { fill: var(--dk); } .face .lip { fill: color-mix(in oklab, var(--bad) 60%, var(--c2)); } .face .brow { fill: none; stroke: var(--dk); stroke-width: 3; stroke-linecap: round; } .face .rim { fill: none; stroke: var(--dk); stroke-width: 2.5; }
+.face .top1 { fill: var(--c1); } .face .top2 { fill: var(--c6); } .face .top3 { fill: color-mix(in oklab, var(--text) 80%, var(--surface)); }
+body { background: var(--surface); } .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 32px 48px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; } .top h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .top h1:focus { outline: none; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; }
+.vid { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; } .box { position: absolute; left: 36%; top: 18%; width: 28%; height: 56%; border: 3px solid var(--surface); border-radius: var(--r-md); box-shadow: 0 0 0 1px var(--text), inset 0 0 0 1px var(--text); }
+.cap { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); max-width: 92%; padding: 4px 10px; border-radius: var(--r-sm); background: var(--text); color: var(--surface); font-size: var(--fs-14); line-height: 20px; text-align: center; width: max-content; }
+.play { display: flex; align-items: center; gap: 12px; margin-top: 8px; } .track { position: relative; flex: 1; height: 32px; min-width: 0; } .track input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .track span { position: absolute; top: 14px; height: 4px; border-radius: 2px; background: var(--line-press); pointer-events: none; } .track .all { inset-inline: 0; } .track .seen { background: var(--accent); height: 8px; top: 12px; } .track .at { width: 14px; height: 14px; margin-left: -7px; top: 9px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 2px var(--surface); } .track:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.about h2 { margin: 16px 0 2px; font-size: var(--fs-16); line-height: var(--lh-16); overflow-wrap: anywhere; } .about p { margin: 0; }
+.me { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; align-items: center; margin-bottom: 24px; } .me .ph { width: 88px; height: 88px; border-radius: var(--r-md); overflow: hidden; } .me p { margin: 0; }
+.q h2 { margin: 0 0 12px; font-size: var(--fs-20); line-height: 28px; } .q h2:focus { outline: none; } .q .ui-btn { margin-bottom: 8px; } .q .ui-btn--block { justify-content: center; } .q .ui-choices { margin-bottom: 20px; } .q .ui-help { margin: 12px 0 0; }
+.past { margin-top: 40px; } .past h2 { margin: 0 0 4px; font-size: var(--fs-16); line-height: var(--lh-16); } .past .ph { width: 72px; height: 42px; border-radius: var(--r-sm); overflow: hidden; flex: none; }
+@media (max-width: 860px) { .wrap { padding: 16px 16px 32px; } .top h1 { font-size: 22px; line-height: 28px; } .two { grid-template-columns: minmax(0, 1fr); gap: 16px; } .me { grid-template-columns: 48px minmax(0, 1fr); margin-bottom: 16px; } .me .ph { width: 48px; height: 48px; } .about h2 { margin-top: 8px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="top"><h1 id="ttl" tabindex="-1"></h1><button class="ui-btn ui-btn--ghost" id="manage"><i data-ui-icon="settings"></i>Face alerts are on</button></div>
+  <div class="two" id="two"><div><div class="vid" id="vid"></div><div class="play"><button class="ui-btn ui-btn--icon" id="pl" aria-label="Play"><i data-ui-icon="play"></i></button><div class="track" id="track"></div><span class="ui-small ui-num" id="clock"></span></div><div class="about" id="about"></div></div>
+    <aside><div class="me"><div class="ph" id="me"></div><p><b>You</b><br><span class="ui-small ui-muted">From your face check on 3 November</span></p></div><div class="q" id="q"></div></aside></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3 id="nt"></h3><p id="np"></p></div>
+  <section class="past" id="past" hidden><h2>Answered</h2><ul class="ui-list ui-list--flush" id="pl2"></ul></section>
+</main>
+<dialog class="ui-dialog" id="stop" aria-labelledby="stt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="stt">Turn off face alerts?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p>Your face data is deleted. You no longer see the videos we found. To turn alerts on again you repeat the face check.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep them on</button><button class="ui-btn ui-btn--danger" data-ui-close="off">Turn off and delete</button></div></dialog>
+<script>
+// A drawn person. o: room, top, hair2 (another person), glasses, open (mouth), turn (-1 to 1), x (place in the picture)
+const face = (o = {}) => { const t = (o.turn || 0) * 9, h = o.other ? 'hair2' : 'hair'; return `<svg class="face" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="${o.room || 'room'}" d="M-300 0h920v180h-920z"/><path class="shape" d="M22 24h54v80H22zM250 40h50v34h-50zM250 84h50v34h-50z"/><g transform="translate(${o.x || 0} 0)"><path class="${h}" d="${o.other ? 'M116 96c-8-70 96-70 88 0v50h-88z' : 'M112 92c-10-76 106-76 96 0 6 26 4 44-2 58h-92c-6-14-8-32-2-58z'}"/>${o.other ? '' : `<circle class="hair" cx="160" cy="22" r="17"/>`}<path class="shade" d="M146 112h28v34h-28z"/><path class="${o.top || 'top1'}" d="M88 180c2-30 24-42 58-46 6 12 22 12 28 0 34 4 56 16 58 46z"/><ellipse class="skin" cx="${160 + t / 2}" cy="84" rx="33" ry="41"/><path class="${h}" d="M126 80c-2-44 70-48 68 0-8-16-18-22-30-24-10 14-26 20-38 24z"/><g transform="translate(${t} 0)"><path class="brow" d="M140 74q7-5 13-1M167 73q7-4 13 1"/><circle class="eye" cx="147" cy="84" r="3.500"/><circle class="eye" cx="173" cy="84" r="3.500"/>${o.glasses ? '<circle class="rim" cx="147" cy="84" r="10"/><circle class="rim" cx="173" cy="84" r="10"/><path class="rim" d="M157 83h6"/>' : ''}<path class="shade" d="M158 88l-3 11h8z"/>${o.open ? '<ellipse class="lip" cx="160" cy="109" rx="8" ry="5.500"/>' : '<path class="lip" d="M149 106q11 9 22 0-11 4-22 0z"/>'}</g></g></svg>`; };
+const $ = id => document.getElementById(id), E = ui.escape, say = n => n >= 1000 ? Math.floor(n / 1000) + ',' + String(n % 1000).padStart(3, '0') : n;
+const V = [
+  { id: 1, t: 'Priya’s secret way to double your savings', ch: 'Smart Coin Daily', views: 18400, d: '26 December', len: 62, seen: [[8, 41]], o: { room: 'room2', top: 'top3' }, words: ['I put in 250 dollars and never looked back', 'Press the link under this video today', 'My followers get the first spots'] },
+  { id: 2, t: 'My honest review of the Glow Plus lamp', ch: 'Home Finds With Tess', views: 2310, d: '23 December', len: 45, seen: [[3, 20], [31, 40]], o: { room: 'room3', top: 'top2', turn: .6 }, words: ['This lamp changed how I draw', 'I use it every single night'] },
+  { id: 3, t: 'How I pack plates (studio visit)', ch: 'Raghunathan Pictures', views: 9120, d: '19 December', len: 80, seen: [[0, 74]], o: { room: 'room', top: 'top1' }, words: ['Stand plates on their edge, never flat', 'Then shake the box, gently'] },
+  { id: 4, t: 'Street interviews: what is on your desk?', ch: 'City Voices', views: 540, d: '17 December', len: 95, seen: [[52, 58]], o: { room: 'room3', top: 'top2', other: true }, unsure: true, words: ['Mostly pens, to be honest'] }];
+let left = V.map(v => v.id), past = [], at = 20, run = 0, step = 'ask', why = 'money';
+const v = () => V.find(x => x.id === left[0]), mm = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`; $('me').innerHTML = face({});
+const inSeen = () => v().seen.some(([a, b]) => at >= a && at <= b);
+function frame() { const x = v(), on = inSeen(); $('vid').innerHTML = face({ ...x.o, open: !!run && Math.floor(at * 3) % 2 }) + (on ? '<div class="box"></div>' : '') + `<div class="cap">${E(x.words[Math.floor(at / 11) % x.words.length])}</div>`; $('clock').textContent = `${mm(at)} of ${mm(x.len)}`; const r = $('track').querySelector('input'); if (r) { r.value = at; r.setAttribute('aria-valuetext', `${mm(at)}, ${on ? 'face marked' : 'no face marked'}`); $('track').querySelector('.at').style.left = at / x.len * 100 + '%'; } }
+function stop() { clearInterval(run); run = 0; const b = $('pl'); if (b.getAttribute('aria-label') !== 'Play') { b.setAttribute('aria-label', 'Play'); b.innerHTML = ui.icon('play'); } }
+$('pl').onclick = () => { if (run) { stop(); frame(); return; } $('pl').setAttribute('aria-label', 'Pause'); $('pl').innerHTML = ui.icon('pause'); run = setInterval(() => { if (hf.paused) return; at += .25; if (at >= v().len) { at = v().seen[0][0]; stop(); } frame(); }, 250); };
+$('track').addEventListener('input', e => { at = +e.target.value; frame(); });
+function load() { stop(); const x = v(); if (!x) return; at = x.seen[0][0] + 2; $('track').innerHTML = `<input type="range" min="0" max="${x.len}" aria-label="Place in the video"><span class="all"></span>${x.seen.map(([a, b]) => `<span class="seen" style="left:${a / x.len * 100}%;width:${(b - a) / x.len * 100}%"></span>`).join('')}<span class="at"></span>`; $('about').innerHTML = `<h2>${E(x.t)}</h2><p class="ui-muted">${E(x.ch)}, ${say(x.views)} views, ${x.d}</p>`; frame(); }
+const REASONS = [['money', 'It asks for money or sells something'], ['words', 'It says things I never said'], ['sexual', 'It is sexual or humiliating'], ['joke', 'It is a joke or a parody']];
+function ask(focus) { const x = v(), q = $('q'); if (step === 'ask') q.innerHTML = `<h2 id="qh" tabindex="-1">${x.unsure ? 'Is this you at all?' : 'Is this really you?'}</h2>${x.unsure ? '<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-a="not">No, somebody else</button><button class="ui-btn ui-btn--lg ui-btn--block" data-a="fake">A fake of me</button>' : '<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-a="fake">No, it is a fake</button>'}<button class="ui-btn ui-btn--lg ui-btn--block" data-a="real">Yes, a real video of me</button>${x.unsure ? '' : '<button class="ui-btn ui-btn--ghost ui-btn--block" data-a="not">Somebody else</button>'}`;
+  else q.innerHTML = `<h2 id="qh" tabindex="-1">What is wrong with it?</h2><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="qh">${REASONS.map(([k, t]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="${k}"${k === why ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-a="send">Report this video</button><button class="ui-btn ui-btn--ghost ui-btn--block" data-a="back">Back</button><p class="ui-help" id="hint"></p>`, hint();
+  if (focus) $('qh').focus({ preventScroll: true }); }
+const hint = () => { $('hint').textContent = why === 'joke' ? 'Jokes and parody are often allowed to stay.' : 'The channel does not see who reported it.'; };
+$('q').addEventListener('change', e => { why = e.target.value; hint(); });
+function all(focus) { const n = left.length; $('ttl').textContent = n ? `${n} ${n === 1 ? 'video' : 'videos'} may show your face` : 'Videos with your face'; $('two').hidden = !n; $('none').hidden = !!n;
+  if (!n) { stop(); $('nt').textContent = past.length ? 'All videos are answered' : 'No videos found'; $('np').textContent = past.length ? 'You get a message when a new one turns up.' : 'That is normal in the first weeks. We look at every new public video.'; }
+  $('past').hidden = !past.length; $('pl2').innerHTML = past.map(p => { const x = V.find(y => y.id === p.id); return `<li class="ui-list__row"><span class="ph">${face(x.o)}</span><span class="ui-two"><span>${E(x.t)}</span><small>${p.text}</small></span>${p.final ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-u="${p.id}">Undo<span class="ui-sr"> ${E(x.t)}</span></button>`}</li>`; }).join('');
+  if (n) { load(); ask(); } if (focus) { $('ttl').focus({ preventScroll: true }); scrollTo(0, 0); } }
+const TEXT = { fake: 'Reported today, no decision yet', real: 'A real video of you', not: 'Somebody else' };
+function answer(k) { past.unshift({ id: left.shift(), text: TEXT[k] }); step = 'ask'; why = 'money'; all(true); if (left.length) ui.settle($('q')); ui.toast(k === 'fake' ? 'Reported. We tell you what is decided' : k === 'real' ? 'Kept as a real video of you' : 'Thanks, we learn from this'); }
+$('q').addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; if (a === 'fake') { step = 'why'; ask(true); ui.settle($('q')); } else if (a === 'back') { step = 'ask'; ask(true); ui.settle($('q')); } else answer(a === 'send' ? 'fake' : a); });
+$('pl2').addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (!b) return; const id = +b.dataset.u; past = past.filter(p => p.id !== id); left.unshift(id); all(true); });
+$('manage').onclick = () => { if ($('manage').dataset.off) { ui.toast('This would open the face check'); return; } ui.open('stop', $('manage')); };
+$('stop').addEventListener('close', () => { if ($('stop').returnValue === 'off') { left = []; past = []; all(); $('nt').textContent = 'Face alerts are off'; $('np').textContent = 'Your face data was deleted.'; $('manage').dataset.off = 1; $('manage').textContent = 'Turn on face alerts'; } });
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'what-is-wrong') step = 'why'; if (s === 'not-sure') left = [4]; if (s === 'reported') { past = [{ id: 1, text: 'Removed on 27 December', final: true }, { id: 2, text: 'Reported 26 December, no decision yet' }]; left = [3, 4]; } if (s === 'none') left = []; all(); });
+</script>
+</body>
+</html>

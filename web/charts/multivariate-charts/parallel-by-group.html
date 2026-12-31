@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parallel coordinates coloured by group</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } [hidden] { display: none !important; }
+.demo { max-width: 1040px; margin: 0 auto; padding: 28px 32px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; } .demo > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; } .head > div:first-child { flex: 1 1 320px; min-width: 0; } h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; } .fine { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .plot { position: relative; user-select: none; -webkit-user-select: none; border-radius: var(--r-sm); } .plot > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; } .mark { font: var(--fw-strong) 13px var(--font-ui); fill: var(--text); font-variant-numeric: tabular-nums; } .ui-chart__tip { z-index: 3; max-width: min(240px, calc(100% - 8px)); }
+.key { display: flex; flex-wrap: wrap; gap: 8px; } .key i { width: 10px; height: 10px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1.5px var(--line-field); } .key [aria-pressed="true"] i { background: var(--_s); box-shadow: none; }
+@media (max-width: 640px) { .demo { padding: 20px 16px 32px; } }
+/* ---- this option ---- */
+.plot { height: 440px; touch-action: pan-y; } .band { fill: var(--_s); opacity: .16; } .mid { fill: none; stroke: var(--_s); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; } .one { fill: none; stroke: var(--_s); stroke-width: 1.25; opacity: .5; } .is-pale { opacity: .12; } .pt { fill: var(--_s); stroke: var(--surface); stroke-width: 2; } .now { stroke: var(--text); stroke-width: 1.5; }
+@media (max-width: 660px) { .plot { height: 560px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="h"></h1><p class="fine" id="sub"></p></div><div class="tools"><span class="ui-segment" id="view" role="group" aria-label="Show"><button type="button" data-value="mid" aria-pressed="true">Middle half</button><button type="button" data-value="all" aria-pressed="false">Every store</button></span></div></header>
+  <div class="key" id="key" role="group" aria-label="Groups shown"></div>
+  <div class="plot" id="plot"><svg aria-hidden="true"></svg><div class="ui-chart__tip" hidden></div></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+/* 36 stores of one homeware chain, the same in every option */
+const GROUPS = ['Shopping centre', 'High street', 'Retail park'], MANY = ['Shopping centres', 'High streets', 'Retail parks'], whole = (n) => Math.round(n).toLocaleString('en-AU'), pc = (n) => `${n.toFixed(1)}%`;
+const M = { vis: { name: 'Visitors a day', lo: 0, hi: 1600, f: whole }, buy: { name: 'Visitors who buy', lo: 10, hi: 60, f: (n) => `${Math.round(n)}%` }, sale: { name: 'Average sale', lo: 30, hi: 130, f: (n) => `$${Math.round(n)}` }, ret: { name: 'Returned', lo: 2, hi: 14, f: pc }, staff: { name: 'Staff cost', lo: 10, hi: 28, f: pc }, mar: { name: 'Profit margin', lo: 0, hi: 16, f: pc } };
+const margin = (v, s) => { const a = v / 1600, b = (s - 30) / 100; return -5 + 36 * (1 - Math.exp(-2.4 * a)) * (1 - Math.exp(-1.8 * (b + .25))) - 4 * a * a; };
+const STORES = (() => { let q = 20261228; const r = () => { q = (q * 1664525 + 1013904223) >>> 0; return q / 4294967296; }, n = (m, d) => m + d * (r() + r() + r() - 1.5) * 1.5;
+  const base = [[1080, 230, 22, 4, 49, 9, 7.6, 1.5, 17.5, 2], [540, 170, 31, 5, 63, 11, 5, 1.2, 21.5, 2.4], [400, 130, 43, 6, 95, 14, 9.2, 1.7, 14, 1.6]], names = ['Altona Bundoora Carnegie Doncaster Epping Frankston Glenroy Keysborough Lalor Mentone Nunawading Preston', 'Brunswick Carlton Fitzroy Hampton Kew Malvern Northcote Prahran Richmond Seddon Williamstown Yarraville', 'Ballarat Bendigo Cranbourne Dandenong Geelong Hoppers_Crossing Melton Mildura Pakenham Shepparton Traralgon Warrnambool'];
+  return names.flatMap((l, g) => l.split(' ').map((name) => { const b = base[g], s = { name: name.replace('_', ' '), g, vis: Math.round(n(b[0], b[1])), buy: n(b[2], b[3]), sale: n(b[4], b[5]), ret: n(b[6], b[7]), staff: n(b[8], b[9]) }; s.mar = clamp(margin(s.vis, s.sale) + n(0, .9), .6, 15.4); return s; })); })();
+const tipAt = (tip, x, y, W, H, html) => { tip.hidden = false; tip.innerHTML = html; const w = tip.offsetWidth, h = tip.offsetHeight; tip.style.left = `${clamp(x + 14 + w > W ? x - w - 14 : x + 14, 0, Math.max(0, W - w))}px`; tip.style.top = `${clamp(y - h - 10 < 0 ? y + 14 : y - h - 10, 0, Math.max(0, H - h))}px`; };
+const local = (el, e) => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+const text = (x, y, t, c = 'ui-chart__tick', a = 'middle', more = '') => `<text x="${x}" y="${y}" class="${c}" text-anchor="${a}" ${more}>${esc(t)}</text>`;
+/* one scale per measure: upright side by side, or lying below each other on a narrow screen */
+let W = 0, H = 0, up = true, order = ['vis', 'buy', 'sale', 'ret', 'staff', 'mar'], flip = {};
+const PAD = { l: 62, r: 62, t: 62, b: 26 };
+const unit = (k, v) => { const u = clamp((v - M[k].lo) / (M[k].hi - M[k].lo), 0, 1); return flip[k] ? 1 - u : u; }, value = (k, u) => M[k].lo + (flip[k] ? 1 - u : u) * (M[k].hi - M[k].lo);
+const cross = (i) => up ? PAD.l + i * (W - PAD.l - PAD.r) / (order.length - 1) : 46 + i * (H - 76) / (order.length - 1), along = (u) => up ? H - PAD.b - u * (H - PAD.t - PAD.b) : 14 + u * (W - 28), pt = (i, u) => up ? [cross(i), along(u)] : [along(u), cross(i)];
+const measure = (el) => { W = el.clientWidth; H = el.clientHeight; up = W >= 620; $('svg', el).setAttribute('viewBox', `0 0 ${W} ${H}`); };
+const lineOf = (s) => order.map((k, i) => pt(i, unit(k, s[k]))), pathOf = (p) => `M${p.map((q) => q.map((n) => n.toFixed(1)).join(' ')).join('L')}`;
+const axes = () => order.map((k, i) => { const [x1, y1] = pt(i, 0), [x2, y2] = pt(i, 1), a = M[k].f(value(k, 0)), b = M[k].f(value(k, 1)); return `<line class="ui-chart__base" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>${up ? text(x1, y1 + 18, a) + text(x2, y2 - 10, b) : text(x1 - 8, y1 + 23, a, 'ui-chart__tick halo', 'start') + text(x2 + 8, y2 + 23, b, 'ui-chart__tick halo', 'end')}`; }).join('');
+const titles = () => order.map((k, i) => { const [x, y] = pt(i, up ? 1 : 0); return up ? text(x, 20, M[k].name, 'mark') : text(6, y - 12, M[k].name, 'mark halo', 'start'); }).join('');
+/* ---- this option ---- */
+const plot = $('#plot'), svg = $('svg', plot), tip = $('.ui-chart__tip'); let view = 'mid', on = [0, 1, 2], seen = null;
+const q = (g, k, p) => { const a = STORES.filter((s) => s.g === g).map((s) => s[k]).sort((x, y) => x - y), i = p * (a.length - 1), f = Math.floor(i); return a[f] + (a[Math.min(f + 1, a.length - 1)] - a[f]) * (i - f); };
+$('#key').innerHTML = MANY.map((n, g) => `<button type="button" class="ui-btn ui-btn--sm ui-s${g + 1}" aria-pressed="true" data-g="${g}"><i></i>${n} <span class="fine">12</span></button>`).join('');
+const LINE = ['Shopping centres: most visitors, smallest sale, best margin', 'High streets: fewest returns, highest staff cost', 'Retail parks: few visitors, but more buy and spend more'];
+function draw() {
+  if (!plot.clientWidth) return; measure(plot); let s = axes();
+  if (seen !== null) { const [x1, y1] = pt(seen, 0), [x2, y2] = pt(seen, 1); s += `<line class="now" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; }
+  on.forEach((g) => { const c = `ui-s${g + 1}`, at = (p) => order.map((k, i) => pt(i, unit(k, q(g, k, p)))); if (view === 'mid') s += `<path class="band ${c}" d="${pathOf(at(.75).concat(at(.25).reverse()))}Z"/>`; else STORES.filter((x) => x.g === g).forEach((x) => { s += `<path class="one ${c}" d="${pathOf(lineOf(x))}"/>`; }); });
+  on.forEach((g) => { const c = `ui-s${g + 1}`, p = order.map((k, i) => pt(i, unit(k, q(g, k, .5)))); s += `<path class="mid ${c}" d="${pathOf(p)}"/>${p.map(([x, y], i) => `<circle class="pt ${c}" cx="${x}" cy="${y}" r="${i === seen ? 7 : 5}"/>`).join('')}`; });
+  svg.innerHTML = s + titles(); $('#h').textContent = on.length === 1 ? LINE[on[0]] : 'Shopping centres have the best margin with the smallest sale'; $('#sub').textContent = view === 'mid' ? 'Line: the middle store of each group. Band: half of its stores.' : 'Thick line: the middle store. Thin lines: every store.';
+  $$('#key button').forEach((b) => b.setAttribute('aria-pressed', String(on.includes(+b.dataset.g)))); $$('#view button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === view)));
+  const i = seen ?? 0, k = order[i], said = on.map((g) => `${MANY[g]} ${M[k].f(q(g, k, .5))}`).join(', '); plot.setAttribute('aria-valuenow', i + 1); plot.setAttribute('aria-valuetext', `${M[k].name}: ${said}`);
+  if (seen === null) tip.hidden = true; else { const [x, y] = pt(seen, up ? .5 : .5); tipAt(tip, x, up ? H / 2 : y - 4, W, H, `<b>${M[k].name}</b>${on.map((g) => `<div class="ui-s${g + 1}">${MANY[g]}<b>${M[k].f(q(g, k, .5))}</b></div>`).join('')}`); }
+}
+Object.entries({ role: 'slider', tabindex: 0, 'aria-label': 'Middle values, measure by measure', 'aria-valuemin': 1, 'aria-valuemax': 6 }).forEach(([a, v]) => plot.setAttribute(a, v));
+const go = (i) => { if (i !== seen) { seen = i; draw(); } }, find = (e) => { const [x, y] = local(plot, e), p = up ? x : y; let b = 0; order.forEach((_, i) => { if (Math.abs(cross(i) - p) < Math.abs(cross(b) - p)) b = i; }); return b; };
+plot.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') go(find(e)); }); plot.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(null); }); plot.addEventListener('click', (e) => go(find(e))); plot.addEventListener('blur', () => go(null)); plot.addEventListener('focus', () => { if (plot.matches(':focus-visible')) go(0); });
+plot.addEventListener('keydown', (e) => { const i = seen ?? 0, to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: 5 }[e.key]; if (to !== undefined) { e.preventDefault(); go(clamp(to, 0, 5)); } else if (e.key === 'Escape') go(null); });
+$('#key').addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (!b) return; const g = +b.dataset.g; on = on.length === 3 ? [g] : on.includes(g) ? on.filter((x) => x !== g) : [...on, g].sort(); if (!on.length) on = [0, 1, 2]; draw(); ui.say(`Shown: ${on.map((x) => MANY[x]).join(', ')}`); });
+$('#view').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
+document.addEventListener('ui:state', () => { view = ui.state === 'every-store' ? 'all' : 'mid'; on = ui.state === 'one-group' ? [2] : [0, 1, 2]; seen = null; draw(); }); new ResizeObserver(draw).observe(plot);
+</script>
+</body>
+</html>

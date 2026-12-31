@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class points</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { background: var(--bg); }
+  .board { min-height: 100%; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-5) var(--sp-8) var(--sp-6); box-sizing: border-box; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); min-height: 36px; } .top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-3); } .muted { color: var(--text-muted); }
+  @media (max-width: 640px) { .board { padding: var(--sp-4); } }
+  /* this option */
+  .goal { display: flex; align-items: center; gap: var(--sp-4); flex: 1 1 320px; } .goal .ui-progress { flex: 1; max-width: 420px; } .goal h1 { white-space: nowrap; } .right { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .kids { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-3); } .kid { position: relative; display: grid; place-content: center; justify-items: center; gap: var(--sp-1); min-height: 92px; padding: var(--sp-2); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: 600 clamp(16px, 1.65vw, 26px)/1.2 var(--font-ui); letter-spacing: -.01em; cursor: pointer; overflow-wrap: anywhere; } .kid:hover { background: var(--wash-1); } .kid[aria-pressed=true], .kid[aria-expanded=true] { border-color: var(--accent); background: var(--wash-accent); box-shadow: 0 0 0 1px var(--accent); }
+  .kid span { font-size: var(--fs-16); font-weight: 400; color: var(--text-muted); font-variant-numeric: tabular-nums; } .kid.is-away { border-style: dashed; color: var(--text-muted); font-weight: 400; background: none; } .plus { position: absolute; top: 6px; right: 10px; color: var(--accent); font-weight: 700; font-size: 22px; animation: up 1.4s both; } @keyframes up { from { opacity: 0; transform: translateY(14px); } 15%, 70% { opacity: 1; transform: none; } to { opacity: 0; } }
+  .ui-menu .n { min-width: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) { .kids { grid-template-columns: repeat(4, minmax(0, 1fr)); } } @media (max-width: 640px) { .kids { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); } .kid { min-height: 72px; } .goal h1 { white-space: normal; } .goal { flex: 1 1 100%; min-width: 0; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); } .goal .ui-progress { flex: 1 1 100%; } .foot2 { position: sticky; bottom: 0; background: var(--bg); padding-block: var(--sp-3); margin-bottom: calc(-1 * var(--sp-4)); } }
+</style>
+</head>
+<body>
+<main class="board">
+  <header class="top"><div class="goal"><h1 id="t"></h1><progress class="ui-progress ui-progress--thick" id="bar" max="60" value="0" aria-label="Points of the class"></progress></div><div class="right"><button class="ui-btn ui-btn--ghost" id="show" aria-pressed="false"><i data-ui-icon="eye"></i><span>Show points of each child</span></button></div></header>
+  <div class="kids" id="kids"></div>
+  <footer class="bar foot2"><button class="ui-btn ui-btn--lg" id="many">Pick several</button><button class="ui-btn ui-btn--lg" id="all">Whole class</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="give" hidden></button></footer>
+</main>
+<div class="ui-menu ui-menu--sheet" id="why" popover aria-label="Give a point for"><div class="ui-menu__label" id="who"></div><div id="list"></div></div>
+
+<script>
+  /* One invented class for every option: 4B, 24 children, on the screen at the front of the room. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const CLASS = ['Aaliyah', 'Ben', 'Chiara', 'Dev', 'Ella R.', 'Ella W.', 'Finn', 'Grace', 'Hamza', 'Isla', 'Jonah', 'Kiri', 'Leo', 'Maya', 'Noah', 'Olive', 'Priya', 'Quentin', 'Rosa', 'Sam', 'Tariq', 'Uma', 'Violet', 'Maximilian'];
+  const mix = (list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  /* this option */
+  const GOAL = 60, WHY = [['Helped somebody', 1], ['Kept trying', 1], ['Asked a good question', 1], ['Ready on time', 1], ['Off task', -1]]; let kids = {}, several = false, chosen = new Set(), visible = false, forWhom = [], goal = GOAL;
+  const away = (n) => n === 'Tariq', here = CLASS.filter((n) => !away(n)), total = () => Object.values(kids).reduce((s, x) => s + x, 0), menu = $('#why');
+  const say = (l) => (l.length === here.length ? 'Whole class' : l.length > 2 ? `${l.length} children` : l.join(' and '));
+  function build() { $('#kids').innerHTML = CLASS.map((n) => (away(n) ? `<div class="kid is-away">${esc(n)}<span>Not here</span></div>` : `<button type="button" class="kid" data-k="${esc(n)}">${esc(n)}<span hidden></span></button>`)).join(''); $('#list').innerHTML = WHY.map(([t, p], i) => `${p < 0 ? '<div class="ui-menu__sep"></div>' : ''}<button class="ui-menu__item" data-w="${i}"><b class="n">${p > 0 ? '+1' : '−1'}</b><span>${t}</span></button>`).join(''); words(); }
+  function words() {
+    const n = total(), done = n >= goal; $('#t').textContent = done ? `${n} points: extra playtime on Friday` : `${goal - n} more points to extra playtime`; $('#bar').max = goal; $('#bar').value = Math.min(n, goal); $$('.kid[data-k]').forEach((b) => { const k = b.dataset.k, s = $('span:not(.plus)', b); s.hidden = !visible; s.textContent = `${kids[k]} ${kids[k] === 1 ? 'point' : 'points'}`; if (several) b.setAttribute('aria-pressed', String(chosen.has(k))); else b.removeAttribute('aria-pressed'); });
+    $('#show span').textContent = visible ? 'Hide points of each child' : 'Show points of each child'; $('#show').setAttribute('aria-pressed', String(visible)); $('#many').textContent = several ? 'Cancel' : 'Pick several'; $('#all').hidden = several; $('#give').hidden = !several; $('#give').disabled = !chosen.size; $('#give').textContent = chosen.size ? `Give to ${chosen.size}` : 'Press the names';
+  }
+  const ask = (l, by) => { forWhom = l; $('#who').textContent = say(l); ui.show(menu, by); };
+  $('#kids').addEventListener('click', (e) => { const b = e.target.closest('.kid[data-k]'); if (!b) return; const k = b.dataset.k; if (several) { if (chosen.has(k)) chosen.delete(k); else chosen.add(k); words(); } else ask([k], b); });
+  $('#many').addEventListener('click', () => { several = !several; chosen.clear(); words(); }); $('#all').addEventListener('click', (e) => ask([...here], e.currentTarget)); $('#give').addEventListener('click', (e) => ask([...chosen], e.currentTarget)); $('#show').addEventListener('click', () => { visible = !visible; words(); });
+  /* A point goes up on the tile. A point taken away is shown only in the message, not on the child. */
+  menu.addEventListener('click', (e) => { const w = e.target.closest('[data-w]'); if (!w) return; const [text, p] = WHY[+w.dataset.w], l = forWhom, was = { ...kids }; ui.hide(menu); l.forEach((k) => { kids[k] = Math.max(0, kids[k] + p); }); several = false; chosen.clear(); words(); if (p > 0) l.forEach((k) => { const b = $(`.kid[data-k="${CSS.escape(k)}"]`); $('.plus', b)?.remove(); b.insertAdjacentHTML('beforeend', '<b class="plus" aria-hidden="true">+1</b>'); setTimeout(() => $('.plus', b)?.remove(), 1500); }); ui.toast(p > 0 ? `${say(l)}: ${text.toLowerCase()}` : `${say(l)}: one point less`, { action: 'Undo', onAction() { kids = was; words(); } }); });
+  document.addEventListener('ui:state', () => { const s = ui.state; kids = Object.fromEntries(CLASS.map((n, i) => [n, away(n) ? 0 : (i * 7 + 3) % 5])); goal = s === 'goal-reached' ? total() : GOAL; several = s === 'several'; chosen = new Set(several ? ['Chiara', 'Finn', 'Olive'] : []); visible = s === 'points-shown'; build(); if (s === 'reasons') requestAnimationFrame(() => $('.kid[data-k="Grace"]').click()); });
+</script>
+</body>
+</html>

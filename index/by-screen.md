@@ -49,6 +49,8 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - game-maps (world map; minimap): pan-and-zoom, touch-game-controls, skill-trees-and-game-shops
 - extension-and-add-on-panels (Extensions and add-ons inside another app; content script UI): side-panels, plugin-managers, connected-app-access, integrations
 - game-gear-and-crafting (equipment screen; paper doll): skill-trees-and-game-shops, virtual-tabletops, comparisons
+- apps-for-young-children (Apps for children who cannot read yet; kids home with large tiles): parental-controls, timers-and-stopwatches, vocabulary-and-pronunciation
+- classroom-tools (visual timer; countdown for class): timers-and-stopwatches, score-keeping, lesson-notes-and-questions, parent-portals
 - trading-and-loot-in-games (container contents; storage transfer): skill-trees-and-game-shops, game-status-displays, playing-with-friends
 
 ## Settings
@@ -128,6 +130,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - meeting-controls (Waiting room, people, screen sharing and webinar controls; lobby): polls, meeting-notes, emoji-icon-pickers
 - add-friends (Finding and adding friends; friend requests): device-permission-prompts, message-threads
 - moderator-tools (Tools for a team of moderators; removal reasons): change-history, message-threads, triage-queues, permissions, team-members
+- dating-apps (Dating and meeting new people; dating profile editor): message-threads, location-sharing, meet-up-planning
 
 ## Projects
 
@@ -190,6 +193,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - giving-a-talk (Practise, give and hand out a talk; rehearse timings): printed-documents, video-recording
 - licence-and-certificate-checks (verify a document; license lookup): search-boxes, identity-checks, connect-and-verify, signature-requests, status-labels, imports-exports
 - code-sharing (Share code with others; gist): code-blocks, code-editors, share-dialogs
+- technical-schematics (P&ID editor; piping and instrumentation diagram): exact-drawing, drawing-aids, file-comparison, printed-documents
 - video-effects-and-green-screen (chroma key; green screen and background change): clip-speed-and-transitions, video-titles-and-captions, presets-and-copied-settings, automatic-video-cuts, export-presets
 
 ## Forms
@@ -231,6 +235,8 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - member-perks (Perks for paying members; swag bag): loyalty-cards, plan-pickers, ways-to-give
 - sports-predictions-and-bets (sportsbook; betting site): sports-fixtures, score-keeping, stacked-lists
 - product-passports-and-authenticity (Product passports and proof that it is real; digital product passport): parcel-tracking, repair-bookings, ingredients-and-nutrition, official-ratings, timelines, status-trackers, second-hand-shop-stock
+- self-checkout (SCO; self-service till): paying-in-person, loyalty-cards
+- self-service-kiosks (kiosk; touch screen terminal): paying-in-person, seat-maps, ticket-pickers, mobile-tickets, pickup-dropoff, ride-booking, print-orders
 
 ## CRM and support
 
@@ -247,6 +253,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - review-management (Answering the reviews you receive; customer reviews inbox): ratings, triage-queues, transactional-emails, campaigns, problem-reports
 - case-files (matter management; benefit case file): timelines, kanban, multi-step-forms, enquiry-forms, contracts, team-schedulers, permissions
 - insurance-agent-tools (broker dashboard; agency home): insurance-and-loans, sales-targets, claims-and-incidents, comparisons
+- phone-menus (Phone menus and getting through to a person; IVR): call-centre, chat-widgets
 
 ## Calendar and booking
 

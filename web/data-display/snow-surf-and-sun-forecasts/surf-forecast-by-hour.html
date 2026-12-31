@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surf forecast in coloured hours</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); font-size: var(--fs-14); line-height: var(--lh-14); }
+  h1, h2, h3, p, figure { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); }
+  .box { max-width: 1080px; margin: 0 auto; padding: 28px 32px; display: grid; gap: 20px; } .box > * { min-width: 0; }
+  @media (max-width: 859px) { .box { padding: 16px; gap: 16px; } h1 { font-size: 22px; } }
+  .top h1 { font-size: 32px; line-height: 38px; } .top p { color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; margin-top: 4px; }
+  .grid { display: grid; } .row, .axis, .more > div { display: grid; grid-template-columns: 158px minmax(0, 1fr); gap: 12px; align-items: center; } .cells { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 3px; } .axis { color: var(--text-muted); font-size: var(--fs-13); padding-bottom: 6px; } .axis .cells span { text-align: center; }
+  .day { border-bottom: 1px solid var(--line); padding: 8px 0; } .row h2 { font-size: var(--fs-14); font-weight: var(--fw-strong); } .row h2 small { display: block; color: var(--text-muted); font-weight: 400; font-size: var(--fs-13); }
+  .h { height: 44px; border: 0; border-radius: 6px; font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; color: var(--text); padding: 0; } .r0, .r1 { background: var(--surface-2); color: var(--text-muted); } .r2 { background: color-mix(in oklab, var(--c4) 24%, var(--surface)); } .r3 { background: color-mix(in oklab, var(--good) 27%, var(--surface)); font-weight: var(--fw-strong); } .r4 { background: var(--good); color: var(--surface); font-weight: var(--fw-strong); } .h:hover { box-shadow: inset 0 0 0 2px var(--line-field); } .h[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); position: relative; z-index: 1; } .h:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .more { padding-top: 12px; display: grid; gap: 4px; } .more span { font-size: var(--fs-13); } .more .n { color: var(--text-muted); } .more .cells span { text-align: center; font-variant-numeric: tabular-nums; } .arr { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; } .more .on { font-weight: var(--fw-strong); } .more svg.t { display: block; width: 100%; height: 48px; overflow: visible; } .t .w { fill: color-mix(in oklab, var(--c1) 20%, var(--surface)); } .t .l { fill: none; stroke: var(--c1); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .why { padding: 10px 0 6px; } .key { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; color: var(--text-muted); font-size: var(--fs-13); } .key li { display: flex; gap: 8px; align-items: center; } .key i { width: 22px; height: 14px; border-radius: 4px; }
+  @media (max-width: 859px) { .top h1 { font-size: 24px; line-height: 30px; } .row, .axis, .more > div { grid-template-columns: minmax(0, 1fr); gap: 4px; } .row h2 { display: flex; justify-content: space-between; gap: 10px; } .axis > span:first-child { display: none; } .h { height: 48px; font-size: var(--fs-13); } .more .kmh { display: none; } .cells { gap: 2px; } }
+</style>
+</head>
+<body>
+<main class="box">
+  <header class="top"><h1 id="say"></h1><p id="sub"></p></header>
+  <div><div class="axis" aria-hidden="true"><span>Wave height in m</span><div class="cells" id="axis"></div></div><div class="grid" id="grid"></div></div>
+  <ul class="key" aria-label="Colours"><li><i class="r1"></i>Poor</li><li><i class="r2"></i>Fair</li><li><i class="r3"></i>Good</li><li><i class="r4"></i>Very good</li><li>North Beach. Example data, not a real forecast.</li></ul>
+</main>
+<script>
+/* Example forecast for an invented coast: five days, 8 am to 4 pm. Swell in metres and seconds, wind in km/h with where it comes from. */
+const DAYS5 = [{ sw: [1.1, 1.3], s: 9, wind: [9, 26], from: [90, 200] }, { sw: [1.5, 1.8], s: 12, wind: [8, 14], from: [80, 110] }, { sw: [2.0, 2.4], s: 13, wind: [22, 38], from: [230, 260] }, { sw: [1.6, 1.3], s: 11, wind: [18, 12], from: [340, 20] }, { sw: [.6, .5], s: 7, wind: [10, 16], from: [100, 180] }], HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16], TODAY = ui.date.today(), WORD = ['Flat', 'Poor', 'Fair', 'Good', 'Very good'];
+const mix = (a, k) => a[0] + (a[1] - a[0]) * k, dname = (i, l) => { const d = ui.date.addDays(TODAY, i), n = ui.date.DAYS[d.getDay()]; return i === 0 ? 'Today' : i === 1 && l ? 'Tomorrow' : l ? n : n.slice(0, 3); }, hr = (h) => (h === 12 ? 'noon' : `${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}`);
+/* Example tide for an invented harbour: two highs and two lows a day, larger around full and new moon. Hours count from midnight today. */
+const LAG = 6.9, moonAge = (h) => ((ui.date.today().getTime() / 36e5 + h - Date.UTC(2000, 0, 6, 18, 14) / 36e5) / 24 % 29.530588 + 29.530588) % 29.530588, range = (h) => 1.95 + .75 * Math.cos(4 * Math.PI * (moonAge(h) - 1.8) / 29.530588), tide = (h) => 3.6 + range(h) * Math.cos(2 * Math.PI * (h - LAG) / 12.42);
+function turns(a, b) { const out = []; for (let n = Math.ceil((a - LAG) / 6.21); LAG + n * 6.21 < b; n++) { const h = LAG + n * 6.21; out.push({ h, high: n % 2 === 0, m: tide(h) }); } return out; }
+const hm = (h) => { let m = Math.round(((h % 24) + 24) % 24 * 60); if (m === 1440) m = 0; const k = Math.floor(m / 60); return `${k % 12 || 12}:${String(m % 60).padStart(2, '0')} ${k < 12 ? 'am' : 'pm'}`; }, lng = (h) => { const m = Math.round(h * 60), k = Math.floor(m / 60); return k ? `${k} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`; };
+
+const $ = (id) => document.getElementById(id); let pick = [0, 9], flat = false;
+/* the beach looks west: wind from the east blows off the land and keeps the waves clean */
+function at(i, h) { const d = DAYS5[i], k = (h - 8) / 8, m = flat ? .3 + i * .04 : mix(d.sw, k), w = Math.round(mix(d.wind, k)), f = mix(d.from, k), off = Math.cos((f - 90) * Math.PI / 180), td = tide(i * 24 + h); let p = m < .5 ? 0 : (m >= 1 ? 2 : 1) + (d.s >= 11 ? 1 : 0) + (off > .3 ? (w <= 20 ? 1 : 0) : w > 18 ? -2 : w > 12 ? -1 : 0) - (td > 5 || td < 1.5 ? 1 : 0); return { m, w, f, off, td, s: d.s, r: m < .5 ? 0 : Math.max(1, Math.min(4, p)) }; }
+function best(i) { let b = null; for (let a = 0; a < 9; a++) for (let z = a; z < 9; z++) { const rs = HOURS.slice(a, z + 1).map((h) => at(i, h).r), lo = Math.min(...rs); if (!b || lo > b.r || (lo === b.r && z - a > b.z - b.a)) b = { i, r: lo, a, z }; } return { ...b, from: HOURS[b.a], to: HOURS[b.z] + 1 }; }
+const span = (b) => `${hr(b.from).replace(/ (am|pm)$/, b.to !== 12 && (b.from < 12) === (b.to < 12) ? '' : ' $1')} to ${hr(b.to)}`, wind = (x) => (x.off > .3 ? 'off the land' : x.off < -.3 ? 'off the sea' : 'along the beach'), arrow = (f) => `<svg class="arr" viewBox="0 0 14 14" style="transform:rotate(${f + 180}deg)" aria-hidden="true"><path d="M7 1l4 5H8.2v7H5.8V6H3z" fill="currentColor"/></svg>`;
+function build() {
+  const all = DAYS5.map((_, i) => best(i)), top = all.reduce((a, b) => (b.r > a.r || (b.r === a.r && b.z - b.a > a.z - a.a) ? b : a)), x = at(top.i, top.from); $('say').textContent = top.r < 2 ? 'No good surf in the next five days' : `Best: ${dname(top.i, true).replace('Tomorrow', 'tomorrow').replace('Today', 'today')}, ${span(top)}`; $('sub').textContent = top.r < 2 ? 'Waves stay below half a metre.' : `${WORD[top.r]}. ${x.m.toFixed(1)} m waves every ${x.s} seconds, with a light wind ${wind(x)}.`;
+  $('axis').innerHTML = HOURS.map((h) => `<span>${innerWidth < 860 ? h % 12 || 12 : hr(h)}</span>`).join('');
+  $('grid').innerHTML = DAYS5.map((_, i) => `<section class="day"><div class="row"><h2>${dname(i, true)}<small>${all[i].r < 2 ? 'Nothing good' : `${WORD[all[i].r]}, ${span(all[i])}`}</small></h2><div class="cells">${HOURS.map((h) => { const c = at(i, h); return `<button type="button" class="h r${c.r}" data-i="${i}" data-h="${h}" aria-pressed="false" aria-label="${dname(i, true)} ${hr(h)}: ${WORD[c.r]}, ${c.m.toFixed(1)} metres">${c.m.toFixed(1)}</button>`; }).join('')}</div></div><div class="more" hidden></div></section>`).join(''); show();
+}
+function show() {
+  const [i, h] = pick, x = at(i, h); document.querySelectorAll('.h').forEach((b) => { const on = +b.dataset.i === i && +b.dataset.h === h; b.setAttribute('aria-pressed', on); b.tabIndex = on ? 0 : -1; });
+  document.querySelectorAll('.day').forEach((d, k) => { const m = d.querySelector('.more'); m.hidden = k !== i; if (k !== i) { m.innerHTML = ''; return; } let l = ''; for (let q = 0; q <= 90; q++) l += `${q ? 'L' : 'M'}${q * 10} ${(46 - tide(i * 24 + 7.5 + q / 10) * 7).toFixed(1)}`; const on = (z) => (z === h ? ' class="on"' : '');
+    m.innerHTML = `<div><span class="n">Wind, km/h</span><div class="cells">${HOURS.map((z) => { const c = at(i, z); return `<span${on(z)}>${arrow(c.f)} ${c.w}</span>`; }).join('')}</div></div><div><span class="n">Tide</span><svg class="t" viewBox="0 0 900 48" preserveAspectRatio="none" aria-hidden="true"><path class="w" d="${l}V48H0Z"/><path class="l" d="${l}"/><path d="M${(h - 7.5) * 100} 0V48" stroke="var(--text)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div><p class="why" aria-live="polite"><b>${WORD[x.r]} at ${hr(h)}.</b> Waves ${x.m.toFixed(1)} m, ${x.s} seconds apart. Wind ${x.w} km/h ${wind(x)}. Water ${x.td.toFixed(1)} m and ${tide(i * 24 + h + .1) > x.td ? 'rising' : 'falling'}.</p>`; });
+}
+$('grid').addEventListener('click', (e) => { const b = e.target.closest('.h'); if (b) { pick = [+b.dataset.i, +b.dataset.h]; show(); } });
+$('grid').addEventListener('keydown', (e) => { const d = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; if (!d || !e.target.closest('.h')) return; e.preventDefault(); pick = [Math.max(0, Math.min(4, pick[0] + d[0])), Math.max(8, Math.min(16, pick[1] + d[1]))]; show(); document.querySelector('.h[aria-pressed="true"]').focus(); });
+let wide = innerWidth < 860; addEventListener('resize', () => { if (wide !== innerWidth < 860) { wide = innerWidth < 860; build(); } });
+document.addEventListener('ui:state', () => { flat = ui.state === 'flat'; pick = ui.state === 'day-open' ? [2, 12] : [0, 9]; if (ui.state === 'default') { const b = best(1); pick = [1, b.from + 1]; } build(); }); build();
+</script>
+</body>
+</html>

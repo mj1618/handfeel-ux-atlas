@@ -73,3 +73,4 @@ Tools as a row under the plan. Placing works by pressing, moving by dragging.
 
 - [Panel schedule beside the plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/electrical-and-plumbing-plans/panel-schedule.md): Every circuit with its breaker and its load. Press one to see on the plan what it feeds.
 - [Diagram editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md): Let someone explain how something works, with shapes, lines and few words.
+- [Symbol chooser](https://mj1618.github.io/handfeel-ux-atlas/index/types/technical-schematics/symbol-chooser.md) in Technical schematics with standard signs: Search by name or purpose, see the symbol and the real part, then place it.

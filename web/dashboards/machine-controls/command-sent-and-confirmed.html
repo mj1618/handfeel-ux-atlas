@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command sent, waiting for the machine</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  main.ui-page { margin-inline: auto; } h1[tabindex]:focus { outline: 0; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; padding-top: 16px; border-top: 1px dashed var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+  .dot { flex: none; width: 18px; height: 18px; border: 3px solid var(--text-muted); border-radius: 50%; } .dot.is-on { border-color: var(--good); background: var(--good); } .dot.is-wait { border-style: dashed; border-color: var(--accent); } .dot.is-bad { border-color: var(--bad); background: var(--bad); border-radius: 3px; } .dot.is-warn { border-color: var(--warn); background: var(--warn); border-radius: 3px; }
+  .big { min-height: 56px; font-size: var(--fs-16); }
+  .box { display: grid; gap: 24px; padding: 28px; border: 1px solid var(--line); border-radius: var(--r-lg); } .box h1 { margin: 0; font-size: var(--fs-16); }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr); align-items: center; } .side { display: grid; gap: 4px; padding: 20px; border-radius: var(--r-lg); background: var(--surface-2); min-width: 0; } .side span { color: var(--text-muted); font-size: var(--fs-14); } .side b { display: flex; align-items: center; gap: 12px; font-size: var(--fs-24); line-height: 32px; } .side small { font-size: var(--fs-13); min-height: 20px; } .asked { background: none; box-shadow: inset 0 0 0 2px var(--line); } .asked.is-open { box-shadow: none; outline: 2px dashed var(--accent); outline-offset: -2px; }
+  .sign { justify-self: center; font-size: var(--fs-32); line-height: 1; color: var(--text-muted); } .sign .ui-spinner { display: block; }
+  .msg { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 0; min-height: 44px; font-size: var(--fs-16); } .msg p { margin: 0; flex: 1 1 280px; } .msg.is-bad p { color: var(--bad); font-weight: var(--fw-strong); } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 640px) { .box { padding: 16px; gap: 16px; } .pair { grid-template-columns: minmax(0, 1fr); justify-items: stretch; } .sign { padding: 6px 0; } .side { padding: 14px 16px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:760px">
+  <section class="box" aria-labelledby="nm">
+    <h1 id="nm">Water pump</h1>
+    <div class="pair"><div class="side asked" id="asked"><span>You asked for</span><b id="want"></b><small id="when"></small></div><div class="sign" id="sign" aria-hidden="true"></div><div class="side"><span>The pump is</span><b><i class="dot" id="dot"></i><span id="real" style="font:inherit;color:inherit"></span></b><small id="seen"></small></div></div>
+    <div class="msg" id="msg"><p role="status" id="say"></p><button class="ui-btn" id="again" hidden>Ask the pump again</button></div>
+    <div class="two"><button class="ui-btn big" id="start">Start</button><button class="ui-btn big" id="stop">Stop</button></div>
+  </section>
+  <div class="try">Try it: the next command <span class="ui-segment" role="group" aria-label="What happens to the next command" id="how"><button aria-pressed="true" data-value="works">Works</button><button aria-pressed="false" data-value="silent">Gets no answer</button><button aria-pressed="false" data-value="refused">Is refused</button></span></div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state, put = (el, t) => { if (el.textContent !== t) el.textContent = t; }, WORD = { on: 'Running', off: 'Stopped', '?': 'Not known' };
+  let real = S === 'done' ? 'on' : 'off', want = S === 'done' ? 'on' : null, phase = S === 'done' ? 'done' : 'idle', t0 = 0, timer, how = 'works', last = 'off';
+  const base = 10 * 3600 + 42 * 60 + 7, from = performance.now(), clock = () => { const s = base + Math.round((performance.now() - from) / 1000), h = Math.floor(s / 3600); return `${h % 12 || 12}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+  let sentAt = '10:41:58 am', seenAt = '10:42:07 am';
+  function paint() {
+    const wait = phase === 'sent' || phase === 'heard', secs = Math.floor((performance.now() - t0) / 1000), v = want === 'on' ? 'start' : 'stop';
+    put($('want'), want ? WORD[want] : 'Nothing yet'); put($('when'), want ? `Sent ${sentAt}` : ''); $('asked').classList.toggle('is-open', wait);
+    $('dot').className = `dot ${phase === 'heard' ? 'is-wait' : real === 'on' ? 'is-on' : real === '?' ? 'is-warn' : ''}`; put($('real'), phase === 'heard' ? (want === 'on' ? 'Starting' : 'Slowing down') : WORD[real]); put($('seen'), real === '?' ? `Last heard: ${WORD[last].toLowerCase()}, ${seenAt}` : `Told us at ${seenAt}`);
+    const sign = wait ? '<span class="ui-spinner"></span>' : !want ? '' : want === real ? '=' : '≠'; if ($('sign').innerHTML !== sign) $('sign').innerHTML = sign;
+    put($('say'), phase === 'sent' ? (secs < 3 ? 'Sent. Waiting for the pump to answer.' : 'Still waiting for the pump. It usually answers within 3 seconds.') : phase === 'heard' ? 'The pump has the command.' : phase === 'silent' ? 'No answer after 8 seconds. The pump may have done it or not.' : phase === 'refused' ? want === 'on' ? 'The pump refused to start: the tank is full.' : 'The pump refused to stop: somebody runs it by hand at the pump.' : phase === 'done' ? `Done. The pump says it is ${WORD[real].toLowerCase()}.` : phase === 'checked' ? `It did not ${v}. The pump is ${WORD[real].toLowerCase()}.` : 'Nothing is waiting.');
+    $('msg').classList.toggle('is-bad', ['silent', 'refused', 'checked'].includes(phase)); $('again').hidden = phase !== 'silent' && phase !== 'asking';
+    const now = wait ? want : real; $('start').setAttribute('aria-disabled', now === 'on'); $('stop').setAttribute('aria-disabled', now === 'off');
+  }
+  function send(v, still) {
+    clearInterval(timer); want = v; phase = 'sent'; t0 = performance.now(); sentAt = clock(); if (real === '?') real = last; last = real; const mine = how;
+    timer = setInterval(() => { const s = (performance.now() - t0) / 1000;
+      if (mine === 'works' && phase === 'sent' && s > (still ? 6 : 2.4)) { phase = 'heard'; seenAt = clock(); }
+      else if (phase === 'heard' && s > (still ? 8.4 : 4.6)) { real = want; phase = 'done'; seenAt = clock(); clearInterval(timer); }
+      else if (mine === 'refused' && s > 2) { phase = 'refused'; seenAt = clock(); clearInterval(timer); }
+      else if (mine === 'silent' && s > 8) { phase = 'silent'; last = real; real = '?'; clearInterval(timer); }
+      paint(); }, 200); paint();
+  }
+  $('start').onclick = (e) => { if (e.currentTarget.getAttribute('aria-disabled') !== 'true') send('on'); };
+  $('stop').onclick = (e) => { if (e.currentTarget.getAttribute('aria-disabled') !== 'true') send('off'); };
+  $('again').onclick = () => { const b = $('again'); if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); real = last; phase = 'checked'; seenAt = clock(); paint(); (want === 'on' ? $('start') : $('stop')).focus(); }, 1400); };
+  $('how').addEventListener('ui:change', (e) => { how = e.detail.value; });
+  if (S === 'default') send('on', true); else if (S === 'no-answer') { want = 'on'; phase = 'silent'; last = 'off'; real = '?'; paint(); } else if (S === 'refused') { want = 'on'; phase = 'refused'; paint(); } else paint();
+});
+</script>
+</body>
+</html>

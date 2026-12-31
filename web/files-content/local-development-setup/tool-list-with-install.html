@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command tools list with install and update</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; } .good { color: var(--good); } .bad { color: var(--bad); } .warn { color: var(--warn); } .nm { font-weight: var(--fw-strong); }
+.wrap { max-width: 880px; margin: 0 auto; padding: 40px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; } .wrap :is(div, section):empty { display: none; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rows { border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: 14px 0; }
+.out { margin: 0; padding: 12px 14px; max-height: 190px; overflow: auto; background: var(--surface-2); border-radius: var(--r-md); font: 400 13px/20px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+@media (max-width: 640px) { .wrap { padding: 24px 16px 96px; } h1 { font-size: 22px; line-height: 28px; } }
+/* ---- this option ---- */
+.t { display: grid; grid-template-columns: minmax(0, 1fr) 230px 104px; gap: 4px 24px; align-items: center; } .t > .acts { justify-content: flex-end; } .t .cmd { font-size: var(--fs-14); font-weight: var(--fw-strong); } .t .st { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.panel { grid-column: 1 / -1; display: grid; gap: 12px; margin: 10px 0 6px; padding: 16px; background: var(--surface-2); border-radius: var(--r-md); } .panel .out { background: var(--surface); }
+.g { display: grid; gap: 10px; } .g > h2 { color: var(--text); }
+@media (max-width: 640px) { .t { grid-template-columns: minmax(0, 1fr) auto; } .t .who { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 id="sum" tabindex="-1"></h1><p class="fine" id="sub"></p></div><button class="ui-btn" id="again"><i data-ui-icon="refresh"></i>Check again</button></header>
+  <div id="list" class="ui-stack ui-stack--lg"></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+/* draws a part again; the focus stays on the same control (data-f), or goes to the one named as next */
+function draw(el, html, next) {
+  const a = document.activeElement, had = el.contains(a) && a !== el, key = had ? a.id || a.dataset.f : ''; el.innerHTML = html; if (!had && !next) return;
+  const find = (k) => k && [...el.querySelectorAll('[id],[data-f]')].find((x) => (x.id || x.dataset.f) === k), to = (next && find(next)) || find(key); if (to) to.focus({ preventScroll: true });
+}
+const timers = new Set(), later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); return t; }, stopAll = () => { timers.forEach(clearTimeout); timers.clear(); };
+/* ---- this option ---- */
+const T = () => [
+  { id: 'pay', cmd: 'pay-cli', what: 'Sends test payments', st: 'missing', get: '3.2.0', run: 'npm install -g pay-cli' },
+  { id: 'node', cmd: 'node', what: 'Runs the shop', st: 'old', have: '18.19.0', need: '22', get: '22.12.0', run: 'version-manager install node 22' },
+  { id: 'git', cmd: 'git', what: 'Keeps the history of the code', st: 'ok', have: '2.47.1', path: '/usr/bin/git' },
+  { id: 'npm', cmd: 'npm', what: 'Installs packages', st: 'ok', have: '10.9.2', path: '/usr/local/bin/npm' },
+  { id: 'psql', cmd: 'psql', what: 'Talks to the database', st: 'ok', have: '16.4', newer: '16.6', get: '16.6', run: 'package-manager upgrade postgresql', path: '/opt/local/bin/psql' },
+  { id: 'ff', cmd: 'ffmpeg', what: 'Only for product videos', st: 'missing', opt: true, get: '7.1', run: 'package-manager install ffmpeg' }];
+let tools = T(), open = null, checked = 'just now';
+const plain = (t) => t.st === 'ok' || t.st === 'done';
+function status(t) {
+  if (t.st === 'check') return `<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Checking"></span><span class="fine">Checking</span>`;
+  if (t.st === 'run') return `<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Working"></span><span>${t.have ? 'Updating' : 'Installing'}</span>`;
+  if (t.st === 'missing') return t.opt ? '<span class="fine">Not found</span>' : '<span class="ui-badge ui-badge--bad">Not found</span>';
+  if (t.st === 'fail') return `<span class="ui-badge ui-badge--bad">Not ${t.have ? 'updated' : 'installed'}</span>`;
+  if (t.st === 'old') return `<span class="ui-badge ui-badge--warn">Too old</span><span class="fine">${t.have}, needs ${t.need}</span>`;
+  return `<span class="good">${icon('check', 'sm')}</span><span class="ui-num">${t.have}</span>${t.newer ? `<span class="fine">${t.newer} is out</span>` : ''}`;
+}
+function row(t, first) {
+  const word = t.have ? 'Update' : 'Install', can = ['missing', 'old', 'fail'].includes(t.st) || (t.st === 'ok' && t.newer), on = open === t.id;
+  const btn = t.st === 'run' ? `<button class="ui-btn" data-f="b-${t.id}" data-do="stop" aria-label="Stop ${t.cmd}">Stop</button>` : can ? `<button class="ui-btn ${first && !on ? 'ui-btn--primary' : t.newer || t.opt ? 'ui-btn--ghost' : ''}" data-f="b-${t.id}" data-do="open" aria-expanded="${on}" aria-label="${word} ${t.cmd}">${on ? 'Close' : word}</button>` : '';
+  const say = t.st === 'fail' ? `<div class="ui-alert ui-alert--bad">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">You may not write to the shared folder</p><p>Install it only for you instead. Nothing else changes.</p></div></div>` : '';
+  const panel = on && can ? `<div class="panel">${say}<p>${t.st === 'fail' ? 'This command does it:' : 'This command runs in your terminal:'}</p><div class="ui-code"><div class="ui-code__head">Terminal<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="${esc(t.run)}">Copy</button></div><pre tabindex="0"><code>${esc(t.run)}</code></pre></div><div class="acts"><button class="ui-btn ui-btn--primary" data-f="r-${t.id}" data-do="run">${t.st === 'fail' ? 'Try this one' : 'Run it'}</button><span class="fine">Did it yourself? Press Check again.</span></div></div>` : '';
+  return `<li class="t" data-id="${t.id}"><div class="who"><p class="cmd mono">${t.cmd}</p><p class="fine">${t.what}${t.path && t.st === 'ok' ? `, <span class="mono">${t.path}</span>` : ''}</p></div><div class="st">${status(t)}</div><div class="acts">${btn}</div>${panel}</li>`;
+}
+function show(next) {
+  const bad = tools.filter((t) => !t.opt && !plain(t)), fix = tools.filter((t) => t.fix), ok = tools.filter((t) => !t.fix && !t.opt), opt = tools.filter((t) => t.opt), first = bad.find((t) => t.st !== 'run');
+  const busy = tools.some((t) => t.st === 'check');
+  $('#sum').textContent = busy ? 'Checking your tools' : bad.length ? `${bad.length} of ${tools.length - opt.length} tools need${bad.length === 1 ? 's' : ''} work` : 'All tools are ready';
+  $('#sub').textContent = `What online-shop needs on this computer. Checked ${checked}.`;
+  const grp = (name, a) => a.length ? `<section class="g"><h2>${name}</h2><ul class="rows">${a.map((t) => row(t, t === first)).join('')}</ul></section>` : '';
+  draw($('#list'), grp('Needed now', fix) + grp('Ready', ok) + grp('Optional', opt), next);
+}
+function finish(t) { const here = document.activeElement?.dataset?.f === `b-${t.id}`; t.st = 'ok'; t.have = t.get; t.newer = null; if (open === t.id) open = null; show(); if (here) $('#sum').focus({ preventScroll: true }); ui.say(`${t.cmd} ${t.have} is ready`); }
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const t = tools.find((x) => x.id === b.closest('li').dataset.id), d = b.dataset.do;
+  if (d === 'open') { open = open === t.id ? null : t.id; show(open ? `r-${t.id}` : `b-${t.id}`); }
+  if (d === 'run') { t.was = t.st; t.st = 'run'; open = null; show(`b-${t.id}`); ui.say(`Installing ${t.cmd}`); t.timer = later(() => finish(t), 2200); }
+  if (d === 'stop') { clearTimeout(t.timer); t.st = t.was; show(`b-${t.id}`); } });
+$('#again').onclick = () => { if (tools.some((t) => t.st === 'check' || t.st === 'run')) return; const was = tools.map((t) => t.st); tools.forEach((t) => { t.st = 'check'; }); open = null; show();
+  tools.forEach((t, i) => later(() => { t.st = was[i]; checked = 'just now'; show(); if (i === tools.length - 1) ui.say($('#sum').textContent); }, 350 + i * 160)); };
+document.addEventListener('ui:state', () => { stopAll(); tools = T(); open = null; const s = ui.state, g = (id) => tools.find((t) => t.id === id);
+  if (s === 'command') open = 'pay';
+  if (s === 'failed') { Object.assign(g('pay'), { st: 'fail', run: 'npm install --prefix ~/.local pay-cli' }); open = 'pay'; }
+  if (s === 'ready') { Object.assign(g('pay'), { st: 'ok', have: '3.2.0', path: '/usr/local/bin/pay-cli' }); Object.assign(g('node'), { st: 'ok', have: '22.12.0', path: '/usr/local/bin/node' }); }
+  if (s === 'checking') tools.forEach((t, i) => { if (i > 1) { t.was = t.st; t.st = 'check'; } });
+  tools.forEach((t) => { t.fix = !t.opt && ['missing', 'old', 'fail'].includes(t.st); }); show(); });
+</script>
+</body>
+</html>

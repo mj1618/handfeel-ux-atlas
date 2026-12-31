@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-03-09">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make-up of a lot, against the label rules</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden]{display:none!important}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}[tabindex="-1"]:focus{outline:0}
+body{background:var(--surface)}
+.pg{max-width:1040px;margin:0 auto;padding:var(--sp-6) var(--sp-8) var(--sp-16)}
+.top{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center}.top p{margin-inline-end:auto;color:var(--text-muted)}.top p b{color:var(--text)}
+.may{margin:var(--sp-5) 0 var(--sp-6)}.may p{color:var(--text-muted)}.may h1{font-size:40px;line-height:48px;letter-spacing:-.03em;text-wrap:balance}
+.cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-8);padding:var(--sp-5) 0 var(--sp-6);border-top:1px solid var(--line);margin-bottom:var(--sp-4)}.cl li{display:grid;gap:var(--sp-1);align-content:start}.cl .k{display:flex;align-items:center;gap:6px;font-weight:var(--fw-strong)}.cl .v{font-size:var(--fs-24);line-height:var(--lh-24);font-variant-numeric:tabular-nums}.cl small{font-size:var(--fs-13);color:var(--text-muted)}.no .k svg{color:var(--bad)}.ok .k svg{color:var(--good)}
+.mt{position:relative;height:10px;border-radius:5px;background:var(--surface-2);margin:var(--sp-1) 0 var(--sp-1)}.mt i{display:block;height:100%;border-radius:5px;background:color-mix(in oklab,var(--text) 45%,var(--surface))}.mt::after{content:"";position:absolute;left:85%;top:-4px;bottom:-4px;width:2px;background:var(--text)}.no .mt i{background:var(--bad)}
+td input{width:104px!important;margin-inline-start:auto}#foot td{font-weight:var(--fw-strong)}#foot tr{border-top:1px solid var(--text)}
+.note{margin-top:var(--sp-8);font-size:var(--fs-13);color:var(--text-muted);max-width:70ch}.miss{color:var(--warn)}.yr{display:none}@container(max-width:640px){.yr{display:inline}}@media(max-width:700px){.yr{display:inline}}
+@media(max-width:760px){.pg{padding:var(--sp-4) var(--sp-4) var(--sp-10)}.may h1{font-size:28px;line-height:34px}.may{margin:var(--sp-4) 0}.cl{grid-template-columns:minmax(0,1fr);gap:var(--sp-4);padding:var(--sp-4) 0}.cl li{grid-template-columns:minmax(0,1fr) auto}.cl .mt,.cl small{grid-column:1/-1}.cl .v{font-size:var(--fs-20)}}
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="top"><p><b>Valley Red</b>, lot VR26-04, <span id="tl"></span></p><button class="ui-btn" id="try"></button><button class="ui-btn ui-btn--ghost" id="reset" hidden>Back to what is in the tank</button></header>
+  <section class="may" aria-live="polite"><p id="mp">The label may say</p><h1 id="say"></h1></section>
+  <ul class="cl" id="cl" aria-label="Claims"></ul>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Source</th><th>Variety</th><th class="is-num">Year</th><th>Region</th><th class="is-num">Litres</th><th class="is-num">Share</th></tr></thead><tbody id="rows"></tbody><tbody id="foot"></tbody></table></div>
+  <p class="note">At least 85% for one variety, one year or one region: Wine Australia Regulations. Other countries differ. The wine and its regions are invented.</p>
+</main>
+<script>
+const $ = (i) => document.getElementById(i), D = ui.date, day = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${D.MONTHS[d.getMonth()]}`; }, n1 = (n) => n.toLocaleString('en-AU', { minimumFractionDigits: 1, maximumFractionDigits: 1 }), n0 = (n) => Math.round(n).toLocaleString('en-AU');
+/* tonnes; seen: how the estimate came about, newest last */
+const BLOCKS = [
+  { id: 'home', name: 'Home Block', kind: 'Shiraz', ha: 4.2, vines: 7560, last: 33.6, picked: 18.4, when: 'Picking now', seen: [['2026-12-11', 35.0, 'Bunches counted'], ['2027-02-16', 31.9, 'Bunches weighed']] },
+  { id: 'creek', name: 'Creek Block', kind: 'Shiraz', ha: 3.1, vines: 5580, last: 24.2, picked: 0, when: '2027-03-16', seen: [['2026-12-11', 24.0, 'Bunches counted'], ['2027-02-17', 26.0, 'Bunches weighed']] },
+  { id: 'east', name: 'East Slope', kind: 'Cabernet', ha: 3.8, vines: 6840, last: 26.2, picked: 0, when: '2027-03-30', seen: [['2026-12-12', 27.0, 'Same as last year']], old: 1 },
+  { id: 'top', name: 'Top Terrace', kind: 'Grenache', ha: 2.6, vines: 3900, last: 15.6, picked: 0, when: '2027-03-22', seen: [['2026-12-12', 16.8, 'Bunches counted'], ['2027-02-19', 17.4, 'Bunches weighed']] },
+  { id: 'oldg', name: 'Old Vines', kind: 'Grenache', ha: 1.4, vines: 1680, last: 5.9, picked: 0, when: '2027-03-24', seen: [['2026-12-12', 5.9, 'Bunches counted'], ['2027-02-19', 5.2, 'Hail on 3 February']] },
+  { id: 'new', name: 'New Planting', kind: 'Tempranillo', ha: 1.2, vines: 2640, last: null, picked: 0, when: '2027-04-06', seen: [['2027-02-20', 4.1, 'Bunches weighed']] },
+  { id: 'road', name: 'Road Block', kind: 'Chardonnay', ha: 3.5, vines: 6300, last: 31.5, picked: 29.2, when: 'Finished', seen: [['2026-12-10', 32.0, 'Bunches counted'], ['2027-02-02', 28.6, 'Bunches weighed']] },
+  { id: 'river', name: 'River Bend', kind: 'Chardonnay', ha: 2.2, vines: 3960, last: 18.9, picked: 14.6, when: 'Finished', seen: [['2026-12-10', 18.0, 'Bunches counted'], ['2027-02-02', 14.1, 'Bunches weighed']] }];
+/* one wine, five sources. Regions are invented */
+const LOT = { code: 'VR26-04', name: 'Valley Red', src: [
+  { id: 'SH26-01', kind: 'Shiraz', year: 2026, place: 'Merrow Valley', from: 'Home Block', l: 6200 }, { id: 'SH26-03', kind: 'Shiraz', year: 2026, place: 'Ashby Hills', from: 'Bought from P. Lindqvist', l: 3100 }, { id: 'SH25-09', kind: 'Shiraz', year: 2025, place: 'Merrow Valley', from: 'Creek Block', l: 1500 }, { id: 'GR26-02', kind: 'Grenache', year: 2026, place: 'Merrow Valley', from: 'Top Terrace', l: 900 }, { id: 'MB25-04', kind: 'Malbec', year: 2025, place: 'Gilbert Plains', from: 'Bought from Ostrava Farms', l: 700 }] };
+const IN = { 'Merrow Valley': 'Southern Ranges', 'Ashby Hills': 'Southern Ranges', 'Gilbert Plains': 'South Australia', 'Southern Ranges': 'South Australia', 'South Australia': 'Australia' }, up = (p) => p ? [p, ...up(IN[p])] : [];
+const lit = (l, f) => l.reduce((s, x) => s + (!f || f(x) ? x.l : 0), 0), pct = (v) => `${(Math.floor(v * 1000) / 10).toLocaleString('en-AU', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
+const MIN = .85, S0 = LOT.src; let S = S0.map((x) => ({ ...x })), trial = ui.state === 'try-a-blend' || ui.state === 'all-claims';
+if (ui.state === 'try-a-blend') S[2].l = 1100; if (ui.state === 'all-claims') { S[2].l = 0; S[4].l = 500; } if (ui.state === 'source-unknown') { S[4].place = ''; S[4].kind = ''; S[4].from = 'Origin not recorded'; }
+function best(f) { const m = {}; S.forEach((x) => { const k = f(x); if (k) m[k] = (m[k] || 0) + x.l; }); return Object.entries(m).sort((a, b) => b[1] - a[1])[0] || ['', 0]; }
+/* the smallest region that reaches the share, else the largest small one */
+function region() { const T = lit(S), all = [...new Set(S.flatMap((x) => up(x.place)))].map((p) => [p, lit(S, (x) => up(x.place).includes(p)), up(p).length]).filter((x) => x[0] !== 'Australia'); return all.filter((x) => x[1] / T >= MIN).sort((a, b) => b[2] - a[2])[0] || all.sort((a, b) => b[1] - a[1])[0] || ['', 0]; }
+function draw(cells = true) {
+  const T = lit(S), k = best((x) => x.kind), y = best((x) => x.year), r = region(), C = [['Variety', ...k], ['Year', ...y], ['Region', r[0], r[1]]];
+  $('tl').textContent = `${n0(T)} L`; const ok = T ? C.filter((c) => c[2] / T >= MIN).map((c) => c[1]) : [];
+  $('mp').textContent = trial ? 'With this blend the label may say' : 'The label may say'; const t = ok.length ? ok.join(', ') : T ? 'Red wine, nothing more' : 'Nothing in the tank'; if ($('say').textContent !== t) $('say').textContent = t;
+  $('cl').innerHTML = T ? C.map(([n, w, l]) => { const p = l / T, yes = p >= MIN, o = T - l, out = Math.ceil((T - l / MIN) / 10) * 10, big = S.filter((x) => (n === 'Variety' ? x.kind : n === 'Year' ? String(x.year) : up(x.place).includes(w) ? w : '') !== String(w)).sort((a, b) => b.l - a.l)[0]; return `<li class="${yes ? 'ok' : 'no'}"><span class="k">${ui.icon(yes ? 'check-circle' : 'x-circle', 'sm')}${n} ${w}</span><span class="v">${pct(p)}</span><div class="mt" aria-hidden="true"><i style="width:${p * 100}%"></i></div><small>${yes ? l / MIN - T >= 10 ? `${n0(Math.floor((l / MIN - T) / 10) * 10)} L of another ${n.toLowerCase()} may still go in` : 'Just enough' : `Needs 85%. ${big && out <= big.l ? `Take out ${n0(out)} L of ${big.id}` : `Take out ${n0(out)} L of other ${n === 'Year' ? 'years' : n === 'Region' ? 'regions' : 'varieties'}`}`}</small></li>`; }).join('') : '';
+  if (cells) $('rows').innerHTML = S.map((x, i) => `<tr><td data-m="title"><span class="ui-two"><span>${x.id}</span><small class="${x.place ? '' : 'miss'}">${x.from}</small></span></td><td data-m="meta">${x.kind || '<span class="miss">Unknown</span>'}<span class="yr">, ${x.year}</span></td><td class="is-num">${x.year}</td><td data-m="status">${x.place || '<span class="miss">Unknown: counts against every claim</span>'}</td><td class="is-num" data-m="end">${trial ? `<input class="ui-input ui-input--sm ui-input--num" inputmode="numeric" data-i="${i}" value="${n0(x.l)}" aria-label="Litres of ${x.id}" autocomplete="off">` : `${n0(x.l)}<span class="yr"> L</span>`}</td><td class="is-num" data-m="meta-end" data-p="${i}"></td></tr>`).join('');
+  S.forEach((x, i) => { document.querySelector(`[data-p="${i}"]`).textContent = T ? pct(x.l / T) : '–'; }); $('foot').innerHTML = `<tr><td data-m="title">Together</td><td></td><td></td><td></td><td class="is-num" data-m="end">${n0(T)}<span class="yr"> L</span></td><td class="is-num" data-m="meta-end">${T ? '100.0%' : ''}</td></tr>`;
+  $('try').textContent = trial ? 'Save as a trial blend' : 'Try another blend'; $('try').classList.toggle('ui-btn--primary', trial); $('reset').hidden = !trial;
+}
+$('try').onclick = () => { if (!trial) { trial = true; draw(); $('rows').querySelector('input').focus(); return; } ui.toast('Saved as trial blend 1. The tank has not changed.'); };
+$('reset').onclick = () => { trial = false; S = S0.map((x) => ({ ...x })); draw(); $('try').focus(); };
+$('rows').addEventListener('input', (e) => { const v = +e.target.value.replace(/[, ]/g, ''); if (isNaN(v) || v < 0) return e.target.setAttribute('aria-invalid', 'true'); e.target.removeAttribute('aria-invalid'); S[+e.target.dataset.i].l = v; draw(false); });
+$('rows').addEventListener('change', (e) => { const x = S[+e.target.dataset.i]; ui.write(e.target, n0(x.l)); e.target.removeAttribute('aria-invalid'); });
+$('rows').addEventListener('focusin', (e) => e.target.select?.()); $('rows').addEventListener('keydown', (e) => { if (!e.target.dataset.i || !/ArrowUp|ArrowDown|Enter/.test(e.key)) return; e.preventDefault(); $('rows').querySelector(`input[data-i="${+e.target.dataset.i + (e.key === 'ArrowUp' ? -1 : 1)}"]`)?.focus(); });
+draw();
+</script>
+</body>
+</html>

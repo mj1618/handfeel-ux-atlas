@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency stop screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  main.ui-page { margin-inline: auto; } h1[tabindex]:focus { outline: 0; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; padding-top: 16px; border-top: 1px dashed var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+  .dot { flex: none; width: 18px; height: 18px; border: 3px solid var(--text-muted); border-radius: 50%; } .dot.is-on { border-color: var(--good); background: var(--good); } .dot.is-wait { border-style: dashed; border-color: var(--accent); } .dot.is-bad { border-color: var(--bad); background: var(--bad); border-radius: 3px; } .dot.is-warn { border-color: var(--warn); background: var(--warn); border-radius: 3px; }
+  .big { min-height: 56px; font-size: var(--fs-16); }
+  .band { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 20px; align-items: center; padding: 24px 28px; border-radius: var(--r-lg); background: var(--bad); color: var(--surface); } .band svg { width: 56px; height: 56px; } .band h1 { margin: 0; font-size: var(--fs-32); line-height: 40px; } .band p { margin: 0; font-size: var(--fs-16); } .band.is-ready { background: none; color: var(--text); box-shadow: inset 0 0 0 2px var(--line-field); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 12px 40px; } .steps { grid-row: 1 / 3; grid-column: 1; } .care { grid-column: 2; } h2 { margin: 0 0 12px; font-size: var(--fs-16); } .todo { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; } .todo > li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; min-height: 68px; padding: 12px 0; border-bottom: 1px solid var(--line); } .n { display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid var(--line-field); border-radius: 50%; font-weight: var(--fw-strong); } .is-now .n { border-color: var(--primary); background: var(--primary); color: var(--on-primary); } .is-done .n { border-color: transparent; background: var(--surface-2); color: var(--good); } .todo b, .todo small { display: block; } .todo small { font-size: var(--fs-13); color: var(--text-muted); } .todo > li:not(.is-now) b { font-weight: var(--fw-regular); }
+  .list { display: grid; gap: 10px; margin: 0 0 24px; padding: 0; list-style: none; } .list li { display: flex; gap: 10px; align-items: flex-start; } .list .dot { margin-top: 1px; } .list svg { flex: none; color: var(--warn); }
+  .knob { display: inline-grid; justify-items: center; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; } .knob svg { width: 64px; height: 64px; transition: rotate .3s; } .knob[aria-pressed="false"] svg { rotate: 60deg; }
+  @media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 8px; } .steps { grid-row: auto; margin-bottom: 20px; } .care { grid-column: 1; } .care .list { margin-bottom: 12px; } .band { padding: 16px; gap: 0 12px; } .band svg { width: 36px; height: 36px; } .band h1 { font-size: var(--fs-20); line-height: 28px; } .todo > li { grid-template-columns: 32px minmax(0, 1fr); } .todo .ui-btn { grid-column: 2; justify-self: start; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:940px">
+  <div class="band" id="band" role="alert"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 2h7L18 6.5v7L13.5 18h-7L2 13.5v-7z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10h7" stroke="currentColor" stroke-width="2.4"/></svg><div><h1 id="head" tabindex="-1"></h1><p id="where"></p></div></div>
+  <div class="cols"><section class="care"><h2>Take care, still dangerous</h2><ul class="list" id="still"></ul></section><section class="steps"><h2 id="th"></h2><ol class="todo" id="todo"></ol></section><section><h2>Stopped</h2><ul class="list" id="off"></ul></section></div>
+  <div class="try">Try it, the real button at the sealer: <button class="knob" id="knob" aria-label="Emergency stop button at the sealer"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--surface-2)" stroke="var(--line-field)"/><circle cx="32" cy="32" r="22" fill="var(--bad)"/><path d="M20 28a13 13 0 0 1 22-4M44 36a13 13 0 0 1-22 4" fill="none" stroke="var(--surface)" stroke-width="3"/><path d="M43 17v8h-8M21 47v-8h8" fill="none" stroke="var(--surface)" stroke-width="3"/></svg></button><span id="kt"></span></div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state, put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+  const st = { safe: ['released', 'reset-done', 'running'].includes(S), sealer: !['released', 'reset-done', 'running'].includes(S), exit: S === 'two-buttons', reset: S === 'reset-done' || S === 'running', on: { Conveyor: S === 'running', Mixer: S === 'running', Sealer: S === 'running' }, when: '10:42:18 am' };
+  const NAMES = Object.keys(st.on); 
+  function paint() {
+    const held = st.sealer || st.exit, all = NAMES.every((n) => st.on[n]), some = NAMES.some((n) => st.on[n]), n = st.reset ? 4 : held ? (st.safe ? 2 : 1) : st.safe ? 3 : 1;
+    $('band').classList.toggle('is-ready', st.reset); put($('head'), !st.reset ? 'Emergency stop' : all ? 'Packing line 1 is running' : some ? 'Starting again, one by one' : 'Reset. Nothing has started'); put($('where'), !st.reset ? (st.exit ? `Two buttons are pressed: at the sealer, and at the exit door. Since ${st.when}.` : `${held ? 'The button at the sealer was pressed' : 'The button at the sealer is released'}. Everything stopped at ${st.when}.`) : all ? 'All emergency stop buttons are ready.' : 'Start each machine yourself when nobody is near it.');
+    put($('th'), all ? 'Machines' : 'To get going again');
+    const row = (k, title, sub, act = '') => `<li class="${k < n ? 'is-done' : k === n ? 'is-now' : ''}" ${k === n ? 'aria-current="step"' : ''}><span class="n">${k < n ? ui.icon('check', 'sm') : k}</span><div><b>${title}</b><small>${sub}</small></div>${act}</li>`;
+    const btn = (id, t, on) => `<button class="ui-btn ${on ? 'ui-btn--primary' : ''}" data-do="${id}" aria-disabled="${!on}">${t}</button>`;
+    const html = st.reset ? NAMES.map((m) => `<li class="${st.on[m] ? 'is-done' : ''}"><i class="dot ${st.on[m] ? 'is-on' : ''}"></i><div><b>${m}</b><small>${st.on[m] ? 'Running' : 'Stopped'}</small></div><button class="ui-btn" data-do="${m}">${st.on[m] ? `Stop ${m.toLowerCase()}` : `Start ${m.toLowerCase()}`}</button></li>`).join('')
+      : row(1, 'Go and look', 'Nobody is hurt or inside, and the cause is gone', st.safe ? '' : btn('safe', 'I have checked', true)) + row(2, st.exit && st.sealer ? 'Release both red buttons' : 'Release the red button', held ? `Turn it to the right, ${[st.sealer && 'at the sealer', st.exit && 'at the exit door'].filter(Boolean).join(' and ')}. This screen notices` : 'Released') + row(3, 'Reset', 'Nothing starts yet', btn('reset', 'Reset', n === 3)) + row(4, 'Start each machine', 'One by one, on this screen');
+    if ($('todo').innerHTML !== html) { const k = document.activeElement?.dataset?.do; $('todo').innerHTML = html; if (k) ($('todo').querySelector(`[data-do="${k}"]`) || $('todo').querySelector('[aria-disabled="false"], .ui-btn'))?.focus(); }
+    $('off').innerHTML = NAMES.filter((m) => !st.on[m]).map((m) => `<li><i class="dot"></i>${m}</li>`).join('') || '<li>Nothing</li>';
+    $('still').innerHTML = `<li>${ui.icon('alert')}<span>Sealer bar is hot, 158°C</span></li><li>${ui.icon('alert')}<span>Compressed air is still on</span></li>`;
+    $('knob').setAttribute('aria-pressed', st.sealer); put($('kt'), st.sealer ? 'Pressed in. Press here to turn and release it.' : 'Released. Press here to stop everything.');
+  }
+  $('knob').onclick = () => { st.sealer = !st.sealer; if (st.sealer) { st.reset = false; st.safe = false; NAMES.forEach((m) => { st.on[m] = false; }); const s = 18 + Math.round(performance.now() / 1000); st.when = `10:${42 + Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} am`; } paint(); };
+  $('todo').onclick = (e) => { const b = e.target.closest('[data-do]'); if (!b) return; if (b.getAttribute('aria-disabled') === 'true') { ui.say(st.safe ? 'Release the red button first' : 'Go and look first'); return; } const k = b.dataset.do; if (k === 'safe') st.safe = true; else if (k === 'reset') { st.reset = true; } else st.on[k] = !st.on[k]; paint(); if (k === 'reset') { ui.settle($('todo'), 1000); $('head').focus(); } };
+  if (st.exit) $('knob').insertAdjacentHTML('afterend', '<button class="ui-btn ui-btn--sm" id="exit">Release the one at the exit door</button>'); $('exit')?.addEventListener('click', () => { st.exit = false; $('exit').remove(); paint(); });
+  paint();
+});
+</script>
+</body>
+</html>

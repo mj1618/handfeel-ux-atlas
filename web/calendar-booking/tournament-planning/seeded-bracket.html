@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seeded bracket (draw)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.seeds { list-style: none; margin: 0; padding: 0; } .seeds li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 36px; padding-left: 8px; border-bottom: 1px solid var(--line); background: var(--surface); position: relative; } .seeds .no { color: var(--text-muted); text-align: right; font-variant-numeric: tabular-nums; }
+.seeds .grip { cursor: grab; touch-action: none; color: var(--text-muted); } .seeds.is-moving li { transition: transform var(--dur-2) var(--ease-out); } .seeds li.is-drag { transition: none; z-index: 2; box-shadow: var(--shadow); border-radius: var(--r-md); } .is-drag .grip { cursor: grabbing; } .seeds .end { display: flex; }
+body { background: var(--surface); } .wrap { padding: 24px 32px 48px; max-width: 1360px; margin: 0 auto; } .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; } h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .head div { display: flex; gap: 8px; flex-wrap: wrap; }
+.two { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 40px; align-items: start; } .two h2 { margin: 0 0 4px; font-size: var(--fs-16); line-height: var(--lh-16); } .seeds li { grid-template-columns: 24px minmax(0, 1fr) auto; } .seeds .lk[aria-pressed=true] { color: var(--accent); } .seeds .lk[aria-pressed=false] { color: var(--text-muted); }
+.br { display: grid; grid-template-columns: repeat(var(--r), minmax(148px, 1fr)); gap: 0 28px; overflow-x: auto; padding: 0 3px 8px; margin: 0 -3px; } .col { display: grid; grid-template-rows: 32px 1fr; min-width: 0; } .col h2 { font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-medium); margin: 0; } .ms { display: flex; flex-direction: column; }
+.m { flex: 1; display: flex; align-items: center; position: relative; padding: 5px 0; min-height: 86px; } .m > div { width: 100%; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); position: relative; z-index: 1; }
+.col:not(:last-child) .m::after { content: ""; position: absolute; left: 100%; width: 14px; top: 50%; height: 50%; border: solid var(--line-press); border-width: 1px 1px 0 0; } .col:not(:last-child) .m:nth-child(even)::after { top: 0; border-width: 0 1px 1px 0; } .col:not(:first-child) .m::before { content: ""; position: absolute; right: 100%; width: 14px; top: 50%; border-top: 1px solid var(--line-press); } .m.bye::after, .m.nobye::before { border-color: transparent !important; } .m.bye > div { border-color: transparent; }
+.sl { display: flex; gap: 8px; align-items: center; width: 100%; min-height: 34px; padding: 0 10px; border: 0; background: none; color: inherit; font: inherit; text-align: left; border-radius: calc(var(--r-md) - 1px); } .sl + .sl, .sl + .to { border-top: 1px solid var(--line); border-radius: 0 0 var(--r-md) var(--r-md); } button.sl { cursor: pointer; } button.sl:hover { background: var(--wash-1); } .sl .no { min-width: 16px; color: var(--text-muted); font-size: var(--fs-12); font-variant-numeric: tabular-nums; } .sl.to { color: var(--text-muted); font-size: var(--fs-13); } .sl[aria-pressed=true] { background: var(--primary); color: var(--on-primary); } .sl[aria-pressed=true] .no { color: inherit; }
+.m.club > div { border-color: var(--warn); } .tell { margin: 0 0 16px; } .tabs { display: none; } .ui-alert { margin-bottom: 20px; }
+@media (max-width: 860px) { .wrap { padding: 20px 16px 40px; } .head { margin-bottom: 16px; } .head div { width: 100%; } .head .ui-btn { flex: 1; } .two { display: block; } .tabs { display: flex; margin: 0 0 12px; } .two.v-seeds .draw, .two:not(.v-seeds) .side { display: none; } .br { grid-template-columns: repeat(var(--r), minmax(200px, 1fr)); scroll-snap-type: x proximity; } .col { scroll-snap-align: start; } .m { min-height: 104px; } .sl { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="head"><h1 id="ttl">Summer Cup draw</h1><div id="acts"><button class="ui-btn" id="rnd"><i data-ui-icon="refresh"></i>Draw at random</button><button class="ui-btn ui-btn--primary" id="pub">Publish draw</button></div></div>
+  <div class="ui-tabs tabs" role="tablist" aria-label="View" id="tabs"><button class="ui-tab" role="tab" data-value="draw" aria-controls="two">Bracket</button><button class="ui-tab" role="tab" data-value="seeds" aria-controls="two">Seeds</button></div>
+  <div id="warn"></div>
+  <div class="two" id="two"><section class="side"><h2>Seeds</h2><p class="ui-help" style="margin:0 0 4px">Strongest first. The lock holds a team in its place.</p><ol class="seeds" id="seeds"></ol></section><section class="draw" aria-label="Bracket"><p class="ui-muted tell" id="tell" aria-live="polite"></p><div class="br" id="br" tabindex="0" role="region" aria-label="All rounds"></div></section></div></main>
+<script>
+// Teams, strongest first, and the maths of a tournament
+const TEAMS = ['Fitzroy', 'Brunswick', 'Carlton Blue', 'Northcote', 'Preston', 'Coburg', 'Richmond', 'Thornbury', 'Footscray', 'Kew', 'Carlton White', 'Essendon'];
+const clock = m => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')}`, clockap = m => clock(m) + (m < 720 ? ' am' : ' pm');
+function rounds(list) { // circle method: the first stays, the others move on one place; an empty place is a rest
+  const a = [...list]; if (a.length % 2) a.push(null); const out = [];
+  for (let r = 0; r < a.length - 1; r++) { const x = []; for (let i = 0; i < a.length / 2; i++) { const p = a[i], q = a[a.length - 1 - i]; x.push(r % 2 && !i ? [q, p] : [p, q]); } out.push(x); a.splice(1, 0, a.pop()); }
+  return out;
+}
+const seedOrder = size => { let o = [1]; while (o.length < size) o = o.flatMap((s, i) => i % 2 ? [o.length * 2 + 1 - s, s] : [s, o.length * 2 + 1 - s]); return o; };
+const RNAME = n => ({ 1: 'Final', 2: 'Semi-final', 4: 'Quarter-final' }[n] || `Round of ${n * 2}`);
+function games(format, teams, big) { // a list of { stage, a, b, phase }; phase n starts when phase n-1 is over
+  const n = teams.length, out = [], add = (phase, stage, a, b, wait) => out.push({ phase, stage, a, b, wait });
+  if (n < 2) return { list: out, groups: [] };
+  if (format === 'league') { rounds(teams).forEach((r, i) => r.forEach(([a, b]) => a && b && add(0, 'Round ' + (i + 1), a, b))); return { list: out, groups: [] }; }
+  if (format === 'knockout') {
+    let size = 2; while (size < n) size *= 2; let row = seedOrder(size).map(s => teams[s - 1] || null), phase = 0;
+    while (row.length > 1) { const next = [], first = !phase && row.length > 8, name = first ? 'First round, game' : RNAME(row.length / 2); let k = 0; for (let i = 0; i < row.length; i += 2) { const [a, b] = [row[i], row[i + 1]]; if (!b) next.push(a); else if (!a) next.push(b); else { k++; add(phase, row.length > 2 && row.length / 2 > 1 ? `${name} ${k}` : name, a, b, true); next.push(`Winner ${first ? 'game' : name.replace('Quarter-final', 'QF').replace('Semi-final', 'SF').replace(/Round of (\d+)/, 'R$1')} ${k}`); } } if (row.length === 4 && n > 3) { phase++; add(phase, '3rd place', 'Loser SF 1', 'Loser SF 2'); phase--; } row = next; phase++; }
+    return { list: out, groups: [] };
+  }
+  const g = n < 6 ? 1 : n < 9 || big ? 2 : 4, groups = Array.from({ length: g }, () => []); teams.forEach((t, i) => { const r = Math.floor(i / g), c = i % g; groups[r % 2 ? g - 1 - c : c].push(t); });
+  const rr = groups.map(rounds); for (let r = 0; r < Math.max(...rr.map(x => x.length)); r++) rr.forEach((x, i) => (x[r] || []).forEach(([a, b]) => a && b && add(0, 'Group ' + 'ABCD'[i], a, b)));
+  let p = 1; if (g === 4) { [['1st A', '2nd B'], ['1st C', '2nd D'], ['1st B', '2nd A'], ['1st D', '2nd C']].forEach(([a, b], i) => add(p, 'Quarter-final ' + (i + 1), a, b)); p++; }
+  if (g > 1) { const s = g === 4 ? [['Winner QF 1', 'Winner QF 2'], ['Winner QF 3', 'Winner QF 4']] : [['1st A', '2nd B'], ['1st B', '2nd A']]; s.forEach(([a, b], i) => add(p, 'Semi-final ' + (i + 1), a, b)); p++; add(p, '3rd place', 'Loser SF 1', 'Loser SF 2'); add(p, 'Final', 'Winner SF 1', 'Winner SF 2'); } else if (n > 2) add(p, 'Final', '1st', '2nd');
+  return { list: out, groups };
+}
+function lay(list, courts) { // gives every game a slot and a court: nobody twice at once, the longest rested first, the final alone at the end
+  const last = {}, todo = [...list]; let slot = 0; const phases = [...new Set(list.map(g => g.phase))].sort((a, b) => a - b);
+  for (const ph of phases) { let left = todo.filter(g => g.phase === ph); while (left.length) { const busy = new Set(); for (let c = 0; c < courts; c++) { const can = left.filter(g => !busy.has(g.a) && !busy.has(g.b)); if (!can.length) break; const rest = g => Math.min(slot - (last[g.a] ?? -9), slot - (last[g.b] ?? -9)); const g = can.find(x => rest(x) > 1) || can[0]; g.slot = slot; g.court = c; busy.add(g.a); busy.add(g.b); last[g.a] = last[g.b] = slot; left = left.filter(x => x !== g); } slot++; } }
+  return slot;
+}
+function sortable(list, moved) { // drag the grip, or focus it and press the up and down arrows
+  list.addEventListener('pointerdown', e => { const h = e.target.closest('.grip'); if (!h || e.button) return; e.preventDefault(); h.focus({ preventScroll: true });
+    const row = h.closest('li'), rows = [...list.children], from = rows.indexOf(row), high = row.offsetHeight, y = e.clientY; let to = from; h.setPointerCapture(e.pointerId); row.classList.add('is-drag'); list.classList.add('is-moving');
+    h.onpointermove = e => { const d = e.clientY - y; row.style.transform = `translateY(${d}px)`; to = Math.max(0, Math.min(rows.length - 1, Math.round(from + d / high))); rows.forEach((r, i) => { if (r !== row) r.style.transform = i > from && i <= to ? `translateY(${-high}px)` : i < from && i >= to ? `translateY(${high}px)` : ''; }); };
+    const end = keep => { h.onpointermove = h.onpointerup = h.onpointercancel = null; list.classList.remove('is-moving'); row.classList.remove('is-drag'); rows.forEach(r => r.style.transform = ''); if (keep && to !== from) { moved(from, to); list.children[to]?.querySelector('.grip')?.focus({ preventScroll: true }); } }; h.onpointerup = () => end(true); h.onpointercancel = () => end(false); });
+  list.addEventListener('keydown', e => { const h = e.target.closest('.grip'), d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!h || !d) return; e.preventDefault(); const from = [...list.children].indexOf(h.closest('li')), to = from + d; if (to < 0 || to >= list.children.length) return; moved(from, to); list.children[to].querySelector('.grip').focus(); ui.say(`Now number ${to + 1}`); });
+}
+const moveIn = (a, from, to) => a.splice(to, 0, a.splice(from, 1)[0]);
+const $ = id => document.getElementById(id), E = ui.escape; let teams = [...TEAMS], lock = new Set(TEAMS.slice(0, 4)), pick = null, live = false, past = [];
+const club = t => t.replace(/ (Blue|White)$/, ''), size = () => { let s = 2; while (s < teams.length) s *= 2; return s; };
+const pairs = () => { const o = seedOrder(size()), out = []; for (let i = 0; i < o.length; i += 2) out.push([o[i], o[i + 1]]); return out; };
+const clash = (list = teams) => pairs().find(([a, b]) => list[a - 1] && list[b - 1] && club(list[a - 1]) === club(list[b - 1]));
+const save = () => { past = [...teams]; };
+function draw() {
+  const S = size(), P = pairs(), R = Math.log2(S), c = clash(), slot = s => { const t = teams[s - 1]; return `<button class="sl" data-s="${s}" aria-pressed="${pick === s}"${live ? ' disabled style="color:inherit;cursor:default"' : ''}><span class="no">${s}</span><span class="ui-truncate">${E(t)}</span></button>`; };
+  let cols = `<section class="col"><h2>${S > 8 ? 'First round' : RNAME(S / 2)}</h2><div class="ms">${P.map(p => { const [a, b] = [...p].sort((x, y) => x - y); return b > teams.length ? '<div class="m bye"><div></div></div>' : `<div class="m${c === p || (c && c[0] === p[0]) ? ' club' : ''}"><div>${slot(a)}${slot(b)}</div></div>`; }).join('')}</div></section>`, names = P.map((p, i) => { const a = Math.min(...p), b = Math.max(...p); return b > teams.length ? { s: a } : { w: i }; }), k = 0; names.forEach(n => { if ('w' in n) n.w = ++k; });
+  for (let r = 1; r < R; r++) { const next = []; let h = ''; for (let i = 0; i < names.length; i += 2) { const one = n => n.s ? slot(n.s) : `<div class="sl to">Winner of ${n.t || 'game ' + n.w}</div>`; h += `<div class="m${r === 1 && names[i].s && names[i + 1].s ? ' nobye' : ''}"><div>${one(names[i])}${one(names[i + 1])}</div></div>`; next.push({ t: (names.length === 8 ? 'quarter-final ' : 'semi-final ') + (i / 2 + 1), w: i / 2 + 1 }); if (names.length > 8) next[next.length - 1].t = 'game ' + (i / 2 + 1); } cols += `<section class="col"><h2>${RNAME(names.length / 2)}</h2><div class="ms">${h}</div></section>`; names.splice(0, names.length, ...next); }
+  $('br').style.setProperty('--r', R); $('br').innerHTML = cols; const byes = S - teams.length;
+  $('tell').textContent = live ? 'Published on Monday 28 December. Teams can see it.' : pick ? `${teams[pick - 1]} is chosen. Press the team to change places with.` : `${byes ? `Seeds 1 to ${byes} start one round later. ` : ''}Press two teams to change their places.`;
+  $('warn').innerHTML = c && !live ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${E(teams[c[0] - 1])} meets ${E(teams[c[1] - 1])} at once</p><p>Both are from the ${E(club(teams[c[0] - 1]))} club.</p></div><button class="ui-btn ui-btn--sm" id="apart">Keep them apart</button></div>` : '';
+  $('ttl').textContent = live ? 'Summer Cup draw is out' : 'Summer Cup draw'; $('rnd').hidden = live; $('pub').textContent = live ? 'Change the draw' : 'Publish draw'; $('pub').className = 'ui-btn' + (live ? '' : ' ui-btn--primary');
+}
+function list() { $('seeds').innerHTML = teams.map((t, i) => `<li><span class="no">${i + 1}</span><span class="ui-truncate">${E(t)}</span><span class="end"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm lk" data-l="${E(t)}" aria-pressed="${lock.has(t)}" aria-label="Hold ${E(t)} in place"${live ? ' disabled' : ''}>${lock.has(t) ? ui.icon('lock', 'sm') : '<svg class="ui-icon ui-icon--sm" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6a3 3 0 0 1 5.800-1"/></svg>'}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm grip" aria-label="Move ${E(t)}, seed ${i + 1}"${live ? ' disabled' : ''}>${ui.icon('grip', 'sm')}</button></span></li>`).join(''); }
+const both = () => { list(); draw(); }, undo = () => { const p = past; return { action: 'Undo', onAction() { teams = p; both(); } }; };
+sortable($('seeds'), (a, b) => { save(); moveIn(teams, a, b); both(); });
+$('seeds').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; const t = b.dataset.l; lock.has(t) ? lock.delete(t) : lock.add(t); list(); $('seeds').querySelector(`[data-l="${t}"]`).focus(); });
+function swap(a, b) { save(); [teams[a - 1], teams[b - 1]] = [teams[b - 1], teams[a - 1]]; }
+$('br').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b || live) return; const s = +b.dataset.s; if (!pick) pick = s; else if (pick === s) pick = null; else { const x = teams[pick - 1], y = teams[s - 1]; swap(pick, s); pick = null; list(); ui.toast(`${x} and ${y} changed places`, undo()); } draw(); $('br').querySelector(`[data-s="${s}"]`)?.focus({ preventScroll: true }); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && pick) { pick = null; draw(); } });
+$('rnd').onclick = () => { save(); const free = teams.map((t, i) => lock.has(t) ? -1 : i).filter(i => i >= 0); let tries = 0; do { const bag = free.map(i => teams[i]); for (let i = bag.length; i-- > 1;) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; } const t = [...teams]; free.forEach((i, k) => t[i] = bag[k]); teams = t; } while (clash() && ++tries < 60); pick = null; both(); ui.toast(lock.size ? `Drawn. ${lock.size} locked ${lock.size === 1 ? 'team' : 'teams'} stayed` : 'Drawn at random', undo()); };
+$('warn').addEventListener('click', e => { if (!e.target.closest('#apart')) return; save(); const c = clash(), low = Math.max(...c); for (let d = 1; d < teams.length; d++) for (const s of [low - d, low + d]) if (s > 4 && s <= teams.length && !c.includes(s)) { const t = [...teams]; [t[low - 1], t[s - 1]] = [t[s - 1], t[low - 1]]; if (!clash(t)) { const x = teams[low - 1], y = teams[s - 1]; teams = t; both(); ui.toast(`${x} and ${y} changed places`, undo()); $('rnd').focus(); return; } } });
+$('pub').onclick = () => { live = !live; pick = null; both(); if (live) ui.toast('Draw published'); };
+$('tabs').addEventListener('ui:change', e => $('two').classList.toggle('v-seeds', e.detail.value === 'seeds'));
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'team-chosen') pick = 5; if (s === 'same-club') { teams = ['Fitzroy', 'Brunswick', 'Northcote', 'Preston', 'Coburg', 'Carlton Blue', 'Richmond', 'Thornbury', 'Footscray', 'Kew', 'Carlton White', 'Essendon']; } if (s === 'sixteen') teams.push('Sunshine', 'St Kilda', 'Port Melbourne United', 'Hawthorn'); if (s === 'published') live = true; both(); });
+</script>
+</body>
+</html>

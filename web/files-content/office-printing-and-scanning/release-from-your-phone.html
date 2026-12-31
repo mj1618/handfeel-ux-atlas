@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release print jobs from your phone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  main.ui-page { margin-inline: auto; } h1[tabindex]:focus { outline: 0; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; padding-top: 16px; border-top: 1px dashed var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+  .dot { flex: none; width: 18px; height: 18px; border: 3px solid var(--text-muted); border-radius: 50%; } .dot.is-on { border-color: var(--good); background: var(--good); } .dot.is-wait { border-style: dashed; border-color: var(--accent); } .dot.is-bad { border-color: var(--bad); background: var(--bad); border-radius: 3px; } .dot.is-warn { border-color: var(--warn); background: var(--warn); border-radius: 3px; }
+  .big { min-height: 56px; font-size: var(--fs-16); }
+  .top { display: grid; gap: 4px; } h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; } .top p { margin: 0; color: var(--text-muted); } .jobs { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .job { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 64px; padding: 8px 0; border-bottom: 1px solid var(--line); cursor: pointer; } .job b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .job small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .job input { width: 22px; height: 22px; }
+  .act { display: grid; gap: 10px; } .prn { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface-2); } .prn b, .prn small { display: block; } .prn small { font-size: var(--fs-13); } .prn .is-bad { color: var(--bad); }
+  .cam { position: relative; height: 260px; overflow: hidden; border-radius: var(--r-lg); background: var(--strong); display: grid; place-items: center; } .cam svg { width: 104px; height: 104px; color: var(--on-strong); } .cam::after { content: ""; position: absolute; width: 168px; height: 168px; border: 3px solid var(--on-strong); border-radius: 18px; } .where { margin: 0; padding: 0; list-style: none; } .where button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; width: 100%; min-height: 60px; padding: 8px 4px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .where button:hover { background: var(--wash-1); } .where small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .where .is-bad { color: var(--bad); }
+  .work { display: grid; justify-items: center; gap: 14px; padding: 48px 0; text-align: center; } .work progress { width: 100%; } .work p { margin: 0; }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:440px">
+  <div id="main" class="ui-stack ui-stack--lg"><div class="top"><h1 id="h"></h1><p id="lead"></p></div><ul class="jobs" id="jobs"></ul>
+    <div class="act" id="act"><div class="prn" id="prn" hidden><i data-ui-icon="printer"></i><span><b id="pn"></b><small id="ps"></small></span><button class="ui-btn ui-btn--sm" data-ui-dialog="list">Change</button></div><button class="ui-btn ui-btn--primary ui-btn--block big" id="go"></button><button class="ui-btn ui-btn--ghost ui-btn--block" id="choose" data-ui-dialog="list">Choose the printer from a list</button></div></div>
+  <section class="work" id="work" hidden><i data-ui-icon="printer"></i><h1 id="wh" role="status"></h1><p id="wp"></p><progress class="ui-progress ui-progress--thick" id="bar" aria-label="Printing"></progress><button class="ui-btn ui-btn--block big" id="stop">Stop</button></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="scan" aria-labelledby="st"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="st">Point at the code on the printer</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="cam" id="cam"><svg viewBox="0 0 21 21" fill="currentColor" aria-hidden="true"><path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2z" fill-rule="evenodd"/><path d="M9 0h2v2H9zM12 1h1v3h-2V3h1zM8 4h2v2H8zM10 7h3v2h-3zM0 9h3v2H0zM5 8h2v3H4v-1h1zM8 10h2v3H8zM12 10h4v1h-4zM18 8h3v2h-3zM17 11h2v3h-2zM11 13h3v2h-3zM9 16h2v2H9zM13 17h2v3h-3v-2h1zM17 16h4v2h-4zM19 19h2v2h-2zM8 19h2v2H8z"/></svg></div><p class="ui-small ui-muted" style="margin:0">It is on the front of every printer.</p></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="list" aria-labelledby="lt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="lt">Where are you?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="where" id="where"></ul></div></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  let jobs = [['Lease agreement Harbour Street.pdf', 12, 'Black, both sides'], ['Budget 2027 draft 3.xlsx', 4, 'Colour, one side'], ['Welcome pack for new team members and contractors, January 2027.docx', 26, 'Colour, both sides']].map(([name, n, how], id) => ({ id, name, n, how, on: id < 2 })), at = null, t, seen;
+  const P = [['2nd floor, by the kitchen', 'Ready', true, 'You used it last'], ['Reception', 'Busy, 2 jobs before you', true, 'Ground floor'], ['3rd floor, meeting rooms', 'Out of paper', false, 'Next to room 3.2'], ['Warehouse office', 'Black only', true, 'Building B']];
+  if (S === 'empty') jobs = []; if (S === 'printer-found' || S === 'printing') at = 0; if (S === 'printer-in-trouble') at = 2;
+  const pages = () => jobs.filter((j) => j.on).reduce((a, j) => a + j.n, 0), many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  function draw() { $('main').hidden = false; $('work').hidden = true; $('h').textContent = jobs.length ? `${many(jobs.length, 'print job')} waiting` : 'No print jobs waiting'; $('lead').textContent = jobs.length ? 'They print when you stand at a printer.' : 'Print from your computer to “Office printers”. The job then waits here until 6 pm.';
+    $('jobs').hidden = $('act').hidden = !jobs.length; $('jobs').innerHTML = jobs.map((j) => `<li><label class="job"><input class="ui-check" type="checkbox" data-id="${j.id}" ${j.on ? 'checked' : ''}><span><b>${ui.escape(j.name)}</b><small>${j.how}</small></span><span class="ui-num">${many(j.n, 'page')}</span></label></li>`).join(''); foot(); }
+  function foot() { const p = P[at], n = jobs.filter((j) => j.on).length; $('prn').hidden = !p; $('choose').hidden = !!p; if (p) { $('pn').textContent = p[0]; $('ps').textContent = p[2] ? p[1] : `${p[1]}. The nearest one that works: 2nd floor`; $('ps').className = p[2] ? '' : 'is-bad'; }
+    $('go').textContent = !n ? 'Choose what to print' : !p ? 'Scan the code on the printer' : p[2] ? `Print ${many(n, 'job')}, ${many(pages(), 'page')}` : 'Go to the 2nd floor instead'; $('go').setAttribute('aria-disabled', !n); }
+  $('jobs').onchange = (e) => { jobs.find((j) => j.id === +e.target.dataset.id).on = e.target.checked; foot(); };
+  $('go').onclick = () => { if ($('go').getAttribute('aria-disabled') === 'true') return; const p = P[at]; if (!p) ui.open('scan', $('go')); else if (!p[2]) { at = 0; foot(); } else print(); };
+  $('scan').addEventListener('ui:open', () => { clearTimeout(seen); seen = setTimeout(() => { at = 0; ui.close('scan'); foot(); ui.settle($('act')); $('go').focus(); ui.say(`${P[0][0]}. Ready`); }, 2400); }); $('scan').addEventListener('close', () => clearTimeout(seen));
+  $('where').innerHTML = P.map((p, i) => `<li><button data-i="${i}"><span>${p[0]}<small>${p[3]}</small></span><span class="ui-small ${p[2] ? '' : 'is-bad'}">${p[1]}</span></button></li>`).join('');
+  $('where').onclick = (e) => { const b = e.target.closest('[data-i]'); if (!b) return; at = +b.dataset.i; ui.close('list'); foot(); ui.settle($('act')); setTimeout(() => $('go').focus(), 50); };
+  function print() { const go = jobs.filter((j) => j.on), all = pages(); let n = 0; $('main').hidden = true; $('work').hidden = false; $('bar').hidden = false; $('bar').max = all; $('stop').textContent = 'Stop'; ui.settle($('work')); $('stop').focus(); $('wh').textContent = `Printing at ${P[at][0]}`; const step = () => { $('bar').value = n; $('wp').textContent = `Page ${Math.min(n + 1, all)} of ${all}`; if (n++ >= all) { clearInterval(t); jobs = jobs.filter((j) => !go.includes(j)); $('wh').textContent = `Take your ${many(all, 'page')}`; $('wp').textContent = jobs.length ? `${many(jobs.length, 'job')} still waiting.` : 'Nothing else is waiting.'; $('bar').hidden = true; $('stop').textContent = 'Done'; } }; step(); t = setInterval(step, 300); }
+  $('stop').onclick = () => { const s = $('stop').textContent === 'Stop'; clearInterval(t); at = null; draw(); ui.settle($('main')); if (s) ui.toast('Stopped. The jobs are still waiting.'); };
+  draw(); if (S === 'printing') print();
+});
+</script>
+</body>
+</html>

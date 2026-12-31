@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel room tablet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pill { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 6px 20px; border-radius: 16px; overflow: hidden; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-press); min-width: 0; }
+  .pill::before { content: ''; position: absolute; inset: 0 auto 0 0; width: calc(var(--v, 0) * 1%); background: var(--fill, color-mix(in oklab, var(--c2) 30%, var(--surface))); box-shadow: inset 0 -6px 0 var(--text); }
+  .pill.is-off::before { display: none; }
+  .pill span { position: relative; min-width: 0; font-weight: var(--fw-medium); } .pill output { position: relative; flex: none; font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .pill input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; appearance: none; background: transparent; cursor: ew-resize; touch-action: pan-y; outline: 0; }
+  .pill input::-webkit-slider-thumb { appearance: none; width: 8px; height: 64px; background: transparent; } .pill input::-moz-range-thumb { width: 8px; height: 64px; border: 0; background: transparent; }
+  .pill:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .cool { --fill: color-mix(in oklab, var(--c1) 26%, var(--surface)); }
+  .tab { width: 100%; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 200px minmax(0, 1fr); min-height: 640px; border: 1px solid var(--line-press); border-radius: 20px; overflow: hidden; background: var(--surface); }
+  .nav { display: grid; align-content: start; gap: 8px; padding: 20px 16px; background: var(--surface-2); } .nav header { margin: 0 0 16px; padding: 0 8px; } .nav time { display: block; font-size: 32px; line-height: 38px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .nav header span { color: var(--text-muted); }
+  .nav button { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 16px; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; font-size: var(--fs-16); text-align: left; cursor: pointer; } .nav button:hover { background: var(--wash-2); } .nav button[aria-selected="true"] { background: var(--surface); font-weight: var(--fw-strong); box-shadow: inset 0 0 0 1px var(--line-press); } .nav button:focus-visible { outline: 3px solid var(--accent); }
+  .pane { padding: 28px 32px; display: grid; gap: 20px; align-content: start; min-width: 0; } .pane[hidden] { display: none; } .pane h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .pane .rows { display: grid; gap: 14px; }
+  .big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 8px; } .big .ui-btn { height: 76px; font-size: var(--fs-16); white-space: normal; border-radius: 14px; }
+  .warm { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 6px 8px 6px 20px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line-press); font-weight: var(--fw-medium); } .warm div { display: flex; align-items: center; gap: 8px; } .warm b { min-width: 58px; text-align: center; font-size: var(--fs-20); font-variant-numeric: tabular-nums; } .warm .ui-btn { width: 48px; height: 48px; }
+  .dish { margin: 0; padding: 0; list-style: none; } .dish li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 16px; align-items: center; min-height: 76px; border-bottom: 1px solid var(--line); } .dish b, .dish small { display: block; } .dish small { color: var(--text-muted); font-size: var(--fs-13); } .dish .n { display: flex; align-items: center; gap: 4px; min-width: 132px; justify-content: flex-end; } .dish .n span { min-width: 28px; text-align: center; font-weight: var(--fw-strong); } .dish .ui-btn { height: 48px; min-width: 48px; }
+  .ask { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .ask button { display: grid; gap: 4px; align-content: space-between; min-height: 116px; padding: 16px; border: 1px solid var(--line-press); border-radius: 14px; background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-16); font-weight: var(--fw-strong); text-align: left; cursor: pointer; } .ask button:hover { background: var(--wash-1); } .ask button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; } .ask small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .ask .is-sent { background: var(--wash-accent); }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; position: sticky; bottom: 0; padding: 12px 0; background: var(--surface); } .foot b { font-size: var(--fs-20); }
+  .night { min-height: 640px; width: 100%; max-width: 1100px; margin: 0 auto; border: 0; border-radius: 20px; background: var(--strong); color: var(--on-strong); font: inherit; display: grid; place-content: center; gap: 8px; text-align: center; cursor: pointer; } .night[hidden] { display: none; } .night b { font-size: 72px; line-height: 80px; font-weight: var(--fw-regular); } .night:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 720px) { .tab { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; border: 0; border-radius: 0; background: none; overflow: visible; } .foot { background: var(--bg); } .nav { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 10px; gap: 6px; border-radius: 14px; } .nav header { grid-column: 1 / -1; margin: 0; display: flex; align-items: baseline; justify-content: space-between; } .nav time { font-size: 20px; line-height: 28px; } .nav button { min-height: 48px; padding: 0 8px; justify-content: center; } .nav button .ui-icon { display: none; } .pane { padding: 20px 0; } .big { gap: 8px; } .big .ui-btn { padding-inline: 6px; font-size: var(--fs-14); } .ask { grid-template-columns: 1fr 1fr; gap: 10px; } .dish li { gap: 10px; } .dish .n { min-width: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+<div class="tab" id="tab"><nav class="nav" aria-label="Room 412"><header><time>8:42 pm</time><span>Room 412</span></header><div role="tablist" aria-label="What do you need" style="display:contents" id="tabs"><button role="tab" data-t="room" id="t-room" aria-controls="room"><i data-ui-icon="bulb"></i>Room</button><button role="tab" data-t="food" id="t-food" aria-controls="food"><i data-ui-icon="cart"></i>Food</button><button role="tab" data-t="ask" id="t-ask" aria-controls="ask"><i data-ui-icon="bell"></i>Requests</button></div></nav>
+  <section class="pane" id="room" role="tabpanel" aria-labelledby="t-room"><h1>Your room</h1><div class="rows"><label class="pill"><span>Lights</span><output></output><input type="range" min="0" max="100" step="5" data-k="light" aria-label="Lights"></label><label class="pill"><span>Bedside lamp</span><output></output><input type="range" min="0" max="100" step="5" data-k="lamp" aria-label="Bedside lamp"></label><label class="pill cool"><span>Curtains</span><output></output><input type="range" min="0" max="100" step="5" data-k="curtain" aria-label="Curtains"></label><div class="warm" role="group" aria-label="Temperature"><span>Temperature</span><div><button class="ui-btn ui-btn--icon" id="cooler" aria-label="Cooler"><i data-ui-icon="minus"></i></button><b id="deg" aria-live="polite"></b><button class="ui-btn ui-btn--icon" id="warmer" aria-label="Warmer"><i data-ui-icon="plus"></i></button></div></div></div>
+    <div class="big"><button class="ui-btn" id="alloff">All lights off</button><button class="ui-btn ui-btn--toggle" id="dnd" aria-pressed="false">Do not disturb</button><button class="ui-btn ui-btn--primary" id="sleep">Good night</button></div></section>
+  <section class="pane" id="food" role="tabpanel" aria-labelledby="t-food" hidden><h1>Food to your room</h1><div id="order"></div><ul class="dish" id="dish"></ul><div class="foot" id="foot"><span id="sum"></span><button class="ui-btn ui-btn--primary ui-btn--xl" id="send"></button></div></section>
+  <section class="pane" id="ask" role="tabpanel" aria-labelledby="t-ask" hidden><h1>What can we bring or do?</h1><div class="ask" id="asks"></div></section>
+</div>
+<button class="night" id="night" hidden><b>8:42 pm</b><span>Press anywhere for a little light</span></button>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  const v = { light: 60, lamp: 30, curtain: 0 }; let deg = 21, dnd = S === 'do-not-disturb', sent = S === 'order-on-its-way';
+  const D = [['Tomato soup', 'With sourdough', 14, 1], ['Club sandwich', 'Chicken, egg, tomato, chips', 24, 0], ['Mushroom risotto', 'Vegetarian', 27, 0], ['Fruit plate', 'Vegan', 12, 0], ['Sparkling water, 750 mL', '', 8, 1]].map(([n, s, p, q]) => ({ n, s, p, q }));
+  const A = [['Towels', 'About 10 min'], ['Extra pillow', 'About 10 min'], ['Clean my room', 'Tomorrow from 9 am'], ['Something is broken', 'We call you'], ['Taxi', 'Reception calls one'], ['Late check-out', 'We answer here']].map(([n, w]) => ({ n, w, on: false }));
+  function room() { document.querySelectorAll('[data-k]').forEach((i) => { const n = v[i.dataset.k], p = i.parentElement, t = i.dataset.k === 'curtain' ? n === 0 ? 'Closed' : n === 100 ? 'Open' : `${n}% open` : n ? `${n}%` : 'Off'; i.value = n; i.setAttribute('aria-valuetext', t); p.style.setProperty('--v', n); p.classList.toggle('is-off', !n); p.querySelector('output').textContent = t; }); $('deg').textContent = `${deg}°`; $('cooler').disabled = deg <= 17; $('warmer').disabled = deg >= 26; $('dnd').setAttribute('aria-pressed', dnd); $('alloff').disabled = !v.light && !v.lamp; }
+  function food() {
+    $('dish').innerHTML = D.map((d, i) => `<li><span><b>${d.n}</b><small>${d.s}</small></span><span class="ui-num">${ui.money(d.p)}</span><span class="n">${d.q ? `<button class="ui-btn ui-btn--icon" data-q="-1" data-i="${i}" aria-label="One ${d.n} fewer">${ui.icon('minus', 'sm')}</button><span>${d.q}</span><button class="ui-btn ui-btn--icon" data-q="1" data-i="${i}" aria-label="One more ${d.n}">${ui.icon('plus', 'sm')}</button>` : `<button class="ui-btn" data-q="1" data-i="${i}" aria-label="Add ${d.n}">Add</button>`}</span></li>`).join('');
+    const n = D.reduce((s, d) => s + d.q, 0), c = D.reduce((s, d) => s + d.q * d.p, 0); $('foot').hidden = !n; $('foot').style.display = n ? '' : 'none'; $('sum').innerHTML = `<b class="ui-num">${ui.money(c)}</b> <span class="ui-muted">on your room bill</span>`; $('send').textContent = `Order ${n} thing${n > 1 ? 's' : ''}`;
+    $('order').innerHTML = sent ? `<div class="ui-alert ui-alert--good" role="status">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">With you at about 9:15 pm</p><p>Tomato soup and sparkling water. The kitchen has started.</p></div></div>` : '';
+  }
+  function ask() { $('asks').innerHTML = A.map((a, i) => `<button data-a="${i}" class="${a.on ? 'is-sent' : ''}" aria-pressed="${a.on}"><span>${a.n}</span><small>${a.on ? `Asked at 8:42 pm. Press to take back` : a.w}</small></button>`).join(''); }
+  function go(t, focus) { for (const b of $('tabs').children) { const on = b.dataset.t === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; $(b.dataset.t).hidden = !on; if (on && focus) b.focus(); } }
+  $('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) go(b.dataset.t); }); $('tabs').addEventListener('keydown', (e) => { const l = ['room', 'food', 'ask'], i = l.indexOf(e.target.dataset.t), d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); go(l[(i + d + 3) % 3], true); } });
+  $('room').addEventListener('input', (e) => { if (e.target.dataset.k) { v[e.target.dataset.k] = +e.target.value; room(); } });
+  $('cooler').addEventListener('click', () => { deg--; room(); if (deg <= 17) $('warmer').focus(); }); $('warmer').addEventListener('click', () => { deg++; room(); if (deg >= 26) $('cooler').focus(); });
+  $('alloff').addEventListener('click', () => { const was = { ...v }; v.light = v.lamp = 0; room(); ui.toast('Lights are off', { action: 'On again', onAction() { Object.assign(v, was); room(); } }); });
+  $('dnd').addEventListener('click', () => { dnd = !dnd; room(); ui.toast(dnd ? 'The sign at your door is red. Nobody knocks.' : 'The sign at your door is off'); });
+  $('dish').addEventListener('click', (e) => { const b = e.target.closest('[data-q]'); if (!b) return; D[b.dataset.i].q += +b.dataset.q; const i = b.dataset.i, q = b.dataset.q; food(); (document.querySelector(`[data-i="${i}"][data-q="${q}"]`) || document.querySelector(`[data-i="${i}"][data-q="1"]`)).focus(); });
+  $('send').addEventListener('click', () => { const what = D.filter((d) => d.q).map((d) => d.q > 1 ? `${d.q} × ${d.n}` : d.n).join(', '); D.forEach((d) => { d.q = 0; }); sent = true; food(); $('order').querySelector('p + p').textContent = `${what}. The kitchen has your order.`; $('t-food').focus(); ui.say('Ordered. With you at about 9:15 pm'); });
+  $('asks').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const a = A[b.dataset.a]; a.on = !a.on; ask(); $('asks').children[b.dataset.a].focus(); ui.say(a.on ? `${a.n}: asked` : `${a.n}: taken back`); });
+  let keep; const night = (on) => { $('tab').hidden = on; $('tab').style.display = on ? 'none' : ''; $('night').hidden = !on; ui.toast.clear(); };
+  $('sleep').addEventListener('click', () => { keep = { ...v }; v.light = v.lamp = v.curtain = 0; room(); night(true); $('night').focus(); ui.settle($('night')); });
+  $('night').addEventListener('click', () => { v.lamp = 10; room(); night(false); go('room'); $('sleep').focus({ preventScroll: true }); ui.settle($('room')); });
+  let idle; const awake = () => { clearTimeout(idle); idle = setTimeout(() => { if ($('night').hidden) go('room'); }, 120000); }; for (const n of ['pointerdown', 'keydown']) addEventListener(n, awake); awake();
+  if (S === 'requests') { A[0].on = true; } if (S === 'order-on-its-way') D.forEach((d) => { d.q = 0; });
+  room(); food(); ask(); go({ food: 'food', 'order-on-its-way': 'food', requests: 'ask' }[S] || 'room'); if (S === 'night') { v.light = v.lamp = 0; room(); night(true); }
+});
+</script>
+</body>
+</html>

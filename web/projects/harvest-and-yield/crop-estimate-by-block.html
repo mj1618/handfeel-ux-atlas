@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-03-09">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crop estimate by block</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden]{display:none!important}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}[tabindex="-1"]:focus{outline:0}
+body{background:var(--surface)}
+.pg{max-width:1120px;margin:0 auto;padding:var(--sp-6) var(--sp-8) var(--sp-16)}
+.top{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center}.top h1{font-size:var(--fs-16);line-height:var(--lh-16);margin-inline-end:auto}
+.sum{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--sp-2) var(--sp-10);margin:var(--sp-4) 0 var(--sp-6)}.sum>div{display:grid}.sum b{font-size:var(--fs-20);line-height:var(--lh-20);font-variant-numeric:tabular-nums}.sum .big b{font-size:44px;line-height:50px;letter-spacing:-.03em}.sum span{color:var(--text-muted)}
+.est{min-height:32px;padding:0 var(--sp-2);margin-inline-end:calc(-1*var(--sp-2));border:1px solid var(--line-press);border-radius:var(--r-md);background:none;font:inherit;font-weight:var(--fw-strong);color:inherit;font-variant-numeric:tabular-nums;cursor:pointer}.est:hover{background:var(--wash-1)}
+.old{color:var(--warn)}.gone{color:var(--text-muted)}#foot td{font-weight:var(--fw-strong)}#foot tr{border-top:1px solid var(--text)}
+.pp{width:300px;max-width:100%;display:grid;gap:var(--sp-4)}.pp ol{display:grid;gap:var(--sp-2)}.pp li{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:var(--fs-13)}.pp li small{color:var(--text-muted);font-size:inherit;grid-column:1}.pp li b{grid-column:2;grid-row:1/3;align-self:center;font-variant-numeric:tabular-nums}.pp h2{font-size:var(--fs-14)}
+.ch{margin-top:var(--sp-10);max-width:680px}.note{margin-top:var(--sp-8);font-size:var(--fs-13);color:var(--text-muted)}
+@media(max-width:640px){.pg{padding:var(--sp-4) var(--sp-4) var(--sp-10)}.sum{gap:var(--sp-3) var(--sp-8);margin:var(--sp-3) 0 var(--sp-4)}.sum .big{width:100%}.est{min-height:44px;min-width:72px;margin:0}}
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="top"><h1>Harvest 2027, crop estimate</h1><span class="ui-segment" role="group" aria-label="Group" id="grp"><button aria-pressed="true" data-value="block">Blocks</button><button aria-pressed="false" data-value="kind">By variety</button></span></header>
+  <div class="sum" id="sum"></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="tab"><thead id="head"></thead><tbody id="rows"></tbody><tbody id="foot"></tbody></table></div>
+  <figure class="ui-chart ch" id="ch"><figcaption>Expected tonnes through the season</figcaption></figure>
+  <p class="note">Example data. Amounts are invented.</p>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-labelledby="ph"><form class="pp" id="pf" novalidate><h2 id="ph"></h2><div class="ui-field"><label class="ui-label" for="pv">New estimate</label><div class="ui-control"><input class="ui-input ui-input--num" id="pv" inputmode="decimal" autocomplete="off"><span class="ui-control__affix">t</span></div><p class="ui-help" id="pr"></p></div><div class="ui-field"><label class="ui-label" for="pw">Based on</label><span class="ui-select"><select id="pw"><option>Bunches weighed</option><option>Bunches counted</option><option>Walk through the rows</option><option>Hail or frost</option></select></span></div><button class="ui-btn ui-btn--primary">Save estimate</button><div><h2 style="margin-bottom:8px">Before</h2><ol id="pl"></ol></div></form></div>
+<script>
+const $ = (i) => document.getElementById(i), D = ui.date, day = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${D.MONTHS[d.getMonth()]}`; }, n1 = (n) => n.toLocaleString('en-AU', { minimumFractionDigits: 1, maximumFractionDigits: 1 }), n0 = (n) => Math.round(n).toLocaleString('en-AU');
+/* tonnes; seen: how the estimate came about, newest last */
+const BLOCKS = [
+  { id: 'home', name: 'Home Block', kind: 'Shiraz', ha: 4.2, vines: 7560, last: 33.6, picked: 18.4, when: 'Picking now', seen: [['2026-12-11', 35.0, 'Bunches counted'], ['2027-02-16', 31.9, 'Bunches weighed']] },
+  { id: 'creek', name: 'Creek Block', kind: 'Shiraz', ha: 3.1, vines: 5580, last: 24.2, picked: 0, when: '2027-03-16', seen: [['2026-12-11', 24.0, 'Bunches counted'], ['2027-02-17', 26.0, 'Bunches weighed']] },
+  { id: 'east', name: 'East Slope', kind: 'Cabernet', ha: 3.8, vines: 6840, last: 26.2, picked: 0, when: '2027-03-30', seen: [['2026-12-12', 27.0, 'Same as last year']], old: 1 },
+  { id: 'top', name: 'Top Terrace', kind: 'Grenache', ha: 2.6, vines: 3900, last: 15.6, picked: 0, when: '2027-03-22', seen: [['2026-12-12', 16.8, 'Bunches counted'], ['2027-02-19', 17.4, 'Bunches weighed']] },
+  { id: 'oldg', name: 'Old Vines', kind: 'Grenache', ha: 1.4, vines: 1680, last: 5.9, picked: 0, when: '2027-03-24', seen: [['2026-12-12', 5.9, 'Bunches counted'], ['2027-02-19', 5.2, 'Hail on 3 February']] },
+  { id: 'new', name: 'New Planting', kind: 'Tempranillo', ha: 1.2, vines: 2640, last: null, picked: 0, when: '2027-04-06', seen: [['2027-02-20', 4.1, 'Bunches weighed']] },
+  { id: 'road', name: 'Road Block', kind: 'Chardonnay', ha: 3.5, vines: 6300, last: 31.5, picked: 29.2, when: 'Finished', seen: [['2026-12-10', 32.0, 'Bunches counted'], ['2027-02-02', 28.6, 'Bunches weighed']] },
+  { id: 'river', name: 'River Bend', kind: 'Chardonnay', ha: 2.2, vines: 3960, last: 18.9, picked: 14.6, when: 'Finished', seen: [['2026-12-10', 18.0, 'Bunches counted'], ['2027-02-02', 14.1, 'Bunches weighed']] }];
+let by = 'block', cur = null; const est = (b) => b.seen.length ? b.seen.at(-1)[1] : null, end = (b) => b.when === 'Finished' ? b.picked : est(b);
+if (ui.state === 'start-of-season') BLOCKS.forEach((b) => { b.seen = []; b.picked = 0; b.when = ''; b.old = 0; });
+const tot = (l, f) => l.reduce((s, b) => s + (f(b) || 0), 0), left = (b) => b.when === 'Finished' ? 0 : Math.max(0, (est(b) || 0) - b.picked);
+const diff = (e, l) => { if (l == null) return '<span class="ui-muted">First crop</span>'; if (e == null) return ''; const p = Math.round((e / l - 1) * 100); return p ? `${p > 0 ? '+' : '−'}${Math.abs(p)}%` : 'Same'; };
+function draw(focus) {
+  const none = !BLOCKS.some((b) => b.seen.length), e = tot(BLOCKS, end), l = tot(BLOCKS, (b) => b.last), pk = tot(BLOCKS, (b) => b.picked), kinds = by === 'kind';
+  $('sum').innerHTML = none ? `<div class="big"><b>${n1(l)} t</b><span>last year. Nothing counted yet for 2027.</span></div>` : `<div class="big"><b>${n1(e)} t</b><span>expected, last year ${n1(l)} t</span></div><div><b>${n1(pk)} t</b><span>picked</span></div><div><b>${n1(tot(BLOCKS, left))} t</b><span>still to come</span></div>`;
+  $('head').innerHTML = `<tr><th>${kinds ? 'Variety' : 'Block'}</th><th class="is-num">Last year</th><th class="is-num">Estimate, t</th><th class="is-num">Change</th><th class="is-num">Picked</th><th>${kinds ? 'Blocks' : 'Picking'}</th></tr>`;
+  if (kinds) { $('rows').innerHTML = [...new Set(BLOCKS.map((b) => b.kind))].map((k) => { const g = BLOCKS.filter((b) => b.kind === k), x = tot(g, end), y = tot(g, (b) => b.last) || null; return `<tr><td data-m="title"><b>${k}</b></td><td class="is-num">${y ? n1(y) : '–'}</td><td class="is-num" data-m="end"><b>${n1(x)}</b></td><td class="is-num" data-m="meta-end">${none ? '' : diff(x, y)}</td><td class="is-num">${n1(tot(g, (b) => b.picked))}</td><td data-m="meta">${g.map((b) => b.name).join(', ')}</td></tr>`; }).join(''); }
+  else $('rows').innerHTML = BLOCKS.map((b) => { const fin = b.when === 'Finished'; return `<tr><td data-m="title"><span class="ui-two"><span>${b.name}</span><small>${b.kind}, ${b.ha} ha</small></span></td><td class="is-num">${b.last == null ? '–' : n1(b.last)}</td><td class="is-num" data-m="end">${fin ? `<span class="gone">${n1(est(b))}</span>` : `<button class="est" data-b="${b.id}" aria-haspopup="dialog" aria-label="${b.name}: ${est(b) == null ? 'add an estimate' : `estimate ${n1(est(b))} tonnes, change`}">${est(b) == null ? 'Add' : n1(est(b))}</button>`}</td><td class="is-num" data-m="meta-end">${est(b) == null ? '' : diff(end(b), b.last)}</td><td class="is-num">${b.picked ? n1(b.picked) : ''}</td><td data-m="status">${fin ? `<span class="gone">Finished, ${n1(b.picked)} t</span>` : b.old ? '<span class="old">Not counted since December</span>' : b.when === 'Picking now' ? `Picking now${innerWidth < 700 ? `, ${n1(b.picked)} t` : ''}` : b.when ? `From ${day(b.when)}` : ''}</td></tr>`; }).join('');
+  $('foot').innerHTML = none ? '' : `<tr><td data-m="title">All blocks</td><td class="is-num">${n1(l)}</td><td class="is-num" data-m="end">${n1(e)}</td><td class="is-num" data-m="meta-end">${diff(e, l)}</td><td class="is-num">${n1(pk)}</td><td></td></tr>`;
+  $('ch').hidden = none; if (!none) ui.chart($('ch'), { type: 'line', format: 'number', zero: false, height: 180, labels: ['Dec', 'Mid Feb', 'Now'], series: [{ name: 'Estimate', values: [162.8, 156.6, +e.toFixed(1)] }, { name: 'Last year', values: [l, l, l].map((x) => +x.toFixed(1)), colour: 4 }] });
+  if (focus) document.querySelector(`[data-b="${focus}"]`)?.focus();
+}
+$('grp').addEventListener('ui:change', (e) => { by = e.detail.value; draw(); });
+const rate = () => { const v = parseFloat($('pv').value.replace(',', '')); $('pr').textContent = v > 0 ? `${n1(v / cur.ha)} t per hectare${cur.last ? `, last year ${n1(cur.last / cur.ha)}` : ''}` : 'Tonnes for the whole block'; return v; };
+function edit(id, b) { cur = BLOCKS.find((x) => x.id === id); $('ph').textContent = `${cur.name}, ${cur.kind}`; $('pv').value = est(cur) == null ? '' : n1(est(cur)); $('pv').removeAttribute('aria-invalid'); rate(); $('pl').parentNode.hidden = !cur.seen.length; $('pl').innerHTML = [...cur.seen].reverse().map(([d, t, h]) => `<li><span>${h}</span><small>${day(d)}</small><b>${n1(t)} t</b></li>`).join(''); ui.show($('pop'), b, { align: 'end' }); $('pv').focus(); $('pv').select(); }
+$('rows').onclick = (e) => { const b = e.target.closest('[data-b]'); if (b) edit(b.dataset.b, b); }; $('pv').oninput = rate;
+$('pf').onsubmit = (e) => { e.preventDefault(); const v = rate(); if (!(v > 0) || v < cur.picked) { $('pv').setAttribute('aria-invalid', 'true'); $('pr').textContent = v > 0 ? `${n1(cur.picked)} t are already picked` : 'Write the tonnes, such as 26.5'; $('pv').focus(); return; } const b = cur, was = b.old; b.seen.push(['2027-03-09', v, $('pw').value]); b.old = 0; ui.hide($('pop')); draw(b.id); ui.toast(`${b.name}: ${n1(v)} t`, { action: 'Undo', onAction() { b.seen.pop(); b.old = was; draw(b.id); } }); };
+if (ui.state === 'by-variety') { by = 'kind'; addEventListener('load', () => { const [a, b] = $('grp').children; a.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-pressed', 'true'); }); }
+draw(); if (ui.state === 'change-estimate') addEventListener('load', () => edit('east', document.querySelector('[data-b=east]')));
+</script>
+</body>
+</html>

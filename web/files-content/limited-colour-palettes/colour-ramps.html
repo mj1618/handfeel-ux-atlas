@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28" data-ui-toasts="left">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour ramps</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) var(--side, 400px); height: 100vh; height: 100dvh; min-height: 480px; }
+.pic { position: relative; min-width: 0; min-height: 0; display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: var(--surface-2); overflow: hidden; } .pic canvas { display: block; max-width: 100%; max-height: 100%; } .px { image-rendering: pixelated; }
+.panel { border-left: 1px solid var(--line); padding: 24px; overflow: auto; min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box; } .panel h1, .panel h2, .panel p { margin: 0; } .panel > * { flex: none; } .foot { margin-top: auto !important; }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; height: auto; min-height: 100dvh; align-content: start; } .pic { padding: 0; height: 272px; position: sticky; top: 0; z-index: 2; } .panel { border: 0; border-top: 1px solid var(--line); padding: 16px; overflow: visible; } }
+.pic canvas { width: min(100%, calc((100vh - 48px) * 4 / 3)); aspect-ratio: 4 / 3; height: auto; cursor: pointer; box-shadow: 0 0 0 1px var(--line); }
+.rows { display: grid; gap: 4px; margin: 0 -8px; } .row { border-radius: var(--r-md); padding: 6px 8px; } .row.is-on { background: var(--wash-accent); } .line { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 8px; } .line > button { border: 0; background: none; font: inherit; color: inherit; text-align: left; padding: 0; margin: 0; min-height: 40px; cursor: pointer; } .is-on .line > button { font-weight: 600; } .line > button:focus-visible { outline: 2px solid var(--accent); }
+.strip { display: flex; border-radius: var(--r-md); box-shadow: 0 0 0 1px var(--line); height: 36px; } .strip button { flex: 1; border: 0; margin: 0; padding: 0; cursor: pointer; min-width: 0; position: relative; } .strip button:first-child { border-radius: var(--r-md) 0 0 var(--r-md); } .strip button:last-child { border-radius: 0 var(--r-md) var(--r-md) 0; } .strip button:only-child { border-radius: var(--r-md); } .strip button[aria-pressed=true] { outline: 3px solid var(--accent); outline-offset: 1px; z-index: 1; } .strip button:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; z-index: 1; } .strip .pin::after { content: ''; position: absolute; left: calc(50% - 4px); top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.edit { display: grid; gap: 16px; border-top: 1px solid var(--line); padding-top: 20px; } .edit h2 { font-size: 16px; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; } .ends { display: flex; justify-content: space-between; } .two .ui-segment { display: flex; } .two .ui-segment button { flex: 1; min-width: 0; padding-inline: 2px; } .one { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .code { position: relative; } .code i { position: absolute; left: 8px; top: 8px; bottom: 8px; aspect-ratio: 1; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line); } .code input { padding-left: 44px; }
+@media (max-width: 860px) { .pic canvas { width: auto; height: 272px; max-width: 100%; } .rows { gap: 0; } .strip { height: 40px; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="pic" aria-label="Picture"><canvas class="px" id="c" width="96" height="72" role="img" aria-label="A cup of coffee in front of the sun, drawn with the shades of the ramps"></canvas></section>
+  <aside class="panel" aria-label="Colour ramps">
+    <h1 class="ui-title">Colour ramps</h1><div class="rows" id="rows"></div>
+    <div class="edit"><h2 id="name"></h2>
+      <div class="two"><div class="ui-field"><label class="ui-label" for="hex">Middle colour</label><span class="code"><i id="dot"></i><input class="ui-input" id="hex" spellcheck="false" autocomplete="off"></span></div><div class="ui-field"><span class="ui-label" id="nl">Shades</span><span class="ui-segment" role="group" aria-labelledby="nl" id="n"><button data-value="2">2</button><button data-value="3">3</button><button data-value="4">4</button><button data-value="5">5</button><button data-value="6">6</button></span></div></div>
+      <p class="ui-error" id="err" hidden></p>
+      <div class="ui-field"><label class="ui-label" for="range">From dark to light</label><input class="ui-range" type="range" id="range" min="6" max="44"><span class="ends ui-small ui-muted"><span>Close together</span><span>Far apart</span></span></div>
+      <div class="ui-field"><label class="ui-label" for="lean">Shadows lean towards</label><input class="ui-range" type="range" id="lean" min="-60" max="60"><span class="ends ui-small ui-muted"><span>Blue</span><span>Red</span></span></div>
+      <div class="one" id="one"></div></div>
+    <div class="foot"><button class="ui-btn" id="undo" disabled><i data-ui-icon="undo"></i>Undo</button></div>
+  </aside>
+</main>
+<script>
+const TAU = Math.PI * 2, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t, $ = (id) => document.getElementById(id);
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), hex = (c) => '#' + c.map((v) => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, '0')).join('').toUpperCase();
+const readHex = (t) => { const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(t.trim()); return m ? rgb('#' + (m[1].length === 3 ? [...m[1]].map((c) => c + c).join('') : m[1])) : null; };
+/* colours as the eye sees them: L light, a and b the hue (CIELAB) */
+const lab = ([r, g, b]) => { const f = (v) => { v /= 255; return v > .04045 ? ((v + .055) / 1.055) ** 2.4 : v / 12.92; }, R = f(r), G = f(g), B = f(b), h = (t) => (t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116), x = h((.4124 * R + .3576 * G + .1805 * B) / .9505), y = h(.2126 * R + .7152 * G + .0722 * B), z = h((.0193 * R + .1192 * G + .9505 * B) / 1.089); return [116 * y - 16, 500 * (x - y), 200 * (y - z)]; };
+const unlab = ([L, a, b]) => { const y = (L + 16) / 116, f = (t) => (t ** 3 > .008856 ? t ** 3 : (t - 16 / 116) / 7.787), X = .9505 * f(y + a / 500), Y = f(y), Z = 1.089 * f(y - b / 200), g = (v) => 255 * (v > .0031308 ? 1.055 * v ** (1 / 2.4) - .055 : 12.92 * v); return [g(3.2406 * X - 1.5372 * Y - .4986 * Z), g(-.9689 * X + 1.8758 * Y + .0415 * Z), g(.0557 * X - .204 * Y + 1.057 * Z)].map((v) => clamp(v, 0, 255)); };
+const far = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]), nearest = (l, list) => { let b = 0, d = 1e9; list.forEach((q, i) => { const e = q ? far(l, q) : 1e9; if (e < d) { d = e; b = i; } }); return b; };
+/* ---- the picture: a cup of coffee in front of the sun, 4 wide and 3 high. Gives what is there and how light it is ---- */
+const PARTS = ['Background', 'Sun', 'Cup', 'Coffee', 'Table', 'Leaves', 'Steam', 'Stripe'];
+const LEAVES = [[.62, 2.02, -1.9, .5], [.36, 1.72, -2.5, .42], [.86, 1.62, -1.15, .44], [.5, 1.3, -1.8, .46], [.2, 1.12, -2.45, .36], [.82, 1.08, -1.1, .36], [3.62, 2.06, -1.2, .46], [3.42, 1.72, -1.95, .4], [3.84, 1.6, -1.2, .4]];
+function art(u, v) {
+  const cx = 1.92, w = (y) => .74 * Math.sqrt(Math.max(0, 1 - Math.max(0, (y - 1.28) / 1.13) ** 3.2)), round = (x, r) => clamp(.96 - .8 * ((x / r + .42) / 1.42) ** 2 * (x / r > -.42 ? 1 : .5), .05, 1);
+  const rx = (u - cx) / .74, ry = (v - 1.28) / .16, e = rx * rx + ry * ry; if (e < 1) { if (e > .84) return [2, .98]; const f = ((u - cx) / .66) ** 2 + ((v - 1.31) / .115) ** 2; if (f < 1) return [3, clamp(.42 + .5 * (1 - f) * (u < cx ? 1 : .55) + (f > .82 ? .25 : 0), 0, 1)]; return [2, clamp(.42 - .3 * rx, .1, .8)]; }
+  if (v > 1.28 && v < 2.41 && Math.abs(u - cx) < w(v)) return [v > 1.74 - .06 * (1 - rx * rx) + .06 && v < 1.95 + .05 * Math.sqrt(Math.max(0, 1 - rx * rx)) ? 7 : 2, round(u - cx, w(v))];
+  const hx = u - 2.68, hy = (v - 1.72) * .92, h = Math.hypot(hx, hy); if (h > .2 && h < .335 && u > cx + w(v) - .02) return [2, clamp(.75 - hx * 1.3 - Math.abs(h - .25) * 2.4, .1, 1)];
+  const sx = (u - cx) / 1.16, sy = (v - 2.42) / .2, s = sx * sx + sy * sy; if (s < 1) return [2, sy > .45 && s > .62 ? .3 : s > .5 ? .86 - .22 * sx : .5 - .2 * sx]; if (((u - cx - .08) / 1.2) ** 2 + ((v - 2.5) / .2) ** 2 < 1) return [4, .08];
+  for (const [x, y, a, r] of LEAVES) { const dx = u - x, dy = v - y, p = dx * Math.cos(a) + dy * Math.sin(a), q = -dx * Math.sin(a) + dy * Math.cos(a), t = p / r + .5; if (t > 0 && t < 1) { const half = .15 * Math.sin(Math.PI * t ** .8) * r / .42; if (Math.abs(q) < half) return [5, Math.abs(q) < .012 ? .95 : q > 0 ? .3 + .2 * t : .62 + .2 * t]; } }
+  if (Math.abs(u - .5 - .1 * Math.sin(v * 2)) < .016 && v > 1.2 && v < 2.5) return [5, .15]; if (Math.abs(u - 3.6 - .06 * Math.sin(v * 3)) < .016 && v > 1.7 && v < 2.5) return [5, .15];
+  if (v > 2.36) return [4, clamp(.92 - (v - 2.36) * .9 + .06 * Math.sin(u * 1.3), 0, 1)];
+  for (const [x, a, b, f] of [[1.62, .52, 1.06, 0], [1.94, .3, 1.02, 2], [2.24, .56, 1.06, 4]]) if (v > a && v < b) { const t = (v - a) / (b - a); if (Math.abs(u - x - .075 * Math.sin(v * 9 + f)) < .034 * Math.sin(Math.PI * t) ** .6) return [6, .6 + .4 * t]; }
+  if (Math.hypot(u - 2.62, v - 1.16) < .92) return [1, clamp(1 - (v - .24) / 1.84, 0, 1)]; return [0, clamp(1 - v / 2.4, 0, 1)];
+}
+/* what is at every pixel, once */
+function plot(w, h) { const part = new Uint8Array(w * h), shade = new Float32Array(w * h); for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) { const [p, s] = art((x + .5) / w * 4, (y + .5) / h * 3); part[i] = p; shade[i] = s; } return { w, h, part, shade }; }
+const ENDS = [['#F3C9A0', '#FBEBD3'], ['#E9682E', '#F9B54A'], ['#5E86A4', '#FAFBF7'], ['#3A1D14', '#9A5B34'], ['#7A3B2E', '#C9704A'], ['#17453A', '#7DB36A'], ['#FFF6E6', '#FFFFFF'], ['#0E3B52', '#2E8C9A']].map((p) => p.map((c) => lab(rgb(c))));
+const segment = (el, v) => el.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === String(v)));
+const comma = (n) => n.toLocaleString('en-AU');
+const SETS = [['Background', '#F7DDBF', 1, 10, 0, [0]], ['Sun', '#F1893A', 3, 18, 20, [1]], ['Cup', '#C3CED8', 4, 34, -20, [2, 6]], ['Table', '#A2553A', 4, 26, 10, [3, 4]], ['Leaves', '#4C8A52', 3, 28, -40, [5]], ['Stripe', '#1F6C80', 3, 20, -20, [7]]];
+const P = plot(96, 72), g = $('c').getContext('2d'); let R = SETS.map(([name, c, n, range, lean, parts]) => ({ name, c, n, range, lean, parts, pin: {} })), at = 4, one = null, past = [];
+if (ui.state === 'two-shades') { R.forEach((r) => { if (r.n > 1) r.n = 2; }); } if (ui.state === 'shade-by-hand') { R[4].pin = { 2: '#D8E86A' }; one = 2; } if (ui.state === 'warm-shadows') { R[4].lean = 55; R[2].lean = 55; R[2].c = '#D6CBC6'; }
+/* a ramp: lightness in even steps round the middle colour; the dark half turns its hue, and both ends lose some strength */
+function ramp(r) { const [L, a, b] = lab(rgb(r.c)), C = Math.hypot(a, b), h = Math.atan2(b, a), lo = Math.max(7, L - r.range), hi = Math.min(97, L + r.range); return Array.from({ length: r.n }, (_, i) => { if (r.pin[i]) return rgb(r.pin[i]); const t = r.n === 1 ? .5 : i / (r.n - 1), k = t * 2 - 1, l = k < 0 ? lerp(L, lo, -k) : lerp(L, hi, k); if (r.n === 1) return rgb(r.c); const cc = C * (1 - .28 * k * k) + (k < 0 ? 5 * Math.abs(r.lean) / 60 : 0), goal = r.lean < 0 ? -1.35 : .45, d = Math.atan2(Math.sin(goal - h), Math.cos(goal - h)), hh = h + (k < 0 ? -k : -k * .25) * d * Math.abs(r.lean) / 60 * .7; return unlab([l, cc * Math.cos(hh), cc * Math.sin(hh)]); }); }
+const which = (p) => R.findIndex((r) => r.parts.includes(p));
+function draw() { const im = g.createImageData(96, 72), S = R.map(ramp); for (let i = 0; i < 96 * 72; i++) { const k = which(P.part[i]), s = S[k], t = P.part[i] === 6 ? .99 : R[k].parts[1] === P.part[i] && k === 3 ? .35 + P.shade[i] * .65 : P.shade[i] * (k === 3 ? .7 : 1), c = s[clamp(Math.floor(t * s.length), 0, s.length - 1)]; im.data.set([c[0], c[1], c[2], 255], i * 4); } g.putImageData(im, 0, 0); return S; }
+$('rows').innerHTML = R.map((r, i) => `<div class="row" data-r="${i}"><div class="line"><button type="button" data-pick>${r.name}</button><div class="strip" role="group" aria-label="${r.name}, shades from dark to light"></div></div></div>`).join('');
+const save = () => { past.push(JSON.stringify([R, at, one])); if (past.length > 60) past.shift(); };
+function show() { const S = draw(), r = R[at]; [...$('rows').children].forEach((el, i) => { el.classList.toggle('is-on', i === at); el.querySelector('[data-pick]').setAttribute('aria-pressed', i === at); const st = el.querySelector('.strip'); while (st.children.length > S[i].length) st.lastChild.remove(); while (st.children.length < S[i].length) { const b = document.createElement('button'); b.type = 'button'; st.append(b); } S[i].forEach((c, j) => { const b = st.children[j]; b.style.background = hex(c); b.style.color = lab(c)[0] > 49.5 ? '#000' : '#fff'; b.classList.toggle('pin', !!R[i].pin[j]); b.setAttribute('aria-pressed', i === at && j === one); b.setAttribute('aria-label', `Shade ${j + 1}, ${hex(c)}${R[i].pin[j] ? ', set by hand' : ''}`); }); });
+  const lone = r.n === 1, S1 = one !== null && !lone; $('name').textContent = S1 ? `${r.name}, shade ${one + 1} of ${r.n}` : r.name; const c = S1 ? hex(S[at][one]) : r.c; document.querySelector('label[for=hex]').textContent = S1 ? 'This shade only' : lone ? 'Colour' : 'Middle colour'; $('dot').style.background = c; if (document.activeElement !== $('hex')) $('hex').value = c; segment($('n'), r.n); $('n').closest('.ui-field').hidden = lone; for (const [id, k] of [['range', 'range'], ['lean', 'lean']]) { $(id).closest('.ui-field').hidden = lone; if (+$(id).value !== r[k]) $(id).value = r[k]; }
+  $('one').innerHTML = S1 && r.pin[one] ? '<button class="ui-btn" id="free">Follow the ramp again</button><span class="ui-small ui-muted">Set by hand, so the sliders leave it alone.</span>' : S1 ? '<button class="ui-btn" id="whole">Back to the whole ramp</button>' : ''; $('undo').disabled = !past.length; }
+$('rows').onclick = (e) => { const row = e.target.closest('.row'); if (!row) return; const s = e.target.closest('.strip button'); at = +row.dataset.r; const j = s ? [...s.parentNode.children].indexOf(s) : null; one = R[at].n === 1 ? null : j; oops(''); show(); };
+$('c').onclick = (e) => { const r = $('c').getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * 96), y = Math.floor((e.clientY - r.top) / r.height * 72); at = which(P.part[clamp(y, 0, 71) * 96 + clamp(x, 0, 95)]); one = null; oops(''); show(); ui.say(R[at].name); };
+const oops = (t) => { $('err').hidden = !t; $('err').textContent = t; t ? $('hex').setAttribute('aria-invalid', 'true') : $('hex').removeAttribute('aria-invalid'); };
+$('hex').addEventListener('change', (e) => { const c = readHex(e.target.value); if (!c) return oops('Write it like #4C8A52'); oops(''); save(); if (one !== null) R[at].pin[one] = hex(c); else R[at].c = hex(c); ui.write(e.target, hex(c)); show(); });
+$('n').addEventListener('ui:change', (e) => { save(); R[at].n = +e.detail.value; R[at].pin = {}; one = null; show(); }); let busy = false; for (const id of ['range', 'lean']) { $(id).addEventListener('input', (e) => { if (!busy) { save(); busy = true; } R[at][id] = +e.target.value; one = null; show(); }); $(id).addEventListener('change', () => { busy = false; }); }
+$('one').onclick = (e) => { if (e.target.id === 'free') { save(); delete R[at].pin[one]; } if (e.target.id === 'whole') one = null; show(); $('hex').focus(); }; const undo = () => { if (past.length) { [R, at, one] = JSON.parse(past.pop()); show(); } }; $('undo').onclick = undo; document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z') && !e.target.matches('#hex')) { e.preventDefault(); undo(); } }); show();
+</script>
+</body>
+</html>

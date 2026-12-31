@@ -15,7 +15,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## CRM: contacts, deals, quotes
 
-- Screens: customer-profiles, support-inboxes, quotes, customer-lists, crm-screen, automation-runs, case-files, insurance-agent-tools
+- Screens: customer-profiles, support-inboxes, quotes, crm-screen, automation-runs, case-files, insurance-agent-tools, phone-menus
 - Parts: pipelines, lead-handling, sales-targets, automation-steps, call-centre, target-accounts, tenders, influencer-and-press-outreach
 
 ## Help desk: inbox, tickets, help centre
@@ -35,7 +35,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Banking: accounts, payments, cards
 
-- Screens: faq-pages, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, rewards-referrals, selling-forms, stock-screeners
+- Screens: accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, rewards-referrals, selling-forms, stock-screeners, phone-menus
 - Parts: send-money, savings-goals, scheduled-payments, bank-card-help, start-investing, loans-and-credit-scores, credit-limits-and-instalments, mortgages
 
 ## HR: staff, leave, rosters, pay
@@ -51,7 +51,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Content: articles, pages, media
 
 - Screens: content-screen, page-builders, video-pages, draft-previews, streaming-homes, music-libraries, journals, giving-a-talk
-- Parts: share-dialogs, design-editors, video-editors, rulers-and-guides, sports-fixtures, book-and-film-lists, ai-training-opt-out, storyboards-and-shot-lists
+- Parts: share-dialogs, design-editors, rulers-and-guides, sports-fixtures, book-and-film-lists, ai-training-opt-out, storyboards-and-shot-lists, setlists-and-stage-plots
 
 ## Health: patients, records, appointments
 

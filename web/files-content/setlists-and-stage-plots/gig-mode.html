@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gig mode with big words</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; } html, body { height: 100%; overflow: hidden; } body { margin: 0; background: var(--bg); } h1, p, ol { margin: 0; }
+.gig { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); } .bar { display: flex; align-items: center; gap: 20px; padding: 14px 32px; } .bar h1 { font-size: 26px; line-height: 32px; font-weight: 650; } .meta { font-size: var(--fs-20); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; display: flex; align-items: center; gap: 10px; } .beat { width: 14px; height: 14px; border-radius: 50%; background: var(--line-field); } .beat.on { background: var(--accent); } .left { margin-left: auto; font-size: var(--fs-20); font-variant-numeric: tabular-nums; white-space: nowrap; } .left.is-late { color: var(--bad); font-weight: 600; }
+.words { overflow: auto; padding: 8px 32px 40vh; outline: none; scrollbar-width: none; cursor: pointer; overscroll-behavior: contain; } .words p { font-size: var(--big, 52px); line-height: 1.28; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; } .words .c { color: var(--accent); } .words .sp { height: 32px; } .words .miss { font-weight: 500; font-size: 32px; color: var(--text-muted); }
+.foot { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 32px; border-top: 1px solid var(--line); background: var(--surface); } .foot .ui-btn { min-height: 52px; } .foot .nx { justify-content: space-between; font-size: var(--fs-20); min-width: 0; } .nx span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nx small { font-size: var(--fs-16); font-weight: 500; } .prog { position: fixed; left: 0; top: 0; height: 4px; background: var(--accent); width: 0; }
+.songs { list-style: none; padding: 0; } .songs button { width: 100%; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 12px; min-height: 52px; align-items: center; padding: 0 8px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-size: var(--fs-16); text-align: left; cursor: pointer; } .songs button:hover { background: var(--wash-1); } .songs [aria-current] { background: var(--wash-accent); font-weight: 600; } .songs .done { color: var(--text-muted); } .songs span:first-child { text-align: right; font-variant-numeric: tabular-nums; }
+.opts { display: grid; gap: 18px; min-width: 260px; }
+@media (max-width: 860px) { .bar { flex-wrap: wrap; gap: 2px 14px; padding: 12px 16px 8px; } .bar h1 { flex: 1 0 100%; font-size: 22px; line-height: 28px; } .meta, .left { font-size: var(--fs-16); } .words { padding: 4px 16px 40vh; } .words .miss { font-size: 22px; } .foot { padding: 10px 12px; gap: 8px; } .foot .nx { font-size: var(--fs-16); } .nx small, .foot #list span, .foot #opt span { display: none; } }
+</style>
+<script>if (!new URLSearchParams(location.search).get('theme')) document.documentElement.dataset.theme = /daylight/.test(location.search) ? 'plain' : 'plain-dark';</script>
+</head>
+<body>
+<main class="gig"><i class="prog" id="prog"></i>
+  <header class="bar"><h1 id="t"></h1><span class="meta"><span id="k"></span><i class="beat" id="beat"></i><span id="b"></span></span><span class="left" id="left"></span></header>
+  <section class="words" id="words" tabindex="0" aria-label="Words. Space or the pedal goes on."></section>
+  <footer class="foot"><button class="ui-btn ui-btn--lg" id="list" data-ui-dialog="all" aria-label="Songs"><i data-ui-icon="list-number"></i><span>Songs</span></button><button class="ui-btn ui-btn--lg" id="opt" data-ui-popover="sett" aria-label="Text"><i data-ui-icon="settings"></i><span>Text</span></button><button class="ui-btn ui-btn--primary ui-btn--lg nx" id="next"><span id="nt"></span><small id="nk"></small></button></footer>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="all" aria-labelledby="at"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="at">Songs tonight</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ol class="songs" id="songs"></ol></div></dialog>
+<div class="ui-popover" id="sett" popover><div class="opts"><div class="ui-spread"><span>Text size</span><span class="ui-btn-group"><button class="ui-btn ui-btn--icon" id="less" aria-label="Smaller text"><i data-ui-icon="minus sm"></i></button><button class="ui-btn ui-btn--icon" id="moreb" aria-label="Larger text"><i data-ui-icon="plus sm"></i></button></span></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="auto"><span>Scroll by itself</span></label><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="day"><span>Bright, for daylight</span></label></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* title, key, beats a minute, seconds, who starts or what to mind, words with chords; # marks a chorus */
+const SONGS = [
+  ['Open the Windows', 'G', 124, 215, 'Tom counts in', '[G]Morning came in sideways\n[C]Coffee on the floor\n[G]Somebody was singing\n[D]Right outside the door\n\n#[C]Open the windows\n[G]Let the whole street in\n[D]We have been so quiet\n[G]Now we can begin\n\n[G]Pulled the heavy curtain\n[C]Dust went up like snow\n[G]You were on the corner\n[D]Waving down below'],
+  ['Long Way to Monday', 'D', 118, 230, 'Malik starts alone', '[D]Friday had a full tank\n[A]Saturday had none\n[Bm]We were pushing uphill\n[G]Laughing at the sun\n\n#[D]It is a long way to Monday\n[A]Take the slower road\n[Bm]Nobody is waiting\n[G]For anything we owe\n\n[D]Map was on the back seat\n[A]Upside down for hours\n[Bm]Found a town with one shop\n[G]Selling bread and flowers'],
+  ['Paper Boats', 'A', 96, 245, 'Ana, quiet', '[A]Fold it once, fold it twice\n[E]Set it on the stream\n[F#m]Every word I never sent\n[D]Sails away from me\n\n#[A]Paper boats, paper boats\n[E]Further than I know\n[F#m]If you find one, write your name\n[D]Then let it go\n\n[A]Rain came down on Sunday night\n[E]Rivers in the street\n[F#m]One came back the other way\n[D]Stopped beside my feet'],
+  ['Second Cup', 'C', 108, 200, 'Priya starts on bass', '[C]You say you are leaving\n[Am]Sit back down again\n[F]There is still some coffee\n[G]Stay until it ends\n\n#[C]Second cup, second cup\n[Am]Nothing we must do\n[F]Clock can keep its hands down\n[G]I am here with you\n\n[C]Toast is getting colder\n[Am]Radio is low\n[F]One more little story\n[G]Then you really go'],
+  ['Harbour Street', 'E', 132, 225, 'All in together', '[E]Lights along the water\n[A]Half of them are ours\n[E]Dancing on the ferry\n[B]Counting all the bars\n\n#[A]Meet me down on Harbour Street\n[E]Where the music is loud\n[A]You will know me by the feet\n[B]Moving through the crowd\n\n[E]Someone lost a jacket\n[A]Someone found a song\n[E]Someone said it is over\n[B]Someone got it wrong'],
+  ['Slow Train Home', 'F', 72, 310, 'No drums until verse 2', '[F]Last one from the city\n[Dm]Only seven on\n[Bb]Heads against the windows\n[C]Yellow stations gone\n\n#[F]Slow train, slow train\n[Dm]Take the time you need\n[Bb]Someone left the porch light\n[C]Burning there for me\n\n[F]Every field is sleeping\n[Dm]Every road is white\n[Bb]I can hear the wheels say\n[C]Not too far tonight'],
+  ['Hold the Line Open', 'Bm', 104, 240, 'Malik, long solo after chorus 2', '[Bm]Two rings and I waited\n[G]Three and you were there\n[D]Neither of us talking\n[A]Only winter air\n\n#[Bm]Hold the line open\n[G]I can hear you breathe\n[D]Say it when you want to\n[A]I will not leave\n\n[Bm]All the words we practised\n[G]Never sound the same\n[D]So we count to seven\n[A]And I say your name'],
+  ['Nothing on the Radio', 'G', 138, 185, 'Tom counts in fast', '[G]Turn it left, turn it right\n[C]Static and the news\n[G]Forty miles of hot road\n[D]Nothing we would choose\n\n#[G]Nothing on the radio\n[C]So we sing it loud\n[G]Wrong words, right tune\n[D]Window all the way down\n\n[G]You take the high part\n[C]I will take the low\n[G]Dog in the back seat\n[D]Joins us when we go'],
+  ['Yellow Coat', 'D', 126, 220, 'Priya and Tom start', '[D]Everyone in grey again\n[G]Platform number nine\n[D]Then a yellow raincoat\n[A]Came and stood in line\n\n#[G]Yellow coat, yellow coat\n[D]Brightest thing in town\n[G]All the rain in this place\n[A]Cannot wash you down\n\n[D]Never got to ask you\n[G]Never got the train\n[D]Now I check the forecast\n[A]Hoping it will rain'],
+  ['Last One Dancing', 'A', 128, 260, 'Clap with the crowd at the end', '[A]Chairs are on the tables\n[D]Lights are coming on\n[A]Band is packing cables\n[E]Everybody gone\n\n#[D]You are the last one dancing\n[A]Do not stop for me\n[D]I will keep on playing\n[E]Quietly in E\n\n[A]Someone has the broom out\n[D]Someone has the keys\n[A]Give us five more minutes\n[E]Make it ten more, please'],
+  ['Leave a Light On', 'C', 84, 270, 'Imogen alone, then all', '[C]If you come back late\n[G]If you come back wet\n[Am]I have not locked up\n[F]I am not gone yet\n\n#[C]Leave a light on\n[G]I will leave one too\n[Am]Small one by the window\n[F]So the dark can see you through\n\n[C]No need to explain it\n[G]No need for the bell\n[Am]Kettle is still singing\n[F]Everything is well'],
+  ['Blue Door', 'Em', 110, 205, 'Ana starts', ''], ['Count Me In', 'E', 140, 175, 'Tom counts in fast', ''], ['Rain on Thursday', 'Am', 78, 255, 'Quiet', ''], ['Two Tickets', 'G', 120, 210, 'Malik starts alone', ''], ['Same Old Road', 'D', 100, 235, 'All in together', '']
+].map(([t, k, b, s, n, w], id) => ({ id, t, k, b, s, n, w }));
+const SET = [0, 1, 2, 3, 4, 5, 7, 8, 9, 10], GAP = 30;
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+const words = $('#words'), PH = matchMedia('(max-width: 860px)').matches, RM = matchMedia('(prefers-reduced-motion: reduce)').matches; let i = 2, size = PH ? 32 : 52, auto = false, gone = 8 * 60 + 35, sub = 0;
+if (ui.state === 'last-song') { i = 9; gone = 39 * 60 + 40; } if (ui.state === 'running-late') { i = 6; gone = 32 * 60; } if (ui.state === 'no-words') { SET[3] = 14; i = 3; }
+const rest = () => SET.slice(i).reduce((s, x) => s + SONGS[x].s + GAP, -GAP), started = [];
+function show(f) {
+  const s = SONGS[SET[i]], n = SONGS[SET[i + 1]]; $('#t').textContent = s.t; $('#k').textContent = s.k; $('#b').textContent = s.b;
+  words.innerHTML = s.w ? s.w.split('\n\n').map(v => v.split('\n').map(l => `<p class="${v[0] === '#' ? 'c' : ''}">${esc(l.replace(/^#/, '').replace(/\[.*?\]/g, ''))}</p>`).join('')).join('<div class="sp"></div>') : `<p class="miss">No words saved for this song.<br>${esc(s.n)}.</p>`;
+  words.scrollTop = 0; sub = 0; $('#nt').textContent = n ? 'Next: ' + n.t : 'End of the set'; $('#nk').textContent = n ? `${n.k} · ${n.b}` : ''; $('#next').disabled = !n;
+  $('#songs').innerHTML = SET.map((x, j) => `<li><button data-j="${j}" ${j === i ? 'aria-current="true"' : ''} class="${j < i ? 'done' : ''}"><span>${j + 1}</span><span>${esc(SONGS[x].t)}${j === SET.length - 1 ? ' (encore)' : ''}</span><span class="ui-muted">${SONGS[x].k}</span></button></li>`).join('');
+  words.style.setProperty('--big', size + 'px'); time(); prog(); if (f) { words.focus({ preventScroll: true }); ui.say(s.t); }
+}
+let since = 0;
+/* late = what is still to play, less what of this song has gone by, does not fit any more */
+function time() { const over = Math.round((gone + rest() - Math.min(since, SONGS[SET[i]].s) - 45 * 60) / 60), l = $('#left'), late = over > 1, m = Math.max(0, Math.ceil((45 * 60 - gone) / 60)); const t = late ? `${m} min left, songs need ${m + over}` : `${m} min left`; if (l.textContent !== t) l.textContent = t; l.classList.toggle('is-late', late); }
+const end = () => { const p = $$('p', words).at(-1); return Math.max(0, p.offsetTop - words.offsetTop + p.offsetHeight - words.clientHeight + 24); }, prog = () => $('#prog').style.width = (end() ? Math.min(1, words.scrollTop / end()) : 1) * 100 + '%';
+const jump = (j, f = 1) => { if (j < 0 || j >= SET.length) return; i = j; since = 0; show(f); };
+/* the pedal: on by a screen, and at the end of the words to the next song */
+let lock = 0;
+function on() { if (Date.now() < lock) return; lock = Date.now() + 350; if (words.scrollTop >= end() - 8) return jump(i + 1); const line = size * 1.28, step = Math.max(1, Math.floor(words.clientHeight / line) - 1) * line; words.scrollTo({ top: Math.min(end(), words.scrollTop + step), behavior: RM ? 'auto' : 'smooth' }); sub = null; }
+function back() { if (Date.now() < lock) return; lock = Date.now() + 350; if (words.scrollTop > 8) words.scrollTo({ top: Math.max(0, words.scrollTop - words.clientHeight * .8), behavior: RM ? 'auto' : 'smooth' }); else jump(i - 1); sub = null; }
+words.addEventListener('scroll', prog); words.addEventListener('click', e => { const r = words.getBoundingClientRect(); e.clientX < r.left + r.width / 4 ? back() : on(); });
+$('#next').onclick = () => { jump(i + 1); ui.settle($('#next')); };
+$('#songs').onclick = e => { const b = e.target.closest('[data-j]'); if (b) { ui.close('all'); jump(+b.dataset.j, 0); setTimeout(() => words.focus({ preventScroll: true }), 30); } };
+addEventListener('keydown', e => { if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || $('#all').open || e.target.closest('#sett')) return; const btn = e.target.closest('button'); if (['PageDown', 'ArrowDown', 'ArrowRight'].includes(e.key) || (e.key === ' ' && !btn)) { e.preventDefault(); on(); } else if (['PageUp', 'ArrowUp', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); back(); } else if (e.key === '+' || e.key === '=') zoom(4); else if (e.key === '-') zoom(-4); });
+const zoom = d => { const p = words.scrollTop / size; size = Math.min(PH ? 56 : 92, Math.max(PH ? 20 : 28, size + d)); words.style.setProperty('--big', size + 'px'); words.scrollTop = p * size; sub = null; prog(); };
+$('#less').onclick = () => zoom(-4); $('#moreb').onclick = () => zoom(4); $('#auto').onchange = e => { auto = e.target.checked; sub = null; }; $('#day').checked = document.documentElement.dataset.theme === 'plain'; $('#day').onchange = e => document.documentElement.dataset.theme = e.target.checked ? 'plain' : 'plain-dark';
+words.addEventListener('wheel', () => sub = null, { passive: true }); let hold = false; words.addEventListener('pointerdown', () => { hold = true; sub = null; }); addEventListener('pointerup', () => hold = false); addEventListener('pointercancel', () => hold = false);
+let last = performance.now(), bt = 0, sec = 0;
+setInterval(() => {
+  const t = performance.now(), dt = Math.min(1, (t - last) / 1000); last = t; if (window.hf?.paused) return; sec += dt; since += dt; if (sec >= 1) { gone += 1; sec -= 1; time(); }
+  const s = SONGS[SET[i]]; if (auto && !hold && !$('#all').open && Date.now() > lock + 400) { if (sub == null) sub = words.scrollTop; sub = Math.min(end(), sub + end() / (s.s * .8) * dt); words.scrollTop = sub; }
+  bt = (bt + dt) % (60 / s.b); $('#beat').classList.toggle('on', !RM && bt < .12);
+}, 50);
+show(); requestAnimationFrame(prog); if (ui.state === 'scrolls-by-itself') { auto = true; $('#auto').checked = true; words.scrollTop = sub = end() * .3; }
+if (ui.state === 'daylight') addEventListener('load', () => $('#opt').click());
+if (ui.state === 'song-list') addEventListener('load', () => ui.open('all', $('#list')));
+</script>
+</body>
+</html>

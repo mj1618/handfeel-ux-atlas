@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radial menu setup</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); font-size: var(--fs-14); line-height: var(--lh-14); }
+  h1, h2, h3, p, figure { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); }
+  .box { max-width: 1080px; margin: 0 auto; padding: 28px 32px; display: grid; gap: 20px; } .box > * { min-width: 0; }
+  @media (max-width: 859px) { .box { padding: 16px; gap: 16px; } h1 { font-size: 22px; } }
+  .two { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 24px 48px; align-items: start; } .wheel { position: relative; width: 100%; max-width: 480px; aspect-ratio: 1; margin: 0 auto; } .wheel svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .sl path { fill: var(--surface-2); stroke: var(--surface); stroke-width: 3; } .sl { cursor: pointer; outline: none; } .sl:hover path { fill: var(--wash-3); } .sl text { fill: var(--text); font-size: 15px; font-weight: 500; text-anchor: middle; pointer-events: none; } .sl.none text { fill: var(--text-muted); font-weight: 400; } .sl.on path { fill: var(--primary); } .sl.on text { fill: var(--on-primary); } .sl:focus-visible path { stroke: var(--accent); stroke-width: 3; paint-order: stroke; }
+  .hub { position: absolute; inset: 35%; border-radius: 50%; display: grid; place-content: center; text-align: center; color: var(--text-muted); font-size: var(--fs-13); padding: 6px; } .hub b { color: var(--text); font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .side h2 { font-size: var(--fs-16); margin-bottom: 8px; } .acts { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 6px; } .acts label { display: flex; align-items: center; gap: 10px; min-height: 33px; padding: 0 10px; border-radius: var(--r-md); cursor: pointer; } .acts label:hover { background: var(--wash-1); } .acts label:has(:checked) { background: var(--wash-accent); } .acts small { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); }
+  .field { position: relative; height: 520px; border: 1px solid var(--line-field); border-radius: var(--r-lg); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; display: grid; place-content: center; text-align: center; color: var(--text-muted); } .field b { color: var(--text); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .field .wheel { position: absolute; width: 280px; margin: 0; background: var(--surface); border-radius: 50%; box-shadow: var(--shadow); pointer-events: none; } .field .wheel text { font-size: 19px; }
+  @media (max-width: 859px) { .two { grid-template-columns: minmax(0, 1fr); gap: 16px; } .wheel { max-width: 340px; } .sl text { font-size: 18px; } .acts { max-height: 300px; overflow: auto; } .acts label { min-height: 44px; } .field { height: 460px; } .field .wheel { width: 260px; } .field .wheel text { font-size: 20px; } }
+</style>
+</head>
+<body>
+<main class="box">
+  <div class="ui-spread"><h1>Radial menu</h1><span class="ui-segment" role="group" aria-label="Mode" id="mode"><button type="button" aria-pressed="true" data-value="set">Set up</button><button type="button" aria-pressed="false" data-value="try">Try it</button></span></div>
+  <div class="two" id="set"><div class="wheel" id="wheel"></div><section class="side"><h2 id="sh"></h2><div class="acts" id="acts" role="radiogroup" aria-labelledby="sh"></div></section></div>
+  <div id="try" hidden><div class="field" id="field" tabindex="0" role="button" aria-label="Try area. Enter opens the menu, arrows choose, Enter runs."><div id="msg" aria-live="polite"><b>Hold, slide, let go</b><p>Anywhere in this field. It stands for holding the lower pen button.</p></div></div></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), ACTIONS = ['Undo', 'Redo', 'Bigger brush', 'Smaller brush', 'Pick a colour', 'Eraser', 'Pan', 'Zoom in', 'Zoom out', 'Flip canvas', 'New layer', 'Copy', 'Paste', 'Save'];
+const SIDE = ['Up', 'Up right', 'Right', 'Down right', 'Down', 'Down left', 'Left', 'Up left'], START = ['Undo', 'Bigger brush', 'Redo', 'New layer', 'Save', 'Smaller brush', 'Eraser', 'Pick a colour'];
+let menu = [...START], sel = 1, mode = 'set';
+const P = (r, a) => [200 + r * Math.sin(a), 200 - r * Math.cos(a)].map((v) => v.toFixed(1)).join(' '), Q = Math.PI / 4;
+const slice = (i) => { const a = (i - .5) * Q, b = (i + .5) * Q; return `M${P(198, a)}A198 198 0 0 1 ${P(198, b)}L${P(66, b)}A66 66 0 0 0 ${P(66, a)}Z`; };
+const words = (t, i) => { const [x, y] = P(134, i * Q).split(' ').map(Number), w = t.split(' ').length > 1 ? [t.split(' ')[0], t.split(' ').slice(1).join(' ')] : [t]; return `<text x="${x}" y="${y + 5}">${w.map((s, k) => `<tspan x="${x}" y="${y + 5 + (k - (w.length - 1) / 2) * 20}">${ui.escape(s)}</tspan>`).join('')}</text>`; };
+const wheel = (on, live) => `<svg viewBox="0 0 400 400" ${live ? 'role="group" aria-label="Eight slices"' : 'aria-hidden="true"'}>${menu.map((m, i) => `<g class="sl ${i === on ? 'on' : ''} ${m ? '' : 'none'}" data-i="${i}" ${live ? `role="button" tabindex="${i === on ? 0 : -1}" aria-pressed="${i === on}" aria-label="${SIDE[i]}: ${m || 'empty'}"` : ''}><path d="${slice(i)}"/>${words(m || 'Empty', i)}</g>`).join('')}</svg>`;
+function draw(focus) {
+  $('wheel').innerHTML = wheel(sel, true) + '<div class="hub"><span>Let go here<br>to cancel</span></div>'; $('sh').textContent = `${SIDE[sel]}: ${menu[sel] || 'empty'}`;
+  $('acts').innerHTML = ['', ...ACTIONS].map((a) => { const at = a ? menu.indexOf(a) : -1; return `<label><input class="ui-radio" type="radio" name="a" value="${a}" ${menu[sel] === a ? 'checked' : ''}><span>${a || 'Leave empty'}</span>${at >= 0 && at !== sel ? `<small>${SIDE[at]}</small>` : ''}</label>`; }).join('');
+  const c = $('acts').querySelector(':checked')?.closest('label'); if (c && !focus) $('acts').scrollTop = Math.max(0, c.offsetTop - $('acts').offsetTop - 120); if (focus === 'slice') $('wheel').querySelector('.on').focus();
+}
+$('wheel').addEventListener('click', (e) => { const g = e.target.closest('.sl'); if (g) { sel = +g.dataset.i; draw(); $('wheel').querySelector('.on').focus({ focusVisible: false }); } });
+$('wheel').addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); sel = (sel + d + 8) % 8; draw(); $('wheel').querySelector('.on').focus(); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('acts').querySelector(':checked')?.focus(); } });
+/* an action already in the menu changes places with the one that was here */
+$('acts').addEventListener('change', (e) => { const v = e.target.value, at = v ? menu.indexOf(v) : -1, was = [...menu]; if (at >= 0) menu[at] = menu[sel]; menu[sel] = v; const top = $('acts').scrollTop; draw('keep'); $('acts').scrollTop = top; $('acts').querySelector(':checked').focus({ preventScroll: true }); if (at >= 0) ui.toast(`${v} and ${was[sel] || 'the empty slice'} changed places`, { action: 'Undo', onAction() { menu = was; draw(); } }); });
+let hold = null; const field = $('field');
+function openAt(x, y, key) { const r = field.getBoundingClientRect(), w = innerWidth < 860 ? 130 : 140; hold = { x: Math.max(w + 6, Math.min(r.width - w - 6, x)), y: Math.max(w + 6, Math.min(r.height - w - 6, y)), on: -1, key }; const el = document.createElement('div'); el.className = 'wheel'; el.id = 'pop'; el.style.left = hold.x - w + 'px'; el.style.top = hold.y - w + 'px'; el.innerHTML = wheel(-1); field.append(el); $('msg').style.visibility = 'hidden'; }
+function mark(i) { if (!hold || hold.on === i) return; hold.on = i; $('pop').querySelectorAll('.sl').forEach((g, k) => g.classList.toggle('on', k === i)); if (i >= 0 && hold.key) ui.say(menu[i] || 'Empty'); }
+function finish(run) { if (!hold) return; const m = run && hold.on >= 0 ? menu[hold.on] : ''; $('pop').remove(); const none = run && hold.on >= 0 && !m; hold = null; $('msg').style.visibility = ''; $('msg').innerHTML = m ? `<b>${ui.escape(m)}</b><p>Hold again for the next one.</p>` : none ? '<b>That slice is empty</b><p>Give it an action under Set up.</p>' : '<b>Cancelled</b><p>Hold, slide to a slice, let go.</p>'; }
+field.addEventListener('pointerdown', (e) => { if (hold) finish(false); e.preventDefault(); field.focus({ focusVisible: false }); try { field.setPointerCapture(e.pointerId); } catch {} const r = field.getBoundingClientRect(); openAt(e.clientX - r.left, e.clientY - r.top); });
+field.addEventListener('pointermove', (e) => { if (!hold || hold.key) return; const r = field.getBoundingClientRect(), dx = e.clientX - r.left - hold.x, dy = e.clientY - r.top - hold.y; mark(Math.hypot(dx, dy) < 42 ? -1 : (Math.round(Math.atan2(dx, -dy) / Q) + 8) % 8); });
+field.addEventListener('pointerup', () => { if (hold && !hold.key) finish(true); }); field.addEventListener('pointercancel', () => finish(false));
+field.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (e.repeat) return; if (hold) finish(true); else { openAt(field.clientWidth / 2, field.clientHeight / 2, true); mark(0); } } else if (hold && d) { e.preventDefault(); mark((hold.on + d + 8) % 8); } else if (hold && e.key === 'Escape') { e.preventDefault(); finish(false); } });
+field.addEventListener('blur', () => { if (hold?.key) finish(false); });
+function go(m) { mode = m; $('set').hidden = m !== 'set'; $('try').hidden = m !== 'try'; for (const b of $('mode').children) b.setAttribute('aria-pressed', b.dataset.value === m); }
+$('mode').addEventListener('ui:change', (e) => go(e.detail.value));
+document.addEventListener('ui:state', () => { const s = ui.state; menu = [...START]; sel = 1; if (hold) finish(false); if (s === 'empty-slice') { menu[3] = ''; menu[4] = ''; sel = 3; } go(s === 'try' || s === 'menu-open' ? 'try' : 'set'); draw(); if (s === 'menu-open') requestAnimationFrame(() => { openAt(field.clientWidth / 2, field.clientHeight / 2, true); mark(6); }); });
+draw();
+</script>
+</body>
+</html>

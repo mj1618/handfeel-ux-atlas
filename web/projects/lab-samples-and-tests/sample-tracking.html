@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample tracking and chain of custody</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 1120px; margin-inline: auto; }
+.two { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 48px; align-items: start; }
+.at h2 { font-size: var(--fs-14); margin: 20px 0 4px; display: flex; gap: 8px; align-items: center; } .at section:first-child h2 { margin-top: 0; }
+.at button { display: flex; width: 100%; justify-content: space-between; gap: 12px; padding: 10px 12px; margin-inline: -12px; width: calc(100% + 24px); border: 0; border-radius: var(--r-md); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; min-height: 40px; }
+.at button:hover { background: var(--wash-1); } .at [aria-current] { background: var(--wash-accent); }
+.now { font-size: var(--fs-24); line-height: 1.25; font-weight: var(--fw-strong); margin: 0; }
+.chain { list-style: none; margin: 0; padding: 0; }
+.chain li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 2px 12px; padding-bottom: 20px; position: relative; }
+.chain li::before { content: ""; width: 12px; height: 12px; margin: 4px 0 0 4px; border-radius: 50%; background: var(--text-muted); z-index: 1; }
+.chain li:first-child::before { background: var(--accent); }
+.chain li:not(:last-child)::after { content: ""; position: absolute; left: 9px; top: 12px; bottom: -6px; width: 2px; background: var(--line-press); }
+.chain .hole::before { background: var(--surface); border: 2px solid var(--bad); box-sizing: border-box; }
+.chain .hole:not(:last-child)::after { background: none; border-left: 2px dashed var(--bad); }
+.chain .hole b { color: var(--bad); }
+.chain small { grid-column: 2; color: var(--text-muted); font-size: var(--fs-13); } .chain time { white-space: nowrap; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.back { display: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .two:not(.show) .det { display: none; } .two.show .at { display: none; } .back { display: inline-flex; margin-left: -12px; justify-self: start; align-self: start; } .chain li { grid-template-columns: 24px minmax(0, 1fr); } .chain time { grid-column: 2; } .det .go { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Where the samples are</h1></div></header>
+  <form class="ui-field" id="find" style="max-width:380px"><label class="ui-label" for="q">Scan or type a sample number</label><div class="ui-control"><i data-ui-icon="barcode"></i><input class="ui-input" id="q" autocomplete="off" placeholder="S-4185" aria-describedby="qe"></div><p class="ui-error" id="qe" hidden></p></form>
+  <div class="two" id="two"><nav class="at" id="at" aria-label="Samples by place"></nav><section class="det ui-stack ui-stack--lg" id="det" aria-live="polite"></section></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="hand"><button class="ui-sheet__grip" type="button"></button><form id="hf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="hh"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg"><div class="ui-field"><label class="ui-label" for="to">To</label><span class="ui-select"><select id="to" autofocus></select></span></div>
+    <fieldset class="ui-choices"><legend>Seal</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="seal" value="Seal intact" checked><span>Intact</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="seal" value="Seal broken"><span>Broken</span></label></fieldset>
+    <div class="ui-field" id="nf" hidden><label class="ui-label" for="nt">What happened?</label><input class="ui-input" id="nt"></div>
+    <div class="ui-field" id="pf"><label class="ui-label" for="pin" id="pl"></label><input class="ui-input ui-input--code" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" style="max-width:160px" aria-describedby="ph"><p class="ui-help" id="ph">Any 4 digits work in this demo.</p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Hand over</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+// Example limits, made up for this demo
+const TESTS = [
+  { id: 'ph', name: 'pH', unit: '', lo: 4.0, hi: 4.6, dp: 2, days: 0 },
+  { id: 'fat', name: 'Fat', unit: '%', lo: 3.2, hi: 3.8, dp: 1, days: 1 },
+  { id: 'pro', name: 'Protein', unit: '%', lo: 4.0, hi: null, dp: 1, days: 1 },
+  { id: 'sol', name: 'Total solids', unit: '%', lo: 14.0, hi: 16.5, dp: 1, days: 1 },
+  { id: 'col', name: 'Coliforms', unit: 'CFU/g', lo: null, hi: 10, dp: 0, days: 2 }];
+const SAMPLES = [
+  { id: 'S-4181', name: 'Natural yoghurt 1 kg', batch: 'YN-2212', r: { ph: 4.31, fat: 3.5, pro: 4.4, sol: 15.2, col: 2 } },
+  { id: 'S-4182', name: 'Natural yoghurt 1 kg', batch: 'YN-2213', r: { ph: 4.28, fat: 3.1, pro: 4.3, sol: 14.6, col: 1 } },
+  { id: 'S-4183', name: 'Natural yoghurt 1 kg', batch: 'YN-2214', r: { ph: 4.35, fat: 3.4, pro: 4.5, sol: 15.0, col: 0 } },
+  { id: 'S-4184', name: 'Natural yoghurt 5 kg pail', batch: 'YP-0871', r: { ph: 4.40, fat: 3.6, pro: 4.4, sol: 15.4, col: 4 } },
+  { id: 'S-4185', name: 'Natural yoghurt 5 kg pail', batch: 'YP-0872', r: { ph: 4.37, fat: 3.5, pro: 4.2, sol: 15.1, col: 40 } },
+  { id: 'S-4186', name: 'Natural yoghurt 1 kg, tub returned by a customer', batch: 'YN-2198', r: { ph: 3.82, fat: 3.4, pro: 4.4, sol: 14.9, col: 3 } }];
+const limitText = t => t.lo == null ? `at most ${t.hi}` : t.hi == null ? `at least ${t.lo.toFixed(t.dp > 1 ? 1 : t.dp)}` : `${t.lo.toFixed(1)} to ${t.hi.toFixed(1)}`;
+const verdict = (t, v) => v == null ? '' : t.lo != null && v < t.lo ? 'Too low' : t.hi != null && v > t.hi ? 'Too high' : '';
+const show = (t, v) => v == null ? '' : v.toFixed(t.dp);
+const WHO = ['Ines Marchetti', 'Tom Achterberg', 'Priya Nair', 'Daniel Okoro', 'Courier, Marek Dulski'], PLACE = ['Fridge 2', 'Freezer 1', 'Incubator 1'];
+const base = [['Fridge 2', 'Put away by Daniel Okoro. Seal intact', '27 Dec, 8:20 am'], ['Daniel Okoro', 'Signed for at the sample desk. Seal intact', '27 Dec, 8:12 am'], ['Courier, Marek Dulski', 'Signed for at Wattle Creek. Seal intact', '26 Dec, 3:05 pm'], ['Joan Peller, Wattle Creek', 'Took the sample at filling line 2', '26 Dec, 6:40 am']];
+const V = (w, d, t, x) => Object.assign([w, d, t], x);
+let C, cur;
+function seed(gap) {
+  C = {}; SAMPLES.forEach(s => C[s.id] = base.map(x => [...x]));
+  C['S-4185'].unshift(V('Ines Marchetti', 'Signed for at fridge 2. Seal opened for the test', 'Today, 9:05 am'));
+  C['S-4186'].unshift(V('Tom Achterberg', 'Signed for at fridge 2. Seal opened for the test', '27 Dec, 10:20 am', { late: 'Out of the fridge for over a day' }));
+  C['S-4183'].unshift(V('Incubator 1', 'Put in by Ines Marchetti', 'Today, 9:20 am'), V('Ines Marchetti', 'Signed for at fridge 2. Seal opened for the test', 'Today, 9:05 am'));
+  C['S-4184'].splice(1, 0, V('Nobody signed', 'From 8:12 am to 10:30 am. Ask Daniel Okoro, who had it last', '2 h 18 min', { hole: 1 })); C['S-4184'][0] = ['Fridge 2', 'Found by Tom Achterberg. Seal intact', '27 Dec, 10:30 am'];
+}
+const at = id => C[id][0][0], person = w => !PLACE.includes(w);
+function left() {
+  const g = {}; SAMPLES.forEach(s => (g[at(s.id)] ||= []).push(s.id));
+  $('#at').innerHTML = Object.entries(g).sort((a, b) => person(b[0]) - person(a[0]) || a[0].localeCompare(b[0])).map(([w, ids]) => `<section><h2><i data-ui-icon="${person(w) ? 'user' : 'box'} sm"></i>${w}</h2>${ids.map(id => `<button type="button" data-id="${id}" ${id === cur ? 'aria-current="true"' : ''}><span class="ui-num">${id}</span>${C[id][0].late ? '<span class="ui-badge ui-badge--warn">Too long</span>' : C[id].some(x => x.hole && !x.why) ? '<span class="ui-badge ui-badge--bad">Gap</span>' : ''}</button>`).join('')}</section>`).join('');
+}
+function det() {
+  const s = SAMPLES.find(x => x.id === cur), c = C[cur], w = at(cur), hole = c.findIndex(x => x.hole && !x.why);
+  $('#det').innerHTML = `<button class="ui-btn ui-btn--ghost back" type="button"><i data-ui-icon="chevron-left"></i>All samples</button>
+    <div class="ui-stack ui-stack--sm"><p class="now">${person(w) ? `${w} has ${cur}` : `${cur} is in ${w[0].toLowerCase() + w.slice(1)}`}</p><p class="ui-muted" style="margin:0">Since ${c[0][2][0].toLowerCase() + c[0][2].slice(1)}. ${esc(s.name)}, ${s.batch}.</p>${c[0].late ? `<p class="ui-row" style="margin:0;color:var(--warn)"><i data-ui-icon="alert sm"></i>${c[0].late}</p>` : ''}</div>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary go" id="ho">Hand over</button></div>
+    <div><h2 class="ui-heading">Who had it</h2><ol class="chain">${c.map((x, k) => `<li class="${x.hole ? 'hole' : ''}"><b>${x[0]}</b><time>${x[2]}</time><small>${esc(x[1])}${x.why ? `<br>Explained by you: ${esc(x.why)}` : ''}</small>${k === hole ? `<span style="grid-column:2;margin-top:6px"><button class="ui-btn ui-btn--sm" id="expl">Explain the gap</button></span><form id="ef" hidden class="ui-field" style="grid-column:2;margin-top:6px"><label class="ui-label" for="ex">Where was it?</label><div class="ui-row ui-row--wrap"><input class="ui-input" id="ex" placeholder="On the sample desk" style="flex:1 1 200px"><button class="ui-btn ui-btn--lg">Add</button></div></form>` : ''}</li>`).join('')}</ol></div>`;
+  $('#ho').onclick = hand; $('.back').onclick = () => { $('#two').classList.remove('show'); $(`[data-id="${cur}"]`).focus(); };
+  $('#expl')?.addEventListener('click', e => { e.currentTarget.hidden = true; $('#ef').hidden = false; $('#ex').focus(); });
+  $('#ef')?.addEventListener('submit', e => { e.preventDefault(); if (!$('#ex').value.trim()) return $('#ex').focus(); c[hole].why = $('#ex').value.trim(); left(); det(); ui.toast('Explanation added. The gap stays visible.'); });
+}
+const pick = (id, showIt = true) => { cur = id; left(); det(); $('#two').classList.toggle('show', showIt); };
+$('#at').onclick = e => { const b = e.target.closest('[data-id]'); if (b) { pick(b.dataset.id); if ($('.back').offsetParent) { $('.back').focus({ preventScroll: true }); scrollTo(0, 0); } else $(`[data-id="${cur}"]`).focus(); } };
+$('#find').onsubmit = e => { e.preventDefault(); const q = $('#q').value.trim().toUpperCase().replace(/^(\d)/, 'S-$1'), ok = C[q]; $('#qe').hidden = !!ok; if (!ok) { $('#qe').textContent = q ? `${q} is not in the lab.` : 'Scan the label, or type a number such as S-4185.'; return; } pick(q); $('#q').select(); };
+function hand() {
+  $('#hh').textContent = `Hand over ${cur}`; const w = at(cur);
+  $('#to').innerHTML = `<optgroup label="People">${WHO.filter(x => x !== w).map(x => `<option>${x}</option>`).join('')}</optgroup><optgroup label="Places">${PLACE.filter(x => x !== w).map(x => `<option>${x}</option>`).join('')}</optgroup>`;
+  if (person(w)) $('#to').value = 'Fridge 2'; $('[name=seal]').checked = true; $('#nf').hidden = true; $('#nt').value = $('#pin').value = ''; to(); ui.open('hand');
+}
+const to = () => { const v = $('#to').value; $('#pl').textContent = person(v) ? `PIN of ${v.replace('Courier, ', '')}, who takes it` : 'Your PIN'; };
+$('#to').onchange = to; $$('[name=seal]').forEach(r => r.onchange = () => $('#nf').hidden = !$('[name=seal][value="Seal broken"]').checked);
+$('#hf').onsubmit = e => { e.preventDefault(); const p = $('#pin'), nt = $('#nt'), broken = !$('#nf').hidden;
+  if (broken && !nt.value.trim()) { nt.setAttribute('aria-invalid', 'true'); return nt.focus(); } if (!/^\d{4}$/.test(p.value)) { p.setAttribute('aria-invalid', 'true'); $('#ph').className = 'ui-error'; $('#ph').textContent = 'Four digits, please.'; return p.focus(); }
+  p.removeAttribute('aria-invalid'); nt.removeAttribute('aria-invalid'); $('#ph').className = 'ui-help'; const v = $('#to').value, w = at(cur);
+  C[cur].unshift([v, `${person(v) ? `Signed for, from ${w[0].toLowerCase() === w[0] || person(w) ? w : w.toLowerCase()}` : 'Put in by you'}. ${broken ? `Seal broken: ${nt.value.trim()}` : 'Seal intact'}`, 'Today, 1:40 pm']); ui.close('hand'); const sh = $('#two').classList.contains('show'); pick(cur, sh); $('#ho').focus(); ui.toast(`${cur} is now with ${person(v) ? v : v.toLowerCase()}`); };
+document.addEventListener('ui:state', () => { const s = ui.state; seed(); pick(s === 'gap' ? 'S-4184' : s === 'too-long' ? 'S-4186' : 'S-4185', s !== 'default' && s !== 'not-found'); if (s === 'not-found') { $('#q').value = 'S-4999'; $('#find').requestSubmit(); } if (s === 'hand-over') addEventListener('load', hand); });
+</script>
+</body>
+</html>

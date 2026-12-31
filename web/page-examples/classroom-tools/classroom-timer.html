@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classroom timer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { background: var(--bg); }
+  .board { min-height: 100%; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-5) var(--sp-8) var(--sp-6); box-sizing: border-box; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); min-height: 36px; } .top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-3); } .muted { color: var(--text-muted); }
+  @media (max-width: 640px) { .board { padding: var(--sp-4); } }
+  /* this option */
+  .stage { display: grid; place-items: center; min-height: 0; container-type: size; } .face { position: relative; width: min(100cqw, 100cqh); aspect-ratio: 1; touch-action: none; border-radius: 50%; cursor: grab; } .face:active { cursor: grabbing; } .face:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; } .face svg { width: 100%; height: 100%; display: block; }
+  .disc { fill: var(--surface); stroke: var(--line-press); } .cut { fill: var(--accent); } .is-last .cut { fill: var(--bad); } .tk { stroke: var(--text-muted); stroke-width: .8; } .hand { fill: var(--surface); stroke: var(--text); stroke-width: 2; }
+  .num { position: absolute; inset: 0; display: grid; place-content: center; pointer-events: none; } .num b { padding: 0 .22em; border-radius: .18em; background: var(--surface); font-size: 19cqmin; line-height: 1.2; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .over .board { background: var(--strong); color: var(--on-strong); } .over .num b { background: none; color: var(--on-strong); font-size: 17cqmin; letter-spacing: -.02em; text-align: center; line-height: 1.05; } .over .face svg { visibility: hidden; } .over #ways, .over #plus { display: none; } .over .board .muted { color: inherit; } .over .top .ui-btn { color: inherit; }
+  @media (max-width: 640px) { .stage { min-height: 340px; } #ways { width: 100%; display: grid; grid-template-columns: repeat(5, 1fr); } }
+</style>
+</head>
+<body>
+<main class="board">
+  <header class="top"><h1 id="t">Quiet reading</h1><button class="ui-btn ui-btn--ghost" id="bell" data-ui-press aria-pressed="true"><i data-ui-icon="bell"></i>Sound at the end</button></header>
+  <div class="stage"><div class="face" id="face" tabindex="0" role="slider" aria-label="Time left" aria-valuemin="0" aria-valuemax="60"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="disc" cx="100" cy="100" r="98"/><g id="ticks"></g><path class="cut" id="cut"/><circle class="hand" id="hand" r="6"/></svg><div class="num"><b id="num" role="timer"></b></div></div></div>
+  <footer class="bar"><span class="ui-segment" id="ways" role="group" aria-label="Minutes"><button type="button" data-value="1" aria-pressed="false">1 min</button><button type="button" data-value="2" aria-pressed="false">2 min</button><button type="button" data-value="5" aria-pressed="false">5 min</button><button type="button" data-value="10" aria-pressed="true">10 min</button><button type="button" data-value="20" aria-pressed="false">20 min</button></span><button class="ui-btn ui-btn--primary ui-btn--xl" id="go">Start</button><button class="ui-btn ui-btn--xl" id="plus">1 more minute</button></footer>
+</main>
+
+<script>
+  /* One invented class for every option: 4B, 24 children, on the screen at the front of the room. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const CLASS = ['Aaliyah', 'Ben', 'Chiara', 'Dev', 'Ella R.', 'Ella W.', 'Finn', 'Grace', 'Hamza', 'Isla', 'Jonah', 'Kiri', 'Leo', 'Maya', 'Noah', 'Olive', 'Priya', 'Quentin', 'Rosa', 'Sam', 'Tariq', 'Uma', 'Violet', 'Maximilian'];
+  const mix = (list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  const mmss = (s) => { const n = Math.ceil(s - .001); return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`; };
+  /* The end is a moment in time, so a tab that was asleep still shows the right rest. */
+  function countdown(set, onTick, onEnd) { let left = set, end = 0, id = 0; const now = () => (end ? Math.max(0, (end - Date.now()) / 1000) : left), stop = () => { clearInterval(id); left = now(); end = 0; }, tick = () => { if (now() <= 0) { stop(); left = 0; onTick(); onEnd(); } else onTick(); };
+    return { left: now, on: () => end > 0, start() { if (end || left <= 0) return; end = Date.now() + left * 1000; id = setInterval(tick, 200); onTick(); }, pause() { stop(); onTick(); }, set(s) { const run = end > 0; stop(); left = s; if (run && s > 0) this.start(); else onTick(); } }; }
+  /* The time left as a slice of a clock face of `full` seconds. */
+  const slice = (share) => { const a = clamp(share, 0, .99999) * 2 * Math.PI; return share <= 0 ? '' : `M100 100V8A92 92 0 ${a > Math.PI ? 1 : 0} 1 ${(100 + 92 * Math.sin(a)).toFixed(2)} ${(100 - 92 * Math.cos(a)).toFixed(2)}Z`; };
+  let ring = null; const chime = () => { try { ring ??= new AudioContext(); [660, 880, 990].forEach((f, i) => { const o = ring.createOscillator(), g = ring.createGain(), t = ring.currentTime + i * .28; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.2, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .9); o.connect(g).connect(ring.destination); o.start(t); o.stop(t + 1); }); } catch { /* no sound device: the screen says it too */ } };
+
+  /* this option */
+  let set = 600, dial = 600, over = false; const face = $('#face'), root = document.documentElement;
+  const T = countdown(set, draw, () => { over = true; draw(); if ($('#bell').getAttribute('aria-pressed') === 'true') chime(); ui.say('Time is up'); });
+  /* The whole circle is the time that was set, up to an hour. Ticks: one a minute up to 20 minutes, then one every five. */
+  function draw() {
+    const left = T.left(), share = left / dial, a = share * 2 * Math.PI, last = T.on() && left <= 60 && dial > 60, words = over ? 'Time is up' : mmss(left); root.classList.toggle('over', over); face.classList.toggle('is-last', last); $('#cut').setAttribute('d', slice(share)); $('#hand').setAttribute('cx', 100 + 92 * Math.sin(a)); $('#hand').setAttribute('cy', 100 - 92 * Math.cos(a)); $('#hand').style.display = T.on() ? 'none' : '';
+    if ($('#num').textContent !== words) $('#num').textContent = words; const label = over ? 'Again' : T.on() ? 'Pause' : left < set ? 'Go on' : 'Start'; if ($('#go').textContent !== label) $('#go').textContent = label; face.setAttribute('aria-valuenow', Math.round(left / 60)); face.setAttribute('aria-valuetext', over ? 'Time is up' : `${Math.floor(Math.ceil(left) / 60)} minutes ${Math.ceil(left) % 60} seconds`);
+  }
+  const ticks = () => { const n = dial <= 1200 ? Math.max(1, Math.round(dial / 60)) : dial / 300, m = Math.max(n, n === 1 ? 12 : n); $('#ticks').innerHTML = Array.from({ length: m }, (_, i) => { const a = i / m * 2 * Math.PI, s = Math.sin(a), c = -Math.cos(a); return `<line class="tk" x1="${100 + s * 93}" y1="${100 + c * 93}" x2="${100 + s * 98}" y2="${100 + c * 98}"/>`; }).join(''); };
+  function choose(s, d = s) { over = false; set = s; dial = d; $$('#ways button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.value * 60 === s))); ticks(); T.set(s); draw(); }
+  $('#ways').addEventListener('ui:change', (e) => { T.pause(); choose(+e.detail.value * 60); });
+  $('#go').addEventListener('click', () => { if (over) { choose(set); return; } if (T.on()) T.pause(); else T.start(); draw(); });
+  $('#plus').addEventListener('click', () => { const n = Math.min(3600, T.left() + 60); if (n > dial) { dial = n; ticks(); } if (!T.on() && T.left() === set) { choose(n, dial); return; } T.set(n); draw(); });
+  /* Pull the edge while the timer stands still: an hour goes once round, in whole minutes. */
+  const pull = (m) => { m = clamp(m, 1, 60); choose(m * 60, 3600); };
+  { let on = false, was = 0; const at = (e) => { const r = face.getBoundingClientRect(), a = (Math.atan2(e.clientX - r.left - r.width / 2, r.top + r.height / 2 - e.clientY) / 2 / Math.PI + 1) % 1; let m = Math.round(a * 60); if (was > 45 && m < 15) m = 60; else if (was < 15 && m > 45) m = 1; was = m || 1; pull(was); };
+    face.addEventListener('pointerdown', (e) => { if (T.on() || over) return; on = true; was = 30; face.setPointerCapture(e.pointerId); at(e); }); face.addEventListener('pointermove', (e) => on && at(e)); ['pointerup', 'pointercancel'].forEach((n) => face.addEventListener(n, () => { on = false; })); }
+  face.addEventListener('keydown', (e) => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 5, PageDown: -5 }[e.key]; if (!d || T.on() || over) return; e.preventDefault(); pull(Math.round(T.left() / 60) + d); });
+  document.addEventListener('keydown', (e) => { if (e.key === ' ' && !e.target.closest('button, input')) { e.preventDefault(); $('#go').click(); } });
+  document.addEventListener('ui:state', () => { T.pause(); over = false; choose(600); if (ui.state === 'running') { T.set(382); T.start(); } if (ui.state === 'last-minute') { T.set(42); T.start(); } if (ui.state === 'time-is-up') { T.set(0); over = true; } draw(); });
+</script>
+</body>
+</html>

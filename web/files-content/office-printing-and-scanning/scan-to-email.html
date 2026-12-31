@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan to email</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  main.ui-page { margin-inline: auto; } h1[tabindex]:focus { outline: 0; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; padding-top: 16px; border-top: 1px dashed var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+  .dot { flex: none; width: 18px; height: 18px; border: 3px solid var(--text-muted); border-radius: 50%; } .dot.is-on { border-color: var(--good); background: var(--good); } .dot.is-wait { border-style: dashed; border-color: var(--accent); } .dot.is-bad { border-color: var(--bad); background: var(--bad); border-radius: 3px; } .dot.is-warn { border-color: var(--warn); background: var(--warn); border-radius: 3px; }
+  .big { min-height: 56px; font-size: var(--fs-16); }
+  .panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 32px; padding: 24px 28px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } h1 { margin: 0 0 16px; font-size: var(--fs-20); } .pages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; } .page { position: relative; } .page > svg { display: block; width: 100%; border: 1px solid var(--line-field); background: var(--surface); color: var(--text-muted); } .page p { display: flex; align-items: center; justify-content: space-between; margin: 2px 0 0; min-height: 40px; font-size: var(--fs-13); } .page.is-blank > svg { border-style: dashed; } .side { display: grid; align-content: start; gap: 18px; }
+  .feed { display: grid; place-content: center; justify-items: center; gap: 12px; min-height: 380px; border: 2px dashed var(--line); border-radius: var(--r-lg); text-align: center; padding: 16px; } .feed p { margin: 0; } .to { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; } .to .ui-token { max-width: 100%; } .warn { color: var(--warn); font-size: var(--fs-13); margin: 6px 0 0; } .fmt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .fmt button { min-height: 40px; }
+  .book { margin: 0; padding: 0; list-style: none; } .done { display: grid; place-content: center; justify-items: center; gap: 12px; min-height: 400px; text-align: center; grid-column: 1 / -1; } .done h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; } .done p { margin: 0; max-width: 44ch; } details summary { cursor: pointer; padding: 8px 0; } details fieldset { border: 0; padding: 0; margin: 0 0 12px; min-width: 0; } details legend { padding: 0; font-size: var(--fs-13); margin-bottom: 4px; }
+  @media (max-width: 760px) { .panel { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 20px; } .pages { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 112px; overflow-x: auto; } .feed { min-height: 180px; } .page p .ui-btn { margin-right: -8px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:860px">
+  <div class="panel" id="panel">
+    <section aria-label="Pages"><h1 id="t">Scan to email</h1><div class="feed" id="feed" hidden><i data-ui-icon="file"></i><p id="fs">3 sheets are in the feeder.</p><p class="ui-small ui-muted" id="fh">You see the pages before anything is sent.</p></div><ul class="pages" id="pages"></ul><button class="ui-btn" id="add" style="margin-top:12px"><i data-ui-icon="plus"></i>Scan more pages</button></section>
+    <form class="side" id="form">
+      <div class="ui-field"><span class="ui-label" id="tl">To</span><div><div class="to" id="to" role="group" aria-labelledby="tl"></div><button class="ui-btn" type="button" data-ui-dialog="book"><i data-ui-icon="user-plus"></i>Address book</button><p class="warn" id="ext" role="status"></p></div></div>
+      <div class="ui-field"><label class="ui-label" for="nm">File name</label><input class="ui-input" id="nm" value="Scan 28 December 2026" autocomplete="off"><p class="ui-error" id="ne" hidden><i data-ui-icon="alert sm"></i><span>Give the file a name</span></p></div>
+      <div class="ui-field"><span class="ui-label" id="fl">Format</span><div class="ui-segment fmt" role="group" aria-labelledby="fl" id="fmt"><button type="button" data-value="PDF" aria-pressed="true">PDF</button><button type="button" data-value="Word" aria-pressed="false">Word</button><button type="button" data-value="JPEG" aria-pressed="false">JPEG</button></div></div>
+      <details id="set"><summary id="sum"></summary><fieldset><legend>Colour</legend><div class="ui-segment" role="group" aria-label="Colour" data-s="0"><button type="button" aria-pressed="true">Colour</button><button type="button" aria-pressed="false">Black</button></div></fieldset><fieldset><legend>Sides</legend><div class="ui-segment" role="group" aria-label="Sides" data-s="1"><button type="button" aria-pressed="true">Both sides</button><button type="button" aria-pressed="false">One side</button></div></fieldset></details>
+      <button class="ui-btn ui-btn--primary ui-btn--block big" id="send"></button><p class="ui-small ui-muted" id="size" style="margin:0" role="status"></p>
+    </form>
+    <section class="done" id="done" hidden><i data-ui-icon="check-circle"></i><h1 id="dh" tabindex="-1"></h1><p id="dp"></p><button class="ui-btn ui-btn--primary big" id="next">Scan something else</button></section>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="book" aria-labelledby="bt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bt">Send to</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="q">Find a name, or type an address</label><input class="ui-input ui-input--xl" id="q" type="email" autocomplete="off" autofocus></div><ul class="book" id="names"></ul><button class="ui-btn" id="typed" hidden></button></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></dialog>
+<script>
+const LINES = (k) => k === 'blank' ? '' : [14, 26, 34, 42, 50, 62, 70, 78, 86, 98].slice(0, k === 'end' ? 5 : 10).map((y, i) => `<path d="M12 ${y}h${i === 0 ? 34 : [56, 52, 58, 40][i % 4]}" stroke="currentColor" stroke-width="${i === 0 ? 4 : 2}"/>`).join('') + (k === 'end' ? '<path d="M14 92c8-14 12 8 18-2s8 6 20-4" fill="none" stroke="var(--accent)" stroke-width="2"/>' : ''), sheet = (k) => `<svg viewBox="0 0 80 112" aria-hidden="true">${LINES(k)}</svg>`;
+
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state, ME = ['Priya Raman (me)', 'priya.raman@northgate.example'];
+  const BOOK = [ME, ['Accounts', 'accounts@northgate.example'], ['Dana Whitlock', 'dana.whitlock@northgate.example'], ['Front desk', 'front.desk@northgate.example'], ['Omar Haddad', 'omar.haddad@northgate.example'], ['Tidewater Conveyancing', 'files@tidewater.example']];
+  let to = [ME], fmt = 'PDF', set = ['Colour', 'Both sides'], pages = S === 'before-scanning' ? [] : ['text', 'text', 'blank', 'end'].map((k, i) => ({ k, n: i + 1 })), busy = false; if (S === 'outside-address') to = [ME, BOOK[5]]; if (S === 'too-big') pages = Array.from({ length: 48 }, (_, i) => ({ k: i === 47 ? 'end' : 'text', n: i + 1 })); const each = S === 'too-big' ? 0.52 : 0.35;
+  const out = () => to.filter((t) => !t[1].endsWith('@northgate.example'));
+  function who() { $('to').innerHTML = to.map((t) => `<span class="ui-token" title="${ui.escape(t[1])}"><span class="ui-truncate">${ui.escape(t[0])}</span><button type="button" data-a="${ui.escape(t[1])}" aria-label="Remove ${ui.escape(t[0])}">${ui.icon('x', 'sm')}</button></span>`).join(''); $('ext').textContent = out().length ? `${out().map((t) => t[1]).join(', ')} is outside the company.` : ''; foot(); }
+  function foot() { const n = pages.length, mb = n * each; $('send').textContent = !n ? 'Scan 3 sheets' : to.length ? `Send ${n} ${n === 1 ? 'page' : 'pages'}` : 'Choose who gets it'; $('send').setAttribute('aria-disabled', !!n && !to.length); $('sum').textContent = `${set.join(', ')}, A4`; $('size').textContent = !n ? '' : mb > 20 ? `${mb.toFixed(0)} MB is too big for an email. They get a link that works for 14 days.` : `About ${mb.toFixed(1)} MB`; }
+  function draw() { const none = !pages.length; $('feed').hidden = !none; $('add').hidden = none; const show = pages.slice(0, 12); $('pages').innerHTML = show.map((p) => `<li class="page ${p.k === 'blank' ? 'is-blank' : ''}">${sheet(p.k)}<p><span>${p.k === 'blank' ? 'Empty page' : `Page ${p.n}`}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-n="${p.n}" aria-label="Remove page ${p.n}">${ui.icon('trash', 'sm')}</button></p></li>`).join('') + (pages.length > 12 ? `<li class="page"><p>and ${pages.length - 12} more pages</p></li>` : ''); foot(); }
+  function scan(list) { if (busy) return; busy = true; $('send').setAttribute('aria-busy', 'true'); $('add').setAttribute('aria-busy', 'true'); let i = 0; const start = pages.reduce((a, p) => Math.max(a, p.n), 0); const t = setInterval(() => { pages.push({ k: list[i], n: start + ++i }); draw(); if (i === list.length) { clearInterval(t); busy = false; $('send').removeAttribute('aria-busy'); $('add').removeAttribute('aria-busy'); ui.settle($('send'), 700); ui.say(`${list.length} pages scanned`); } }, 500); }
+  $('pages').onclick = (e) => { const b = e.target.closest('[data-n]'); if (!b) return; const keep = pages.slice(), n = +b.dataset.n; pages = pages.filter((p) => p.n !== n); draw(); ($('pages').querySelector('[data-n]') || $('send')).focus(); ui.toast(`Page ${n} removed`, { action: 'Undo', onAction() { pages = keep; draw(); } }); };
+  $('add').onclick = () => scan(['text']);
+  $('to').onclick = (e) => { const b = e.target.closest('[data-a]'); if (!b) return; to = to.filter((t) => t[1] !== b.dataset.a); who(); document.querySelector('[data-ui-dialog="book"]').focus(); };
+  function names() { const q = $('q').value.trim(), hit = BOOK.filter((b) => ui.matches(b.join(' '), q)); $('names').innerHTML = hit.map((b) => `<li><label class="ui-choice" style="padding:10px 0"><input class="ui-check ui-check--lg" type="checkbox" value="${b[1]}" ${to.some((t) => t[1] === b[1]) ? 'checked' : ''}><span class="ui-choice__text"><span>${b[0]}</span><span class="ui-small ui-muted">${b[1]}</span></span></label></li>`).join(''); const ok = /^\S+@\S+\.\S+$/.test(q) && !BOOK.some((b) => b[1] === q); $('typed').hidden = !ok; $('typed').textContent = `Add ${q}`; if (!hit.length && !ok) $('names').innerHTML = '<li class="ui-muted" style="padding:12px 0">Nobody by that name. You can type a whole email address.</li>'; }
+  $('book').addEventListener('ui:open', () => { $('q').value = ''; names(); }); $('q').oninput = names; $('q').onkeydown = (e) => { if (e.key !== 'Enter') return; e.preventDefault(); if (!$('typed').hidden) $('typed').click(); else { const c = $('names').querySelectorAll('input'); if (c.length === 1) { c[0].click(); $('q').select(); } } };
+  $('names').onchange = (e) => { const b = BOOK.find((x) => x[1] === e.target.value); to = e.target.checked ? [...to, b] : to.filter((t) => t[1] !== b[1]); who(); };
+  $('typed').onclick = () => { const a = $('q').value.trim(); if (!to.some((t) => t[1] === a)) to.push([a, a]); who(); ui.close('book'); };
+  $('fmt').addEventListener('ui:change', (e) => { fmt = e.detail.value; }); $('set').addEventListener('ui:change', (e) => { set[+e.target.closest('[data-s]').dataset.s] = e.detail.value; foot(); if (pages.length) ui.toast('Counts for the next pages you scan'); });
+  $('nm').oninput = () => { if ($('nm').value.trim()) { $('ne').hidden = true; $('nm').removeAttribute('aria-invalid'); } };
+  $('form').onsubmit = (e) => { e.preventDefault(); if (busy) return; if (!pages.length) { scan(['text', 'text', 'end']); return; } if (!to.length) return; if (!$('nm').value.trim()) { $('ne').hidden = false; $('nm').setAttribute('aria-invalid', 'true'); $('nm').focus(); return; } $('send').setAttribute('aria-busy', 'true'); busy = true; setTimeout(() => { busy = false; $('send').removeAttribute('aria-busy'); finish(); }, 900); };
+  function finish() { ui.toast.clear(); [...$('panel').children].forEach((c) => { c.hidden = c.id !== 'done'; }); $('dh').textContent = `Sent to ${to.length === 1 ? to[0][0].replace(' (me)', '') : `${to.length} people`}`; $('dp').textContent = `${$('nm').value.trim()}, ${fmt}, ${pages.length} ${pages.length === 1 ? 'page' : 'pages'}. If it cannot be delivered, you get an email. Take your originals.`; ui.settle($('done')); $('dh').focus(); }
+  $('next').onclick = () => { [...$('panel').children].forEach((c) => { c.hidden = c.id === 'done'; }); to = [ME]; pages = []; $('nm').value = 'Scan 28 December 2026 (2)'; who(); draw(); $('send').focus(); };
+  who(); draw(); if (S === 'sent') finish();
+});
+</script>
+</body>
+</html>

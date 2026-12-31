@@ -81,4 +81,5 @@ Names only in the large parts. Buttons with the first level stand below the ring
 - [Icicle chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts/icicle-chart.md): Columns from left to right: each block is as high as its share and splits to the right.
 - [Treemap with drill-down](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/blocks-you-enter.md) in Bar and share charts: Larger share, larger block. Press a block to see what is inside it.
 - Alternative to [Two-ring pie chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts/two-ring-pie.md): A donut with a second ring that splits each slice, and all names beside it.
+- Alternative to [Nested circles](https://mj1618.github.io/handfeel-ux-atlas/index/types/proportional-area-charts/nested-circles.md) in Charts that compare by area: Shapes inside each other that share one edge. Each is a part of the one around it.
 - Alternative to [Radial tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts/radial-tree.md): A tree in the round: the root in the middle, all ends on the outer circle.

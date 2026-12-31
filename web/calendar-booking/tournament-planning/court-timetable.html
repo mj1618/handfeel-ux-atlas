@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Court timetable: place games by hand</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .wrap { padding: 24px 32px 48px; max-width: 1280px; margin: 0 auto; } .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; } h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .head div { display: flex; gap: 8px; }
+.two { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 32px; align-items: start; } .tray { position: sticky; top: 24px; } .tray h2 { margin: 0 0 8px; font-size: var(--fs-16); line-height: var(--lh-16); } .tray ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .tray p { margin: 12px 0 0; }
+.tt { display: grid; grid-template-columns: 52px repeat(3, minmax(0, 1fr)); gap: 6px 8px; } .tt .h { font-weight: var(--fw-medium); font-size: var(--fs-13); position: sticky; top: 0; background: var(--surface); z-index: 2; padding: 4px 0; } .tt .t { font-variant-numeric: tabular-nums; color: var(--text-muted); padding-top: 8px; }
+.g, .free { width: 100%; min-height: 64px; padding: 6px 10px; border-radius: var(--r-md); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; color: inherit; min-width: 0; } .g { display: block; border: 1px solid var(--line-press); background: var(--surface); cursor: grab; touch-action: manipulation; user-select: none; -webkit-user-select: none; } .g small { display: block; color: var(--text-muted); font-size: var(--fs-12); } .g span { display: block; overflow-wrap: anywhere; } .g:hover { background: var(--wash-1); }
+.g.bad { border: 2px solid var(--bad); padding: 5px 9px; } .g b.err { display: block; color: var(--bad); font-weight: var(--fw-medium); } .g[aria-pressed=true] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); } .g[aria-pressed=true] :is(small, .err) { color: inherit; } .g.is-off { visibility: hidden; }
+.free { border: 1px dashed var(--line-press); background: none; color: var(--text-muted); } .free:disabled { border-color: var(--line); } button.free:not(:disabled) { cursor: pointer; border: 2px solid var(--accent); background: var(--wash-accent); color: var(--text); font-weight: var(--fw-medium); } .is-over { outline: 3px solid var(--accent); outline-offset: 1px; }
+.ghost { position: fixed; z-index: 20; width: 200px; pointer-events: none; box-shadow: var(--shadow); cursor: grabbing; } .empty { color: var(--text-muted); } .hint { min-height: 20px; }
+@media (max-width: 860px) { .wrap { padding: 20px 16px 200px; } .head .ui-btn { flex: 1; } .head div { width: 100%; } .two { display: block; } .tt { grid-template-columns: 38px repeat(3, minmax(0, 1fr)); gap: 5px; } .tt .t { font-size: var(--fs-13); } .g, .free { padding: 5px 7px; font-size: var(--fs-12); line-height: 16px; min-height: 74px; } .g.bad { padding: 4px 6px; }
+  .tray { position: fixed; z-index: 5; top: auto; inset: auto 0 0; background: var(--surface); border-top: 1px solid var(--line-press); padding: 10px 0 12px; } .tray h2, .tray p { margin: 0 16px 8px; } .tray p { margin: 0 16px; } .tray ul { display: flex; overflow-x: auto; padding: 3px 16px 8px; } .tray li { flex: 0 0 136px; } .tray.is-done { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="head"><h1 id="ttl"></h1><div id="acts"></div></div>
+<div class="two"><section class="tray" id="tray" aria-label="Games to place" data-ui-foot><h2 id="th"></h2><ul id="wait"></ul><p class="ui-small ui-muted hint" id="hint" aria-live="polite"></p></section><section aria-label="Timetable"><div class="tt" id="tt"></div></section></div></main>
+<script>
+// Teams, strongest first, and the maths of a tournament
+const TEAMS = ['Fitzroy', 'Brunswick', 'Carlton Blue', 'Northcote', 'Preston', 'Coburg', 'Richmond', 'Thornbury', 'Footscray', 'Kew', 'Carlton White', 'Essendon'];
+const clock = m => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')}`, clockap = m => clock(m) + (m < 720 ? ' am' : ' pm');
+function rounds(list) { // circle method: the first stays, the others move on one place; an empty place is a rest
+  const a = [...list]; if (a.length % 2) a.push(null); const out = [];
+  for (let r = 0; r < a.length - 1; r++) { const x = []; for (let i = 0; i < a.length / 2; i++) { const p = a[i], q = a[a.length - 1 - i]; x.push(r % 2 && !i ? [q, p] : [p, q]); } out.push(x); a.splice(1, 0, a.pop()); }
+  return out;
+}
+const seedOrder = size => { let o = [1]; while (o.length < size) o = o.flatMap((s, i) => i % 2 ? [o.length * 2 + 1 - s, s] : [s, o.length * 2 + 1 - s]); return o; };
+const RNAME = n => ({ 1: 'Final', 2: 'Semi-final', 4: 'Quarter-final' }[n] || `Round of ${n * 2}`);
+function games(format, teams, big) { // a list of { stage, a, b, phase }; phase n starts when phase n-1 is over
+  const n = teams.length, out = [], add = (phase, stage, a, b, wait) => out.push({ phase, stage, a, b, wait });
+  if (n < 2) return { list: out, groups: [] };
+  if (format === 'league') { rounds(teams).forEach((r, i) => r.forEach(([a, b]) => a && b && add(0, 'Round ' + (i + 1), a, b))); return { list: out, groups: [] }; }
+  if (format === 'knockout') {
+    let size = 2; while (size < n) size *= 2; let row = seedOrder(size).map(s => teams[s - 1] || null), phase = 0;
+    while (row.length > 1) { const next = [], first = !phase && row.length > 8, name = first ? 'First round, game' : RNAME(row.length / 2); let k = 0; for (let i = 0; i < row.length; i += 2) { const [a, b] = [row[i], row[i + 1]]; if (!b) next.push(a); else if (!a) next.push(b); else { k++; add(phase, row.length > 2 && row.length / 2 > 1 ? `${name} ${k}` : name, a, b, true); next.push(`Winner ${first ? 'game' : name.replace('Quarter-final', 'QF').replace('Semi-final', 'SF').replace(/Round of (\d+)/, 'R$1')} ${k}`); } } if (row.length === 4 && n > 3) { phase++; add(phase, '3rd place', 'Loser SF 1', 'Loser SF 2'); phase--; } row = next; phase++; }
+    return { list: out, groups: [] };
+  }
+  const g = n < 6 ? 1 : n < 9 || big ? 2 : 4, groups = Array.from({ length: g }, () => []); teams.forEach((t, i) => { const r = Math.floor(i / g), c = i % g; groups[r % 2 ? g - 1 - c : c].push(t); });
+  const rr = groups.map(rounds); for (let r = 0; r < Math.max(...rr.map(x => x.length)); r++) rr.forEach((x, i) => (x[r] || []).forEach(([a, b]) => a && b && add(0, 'Group ' + 'ABCD'[i], a, b)));
+  let p = 1; if (g === 4) { [['1st A', '2nd B'], ['1st C', '2nd D'], ['1st B', '2nd A'], ['1st D', '2nd C']].forEach(([a, b], i) => add(p, 'Quarter-final ' + (i + 1), a, b)); p++; }
+  if (g > 1) { const s = g === 4 ? [['Winner QF 1', 'Winner QF 2'], ['Winner QF 3', 'Winner QF 4']] : [['1st A', '2nd B'], ['1st B', '2nd A']]; s.forEach(([a, b], i) => add(p, 'Semi-final ' + (i + 1), a, b)); p++; add(p, '3rd place', 'Loser SF 1', 'Loser SF 2'); add(p, 'Final', 'Winner SF 1', 'Winner SF 2'); } else if (n > 2) add(p, 'Final', '1st', '2nd');
+  return { list: out, groups };
+}
+function lay(list, courts) { // gives every game a slot and a court: nobody twice at once, the longest rested first, the final alone at the end
+  const last = {}, todo = [...list]; let slot = 0; const phases = [...new Set(list.map(g => g.phase))].sort((a, b) => a - b);
+  for (const ph of phases) { let left = todo.filter(g => g.phase === ph); while (left.length) { const busy = new Set(); for (let c = 0; c < courts; c++) { const can = left.filter(g => !busy.has(g.a) && !busy.has(g.b)); if (!can.length) break; const rest = g => Math.min(slot - (last[g.a] ?? -9), slot - (last[g.b] ?? -9)); const g = can.find(x => rest(x) > 1) || can[0]; g.slot = slot; g.court = c; busy.add(g.a); busy.add(g.b); last[g.a] = last[g.b] = slot; left = left.filter(x => x !== g); } slot++; } }
+  return slot;
+}
+const $ = id => document.getElementById(id), E = ui.escape, { list: G } = games('groups', TEAMS), COURTS = 3, START = 540, LEN = 25; let SLOTS = lay(G, COURTS) + 1, pick = null, live = false, drag = null;
+G.forEach((g, i) => g.id = i); const time = s => clock(START + s * LEN), at = (s, c) => G.find(g => g.slot === s && g.court === c), short = t => t.replace('Quarter-final', 'Quarter').replace('Semi-final', 'Semi');
+const snap = () => G.map(g => [g.slot, g.court]), put = s => s.forEach(([a, b], i) => { G[i].slot = a; G[i].court = b; });
+function wrong(g, s, but) { // why game g cannot be at time s; but: a game that leaves that time
+  for (const o of G) { if (o === g || o === but || o.slot == null) continue; const t = [o.a, o.b].find(x => (x === g.a || x === g.b) && !g.phase); if (o.slot === s && t) return `${t} twice`; if (o.phase < g.phase && o.slot >= s) return o.phase ? 'Too early' : 'Groups still on'; if (o.phase > g.phase && o.slot <= s) return 'Too late'; } return ''; }
+const waiting = () => G.filter(g => g.slot == null), broken = () => G.filter(g => g.slot != null && wrong(g, g.slot));
+const card = (g, w) => `<button class="g${w ? ' bad' : ''}" data-g="${g.id}" aria-pressed="${pick === g}"${live ? ' disabled' : ''}><small>${short(g.stage)}</small><span>${E(g.a)}</span><span>${E(g.b)}</span>${w ? `<b class="err">${w}</b>` : ''}</button>`;
+function draw() {
+  const w = waiting(), b = broken(); $('ttl').textContent = live ? 'Timetable published' : w.length ? `${w.length} ${w.length === 1 ? 'game' : 'games'} left to place` : b.length ? (x => x.endsWith(' twice') ? `${x.replace(/ twice$/, '')} plays twice at ${time(b[0].slot)}` : 'One time does not work')(wrong(b[0], b[0].slot)) : 'Every game has a court and a time';
+  $('acts').innerHTML = live ? '<button class="ui-btn" data-a="edit">Change times</button>' : w.length ? '<button class="ui-btn ui-btn--primary" data-a="rest">Place the rest</button>' : `<button class="ui-btn ui-btn--primary" data-a="pub"${b.length ? ' disabled' : ''}>Publish timetable</button>`;
+  $('th').textContent = 'To place'; $('wait').innerHTML = w.map(g => `<li>${card(g)}</li>`).join('') || '<li class="empty ui-small">Nothing left.</li>'; $('tray').classList.toggle('is-done', !w.length && !pick);
+  $('hint').textContent = live ? '' : pick ? (pick.slot == null ? 'Press a marked place.' : 'Press a marked place, or another game to change places.') : matchMedia('(pointer: coarse)').matches ? 'Press a game, then a place.' : 'Press or drag a game.';
+  let h = '<div class="h"></div>' + [1, 2, 3].map(c => `<div class="h">Court ${c}</div>`).join('');
+  for (let s = 0; s < SLOTS; s++) { h += `<div class="t">${time(s)}</div>`; for (let c = 0; c < COURTS; c++) { const g = at(s, c); if (g) { h += card(g, wrong(g, s)); continue; } const no = pick && wrong(pick, s); h += `<button class="free" data-s="${s}" data-c="${c}" ${pick && !no ? `aria-label="Place at ${time(s)}, court ${c + 1}"` : `disabled aria-label="Free, ${time(s)}, court ${c + 1}${no ? ', ' + no : ''}"`}>${pick ? no || 'Place here' : ''}</button>`; } }
+  $('tt').innerHTML = h; }
+const focusOn = g => document.querySelector(`[data-g="${g.id}"]`)?.focus({ preventScroll: true });
+function place(g, s, c) { const was = snap(), o = at(s, c); if (o === g) return; if (o) { const w = wrong(g, s, o), w2 = g.slot != null && wrong(o, g.slot, g); if (w || w2) { ui.toast(`Not possible: ${(w || w2).replace(/^./, x => x.toLowerCase()).replace('twice', 'would play twice at once').replace(/^\w/, x => x.toUpperCase())}`); pick = null; draw(); return; } o.slot = g.slot; o.court = g.court; } g.slot = s; g.court = c; pick = null; draw(); focusOn(g); ui.toast(o ? (o.slot == null ? 'Placed. The other game went back to the list' : 'The two games changed places') : `${g.a} and ${g.b} play at ${time(s)}, court ${c + 1}`, { action: 'Undo', onAction() { put(was); draw(); } }); }
+document.addEventListener('click', e => { if (drag?.moved) { drag = null; return; } const f = e.target.closest('.free'), b = e.target.closest('.g'), a = e.target.closest('[data-a]')?.dataset.a;
+  if (f && pick) return place(pick, +f.dataset.s, +f.dataset.c); if (b) { const g = G[b.dataset.g]; if (pick && pick !== g && g.slot != null) return place(pick, g.slot, g.court); pick = pick === g ? null : g; draw(); focusOn(g); return; }
+  if (a === 'rest') rest(); if (a === 'pub') { live = true; draw(); $('acts').querySelector('button').focus(); ui.toast('Timetable published'); } if (a === 'edit') { live = false; draw(); $('acts').querySelector('button').focus(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && pick) { const g = pick; pick = null; draw(); focusOn(g); } });
+function rest() { const was = snap(); pick = null; for (const g of waiting().sort((a, b) => a.phase - b.phase)) seek: for (let s = 0; s < SLOTS; s++) for (let c = 0; c < COURTS; c++) if (!at(s, c) && !wrong(g, s)) { g.slot = s; g.court = c; break seek; }
+  let left = waiting().length; if (left) { G.forEach(g => { g.slot = g.court = null; }); lay(G, COURTS); left = 0; draw(); ui.toast('Placed. Some other games had to move too', { action: 'Undo', onAction() { put(was); draw(); } }); } else { draw(); ui.toast(`${was.filter(x => x[0] == null).length} games placed`, { action: 'Undo', onAction() { put(was); draw(); } }); } $('acts').querySelector('button').focus(); }
+document.addEventListener('pointerdown', e => { const b = e.target.closest('.g'); if (!b || b.disabled || e.button || e.pointerType === 'touch') return; const g = G[b.dataset.g], r = b.getBoundingClientRect(); drag = { moved: false }; const x0 = e.clientX, y0 = e.clientY; let ghost, over;
+  const move = e => { if (!drag) return; if (!drag.moved) { if (Math.hypot(e.clientX - x0, e.clientY - y0) < 6) return; drag.moved = true; pick = g; draw(); ghost = document.createElement('div'); ghost.className = 'g ghost'; ghost.innerHTML = document.querySelector(`[data-g="${g.id}"]`).innerHTML; ghost.style.width = r.width + 'px'; document.body.append(ghost); }
+    ghost.style.left = e.clientX - (x0 - r.left) + 'px'; ghost.style.top = e.clientY - (y0 - r.top) + 'px'; const t = document.elementFromPoint(e.clientX, e.clientY)?.closest('.free:not(:disabled), .tt .g'); if (t !== over) { over?.classList.remove('is-over'); over = t; over?.classList.add('is-over'); } };
+  const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); ghost?.remove(); if (!drag?.moved) { drag = null; return; } setTimeout(() => { drag = null; }); if (over?.dataset.s) place(g, +over.dataset.s, +over.dataset.c); else if (over && G[over.dataset.g] !== g) { const o = G[over.dataset.g]; place(g, o.slot, o.court); } else { pick = null; draw(); } };
+  addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up); });
+document.addEventListener('ui:state', () => { const s = ui.state, off = ids => ids.forEach(i => { G[i].slot = G[i].court = null; });
+  if (['default', 'game-chosen'].includes(s)) off([3, 6, 9, 13, 18]); if (s === 'game-chosen') pick = G[6];
+  if (s === 'team-twice') { const g = G.find(x => x.phase === 0 && x.slot === 3), t = G.find(x => x.phase === 0 && x.slot === 2 && ![x.a, x.b].some(n => n === g.a || n === g.b) && G.some(o => o.slot === 3 && o !== g && [o.a, o.b].some(n => n === x.a || n === x.b))); if (t) { const a = [g.slot, g.court]; g.slot = t.slot; g.court = t.court; [t.slot, t.court] = a; } }
+  if (s === 'nothing-placed') off(G.map(g => g.id)); if (s === 'published') live = true; draw(); });
+</script>
+</body>
+</html>

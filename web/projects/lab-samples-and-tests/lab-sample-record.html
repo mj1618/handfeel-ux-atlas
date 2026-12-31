@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab sample record</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 1120px; margin-inline: auto; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px 48px; align-items: start; grid-template-areas: "a s" "h s"; grid-template-rows: auto 1fr; }
+.a { grid-area: a; } .h { grid-area: h; } .cols aside { grid-area: s; }
+.verd { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); display: flex; gap: 8px; align-items: center; margin: 0; }
+.verd.is-bad svg { color: var(--bad); }
+.where b { display: block; font-size: var(--fs-20); line-height: var(--lh-20); }
+dd .ui-link { display: inline-block; padding-block: 4px; margin-block: -4px; }
+.res td.is-bad { color: var(--bad); font-weight: var(--fw-strong); }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); grid-template-areas: "a" "s" "h"; grid-template-rows: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 class="ui-num">S-4182</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" data-ui-dialog="move" id="mv">Move</button><button class="ui-btn ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More"><i data-ui-icon="more"></i></button></div>
+    <p class="ui-pagehead__lead">Natural yoghurt 1 kg, batch YN-2213</p><p id="status" style="grid-column:1/-1;margin:0"></p></header>
+  <div id="gone" class="ui-alert" hidden><i data-ui-icon="trash"></i><div class="ui-alert__body"><p class="ui-alert__title">Thrown away today by Daniel Okoro</p><p>The results stay. Nothing can be tested again.</p></div></div>
+  <div class="cols">
+      <section class="ui-stack a"><h2 class="verd" id="verd"></h2>
+        <table class="ui-table res"><thead><tr><th>Test</th><th class="is-num">Result</th><th class="is-num">Limit</th></tr></thead><tbody id="res"></tbody></table></section>
+      <section class="h"><h2 class="ui-heading">History</h2><ol class="ui-timeline" id="hist"></ol><button class="ui-btn ui-btn--ghost ui-btn--sm" id="all">Show all 9</button></section>
+    <aside class="ui-stack ui-stack--lg">
+      <section class="where"><h2 class="ui-heading">Place</h2><b id="place"></b><span class="ui-muted" id="pl2"></span></section>
+      <section><h2 class="ui-heading">Portions</h2><ul class="ui-list ui-list--flush" id="por"></ul></section>
+      <section><h2 class="ui-heading">Origin</h2><dl class="ui-dl ui-dl--rows"><div><dt>Customer</dt><dd><a class="ui-link" href="#x">Wattle Creek Dairy</a></dd></div><div><dt>Request</dt><dd><a class="ui-link" href="#x">R-1207</a></dd></div><div><dt>Taken by</dt><dd>Joan Peller, filling line 2</dd></div><div><dt>Taken</dt><dd>26 Dec, 6:40 am</dd></div><div><dt>Arrived</dt><dd>27 Dec, 8:12 am at 4.5 °C</dd></div></dl></section>
+    </aside>
+  </div>
+  <p class="ui-small ui-muted">Example data. The limits are made up.</p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-a="print"><i data-ui-icon="printer"></i><span>Print label</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-a="bin" id="bin"><i data-ui-icon="trash"></i><span>Throw away</span></button></div>
+<dialog class="ui-dialog ui-dialog--sm" id="move"><form method="dialog" id="mf"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Move S-4182</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="mp">New place</label><span class="ui-select"><select id="mp"><option>Freezer 1, box 14</option><option>Bench 3</option><option>Fridge 2, shelf B</option></select></span></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Move</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+// Example limits, made up for this demo
+const TESTS = [
+  { id: 'ph', name: 'pH', unit: '', lo: 4.0, hi: 4.6, dp: 2, days: 0 },
+  { id: 'fat', name: 'Fat', unit: '%', lo: 3.2, hi: 3.8, dp: 1, days: 1 },
+  { id: 'pro', name: 'Protein', unit: '%', lo: 4.0, hi: null, dp: 1, days: 1 },
+  { id: 'sol', name: 'Total solids', unit: '%', lo: 14.0, hi: 16.5, dp: 1, days: 1 },
+  { id: 'col', name: 'Coliforms', unit: 'CFU/g', lo: null, hi: 10, dp: 0, days: 2 }];
+const SAMPLES = [
+  { id: 'S-4181', name: 'Natural yoghurt 1 kg', batch: 'YN-2212', r: { ph: 4.31, fat: 3.5, pro: 4.4, sol: 15.2, col: 2 } },
+  { id: 'S-4182', name: 'Natural yoghurt 1 kg', batch: 'YN-2213', r: { ph: 4.28, fat: 3.1, pro: 4.3, sol: 14.6, col: 1 } },
+  { id: 'S-4183', name: 'Natural yoghurt 1 kg', batch: 'YN-2214', r: { ph: 4.35, fat: 3.4, pro: 4.5, sol: 15.0, col: 0 } },
+  { id: 'S-4184', name: 'Natural yoghurt 5 kg pail', batch: 'YP-0871', r: { ph: 4.40, fat: 3.6, pro: 4.4, sol: 15.4, col: 4 } },
+  { id: 'S-4185', name: 'Natural yoghurt 5 kg pail', batch: 'YP-0872', r: { ph: 4.37, fat: 3.5, pro: 4.2, sol: 15.1, col: 40 } },
+  { id: 'S-4186', name: 'Natural yoghurt 1 kg, tub returned by a customer', batch: 'YN-2198', r: { ph: 3.82, fat: 3.4, pro: 4.4, sol: 14.9, col: 3 } }];
+const limitText = t => t.lo == null ? `at most ${t.hi}` : t.hi == null ? `at least ${t.lo.toFixed(t.dp > 1 ? 1 : t.dp)}` : `${t.lo.toFixed(1)} to ${t.hi.toFixed(1)}`;
+const verdict = (t, v) => v == null ? '' : t.lo != null && v < t.lo ? 'Too low' : t.hi != null && v > t.hi ? 'Too high' : '';
+const show = (t, v) => v == null ? '' : v.toFixed(t.dp);
+const s = SAMPLES[1], H0 = [
+  ['Coliforms entered: 1 CFU/g', 'Ines Marchetti, today, 9:40 am'], ['Fat entered: 3.1 %, too low', 'Tom Achterberg, 27 Dec, 3:55 pm'], ['Protein and total solids entered', 'Tom Achterberg, 27 Dec, 3:50 pm'], ['pH entered: 4.28', 'Tom Achterberg, 27 Dec, 11:05 am'],
+  ['Portion B, 60 g, to bench 3', 'Tom Achterberg, 27 Dec, 10:30 am'], ['Portion A, 25 g, to incubator 1', 'Ines Marchetti, 27 Dec, 9:20 am'], ['Put in fridge 2, shelf B', 'Daniel Okoro, 27 Dec, 8:20 am'], ['Label printed', 'Daniel Okoro, 27 Dec, 8:15 am'], ['Arrived at 4.5 °C, in good condition', 'Daniel Okoro, 27 Dec, 8:12 am']];
+let H, place, state, full, since;
+function draw() {
+  const got = state === 'in-test' ? { ph: 4.28 } : s.r, n = Object.keys(got).length, bad = TESTS.filter(t => verdict(t, got[t.id]));
+  const st = { 'in-test': ['In test', 'part'], released: ['Released', 'done'], 'thrown-away': ['Thrown away', 'stopped'] }[state] || ['Waiting for a second check', 'part'];
+  $('#status').innerHTML = `<span class="ui-status ui-status--${st[1]}">${st[0]}</span>`;
+  $('#verd').className = 'verd' + (bad.length ? ' is-bad' : '');
+  $('#verd').innerHTML = bad.length ? `${ui.icon('alert')}${bad.map(t => `${t.name} is ${verdict(t, got[t.id]).toLowerCase()}`).join(', ')}` : `${n} of ${TESTS.length} results are in`;
+  $('#res').innerHTML = TESTS.map(t => { const v = got[t.id], b = verdict(t, v); return `<tr><td>${t.name}</td><td class="is-num ${b ? 'is-bad' : ''}">${v == null ? '<span class="ui-muted">In test</span>' : `${show(t, v)} ${t.unit}`}</td><td class="is-num ui-muted">${limitText(t)}</td></tr>`; }).join('');
+  $('#hist').innerHTML = H.slice(0, full ? 99 : 4).map(h => `<li class="is-done"><span>${h[0]}</span><time>${h[1]}</time></li>`).join('');
+  $('#all').textContent = full ? 'Show less' : `Show all ${H.length}`; $('#all').setAttribute('aria-expanded', !!full); $('#all').hidden = H.length < 5;
+  const gone = state === 'thrown-away'; $('#gone').hidden = !gone; $('#mv').hidden = gone; $('#bin').disabled = gone;
+  $('#place').textContent = gone ? 'Nowhere any more' : place; $('#pl2').textContent = gone ? `Last in ${place}` : `640 g left, ${since}`;
+  $('#por').innerHTML = [['S-4182-A', '25 g for coliforms', 'Incubator 1'], ['S-4182-B', '60 g for fat and protein', 'Bench 3']].map(p => `<li><a class="ui-list__row" href="#x"><span class="ui-two"><span class="ui-num">${p[0]}</span><small>${p[1]}</small></span><span class="ui-list__end">${gone ? '<span class="ui-muted">Thrown away</span>' : p[2]}</span></a></li>`).join('');
+}
+$('#all').onclick = () => { full = !full; draw(); };
+$('#mf').onsubmit = () => { const was = [place, since, H]; place = $('#mp').value; since = 'since just now'; H = [[`Moved to ${place}`, 'You, just now'], ...H]; draw(); ui.toast(`S-4182 is now in ${place}`, { action: 'Undo', onAction() { [place, since, H] = was; draw(); } }); };
+$('#more').onclick = e => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; ui.hide($('#more')); if (a === 'print') ui.toast('Label S-4182 sent to the printer');
+  if (a === 'bin') { const was = [state, H]; state = 'thrown-away'; H = [['Thrown away', 'You, just now'], ...H]; draw(); ui.toast('S-4182 thrown away', { action: 'Undo', onAction() { [state, H] = was; draw(); } }); } };
+document.addEventListener('click', e => { if (e.target.closest('a[href="#x"]')) e.preventDefault(); });
+document.addEventListener('ui:state', () => { state = ui.state; full = false; place = 'Fridge 2, shelf B'; since = 'since 27 Dec';
+  H = state === 'in-test' ? H0.slice(3) : state === 'released' ? [['Report released to the customer', 'Priya Nair, today, 11:20 am'], ['Checked, fat accepted as measured', 'Priya Nair, today, 11:15 am'], ...H0] : state === 'thrown-away' ? [['Thrown away', 'Daniel Okoro, today, 1:30 pm'], ['Report released to the customer', 'Priya Nair, today, 11:20 am'], ...H0] : H0; draw(); });
+</script>
+</body>
+</html>

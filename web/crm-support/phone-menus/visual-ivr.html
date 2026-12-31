@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual IVR</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { min-height: 100vh; min-height: 100dvh; box-sizing: border-box; display: grid; place-content: center; grid-template-columns: minmax(0, 880px); padding: 32px; }
+.v { display: grid; grid-template-columns: 264px minmax(0, 1fr); border: 1px solid var(--line-press); border-radius: 28px; overflow: hidden; min-height: 500px; }
+.call { background: var(--surface-2); padding: 28px; display: flex; flex-direction: column; gap: 4px; }
+.call b { font-size: var(--fs-20); } .call .ui-btn { margin-top: auto; }
+.menu { padding: 28px 32px; min-width: 0; }
+.menu h1 { font-size: var(--fs-24); line-height: 1.25; margin: 0 0 12px; outline: 0; }
+.menu ul { list-style: none; margin: 0; padding: 0; }
+.menu li button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 68px; padding: 10px 0; border: 0; border-top: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.menu li:first-child button { border-top: 0; } .menu li button:hover span b { text-decoration: underline; } .menu li b { font-size: var(--fs-16); font-weight: var(--fw-medium); display: block; }
+.acts { display: grid; gap: 12px; max-width: 380px; margin-top: 20px; }
+.back { margin: -8px 0 8px -12px; }
+@media (max-width: 760px) { .wrap { padding: 0; place-content: start stretch; } .v { grid-template-columns: minmax(0, 1fr); border: 0; border-radius: 0; grid-template-rows: auto 1fr; min-height: 100vh; min-height: 100dvh; } .call { flex-direction: row; align-items: center; padding: 12px 16px; column-gap: 12px; } .call b { font-size: var(--fs-16); } .call .ui-btn { margin: 0 0 0 auto; } .menu { padding: 20px 16px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="v">
+  <section class="call" aria-label="The call"><div class="ui-stack" style="gap:2px"><b>Northline Power</b><span class="ui-muted ui-num" id="time"></span></div><button class="ui-btn ui-btn--danger" id="end"><i data-ui-icon="phone"></i><span>Hang up</span></button></section>
+  <section class="menu" id="menu"></section>
+</div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), esc = ui.escape;
+let trail, ended, sec, closed, topic, phone = '0491 570 156';
+const S = {
+  root: () => ({ h: closed ? 'We are closed until 8 am. This works now:' : 'What is it about?', l: [['Power cut', `Elm Street is out, back by ${closed ? '6:30 am' : '4:30 pm'}`, 'cut'], ['My bill', '$84.20, due 12 January', 'bill'], ['Meter credit', '$6.10 left, about two days', 'credit'], ['Moving house', closed ? 'We ring you tomorrow' : 'About 2 minutes to a person', 'move'], ['Something else', closed ? 'We ring you tomorrow' : 'About 6 minutes to a person', 'else']] }),
+  cut: () => ({ h: `Elm Street has no power. We expect it back by ${closed ? '6:30 am' : '4:30 pm'}.`, p: 'A crew is there. The time is an estimate.', a: [['Text me when it is back', 'texted', 1], ['I live somewhere else', 'else']] }),
+  bill: () => ({ h: '$84.20 is due on 12 January', a: [['Pay $84.20 with card 4471', 'paid', 1], ['Ask for more time', 'time'], ['Talk to a person', 'person']] }),
+  credit: () => ({ h: '$6.10 left on your meter', p: 'About two days.', a: [['Add $25 with card 4471', 'added', 1], ['Talk to a person', 'person']] }),
+  move: () => person('Moving house', 2), else: () => person('Something else', 6), person: () => person(topic || 'My bill', 6),
+  waiting: () => ({ h: 'You are number 4. Stay on the line.', p: `The person already sees: ${topic}.`, a: [['Ring me back instead', 'ring']] }),
+  ring: () => ({ h: closed ? 'We ring you tomorrow at about 8:10 am' : 'We ring you at about 1:46 pm', p: closed ? `On ${phone}, about: ${topic}.` : `On ${phone}, about: ${topic}. You keep your place, so you can hang up.`, a: [['Use another number', 'number'], ['Do not ring me', 'root']] }),
+  number: () => ({ h: 'Which number?', f: 1 }),
+  texted: () => ({ h: 'You get a text when the power is back', p: `On ${phone}. You can hang up.`, a: [['Do not text me', 'cut']] }),
+  paid: () => ({ h: 'Paid $84.20', p: 'The receipt is in your email.', a: [['Something else', 'root']] }), added: () => ({ h: '$25 is on your meter', p: 'You have $31.10 now.', a: [['Something else', 'root']] }), time: () => ({ h: 'You have until 26 January', p: 'Nothing is added to the bill.', a: [['Something else', 'root']] }) };
+const person = (t, m) => { topic = t; return closed ? { h: 'Nobody is here until 8 am', p: `We can ring you first thing, about: ${t}.`, a: [['Ring me tomorrow', 'ring', 1]] } : { h: `About ${m} minutes to a person`, p: `They will see: ${t}.`, a: [['Ring me back, I keep my place', 'ring', 1], ['Wait on the line', 'waiting']] }; };
+function draw(focus) {
+  const id = trail[trail.length - 1], s = S[id]();
+  $('#menu').innerHTML = ended ? `<h1 tabindex="-1">Call ended</h1><p class="ui-muted">${['ring', 'texted', 'paid', 'added', 'time'].includes(id) ? s.h + '.' : 'Nothing was changed.'}</p>` : `${trail.length > 1 ? `<button class="ui-btn ui-btn--ghost back" id="back"><i data-ui-icon="chevron-left"></i>Back</button>` : ''}<h1 tabindex="-1">${s.h}</h1>${s.p ? `<p class="ui-muted">${s.p}</p>` : ''}
+    ${s.l ? `<ul>${s.l.map(x => `<li><button data-to="${x[2]}"><span><b>${x[0]}</b><span class="ui-muted">${x[1]}</span></span><i data-ui-icon="chevron-right"></i></button></li>`).join('')}</ul>` : ''}${s.a ? `<div class="acts">${s.a.map(x => `<button class="ui-btn ui-btn--xl ui-btn--block ${x[2] ? 'ui-btn--primary' : ''}" data-to="${x[1]}">${x[0]}</button>`).join('')}</div>` : ''}
+    ${s.f ? `<form id="nf" class="acts" novalidate><div class="ui-field"><label class="ui-label" for="n">Phone number</label><input class="ui-input ui-input--xl" id="n" type="tel" autocomplete="tel" value="${phone}"><p class="ui-error" id="ne" hidden>Type the whole number, with the area code.</p></div><button class="ui-btn ui-btn--primary ui-btn--xl">Ring me on this number</button></form>` : ''}`;
+  $('#end').className = `ui-btn ${ended ? 'ui-btn--primary' : 'ui-btn--danger'}`; $('#end span').textContent = ended ? 'Call again' : 'Hang up'; clock();
+  if (focus) { $('#menu h1').focus({ preventScroll: true }); ui.settle($('#menu'), 350); scrollTo(0, 0); }
+}
+$('#menu').addEventListener('click', e => { if (e.target.closest('#back')) { trail.pop(); return draw(1); } const b = e.target.closest('[data-to]'); if (!b) return; const t = b.dataset.to, k = trail.indexOf(t); if (k >= 0) trail.length = k + 1; else { if (t === 'person') topic = { bill: 'My bill', credit: 'Meter credit' }[trail[trail.length - 1]]; trail.push(t); } draw(1); });
+$('#menu').addEventListener('submit', e => { e.preventDefault(); const v = $('#n').value; if (v.replace(/\D/g, '').length < 8) { $('#ne').hidden = false; $('#n').setAttribute('aria-invalid', 'true'); return $('#n').focus(); } phone = esc(v.trim()); trail.pop(); draw(1); });
+$('#end').onclick = () => { ended = !ended; if (!ended) { trail = ['root']; sec = 0; } draw(1); };
+const clock = () => $('#time').textContent = ended ? 'Not connected' : `On the line, ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+setInterval(() => { if (!ended && !window.hf?.paused) { sec++; clock(); } }, 1000);
+document.addEventListener('ui:state', () => { const s = ui.state; ended = false; sec = 6; closed = s === 'closed'; topic = 'Something else'; trail = { 'known-fault': ['root', 'cut'], 'choose-wait': ['root', 'else'], 'ring-me-back': ['root', 'else', 'ring'] }[s] || ['root']; draw(); });
+</script>
+</body>
+</html>

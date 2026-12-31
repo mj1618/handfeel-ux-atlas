@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ports table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; } .good { color: var(--good); } .bad { color: var(--bad); } .warn { color: var(--warn); } .nm { font-weight: var(--fw-strong); }
+.wrap { max-width: 880px; margin: 0 auto; padding: 40px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; } .wrap :is(div, section):empty { display: none; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rows { border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: 14px 0; }
+.out { margin: 0; padding: 12px 14px; max-height: 190px; overflow: auto; background: var(--surface-2); border-radius: var(--r-md); font: 400 13px/20px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+@media (max-width: 640px) { .wrap { padding: 24px 16px 96px; } h1 { font-size: 22px; line-height: 28px; } }
+/* ---- this option ---- */
+.wrap { max-width: 1040px; } .addr { display: flex; align-items: center; gap: 4px; min-width: 0; } .addr a { padding: 4px 0; font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; } td .note { display: block; } .ui-table td { vertical-align: middle; } .cell { display: flex; justify-content: flex-end; gap: 4px; } td .ui-btn--ghost.who { margin-left: -10px; } .new { margin-left: 8px; }
+.form2 { display: grid; gap: 16px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1>Ports</h1><p class="fine" id="sub"></p></div><button class="ui-btn" id="add" data-ui-dialog="dadd"><i data-ui-icon="plus"></i>Add a port</button></header>
+  <div id="msg"></div>
+  <div class="ui-tablewrap" id="tw"><table class="ui-table ui-table--reflow"><thead><tr><th>What runs there</th><th class="is-num">Port there</th><th>Open it here</th><th>Who can open it</th><th><span class="ui-sr">Actions</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="box"></i><h3>Nothing is running there yet</h3><p>Start your app on build-server. Its port turns up here by itself.</p><div class="ui-empty__actions"><button class="ui-btn" data-ui-dialog="dadd">Add a port by hand</button></div></div>
+</main>
+<div class="ui-menu" id="who" popover aria-label="Who can open it"></div>
+<div class="ui-menu ui-menu--sheet" id="more" popover><div class="ui-menu__label" id="moreh"></div><button class="ui-menu__item" data-m="copy"><i data-ui-icon="copy"></i><span>Copy address</span></button><button class="ui-menu__item" data-m="port"><i data-ui-icon="edit"></i><span>Change port here</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-m="stop"><i data-ui-icon="x"></i><span>Close this port</span></button></div>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="dadd" aria-labelledby="daddh"><button class="ui-sheet__grip" type="button"></button><form id="fadd"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="daddh">Add a port</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="np">Port on build-server</label><input class="ui-input" id="np" inputmode="numeric" autocomplete="off" autofocus placeholder="9000" aria-describedby="npe"><p class="ui-error" id="npe" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add port</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="dport" aria-labelledby="dporth"><button class="ui-sheet__grip" type="button"></button><form id="fport"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dporth"></h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="lp">Port on this computer</label><input class="ui-input" id="lp" inputmode="numeric" autocomplete="off" autofocus aria-describedby="lpe"><p class="ui-error" id="lpe" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Change port</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="dpub" aria-labelledby="dpubh"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dpubh"></h2></div><div class="ui-dialog__body"><p id="dpubp"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Open to anyone</button></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+/* draws a part again; the focus stays on the same control (data-f), or goes to the one named as next */
+function draw(el, html, next) {
+  const a = document.activeElement, had = el.contains(a) && a !== el, key = had ? a.id || a.dataset.f : ''; el.innerHTML = html; if (!had && !next) return;
+  const find = (k) => k && [...el.querySelectorAll('[id],[data-f]')].find((x) => (x.id || x.dataset.f) === k), to = (next && find(next)) || find(key); if (to) to.focus({ preventScroll: true });
+}
+const timers = new Set(), later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); return t; }, stopAll = () => { timers.forEach(clearTimeout); timers.clear(); };
+/* ---- this option ---- */
+const WHO = { me: ['Only you', 'lock'], team: ['Your team', 'users'], all: ['Anyone with the link', 'globe'] }, BUSY = { 3000: 'reports', 8080: 'billing-service' };
+let P, cur, off;
+const get = (n) => P.find((p) => p.port === n), addr = (p) => p.who === 'me' ? `localhost:${p.here}` : `shop-${p.port}-maple.tunnel.example`, web = (p) => p.kind !== 'db';
+const row = (p) => `<tr data-p="${p.port}"><td data-m="title"><span class="nm">${esc(p.name)}</span>${p.isNew ? '<span class="ui-badge ui-badge--accent new">New</span>' : ''}</td><td class="is-num" data-m="end">${p.port}</td>
+  <td data-m="meta">${off ? '<span class="fine">Not reachable</span>' : `<span class="addr">${web(p) ? `<a class="ui-link" href="#open" data-do="open">${addr(p)}</a>` : `<span class="mono">${addr(p)}</span>`}<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-ui-copy="${web(p) ? (p.who === 'me' ? 'http://' : 'https://') : ''}${addr(p)}" aria-label="Copy ${addr(p)}">${icon('copy', 'sm')}</button></span>${p.here !== p.port && p.who === 'me' ? `<span class="fine note">${p.port} is used here${BUSY[p.port] ? ` by ${BUSY[p.port]}` : ''}</span>` : ''}`}</td>
+  <td data-m="status"><button class="ui-btn ui-btn--ghost ui-btn--sm who" data-f="who-${p.port}" data-do="who" data-ui-menu="who" aria-label="${esc(p.name)}: ${WHO[p.who][0]}"${off ? ' disabled' : ''}><span class="${p.who === 'all' ? 'warn' : ''}">${icon(WHO[p.who][1], 'sm')}</span>${WHO[p.who][0]}${icon('chevron-down', 'sm')}</button></td>
+  <td data-m="status-end"><span class="cell"><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-f="more-${p.port}" data-do="more" data-ui-menu="more" data-ui-align="end" aria-label="More for ${esc(p.name)}">${icon('more')}</button></span></td></tr>`;
+function show(next) { P.sort((a, b) => a.port - b.port); draw($('#rows'), P.map(row).join(''), next); $('#tw').hidden = !P.length; $('#none').hidden = P.length > 0; $('#add').hidden = !P.length; $('#sub').textContent = off ? 'Not connected to build-server' : 'What runs on build-server, opened on this computer';
+  draw($('#msg'), off ? `<div class="ui-alert ui-alert--bad">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The connection to build-server broke off</p><p>Your ports come back by themselves when it returns.</p></div><button class="ui-btn ui-btn--sm" id="back">Connect again</button></div>` : ''); }
+const add = (p) => { P.push({ who: 'me', here: BUSY[p.port] ? p.port + 1 : p.port, ...p }); };
+$('#rows').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; cur = get(+b.closest('tr').dataset.p); const d = b.dataset.do; if (d === 'open') { e.preventDefault(); ui.toast(`${addr(cur)} opened in a new tab`); }
+  if (d === 'who') $('#who').innerHTML = Object.entries(WHO).map(([k, [n]]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === cur.who}" data-who="${k}">${icon('check')}<span>${n}</span></button>`).join('');
+  if (d === 'more') { $('#moreh').textContent = `${cur.name}, ${cur.port}`; } });
+function setWho(p, k) { const old = p.who; p.who = k; show(`who-${p.port}`); ui.toast(k === 'me' ? `Only you can open ${p.name}` : k === 'team' ? `Your team can open ${p.name}` : `Anyone with the link can open ${p.name}`, { action: 'Undo', onAction() { p.who = old; show(`who-${p.port}`); } }); }
+$('#who').addEventListener('click', (e) => { const b = e.target.closest('[data-who]'); if (!b) return; ui.hide($('#who')); const k = b.dataset.who; if (k === cur.who) return; if (k === 'all') { $('#dpubh').textContent = `Open ${cur.name} to anyone?`; $('#dpubp').textContent = web(cur) ? 'Whoever has the link can use it without signing in, until you close it.' : 'This is a database. Whoever finds the address can try to read your data.'; ui.open('dpub', $(`[data-f="who-${cur.port}"]`)); } else setWho(cur, k); });
+$('#dpub').addEventListener('close', () => { if ($('#dpub').returnValue === 'yes') setWho(cur, 'all'); });
+$('#more').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (!b) return; ui.hide($('#more')); const m = b.dataset.m, p = cur;
+  if (m === 'copy') { navigator.clipboard?.writeText(addr(p)).catch(() => {}); ui.toast(`Copied ${addr(p)}`); } if (m === 'port') { $('#dporth').textContent = `Port for ${p.name}`; $('#lp').value = p.here; err('lp', ''); ui.open('dport', $(`[data-f="more-${p.port}"]`)); }
+  if (m === 'stop') { P = P.filter((x) => x !== p); show(); $('#add').focus(); ui.toast(`${p.name} closed here. It still runs there`, { action: 'Undo', onAction() { P.push(p); show(`more-${p.port}`); } }); } });
+function err(id, t) { const e = $(`#${id}e`); e.hidden = !t; $('span', e).textContent = t; $(`#${id}`).setAttribute('aria-invalid', String(!!t)); if (t) $(`#${id}`).focus(); }
+const num = (v) => { const n = Number(v.trim()); return Number.isInteger(n) && n > 0 && n < 65536 ? n : 0; };
+$('#fadd').addEventListener('submit', (e) => { e.preventDefault(); const n = num($('#np').value); if (!n) return err('np', 'Type a number from 1 to 65535'); if (get(n)) return err('np', `${n} is in the list already: ${get(n).name}`); add({ port: n, name: `Port ${n}` }); ui.close('dadd'); $('#np').value = ''; err('np', ''); show(); ui.toast(`Port ${n} opens at localhost:${get(n).here}`, { kind: 'good' }); });
+$('#dadd').addEventListener('close', () => { $('#np').value = ''; $('#npe').hidden = true; $('#np').removeAttribute('aria-invalid'); });
+$('#fport').addEventListener('submit', (e) => { e.preventDefault(); const n = num($('#lp').value); if (!n) return err('lp', 'Type a number from 1 to 65535'); const o = P.find((x) => x !== cur && x.here === n); if (BUSY[n] || o) return err('lp', `${n} is used by ${BUSY[n] || o.name}. ${[n + 1, n + 2, n + 3, n + 4].find((x) => !BUSY[x] && !P.some((y) => y.here === x))} is free.`); cur.here = n; ui.close('dport'); show(`more-${cur.port}`); });
+document.addEventListener('click', (e) => { if (e.target.closest('#back')) { off = false; show(); $('#add').focus(); ui.toast('Connected. All ports are back', { kind: 'good' }); } });
+document.addEventListener('ui:state', () => { stopAll(); const s = ui.state; P = []; off = s === 'disconnected'; if (s !== 'empty') { add({ port: 5173, name: 'Shop', who: s === 'public' ? 'all' : 'team' }); add({ port: 3000, name: 'Orders service' }); add({ port: 5432, name: 'Database', kind: 'db' }); } if (s === 'found') add({ port: 8025, name: 'Test mailbox', isNew: true }); show(); });
+</script>
+</body>
+</html>

@@ -86,3 +86,4 @@ Photo 104 px, note beside it, menu at the end; the menu comes up as a sheet. Add
 - [Image annotation](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/annotate.md) in Image editors: Draw arrows, boxes and text on the photo, and cover what is private.
 - [Image slots with crop](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/image-slots-with-crop.md) in File uploads: Named places show which photos you need; crop, swap or replace each in place.
 - Alternative to [Picture description (alt text)](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/describe-the-picture.md): A text field beside the picture for people who cannot see it. Suggest one, or listen to it.
+- Alternative to [Dating profile editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/dating-apps/dating-profile-editor.md) in Dating and meeting new people: Photos in order, three answers and what you look for, beside the card others see.

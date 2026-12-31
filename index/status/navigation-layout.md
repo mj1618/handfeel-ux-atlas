@@ -256,7 +256,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Address bar `address-bar` | component | 18 | mapped |  | 0 of 3 | Types an address or a search in one field, with ideas below |
 | App card in system search `app-card-in-search` | component | 18 | mapped |  | 0 of 2 | Shows a small live part of an app in the phone's own search |
 | Go by code `code-navigation` | component | 18 | mapped |  | 0 of 3 | Experts type a short code to open a screen |
-| Home of large pictures for children `kids-home` | screen | 18 | mapped |  | 0 of 3 | Pictures and voice in place of words |
+| Home of large pictures for children `kids-home` | screen | 18 | built | `apps-for-young-children` | 3 of 3 | Pictures and voice in place of words |
 | Linked panels `linked-panels` | component | 18 | mapped |  | 0 of 2 | Panels in one group follow the same item |
 | One-handed reach `one-handed-mode` | layout | 18 | mapped |  | 0 of 3 | Brings the top of a large phone within reach of the thumb |
 | Open in app or browser choice `open-in-app-or-browser-choice` | component | 18 | built | `in-between-pages` | 1 of 1 | Asks where a link should open |

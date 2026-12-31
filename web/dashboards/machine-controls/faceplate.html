@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faceplate</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  main.ui-page { margin-inline: auto; } h1[tabindex]:focus { outline: 0; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; padding-top: 16px; border-top: 1px dashed var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+  .dot { flex: none; width: 18px; height: 18px; border: 3px solid var(--text-muted); border-radius: 50%; } .dot.is-on { border-color: var(--good); background: var(--good); } .dot.is-wait { border-style: dashed; border-color: var(--accent); } .dot.is-bad { border-color: var(--bad); background: var(--bad); border-radius: 3px; } .dot.is-warn { border-color: var(--warn); background: var(--warn); border-radius: 3px; }
+  .big { min-height: 56px; font-size: var(--fs-16); }
+  .ui-page { max-width: 860px; } .ui-page:has(.plate + .plate) { max-width: 1180px; } .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: start; } .devs { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; } .dev { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; width: 100%; padding: 12px 16px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .dev:hover { background: var(--wash-1); } .dev[aria-expanded="true"] { border-color: var(--accent); background: var(--wash-accent); } .dev b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .dev small { grid-column: 1 / -1; font-size: var(--fs-13); color: var(--text-muted); }
+  .plates { display: flex; gap: 16px; } .plate { width: 348px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .plate > header { display: flex; align-items: center; gap: 4px; padding: 10px 8px 6px 16px; } .plate h2 { flex: 1; margin: 0; font-size: var(--fs-16); min-width: 0; } .plate .ui-tabs { margin-inline: 16px; } .pane { padding: 16px; min-height: 340px; }
+  .bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .bar { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px; align-items: end; } .bar .tube { position: relative; grid-row: 1 / 3; height: 132px; border: 1px solid var(--line-field); border-radius: 4px; background: var(--surface-2); } .tube i { position: absolute; inset: auto 0 0; background: var(--text-muted); transition: height .5s linear; } .tube u { position: absolute; left: -5px; right: -5px; height: 0; border-top: 3px solid var(--accent); transition: bottom .2s; } .bar dt { align-self: end; font-size: var(--fs-13); color: var(--text-muted); } .bar dd { margin: 0; align-self: start; font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .bar dl { margin: 0; grid-row: 1 / 3; align-self: center; display: grid; gap: 2px; } .bar dd.sp { color: var(--accent); }
+  .mode { display: grid; grid-template-columns: 1fr 1fr; margin: 16px 0 12px; } .mode button { min-height: 40px; } .set { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; } .say { margin: 10px 0 0; min-height: 36px; font-size: var(--fs-13); color: var(--text-muted); } .say.is-bad { color: var(--bad); }
+  .trend { width: 100%; height: 200px; } .trend path { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; } .none { width: 348px; padding: 60px 24px; text-align: center; color: var(--text-muted); }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); } .plates { position: fixed; inset: auto 0 0; z-index: 5; } .plates:empty, .none { display: none; } .plate { width: 100%; border-radius: var(--r-lg) var(--r-lg) 0 0; } .pin, .plate:not(:last-child) { display: none; } body:has(.plate) { padding-bottom: 440px; } .pane { padding-bottom: 24px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div class="wrap"><section><h1 class="ui-title" style="margin-bottom:12px">Packing line 1</h1><ul class="devs" id="devs"></ul></section><div class="plates" id="plates"></div></div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state, put = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+  const dev = (id, name, u, lo, hi, min, max, sp, out, d = 0) => ({ id, name, u, lo, hi, min, max, sp, out, pv: sp, mode: 'auto', tab: 'control', d, hist: Array.from({ length: 60 }, (_, i) => sp + (hi - lo) * 0.006 * Math.sin(i / 3)) });
+  const D = [dev('sealer', 'Sealer temperature', '°C', 20, 220, 140, 190, 160, 70), dev('conveyor', 'Conveyor speed', 'm/min', 0, 30, 5, 24, 18, 60), dev('mixer', 'Mixer speed', 'rpm', 0, 120, 20, 100, 60, 50), dev('water', 'Water flow', 'L/min', 0, 50, 5, 45, 24, 48, 1)];
+  let open = S === 'closed' ? [] : ['sealer'], pinned = new Set(); const by = (id) => D.find((d) => d.id === id), watch = S === 'no-permission', small = matchMedia('(max-width: 860px)');
+  if (S === 'by-hand') Object.assign(D[0], { mode: 'manual', out: 62, pv: 151 }); if (S === 'trend') D[0].tab = 'trend'; if (S === 'two-kept-open') { open = ['sealer', 'conveyor']; pinned.add('sealer'); } if (S === 'trend') D[0].hist = Array.from({ length: 60 }, (_, i) => i < 24 ? 150 : 160 - 10 * Math.exp(-(i - 24) / 7));
+  const pct = (d, v) => Math.max(0, Math.min(100, (v - d.lo) / (d.hi - d.lo) * 100));
+  $('devs').innerHTML = D.map((d) => `<li><button class="dev" data-id="${d.id}"><span>${d.name}</span><b></b><small></small></button></li>`).join('');
+  const plate = (d) => `<section class="plate" data-p="${d.id}" role="dialog" aria-label="${d.name}"><header><h2>${d.name}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon pin" data-do="pin" aria-pressed="${pinned.has(d.id)}" data-ui-tip="Keep open"><i data-ui-icon="pin"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="close" aria-label="Close"><i data-ui-icon="x"></i></button></header>
+    <div class="ui-tabs" role="tablist" aria-label="${d.name}">${[['control', 'Control'], ['trend', 'Trend'], ['limits', 'Limits']].map(([k, n]) => `<button class="ui-tab" role="tab" data-tab="${k}" aria-selected="${d.tab === k}" aria-controls="${d.id}-${k}">${n}</button>`).join('')}</div>
+    <div class="pane" id="${d.id}-control"><div class="bars"><div class="bar"><div class="tube"><i data-r="pv"></i><u data-r="sp"></u></div><dl><dt>Now</dt><dd data-r="pvt"></dd><dt>Set point</dt><dd class="sp" data-r="spt"></dd></dl></div><div class="bar"><div class="tube"><i data-r="out"></i></div><dl><dt>Output</dt><dd data-r="outt"></dd></dl></div></div>
+      <div class="ui-segment mode" role="group" aria-label="Mode"><button data-value="auto" aria-pressed="${d.mode === 'auto'}" ${watch ? 'disabled' : ''}>Auto</button><button data-value="manual" aria-pressed="${d.mode === 'manual'}" ${watch ? 'disabled' : ''}>Manual</button></div>
+      <form class="set"><div class="ui-field"><label class="ui-label" for="f-${d.id}" data-r="lab"></label><div class="ui-control"><input class="ui-input ui-input--num" id="f-${d.id}" inputmode="decimal" autocomplete="off" ${watch ? 'disabled' : ''}><span class="ui-control__affix" data-r="unit"></span></div></div><button class="ui-btn ui-btn--lg ui-btn--primary" ${watch ? 'disabled' : ''}>Set</button></form><p class="say" data-r="say" role="status"></p></div>
+    <div class="pane" id="${d.id}-trend"><svg class="trend" viewBox="0 0 300 200" preserveAspectRatio="none" role="img" aria-label="Last 10 minutes"><path data-r="tsp" stroke="var(--accent)" stroke-dasharray="5 4"/><path data-r="tpv" stroke="var(--text)"/></svg><p class="ui-small ui-spread" style="margin:4px 0 12px"><span>10 minutes ago</span><span>now</span></p><p class="ui-small" style="margin:0">Solid: measured. Dashed: set point.</p></div>
+    <div class="pane" id="${d.id}-limits"><dl class="ui-dl ui-dl--rows"><div><dt>Lowest set point</dt><dd>${d.min} ${d.u}</dd></div><div><dt>Highest set point</dt><dd>${d.max} ${d.u}</dd></div><div><dt>Alarm when off by</dt><dd>${Math.round((d.hi - d.lo) * 0.1)} ${d.u}</dd></div><div><dt>Changed by</dt><dd>Dana Whitlock</dd></div></dl><p class="ui-small ui-muted">Only the plant engineer can change limits.</p></div></section>`;
+  const val = (d, v) => `${v.toFixed(d.hi > 100 ? 0 : 1).replace(/\.0$/, '')}`, field = (d) => $(`f-${d.id}`);
+  function build() { $('plates').innerHTML = open.length ? open.map((id) => plate(by(id))).join('') : '<p class="none">Press a device to open its faceplate.</p>'; open.forEach((id) => mode(by(id))); paint(); }
+  function mode(d, text) { const p = document.querySelector(`[data-p="${d.id}"]`), auto = d.mode === 'auto'; put(p.querySelector('[data-r="lab"]'), auto ? 'New set point' : 'New output'); put(p.querySelector('[data-r="unit"]'), auto ? d.u : '%'); field(d).value = val(auto ? d : { hi: 200 }, auto ? d.sp : d.out); field(d).removeAttribute('aria-invalid'); tell(d, text || (watch ? 'You can watch. Changing needs the operator role.' : auto ? 'Auto moves the output to reach the set point.' : 'By hand: the output stays where you put it.')); }
+  function tell(d, t, bad) { const e = document.querySelector(`[data-p="${d.id}"] [data-r="say"]`); if (e) { put(e, t); e.classList.toggle('is-bad', !!bad); } }
+  function paint() {
+    D.forEach((d) => { const b = document.querySelector(`.dev[data-id="${d.id}"]`); b.setAttribute('aria-expanded', open.includes(d.id)); put(b.querySelector('b'), `${val(d, d.pv)} ${d.u}`); put(b.querySelector('small'), d.mode === 'auto' ? `Auto, set to ${val(d, d.sp)}` : `Manual, output ${Math.round(d.out)}%`); });
+    open.forEach((id) => { const d = by(id), p = document.querySelector(`[data-p="${id}"]`), r = (k) => p.querySelector(`[data-r="${k}"]`); r('pv').style.height = `${pct(d, d.pv)}%`; r('sp').style.bottom = `${pct(d, d.sp)}%`; r('out').style.height = `${d.out}%`; put(r('pvt'), `${val(d, d.pv)} ${d.u}`); put(r('spt'), `${val(d, d.sp)} ${d.u}`); put(r('outt'), `${Math.round(d.out)}%`);
+      ['control', 'trend', 'limits'].forEach((k) => { $(`${id}-${k}`).hidden = d.tab !== k; });
+      const span = (d.hi - d.lo) * 0.12, y = (v) => 100 - Math.max(-95, Math.min(95, (v - d.sp) / span * 90)); r('tpv').setAttribute('d', d.hist.map((v, i) => `${i ? 'L' : 'M'}${i / 59 * 300} ${y(v)}`).join('')); r('tsp').setAttribute('d', 'M0 100H300'); });
+  }
+  const shut = (id) => { open = open.filter((x) => x !== id); pinned.delete(id); build(); document.querySelector(`.dev[data-id="${id}"]`).focus(); };
+  $('devs').onclick = (e) => { const b = e.target.closest('.dev'); if (!b) return; const id = b.dataset.id; if (!open.includes(id)) { open = small.matches ? [id] : [...open.filter((x) => pinned.has(x)).slice(-1), id]; by(id).tab = 'control'; build(); } document.querySelector(`[data-p="${id}"] [data-tab]`).focus({ preventScroll: true }); };
+  $('plates').addEventListener('click', (e) => {
+    const p = e.target.closest('.plate'); if (!p) return; const d = by(p.dataset.p), b = e.target.closest('[data-do]'), t = e.target.closest('[data-tab]');
+    if (t) { d.tab = t.dataset.tab; paint(); } if (b?.dataset.do === 'close') shut(d.id); if (b?.dataset.do === 'pin') { pinned.has(d.id) ? pinned.delete(d.id) : pinned.add(d.id); b.setAttribute('aria-pressed', pinned.has(d.id)); }
+  });
+  $('plates').addEventListener('ui:change', (e) => { const m = e.target.closest('.mode'); if (!m) return; const d = by(m.closest('.plate').dataset.p); if (d.mode === e.detail.value) return; d.mode = e.detail.value; mode(d, d.mode === 'manual' ? `By hand now. The output stays at ${Math.round(d.out)}% until you change it.` : `Auto again. It moves back to ${val(d, d.sp)} ${d.u}.`); paint(); });
+  $('plates').addEventListener('submit', (e) => { e.preventDefault(); const d = by(e.target.closest('.plate').dataset.p), f = field(d), n = Number(f.value.replace(',', '.')), auto = d.mode === 'auto', lo = auto ? d.min : 0, hi = auto ? d.max : 100, bad = !f.value.trim() || Number.isNaN(n) || n < lo || n > hi; f.setAttribute('aria-invalid', bad); if (bad) { tell(d, `Choose ${lo} to ${hi} ${auto ? d.u : '%'}. Nothing was changed.`, true); f.select(); return; } const was = auto ? d.sp : d.out; if (auto) d.sp = n; else d.out = n; tell(d, n === was ? 'That is what it is set to already.' : `Set from ${val(auto ? d : { hi: 200 }, was)} to ${val(auto ? d : { hi: 200 }, n)} ${auto ? d.u : '%'}.`); paint(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const p = document.activeElement.closest?.('.plate') || (small.matches && document.querySelector('.plate')); if (p) shut(p.dataset.p); } });
+  setInterval(() => { D.forEach((d) => { const R = d.hi - d.lo; if (d.mode === 'auto') { const need = (d.sp - d.lo) / R * 100; d.out = Math.max(0, Math.min(100, need + (d.sp - d.pv) / R * 260)); } d.pv += ((d.lo + d.out / 100 * R) - d.pv) * 0.07; d.hist.push(d.pv); d.hist.shift(); }); paint(); }, 1000);
+  build();
+});
+</script>
+</body>
+</html>

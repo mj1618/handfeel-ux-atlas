@@ -79,3 +79,4 @@ The limits fold into one line, "Lunch outside: 2 h, 18° to 28°, dry". Answer a
 
 - [Day columns (morning, afternoon, evening, night)](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/day-columns.md): Ten days as columns, four parts of the day as rows; read down for a day, across for mornings.
 - [Hourly graph (meteogram)](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/hourly-graph.md): Temperature line, rain bars and wind arrows on one time line; point at an hour to read it.
+- Alternative to [Go or no-go hours for one activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/snow-surf-and-sun-forecasts/go-or-no-go-hours.md) in Snow, surf, tide and sun forecasts: One row says Go or not for each hour. The rows below show which limit was broken.
