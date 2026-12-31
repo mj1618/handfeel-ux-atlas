@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haptic-only messages on the wrist</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .hmw { position: relative; height: 100%; min-height: 248px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .hmw button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; } .hmw button:active { filter: brightness(.88); }
+  .hmw :focus-visible { outline: 3px solid var(--text); outline-offset: -4px; }
+  .hmw-list { position: absolute; inset: 0; padding: 10px 8px 26px; overflow: hidden auto; scrollbar-width: none; touch-action: pan-y; } .hmw-list::-webkit-scrollbar { display: none; }
+  .hmw h1 { margin: 0; padding: 0 10px 7px; font-size: 17px; line-height: 21px; }
+  .hmw .hmw-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; margin-bottom: 5px; padding: 0 14px; border-radius: 20px; background: var(--surface-2); font-size: 17px; font-weight: 650; text-align: left; }
+  /* one mark is one tap: a dot is short, a bar is long */
+  .hmw-taps { display: flex; align-items: center; gap: 4px; color: var(--accent); } .hmw-taps i { flex: none; width: 8px; height: 12px; border-radius: 4px; background: currentColor; } .hmw-taps i.long { width: 22px; } .hmw-taps u { width: 5px; }
+  .hmw .hmw-test { width: 100%; height: 48px; margin-top: 5px; border-radius: 24px; background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 700; }
+  /* the wrist while it taps */
+  .hmw-play { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 16px 14px 14px; text-align: center; background: var(--bg); } .hmw-play[hidden] { display: none; }
+  .hmw-play::before { content: ""; position: absolute; inset: 0; border: 0 solid var(--accent); border-radius: 36px; opacity: 0; transition: opacity var(--dur-2), border-width var(--dur-2); pointer-events: none; } .hmw-play.is-tap::before { border-width: 8px; opacity: 1; transition: none; }
+  .hmw-play h2 { margin: 0; font-size: 27px; line-height: 31px; } .hmw-play h2 small { display: block; font-size: 16px; line-height: 20px; font-weight: 600; }
+  .hmw-play .hmw-taps { flex-wrap: wrap; justify-content: center; gap: 7px; min-height: 26px; color: var(--border); } .hmw-play .hmw-taps i { width: 15px; height: 24px; border-radius: 8px; } .hmw-play .hmw-taps i.long { width: 42px; } .hmw-play .hmw-taps u { width: 9px; } .hmw-play .hmw-taps u.line { width: 100%; height: 0; }
+  .hmw-play .hmw-taps.is-many { gap: 5px; } .hmw-play .is-many i { width: 10px; height: 20px; } .hmw-play .is-many i.long { width: 26px; }
+  .hmw-play .hmw-taps i.on { background: var(--accent); }
+  .hmw-keys { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; width: 100%; } .hmw .hmw-keys button, .hmw .hmw-pick button { height: 48px; border-radius: 24px; background: var(--surface-2); font-size: 16px; font-weight: 700; } .hmw .hmw-keys .main { background: var(--accent); color: var(--on-accent); }
+  .hmw-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; } .hmw .hmw-pick .right { background: var(--good); color: var(--bg); } .hmw .hmw-pick .wrong { color: var(--text-muted); text-decoration: line-through; } .hmw-play.is-quiz { gap: 10px; } .is-quiz h2 { font-size: 21px; line-height: 25px; }
+  @keyframes hmw-jolt { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+  .hmw-play.is-tap > * { animation: hmw-jolt 60ms linear infinite; }
+  @media (prefers-reduced-motion: reduce) { .hmw-play.is-tap > * { animation: none; } .hmw * { transition: none !important; } }
+</style>
+<main class="hmw" id="hmw"><section class="hmw-list" aria-label="What the taps mean"></section><section class="hmw-play" hidden></section></main>
+<script>
+(() => {
+  const app = document.getElementById('hmw'), list = app.querySelector('.hmw-list'), play = app.querySelector('.hmw-play');
+  /* . is a short tap, - a long one, a space is a pause */
+  const SAYS = { left: ['Turn left', '.. ..', 'Two quick, twice'], right: ['Turn right', '- -', 'Two long'], done: ['Done', '..-', 'Two quick, one long'], fail: ['Problem', '......', 'Six quick'] };
+  const SHORT = 90, LONG = 380, GAP = 130, PAUSE = 380;
+  let id = 0, now = null, quiz = null, calm = 0;
+  const marks = (p) => [...p].map((c) => c === ' ' ? '<u></u>' : c === '/' ? '<u class="line"></u>' : `<i class="${c === '-' ? 'long' : ''}"></i>`).join('');
+  const say = (t) => { if (!hf.preview) hf.announce(t); }, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  function time() { const d = new Date(), h = d.getHours(), m = d.getMinutes(), digits = (n) => '-'.repeat(Math.floor(n / 10)) + '.'.repeat(n % 10); return { name: `${h}:${String(m).padStart(2, '0')}`, p: `${digits(h)}/${digits(m)}`, hint: 'Long 10, short 1' }; }
+  list.innerHTML = `<h1>Feel what it says</h1>${Object.entries(SAYS).map(([k, [n, p]]) => `<button class="hmw-row" data-play="${k}"><span>${n}</span><span class="hmw-taps" aria-hidden="true">${marks(p)}</span></button>`).join('')}<button class="hmw-row" data-play="time"><span>The time</span><span class="hmw-taps" aria-hidden="true">${marks('-..')}</span></button><button class="hmw-test" data-do="quiz">Test me</button>`;
+  list.querySelectorAll('[data-play]').forEach((b) => { const s = SAYS[b.dataset.play]; b.setAttribute('aria-label', s ? `${s[0]}: ${s[2]}. Play` : 'The time in taps. Play'); });
+  async function run(p) {
+    const me = ++id, dots = [...play.querySelectorAll('.hmw-taps i')]; dots.forEach((d) => d.classList.remove('on')); play.classList.remove('is-tap');
+    /* the whole message goes to the motor at once, so that the rhythm stays exact */
+    const buzz = []; for (const c of p) { if (c === ' ' || c === '/') { if (buzz.length) buzz[buzz.length - 1] += c === '/' ? PAUSE * 2 : PAUSE; } else buzz.push(c === '-' ? LONG : SHORT, GAP); }
+    await wait(450); if (me !== id) return; if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(buzz);
+    let n = 0; for (const c of p) {
+      if (c === ' ' || c === '/') { await wait(c === '/' ? PAUSE * 2 : PAUSE); if (me !== id) return; continue; }
+      play.classList.add('is-tap'); dots[n++]?.classList.add('on'); await wait(c === '-' ? LONG : SHORT); play.classList.remove('is-tap'); await wait(GAP); if (me !== id) { return; }
+    }
+  }
+  function show(k, key) {
+    const t = k === 'time' ? time() : { name: SAYS[k][0], p: SAYS[k][1], hint: SAYS[k][2] }; now = t; quiz = null; open();
+    play.className = 'hmw-play'; play.innerHTML = `<h2>${t.name}<small>${t.hint}</small></h2><div class="hmw-taps ${t.p.length > 9 ? 'is-many' : ''}" aria-hidden="true">${marks(t.p)}</div><div class="hmw-keys"><button data-do="close">Close</button><button class="main" data-do="again">Again</button></div>`;
+    if (key) play.querySelector('.main').focus(); run(t.p);
+  }
+  function ask(key) {
+    const all = Object.keys(SAYS); let k; do k = all[Math.floor(Math.random() * all.length)]; while (quiz?.k === k); quiz = { k }; now = { p: SAYS[k][1] }; open();
+    play.className = 'hmw-play is-quiz'; play.innerHTML = `<h2>What was that?</h2><div class="hmw-pick">${all.map((a) => `<button data-a="${a}">${SAYS[a][0].replace('Turn l', 'L').replace('Turn r', 'R')}</button>`).join('')}</div><div class="hmw-keys"><button data-do="close">Close</button><button class="main" data-do="again">Again</button></div>`;
+    if (key) play.querySelector('[data-a]').focus(); run(now.p);
+  }
+  function answer(b) {
+    if (quiz.ok) return; const good = b.dataset.a === quiz.k; b.classList.add(good ? 'right' : 'wrong'); play.querySelector('h2').textContent = good ? 'Yes, right' : 'No, try again'; say(good ? 'Yes, right' : 'No, try again');
+    if (good) { quiz.ok = true; play.querySelector('.main').textContent = 'Next'; } else run(now.p);
+  }
+  function open() { play.hidden = false; list.inert = true; }
+  function close(key) { id++; navigator.userActivation?.hasBeenActive && navigator.vibrate?.(0); play.hidden = true; list.inert = false; if (key) (last || list.querySelector('button')).focus(); }
+  let last = null;
+  app.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || moved || (e.detail && performance.now() < calm)) return; const key = e.detail === 0, what = b.dataset.do;
+    if (b.dataset.play || what === 'quiz') { last = b; calm = performance.now() + 300; } if (what === 'close') calm = performance.now() + 300;
+    if (b.dataset.play) show(b.dataset.play, key); else if (what === 'quiz') ask(key); else if (b.dataset.a) answer(b); else if (what === 'close') close(key); else if (quiz?.ok) ask(key); else run(now.p);
+  });
+  addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); if (play.hidden) list.scrollTop += e.deltaY; }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !play.hidden) return close(true); const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault();
+    const f = [...(play.hidden ? list : play).querySelectorAll('button')], i = f.indexOf(document.activeElement); f[i < 0 ? 0 : Math.max(0, Math.min(f.length - 1, i + d))].focus();
+  });
+  let g = null, moved = false;
+  list.addEventListener('pointerdown', (e) => { moved = false; g = { y: e.clientY, s: list.scrollTop, mouse: e.pointerType === 'mouse' }; });
+  addEventListener('pointermove', (e) => { if (!g) return; const d = e.clientY - g.y; if (Math.abs(d) > 7) moved = true; if (moved && g.mouse) list.scrollTop = g.s - d; });
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { g = null; setTimeout(() => { moved = false; }, 0); });
+  if (hf.preview) { const k = ['left', 'right', 'done']; let i = 0; show('left'); setInterval(() => { if (!hf.paused) show(k[++i % 3]); }, 3400); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

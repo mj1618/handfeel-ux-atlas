@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATM fast cash</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* What is not on the screen: who is standing there, and what the machine and the account can pay. */
+  .stand-in { display: grid; grid-template-columns: 2fr 3fr; gap: 20px; padding: 12px 32px 20px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); }
+  .stand-in p { margin: 0 0 6px; font-size: 18px; line-height: 24px; }
+  .stand-in div div { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+  .stand-in button { min-height: 60px; padding: 4px 6px; border: 2px dashed var(--text-muted); border-radius: 10px; background: var(--surface); font-size: 18px; line-height: 22px; font-weight: 600; cursor: pointer; }
+  .stand-in button[aria-pressed=true] { border: 2px solid var(--text); background: var(--text); color: var(--bg); }
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .fc { min-height: 0; height: 100%; display: flex; flex-direction: column; padding: 48px 40px 32px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+  .fc h1 { margin: 0; font-size: 50px; line-height: 58px; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; } .fc h1:focus { outline: 0; }
+  .fc p { margin: 8px 0 0; font-size: 26px; line-height: 36px; color: var(--text-muted); text-wrap: balance; } .fc p.is-note { color: var(--text); font-weight: 600; }
+  .fc button { min-height: 76px; border: 2px solid var(--border); border-radius: 20px; background: var(--surface); font-size: 28px; line-height: 34px; font-weight: 700; cursor: pointer; touch-action: manipulation; } .fc button:active { filter: brightness(.92); }
+  .fc-set { flex: 1; min-height: 0; max-height: 560px; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(76px, 1fr); gap: 14px; margin: 30px 0 22px; }
+  .fc-set button:last-child:nth-child(odd) { grid-column: 1 / -1; } .fc-set:has(.is-usual) button:last-child { grid-column: auto; } .fc-set:has(.is-usual) button:last-child:nth-child(even) { grid-column: 1 / -1; }
+  .fc-set button { font-size: 60px; line-height: 66px; letter-spacing: -.02em; } .fc-set .is-other { font-size: 32px; line-height: 38px; letter-spacing: 0; background: var(--surface-2); border-color: transparent; }
+  .fc-set .is-usual { grid-column: 1 / -1; grid-row: span 2; border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-size: 120px; line-height: 124px; } .fc-set .is-usual span { display: block; font-size: 30px; line-height: 40px; letter-spacing: 0; }
+  .fc-foot { display: grid; grid-template-columns: 1fr auto; gap: 14px; }
+  .fc-foot label { display: flex; align-items: center; gap: 16px; min-height: 76px; font-size: 26px; font-weight: 600; cursor: pointer; } .fc-foot input { appearance: none; flex: none; width: 48px; height: 48px; margin: 0; border: 3px solid var(--text-muted); border-radius: 12px; background: var(--surface); cursor: pointer; }
+  .fc-foot input:checked { border-color: var(--accent); background: var(--accent); } .fc-foot input:checked::before { content: ""; display: block; width: 14px; height: 25px; margin: 3px auto 0; border: solid var(--on-accent); border-width: 0 5px 5px 0; transform: rotate(42deg); }
+  .fc-foot button { padding: 0 34px; background: var(--surface-2); border-color: transparent; }
+  .fc-step { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 34px; } .fc-step div { display: grid; grid-template-columns: 130px 1fr 130px; align-items: center; text-align: center; }
+  .fc-step b { font-size: 130px; line-height: 140px; letter-spacing: -.04em; } .fc-step div button { height: 130px; font-size: 64px; } .fc-step button:disabled { color: var(--text-muted); background: var(--surface-2); border-color: transparent; cursor: default; }
+  .fc .is-main { min-height: 100px; border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-size: 36px; }
+  .fc-end { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; } .fc-end svg { width: 300px; height: 230px; margin-bottom: 28px; fill: none; stroke: currentColor; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+  .fc-end h1 { font-size: 60px; line-height: 68px; } .fc-end button { width: 100%; max-width: 420px; margin-top: 44px; } .fc-out { animation: fc-out 1.2s var(--ease-out) both; } @keyframes fc-out { from { transform: translateY(-50px); } }
+  @media (prefers-reduced-motion: reduce) { .fc-out { animation: none; } }
+</style>
+<main class="fc" id="fc"></main>
+<script>
+(() => {
+  const root = document.getElementById('fc'), $ = (s) => root.querySelector(s), money = (n) => '$' + n;
+  const WANT = { 20: [20, 40, 60, 100, 200], 50: [50, 100, 150, 200, 300] };
+  let usual = 0, step = 20, most = 400, receipt = false, other = 0, at = '', timer = 0, swapped = -1e9;
+  function put(name, html) {
+    const held = document.activeElement === document.body || root.contains(document.activeElement);
+    clearTimeout(timer); at = name; swapped = performance.now(); root.innerHTML = html; if (held && !hf.preview) $('h1').focus({ preventScroll: true });
+  }
+  const can = (v) => v <= most && v % step === 0;
+  function menu(note) {
+    /* Only sums that can really be paid are offered. Nobody presses one and then hears no. */
+    const top = Math.floor(most / step) * step, list = WANT[step].filter(can), best = usual && can(usual) ? usual : 0, rest = list.filter((v) => v !== best).slice(0, best ? 3 : 5);
+    if (!top) return put('none', `<div class="fc-end"><h1 tabindex="-1">No cash possible right now</h1><p>This machine only has $50 notes, and that is more than you can take today.</p><button type="button" class="is-main" data-k="card">Take my card</button></div>`);
+    const why = note || (step === 50 ? 'This machine only has $50 notes.' : most < 200 ? `You can take up to ${money(top)} now.` : 'One press, and the cash comes.');
+    put('menu', `<h1 tabindex="-1">How much cash?</h1><p class="${note || step === 50 || most < 200 ? 'is-note' : ''}">${why}</p>
+      <div class="fc-set">${best ? `<button type="button" class="is-usual" data-v="${best}"><span>Same as last time</span>${money(best)}</button>` : ''}${rest.map((v) => `<button type="button" data-v="${v}">${money(v)}</button>`).join('')}${top / step > list.length ? '<button type="button" class="is-other" data-k="other">Other amount</button>' : ''}</div>
+      <div class="fc-foot"><label><input type="checkbox" id="fc-slip" ${receipt ? 'checked' : ''}>Print a receipt</label><button type="button" data-k="card">Cancel</button></div>`);
+    hf.announce(`${note || ''} How much cash?`);
+  }
+  function choose() {
+    const top = Math.floor(most / step) * step; other = Math.min(top, Math.max(step, other || Math.ceil(80 / step) * step));
+    put('other', `<h1 tabindex="-1">Other amount</h1><p>In steps of ${money(step)}, up to ${money(top)}.</p><div class="fc-step"><div><button type="button" data-k="less" aria-label="${money(step)} less">−</button><b role="status"></b><button type="button" data-k="more" aria-label="${money(step)} more">+</button></div><button type="button" class="is-main" data-k="take"></button></div><div class="fc-foot"><span></span><button type="button" data-k="back">Back</button></div>`); sum();
+  }
+  function sum() { const top = Math.floor(most / step) * step; $('.fc-step b').textContent = money(other); $('[data-k=take]').textContent = 'Take ' + money(other); $('[data-k=less]').disabled = other <= step; $('[data-k=more]').disabled = other >= top; }
+  const ART = { count: '<rect x="70" y="30" width="160" height="80" rx="6"/><rect x="58" y="46" width="160" height="80" rx="6" fill="var(--bg)"/><rect x="46" y="62" width="160" height="80" rx="6" fill="var(--bg)"/><circle cx="126" cy="102" r="20"/>', card: '<path d="M40 20h220v26H40z" fill="var(--surface-2)"/><g class="fc-out"><rect x="98" y="46" width="104" height="124" rx="9"/><path d="M122 46v124"/></g>', cash: '<path d="M30 20h240v26H30z" fill="var(--surface-2)"/><g class="fc-out"><rect x="70" y="46" width="160" height="104" rx="5"/><circle cx="150" cy="100" r="24"/><path d="M86 62h16M198 134h16"/></g>' };
+  function end(name, h, p, b, k) { put(name, `<div class="fc-end"><svg viewBox="0 0 300 180" aria-hidden="true">${ART[name]}</svg><h1 tabindex="-1">${h}</h1>${p ? `<p>${p}</p>` : ''}${b ? `<button type="button" data-k="${k}">${b}</button>` : ''}</div>`); hf.announce(`${h}. ${p}`); }
+  /* One press starts it. A few seconds of counting are the time to say no. */
+  function pay(v) {
+    end('count', `Counting ${money(v)}`, receipt ? 'With a receipt' : 'No receipt', 'Stop', 'stop'); if (hf.preview) return;
+    timer = setTimeout(() => { end('card', 'Take your card', `Then your ${money(v)} comes out.`); timer = setTimeout(() => { usual = v; root.dispatchEvent(new CustomEvent('fc-paid', { detail: v })); end('cash', `Take your ${money(v)}`, receipt ? 'Your receipt is next to it.' : '', 'Start again', 'again'); }, 2400); }, 3000);
+  }
+  function press(k) {
+    if (k === 'card') { end('card', 'Take your card', 'No cash was taken.', 'Start again', 'again'); } else if (k === 'again') { receipt = false; other = 0; menu(); } else if (k === 'back') menu(); else if (k === 'stop') menu('Stopped. No cash was taken.');
+    else if (k === 'other') choose(); else if (k === 'take') pay(other); else { const top = Math.floor(most / step) * step; other = Math.min(top, Math.max(step, other + (k === 'more' ? step : -step))); sum(); }
+  }
+  root.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || (e.detail && performance.now() - swapped < 400)) return; b.dataset.v ? pay(+b.dataset.v) : press(b.dataset.k); });
+  root.addEventListener('change', (e) => { if (e.target.id === 'fc-slip') receipt = e.target.checked; });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (at === 'count') press('stop'); else if (at === 'other') press('back'); else if (at === 'menu') press('card'); return; }
+    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); if (at === 'other') return press(d * (e.key.match(/Up|Down/) ? -1 : 1) > 0 ? 'more' : 'less');
+    const all = [...root.querySelectorAll('button:not(:disabled), input')], n = all.indexOf(document.activeElement); all[n < 0 ? 0 : (n + d + all.length) % all.length]?.focus({ preventScroll: true });
+  });
+  /* From the bank and the machine: the last amount this card took, the notes that are left, the most it may take. */
+  root.addEventListener('fc-set', (e) => { ({ usual = usual, step = step, most = most } = e.detail); other = 0; menu(); });
+  menu();
+  if (hf.preview && !hf.reducedMotion) { let n = 0, loop; const acts = [() => { usual = 60; menu(); }, () => pay(60), () => { usual = 0; menu(); }], go = () => { clearInterval(loop); loop = setInterval(() => acts[n++ % 3](), 3200); }; hf.on('pause', () => clearInterval(loop)); hf.on('resume', go); if (!hf.paused) go(); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<aside class="stand-in" aria-label="Stand-in for the person, the machine and the account">
+  <div><p>Been here before?</p><div><button type="button" data-s='{"usual":0}' aria-pressed="true">First time</button><button type="button" data-s='{"usual":60}' id="known" aria-pressed="false">Took $60</button></div></div>
+  <div><p>What can be paid</p><div><button type="button" data-s='{"step":20,"most":400}' aria-pressed="true">Everything</button><button type="button" data-s='{"step":50,"most":400}' aria-pressed="false">Only $50 notes</button><button type="button" data-s='{"step":20,"most":45}' aria-pressed="false">$45 in account</button></div></div>
+</aside>
+<script>
+  { const fc = document.getElementById('fc'), known = document.getElementById('known'), mark = (b) => b.parentElement.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    document.querySelector('.stand-in').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; mark(b); fc.dispatchEvent(new CustomEvent('fc-set', { detail: JSON.parse(b.dataset.s) })); };
+    fc.addEventListener('fc-paid', (e) => { known.textContent = 'Took $' + e.detail; known.dataset.s = JSON.stringify({ usual: e.detail }); mark(known); }); }
+</script>
+</body>
+</html>

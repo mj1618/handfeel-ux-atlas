@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIN entry on card terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* What is not on the screen: the bank, and which kind of terminal this is. */
+  .stand-in { padding: 10px 16px 22px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); }
+  .stand-in p { margin: 0 0 8px; font-size: 14px; line-height: 20px; }
+  .stand-in div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stand-in button { min-height: 48px; padding: 4px 6px; border: 2px dashed var(--text-muted); border-radius: 10px; background: var(--surface); font-size: 14px; line-height: 18px; font-weight: 600; cursor: pointer; }
+  .stand-in button[aria-pressed=true] { border: 2px solid var(--text); background: var(--text); color: var(--bg); }
+  .stand-in button:disabled { border-color: var(--border); color: var(--text-muted); cursor: default; }
+  .stand-in label { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 4px; font-size: 14px; font-weight: 600; cursor: pointer; } .stand-in input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
+  .stand-in.is-spoken p { min-height: 60px; } /* the keys must not move under the finger when the voice says more or less */
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .pin { min-height: 0; height: 100%; display: flex; flex-direction: column; align-items: center; padding: 26px 20px 14px; overflow: auto; text-align: center; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .pin [hidden] { display: none !important; }
+  .pin-sum { font-size: 40px; line-height: 46px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .pin h1 { margin: 6px 0 0; font-size: 24px; line-height: 30px; font-weight: 700; } .pin h1:focus { outline: 0; }
+  .pin-dots { display: flex; justify-content: center; gap: 16px; height: 24px; margin: 18px 0 10px; }
+  .pin-dots i { width: 22px; height: 22px; border: 2px solid var(--text-muted); border-radius: 50%; } .pin-dots i.is-in { border-color: var(--text); background: var(--text); }
+  .pin-msg { min-height: 46px; margin: 0; font-size: 17px; line-height: 23px; text-wrap: balance; } .pin-msg.is-bad { color: var(--bad); font-weight: 700; }
+  .pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin-top: auto; }
+  .pin-pad button { min-height: 62px; padding: 0 4px; border: 0; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 28px; line-height: 32px; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+  .pin-pad [data-k="0"] { grid-column: 2; }
+  .pin-pad .is-act { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 18px; font-weight: 700; color: var(--bg); box-shadow: none; }
+  .pin-pad .is-act svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+  .pin-pad [data-k=cancel] { grid-column: 1; background: var(--bad); } .pin-pad [data-k=clear] { background: var(--warn); } .pin-pad [data-k=ok] { background: var(--good); }
+
+  /* Keys below the screen: the glass only shows the amount and the dots. */
+  .pin[data-way=keys] { padding: 0; background: var(--surface-2); } .pin[data-way=keys] .pin-screen { width: 100%; padding: 26px 20px 12px; background: var(--bg); border-bottom: 1px solid var(--border); }
+  .pin[data-way=keys] .pin-pad { padding: 18px 20px 16px; margin: auto 0; gap: 12px 14px; } .pin[data-way=keys] .pin-pad button { min-height: 58px; border-radius: 12px; border-bottom: 5px solid color-mix(in srgb, var(--text) 32%, transparent); }
+  .pin[data-way=keys] .pin-pad button:active { transform: translateY(3px); border-bottom-width: 2px; }
+  .pin[data-way=keys] [data-k="5"]::after { content: ""; display: block; width: 14px; height: 4px; margin: -3px auto 0; border-radius: 2px; background: var(--text); }
+
+  /* Spoken: the keys are there for the finger, not for people looking over a shoulder. */
+  .pin[data-way=spoken] .pin-pad { touch-action: none; border-radius: 16px; background: var(--text); } .pin[data-way=spoken] .pin-pad button { background: transparent; color: transparent; box-shadow: none; touch-action: none; }
+  .pin[data-way=spoken] .pin-pad button:focus-visible { outline-color: var(--bg); outline-offset: -4px; }
+
+  .pin-end { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 24px; }
+  .pin-end svg { width: 150px; height: 150px; margin-bottom: 20px; fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .pin-end p { margin: 8px 0 0; font-size: 19px; line-height: 27px; text-wrap: balance; } .pin-end h1 { font-size: 32px; line-height: 38px; }
+  .pin-end button { width: 100%; min-height: 62px; margin-top: auto; border: 0; border-radius: 16px; background: var(--accent); color: var(--on-accent); font-size: 20px; font-weight: 700; cursor: pointer; }
+  .pin-turn { transform-origin: 60px 60px; animation: pin-turn 1s linear infinite; } @keyframes pin-turn { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .pin-turn { animation: none; } .pin[data-way=keys] .pin-pad button:active { transform: none; } }
+</style>
+<main class="pin" id="pin" data-way="glass">
+  <div class="pin-screen" id="pin-screen">
+    <div class="pin-sum">$42.50</div>
+    <h1 id="pin-h" tabindex="-1">Type your PIN</h1>
+    <div class="pin-dots" id="pin-dots" role="img"></div>
+    <p class="pin-msg" id="pin-msg"></p>
+  </div>
+  <div class="pin-pad" id="pin-pad" role="group" aria-label="PIN keys"></div>
+  <div class="pin-end" id="pin-end" hidden></div>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById('pin-' + id), root = document.getElementById('pin'), pad = $('pad');
+  const ORD = ['Zero digits', 'First digit', 'Second digit', 'Third digit', 'Fourth digit', 'Fifth digit', 'Sixth digit'];
+  const SIGN = { cancel: 'M4 4l12 12M16 4 4 16', clear: 'M13 3 6 10l7 7', ok: 'M10 3a7 7 0 1 0 .1 0' };
+  const NAME = { cancel: 'Cancel', clear: 'Clear', ok: 'OK' };
+  let n = 0, tries = 3, way = 'glass', wrong = false, busy = 0, skip = false, over = false, ctx; /* only the number of digits is kept: the digits go to the secure chip */
+
+  ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 'cancel', 'clear', 'ok'].forEach((k) => {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k;
+    if (NAME[k]) { b.className = 'is-act'; b.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${SIGN[k]}"/></svg>${NAME[k]}`; } else b.textContent = k;
+    pad.append(b);
+  });
+
+  function beep(f = 880, len = .06) {
+    if (hf.preview) return;
+    try { ctx = ctx || new AudioContext(); ctx.resume(); const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime; o.frequency.value = f; g.gain.setValueAtTime(.12, t); g.gain.linearRampToValueAtTime(0, t + len); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + len); } catch (e) { /* silent terminal */ }
+  }
+  function say(text) {
+    root.dispatchEvent(new CustomEvent('pin-said', { detail: text }));
+    if (way !== 'spoken' || hf.preview) return hf.announce(text);
+    if (!window.speechSynthesis) return hf.announce(text);
+    speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+  }
+  function dots() {
+    $('dots').innerHTML = Array.from({ length: Math.max(4, n) }, (_, i) => `<i${i < n ? ' class="is-in"' : ''}></i>`).join('');
+    $('dots').setAttribute('aria-label', `${n} ${n === 1 ? 'digit' : 'digits'} entered`);
+  }
+  function msg(text, bad) { $('msg').textContent = text; $('msg').className = 'pin-msg' + (bad ? ' is-bad' : ''); }
+  const HINT = { glass: 'Cover the keys with your hand', keys: 'Cover the keys with your hand', spoken: 'Slide a finger over the black area. Tap twice to choose a key.' };
+  function ask(text, bad) {
+    over = false; n = 0; skip = false; root.dataset.way = way; $('screen').hidden = pad.hidden = false; $('end').hidden = true; dots(); msg(text || HINT[way], bad);
+  }
+  const ART = { wait: '<circle cx="60" cy="60" r="52" opacity=".2"/><path class="pin-turn" d="M60 8a52 52 0 0 1 52 52"/>', ok: '<circle cx="60" cy="60" r="52"/><path d="m36 62 17 17 32-36" stroke-width="9"/>', no: '<rect x="14" y="32" width="92" height="60" rx="9"/><path d="M14 52h92M44 104l32-84"/>', off: '<circle cx="60" cy="60" r="52"/><path d="M42 42l36 36M78 42 42 78"/>' };
+  function end(art, h, p, button) {
+    over = true; $('screen').hidden = pad.hidden = true; $('end').hidden = false; root.dataset.way = 'glass';
+    $('end').innerHTML = `<svg viewBox="0 0 120 120" aria-hidden="true">${ART[art]}</svg><h1 tabindex="-1">${h}</h1><p>${p}</p>${button ? `<button type="button">${button}</button>` : ''}`;
+    say(`${h}. ${p}`); if (!hf.preview) $('end').querySelector('h1').focus({ preventScroll: true });
+    const b = $('end').querySelector('button'); if (b) b.onclick = () => { tries = 3; ask(); if (!hf.preview) $('h').focus({ preventScroll: true }); say('Type your PIN'); };
+  }
+  function send(noPin) {
+    end('wait', 'One moment', 'Leave your card in.'); clearTimeout(busy);
+    busy = setTimeout(() => {
+      if (noPin) return end('ok', 'Approved without PIN', 'Please sign the receipt.', 'New payment');
+      if (!wrong) return end('ok', 'Approved', '$42.50 paid. Take your card.', 'New payment');
+      tries--;
+      if (!tries) return end('no', 'This card is locked', 'You have not been charged. Your bank can unlock it. Please use another card.', 'Use another card');
+      const t = tries === 1 ? 'Wrong PIN. Last try before the card is locked.' : `Wrong PIN. ${tries} tries left.`;
+      ask(t, true); say(t); if (!hf.preview) $('h').focus({ preventScroll: true });
+    }, 1300);
+  }
+  function press(k) {
+    if (over) return;
+    if (k === 'cancel') return end('off', 'Payment cancelled', 'You have not been charged. Take your card.', 'Start again');
+    if (k === 'clear') { n = 0; skip = false; beep(440); dots(); msg(HINT[way]); return say('Cleared. Zero digits entered'); }
+    if (k === 'ok') {
+      if (n >= 4) return send(false);
+      if (!n && skip) return send(true);
+      skip = !n; const t = n ? 'A PIN has at least 4 digits' : 'No PIN? Press OK again to sign instead.'; msg(t, !!n); return say(t);
+    }
+    if (n === 6) return say('Press OK to pay');
+    n++; skip = false; beep(); dots(); msg(n >= 4 ? 'Press OK to pay' : HINT[way]); say(`${ORD[n]} entered`);
+  }
+
+  /* On glass and on keys a press is a press. Spoken: slide to find a key, tap twice anywhere to choose it. */
+  let found = '', down = null, lastTap = 0;
+  pad.addEventListener('click', (e) => { const k = e.target.closest('button')?.dataset.k; if (k && (way !== 'spoken' || !e.detail)) press(k); });
+  pad.addEventListener('mousedown', (e) => e.preventDefault()); /* the focus stays where it was, so Enter still means OK */
+  const look = (e) => {
+    const b = document.elementFromPoint(e.clientX, e.clientY)?.closest('#pin-pad button'), k = b?.dataset.k || '';
+    if (k && k !== found) { found = k; NAME[k] ? say(NAME[k]) : beep(620, .05); }
+  };
+  pad.addEventListener('pointerdown', (e) => { if (way !== 'spoken') return; e.preventDefault(); pad.setPointerCapture(e.pointerId); down = { x: e.clientX, y: e.clientY, t: e.timeStamp, moved: false }; if (e.timeStamp - lastTap > 450) look(e); });
+  pad.addEventListener('pointermove', (e) => { if (!down) return; if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 14) down.moved = true; if (down.moved) look(e); });
+  pad.addEventListener('pointerup', (e) => {
+    if (!down) return; const tap = !down.moved && e.timeStamp - down.t < 350; down = null;
+    if (!tap) { lastTap = 0; return; }
+    if (e.timeStamp - lastTap < 450) { lastTap = 0; if (found) press(found); } else lastTap = e.timeStamp;
+  });
+  pad.addEventListener('pointercancel', () => { down = null; lastTap = 0; });
+  addEventListener('keydown', (e) => {
+    if (over || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^[0-9]$/.test(e.key)) press(e.key);
+    else if (e.key === 'Backspace' || e.key === 'Delete') press('clear');
+    else if (e.key === 'Escape') press('cancel');
+    else if (e.key === 'Enter' && !e.repeat && !e.target.closest?.('button')) press('ok');
+  });
+  root.addEventListener('pin-way', (e) => { clearTimeout(busy); way = e.detail; tries = 3; found = ''; ask(); $('h').focus({ preventScroll: true }); say(way === 'spoken' ? 'Please type your PIN. One, two, three are at the top. Cancel, Clear and OK are at the bottom. Slide a finger to find a key, then tap twice.' : 'Type your PIN'); });
+  root.addEventListener('pin-bank', (e) => { wrong = e.detail; });
+  ask();
+  if (hf.preview) {
+    n = 2; dots();
+    if (!hf.reducedMotion) {
+      let t = 0; const step = () => { if (over) { ask(); } else if (n < 4) press('1'); else end('ok', 'Approved', '$42.50 paid. Take your card.', 'New payment'); run(); };
+      const run = () => { clearTimeout(t); t = setTimeout(step, over ? 2200 : n >= 4 ? 1500 : 800); };
+      hf.on('pause', () => clearTimeout(t)); hf.on('resume', run); if (!hf.paused) run();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+<aside class="stand-in" aria-label="Kind of terminal, and the bank">
+  <p id="said">Three kinds of terminal. Any 4 digits work.</p>
+  <div><button type="button" data-w="glass" aria-pressed="true">Keys on glass</button><button type="button" data-w="keys" aria-pressed="false">Real keys</button><button type="button" data-w="spoken" aria-pressed="false">Spoken</button></div>
+  <label><input type="checkbox"> Bank says the PIN is wrong</label>
+</aside>
+<script>
+  { const scr = document.getElementById('pin'), box = document.querySelector('.stand-in'), said = document.getElementById('said'); let way = 'glass';
+    box.onclick = (e) => { const w = e.target.dataset?.w; if (!w) return; way = w; box.classList.toggle('is-spoken', w === 'spoken'); box.querySelectorAll('[data-w]').forEach((b) => b.setAttribute('aria-pressed', b === e.target)); said.textContent = 'Three kinds of terminal. Any 4 digits work.'; scr.dispatchEvent(new CustomEvent('pin-way', { detail: w })); };
+    box.querySelector('input').onchange = (e) => scr.dispatchEvent(new CustomEvent('pin-bank', { detail: e.target.checked }));
+    scr.addEventListener('pin-said', (e) => { if (way === 'spoken') said.textContent = 'Voice: “' + e.detail + '”'; }); }
+</script>
+</body>
+</html>

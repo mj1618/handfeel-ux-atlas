@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First-run pages on a TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body style="overflow:hidden">
+<!-- handfeel:component:start -->
+<style>
+  .tvo { position: fixed; inset: 0; overflow: hidden; background: var(--bg); color: var(--text); font-size: 28px; line-height: 38px; user-select: none; -webkit-user-select: none; }
+  .tvo [hidden] { display: none !important; } .tvo svg { display: block; } .tvo button { border: 0; margin: 0; padding: 0; background: none; font: inherit; color: inherit; cursor: pointer; } .tvo button:focus { outline: none; }
+  .tvo-page { position: absolute; inset: 0 0 110px; display: grid; grid-template-columns: 480px 1fr; gap: 64px; align-items: center; padding: 60px 64px 0; animation: tvo-in 300ms var(--ease-out); } @keyframes tvo-in { from { opacity: 0; transform: translateX(var(--from, 50px)); } }
+  .tvo-page h1 { margin: 0 0 18px; font-size: 56px; line-height: 64px; font-weight: 750; letter-spacing: -.02em; } .tvo-page p { margin: 0 0 40px; font-size: 32px; line-height: 44px; color: var(--text-muted); }
+  .tvo .tvo-btn { min-height: 80px; padding: 0 44px; border-radius: 40px; background: var(--surface-2); font-size: 30px; font-weight: 700; } .tvo .tvo-btn.is-cur { background: var(--accent); color: var(--on-accent); outline: 5px solid var(--text); outline-offset: 5px; }
+  .tvo .tvo-skip { position: absolute; right: 64px; top: 36px; z-index: 2; min-height: 60px; padding: 0 28px; border-radius: 30px; font-size: 26px; color: var(--text-muted); font-weight: 600; } .tvo .tvo-skip.is-cur { background: var(--accent); color: var(--on-accent); }
+  .tvo-foot { position: absolute; left: 64px; bottom: 48px; display: flex; align-items: center; gap: 14px; color: var(--text-muted); font-size: 26px; } .tvo-foot i { width: 16px; height: 16px; border-radius: 8px; background: color-mix(in srgb, var(--text) 26%, var(--bg)); transition: width var(--dur-2); } .tvo-foot i.is-at { width: 48px; background: var(--accent); } .tvo-foot span { margin-left: 12px; }
+
+  .tvo-wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; } .tvo-wall svg, .tvo-tv svg { width: 100%; height: auto; border-radius: 20px; }
+  .tvo-try { display: grid; grid-template-columns: 1fr 120px; gap: 32px; align-items: center; } .tvo-tv { position: relative; padding: 12px; border-radius: 28px; background: var(--text); } .tvo-tv .tvo-sub { position: absolute; left: 12px; right: 12px; bottom: 12px; display: grid; justify-items: center; gap: 14px; padding: 18px; border-radius: 0 0 20px 20px; background: rgb(8 12 18 / .86); color: #fff; font-size: 24px; line-height: 30px; animation: tvo-up 260ms var(--ease-out); } @keyframes tvo-up { from { transform: translateY(40px); opacity: 0; } }
+  .tvo-sub u { text-decoration: none; padding: 8px 20px; border-radius: 24px; background: #fff; color: #10151c; font-weight: 650; }
+  .tvo-remote { height: 340px; border-radius: 60px; background: var(--surface-2); box-shadow: inset 0 0 0 3px var(--border); position: relative; } .tvo-ring { position: absolute; left: 10px; right: 10px; top: 46px; height: 100px; border-radius: 50%; box-shadow: inset 0 0 0 4px var(--text-muted); } .tvo-ring::after { content: ""; position: absolute; inset: 34px; border-radius: 50%; background: var(--text-muted); }
+  .tvo-remote > button { position: absolute; left: 28px; top: 106px; width: 64px; height: 64px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; animation: tvo-press 1.6s ease-in-out infinite; } .tvo-remote > button svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; } @keyframes tvo-press { 50% { transform: translateY(8px); } } .tvo-remote.is-done > button { animation: none; }
+  .tvo-likes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; } .tvo .tvo-like { position: relative; border-radius: 22px; background: var(--surface); padding-bottom: 14px; font-size: 28px; font-weight: 650; } .tvo-like svg { width: 100%; height: 150px; border-radius: 22px 22px 0 0; margin-bottom: 12px; }
+  .tvo .tvo-like.is-cur { outline: 7px solid var(--accent); outline-offset: 4px; } .tvo-like[aria-pressed=true] { background: var(--text); color: var(--bg); } .tvo-like em { position: absolute; right: 12px; top: 12px; width: 48px; height: 48px; border-radius: 50%; background: var(--text); color: var(--bg); display: grid; place-items: center; } .tvo .tvo-like em svg { width: 30px; height: 30px; margin: 0; border-radius: 0; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+
+  .tvo-home { position: absolute; inset: 0; padding: 40px 64px; } .tvo-home header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; } .tvo-home h1 { margin: 0; font-size: 40px; line-height: 48px; } .tvo-home h2 { margin: 0 0 16px; font-size: 30px; line-height: 38px; }
+  .tvo-line { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 30px; } .tvo .tvo-film { text-align: left; font-size: 26px; line-height: 34px; font-weight: 600; } .tvo-film svg { width: 100%; height: 158px; border-radius: 20px; margin-bottom: 10px; } .tvo .tvo-film.is-cur svg { outline: 7px solid var(--accent); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .tvo * { animation: none !important; transition: none !important; } }
+</style>
+<main class="tvo" id="tvo"></main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const root = document.getElementById('tvo'), q = (s) => root.querySelector(s);
+  const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-11"/></svg>';
+  /* Six kinds of film, one simple picture each. */
+  const art = (bg, s) => `<svg viewBox="0 0 280 158" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h280v158H0z" fill="${bg}"/>${s}</svg>`;
+  const KIND = {
+    Comedy: [art('#f2c14e', '<circle cx="140" cy="80" r="50" fill="#fff4d8"/><path d="M112 88q28 38 56 0z" fill="#8a3b2a"/><circle cx="122" cy="68" r="6" fill="#3a2a20"/><circle cx="158" cy="68" r="6" fill="#3a2a20"/>'), ['Two Brothers', 'The Wrong Wedding', 'Office Party', 'Lost Luggage']],
+    Crime: [art('#33415c', '<path d="M0 118h280v40H0z" fill="#1c2436"/><path d="M190 20l-70 98h140z" fill="#f2dc8f" opacity=".7"/><path d="M184 12h14v106h-14z" fill="#10151f"/><path d="M96 74a14 14 0 1 1 28 0l12 60H84z" fill="#10151f"/>'), ['Night Train', 'The Last Witness', 'Cold Harbour', 'Room 12']],
+    Nature: [art('#9ccfb2', '<circle cx="220" cy="38" r="20" fill="#fff2cf"/><path d="M0 128l80-84 60 60 40-34 100 74v14H0z" fill="#3f7f63"/><path d="M0 134q70-18 140 0t140-4v28H0z" fill="#235443"/>'), ['High Ground', 'Rivers of Ice', 'The Quiet Forest', 'Whales']],
+    Drama: [art('#d58a73', '<path d="M0 108h280v50H0z" fill="#6b2f3a"/><path d="M92 108V60l48-36 48 36v48z" fill="#f3e0c8"/><path d="M126 72h28v36h-28z" fill="#6b2f3a"/>'), ['The Winter House', 'A Letter for Anna', 'Dinner at Eight', 'City of Bridges']],
+    Sport: [art('#4a9d61', '<path d="M140 0v158M20 14h240v130H20z" fill="none" stroke="#eef6ee" stroke-width="5"/><circle cx="140" cy="79" r="30" fill="#eef6ee"/><path d="M140 65l13 10-5 15h-16l-5-15z" fill="#22303a"/>'), ['Rovers v United', 'The Long Race', 'Final Set', 'Up the Mountain']],
+    Family: [art('#8fb8e0', '<path d="M0 116q70-20 140 0t140 0v42H0z" fill="#5d86b0"/><path d="M80 104h120l-20 28h-80z" fill="#d9483b"/><path d="M136 30h8v74h-8z" fill="#5a4030"/><path d="M148 36l44 56h-44z" fill="#fff"/>'), ['The Little Boat', 'Bear and Owl', 'Off to the Moon', 'The Last Ferry']],
+  };
+  const NAMES = Object.keys(KIND), PAGES = 4;
+  let page = 1, tried = false, likes = new Set(), dir = 1, stage = 'tour';
+
+  function onAim() {}
+  function onKey(e) {
+    if (e.key === 'Escape') { if (stage === 'tour' && page > 1) go(page - 1); return true; }
+    if (stage === 'tour' && page === 2 && e.key === 'ArrowDown') { if (!e.repeat) did(); return true; }
+    return false;
+  }
+  /* The remote: arrows go to the nearest button, OK presses it. A finger or mouse takes the ring along. */
+  let cur = null;
+  const all = () => [...document.querySelectorAll('button')].filter((b) => b.getClientRects().length && !b.closest('[inert]') && getComputedStyle(b).visibility !== 'hidden');
+  function aim(b) {
+    if (!b) return;
+    cur?.classList.remove('is-cur'); cur = b; b.classList.add('is-cur');
+    if (!hf.preview && document.activeElement !== b) b.focus({ preventScroll: true });
+    onAim(b);
+  }
+  function step(dx, dy) {
+    if (!cur?.isConnected || !all().includes(cur)) return aim(all()[0]);
+    const a = cur.getBoundingClientRect(); let best = null, low = Infinity;
+    for (const b of all()) {
+      if (b === cur) continue;
+      const r = b.getBoundingClientRect();
+      const ahead = dx > 0 ? r.left - a.right : dx < 0 ? a.left - r.right : dy > 0 ? r.top - a.bottom : a.top - r.bottom;
+      const aside = dx ? Math.max(0, r.top - a.bottom, a.top - r.bottom) : Math.max(0, r.left - a.right, a.left - r.right);
+      const mid = dx ? Math.abs(r.top + r.bottom - a.top - a.bottom) / 2 : Math.abs(r.left + r.right - a.left - a.right) / 2;
+      if (ahead < -16 || (dx && aside)) continue;
+      const far = Math.max(0, ahead) + aside * 2 + mid * .3;
+      if (far < low) { low = far; best = b; }
+    }
+    aim(best);
+  }
+  document.addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (b && b !== cur) aim(b); });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (onKey(e)) return e.preventDefault();
+    if (d) { e.preventDefault(); step(...d); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) (cur?.isConnected ? cur : all()[0])?.click(); }
+  });
+
+  const next = (w) => `<button type="button" class="tvo-btn" data-do="next">${w}</button>`;
+  const BODY = {
+    1: () => `<div><h1>Films, series and sport in one place</h1><p>Three short steps, then you can watch.</p>${next('Start')}</div><div class="tvo-wall" aria-hidden="true">${[...NAMES, ...NAMES.slice(0, 3)].map((n, i) => KIND[NAMES[(i * 5 + 1) % 6]][0]).join('')}</div>`,
+    2: () => `<div><h1>${tried ? 'That is it' : 'Press down on your remote'}</h1><p>${tried ? 'It works like this in every film.' : 'Down opens subtitles and sound while you watch. Try it now.'}</p>${next('Next')}</div>
+      <div class="tvo-try"><div class="tvo-tv">${KIND.Drama[0]}${tried ? '<div class="tvo-sub"><span>I left the light on for you.</span><span><u>Subtitles: English</u></span></div>' : ''}</div><div class="tvo-remote ${tried ? 'is-done' : ''}"><div class="tvo-ring"></div><button type="button" data-do="down" aria-label="Down on the remote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div></div>`,
+    3: () => `<div><h1>What do you like?</h1><p id="count"></p><button type="button" class="tvo-btn" data-do="next" id="likes-next"></button></div><div class="tvo-likes" role="group" aria-label="What do you like?">${NAMES.map((n) => `<button type="button" class="tvo-like" data-like="${n}" aria-pressed="false">${KIND[n][0]}${n}</button>`).join('')}</div>`,
+    4: () => `<div><h1>You are ready</h1><p>${likes.size ? `${[...likes][0]} is at the top of your home screen.` : 'Your home screen starts with what is popular.'}</p>${next('Start watching')}</div><div class="tvo-wall" style="grid-template-columns:1fr 1fr" aria-hidden="true">${(likes.size ? [...likes, ...NAMES.filter((n) => !likes.has(n))] : NAMES).slice(0, 4).map((n) => KIND[n][0]).join('')}</div>`,
+  };
+  function go(p) {
+    dir = p < page ? -1 : 1; page = p; stage = 'tour';
+    root.innerHTML = `${p < PAGES ? '<button type="button" class="tvo-skip" data-do="skip">Skip</button>' : ''}<section class="tvo-page" style="--from:${dir * 50}px">${BODY[p]()}</section><div class="tvo-foot" role="img" aria-label="Step ${p} of ${PAGES}">${[1, 2, 3, 4].map((i) => `<i class="${i === p ? 'is-at' : ''}"></i>`).join('')}<span>${p} of ${PAGES}</span></div>`;
+    if (p === 3) count(); aim(q(p === 3 ? '.tvo-like' : '.tvo-btn')); hf.announce(q('h1').textContent);
+  }
+  function did() { if (tried) return; tried = true; const s = q('.tvo-page'); s.innerHTML = BODY[2](); aim(q('.tvo-btn')); hf.announce('That is it. Subtitles are open.'); }
+  function count() {
+    const n = likes.size; q('#count').textContent = n ? `${n} picked. You can change this later.` : 'Pick one or more. You can change this later.'; q('#likes-next').textContent = n ? 'Next' : 'Not now';
+    root.querySelectorAll('.tvo-like').forEach((b) => { const on = likes.has(b.dataset.like); b.setAttribute('aria-pressed', on); b.querySelector('em')?.remove(); if (on) b.insertAdjacentHTML('beforeend', `<em aria-hidden="true">${CHECK}</em>`); });
+  }
+  function home() {
+    stage = 'home'; const rows = likes.size ? [...likes].slice(0, 2).map((n) => [n, KIND[n][1].map((t) => [t, n])]) : [['Popular tonight', NAMES.slice(0, 4).map((n) => [KIND[n][1][0], n])]];
+    if (rows.length < 2) rows.push(['New this week', NAMES.slice(2, 6).map((n) => [KIND[n][1][2], n])]);
+    root.innerHTML = `<div class="tvo-home"><header><h1>Home</h1><button type="button" class="tvo-btn" style="min-height:64px;font-size:26px;padding:0 30px" data-do="again">Show the first steps again</button></header>${rows.map(([h, f]) => `<h2>${h}</h2><div class="tvo-line">${f.map(([t, n]) => `<button type="button" class="tvo-film" data-film="${t}">${KIND[n][0]}${t}</button>`).join('')}</div>`).join('')}</div>`;
+    aim(q('.tvo-film')); hf.announce('Home');
+  }
+  function film(t) { stage = 'film'; root.innerHTML = `<section class="tvo-page"><div><h1>${t}</h1><p>The film plays here.</p><button type="button" class="tvo-btn" data-do="home">Back to home</button></div><div class="tvo-tv">${KIND[NAMES.find((n) => KIND[n][1].includes(t))][0]}</div></section>`; aim(q('button')); }
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.like) { likes.has(d.like) ? likes.delete(d.like) : likes.add(d.like); count(); }
+    else if (d.film) film(d.film); else if (d.do === 'down') did();
+    else if (d.do === 'next') page < PAGES ? go(page + 1) : home();
+    else if (d.do === 'skip' || d.do === 'home') home();
+    else if (d.do === 'again') { tried = false; go(1); }
+  });
+  hf.on('voice', (t) => { if (/skip/i.test(t)) home(); else if (stage === 'tour' && /next|start|go on/i.test(t)) page < PAGES ? go(page + 1) : home(); else if (/back/i.test(t) && stage === 'tour' && page > 1) go(page - 1); });
+
+  if (hf.preview) { likes = new Set(['Comedy', 'Nature']); go(3); aim(root.querySelectorAll('.tvo-like')[2]);
+    if (!hf.reducedMotion) { let i = 0; setInterval(() => { if (hf.paused) return; i = (i + 1) % 6; aim(root.querySelectorAll('.tvo-like')[(2 + i) % 6]); }, 2200); } }
+  else go(1);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Look and pinch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .lap { position: relative; height: 100%; min-height: 700px; overflow: hidden; color: var(--text); background: linear-gradient(color-mix(in srgb, var(--surface-2) 72%, var(--bg)) 0 66%, color-mix(in srgb, var(--text) 13%, var(--surface-2)) 66% 100%); font-size: 20px; line-height: 28px; user-select: none; -webkit-user-select: none; touch-action: none; cursor: none; }
+  .lap [hidden] { display: none !important; }
+  .lap button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: none; touch-action: none; } .lap button:focus { outline: none; }
+  .lap svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; display: block; }
+  /* What the eyes rest on gets lighter and a little nearer. That is the only pointer. Colour, no frame: a frame pulls the eye outwards. */
+  .lap-row { position: absolute; inset: 150px 0 auto; display: flex; justify-content: center; gap: 56px; }
+  .lap-app { width: 148px; text-align: center; font-size: 22px !important; font-weight: 600 !important; }
+  .lap-app i { display: grid; place-items: center; width: 148px; height: 148px; margin-bottom: 16px; border-radius: 50%; background: var(--surface); box-shadow: 0 14px 34px color-mix(in srgb, #000 16%, transparent); transition: transform 180ms var(--ease-out), background 180ms, color 180ms; } .lap-app svg { width: 68px; height: 68px; stroke-width: 1.500; }
+  .lap .seen i, .lap .lap-x.seen { background: var(--accent); color: var(--on-accent); transform: scale(1.09); } .lap .seen.held i, .lap .lap-x.seen.held { transform: scale(.94); transition-duration: 80ms; }
+  .lap.is-open .lap-row { visibility: hidden; }
+  .lap-win { position: absolute; left: 50%; top: 92px; width: 640px; height: 330px; margin-left: -320px; padding: 34px 44px; border-radius: 46px; background: var(--surface); box-shadow: 0 36px 80px color-mix(in srgb, #000 26%, transparent); animation: lap-in 240ms var(--ease-out); } @keyframes lap-in { from { transform: scale(.86); opacity: 0; } }
+  .lap-win h2 { margin: 0 0 14px; font-size: 34px; line-height: 44px; } .lap-win p { margin: 0; padding: 12px 0; font-size: 22px; border-top: 1px solid var(--border); }
+  .lap .lap-x { position: absolute; left: 50%; top: 446px; width: 190px; height: 72px; margin-left: -95px; border-radius: 36px; background: var(--surface); font-size: 23px; font-weight: 700; box-shadow: 0 12px 28px color-mix(in srgb, #000 18%, transparent); transition: transform 180ms var(--ease-out), background 180ms, color 180ms; }
+
+  .lap-eye { position: absolute; left: 0; top: 0; width: 20px; height: 20px; margin: -10px; border-radius: 50%; pointer-events: none; z-index: 5; background: var(--text); box-shadow: 0 0 0 4px var(--bg); }
+  /* The hand lies on the knee, away from what is being chosen. Pressing it pinches as well. */
+  .lap .lap-hand { position: absolute; left: 50%; bottom: 14px; width: 300px; height: 184px; margin-left: -150px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; font-size: 20px; font-weight: 600; border-radius: 40px; }
+  .lap-hand svg { width: 230px; height: 150px; stroke-width: 5; } .lap-hand .o { stroke-width: 34; } .lap-hand .f { stroke: var(--surface); stroke-width: 24; } .lap-hand .palm { fill: var(--surface); } .lap-hand .shut, .is-pinched .lap-hand .wide { display: none; } .lap.is-pinched .shut { display: inline; }
+  .lap-hand .spark { stroke: var(--accent); stroke-width: 7; }
+  @media (max-width: 1000px) { .lap-row { gap: 28px; } .lap-app, .lap-app i { width: 120px; } .lap-app i { height: 120px; } }
+  @media (max-width: 760px) { .lap-row { flex-wrap: wrap; inset-inline: 10px; top: 60px; gap: 22px; } .lap-app, .lap-app i { width: 96px; } .lap-app i { height: 96px; } .lap-win { width: auto; left: 16px; right: 16px; margin: 0; } }
+  @media (prefers-reduced-motion: reduce) { .lap *, .lap { animation: none !important; transition: none !important; } .lap .seen i, .lap .lap-x.seen { transform: none; } }
+</style>
+<main class="lap" id="lap">
+  <div class="lap-row" id="row" role="group" aria-label="Apps"></div>
+  <section class="lap-win" id="win" role="dialog" aria-labelledby="t" hidden><h2 id="t"></h2><div id="in"></div></section>
+  <button class="lap-x" id="x" hidden>Close</button>
+  <button class="lap-hand" id="hand" tabindex="-1" aria-label="Pinch: choose what you look at"><svg viewBox="0 0 230 150" aria-hidden="true"><g class="wide"><path class="o" d="M74 60C104 26 146 22 172 52M74 104C104 118 134 124 164 114"/></g><g class="shut"><path class="o" d="M74 60C108 30 156 38 168 82M74 104C104 114 134 112 158 98"/></g><path class="palm" d="M-6 156V100C14 58 46 38 78 44c24 6 30 62 12 80-24 22-54 26-96 32z"/><g class="wide"><path class="f" d="M74 60C104 26 146 22 172 52M74 104C104 118 134 124 164 114"/></g><g class="shut"><path class="f" d="M74 60C108 30 156 38 168 82"/><path class="f" d="M74 104C104 114 134 112 158 98"/><path class="spark" d="M200 66l14-8M204 90h16M200 114l14 8"/></g><path d="M52 74c12-5 24-3 30 5M54 94c10-3 18-1 23 4"/></svg><span id="word">Pinch</span></button>
+  <div class="lap-eye" id="eye" aria-hidden="true"></div>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), root = $('lap');
+  const APPS = [['Mail', '<path d="M3 6h18v12H3zM3.500 6.500 12 13l8.500-6.500"/>', ['Anna Berg: Lunch on Thursday?', 'Harbour Dental: Your appointment', 'Invoice for March']],
+    ['Calendar', '<path d="M4 6h16v14H4zM4 10.500h16M8 3.500V8M16 3.500V8"/>', ['9:30  Team meeting', '12:00  Lunch with Anna', '16:15  Dentist']],
+    ['Photos', '<path d="M3 5h18v14H3zM3.500 17l5.500-6 4 4 2.500-2.500 5 5M16 9h.01"/>', ['Today: 4 photos', 'Weekend at the lake: 38 photos', 'Shared with family: 112 photos']],
+    ['Music', '<path d="M9 18V6l11-2v12M9 18a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0zM20 16a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0z"/>', ['Go on: Evening piano', 'Songs for cooking', 'Downloaded: 64 songs']],
+    ['Maps', '<path d="M12 21s7-6.500 7-11.500a7 7 0 0 0-14 0C5 14.500 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/>', ['Home: 24 min', 'Work: 11 min', 'Harbour Dental: 8 min']]];
+  $('row').innerHTML = APPS.map(([n, i]) => `<button class="lap-app" data-n="${n}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg></i>${n}</button>`).join('');
+  const apps = [...$('row').children], MARGIN = 26, LINGER = 180;
+  let seen = null, held = null, lost = 0, was = null, from = null, eye = [600, 300], hand = false;
+
+  /* Eyes are never quite still. Each target reaches 26 px past its edge, and the one already lit reaches a little further, so it does not flicker. */
+  const live = () => ($('win').hidden ? apps : [$('x')]);
+  function under(x, y) {
+    let best = null, near = 1e9; for (const b of live()) { const r = b.getBoundingClientRect(), d = Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom)); if (d <= MARGIN + (b === seen ? 10 : 0) && d < near) { near = d; best = b; } } return best;
+  }
+  function look(b) { if (b === seen) return; if (seen) { was = seen; lost = performance.now(); } seen?.classList.remove('seen'); seen = b; b?.classList.add('seen'); }
+  function gaze(x, y) { eye = [x, y]; $('eye').style.transform = `translate(${x}px,${y}px)`; const h = $('hand').getBoundingClientRect(); hand = x > h.left && x < h.right && y > h.top && y < h.bottom; if (!hand) look(under(x, y)); }  /* looking down at the hand keeps the last target */
+  /* The target is fixed when the fingers meet. Eyes often move on a moment too early, so what they just left still counts. */
+  function pinch() { if (root.classList.contains('is-pinched')) return; root.classList.add('is-pinched'); held = seen ?? (performance.now() - lost < LINGER && live().includes(was) ? was : null); held?.classList.add('seen', 'held'); $('word').textContent = held ? `${held.dataset.n ?? 'Close'}` : 'Nothing in view'; }
+  function release(cancel) { if (!root.classList.contains('is-pinched')) return; root.classList.remove('is-pinched'); const b = held; held = null; b?.classList.remove('held'); if (b && b !== seen) b.classList.remove('seen'); clearTimeout(release.t); release.t = setTimeout(() => { $('word').textContent = 'Pinch'; }, 700); if (b && !cancel) act(b); }
+  function act(b) {
+    const a = APPS.find(([n]) => n === b.dataset.n); look(null); was = null;
+    if (a) { from = b; $('t').textContent = a[0]; $('in').innerHTML = a[2].map((l) => `<p>${l}</p>`).join(''); $('win').hidden = $('x').hidden = false; root.classList.add('is-open'); hf.announce(`${a[0]} is open`); }
+    else { $('win').hidden = $('x').hidden = true; root.classList.remove('is-open'); hf.announce('Closed'); }
+    if (keys) { const f = a ? $('x') : from; f.focus({ preventScroll: true }); look(f); } else gaze(...eye);
+  }
+  let keys = false;
+  addEventListener('pointermove', (e) => { keys = false; $('eye').hidden = false; gaze(e.clientX, e.clientY); });
+  addEventListener('pointerdown', (e) => { if (e.button) return; keys = false; e.preventDefault(); $('eye').hidden = false; gaze(e.clientX, e.clientY); pinch(); });
+  addEventListener('pointerup', () => release()); addEventListener('pointercancel', () => release(true));
+  root.addEventListener('click', (e) => { if (e.detail === 0) { const b = e.target.closest('button'); if (b && b !== $('hand')) act(b); } });   /* switch control and screen readers press without looking */
+  root.addEventListener('focusin', (e) => { if (keys && e.target !== $('hand')) look(e.target.closest('button')); });
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return; const d = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
+    if (e.key === 'Tab') { keys = true; $('eye').hidden = true; return; }
+    if (e.key === 'Escape') { if (held) return release(true); if (!$('win').hidden) { keys = true; act($('x')); } return; }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (e.repeat) return; if (!e.isTrusted) { pinch(); setTimeout(release, 160); } else pinch(); return; }
+    if (!d) return; e.preventDefault(); keys = true; $('eye').hidden = true; const all = live(), i = all.indexOf(seen); const b = all[i < 0 ? 0 : Math.max(0, Math.min(all.length - 1, i + d))]; b.focus({ preventScroll: true }); look(b);
+  });
+  addEventListener('keyup', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.isTrusted) { e.preventDefault(); release(); } });
+  addEventListener('blur', () => release(true));
+  hf.on('voice', (t) => { const w = t.toLowerCase(), b = $('win').hidden ? apps.find((a) => w.includes(a.dataset.n.toLowerCase())) : /close|back/.test(w) ? $('x') : null; if (b) act(b); });
+
+  const mid = (b) => { const r = b.getBoundingClientRect(); return [r.left + r.width / 2 + 40, r.top + Math.min(r.height / 2 + 14, 112)]; };
+  gaze(...mid(apps[1]));
+  if (hf.preview) {
+    const eyeEl = $('eye'); if (!hf.reducedMotion) eyeEl.style.transition = 'transform 260ms ease-out';
+    const S = [() => gaze(...mid(apps[2])), () => gaze(...mid(apps[3])), pinch, () => release(), () => gaze(...mid($('x'))), pinch, () => release(), () => gaze(...mid(apps[1]))]; let i = -1; setInterval(() => { if (!hf.paused) S[i = (i + 1) % S.length](); }, 900);
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

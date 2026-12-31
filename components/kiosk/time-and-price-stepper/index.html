@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time and price stepper</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tps { position: relative; flex: 1; min-height: 0; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .tps button { border: 0; border-radius: 18px; background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 2px var(--border); font-size: 28px; line-height: 34px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+  .tps button:active { background: var(--surface-2); } .tps button:focus-visible { outline: 6px solid var(--accent); outline-offset: 3px; }
+  .tps .is-main { min-height: 112px; padding: 0 28px; background: var(--accent); color: var(--on-accent); box-shadow: none; font-size: 36px; line-height: 42px; } .tps .is-main:active { background: var(--accent); filter: brightness(.9); } .tps button[aria-disabled=true] { background: transparent; color: var(--text-muted); box-shadow: inset 0 0 0 2px var(--border); cursor: default; }
+  .tps h1 { margin: 0; } .tps h1:focus { outline: 0; } .tps p { margin: 0; } .tps svg { display: block; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+  .tps { grid-template-rows: 1fr auto; padding: 44px 44px 40px; gap: 24px; min-height: 760px; }
+  .tps-top { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; } .tps h1 { font-size: 32px; line-height: 40px; font-weight: 600; color: var(--text-muted); }
+  .tps-end { font-size: 124px; line-height: 132px; font-weight: 800; letter-spacing: -.045em; white-space: nowrap; } .tps-end small { font-size: 52px; letter-spacing: -.01em; margin-left: 12px; }
+  .tps-row { display: grid; grid-template-columns: 148px 1fr 148px; align-items: center; margin-top: 44px; width: 100%; } .tps .tps-row button { display: grid; place-items: center; width: 148px; height: 148px; border-radius: 50%; box-shadow: inset 0 0 0 4px var(--text); } .tps .tps-row button[aria-disabled=true] { box-shadow: inset 0 0 0 3px var(--border); } .tps-row svg { width: 72px; stroke-width: 2.6; }
+  .tps-len { font-size: 42px; line-height: 50px; font-weight: 750; letter-spacing: -.02em; } .tps-len small { display: block; margin-top: 4px; font-size: 26px; line-height: 34px; font-weight: 500; letter-spacing: 0; color: var(--text-muted); }
+  .tps-end-row { display: grid; gap: 16px; } .tps .tps-max { min-height: 88px; } .tps .is-main { min-height: 124px; font-size: 44px; } .tps-ok { width: 132px; stroke-width: 2; color: var(--good); margin-bottom: 20px; }
+</style>
+<main class="tps" id="tps"></main>
+<script>
+(() => {
+  const root = document.getElementById('tps'), NOW = 14 * 60 + 15, STEP = 15, MOST = 180, usd = (n) => '$' + n.toFixed(2);
+  const clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m % 1440 < 720 ? 'AM' : 'PM'}`;
+  const long = (m) => [m >= 60 && `${Math.floor(m / 60)} ${m >= 120 ? 'hours' : 'hour'}`, (m % 60 || !m) && `${m % 60} min`].filter(Boolean).join(' ');
+  const mark = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, price = (m) => m / 60 * 2;
+  let mins = 60, done = false;
+  root.innerHTML = `<div class="tps-top"><h1 id="tps-h" tabindex="-1">Park until</h1><div class="tps-end" id="tps-end"></div><div class="tps-row" id="tps-row"><button type="button" data-fast data-a="step:-1" aria-label="15 minutes less">${mark('M5 12h14')}</button><div class="tps-len" id="tps-len"></div><button type="button" data-fast data-a="step:1" aria-label="15 minutes more">${mark('M5 12h14M12 5v14')}</button></div></div><div class="tps-end-row"><button type="button" class="tps-max" data-a="max"></button><button type="button" class="is-main" data-a="pay"></button></div>`;
+  const $ = (i) => document.getElementById('tps-' + i), by = (a) => root.querySelector(`[data-a="${a}"]`);
+  function draw(tell) {
+    const t = clock(NOW + mins).split(' ');
+    $('h').textContent = done ? 'Paid. You can park until' : 'Park until'; $('end').innerHTML = `${t[0]}<small>${t[1]}</small>`; $('row').hidden = done; $('row').style.display = done ? 'none' : '';
+    $('len').innerHTML = `${long(mins)}<small>${mins === MOST ? 'The longest here' : mins === STEP ? 'The shortest here' : '$2.00 an hour'}</small>`;
+    by('step:-1').setAttribute('aria-disabled', mins <= STEP); by('step:1').setAttribute('aria-disabled', mins >= MOST);
+    by('max').textContent = `Longest: ${long(MOST)}, ${usd(price(MOST))}`; by('max').setAttribute('aria-disabled', mins === MOST); by('max').hidden = done;
+    by('pay').textContent = done ? 'Park another car' : `Pay ${usd(price(mins))}`;
+    if (tell) hf.announce(done ? `Paid ${usd(price(mins))}. You can park until ${t.join(' ')}` : `Until ${t.join(' ')}, ${long(mins)}, ${usd(price(mins))}`);
+  }
+  const step = (d) => { const n = Math.max(STEP, Math.min(MOST, mins + d * STEP)); if (done || n === mins) return false; mins = n; draw(true); return true; };
+  /* Holding a round button keeps going, slowly enough to stop where you want. */
+  let hold = 0, ran = false; const let_go = () => { clearTimeout(hold); hold = 0; };
+  root.addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-fast]'); let_go(); ran = false; if (!b || e.button) return; const d = +b.dataset.a.split(':')[1], run = () => { ran = true; if (step(d)) hold = setTimeout(run, 220); }; hold = setTimeout(run, 500); });
+  ['pointerup', 'pointercancel', 'blur'].forEach((t) => addEventListener(t, let_go)); root.addEventListener('contextmenu', (e) => e.preventDefault());
+  let paidAt = -1e9;
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const [a, d] = b.dataset.a.split(':');
+    if (a === 'step') { if (!(ran && e.detail)) step(+d); ran = false; }
+    if (a === 'max') { mins = MOST; draw(true); }
+    if (a === 'pay' && performance.now() - paidAt > 500) { paidAt = performance.now(); done = !done; if (!done) mins = 60; draw(true); }
+  });
+  addEventListener('keydown', (e) => { const d = { ArrowUp: 1, ArrowRight: 1, '+': 1, '=': 1, ArrowDown: -1, ArrowLeft: -1, '-': -1 }[e.key]; if (d) { e.preventDefault(); step(d); } });
+  if (hf.preview) mins = 90;
+  draw();
+  if (hf.preview && !hf.reducedMotion) { let loop, d = 1; const run = () => { clearInterval(loop); loop = setInterval(() => { if (mins >= 150) d = -1; if (mins <= 45) d = 1; step(d); }, 1300); }; hf.on('pause', () => clearInterval(loop)); hf.on('resume', run); if (!hf.paused) run(); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

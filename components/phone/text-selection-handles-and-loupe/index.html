@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text selection handles and loupe</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .tsl { position: fixed; inset: 0; background: var(--surface); color: var(--text); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .tsl button { border: 0; margin: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  .tsl-top { display: flex; align-items: center; justify-content: space-between; height: 56px; margin-top: 48px; padding: 0 12px 0 24px; } .tsl-top h1 { margin: 0; font-size: 24px; line-height: 30px; letter-spacing: -.015em; }
+  .tsl-top button { min-width: 64px; height: 44px; border-radius: 22px; color: var(--accent); font-weight: 600; } .tsl-top button:disabled { color: var(--text-muted); cursor: default; }
+  .tsl-page { position: absolute; left: 0; right: 0; top: 118px; bottom: 0; cursor: text; touch-action: none; }
+  /* The real text field lies on top, unseen: it brings keyboard, screen reader and phone keys. The copy below it is what you see. */
+  .tsl-text, .tsl-page textarea { position: absolute; left: 24px; right: 24px; top: 8px; margin: 0; padding: 0; border: 0; font: 400 20px/34px var(--font-ui); letter-spacing: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .tsl-page textarea { bottom: 24px; width: calc(100% - 48px); resize: none; overflow: hidden; background: none; color: transparent; caret-color: transparent; outline: 0; pointer-events: none; border-radius: 0; } .tsl-page textarea::selection { background: transparent; color: transparent; }
+  .tsl-text > div { position: relative; } .tsl-text p { margin: 0; min-height: 34px; position: relative; font: inherit; }
+  .tsl-mark { position: absolute; background: color-mix(in oklab, var(--accent) 28%, var(--surface)); } .tsl-caret { position: absolute; width: 2px; background: var(--accent); }
+  .tsl-caret.blink { animation: tsl-blink 1.1s steps(1) infinite; } @keyframes tsl-blink { 50% { opacity: 0; } }
+  .tsl .tsl-h { position: absolute; width: 44px; height: 48px; padding: 0; cursor: grab; touch-action: none; } .tsl-h[hidden], .tsl-bar[hidden], .tsl-loupe[hidden] { display: none; }
+  .tsl-h::before { content: ""; position: absolute; top: 0; width: 22px; height: 22px; background: var(--accent); } .tsl-h.a::before { right: 0; border-radius: 11px 0 11px 11px; } .tsl-h.b::before { left: 0; border-radius: 0 11px 11px 11px; } .tsl-h.c::before { left: 11px; top: 4px; border-radius: 0 11px 11px 11px; rotate: 45deg; }
+  .tsl-bar { position: absolute; z-index: 3; display: flex; padding: 0 4px; border-radius: 24px; background: var(--text); color: var(--bg); box-shadow: var(--shadow); } .tsl .tsl-bar button { height: 48px; padding: 0 14px; font-size: 16px; font-weight: 600; white-space: nowrap; } .tsl-bar button:focus-visible { outline-color: var(--bg); outline-offset: -5px; border-radius: 20px; } .tsl-bar span { padding: 0 14px; line-height: 48px; font-size: 16px; font-weight: 600; white-space: nowrap; }
+  .tsl-loupe { position: absolute; z-index: 4; width: 172px; height: 64px; border-radius: 32px; overflow: hidden; background: var(--surface); border: 2px solid var(--text-muted); box-shadow: var(--shadow); pointer-events: none; }
+  .tsl-loupe > div { position: absolute; left: 0; top: 0; transform-origin: 0 0; font: 400 20px/34px var(--font-ui); white-space: pre-wrap; overflow-wrap: anywhere; } .tsl-loupe p { margin: 0; position: relative; }
+  @media (prefers-reduced-motion: reduce) { .tsl-caret.blink { animation: none; } }
+</style>
+<main class="tsl">
+  <header class="tsl-top"><h1>Delivery note</h1><button id="undo" disabled>Undo</button></header>
+  <div class="tsl-page" id="page">
+    <div class="tsl-text" aria-hidden="true"><div id="see"><div id="marks"></div><p id="text"></p></div></div>
+    <textarea id="ta" aria-label="Delivery note" spellcheck="false" autocomplete="off"></textarea>
+    <button class="tsl-h a" id="ha" aria-hidden="true" tabindex="-1" hidden></button><button class="tsl-h b" id="hb" aria-hidden="true" tabindex="-1" hidden></button><button class="tsl-h c" id="hc" aria-hidden="true" tabindex="-1" hidden></button>
+    <div class="tsl-bar" id="bar" role="toolbar" aria-label="Selected text" hidden></div>
+    <div class="tsl-loupe" id="loupe" aria-hidden="true" hidden><div></div></div>
+  </div>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), page = $('page'), ta = $('ta'), textEl = $('text'), bar = $('bar'), loupe = $('loupe');
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v)), LH = 34, ZOOM = 1.55;
+  let text = 'Deliver to Harbour Cafe, 18 Mill Street, Bristol BS1 4QA.\n\nPlease ring Emma Lindgren on 0117 496 0182 when you arrive. The back door is open until 10:30.\n\nOrder 1042, two boxes. Leave them behind the counter.';
+  let a = text.indexOf('0117'), b = a + 8, clip = '', menu = true, said = '', undo = [], spots = [], lines = [], drag = null, timer;
+
+  /* ---- where every letter stands ---- */
+  function measure() {
+    textEl.textContent = text || '\u200b'; const node = textEl.firstChild, r = document.createRange(), o = textEl.getBoundingClientRect(); spots = []; let x = 0, top = 0;
+    for (let i = 0; i < text.length; i++) {
+      r.setStart(node, i); r.setEnd(node, i + 1); const c = r.getClientRects(), q = c[c.length - 1];
+      if (q) { top = Math.floor((q.top + q.height / 2 - o.top) / LH) * LH; x = q.left - o.left; }
+      else if (text[i - 1] === '\n') { x = 0; top += LH; } else x = spots[i - 1]?.right ?? 0;
+      spots.push({ x, top, right: text[i] === '\n' || !q ? x : q.right - o.left });
+    }
+    const l = spots[text.length - 1]; spots.push(!l ? { x: 0, top: 0, right: 0 } : text.endsWith('\n') ? { x: 0, top: l.top + LH, right: 0 } : { x: l.right, top: l.top, right: l.right });
+    lines = []; spots.forEach((s, i) => { const n = lines.at(-1); if (!n || n.top !== s.top) lines.push({ top: s.top, from: i, to: i }); else n.to = i; });
+  }
+  const lineAt = (y) => lines.reduce((m, l) => Math.abs(l.top + LH / 2 - y) < Math.abs(m.top + LH / 2 - y) ? l : m);
+  function indexAt(x, y) { const l = lineAt(y); let best = l.from; for (let i = l.from; i <= l.to; i++) if (Math.abs(spots[i].x - x) < Math.abs(spots[best].x - x)) best = i; return best; }
+  function wordAt(i) { const is = (c) => c && /[\p{L}\p{N}'’-]/u.test(c); if (!is(text[i]) && is(text[i - 1])) i--; while (i < text.length && !is(text[i])) i++; while (i > 0 && !is(text[i])) i--; if (!is(text[i])) return [0, text.length]; let s = i, e = i; while (is(text[s - 1])) s--; while (is(text[e])) e++; return [s, e]; }
+
+  /* ---- drawing ---- */
+  const place = (el, x, y) => { el.style.left = `${x}px`; el.style.top = `${y}px`; };
+  function paint() {
+    let html = '';
+    if (a !== b) for (const l of lines) { const s = Math.max(a, l.from), e = Math.min(b, l.to + 1); if (s >= e) continue; const x = spots[s].x, right = Math.max(...spots.slice(s, e).map((q) => q.right), x + 4); html += `<i class="tsl-mark" style="left:${x}px;top:${l.top + 3}px;width:${right - x}px;height:${LH - 6}px"></i>`; }
+    else html = `<i class="tsl-caret ${drag ? '' : 'blink'}" style="left:${spots[a].x - 1}px;top:${spots[a].top + 4}px;height:${LH - 8}px"></i>`;
+    $('marks').innerHTML = html;
+    const p = spots[a], endAt = b > a && spots[b].top !== spots[b - 1].top ? { x: spots[b - 1].right, top: spots[b - 1].top } : spots[b], X = 24, Y = 8;
+    $('ha').hidden = $('hb').hidden = a === b; $('hc').hidden = a !== b || !menuCaret;
+    place($('ha'), X + p.x - 44, Y + p.top + LH - 3); place($('hb'), X + endAt.x, Y + endAt.top + LH - 3); place($('hc'), X + p.x - 22, Y + p.top + LH - 4);
+    /* The bar stands over the first line, or under the last one when there is no room. It is away while a finger is down. */
+    bar.hidden = !menu || !!drag;
+    if (!bar.hidden) {
+      const items = said ? [] : [...(a !== b ? [['cut', 'Cut'], ['copy', 'Copy']] : []), ...(clip ? [['paste', 'Paste']] : []), ...(b - a < text.length && text ? [['all', 'Select all']] : [])], key = said + items.map((i) => i[0]);
+      if (bar.dataset.key !== key) { bar.dataset.key = key; bar.innerHTML = said ? `<span>${said}</span>` : items.map(([k, t]) => `<button data-do="${k}">${t}</button>`).join(''); }
+      bar.hidden = !said && !items.length; const w = bar.offsetWidth, mid = X + (p.top === endAt.top ? (p.x + endAt.x) / 2 : page.clientWidth / 2 - X), up = Y + p.top - 58;
+      place(bar, clamp(mid - w / 2, 8, page.clientWidth - w - 8), up > -44 ? up : Y + endAt.top + LH + 28);
+    }
+    $('undo').disabled = !undo.length;
+  }
+  let menuCaret = false;
+  function look(x) {
+    const s = spots[drag.at], l = lines.find((q) => q.top === s.top), inner = loupe.firstElementChild, w = 168, h = 60;
+    x = clamp(x, spots[l.from].x, Math.max(...spots.slice(l.from, l.to + 1).map((q) => q.right)));
+    loupe.hidden = false; inner.style.width = `${textEl.clientWidth}px`; inner.innerHTML = $('see').innerHTML;
+    inner.style.transform = `translate(${w / 2 - x * ZOOM}px, ${h / 2 - (s.top + LH / 2) * ZOOM}px) scale(${ZOOM})`;
+    place(loupe, clamp(24 + x - 86, 6, page.clientWidth - 178), 8 + s.top - 78);
+  }
+  function set(na, nb) { a = Math.min(na, nb); b = Math.max(na, nb); if (!hf.preview) ta.setSelectionRange(a, b); }
+  function change(to, na) { undo.push([text, a, b]); text = to; ta.value = to; measure(); set(na, na); }
+
+  /* ---- fingers ---- */
+  const inside = (e) => { const r = textEl.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  function start(e, how) { drag = { id: e.pointerId, type: e.pointerType, ...how }; said = ''; page.setPointerCapture(e.pointerId); }
+  function pull(e) {
+    const [x, y] = inside(e), i = indexAt(x, y - drag.dy); if (i !== drag.at) drag.moved = true;
+    if (drag.fix == null) { set(i, i); drag.at = i; }
+    else if (drag.word) { const [s, t] = drag.word; if (i < s) { set(i, t); drag.at = i; } else if (i > t) { set(s, i); drag.at = i; } else { set(s, t); drag.at = t; } }
+    else if (i !== drag.fix) { set(drag.fix, i); drag.at = i; }
+    paint(); if (drag.lens) look(x);
+  }
+  for (const [id, end] of [['ha', 'a'], ['hb', 'b'], ['hc', 'c']]) $(id).addEventListener('pointerdown', (e) => {
+    if (e.button || drag) return; e.stopPropagation(); e.preventDefault(); const at = end === 'a' ? a : b, [x, y] = inside(e), top = end === 'b' && b > a && spots[b].top !== spots[b - 1].top ? spots[b - 1].top : spots[at].top;
+    start(e, { dy: y - top - LH / 2, dx: 0, fix: end === 'c' ? null : end === 'a' ? b : a, at, lens: true }); paint(); look(x);
+  });
+  let lifted = -1e3, lastTap = 0, lastAt = -1;
+  page.addEventListener('pointerdown', (e) => {
+    if (e.button || drag || e.target.closest('.tsl-bar')) return; e.preventDefault(); const [x, y] = inside(e), i = indexAt(x, y);
+    start(e, { dy: 0, fix: i, at: i, x: e.clientX, y: e.clientY, wait: true, was: [a, b, menu] });
+    timer = setTimeout(() => { if (!drag?.wait) return; const w = wordAt(i); drag = { ...drag, wait: false, word: w, lens: true, at: w[1] }; set(...w); if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(10); paint(); look(x); }, 420);
+  });
+  page.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== drag?.id) return;
+    if (drag.wait) { if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return; clearTimeout(timer); if (drag.type !== 'mouse') { drag = null; paint(); return; } drag.wait = false; }
+    pull(e);
+  });
+  function up(e) {
+    if (e.pointerId !== drag?.id) return; clearTimeout(timer); const d = drag; drag = null; lifted = performance.now(); loupe.hidden = true;
+    if (e.type === 'pointercancel') { paint(); return; }
+    if (d.wait) {                                              /* a tap: put the cursor, or show the bar on the second one */
+      const twice = e.timeStamp - lastTap < 350 && Math.abs(d.at - lastAt) < 3; menu = d.at === a && a === b && !d.was[2]; lastTap = e.timeStamp; lastAt = d.at;
+      if (twice) { set(...wordAt(d.at)); menu = true; } else set(d.at, d.at);
+      menuCaret = true; ta.focus({ preventScroll: true });
+    } else { menu = a !== b || !d.moved;               /* a tap on the cursor's handle asks for the bar */
+      menuCaret = a === b; if (d.type === 'mouse') ta.focus({ preventScroll: true }); if (a !== b) hf.announce(`Selected: ${text.slice(a, b)}`); }
+    paint();
+  }
+  page.addEventListener('pointerup', up); page.addEventListener('pointercancel', up); page.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  /* ---- the bar ---- */
+  function tell(t) { said = t; menu = true; paint(); hf.announce(t); setTimeout(() => { if (said === t) { said = ''; menu = false; paint(); } }, 1600); }
+  const put = (t) => { clip = t; navigator.clipboard?.writeText(t).catch(() => {}); };
+  const DO = {
+    copy() { put(text.slice(a, b)); tell('Copied'); },
+    cut() { const s = a; put(text.slice(a, b)); change(text.slice(0, a) + text.slice(b), s); menuCaret = true; tell('Cut'); },
+    paste() { const s = a; change(text.slice(0, a) + clip + text.slice(b), s + clip.length); menu = false; menuCaret = true; paint(); hf.announce('Pasted'); },
+    all() { set(0, text.length); paint(); } };
+  /* The bar may appear under a finger that is just leaving: that is not a press on it. */
+  bar.addEventListener('click', (e) => { if (e.detail && performance.now() - lifted < 200) return; const k = e.target.closest('[data-do]')?.dataset.do; if (!k) return; DO[k](); if (k !== 'all') ta.focus({ preventScroll: true }); else if (!e.detail) bar.querySelector('button')?.focus(); });
+  $('undo').onclick = () => { const [t, x, y] = undo.pop(); typed = -1e4; text = t; ta.value = t; measure(); set(x, y); said = ''; menu = x !== y; paint(); hf.announce('Taken back'); };
+
+  /* ---- typing and arrow keys come from the real field ---- */
+  function sync() { if (drag || document.activeElement !== ta || (ta.selectionStart === a && ta.selectionEnd === b)) return; a = ta.selectionStart; b = ta.selectionEnd; said = ''; menu = a !== b; menuCaret = false; paint(); }
+  document.addEventListener('selectionchange', sync); ta.addEventListener('keyup', sync);
+  let typed = -1e4;
+  ta.addEventListener('input', () => { const t = performance.now(); if (t - typed > 1200 || !undo.length) undo.push([text, a, b]); typed = t; text = ta.value; measure(); a = b = ta.selectionStart; menu = menuCaret = false; paint(); });
+  ta.addEventListener('copy', () => { clip = text.slice(a, b); }); ta.addEventListener('cut', () => { clip = text.slice(a, b); });
+  addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) { e.preventDefault(); if (undo.length) $('undo').click(); } else if (e.key === 'Escape' && menu) { menu = false; paint(); } });
+  addEventListener('resize', () => { measure(); paint(); });
+
+  ta.value = text; measure(); set(a, b); paint();
+  if (hf.preview) {
+    /* A finger pulls the end of the selection to the end of the phone number and back. */
+    const from = a, end = a + 13; let t = 0;
+    const step = () => { if (hf.paused) return; t += .035; const k = clamp(.5 - .8 * Math.cos(t), 0, 1), i = from + 4 + Math.round(k * (end - from - 4)); a = from; b = i; drag = { at: i }; paint(); look(spots[i].x); };
+    step(); if (!hf.reducedMotion) setInterval(step, 50);
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

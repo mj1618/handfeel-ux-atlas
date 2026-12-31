@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kids mode home on a TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body style="overflow:hidden">
+<!-- handfeel:component:start -->
+<style>
+  .kmh { position: fixed; inset: 0; overflow: hidden; background: color-mix(in oklab, var(--c2) 16%, var(--bg)); color: var(--text); font-size: 28px; line-height: 34px; user-select: none; -webkit-user-select: none; }
+  .kmh [hidden] { display: none !important; } .kmh svg { display: block; }
+  .kmh button { border: 0; margin: 0; padding: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-align: center; } .kmh button:focus { outline: none; }
+  .kmh button.is-cur, .kmh button:focus-visible { outline: 8px solid var(--accent); outline-offset: 5px; }
+  .kmh-top { position: absolute; left: 64px; right: 64px; top: 30px; height: 84px; display: flex; align-items: center; gap: 18px; }
+  .kmh-top h1 { margin: 0; font-size: 40px; line-height: 48px; font-weight: 800; }
+  .kmh-face { width: 80px; height: 80px; border-radius: 50%; overflow: hidden; }
+  .kmh-time { margin-left: auto; display: flex; align-items: center; gap: 14px; height: 68px; padding: 0 28px 0 12px; border-radius: 34px; background: var(--surface); font-weight: 750; font-variant-numeric: tabular-nums; }
+  .kmh-pie { width: 48px; height: 48px; border-radius: 50%; background: conic-gradient(var(--c2) calc(var(--left) * 1turn), var(--surface-2) 0); box-shadow: inset 0 0 0 3px var(--text); }
+  .kmh .kmh-adult { display: flex; align-items: center; gap: 10px; height: 68px; padding: 0 26px 0 20px; border-radius: 34px; font-size: 26px; font-weight: 600; color: var(--text-muted); }
+  .kmh-ic { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .kmh-shows { position: absolute; left: 0; right: 0; top: 136px; height: 362px; display: flex; gap: 30px; padding: 16px 64px 0; overflow: hidden; }
+  .kmh .kmh-show { flex: none; width: 352px; height: 330px; border-radius: 40px; transition: transform var(--dur-2) var(--ease-out); }
+  .kmh-show span.kmh-pic { display: block; height: 252px; border-radius: 40px; overflow: hidden; } .kmh-pic svg { width: 100%; height: 100%; }
+  .kmh-show b { display: block; margin-top: 14px; font-size: 32px; line-height: 40px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kmh .kmh-show.is-cur { outline: none; } .kmh-show.is-cur .kmh-pic { outline: 10px solid var(--accent); outline-offset: 0; }
+  .kmh-none { display: flex; align-items: center; gap: 36px; width: 100%; height: 300px; border-radius: 40px; background: var(--surface); padding: 0 50px; box-sizing: border-box; } .kmh-none .kmh-face { width: 180px; height: 180px; flex: none; } .kmh-none b { display: block; font-size: 38px; line-height: 48px; }
+
+  .kmh-kinds { position: absolute; left: 64px; right: 64px; bottom: 44px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; }
+  .kmh-kinds button { height: 124px; border-radius: 36px; background: color-mix(in oklab, var(--c) 34%, var(--surface)); font-size: 28px; font-weight: 750; display: grid; place-content: center; justify-items: center; gap: 4px; }
+  .kmh-kinds .kmh-ic { width: 52px; height: 52px; } .kmh-kinds [aria-pressed=true] { background: var(--text); color: var(--bg); }
+
+  .kmh-full { position: absolute; inset: 0; z-index: 3; background: var(--bg); } .kmh-full > .kmh-pic { position: absolute; inset: 0; overflow: hidden; }
+  .kmh-full .kmh-bar { position: absolute; left: 64px; right: 64px; bottom: 44px; display: flex; align-items: center; gap: 24px; }
+  .kmh .kmh-big { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 80px; padding: 0 36px; border-radius: 40px; background: var(--surface); font-size: 30px; font-weight: 750; }
+  .kmh-hop { transform-box: fill-box; transform-origin: 50% 100%; } .kmh-full .kmh-hop { animation: kmh-hop 1.4s ease-in-out infinite; } @keyframes kmh-hop { 50% { transform: translateY(-5px) rotate(3deg); } }
+  .kmh-say { position: absolute; left: 50%; top: 44px; translate: -50% 0; padding: 18px 40px; border-radius: 40px; background: var(--text); color: var(--bg); font-size: 34px; line-height: 44px; font-weight: 750; white-space: nowrap; }
+  .kmh-mid { position: absolute; inset: 0; z-index: 4; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 70px; padding: 0 110px; background: color-mix(in oklab, var(--c) 18%, var(--bg)); } .kmh-mid h2 { margin: 0 0 14px; font-size: 48px; line-height: 58px; font-weight: 800; } .kmh-mid p { margin: 0 0 32px; font-size: 30px; line-height: 40px; }
+  .kmh-mid .kmh-big { background: var(--surface); } .kmh-stack { display: grid; gap: 22px; } .kmh-mid .kmh-pic { height: 420px; border-radius: 60px; overflow: hidden; }
+  .kmh-pad { display: grid; grid-template-columns: repeat(3, 128px); gap: 16px; justify-content: center; } .kmh-pad button { height: 96px; border-radius: 28px; background: var(--surface); font-size: 38px; font-weight: 700; } .kmh-pad .is-word { font-size: 26px; background: none; }
+  .kmh-dots { display: flex; gap: 18px; margin: 0 0 30px; } .kmh-dots i { width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 4px var(--text); } .kmh-dots i.is-in { background: var(--text); }
+  @media (prefers-reduced-motion: reduce) { .kmh * { transition: none !important; animation: none !important; } }
+</style>
+<main class="kmh" id="app">
+  <div id="home">
+    <header class="kmh-top"><span class="kmh-face" id="face"></span><h1>Hello Mia</h1><span class="kmh-time"><i class="kmh-pie" id="pie"></i><span id="left"></span></span><button type="button" class="kmh-adult" id="adult"></button></header>
+    <section class="kmh-shows" id="shows" aria-label="Shows"></section>
+    <div class="kmh-kinds" id="kinds" role="group" aria-label="What do you want to see?"></div>
+  </div>
+  <section class="kmh-full" id="full" hidden></section>
+  <section class="kmh-mid" id="mid" hidden></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), DAY = 60, PIN = '2580';
+  const icon = (d) => `<svg class="kmh-ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const I = { lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', all: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+    paw: '<ellipse cx="12" cy="16" rx="4.500" ry="3.500"/><circle cx="6" cy="11" r="1.600"/><circle cx="10" cy="7" r="1.600"/><circle cx="14" cy="7" r="1.600"/><circle cx="18" cy="11" r="1.600"/>', train: '<rect x="5" y="4" width="14" height="13" rx="3"/><path d="M5 11h14M8 20l1.500-3M16 20l-1.500-3M9 14v.1M15 14v.1"/>',
+    song: '<circle cx="7" cy="17" r="3"/><circle cx="17" cy="15" r="3"/><path d="M10 17V6l10-2v11"/>', moon: '<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/>', home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>' };
+  /* Pictures: one big friendly thing each, readable from the sofa and without reading. */
+  const eyes = (x1, x2, y, shut) => shut ? `<path d="M${x1 - 4} ${y}q4 4 8 0M${x2 - 4} ${y}q4 4 8 0" fill="none" stroke="#2a2030" stroke-width="2.400" stroke-linecap="round"/>` : `<circle cx="${x1}" cy="${y}" r="3.200" fill="#2a2030"/><circle cx="${x2}" cy="${y}" r="3.200" fill="#2a2030"/>`;
+  const THING = {
+    fox: (z) => `<path d="M46 34l8-20 16 14h20l16-14 8 20q4 34-34 46Q42 68 46 34z" fill="#e8763a"/><path d="M80 80Q54 68 50 48q18 0 30 20 12-20 30-20-4 20-30 32z" fill="#fff4e8"/><circle cx="80" cy="72" r="4.500" fill="#2a2030"/>${eyes(66, 94, 46, z)}`,
+    bear: (z) => `<circle cx="54" cy="24" r="11" fill="#8d5a3b"/><circle cx="106" cy="24" r="11" fill="#8d5a3b"/><circle cx="80" cy="50" r="35" fill="#a86f4a"/><ellipse cx="80" cy="62" rx="16" ry="12" fill="#f0d9bf"/><ellipse cx="80" cy="57" rx="5" ry="3.500" fill="#2a2030"/>${eyes(66, 94, 44, z)}`,
+    whale: (z) => `<path d="M32 58q0-32 42-32 40 0 46 24 8-2 8-14 12 4 6 22-8 26-50 26-52 0-52-26z" fill="#3f7fb8"/><path d="M36 66q30 12 70 4-10 14-36 14-26 0-34-18z" fill="#d6ebf5"/><path d="M70 22q-2-12-12-12M74 22q2-12 12-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>${eyes(52, 52, 54, z)}`,
+    train: () => `<rect x="34" y="30" width="44" height="40" rx="6" fill="#d9483b"/><rect x="42" y="37" width="20" height="16" rx="3" fill="#fff4d8"/><path d="M78 44h42a8 8 0 0 1 8 8v18H78z" fill="#e9b23c"/><path d="M104 26h14v18h-14z" fill="#2a2030"/><circle cx="50" cy="74" r="10" fill="#2a2030"/><circle cx="82" cy="76" r="8" fill="#2a2030"/><circle cx="110" cy="76" r="8" fill="#2a2030"/>`,
+    truck: () => `<path d="M30 28h58v40H30z" fill="#4d9a63"/><path d="M88 40h22l16 16v12H88z" fill="#e9b23c"/><path d="M96 45h12l9 11H96z" fill="#eaf5fa"/><circle cx="52" cy="72" r="11" fill="#2a2030"/><circle cx="106" cy="72" r="11" fill="#2a2030"/>`,
+    rocket: () => `<path d="M80 8q22 20 20 50H60Q58 28 80 8z" fill="#f4f1ea"/><path d="M60 44L44 64l16 2zM100 44l16 20-16 2z" fill="#d9483b"/><circle cx="80" cy="36" r="9" fill="#3f7fb8"/><path d="M70 60h20l-10 24z" fill="#e9b23c"/>`,
+    owl: (z) => `<path d="M50 20l14 8h32l14-8v34q0 30-30 30T50 54z" fill="#7a5c9e"/><circle cx="66" cy="44" r="14" fill="#fff4e8"/><circle cx="94" cy="44" r="14" fill="#fff4e8"/><path d="M75 56h10l-5 9z" fill="#e9b23c"/>${eyes(66, 94, 44, z)}`,
+    cat: (z) => `<path d="M50 40l2-26 18 12h20l18-12 2 26q2 40-30 40T50 40z" fill="#5d6675"/><path d="M76 58h8l-4 5zM56 60l-14-3M56 66l-14 3M104 60l14-3M104 66l14 3" fill="#f3b7c0" stroke="#dfe4ea" stroke-width="2"/>${eyes(67, 93, 46, z)}`,
+  };
+  const pic = (s, z) => `<svg viewBox="0 0 160 ${z === 'wide' ? 90 : 110}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h160v110H0z" fill="${s.bg}"/><path d="M0 82q40-14 80-4t80-6v40H0z" fill="${s.gr}"/><g class="kmh-hop" >${THING[s.d](z === true)}</g></svg>`;
+  const face = (d, bg, z) => `<svg viewBox="35 0 90 90" aria-hidden="true"><path d="M0 0h160v110H0z" fill="${bg}"/>${THING[d](z)}</svg>`;
+  const SHOWS = [['Fox finds a friend', 'fox', 'animals', '#a9d8c4', '#6db08d'], ['The little red train', 'train', 'go', '#bfe0f2', '#86bf74'], ['Wanda the whale', 'whale', 'animals', '#8ccfd8', '#2f8fa3'], ['Off to the moon', 'rocket', 'go', '#3c4a80', '#8d94b8'], ['Bear bakes a cake', 'bear', 'animals', '#f6d48a', '#d99a5b'], ['Good night, owl', 'owl', 'night', '#2f3b66', '#51658f'], ['The big green truck and the very long way home', 'truck', 'go', '#f3c9a6', '#b98a63'], ['Cat on the roof', 'cat', 'night', '#e7b9c6', '#a8697f']]
+    .map(([t, d, k, bg, gr]) => ({ t, d, k, bg, gr }));
+  const KINDS = [['all', 'All', 'all', 1], ['animals', 'Animals', 'paw', 2], ['go', 'Vehicles', 'train', 3], ['song', 'Songs', 'song', 4], ['night', 'Bedtime', 'moon', 5]];
+  let kind = 'all', left = 20, playing = null, screen = 'home', pin = '', wrong = false, sent = false, last = 0, after = null, sayT;
+
+  const list = () => SHOWS.filter((s) => kind === 'all' || s.k === kind);
+  function onAim(b) {   // keep the show under the ring in view, with a piece of the next one
+    const row = $('shows'); if (b.parentNode !== row) return; last = +b.dataset.i;
+    row.scrollTo({ left: Math.max(0, b.offsetLeft - 64 - (last ? 191 : 0)), behavior: hf.reducedMotion ? 'auto' : 'smooth' });
+  }
+  function onKey(e) {
+    if (screen === 'pin' && /^\d$/.test(e.key)) { press(e.key); return true; }
+    if (screen === 'pin' && e.key === 'Backspace') { press('del'); return true; }
+    if (e.key === 'Escape') { back(); return true; }
+    return false;
+  }
+  /* The remote: arrows go to the nearest button, OK presses it. A finger or mouse takes the ring along. */
+  let cur = null;
+  const all = () => [...document.querySelectorAll('button')].filter((b) => b.getClientRects().length && !b.closest('[inert]') && getComputedStyle(b).visibility !== 'hidden');
+  function aim(b) {
+    if (!b) return;
+    cur?.classList.remove('is-cur'); cur = b; b.classList.add('is-cur');
+    if (!hf.preview && document.activeElement !== b) b.focus({ preventScroll: true });
+    onAim(b);
+  }
+  function step(dx, dy) {
+    if (!cur?.isConnected || !all().includes(cur)) return aim(all()[0]);
+    const a = cur.getBoundingClientRect(); let best = null, low = Infinity;
+    for (const b of all()) {
+      if (b === cur) continue;
+      const r = b.getBoundingClientRect();
+      const ahead = dx > 0 ? r.left - a.right : dx < 0 ? a.left - r.right : dy > 0 ? r.top - a.bottom : a.top - r.bottom;
+      const aside = dx ? Math.max(0, r.top - a.bottom, a.top - r.bottom) : Math.max(0, r.left - a.right, a.left - r.right);
+      const mid = dx ? Math.abs(r.top + r.bottom - a.top - a.bottom) / 2 : Math.abs(r.left + r.right - a.left - a.right) / 2;
+      if (ahead < -16 || (dx && aside)) continue;
+      const far = Math.max(0, ahead) + aside * 2 + mid * .3;
+      if (far < low) { low = far; best = b; }
+    }
+    aim(best);
+  }
+  document.addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (b && b !== cur) aim(b); });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (onKey(e)) return e.preventDefault();
+    if (d) { e.preventDefault(); step(...d); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) (cur?.isConnected ? cur : all()[0])?.click(); }
+  });
+
+  function draw() {
+    $('home').inert = screen !== 'home'; $('full').hidden = screen !== 'play'; $('mid').hidden = !['pin', 'adult', 'over', 'off'].includes(screen);
+    tick();
+  }
+  function tick() { $('left').textContent = left === 1 ? '1 minute left' : `${left} minutes left`; $('pie').style.setProperty('--left', left / DAY); }
+  function fill() {
+    $('kinds').innerHTML = KINDS.map(([k, n, i, c]) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}" style="--c:var(--c${c})">${icon(I[i])}${n}</button>`).join('');
+    $('shows').innerHTML = list().map((s, i) => `<button type="button" class="kmh-show" data-i="${i}" title="${s.t}"><span class="kmh-pic">${pic(s)}</span><b>${s.t}</b></button>`).join('')
+      || `<div class="kmh-none"><span class="kmh-face">${face('bear', '#f6d48a')}</span><span><b>No songs yet</b>A grown-up can add some.</span></div>`;
+    $('shows').scrollLeft = 0; last = 0;
+  }
+  function home() { screen = 'home'; playing = null; draw(); aim($('shows').querySelector(`[data-i="${last}"]`) || $('kinds').firstChild); }
+  function play(s) {
+    if (!left) return over(); playing = s; screen = 'play';
+    $('full').innerHTML = `<div class="kmh-pic">${pic(s, 'wide')}</div><div class="kmh-say" id="say" hidden></div><div class="kmh-bar"><button type="button" class="kmh-big" data-do="home">${icon(I.home)}All shows</button></div>`;
+    draw(); aim($('full').querySelector('button')); hf.announce('Playing ' + s.t);
+  }
+  function say(t) { const s = $('say'); hf.announce(t); if (!s) return; s.textContent = t; s.hidden = false; clearTimeout(sayT); sayT = setTimeout(() => { s.hidden = true; }, 3500); }
+  function mid(c, h) { $('mid').style.setProperty('--c', `var(--c${c})`); $('mid').innerHTML = h; draw(); }
+  function over() {
+    screen = 'over'; playing = null;
+    mid(5, `<div class="kmh-pic">${pic({ d: 'bear', bg: '#2f3b66', gr: '#51658f' }, true)}</div><div><h2>TV time is over for today</h2><p>See you tomorrow, Mia.</p><button type="button" class="kmh-big" data-do="ask">${icon(I.lock)}Ask a grown-up</button></div>`);
+    aim($('mid').querySelector('button')); hf.announce('TV time is over for today');
+  }
+  function ask() { after = screen === 'over' ? over : home; screen = 'pin'; pin = ''; wrong = false; sent = false; pad(); aim($('mid').querySelector('[data-n="5"]')); hf.announce('For grown-ups. Enter your PIN.'); }
+  function pad() {
+    const had = cur?.dataset.n;
+    mid(1, `<div><h2>For grown-ups</h2><p id="hint" role="status">${wrong ? 'That is not the PIN. Try again.' : sent ? `Message to your phone: the PIN is ${PIN}.` : 'Enter your PIN to add time or to leave kids mode.'}</p><div class="kmh-dots" role="img" aria-label="${pin.length} of 4 numbers">${[0, 1, 2, 3].map((i) => `<i class="${i < pin.length ? 'is-in' : ''}"></i>`).join('')}</div><button type="button" class="kmh-big" data-do="sent">Forgot the PIN?</button></div>
+      <div class="kmh-pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button type="button" data-n="${n}">${n}</button>`).join('')}<button type="button" class="is-word" data-do="back">Back</button><button type="button" data-n="0">0</button><button type="button" class="is-word" data-n="del">Delete</button></div>`);
+    if (had) aim($('mid').querySelector(`[data-n="${had}"]`));
+  }
+  function press(n) {
+    pin = n === 'del' ? pin.slice(0, -1) : (pin + n).slice(0, 4); wrong = false;
+    if (pin.length < 4) return pad();
+    if (pin === PIN) return adult();
+    pin = ''; wrong = true; pad(); hf.announce('That is not the PIN. Try again.');
+  }
+  function adult() {
+    screen = 'adult';
+    mid(1, `<div><h2>${left ? `Mia has ${left} minutes left` : 'Mia has no time left today'}</h2><p>She can watch ${DAY} minutes a day.</p></div><div class="kmh-stack"><button type="button" class="kmh-big" data-more="15">15 more minutes</button><button type="button" class="kmh-big" data-more="30">30 more minutes</button><button type="button" class="kmh-big" data-do="off">Leave kids mode</button><button type="button" class="kmh-big" data-do="back">Back</button></div>`);
+    aim($('mid').querySelector('button')); hf.announce(left ? `Mia has ${left} minutes left` : 'Mia has no time left today');
+  }
+  function off() { screen = 'off'; mid(1, `<div><h2>Kids mode is off</h2><p>Your own home screen opens here, with all apps.</p><button type="button" class="kmh-big" data-do="home">Start kids mode for Mia</button></div><div class="kmh-pic">${pic({ d: 'owl', bg: '#a9d8c4', gr: '#6db08d' })}</div>`); aim($('mid').querySelector('button')); hf.announce('Kids mode is off'); }
+  function back() {   // Back never leaves kids mode
+    if (screen === 'play') home(); else if (screen === 'pin' || screen === 'adult') (after === over && !left ? over : home)();
+    else if (screen === 'home') { last = 0; aim($('shows').querySelector('button') || $('kinds').firstChild); }
+  }
+  $('app').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.i) play(list()[d.i]);
+    else if (d.kind) { kind = d.kind; fill(); aim($('kinds').querySelector(`[data-kind="${kind}"]`)); hf.announce(list().length ? `${list().length} shows` : 'No songs yet'); }
+    else if (d.n) press(d.n);
+    else if (d.more) { left = Math.min(DAY, left + +d.more); home(); hf.announce(`${left} minutes left`); }
+    else if (b.id === 'adult' || d.do === 'ask') ask();
+    else if (d.do === 'sent') { sent = true; wrong = false; pad(); aim($('mid').querySelector('[data-n="5"]')); }
+    else if (d.do === 'off') off(); else if (d.do === 'back') back(); else if (d.do === 'home') (left ? home : over)();
+  });
+  hf.on('voice', (t) => { const w = t.toLowerCase(), s = SHOWS.find((x) => x.t.toLowerCase().includes(w) || w.includes(x.t.toLowerCase()) || w.includes(x.d)); if (s && (screen === 'home' || screen === 'play')) play(s); });
+  setInterval(() => {   // while a show plays, a minute takes a second
+    if (hf.paused || screen !== 'play' || hf.preview) return; left--; tick();
+    if (left === 5) say('5 minutes left'); if (left === 1) say('Last minute'); if (left <= 0) { left = 0; tick(); over(); }
+  }, 1000);
+
+  $('face').innerHTML = face('cat', '#f6d48a'); $('adult').innerHTML = icon(I.lock) + 'Grown-ups';
+  fill(); home();
+  if (hf.preview && !hf.reducedMotion) { let i = 0; aim($('shows').children[1]); setInterval(() => { if (!hf.paused) aim($('shows').children[1 + (++i % 4)]); }, 2600); }
+})();
+</script>
+</body>
+</html>

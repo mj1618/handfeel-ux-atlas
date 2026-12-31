@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV PIN pad</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Only for this demo: the two ways, and the PIN that is right. */
+  .demo { position: fixed; left: 64px; right: 64px; top: 32px; z-index: 5; display: flex; align-items: center; justify-content: space-between; color: var(--text-muted); font-size: 24px; pointer-events: none; }
+  .demo div { display: flex; gap: 4px; padding: 5px; border-radius: 14px; background: var(--surface-2); pointer-events: auto; }
+  .demo button { height: 50px; padding: 0 20px; border: 0; border-radius: 10px; background: none; color: var(--text-muted); font-size: 24px; cursor: pointer; }
+  .demo [aria-pressed=true] { background: var(--surface); color: var(--text); font-weight: 650; } .demo button:focus-visible { outline: 0; background: var(--accent); color: var(--on-accent); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tpp { position: relative; display: flex; flex-direction: column; align-items: center; height: 100%; min-height: 720px; padding-top: 94px; overflow: hidden; background: var(--bg); font-size: 26px; line-height: 34px; text-align: center; user-select: none; -webkit-user-select: none; }
+  .tpp [hidden] { display: none !important; } .tpp button { border: 0; cursor: pointer; } .tpp button:focus, .tpp [role=spinbutton]:focus { outline: none; }
+  .tpp h1 { margin: 0; font-family: var(--font-display); font-size: 42px; line-height: 50px; }
+  .tpp-note { margin: 4px 0 0; min-height: 34px; color: var(--text-muted); } .tpp-note.is-bad { color: var(--bad); font-weight: 650; }
+  .tpp-boxes { display: flex; gap: 16px; margin: 14px 0 20px; } .tpp-boxes i { display: grid; place-items: center; width: 72px; height: 80px; border: 4px solid var(--border); border-radius: 14px; background: var(--surface); font-style: normal; font-size: 44px; font-weight: 700; } .tpp-boxes .is-next { border-color: var(--text); }
+  .tpp-dot::before { content: ""; display: block; width: 24px; height: 24px; border-radius: 50%; background: var(--text); }
+  .is-no { animation: tpp-no 360ms; } @keyframes tpp-no { 20%, 60% { transform: translateX(-14px); } 40%, 80% { transform: translateX(14px); } }
+  .tpp-pad { display: grid; grid-template-columns: repeat(3, 132px); gap: 12px; } .is-wait .tpp-pad, .is-wait .tpp-cols { opacity: .3; pointer-events: none; }
+  .tpp-key { min-height: 70px; padding: 0 24px; border-radius: 16px; background: var(--surface-2); font-size: 40px; font-weight: 650; } .tpp-key.is-word { padding: 0; font-size: 26px; }
+  .tpp-text { margin-top: 14px; min-height: 48px; padding: 0 22px; border-radius: 14px; background: none; color: var(--text-muted); font-size: 26px; }
+  .tpp .is-on { background: var(--accent); color: var(--on-accent); transform: scale(1.08); } .tpp .is-press { transform: scale(.98); }
+
+  /* Digit columns: only the one in use shows its neighbours. */
+  .tpp-cols { display: flex; gap: 20px; margin: 20px 0 26px; }
+  .tpp-col { display: grid; grid-template-rows: 88px 108px 88px; width: 116px; border-radius: 20px; }
+  .tpp-col > button { background: none; font-size: 36px; color: var(--text-muted); visibility: hidden; border-radius: 20px; }
+  .tpp-col > b { display: grid; place-items: center; border: 4px solid var(--border); border-radius: 18px; background: var(--surface); font-size: 60px; font-variant-numeric: tabular-nums; }
+  .tpp-col.is-now { background: var(--surface-2); } .tpp-col.is-now > button { visibility: visible; } .tpp-col.is-now > b { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+  .tpp-col small { display: block; font-size: 24px; line-height: 24px; }
+  .tpp-face { width: 150px; height: 150px; margin: 70px 0 26px; }
+  .tpp-face + h1 { margin-bottom: 30px; } .tpp-wide { min-width: 330px; min-height: 80px; font-size: 30px; }
+  @media (prefers-reduced-motion: reduce) { .is-no { animation: none; } .tpp .is-on, .tpp .is-press { transform: none; } }
+</style>
+<main class="tpp" id="tpp">
+  <section id="ask" aria-labelledby="h" style="display:contents"><h1 id="h">Enter Anna’s PIN</h1><p class="tpp-note" id="note"></p>
+    <div class="tpp-boxes" id="boxes" role="img"></div><div class="tpp-pad" id="pad"></div>
+    <div class="tpp-cols" id="cols"></div><button type="button" class="tpp-key tpp-wide" id="next"></button>
+    <button type="button" class="tpp-text" id="forgot">Forgot PIN?</button></section>
+  <section id="out" hidden><svg class="tpp-face" viewBox="0 0 150 150" aria-hidden="true"><rect width="150" height="150" rx="30" style="fill:color-mix(in oklab,var(--c5) 30%,var(--surface))"/><circle cx="75" cy="60" r="29" fill="var(--c5)"/><path d="M22 150a53 48 0 0 1 106 0z" fill="var(--c5)"/></svg><h1 id="outh"></h1><button type="button" class="tpp-key tpp-wide" id="outb"></button></section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), root = $('tpp');
+  const PIN = '1234', LEN = 4, TRIES = 5, REST = 30, SAY = 'Four digits';
+  let way = 'pad', typed = '', cols = [0, 0, 0, 0], col = 0, set = 0, tries = TRIES, until = 0, peek = 0, on = null, open = true, busy = false, tick;
+  const ring = (el) => { if (!el) return; if (on) on.classList.remove('is-on'); on = el; if (!el.closest('#cols')) el.classList.add('is-on'); if (!hf.preview) el.focus({ preventScroll: true }); };
+  const note = (t, bad) => { $('note').textContent = t; $('note').classList.toggle('is-bad', !!bad); };
+
+  $('pad').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 'Delete', 0].map((k) => `<button type="button" class="tpp-key${k === 'Delete' ? ' is-word' : ''}" data-k="${k}">${k}</button>`).join('');
+  $('cols').innerHTML = [0, 1, 2, 3].map((i) => `<div class="tpp-col" data-c="${i}" role="spinbutton" tabindex="-1" aria-valuemin="0" aria-valuemax="9" aria-label="Digit ${i + 1} of 4"><button type="button" tabindex="-1" aria-hidden="true" data-d="-1"></button><b></b><button type="button" tabindex="-1" aria-hidden="true" data-d="1"></button></div>`).join('');
+
+  /* A digit shows for a moment, so that a wrong press is seen, and then turns into a dot. */
+  function boxes() {
+    const show = Date.now() < peek ? typed.length - 1 : -1;
+    $('boxes').innerHTML = [0, 1, 2, 3].map((i) => `<i class="${i === typed.length ? 'is-next' : ''}">${i === show ? typed[i] : i < typed.length ? '<span class="tpp-dot"></span>' : ''}</i>`).join('');
+    $('boxes').setAttribute('aria-label', `${typed.length} of ${LEN} digits`);
+  }
+  function columns() {
+    [...$('cols').children].forEach((c, i) => {
+      const now = i === col && !until, [up, b, down] = c.children, v = cols[i]; c.classList.toggle('is-now', now); c.setAttribute('aria-valuenow', v);
+      c.setAttribute('aria-valuetext', now ? String(v) : i < set ? 'entered' : 'empty');
+      up.innerHTML = `<small>▲</small>${(v + 9) % 10}`; down.innerHTML = `${(v + 1) % 10}<small>▼</small>`; b.innerHTML = now ? v : i < set ? '<span class="tpp-dot"></span>' : '–';
+    });
+    $('next').textContent = col < LEN - 1 ? 'Next digit' : 'Done';
+  }
+  const start = () => { typed = ''; cols = [0, 0, 0, 0]; col = set = 0; peek = 0; boxes(); columns(); };
+  const home = () => ring(way === 'pad' ? $('pad').querySelector('[data-k="5"]') : $('cols').children[col]);
+
+  function digit(d) {
+    if (busy || until || !open || typed.length === LEN) return;
+    if (way === 'cols') { cols[col] = +d; return step(); }
+    typed += d; peek = Date.now() + 700; boxes(); setTimeout(boxes, 720); if ($('note').classList.contains('is-bad')) note(SAY);
+    if (typed.length === LEN) { busy = true; setTimeout(check, 420); } else hf.announce(`${typed.length} of ${LEN}`);
+  }
+  function del() { if (busy || until) return; if (way === 'pad') { typed = typed.slice(0, -1); peek = 0; boxes(); } else move(-1); }
+  function move(n) { col = Math.max(0, Math.min(LEN - 1, col + n)); if (n < 0) set = Math.min(set, col); columns(); ring($('cols').children[col]); }
+  function turn(n) { if (busy || until) return; cols[col] = (cols[col] + n + 10) % 10; columns(); if ($('note').classList.contains('is-bad')) note(SAY); }
+  function step() { if (busy || until) return; set = col + 1; if (col < LEN - 1) return move(1); typed = cols.join(''); busy = true; columns(); setTimeout(check, 300); }
+
+  function check() {
+    busy = false; if (!open) return;
+    if (typed === PIN) { tries = TRIES; return leave('Hello Anna', 'Lock again'); }
+    tries--; start(); const n = way === 'pad' ? $('boxes') : $('cols'); n.classList.remove('is-no'); void n.offsetWidth; n.classList.add('is-no');
+    if (!tries) { until = Date.now() + REST * 1000; return rest(); }
+    const t = `Wrong PIN. ${tries} ${tries === 1 ? 'try' : 'tries'} left.`; note(t, true); hf.announce(t); home();
+  }
+  function rest() { // too many wrong tries; closing and opening again does not shorten it
+    clearInterval(tick); root.classList.add('is-wait'); columns(); ring($('forgot'));
+    const show = () => { const s = Math.ceil((until - Date.now()) / 1000); if (s > 0) return note(`Too many wrong tries. Try again in ${s} s.`, true); clearInterval(tick); until = 0; tries = TRIES; root.classList.remove('is-wait'); note(SAY); columns(); if (open) { home(); hf.announce('You can try again'); } };
+    show(); hf.announce($('note').textContent); tick = setInterval(show, 500);
+  }
+  function leave(h, b) { open = false; $('ask').style.display = 'none'; $('out').hidden = false; $('outh').textContent = h; $('outb').textContent = b; start(); ring($('outb')); hf.announce(h); }
+  function enter() { open = true; $('out').hidden = true; $('ask').style.display = 'contents'; $('forgot').textContent = 'Forgot PIN?'; note(SAY); start(); if (until) rest(); else home(); }
+  function forgot() { $('forgot').textContent = 'On your phone: Account, Anna, Change PIN'; hf.announce($('forgot').textContent); }
+  root.way = (w) => { way = w; busy = false; for (const [id, p] of [['boxes', 'pad'], ['pad', 'pad'], ['cols', 'cols'], ['next', 'cols']]) $(id).hidden = w !== p; enter(); };
+
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'), c = e.target.closest('.tpp-col');
+    if (c) { if (+c.dataset.c < col) move(c.dataset.c - col); else if (+c.dataset.c === col && b) turn(+b.dataset.d); if (!until) ring($('cols').children[col]); return; }
+    if (!b) return; ring(b); if (b.dataset.k) { if (b.dataset.k === 'Delete') del(); else digit(b.dataset.k); } else if (b.id === 'next') step(); else if (b.id === 'forgot') forgot(); else enter();
+  });
+  root.addEventListener('focusin', (e) => { const b = e.target.closest('button,[role=spinbutton]'); if (b && b !== on && !b.closest('.tpp-col button')) ring(b); });
+
+  const GRID = [['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9'], ['Delete', '0', '0']];
+  addEventListener('keydown', (e) => {
+    const k = e.key, f = document.activeElement; if (e.ctrlKey || e.metaKey || e.altKey || (f !== document.body && !root.contains(f))) return;
+    if (/^\d$/.test(k)) { e.preventDefault(); if (!e.repeat) digit(k); return; }
+    if (k === 'Backspace') { e.preventDefault(); return del(); }
+    if (k === 'Escape') { e.preventDefault(); if (open) leave('Anna’s profile is locked', 'Enter PIN'); return; }
+    if (k === 'Enter' || k === ' ') { if (e.repeat) return e.preventDefault(); if (on && on.dataset.c) { e.preventDefault(); step(); } else if (on) { e.preventDefault(); on.classList.add('is-press'); setTimeout((n) => n.classList.remove('is-press'), 110, on); on.click(); } return; }
+    if (!/^Arrow/.test(k)) return; e.preventDefault(); if (!open) return;
+    if (until) return ring($('forgot'));
+    const x = { ArrowLeft: -1, ArrowRight: 1 }[k] || 0, y = { ArrowUp: -1, ArrowDown: 1 }[k] || 0;
+    if (way === 'cols') {
+      if (on && on.dataset.c) { if (y) turn(y); else if (x > 0) { if (col < LEN - 1) { set = col + 1; move(1); } else ring($('next')); } else if (col) move(-1); }
+      else if (on === $('next')) { if (y < 0 || x) home(); else ring($('forgot')); } else if (y < 0) ring($('next')); return;
+    }
+    if (on === $('forgot')) { if (y < 0) ring($('pad').querySelector('[data-k="0"]')); return; }
+    const v = on.dataset.k, r = GRID.findIndex((g) => g.includes(v)), c = GRID[r].indexOf(v);
+    if (r + y > 3) return ring($('forgot')); if (r + y < 0) return;
+    ring($('pad').querySelector(`[data-k="${GRID[r + y][Math.max(0, Math.min(2, c + x))]}"]`));
+  });
+  hf.on('voice', () => { if (open) hf.announce('A PIN is not taken by voice. Others would hear it.'); });
+
+  root.way('pad');
+  if (hf.preview) {
+    typed = '12'; boxes(); ring($('pad').querySelector('[data-k="6"]'));
+    if (!hf.reducedMotion) { let n = 0; const path = [['5'], ['4'], ['1', 1], ['2', 1], ['5'], ['6', 1], ['6', 0, 1]]; setInterval(() => { if (hf.paused) return; const [k, hit, clear] = path[n++ % 7]; if (clear) typed = '1'; ring($('pad').querySelector(`[data-k="${k}"]`)); if (hit && typed.length < 3) { typed += k; peek = Date.now() + 700; setTimeout(boxes, 720); } boxes(); }, 900); }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="demo" id="demo"><div role="group" aria-label="Ways to enter a PIN"><button type="button" data-w="pad" aria-pressed="true">Number pad</button><button type="button" data-w="cols" aria-pressed="false">Digit columns</button></div><span>Try 1234</span></div>
+<script>
+(() => {
+  const demo = document.getElementById('demo'), tpp = document.getElementById('tpp'), all = [...demo.querySelectorAll('button')];
+  if (hf.preview) { demo.remove(); return; }
+  all.forEach((b) => { b.onclick = () => { all.forEach((o) => o.setAttribute('aria-pressed', o === b)); tpp.way(b.dataset.w); }; });
+})();
+</script>
+</body>
+</html>

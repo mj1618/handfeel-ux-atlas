@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree output in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface-2); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .try button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; cursor: pointer; }
+  .try button:hover { border-color: var(--text-muted); } .try button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .try .gap { width: 14px; } [data-preview] .try { display: none; } @media (max-width: 600px) { .try { padding: 8px 12px; } .try button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tro { flex: 1; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--bg); color: var(--text); font: 17px/26px var(--font-mono); font-variant-ligatures: none; }
+  .tro-cmd { margin-bottom: 6px; } .tro-cmd b { color: var(--accent); }
+  .tro-tree { outline: 0; }
+  .tro-row { display: flex; white-space: pre; }
+  .tro-line { flex: none; color: var(--text-muted); } /* the branches stay quiet, the names are what is read */
+  .tro-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .tro-row.is-dir .tro-name { color: var(--accent); font-weight: 700; }
+  .tro-note { flex: none; padding-left: 2ch; color: var(--text-muted); } .tro-note.is-bad { color: var(--bad); } .tro-row.is-more .tro-name { color: var(--text-muted); }
+  .tro-sum { margin-top: 8px; color: var(--text-muted); }
+  .tro[data-way=fold] .tro-row { cursor: pointer; } .tro[data-way=fold] .tro-row:hover { background: var(--surface-2); }
+  .tro[data-way=fold] .tro-row.is-cur { background: color-mix(in srgb, var(--accent) 18%, var(--bg)); } .tro[data-way=fold] .tro-row.is-cur :is(.tro-name, .tro-line, .tro-note) { color: var(--text); } .tro-tree:focus-visible .tro-row.is-cur { box-shadow: inset 3px 0 var(--accent); }
+  .tro-sum b { color: var(--text); }
+  @media (max-width: 600px) { .tro { padding: 14px 12px; font-size: 14px; line-height: 24px; } .tro[data-way=fold] .tro-row { line-height: 40px; } }
+</style>
+<main class="tro" id="tro" data-way="print">
+  <div class="tro-cmd"><b aria-hidden="true">$</b> <span id="cmd"></span></div>
+  <div class="tro-tree" id="tree" aria-label="Folders and files in shop"></div>
+  <div class="tro-sum" id="sum"></div>
+</main>
+<!-- handfeel:component:end -->
+<div class="try"><span>Levels</span> <button data-deep="1">1</button><button data-deep="2">2</button><button data-deep="9">All</button><span class="gap"></span><span>Show it</span> <button data-way="print">Printed</button><button data-way="fold">Open and close</button><span class="gap"></span><button id="ascii" aria-pressed="false">Plain characters</button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), root = $('tro'), box = $('tree'), esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const d = (name, kids, extra) => ({ name, kids, ...extra }), LIMIT = 3;
+  const DATA = d('shop', [
+    d('customers', ['bennett-dental.txt', 'featherstonehaugh-wojciechowska-and-partners-architects-limited.txt', 'harbour-cafe.txt']),
+    d('images', Array.from({ length: 240 }, (_, i) => `product-${String(i + 1).padStart(3, '0')}.jpg`)),
+    d('invoices', [d('2025', ['december.pdf', 'november.pdf']), d('2026', ['december.pdf', 'november.pdf', 'october.pdf']), d('drafts', [])]),
+    d('payroll', [], { locked: true }), 'prices.csv', 'readme.txt']);
+  let way = 'print', deep = 2, ascii = false, cur = 0, rows = []; const open = new Set(), all = new Set(); /* all: big folders shown in full */
+  const count = (n) => n === 1 ? '1 file' : `${n} files`;
+  /* Every row carries the branches of its parents: a line where more follows below, blanks where nothing does. */
+  function build() {
+    rows = []; const L = ascii ? ['|-- ', '`-- ', '|   ', '    '] : ['├── ', '└── ', '│   ', '    '];
+    (function walk(node, path, before, level, last) {
+      const dir = typeof node !== 'string', name = dir ? node.name : node, isOpen = dir && !node.locked && (way === 'fold' ? open.has(path) : level < deep);
+      const n = dir ? node.kids.length : 0, line = level ? before + L[last ? 1 : 0] : '';
+      rows.push({ line, name: name + (dir ? '/' : ''), path, dir, level, isOpen, locked: dir && node.locked, note: !dir ? '' : node.locked ? 'you may not open this' : !n ? 'empty' : isOpen ? '' : `${n} inside` });
+      if (!isOpen) return; const next = level ? before + L[last ? 3 : 2] : '';
+      const cut = n > LIMIT + 3 && !all.has(path), kids = cut ? node.kids.slice(0, LIMIT) : node.kids;
+      kids.forEach((k, i) => walk(k, path + '/' + (k.name || k), next, level + 1, !cut && i === n - 1));
+      if (cut) rows.push({ line: next + L[1], name: `${n - LIMIT} more files`, path: path + '/+', more: path, level: level + 1, note: '' });
+    })(DATA, 'shop', '', 0, true);
+  }
+  function total(node) { return node.kids.reduce((t, k) => { if (typeof k === 'string') t[1]++; else { const s = total(k); t[0] += s[0] + 1; t[1] += s[1]; } return t; }, [0, 0]); }
+  function draw() {
+    build(); cur = Math.max(0, Math.min(cur, rows.length - 1)); const fold = way === 'fold'; root.dataset.way = way;
+    $('cmd').textContent = 'tree shop' + (fold ? ' --browse' : deep < 9 ? ` --levels ${deep}` : '') + (ascii ? ' --ascii' : '');
+    box.setAttribute('role', fold ? 'tree' : 'list'); if (fold) { box.tabIndex = 0; box.setAttribute('aria-activedescendant', 't' + cur); } else { box.removeAttribute('tabindex'); box.removeAttribute('aria-activedescendant'); }
+    box.innerHTML = rows.map((r, i) => `<div class="tro-row${r.dir ? ' is-dir' : ''}${r.more ? ' is-more' : ''}${fold && i === cur ? ' is-cur' : ''}" id="t${i}" data-i="${i}" role="${fold ? 'treeitem' : 'listitem'}" aria-level="${r.level + 1}"${fold ? ` aria-selected="${i === cur}"${r.dir && !r.locked ? ` aria-expanded="${r.isOpen}"` : ''}` : ''}><span class="tro-line" aria-hidden="true">${r.line}${fold ? r.dir && !r.locked ? (ascii ? (r.isOpen ? '- ' : '+ ') : r.isOpen ? '▾ ' : '▸ ') : '' : ''}</span><span class="tro-name" title="${esc(r.name)}">${esc(r.name)}</span>${r.note ? `<span class="tro-note${r.locked ? ' is-bad' : ''}">${r.note}</span>` : ''}</div>`).join('');
+    const t = total(DATA); $('sum').innerHTML = fold ? '<b>↑↓</b> move   <b>→</b> open   <b>←</b> close' : `${t[0]} folders, ${count(t[1])}`; $('sum').style.whiteSpace = 'pre-wrap';
+    if (fold) box.querySelector('.is-cur')?.scrollIntoView({ block: 'nearest' });
+  }
+  function go(key) {
+    const r = rows[cur];
+    if (key === 'ArrowDown') cur++; else if (key === 'ArrowUp') cur--; else if (key === 'Home') cur = 0; else if (key === 'End') cur = rows.length - 1;
+    else if (r.more && (key === 'ArrowRight' || key === 'Enter' || key === ' ')) all.add(r.more);
+    else if (key === 'ArrowRight') { if (r.dir && !r.locked) { if (r.isOpen) cur++; else open.add(r.path); } }
+    else if (key === 'ArrowLeft') { if (r.dir && r.isOpen && r.level) { open.delete(r.path); all.delete(r.path); } else for (let i = cur; i >= 0; i--) if (rows[i].level < r.level) { cur = i; break; } }
+    else if (key === 'Enter' || key === ' ') { if (r.dir && !r.locked) { if (r.isOpen) { open.delete(r.path); all.delete(r.path); } else open.add(r.path); } }
+    else return false;
+    draw(); return true;
+  }
+  addEventListener('keydown', (e) => { if (way !== 'fold' || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('.try')) return; if (go(e.key)) e.preventDefault(); });
+  box.addEventListener('click', (e) => { const r = e.target.closest('.tro-row'); if (way !== 'fold' || !r) return; cur = +r.dataset.i; go('Enter'); });
+  const press = () => document.querySelectorAll('.try button').forEach((b) => { if (b.dataset.deep) { b.setAttribute('aria-pressed', way === 'print' && +b.dataset.deep === deep); } if (b.dataset.way) b.setAttribute('aria-pressed', b.dataset.way === way); });
+  function set(w) { way = w; if (w === 'fold') { open.clear(); all.clear(); open.add('shop').add('shop/invoices'); cur = 0; } press(); draw(); root.scrollTop = 0; }
+  document.querySelectorAll('.try [data-deep]').forEach((b) => b.onclick = () => { deep = +b.dataset.deep; set('print'); });
+  document.querySelectorAll('.try [data-way]').forEach((b) => b.onclick = (e) => { set(b.dataset.way); if (way === 'fold' && e.detail) box.focus({ preventScroll: true }); });
+  $('ascii').onclick = (e) => { ascii = !ascii; $('ascii').setAttribute('aria-pressed', ascii); draw(); if (way === 'fold' && e.detail) box.focus({ preventScroll: true }); };
+  set('print');
+  if (hf.preview) { const steps = [() => { deep = 1; set('print'); }, () => { deep = 2; set('print'); }, () => {}]; let i = 0; setInterval(() => { if (!hf.paused) steps[i++ % 3](); }, 2400); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice slot filling</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Only for this demo: the switch, and the person in the room */
+  body { display: flex; flex-direction: column; min-height: 480px; overflow-x: hidden; }
+  .dm-top { flex: none; display: flex; justify-content: space-between; gap: 12px; margin: 14px 32px 0; } .dm-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 30px; background: var(--surface-2); }
+  .dm-top button, .dm-you button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 24px; background: none; font-size: 17px; white-space: nowrap; cursor: pointer; }
+  .dm-tabs button[aria-pressed="true"] { background: var(--surface); font-weight: 650; box-shadow: 0 0 0 1px var(--border); }
+  .dm-you { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 32px 14px; border-top: 1px solid var(--border); background: var(--surface-2); }
+  .dm-you b { flex: none; font-size: 16px; font-weight: 600; } .dm-you button { flex: none; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 16px; }
+  .dm-you input { flex: 1 1 130px; min-width: 0; min-height: 48px; padding: 0 16px; border: 1px solid var(--text-muted); border-radius: 24px; background: var(--surface); font-size: 16px; } .dm-you input::placeholder { color: var(--text-muted); opacity: 1; }
+  .dm-top button:focus-visible, .dm-you :focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  [data-preview] .dm-you { display: none; }
+  @media (max-width: 640px) { .dm-top { margin: 12px 16px 0; flex-wrap: wrap; } .dm-top button { padding: 0 13px; font-size: 16px; } .dm-you { flex-wrap: wrap; padding: 10px 16px 14px; } .dm-you button { max-width: 100%; white-space: normal; } }
+</style>
+</head>
+<body>
+<div class="dm-top"><div class="dm-tabs" role="group" aria-label="How much is said at once"><button type="button" data-k="none" aria-pressed="true">Says little</button><button type="button" data-k="some" aria-pressed="false">Says some</button><button type="button" data-k="all" aria-pressed="false">Says it all</button></div></div>
+<!-- handfeel:component:start -->
+<style>
+.vsf { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 268px; gap: 32px; align-items: center; padding: 6px 32px 12px; } .vsf [hidden] { display: none !important; }
+  .vsf-you { margin: 0 0 8px; font-size: 19px; line-height: 26px; color: var(--text-muted); overflow-wrap: anywhere; } .vsf h2 { margin: 0; font-size: 44px; line-height: 50px; letter-spacing: -.015em; outline: 0; text-wrap: balance; }
+  .vsf-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; } .vsf-acts button { min-width: 64px; min-height: 60px; padding: 0 20px; border: 0; border-radius: 30px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); font-size: 21px; font-weight: 600; cursor: pointer; } .vsf-acts .is-main { background: var(--accent); color: var(--on-accent); box-shadow: none; padding: 0 30px; }
+  /* the slip: what is known, and what is still open */
+  .vsf-slip { position: relative; padding: 14px 10px 12px; border-radius: 6px 6px 18px 18px; background: var(--surface); box-shadow: var(--shadow); } .vsf-slip h3 { margin: 0 12px 8px; padding-bottom: 10px; border-bottom: 2px dashed var(--border); font-size: 19px; line-height: 26px; }
+  .vsf-slip button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 64px; padding: 4px 12px; border: 0; border-radius: 12px; background: none; font-size: 18px; text-align: left; cursor: pointer; } .vsf-slip button span { color: var(--text-muted); } .vsf-slip b { font-size: 25px; font-weight: 650; }
+  .vsf-slip .is-asked { background: color-mix(in srgb, var(--accent) 12%, transparent); box-shadow: inset 0 0 0 2px var(--accent); } .vsf-slip .is-open b { width: 74px; height: 32px; border-radius: 8px; border: 2px dashed var(--text-muted); } .vsf-slip button.is-new b { animation: vsf-in var(--dur-3) var(--ease-out); } @keyframes vsf-in { from { transform: translateX(-24px); opacity: 0; } }
+  .vsf-slip.is-booked h3::after { content: "Booked"; float: right; color: var(--good); } .is-booked button { cursor: default; }
+  .vsf button:focus-visible { outline: 4px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 640px) { .vsf { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 24px; padding: 16px; } .vsf h2 { font-size: 34px; line-height: 40px; } }
+  @media (prefers-reduced-motion: reduce) { .vsf-slip button.is-new b { animation: none; } }
+</style>
+<main class="vsf" id="vsf"><div><p class="vsf-you" id="vsf-you"></p><h2 id="vsf-ask" tabindex="-1"></h2><div class="vsf-acts" id="vsf-acts"></div></div>
+  <section class="vsf-slip" id="vsf-slip" aria-label="Your table"><h3>Table</h3><button type="button" data-s="people"><span>People</span><b></b></button><button type="button" data-s="day"><span>Day</span><b></b></button><button type="button" data-s="time"><span>Time</span><b></b></button></section></main>
+<script>
+(() => {
+const $ = (i) => document.getElementById('vsf-' + i), root = document.getElementById('vsf'), SLOTS = ['people', 'day', 'time'], DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const N = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, twenty: 20 }, W = '(\\d{1,2}|' + Object.keys(N).join('|') + ')', num = (s) => N[s.toLowerCase()] ?? +s;
+  const clock = (m) => Math.floor(m / 60) - 12 + ':' + String(m % 60).padStart(2, '0'), on = (d) => /^To/.test(d) ? d.toLowerCase() : 'on ' + d, FULL = { 'Saturday 1200': true };
+  let have, asking, state, fresh = [], phr = [];
+  const btn = (t, fn, cls = '') => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = t; b.onclick = fn; return b; };
+  /* What was understood goes into the question: "What time on Friday?" */
+  const question = { people: () => 'For how many people?', day: () => 'Which day?', time: () => 'What time ' + on(have.day ?? 'today') + '?' };
+  const quick = { people: () => [2, 3, 4, 5, 6].map((n) => [String(n), n]), day: () => ['Today', 'Tomorrow', 'Friday', 'Saturday'].map((d) => [d, d]), time: () => [1080, 1110, 1140, 1170, 1200].filter((m) => !FULL[have.day + ' ' + m]).map((m) => [clock(m), m]) };
+  const SAY = { people: ['Four', 'Two, on Saturday'], day: ['Friday', 'Tomorrow at seven'], time: ['At seven', 'Half past six'] };
+  function show(line, head, acts, say) {
+    const held = root.contains(document.activeElement), slot = document.activeElement?.dataset?.s; $('you').textContent = line; $('ask').textContent = head; $('acts').replaceChildren(...acts); phr = say; $('slip').classList.toggle('is-booked', state === 'booked');
+    for (const b of $('slip').querySelectorAll('button')) { const s = b.dataset.s, v = have[s]; b.className = [v === undefined && 'is-open', asking === s && state === 'ask' && 'is-asked', fresh.includes(s) && 'is-new'].filter(Boolean).join(' '); b.querySelector('b').textContent = v === undefined ? '' : s === 'time' ? clock(v) : v; b.disabled = state === 'booked' || state === 'off'; b.setAttribute('aria-label', { people: 'People', day: 'Day', time: 'Time' }[s] + ': ' + (v === undefined ? 'still open' : (s === 'time' ? clock(v) : v) + ', change')); }
+    fresh = []; if (held && !hf.preview) ($('acts').querySelector('button') ?? $('ask')).focus({ preventScroll: true }); hf.announce((/^You:/.test(line) ? '' : line + ' ') + head); window.voicePiece?.changed?.();
+  }
+  function next(line = '') {
+    state = 'ask';
+    if (have.people > 8) { delete have.people; line = 'The largest table seats 8.'; } if (have.time !== undefined && (have.time < 1020 || have.time > 1290)) { delete have.time; line = 'The kitchen is open from 5 to 9:30.'; }
+    if (have.day && FULL[have.day + ' ' + have.time]) { asking = 'time'; delete have.time; return show(have.day + ' at 8 is full.', '7:30 or 8:30?', [btn('7:30', () => put('time', 1170)), btn('8:30', () => put('time', 1230))], ['8:30', 'Friday at eight']); }
+    asking = SLOTS.find((s) => have[s] === undefined);
+    if (asking) return show(line, question[asking](), quick[asking]().map(([t, v]) => btn(t, () => put(asking, v))), SAY[asking]);
+    state = 'check'; show(line, 'Table for ' + have.people + ', ' + (/^To/.test(have.day) ? have.day.toLowerCase() : have.day) + ' at ' + clock(have.time) + '. Shall I book it?', [btn('Yes, book it', book, 'is-main'), btn('No', off)], ['Yes', 'No, five people', have.day === 'Friday' ? 'Make it Saturday' : 'Make it Friday']);
+  }
+  function put(s, v) { have[s] = v; fresh = [s]; next(); }
+  const book = () => { state = 'booked'; asking = null; show('', 'Booked. See you ' + on(have.day) + '.', [btn('Book another', () => begin('Book a table'))], ['Book a table for two']); };
+  const off = () => { state = 'off'; asking = null; have = {}; show('Okay.', 'Nothing is booked.', [btn('Book a table', () => begin('Book a table'), 'is-main')], ['Book a table for two']); };
+  /* One sentence may fill one gap, or all of them */
+  function read(t) {
+    const got = {}; let r = ' ' + t.toLowerCase().replace(/[.,!?](?!\d)/g, ' ') + ' ', m;
+    if ((m = r.match(new RegExp('\\b(?:half past|half) ' + W + '\\b')))) { got.time = num(m[1]) * 60 + 30; r = r.replace(m[0], ' '); }
+    else if ((m = r.match(new RegExp('\\b(?:at |around |about )?' + W + '[:.]([0-5]\\d)\\b'))) || (m = r.match(new RegExp('\\b(?:at |around )?' + W + ' (fifteen|thirty|forty-five)\\b')))) { got.time = num(m[1]) * 60 + ({ fifteen: 15, thirty: 30, 'forty-five': 45 }[m[2]] ?? +m[2]); r = r.replace(m[0], ' '); }
+    else if ((m = r.match(new RegExp('\\b(?:at|around|about) ' + W + '\\b(?! (?:people|persons|of us))'))) || (m = r.match(new RegExp('\\b' + W + ' ?(?:pm|p m|o.?clock)\\b')))) { got.time = num(m[1]) * 60; r = r.replace(m[0], ' '); }
+    if (got.time !== undefined && got.time < 780) got.time += 720;
+    const d = DAYS.find((x) => r.includes(x.toLowerCase())); if (d) got.day = d; else if (/\btomorrow\b/.test(r)) got.day = 'Tomorrow'; else if (/\b(today|tonight|this evening)\b/.test(r)) got.day = 'Today';
+    if ((m = r.match(new RegExp('\\bfor ' + W + '\\b'))) || (m = r.match(new RegExp('\\b' + W + ' (?:people|persons|of us|guests|adults)\\b')))) got.people = num(m[1]);
+    else if ((m = r.match(new RegExp('\\b' + W + '\\b')))) { const n = num(m[1]); if (asking === 'time' && state === 'ask' && got.time === undefined) got.time = (n < 13 ? n + 12 : n) * 60; else if (asking === 'people' && state === 'ask') got.people = n; else if (/^\s*(no|make it)\b/.test(r) && got.time === undefined && !got.day && state === 'check') got.people = n; }
+    return got;
+  }
+  function begin(t) { have = {}; asking = null; state = 'ask'; const got = read(t); Object.assign(have, got); fresh = Object.keys(got); next('You: “' + t + '”'); }
+  function hear(said) {
+    const t = String(said ?? '').trim(); if (!t) return; if (/\b(book|reserve|table)\b/i.test(t) && !(state === 'check' && /^(yes|book it)/i.test(t))) return begin(t);
+    if (/\b(cancel|never mind|stop|forget it)\b/i.test(t) && state !== 'booked') return off(); const got = read(t), keys = Object.keys(got);
+    if (keys.length && (state === 'ask' || state === 'check')) { Object.assign(have, got); fresh = keys; return next('You: “' + t + '”'); }
+    if (state === 'check') { if (/^(yes|yeah|yep|ok|okay|sure|please|book)\b/i.test(t)) return book(); if (/^no\b/i.test(t)) return off(); }
+    if (state === 'booked' || state === 'off') return show('I can book a table.', $('ask').textContent, [...$('acts').children], phr);
+    show('I did not get “' + t + '”.', $('ask').textContent, [...$('acts').children], phr);
+  }
+  $('slip').onclick = (e) => { const s = e.target.closest('button')?.dataset.s; if (!s || state === 'booked' || state === 'off') return; delete have[s]; state = 'ask'; asking = s; show('', question[s](), quick[s]().map(([t, v]) => btn(t, () => put(s, v))), SAY[s]); };
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && (state === 'ask' || state === 'check')) off(); }); hf.on('voice', hear);
+  window.voicePiece = { hear, phrases: () => phr, way: (k) => begin({ none: 'Book a table', some: 'Book a table for four on Friday', all: 'Book a table for four on Friday at seven' }[k]) };
+  begin('Book a table');
+})();
+</script>
+<!-- handfeel:component:end -->
+<form class="dm-you" autocomplete="off"><b>You:</b><span class="dm-list" style="display:contents"></span><input aria-label="Say something else" placeholder="Or type"></form>
+<script>
+(() => {
+  /* The room: a press here is somebody speaking. The component tells which answers make sense now. */
+  const form = document.querySelector('.dm-you'), list = form.querySelector('.dm-list'), box = form.querySelector('input'), c = window.voicePiece;
+  const say = (t, b) => { if (c.hear(t) !== false || !b) return; const w = b.offsetWidth, old = b.textContent; b.style.minWidth = w + 'px'; b.textContent = 'Not heard'; setTimeout(() => { b.textContent = old; }, 1600); };
+  function phrases() {
+    const at = [...list.children].indexOf(document.activeElement);
+    list.replaceChildren(...c.phrases().map((t) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = '“' + t + '”'; b.onclick = () => say(t, b); return b; }));
+    if (at >= 0 && !hf.preview) (list.children[at] ?? list.lastElementChild ?? box).focus({ preventScroll: true });
+  }
+  c.changed = phrases; phrases();
+  box.oninput = () => c.wait?.();
+  form.onsubmit = (e) => { e.preventDefault(); const t = box.value.trim(); if (t) { box.value = ''; if (c.hear(t) === false) { box.placeholder = 'Not heard'; setTimeout(() => { box.placeholder = 'Or type'; }, 1600); } } };
+  document.querySelectorAll('.dm-tabs button').forEach((b) => { b.onclick = () => { document.querySelectorAll('.dm-tabs button').forEach((x) => x.setAttribute('aria-pressed', x === b)); c.way(b.dataset.k); }; });
+  if (hf.preview) {
+    const tab = (k) => document.querySelector('.dm-tabs [data-k="' + k + '"]').click();
+    const steps = [[2600, () => c.hear('Four')], [2600, () => c.hear('Friday')], [2800, () => c.hear('At seven')], [2600, () => c.hear('Yes')], [3000, () => tab('some')], [3400, () => tab('all')], [400, () => tab('none')]]; let i = 0, timer;
+    const next = () => { if (hf.paused) return; steps[i][1](); timer = setTimeout(next, steps[i][0]); i = (i + 1) % steps.length; };
+    timer = setTimeout(next, 2600); hf.on('pause', () => clearTimeout(timer)); hf.on('resume', () => { clearTimeout(timer); timer = setTimeout(next, 1200); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket type choice</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .ttc { position: relative; flex: 1; min-height: 0; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .ttc button { border: 0; border-radius: 18px; background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 2px var(--border); font-size: 28px; line-height: 34px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+  .ttc button:active { background: var(--surface-2); } .ttc button:focus-visible { outline: 6px solid var(--accent); outline-offset: 3px; }
+  .ttc .is-main { min-height: 112px; padding: 0 28px; background: var(--accent); color: var(--on-accent); box-shadow: none; font-size: 36px; line-height: 42px; } .ttc .is-main:active { background: var(--accent); filter: brightness(.9); } .ttc button[aria-disabled=true] { background: transparent; color: var(--text-muted); box-shadow: inset 0 0 0 2px var(--border); cursor: default; }
+  .ttc h1 { margin: 0; } .ttc h1:focus { outline: 0; } .ttc p { margin: 0; } .ttc svg { display: block; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+  .ttc header { padding: 40px 40px 22px; } .ttc header p { display: flex; justify-content: space-between; font-size: 28px; line-height: 36px; color: var(--text-muted); } .ttc h1 { margin-top: 8px; font-size: 62px; line-height: 68px; font-weight: 800; letter-spacing: -.035em; }
+  .ttc-list { display: grid; grid-auto-rows: 1fr; gap: 14px; padding: 0 40px; min-height: 0; max-height: 690px; }
+  .ttc-row { position: relative; display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 0 28px 0 26px; border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); cursor: pointer; touch-action: manipulation; }
+  .ttc-row input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .ttc-row svg { width: 92px; stroke-width: 2; }
+  .ttc-row b { display: block; font-size: 37px; line-height: 44px; letter-spacing: -.02em; } .ttc-row span span { display: block; font-size: 26px; line-height: 34px; } .ttc-row .ttc-when { color: var(--text-muted); } .ttc-row .ttc-late { color: var(--warn); font-weight: 700; } .ttc-row strong { font-size: 42px; letter-spacing: -.03em; }
+  .ttc-row:has(:checked) { background: var(--accent); color: var(--on-accent); box-shadow: none; } .ttc-row:has(:checked) :is(.ttc-when, .ttc-late) { color: inherit; } .ttc-row:has(:focus-visible) { outline: 6px solid var(--accent); outline-offset: 3px; }
+  .ttc footer { display: grid; gap: 16px; padding: 18px 40px 40px; } .ttc footer p { min-height: 72px; display: grid; align-content: center; font-size: 27px; line-height: 36px; text-align: center; } .ttc .is-main { min-height: 120px; }
+  .ttc-end { display: flex; flex-direction: column; justify-content: center; gap: 12px; margin: 0 40px; padding: 40px; font-size: 32px; line-height: 44px; border-radius: 28px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); } .ttc-end svg { width: 170px; stroke-width: 2; color: var(--accent); } .ttc-end b { font-size: 60px; line-height: 70px; letter-spacing: -.03em; }
+  .ttc .is-swap { min-height: 96px; }
+</style>
+<main class="ttc" id="ttc"><header><p><span>Riverside to City Centre</span><span>8:40 AM</span></p><h1 id="ttc-h" tabindex="-1"></h1></header><div id="ttc-body" style="display:contents"></div><footer id="ttc-foot"></footer></main>
+<script>
+(() => {
+  const root = document.getElementById('ttc'), $ = (i) => document.getElementById('ttc-' + i), usd = (n) => '$' + n.toFixed(2);
+  const pic = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const TYPES = [
+    { id: 'single', name: 'Single', trips: 'One trip', when: 'Until 10:40 AM', price: 3.2, icon: '<path d="M3 12h17M14.500 6.500 20 12l-5.500 5.500"/>' },
+    { id: 'return', name: 'Return', trips: 'There and back', when: 'Until 3 AM tonight', price: 5.8, icon: '<path d="M4 8h16M15.500 3.500 20 8l-4.500 4.500M20 16.500H4M8.500 12l-4.500 4.500L8.500 21"/>' },
+    { id: 'off', name: 'Off-peak day', trips: 'As many trips as you like', when: 'From 9:30 AM until 3 AM', late: true, price: 6.5, icon: '<circle cx="12" cy="12" r="9"/><path d="M12 6.500V12l3.500 2"/>' },
+    { id: 'day', name: 'Day ticket', trips: 'As many trips as you like', when: 'Until 3 AM tonight', price: 8, icon: '<path d="M20 12a8 8 0 0 1-14.300 4.900M4 12a8 8 0 0 1 14.300-4.900M18.500 2.500v5h-5M5.500 21.500v-5h5"/>' }
+  ];
+  let pick = null, stage = 'pick', drawn = -1e9;
+  const get = (id) => TYPES.find((t) => t.id === id), HINT = { single: 'Coming back today? A return saves $0.60.', return: 'More than two trips today? Take a day ticket.', off: 'You cannot travel with this before 9:30 AM.', day: 'Costs less than three single tickets.' };
+  function draw(focus) {
+    drawn = performance.now(); const t = pick && get(pick);
+    if (stage === 'pick') {
+      $('h').textContent = 'Which ticket?';
+      $('body').innerHTML = `<div class="ttc-list" role="radiogroup" aria-labelledby="ttc-h">${TYPES.map((t) => `<label class="ttc-row"><input type="radio" name="ttc" value="${t.id}" ${t.id === pick ? 'checked' : ''}>${pic(t.icon)}<span><b>${t.name}</b><span>${t.trips}</span><span class="${t.late ? 'ttc-late' : 'ttc-when'}">${t.when}</span></span><strong>${usd(t.price)}</strong></label>`).join('')}</div>`;
+      $('foot').innerHTML = '<p id="ttc-hint" aria-live="polite"></p><button type="button" class="is-main" data-a="next"></button>'; foot();
+    } else {
+      $('h').textContent = stage === 'early' ? 'Not valid yet' : 'Your ticket';
+      $('body').innerHTML = `<div class="ttc-end">${pic(t.icon)}<b>${t.name}</b><span>${stage === 'early' ? 'You can travel with it from 9:30 AM, in 50 minutes. Leaving now? Take the day ticket.' : `${t.trips}<br>${t.when}`}</span></div>`;
+      $('foot').innerHTML = stage === 'early' ? '<button type="button" class="is-main" data-a="day">Day ticket, travel now, $8.00</button><button type="button" class="is-swap" data-a="keep">Off-peak day, I will wait, $6.50</button><button type="button" class="is-swap" data-a="back">Back</button>' : `<button type="button" class="is-main" data-a="pay">Pay ${usd(t.price)}</button><button type="button" class="is-swap" data-a="back">Other ticket</button>`;
+    }
+    if (focus && !hf.preview) (stage === 'pick' && pick ? root.querySelector(':checked') : $('h')).focus({ preventScroll: true });
+    if (focus) hf.announce(`${$('h').textContent}. ${(root.querySelector('.ttc-end')?.innerText || '').replace(/\s*\n+\s*/g, ', ')}`);
+  }
+  function foot() { const t = pick && get(pick), b = root.querySelector('[data-a=next]'); $('hint').textContent = t ? HINT[pick] : ''; b.textContent = t ? `${t.name}, ${usd(t.price)}` : 'Touch a ticket'; b.setAttribute('aria-disabled', !t); }
+  const ACT = { next() { if (!pick) return; stage = get(pick).late ? 'early' : 'end'; draw(true); }, day() { pick = 'day'; stage = 'end'; draw(true); }, keep() { stage = 'end'; draw(true); }, back() { stage = 'pick'; draw(true); }, pay() { stage = 'paid'; $('h').textContent = 'Hold your card on the reader'; $('foot').innerHTML = '<button type="button" class="is-swap" data-a="back">Back</button>'; $('h').focus({ preventScroll: true }); hf.announce('Hold your card on the reader'); drawn = performance.now(); } };
+  root.addEventListener('change', (e) => { if (e.target.name === 'ttc') { pick = e.target.value; foot(); } });
+  root.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && !(e.detail && performance.now() - drawn < 400)) ACT[b.dataset.a](); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && stage !== 'pick') ACT.back(); if (e.key === 'Enter' && e.target.name === 'ttc') { pick = e.target.value; ACT.next(); } });
+  if (hf.preview) pick = 'return';
+  draw();
+  if (hf.preview && !hf.reducedMotion) { let loop, i = 1; const run = () => { clearInterval(loop); loop = setInterval(() => { i = (i + 1) % 4; root.querySelectorAll('input')[i].checked = true; pick = TYPES[i].id; foot(); }, 2400); }; hf.on('pause', () => clearInterval(loop)); hf.on('resume', run); if (!hf.paused) run(); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

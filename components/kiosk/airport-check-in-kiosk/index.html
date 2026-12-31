@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airport check-in kiosk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .ack { position: relative; height: 100%; min-height: 960px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 28px; line-height: 38px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .ack h1, .ack h2, .ack p, .ack ul, .ack ol { margin: 0; padding: 0; list-style: none; } .ack h1:focus { outline: 0; } .ack p { text-wrap: pretty; }
+  .ack button { margin: 0; padding: 0 16px; border: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; } .ack :focus-visible { outline: 6px solid var(--accent); outline-offset: 4px; } .ack button:active { filter: brightness(.93); }
+  .ack-v { height: 100%; display: flex; flex-direction: column; gap: 26px; padding: 50px 40px 36px; } .ack-fill { flex: 1; min-height: 0; } .ack-sub { margin-top: 12px !important; font-size: 31px; line-height: 41px; color: var(--text-muted); }
+  .ack .main { width: 100%; min-height: 124px; padding: 12px 28px; background: var(--accent); color: var(--on-accent); font-size: 40px; line-height: 46px; font-weight: 700; } .ack .side { width: 100%; min-height: 96px; padding: 10px 24px; box-shadow: inset 0 0 0 3px var(--border); background: var(--surface); font-size: 31px; line-height: 38px; font-weight: 650; }
+  .ack-stack { display: grid; gap: 16px; } .ack .low { margin-top: auto; } .ack .low + .ack-foot { margin-top: 0; } .ack-foot { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 16px; margin-top: auto; } .ack-foot button { min-height: 80px; font-size: 27px; font-weight: 650; color: var(--text); box-shadow: inset 0 0 0 3px var(--border); }
+  .ack-key { display: grid; gap: 12px; } .ack-key button { padding: 0; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); font-size: 40px; font-weight: 650; } .ack-key button.on { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+  .ack-box { display: flex; justify-content: center; gap: 12px; } .ack-box i { display: grid; place-items: center; width: 84px; height: 104px; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); font-style: normal; font-size: 54px; font-weight: 700; } .ack-box i.at { box-shadow: inset 0 0 0 5px var(--accent); }
+  .ack-err { min-height: 40px; color: var(--bad); font-weight: 650; text-align: center; }
+  .ack-over { position: absolute; inset: 0; z-index: 5; display: grid; align-content: center; justify-items: center; gap: 22px; padding: 56px; text-align: center; background: var(--bg); font-size: 34px; line-height: 44px; } .ack-over[hidden] { display: none; } .ack-over strong { font-size: 62px; line-height: 70px; } .ack-over b { font-size: 160px; line-height: 170px; }
+  .ack h1 { font-size: 68px; line-height: 70px; font-weight: 800; letter-spacing: -.045em; text-wrap: balance; overflow-wrap: anywhere; } .ack button, .ack-box i { border-radius: 4px; } .ack .main { font-size: 42px; font-weight: 750; text-align: left; } .ack .main::after { content: "→"; float: right; }
+  .ack-v { padding-top: 0; } .ack-bar { margin: 0 -40px 14px; padding: 20px 40px; display: flex; justify-content: space-between; gap: 24px; background: var(--text); color: var(--bg); font-size: 27px; line-height: 36px; font-weight: 650; }
+  .ack-pic { flex: 1; min-height: 0; width: 100%; background: color-mix(in oklab, var(--accent) 14%, var(--surface)) !important; overflow: hidden; } .ack .ack-pic { padding: 0; } .ack-pic svg { display: block; width: 100%; height: 100%; }
+  .ack-in { animation: ack-in 3s var(--ease-out) infinite; } @keyframes ack-in { 0% { transform: translateY(-70px); } 40%, 88% { transform: none; } }
+  .ack-abc { flex: 1; grid-template-columns: repeat(6, 1fr); gap: 9px; } .ack-abc button { font-size: 34px; } .ack-abc .w { grid-column: span 2; font-size: 27px; } .ack-code i { width: 92px; }
+  .ack-who { display: grid; gap: 14px; } .ack-who button { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 24px; min-height: 116px; padding: 16px 28px; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); text-align: left; font-size: 36px; line-height: 42px; font-weight: 700; overflow-wrap: anywhere; } .ack-who i { width: 52px; height: 52px; display: grid; place-items: center; box-shadow: inset 0 0 0 4px var(--text-muted); font-style: normal; font-size: 38px; } .ack-who .on { box-shadow: inset 0 0 0 6px var(--accent); } .ack-who .on i { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+  .ack-two { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 18px; } .ack-two div { padding: 26px 28px; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); } .ack-two b { display: block; font-size: 120px; line-height: 120px; letter-spacing: -.05em; } .ack-two span { display: block; overflow: hidden; text-overflow: ellipsis; font-size: 29px; }
+  .ack-map { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr) 62px repeat(3, 1fr); gap: 10px; } .ack-map button { padding: 0; background: var(--surface); box-shadow: inset 0 0 0 4px var(--accent); font-size: 32px; font-weight: 700; } .ack-map button:disabled { background: var(--surface-2); box-shadow: none; color: var(--text-muted); cursor: default; font-weight: 400; } .ack-map button.on { background: var(--accent); color: var(--on-accent); font-size: 23px; } .ack-map span { display: grid; place-items: center; color: var(--text-muted); } .ack-map .top { height: 34px; font-size: 24px; }
+  .ack-count { flex: 1; display: grid; grid-template-columns: 170px 1fr 170px; align-items: center; justify-items: center; max-height: 360px; } .ack-count b { font-size: 260px; line-height: 260px; letter-spacing: -.05em; } .ack-count button { width: 170px; height: 170px; background: var(--surface); box-shadow: inset 0 0 0 4px var(--accent); font-size: 90px; line-height: 90px; } .ack-count button:disabled { box-shadow: inset 0 0 0 3px var(--border); color: var(--text-muted); cursor: default; }
+  .ack-bad { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .ack-bad li { display: grid; align-content: center; justify-items: center; gap: 6px; padding: 8px; background: var(--surface); text-align: center; font-size: 27px; line-height: 32px; font-weight: 650; } .ack-bad svg { width: 60px; height: 60px; }
+  .ack-out { flex: 1; min-height: 0; width: 100%; } .ack-out.run g.p { animation: ack-p 2.4s steps(9) both; } @keyframes ack-p { from { transform: translateY(-330px); } } .ack-out text { font-family: var(--font-ui); }
+  .ack-next { counter-reset: n; border-top: 6px solid var(--text); } .ack-next li { counter-increment: n; display: grid; grid-template-columns: 54px 1fr; padding: 16px 0; border-bottom: 3px solid var(--border); font-size: 34px; line-height: 42px; font-weight: 700; } .ack-next li::before { content: counter(n); color: var(--accent); } .ack-next small { grid-column: 2; font-size: 27px; line-height: 34px; font-weight: 400; color: var(--text-muted); }
+  @media (prefers-reduced-motion: reduce) { .ack *, .ack *::before { animation: none !important; transition: none !important; } }
+</style>
+<main class="ack" id="ack">
+  <div class="ack-v" id="ack-s"></div>
+  <div class="ack-over" id="ack-over" role="alertdialog" aria-labelledby="ack-ot" hidden><strong id="ack-ot">Are you still there?</strong><span>Touch the screen to carry on.</span><b id="ack-n"></b><button type="button" class="main">Yes, carry on</button></div>
+</main>
+<script>
+(() => {
+  const TRIPS = {
+    K7M2QP: { to: 'Lisbon', from: 'London', no: 'QN 218', at: '2:35 pm', gate: 'B12', by: '2:05 pm', row: 'C', who: ['Hannah Reid', 'Tom Reid'], seats: ['14A', '14B'] },
+    B3N6HD: { to: 'San Francisco', from: 'London', no: 'QN 9040', at: '5:10 pm', gate: 'A3', by: '4:30 pm', row: 'F', who: ['Maximiliana-Alexandra Featherstonehaugh-Wolfe'], seats: ['16F'], papers: 1 },
+    R4T8WX: { to: 'Oslo', from: 'London', no: 'QN 77', at: '12:50 pm', closed: 1, who: ['Jonas Berg'], seats: ['12C'] }
+  };
+  const TAKEN = '12A 12B 12F 13C 13D 13E 14D 14F 15A 15B 16A 16D 16E 17B 17C 17F'.split(' ');
+  function fresh() { return { code: '', err: '', t: null, who: [], seats: [], turn: 0, bags: 1 }; }
+  const n = () => S.who.length, first = (i) => S.t.who[i].split(/[ ]/)[0], pl = (k, w, many = w + 's') => `${k} ${k === 1 ? w : many}`, bar = () => `<div class="ack-bar"><span>${S.t ? `${S.t.from} to ${S.t.to}` : 'Quill Air'}</span><span>${S.t ? `Leaves ${S.t.at}` : '11:42 am'}</span></div>`;
+  const PASS = `<svg viewBox="0 0 640 400" aria-hidden="true"><path d="M110 300h420l50 74H60z" fill="var(--text)"/><path d="M200 312h240l20 46H180z" fill="var(--accent)"/><g class="ack-in"><path d="M196 60h248a12 12 0 0 1 12 12v196H184V72a12 12 0 0 1 12-12z" fill="var(--surface)" stroke="var(--text)" stroke-width="8"/><path d="M184 164h272" stroke="var(--text)" stroke-width="5"/><circle cx="244" cy="200" r="16" fill="var(--text)"/><path d="M216 244c0-34 56-34 56 0z" fill="var(--text)"/><path d="M300 194h120M300 216h84M300 240h120" stroke="var(--text)" stroke-width="7"/><circle cx="320" cy="110" r="26" fill="none" stroke="var(--accent)" stroke-width="7"/><path d="M294 110h52M320 84c-16 16-16 36 0 52M320 84c16 16 16 36 0 52" fill="none" stroke="var(--accent)" stroke-width="5"/></g></svg>`;
+  const ic = (d) => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const BAD = [['Power banks, spare batteries', '<rect x="6" y="14" width="32" height="20" rx="3"/><path d="M42 20v8M24 17l-6 8h8l-6 7"/>'], ['E-cigarettes', '<path d="M5 28h30v7H5zM39 28v7M43 28v7M36 21c0-6 6-4 6-11"/>'], ['Lighters, matches', '<path d="M16 22h16v20H16zM16 28h16M24 22v-4M24 16c-6-3-1-7 0-11 1 4 6 8 0 11z"/>'], ['Gas, fuel, paint', '<path d="M14 14h20v28H14zM18 14V8h12v6M20 26h8M24 22v8"/>'], ['Fireworks', '<path d="M10 42l12-16M26 6v7M40 20h-7M36 10l-5 5M18 10l4 5M36 30l-5-5"/>'], ['Acids, bleach', '<path d="M19 6h10M21 6v12L10 40h28L27 18V6M15 31h18"/>']];
+  const paper = () => { const a = n(), c = S.bags, all = [...Array(a).fill(0), ...Array(c).fill(1)], w = 118, gap = Math.min(w + 14, 560 / all.length), x0 = 320 - ((all.length - 1) * gap + w) / 2;
+    return `<svg class="ack-out ${view === 'print' ? 'run' : ''}" viewBox="0 0 640 340" aria-hidden="true"><defs><clipPath id="ack-c"><path d="M0 26h640v314H0z"/></clipPath></defs><g clip-path="url(#ack-c)"><g class="p">${all.map((k, i) => `<g transform="translate(${x0 + i * gap} ${k ? 20 : 20})"><path d="M0 0h${w}v${k ? 300 : 236}H0z" fill="#fff" stroke="#14181b" stroke-width="4"/>${k ? `<path d="M22 196h74M22 210h74M22 232h74M22 242h74M22 262h74M22 276h74" stroke="#14181b" stroke-width="7"/><text x="59" y="110" text-anchor="middle" font-size="38" font-weight="800" fill="#14181b">BAG</text><text x="59" y="146" text-anchor="middle" font-size="26" fill="#14181b">${i - a + 1}</text>` : `<text x="59" y="110" text-anchor="middle" font-size="44" font-weight="800" fill="#14181b">${S.seats[i]}</text><text x="59" y="66" text-anchor="middle" font-size="22" fill="#14181b">Seat</text><path fill="#14181b" fill-rule="evenodd" d="M29 146h26v26H29zm7 7v12h12v-12zM63 146h26v26H63zm7 7v12h12v-12zM29 180h26v26H29zm7 7v12h12v-12zM63 180h10v10H63zM79 190h10v16H79z"/>`}</g>`).join('')}</g></g><rect x="20" y="8" width="600" height="22" rx="4" fill="var(--text)"/></svg>`; };
+  const VIEW = {
+    start: () => `${bar()}${head('Check in here', 'Put your passport on the reader, photo side down.')}<button type="button" class="ack-pic" data-a="pass" aria-label="Put your passport on the reader">${PASS}</button><p class="ack-err" role="alert">${S.err}</p>${b('type', 'Type my booking code', 'main')}${foot(['help', 'Get help'])}`,
+    type: () => `${bar()}${head('Your booking code', 'Six letters and numbers, in your email')}${boxes(S.code, 6).replace('ack-box', 'ack-box ack-code')}<p class="ack-err" role="alert">${S.err}</p><div class="ack-key ack-abc">${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ23456789'].map((k) => b(`k:${k}`, k)).join('')}${b('del', 'Delete', 'w')}</div>${foot(...BH)}`,
+    find: () => `${bar()}${head('One moment…', 'Looking for your flight')}`,
+    trip: () => `${bar()}${head(`${S.t.from} to ${S.t.to}`, `Today at ${S.t.at}, flight ${S.t.no}`)}<h2 style="font-size:32px;line-height:40px">Who is flying?</h2><div class="ack-who">${S.t.who.map((w, i) => { const on = S.who.includes(i); return b(`who:${i}`, `<i aria-hidden="true">${on ? '✓' : ''}</i>${w}`, on ? 'on' : '', `aria-pressed="${on}"`); }).join('')}</div><p class="ack-err" role="alert">${S.err}</p><div class="low">${b('go', n() ? `Check in ${pl(n(), 'person', 'people')}` : 'Check in', 'main')}</div>${foot(['home', 'Not my flight'], ['help', 'Get help'])}`,
+    seats: () => `${bar()}${head(n() > 1 ? 'Your seats' : 'Your seat')}<div class="ack-two">${S.who.map((w, i) => `<div><b>${S.seats[i]}</b><span>${first(w)}<br>${{ A: 'Window', F: 'Window', B: 'Middle', E: 'Middle', C: 'Aisle', D: 'Aisle' }[S.seats[i].slice(-1)]}</span></div>`).join('')}</div><div class="ack-stack low">${b('keep', n() > 1 ? 'Keep these seats' : 'Keep this seat', 'main')}${b('change', n() > 1 ? 'Change seats' : 'Change seat', 'side')}</div>${foot(...BH)}`,
+    map: () => `${bar()}${head(`Seat for ${first(S.who[S.turn])}`, 'Touch a framed seat. Grey ones are taken.')}<div class="ack-map">${'ABC DEF'.split('').map((c) => `<span class="top">${c.trim()}</span>`).join('')}${[12, 13, 14, 15, 16, 17].map((r) => 'ABC DEF'.split('').map((c) => { if (c === ' ') return `<span>${r}</span>`; const s = r + c, o = S.seats.indexOf(s); return b(`seat:${s}`, o >= 0 ? `<span class="nm" style="color:inherit">${first(S.who[o]).slice(0, 6)}</span>` : TAKEN.includes(s) ? '×' : c, o >= 0 ? 'on' : '', `aria-label="${s}${o >= 0 ? ', ' + first(S.who[o]) : TAKEN.includes(s) ? ', taken' : ', free'}"${TAKEN.includes(s) ? ' disabled' : ''}`); }).join('')).join('')}</div>${b('keep', `Take ${S.seats.join(' and ')}`, 'main')}${foot(...BH)}`,
+    bags: () => `${bar()}${head('How many bags to check in?', 'Not counting hand luggage')}<div class="ack-count">${b('bag:-1', '−', '', `aria-label="One bag less"${S.bags ? '' : ' disabled'}`)}<b role="status">${S.bags}</b>${b('bag:1', '+', '', `aria-label="One bag more"${S.bags > 5 ? ' disabled' : ''}`)}</div><p style="text-align:center;font-size:32px;line-height:42px;min-height:84px">${S.bags > n() ? `<b>$${(S.bags - n()) * 45} extra.</b> You pay it at the bag drop.` : n() > 1 ? '1 bag for each person is included.' : '1 bag is included.'}</p><div class="low">${b('bagsok', S.bags ? `Check in ${pl(S.bags, 'bag')}` : 'No bags, go on', 'main')}</div>${foot(...BH)}`,
+    goods: () => `${bar()}${head(S.bags > 1 ? 'Is any of this in the bags?' : 'Is any of this in the bag?')}<ul class="ack-bad">${BAD.map(([t, d]) => `<li>${ic(d)}${t}</li>`).join('')}</ul><div class="ack-stack">${b('clean', 'No, none of it', 'main')}${b('dirty', 'Yes, or I am not sure', 'side')}</div>${foot(...BH)}`,
+    dirty: () => `${bar()}${head('Please take it out now')}<ul class="ack-next"><li>Into your hand luggage<small>Power banks, spare batteries, e-cigarettes, one lighter</small></li><li>Not on this flight<small>Gas, fuel, paint, fireworks, acids, bleach, matches in quantity</small></li></ul><div class="ack-stack low">${b('clean', 'It is out, go on', 'main')}${b('help', 'I need to ask somebody', 'side')}</div>${foot(['back', 'Back'])}`,
+    print: () => `${bar()}${head('Printing…', `${pl(n(), 'boarding pass', 'boarding passes')}${S.bags ? ` and ${pl(S.bags, 'bag tag')}` : ''}`)}${paper()}`,
+    take: () => `${bar()}${head(S.bags ? 'Take your passes and tags' : n() > 1 ? 'Take your boarding passes' : 'Take your boarding pass')}${paper()}<ol class="ack-next">${S.bags ? `<li>Put a tag on each bag</li><li>Bag drop, row ${S.t.row}</li>` : ''}<li>Gate ${S.t.gate}, by ${S.t.by}</li></ol><div class="ack-foot">${b('help', 'Something is missing')}${b('home', 'Done')}</div>`,
+    closed: () => `${bar()}${head('Check-in has closed', `Your flight to ${S.t.to} leaves at ${S.t.at}.`)}<p style="font-size:36px;line-height:48px">Go to <b>desk 1</b> now, on your left. They can put you on the next flight.</p><div class="ack-stack low">${b('help', 'Call somebody to come here', 'main')}${b('home', 'OK', 'side')}</div>`,
+    papers: () => `${bar()}${head('We need to see your papers', `For ${S.t.to}, somebody has to look at your visa or travel permit.`)}<p style="font-size:36px;line-height:48px">Go to <b>desk 4</b>, on your left. Your seat ${S.seats[0]} is kept.</p><div class="ack-stack low">${b('home', 'OK', 'main')}${b('help', 'Call somebody to come here', 'side')}</div>`,
+    help: () => `${bar()}${head('Somebody is coming', 'Please stay here. It takes about 2 minutes.')}<div class="low">${b('unhelp', 'I do not need help any more', 'side')}</div>`
+  };
+  const load = (c) => { S.t = TRIPS[c]; S.who = S.t.who.map((_, i) => i); S.seats = [...S.t.seats]; S.bags = S.who.length; };
+  let scans = 0;
+  const ENTER = { find: () => later(() => { if (!TRIPS[S.code]) { S.err = `We cannot find ${S.code}. Check your email.`; S.wrong = 1; return go('type'); } load(S.code); S.err = ''; go(S.t.closed ? 'closed' : 'trip'); }, 800), print: () => later(() => go('take'), 2600) };
+  const BACK = { type: () => home(), seats: 'trip', map: () => { S.seats = S.old; go('seats'); }, bags: 'seats', goods: 'bags', dirty: 'goods' }, LEAVE = { start: Infinity, find: Infinity, print: Infinity, take: 30000, closed: 30000, papers: 30000, help: 60000 };
+  const letter = (k) => { if (S.wrong || S.code.length > 5) { S.code = ''; S.wrong = 0; } S.err = ''; S.code += k; draw(true); if (S.code.length === 6) go('find'); };
+  const ACT = { pass: () => { if (scans++ % 3 === 1) { S.err = 'We could not read it. Turn it over and try again.'; return draw(true); } S.code = 'K7M2QP'; go('find'); }, type: () => { S.err = ''; go('type'); }, k: letter, del: () => { S.code = S.code.slice(0, -1); S.err = ''; S.wrong = 0; draw(true); },
+    who: (i) => { i = +i; S.who = S.who.includes(i) ? S.who.filter((x) => x !== i) : [...S.who, i].sort(); S.seats = S.who.map((x) => S.t.seats[x]); S.bags = S.who.length; S.err = ''; draw(true); }, go: () => { if (!n()) { S.err = 'Touch the name of everybody who is flying.'; return draw(true); } go('seats'); },
+    keep: () => go(S.t.papers ? 'papers' : 'bags'), change: () => { S.old = [...S.seats]; S.turn = 0; go('map'); }, seat: (s) => { const o = S.seats.indexOf(s); if (o >= 0) { S.turn = o; } else { S.seats[S.turn] = s; if (S.turn < n() - 1) S.turn++; } draw(true); },
+    bag: (d) => { S.bags = Math.max(0, Math.min(6, S.bags + +d)); draw(true); }, bagsok: () => go(S.bags ? 'goods' : 'print'), clean: () => go('print'), dirty: () => go('dirty') };
+  const KEY = { type: (k) => /^[a-z2-9]$/i.test(k) ? (letter(k.toUpperCase()), true) : k === 'Backspace' && (ACT.del(), true), bags: (k) => (k === '+' || k === '-') && (ACT.bag(k + '1'), true) };
+  /* ---- One step at a time. VIEW draws a step, ENTER runs when it opens, BACK says where Back goes, LEAVE how long it may stand there untouched. ---- */
+  const root = document.getElementById('ack'), screen = document.getElementById('ack-s'), over = document.getElementById('ack-over'), $ = (s) => root.querySelector(s);
+  const b = (a, t, c = '', x = '') => `<button type="button" class="${c}" data-a="${a}" ${x}>${t}</button>`, head = (h, p = '') => `<header><h1 tabindex="-1">${h}</h1>${p ? `<p class="ack-sub">${p}</p>` : ''}</header>`;
+  const foot = (...l) => `<div class="ack-foot">${l.map(([a, t]) => b(a, t)).join('')}</div>`, BH = [['back', 'Back'], ['help', 'Get help']];
+  const boxes = (t, n) => `<div class="ack-box" role="img" aria-label="${t ? [...t].join(' ') : 'Nothing typed yet'}">${Array.from({ length: n }, (_, i) => `<i class="${i === t.length ? 'at' : ''}">${t[i] || ''}</i>`).join('')}</div>`;
+  let view = 'start', S = fresh(), born = 0, touched = performance.now(), left = 0, timers = [], from = 'start';
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  function draw(keep) {
+    const a = keep && document.activeElement?.dataset?.a; screen.innerHTML = VIEW[view](); if (hf.preview) return;
+    if (keep) { if (a) $(`[data-a="${a}"]`)?.focus({ preventScroll: true }); } else { $('h1')?.focus({ preventScroll: true }); hf.announce($('.ack-sub')?.textContent || ''); }
+  }
+  function go(v) { timers.forEach(clearTimeout); timers = []; if (v === 'help' && view !== 'help') from = view; view = v; born = touched = performance.now(); draw(); if (!hf.preview) ENTER[v]?.(); }
+  function home() { S = fresh(); hf.announce(''); go('start'); }
+  function act(a) { const [name, arg] = a.split(':'); if (name === 'back') { const t = BACK[view]; return typeof t === 'function' ? t() : t ? go(t) : home(); } if (name === 'help') return go('help'); if (name === 'home') return home(); if (name === 'unhelp') return go(from); ACT[name](arg); }
+  function stay() { left = 0; over.hidden = true; touched = born = performance.now(); $('h1')?.focus({ preventScroll: true }); }
+  /* A new step puts other buttons under the same finger, so the second half of a double tap does nothing. */
+  root.addEventListener('click', (e) => { if (left) return stay(); const t = e.target.closest('[data-a]'); if (t && !(e.detail && performance.now() - born < 350)) act(t.dataset.a); });
+  function move(x, y) {
+    const all = [...root.querySelectorAll('button, [tabindex="0"]')].filter((o) => o.offsetParent), a = document.activeElement; if (!all.includes(a)) return ($('.main') || all[0])?.focus();
+    const c = (o) => { const r = o.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, [ax, ay] = c(a); let best, far = 1e9;
+    for (const o of all) { const [ox, oy] = c(o), on = (ox - ax) * x + (oy - ay) * y, off = Math.abs((ox - ax) * y) + Math.abs((oy - ay) * x), d = on + off * 2; if (o !== a && on > 6 && d < far) { far = d; best = o; } } best?.focus();
+  }
+  addEventListener('keydown', (e) => {
+    touched = performance.now(); if (e.metaKey || e.ctrlKey || e.altKey) return; if (left) { e.preventDefault(); return stay(); }
+    if (KEY[view]?.(e.key)) return e.preventDefault();
+    if (e.key === 'Escape' && view !== 'start') { e.preventDefault(); return $('[data-a="back"]') ? act('back') : $('[data-a="unhelp"]') ? act('unhelp') : undefined; }
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); move(...d); }
+  });
+  addEventListener('pointerdown', () => { touched = performance.now(); }, true);
+  /* Somebody walked away: nothing about them waits for the next person. */
+  setInterval(() => {
+    if (hf.preview) return; if (hf.paused) { touched = performance.now(); return; } const n = document.getElementById('ack-n');
+    if (left) { if (--left) { n.textContent = left; return; } over.hidden = true; return home(); }
+    const max = view in LEAVE ? LEAVE[view] : 0; if (performance.now() - touched < (max || 40000)) return; if (max) return home();
+    left = 10; n.textContent = left; over.hidden = false; over.querySelector('button').focus({ preventScroll: true }); hf.announce('Are you still there? Touch the screen to carry on.');
+  }, 1000);
+  /* Gallery card: walks through the steps by itself. */
+  function play(list) { let i = 0; const step = () => { if (!hf.paused) { const [v, set] = list[i++ % list.length]; S = fresh(); set?.(); go(v); } if (!hf.reducedMotion) setTimeout(step, 3200); }; step(); }
+  const reid = () => load('K7M2QP');
+  if (hf.preview) play([['take', reid], ['start'], ['trip', reid], ['seats', reid], ['bags', reid]]); else go('start');
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

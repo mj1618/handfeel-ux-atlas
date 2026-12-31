@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interval coach</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .ivc { --on: var(--text); --quiet: var(--text-muted); --btn: var(--surface-2); position: relative; width: 100%; height: 100%; min-height: 248px; overflow: hidden; background: var(--bg); color: var(--on); user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+  .ivc.work { --on: var(--on-accent); --quiet: var(--on-accent); --btn: var(--on-accent); background: var(--accent); }
+  .ivc [hidden] { display: none !important; }
+  .ivc button { border: 0; margin: 0; padding: 0 4px; height: 46px; border-radius: 23px; font: inherit; font-size: 18px; font-weight: 700; background: var(--btn); color: inherit; cursor: pointer; } .ivc.work .ivc-foot button { color: var(--accent); } .ivc button:active { filter: brightness(.9); }
+  .ivc :focus-visible { outline: 3px solid var(--on); outline-offset: -5px; } .ivc.work .ivc-foot :focus-visible { outline-color: var(--accent); }
+  .ivc-now { position: absolute; inset: 0 0 58px; padding: 6px 14px 0; display: flex; flex-direction: column; text-align: center; }
+  .ivc .ivc-round { align-self: center; flex: none; height: 38px; padding: 0 12px; background: none; font-size: 17px; font-weight: 650; }
+  .ivc-round::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 0 3px 7px; border: solid; border-width: 0 2.500px 2.500px 0; rotate: 45deg; }
+  .ivc-what { font-size: 32px; line-height: 34px; font-weight: 750; letter-spacing: -.03em; }
+  .ivc-left { font-size: 74px; line-height: 70px; font-weight: 700; letter-spacing: -.05em; } .ivc.last .ivc-left { font-size: 118px; line-height: 98px; } .ivc.last .ivc-bar { visibility: hidden; margin-top: -26px; }
+  .ivc-bar { flex: none; height: 8px; margin: 4px 6px 8px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--on) 26%, transparent); } .ivc-bar i { display: block; height: 100%; border-radius: 4px; background: var(--on); transform-origin: 0 0; }
+  .ivc-next { font-size: 18px; line-height: 22px; font-weight: 600; color: var(--quiet); }
+  .ivc-foot { position: absolute; inset: auto 8px 7px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .ivc.off .ivc-left { opacity: .72; }
+  .ivc .go { background: var(--accent); color: var(--on-accent); } .ivc.work .ivc-foot .go { background: var(--on-accent); color: var(--accent); }
+  /* what the wrist would feel, drawn */
+  .ivc-tap { position: absolute; inset: 3px; border: 5px solid var(--on); border-radius: 36px; opacity: 0; pointer-events: none; } .ivc-tap.run { animation: ivc-tap .3s 3; } @keyframes ivc-tap { 30% { opacity: .9; } }
+  .ivc-plan, .ivc-done { position: absolute; inset: 0; background: var(--bg); color: var(--text); --on: var(--text); }
+  .ivc .ivc-back { position: absolute; z-index: 1; inset: 0 0 auto; width: 100%; height: 44px; border-radius: 0; padding: 0 14px; display: flex; justify-content: space-between; align-items: center; background: var(--accent); color: var(--on-accent); font-size: 17px; } .ivc .ivc-back:focus-visible { outline-color: var(--on-accent); }
+  .ivc ol { list-style: none; position: absolute; inset: 44px 0 0; margin: 0; padding: 8px 10px 18px; overflow: hidden auto; scrollbar-width: none; touch-action: pan-y; } .ivc ol::-webkit-scrollbar { display: none; }
+  .ivc li { padding: 8px 12px; border-radius: 14px; font-size: 17px; line-height: 21px; font-weight: 650; display: flex; justify-content: space-between; gap: 8px; } .ivc li span { font-weight: 500; color: var(--text-muted); white-space: nowrap; } .ivc li.past { color: var(--text-muted); font-weight: 500; } .ivc li.now { background: var(--surface-2); } .ivc li.now span { color: var(--text); }
+  .ivc-done { padding: 12px 10px 7px; display: flex; flex-direction: column; text-align: center; } .ivc-done h2 { margin: auto 0 4px; font-size: 28px; line-height: 32px; } .ivc-done p { margin: 0 0 auto; font-size: 18px; line-height: 23px; color: var(--text-muted); } .ivc .ivc-done button { flex: none; margin-top: 6px; background: var(--surface-2); } .ivc .ivc-done .go { background: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .ivc-tap.run { animation: none; opacity: .9; } }
+</style>
+<main class="ivc" id="ivc">
+  <div class="ivc-face">
+    <div class="ivc-now"><button class="ivc-round" data-do="plan"></button><div class="ivc-what"></div><div class="ivc-left" role="timer"></div><div class="ivc-bar"><i></i></div><div class="ivc-next"></div></div>
+    <div class="ivc-foot"><button data-do="pause"></button><button data-do="skip"></button></div>
+    <div class="ivc-tap" aria-hidden="true"></div>
+  </div>
+  <section class="ivc-plan" aria-label="The whole workout" hidden><button class="ivc-back" data-do="close"><span></span><b></b></button><ol></ol></section>
+  <section class="ivc-done" hidden></section>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('ivc'), $ = (s) => app.querySelector(s), face = $('.ivc-face'), plan = $('.ivc-plan'), done = $('.ivc-done'), ol = $('ol'), tapEl = $('.ivc-tap');
+  const ROUNDS = 6, STEPS = [{ n: 'Warm up', s: 180 }];
+  for (let r = 1; r <= ROUNDS; r++) { STEPS.push({ n: 'Run fast', s: 40, r, work: 1 }); if (r < ROUNDS) STEPS.push({ n: 'Walk', s: 20, r }); } STEPS.push({ n: 'Cool down', s: 120 });
+  const mmss = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  let i = 5, left = 24.4, on = true, undo = null, undoT, spent = 304, calm = 0;
+  const secs = () => Math.max(0, Math.ceil(left)), over = () => !done.hidden;
+  const put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+  function draw() {
+    const st = STEPS[i], nx = STEPS[i + 1], s = secs(), last = on && s <= 3 && !!nx;
+    app.classList.toggle('work', !!st.work); app.classList.toggle('last', last); app.classList.toggle('off', !on);
+    put($('.ivc-round'), !on ? 'Paused' : st.r ? `Round ${st.r} of ${ROUNDS}` : 'The plan'); $('.ivc-round').setAttribute('aria-label', $('.ivc-round').textContent + ', show the whole workout');
+    put($('.ivc-what'), last ? nx.n + ' in' : st.n); put($('.ivc-left'), last ? String(s) : mmss(s)); $('.ivc-bar i').style.transform = `scaleX(${left / st.s})`;
+    put($('.ivc-next'), last ? '' : nx ? `Then ${nx.n.toLowerCase()} ${mmss(nx.s)}` : 'Last step');
+    const [a, b] = $('.ivc-foot').children; put(a, on ? 'Pause' : 'Go on'); a.classList.toggle('go', !on); put(b, !on ? 'End' : undo ? 'Undo' : 'Skip'); b.dataset.do = !on ? 'end' : undo ? 'undo' : 'skip';
+    if (!plan.hidden) { put($('.ivc-back span'), '‹ ' + st.n); put($('.ivc-back b'), mmss(s)); }
+  }
+  function rows() {
+    ol.innerHTML = STEPS.map((s, n) => `<li class="${n < i ? 'past' : n === i ? 'now' : ''}"${n === i ? ' aria-current="step"' : ''}>${s.work ? `${s.r}. ` : ''}${s.n}<span>${n < i ? 'done' : mmss(s.s)}</span></li>`).join('');
+    const now = ol.children[i]; ol.scrollTop = now.offsetTop - 46;
+  }
+  function buzz() { tapEl.classList.remove('run'); void tapEl.offsetWidth; tapEl.classList.add('run'); setTimeout(() => tapEl.classList.remove('run'), 950); if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.([120, 80, 120, 80, 120]); }
+  function step(n) { i = n; left = STEPS[n].s; buzz(); hf.announce(`${STEPS[n].n}, ${STEPS[n].s} seconds`); if (!plan.hidden) rows(); }
+  function next() { undo = null; if (i + 1 < STEPS.length) step(i + 1); else finish(true); draw(); }
+  function show(el) { face.inert = !!el; plan.hidden = el !== plan; done.hidden = el !== done; calm = performance.now() + 300; if (app.dataset.keys) (el || face).querySelector('button').focus({ preventScroll: true, focusVisible: true }); }
+  function finish(all) { const full = STEPS.slice(0, i).filter((s) => s.work).length, r = all ? ROUNDS : full; on = !all && on; done.innerHTML = `<h2>${all ? 'Workout done' : 'Stopped'}</h2><p>${r} of ${ROUNDS} rounds<br>in ${mmss(Math.round(spent))}</p>${all ? '' : '<button data-do="resume">Go back</button>'}<button class="go" data-do="again">Start again</button>`; show(done); hf.announce(all ? 'Workout done' : 'Workout stopped'); }
+  const act = {
+    pause: () => { on = !on; undo = null; hf.announce(on ? 'Going on' : 'Paused'); },
+    skip: () => { const was = { i, left }; next(); if (over()) return; undo = was; clearTimeout(undoT); undoT = setTimeout(() => { undo = null; draw(); }, 5000); },
+    undo: () => { i = undo.i; left = undo.left; undo = null; hf.announce(`Back to ${STEPS[i].n}`); },
+    plan: () => { show(plan); rows(); }, close: () => show(null), end: () => finish(false), resume: () => show(null),
+    again: () => { spent = 0; undo = null; on = true; show(null); step(0); },
+  };
+  app.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b || performance.now() < calm) return; if (b.matches(':focus-visible')) app.dataset.keys = 1; else delete app.dataset.keys; act[b.dataset.do](); draw(); });
+  let last = 0, sum = 0;
+  addEventListener('wheel', (e) => { e.preventDefault(); if (over()) return; const now = performance.now(); if (now - last > 250) sum = 0; last = now; if (plan.hidden) { sum += e.deltaY; if (sum >= 30) { sum = 0; act.plan(); draw(); } } else { if (ol.scrollTop <= 0 && e.deltaY < 0) { sum += e.deltaY; if (sum <= -30) { sum = 0; show(null); } } else { sum = 0; ol.scrollBy({ top: e.deltaY }); } } }, { passive: false });
+  addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (over()) return; if (d) { e.preventDefault(); if (plan.hidden) { if (d > 0) { act.plan(); draw(); } } else if (d < 0 && ol.scrollTop <= 0) show(null); else ol.scrollBy({ top: d * 37 }); } else if (e.key === 'Escape') { if (!plan.hidden) show(null); else { act.pause(); draw(); } } });
+  /* a finger pulled up opens the plan */
+  let g = null; face.addEventListener('pointerdown', (e) => { g = e.clientY; }); addEventListener('pointerup', (e) => { if (g !== null && plan.hidden && !over() && g - e.clientY > 50) { act.plan(); draw(); } g = null; }); addEventListener('pointercancel', () => { g = null; });
+  face.style.touchAction = 'none';
+  let was = performance.now();
+  setInterval(() => { const now = performance.now(), dt = Math.min(1, (now - was) / 1000); was = now; if (hf.paused || !on || over()) return; const s = secs(); left -= dt; spent += dt; if (left <= 0) return next(); if (secs() !== s && secs() <= 3 && STEPS[i + 1] && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(60); draw(); }, 100);
+  if (hf.preview) { left = 9; setInterval(() => { if (!hf.paused && i === 5 && left > 9) left = 9; if (i === 6 && left > 8) left = 8; if (i > 6) { i = 5; left = 9; } }, 200); }
+  draw();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workout summary on a watch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .wsu { position: relative; width: 100%; height: 100%; min-height: 248px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+  .wsu [hidden] { display: none !important; }
+  .wsu button { border: 0; margin: 0; padding: 0 6px; height: 48px; border-radius: 24px; font: inherit; font-size: 18px; font-weight: 700; color: inherit; background: var(--surface-2); cursor: pointer; } .wsu button.main { background: var(--accent); color: var(--on-accent); } .wsu button.red { background: var(--bad); color: var(--bg); } .wsu button:active { filter: brightness(.9); }
+  .wsu :focus-visible { outline: 3px solid var(--text); outline-offset: -5px; }
+  .wsu-list { position: absolute; inset: 0 0 60px; padding: 10px 14px 14px; overflow: hidden auto; scrollbar-width: none; touch-action: pan-y; } .wsu-list::-webkit-scrollbar { display: none; }
+  .wsu-list:focus-visible { outline-offset: -3px; border-radius: 30px 30px 0 0; }
+  .wsu-foot { position: absolute; inset: auto 8px 7px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .wsu h1 { margin: 0; font-size: 17px; line-height: 22px; font-weight: 700; color: var(--good); }
+  .wsu-main { display: flex; align-items: center; justify-content: space-between; } .wsu-main b { display: block; font-size: 46px; line-height: 46px; letter-spacing: -.055em; } .wsu-main span { font-size: 19px; line-height: 22px; font-weight: 650; color: var(--text-muted); }
+  .wsu-rings { flex: none; width: 80px; height: 80px; rotate: -90deg; fill: none; stroke-width: 9; stroke-linecap: round; } .wsu-rings circle { stroke: color-mix(in srgb, var(--c) 24%, var(--bg)); } .wsu-rings .v { stroke: var(--c); transition: stroke-dasharray 1.1s var(--ease-out); }
+  .wsu-two { display: flex; justify-content: space-between; margin-top: 10px; } .wsu-two b { display: block; font-size: 27px; line-height: 29px; letter-spacing: -.03em; } .wsu-two span { font-size: 15px; line-height: 18px; color: var(--text-muted); }
+  .wsu h2 { margin: 20px 0 6px; font-size: 17px; line-height: 21px; font-weight: 700; }
+  .wsu-goal { padding: 7px 0 7px 14px; margin-bottom: 6px; position: relative; } .wsu-goal::before { content: ""; position: absolute; inset: 6px auto 6px 0; width: 6px; border-radius: 3px; background: var(--c); } .wsu-goal b { display: block; font-size: 18px; line-height: 21px; } .wsu-goal span { font-size: 15px; line-height: 19px; color: var(--text-muted); }
+  .wsu-km { display: flex; align-items: center; gap: 8px; height: 30px; margin-bottom: 4px; font-size: 16px; } .wsu-km > span { width: 12px; color: var(--text-muted); } .wsu-km i { flex: 1; } .wsu-km i::before { content: ""; display: block; height: 24px; width: var(--w); border-radius: 6px; background: color-mix(in srgb, var(--accent) 30%, var(--bg)); } .wsu-km.top i::before { background: var(--accent); } .wsu-km b { width: 42px; text-align: right; }
+  .wsu p { margin: 0; font-size: 16px; line-height: 21px; color: var(--text-muted); }
+  .wsu-full { position: absolute; inset: 0; padding: 12px 10px 7px; background: var(--bg); display: flex; flex-direction: column; text-align: center; } .wsu-full h2 { margin: auto 0 4px; font-size: 24px; line-height: 28px; } .wsu-full h2.good { color: var(--good); } .wsu-full p { margin: 0 4px auto; font-size: 17px; } .wsu-full button { flex: none; margin-top: 6px; } .wsu-full h2.big { font-size: 66px; line-height: 70px; letter-spacing: -.04em; } .wsu-full svg { width: 58px; height: 58px; margin: auto auto 0; fill: none; stroke: var(--good); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } .wsu-full svg + h2 { margin-top: 4px; }
+  @media (prefers-reduced-motion: reduce) { .wsu * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+<main class="wsu" id="wsu"><div class="wsu-base"><section class="wsu-list" tabindex="0" aria-label="Run summary"></section><div class="wsu-foot"><button data-do="drop">Delete</button><button class="main" data-do="save">Save</button></div></div><section class="wsu-full" hidden></section></main>
+<script>
+(() => {
+  const app = document.getElementById('wsu'), $ = (s) => app.querySelector(s), base = $('.wsu-base'), list = $('.wsu-list'), full = $('.wsu-full');
+  const mmss = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s) % 60).padStart(2, '0'), num = (n) => Math.round(n).toLocaleString('en');
+  /* the day so far without this run, and the goal */
+  const DAY = [{ n: 'Energy', c: '--c2', had: 262, goal: 500, u: 'kcal' }, { n: 'Active', c: '--c6', had: 9, goal: 30, u: 'min' }, { n: 'Steps', c: '--c1', had: 4310, goal: 10000, u: '' }];
+  const RUN = { km: 5.02, s: 1601, heart: 151, splits: [327, 322, 319, 324, 303], add: [348, 27, 4980] };
+  let run = RUN, live = 0, tick, calm = 0;
+  function summary(r) {
+    run = r; const best = Math.min(...r.splits), slow = Math.max(...r.splits);
+    const rings = DAY.map((d, i) => { const q = 35 - i * 11, L = 2 * Math.PI * q, a = d.had / d.goal, b = Math.min(1, (d.had + r.add[i]) / d.goal); return `<g style="--c:var(${d.c})"><circle cx="40" cy="40" r="${q}"/><circle class="v" cx="40" cy="40" r="${q}" stroke-dasharray="${a * L} 999" data-to="${b * L} 999"/></g>`; }).join('');
+    list.innerHTML = `<h1>Run finished</h1>
+      <div class="wsu-main"><div><b>${r.km.toFixed(2)}</b><span>km</span></div><svg class="wsu-rings" viewBox="0 0 80 80" role="img" aria-label="Today’s goals: ${DAY.map((d, i) => `${d.n} ${Math.round((d.had + r.add[i]) / d.goal * 100)} percent`).join(', ')}">${rings}</svg></div>
+      <div class="wsu-two"><div><b>${mmss(r.s)}</b><span>time</span></div><div><b>${r.km > .05 ? mmss(r.s / r.km) : '--'}</b><span>per km</span></div></div>
+      <h2>Today’s goals</h2>${DAY.map((d, i) => { const v = d.had + r.add[i]; return `<div class="wsu-goal" style="--c:var(${d.c})"><b>${d.n} ${v >= d.goal ? 'reached' : num(v / d.goal * 100) + ' %'}</b><span>${num(v)} of ${num(d.goal)} ${d.u}</span></div>`; }).join('')}
+      <h2>Each kilometre</h2>${r.splits.length ? r.splits.map((s, i) => `<div class="wsu-km${s === best ? ' top' : ''}"><span>${i + 1}</span><i style="--w:${40 + 60 * (slow === best ? 1 : (s - best) / (slow - best))}%"></i><b>${mmss(s)}</b></div>`).join('') + `<p>Fastest: kilometre ${r.splits.indexOf(best) + 1}</p>` : '<p>No full kilometre yet</p>'}
+      <h2>Heart</h2><p>${r.heart} on average</p>`;
+    list.scrollTop = 0; setTimeout(() => list.querySelectorAll('.v').forEach((c) => c.setAttribute('stroke-dasharray', c.dataset.to)), 450);
+  }
+  function cover(html, say) { clearInterval(tick); calm = performance.now() + 350; full.innerHTML = html; full.hidden = !html; base.inert = !!html; if (say) hf.announce(say); if (app.dataset.keys) (html ? full.querySelector('button') : $('[data-do=save]'))?.focus({ preventScroll: true, focusVisible: true }); }
+  const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.500 12.500l3 3 6-6.500"/></svg>';
+  const act = {
+    save: () => cover(`${TICK}<h2 class="good">Run saved</h2><p>${run.km.toFixed(2)} km in ${mmss(run.s)}</p><button class="main" data-do="home">Done</button>`, 'Run saved'),
+    drop: () => cover(`<h2>Delete this run?</h2><p>${run.km.toFixed(2)} km will be gone for good</p><button data-do="back">Keep</button><button class="red" data-do="gone">Delete</button>`, 'Delete this run?'),
+    back: () => cover(''), gone: () => { act.home(); hf.announce('Run deleted'); full.querySelector('p').textContent = 'Last run deleted'; },
+    home: () => cover('<h2>Outdoor run</h2><p>Ready when you are</p><button class="main" data-do="start">Start</button>'),
+    start: () => { live = 0; let was = performance.now(); cover('<h2 class="big">0:00</h2><p>Running</p><button data-do="end">End</button>', 'Run started'); tick = setInterval(() => { const now = performance.now(); if (!hf.paused) live += (now - was) / 1000; was = now; full.querySelector('h2').textContent = mmss(live); }, 250); },
+    end: () => { const s = Math.max(1, live), km = s / 322; summary({ km, s, heart: 118, splits: Array.from({ length: Math.floor(km) }, () => 322), add: [km * 69, Math.floor(s / 60), km * 992] }); if (s >= 60) return cover('', 'Run finished'); cover(`<h2>Only ${mmss(s)} long</h2><p>Started by mistake?</p><button data-do="back">Keep it</button><button class="main" data-do="gone">Delete</button>`, 'Very short run. Keep it?'); },
+  };
+  app.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b || performance.now() < calm) return; if (b.matches(':focus-visible')) app.dataset.keys = 1; else delete app.dataset.keys; act[b.dataset.do](); });
+  addEventListener('wheel', (e) => { e.preventDefault(); if (full.hidden) list.scrollBy({ top: e.deltaY * 1.4 }); }, { passive: false });
+  addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1, PageDown: 3, PageUp: -3 }[e.key]; if (d) { e.preventDefault(); if (full.hidden) list.scrollBy({ top: d * 56, behavior: hf.reducedMotion ? 'auto' : 'smooth' }); } else if (e.key === 'Escape') full.querySelector('[data-do=back]')?.click(); });
+  /* mouse: pull the list like a finger would */
+  let g = null; list.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && !e.button) { g = e.clientY; list.setPointerCapture(e.pointerId); } }); list.addEventListener('pointermove', (e) => { if (g !== null) { list.scrollTop -= e.clientY - g; g = e.clientY; } }); ['pointerup', 'pointercancel'].forEach((t) => list.addEventListener(t, () => { g = null; }));
+  summary(RUN);
+  if (hf.preview) { let loop, n = 0; const go = () => { clearInterval(loop); loop = setInterval(() => { n = (n + 1) % 4; list.scrollTo({ top: [0, 158, 330, 158][n], behavior: hf.reducedMotion ? 'auto' : 'smooth' }); }, 2800); }; hf.on('pause', () => clearInterval(loop)); hf.on('resume', go); if (!hf.paused) go(); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

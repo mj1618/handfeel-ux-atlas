@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV loading screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; } [hidden] { display: none !important; }
+  /* The switch at the top is for this demo. It is not part of the piece. */
+  .way { position: fixed; z-index: 9; top: 22px; right: 64px; display: flex; align-items: center; gap: 6px; font-size: 24px; color: var(--text-muted); } .way span { margin-right: 8px; }
+  .way button { font: inherit; height: 52px; padding: 0 18px; border: 0; border-radius: 10px; background: none; color: var(--text-muted); cursor: pointer; } .way [aria-checked=true] { background: var(--surface-2); color: var(--text); font-weight: 650; } .way button:focus { outline: 5px solid var(--accent); outline-offset: 3px; }
+  .way { padding: 6px 6px 6px 18px; right: 46px; border-radius: 14px; background: var(--bg); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tls { position: fixed; inset: 0; overflow: hidden; background: var(--bg); font-size: 28px; line-height: 38px; user-select: none; -webkit-user-select: none; } .tls button { font: inherit; border: 0; cursor: pointer; } .tls:focus, .tls :focus { outline: none; }
+  .tls h1, .tls p { margin: 0; }
+  /* The picture of the film is there at once, dimmed. When the film is ready it only clears up: nothing jumps. */
+  .tls-pic { position: absolute; inset: -30px; filter: blur(14px); opacity: .2; transition: opacity .7s, filter .7s, inset .7s; } .tls-pic svg { width: 100%; height: 100%; display: block; } .is-play .tls-pic { inset: 0; filter: none; opacity: 1; }
+  .tls-mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 140px; text-align: center; transition: opacity .5s; } .is-play .tls-mid { opacity: 0; visibility: hidden; }
+  .tls h1 { font-family: var(--font-display); font-size: 84px; line-height: 92px; letter-spacing: -.03em; overflow-wrap: anywhere; }
+  .tls-spin { width: 76px; height: 76px; margin: 48px 0 24px; border-radius: 50%; border: 8px solid color-mix(in srgb, var(--text) 22%, transparent); border-top-color: var(--accent); animation: tls-spin 1s linear infinite; } .is-paused .tls-spin { animation-play-state: paused; } @keyframes tls-spin { to { transform: rotate(1turn); } }
+  .is-fail .tls-spin, .is-page .tls-spin { display: none; } .is-fail #text { margin-top: 40px; font-size: 34px; line-height: 44px; font-weight: 650; } .is-page #text { margin-top: 18px; }
+  .tls-acts { display: flex; gap: 24px; justify-content: center; height: 72px; margin-top: 34px; } .tls .tls-btn { min-width: 190px; padding: 0 32px; border-radius: 12px; background: var(--surface-2); color: var(--text); font-weight: 650; } .tls .tls-btn.is-cur { background: var(--accent); color: var(--on-accent); outline: 6px solid var(--accent); outline-offset: 4px; }
+  .tls-bar { position: absolute; left: 64px; right: 64px; bottom: 52px; display: flex; align-items: center; gap: 24px; padding: 18px 28px; border-radius: 14px; background: var(--bg); font-variant-numeric: tabular-nums; } .tls-bar b { white-space: nowrap; } .tls-bar i { flex: 1; height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--accent) var(--p), var(--surface-2) 0); } .tls:not(.is-play) .tls-bar { visibility: hidden; }
+  /* Less motion: the ring stands still and its light comes and goes slowly. */
+  @media (prefers-reduced-motion: reduce) { .tls * { transition: none !important; } .tls-spin { animation: tls-glow 2.4s ease-in-out infinite; } @keyframes tls-glow { 50% { opacity: .35; } } }
+</style>
+<main class="tls" id="tls" tabindex="-1">
+  <div class="tls-pic" id="pic"></div>
+  <div class="tls-mid"><h1>The Long Winter</h1><div class="tls-spin"></div><p id="text"></p><div class="tls-acts" id="acts"></div></div>
+  <div class="tls-bar"><b>The Long Winter</b><i id="line"></i><span id="time"></span></div>
+</main>
+<!-- handfeel:component:end -->
+<div class="way" id="way" role="radiogroup" aria-label="Connection"><span aria-hidden="true">Connection</span><button type="button" role="radio" data-way="good" aria-checked="true" tabindex="0">Good</button><button type="button" role="radio" data-way="slow" aria-checked="false" tabindex="-1">Slow</button><button type="button" role="radio" data-way="none" aria-checked="false" tabindex="-1">None</button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  /* The remote: an arrow goes to the nearest thing in that direction. The ring is real focus, except in a preview card. */
+  let cur = null;
+  const ring = (el) => { if (!el) return; if (cur) cur.classList.remove('is-cur'); cur = el; el.classList.add('is-cur'); if (!hf.preview && document.activeElement !== el) el.focus({ preventScroll: true }); };
+  const near = (dir, list) => {
+    const side = dir === 'ArrowLeft' || dir === 'ArrowRight', plus = dir === 'ArrowRight' || dir === 'ArrowDown', p = cur.getBoundingClientRect();
+    let best = null, low = 1e9;
+    for (const n of list) {
+      const q = n.getBoundingClientRect(); if (n === cur || !q.width) continue;
+      const gap = side ? (plus ? q.left - p.right : p.left - q.right) : (plus ? q.top - p.bottom : p.top - q.bottom); if (gap < -12) continue;
+      const off = side ? Math.max(0, q.top - p.bottom, p.top - q.bottom) : Math.max(0, q.left - p.right, p.left - q.right);
+      const skew = side ? Math.abs(q.top + q.height / 2 - p.top - p.height / 2) : Math.abs(q.left + q.width / 2 - p.left - p.width / 2);
+      const s = Math.max(0, gap) + off * 4 + skew * .3; if (s < low) { low = s; best = n; }
+    }
+    return best;
+  };
+  const tone = (n, p, to) => `style="fill:color-mix(in oklab,var(--c${n}) ${p}%,${to})"`, rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  const SCENE = {
+    house: (l, m, d) => `<path d="M0 204h300v96H0z" ${l}/><path d="M92 146l58-52 58 52v68H92z" ${d}/><path d="M134 160h32v32h-32z" ${l}/><path d="M34 208l24-70 24 70zM222 208l22-60 22 60z" ${m}/>`,
+  };
+  const pic = (name, n) => `<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h300v300H0z" ${tone(n, 62, '#fff')}/>${SCENE[name](tone(n, 16, '#fff'), tone(1 + n % 6, 78, '#333'), tone(n, 42, '#111'))}</svg>`;
+  const root = $('tls'); $('pic').innerHTML = pic('house', 1);
+  let net = 'good', state = '', since = 0, played = 0; // state: page, load, slow, fail, play
+  const TEXT = { page: 'Drama, 2 h 14 min', load: 'Getting your film ready', slow: 'This takes longer than usual', fail: 'The film could not be loaded. Check your internet connection.', play: '' };
+  const ACTS = { page: [['load', 'Play']], load: [], slow: [['page', 'Go back']], fail: [['load', 'Try again'], ['page', 'Go back']], play: [] };
+  function to(s) {
+    if (s === 'load') since = 0; const inside = !cur || !way.contains(cur); state = s; if (s === 'play') played = 0;
+    root.className = `tls is-${s}${hf.paused ? ' is-paused' : ''}`; $('text').textContent = TEXT[s]; $('acts').innerHTML = ACTS[s].map(([a, t]) => `<button type="button" class="tls-btn" data-to="${a}">${t}</button>`).join(''); root.setAttribute('aria-busy', s === 'load' || s === 'slow'); clock();
+    if (inside) { const b = $('acts').firstChild; if (b) ring(b); else { cur = null; if (!hf.preview) root.focus({ preventScroll: true }); } } hf.announce(s === 'play' ? 'Playing The Long Winter' : `The Long Winter. ${TEXT[s]}`);
+  }
+  const clock = () => { $('time').textContent = `0:${String(Math.floor(played)).padStart(2, '0')}`; $('line').style.setProperty('--p', `${Math.max(.6, played / 8040 * 100)}%`); };
+  const setWay = (w) => { net = w; to('load'); };
+  /* ---- the demo's switch ---- */
+  const way = $('way'), ways = [...way.querySelectorAll('button')]; if (hf.preview) way.hidden = true;
+  const pickWay = (b, quiet) => { for (const w of ways) { w.setAttribute('aria-checked', w === b); w.tabIndex = w === b ? 0 : -1; } setWay(b.dataset.way, quiet); if (!quiet) ring(b); }, inWay = () => way.contains(cur), toWay = () => { if (!hf.preview) ring(ways.find((w) => w.tabIndex === 0)); };
+  way.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pickWay(b); });
+  const wayKey = (k) => { const n = ways[ways.indexOf(cur) + (k === 'ArrowRight' ? 1 : -1)]; if (n) pickWay(n); };
+  setInterval(() => {
+    if (hf.paused) return; since += .25; if (state === 'play') { played = (played + .25) % 60; clock(); }
+    if (state === 'load' && net === 'good' && since >= 3.5) to('play'); else if (state === 'load' && net === 'slow' && since >= 5) to('slow'); else if (state === 'slow' && since >= 14) to('play'); else if (state === 'load' && net === 'none' && since >= 4) to('fail');
+    if (hf.preview && !hf.reducedMotion && state === 'play' && played > 2.5) to('load');
+  }, 250);
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (b) to(b.dataset.to); });
+  addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (b && b !== cur) ring(b); });
+  addEventListener('keydown', (e) => {
+    const k = e.key;
+    if (/^Arrow/.test(k)) { e.preventDefault(); if (cur && inWay()) { if (k === 'ArrowDown') { const b = $('acts').firstChild; if (b) ring(b); else { cur.classList.remove('is-cur'); cur = null; root.focus(); } } else if (k !== 'ArrowUp') wayKey(k); return; } const n = cur && near(k, [...root.querySelectorAll('.tls-btn')]); if (n) ring(n); else if (k === 'ArrowUp') toWay(); }
+    else if (k === 'Enter' && e.repeat) e.preventDefault(); else if (k === 'Escape') { e.preventDefault(); if (state !== 'page') { cur = null; to('page'); } }
+  });
+  hf.on('voice', (t) => { if (/again|play/i.test(t)) to('load'); else if (/back|stop/i.test(t)) to('page'); }); hf.on('pause', () => root.classList.add('is-paused')); hf.on('resume', () => root.classList.remove('is-paused'));
+  to('load');
+})();
+</script>
+</body>
+</html>

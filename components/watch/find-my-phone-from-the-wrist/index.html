@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find my phone from the wrist</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .fmp { position: fixed; inset: 0; overflow: hidden; background: var(--bg); color: var(--text); font: 16px/1.2 var(--font-ui); text-align: center; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .fmp [hidden] { display: none !important; } .fmp svg { display: block; } .fmp section { position: absolute; inset: 0; }
+  .fmp button { border: 0; margin: 0; padding: 0; background: none; font: inherit; color: inherit; cursor: pointer; } .fmp button:focus-visible { outline: 3px solid var(--text); outline-offset: -5px; }
+
+  .fmp-off b { position: absolute; left: 0; right: 0; top: 185px; font-size: 21px; line-height: 25px; } .fmp-off span { position: absolute; left: 0; right: 0; bottom: 17px; pointer-events: none; font-size: 15px; line-height: 19px; color: var(--text-muted); }
+  .fmp .fmp-ring { position: absolute; inset: 0; width: 100%; } .fmp-ring i { position: absolute; left: 50%; top: 18px; width: 154px; height: 154px; margin-left: -77px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; } .fmp-ring:active i { transform: scale(.96); } .fmp .fmp-ring:focus-visible { outline: 0; } .fmp-ring:focus-visible i { outline: 3px solid var(--on-accent); outline-offset: -9px; }
+
+  /* looking: one arrow, one distance. When you face the phone the screen takes the strong colour */
+  .fmp-look { transition: background-color var(--dur-2); } .fmp-look.is-ahead { background: var(--accent); color: var(--on-accent); }
+  .fmp-arrow { position: absolute; left: 50%; top: 6px; width: 116px; height: 116px; margin-left: -58px; color: var(--accent); } .is-ahead .fmp-arrow, .is-here .fmp-arrow { color: inherit; }
+  .fmp-arrow svg { width: 100%; height: 100%; }
+  .fmp-far { position: absolute; left: 0; right: 0; top: 120px; font-size: 42px; line-height: 44px; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .fmp-far small { font-size: 24px; font-weight: 650; letter-spacing: 0; }
+  .fmp-say { position: absolute; left: 0; right: 0; top: 163px; font-size: 18px; line-height: 23px; font-weight: 600; }
+  .fmp-bar { position: absolute; left: 9px; right: 9px; bottom: 8px; display: flex; gap: 7px; } .fmp-bar button { height: 44px; border-radius: 22px; background: var(--surface-2); color: var(--text); font-size: 17px; font-weight: 700; display: grid; place-items: center; }
+  .fmp-bar .fmp-found { flex: 1; } .fmp-bar .fmp-t { flex: none; width: 46px; } .fmp .fmp-t[aria-pressed=true] { background: var(--text); color: var(--bg); } .fmp-t[aria-pressed=true] .no { display: none; } .fmp .fmp-t[aria-pressed=true]:focus-visible { outline-color: var(--bg); }
+  .fmp-look.is-here .fmp-far { font-size: 34px; }
+  .fmp-wave { animation: fmp-wave 1s infinite; } .fmp-wave.two { animation-delay: .18s; } .is-quiet .fmp-wave { animation: none; opacity: .15; }
+  @keyframes fmp-wave { 0%, 100% { opacity: .15; } 35% { opacity: 1; } }
+
+  .fmp-lost, .fmp-ok { display: flex; flex-direction: column; padding: 12px 10px 9px; } .fmp-lost div, .fmp-ok div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+  .fmp-lost b, .fmp-ok b { font-size: 23px; line-height: 27px; } .fmp-lost p { margin: 0; font-size: 16px; line-height: 21px; } .fmp-ok svg { color: var(--good); }
+  .fmp .fmp-big { height: 50px; border-radius: 25px; background: var(--accent); color: var(--on-accent); font-size: 18px; font-weight: 700; } .fmp .fmp-big:focus-visible { outline-color: var(--on-accent); }
+  @media (prefers-reduced-motion: reduce) { .fmp * { transition: none !important; animation: none !important; } .fmp-wave { opacity: 1; } }
+</style>
+<main class="fmp" id="fmp">
+  <section class="fmp-off">
+    <button class="fmp-ring" aria-describedby="fmp-d"><i><svg width="104" height="104" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="8" width="16" height="32" rx="4"/><path d="M22 34h4M10 17c-2 4-2 10 0 14M38 17c2 4 2 10 0 14M4.5 13c-3 7-3 15 0 22M43.5 13c3 7 3 15 0 22"/></svg></i><b>Ring my phone</b></button>
+    <span id="fmp-d">Also when it is on silent</span>
+  </section>
+  <section class="fmp-look" hidden>
+    <div class="fmp-arrow" aria-hidden="true"></div><div class="fmp-far"></div><div class="fmp-say"></div>
+    <div class="fmp-bar">
+      <button class="fmp-t" data-t="sound" aria-label="Sound"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.5 4.5 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/><path class="no" d="M4 3l16 18" stroke-width="2.6"/></svg></button>
+      <button class="fmp-found">Found it</button>
+      <button class="fmp-t" data-t="light" aria-label="Flash the light on the phone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4l-2.5 3.5V21h-5V10.5L7 7zM7 7h10M12 13.5v2"/><path class="no" d="M4 3l16 18" stroke-width="2.6"/></svg></button>
+    </div>
+  </section>
+  <section class="fmp-lost" hidden><div><b>Too far away</b><p>Last near you at 2:05<br>Harbour Cafe, Mill Street</p></div><button class="fmp-big">Try again</button></section>
+  <section class="fmp-ok" hidden><div><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><b>Phone found</b><p style="margin:0">Ringing has stopped</p></div><button class="fmp-big">Done</button></section>
+</main>
+<script>
+(() => {
+  const root = document.getElementById('fmp'), q = (s) => root.querySelector(s), S = { off: q('.fmp-off'), look: q('.fmp-look'), lost: q('.fmp-lost'), ok: q('.fmp-ok') }, arrow = q('.fmp-arrow');
+  const ARROW = '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M50 88V16M20 45l30-31 30 31"/></svg>';
+  const PHONE = '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><rect x="33" y="14" width="34" height="68" rx="8"/><path d="M45 71h10"/><path class="fmp-wave" d="M22 33c-5 9-5 21 0 30M78 33c5 9 5 21 0 30"/><path class="fmp-wave two" d="M10 25c-8 14-8 32 0 46M90 25c8 14 8 32 0 46"/></svg>';
+  let at = 'off', far = 14, turn = 75 /* where the phone is, in degrees from straight ahead */, mine = 0, sound = true, light = false, here = false, said = '', keys = false, sum = 0;
+  const wrap = (a) => ((a + 540) % 360 + 360) % 360 - 180;
+  const words = (a) => { const s = Math.abs(a), side = a > 0 ? 'right' : 'left'; return s <= 20 ? 'Straight ahead' : s <= 60 ? `Ahead, to the ${side}` : s <= 120 ? `To your ${side}` : s <= 160 ? `Behind you, ${side}` : 'Behind you'; };
+  function show(s, focus) { at = s; for (const k in S) S[k].hidden = k !== s; if (keys && focus && !hf.preview) q(focus).focus({ preventScroll: true }); }
+  let face = '', angle = 0;
+  function draw() {
+    const w = here ? 'Right here' : words(turn), f = here ? PHONE : ARROW; if (f !== face) { arrow.innerHTML = face = f; }
+    angle += wrap(turn - angle); arrow.style.transform = here ? 'none' : `rotate(${angle.toFixed(1)}deg)`;
+    S.look.classList.toggle('is-ahead', here || Math.abs(turn) <= 20); S.look.classList.toggle('is-here', here); S.look.classList.toggle('is-quiet', !sound);
+    q('.fmp-far').innerHTML = here ? 'Right here' : `${Math.max(1, Math.round(far))} <small>m</small>`;
+    q('.fmp-say').textContent = here ? (sound ? 'Listen for the ring' : light ? 'Look for the light' : 'Sound is off') : w;
+    root.querySelectorAll('.fmp-t').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === 'sound' ? sound : light));
+    if (w !== said && at === 'look' && !hf.preview) { said = w; hf.announce(here ? 'Right here' : `${Math.round(far)} metres. ${w}`); navigator.userActivation?.hasBeenActive && navigator.vibrate?.(here ? [60, 60, 60] : Math.abs(turn) <= 20 ? 60 : 0); }
+  }
+  function begin() { far = 14; turn = 75; angle = 75; mine = 0; sound = true; light = false; here = false; said = ''; show('look', '.fmp-found'); draw(); }
+  function found() { show('ok', '.fmp-ok .fmp-big'); hf.announce('Phone found. Ringing has stopped'); }
+  /* The person in this demo walks at a normal pace and turns towards the arrow, unless the crown turns them. */
+  setInterval(() => {
+    if (hf.paused || at !== 'look') return; const dt = .1;
+    if (performance.now() > mine) turn = Math.abs(turn) < 3 ? turn : turn - Math.sign(turn) * 26 * dt;
+    if (here) { if (hf.preview && (here += dt) > 4) begin(); return; }
+    const a = turn * Math.PI / 180, go = Math.abs(turn) > 60 && performance.now() > mine ? 0 : 1.3 * dt;
+    const x = far * Math.sin(a), y = far * Math.cos(a) - go; far = Math.hypot(x, y); turn = Math.atan2(x, y) * 180 / Math.PI;
+    if (far < 1.8) here = 1; if (far > 20) { show('lost', '.fmp-lost .fmp-big'); hf.announce('Too far away. Last near you at 2:05, Harbour Cafe'); return; }
+    draw();
+  }, 100);
+  const spin = (d) => { if (at !== 'look' || here) return; mine = performance.now() + 9000; turn = wrap(turn - d * 20); draw(); };
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.matches('.fmp-ring, .fmp-lost .fmp-big')) begin(); else if (b.matches('.fmp-found')) found(); else if (b.matches('.fmp-ok .fmp-big')) show('off', '.fmp-ring');
+    else { if (b.dataset.t === 'sound') sound = !sound; else light = !light; draw(); hf.announce(b.dataset.t === 'sound' ? (sound ? 'Sound on' : 'Sound off') : light ? 'Light is flashing' : 'Light off'); }
+  });
+  addEventListener('pointerdown', () => { keys = false; }, true);
+  addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); sum = Math.sign(sum) === Math.sign(e.deltaY) ? sum + e.deltaY : e.deltaY; if (Math.abs(sum) >= 30) { spin(Math.sign(sum)); sum = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    keys = true; const d = { ArrowDown: 1, ArrowUp: -1, ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); spin(d); }
+    if (e.key === 'Escape' && at !== 'off') show('off', '.fmp-ring');
+    if (e.key === 'Enter' && document.activeElement === document.body) { e.preventDefault(); if (at === 'look') found(); else if (at === 'ok') show('off', '.fmp-ring'); else begin(); }
+  });
+  if (hf.preview) { begin(); turn = 38; draw(); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

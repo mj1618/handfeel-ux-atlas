@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security camera live view</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* Not on the phone's screen: a short way to the three views, which the app's own buttons reach too. */
+  .stand-in { display: flex; gap: 4px; padding: 6px 8px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); font-size: 15px; }
+  .stand-in button { flex: 1; min-height: 48px; padding: 0 6px; border: 0; border-radius: 10px; background: none; color: var(--text); font-weight: 600; cursor: pointer; }
+  .stand-in button[aria-pressed=true] { background: var(--text); color: var(--bg); }
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  /* Words on a picture are white on a dark label in every theme, because the picture does not follow the theme. */
+  .scl { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 0; overflow: hidden; background: var(--bg); font-size: 16px; line-height: 21px; }
+  .scl button { border: 0; background: none; color: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; } .scl p { margin: 0; }
+  .scl-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 42px 16px 10px; } .scl h1 { margin: 0; font-size: 28px; line-height: 34px; overflow-wrap: anywhere; } .scl h1:focus { outline: 0; }
+  .scl-head button { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 14px; border-radius: 23px; background: var(--surface-2); white-space: nowrap; }
+  .scl-pic { position: relative; flex: none; height: 252px; overflow: hidden; background: #12181b; color: #fff; } .scl-view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; } .is-dead .scl-view { filter: grayscale(1) brightness(.4); }
+  .scl-tag { position: absolute; left: 12px; top: 12px; display: flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 10px; background: rgb(8 12 15 / .82); font-weight: 600; font-variant-numeric: tabular-nums; } .scl-tag::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #ff6b5e; } .is-rec .scl-tag::before { border-radius: 0; background: none; width: 0; height: 0; border: 6px solid transparent; border-left: 10px solid #fff; border-right: 0; } .is-dead .scl-tag::before { background: #aab4b9; }
+  .scl-min { position: absolute; right: 10px; top: 10px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: rgb(8 12 15 / .82) !important; } .scl-pic button:focus-visible { outline-color: #fff; outline-offset: -4px; }
+  .scl-word { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 6px 6px 6px 14px; border-radius: 12px; background: rgb(8 12 15 / .86); font-weight: 600; } .scl-word button { flex: none; min-height: 44px; padding: 0 16px; border-radius: 9px; background: #fff; color: #10181c; }
+  .scl-bar { position: absolute; left: 0; bottom: 0; height: 5px; width: 100%; background: rgb(255 255 255 / .3); } .scl-bar i { display: block; height: 100%; width: calc(var(--p) * 100%); background: #fff; }
+  .scl-acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 14px 14px 6px; } .scl-acts button { display: grid; justify-items: center; align-content: center; gap: 5px; min-height: 76px; padding: 4px; border-radius: 18px; background: var(--surface-2); } .scl-acts .is-main { background: var(--accent); color: var(--on-accent); } .scl-acts [aria-pressed=true], .scl-acts .is-on { background: var(--text); color: var(--bg); } .scl-acts .is-siren { color: var(--bad); }
+  .scl-siren { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 14px 6px; min-height: 76px; padding: 8px 8px 8px 18px; border-radius: 18px; background: var(--bad); color: var(--bg); font-size: 19px; font-weight: 700; } .scl-siren button { min-height: 60px; padding: 0 22px; border-radius: 14px; background: var(--bg); color: var(--text); }
+  .scl-list { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 14px 18px; } .scl h2 { margin: 8px 4px; font-size: 20px; line-height: 26px; } .scl-list ul { margin: 0; padding: 0; list-style: none; }
+  .scl-ev { display: grid; grid-template-columns: 96px 1fr auto; gap: 14px; align-items: center; width: 100%; min-height: 74px; padding: 6px 4px !important; border-radius: 14px; text-align: left; } .scl-ev svg { position: static; width: 96px; height: 60px; border-radius: 10px; } .scl-ev time { font-variant-numeric: tabular-nums; font-weight: 400; color: var(--text-muted); } .scl-ev[aria-current=true] { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+  .scl-grid { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); align-content: start; gap: 12px; padding: 4px 14px 18px; } .scl-tile { position: relative; height: 158px; overflow: hidden; border-radius: 18px; color: #fff !important; text-align: left; } .scl-tile b { position: absolute; left: 10px; bottom: 10px; padding: 5px 12px; border-radius: 10px; background: rgb(8 12 15 / .82); font-weight: 600; }
+  .scl-page { flex: 1; min-height: 0; overflow-y: auto; padding: 56px 20px; } .scl-page ul { margin: 14px 0 0; padding: 0; list-style: none; } .scl-page li { padding: 15px 0; border-top: 1px solid var(--border); }
+  .scl-pip { position: absolute; z-index: 1; left: 0; top: 0; width: 196px; height: 124px; overflow: hidden; border-radius: 18px; background: #12181b; color: #fff; box-shadow: var(--shadow); touch-action: none; cursor: grab; transform: translate(var(--x), var(--y)); transition: transform var(--dur-3) var(--ease-out); } .scl-pip.is-drag { transition: none; cursor: grabbing; } .scl-pip:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .scl-pip button { position: absolute; } .scl-back { inset: 0; width: 100%; cursor: inherit !important; touch-action: none !important; outline: 0; } .scl-shut { right: 4px; top: 4px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgb(8 12 15 / .82) !important; } .scl-pip .scl-tag { left: 8px; top: auto; bottom: 8px; font-size: 14px; padding: 3px 10px; } .scl-shut:focus-visible { outline-color: #fff; outline-offset: -4px; }
+  .scl-shade { position: absolute; inset: 0; z-index: 2; background: rgb(0 0 0 / .5); } .scl-ask { position: absolute; z-index: 3; left: 8px; right: 8px; bottom: 8px; padding: 22px 18px 18px; border-radius: 26px; background: var(--surface); box-shadow: var(--shadow); font-size: 17px; line-height: 23px; } .scl-ask h2 { margin: 0 0 6px; font-size: 23px; line-height: 29px; } .scl-ask button { width: 100%; min-height: 56px; margin-top: 10px; border-radius: 16px; background: var(--surface-2); } .scl-ask .is-loud { margin-top: 18px; background: var(--bad); color: var(--bg); }
+  .scl-man { animation: scl-walk 9s linear infinite alternate; } @keyframes scl-walk { to { transform: translate(-46px, 6px); } } .scl-ev .scl-man, .is-stop .scl-man { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .scl * { animation: none !important; transition: none !important; } }
+</style>
+<main class="scl" id="scl"></main>
+<script>
+(() => {
+  const root = document.getElementById('scl');
+  const svg = (d, n = 26) => `<svg viewBox="0 0 24 24" width="${n}" height="${n}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const I = { mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>', light: '<path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0c-.6.500-.8 1.200-.8 3H9.300c0-1.800-.2-2.500-.8-3z"/>', siren: '<path d="M7 17v-5a5 5 0 0 1 10 0v5M5 20.500h14M5 17h14M12 3V2M4.500 6.500l-1-.8M19.500 6.500l1-.8"/>', photo: '<path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.300"/>', grid: '<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>', min: '<rect x="3" y="4.500" width="18" height="15" rx="2.500"/><rect x="12" y="12" width="6.500" height="5" rx="1" fill="currentColor"/>', x: '<path d="m6 6 12 12M18 6 6 18"/>' };
+  /* Four drawn places. who: what a recording shows. */
+  const MAN = (x, y, s, c = '#b4482f') => `<g transform="translate(${x} ${y}) scale(${s})"><g class="scl-man"><ellipse cx="0" cy="74" rx="20" ry="4" fill="#000" opacity=".25"/><path fill="#26333c" d="M-10 38h9v36h-8zM2 38h9l-2 36H2z"/><path fill="${c}" d="M-14 10q14-10 28 0l-2 34h-24z"/><circle cy="-4" r="10" fill="#d9a07c"/><path fill="#4a3428" d="M-10-5a10 10 0 0 1 20 0q-10-6-20 0z"/></g></g>`;
+  const PLACE = {
+    drive: (w) => `<path fill="#51708a" d="M0 0h390v110H0z"/><path fill="#3d5a4a" d="M0 96q60-40 130-10t130-6 130 6v60H0z"/><path fill="#7a7f82" d="M120 120h150l120 132H0z"/><path fill="#4d7350" d="M0 126h112L0 238zM278 126h112v104z"/><path fill="#a7644a" d="M0 10h84v120H0z"/><path fill="#ffdf9a" d="M22 44h38v34H22z"/>${w === 'car' || !w ? '<g><path fill="#c9d3d8" d="M196 150q4-34 26-36h62q22 4 32 36l22 8v34H178v-30z"/><path fill="#2c3c48" d="M208 150q4-24 18-26h22v26zM256 124h26q12 4 20 26h-46z"/><circle cx="214" cy="192" r="16" fill="#1a2126"/><circle cx="304" cy="192" r="16" fill="#1a2126"/><path fill="#ffe9a8" d="M178 164h12v10h-12z"/></g>' : ''}${w === 'man' ? MAN(170, 130, 1.200) : w === 'post' ? MAN(120, 140, 1.250, '#c79a1e') : ''}`,
+    garden: (w) => `<path fill="#5a7c96" d="M0 0h390v100H0z"/><path fill="#8b6a4c" d="M0 74h390v52H0z"/><path stroke="#6d5139" stroke-width="3" d="M30 74v52M70 74v52M110 74v52M150 74v52M190 74v52M230 74v52M270 74v52M310 74v52M350 74v52"/><path fill="#55804c" d="M0 122h390v130H0z"/><circle cx="318" cy="70" r="46" fill="#3e6a42"/><path fill="#5b4330" d="M312 100h12v44h-12z"/><path fill="#b7a98f" d="M60 178h104v10H60zM70 188h8v30h-8zM146 188h8v30h-8z"/>${w === 'cat' ? '<g fill="#d98b4a"><path d="M210 206q4-22 34-20 26-2 30 14l-2 24h-6l-2-14h-34l-3 14h-6z"/><circle cx="208" cy="192" r="12"/><path d="m199 186 1-13 8 7zM209 180l8-6 1 12z"/><path d="M272 200q20-8 14-30" fill="none" stroke="#d98b4a" stroke-width="6" stroke-linecap="round"/></g>' : ''}`,
+    back: (w) => `<path fill="#b9a58e" d="M0 0h390v200H0z"/><path stroke="#a18c74" stroke-width="2" d="M0 40h390M0 80h390M0 120h390M0 160h390"/><path fill="#33566b" d="M140 26h104v174H140z"/><path fill="#a9cbd9" d="M156 44h72v58h-72z"/><circle cx="230" cy="124" r="5" fill="#e6d28c"/><path fill="#8d8a84" d="M0 200h390v52H0z"/><path fill="#5f4a3a" d="M130 208h124l10 18H120z"/><path fill="#3f6f49" d="M40 150h52l-8 56H48z"/><circle cx="66" cy="134" r="30" fill="#4f8a56"/>${w ? MAN(282, 120, 1.350, '#3f5f9c') : ''}`,
+    garage: () => '<path fill="#6d757a" d="M0 0h390v252H0z"/><path fill="#8c959a" d="M50 40h290v160H50z"/><path stroke="#6d757a" stroke-width="4" d="M50 72h290M50 104h290M50 136h290M50 168h290"/><path fill="#555d61" d="M0 200h390v52H0z"/>'
+  };
+  const view = (c, w, night) => `<svg class="scl-view" viewBox="0 0 390 252" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PLACE[c](w)}<path d="M0 0h390v252H0z" fill="#0b1420" opacity="${night}"/></svg>`;
+  const CAM = {
+    drive: { n: 'Driveway', ev: [['Person', '21:36', 'man'], ['Car came home', '18:12', 'car'], ['Post was brought', '11:04', 'post'], ['Car left', '07:41', 'car']] },
+    garden: { n: 'Garden', ev: [['Animal', '20:52', 'cat']] }, back: { n: 'Back door', ev: [] }, garage: { n: 'Garage', dead: true, ev: [['Movement', '08:55', '']] }
+  };
+  let way = 'one', cam = 'drive', rec = -1, at = 0, talk = false, light = {}, siren = 0, loud = '', asking = false, note = '', noteT = 0, secs = 12, corner = 3, loading = false;
+  const now = () => { const s = 21 * 3600 + 47 * 60 + secs; return [s / 3600, s / 60 % 60, s % 60].map((x) => String(Math.floor(x)).padStart(2, '0')).join(':'); }, say = (t) => { if (!hf.preview) hf.announce(t); };
+  const dim = (c) => light[c] ? 0 : .38, tagText = () => { const c = CAM[cam]; return c.dead ? 'No connection' : rec >= 0 ? `Recorded ${c.ev[rec][1]}` : `Live ${now()}`; };
+  const flash = (t) => { note = t; draw(); say(t); clearTimeout(noteT); noteT = setTimeout(() => { note = ''; draw(); }, 2600); };
+
+  const alarm = () => siren ? `<div class="scl-siren"><span id="scl-s">${CAM[loud].n} siren, ${siren} s</span><button type="button" data-a="quiet">Stop siren</button></div>` : '';
+  function draw(moved) {
+    const c = CAM[cam], f = root.contains(document.activeElement) ? document.activeElement.dataset.a : '', list = root.querySelector('.scl-list'), y = list && !moved ? list.scrollTop : 0;
+    root.className = `scl${c.dead && way === 'one' ? ' is-dead' : ''}${rec >= 0 ? ' is-rec' : ''}`;
+    if (way === 'all') root.innerHTML = `<div class="scl-head"><h1 tabindex="-1" data-a="h">All cameras</h1></div>${alarm()}<div class="scl-grid">${Object.entries(CAM).map(([k, v]) => `<button type="button" class="scl-tile${v.dead ? ' is-dead' : ''}" data-a="c${k}">${view(k, '', dim(k))}<b>${v.n}${v.dead ? ', no connection' : ''}</b></button>`).join('')}</div>`;
+    else if (way === 'pip') { root.innerHTML = `<div class="scl-page"><h1 tabindex="-1" data-a="h">Shopping</h1><ul><li>Bread</li><li>Milk, two bottles</li><li>Apples</li><li>Washing powder</li><li>Coffee</li><li>Rice</li><li>Tomatoes</li><li>Olive oil</li></ul></div><div class="scl-pip${c.dead ? ' is-dead' : ''}">${view(cam, '', dim(cam))}<span class="scl-tag">${c.dead ? 'No connection' : 'Live'}</span><button type="button" class="scl-back" data-a="one" aria-label="${c.n}: open the large picture. Arrow keys move it to another corner"></button><button type="button" class="scl-shut" data-a="shut" aria-label="Close the small picture">${svg(I.x, 22)}</button></div>`; place(); }
+    else if (way === 'none') root.innerHTML = '<div class="scl-page"><h1 tabindex="-1" data-a="h">Shopping</h1><ul><li>Bread</li><li>Milk, two bottles</li><li>Apples</li></ul></div>';
+    else {
+      const word = loading ? '<div class="scl-word">Connecting…</div>' : c.dead ? '<div class="scl-word">Last picture from 09:10<button type="button" data-a="retry">Try again</button></div>' : rec >= 0 ? `<div class="scl-word">${c.ev[rec][0]}<button type="button" data-a="live">Back to live</button></div><div class="scl-bar"><i style="--p:${at / 80}"></i></div>` : note || talk ? `<div class="scl-word">${note || 'They can hear you'}</div>` : '';
+      const act = (a, i, t, on, cls) => `<button type="button" data-a="${a}" class="${cls || ''}"${on === undefined ? '' : ` aria-pressed="${on}"`}>${svg(I[i])}${t}</button>`;
+      root.innerHTML = `<div class="scl-head"><h1 tabindex="-1" data-a="h">${c.n}</h1><button type="button" data-a="all">${svg(I.grid, 22)}All cameras</button></div>
+        <div class="scl-pic${at >= 80 ? ' is-stop' : ''}">${view(cam, rec >= 0 ? c.ev[rec][2] : '', rec > 0 ? 0 : dim(cam))}<span class="scl-tag" id="scl-t">${tagText()}</span>${rec < 0 && !c.dead ? `<button type="button" class="scl-min" data-a="pip" aria-label="Small picture over other apps">${svg(I.min)}</button>` : ''}${word}</div>
+        ${siren ? alarm() : c.dead || rec >= 0 ? '' : `<div class="scl-acts">${act('talk', 'mic', talk ? 'Stop' : 'Talk', undefined, talk ? 'is-on' : 'is-main')}${act('light', 'light', 'Light', !!light[cam])}${act('photo', 'photo', 'Photo')}${act('siren', 'siren', 'Siren', undefined, 'is-siren')}</div>`}
+        <div class="scl-list"><h2>Today</h2>${c.ev.length ? `<ul>${c.ev.map(([t, h, w], i) => `<li><button type="button" class="scl-ev" data-a="e${i}" aria-current="${rec === i}">${view(cam, w, i ? 0 : .3)}<span>${t}</span><time>${h}</time></button></li>`).join('')}</ul>` : '<p style="padding:0 4px">Nobody came by today.</p>'}</div>
+        ${asking ? '<div class="scl-shade" data-a="no"></div><div class="scl-ask" role="alertdialog" aria-modal="true" aria-labelledby="scl-q"><h2 id="scl-q">Sound the siren?</h2><p>It is very loud. The neighbours will hear it too. It stops by itself after 25 seconds.</p><button type="button" class="is-loud" data-a="yes">Sound the siren</button><button type="button" data-a="no">Cancel</button></div>' : ''}`;
+      const l = root.querySelector('.scl-list'); l.scrollTop = y; if (asking) [...root.children].forEach((x) => { if (!x.matches('.scl-ask, .scl-shade')) x.inert = true; });
+    }
+    if (hf.preview) return; if (asking) return root.querySelector('.scl-ask button:last-child').focus({ preventScroll: true });
+    const el = f && root.querySelector(`[data-a="${f}"]`); if (el && !moved) el.focus({ preventScroll: true }); else if (f || moved) root.querySelector('h1').focus({ preventScroll: true, focusVisible: false });
+  }
+  const go = (w) => { way = w; rec = -1; talk = asking = false; note = ''; draw(true); root.dispatchEvent(new CustomEvent('scl-way', { detail: w })); };
+  const DO = {
+    all: () => go('all'), one: () => go('one'), pip: () => go('pip'), shut: () => go('none'), talk: () => { talk = !talk; note = ''; draw(); say(talk ? 'They can hear you' : 'Microphone off'); }, light: () => { light[cam] = !light[cam]; flash(light[cam] ? 'Light is on' : 'Light is off'); }, photo: () => flash('Photo saved'),
+    siren: () => { asking = true; draw(); }, no: () => { asking = false; draw(); const b = root.querySelector('[data-a=siren]'); if (b) b.focus(); }, yes: () => { asking = false; siren = 25; loud = cam; draw(); say('Siren on'); }, quiet: () => { siren = 0; flash('Siren off'); }, live: () => { rec = -1; draw(); say('Live'); },
+    retry: () => { loading = true; draw(); setTimeout(() => { loading = false; CAM.garage.dead = false; draw(); say('Garage is live again'); }, 1400); }
+  };
+  let dragged = false, g = null;
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-a]:not(h1)'); if (!b || dragged) return; const a = b.dataset.a; if (DO[a]) DO[a](); else if (a[0] === 'e') { rec = +a.slice(1); at = 0; talk = false; draw(); say(`Recording from ${CAM[cam].ev[rec][1]}`); } else { cam = a.slice(1); go('one'); } });
+  setInterval(() => { if (hf.preview && hf.paused) return; secs++; const t = document.getElementById('scl-t'); if (t) t.textContent = tagText(); if (siren) { siren--; const s = document.getElementById('scl-s'); if (!siren) flash('Siren off'); else if (s) s.textContent = `${CAM[loud].n} siren, ${siren} s`; } }, 1000);
+  setInterval(() => { if (rec < 0 || at >= 80) return; at++; const b = root.querySelector('.scl-bar i'); if (b) b.style.setProperty('--p', at / 80); if (at === 80) root.querySelector('.scl-pic').classList.add('is-stop'); }, 125);
+
+  /* The small picture rests in one of four corners: 0 1 on top, 2 3 below. */
+  const spot = (i) => [i % 2 ? root.clientWidth - 208 : 12, i > 1 ? root.clientHeight - 140 : 16];
+  function place(x, y) { const p = root.querySelector('.scl-pip'); if (!p) return; const s = x === undefined ? spot(corner) : [x, y]; p.style.setProperty('--x', s[0] + 'px'); p.style.setProperty('--y', s[1] + 'px'); }
+  root.addEventListener('pointerdown', (e) => { dragged = false; const b = e.target.closest('.scl-back'); if (!b || e.button || g) return; const s = spot(corner); g = { id: e.pointerId, x: e.clientX, y: e.clientY, s, p: b.parentNode, dx: 0, dy: 0 }; b.setPointerCapture(e.pointerId); });
+  root.addEventListener('pointermove', (e) => { if (!g || e.pointerId !== g.id) return; g.dx = e.clientX - g.x; g.dy = e.clientY - g.y; if (!dragged && Math.hypot(g.dx, g.dy) < 7) return; dragged = true; g.p.classList.add('is-drag'); place(g.s[0] + g.dx, g.s[1] + g.dy); });
+  const drop = (e) => { if (!g || e.pointerId !== g.id) return; const { s, dx, dy, p } = g; g = null; p.classList.remove('is-drag'); if (dragged && e.type === 'pointerup') corner = (s[0] + dx + 98 > root.clientWidth / 2 ? 1 : 0) + (s[1] + dy + 62 > root.clientHeight / 2 ? 2 : 0); place(); setTimeout(() => { dragged = false; }, 0); };
+  root.addEventListener('pointerup', drop); root.addEventListener('pointercancel', drop); addEventListener('resize', () => place());
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (asking) DO.no(); else if (rec >= 0) DO.live(); }
+    if (way === 'pip' && document.activeElement && document.activeElement.classList.contains('scl-back')) { const to = { ArrowLeft: corner & 2, ArrowRight: corner | 1, ArrowUp: corner & 1, ArrowDown: corner | 2 }[e.key]; if (to !== undefined) { e.preventDefault(); corner = to; place(); } }
+    if (asking && e.key === 'Tab') { const a = [...root.querySelectorAll('.scl-ask button')]; e.preventDefault(); a[a[0] === document.activeElement ? 1 : 0].focus(); }
+  });
+  root.go = go; draw();
+  if (hf.preview) { let i = 0; setInterval(() => { if (hf.paused) return; i = (i + 1) % 4; rec = i === 1 ? 0 : i === 2 ? 2 : -1; at = 0; draw(); }, 3500); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="stand-in" role="group" aria-label="View"><button type="button" aria-pressed="true" data-w="one">One camera</button><button type="button" aria-pressed="false" data-w="all">All cameras</button><button type="button" aria-pressed="false" data-w="pip">Small picture</button></div>
+<script>
+  { const app = document.getElementById('scl'), all = document.querySelectorAll('.stand-in button'), mark = (w) => all.forEach((x) => x.setAttribute('aria-pressed', x.dataset.w === w)); app.addEventListener('scl-way', (e) => mark(e.detail)); all.forEach((b) => { b.onclick = () => app.go(b.dataset.w); }); }
+</script>
+</body>
+</html>

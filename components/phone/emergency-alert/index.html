@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency alert</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* What is not on the screen: the service that sends the alert. */
+  .stand-in { padding: 10px 16px 22px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); }
+  .stand-in p { margin: 0 0 8px; font-size: 14px; line-height: 20px; }
+  .stand-in div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stand-in button { min-height: 48px; padding: 4px 6px; border: 2px dashed var(--text-muted); border-radius: 10px; background: var(--surface); font-size: 14px; line-height: 18px; font-weight: 600; cursor: pointer; }
+  .stand-in button[aria-pressed=true] { border: 2px solid var(--text); background: var(--text); color: var(--bg); }
+  .stand-in button:disabled { border-color: var(--border); color: var(--text-muted); cursor: default; }
+  .stand-in label { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 4px; font-size: 14px; font-weight: 600; cursor: pointer; } .stand-in input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .eal { --eal: var(--bad); position: relative; min-height: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); }
+  .eal [hidden] { display: none !important; } .eal [data-level=ready] { --eal: var(--warn); } .eal [data-level=test] { --eal: var(--info); } .eal [data-level=clear] { --eal: var(--good); }
+  .eal button { cursor: pointer; touch-action: manipulation; } .eal button:active { filter: brightness(.93); }
+  /* The lock screen it arrives on, and where it stays after it was read. */
+  .eal-lock { height: 100%; display: flex; flex-direction: column; align-items: center; padding: 60px 16px 20px; background: linear-gradient(color-mix(in srgb, var(--accent) 16%, var(--bg)), var(--bg)); }
+  .eal-lock time { font-size: 82px; line-height: 90px; font-weight: 650; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .eal-lock > span { font-size: 19px; line-height: 26px; }
+  .eal-card { display: grid; grid-template-columns: 44px 1fr; gap: 2px 14px; align-items: center; width: 100%; margin-top: 34px; padding: 14px 16px; border: 2px solid var(--eal); border-radius: 20px; background: var(--surface); text-align: left; } .eal-card svg { grid-row: span 2; width: 44px; color: var(--eal); }
+  .eal-card b { font-size: 18px; line-height: 24px; } .eal-card span { font-size: 16px; line-height: 22px; }
+
+  .eal-full { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: auto; background: var(--surface); }
+  .eal-full.is-new { animation: eal-in var(--dur-3) var(--ease-out); } @keyframes eal-in { from { transform: scale(.94); opacity: 0; } }
+  .eal-band { display: flex; align-items: center; gap: 12px; padding: 20px 20px 16px; background: var(--eal); color: var(--bg); font-size: 21px; line-height: 27px; font-weight: 750; } .eal-band svg { flex: none; width: 40px; }
+  .is-loud .eal-band svg { animation: eal-beat 1s ease-in-out infinite; } @keyframes eal-beat { 50% { transform: scale(1.18); } }
+  .eal-in { flex: 1; display: flex; flex-direction: column; padding: 18px 20px 16px; }
+  .eal-in h1 { margin: 0; font-size: 34px; line-height: 39px; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; } .eal-in h1:focus { outline: 0; }
+  .eal-in p { margin: 8px 0 0; font-size: 19px; line-height: 26px; } .eal-when { font-weight: 650; }
+  .eal-map { display: block; width: 100%; height: auto; margin-top: 14px; border-radius: 16px; background: var(--surface-2); } .eal-map text { font: 600 13px var(--font-ui); fill: var(--text); paint-order: stroke; stroke: var(--surface-2); stroke-width: 4px; stroke-linejoin: round; }
+  .eal-from { margin-top: 12px !important; font-size: 15px !important; line-height: 21px !important; color: var(--text-muted); }
+  .eal-foot { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; margin-top: auto; padding-top: 14px; } .eal-foot button { min-height: 58px; border: 0; border-radius: 16px; background: var(--surface-2); font-size: 18px; line-height: 23px; font-weight: 700; } .eal-foot .is-main { background: var(--text); color: var(--bg); }
+  @media (prefers-reduced-motion: reduce) { .eal-full.is-new, .is-loud .eal-band svg { animation: none; } }
+</style>
+<main class="eal" id="eal">
+  <div class="eal-lock" id="eal-lock"><time>21:14</time><span>Friday 6 March</span><button type="button" class="eal-card" id="eal-card" hidden></button></div>
+  <section class="eal-full" id="eal-full" role="alertdialog" aria-modal="true" aria-labelledby="eal-h" aria-describedby="eal-do" hidden></section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById('eal-' + id), root = document.getElementById('eal');
+  /* A shape for each level as well as a colour and words, so that no level depends on colour. */
+  const SIGN = { danger: '<path d="M22 4 42 39H2z" fill="currentColor"/><path d="M22 16v11M22 33v.1" stroke="var(--eal-in)" stroke-width="4.500" stroke-linecap="round"/>', ready: '<rect x="8" y="8" width="28" height="28" rx="3" transform="rotate(45 22 22)" fill="currentColor"/><path d="M22 13v11M22 31v.1" stroke="var(--eal-in)" stroke-width="4.500" stroke-linecap="round"/>', test: '<circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" stroke-width="4"/><path d="M22 21v10M22 13v.1" stroke="currentColor" stroke-width="4.500" stroke-linecap="round"/>', clear: '<circle cx="22" cy="22" r="20" fill="currentColor"/><path d="m13 23 6.500 6.500L31.500 16" fill="none" stroke="var(--eal-in)" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>' };
+  const sign = (k, back) => `<svg viewBox="0 0 44 44" style="--eal-in:${back}" aria-hidden="true">${SIGN[k]}</svg>`;
+  const map = (what) => `<svg class="eal-map" viewBox="0 0 350 168" role="img" aria-label="${what === 'flood' ? 'Map: you are inside the flood area. Higher ground is north, at Hill Road.' : 'Map: the storm covers the whole town.'}"><g fill="none" stroke="var(--border)" stroke-width="7"><path d="M0 40h350M60 0v168M250 0 210 168M0 128h350"/></g><path d="M-5 104c70-34 120 24 190 2s110-30 170-6" fill="none" stroke="var(--info)" stroke-width="9"/>${what === 'flood' ? '<path d="M-6 78c80-34 130 14 190-8 70-24 120-26 172 0v98H-6z" fill="var(--eal)" fill-opacity=".24" stroke="var(--eal)" stroke-width="2.500"/><path d="M150 100C148 74 136 60 122 40" fill="none" stroke="var(--text)" stroke-width="3.500" stroke-dasharray="1 7" stroke-linecap="round"/><path d="m114 46 7-9 9 6" fill="none" stroke="var(--text)" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/><text x="134" y="26">Hill Road, higher ground</text>' : '<rect x="3" y="3" width="344" height="162" rx="14" fill="var(--eal)" fill-opacity=".2" stroke="var(--eal)" stroke-width="2.500"/>'}<circle cx="150" cy="108" r="9" fill="var(--text)" stroke="var(--surface)" stroke-width="3"/><text x="166" y="113">You are here</text></svg>`;
+  const A = {
+    danger: ['Danger to life. Act now', 'Flash flood', 'Go to higher ground now. Do not walk or drive through water.', 'Riverside and Old Town, until 23:00', 'flood', 'County Flood Service, 21:14. More: call 555 0100', 'Go to higher ground now'],
+    ready: ['Warning. Get ready', 'Severe storm tonight', 'Be indoors by 22:00. Bring in anything the wind could throw.', 'Whole town, 22:00 to 04:00', 'storm', 'County Weather Service, 21:14. More: call 555 0100', 'Be indoors by 22:00'],
+    test: ['Test. Nothing to do', 'This is a test', 'There is no danger. A real alert looks and sounds like this and says what to do.', 'All phones in the county, once a year', '', 'County Emergency Office, 21:14', 'Nothing to do'],
+    clear: ['All clear', 'The flood is over', 'You can go back to Riverside and Old Town. Keep away from the river path.', 'From now on', '', 'County Flood Service, 23:20', 'You can go back']
+  };
+  let level = '', loud = 0, ctx, siren;
+  function quiet() { if (!loud) return; clearTimeout(loud); loud = 0; root.classList.remove('is-loud'); if (siren) { try { siren.stop(); } catch (e) { /* already over */ } siren = null; } navigator.vibrate?.(0); const b = $('full').querySelector('[data-a=quiet]'); if (b) { const had = document.activeElement === b; b.remove(); if (had) $('full').querySelector('.is-main').focus(); } }
+  /* Ten seconds of two swinging tones and long vibration. Only after somebody pressed something: browsers and people expect that. */
+  function noise() {
+    root.classList.add('is-loud'); loud = setTimeout(quiet, 10000); navigator.vibrate?.([700, 300, 700, 300, 700, 300, 700, 300, 700, 300, 700]);
+    try { ctx = ctx || new AudioContext(); ctx.resume(); const g = ctx.createGain(), o = ctx.createOscillator(), t = ctx.currentTime; g.gain.value = .12; o.type = 'square'; for (let i = 0; i < 40; i++) o.frequency.setValueAtTime(i % 2 ? 960 : 853, t + i * .25); o.connect(g).connect(ctx.destination); o.start(); o.stop(t + 10); siren = o; } catch (e) { /* the screen says it all */ }
+  }
+  function open(next, sound) {
+    quiet(); level = next; const [band, h, act, when, m, from] = A[level], f = $('full'); f.dataset.level = level; f.hidden = false; f.scrollTop = 0; $('lock').inert = true; if (sound) noise();
+    f.innerHTML = `<div class="eal-band">${sign(level, 'var(--eal)')}${band}</div><div class="eal-in"><h1 id="eal-h" tabindex="-1">${h}</h1><p id="eal-do" style="font-size:22px;line-height:29px;font-weight:650">${act}</p>${m ? map(m) : ''}<p class="eal-when">${when}</p><p class="eal-from">${from}</p><div class="eal-foot">${loud ? '<button type="button" data-a="quiet">Stop the sound</button>' : ''}<button type="button" class="is-main" data-a="ok">OK, I have read it</button></div></div>`;
+    f.classList.remove('is-new'); void f.offsetWidth; f.classList.add('is-new');
+    if (!hf.preview) $('h').focus({ preventScroll: true });
+  }
+  function shut() {
+    quiet(); const a = A[level], c = $('card'); $('full').hidden = true; $('lock').inert = false;
+    c.hidden = false; c.dataset.level = level; c.innerHTML = `${sign(level, 'var(--surface)')}<b>${a[1]}</b><span>${a[6]}</span>`; if (!hf.preview) c.focus({ preventScroll: true });
+  }
+  $('full').addEventListener('click', (e) => { const a = e.target.closest('button')?.dataset.a; if (a === 'ok') shut(); else if (a === 'quiet') quiet(); });
+  addEventListener('keydown', (e) => {
+    if ($('full').hidden) return; if (e.key === 'Escape') return loud ? quiet() : shut();
+    if (e.key === 'Tab') { const f = [...$('full').querySelectorAll('button')], i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
+  });
+  $('card').onclick = () => open(level, false);
+  /* The alert service reports here: "danger", "ready", "test" or "clear". */
+  root.addEventListener('eal-alert', (e) => open(e.detail, e.detail !== 'clear'));
+  hf.on('pause', quiet);
+  open('danger', false);
+  if (hf.preview && !hf.reducedMotion) {
+    let i = 0, t = 0; const seq = [[() => open('danger'), 5200], [shut, 1800]];
+    const run = () => { clearTimeout(t); t = setTimeout(() => { i = 1 - i; seq[i][0](); run(); }, seq[i][1]); };
+    hf.on('pause', () => clearTimeout(t)); hf.on('resume', run); if (!hf.paused) run();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+<aside class="stand-in" aria-label="Stand-in for the alert service">
+  <p>Send an alert with sound, for trying it here</p>
+  <div style="grid-template-columns:repeat(4,1fr)"><button type="button" data-l="danger">Flood, act now</button><button type="button" data-l="ready">Storm, get ready</button><button type="button" data-l="test">Test alert</button><button type="button" data-l="clear">All clear</button></div>
+</aside>
+<script>document.querySelector('.stand-in').onclick = (e) => { const l = e.target.dataset?.l; if (l) document.getElementById('eal').dispatchEvent(new CustomEvent('eal-alert', { detail: l })); };</script>
+</body>
+</html>

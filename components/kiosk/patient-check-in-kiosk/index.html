@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patient check-in kiosk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .pck { position: relative; height: 100%; min-height: 960px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 28px; line-height: 38px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .pck h1, .pck h2, .pck p, .pck ul, .pck ol { margin: 0; padding: 0; list-style: none; } .pck h1:focus { outline: 0; } .pck p { text-wrap: pretty; }
+  .pck button { margin: 0; padding: 0 16px; border: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; } .pck :focus-visible { outline: 6px solid var(--accent); outline-offset: 4px; } .pck button:active { filter: brightness(.93); }
+  .pck-v { height: 100%; display: flex; flex-direction: column; gap: 26px; padding: 50px 40px 36px; } .pck-fill { flex: 1; min-height: 0; } .pck-sub { margin-top: 12px !important; font-size: 31px; line-height: 41px; color: var(--text-muted); }
+  .pck .main { width: 100%; min-height: 124px; padding: 12px 28px; background: var(--accent); color: var(--on-accent); font-size: 40px; line-height: 46px; font-weight: 700; } .pck .side { width: 100%; min-height: 96px; padding: 10px 24px; box-shadow: inset 0 0 0 3px var(--border); background: var(--surface); font-size: 31px; line-height: 38px; font-weight: 650; }
+  .pck-stack { display: grid; gap: 16px; } .pck .low { margin-top: auto; } .pck .low + .pck-foot { margin-top: 0; } .pck-foot { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 16px; margin-top: auto; } .pck-foot button { min-height: 80px; font-size: 27px; font-weight: 650; color: var(--text); box-shadow: inset 0 0 0 3px var(--border); }
+  .pck-key { display: grid; gap: 12px; } .pck-key button { padding: 0; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); font-size: 40px; font-weight: 650; } .pck-key button.on { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+  .pck-box { display: flex; justify-content: center; gap: 12px; } .pck-box i { display: grid; place-items: center; width: 84px; height: 104px; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); font-style: normal; font-size: 54px; font-weight: 700; } .pck-box i.at { box-shadow: inset 0 0 0 5px var(--accent); }
+  .pck-err { min-height: 40px; color: var(--bad); font-weight: 650; text-align: center; }
+  .pck-over { position: absolute; inset: 0; z-index: 5; display: grid; align-content: center; justify-items: center; gap: 22px; padding: 56px; text-align: center; background: var(--bg); font-size: 34px; line-height: 44px; } .pck-over[hidden] { display: none; } .pck-over strong { font-size: 62px; line-height: 70px; } .pck-over b { font-size: 160px; line-height: 170px; }
+  .pck h1 { font-size: 64px; line-height: 70px; font-weight: 750; letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere; }
+  .pck-first .pck-sub { font-size: 40px; line-height: 50px; color: var(--text); }
+  .pck button, .pck-box i, .pck-card, .pck-map { border-radius: 24px; } .pck .main { border-radius: 62px; } .pck .side { border-radius: 48px; }
+  .pck-months { flex: 1; grid-template-columns: repeat(3, 1fr); } .pck-days { flex: 1; grid-template-columns: repeat(7, 1fr); gap: 9px; } .pck-days button { border-radius: 18px; font-size: 34px; } .pck-letters { flex: 1; grid-template-columns: repeat(5, 1fr); } .pck-pad { flex: 1; grid-template-columns: repeat(3, 1fr); } .pck-pad .w { font-size: 28px; }
+  .pck-card { padding: 36px; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); } .pck-card b { display: block; font-size: 58px; line-height: 66px; letter-spacing: -.03em; overflow-wrap: anywhere; } .pck-card span { display: block; margin-top: 14px; font-size: 34px; line-height: 44px; }
+  .pck-rows li { display: grid; grid-template-columns: 200px 1fr; align-items: center; min-height: 118px; border-bottom: 3px solid var(--border); font-size: 32px; line-height: 40px; font-weight: 650; } .pck-rows li:last-child { border: 0; } .pck-rows small { font-size: 27px; font-weight: 450; color: var(--text-muted); }
+  .pck-three { flex: 1; display: grid; gap: 18px; } .pck-three button { max-height: 190px; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); font-size: 44px; font-weight: 700; } .pck-three button.on { box-shadow: inset 0 0 0 7px var(--accent); }
+  .pck-tick { display: grid; gap: 18px; } .pck-tick button { min-height: 124px; display: flex; align-items: center; gap: 26px; padding: 0 32px; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); font-size: 34px; font-weight: 650; text-align: left; } .pck-tick i { flex: none; width: 48px; height: 48px; border-radius: 12px; box-shadow: inset 0 0 0 4px var(--text-muted); display: grid; place-items: center; font-style: normal; font-size: 36px; } .pck-tick .on { box-shadow: inset 0 0 0 6px var(--accent); } .pck-tick .on i { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+  .pck-ok { flex: none; width: 104px; height: 104px; border-radius: 50%; background: var(--good); color: var(--bg); } .pck-seat { font-size: 40px; line-height: 50px; font-weight: 700; } .pck-seat + p { margin-top: 8px; } .pck-map { width: 100%; flex: 1; min-height: 0; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); } .pck-map text { font: 650 24px var(--font-ui); fill: var(--text); } .pck-walk { stroke-dasharray: 3 18; animation: pck-walk 1s linear infinite; } @keyframes pck-walk { to { stroke-dashoffset: -21; } }
+  .pck .pck-note { flex: none; padding: 22px 28px; border-radius: 24px; background: color-mix(in oklab, var(--warn) 14%, var(--surface)); font-weight: 650; }
+  @media (prefers-reduced-motion: reduce) { .pck *, .pck *::before { animation: none !important; transition: none !important; } }
+</style>
+<main class="pck" id="pck">
+  <div class="pck-v" id="pck-s"></div>
+  <div class="pck-over" id="pck-over" role="alertdialog" aria-labelledby="pck-ot" hidden><strong id="pck-ot">Are you still there?</strong><span>Touch the screen to carry on.</span><b id="pck-n"></b><button type="button" class="main">Yes, carry on</button></div>
+</main>
+<script>
+(() => {
+  const MONTHS = 'January February March April May June July August September October November December'.split(' '), YEAR = 2027;
+  /* First name and one letter only: people stand behind you. */
+  const PEOPLE = {
+    '1985-3-14': [{ first: 'Maria', last: 'G', at: '10:20 am', dr: 'Dr Patel', area: 'B', wait: 'About 10 minutes.' }],
+    '1990-7-2': [{ first: 'Daniel', last: 'K', at: '10:15 am', dr: 'Dr Okafor', area: 'A', wait: 'You are next.' }, { first: 'Sofia', last: 'R', at: '10:40 am', dr: 'Dr Patel', area: 'B', wait: 'Dr Patel is running late: about 35 minutes.' }],
+    '1952-11-9': [{ first: 'Walter', last: 'B', at: '3:40 pm', dr: 'Dr Okafor', area: 'A', early: '3:10 pm' }],
+    '2000-1-1': [{ first: 'Maximiliana-Alexandra', last: 'F', at: '10:30 am', dr: 'Dr Papadimitriou-Wolfe', area: 'B', wait: 'About 20 minutes.' }]
+  };
+  const Q = { q1: ['Are you allergic to any medicine?', 1], q2: ['Any new medicine since your last visit?', 2] }, ITEMS = { phone: 'Phone number', home: 'Address', card: 'Insurance' };
+  function fresh() { return { m: 0, d: 0, y: '', letter: '', err: '', who: null, ans: {}, changed: [] }; }
+  const born_ = () => `${S.d} ${MONTHS[S.m - 1]}${S.y ? ' ' + S.y : ''}`, found = () => (PEOPLE[`${S.y}-${S.m}-${S.d}`] || []).filter((p) => !S.letter || p.last === S.letter);
+  const pad = () => `<div class="pck-key pck-pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => b(`n:${n}`, n)).join('')}<span></span>${b('n:0', 0)}${b('del', 'Delete', 'w')}</div>`;
+  const plan = (B) => `<svg class="pck-map" viewBox="0 0 640 430" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${B ? 'Waiting area B: past the front desk, then right' : 'Waiting area A: straight ahead on the left'}"><g fill="none" stroke="var(--border)" stroke-width="6" stroke-linejoin="round"><path d="M250 380H20V20h600v360H390"/><path d="M20 200h170M450 200h170"/></g>
+    ${[['A', 40, !B], ['B', 420, B]].map(([l, x, on]) => `<g transform="translate(${x} 36)"><rect width="180" height="146" rx="18" fill="${on ? 'var(--accent)' : 'var(--surface-2)'}"/><text x="90" y="62" text-anchor="middle" style="font-size:52px;font-weight:800;fill:${on ? 'var(--on-accent)' : 'var(--text-muted)'}">${l}</text><g fill="${on ? 'var(--on-accent)' : 'var(--text-muted)'}">${[0, 1, 2, 3].map((i) => `<path d="M${24 + i * 36} 92h22v22h-22zM${22 + i * 36} 118h26v8h-26z"/>`).join('')}</g></g>`).join('')}
+    <rect x="450" y="250" width="150" height="56" rx="12" fill="var(--surface-2)"/><text x="525" y="286" text-anchor="middle">Front desk</text>
+    <path class="pck-walk" d="M320 330V${B ? '120H400' : '120H240'}" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round"/><path d="${B ? 'M392 102l20 18-20 18' : 'M248 102l-20 18 20 18'}" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="320" cy="342" r="14" fill="var(--text)"/><text x="320" y="414" text-anchor="middle">You are here</text></svg>`;
+  const VIEW = {
+    start: () => `<div class="pck-first">${head('Check in here', 'Which month were you born in?')}</div><div class="pck-key pck-months">${MONTHS.map((m, i) => b(`m:${i + 1}`, m, '', 'style="font-size:32px"')).join('')}</div>${foot(['nobook', 'I have no appointment'], ['help', 'Get help'])}`,
+    day: () => `${head('Which day?', `Born in ${MONTHS[S.m - 1]}`)}<div class="pck-key pck-days">${Array.from({ length: new Date(2000, S.m, 0).getDate() }, (_, i) => b(`d:${i + 1}`, i + 1)).join('')}</div>${foot(...BH)}`,
+    year: () => `${head('Which year?', `Born on ${S.d} ${MONTHS[S.m - 1]}`)}${boxes(S.y, 4)}<p class="pck-err" role="alert">${S.err}</p>${pad()}${foot(...BH)}`,
+    find: () => head('One moment…', 'Looking for your appointment'),
+    letter: () => `${head('First letter of your last name?', 'Two people today have this birthday.')}<div class="pck-key pck-letters">${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((l) => b(`l:${l}`, l)).join('')}</div>${foot(...BH)}`,
+    sure: () => `${head('Is this you?')}<div class="pck-card"><b>${S.who.first} ${S.who.last}.</b><span>Today at <strong>${S.who.at}</strong><br>${S.who.dr}</span></div><div class="pck-stack low">${b('yes', 'Yes, that is me', 'main')}${b('notme', 'No, that is not me', 'side')}</div>${foot(...BH)}`,
+    details: () => `${head('Is this still right?')}<ul class="pck-rows"><li><small>Phone</small>ends in 412</li><li><small>Address</small>Mill Road, Easton</li><li><small>Insurance</small>Harbour Health, card ends in 88</li></ul><div class="pck-stack low">${b('same', 'Yes, all the same', 'main')}${b('change', 'Something changed', 'side')}</div>${foot(...BH)}`,
+    change: () => `${head('What changed?', 'The front desk writes it down for you.')}<div class="pck-tick">${Object.entries(ITEMS).map(([k, t]) => { const on = S.changed.includes(k); return b(`tick:${k}`, `<i aria-hidden="true">${on ? '✓' : ''}</i>${t}`, on ? 'on' : '', `aria-pressed="${on}"`); }).join('')}</div><p class="pck-err" role="alert">${S.err}</p><div class="low">${b('changed', 'Go on', 'main')}</div>${foot(...BH)}`,
+    q1: () => ask('q1'), q2: () => ask('q2'),
+    done: () => { const w = S.who; return `<div class="pck-top"><svg class="pck-ok" viewBox="0 0 104 104" aria-hidden="true"><path d="M30 54l16 16 30-34" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>${head(S.again ? 'You are already checked in' : 'You are checked in')}<div><p class="pck-seat">Please sit in area ${w.area}</p><p>${w.dr} will call “${w.first}”. ${w.wait}</p></div>${plan(w.area === 'B')}${S.changed.length ? `<p class="pck-note">Stop at the front desk first, about your ${S.changed.map((k) => ITEMS[k].toLowerCase()).join(' and ')}.</p>` : ''}${b('home', 'Done', 'side')}`; },
+    none: () => `${head('We cannot find you', `There is no appointment today for ${born_()}${S.letter ? `, last name with ${S.letter}` : ''}.`)}<div class="pck-stack low">${b('home', 'Enter my birthday again', 'main')}${b('help', 'Call somebody', 'side')}</div>`,
+    early: () => `${head('You are early', `Your appointment is at ${S.who.at}.`)}<p class="pck-card" style="font-size:36px;line-height:46px">You can check in here from <strong>${S.who.early}</strong>.</p><div class="pck-stack low">${b('home', 'OK', 'main')}${b('help', 'Call somebody', 'side')}</div>`,
+    nobook: () => `${head('Please go to the front desk', 'It is on your right. They will find a time for you.')}<div class="pck-stack low">${b('home', 'OK', 'main')}${b('help', 'I need somebody to come here', 'side')}</div>`,
+    help: () => `${head('Somebody is coming', 'Please stay here. It takes about 2 minutes.')}<div class="low">${b('unhelp', 'I do not need help any more', 'side')}</div>`
+  };
+  function ask(q) { return `${head(Q[q][0], `Question ${Q[q][1]} of 2`)}<div class="pck-three">${['No', 'Yes', 'I am not sure'].map((t) => b(`${q}:${t}`, t, S.ans[q] === t ? 'on' : '', `aria-pressed="${S.ans[q] === t}"`)).join('')}</div>${foot(...BH)}`; }
+  const ENTER = { find: () => later(() => { const l = found(); if (!l.length) return go('none'); if (l.length > 1) return go('letter'); S.who = l[0]; S.again = S.who.done; go(S.again ? 'done' : S.who.early ? 'early' : 'sure'); }, 800), done: () => { S.who.done = true; } };
+  const BACK = { day: () => home(), year: () => { S.y = S.err = ''; go('day'); }, letter: () => { S.y = ''; go('year'); }, sure: () => home(), details: 'sure', change: () => { S.changed = []; S.err = ''; go('details'); }, q1: 'details', q2: 'q1' }, LEAVE = { start: Infinity, find: Infinity, done: 20000, none: 25000, early: 20000, nobook: 20000, help: 60000 };
+  const digit = (n) => { if (S.y.length > 3) return; S.err = ''; S.y += n; if (S.y.length < 4) return draw(true); const y = +S.y, ok = y > 1905 && y <= YEAR && new Date(y, S.m - 1, S.d).getMonth() === S.m - 1; if (ok) return go('find'); S.err = y > 1905 && y <= YEAR ? `${y} had no 29 February. Check the year.` : `${S.y} cannot be right. Try again.`; S.y = ''; draw(true); };
+  const ACT = { m: (n) => { S.m = +n; go('day'); }, d: (n) => { S.d = +n; go('year'); }, n: digit, del: () => { S.y = S.y.slice(0, -1); S.err = ''; draw(true); }, l: (l) => { S.letter = l; go('find'); }, yes: () => go('details'), notme: () => go('none'), same: () => { S.changed = []; go('q1'); }, change: () => go('change'),
+    tick: (k) => { S.changed = S.changed.includes(k) ? S.changed.filter((x) => x !== k) : [...S.changed, k]; S.err = ''; draw(true); }, changed: () => { if (S.changed.length) return go('q1'); S.err = 'Touch what changed, or go back.'; draw(true); },
+    q1: (t) => { S.ans.q1 = t; go('q2'); }, q2: (t) => { S.ans.q2 = t; go('done'); }, nobook: () => go('nobook') };
+  const KEY = { year: (k) => /^\d$/.test(k) ? (digit(k), true) : k === 'Backspace' && (ACT.del(), true), letter: (k) => /^[a-z]$/i.test(k) && (ACT.l(k.toUpperCase()), true) };
+  /* ---- One step at a time. VIEW draws a step, ENTER runs when it opens, BACK says where Back goes, LEAVE how long it may stand there untouched. ---- */
+  const root = document.getElementById('pck'), screen = document.getElementById('pck-s'), over = document.getElementById('pck-over'), $ = (s) => root.querySelector(s);
+  const b = (a, t, c = '', x = '') => `<button type="button" class="${c}" data-a="${a}" ${x}>${t}</button>`, head = (h, p = '') => `<header><h1 tabindex="-1">${h}</h1>${p ? `<p class="pck-sub">${p}</p>` : ''}</header>`;
+  const foot = (...l) => `<div class="pck-foot">${l.map(([a, t]) => b(a, t)).join('')}</div>`, BH = [['back', 'Back'], ['help', 'Get help']];
+  const boxes = (t, n) => `<div class="pck-box" role="img" aria-label="${t ? [...t].join(' ') : 'Nothing typed yet'}">${Array.from({ length: n }, (_, i) => `<i class="${i === t.length ? 'at' : ''}">${t[i] || ''}</i>`).join('')}</div>`;
+  let view = 'start', S = fresh(), born = 0, touched = performance.now(), left = 0, timers = [], from = 'start';
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  function draw(keep) {
+    const a = keep && document.activeElement?.dataset?.a; screen.innerHTML = VIEW[view](); if (hf.preview) return;
+    if (keep) { if (a) $(`[data-a="${a}"]`)?.focus({ preventScroll: true }); } else { $('h1')?.focus({ preventScroll: true }); hf.announce($('.pck-sub')?.textContent || ''); }
+  }
+  function go(v) { timers.forEach(clearTimeout); timers = []; if (v === 'help' && view !== 'help') from = view; view = v; born = touched = performance.now(); draw(); if (!hf.preview) ENTER[v]?.(); }
+  function home() { S = fresh(); hf.announce(''); go('start'); }
+  function act(a) { const [name, arg] = a.split(':'); if (name === 'back') { const t = BACK[view]; return typeof t === 'function' ? t() : t ? go(t) : home(); } if (name === 'help') return go('help'); if (name === 'home') return home(); if (name === 'unhelp') return go(from); ACT[name](arg); }
+  function stay() { left = 0; over.hidden = true; touched = born = performance.now(); $('h1')?.focus({ preventScroll: true }); }
+  /* A new step puts other buttons under the same finger, so the second half of a double tap does nothing. */
+  root.addEventListener('click', (e) => { if (left) return stay(); const t = e.target.closest('[data-a]'); if (t && !(e.detail && performance.now() - born < 350)) act(t.dataset.a); });
+  function move(x, y) {
+    const all = [...root.querySelectorAll('button, [tabindex="0"]')].filter((o) => o.offsetParent), a = document.activeElement; if (!all.includes(a)) return ($('.main') || all[0])?.focus();
+    const c = (o) => { const r = o.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, [ax, ay] = c(a); let best, far = 1e9;
+    for (const o of all) { const [ox, oy] = c(o), on = (ox - ax) * x + (oy - ay) * y, off = Math.abs((ox - ax) * y) + Math.abs((oy - ay) * x), d = on + off * 2; if (o !== a && on > 6 && d < far) { far = d; best = o; } } best?.focus();
+  }
+  addEventListener('keydown', (e) => {
+    touched = performance.now(); if (e.metaKey || e.ctrlKey || e.altKey) return; if (left) { e.preventDefault(); return stay(); }
+    if (KEY[view]?.(e.key)) return e.preventDefault();
+    if (e.key === 'Escape' && view !== 'start') { e.preventDefault(); return $('[data-a="back"]') ? act('back') : $('[data-a="unhelp"]') ? act('unhelp') : undefined; }
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); move(...d); }
+  });
+  addEventListener('pointerdown', () => { touched = performance.now(); }, true);
+  /* Somebody walked away: nothing about them waits for the next person. */
+  setInterval(() => {
+    if (hf.preview) return; if (hf.paused) { touched = performance.now(); return; } const n = document.getElementById('pck-n');
+    if (left) { if (--left) { n.textContent = left; return; } over.hidden = true; return home(); }
+    const max = view in LEAVE ? LEAVE[view] : 0; if (performance.now() - touched < (max || 40000)) return; if (max) return home();
+    left = 10; n.textContent = left; over.hidden = false; over.querySelector('button').focus({ preventScroll: true }); hf.announce('Are you still there? Touch the screen to carry on.');
+  }, 1000);
+  /* Gallery card: walks through the steps by itself. */
+  function play(list) { let i = 0; const step = () => { if (!hf.paused) { const [v, set] = list[i++ % list.length]; S = fresh(); set?.(); go(v); } if (!hf.reducedMotion) setTimeout(step, 3200); }; step(); }
+  const maria = () => { S.who = PEOPLE['1985-3-14'][0]; };
+  if (hf.preview) play([['done', maria], ['start'], ['day', () => { S.m = 3; }], ['sure', maria], ['q1', maria]]); else go('start');
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

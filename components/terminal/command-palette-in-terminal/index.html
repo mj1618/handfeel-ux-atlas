@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command palette in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface-2); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cpt { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 17px/30px var(--font-mono); font-variant-ligatures: none; }
+  .cpt-top { padding: 14px 24px 8px; white-space: pre-wrap; } .cpt-top span { color: var(--text-muted); }
+  .cpt-rows { flex: 1; min-height: 0; overflow: auto; outline: 0; }
+  .cpt-row { display: grid; grid-template-columns: 6ch minmax(0, 1fr) 10ch 11ch; gap: 2ch; padding: 0 24px; white-space: pre; cursor: default; } .cpt-row > * { overflow: hidden; text-overflow: ellipsis; } .cpt-row :nth-child(3) { text-align: right; }
+  .cpt-row.is-cur { background: color-mix(in srgb, var(--accent) 18%, var(--bg)); } .cpt-rows:focus-visible .is-cur { box-shadow: inset 4px 0 var(--accent); }
+  .cpt-none { padding: 0 24px; color: var(--text-muted); }
+  .cpt-foot { display: flex; flex-wrap: wrap; gap: 0 2ch; padding: 7px 24px; border-top: 1px solid var(--border); background: var(--surface-2); } .cpt-foot button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; } .cpt-foot b { padding: 0 1ch; background: var(--text); color: var(--bg); } .cpt-foot button:hover b { background: var(--accent); color: var(--on-accent); }
+  /* The palette lies over the program, which stays readable behind it. */
+  .cpt-pal { position: absolute; top: 34px; left: 50%; width: min(66ch, 100% - 24px); max-height: min(438px, 100% - 60px); transform: translateX(-50%); display: flex; flex-direction: column; background: var(--surface); border: 2px solid var(--accent); }
+  .cpt-pal[hidden] { display: none; }
+  .cpt-ask { display: flex; gap: 1ch; padding: 6px 2ch; border-bottom: 1px solid var(--border); } .cpt-ask label { flex: none; color: var(--accent); font-weight: 700; } .cpt-ask input { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; caret-color: var(--accent); } .cpt-ask input::placeholder { color: var(--text-muted); opacity: 1; }
+  .cpt-list { min-height: 0; overflow: auto; scrollbar-width: thin; }
+  .cpt-act { display: flex; justify-content: space-between; gap: 2ch; padding: 0 2ch; cursor: pointer; } .cpt-act span { min-width: 0; overflow-wrap: anywhere; } .cpt-act i { flex: none; font-style: normal; color: var(--text-muted); } .cpt-act u { text-decoration: none; font-weight: 700; color: var(--accent); }
+  .cpt-act:hover { background: var(--surface-2); } .cpt-act[aria-selected=true] { background: var(--accent); color: var(--on-accent); } .cpt-act[aria-selected=true] :is(i, u) { color: inherit; } .cpt-act[aria-selected=true] u { text-decoration: underline; }
+  .cpt-head { padding: 2px 2ch 0; color: var(--text-muted); font-size: 15px; } .cpt-empty { padding: 6px 2ch; }
+  @media (max-width: 600px) { .cpt { font-size: 14px; } .cpt-row { grid-template-columns: 5ch minmax(0, 1fr) 9ch; padding: 0 12px; } .cpt-row :nth-child(4) { display: none; } .cpt-top, .cpt-foot, .cpt-none { padding-left: 12px; padding-right: 12px; } .cpt-act { padding-top: 6px; padding-bottom: 6px; } .cpt-foot button { min-height: 40px; } }
+</style>
+<main class="cpt" id="cpt">
+  <div class="cpt-top" id="top"></div>
+  <div class="cpt-rows" id="rows" tabindex="0" role="listbox" aria-label="Orders"></div>
+  <div class="cpt-foot"><button id="open"><b>Ctrl+P</b> All actions</button><span id="msg"></span></div>
+  <div class="cpt-pal" id="pal" role="dialog" aria-label="All actions" hidden>
+    <div class="cpt-ask"><label for="q" id="lab">&gt;</label><input id="q" role="combobox" aria-expanded="true" aria-controls="list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+    <div class="cpt-list" id="list" role="listbox" aria-label="Actions"></div>
+  </div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), q = $('q'), esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const NAMES = ['Harbour Cafe', 'Bennett Dental', 'Emma Lindgren', 'Featherstonehaugh, Wojciechowska and Partners Architects Limited', 'Northside Garage', 'Lakeview School', 'Priya Raman', 'Corner Books'];
+  let orders = Array.from({ length: 24 }, (_, i) => ({ no: 1066 - i, who: NAMES[i % 8], sum: 96 + (i * 137) % 700, state: ['new', 'packed', 'sent', 'not paid'][(i * 3 + (i >> 2)) % 4] }));
+  let cur = 0, filter = '', sort = 'no', undo = [], open = false, list = [], sel = 0, ask = null, recent = ['Print packing slip'];
+  const seen = () => orders.filter((o) => !filter || o.state === filter).sort((a, b) => sort === 'no' ? b.no - a.no : sort === 'sum' ? b.sum - a.sum : a.who.localeCompare(b.who)), now = () => seen()[cur];
+  const tell = (t) => { $('msg').textContent = t; if (!hf.preview) hf.announce(t); };
+  function state(to) { const o = now(), was = o.state; o.state = to; undo.push(() => { o.state = was; tell(`Order ${o.no} is ${was} again.`); }); tell(`Order ${o.no} is ${to}.`); }
+  const show = (f, t) => () => { filter = f; cur = 0; tell(t); }, by = (s, t) => () => { sort = s; cur = 0; tell(t); };
+  /* One table: name, its own key, other words people type for it, and when it makes sense. */
+  const ACTS = [
+    { n: 'Mark as sent', k: 's', w: 'ship deliver done', if: () => now() && now().state !== 'sent', run: () => state('sent') },
+    { n: 'Mark as packed', w: 'ready box', if: () => now() && now().state !== 'packed', run: () => state('packed') },
+    { n: 'Print packing slip', k: 'p', w: 'paper label', if: now, run: () => tell(`The packing slip for ${now().no} is at the printer.`) },
+    { n: 'Email the customer', k: 'e', w: 'write message contact', if: now, run: () => tell(`A new email to ${now().who} is open.`) },
+    { n: 'Change status...', w: 'state set', if: now, ask: { label: 'New status:', from: () => ['new', 'packed', 'sent', 'not paid'].filter((x) => x !== now().state), run: state } },
+    { n: 'Delete order', k: 'd', w: 'remove cancel trash', if: now, run: () => { const o = now(); orders = orders.filter((x) => x !== o); undo.push(() => { orders.push(o); cur = Math.max(0, seen().indexOf(o)); tell(`Order ${o.no} is back.`); }); tell(`Order ${o.no} is deleted. u brings it back.`); } },
+    { n: 'Undo', k: 'u', w: 'back revert restore', if: () => undo.length, run: () => undo.pop()() },
+    { n: 'Go to order...', k: 'g', w: 'find open number jump', ask: { label: 'Order:', from: () => orders.map((o) => `${o.no}  ${o.who}`), run: (t) => { filter = ''; cur = seen().findIndex((o) => o.no === parseInt(t)); tell(`Order ${parseInt(t)}`); } } },
+    { n: 'Show unpaid orders', w: 'filter not paid money open', if: () => filter !== 'not paid', run: show('not paid', 'Only unpaid orders.') },
+    { n: 'Show orders to pack', w: 'filter new', if: () => filter !== 'new', run: show('new', 'Only new orders.') },
+    { n: 'Show all orders', w: 'filter clear reset everything', if: () => filter, run: show('', 'All orders.') },
+    { n: 'Sort by amount', w: 'order total price biggest', if: () => sort !== 'sum', run: by('sum', 'The biggest is on top.') },
+    { n: 'Sort by customer', w: 'order name alphabet', if: () => sort !== 'who', run: by('who', 'Sorted by customer.') },
+    { n: 'Sort by newest', w: 'order date number', if: () => sort !== 'no', run: by('no', 'The newest is on top.') },
+    { n: 'Go to first order', k: 'Home', w: 'top start', if: now, run: () => { cur = 0; tell(''); } },
+    { n: 'Go to last order', k: 'End', w: 'bottom end', if: now, run: () => { cur = seen().length - 1; tell(''); } }];
+  const can = () => ACTS.filter((a) => !a.if || a.if());
+  /* Letters in the right order are enough. The start of a word counts most, then a run of letters, then other words for it. */
+  function hit(text, s) {
+    const t = text.toLowerCase(); if (!s) return { p: 1, at: [] }; const run = (i, p) => ({ p, at: Array.from({ length: s.length }, (_, j) => i + j) });
+    let i = t.search(new RegExp('\\b' + s.replace(/[^\w\s]/g, '\\$&'))); if (i >= 0) return run(i, i ? 80 : 100); i = t.indexOf(s); if (i >= 0) return run(i, 60);
+    const at = []; let from = 0; for (const c of s.replace(/\s/g, '')) { const x = t.indexOf(c, from); if (x < 0) return null; at.push(x); from = x + 1; } return { p: 20 - Math.min(19, at.at(-1) - at[0] - at.length), at };
+  }
+  function match() {
+    const s = q.value.trim().toLowerCase();
+    if (ask) return ask.from().map((n) => ({ n, m: hit(n, s) })).filter((x) => x.m && (!s || x.m.p > 20)).sort((a, b) => b.m.p - a.m.p);
+    if (!s) { const r = recent.map((n) => can().find((a) => a.n === n)).filter(Boolean); return [...r.map((a) => ({ ...a, head: 'Last used', m: { at: [] } })), ...can().filter((a) => !r.includes(a)).map((a) => ({ ...a, head: 'All actions', m: { at: [] } }))]; }
+    return can().map((a) => { const m = hit(a.n, s), w = a.w.split(' ').find((x) => x.startsWith(s)); return { ...a, m: w && (!m || m.p < 60) ? { p: 50, at: [] } : m }; }).filter((x) => x.m).sort((a, b) => b.m.p - a.m.p);
+  }
+  function drawList() {
+    list = match(); sel = Math.max(0, Math.min(sel, list.length - 1)); let head = '';
+    $('list').innerHTML = list.map((a, i) => { const h = a.head && a.head !== head ? `<div class="cpt-head" role="presentation">${head = a.head}</div>` : ''; return `${h}<div class="cpt-act" role="option" id="a${i}" data-i="${i}" aria-selected="${i === sel}"><span>${[...a.n].map((c, j) => a.m.at.includes(j) ? `<u>${esc(c)}</u>` : esc(c)).join('')}</span>${a.k ? `<i>${a.k}</i>` : ''}</div>`; }).join('') || `<div class="cpt-empty">Nothing is called "${esc(q.value)}". Esc empties the line.</div>`;
+    if (list.length) { q.setAttribute('aria-activedescendant', 'a' + sel); const el = $('a' + sel); sel ? el.scrollIntoView({ block: 'nearest' }) : $('list').scrollTop = 0; } else q.removeAttribute('aria-activedescendant');
+  }
+  function draw() {
+    const s = seen(); cur = Math.max(0, Math.min(cur, s.length - 1)); $('top').innerHTML = `<b>Orders</b>  <span>${s.length} ${filter || ''}${sort === 'sum' ? ', biggest first' : sort === 'who' ? ', by customer' : ''}</span>`;
+    $('rows').innerHTML = s.map((o, i) => `<div class="cpt-row${i === cur ? ' is-cur' : ''}" role="option" id="o${i}" data-i="${i}" aria-selected="${i === cur}"><span>${o.no}</span><span title="${esc(o.who)}">${esc(o.who)}</span><span>$${o.sum}.00</span><span>${o.state}</span></div>`).join('') || '<div class="cpt-none">No orders here. "Show all orders" is in the actions.</div>';
+    if (s.length) { $('rows').setAttribute('aria-activedescendant', 'o' + cur); $('o' + cur).scrollIntoView({ block: 'nearest' }); } else $('rows').removeAttribute('aria-activedescendant');
+  }
+  function show_(step = null) { open = true; ask = step; q.value = ''; sel = 0; $('lab').textContent = step ? step.label : '>'; q.placeholder = step ? '' : 'What do you want to do?'; q.setAttribute('aria-label', step ? step.label : 'What do you want to do?'); $('pal').hidden = false; drawList(); if (!hf.preview) { q.focus({ preventScroll: true }); hf.announce(`${list.length} ${step ? 'choices' : 'actions'}`); } }
+  function close() { open = false; ask = null; $('pal').hidden = true; if (!hf.preview) $('rows').focus({ preventScroll: true }); }
+  function start(a) { recent = [a.n, ...recent.filter((n) => n !== a.n)].filter((n) => n !== 'Undo').slice(0, 3); if (a.ask) return show_(a.ask); close(); a.run(); draw(); }
+  function take(i = sel) { const a = list[i]; if (!a) return; if (ask) { const s = ask; close(); s.run(a.n); return draw(); } start(a); }
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'p') { e.preventDefault(); return open ? close() : show_(); }
+    if (e.ctrlKey || e.metaKey || e.altKey) return; const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (open) {
+      if (step) { sel = (sel + step + list.length) % (list.length || 1); drawList(); if (!hf.preview && list[sel]) hf.announce(list[sel].n); } else if (e.key === 'Enter') take(); else if (e.key === 'Escape') { if (q.value) { q.value = ''; sel = 0; drawList(); } else if (ask) show_(); else close(); } else if (e.key !== 'Tab') return;
+      return e.preventDefault();
+    }
+    if (e.key === 'Enter' && e.target.closest?.('button')) return;
+    if (step) { cur += step; draw(); return e.preventDefault(); }
+    const a = can().find((x) => x.k === e.key); if (a) { e.preventDefault(); start(a); }
+  });
+  q.addEventListener('input', () => { sel = 0; drawList(); });
+  $('list').addEventListener('pointerdown', (e) => e.preventDefault());
+  $('list').addEventListener('click', (e) => { const r = e.target.closest('.cpt-act'); if (r) take(+r.dataset.i); });
+  $('open').onclick = () => open ? close() : show_();
+  $('rows').addEventListener('click', (e) => { if (open) return close(); const r = e.target.closest('.cpt-row'); if (r) { cur = +r.dataset.i; draw(); } });
+  draw(); show_();
+  if (hf.preview) { const type = (t) => () => { q.value = t; sel = 0; drawList(); }; const steps = [type('s'), type('so'), type('sort'), () => { sel = 1; drawList(); }, () => take(1), () => {}, () => { sort = 'no'; cur = 0; $('msg').textContent = ''; recent = ['Print packing slip']; draw(); show_(); }]; let i = 0; setInterval(() => { if (!hf.paused) steps[i++ % 7](); }, 1300); }
+})();
+</script>
+</body>
+</html>

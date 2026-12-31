@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command line inside a terminal app</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface-2); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .try button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; cursor: pointer; }
+  .try button:hover { border-color: var(--text-muted); } .try button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .try .gap { width: 14px; } [data-preview] .try { display: none; } @media (max-width: 600px) { .try { padding: 8px 12px; } .try button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cla { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 16px/26px var(--font-mono); font-variant-ligatures: none; }
+  .cla-top { flex: none; padding: 12px 24px 4px; color: var(--text-muted); white-space: pre-wrap; } .cla-top b { color: var(--text); }
+  .cla-mid { position: relative; flex: 1; min-height: 0; } .cla-list { position: absolute; inset: 0; overflow: hidden auto; padding: 0 0 8px; scrollbar-width: thin; outline: 0; }
+  .cla-row { display: flex; gap: 2ch; padding: 0 24px; white-space: pre; cursor: pointer; } .cla-row > * { flex: none; } .cla-row .cla-who { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .cla-row span:first-child { width: 4ch; } .cla-sum { width: 9ch; text-align: right; } .cla-pay { width: 8ch; } .cla-st { width: 7ch; }
+  .cla-row[aria-selected=true] { background: color-mix(in srgb, var(--accent) 18%, var(--bg)); box-shadow: inset 4px 0 var(--accent); font-weight: 700; } .cla-none { padding: 20px 24px; }
+  /* Suggestions grow upwards out of the line, so the eye stays at the bottom. */
+  .cla-tips { position: absolute; left: 0; right: 0; bottom: 0; max-height: 100%; overflow: auto; padding: 8px 0; background: var(--surface-2); border-top: 1px solid var(--border); } .cla-tip { display: flex; gap: 2ch; padding: 0 24px; cursor: pointer; } .cla-tip b { flex: none; width: 24ch; white-space: pre; font-weight: 700; } .cla-tip b i { font-style: normal; font-weight: 400; color: var(--text-muted); } .cla-tip span { color: var(--text-muted); } .cla-tip[aria-selected=true] { background: var(--accent); color: var(--on-accent); } .cla-tip[aria-selected=true] :is(span, i) { color: inherit; }
+  .cla-foot { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0 3ch; min-height: 44px; padding: 8px 24px; border-top: 1px solid var(--border); background: var(--bg); } .cla-foot output { flex: 1; min-width: 0; overflow-wrap: anywhere; } .cla-foot .is-bad { flex: 0 1 auto; color: var(--bad); font-weight: 700; } .cla-foot .is-ok { color: var(--good); }
+  .cla-foot button { padding: 0; border: 0; background: none; color: var(--text-muted); font: inherit; cursor: pointer; white-space: pre; } .cla-foot button b { color: var(--text); } .cla-foot button:hover { text-decoration: underline; }
+  .cla-line { flex: 1 1 24ch; min-width: 0; display: flex; } .cla-line label { color: var(--accent); font-weight: 700; } .cla-line input { flex: 1; min-width: 0; height: 26px; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; caret-color: var(--accent); }
+  .cla-will { color: var(--text-muted); } .cla-shell { flex: 1; padding: 20px 24px; white-space: pre-wrap; outline: 0; } .cla-shell i { display: inline-block; width: 1ch; height: 20px; vertical-align: -4px; background: var(--accent); } .cla-shell em { font-style: normal; color: var(--text-muted); } .cla [hidden] { display: none; }
+  @media (max-width: 600px) { .cla { font-size: 14px; } .cla-top, .cla-row, .cla-tip, .cla-foot { padding-left: 12px; padding-right: 12px; } .cla-row, .cla-tip { padding-top: 9px; padding-bottom: 9px; } .cla-pay { display: none; } .cla-tip b { width: 18ch; } .cla-foot button { min-height: 44px; } .cla-line { flex-basis: 100%; } }
+</style>
+<main class="cla" id="cla">
+  <div class="cla-top" id="top"></div>
+  <div class="cla-mid"><div class="cla-list" id="list" role="listbox" aria-label="Orders" tabindex="0"></div><div class="cla-tips" id="tips" role="listbox" aria-label="Commands" hidden></div></div>
+  <div class="cla-foot" id="foot"><div class="cla-line" id="line" hidden><label for="in">:</label><input id="in" role="combobox" aria-label="Command" aria-controls="tips" aria-expanded="false" autocomplete="off" autocapitalize="off" spellcheck="false"></div><output id="msg"></output><span id="keys" style="display:contents"></span></div>
+  <div class="cla-shell" id="shell" tabindex="0" hidden></div>
+</main>
+<!-- handfeel:component:end -->
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), say = (t) => { if (!hf.preview) hf.announce(t); };
+  const input = $('in'), NAMES = ['Harbour Cafe', 'Bennett Dental', 'Emma Lindgren', 'Northside Garage', 'Lakeview School', 'Featherstonehaugh, Wojciechowska and Partners Architects', 'Corner Books', 'Priya Raman'], ST = ['new', 'packed', 'sent'];
+  let orders = Array.from({ length: 180 }, (_, i) => ({ no: 1042 - i, who: NAMES[i * 3 % 8], sum: 18 + (i * 7919 % 4100) / 10, paid: i % 5 !== 2, st: ST[Math.min(2, i % 9 < 3 ? i % 3 : 2)] }));
+  const SHOW = { all: 'every order', new: 'nobody has started on them', packed: 'ready to go', sent: 'on their way', unpaid: 'still to be paid' }, SORT = { number: 'newest first', name: 'from A to Z', total: 'largest first' };
+  const CMDS = {
+    status: { arg: 'new, packed, sent', does: 'change the order you are on', opts: () => ({ new: 'not started', packed: 'ready to go', sent: 'the customer gets an email' }), will: (v) => `changes order ${now()?.no} to ${v}`, run(v) { const o = now(); if (!o) return 'There is no order here to change'; if (o.st === v) return ok(`Order ${o.no} was already ${v}`); keep(); now().st = v; ok(`Order ${o.no} is now ${v}`, 1); } },
+    show: { arg: 'all, unpaid, ...', does: 'show only some orders', opts: () => SHOW, will: (v) => `shows ${orders.filter(test(v)).length} of ${orders.length} orders`, run(v) { const no = now()?.no; show = v; find = ''; at(no); ok(v === 'all' ? 'Every order' : `Only ${v}. :show all brings the rest back`); } },
+    sort: { arg: 'number, name, total', does: 'put them in another order', opts: () => SORT, will: (v) => SORT[v], run(v) { const no = now()?.no; sort = v; at(no); ok(`Sorted by ${v}, ${SORT[v]}`); } },
+    find: { arg: 'part of a name', does: 'look for a customer', free: 'type part of a name', will: (v) => { const n = orders.filter((o) => o.who.toLowerCase().includes(v.toLowerCase())).length; return n ? `finds ${n}` : 'finds nobody'; }, run(v) { find = v; show = 'all'; at(); ok(`Customers with “${v}”. :show all brings the rest back`); } },
+    go: { arg: 'order number', does: 'jump to an order', free: 'type an order number', will: (v) => { const o = orders.find((x) => x.no === +v); return o ? o.who : 'no order has this number'; }, run(v) { const o = orders.find((x) => x.no === +v); if (!o) return `There is no order ${v}. They go from ${Math.min(...orders.map((x) => x.no))} to ${Math.max(...orders.map((x) => x.no))}`; if (!rows().includes(o)) { show = 'all'; find = ''; } at(o.no); ok(''); } },
+    delete: { does: 'delete the order you are on', will: () => `deletes order ${now()?.no}, ${now()?.who}`, run() { const o = now(); if (!o) return 'There is no order here to delete'; keep(); const i = cur; orders = orders.filter((x) => x.no !== o.no); cur = Math.max(0, Math.min(i, rows().length - 1)); ok(`Order ${o.no} is deleted`, 1); } },
+    undo: { does: 'take back the last change', will: () => undo.length ? '' : 'nothing to take back', run() { const u = undo.pop(); if (!u) return 'There is nothing to take back'; orders = u[0]; at(u[1]); ok('Taken back'); } },
+    quit: { does: 'close the app', will: () => '', run() { shell(); } } };
+  let show = 'all', sort = 'number', find = '', cur = 0, open = false, msg = '', bad = '', canUndo = false, undo = [], hist = ['show unpaid', 'sort total'], h = -1, typed = '', pick = -1, tips = [];
+  const test = (v) => (o) => v === 'all' || (v === 'unpaid' ? !o.paid : o.st === v), rows = () => orders.filter((o) => test(show)(o) && o.who.toLowerCase().includes(find.toLowerCase())).sort(sort === 'name' ? (a, b) => a.who.localeCompare(b.who) || b.no - a.no : sort === 'total' ? (a, b) => b.sum - a.sum : (a, b) => b.no - a.no), now = () => rows()[cur];
+  const keep = () => undo.push([orders.map((o) => ({ ...o })), now()?.no]), at = (no) => { cur = Math.max(0, rows().findIndex((o) => o.no === no)); }, ok = (t, u) => { msg = t; canUndo = !!u; }, btn = (k, l, what) => `<button data-k="${k}" tabindex="-1"><b>${l}</b> ${what}</button>`;
+  const split = (t) => { const m = /^\s*(\S*)(\s+)?(.*)$/.exec(t); return [m[1].toLowerCase(), m[2] !== undefined, m[3].trim()]; }, full = (w) => CMDS[w] ? w : w && Object.keys(CMDS).filter((c) => c.startsWith(w)).length === 1 ? Object.keys(CMDS).find((c) => c.startsWith(w)) : '';
+  function near(w, list) { const d = (a, b) => { let r = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) n[j] = Math.min(n[j - 1] + 1, r[j] + 1, r[j - 1] + (a[i - 1] !== b[j - 1])); r = n; } return r[b.length]; }; const s = list.map((x) => [d(w, x), x]).sort((a, b) => a[0] - b[0])[0]; return s && s[0] <= 2 ? s[1] : ''; }
+  function suggest() { const [w, sp, arg] = split(typed), c = CMDS[full(w)]; if (!sp) return Object.entries(CMDS).filter(([n]) => n.startsWith(w)).map(([n, x]) => ({ put: n + (x.opts || x.free ? ' ' : ''), name: n, arg: x.arg || '', does: x.does })); if (c?.opts) return Object.entries(c.opts()).filter(([n]) => n.startsWith(arg.toLowerCase())).map(([n, d]) => ({ put: `${full(w)} ${n}`, name: n, arg: '', does: d })); return []; }
+  function drawList() { const r = rows(); $('top').innerHTML = `<b>Orders</b>  ${r.length}${r.length < orders.length ? ` of ${orders.length}` : ''}${find ? `, name has “${esc(find)}”` : show !== 'all' ? `, only ${show}` : ''}`; $('list').innerHTML = r.map((o, i) => `<div class="cla-row" role="option" id="r${i}" data-i="${i}" aria-selected="${i === cur}"><span>${o.no}</span><span class="cla-who" title="${esc(o.who)}">${esc(o.who)}</span><span class="cla-sum">${o.sum.toFixed(2)}</span><span class="cla-pay">${o.paid ? '' : 'unpaid'}</span><span class="cla-st">${o.st}</span></div>`).join('') || `<div class="cla-none">${find ? `No customer has “${esc(find)}” in the name.` : 'No orders like this.'}</div>`; const c = $('r' + cur); if (c) { $('list').setAttribute('aria-activedescendant', 'r' + cur); c.scrollIntoView({ block: 'nearest' }); } }
+  function will() { const [w, , arg] = split(input.value), n = full(w), c = CMDS[n]; if (!c) return ''; if (c.opts) return c.opts()[arg] ? c.will(arg) : ''; if (c.free) return arg ? c.will(arg) : c.free; return c.will(); }
+  function drawFoot() {
+    $('line').hidden = !open; $('tips').hidden = !open || !tips.length; input.setAttribute('aria-expanded', String(open && tips.length > 0)); const m = $('msg');
+    $('tips').innerHTML = tips.map((t, i) => `<div class="cla-tip" role="option" id="t${i}" data-t="${i}" aria-selected="${i === pick}"><b>${t.name} <i>${t.arg}</i></b><span>${t.does}</span></div>`).join(''); if (pick >= 0) { input.setAttribute('aria-activedescendant', 't' + pick); $('t' + pick)?.scrollIntoView({ block: 'nearest' }); } else input.removeAttribute('aria-activedescendant');
+    const w = open ? will() : ''; m.className = open ? (bad ? 'is-bad' : 'cla-will') : 'is-ok'; m.style.flex = open ? '0 1 auto' : ''; m.textContent = open ? bad || w : msg; m.hidden = open && !m.textContent;
+    $('list').style.bottom = $('tips').hidden ? '' : $('tips').offsetHeight + 'px'; $('r' + cur)?.scrollIntoView({ block: 'nearest' });
+    $('keys').innerHTML = open ? (tips.length ? btn('Tab', 'Tab', 'choose') : '') + (bad ? '' : btn('Enter', 'Enter', 'run')) + btn('Escape', 'Esc', 'back') : (canUndo ? btn('u', 'u', 'undo') : '') + btn(':', ':', 'type a command');
+  }
+  const draw = () => { drawList(); drawFoot(); };
+  function start(t = '') { open = true; msg = ''; bad = ''; h = -1; set(t); if (!hf.preview) input.focus({ preventScroll: true }); }
+  function set(t) { input.value = typed = t; pick = -1; bad = ''; tips = suggest(); drawFoot(); } function stop() { open = false; bad = ''; draw(); if (!hf.preview) $('list').focus({ preventScroll: true }); }
+  function run() {
+    const t = input.value.trim(), [w, , arg] = split(t); if (!t) return stop(); const n = full(w), c = CMDS[n]; let e;
+    if (!c) { const g = near(w, Object.keys(CMDS)), many = Object.keys(CMDS).filter((x) => x.startsWith(w)); e = many.length > 1 ? `${w} could be ${many.join(' or ')}` : `There is no command “${w}”.${g ? ` Did you mean ${g}?` : ' Clear the line to see all of them'}`; }
+    else if (c.opts) { const o = Object.keys(c.opts()), hit = o.filter((x) => arg && x.startsWith(arg.toLowerCase())); if (hit.length !== 1) e = `${n} needs one of: ${o.join(', ')}`; else e = c.run(hit[0]); } else if (c.free && !arg) e = `${n}: ${c.free}`; else e = c.run(arg);
+    if (e) { bad = e; tips = []; drawFoot(); return say(e); } if (hist[0] !== t) hist.unshift(t); if ($('shell').hidden) { stop(); say(msg); }
+  }
+  function tab(d) { if (!tips.length) return; if (pick < 0 && tips.length === 1) return set(tips[0].put); pick = (pick + d + tips.length + (pick < 0 && d < 0 ? 1 : 0)) % tips.length; input.value = tips[pick].put.trimEnd(); bad = ''; drawFoot(); }
+  function shell() { open = false; [...$('cla').children].forEach((x) => { x.hidden = x.id !== 'shell'; }); $('shell').innerHTML = '$ orders\n$ <i></i>\n\n<em>Press Enter to open it again. It will be as you left it.</em>'; if (!hf.preview) $('shell').focus({ preventScroll: true }); }
+  function press(k) {
+    if (!$('shell').hidden) { if (k === 'Enter') { [...$('cla').children].forEach((x) => { x.hidden = x.id === 'shell'; }); ok(''); stop(); } return true; }
+    if (open) { if (k === 'Escape') stop(); else if (k === 'Enter') { if (pick >= 0 && /\s$/.test(tips[pick].put)) set(tips[pick].put); else run(); } else if (k === 'Tab') tab(1); else if (k === 'BackTab') tab(-1); else if (k === 'ArrowUp' || k === 'ArrowDown') { h = Math.max(-1, Math.min(hist.length - 1, h + (k === 'ArrowUp' ? 1 : -1))); const was = h; set(hist[h] || ''); h = was; tips = h < 0 ? tips : []; drawFoot(); if (!hf.preview) input.setSelectionRange(999, 999); } else if (k === 'Backspace' && !input.value) stop(); else return false; return true; }
+    const d = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1, PageDown: 12, PageUp: -12, Home: -999, End: 999 }[k]; if (d) { cur = Math.max(0, Math.min(rows().length - 1, cur + d)); ok(''); draw(); return true; }
+    if (k === ':') { start(); return true; } if (k === 'u') { const e = CMDS.undo.run(); if (e) ok(e); draw(); say(msg); return true; } return false;
+  }
+  addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === 'Tab') { if (open) { e.preventDefault(); press(e.shiftKey ? 'BackTab' : 'Tab'); } return; } if (press(e.key)) e.preventDefault(); });
+  input.addEventListener('input', () => { const v = input.value.replace(/^:+/, ''); h = -1; const at = input.selectionStart; set(v); input.setSelectionRange(at, at); }); ['foot', 'tips'].forEach((x) => $(x).addEventListener('pointerdown', (e) => { if (e.target !== input) e.preventDefault(); }));
+  $('foot').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) press(b.dataset.k); }); $('tips').addEventListener('click', (e) => { const t = e.target.closest('.cla-tip'); if (!t) return; const p = tips[+t.dataset.t].put; set(p); if (!/\s$/.test(p)) run(); }); $('shell').addEventListener('click', () => press('Enter'));
+  $('list').addEventListener('click', (e) => { const r = e.target.closest('.cla-row'); if (r) { if (open) stop(); cur = +r.dataset.i; ok(''); draw(); } });
+  cur = 2; draw(); if (!hf.preview) start();
+  else { const ty = (t) => () => set(t), go = [() => start(), ty('st'), ty('status '), ty('status sent'), run, () => press('u'), () => start(), ty('show '), ty('show unpaid'), run, () => { start(); set('show all'); }, run]; go[0](); let i = 1; setInterval(() => { if (!hf.paused) go[i++ % go.length](); }, 1500); }
+})();
+</script>
+</body>
+</html>

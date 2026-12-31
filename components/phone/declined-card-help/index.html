@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Declined card help</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* What is not on the screen: the card and the bank. */
+  .stand-in { padding: 10px 16px 22px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); }
+  .stand-in p { margin: 0 0 8px; font-size: 14px; line-height: 20px; }
+  .stand-in div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stand-in button { min-height: 48px; padding: 4px 6px; border: 2px dashed var(--text-muted); border-radius: 10px; background: var(--surface); font-size: 14px; line-height: 18px; font-weight: 600; cursor: pointer; }
+  .stand-in button[aria-pressed=true] { border: 2px solid var(--text); background: var(--text); color: var(--bg); }
+  .stand-in button:disabled { border-color: var(--border); color: var(--text-muted); cursor: default; }
+  .stand-in label { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 4px; font-size: 14px; font-weight: 600; cursor: pointer; } .stand-in input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dch { min-height: 0; height: 100%; display: flex; flex-direction: column; padding: 40px 20px 18px; overflow: auto; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  /* Calm on purpose: no red, no cross, no sound. Only the person holding the terminal needs to know. */
+  .dch h1 { margin: 0; font-size: 32px; line-height: 38px; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; } .dch h1:focus { outline: 0; }
+  .dch p { margin: 10px 0 0; font-size: 19px; line-height: 27px; text-wrap: pretty; }
+  .dch-due { display: flex; justify-content: space-between; align-items: baseline; margin-top: 20px; padding: 14px 0; border-block: 1px solid var(--border); font-size: 18px; line-height: 26px; } .dch-due b { font-size: 28px; line-height: 34px; font-variant-numeric: tabular-nums; }
+  .dch-ways { display: grid; gap: 10px; margin-top: auto; padding-top: 18px; }
+  .dch-ways button { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 68px; padding: 10px 18px; border: 0; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 20px; line-height: 26px; font-weight: 650; text-align: left; cursor: pointer; touch-action: manipulation; }
+  .dch-ways button svg { flex: none; width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .dch-ways button.is-main { min-height: 84px; background: var(--accent); color: var(--on-accent); box-shadow: none; font-size: 22px; } .dch-ways button:active { filter: brightness(.93); }
+  .dch-art { display: grid; place-items: center; flex: 1; min-height: 170px; } .dch-art svg { width: 170px; height: 170px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .dch-go { animation: dch-go 1.8s var(--ease-out) infinite; } @keyframes dch-go { 0%, 20% { transform: translateY(3px); } 60%, 100% { transform: translateY(-2px); } }
+  .dch-turn { transform-origin: 12px 12px; animation: dch-turn 1s linear infinite; } @keyframes dch-turn { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .dch-go, .dch-turn { animation: none; } }
+</style>
+<main class="dch" id="dch"></main>
+<script>
+(() => {
+  const root = document.getElementById('dch'), SUM = '$42.50';
+  const ICON = {
+    card: '<rect x="2.5" y="5.5" width="19" height="13" rx="2.2"/><path d="M2.5 10h19M6 15h4"/>',
+    chip: '<rect x="2.5" y="15.5" width="19" height="6" rx="1.6"/><path d="M5.5 18.500h13"/><g class="dch-go"><path d="M7 12.500V3.500A1.200 1.200 0 0 1 8.200 2.300h7.600A1.200 1.200 0 0 1 17 3.500v9M10.200 12.500V9.200h3.600v3.300M12 4.600v0"/></g>',
+    cash: '<rect x="2.5" y="6" width="19" height="12" rx="1.6"/><circle cx="12" cy="12" r="2.8"/><path d="M5.5 9v0M18.5 15v0"/>',
+    keep: '<path d="M5 8h14l-1 12H6zM9 8V6.5a3 3 0 0 1 6 0V8"/>',
+    again: '<path d="M20 12a8 8 0 1 1-2.6-5.9M20 3.5V8h-4.5"/>',
+    wait: '<circle cx="12" cy="12" r="9" opacity=".2"/><path class="dch-turn" d="M12 3a9 9 0 0 1 9 9"/>', ok: '<circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.4 3 3 6-6.6"/>'
+  };
+  const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+  const OTHER = ['Use another card or phone', 'other', 'card'], CASH = ['Pay with cash', 'cash', 'cash'], KEEP = ['Keep my order for an hour', 'keep', 'keep'];
+  /* What helps depends on what happened. The first way is the one that is most likely to work. */
+  const WHY = {
+    bank: ['That card did not work this time', 'It happens. You have not been charged, and your bank can tell you why.', [OTHER, CASH, KEEP]],
+    limit: ['Please insert the card this time', 'This is too much for tapping. You have not been charged.', [['Insert the same card', 'chip', 'chip'], OTHER, CASH]],
+    line: ['We could not reach your bank', 'The connection dropped. Your card is fine and you have not been charged.', [['Try the same card again', 'again', 'again'], OTHER, CASH]]
+  };
+  const STEP = {
+    other: ['Hold the other card or phone here', 'card', '', 1], chip: ['Insert your card', 'chip', 'Leave it in until we say so.', 1], again: ['Hold your card here', 'card', '', 1],
+    cash: ['Pay with cash', 'cash', `Give ${SUM} to the person at the till. Their screen only says “cash”.`, 1],
+    keep: ['We will keep your order', 'keep', 'Order 318 is waiting for you until 18:00. Say the number when you come back.', 0],
+    wait: ['One moment', 'wait', '', -1], paid: ['Paid', 'ok', 'Thank you.', -1]
+  };
+  let why = 'bank', at = '', swapped = -1e9, timer = 0, started = false;
+  const row = ([t, a, i], main) => `<button type="button" data-a="${a}"${main ? ' class="is-main"' : ''}>${icon(i)}<span>${t}</span></button>`;
+  function show(next) {
+    clearTimeout(timer); at = next; swapped = performance.now();
+    if (at === 'help') {
+      const [h, p, ways] = WHY[why];
+      root.innerHTML = `<h1 tabindex="-1">${h}</h1><p>${p}</p><div class="dch-due"><span>Still to pay</span><b>${SUM}</b></div><div class="dch-ways" role="group" aria-label="Other ways to pay">${ways.map((w, i) => row(w, !i)).join('')}</div>`;
+      say(`${h}. ${p}`);
+    } else {
+      const [h, i, p, back] = STEP[at];
+      root.innerHTML = `<h1 tabindex="-1">${h}</h1>${p ? `<p>${p}</p>` : ''}${at === 'keep' || at === 'paid' ? '' : `<div class="dch-due"><span>To pay</span><b>${SUM}</b></div>`}<div class="dch-art">${icon(i)}</div>${back >= 0 ? `<div class="dch-ways"><button type="button" data-a="help" style="justify-content:center">${back ? 'Other ways to pay' : 'Pay now after all'}</button></div>` : ''}`;
+      say(`${h}. ${p}`);
+    }
+    started = true; root.dispatchEvent(new CustomEvent('dch-at', { detail: at }));
+  }
+  function say(t) { if (!started) return; hf.announce(t); if (!hf.preview) root.querySelector('h1').focus({ preventScroll: true }); }
+  root.addEventListener('click', (e) => { const a = e.target.closest('button')?.dataset.a; if (a && !(e.detail && performance.now() - swapped < 350)) show(a); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && STEP[at]?.[3] >= 0) show('help'); });
+  /* The payment service says what happened: "bank", "limit" or "line". */
+  root.addEventListener('dch-why', (e) => { why = e.detail; show('help'); });
+  root.addEventListener('dch-card', () => { show('wait'); timer = setTimeout(() => show('paid'), 1200); });
+  show('help');
+  if (hf.preview && !hf.reducedMotion) {
+    const seq = [['help', 5000], ['other', 2600], ['paid', 2000]]; let i = 0, t = 0;
+    const run = () => { clearTimeout(t); t = setTimeout(() => { i = (i + 1) % 3; show(seq[i][0]); run(); }, seq[i][1]); };
+    hf.on('pause', () => clearTimeout(t)); hf.on('resume', run); if (!hf.paused) run();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+<aside class="stand-in" aria-label="Stand-in for the card and the bank">
+  <p>What happened to the card, for trying it here</p>
+  <div><button type="button" data-y="bank" aria-pressed="true">Bank says no</button><button type="button" data-y="limit" aria-pressed="false">Too much for tapping</button><button type="button" data-y="line" aria-pressed="false">No connection</button></div>
+  <div style="grid-template-columns:1fr;margin-top:8px"><button type="button" id="give" disabled>Give the card or cash</button></div>
+</aside>
+<script>
+  { const scr = document.getElementById('dch'), box = document.querySelector('.stand-in'), give = document.getElementById('give');
+    box.onclick = (e) => { const y = e.target.dataset?.y; if (y) { box.querySelectorAll('[data-y]').forEach((b) => b.setAttribute('aria-pressed', b === e.target)); scr.dispatchEvent(new CustomEvent('dch-why', { detail: y })); } };
+    give.onclick = () => scr.dispatchEvent(new CustomEvent('dch-card'));
+    scr.addEventListener('dch-at', (e) => { give.disabled = !['other', 'chip', 'again', 'cash'].includes(e.detail); }); }
+</script>
+</body>
+</html>

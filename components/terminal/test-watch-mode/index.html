@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test watch mode</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  /* Only for this demo: stands in for the editor in which somebody saves a file. */
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .try button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); cursor: pointer; } .try button:hover { border-color: var(--text-muted); }
+  [data-preview] .try { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .twm { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 15px/24px var(--font-mono); font-variant-ligatures: none; }
+  .twm button { border: 0; background: none; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .twm-head { flex: none; padding: 16px 24px 6px; }
+  .twm-head h1 { margin: 0; font: inherit; font-size: 20px; line-height: 28px; font-weight: 700; }
+  .twm-head h1 span { font-weight: 400; color: var(--text-muted); }
+  .twm-head p { margin: 0; min-height: 24px; color: var(--text-muted); }
+  .twm-tag { display: inline-block; min-width: 6ch; margin-right: 1ch; padding: 0 1ch; text-align: center; color: var(--bg); background: var(--good); } .twm-tag.bad { background: var(--bad); } .twm-tag.run { background: var(--text-muted); }
+  .twm-out { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 24px 12px; scrollbar-width: thin; overflow-wrap: anywhere; } .twm-out:focus-visible { outline-offset: -3px; }
+  .twm-fail { margin: 0 0 20px; padding-left: 2ch; border-left: 3px solid var(--bad); }
+  .twm-fail h2 { margin: 0; font: inherit; font-weight: 700; } .twm-fail pre { margin: 0; font: inherit; white-space: pre-wrap; }
+  .twm-dim { color: var(--text-muted); } .twm-good { color: var(--good); } .twm-bad { color: var(--bad); }
+  .twm-foot { flex: none; min-height: 48px; padding: 10px 24px; display: flex; flex-wrap: wrap; gap: 4px 2ch; align-items: center; border-top: 1px solid var(--border); }
+  .twm-foot button { min-height: 28px; } .twm-foot button:hover { text-decoration: underline; } .twm-foot b { display: inline-block; min-width: 3ch; margin-right: 1ch; padding: 0 1ch; text-align: center; background: var(--surface-2); }
+  .twm-foot [aria-pressed=true] b { background: var(--accent); color: var(--on-accent); }
+  .twm-foot input { width: 24ch; max-width: 60vw; border: 0; border-bottom: 2px solid var(--accent); background: none; font: inherit; outline: 0; }
+  @media (max-width: 600px) { .twm { font-size: 13px; line-height: 20px; } .twm-head, .twm-out, .twm-foot { padding-left: 12px; padding-right: 12px; } .twm-foot button { min-height: 44px; } }
+</style>
+<main class="twm">
+  <header class="twm-head"><h1 id="sum"></h1><p id="note"></p></header>
+  <div class="twm-out" id="out" tabindex="0" role="region" aria-label="Test results"></div>
+  <div class="twm-foot" id="foot" role="group" aria-label="Keys"></div>
+</main>
+<!-- handfeel:component:end -->
+<div class="try" role="group" aria-label="Save a file"><span>Save a file:</span><button data-save="price"></button><button data-save="stock"></button><button data-save="customer"></button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), out = $('out');
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  /* What each test file covers. A test that breaks says which fault breaks it, what it wanted, what it got and where. */
+  const FILES = [
+    ['price', ['price'], ['adds up two items', 'rounds to whole cents', ['takes 10% off with a discount code', 'price', '88.00', '97.80', 31, "expect(price(basket, 'SAVE10')).toBe('88.00')"], 'ignores a code that has run out', 'adds 20% tax', 'shows zero as 0.00', 'refuses a negative amount', 'handles 200 items']],
+    ['checkout', ['price', 'stock'], ['starts with an empty basket', ['total is right after a discount', 'price', '105.60', '117.36', 58, "expect(order.total).toBe('105.60')"], 'asks for an address', 'takes a card payment', 'keeps the basket when the card is refused', ['stops the order when an item is sold out', 'stock', 'sold out', 'order placed', 90, "expect(place(order)).toBe('sold out')"], 'sends one receipt']],
+    ['stock', ['stock'], ['counts one sale', 'counts a return', ['does not sell more than there is when two customers order the last item at the same moment', 'stock', '0', '-1', 44, 'expect(left(item)).toBe(0)'], 'warns below five', 'reads the delivery list']],
+    ['invoice', ['price', 'customer'], ['gives the next number', 'lists every item', 'shows the due date', 'marks a paid invoice', 'prints on one page']],
+    ['customer', ['customer'], ['saves a new customer', 'finds a customer by email', 'joins two entries of one person', 'keeps long company names', 'deletes on request', 'needs an email address']],
+    ['email', [], ['sends a receipt', 'tries again after an error', 'leaves out unsubscribed people', 'shows the shop name']]];
+  const TESTS = FILES.flatMap(([f, uses, list]) => list.map((t) => { const [name, fault, want, got, line, code] = Array.isArray(t) ? t : [t]; return { file: f + '.test.js', uses, name, fault, want, got, line, code, state: 'pass' }; }));
+  const broken = { price: true, stock: false, customer: false };
+  const LABEL = { price: ['price.js with a mistake', 'price.js with the fix'], stock: ['stock.js with a mistake', 'stock.js with the fix'], customer: ['customer.js with a typo', 'customer.js without the typo'] };
+  let only = null /* {kind: 'failed' | 'name' | 'file', text, list} */, typing = null, running = null, note = '', open = false, quit = false, timer;
+
+  const n = (c, one) => `${c} ${one}${c === 1 ? '' : 's'}`;
+  const scope = () => !only ? TESTS : only.kind === 'failed' ? only.list : TESTS.filter((t) => (only.kind === 'name' ? t.name : t.file).toLowerCase().includes(only.text.toLowerCase()));
+  const result = (t) => broken.customer && t.uses.includes('customer') ? 'stuck' : t.fault && broken[t.fault] ? 'fail' : 'pass';
+
+  function run(list, why) {
+    clearTimeout(timer);
+    if (!list.length) { running = null; note = why.none || 'No test matches. Press a to run all tests.'; return paint(); }
+    running = { list, done: 0, why: why.text }; paint();
+    const step = () => {
+      if (hf.paused) { timer = setTimeout(step, 200); return; }
+      running.done = Math.min(list.length, running.done + Math.ceil(list.length / 6));
+      if (running.done < list.length) { paint(true); timer = setTimeout(step, 110); return; }
+      let fixed = 0; list.forEach((t) => { const now = result(t); if (t.state !== 'pass' && now === 'pass') fixed++; t.state = now; });
+      note = list.every((t) => t.state === 'stuck') ? `${why.text} Its tests could not start.` : `${why.text} Ran ${n(list.length, 'test')} in ${(0.2 + list.length * 0.02).toFixed(1)} s.${fixed ? ` ${fixed} fixed.` : ''}`;
+      running = null; paint(); out.scrollTop = 0;
+      if (!hf.preview) hf.announce(`${$('sum').textContent}. ${note}`);
+    };
+    timer = setTimeout(step, 110);
+  }
+  function save(f) {
+    broken[f] = !broken[f]; labels(); if (quit) return;
+    const all = TESTS.filter((t) => t.uses.includes(f)), mine = scope().filter((t) => all.includes(t));
+    run(mine, { text: `You saved ${f}.js.`, none: `You saved ${f}.js, but none of its tests are in view. Press a to run all tests.` });
+  }
+  const again = () => run(scope(), { text: 'Run again.' });
+  const everything = () => { only = null; run(TESTS, { text: 'All tests.' }); };
+  function failed() {
+    if (only?.kind === 'failed') return everything();
+    const list = TESTS.filter((t) => t.state !== 'pass');
+    if (!list.length) { note = 'Nothing failed, so there is nothing to pick out.'; return paint(); }
+    only = { kind: 'failed', list }; run(list, { text: 'Only what failed.' });
+  }
+  function ask(kind) { typing = { kind, text: '', was: only }; paint(); $('q').focus(); }
+  function answer(ok) {
+    const { kind, text, was } = typing; typing = null; only = ok ? (text ? { kind, text } : null) : was;
+    if (ok) run(scope(), { text: text ? '' : 'All tests.' }); else paint();
+    if (!hf.preview) out.focus({ preventScroll: true });
+  }
+
+  const KEYS = () => quit ? [['Enter', 'Watch again', () => { quit = false; everything(); }]]
+    : typing ? [['Enter', 'Run these', () => answer(true)], ['Esc', 'Cancel', () => answer(false)]]
+    : [['a', 'All tests', everything], ['f', 'Only failed', failed], ['t', 'By name', () => ask('name')], ['p', 'By file', () => ask('file')], ['v', open ? 'Hide passed' : 'Show passed', () => { open = !open; paint(); }], ['Enter', 'Again', again], ['q', 'Quit', () => { clearTimeout(timer); running = null; quit = true; paint(); }]];
+
+  function paint(light) {
+    const list = scope(), bad = list.filter((t) => t.state === 'fail'), stuck = list.filter((t) => t.state === 'stuck'), good = list.filter((t) => t.state === 'pass');
+    const what = !only ? '' : only.kind === 'failed' ? 'only what failed' : only.kind === 'name' ? `only names with “${only.text}”` : `only files with “${only.text}”`;
+    if (quit) $('sum').textContent = 'Stopped watching.';
+    else if (running) $('sum').innerHTML = `<span class="twm-tag run" style="color:var(--bg)">RUN</span>${running.done} of ${n(running.list.length, 'test')}`;
+    else if (!list.length) $('sum').textContent = 'No tests match';
+    else $('sum').innerHTML = `<span class="twm-tag ${bad.length || stuck.length ? 'bad' : ''}" style="color:var(--bg)">${bad.length || stuck.length ? 'FAIL' : 'PASS'}</span>${[[bad, 'failed'], [stuck, 'could not run'], [good, 'passed']].filter(([l]) => l.length).map(([l, w]) => `${l.length} ${w}`).join(', ')}${what ? ` <span>(${esc(what)})</span>` : ''}`;
+    $('note').textContent = quit ? '' : running ? running.why : note;
+    if (light) return;
+    if (quit) out.innerHTML = '';
+    else {
+      const files = [...new Set(good.map((t) => t.file))], stuckIn = [...new Set(stuck.map((t) => t.file))];
+      out.innerHTML = (stuck.length ? `<section class="twm-fail"><h2><span class="twm-bad">✕</span> customer.js has a typo, so ${n(stuck.length, 'test')} could not start</h2><pre>customer.js:12  A bracket is missing: )
+<span class="twm-dim">12 |</span>  if (!isEmail(address) {
+<span class="twm-dim">Not run: ${stuckIn.join(', ')}</span></pre></section>` : '')
+        + bad.map((t) => `<section class="twm-fail"><h2><span class="twm-bad">✕</span> ${esc(t.name)}</h2><pre>Expected  <span class="twm-good">${esc(t.want)}</span>
+Received  <span class="twm-bad">${esc(t.got)}</span>
+<span class="twm-dim">${t.file}:${t.line}</span>  ${esc(t.code)}</pre></section>`).join('')
+        + (open ? files.map((f) => `<div>${f}</div>` + good.filter((t) => t.file === f).map((t) => `<div style="padding-left:2ch"><span class="twm-good">✓</span> ${esc(t.name)}</div>`).join('')).join('')
+          : files.map((f) => `<div><span class="twm-good">✓</span> ${f} <span class="twm-dim">${good.filter((t) => t.file === f).length} passed</span></div>`).join(''));
+    }
+    out.style.opacity = running ? .55 : 1;
+    const keys = KEYS();
+    if (typing) {
+      if (!$('q')) {
+        $('foot').innerHTML = `<label>${typing.kind === 'name' ? 'Test name has:' : 'File name has:'} <input id="q" autocomplete="off" spellcheck="false" placeholder="${typing.kind === 'name' ? 'discount' : 'price'}"></label><span id="hits" class="twm-dim"></span>${keys.map(hint).join('')}`;
+        $('q').oninput = () => { typing.text = $('q').value.trim(); hits(); }; hits();
+      }
+    } else {
+      const had = document.activeElement?.dataset?.k;
+      $('foot').innerHTML = keys.map(hint).join('');
+      if (had) $('foot').querySelector(`[data-k="${had}"]`)?.focus();
+    }
+  }
+  const hint = ([k, t]) => `<button data-k="${k}"${k === 'f' ? ` aria-pressed="${only?.kind === 'failed'}"` : ''}><b>${k}</b>${t}</button>`;
+  function hits() { const was = only; only = typing.text ? { kind: typing.kind, text: typing.text } : null; $('hits').textContent = n(scope().length, 'test'); only = was; }
+  function labels() { document.querySelectorAll('[data-save]').forEach((b) => { b.textContent = LABEL[b.dataset.save][+broken[b.dataset.save]]; }); }
+
+  $('foot').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) KEYS().find((k) => k[0] === b.dataset.k)?.[2](); });
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const button = e.target.closest?.('button'), key = e.key === 'Escape' ? 'Esc' : e.key;
+    if (typing && key !== 'Esc' && key !== 'Enter') return;
+    if (button && (key === 'Enter' || key === ' ')) return;
+    const by = { ArrowUp: -24, ArrowDown: 24, PageUp: 48 - out.clientHeight, PageDown: out.clientHeight - 48 }[key];
+    const hit = KEYS().find((k) => k[0] === (key.length === 1 ? key.toLowerCase() : key));
+    if (by) out.scrollTop += by; else if (hit && !e.repeat) hit[2](); else if (key === 'Esc' && only) everything(); else return;
+    e.preventDefault();
+  });
+  document.querySelectorAll('[data-save]').forEach((b) => b.onclick = () => save(b.dataset.save));
+
+  TESTS.forEach((t) => { t.state = result(t); });
+  note = 'Watching your files. Tests run each time you save.'; labels(); paint();
+  if (hf.preview && !hf.reducedMotion) setInterval(() => { if (!hf.paused) save('price'); }, 4200);
+})();
+</script>
+</body>
+</html>

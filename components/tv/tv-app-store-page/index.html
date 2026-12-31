@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV app store page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .as { position: relative; width: 100%; height: 100%; min-height: 720px; overflow: hidden; background: var(--bg); font-size: 26px; line-height: 34px; user-select: none; -webkit-user-select: none; }
+  .as [hidden] { display: none !important; } .as button { border: 0; cursor: pointer; } .as button:focus { outline: none; }
+  .as-top { display: flex; align-items: center; gap: 8px; padding: 40px 64px 0; } .as-top h1 { margin: 0 36px 0 0; font-family: var(--font-display); font-size: 44px; line-height: 56px; }
+  .as-top button { min-height: 56px; padding: 0 24px; border-radius: 28px; background: none; font-weight: 600; white-space: nowrap; } .as-top [aria-selected=true] { background: var(--text); color: var(--bg); } .as-top button:last-child { margin-left: auto; }
+  .as-n { display: inline-block; min-width: 36px; margin-left: 12px; padding: 0 9px; border-radius: 18px; background: var(--accent-2); color: var(--on-accent-2); font-size: 24px; text-align: center; }
+  .as .is-on { background: var(--accent); color: var(--on-accent); }
+  .as-body { position: absolute; left: 0; right: 0; top: 112px; bottom: 0; padding: 20px 64px 50px; overflow: hidden; }
+  .as-head { display: flex; align-items: center; gap: 28px; min-height: 84px; } .as-head b { font-size: 30px; } .as-head span { color: var(--text-muted); margin-left: auto; }
+  .as-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .as-app { display: grid; justify-items: center; align-content: center; height: 260px; padding: 12px; border-radius: 24px; background: var(--surface); text-align: center; } .as-app svg, .as-ic svg { display: block; width: 100%; height: 100%; }
+  .as-pic { width: 120px; height: 120px; margin-bottom: 14px; } .as-app b { max-width: 100%; font-size: 28px; line-height: 36px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .as-app small { font-size: 24px; line-height: 32px; color: var(--text-muted); } .as-app.is-on small { color: inherit; } .as-app.is-on .as-pic { transform: scale(1.12); } .as-pic { border-radius: 29px; } .as-app.is-on .as-pic { box-shadow: 0 0 0 4px var(--on-accent); } .as-pic { transition: transform var(--dur-2) var(--ease-out); }
+  .as-btn { min-height: 72px; padding: 0 34px; border-radius: 36px; background: var(--surface-2); font-size: 28px; font-weight: 650; white-space: nowrap; }
+  .as .as-btn.is-on { background: var(--accent); outline: 5px solid var(--accent); outline-offset: 5px; }
+
+  .as-page { position: absolute; inset: 0; padding: 64px; background: var(--bg); }
+  .as-one { display: grid; grid-template-columns: 240px 1fr; gap: 52px; } .as-ic { width: 240px; height: 240px; }
+  .as-one h2 { margin: 0; font-family: var(--font-display); font-size: 56px; line-height: 64px; } .as-one p { margin: 8px 0 0; font-size: 30px; line-height: 38px; } .as-facts { color: var(--text-muted); } .as-one p.as-say { font-weight: 650; }
+  .as-acts { display: flex; align-items: center; gap: 26px; min-height: 72px; margin-top: 26px; }
+  .as-bar { width: 380px; } .as-bar div { height: 14px; margin-top: 10px; border-radius: 7px; background: var(--surface-2); overflow: hidden; box-shadow: inset 0 0 0 1px var(--border); } .as-bar i { display: block; height: 100%; background: var(--accent); transition: width 300ms linear; }
+  .as-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; } .as-shots svg { display: block; width: 100%; height: 205px; border-radius: 16px; }
+  .as-run { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 28px; background: #0b0d10; color: #fff; font-size: 44px; line-height: 52px; font-weight: 700; } .as-run .as-ic { width: 200px; height: 200px; }
+  @media (prefers-reduced-motion: reduce) { .as * { transition: none !important; } }
+</style>
+<main class="as" id="as">
+  <section id="store"><div class="as-top" role="tablist" id="tabs" aria-label="Apps"></div><div class="as-body" id="body" role="tabpanel"></div></section>
+  <section class="as-page" id="page" hidden></section>
+  <section class="as-run" id="run" hidden></section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), root = $('as');
+  /* on: on this TV. up: an update waits. size in GB. */
+  const A = [
+    ['Reel House', 'Video', 'Films and series in one place', .12, 'play', 1, 1], ['Kick Off', 'Video', 'Live football and all the goals', .09, 'ball'], ['Library Films', 'Video', 'Free films from your library card', .08, 'book'], ['Table for Two', 'Video', 'Short cooking shows to follow along', .11, 'pot'],
+    ['World Radio and Podcasts', 'Music', 'Radio stations from every country', .05, 'radio', 1, 1], ['Humm', 'Music', 'Your playlists on the big screen', .07, 'note', 1], ['Sing Along', 'Music', 'Karaoke with the words on the TV', 1.6, 'mic', 1], ['Quiet Hours', 'Music', 'Rain, waves and fireplaces', .3, 'moon'],
+    ['Kart Cup', 'Games', 'Race the family with your phones', 1.9, 'flag'], ['Word Tower', 'Games', 'Build words with the remote', .2, 'word'], ['Chess at Home', 'Games', 'Play the TV or each other', .06, 'chess'], ['Block Drop', 'Games', 'Fill the rows before they reach the top', .05, 'block'],
+    ['Pip and Friends', 'Kids', 'Cartoons for ages 2 to 6, no adverts', .14, 'star', 1], ['Story Bear', 'Kids', 'Picture books read aloud', .4, 'bear'], ['Little Builders', 'Kids', 'Build houses and boats', .5, 'house'], ['Animal Sounds', 'Kids', 'Press a button, hear a cow', .09, 'paw'],
+  ].map(([name, kind, say, size, ic, on, up], i) => ({ name, kind, say, size, ic, on: !!on, up: !!up, i, go: null }));
+  const TABS = ['Popular', 'Video', 'Music', 'Games', 'Kids', 'My apps'], POPULAR = [0, 8, 5, 12, 1, 9, 13, 3], ROOM = 3.24;
+  let tab = 0, open = null, asking = false, cur = null, from = null;
+
+  const G = { play: '<path d="M38 28l38 22-38 22z"/>', ball: '<circle cx="50" cy="50" r="24"/><path d="M50 40l10 8-4 12H44l-4-12z" fill="var(--k)"/>', book: '<path d="M22 32q14-6 26 2v38q-12-8-26-2zM78 32q-14-6-26 2v38q12-8 26-2z"/>', pot: '<path d="M26 44h48v22q0 8-8 8H34q-8 0-8-8zM30 34h40v6H30zM46 26h8v6h-8z"/>', radio: '<rect x="24" y="38" width="52" height="34" rx="6"/><path d="M34 36l30-14 2 4-22 10z"/><circle cx="40" cy="55" r="9" fill="var(--k)"/>', note: '<path d="M42 28l30-6v36a9 8 0 1 1-6-8V34l-18 4v28a9 8 0 1 1-6-8z"/>', mic: '<rect x="40" y="22" width="20" height="34" rx="10"/><path d="M30 46h5q2 16 15 16t15-16h5q-2 19-17 21v9h-6v-9q-15-2-17-21z"/>', moon: '<path d="M60 24a28 28 0 1 0 16 38 24 24 0 0 1-16-38z"/>', flag: '<path d="M30 22h6v56h-6zM38 26h36l-8 13 8 13H38z"/>', word: '<path d="M28 74l17-48h10l17 48H61l-3-10H42l-3 10zM45 55h10l-5-16z"/>', chess: '<path d="M34 24h8v6h5v-6h6v6h5v-6h8v16l-6 6 3 20H37l3-20-6-6zM30 70h40v8H30z"/>', block: '<path d="M26 52h16v16H26zM43 52h16v16H43zM60 52h16v16H60zM43 35h16v16H43z"/>', star: '<path d="M50 22l8 18 20 2-15 13 5 20-18-10-18 10 5-20-15-13 20-2z"/>', bear: '<circle cx="33" cy="34" r="10"/><circle cx="67" cy="34" r="10"/><circle cx="50" cy="53" r="24"/><circle cx="42" cy="50" r="3.5" fill="var(--k)"/><circle cx="58" cy="50" r="3.5" fill="var(--k)"/><ellipse cx="50" cy="61" rx="6" ry="4" fill="var(--k)"/>', house: '<path d="M50 22l30 26h-8v28H28V48h-8z"/><path d="M44 56h12v20H44z" fill="var(--k)"/>', paw: '<ellipse cx="50" cy="62" rx="17" ry="14"/><circle cx="28" cy="47" r="7"/><circle cx="42" cy="34" r="8"/><circle cx="59" cy="34" r="8"/><circle cx="73" cy="47" r="7"/>' };
+  const tone = (a, p = 74) => `color-mix(in oklab,var(--c${1 + a.i * 5 % 6}) ${p}%,#111)`;
+  const icon = (a) => `<svg viewBox="0 0 100 100" aria-hidden="true" style="--k:${tone(a)}"><rect width="100" height="100" rx="24" fill="var(--k)"/><g fill="#fff">${G[a.ic]}</g></svg>`;
+  const shot = (a, n) => `<svg viewBox="0 0 368 205" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--k:${tone(a)}"><path d="M0 0h368v205H0z" fill="${tone(a, [60, 45, 74][n])}"/>${n === 0 ? `<g fill="#fff" transform="translate(114 32) scale(1.4)">${G[a.ic]}</g>` : n === 1 ? [0, 1, 2, 3, 4, 5].map((k) => `<rect x="${24 + k % 3 * 110}" y="${28 + (k > 2) * 82}" width="98" height="70" rx="8" fill="#fff" opacity="${k === 1 ? 1 : .35}"/>`).join('') : `<path d="M24 36h150v18H24zM24 70h110v12H24zM24 92h130v12H24z" fill="#fff" opacity=".8"/><rect x="24" y="140" width="96" height="36" rx="18" fill="#fff"/><g fill="#fff" transform="translate(206 38) scale(1.25)">${G[a.ic]}</g>`}</svg>`;
+  const mb = (g) => g >= 1 ? `${g.toFixed(1)} GB` : `${Math.round(g * 1000)} MB`, free = () => ROOM - A.filter((a) => a.on || a.go !== null && !a.up).reduce((s, a) => s + a.size, 0);
+  const ups = () => A.filter((a) => a.up), state = (a) => a.go !== null ? `${a.up ? 'Updating' : 'Installing'} ${a.go} %` : a.up ? 'Update ready' : a.on ? 'On this TV' : 'Free';
+
+  const ring = (el) => { if (!el) return; if (cur) cur.classList.remove('is-on'); cur = el; el.classList.add('is-on'); if (!hf.preview) el.focus({ preventScroll: true }); const v = $('body'); if (v.contains(el)) { const p = el.getBoundingClientRect(), q = v.getBoundingClientRect(); if (p.bottom > q.bottom - 50) v.scrollTop += p.bottom - q.bottom + 50; else if (p.top < q.top + 20) v.scrollTop = el.dataset.app && el.offsetTop < 200 ? 0 : v.scrollTop + p.top - q.top - 20; } };
+  function near(key) {
+    const side = /Left|Right/.test(key), plus = /Right|Down/.test(key), p = cur.getBoundingClientRect(); let best = null, low = 1e9;
+    for (const n of root.querySelectorAll('button')) {
+      const q = n.getBoundingClientRect(); if (n === cur || !q.width || n.closest('[inert]')) continue;
+      const gap = side ? (plus ? q.left - p.right : p.left - q.right) : (plus ? q.top - p.bottom : p.top - q.bottom); if (gap < -8) continue;
+      const off = side ? Math.max(0, q.top - p.bottom, p.top - q.bottom) : Math.abs(q.left + q.width / 2 - p.left - p.width / 2); if (side && off) continue;
+      const s = Math.max(0, gap) * 4 + off; if (s < low) { low = s; best = n; }
+    }
+    return best;
+  }
+  function tabs() { const n = ups().length; $('tabs').innerHTML = '<h1>Apps</h1>' + TABS.map((t, i) => `<button type="button" role="tab" id="t${i}" data-tab="${i}" aria-selected="${i === tab}">${t}${i === 5 && n ? `<span class="as-n" aria-label="${n} ${n === 1 ? 'update' : 'updates'}">${n}</span>` : ''}</button>`).join(''); }
+  function body() {
+    const mine = tab === 5, list = mine ? A.filter((a) => a.on).sort((a, b) => b.up - a.up) : tab ? A.filter((a) => a.kind === TABS[tab]) : POPULAR.map((i) => A[i]), n = ups().length, busy = A.some((a) => a.up && a.go !== null);
+    $('body').setAttribute('aria-labelledby', 't' + tab);
+    $('body').innerHTML = (mine ? `<div class="as-head">${n ? `<b>${n === 1 ? '1 update' : n + ' updates'}</b>${busy ? '' : `<button type="button" class="as-btn" data-do="all">${n === 1 ? 'Update it' : 'Update all'}</button>`}` : '<b>Everything is up to date</b>'}<span>${mb(free())} free on this TV</span></div>` : '') + `<div class="as-grid" ${mine ? 'style="margin-top:16px"' : ''}>${list.map((a) => `<button type="button" class="as-app" data-app="${a.i}"><span class="as-pic">${icon(a)}</span><b>${a.name}</b><small>${state(a)}</small></button>`).join('')}</div>`;
+  }
+  /* Everything about one app: what it is, whether it fits, and the one thing to do next. */
+  function page() {
+    const a = A[open], lack = !a.on && a.go === null && a.size > free(), big = A.filter((x) => x.on && x.go === null && x.size + free() >= a.size).sort((x, y) => y.size - x.size)[0];
+    const btn = (k, t) => `<button type="button" class="as-btn" data-do="${k}">${t}</button>`;
+    const acts = asking ? btn('keep', 'Keep it') + btn('gone', 'Remove') : a.go !== null ? `<div class="as-bar"><span id="pc"></span><div><i id="bar"></i></div></div>${btn('stop', 'Stop')}` : a.up ? btn('get', 'Update') + btn('open', 'Open') + btn('ask', 'Remove') : a.on ? btn('open', 'Open') + btn('ask', 'Remove') : lack ? (big ? btn('swap', `Remove ${big.name} and install`) : btn('mine', 'Choose what to remove')) : btn('get', 'Install');
+    $('page').innerHTML = `<div class="as-one"><div class="as-ic">${icon(a)}</div><div><h2>${a.name}</h2><p>${a.say}</p>${asking ? '<p class="as-say">Remove it from this TV? You will have to sign in again later.</p>' : lack ? `<p class="as-say">Not enough room: it needs ${mb(a.size)}, and ${mb(free())} is free</p>` : `<p class="as-facts">Free · ${a.kind === 'Kids' ? 'Ages 2 and up' : 'All ages'} · ${mb(a.size)}${a.on ? ' · On this TV' : ''}</p>`}<div class="as-acts">${acts}</div></div></div><div class="as-shots">${[0, 1, 2].map((n) => shot(a, n)).join('')}</div>`;
+    if (big) $('page').dataset.big = big.i; bar();
+  }
+  const bar = () => { const a = A[open]; if ($('bar') && a && a.go !== null) { $('bar').style.width = a.go + '%'; $('pc').textContent = state(a); } };
+  function show(i) { from = cur && cur.dataset.app; open = i; asking = false; page(); $('page').hidden = false; $('store').inert = true; ring($('page').querySelector('button')); hf.announce(`${A[i].name}. ${A[i].say}`); }
+  function back() {
+    if (!$('run').hidden) { $('run').hidden = true; $('page').inert = false; return ring($('page').querySelector('button')); }
+    if (asking) { asking = false; page(); return ring($('page').querySelector('[data-do=ask]')); }
+    if (open !== null) { open = null; $('page').hidden = true; $('store').inert = false; tabs(); body(); return ring(root.querySelector(`[data-app="${from}"]`) || $('body').querySelector('.as-app') || $('t' + tab)); }
+    if ($('body').contains(cur)) ring($('t' + tab));
+  }
+  function start(a) { a.go = 0; }
+  /* One clock for all downloads. They go on when you leave the page. */
+  function tick() {
+    if (hf.paused) return;
+    for (const a of A) {
+      if (a.go === null) continue; a.go = Math.min(100, a.go + (a.size > 1 ? 5 : 10));
+      if (a.go === 100) { const was = a.up; a.go = null; a.on = true; a.up = false; hf.announce(`${a.name} is ${was ? 'up to date' : 'installed'}`); if (open === a.i) { const mine = $('page').contains(cur); asking = false; page(); if (mine && $('run').hidden) ring($('page').querySelector('button')); } fresh(); }
+      else if (open === a.i) bar(); else { const s = root.querySelector(`[data-app="${a.i}"] small`); if (s) s.textContent = state(a); }
+    }
+  }
+  function fresh() { if (open !== null) return; const k = cur && (cur.dataset.app ? `[data-app="${cur.dataset.app}"]` : cur.dataset.tab ? `[data-tab="${cur.dataset.tab}"]` : '.as-app'); tabs(); body(); ring(root.querySelector(k) || $('t' + tab)); }
+  function act(b) {
+    const d = b.dataset, a = A[open];
+    if (d.tab) { if (+d.tab === tab && cur === b) return ring($('body').querySelector('button')); return pick(+d.tab); }
+    if (d.app) return show(+d.app);
+    if (d.do === 'all') { ups().forEach(start); body(); hf.announce('Updating'); return ring($('body').querySelector('.as-app')); }
+    if (d.do === 'mine') { from = null; tab = 5; return back(); }
+    if (d.do === 'open') { $('run').innerHTML = `<div class="as-ic">${icon(a)}</div>${a.name} is open<button type="button" class="as-btn" data-do="close">Back to Apps</button>`; $('run').hidden = false; $('page').inert = true; return ring($('run').querySelector('button')); }
+    if (d.do === 'close') return back();
+    if (d.do === 'swap') { A[$('page').dataset.big].on = false; A[$('page').dataset.big].up = false; start(a); }
+    if (d.do === 'get') start(a); if (d.do === 'stop') a.go = null; if (d.do === 'ask') asking = true; if (d.do === 'keep') asking = false; if (d.do === 'gone') { a.on = a.up = asking = false; hf.announce(`${a.name} is removed`); }
+    page(); ring($('page').querySelector(d.do === 'keep' ? '[data-do=ask]' : 'button'));
+  }
+  function pick(i) { tab = i; tabs(); body(); ring($('t' + i)); }
+  root.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) act(b); });
+  root.addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (b && b !== cur) ring(b); });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^Arrow/.test(e.key)) {
+      e.preventDefault(); const onTab = cur.dataset.tab;
+      if (onTab && /Left|Right/.test(e.key)) { const i = tab + (e.key === 'ArrowRight' ? 1 : -1); if (TABS[i]) pick(i); return; }
+      if (onTab && e.key === 'ArrowDown') return ring($('body').querySelector('button'));
+      const n = near(e.key); if (n && n.dataset.tab) return ring($('t' + tab)); ring(n);
+    } else if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); back(); }
+    else if (e.key === 'Enter' && (e.repeat || document.activeElement === document.body)) { e.preventDefault(); if (!e.repeat) cur.click(); }
+  });
+  hf.on('voice', (t) => { const q = t.toLowerCase(), a = A.find((x) => q.includes(x.name.toLowerCase())); if (!$('run').hidden) back(); if (a) return show(a.i); const i = TABS.findIndex((x) => q.includes(x.toLowerCase())); if (i < 0) return hf.announce('Say the name of an app, or games, music, video or kids'); while (open !== null) back(); pick(i); });
+  setInterval(tick, 400);
+
+  tabs(); body(); ring($('body').querySelector('.as-app'));
+  if (hf.preview) { const g = [...$('body').querySelectorAll('.as-app')]; ring(g[1]); let n = 0; const path = [2, 6, 5, 1]; if (!hf.reducedMotion) setInterval(() => { if (!hf.paused) ring(g[path[n++ % 4]]); }, 1500); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

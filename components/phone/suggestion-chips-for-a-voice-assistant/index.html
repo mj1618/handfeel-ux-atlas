@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggestion chips for a voice assistant</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+.sgc { height: 100%; min-height: 480px; display: flex; flex-direction: column; background: var(--bg); overflow: hidden; }
+  .sgc-talk { flex: 1; min-height: 0; overflow-y: auto; padding: 22px 18px 6px; display: flex; flex-direction: column; gap: 14px; } .sgc-talk > :first-child { margin-top: auto; }
+  .sgc-me { align-self: flex-end; max-width: 82%; margin: 0; padding: 11px 16px; border-radius: 20px 20px 5px 20px; background: var(--surface-2); font-size: 17px; line-height: 23px; overflow-wrap: anywhere; }
+  .sgc-it { max-width: 94%; } .sgc-it h2 { margin: 0; font-size: 27px; line-height: 33px; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; outline: 0; } .sgc-it p { margin: 5px 0 0; font-size: 17px; line-height: 24px; color: var(--text-muted); }
+  .sgc-wait { display: flex; gap: 6px; height: 33px; align-items: center; } .sgc-wait i { width: 9px; height: 9px; border-radius: 50%; background: var(--text-muted); animation: sgc-hop .9s ease-in-out infinite alternate; } .sgc-wait i:nth-child(2) { animation-delay: .2s; } .sgc-wait i:nth-child(3) { animation-delay: .4s; } @keyframes sgc-hop { to { opacity: .25; } }
+  .sgc-chips { flex: none; display: flex; flex-wrap: wrap; gap: 8px; min-height: 112px; align-content: flex-end; padding: 8px 18px; }
+  .sgc-chips button { min-height: 48px; max-width: 100%; padding: 0 18px; border: 1.5px solid var(--accent); border-radius: 24px; background: color-mix(in srgb, var(--accent) 8%, var(--surface)); color: var(--accent); font-size: 17px; font-weight: 600; cursor: pointer; animation: sgc-in var(--dur-2) var(--ease-out) backwards; } .sgc-chips button:nth-child(2) { animation-delay: 60ms; } .sgc-chips button:nth-child(3) { animation-delay: 120ms; } @keyframes sgc-in { from { opacity: 0; transform: translateY(8px); } }
+  .sgc-chips button:active { background: var(--accent); color: var(--on-accent); }
+  .sgc-foot { flex: none; display: flex; gap: 10px; align-items: center; padding: 8px 18px 20px; } .sgc-foot input { flex: 1; min-width: 0; height: 52px; padding: 0 18px; border: 1px solid var(--text-muted); border-radius: 26px; background: var(--surface); font-size: 17px; } .sgc-foot input::placeholder { color: var(--text-muted); opacity: 1; }
+  .sgc-mic { flex: none; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); cursor: pointer; } .sgc-mic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .sgc-mic.is-open { box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 30%, transparent); }
+  .sgc :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .sgc-chips button, .sgc-wait i { animation: none; } }
+</style>
+<main class="sgc">
+  <div class="sgc-talk" id="sgc-talk"></div>
+  <div class="sgc-chips" id="sgc-chips" role="group" aria-label="You could say"></div>
+  <form class="sgc-foot" id="sgc-form" autocomplete="off"><input id="sgc-text" aria-label="Ask something" placeholder="Ask something"><button type="submit" class="sgc-mic" id="sgc-mic" aria-label="Speak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button></form>
+</main>
+<script>
+(() => {
+const $ = (i) => document.getElementById('sgc-' + i), talk = $('talk'), chips = $('chips'), mic = $('mic'), text = $('text'), MIC = mic.innerHTML, UP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+  /* Each answer brings its own next steps: at most three, under 25 letters, each about something else, the likeliest first. A chip is what you would say, word for word. */
+  const SAYS = [
+    [/cancel/i, 'The reminder is gone.', '', ['Remind me at 2 pm', 'And at the weekend?']],
+    [/umbrella|remind/i, 'I will remind you at 2 pm.', 'Take an umbrella', ['Make it 1 pm', 'Cancel the reminder', 'And at the weekend?']],
+    [/1 pm/i, 'Changed to 1 pm.', 'Take an umbrella', ['Cancel the reminder', 'And at the weekend?']],
+    [/weekend|saturday|sunday/i, 'Dry and sunny, 21 degrees.', 'Saturday and Sunday', ['And next week?', 'Weather in Leeds']],
+    [/next week/i, 'Cooler, with rain on Tuesday.', '14 to 17 degrees', ['And at the weekend?', 'Weather in Leeds']],
+    [/leeds/i, 'Cloudy in Leeds, 16 degrees.', 'Tomorrow, no rain', ['And at the weekend?', 'Weather at home']],
+    [/rain|weather|tomorrow/i, 'Yes, from about 3 pm.', 'Tomorrow, 17 degrees', ['Remind me: umbrella', 'And at the weekend?', 'Weather in Leeds']]];
+  let timer, busy = false, offered = [];
+  const add = (cls, html = '') => { const d = document.createElement(cls === 'sgc-me' ? 'p' : 'div'); d.className = cls; d.innerHTML = html; talk.append(d); talk.scrollTop = talk.scrollHeight; return d; };
+  function offer(list) { offered = list; chips.replaceChildren(...list.map((t) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => ask(t); return b; })); }
+  function answer(q) { return SAYS.find((s) => s[0].test(q)) ?? [0, 'I can only help with the weather.', '', ['Will it rain tomorrow?', 'And at the weekend?']]; }
+  function put(slot, [, a, b, next], quiet) { slot.innerHTML = '<h2 tabindex="-1"></h2>' + (b ? '<p></p>' : ''); slot.querySelector('h2').textContent = a; if (b) slot.querySelector('p').textContent = b; offer(next); talk.scrollTop = talk.scrollHeight; if (!quiet) hf.announce(a + ' ' + b + '. You could say: ' + next.join(', ')); }
+  /* Pressing, saying and typing all take the same way. The old chips leave at once: they belonged to the last answer. */
+  function ask(said) {
+    let q = String(said ?? '').trim(); if (!q || busy) return; const n = q.match(/\b(first|second|third)\b/i); if (n && offered[['first', 'second', 'third'].indexOf(n[1].toLowerCase())]) q = offered[['first', 'second', 'third'].indexOf(n[1].toLowerCase())];
+    const held = chips.contains(document.activeElement); listen(false); add('sgc-me').textContent = q; busy = true; offer([]); const slot = add('sgc-it', '<div class="sgc-wait" role="img" aria-label="Thinking"><i></i><i></i><i></i></div>');
+    timer = setTimeout(() => { busy = false; put(slot, answer(q)); if (held && !hf.preview) (chips.querySelector('button') ?? text).focus({ preventScroll: true }); }, 700);
+  }
+  function listen(on) { mic.classList.toggle('is-open', on); text.placeholder = on ? 'Listening. Say or tap one' : 'Ask something'; mic.setAttribute('aria-pressed', on); }
+  const icon = () => { const t = !!text.value.trim(); if (t === (mic.ariaLabel === 'Send')) return; mic.innerHTML = t ? UP : MIC; mic.ariaLabel = t ? 'Send' : 'Speak'; };
+  text.oninput = icon; $('form').onsubmit = (e) => { e.preventDefault(); const t = text.value.trim(); if (t && !busy) { text.value = ''; icon(); ask(t); } else if (!t) listen(!mic.classList.contains('is-open')); };
+  hf.on('voice', ask); listen(false);
+  add('sgc-me').textContent = 'Will it rain tomorrow?'; put(add('sgc-it'), answer('rain'), true);
+  if (hf.preview) { let t; const go = () => { if (hf.paused) return; if (talk.children.length > 7) talk.replaceChildren(); ask(offered[0] === 'Make it 1 pm' ? offered[2] : offered[0] === 'And next week?' ? 'Will it rain tomorrow?' : offered[0]); t = setTimeout(go, 3600); }; t = setTimeout(go, 2600); hf.on('pause', () => clearTimeout(t)); hf.on('resume', () => { clearTimeout(t); t = setTimeout(go, 1200); }); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

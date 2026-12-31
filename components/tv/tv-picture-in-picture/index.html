@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picture in picture on TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tpp { position: fixed; inset: 0; overflow: hidden; background: var(--bg); font-size: 26px; line-height: 34px; user-select: none; -webkit-user-select: none; }
+  .tpp button { font: inherit; color: inherit; border: 0; padding: 0; background: none; text-align: left; cursor: pointer; } .tpp button:focus { outline: none; } .tpp [hidden] { display: none !important; }
+  .tpp h1, .tpp h2, .tpp ul { margin: 0; } .tpp h1 { font-size: 40px; line-height: 48px; letter-spacing: -.02em; }
+  /* The other app. Docked, it gets less room and nothing is covered. */
+  .tpp-app { position: absolute; inset: 0; padding: 34px 64px; transition: padding var(--dur-3) var(--ease-out); } .is-side .tpp-app { padding-right: 484px; }
+  .tpp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px 24px; margin-top: 26px; } .is-side .tpp-grid { grid-template-columns: repeat(3, 1fr); gap: 18px 24px; margin-top: 18px; }
+  .tpp-pic { display: block; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; } .tpp-pic svg { display: block; width: 100%; height: 100%; } .is-side .tpp-pic { aspect-ratio: 16 / 9; } .tpp-card b { display: block; padding-top: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tpp-card.is-cur .tpp-pic { outline: 6px solid var(--accent); outline-offset: 4px; }
+  .tpp-page { display: grid; grid-template-columns: 330px 1fr; gap: 40px; margin-top: 26px; } .is-side .tpp-page { grid-template-columns: 250px 1fr; gap: 28px; } .tpp-page .tpp-pic { aspect-ratio: 1; } .tpp-page ul { padding: 0; list-style: none; font-size: 28px; line-height: 48px; }
+  .tpp .tpp-btn { min-height: 64px; padding: 0 26px; border-radius: 12px; background: var(--surface-2); font-weight: 650; } .tpp .tpp-btn.is-cur { background: var(--accent); color: var(--on-accent); outline: 5px solid var(--accent); outline-offset: 3px; }
+  .tpp-page .tpp-btn { margin-top: 24px; } #again { position: absolute; right: 64px; top: 28px; }
+
+  /* The small picture. One element for all places, so it glides from one to the next. */
+  .tpp .tpp-win { position: absolute; z-index: 2; left: var(--x); top: var(--y); width: 384px; height: 216px; border-radius: 14px; background: #000; box-shadow: var(--shadow), 0 0 0 4px var(--bg); transition: left var(--dur-3) var(--ease-out), top var(--dur-3) var(--ease-out), width var(--dur-3) var(--ease-out), height var(--dur-3) var(--ease-out); }
+  .tpp-win svg { display: block; width: 100%; height: 100%; border-radius: inherit; } .tpp-win.is-cur { outline: 6px solid var(--accent); outline-offset: 5px; } .tpp-win text { font: 700 42px var(--font-ui); }
+  .is-full .tpp-win { left: 0; top: 0; width: 100%; height: 100%; border-radius: 0; box-shadow: none; outline: none; } .tpp #small { position: absolute; z-index: 3; left: 64px; bottom: 48px; }
+  .tpp-menu { position: absolute; z-index: 3; left: var(--x); top: var(--my); width: 384px; display: grid; gap: 10px; padding: 16px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); } .tpp-menu .tpp-btn { min-height: 58px; }
+  .tpp-ball { animation: tpp-ball 7s ease-in-out infinite; } .tpp-man { animation: tpp-man 5s ease-in-out infinite alternate; } .is-paused .tpp-ball, .is-paused .tpp-man { animation-play-state: paused; }
+  @keyframes tpp-ball { 0%, 100% { transform: translate(0, 0); } 30% { transform: translate(180px, 60px); } 55% { transform: translate(290px, -20px); } 80% { transform: translate(90px, 90px); } } @keyframes tpp-man { to { transform: translate(46px, 22px); } }
+  @media (prefers-reduced-motion: reduce) { .tpp * { transition: none !important; animation: none !important; } }
+</style>
+<main class="tpp" id="tpp">
+  <div class="tpp-app" id="app"></div>
+  <button type="button" class="tpp-win" id="win" aria-haspopup="menu" aria-label="Small picture, City Cup. OK for options">
+    <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h640v360H0z" fill="#2f7a3d"/><path d="M80 0h80v360H80zM240 0h80v360h-80zM400 0h80v360h-80zM560 0h80v360h-80z" fill="#37894a"/><g fill="none" stroke="#e8f3ea" stroke-width="5"><path d="M320 0v360M0 90h90v180H0M640 90h-90v180h90"/><circle cx="320" cy="180" r="62"/></g>
+      <g class="tpp-man" fill="#f4c430"><circle cx="190" cy="120" r="15"/><circle cx="250" cy="262" r="15"/><circle cx="420" cy="150" r="15"/><circle cx="110" cy="200" r="15"/></g><g class="tpp-man" style="animation-delay:-2.4s" fill="#c22f3b"><circle cx="350" cy="110" r="15"/><circle cx="470" cy="240" r="15"/><circle cx="290" cy="196" r="15"/><circle cx="540" cy="170" r="15"/></g><circle class="tpp-ball" cx="180" cy="150" r="9" fill="#fff"/>
+      <path d="M24 22h286v62H24z" fill="#0b1217"/><text x="42" y="67" fill="#fff">RIV 2 : 1 UTD</text></svg>
+  </button>
+  <button type="button" class="tpp-btn" id="small" hidden>Make it small</button>
+  <div class="tpp-menu" id="menu" role="menu" aria-label="Small picture" hidden><button type="button" role="menuitem" class="tpp-btn" data-act="full">Full screen</button><button type="button" role="menuitem" class="tpp-btn" data-act="move">Move</button><button type="button" role="menuitem" class="tpp-btn" data-act="side"></button><button type="button" role="menuitem" class="tpp-btn" data-act="close">Close the match</button></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  /* The remote: an arrow goes to the nearest thing in that direction. The ring is real focus, except in a preview card. */
+  let cur = null;
+  const ring = (el) => { if (!el) return; if (cur) cur.classList.remove('is-cur'); cur = el; el.classList.add('is-cur'); if (!hf.preview && document.activeElement !== el) el.focus({ preventScroll: true }); };
+  const near = (dir, list) => {
+    const side = dir === 'ArrowLeft' || dir === 'ArrowRight', plus = dir === 'ArrowRight' || dir === 'ArrowDown', p = cur.getBoundingClientRect();
+    let best = null, low = 1e9;
+    for (const n of list) {
+      const q = n.getBoundingClientRect(); if (n === cur || !q.width) continue;
+      const gap = side ? (plus ? q.left - p.right : p.left - q.right) : (plus ? q.top - p.bottom : p.top - q.bottom); if (gap < -12) continue;
+      const off = side ? Math.max(0, q.top - p.bottom, p.top - q.bottom) : Math.max(0, q.left - p.right, p.left - q.right);
+      const skew = side ? Math.abs(q.top + q.height / 2 - p.top - p.height / 2) : Math.abs(q.left + q.width / 2 - p.left - p.width / 2);
+      const s = Math.max(0, gap) + off * 4 + skew * .3; if (s < low) { low = s; best = n; }
+    }
+    return best;
+  };
+  const root = $('tpp'), app = $('app'), win = $('win'), menu = $('menu');
+  /* ---- the app underneath: dishes on a table ---- */
+  const tone = (n, p, to) => `style="fill:color-mix(in oklab,var(--c${n}) ${p}%,${to})"`;
+  const FOOD = [(a, b) => `<circle cx="160" cy="100" r="46" ${a}/><path d="M126 90q34 30 68 0M124 108q36 30 72 0" fill="none" stroke="#fff" stroke-width="6"/>`, (a, b) => `<path d="M114 100h92a46 46 0 0 1-92 0z" ${b}/><circle cx="140" cy="88" r="16" ${a}/><circle cx="170" cy="82" r="18" ${a}/><circle cx="188" cy="96" r="12" ${b}/>`, (a, b) => `<path d="M160 56l48 78H112z" ${a}/><circle cx="156" cy="96" r="8" ${b}/><circle cx="174" cy="118" r="8" ${b}/><circle cx="142" cy="120" r="7" ${b}/>`, (a, b) => `<rect x="112" y="78" width="96" height="46" rx="22" ${a}/><path d="M132 78l-8 46M156 78l-8 46M180 78l-8 46" stroke="#fff" stroke-width="6"/>`];
+  const dish = (i) => `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h320v200H0z" ${tone(1 + i % 6, 42, '#fff')}/><ellipse cx="160" cy="108" rx="96" ry="84" ${tone(1 + i % 6, 70, '#222')} opacity=".25"/><circle cx="160" cy="100" r="80" fill="#fff"/><circle cx="160" cy="100" r="62" ${tone(1 + i % 6, 12, '#fff')}/>${FOOD[i % 4](tone(1 + (i + 1) % 6, 85, '#fff'), tone(1 + (i + 3) % 6, 80, '#222'))}</svg>`;
+  const R = [['Tomato pasta', ['400 g pasta', '6 tomatoes', '2 cloves of garlic', 'Olive oil', 'Basil']], ['Chickpea bowl', ['1 tin of chickpeas', '200 g rice', '1 cucumber', 'Yoghurt', 'Mint']], ['Pizza', ['1 pizza base', 'Tomato sauce', '150 g mozzarella', 'Olives', 'Oregano']], ['Apple loaf', ['3 apples', '250 g flour', '2 eggs', '100 g sugar', 'Cinnamon']], ['Lemon noodles', ['300 g noodles', '1 lemon', 'Peas', 'Butter', 'Pepper']], ['Bean salad', ['2 tins of beans', '1 red onion', 'Parsley', 'Vinegar', 'Olive oil']], ['Cheese toast', ['4 slices of bread', '120 g cheese', 'Mustard', 'Butter', 'Chives']], ['Banana bread', ['3 bananas', '250 g flour', '2 eggs', '80 g butter', 'Walnuts']]];
+  const X = { l: 48, r: 1280 - 384 - 48 }, Y = { t: 40, b: 720 - 216 - 40 }, CORNERS = ['rb', 'lb', 'lt', 'rt'];
+  let mode = 'corner', home = 'rb', side = 'r', away = false, page = -1, last = 0; // mode: corner, side, full, off
+  const things = () => [...app.querySelectorAll('button')];
+  function place() {
+    const at = mode === 'side' ? [1280 - 384 - 50, 200] : [X[home[0]], Y[away ? (home[1] === 'b' ? 't' : 'b') : home[1]]];
+    root.className = `tpp is-${mode}${hf.paused ? ' is-paused' : ''}`; win.hidden = mode === 'off'; $('small').hidden = mode !== 'full';
+    root.style.setProperty('--x', at[0] + 'px'); root.style.setProperty('--y', at[1] + 'px'); root.style.setProperty('--my', (at[1] > 330 ? at[1] - 318 : at[1] + 234) + 'px');
+    menu.querySelector('[data-act=side]').textContent = mode === 'side' ? 'Put it in the corner' : 'Put it beside the app'; menu.querySelector('[data-act=move]').hidden = mode === 'side';
+  }
+  function draw() {
+    app.innerHTML = page < 0 ? `<h1>Recipes</h1><div class="tpp-grid">${R.map((r, i) => `<button type="button" class="tpp-card" data-r="${i}"><span class="tpp-pic">${dish(i)}</span><b>${r[0]}</b></button>`).join('')}</div>` : `<h1>${R[page][0]}</h1><div class="tpp-page"><span class="tpp-pic">${dish(page)}</span><div><ul>${R[page][1].map((x) => `<li>${x}</li>`).join('')}</ul><button type="button" class="tpp-btn" data-r="-1">All recipes</button></div></div>`;
+    if (mode === 'off') app.insertAdjacentHTML('beforeend', '<button type="button" class="tpp-btn" id="again">Show the match again</button>'); place();
+  }
+  /* Whatever has the ring is never covered: the small picture steps up or down, and comes back afterwards. */
+  function clear() {
+    if (mode !== 'corner' || !app.contains(cur)) return; const q = cur.getBoundingClientRect(), hit = (v) => { const x = X[home[0]], y = Y[v]; return q.right > x - 12 && q.left < x + 396 && q.bottom > y - 12 && q.top < y + 228; };
+    away = hit(home[1]) && !hit(home[1] === 'b' ? 't' : 'b'); place();
+  }
+  const go = (el) => { ring(el); if (el && el.dataset.r && page < 0) last = +el.dataset.r; clear(); }, back = () => go((page < 0 ? app.querySelector(`[data-r="${last}"]`) : things()[0]));
+  const shut = () => { menu.hidden = true; ring(win); };
+  function act(a) {
+    if (a === 'open') { away = false; place(); menu.hidden = false; ring(menu.children[0]); }
+    else if (a === 'full') { menu.hidden = true; root.was = mode === 'full' ? root.was : mode; mode = 'full'; place(); ring($('small')); hf.announce('Full screen'); }
+    else if (a === 'small') { mode = root.was || 'corner'; place(); ring(win); hf.announce('Small picture'); }
+    else if (a === 'move') { home = CORNERS[(CORNERS.indexOf(home) + 1) % 4]; place(); hf.announce(`${home[1] === 'b' ? 'Bottom' : 'Top'} ${home[0] === 'l' ? 'left' : 'right'}`); }
+    else if (a === 'side') { mode = mode === 'side' ? 'corner' : 'side'; menu.hidden = true; draw(); ring(win); hf.announce(mode === 'side' ? 'Beside the app' : 'In the corner'); }
+    else if (a === 'close') { menu.hidden = true; mode = 'off'; draw(); go($('again')); hf.announce('Match closed'); }
+    else if (a === 'again') { mode = 'corner'; draw(); ring(win); hf.announce('Match shown again'); }
+  }
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) { if (!menu.hidden) shut(); return; }
+    if (b === win) act(mode === 'full' ? 'small' : menu.hidden ? 'open' : 'full'); else if (b.id === 'small' || b.id === 'again') act(b.id); else if (b.dataset.act) act(b.dataset.act);
+    else if (b.dataset.r) { if (!menu.hidden) menu.hidden = true; if (page < 0) last = +b.dataset.r; page = +b.dataset.r; draw(); back(); }
+  });
+  root.addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (b && b !== cur) { if (app.contains(b)) go(b); else ring(b); } });
+  addEventListener('keydown', (e) => {
+    const k = e.key;
+    if (/^Arrow/.test(k)) {
+      e.preventDefault(); if (mode === 'full') return;
+      if (!menu.hidden) { const n = near(k, [...menu.children]); if (n) ring(n); return; }
+      if (cur === win) return back(); const n = near(k, things()); if (n) return go(n);
+      /* Past the last thing in a direction comes the small picture. */
+      const h = mode === 'side' ? side + '-' : home, to = { ArrowRight: 'r', ArrowLeft: 'l', ArrowDown: 'b', ArrowUp: 't' }[k]; if (mode !== 'off' && h.includes(to)) { away = false; place(); ring(win); }
+    } else if (k === 'Enter') { e.preventDefault(); if (!e.repeat && cur) cur.click(); }
+    else if (k === 'Escape') { e.preventDefault(); if (mode === 'full') act('small'); else if (!menu.hidden) shut(); else if (cur === win) back(); else if (page >= 0) { page = -1; draw(); back(); } }
+  });
+  hf.on('voice', (t) => { const q = t.toLowerCase(); if (/full|big/.test(q)) act('full'); else if (/beside|side/.test(q)) { if (mode !== 'side') act('side'); } else if (/corner|small/.test(q)) { if (mode === 'full') act('small'); else if (mode === 'side') act('side'); } else if (/close|stop/.test(q)) act('close'); });
+  hf.on('pause', place); hf.on('resume', place);
+  draw(); go(app.querySelector('[data-r="1"]'));
+  if (hf.preview && !hf.reducedMotion) { let n = 0; const S = [() => go(app.querySelector('[data-r="2"]')), () => go(app.querySelector('[data-r="6"]')), () => go(app.querySelector('[data-r="2"]')), () => { ring(win); }, () => act('open'), () => { ring(menu.children[2]); }, () => act('side'), () => {}, () => { act('side'); go(app.querySelector('[data-r="1"]')); }]; setInterval(() => { if (!hf.paused) S[n++ % S.length](); }, 1200); }
+})();
+</script>
+</body>
+</html>

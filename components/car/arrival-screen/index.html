@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrival screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: flex; background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { flex: 1; min-width: 0; min-height: 60px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 4px var(--text); background: var(--surface); }
+  .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+  .ways button.is-act { color: var(--text); background: var(--bg); touch-action: none; }
+  .ways button.is-act:active { background: var(--surface); }
+  @media (max-width: 600px) { .ways { flex-wrap: wrap; } .ways button { flex: 1 1 30%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .arv { flex: 1; min-height: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46%); background: var(--bg); color: var(--text); font: 25px/32px var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .arv-say { min-width: 0; display: flex; flex-direction: column; padding: 26px 24px 24px 32px; background: var(--surface); }
+  .arv-say h1 { margin: 0; font-size: 62px; line-height: 66px; font-weight: 750; letter-spacing: -.02em; } .arv-say .top { margin: 0 0 4px; font-size: 28px; line-height: 34px; font-weight: 600; color: var(--text-muted); } .arv-say .who { margin: 8px 0 0; font-size: 28px; line-height: 34px; font-weight: 600; overflow-wrap: anywhere; } .arv-say .who small { display: block; font-size: 24px; line-height: 30px; font-weight: 400; color: var(--text-muted); }
+  .arv-say h2 { margin: auto 0 10px; font-size: 25px; line-height: 30px; font-weight: 600; }
+  .arv svg.ic { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .arv button { min-height: 80px; border: 0; border-radius: 18px; padding: 8px 18px; background: var(--surface-2); color: var(--text); font: 700 28px/32px var(--font-ui); cursor: pointer; touch-action: manipulation; }
+  .arv button:focus-visible { outline: 5px solid var(--text); outline-offset: 3px; }
+  .arv button.is-main { background: var(--accent); color: var(--on-accent); }
+  .arv-park { display: grid; gap: 12px; } .arv-park button { display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; } .arv-park button > span { min-width: 0; flex: 1; } .arv-park [data-a=wider] { justify-content: center; } .arv-park small { display: block; font-size: 23px; line-height: 28px; font-weight: 500; }
+  .arv-p { flex: none; width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--info); color: var(--bg); font-size: 32px; font-weight: 800; }
+  .arv-row { display: flex; gap: 12px; margin-top: auto; } .arv-row button { flex: 1; } .arv-note { margin: auto 0 12px; }
+  .arv-pic { position: relative; min-width: 0; min-height: 0; overflow: hidden; } .arv-pic svg { position: absolute; inset: 0; width: 100%; height: 100%; } .arv-pic path { fill: none; stroke-linecap: round; stroke-linejoin: round; } .arv-pic text { fill: var(--text); font-size: 21px; font-weight: 600; text-anchor: middle; }
+  .arv-pic button { position: absolute; right: 20px; bottom: 20px; min-width: 150px; background: var(--surface); box-shadow: var(--shadow); }
+  .arv .is-in { animation: arv-in var(--dur-3) var(--ease-out); } @keyframes arv-in { from { transform: translateY(16px); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .arv .is-in { animation: none; } }
+  @media (max-width: 700px) { .arv { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } .arv-say { padding: 20px; gap: 0 0; } .arv-say h2, .arv-row, .arv-note { margin-top: 18px; } }
+</style>
+<main class="arv" id="arv" aria-label="Arrival">
+  <section class="arv-say" id="arv-say"></section>
+  <div class="arv-pic"><svg id="arv-pic" viewBox="0 0 440 540" preserveAspectRatio="xMidYMid slice" role="img"></svg><div id="arv-end"></div></div>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('arv'), $ = (i) => document.getElementById('arv-' + i), svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  /* Draw only what changed, and keep the marked button marked. */
+  const drawn = new WeakMap();
+  function put(el, h) { if (drawn.get(el) === h) return; drawn.set(el, h); const a = document.activeElement, f = el.contains(a) && a.dataset.a, seen = f && a.matches(':focus-visible'); el.innerHTML = h; if (f) el.querySelector(`[data-a="${f}"]`)?.focus({ preventScroll: true, focusVisible: seen }); }
+  /* The knob goes from button to button. Touching the screen puts it away. */
+  let knob = false, turned = 0;
+  const ring = (b) => b?.focus({ preventScroll: true, focusVisible: true }), all = () => [...app.querySelectorAll('button:not(:disabled), [role=slider]')].filter((b) => b.getClientRects().length && !b.closest('[inert]') && (b.ariaDisabled !== 'true' || b === document.activeElement));
+  const mark = (s) => { if (knob) ring(app.querySelector(s)); };
+  function move(d) { knob = true; const l = all(), k = l.indexOf(document.activeElement); ring(k < 0 ? app.querySelector('.arv-park button, .arv-say button') || l[0] : l[Math.max(0, Math.min(l.length - 1, k + d))]); }
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY; if (Math.abs(turned) >= 40) { move(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { if (e.defaultPrevented) return; const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') { knob = true; if (document.activeElement === document.body) { e.preventDefault(); move(0); } } else if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape') back(); });
+  const NAME = 'Northgate Dental', ROAD = '14 Mill Road', walkIc = '<svg class="ic" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="1.800"/><path d="M8 21l3-6 3 2.500V21M11 15l.8-6L8 10.500 7 14M11.800 9l3 3 3 .5"/></svg>';
+  /* Parking spots with the way the car takes to them, as seen in the picture when the house is on the left. */
+  const SPOTS = { near: { name: 'On Mill Road', walk: 2, cost: 'free', way: 'M248 300V96Q248 82 262 82H270', at: [270, 82] }, garage: { name: 'Station car park', walk: 4, cost: '2.40 an hour', way: 'M248 300V206Q248 186 268 186H372', at: [372, 186] }, far: { name: 'Bridge Street', walk: 9, cost: 'free', way: 'M248 300V-20', at: [248, 20] } };
+  let side = 'left', spots = ['near', 'garage'], state = 'near', to = null, go = 0, sent = false, looking = 0, t0 = performance.now(), told = '';
+
+  function street() {
+    const ed = 'color-mix(in srgb, var(--text) 24%, var(--bg))', ro = 'color-mix(in srgb, var(--text) 5%, var(--surface))', f = (x) => side === 'left' ? x : 440 - x, p = (d, c, w, x = '') => `<path d="${d}" style="stroke:${c};stroke-width:${w}${x}"/>`;
+    const house = (x, y, w, h, on) => `<rect x="${Math.min(f(x), f(x + w))}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:${on ? 'var(--accent)' : 'color-mix(in srgb, var(--text) 17%, var(--bg))'}"/>`;
+    const others = [[20, -20, 112, 130], [20, 358, 112, 90], [20, 466, 112, 110], [308, -30, 150, 70], [308, 320, 120, 100], [308, 440, 120, 120]];
+    const spot = (k) => { const q = SPOTS[k].at, on = to === k; return `<g transform="translate(${q[0]} ${q[1]})"><rect x="-24" y="-24" width="48" height="48" rx="12" style="fill:var(--info);stroke:var(--surface);stroke-width:${on ? 5 : 3}"/><text y="11" style="fill:var(--bg);font-size:32px;font-weight:800">P</text></g>`; };
+    const there = state !== 'near' && state !== 'off', way = to && SPOTS[to].way;
+    return `<rect width="440" height="540" style="fill:color-mix(in srgb, var(--text) 9%, var(--bg))"/>${p('M220-20V560', ed, 122)}${p('M220 186H470', ed, 74)}${p('M220-20V560', ro, 114)}${p('M220 186H470', ro, 66)}${p('M220-20V146M220 236V560', 'var(--text)', 4, ';stroke-dasharray:18 20;opacity:.4')}`
+      + others.map((h) => house(...h)).join('') + (side === 'left' ? house(20, 128, 112, 84) : '') + house(20, 230, 92, 110, true)
+      + `<g transform="translate(${f(66)} 285)"><circle r="33" style="fill:var(--on-accent)"/>${p('M-12 14V-16M-12-15H13L6-6 13 3H-12', 'var(--accent)', 5)}</g>`
+      + (state === 'parked' ? p(`M${SPOTS[to].at.join(' ')}L${f(150)} ${SPOTS[to].at[1]}V285H${f(126)}`, 'var(--accent)', 9, ';stroke-dasharray:1 17') : way ? p(way, 'var(--accent)', 13) : there ? p(`M${side === 'left' ? 216 : 280} 285H${f(128)}M${f(146)} 267 ${f(128)} 285 ${f(146)} 303`, 'var(--accent)', 11) : '')
+      + (there && spots.length ? spots.filter((k) => !to || k === to).map(spot).join('') : '')
+      + `<path id="arv-way" d="${way || 'M248 300V299'}" style="stroke:none"/><g id="arv-car"><rect x="-21" y="-38" width="42" height="76" rx="14" style="fill:var(--text);stroke:var(--surface);stroke-width:4"/><path d="M-13-15Q0-22 13-15L11-4H-11ZM-11 18H11L13 27Q0 31-13 27Z" style="fill:var(--surface)"/></g>`;
+  }
+  function draw() {
+    const where = `On the ${side}`, who = `<p class="who">${NAME}<small>${ROAD}</small></p>`, m = Math.max(10, Math.round((1 - go) * 9) * 10);
+    const list = spots.map((k) => { const x = SPOTS[k]; return `<button type="button" data-a="${k}"><i class="arv-p" style="font-style:normal" aria-hidden="true">P</i><span>${x.name}<small>${x.walk} min walk, ${x.cost}</small></span></button>`; }).join('');
+    put($('say'), {
+      near: () => `<p class="top">In ${m} m</p><h1>${where}</h1>${who}`,
+      there: () => `<p class="top">You have arrived</p><h1>${where}</h1>${who}` + (spots.length ? `<h2>Park nearby</h2><div class="arv-park">${list}</div>` : `<p class="arv-note">${looking ? 'Looking further away…' : 'No parking found within 5 minutes’ walk.'}</p><div class="arv-park"><button type="button" data-a="wider" aria-disabled="${looking > 0}">Look further away</button></div>`),
+      drive: () => `<p class="top">To the parking</p><h1>${m} m</h1><p class="who">${SPOTS[to].name}<small>${SPOTS[to].cost[0].toUpperCase() + SPOTS[to].cost.slice(1)}</small></p><div class="arv-row"><button type="button" data-a="cancel">Cancel</button></div>`,
+      parked: () => `<p class="top">You are parked</p><h1>${SPOTS[to].walk} min walk</h1>${who}<div class="arv-row"><button type="button" class="is-main" data-a="phone" style="display:flex;align-items:center;justify-content:center;gap:12px" aria-disabled="${sent}">${sent ? 'Sent to your phone' : walkIc + 'Send walk to phone'}</button></div>`,
+      off: () => `<p class="top">Trip finished</p><h1>${NAME}</h1><p class="who"><small>${to ? `Car parked: ${SPOTS[to].name}` : ROAD}</small></p><div class="arv-row"><button type="button" data-a="again">Show arrival again</button></div>`,
+    }[state]());
+    put($('end'), state === 'there' || state === 'parked' ? '<button type="button" data-a="done">Done</button>' : '');
+    put($('pic'), street()); $('pic').setAttribute('aria-label', `Street from above. ${NAME} is ${where.toLowerCase()}`); car();
+    if (told !== state + side + spots.length) { told = state + side + spots.length; const s = { near: `In ${m} metres you arrive`, there: `You have arrived. ${NAME} is ${where.toLowerCase()}. ${spots.length ? `${spots.length} places to park nearby` : 'No parking found nearby'}`, drive: `Going to ${to && SPOTS[to].name}`, parked: `You are parked. ${to && SPOTS[to].walk} minutes walk`, off: 'Trip finished' }[state]; if (!hf.preview) hf.announce(s); }
+  }
+  function car() {
+    const el = document.getElementById('arv-car'), w = document.getElementById('arv-way'), n = w.getTotalLength(); let x = 248, y = 300, a = 0;
+    if (state === 'near') y = 300 + (1 - go) * 170;
+    else if (to) { const k = state === 'drive' ? go * n : n, q = w.getPointAtLength(k), r = w.getPointAtLength(Math.max(0, k - 5)); x = q.x; y = q.y; a = k < 5 ? 0 : Math.atan2(q.x - r.x, r.y - q.y) * 180 / Math.PI; if (state !== 'drive') { y += to === 'near' ? 66 : 0; x -= to === 'garage' ? 62 : 0; if (to === 'near') a = 0; } }
+    el.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})`);
+  }
+  function set(st) { state = st; go = 0; draw(); app.querySelector('.arv-say').classList.remove('is-in'); mark('.arv-say button'); }
+  const act = {
+    near() { to = 'near'; set('drive'); }, garage() { to = 'garage'; set('drive'); }, far() { to = 'far'; set('drive'); },
+    wider() { if (!looking) { looking = 1400; draw(); } },
+    cancel() { to = null; set('there'); }, phone() { if (!sent) { sent = true; draw(); hf.announce('The way on foot is on your phone'); } },
+    done() { set('off'); }, again() { to = null; sent = false; set('there'); },
+  };
+  function back() { if (state === 'drive') act.cancel(); }
+  app.addEventListener('click', (e) => { const k = e.target.closest('[data-a]')?.dataset.a; if (k) act[k](); });
+  app.addEventListener('arv:case', (e) => { const c = e.detail; if (c === 'none') spots = []; else { side = c; spots = ['near', 'garage']; } to = null; sent = false; looking = 0; set('there'); });
+  hf.on('voice', (t) => { const w = t.toLowerCase(), k = spots[/second|station|car park/.test(w) ? 1 : 0]; if (/cancel|back/.test(w)) back(); else if (/phone|walk/.test(w) && state === 'parked') act.phone(); else if (/done|finish|end/.test(w) && /there|parked/.test(state)) act.done(); else if (/park|first|second|free/.test(w) && state === 'there' && k) act[k](); else hf.announce(`${NAME} is on the ${side}`); });
+  let hold = 0;
+  function frame(t) {
+    const dt = Math.min(100, t - t0); t0 = t;
+    if (!hf.paused) {
+      if (state === 'near' || state === 'drive') { const was = Math.round((1 - go) * 9); go += dt / (state === 'near' ? 3200 : 4200); if (go >= 1) { set(state === 'near' ? 'there' : 'parked'); } else { if (Math.round((1 - go) * 9) !== was) draw(); if (!hf.reducedMotion || Math.round((1 - go) * 9) !== was) car(); } }
+      if (looking > 0 && (looking -= dt) <= 0) { looking = 0; spots = ['far']; draw(); mark('.arv-park button'); }
+      if (hf.preview && state !== 'near' && state !== 'drive' && (hold += dt) > 4000) { hold = 0; if (state === 'there') act.garage(); else { to = null; set('there'); } }
+    }
+    requestAnimationFrame(frame);
+  }
+  if (hf.preview) state = 'there'; else go = .3;
+  draw(); requestAnimationFrame(frame);
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="ways" aria-label="Try a case"><button type="button" class="is-act" data-k="left">House on the left</button><button type="button" class="is-act" data-k="right">House on the right</button><button type="button" class="is-act" data-k="none">No parking nearby</button></nav>
+<script>document.querySelectorAll('.ways button').forEach((b) => { b.onclick = () => document.getElementById('arv').dispatchEvent(new CustomEvent('arv:case', { detail: b.dataset.k })); });</script>
+</body>
+</html>

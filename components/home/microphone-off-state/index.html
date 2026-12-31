@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microphone off</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Only for this demo: the switch, and the person in the room */
+  body { display: flex; flex-direction: column; min-height: 480px; overflow-x: hidden; }
+  .dm-top { flex: none; display: flex; justify-content: space-between; gap: 12px; margin: 14px 32px 0; } .dm-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 30px; background: var(--surface-2); }
+  .dm-top button, .dm-you button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 24px; background: none; font-size: 17px; white-space: nowrap; cursor: pointer; }
+  .dm-tabs button[aria-pressed="true"] { background: var(--surface); font-weight: 650; box-shadow: 0 0 0 1px var(--border); }
+  .dm-you { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 32px 14px; border-top: 1px solid var(--border); background: var(--surface-2); }
+  .dm-you b { flex: none; font-size: 16px; font-weight: 600; } .dm-you button { flex: none; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 16px; }
+  .dm-you input { flex: 1 1 130px; min-width: 0; min-height: 48px; padding: 0 16px; border: 1px solid var(--text-muted); border-radius: 24px; background: var(--surface); font-size: 16px; } .dm-you input::placeholder { color: var(--text-muted); opacity: 1; }
+  .dm-top button:focus-visible, .dm-you :focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  [data-preview] .dm-you { display: none; }
+  @media (max-width: 640px) { .dm-top { margin: 12px 16px 0; flex-wrap: wrap; } .dm-top button { padding: 0 13px; font-size: 16px; } .dm-you { flex-wrap: wrap; padding: 10px 16px 14px; } .dm-you button { max-width: 100%; white-space: normal; } }
+</style>
+</head>
+<body>
+<div class="dm-top"><div class="dm-tabs" role="group" aria-label="Kind of device"><button type="button" data-k="screen" aria-pressed="true">With a screen</button><button type="button" data-k="speaker" aria-pressed="false">Speaker only</button></div></div>
+<!-- handfeel:component:start -->
+<style>
+.mof { --red: #c4202f; --glow: #dc3341; /* red in every theme: here the colour is the message */ flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 4px 32px 14px; } .mof [hidden] { display: none !important; }
+  /* the edge of the device, with a real slide switch: software cannot undo it */
+  .mof-edge { flex: none; display: flex; align-items: center; justify-content: center; gap: 14px; height: 60px; font-size: 18px; } .mof-edge span { font-weight: 600; }
+  .mof-switch { position: relative; width: 104px; height: 48px; padding: 0; border: 0; border-radius: 24px; background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--text-muted); cursor: pointer; }
+  .mof-switch i { position: absolute; top: 6px; left: 6px; width: 46px; height: 36px; border-radius: 18px; background: var(--text); display: grid; place-items: center; transition: transform var(--dur-2) var(--ease-out); } .mof-switch svg { width: 24px; height: 24px; color: var(--bg); }
+  .is-off .mof-switch { background: var(--red); box-shadow: none; } .is-off .mof-switch i { transform: translateX(46px); }
+  .mof-screen { flex: 1; min-height: 0; display: flex; flex-direction: column; border-radius: 26px; background: var(--surface); box-shadow: 0 0 0 10px #23272c, 0 0 0 11px var(--border); margin: 8px 10px 10px; overflow: hidden; }
+  .mof-main { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 6px 32px; } .mof-clock { font-size: 88px; line-height: 92px; font-weight: 300; letter-spacing: -.04em; font-variant-numeric: tabular-nums; } .mof-day { font-size: 20px; color: var(--text-muted); }
+  .mof-side { display: grid; gap: 10px; min-width: 250px; } .mof-side > * { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 0 20px; border: 0; border-radius: 18px; background: var(--surface-2); font-size: 20px; text-align: left; } .mof-side button { cursor: pointer; } .mof-side b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mof-sign { flex: none; display: flex; align-items: center; gap: 16px; min-height: 74px; padding: 8px 28px; background: var(--red); color: #fff; } .mof-sign svg { flex: none; width: 42px; height: 42px; } .mof-sign b { font-size: 30px; line-height: 36px; white-space: nowrap; } .mof-sign span { margin-left: auto; font-size: 20px; line-height: 26px; }
+  .mof-sign.is-on { background: var(--surface-2); color: var(--text); }
+  .mof-puck { flex: 1; min-height: 0; display: grid; place-items: center; } .mof-puck svg { height: 100%; max-height: 268px; width: auto; max-width: 100%; }
+  .mof-ring { fill: none; stroke: var(--border); stroke-width: 12; transition: stroke var(--dur-2); } .is-heard .mof-ring { stroke: var(--accent); } .is-off .mof-ring { stroke: var(--glow); } .mof-mark { color: var(--text-muted); opacity: 0; } .is-off .mof-mark { color: var(--glow); opacity: 1; }
+  .mof-word { fill: currentColor; font-size: 17px; font-weight: 600; text-anchor: middle; }
+  .mof button:focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 640px) { .mof { padding: 4px 12px 14px; } .mof-main { flex-direction: column; justify-content: center; align-items: stretch; padding: 16px; } .mof-sign { flex-wrap: wrap; padding: 12px 18px; gap: 6px 12px; } .mof-sign b { font-size: 26px; } .mof-sign span { margin: 0; font-size: 18px; } }
+  @media (prefers-reduced-motion: reduce) { .mof-switch i, .mof-ring { transition: none; } }
+</style>
+<main class="mof is-off" id="mof">
+  <div class="mof-edge"><span id="mof-lab">Microphone</span><button type="button" class="mof-switch" id="mof-switch" role="switch" aria-checked="false" aria-labelledby="mof-lab"><i></i></button><span id="mof-state" aria-hidden="true">Off</span></div>
+  <div class="mof-screen" id="mof-screen">
+    <div class="mof-main"><div><div class="mof-clock">18:42</div><div class="mof-day">Thursday, 14 May</div></div><div class="mof-side"><div><span>Pasta</span><b id="mof-timer" role="timer" aria-live="off"></b></div><button type="button" id="mof-weather" aria-expanded="false"><span>Weather</span><b id="mof-deg">Show</b></button></div></div>
+    <div class="mof-sign" id="mof-sign"></div>
+  </div>
+  <div class="mof-puck" id="mof-puck" hidden><svg viewBox="0 0 340 240" role="img" aria-labelledby="mof-alt"><title id="mof-alt">Speaker</title><path d="M30 78v78c0 34 62 62 140 62s140-28 140-62V78z" fill="var(--surface-2)" stroke="var(--border)" stroke-width="2"/><ellipse cx="170" cy="78" rx="140" ry="62" fill="var(--surface)"/><ellipse class="mof-ring" cx="170" cy="78" rx="134" ry="56"/><g class="mof-mark" transform="translate(142 50)"><g id="mof-puckicon"></g></g></svg></div>
+</main>
+<p id="mof-live" role="status" style="position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)"></p>
+<script>
+(() => {
+const $ = (i) => document.getElementById('mof-' + i), root = document.getElementById('mof');
+  const mic = (off, size = 24) => '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/>' + (off ? '<path d="M3.5 3.5l17 17" stroke-width="2.6"/>' : '') + '</svg>';
+  let on = false, look = 'screen', signT, heardT, end = Date.now() + 492000;
+  $('puckicon').innerHTML = mic(true, 56);
+  function sign(b, s, live) { $('sign').hidden = !b; if (b) { $('sign').className = 'mof-sign' + (live ? ' is-on' : ''); $('sign').innerHTML = mic(!live, 42) + '<b></b><span></span>'; $('sign').children[1].textContent = b; $('sign').children[2].textContent = s; } }
+  function set(next, quiet) {
+    on = next; clearTimeout(signT); clearTimeout(heardT); root.classList.remove('is-heard'); root.classList.toggle('is-off', !on); $('switch').setAttribute('aria-checked', on); $('state').textContent = on ? 'On' : 'Off'; $('switch').querySelector('i').innerHTML = mic(!on);
+    $('alt').textContent = on ? 'Speaker. The light is off, the microphone is on' : 'Speaker with a red light: the microphone is off';
+    if (on) { sign('I can hear you again', '', true); signT = setTimeout(() => sign(''), 4000); } else sign('Microphone off', 'I cannot hear you. The switch is on top.');
+    if (!quiet) $('live').textContent = on ? 'Microphone on. I can hear you again.' : 'Microphone off. I cannot hear you.'; window.voicePiece?.changed?.();
+  }
+  function weather(show) { $('weather').setAttribute('aria-expanded', show); $('deg').textContent = show ? '18°, dry' : 'Show'; }
+  function hear(said) {
+    const t = String(said ?? '').trim(); if (!t) return; if (!on) return false; /* it does not react in any way: nothing arrives */
+    clearTimeout(signT); clearTimeout(heardT); root.classList.add('is-heard');
+    let a = 'I do not know that one.'; if (/weather|rain|warm|cold/i.test(t)) { a = '18 degrees and dry this evening.'; weather(true); } else if (/\b(mic|microphone|listening)\b/i.test(t)) a = 'Only the switch on top can turn it off.'; else if (/timer|pasta|left/i.test(t)) a = 'Pasta: ' + Math.max(1, Math.round((end - Date.now()) / 60000)) + ' minutes left.';
+    sign(a, '', true); $('live').textContent = a; signT = setTimeout(() => sign(''), 7000); heardT = setTimeout(() => root.classList.remove('is-heard'), 3000);
+  }
+  const tick = () => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); if (!s) end = Date.now() + 492000; $('timer').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  $('switch').onclick = () => set(!on); $('weather').onclick = () => weather($('weather').getAttribute('aria-expanded') !== 'true');
+  addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'm' && !e.metaKey && !e.ctrlKey && !/INPUT/.test(e.target.tagName)) set(!on); });
+  hf.on('voice', hear); tick(); setInterval(() => { if (!hf.paused) tick(); }, 500); set(false, true);
+  window.voicePiece = { hear, set, phrases: () => ['How is the weather?', 'How long for the pasta?'], way: (k) => { look = k; $('screen').hidden = k !== 'screen'; $('puck').hidden = k === 'screen'; } };
+})();
+</script>
+<!-- handfeel:component:end -->
+<form class="dm-you" autocomplete="off"><b>You:</b><span class="dm-list" style="display:contents"></span><input aria-label="Say something else" placeholder="Or type"></form>
+<script>
+(() => {
+  /* The room: a press here is somebody speaking. The component tells which answers make sense now. */
+  const form = document.querySelector('.dm-you'), list = form.querySelector('.dm-list'), box = form.querySelector('input'), c = window.voicePiece;
+  const say = (t, b) => { if (c.hear(t) !== false || !b) return; const w = b.offsetWidth, old = b.textContent; b.style.minWidth = w + 'px'; b.textContent = 'Not heard'; setTimeout(() => { b.textContent = old; }, 1600); };
+  function phrases() {
+    const at = [...list.children].indexOf(document.activeElement);
+    list.replaceChildren(...c.phrases().map((t) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = '“' + t + '”'; b.onclick = () => say(t, b); return b; }));
+    if (at >= 0 && !hf.preview) (list.children[at] ?? list.lastElementChild ?? box).focus({ preventScroll: true });
+  }
+  c.changed = phrases; phrases();
+  box.oninput = () => c.wait?.();
+  form.onsubmit = (e) => { e.preventDefault(); const t = box.value.trim(); if (t) { box.value = ''; if (c.hear(t) === false) { box.placeholder = 'Not heard'; setTimeout(() => { box.placeholder = 'Or type'; }, 1600); } } };
+  document.querySelectorAll('.dm-tabs button').forEach((b) => { b.onclick = () => { document.querySelectorAll('.dm-tabs button').forEach((x) => x.setAttribute('aria-pressed', x === b)); c.way(b.dataset.k); }; });
+  if (hf.preview) {
+    const tab = (k) => document.querySelector('.dm-tabs [data-k="' + k + '"]').click();
+    const steps = [[2600, () => c.set(true)], [3000, () => c.hear('How is the weather?')], [3600, () => c.set(false)], [3200, () => tab('speaker')], [2400, () => c.set(true)], [2600, () => c.set(false)], [600, () => tab('screen')]]; let i = 0, timer;
+    const next = () => { if (hf.paused) return; steps[i][1](); timer = setTimeout(next, steps[i][0]); i = (i + 1) % steps.length; };
+    timer = setTimeout(next, 2600); hf.on('pause', () => clearTimeout(timer)); hf.on('resume', () => { clearTimeout(timer); timer = setTimeout(next, 1200); });
+  }
+})();
+</script>
+</body>
+</html>

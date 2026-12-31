@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini guide</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tmg { position: fixed; inset: 0; overflow: hidden; background: #000; font-size: 26px; line-height: 32px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .tmg-pic, .tmg-pic svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; } .tmg-pic { transform: translateY(-90px); } .tmg:not(.is-open) .tmg-pic { transform: none; }
+  .tmg button { font: inherit; color: inherit; border: 0; background: none; text-align: left; cursor: pointer; } .tmg button:focus, .tmg:focus { outline: none; }
+  .tmg-strip { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 52px 28px; background: var(--bg); transition: transform var(--dur-2) var(--ease-out); } .tmg:not(.is-open) .tmg-strip { transform: translateY(101%); visibility: hidden; }
+  .tmg-row { display: grid; grid-template-columns: 236px 1fr 372px; gap: 16px; align-items: center; height: 62px; color: var(--text-muted); cursor: pointer; }
+  .tmg-row > * { min-width: 0; padding: 0 20px !important; } .tmg-row > div { display: flex; gap: 16px; padding: 0 12px !important; } .tmg-row > div span { min-width: 34px; text-align: right; } .tmg-row b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tmg-row i { display: none; font-style: normal; font-size: 24px; line-height: 30px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* The row in the middle is the one the remote is on. The channels move, the ring stays. */
+  .tmg-row.is-mid { height: 128px; color: var(--text); font-size: 28px; line-height: 33px; cursor: default; } .is-mid i { display: block; } .is-mid > button { height: 112px; border-radius: 14px; background: var(--surface-2) !important; } .is-mid b { font-weight: 700; }
+  .is-mid > button.is-cur { background: var(--accent) !important; color: var(--on-accent); outline: 5px solid var(--accent); outline-offset: 3px; }
+  .is-mid button b { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; } .is-long button:first-of-type b { font-size: 25px; line-height: 28px; }
+  .tmg-bar { display: none; height: 8px; margin-top: 10px; border-radius: 4px; background: color-mix(in srgb, currentColor 28%, transparent); } .is-mid .tmg-bar { display: block; } .tmg-bar::before { content: ""; display: block; width: calc(var(--p) * 1%); height: 100%; border-radius: 4px; background: currentColor; }
+  .tmg-now { position: absolute; left: 52px; bottom: 44px; display: flex; align-items: center; gap: 20px; padding: 16px 28px !important; border-radius: 14px; background: var(--bg) !important; font-size: 30px !important; line-height: 38px; } .tmg-now b { font-weight: 700; } .tmg-now span { font-size: 26px; color: var(--text-muted); } .is-open .tmg-now { display: none; }
+  @media (prefers-reduced-motion: reduce) { .tmg-strip { transition: none; } }
+</style>
+<main class="tmg is-open" id="tmg">
+  <div class="tmg-pic" id="pic" role="img"></div>
+  <button type="button" class="tmg-now" id="now"></button>
+  <section class="tmg-strip" id="strip" aria-label="Mini guide"></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  /* The remote: an arrow goes to the nearest thing in that direction. The ring is real focus, except in a preview card. */
+  let cur = null;
+  const ring = (el) => { if (!el) return; if (cur) cur.classList.remove('is-cur'); cur = el; el.classList.add('is-cur'); if (!hf.preview && document.activeElement !== el) el.focus({ preventScroll: true }); };
+  const near = (dir, list) => {
+    const side = dir === 'ArrowLeft' || dir === 'ArrowRight', plus = dir === 'ArrowRight' || dir === 'ArrowDown', p = cur.getBoundingClientRect();
+    let best = null, low = 1e9;
+    for (const n of list) {
+      const q = n.getBoundingClientRect(); if (n === cur || !q.width) continue;
+      const gap = side ? (plus ? q.left - p.right : p.left - q.right) : (plus ? q.top - p.bottom : p.top - q.bottom); if (gap < -12) continue;
+      const off = side ? Math.max(0, q.top - p.bottom, p.top - q.bottom) : Math.max(0, q.left - p.right, p.left - q.right);
+      const skew = side ? Math.abs(q.top + q.height / 2 - p.top - p.height / 2) : Math.abs(q.left + q.width / 2 - p.left - p.width / 2);
+      const s = Math.max(0, gap) + off * 4 + skew * .3; if (s < low) { low = s; best = n; }
+    }
+    return best;
+  };
+  const tone = (n, p, to) => `style="fill:color-mix(in oklab,var(--c${n}) ${p}%,${to})"`, rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  const SCENE = {
+    hills: (l, m, d) => `<circle cx="200" cy="110" r="34" ${l}/><path d="M0 190q80-60 160-20t140-30v160H0z" ${m}/><path d="M0 230q90-40 170-6t130-14v90H0z" ${d}/>`,
+    city: (l, m, d) => rep(7, (i) => `<path d="M${i * 44 - 4} ${120 + (i * 37) % 60}h38v190h-38z" ${i % 2 ? m : d}/>` + rep(3, (k) => `<path d="M${i * 44 + 8} ${140 + (i * 37) % 60 + k * 24}h12v10h-12z" ${l}/>`)),
+    boat: (l, m, d) => `<circle cx="96" cy="112" r="24" ${l}/><path d="M0 188h300v112H0z" ${m}/><path d="M96 184h118l-22 28h-74z" ${d}/><path d="M152 92v86h-48zM160 104v74h38z" ${l}/>`,
+    house: (l, m, d) => `<path d="M0 204h300v96H0z" ${l}/><path d="M92 146l58-52 58 52v68H92z" ${d}/><path d="M134 160h32v32h-32z" ${l}/><path d="M34 208l24-70 24 70zM222 208l22-60 22 60z" ${m}/>`,
+    two: (l, m, d) => `<circle cx="112" cy="136" r="34" ${l}/><path d="M56 300q0-116 56-116t56 116z" ${m}/><circle cx="188" cy="126" r="34" ${m}/><path d="M130 300q2-126 58-126t58 126z" ${d}/>`,
+    flower: (l, m, d) => `<path d="M144 160h12v140h-12z" ${d}/>${rep(6, (i) => `<ellipse cx="150" cy="92" rx="22" ry="40" transform="rotate(${i * 60} 150 134)" ${m}/>`)}<circle cx="150" cy="134" r="20" ${l}/>`,
+    ball: (l, m, d) => `<path d="M0 170h300v130H0z" ${m}/><path d="M0 206h300v5H0zM147 170h5v130h-5z" ${l}/><circle cx="150" cy="160" r="38" ${l}/><path d="M150 142l18 13-7 21h-22l-7-21z" ${d}/>`,
+    quiz: (l, m, d) => `<path d="M40 210h220v90H40z" ${d}/><path d="M60 96h180v76H60z" ${m}/><path d="M78 114h100v12H78zM78 138h70v12H78z" ${l}/>${rep(3, (i) => `<circle cx="${84 + i * 66}" cy="236" r="16" ${l}/>`)}`,
+  };
+  const pic = (name, n) => `<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h300v300H0z" ${tone(n, 62, '#fff')}/>${SCENE[name](tone(n, 16, '#fff'), tone(1 + n % 6, 78, '#333'), tone(n, 42, '#111'))}</svg>`;
+  const NOW = 20 * 60 + 20, m = (h, q = 0) => h * 60 + q;
+  const C = [
+    { n: 1, ch: 'One', now: ['Harbour Street', m(20), m(21)], next: ['Evening News', m(21)], pic: ['house', 1] },
+    { n: 2, ch: 'Two', now: ['Quiz Night', m(19, 45), m(20, 30)], next: ['Garden Hour', m(20, 30)], pic: ['quiz', 5] },
+    { n: 3, ch: 'Sport', now: ['City Cup, semi-final', m(19, 45), m(22)], next: ['Match of the Week', m(22)], pic: ['ball', 4] },
+    { n: 4, ch: 'Film', now: ['Two Brothers', m(20, 15), m(22, 10)], next: ['The Last Ferry', m(22, 10)], pic: ['two', 3] },
+    { n: 5, ch: 'Nature', now: ['Around the Northern Islands by Train, Bicycle and Ferry in Thirty Days', m(19, 30), m(20, 45)], next: ['Wild Gardens', m(20, 45)], pic: ['boat', 3] },
+    { n: 7, ch: 'City TV', now: null, next: null, pic: ['city', 2] },
+    { n: 9, ch: 'Home', now: ['Garden Hour', m(20), m(20, 45)], next: ['Cooking with Marta', m(20, 45)], pic: ['flower', 6] },
+    { n: 12, ch: 'Travel', now: ['High Ground', m(20, 10), m(21, 10)], next: ['Night Train', m(21, 10)], pic: ['hills', 2] },
+  ];
+  const clock = (t) => `${Math.floor(t / 60) % 12 || 12}:${String(t % 60).padStart(2, '0')}`, wrap = (i) => (i + C.length) % C.length, root = $('tmg'), strip = $('strip');
+  let on = 2, at = 2, col = 0, open = true, digits = '', timer = 0; const bells = new Set();
+  function row(i, mid) {
+    const c = C[i], bell = bells.has(c.n), tag = mid ? 'button type="button"' : 'span', end = mid ? 'button' : 'span';
+    const now = c.now ? `<b>${esc(c.now[0])}</b><i>${i === on ? 'You are watching this' : `Until ${clock(c.now[2])}`}</i><span class="tmg-bar" style="--p:${(NOW - c.now[1]) / (c.now[2] - c.now[1]) * 100}"></span>` : `<b>No programme details</b><i>${i === on ? 'You are watching this' : 'OK to watch'}</i>`;
+    const next = c.next ? `<b>${clock(c.next[1])} ${esc(c.next[0])}</b><i>${bell ? 'Reminder set' : 'Remind me'}</i>` : '';
+    return `<div class="tmg-row${mid ? ' is-mid' : ''}${c.now && c.now[0].length > 44 ? ' is-long' : ''}" data-i="${i}"><div><span>${c.n}</span><b>${esc(c.ch)}</b></div><${tag} data-col="0">${now}</${end}>${next ? `<${tag} data-col="1"${mid ? ` aria-pressed="${bell}"` : ''}>${next}</${end}>` : ''}</div>`;
+  }
+  function draw() {
+    if (col && !C[at].next) col = 0; root.classList.toggle('is-open', open);
+    strip.innerHTML = row(wrap(at - 1)) + row(at, true) + row(wrap(at + 1)); const c = C[on];
+    $('pic').innerHTML = pic(...c.pic); $('pic').setAttribute('aria-label', `Channel ${c.n}, ${c.ch}`); $('now').innerHTML = `<b>${digits || c.n} ${digits ? '' : esc(c.ch)}</b><span>OK for channels</span>`;
+    ring(open ? strip.querySelector(`.is-mid [data-col="${col}"]`) : $('now'));
+  }
+  const say = () => { const c = C[at]; hf.announce(`${c.n} ${c.ch}. ${c.now ? c.now[0] : 'No programme details'}`); };
+  const move = (i) => { at = wrap(i); draw(); say(); }, show = () => { open = true; at = on; col = 0; draw(); say(); }, hide = () => { open = false; draw(); };
+  function ok() {
+    if (!open) return show(); const c = C[at];
+    if (col) { if (bells.has(c.n)) bells.delete(c.n); else bells.add(c.n); draw(); hf.announce(bells.has(c.n) ? 'Reminder set' : 'Reminder removed'); return; }
+    on = at; hide(); hf.announce(`Watching ${c.ch}`);
+  }
+  const tune = (n) => { const i = C.findIndex((c) => c.n === n); if (i < 0) return hf.announce(`No channel ${n}`); on = at = i; hide(); };
+  root.addEventListener('click', (e) => {
+    if (e.target.closest('#now')) return show(); if (!open) return; const r = e.target.closest('.tmg-row'); if (!r) return hide(); const b = e.target.closest('[data-col]');
+    if (!r.matches('.is-mid')) { col = 0; return move(+r.dataset.i); } if (b) { col = +b.dataset.col; ok(); }
+  });
+  strip.addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (b && b !== cur) { col = +b.dataset.col; ring(b); } });
+  root.addEventListener('wheel', (e) => { clearTimeout(root.w); root.w = setTimeout(() => { if (open) move(at + Math.sign(e.deltaY)); }, 40); }, { passive: true });
+  addEventListener('keydown', (e) => {
+    const k = e.key;
+    if (/^Arrow/.test(k)) { e.preventDefault(); if (!open) return show(); if (k === 'ArrowUp') move(at - 1); else if (k === 'ArrowDown') move(at + 1); else { col = k === 'ArrowRight' ? 1 : 0; draw(); } }
+    else if (k === 'Enter') { e.preventDefault(); if (!e.repeat) ok(); } else if (k === 'Escape') { e.preventDefault(); if (open) hide(); }
+    else if (/^\d$/.test(k)) { digits = (digits + k).slice(-2); open = false; draw(); clearTimeout(timer); timer = setTimeout(() => { const n = +digits; digits = ''; draw(); tune(n); }, 1100); }
+  });
+  hf.on('voice', (t) => { const q = t.toLowerCase(), c = C.find((x) => q.includes(x.ch.toLowerCase()) || q.match(new RegExp(`\\b${x.n}\\b`))); if (c) tune(c.n); else if (/guide|channel/.test(q)) show(); });
+  draw();
+  if (hf.preview && !hf.reducedMotion) { let n = 0; setInterval(() => { if (hf.paused) return; n = (n + 1) % 8; if (n < 3 || n === 7) { if (!open) show(); else move(at + 1); } else if (n === 4) ok(); }, 1200); }
+})();
+</script>
+</body>
+</html>

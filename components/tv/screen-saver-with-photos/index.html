@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen saver with photos</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  /* Photos, art and the night clock keep their own colours. Buttons come from the theme. */
+  .ssv { position: relative; height: 100%; min-height: 720px; overflow: hidden; background: #000; color: #fff; font-size: 26px; line-height: 34px; user-select: none; -webkit-user-select: none; }
+  .ssv [hidden] { display: none !important; } .ssv button { border: 0; cursor: pointer; } .ssv button:focus { outline: none; }
+  .ssv-view { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s linear; } .ssv-view.is-up { opacity: 1; }
+  .ssv-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .ssv-view.is-photo canvas { animation: ssv-drift 24s linear both; } .ssv-view:nth-child(2).is-photo canvas { animation-name: ssv-drift2; }
+  @keyframes ssv-drift { from { transform: scale(1.02); } to { transform: scale(1.14) translate(-2%, 1%); } } @keyframes ssv-drift2 { from { transform: scale(1.14) translate(2%, 1%); } to { transform: scale(1.02); } }
+  .ssv-view.is-two canvas { width: 50%; } .ssv-view.is-two canvas + canvas { left: 50%; } .ssv-view.is-two { overflow: hidden; } .ssv-view.is-two canvas { animation: none; }
+  .ssv-view.is-photo::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / .55)); }
+  .ssv-cap { z-index: 1; position: absolute; left: 64px; bottom: 48px; text-shadow: 0 1px 3px rgb(0 0 0 / .7), 0 2px 26px rgb(0 0 0 / .7); font-size: 28px; line-height: 36px; } .ssv-cap.is-right { left: auto; right: 64px; text-align: right; }
+  .ssv-cap b { display: block; font-size: 84px; line-height: 88px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .ssv-view.is-wall { background: linear-gradient(#cdc6ba, #b4ab9d); } .is-wall canvas { inset: 64px auto auto 50%; width: 870px; height: 510px; transform: translateX(-50%); border: 34px solid #f6f3ec; outline: 14px solid #3a2c20; box-shadow: 0 0 0 14px #3a2c20, 0 34px 50px 8px rgb(0 0 0 / .45); }
+  .is-wall .ssv-label { position: absolute; left: 50%; bottom: 36px; translate: -50% 0; text-align: center; color: #29231c; font-size: 26px; line-height: 34px; white-space: nowrap; }
+  .ssv-view.is-clock { background: #080b12; } .ssv-night { position: absolute; left: 120px; top: 116px; right: 120px; }
+  .ssv-night > b { display: block; font-size: 250px; line-height: 250px; font-weight: 500; letter-spacing: -.04em; font-variant-numeric: tabular-nums; } .ssv-night > p { margin: 6px 0 46px; font-size: 40px; line-height: 48px; color: #c4ccd8; }
+  .ssv-sky { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); align-items: end; gap: 20px; font-size: 26px; line-height: 34px; color: #c4ccd8; } .ssv-sky b { display: block; color: #fff; font-size: 34px; line-height: 42px; } .ssv-sky div:first-child b { font-size: 60px; line-height: 66px; } .ssv-sky svg { width: 54px; height: 54px; display: block; margin: 4px 0; }
+
+  .ssv-menu { position: absolute; left: 50%; top: 40px; translate: -50% 0; z-index: 3; display: flex; gap: 6px; padding: 8px; border-radius: 20px; background: var(--bg); color: var(--text); white-space: nowrap; box-shadow: 0 12px 40px rgb(0 0 0 / .4); transition: opacity 300ms, transform 300ms; } .ssv-menu.is-away { opacity: 0; transform: translateY(-24px); pointer-events: none; }
+  .ssv-menu button, .ssv-app button { min-height: 62px; padding: 0 26px; border-radius: 14px; background: none; font-size: 26px; font-weight: 600; } .ssv-menu [aria-pressed=true] { background: var(--surface-2); } .ssv-menu [aria-pressed=true]::before { content: "✓"; margin-right: 10px; } .ssv-menu [data-back] { margin-left: 14px; box-shadow: inset 0 0 0 3px var(--border); }
+  .ssv .is-on, .ssv .ssv-menu .is-on { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+
+  .ssv-app { position: absolute; inset: 0; z-index: 4; background: #10151d; } .ssv-app canvas { width: 100%; height: 100%; opacity: .55; }
+  .ssv-app div { position: absolute; left: 64px; right: 64px; bottom: 48px; padding: 26px 32px; border-radius: 20px; background: var(--bg); color: var(--text); } .ssv-app b { font-size: 36px; line-height: 44px; } .ssv-app p { margin: 2px 0 18px; color: var(--text-muted); } .ssv-app button { background: var(--surface-2); margin-right: 14px; }
+  @media (prefers-reduced-motion: reduce) { .ssv-view, .ssv-menu { transition: none; } .ssv-view canvas { animation: none !important; } }
+</style>
+<main class="ssv" id="ssv">
+  <div id="saver" role="group" aria-label="Screen saver"><div id="views"><div class="ssv-view"></div><div class="ssv-view"></div></div>
+    <div class="ssv-menu is-away" id="menu" role="group" aria-label="Screen saver shows"><button type="button" data-k="photo">Photos</button><button type="button" data-k="art">Art</button><button type="button" data-k="clock">Clock and weather</button><button type="button" data-back>Back to the film</button></div></div>
+  <section class="ssv-app" id="app" aria-label="Film player" hidden></section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), root = $('ssv'), views = [...$('views').children];
+  const EVERY = hf.preview ? 6 : 9, IDLE = 10, MENU = 6; // seconds. On a real TV: 30 s a picture, 5 min until it starts
+
+  /* ---- Stand-ins for the family's photos, painted once each ---- */
+  const rnd = (s) => () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  const lerp = (a, b, t) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), x = p(a), y = p(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t)).join()})`; };
+  function paint(o, W = 1280, H = 720) {
+    const c = document.createElement('canvas'), g = c.getContext('2d'), R = rnd(o.seed); c.width = W; c.height = H;
+    const hz = H * (o.horizon || .62), sky = g.createLinearGradient(0, 0, 0, hz); o.sky.forEach((k, i) => sky.addColorStop(i / (o.sky.length - 1), k)); g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    if (o.stars) for (let i = 0; i < 420; i++) { g.fillStyle = `rgba(255,255,255,${R() * .8})`; g.beginPath(); g.arc(R() * W, R() * hz, R() * 1.5, 0, 7); g.fill(); }
+    const [sx, sy, sr] = [o.sun[0] * W, o.sun[1] * H, o.sun[2]];
+    const glow = g.createRadialGradient(sx, sy, 0, sx, sy, W * .5); glow.addColorStop(0, o.glow + 'ee'); glow.addColorStop(.12, o.glow + '77'); glow.addColorStop(1, o.glow + '00'); g.fillStyle = glow; g.fillRect(0, 0, W, H);
+    const n = o.ridges || 0, disc = () => { g.fillStyle = '#fffbe9'; g.beginPath(); g.arc(sx, sy, sr, 0, 7); g.fill(); }; if (n) disc();
+    g.save(); g.filter = 'blur(9px)'; for (let i = 0; i < (o.clouds ?? 26); i++) { const x = R() * W, y = hz * (.1 + R() * .7), w = 90 + R() * 260; g.fillStyle = (i % 3 ? o.cloud || '#ffffff' : o.glow) + '30'; g.beginPath(); g.ellipse(x, y, w, 5 + R() * 13, 0, 0, 7); g.fill(); } g.restore();
+    for (let k = 0; k < n; k++) {
+      const t = n > 1 ? k / (n - 1) : 1, base = hz * (o.top + (1 - o.top) * t * .86), amp = H * o.amp * (1 - t * .55), ph = [R() * 9, R() * 9, R() * 9, R() * 9, R() * 9], y = (x) => base + amp * (Math.sin(x / 210 + ph[0]) * .5 + Math.sin(x / 92 + ph[1]) * .25 + (o.sharp ? -Math.abs(Math.sin(x / 130 + ph[2])) * .9 + Math.abs(Math.sin(x / 37 + ph[3])) * .16 + Math.sin(x / 11 + ph[4]) * .03 : Math.sin(x / 45 + ph[2]) * .08));
+      const f = g.createLinearGradient(0, base - amp, 0, hz + 30), col = lerp(o.far, o.near, t); f.addColorStop(0, col); f.addColorStop(1, lerp(o.far, o.near, Math.max(0, t - .35))); g.fillStyle = f;
+      g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 3) g.lineTo(x, y(x)); g.lineTo(W, H); g.fill();
+      if (o.trees && k === n - 1) { g.fillStyle = o.near; for (let x = -10; x < W; x += 9 + R() * 12) { const h = 26 + R() * 52, b = y(x) + 12; for (let j = 0; j < 4; j++) { const q = j / 4, w = h * (.09 + q * .11); g.beginPath(); g.moveTo(x, b - h * (1 - q * .8)); g.lineTo(x + w, b - h * (.62 - q * .62)); g.lineTo(x - w, b - h * (.62 - q * .62)); g.fill(); } } }
+    }
+    if (o.water) { // the upper half again, upside down, broken into waves
+      const hh = H - hz, copy = document.createElement('canvas'); copy.width = W; copy.height = H; copy.getContext('2d').drawImage(c, 0, 0);
+      for (let y = 0; y < hh; y += 2) { const d = y / hh, off = Math.sin(y * .5 + Math.sin(y * .13) * 3) * (1 + d * 13); g.drawImage(copy, 0, Math.max(0, hz - 2 - y * (hz / hh) * .75), W, 2, off - 14, hz + y, W + 28, 2); }
+      const dk = g.createLinearGradient(0, hz, 0, H); dk.addColorStop(0, o.water + '30'); dk.addColorStop(1, o.water + 'd8'); g.fillStyle = dk; g.fillRect(0, hz, W, hh);
+      for (let i = 0; i < 240; i++) { const d = R(), y = hz + 3 + d * hh, w = (6 + R() * 60) * (.4 + d), x = i % 2 ? sx + (R() - .5) * (60 + d * 330) : R() * W; g.fillStyle = o.glow + (i % 2 ? '66' : '1c'); g.fillRect(x - w / 2, y, w, 1 + d * 2.2); }
+    }
+    if (!n) disc();
+    if (o.extra) o.extra(g, W, H, hz, R);
+    const v = g.createRadialGradient(W / 2, H * .45, H * .4, W / 2, H / 2, W * .72); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.42)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 9000; i++) { g.fillStyle = i % 2 ? 'rgba(255,255,255,.045)' : 'rgba(0,0,0,.06)'; g.fillRect(R() * W, R() * H, 2, 2); }
+    return c;
+  }
+  const cabin = (g, W, H, hz) => { const x = W * .3, y = hz + 14; g.fillStyle = '#0a0d14'; g.fillRect(x, y - 56, 120, 60); g.beginPath(); g.moveTo(x - 16, y - 52); g.lineTo(x + 60, y - 104); g.lineTo(x + 136, y - 52); g.fill(); g.fillStyle = '#dfe8f5'; g.beginPath(); g.moveTo(x - 16, y - 54); g.lineTo(x + 60, y - 108); g.lineTo(x + 136, y - 54); g.lineTo(x + 60, y - 97); g.fill(); g.shadowColor = '#ffb84d'; g.shadowBlur = 40; g.fillStyle = '#ffd27a'; g.fillRect(x + 20, y - 38, 24, 22); g.fillRect(x + 72, y - 38, 24, 22); g.shadowBlur = 0; };
+  const tower = (g, W, H, hz) => { const x = W * .55; g.fillStyle = '#2a2c33'; g.beginPath(); g.moveTo(W * .08, hz + 34); g.quadraticCurveTo(x, hz - 96, W, hz - 6); g.lineTo(W, hz + 62); g.quadraticCurveTo(x, hz + 66, W * .08, hz + 34); g.fill(); for (let i = 0; i < 5; i++) { const y0 = hz - 320 + i * 56, w = 24 + i * 4; g.fillStyle = i % 2 ? '#c2413a' : '#f3eee6'; g.beginPath(); g.moveTo(x - w, y0); g.lineTo(x + w, y0); g.lineTo(x + w + 4, y0 + 56); g.lineTo(x - w - 4, y0 + 56); g.fill(); } g.fillStyle = '#23252b'; g.fillRect(x - 32, hz - 330, 64, 10); g.fillRect(x - 18, hz - 366, 36, 36); g.beginPath(); g.moveTo(x - 26, hz - 366); g.lineTo(x, hz - 394); g.lineTo(x + 26, hz - 366); g.fill(); g.fillStyle = '#ffe9a8'; g.fillRect(x - 11, hz - 360, 22, 24); };
+  const birch = (g, W, H, hz, R) => { g.save(); g.filter = 'blur(5px)'; for (let i = 0; i < 260; i++) { g.fillStyle = ['#e0a52e', '#c9781f', '#f0c65a', '#8d8a35'][i % 4] + 'aa'; g.beginPath(); g.arc(R() * W, R() * H * .62, 8 + R() * 22, 0, 7); g.fill(); } g.restore(); for (let i = 0; i < 9; i++) { const x = (i + .2 + R() * .6) * W / 9, w = 9 + R() * 20, f = g.createLinearGradient(x, 0, x + w, 0); f.addColorStop(0, '#8b8578'); f.addColorStop(.4, '#f4efe4'); f.addColorStop(1, '#a29a8b'); g.fillStyle = f; g.fillRect(x, 0, w, H * (.74 + R() * .2)); g.fillStyle = '#2f2b27'; for (let j = 0; j < 13; j++) g.fillRect(x + (R() > .5 ? 0 : w * .5), R() * H * .8, w * .5, 2 + R() * 5); } for (let i = 0; i < 1300; i++) { g.fillStyle = ['#b8741f', '#8a4f1a', '#d99a33', '#5b3a18'][i % 4]; g.beginPath(); g.ellipse(R() * W, H * (.76 + R() * .26), 3 + R() * 7, 2 + R() * 3, R() * 3, 0, 7); g.fill(); } };
+  const PHOTOS = [
+    { cap: 'Mirror Lake, August 2026', of: [{ seed: 71, sky: ['#3f6d9e', '#a9bfd0', '#f7cf9f'], sun: [.7, .44, 20], glow: '#ffdca6', ridges: 5, top: .5, amp: .2, sharp: 1, far: '#a9afc4', near: '#172a30', trees: 1, water: '#12303e', horizon: .6 }] },
+    { cap: 'Anna’s birthday walk, October 2026', of: [{ seed: 911, sky: ['#6f93b8', '#c4d2da', '#f4e2c8'], sun: [.26, .24, 24], glow: '#fff0cf', ridges: 8, top: .42, amp: .11, far: '#b9c8d6', near: '#1c3640', horizon: 1 }] },
+    { cap: 'Lighthouse and birch wood, autumn 2025', two: 1, of: [{ seed: 37, sky: ['#5a7fae', '#d7b7b4', '#f8c793'], sun: [.2, .5, 22], glow: '#ffd3a0', water: '#1b3a55', horizon: .66, extra: tower }, { seed: 53, sky: ['#d9c48a', '#e8cf95', '#b98b3f'], sun: [.5, .2, 1], glow: '#ffefb8', clouds: 0, horizon: .8, extra: birch }] },
+    { cap: 'Last evening at the beach, July 2024', of: [{ seed: 19, sky: ['#33406f', '#b9627a', '#ff9d5c', '#ffd48a'], sun: [.42, .5, 34], glow: '#ffb765', cloud: '#7a3f63', clouds: 44, water: '#2b2046', horizon: .57 }] },
+    { cap: 'The cabin, New Year 2024', of: [{ seed: 7, sky: ['#070d22', '#15264d', '#3f5a86'], sun: [.8, .2, 22], glow: '#cfe0ff', stars: 1, clouds: 6, ridges: 4, top: .6, amp: .16, sharp: 1, far: '#6c83ad', near: '#c9d7ec', horizon: .74, extra: cabin }] },
+  ];
+  /* ---- Art: three pictures with a label, as in a museum ---- */
+  function artwork(k) {
+    const W = 1604, H = 884, c = document.createElement('canvas'), g = c.getContext('2d'), R = rnd(k * 97 + 5); c.width = W; c.height = H;
+    const brush = (x, y, w, h, col, n) => { for (let i = 0; i < n; i++) { g.strokeStyle = col; g.globalAlpha = .08 + R() * .22; g.lineWidth = 4 + R() * 22; const yy = y + R() * h; g.beginPath(); g.moveTo(x + R() * 40 - 20, yy); g.bezierCurveTo(x + w * .3, yy + R() * 18 - 9, x + w * .6, yy + R() * 18 - 9, x + w + R() * 40 - 20, yy); g.stroke(); } g.globalAlpha = 1; };
+    if (k === 0) { g.fillStyle = '#e9dcc3'; g.fillRect(0, 0, W, H); [['#d9803a', 60, 220], ['#b23a2e', 300, 190], ['#23405c', 520, 300]].forEach(([col, y, h]) => { g.fillStyle = col; g.fillRect(80, y, W - 160, h); brush(80, y, W - 160, h, col, 120); brush(80, y, W - 160, h, '#ffffff', 22); brush(80, y, W - 160, h, '#201510', 22); }); }
+    if (k === 1) { g.fillStyle = '#efe6d2'; g.fillRect(0, 0, W, H); [[520, 420, 300, '#d8a62b'], [860, 330, 210, '#1f5b73'], [1050, 560, 250, '#c4503a'], [700, 640, 130, '#22201d'], [1290, 270, 90, '#22201d']].forEach(([x, y, r, col]) => { g.globalCompositeOperation = 'multiply'; g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }); g.globalCompositeOperation = 'source-over'; g.strokeStyle = '#22201d'; g.lineWidth = 7; g.beginPath(); g.moveTo(180, 790); g.lineTo(1430, 90); g.moveTo(220, 130); g.lineTo(520, 830); g.stroke(); }
+    if (k === 2) { g.fillStyle = '#9fc0c4'; g.fillRect(0, 0, W, H); brush(0, 0, W, 380, '#f3ead6', 150); ['#6f8f6a', '#c9b04a', '#4d7355', '#e0c565', '#2f5344'].forEach((col, i) => { const y = 350 + i * 105; g.fillStyle = col; g.beginPath(); g.moveTo(0, H); g.lineTo(0, y + 60 * Math.sin(i * 2)); g.bezierCurveTo(W * .3, y - 120, W * .6, y + 130, W, y - 50 * Math.cos(i)); g.lineTo(W, H); g.fill(); g.save(); g.clip(); brush(0, y - 60, W, 280, i % 2 ? '#fff6d0' : '#16302a', 60); g.restore(); }); }
+    return c;
+  }
+  const ART = ['Three Fields at Dusk, 1961. Oil on canvas', 'Orbit No. 4, 1928. Gouache on paper', 'Barley Hills, 1908. Oil on canvas'];
+  const ICON = { cloud: '<path d="M14 40a10 10 0 0 1 1-20 15 15 0 0 1 28-2 11 11 0 0 1-1 22z" fill="#c4ccd8"/>', rain: '<path d="M14 32a9 9 0 0 1 1-18 14 14 0 0 1 26-2 10 10 0 0 1-1 20z" fill="#c4ccd8"/><path d="M18 38l-4 10M29 38l-4 10M40 38l-4 10" stroke="#7fb8ff" stroke-width="4"/>', sun: '<circle cx="27" cy="27" r="12" fill="#ffd76a"/><path d="M27 4v7M27 43v7M4 27h7M43 27h7M11 11l5 5M38 38l5 5M43 11l-5 5M16 38l-5 5" stroke="#ffd76a" stroke-width="4"/>', clear: '<path d="M36 8a19 19 0 1 0 11 29A17 17 0 0 1 36 8z" fill="#ffe39a"/>' };
+
+  let kind = 'photo', at = 0, top = 0, next = 0, idle = 0, menu = 0, sleep = true, on = null, shift = 0; const kept = {};
+  const now = () => new Date(), clock = () => now().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+  const get = (key, make) => (kept[key] = kept[key] || make());
+  function fill(v) {
+    v.className = 'ssv-view'; v.innerHTML = '';
+    if (kind === 'photo') { // time and caption change corner with every photo, so that nothing burns in
+      const p = PHOTOS[at % PHOTOS.length]; v.classList.add('is-photo'); if (p.two) v.classList.add('is-two');
+      p.of.forEach((o, i) => v.append(get(`p${at % PHOTOS.length}${i}`, () => p.two ? paint(o, 640, 720) : paint(o))));
+      v.insertAdjacentHTML('beforeend', `<div class="ssv-cap${at % 2 ? ' is-right' : ''}"><b data-clock>${clock()}</b>${p.cap}</div>`);
+    } else if (kind === 'art') { const n = at % 3; v.classList.add('is-wall'); v.append(get(`a${n}`, () => artwork(n))); v.insertAdjacentHTML('beforeend', `<div class="ssv-label">${ART[n]}</div>`); }
+    else {
+      v.classList.add('is-clock'); const h = now().getHours(), t = [['rain', 13], ['rain', 12], ['cloud', 11], ['clear', 10]]; shift = (shift + 1) % 4;
+      v.innerHTML = `<div class="ssv-night" style="transform:translate(${[0, 30, 30, 0][shift]}px,${[0, 0, 24, 24][shift]}px)"><b data-clock>${clock()}</b><p>${now().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p><div class="ssv-sky"><div><b>14°</b>Cloudy, rain soon</div>${t.map(([i, d], n) => `<div>${String((h + n + 1) % 24).padStart(2, '0')}:00<svg viewBox="0 0 54 54" aria-hidden="true">${ICON[i === 'clear' && (h + n + 1) % 24 > 6 && (h + n + 1) % 24 < 20 ? 'sun' : i]}</svg><b>${d}°</b></div>`).join('')}</div></div>`;
+    }
+  }
+  function turn(n = 0) { at = (at + n + 30) % 15; next = 0; top = 1 - top; fill(views[top]); views.forEach((v, i) => { v.classList.toggle('is-up', i === top); v.setAttribute('aria-hidden', i !== top); }); }
+  const ring = (el) => { if (on) on.classList.remove('is-on'); on = el; if (el) { el.classList.add('is-on'); if (!hf.preview) el.focus({ preventScroll: true }); } else if (document.activeElement && root.contains(document.activeElement)) document.activeElement.blur(); };
+  const marks = () => $('menu').querySelectorAll('[data-k]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === kind));
+  function show(take) { const was = !$('menu').classList.contains('is-away'); menu = MENU; marks(); $('menu').classList.remove('is-away'); $('menu').inert = false; if (take && (!was || !on)) ring($('menu').querySelector('[aria-pressed=true]')); }
+  function away() { menu = 0; ring(null); $('menu').classList.add('is-away'); $('menu').inert = true; }
+  function wake() { sleep = false; idle = 0; away(); $('saver').hidden = true; $('app').hidden = false; ring($('app').querySelector('button')); hf.announce('Your film is paused at 34 minutes'); }
+  function start() { sleep = true; $('app').hidden = true; $('saver').hidden = false; away(); turn(1); hf.announce('Screen saver. Press OK to go back to your film'); }
+  function choose(k) { if (k !== kind) { kind = k; at = 0; turn(); } menu = MENU; marks(); hf.announce(`Showing ${k === 'photo' ? 'photos' : k === 'art' ? 'art' : 'the clock and weather'}`); }
+
+  $('app').append(paint({ seed: 402, sky: ['#26415f', '#7f8f9f', '#d8b48c'], sun: [.6, .4, 18], glow: '#ffd9a8', ridges: 6, top: .5, amp: .15, sharp: 1, far: '#8995a8', near: '#151d28', trees: 1, horizon: .9 }));
+  $('app').insertAdjacentHTML('beforeend', '<div><b>Night Train</b><p>Paused at 34 of 118 min</p><button type="button" data-play>Play</button><button type="button" data-start>Start the screen saver</button></div>');
+
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'), d = b && b.dataset; idle = 0; if (!b) { if (sleep) $('menu').classList.contains('is-away') ? show() : away(); return; }
+    ring(b); if (d.k) choose(d.k); else if (d.back !== undefined) wake(); else if (d.start !== undefined) start(); else { const p = b.textContent === 'Play'; b.textContent = p ? 'Pause' : 'Play'; $('app').querySelector('p').textContent = p ? 'Playing, 34 of 118 min' : 'Paused at 34 of 118 min'; }
+  });
+  root.addEventListener('pointermove', (e) => { idle = 0; if (sleep && e.pointerType === 'mouse' && (e.movementX || e.movementY)) show(); });
+  root.addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (b && b !== on) { ring(b); if (sleep) show(); } });
+  addEventListener('keydown', (e) => {
+    const k = e.key; if (e.ctrlKey || e.metaKey || e.altKey || k === 'Tab') return; idle = 0;
+    const x = { ArrowLeft: -1, ArrowRight: 1 }[k] || 0;
+    if (!sleep) { if (x) { e.preventDefault(); const a = [...$('app').querySelectorAll('button')]; ring(a[a.indexOf(on) + x] || on); } else if (k === 'Enter' && document.activeElement === document.body && on) { e.preventDefault(); on.click(); } return; }
+    if (e.repeat && k === 'Enter') return e.preventDefault();
+    if (on) { // the menu is in use
+      const a = [...$('menu').children], n = a[a.indexOf(on) + x]; menu = MENU; if (/^Arrow|Enter|Escape/.test(k)) e.preventDefault();
+      if (x && n) { ring(n); if (n.dataset.k) choose(n.dataset.k); } else if (k === 'Enter') on.dataset.k ? away() : wake(); else if (k === 'Escape' || k === 'ArrowDown') away(); return;
+    }
+    if (x) { e.preventDefault(); if (kind !== 'clock') turn(x); } else if (k === 'ArrowUp' || k === 'ArrowDown') { e.preventDefault(); show(true); } else if (/^(Enter|Escape| )$/.test(k)) { e.preventDefault(); wake(); }
+  });
+  hf.on('voice', (t) => { if (!sleep) return; const k = /photo|picture/i.test(t) ? 'photo' : /art|paint/i.test(t) ? 'art' : /clock|weather|time/i.test(t) ? 'clock' : ''; if (k) choose(k); else wake(); });
+
+  setInterval(() => {
+    if (hf.paused) return; const t = clock(); root.querySelectorAll('[data-clock]').forEach((c) => { if (c.textContent !== t) c.textContent = t; });
+    if (menu && (menu -= .5) <= 0) away();
+    if (sleep) { if ((next += .5) >= EVERY && !on) turn(1); } else if ($('app').querySelector('[data-play]').textContent === 'Play' && (idle += .5) >= IDLE) start(); // only while nothing plays
+  }, 500);
+  turn(); if (hf.preview) away(); else show();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

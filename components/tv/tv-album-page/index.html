@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Album and playlist page on TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; } [hidden] { display: none !important; }
+  /* The switch at the top is for this demo. It is not part of the piece. */
+  .way { position: fixed; z-index: 9; top: 22px; right: 64px; display: flex; align-items: center; gap: 6px; font-size: 24px; color: var(--text-muted); } .way span { margin-right: 8px; }
+  .way button { font: inherit; height: 52px; padding: 0 18px; border: 0; border-radius: 10px; background: none; color: var(--text-muted); cursor: pointer; } .way [aria-checked=true] { background: var(--surface-2); color: var(--text); font-weight: 650; } .way button:focus { outline: 5px solid var(--accent); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tal { position: fixed; inset: 0; overflow: hidden; background: var(--bg); font-size: 28px; line-height: 34px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; } .tal button { font: inherit; color: inherit; border: 0; background: none; text-align: left; cursor: pointer; } .tal button:focus { outline: none; }
+  /* Left stays, right moves. So Play is always one press to the left, however far down the list you are. */
+  .tal-side { position: absolute; left: 64px; top: 48px; width: 372px; } .tal-art { width: 372px; height: 330px; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); } .tal-art svg { display: block; width: 100%; height: 100%; }
+  .tal h1 { margin: 24px 0 4px; font-size: 40px; line-height: 46px; letter-spacing: -.02em; overflow-wrap: anywhere; } .tal-side p { margin: 0; color: var(--text-muted); font-size: 26px; }
+  .tal-acts { display: flex; gap: 20px; margin-top: 26px; } .tal .tal-btn { flex: 1; min-height: 68px; border-radius: 12px; background: var(--surface-2); font-weight: 650; text-align: center; white-space: nowrap; } .tal .tal-btn[aria-pressed=true] { box-shadow: inset 0 0 0 3px var(--accent); } .tal .tal-btn.is-cur { background: var(--accent); color: var(--on-accent); outline: 5px solid var(--accent); outline-offset: 3px; }
+  .tal-list { position: absolute; left: 500px; right: 56px; top: 92px; bottom: 0; margin: 0; padding: 8px 8px 48px; list-style: none; overflow: hidden auto; scrollbar-width: none; } .tal-list::-webkit-scrollbar { display: none; }
+  .tal .tal-row { display: grid; grid-template-columns: 52px 1fr auto; gap: 18px; align-items: center; width: 100%; min-height: 68px; padding: 10px 24px 10px 14px; border-radius: 12px; } .tal-row > * { min-width: 0; } .tal-row > :first-child { text-align: right; color: var(--text-muted); } .tal-row > :last-child { color: var(--text-muted); }
+  .tal-row b, .tal-row i { display: block; font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .tal-row b { font-weight: 550; } .tal-row i { font-size: 24px; line-height: 30px; color: var(--text-muted); } .is-two .tal-row { min-height: 84px !important; }
+  .tal-row.is-on b { font-weight: 700; color: var(--accent); } .tal-row[aria-disabled=true] b { color: var(--text-muted); font-weight: 450; } .tal .tal-row.is-cur { background: var(--accent); } .tal .tal-row.is-cur, .tal-row.is-cur > *, .tal-row.is-cur > :first-child, .tal-row.is-cur > :last-child, .tal .tal-row.is-cur b, .tal-row.is-cur i { color: var(--on-accent); } .tal-row.is-cur b { white-space: normal; }
+  .tal-eq { display: inline-flex; align-items: flex-end; gap: 4px; height: 26px; color: var(--accent); } .is-cur .tal-eq { color: inherit; } .tal-eq u { width: 6px; height: 100%; background: currentColor; transform-origin: bottom; transform: scaleY(.5); animation: tal-eq .9s ease-in-out infinite alternate; } .tal-eq u:nth-child(2) { animation-delay: -.5s; transform: scaleY(.9); } .tal-eq u:nth-child(3) { animation-delay: -.25s; transform: scaleY(.65); } .is-still .tal-eq u { animation-play-state: paused; } @keyframes tal-eq { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+  @media (prefers-reduced-motion: reduce) { .tal-eq u { animation: none; } }
+</style>
+<main class="tal" id="tal">
+  <section class="tal-side" aria-label="About"><div class="tal-art" id="art"></div><h1 id="title"></h1><p id="sub"></p><div class="tal-acts"><button type="button" class="tal-btn" id="play">Play</button><button type="button" class="tal-btn" id="mix" aria-pressed="false">Shuffle</button></div></section>
+  <ol class="tal-list" id="list"></ol>
+</main>
+<!-- handfeel:component:end -->
+<div class="way" id="way" role="radiogroup" aria-label="Kind of page"><button type="button" role="radio" data-way="album" aria-checked="true" tabindex="0">Album</button><button type="button" role="radio" data-way="playlist" aria-checked="false" tabindex="-1">Playlist</button><button type="button" role="radio" data-way="podcast" aria-checked="false" tabindex="-1">Podcast</button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  /* The remote: an arrow goes to the nearest thing in that direction. The ring is real focus, except in a preview card. */
+  let cur = null;
+  const ring = (el) => { if (!el) return; if (cur) cur.classList.remove('is-cur'); cur = el; el.classList.add('is-cur'); if (!hf.preview && document.activeElement !== el) el.focus({ preventScroll: true }); };
+  const near = (dir, list) => {
+    const side = dir === 'ArrowLeft' || dir === 'ArrowRight', plus = dir === 'ArrowRight' || dir === 'ArrowDown', p = cur.getBoundingClientRect();
+    let best = null, low = 1e9;
+    for (const n of list) {
+      const q = n.getBoundingClientRect(); if (n === cur || !q.width) continue;
+      const gap = side ? (plus ? q.left - p.right : p.left - q.right) : (plus ? q.top - p.bottom : p.top - q.bottom); if (gap < -12) continue;
+      const off = side ? Math.max(0, q.top - p.bottom, p.top - q.bottom) : Math.max(0, q.left - p.right, p.left - q.right);
+      const skew = side ? Math.abs(q.top + q.height / 2 - p.top - p.height / 2) : Math.abs(q.left + q.width / 2 - p.left - p.width / 2);
+      const s = Math.max(0, gap) + off * 4 + skew * .3; if (s < low) { low = s; best = n; }
+    }
+    return best;
+  };
+  const tone = (n, p, to) => `style="fill:color-mix(in oklab,var(--c${n}) ${p}%,${to})"`, rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  const SCENE = {
+    boat: (l, m, d) => `<circle cx="96" cy="112" r="24" ${l}/><path d="M0 188h300v112H0z" ${m}/><path d="M96 184h118l-22 28h-74z" ${d}/><path d="M152 92v86h-48zM160 104v74h38z" ${l}/>`,
+    forest: (l, m, d) => `<circle cx="150" cy="126" r="46" ${l}/>` + rep(6, (i) => `<path d="M${i * 54 - 20} 300l34 -${150 + (i % 3) * 22} 34 ${150 + (i % 3) * 22}z" ${i % 2 ? d : m}/>`),
+    two: (l, m, d) => `<circle cx="112" cy="136" r="34" ${l}/><path d="M56 300q0-116 56-116t56 116z" ${m}/><circle cx="188" cy="126" r="34" ${m}/><path d="M130 300q2-126 58-126t58 126z" ${d}/>`,
+  };
+  const pic = (name, n) => `<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h300v300H0z" ${tone(n, 62, '#fff')}/>${SCENE[name](tone(n, 16, '#fff'), tone(1 + n % 6, 78, '#333'), tone(n, 42, '#111'))}</svg>`;
+  const root = $('tal'), list = $('list'), len = (i) => 150 + (i * 47) % 130, mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const A = ['First Light', 'The Harbour', 'Slow Morning', 'Letters Home', 'Half the Way', 'Paper Boats', 'What the Lighthouse Keeper Told the Children on the Last Evening', 'Salt', 'North Wind', 'Rain on the Deck', 'Two Lamps', 'Landing'];
+  const W1 = ['Golden', 'Quiet', 'Winter', 'Paper', 'Silver', 'Morning', 'Little', 'Open', 'Blue', 'Distant', 'Summer', 'Last'], W2 = ['Road', 'Garden', 'Letters', 'Window', 'Rain', 'Hours', 'Harbour', 'Lights', 'Song', 'Train', 'Kitchen', 'Stars', 'Field', 'Bridge', 'Radio', 'Snow', 'Coffee', 'Sunday', 'River', 'Moon'], BANDS = ['Ana Costa', 'The Neighbours', 'Tom Whitfield Trio', 'Mei Tanaka', 'Lucas Berg', 'Coast Road'];
+  const PAGES = {
+    album: { t: 'Paper Boats', by: 'Ana Costa', art: ['boat', 3], word: 'songs', rows: A.map((t, i) => ({ t, s: len(i), off: i === 9 })) },
+    playlist: { t: 'Cooking with friends', by: 'Your playlist', art: ['forest', 6], word: 'songs', two: true, rows: Array.from({ length: 240 }, (_, i) => ({ t: `${W1[i % 12]} ${W2[(i * 7 + Math.floor(i / 12)) % 20]}`, i: BANDS[(i * 5) % 6], s: len(i) })) },
+    podcast: { t: 'Money at Home', by: 'Weekly podcast', art: ['two', 5], word: 'episodes', two: true, rows: ['Your first budget', 'Saving for a holiday', 'What a pension really is', 'Renting or buying', 'Talking about money with children', 'Cheaper energy bills', 'Insurance you need, and insurance you do not', 'Asking for a raise'].map((t, i) => ({ t, i: ['30 December', '23 December', '16 December', '9 December', '2 December', '25 November', '18 November', '11 November'][i], s: 1500 + (i * 420) % 1300, right: i === 1 ? '12 min left' : i > 4 ? 'Played' : '' })) },
+  };
+  let page = PAGES.album, on = -1, going = false, mix = false, t = 0, last = 0;
+  const rows = () => [...list.querySelectorAll('.tal-row')], right = (r) => r.off ? 'Not available' : r.right || (r.s > 1000 ? `${Math.round(r.s / 60)} min` : mmss(r.s)), total = () => { const m = Math.round(page.rows.reduce((a, r) => a + r.s, 0) / 60); return m < 90 ? `${m} min` : `${Math.round(m / 60)} h`; };
+  function draw() {
+    $('art').innerHTML = pic(...page.art); $('title').textContent = page.t; $('sub').innerHTML = `${page.by}<br>${page.rows.length} ${page.word}, ${total()}`; list.classList.toggle('is-two', !!page.two); list.scrollTop = 0; $('mix').hidden = page.word === 'episodes';
+    list.innerHTML = page.rows.map((r, i) => `<li><button type="button" class="tal-row" data-i="${i}"${r.off ? ' aria-disabled="true"' : ''}><span>${i + 1}</span><span><b>${esc(r.t)}</b>${r.i ? `<i>${r.i}</i>` : ''}</span><span>${right(r)}</span></button></li>`).join(''); mark();
+  }
+  function mark() {
+    const old = list.querySelector('.is-on'), now = list.querySelector(`[data-i="${on}"]`);
+    if (old && old !== now) { old.classList.remove('is-on'); const i = +old.dataset.i; old.children[0].textContent = i + 1; old.children[2].textContent = right(page.rows[i]); }
+    if (now) { if (now !== old) { now.classList.add('is-on'); now.children[0].innerHTML = '<span class="tal-eq" role="img" aria-label="Playing"><u></u><u></u><u></u></span>'; } now.children[2].textContent = `${mmss(t)} of ${mmss(page.rows[on].s)}`; }
+    root.classList.toggle('is-still', !going || hf.paused); $('play').textContent = going ? 'Pause' : 'Play'; $('mix').setAttribute('aria-pressed', mix);
+  }
+  function start(i) { const r = page.rows[i]; if (!r) { going = false; on = -1; return mark(); } if (r.off) { hf.announce('Not available'); return; } on = i; t = 0; going = true; mark(); hf.announce(`Playing ${r.t}`); }
+  const next = () => { let i = on; do i = mix ? Math.floor(Math.random() * page.rows.length) : i + 1; while (page.rows[i] && page.rows[i].off); start(i); };
+  function press(b) {
+    if (b.id === 'play') { if (on < 0) next(); else { going = !going; mark(); hf.announce(going ? 'Playing' : 'Paused'); } } else if (b.id === 'mix') { mix = !mix; if (mix) next(); else { mark(); hf.announce('Shuffle off'); } }
+    else { const i = +b.dataset.i; if (i === on) { going = !going; mark(); hf.announce(going ? 'Playing' : 'Paused'); } else start(i); }
+  }
+  /* The row with the ring keeps two rows around it, so you see where you are going. */
+  function go(el) { if (!el) return; ring(el); if (!list.contains(el)) return; last = +el.dataset.i; const h = el.offsetHeight, y = el.offsetTop; list.scrollTop = clamp(list.scrollTop, y + h * 3 - list.clientHeight, Math.max(0, y - h * 2 - 8)); }
+  const setWay = (w) => { page = PAGES[w]; on = -1; going = mix = false; last = 0; draw(); };
+  /* ---- the demo's switch ---- */
+  const way = $('way'), ways = [...way.querySelectorAll('button')]; if (hf.preview) way.hidden = true;
+  const pickWay = (b, quiet) => { for (const w of ways) { w.setAttribute('aria-checked', w === b); w.tabIndex = w === b ? 0 : -1; } setWay(b.dataset.way, quiet); if (!quiet) ring(b); }, inWay = () => way.contains(cur), toWay = () => { if (!hf.preview) ring(ways.find((w) => w.tabIndex === 0)); };
+  way.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pickWay(b); });
+  const wayKey = (k) => { const n = ways[ways.indexOf(cur) + (k === 'ArrowRight' ? 1 : -1)]; if (n) pickWay(n); };
+  document.addEventListener('click', (e) => { const b = e.target.closest('.tal button'); if (b) { ring(b); press(b); } });
+  addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (b && b !== cur) go(b); });
+  addEventListener('keydown', (e) => {
+    const k = e.key;
+    if (/^Arrow/.test(k)) {
+      e.preventDefault(); if (inWay()) return k === 'ArrowDown' ? go($('play')) : k !== 'ArrowUp' && wayKey(k); const all = rows();
+      if (list.contains(cur)) { const i = +cur.dataset.i; if (k === 'ArrowLeft') go($('play')); else if (k === 'ArrowDown') go(all[i + 1]); else if (k === 'ArrowUp') { if (i) go(all[i - 1]); else toWay(); } return; }
+      if (k === 'ArrowUp') toWay(); else if (k === 'ArrowLeft') go($('play')); else if (k === 'ArrowRight') go(cur === $('play') && !$('mix').hidden ? $('mix') : all[on >= 0 ? on : last]);
+    } else if (k === 'Enter' && e.repeat) e.preventDefault(); else if (k === 'Escape') { e.preventDefault(); if (cur !== $('play')) go($('play')); }
+  });
+  hf.on('voice', (q) => { const i = page.rows.findIndex((r) => q.toLowerCase().includes(r.t.toLowerCase())); if (i >= 0) start(i); else if (/next/i.test(q)) next(); else if (/shuffle/i.test(q)) press($('mix')); else if (/pause|play|stop/i.test(q)) press($('play')); }); hf.on('pause', mark); hf.on('resume', mark);
+  setInterval(() => { if (!going || hf.paused) return; t++; if (t >= page.rows[on].s) next(); else mark(); }, 1000);
+  draw(); go($('play'));
+  if (hf.preview) { start(2); t = 72; mark(); go(rows()[2]); let n = 0; if (!hf.reducedMotion) setInterval(() => { if (hf.paused) return; n = (n + 1) % 8; if (n < 4) go(rows()[2 + n]); else if (n === 4) start(5); else if (n === 6) go($('play')); else if (n === 0) { start(2); go(rows()[2]); } }, 1100); }
+})();
+</script>
+</body>
+</html>

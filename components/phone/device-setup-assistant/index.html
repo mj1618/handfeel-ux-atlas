@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New device set-up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dsa { height: 100%; display: flex; flex-direction: column; background: var(--surface); color: var(--text); overflow: hidden; }
+  .dsa button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .dsa-top { flex: none; display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 16px 0 6px; }
+  .dsa-back { width: 48px; height: 48px; border: 0; background: none; display: grid; place-items: center; border-radius: 50%; }
+  .dsa-back[hidden] { display: grid; visibility: hidden; }
+  .dsa svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .dsa-bar { flex: 1; display: flex; gap: 5px; } .dsa-bar i { flex: 1; height: 5px; border-radius: 3px; background: var(--border); transition: background var(--dur-3); } .dsa-bar i.on { background: var(--accent); }
+  .dsa-n { font-size: 14px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .dsa-page { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 24px 12px; animation: dsa-in var(--dur-3) var(--ease-out); }
+  @keyframes dsa-in { from { opacity: 0; transform: translateX(var(--from, 28px)); } }
+  .dsa.is-large .dsa-page { zoom: 1.18; }
+  .dsa h1 { margin: 0; font-size: 32px; line-height: 38px; font-weight: 700; letter-spacing: -.02em; outline: 0; text-wrap: balance; }
+  .dsa-sub { margin: 8px 0 0; font-size: 17px; line-height: 24px; color: var(--text-muted); }
+  .dsa-list { margin: 22px 0 0; padding: 0; list-style: none; }
+  .dsa-row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 58px; padding: 8px 4px; border: 0; border-bottom: 1px solid var(--border); background: none; text-align: left; font-size: 18px !important; }
+  .dsa-row span { flex: 1; min-width: 0; } .dsa-row small { display: block; font-size: 14px; line-height: 19px; color: var(--text-muted); }
+  .dsa-row[aria-pressed=true] { font-weight: 650; } .dsa-row .tick { color: var(--accent); visibility: hidden; } .dsa-row[aria-pressed=true] .tick { visibility: visible; }
+  .dsa-card { display: flex; gap: 16px; align-items: center; width: 100%; margin-top: 14px; padding: 20px 18px; border: 2px solid var(--border); border-radius: 18px; background: none; text-align: left; font-size: 19px !important; line-height: 25px; font-weight: 650 !important; }
+  .dsa-card small { display: block; margin-top: 3px; font-size: 15px; line-height: 21px; font-weight: 400; color: var(--text-muted); }
+  .dsa-card svg { flex: none; width: 40px; height: 40px; color: var(--accent); } .dsa-card.is-first { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+  .dsa label { display: block; margin-top: 18px; font-size: 15px; font-weight: 600; }
+  .dsa input { display: block; width: 100%; height: 52px; margin-top: 6px; padding: 0 14px; border: 1.5px solid color-mix(in srgb, var(--text) 45%, var(--surface)); border-radius: 12px; background: var(--surface); font-size: 18px; }
+  .dsa input[aria-invalid=true] { border-color: var(--bad); }
+  .dsa-err { margin: 10px 0 0; color: var(--bad); font-size: 16px; line-height: 22px; font-weight: 600; } .dsa-err:empty { display: none; }
+  .dsa-code { display: flex; justify-content: center; gap: 12px; margin: 34px 0 26px; font: 700 44px/72px var(--font-mono); } .dsa-code b { width: 62px; text-align: center; border-radius: 14px; background: var(--surface-2); }
+  .dsa-dots { display: flex; justify-content: center; gap: 20px; margin: 26px 0 20px; } .dsa-dots i { width: 17px; height: 17px; border: 2px solid var(--text-muted); border-radius: 50%; } .dsa-dots i.on { background: var(--accent); border-color: var(--accent); }
+  .dsa-pad { display: grid; grid-template-columns: repeat(3, 76px); justify-content: center; gap: 10px 20px; } .dsa-pad button { height: 66px; border: 0; border-radius: 33px; background: var(--surface-2); font-size: 27px; font-weight: 500; } .dsa-pad .bare { background: none; font-size: 16px; }
+  .dsa-foot { flex: none; padding: 10px 24px 22px; display: grid; gap: 4px; } .dsa-foot:empty { display: none; }
+  .dsa-go { min-height: 56px; border: 0; border-radius: 28px; background: var(--accent); color: var(--on-accent) !important; font-size: 18px !important; font-weight: 650 !important; }
+  .dsa-later { min-height: 48px; border: 0; background: none; color: var(--accent) !important; font-size: 17px !important; font-weight: 600 !important; }
+  .dsa-copy { flex: none; display: flex; align-items: center; gap: 12px; margin: 0 16px; padding: 10px 14px; border-radius: 14px; background: var(--surface-2); font-size: 15px; line-height: 20px; } .dsa-copy[hidden] { display: none; }
+  .dsa-copy progress { flex: 1; min-width: 40px; height: 6px; accent-color: var(--accent); }
+  .dsa button:active { transform: scale(.98); }
+  @media (max-height: 700px) { .dsa-pad button { height: 52px; } .dsa h1 { font-size: 27px; line-height: 32px; } }
+  @media (prefers-reduced-motion: reduce) { .dsa-page { animation: none; } .dsa * { transition: none !important; } }
+</style>
+<main class="dsa" id="dsa">
+  <div class="dsa-top"><button type="button" class="dsa-back" id="dsa-back" aria-label="Back"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dsa-bar" id="dsa-bar" aria-hidden="true"></div><span class="dsa-n" id="dsa-n"></span></div>
+  <div class="dsa-copy" id="dsa-copy" hidden><span id="dsa-copyt"></span><progress id="dsa-prog" max="100" value="0" aria-label="Copying from your old phone"></progress></div>
+  <div id="dsa-slot" style="flex:1;min-height:0;display:flex;flex-direction:column"></div>
+  <div class="dsa-foot" id="dsa-foot"></div>
+</main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('dsa-' + i), app = document.getElementById('dsa');
+  const LANG = [['English', 'Hello', 'Start'], ['Español', 'Hola', 'Empezar'], ['Français', 'Bonjour', 'Commencer'], ['Deutsch', 'Hallo', 'Los geht’s'], ['Português', 'Olá', 'Começar'], ['日本語', 'こんにちは', 'はじめる']];
+  const ORG = 'Harbour Office';
+  const S = { at: 'hello', past: [], lang: 0, net: '', wifi: '', copy: -1, who: '', work: false, pin: '', first: '', lock: false, large: false, err: '' };
+  const STEP = { hello: 1, wifi: 2, pass: 2, old: 3, match: 3, account: 4, email: 4, work: 4, lock: 5, done: 5 };
+  const tick = '<svg class="tick" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
+  const wave = (n) => `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19h.01M8.500 15.500a5 5 0 0 1 7 0"/><path opacity="${n > 1 ? 1 : .3}" d="M5.500 12a9.500 9.500 0 0 1 13 0"/><path opacity="${n > 2 ? 1 : .3}" d="M2.500 8.500a14 14 0 0 1 19 0"/></svg>`;
+  const lockI = '<svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Needs a password"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  const h = (t, s) => `<h1 tabindex="-1" id="dsa-h">${t}</h1>${s ? `<p class="dsa-sub">${s}</p>` : ''}`;
+  const go = (t, a) => `<button type="button" class="dsa-go" data-a="${a}">${t}</button>`, later = (t, a) => `<button type="button" class="dsa-later" data-a="${a}">${t}</button>`;
+  const err = () => `<p class="dsa-err" id="dsa-err" role="alert">${S.err}</p>`;
+  const row = (a, on, icon, t, sub, end) => `<li><button type="button" class="dsa-row" data-a="${a}"${on === null ? '' : ` aria-pressed="${on}"`}>${icon}<span>${t}${sub ? `<small>${sub}</small>` : ''}</span>${end}</button></li>`;
+  const VIEW = {
+    hello: () => [h(LANG[S.lang][1], 'Choose your language') + `<ul class="dsa-list">${LANG.map((l, i) => row('lang:' + i, i === S.lang, '', l[0], '', tick)).join('')}</ul>`, go(LANG[S.lang][2], 'go:wifi') + later(S.large ? 'Normal text size' : 'Larger text', 'large')],
+    wifi: () => [h('Connect to Wi-Fi', S.wifi ? '' : 'Choose your network.') + err() + `<ul class="dsa-list">${[['Home 5G', 3, 1], ['Garden Flat', 2, 1], ['Cafe Guest', 1, 0]].map(([n, s, l]) => row('net:' + n, S.wifi === n, wave(s), n, S.wifi === n ? 'Connected' : '', S.wifi === n ? tick : l ? lockI : '')).join('')}</ul>`, S.wifi ? go('Next', 'go:old') : later('Use mobile data for now', 'go:old')],
+    pass: () => [h(S.net, 'The password is often on the back of the router.') + `<label>Wi-Fi password<input id="dsa-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="dsa-err" ${S.err ? 'aria-invalid="true"' : ''}></label>` + err(), go('Connect', 'join')],
+    old: () => [h('Do you have an old phone?', 'Bring your photos, apps and messages with you.') + `<button type="button" class="dsa-card is-first" data-a="go:match" style="margin-top:28px"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="9" width="13" height="23" rx="3"/><rect x="25" y="7" width="13" height="26" rx="3"/><path d="M12 20h15m-4-4 4 4-4 4"/></svg><span>Copy from my old phone<small>About 20 minutes. Nothing is deleted there.</small></span></button><button type="button" class="dsa-card" data-a="fresh"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="5" width="16" height="30" rx="4"/><path d="M20 15v10m-5-5h10"/></svg><span>Start fresh<small>You can still copy later, in Settings.</small></span></button>`, ''],
+    match: () => [h('Put the old phone next to this one', 'It shows a number. Is it the same?') + '<div class="dsa-code" role="img" aria-label="4 8 2 7"><b>4</b><b>8</b><b>2</b><b>7</b></div>', go('Yes, same number', 'copy') + later('No, or nothing appears', 'nomatch')],
+    account: () => [h('Sign in', 'For your apps, backups and finding a lost phone.') + '<button type="button" class="dsa-card is-first" data-a="mine" style="margin-top:28px"><span>My own account<small>This is my phone.</small></span></button><button type="button" class="dsa-card" data-a="job"><span>Work or school account<small>I got this phone from them, or use it for them.</small></span></button>', later('Do this later', 'nosign')],
+    email: () => [h(S.work ? 'Work or school account' : 'Your account') + `<label>Email address<input id="dsa-in" type="email" autocomplete="off" aria-describedby="dsa-err" ${S.err ? 'aria-invalid="true"' : ''} value="${S.who}"></label>` + err(), go('Next', 'email') + (S.work ? '' : later('Create a new account', 'newacc'))],
+    work: () => [h(`${ORG} will manage this phone`) + `<ul class="dsa-list"><li class="dsa-row"><span><b>They can</b><small style="font-size:16px;line-height:23px">Add and remove work apps<br>Ask for a screen lock<br>Erase the phone if it is lost</small></span></li><li class="dsa-row"><span><b>They cannot see</b><small style="font-size:16px;line-height:23px">Your photos, messages and calls</small></span></li></ul>`, go('Agree and join', 'join-org') + later('Use my own account instead', 'mine')],
+    lock: () => [h(S.first ? 'Same code again' : 'Choose a screen code', S.err ? '' : S.first ? '' : S.work ? `${ORG} asks for one.` : 'You need it to unlock the phone.') + err() + `<div class="dsa-dots" role="img" aria-label="${S.pin.length} of 4 digits">${[0, 1, 2, 3].map((i) => `<i${i < S.pin.length ? ' class="on"' : ''}></i>`).join('')}</div><div class="dsa-pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button type="button" data-a="d:${n}">${n}</button>`).join('')}<span></span><button type="button" data-a="d:0">0</button><button type="button" class="bare" data-a="del">Delete</button></div>`, S.work ? '' : later('Do this later', 'nolock')],
+    done: () => {
+      const L = [[S.wifi ? `Wi-Fi: ${S.wifi}` : 'Wi-Fi', S.wifi, 'wifi'], [S.who || 'Account', S.who, 'account'], ['Screen code', S.lock, 'lock']];
+      return [h('Your phone is ready', S.copy >= 0 && S.copy < 100 ? 'Apps and photos keep arriving while you use it.' : '') + `<ul class="dsa-list">${L.map(([t, ok, a]) => ok ? `<li class="dsa-row">${tick.replace('class="tick"', 'style="color:var(--good)"')}<span>${t}</span></li>` : row('fix:' + a, null, '<span style="flex:none;width:24px;text-align:center" aria-hidden="true">–</span>', t, 'Not done yet', '<b style="color:var(--accent);font-size:16px">Do it now</b>')).join('')}</ul>`, go('Start using it', 'finish')];
+    },
+    home: () => [`<div style="padding-top:150px;text-align:center"><p style="margin:0;font-size:84px;line-height:90px;font-weight:650;letter-spacing:-.04em">09:41</p>${h('Welcome')}</div>`, later('Set up again', 'again')],
+  };
+  function draw(dir) {
+    const [body, foot] = VIEW[S.at](), n = STEP[S.at];
+    $('slot').innerHTML = `<div class="dsa-page" style="--from:${dir < 0 ? -28 : dir ? 28 : 0}px${dir ? '' : ';animation:none'}">${body}</div>`; $('foot').innerHTML = foot;
+    $('back').hidden = !S.past.length || S.at === 'home'; $('bar').innerHTML = S.at === 'home' ? '' : [1, 2, 3, 4, 5].map((i) => `<i${i <= n ? ' class="on"' : ''}></i>`).join('');
+    $('n').textContent = n ? S.at === 'done' ? 'Done' : `${n} of 5` : ''; app.classList.toggle('is-large', S.large); bar();
+    if (dir && !hf.preview) (document.getElementById('dsa-in') || document.getElementById('dsa-h')).focus({ preventScroll: true });
+  }
+  function bar() { const on = S.copy >= 0 && S.at !== 'home'; $('copy').hidden = !on; $('prog').value = S.copy; $('copyt').textContent = S.copy >= 100 ? 'Everything is copied' : 'Copying, just go on'; }
+  function to(p) { S.past.push(S.at); S.at = p; S.err = ''; draw(1); }
+  function back() { if (!S.past.length) return; S.at = S.past.pop(); S.err = ''; S.pin = S.first = ''; draw(-1); }
+  const after = (p) => to(S.fix ? 'done' : p);
+  function fail(t) { S.err = t; const v = document.getElementById('dsa-in')?.value; draw(0); const i = document.getElementById('dsa-in'); if (i) { i.value = v; i.focus(); } }
+  function digit(d) {
+    if (S.pin.length > 3) return; S.pin += d; S.err = '';
+    if (S.pin.length === 4) {
+      if (!S.first) { S.first = S.pin; S.pin = ''; hf.announce('Enter the same code again'); }
+      else if (S.first === S.pin) { S.lock = true; S.pin = S.first = ''; return to('done'); }
+      else { S.first = S.pin = ''; S.err = 'The codes were different. Start again.'; }
+    }
+    keep();
+  }
+  function keep() { const a = document.activeElement?.dataset?.a; draw(0); if (a) document.querySelector(`#dsa [data-a="${a}"]`)?.focus({ preventScroll: true }); }
+  function act(a) {
+    const [k, v] = a.split(':');
+    if (k === 'go') { if (v === 'old' && S.fix) return to('done'); return to(v); }
+    if (k === 'lang') { S.lang = +v; keep(); } else if (k === 'large') { S.large = !S.large; keep(); }
+    else if (k === 'net') { if (v === S.wifi) return; if (v === 'Cafe Guest') { S.wifi = ''; S.err = 'Cafe Guest has no internet right now. Choose another network.'; return keep(); } S.net = v; to('pass'); }
+    else if (k === 'join') { const p = document.getElementById('dsa-in').value; if (p.length < 8) return fail(p ? 'That password is too short. It has at least 8 characters.' : 'Enter the password.'); S.wifi = S.net; S.past = S.past.filter((x) => x !== 'pass' && x !== 'wifi'); S.at = 'wifi'; after('old'); hf.announce(`Connected to ${S.wifi}`); }
+    else if (k === 'fresh') { S.copy = -1; after('account'); } else if (k === 'nomatch') { S.err = ''; back(); hf.announce('Try again, or start fresh'); }
+    else if (k === 'copy') { S.copy = 3; S.who = 'maya.lind@example.com'; S.work = false; S.past = S.past.filter((x) => x !== 'match'); S.at = 'old'; to('lock'); }
+    else if (k === 'mine') { S.work = false; S.who = ''; to('email'); } else if (k === 'job') { S.work = true; S.who = ''; to('email'); }
+    else if (k === 'nosign') { S.who = ''; S.work = false; after('lock'); } else if (k === 'newacc') { S.who = 'New account'; after('lock'); }
+    else if (k === 'email') { const e = document.getElementById('dsa-in').value.trim(); if (!/^\S+@\S+\.\S+$/.test(e)) return fail('Enter an email address like name@example.com'); S.who = e.replace(/[<>&"]/g, ''); if (S.work) to('work'); else after('lock'); }
+    else if (k === 'join-org') { after(S.lock ? 'done' : 'lock'); if (S.fix && !S.lock) { S.at = 'lock'; draw(1); } }
+    else if (k === 'd') digit(v); else if (k === 'del') { S.pin = S.pin.slice(0, -1); keep(); } else if (k === 'nolock') { S.lock = false; to('done'); }
+    else if (k === 'fix') { S.fix = true; to(v); } else if (k === 'finish') { S.past = []; S.at = 'home'; draw(1); } else if (k === 'again') location.reload();
+  }
+  app.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b === $('back')) back(); else if (b.dataset.a) act(b.dataset.a); });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') back();
+    else if (e.key === 'Enter' && e.target.id === 'dsa-in') { e.preventDefault(); act(S.at === 'pass' ? 'join' : 'email'); }
+    else if (S.at === 'lock' && /^\d$/.test(e.key)) digit(e.key); else if (S.at === 'lock' && e.key === 'Backspace') act('del');
+  });
+  setInterval(() => { if (!hf.paused && S.copy >= 0 && S.copy < 100) { S.copy++; bar(); } }, 700);
+  if (hf.preview) { S.wifi = 'Home 5G'; const seq = ['old', 'match', 'account', 'lock', 'done', 'hello', 'wifi']; let i = 0; S.at = 'old'; S.past = ['wifi']; S.lock = true; S.who = 'maya.lind@example.com'; draw(0); setInterval(() => { if (hf.paused) return; i = (i + 1) % seq.length; S.at = seq[i]; draw(1); }, 2600); } else draw(0);
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

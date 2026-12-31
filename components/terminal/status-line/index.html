@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status line</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface-2); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .try button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; cursor: pointer; }
+  .try button:hover { border-color: var(--text-muted); } .try button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .try .gap { width: 14px; } [data-preview] .try { display: none; } @media (max-width: 600px) { .try { padding: 8px 12px; } .try button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<div id="size" style="flex:1;min-height:0;display:flex;width:100%;margin:0 auto">
+<!-- handfeel:component:start -->
+<style>
+  .stl { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 16px/26px var(--font-mono); font-variant-ligatures: none; }
+  .stl-ed { position: relative; flex: 1; min-height: 0; display: flex; overflow: hidden; }
+  .stl-no { flex: none; width: 6ch; padding: 10px 2ch 0 0; box-sizing: border-box; text-align: right; color: var(--text-muted); white-space: pre; overflow: hidden; } .stl-no .bad { color: var(--bad); font-weight: 700; } .stl-no b { color: var(--text); }
+  .stl-now { position: absolute; left: 0; right: 0; height: 26px; background: color-mix(in srgb, var(--accent) 12%, transparent); pointer-events: none; }
+  .stl-ed textarea { position: relative; flex: 1; min-width: 0; margin: 0; padding: 10px 12px 10px 0; border: 0; border-radius: 0; outline: 0; resize: none; background: none; color: inherit; font: inherit; white-space: pre; overflow: auto; caret-color: var(--accent); scrollbar-width: thin; }
+  /* The line itself: one bar, what you are in at the left, where you are at the right. */
+  .stl-bar { flex: none; display: flex; align-items: center; height: 36px; overflow: hidden; background: var(--surface-2); border-top: 1px solid var(--border); white-space: pre; }
+  .stl-bar > * { flex: none; padding: 0 1ch; } .stl-bar button { height: 100%; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; } .stl-bar button:hover { background: var(--border); } .stl-bar button:focus-visible { outline-offset: -3px; }
+  .stl-bar .stl-mode { min-width: 11ch; background: var(--text); color: var(--bg); font-weight: 700; text-align: center; } .stl-mode[data-m=EDITING] { background: var(--good) !important; } .stl-mode[data-m=SELECTING] { background: var(--info) !important; } .stl-bar .stl-mode:hover { filter: brightness(1.1); }
+  .stl-file { flex: 0 1 auto !important; min-width: 8ch; overflow: hidden; text-overflow: ellipsis; font-weight: 700; } .stl-chg { color: var(--warn); font-weight: 700; } .stl-msg { flex: 0 1 auto !important; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .stl-gap { flex: 1 !important; padding: 0 !important; }
+  .stl-bad { color: var(--bad) !important; font-weight: 700 !important; } .stl-soft { color: var(--text-muted); }
+  .stl-ask { display: flex; flex: 1 1 auto !important; } .stl-ask input { width: 8ch; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; caret-color: var(--accent); }
+  @media (max-width: 600px) { .stl { font-size: 14px; } .stl-bar { height: 44px; } }
+</style>
+<main class="stl" id="stl">
+  <div class="stl-ed"><div class="stl-now" id="now"></div><div class="stl-no" id="no" aria-hidden="true"></div><textarea id="ed" aria-label="Text of the file" autocomplete="off" autocapitalize="off" spellcheck="false" wrap="off"></textarea></div>
+  <div class="stl-bar" id="bar" role="group" aria-label="Status"></div>
+</main>
+<!-- handfeel:component:end -->
+</div>
+<div class="try"><span>File</span> <button data-f="0">Price list</button><button data-f="1">Locked file, long name</button><span class="gap"></span><span>Terminal</span> <button data-w="">Wide</button><button data-w="600px">Medium</button><button data-w="400px">Narrow</button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), ed = $('ed'), esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const GOODS = ['Espresso beans 1 kg', 'Oat milk 1 litre', 'Green tea 50 bags', 'Paper cups 100', 'Brown sugar 2 kg', 'Cocoa 500 g', 'Honey 250 g', 'Napkins 200', 'Filter papers 80', 'Lemonade 6 bottles'];
+  const csv = (n) => 'product,price,in stock\n' + Array.from({ length: n }, (_, i) => `${GOODS[i % 10]}${i > 9 ? ', box of ' + (Math.floor(i / 10) + 1) * 2 : ''}`.replace(', box', ' box') + `,${(3.9 + (i * 47) % 61 / 2).toFixed(2)},${(i * 13) % 90}`).join('\n');
+  const files = [{ name: 'price-list.csv', branch: 'new-prices', text: csv(38).replace('Paper cups 100,', 'Paper cups 100,free ').replace(/(Honey 250 g box of 4,[\d.]+),\d+/, '$1') }, { name: 'signed-price-agreement-featherstonehaugh-wojciechowska-and-partners-2026.csv', branch: 'main', lock: true, text: csv(12) }];
+  files.forEach((f) => { f.saved = f.text; f.at = 0; }); files[0].at = files[0].text.indexOf('Green tea');
+  let f = files[0], editing = false, msg = null, asking = false, timer = 0, LH = 26;
+  /* A row is wrong when it has no price, or not three parts. */
+  const wrong = () => ed.value.split('\n').flatMap((l, i) => { const p = l.split(','); return i && l.trim() && (p.length !== 3 || !/^\d+(\.\d\d)?$/.test(p[1].trim())) ? [{ line: i, why: p.length !== 3 ? `Line ${i + 1} needs three parts: product, price, in stock` : `Line ${i + 1}: "${p[1]}" is not a price` }] : []; });
+  function place() { const a = ed.selectionDirection === 'backward' ? ed.selectionStart : ed.selectionEnd, up = ed.value.slice(0, a); const line = up.split('\n').length - 1; return { line, col: a - up.lastIndexOf('\n'), lines: ed.value.split('\n').length, sel: ed.selectionEnd - ed.selectionStart }; }
+  const tell = (t, bad) => { msg = { t, bad }; clearTimeout(timer); timer = setTimeout(() => { msg = null; bar(); }, 4000); if (!hf.preview) hf.announce(t); bar(); };
+  function bar() {
+    if (asking) return; const p = place(), bad = wrong(), mode = p.sel ? 'SELECTING' : editing ? 'EDITING' : 'READING', changed = ed.value !== f.saved, held = document.activeElement?.closest?.('.stl-bar') ? document.activeElement.dataset.k : '';
+    /* rank: 1 stays longest. The others go one by one until the line fits. */
+    let parts = [[1, `<button class="stl-mode" data-k="mode" data-m="${mode}" title="Switch between reading and editing">${mode}</button>`],
+      [1, msg ? `<span class="stl-msg${msg.bad ? ' stl-bad' : ''}">${esc(msg.t)}</span>` : `<span class="stl-file" title="${esc(f.name)}">${esc(f.name)}</span>`],
+      msg ? 0 : f.lock ? [2, '<span class="stl-soft">locked</span>'] : changed && [2, '<button class="stl-chg" data-k="save" title="Save (Ctrl+S)">not saved</button>'],
+      [0, '<span class="stl-gap"></span>'],
+      bad.length && [4, `<button class="stl-bad" data-k="next" title="Go to the next one (F8)">${bad.length} ${bad.length === 1 ? 'problem' : 'problems'}</button>`],
+      [6, `<span class="stl-soft" title="Branch">on ${f.branch}</span>`],
+      [3, `<button data-k="goto" title="Go to a line (Ctrl+G)">${p.sel ? `${p.sel} selected` : `line ${p.line + 1}${$('bar').clientWidth < 700 ? '' : `, column ${p.col}`}`}</button>`],
+      [5, `<span class="stl-soft">${p.lines < 2 || p.line === p.lines - 1 ? 'end' : !p.line ? 'top' : Math.round(p.line / (p.lines - 1) * 100) + '%'}</span>`]].filter(Boolean);
+    const b = $('bar'); for (;;) { b.innerHTML = parts.map((x) => x[1]).join(''); const n = b.querySelector('.stl-file, .stl-msg'), tight = n.scrollWidth > n.clientWidth + 1 && n.clientWidth < 170, top = Math.max(...parts.map((x) => x[0])); if ((b.scrollWidth <= b.clientWidth && !tight) || top < 2) break; parts = parts.filter((x) => x[0] !== top); }
+    if (held) b.querySelector(`[data-k=${held}]`)?.focus({ preventScroll: true });
+  }
+  function draw() { const p = place(), bad = new Map(wrong().map((x) => [x.line, 1])); $('no').innerHTML = Array.from({ length: p.lines }, (_, i) => bad.has(i) ? `<span class="bad">! ${i + 1}</span>` : i === p.line ? `<b>${i + 1}</b>` : i + 1).join('\n') + '\n\n\n'; sync(); bar(); }
+  function sync() { $('no').scrollTop = ed.scrollTop; $('now').style.top = 10 + place().line * LH - ed.scrollTop + 'px'; }
+  function go(line, len) { const l = ed.value.split('\n'); line = Math.max(0, Math.min(l.length - 1, line)); const at = l.slice(0, line).join('\n').length + (line ? 1 : 0); ed.setSelectionRange(at, at); msg = null; const y = line * LH; if (y < ed.scrollTop + LH || y > ed.scrollTop + ed.clientHeight - 3 * LH) ed.scrollTop = y - ed.clientHeight / 2; draw(); }
+  function mode(on) { if (on && f.lock) return tell('This file is locked. You can only read it.', true); editing = on; const a = ed.selectionEnd; ed.setSelectionRange(a, a); msg = null; draw(); if (!hf.preview) hf.announce(on ? 'Editing' : 'Reading'); }
+  function save() { if (f.lock) return tell('This file is locked. Nothing to save.', true); if (ed.value === f.saved) return tell('Nothing new to save'); f.saved = ed.value; const n = wrong().length; tell(n ? `Saved, with ${n} ${n === 1 ? 'problem' : 'problems'}` : 'Saved'); }
+  function next() { const bad = wrong(); if (!bad.length) return tell('No problems'); const n = bad.find((x) => x.line > place().line) || bad[0]; go(n.line); tell(n.why, true); focus(); }
+  const focus = () => { if (!hf.preview) ed.focus({ preventScroll: true }); };
+  function ask() { asking = true; $('bar').innerHTML = `<label class="stl-ask">Go to line (1 to ${place().lines}): <input inputmode="numeric" autocomplete="off"></label><span class="stl-soft">Enter go   Esc back</span>`; $('bar').querySelector('input').focus(); }
+  function answer(ok) { const v = $('bar').querySelector('input').value.trim(); asking = false; if (ok && /^\d+$/.test(v) && +v) go(+v - 1); else if (ok && v) { tell(`"${v}" is not a line number`, true); } else bar(); focus(); }
+  addEventListener('keydown', (e) => {
+    if (e.target.closest?.('.try')) return; const c = (e.ctrlKey || e.metaKey) && !e.altKey, k = e.key.toLowerCase();
+    if (asking) { if (k === 'enter' || k === 'escape') { e.preventDefault(); answer(k === 'enter'); } return; }
+    if (c && k === 's') { e.preventDefault(); return save(); } if (c && k === 'g') { e.preventDefault(); return ask(); } if (k === 'f8') { e.preventDefault(); return next(); }
+    if (k === 'escape') { e.preventDefault(); return mode(false); }
+    if (editing || c || e.altKey || e.target.closest?.('.stl-bar')) return;
+    if (k === 'i' || k === 'enter') { e.preventDefault(); mode(true); } else if (e.key.length === 1 || k === 'backspace' || k === 'delete') { e.preventDefault(); tell(f.lock ? 'This file is locked. You can only read it.' : 'You are reading. Press i to edit', f.lock); }
+  });
+  ed.addEventListener('beforeinput', (e) => { if (!editing) { e.preventDefault(); tell(f.lock ? 'This file is locked. You can only read it.' : 'You are reading. Press i to edit', f.lock); } });
+  ed.addEventListener('input', () => { msg = null; draw(); }); ed.addEventListener('scroll', sync); document.addEventListener('selectionchange', () => { if (document.activeElement === ed) draw(); }); ed.addEventListener('select', draw);
+  $('bar').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; ({ mode: () => { mode(!editing); }, save, next, goto: ask })[b.dataset.k](); if (e.detail && !asking) focus(); });
+  $('bar').addEventListener('focusout', (e) => { if (asking && e.target.tagName === 'INPUT') setTimeout(() => { if (asking && !$('bar').contains(document.activeElement)) { asking = false; bar(); } }); });
+  function load(i) { f.text = ed.value; f.at = ed.selectionEnd; f = files[i]; ed.value = f.text; editing = false; msg = null; asking = false; ed.setSelectionRange(f.at, f.at); ed.scrollTop = 0; draw(); document.querySelectorAll('[data-f]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.f === String(i))); }
+  document.querySelectorAll('[data-f]').forEach((b) => b.onclick = (e) => { load(+b.dataset.f); if (e.detail) focus(); });
+  const wide = (w) => { $('size').style.width = w || '100%'; document.querySelectorAll('[data-w]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.w === w)); };
+  document.querySelectorAll('[data-w]').forEach((b) => b.onclick = (e) => { wide(b.dataset.w); if (e.detail) focus(); });
+  new ResizeObserver(() => { bar(); sync(); }).observe($('stl'));
+  ed.value = f.text; ed.setSelectionRange(f.at, f.at); wide(''); load(0); ed.scrollTop = 0; focus();
+  if (hf.preview) { const go2 = [() => mode(true), () => { ed.value = ed.value.replace('free ', ''); go(4); }, () => save(), () => mode(false), next, () => { ed.value = ed.value.replace(/(Paper cups 100,)/, '$1free '); f.saved = ed.value; go(3); }]; editing = false; let i = 0; draw(); setInterval(() => { if (!hf.paused) go2[i++ % go2.length](); }, 1900); }
+})();
+</script>
+</body>
+</html>

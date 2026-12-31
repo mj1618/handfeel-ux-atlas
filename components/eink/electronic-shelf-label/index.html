@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electronic shelf label</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; }
+  /* The shelf edge the label hangs on, and the office that sends the price. */
+  .shelf { min-height: 0; display: grid; place-items: center; padding: 0 24px; background: linear-gradient(var(--surface-2) 0 12%, var(--border) 12% 88%, var(--surface-2) 88%); }
+  .stand-in { padding: 12px 24px 20px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); }
+  .stand-in p { margin: 0 0 6px; font-size: 16px; line-height: 22px; } .stand-in div + p { margin-top: 12px; }
+  .stand-in div { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+  .stand-in button { min-height: 48px; padding: 4px 6px; border: 2px dashed var(--text-muted); border-radius: 10px; background: var(--surface); font-size: 16px; line-height: 20px; font-weight: 600; cursor: pointer; }
+  .stand-in button[aria-pressed=true] { border: 2px solid var(--text); background: var(--text); color: var(--bg); }
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<div class="shelf">
+<!-- handfeel:component:start -->
+<style>
+  /* Three inks: text, paper and one red. No greys, no shadows inside, no motion: the panel cannot do them. */
+  .esl { width: 100%; max-width: 552px; aspect-ratio: 296 / 160; padding: 14px; border-radius: 16px; background: var(--surface-2); box-shadow: var(--shadow); container-type: inline-size; }
+  .esl-ink { position: relative; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; background: var(--surface); color: var(--text); font-variant-numeric: tabular-nums lining-nums; }
+  .esl-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 2.2cqi 3cqi 0; font-size: 4.9cqi; line-height: 5.8cqi; font-weight: 700; overflow-wrap: anywhere; }
+  .esl-flag { padding: 1.2cqi 3cqi; background: var(--bad); color: var(--bg); font-size: 5.4cqi; line-height: 6.4cqi; font-weight: 800; }
+  .esl-ink.is-flag { grid-template-rows: auto auto minmax(0, 1fr) auto; } .is-flag .esl-name { margin-top: 1.4cqi; -webkit-line-clamp: 1; }
+  .esl-mid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2cqi; padding: 0 3cqi; }
+  .esl-price { justify-self: end; display: flex; align-items: flex-start; font-weight: 800; letter-spacing: -.05em; font-size: 25cqi; line-height: 1; } .esl-price sup { font-size: .46em; line-height: 1.15; letter-spacing: -.03em; vertical-align: 0; } .esl-price sup:first-child { margin-right: .06em; font-size: .4em; }
+  .esl-price.is-long { font-size: 20cqi; } .is-flag .esl-price { font-size: 23cqi; color: var(--bad); } .is-flag .esl-price.is-long { font-size: 17cqi; }
+  .is-tight .esl-name { -webkit-line-clamp: 2; font-size: 4.2cqi; line-height: 4.9cqi; } .is-tight .esl-price { font-size: 19cqi; }
+  .esl-side { font-size: 4.3cqi; line-height: 5.6cqi; font-weight: 600; } .esl-side s { text-decoration-thickness: .5cqi; } .esl-side span { display: block; } .esl-side b { font-size: 4.9cqi; }
+  .esl-foot { display: flex; justify-content: space-between; align-items: center; gap: 3cqi; margin: 0 3cqi; padding: 1.3cqi 0 1.8cqi; border-top: 2px solid var(--text); font-size: 3.4cqi; line-height: 4.4cqi; font-weight: 500; } .esl-foot svg { flex: none; width: 27cqi; height: 6.4cqi; fill: var(--text); }
+  .esl-out { font-size: 10cqi; line-height: 11cqi; font-weight: 800; letter-spacing: -.03em; text-align: right; }
+  /* The panel turns black and back once while it changes. */
+  .esl-blink { position: absolute; inset: 0; background: var(--text); } .esl-blink[hidden] { display: none; }
+</style>
+<article class="esl" aria-label="Shelf label"><div class="esl-ink" id="esl"></div></article>
+<script>
+(() => {
+  const ink = document.getElementById('esl'); let blink = 0;
+  const fix = (v) => v.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), money = (v) => '$' + fix(v);
+  /* Stripes that look like a barcode. Use the real code of the product, and test it with a scanner. */
+  const bars = (code) => { let x = 0, d = ''; for (const c of '9' + code + '9') for (const w of [[1, 2], [2, 1], [1, 1], [3, 1], [1, 3]][c % 5].concat(+c > 4 ? [1, 2] : [2, 2]).reduce((a, n, i) => (i % 2 ? a[a.length - 1].push(n) : a.push([n]), a), [])) { d += `M${x} 0h${w[0]}v20h-${w[0]}z`; x += w[0] + w[1]; } return `<svg viewBox="0 0 ${x} 20" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`; };
+  function label(p) {
+    const now = p.kind === 'offer' || p.kind === 'member' ? p.low : p.price, [a, b] = fix(now).split('.'), flag = { offer: `Offer, save ${money(p.price - p.low)}`, member: 'Members’ price' }[p.kind], per = p.per ? `${money(now / p.size)} ${p.per}` : '';
+    ink.className = 'esl-ink' + (flag ? ' is-flag' : '') + (flag && p.name.length > 40 ? ' is-tight' : '');
+    /* A label that sells nothing must not show a price that somebody could plan with. */
+    const mid = p.kind === 'out' ? `<div class="esl-side"><b>${p.back}</b></div><div class="esl-out">Sold out</div>`
+      : `<div class="esl-side">${p.kind === 'offer' ? `<span>Was <s>${money(p.price)}</s></span>` : p.kind === 'member' ? `<span>Without card <b>${money(p.price)}</b></span>` : ''}${per ? `<span>${per}</span>` : ''}</div><div class="esl-price ${a.length > 2 ? 'is-long' : ''}" role="text" aria-label="${money(now)}"><sup>$</sup>${a}<sup>${b}</sup></div>`;
+    ink.innerHTML = `${flag ? `<div class="esl-flag">${flag}</div>` : ''}<div class="esl-name" title="${p.name}">${p.name}</div><div class="esl-mid">${mid}</div><div class="esl-foot"><span>${p.kind === 'offer' ? 'Until Sunday 10 January' : p.kind === 'member' ? 'Show your card or app at the till' : p.pack}</span>${bars(p.code)}</div><div class="esl-blink" hidden></div>`;
+    return `${flag ? flag + '. ' : ''}${p.name}. ${p.kind === 'out' ? 'Sold out. ' + p.back : `${money(now)}. ${per}`}`;
+  }
+  /* A new price arrives by radio. The old one stays readable until the moment it changes: never an empty label. */
+  document.addEventListener('esl-price', ({ detail: p }) => { clearTimeout(blink); if (!ink.innerHTML || hf.reducedMotion) { label(p); return; } ink.querySelector('.esl-blink').hidden = false; blink = setTimeout(() => { const say = label(p); if (!hf.preview) hf.announce(say); }, 260); });
+})();
+</script>
+<!-- handfeel:component:end -->
+</div>
+<aside class="stand-in" aria-label="Stand-in for the office that sends the prices">
+  <p>The shop sends to this label</p>
+  <div id="kind"><button type="button" data-v="plain" aria-pressed="false">Price</button><button type="button" data-v="offer" aria-pressed="true">Offer</button><button type="button" data-v="member" aria-pressed="false">Members’ price</button><button type="button" data-v="out" aria-pressed="false">Sold out</button></div>
+  <p>Product</p>
+  <div id="item"><button type="button" data-v="0" aria-pressed="true">Coffee</button><button type="button" data-v="1" aria-pressed="false">Long name</button><button type="button" data-v="2" aria-pressed="false">Over $1,000</button></div>
+</aside>
+<script>
+  { const ITEMS = [{ name: 'Ground coffee, medium roast', pack: '500 g', price: 11.5, low: 8.9, size: 5, per: 'per 100 g', code: '930061', back: 'Back on Thursday' }, { name: 'Organic wholegrain breakfast cereal with almonds, honey and dried cranberries', pack: '750 g', price: 7.2, low: 5.75, size: 7.5, per: 'per 100 g', code: '930274', back: 'Back tomorrow' }, { name: 'Washing machine 9 kg, front loader', pack: 'Delivery on request', price: 1249, low: 1099, code: '930885', back: 'Order it at the desk' }];
+    let kind = 'offer', item = 0; const send = () => document.dispatchEvent(new CustomEvent('esl-price', { detail: { ...ITEMS[item], kind } }));
+    for (const g of ['kind', 'item']) document.getElementById(g).onclick = (e) => { const b = e.target.closest('button'); if (!b) return; b.parentElement.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); if (g === 'kind') kind = b.dataset.v; else item = +b.dataset.v; send(); };
+    send();
+    if (hf.preview && !hf.reducedMotion) { let n = 1, loop; const run = () => { clearInterval(loop); loop = setInterval(() => { kind = ['plain', 'offer'][n++ % 2 ? 0 : 1]; send(); }, 4500); }; hf.on('pause', () => clearInterval(loop)); hf.on('resume', run); if (!hf.paused) run(); } }
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel check-in kiosk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .hck { position: relative; height: 100%; min-height: 960px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 28px; line-height: 38px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .hck h1, .hck h2, .hck p, .hck ul, .hck ol { margin: 0; padding: 0; list-style: none; } .hck h1:focus { outline: 0; } .hck p { text-wrap: pretty; }
+  .hck button { margin: 0; padding: 0 16px; border: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; } .hck :focus-visible { outline: 6px solid var(--accent); outline-offset: 4px; } .hck button:active { filter: brightness(.93); }
+  .hck-v { height: 100%; display: flex; flex-direction: column; gap: 26px; padding: 50px 40px 36px; } .hck-fill { flex: 1; min-height: 0; } .hck-sub { margin-top: 12px !important; font-size: 31px; line-height: 41px; color: var(--text-muted); }
+  .hck .main { width: 100%; min-height: 124px; padding: 12px 28px; background: var(--accent); color: var(--on-accent); font-size: 40px; line-height: 46px; font-weight: 700; } .hck .side { width: 100%; min-height: 96px; padding: 10px 24px; box-shadow: inset 0 0 0 3px var(--border); background: var(--surface); font-size: 31px; line-height: 38px; font-weight: 650; }
+  .hck-stack { display: grid; gap: 16px; } .hck .low { margin-top: auto; } .hck .low + .hck-foot { margin-top: 0; } .hck-foot { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 16px; margin-top: auto; } .hck-foot button { min-height: 80px; font-size: 27px; font-weight: 650; color: var(--text); box-shadow: inset 0 0 0 3px var(--border); }
+  .hck-key { display: grid; gap: 12px; } .hck-key button { padding: 0; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); font-size: 40px; font-weight: 650; } .hck-key button.on { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+  .hck-box { display: flex; justify-content: center; gap: 12px; } .hck-box i { display: grid; place-items: center; width: 84px; height: 104px; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); font-style: normal; font-size: 54px; font-weight: 700; } .hck-box i.at { box-shadow: inset 0 0 0 5px var(--accent); }
+  .hck-err { min-height: 40px; color: var(--bad); font-weight: 650; text-align: center; }
+  .hck-over { position: absolute; inset: 0; z-index: 5; display: grid; align-content: center; justify-items: center; gap: 22px; padding: 56px; text-align: center; background: var(--bg); font-size: 34px; line-height: 44px; } .hck-over[hidden] { display: none; } .hck-over strong { font-size: 62px; line-height: 70px; } .hck-over b { font-size: 160px; line-height: 170px; }
+  .hck { --serif: Georgia, "Iowan Old Style", "Times New Roman", serif; } .hck h1 { font: 400 60px/68px var(--serif); letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; }
+  .hck button, .hck-box i { border-radius: 8px; } .hck .main { min-height: 116px; font-size: 36px; }
+  .hck-steps { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; font-size: 24px; line-height: 30px; color: var(--text-muted); } .hck-steps li { padding-top: 14px; border-top: 6px solid var(--border); } .hck-steps .was { border-color: var(--accent); } .hck-steps .now { border-color: var(--accent); color: var(--text); font-weight: 700; }
+  .hck-pic { flex: 1; min-height: 0; width: 100%; background: var(--surface) !important; box-shadow: inset 0 0 0 2px var(--border); overflow: hidden; } .hck-pic svg { display: block; width: 100%; height: 100%; } .hck .hck-pic { padding: 0; }
+  .hck-in { animation: hck-in 3s var(--ease-out) infinite; } @keyframes hck-in { 0% { transform: translateY(-70px); } 40%, 88% { transform: none; } } .hck-beam { animation: hck-beam 1s ease-in-out infinite alternate; } @keyframes hck-beam { from { transform: translateX(-120px); } to { transform: translateX(120px); } }
+  .hck-pad { flex: 1; grid-template-columns: repeat(3, 1fr); } .hck-pad .w { font-size: 28px; }
+  .hck-stay { border-top: 2px solid var(--border); } .hck-stay li { display: grid; grid-template-columns: 190px 1fr; padding: 24px 0; border-bottom: 2px solid var(--border); font-size: 32px; line-height: 42px; } .hck-stay small { font-size: 26px; color: var(--text-muted); } .hck-stay b { font-weight: 650; } .hck-stay .sum { font-size: 40px; line-height: 48px; }
+  .hck-sign { position: relative; flex: 1; min-height: 240px; background: #fff; color: #14181b; border-radius: 8px; box-shadow: inset 0 0 0 3px var(--border); touch-action: none; cursor: crosshair; } .hck-sign svg { position: absolute; inset: 0; width: 100%; height: 100%; } .hck-sign::after { content: ""; position: absolute; left: 60px; right: 60px; bottom: 74px; border-bottom: 3px solid #9aa3a8; } .hck-sign span { position: absolute; left: 60px; bottom: 24px; color: #566066; font-size: 26px; } .hck-sign em { position: absolute; left: 60px; right: 60px; bottom: 86px; font: italic 400 56px/64px var(--serif); overflow-wrap: anywhere; } .hck-sign button { position: absolute; right: 20px; top: 20px; min-width: 130px; height: 68px; color: #14181b; box-shadow: inset 0 0 0 3px #9aa3a8; font-weight: 650; font-size: 26px; }
+  .hck-many { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-height: 420px; } .hck-many button { display: grid; align-content: center; justify-items: center; gap: 22px; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); font-size: 40px; font-weight: 700; } .hck-many svg { width: 200px; height: 130px; }
+  .hck-room { font: 400 200px/250px var(--serif); letter-spacing: -.05em; } .hck-out { flex: 1; min-height: 0; width: 100%; } .hck-card { animation: hck-card 900ms var(--ease-out) both; } @keyframes hck-card { from { transform: translateY(-120px); } }
+  @media (prefers-reduced-motion: reduce) { .hck *, .hck *::before { animation: none !important; transition: none !important; } }
+</style>
+<main class="hck" id="hck">
+  <div class="hck-v" id="hck-s"></div>
+  <div class="hck-over" id="hck-over" role="alertdialog" aria-labelledby="hck-ot" hidden><strong id="hck-ot">Are you still there?</strong><span>Touch the screen to carry on.</span><b id="hck-n"></b><button type="button" class="main">Yes, carry on</button></div>
+</main>
+<script>
+(() => {
+  /* The surname is short on the screen: people stand behind you. */
+  const BOOK = {
+    204718: { who: 'Erik L.', sign: 'Erik Lindqvist', room: 'Double room, harbour side', nights: '2 nights', until: 'Sunday, 11:00 am', adults: 2, no: 412, way: '4th floor. The elevator is behind you, on the left.', bill: [['2 nights', 298], ['City tax', 12]] },
+    305116: { who: 'Amara N.', sign: 'Amara Nwosu', room: 'Single room, courtyard', nights: '1 night', until: 'Saturday, 11:00 am', adults: 1, no: 118, wait: '3:00 pm', bill: [] },
+    417220: { who: 'Maximilian-Alexander F.', sign: 'Maximilian-Alexander Featherstonehaugh', room: 'Family room with two double beds and a cot', nights: '14 nights', until: 'Friday 15 January, 11:00 am', adults: 1, no: 1207, way: '12th floor. The elevator is behind you, on the left.', hard: 1, bill: [['14 nights', 2086], ['City tax', 84]] }
+  };
+  function fresh() { return { no: '', err: '', bk: null, ids: 0, ink: [], typed: false, blur: false, bad: false, paid: false, keys: 1 }; }
+  const usd = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2 }), sum = () => S.bk.bill.reduce((a, [, n]) => a + n, 0), signed = () => S.typed || S.ink.join('').length > 160;
+  const STEPS = ['Booking', 'ID', 'Sign', 'Pay', 'Key'], steps = (n) => `<ol class="hck-steps" aria-label="Step ${n + 1} of 5">${STEPS.map((t, i) => `<li class="${i < n ? 'was' : i === n ? 'now' : ''}"${i === n ? ' aria-current="step"' : ''}>${t}</li>`).join('')}</ol>`;
+  const g = 'fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"';
+  const CODE = `<svg viewBox="0 0 640 400" aria-hidden="true"><g class="hck-in"><rect x="240" y="20" width="160" height="250" rx="24" fill="var(--text)"/><rect x="252" y="32" width="136" height="226" rx="14" fill="#fff"/><path fill="#14181b" fill-rule="evenodd" d="M275 95h36v36h-36zm8 8v20h20v-20zM329 95h36v36h-36zm8 8v20h20v-20zM275 149h36v36h-36zm8 8v20h20v-20zM329 149h14v14h-14zM351 163h14v22h-14zM329 175h14v10h-14z"/></g><path d="M170 330h300l30 50H140z" fill="var(--accent)"/><path d="M200 330l40-44M440 330l-40-44" ${g} stroke="var(--accent)" opacity=".5"/></svg>`;
+  const GLASS = (scan) => `<svg viewBox="0 0 640 400" aria-hidden="true"><path d="M90 300h460l50 70H40z" fill="var(--surface-2)" stroke="var(--border)" stroke-width="4"/><path d="M190 312h260l22 44H168z" fill="color-mix(in oklab, var(--accent) 30%, var(--surface))"/><g class="${scan ? '' : 'hck-in'}" transform="${scan ? 'translate(0 40)' : ''}"><rect x="200" y="90" width="240" height="160" rx="16" fill="var(--surface)" stroke="var(--text)" stroke-width="7"/><circle cx="262" cy="150" r="22" fill="var(--text)"/><path d="M226 212c0-46 72-46 72 0z" fill="var(--text)"/><path d="M326 140h84M326 170h84M326 200h52" ${g}/></g>${scan ? `<path class="hck-beam" d="M320 300v66" stroke="var(--accent)" stroke-width="16" stroke-linecap="round"/>` : `<path d="M500 130v90m-26-26l26 30 26-30" ${g} stroke="var(--accent)"/>`}</svg>`;
+  const CARD = `<svg viewBox="0 0 640 400" aria-hidden="true"><rect x="210" y="180" width="220" height="200" rx="26" fill="var(--text)"/><rect x="236" y="206" width="168" height="70" rx="10" fill="var(--bg)"/><path d="M296 252c14-12 34-12 48 0M308 266c8-6 16-6 24 0M284 238c22-20 50-20 72 0" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/><g class="hck-in"><rect x="200" y="50" width="240" height="140" rx="16" fill="var(--accent)"/><path d="M200 88h240" stroke="var(--on-accent)" stroke-width="22"/><path d="M226 160h70" stroke="var(--on-accent)" stroke-width="10" stroke-linecap="round"/></g></svg>`;
+  const kc = (x, y) => `<g transform="translate(${x} ${y})"><rect width="130" height="82" rx="10" fill="var(--accent)"/><circle cx="34" cy="41" r="13" fill="none" stroke="var(--on-accent)" stroke-width="6"/><path d="M47 41h54v14M84 41v10" fill="none" stroke="var(--on-accent)" stroke-width="6" stroke-linecap="round"/></g>`;
+  const VIEW = {
+    start: () => `${head('Welcome to Harbour House', 'To check in, hold the code from your email under the reader.')}<button type="button" class="hck-pic" data-a="scan" aria-label="Hold your code under the reader">${CODE}</button><div class="hck-stack">${b('type', 'Type my booking number', 'main')}</div>${foot(['nobook', 'I have no booking'], ['help', 'Get help'])}`,
+    type: () => `${steps(0)}${head('Your booking number', 'Six numbers, at the top of your email')}${boxes(S.no, 6)}<p class="hck-err" role="alert">${S.err}</p><div class="hck-key hck-pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => b(`n:${n}`, n)).join('')}<span></span>${b('n:0', 0)}${b('del', 'Delete', 'w')}</div>${foot(...BH)}`,
+    stay: () => { const k = S.bk; return `${steps(0)}${head(`Hello ${k.who}`, 'Is this your stay?')}<ul class="hck-stay"><li><small>Room</small><b>${k.room}</b></li><li><small>How long</small><b>${k.nights}</b></li><li><small>Leave by</small><b>${k.until}</b></li><li><small>Guests</small><b>${k.adults === 1 ? '1 adult' : k.adults + ' adults'}</b></li></ul><div class="low">${b('mine', 'Yes, check in', 'main')}</div>${foot(['home', 'Not my stay'], ['help', 'Something is wrong'])}`; },
+    id: () => `${steps(1)}${head(S.ids ? 'Now the ID of guest 2' : S.bk.adults > 1 ? 'Put the ID of guest 1 on the glass' : 'Put your ID on the glass', 'Passport or ID card, photo side down')}<button type="button" class="hck-pic" data-a="idcard" aria-label="Put the ID on the glass">${GLASS(false)}</button><p class="hck-err" role="alert">${S.err}</p>${S.ids ? b('later', 'Guest 2 comes later', 'side') : ''}${foot(...BH)}`,
+    read: () => `${steps(1)}${head('Reading…', 'Leave it on the glass')}<div class="hck-pic">${GLASS(true)}</div>`,
+    sign: () => `${steps(2)}${head('Please sign', 'You accept the house rules: no smoking, quiet after 10 pm, leave by 11:00 am.')}<div class="hck-sign" id="hck-sign"><svg aria-hidden="true"><path id="hck-ink" d="${S.ink.join('')}" ${g} stroke="#14181b"/></svg>${S.typed ? `<em>${S.bk.sign}</em>` : '<span>Write here with your finger</span>'}${b('clear', 'Clear', '', signed() ? '' : 'hidden')}</div><p class="hck-err" role="alert">${S.err}</p><div class="hck-stack">${b('accept', 'Accept and go on', 'main')}${S.typed ? '' : b('typed', 'Sign with my typed name', 'side')}</div>${foot(...BH)}`,
+    pay: () => `${steps(3)}${head(`${usd(sum())} to pay`, 'Hold your card on the reader below')}<button type="button" class="hck-pic" data-a="card" aria-label="Hold your card on the reader">${CARD}</button><p class="hck-err" role="alert">${S.err}</p><ul class="hck-stay">${S.bk.bill.map(([t, n]) => `<li style="grid-template-columns:1fr auto;padding:14px 0"><span>${t}</span><b>${usd(n)}</b></li>`).join('')}</ul>${foot(...BH)}`,
+    paying: () => `${steps(3)}${head('Asking your bank…', usd(sum()))}`,
+    keys: () => `${steps(4)}${head('How many keys?', S.paid ? 'Thank you, it is paid.' : 'Your stay is already paid.')}<div class="hck-many">${b('keys:1', `<svg viewBox="0 0 170 110" aria-hidden="true">${kc(20, 14)}</svg>1 key`)}${b('keys:2', `<svg viewBox="0 0 170 110" aria-hidden="true">${kc(0, 0)}<g stroke="var(--surface)" stroke-width="3">${kc(34, 26)}</g></svg>2 keys`)}</div>${foot(['help', 'Get help'])}`,
+    make: () => `${steps(4)}${head(S.keys > 1 ? 'Making your 2 keys…' : 'Making your key…', 'They come out below the screen')}`.replace('They come', S.keys > 1 ? 'They come' : 'It comes'),
+    key: () => { const k = S.bk; return `${steps(5)}<div>${head(S.keys > 1 ? 'Take your 2 keys. Your room is' : 'Take your key. Your room is')}<p class="hck-room">${k.no}</p><p class="hck-sub">${k.way}</p></div><svg class="hck-out" viewBox="0 0 640 260" aria-hidden="true"><defs><clipPath id="hck-c"><path d="M0 40h640v220H0z"/></clipPath></defs><g clip-path="url(#hck-c)"><g class="hck-card" transform-origin="320 40"><g transform="translate(${S.keys > 1 ? 176 : 226} 26) scale(1.45)">${kc(0, 0)}${S.keys > 1 ? `<g transform="translate(68 24)" stroke="var(--bg)" stroke-width="3">${kc(0, 0)}</g>` : ''}</g></g></g><rect x="150" y="20" width="340" height="24" rx="12" fill="var(--text)"/></svg><ul class="hck-stay"><li><small>Breakfast</small><b>7:00 to 10:00 am, ground floor</b></li></ul>${b('home', 'Done', 'side')}`; },
+    wait: () => `${steps(4)}${head('Your room is not ready yet', `It is being cleaned. It should be ready at ${S.bk.wait}.`)}<p style="font-size:32px;line-height:44px">Everything else is done. Reception, on your right, keeps your bags.</p><div class="hck-stack low">${b('text', 'Text me when it is ready', 'main')}${b('home', 'I will come back', 'side')}</div>${foot(['help', 'Get help'])}`,
+    texted: () => `${head('We will text you', `To the number that ends in 412. Then get your key here: no need to do all this again.`)}<div class="low">${b('home', 'Done', 'main')}</div>`,
+    nobook: () => `${head('Reception finds you a room', 'It is on your right, beside the stairs.')}<div class="hck-stack low">${b('home', 'OK', 'main')}${b('help', 'I need somebody to come here', 'side')}</div>`,
+    help: () => `${head('Somebody is coming', 'Please stay here. It takes about 2 minutes.')}<div class="low">${b('unhelp', 'I do not need help any more', 'side')}</div>`
+  };
+  const open = (n) => { S.no = String(n); S.bk = BOOK[n]; if (S.bk) { S.err = ''; go('stay'); } else { S.err = `We cannot find ${n}. Check your email.`; S.wrong = 1; view === 'type' ? draw(true) : go('type'); } };
+  const ENTER = { read: () => later(() => { if (S.bk.hard && !S.blur) { S.blur = true; S.err = 'We could not read it. Turn it over and try again.'; return go('id'); } S.err = ''; S.ids++; go(S.ids < S.bk.adults ? 'id' : 'sign'); }, 1500), paying: () => later(() => { if (S.bk.hard && !S.bad) { S.bad = true; S.err = 'Your bank said no. Nothing was charged. Try another card.'; return go('pay'); } S.err = ''; S.paid = true; go('keys'); }, 1300), make: () => later(() => go('key'), 1800), sign: ink };
+  const BACK = { type: () => home(), id: () => { S.ids = 0; S.err = ''; go('stay'); }, sign: () => { S.ids = 0; S.ink = []; S.typed = false; S.err = ''; go('id'); }, pay: () => { S.err = ''; go('sign'); } }, LEAVE = { start: Infinity, read: Infinity, paying: Infinity, make: Infinity, key: 30000, texted: 15000, nobook: 20000, help: 60000 };
+  const digit = (n) => { if (S.wrong || S.no.length > 5) { S.no = ''; S.wrong = 0; } S.err = ''; S.no += n; draw(true); if (S.no.length === 6) open(S.no); };
+  const ACT = { scan: () => open(204718), type: () => go('type'), n: digit, del: () => { S.no = S.no.slice(0, -1); S.err = ''; S.wrong = 0; draw(true); }, mine: () => go('id'), idcard: () => go('read'), later: () => { S.err = ''; go('sign'); }, clear: () => { S.ink = []; S.typed = false; S.err = ''; draw(true); ink(); }, typed: () => { S.typed = true; S.ink = []; S.err = ''; draw(true); $('.main').focus({ preventScroll: true }); },
+    accept: () => { if (!signed()) { S.err = 'Please sign in the white box first.'; draw(true); return ink(); } S.err = ''; go(S.bk.bill.length ? 'pay' : S.bk.wait ? 'wait' : 'keys'); }, card: () => go('paying'), keys: (n) => { S.keys = +n; go('make'); }, text: () => go('texted'), nobook: () => go('nobook') };
+  const KEY = { type: (k) => /^\d$/.test(k) ? (digit(k), true) : k === 'Backspace' && (ACT.del(), true) };
+  /* The signature: one path, a dot counts as nothing. */
+  function ink() {
+    const box = $('#hck-sign'); if (!box || S.typed) return; let pen = null; const at = (e) => { const r = box.getBoundingClientRect(); return `${Math.round(e.clientX - r.left)} ${Math.round(e.clientY - r.top)}`; }, show = () => { $('#hck-ink').setAttribute('d', S.ink.join('')); };
+    box.addEventListener('pointerdown', (e) => { if (e.target.closest('button') || pen !== null || e.button) return; pen = e.pointerId; box.setPointerCapture(pen); S.ink.push(`M${at(e)}l.1 0`); show(); });
+    box.addEventListener('pointermove', (e) => { if (e.pointerId !== pen) return; touched = performance.now(); S.ink.push(`L${at(e)}`); show(); });
+    const up = (e) => { if (e.pointerId !== pen) return; pen = null; box.querySelector('button').hidden = !signed(); box.querySelector('span')?.toggleAttribute('hidden', signed()); if (signed() && S.err) { S.err = ''; $('.hck-err').textContent = ''; } }; box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+  }
+  /* ---- One step at a time. VIEW draws a step, ENTER runs when it opens, BACK says where Back goes, LEAVE how long it may stand there untouched. ---- */
+  const root = document.getElementById('hck'), screen = document.getElementById('hck-s'), over = document.getElementById('hck-over'), $ = (s) => root.querySelector(s);
+  const b = (a, t, c = '', x = '') => `<button type="button" class="${c}" data-a="${a}" ${x}>${t}</button>`, head = (h, p = '') => `<header><h1 tabindex="-1">${h}</h1>${p ? `<p class="hck-sub">${p}</p>` : ''}</header>`;
+  const foot = (...l) => `<div class="hck-foot">${l.map(([a, t]) => b(a, t)).join('')}</div>`, BH = [['back', 'Back'], ['help', 'Get help']];
+  const boxes = (t, n) => `<div class="hck-box" role="img" aria-label="${t ? [...t].join(' ') : 'Nothing typed yet'}">${Array.from({ length: n }, (_, i) => `<i class="${i === t.length ? 'at' : ''}">${t[i] || ''}</i>`).join('')}</div>`;
+  let view = 'start', S = fresh(), born = 0, touched = performance.now(), left = 0, timers = [], from = 'start';
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  function draw(keep) {
+    const a = keep && document.activeElement?.dataset?.a; screen.innerHTML = VIEW[view](); if (hf.preview) return;
+    if (keep) { if (a) $(`[data-a="${a}"]`)?.focus({ preventScroll: true }); } else { $('h1')?.focus({ preventScroll: true }); hf.announce($('.hck-sub')?.textContent || ''); }
+  }
+  function go(v) { timers.forEach(clearTimeout); timers = []; if (v === 'help' && view !== 'help') from = view; view = v; born = touched = performance.now(); draw(); if (!hf.preview) ENTER[v]?.(); }
+  function home() { S = fresh(); hf.announce(''); go('start'); }
+  function act(a) { const [name, arg] = a.split(':'); if (name === 'back') { const t = BACK[view]; return typeof t === 'function' ? t() : t ? go(t) : home(); } if (name === 'help') return go('help'); if (name === 'home') return home(); if (name === 'unhelp') return go(from); ACT[name](arg); }
+  function stay() { left = 0; over.hidden = true; touched = born = performance.now(); $('h1')?.focus({ preventScroll: true }); }
+  /* A new step puts other buttons under the same finger, so the second half of a double tap does nothing. */
+  root.addEventListener('click', (e) => { if (left) return stay(); const t = e.target.closest('[data-a]'); if (t && !(e.detail && performance.now() - born < 350)) act(t.dataset.a); });
+  function move(x, y) {
+    const all = [...root.querySelectorAll('button, [tabindex="0"]')].filter((o) => o.offsetParent), a = document.activeElement; if (!all.includes(a)) return ($('.main') || all[0])?.focus();
+    const c = (o) => { const r = o.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, [ax, ay] = c(a); let best, far = 1e9;
+    for (const o of all) { const [ox, oy] = c(o), on = (ox - ax) * x + (oy - ay) * y, off = Math.abs((ox - ax) * y) + Math.abs((oy - ay) * x), d = on + off * 2; if (o !== a && on > 6 && d < far) { far = d; best = o; } } best?.focus();
+  }
+  addEventListener('keydown', (e) => {
+    touched = performance.now(); if (e.metaKey || e.ctrlKey || e.altKey) return; if (left) { e.preventDefault(); return stay(); }
+    if (KEY[view]?.(e.key)) return e.preventDefault();
+    if (e.key === 'Escape' && view !== 'start') { e.preventDefault(); return $('[data-a="back"]') ? act('back') : $('[data-a="unhelp"]') ? act('unhelp') : undefined; }
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); move(...d); }
+  });
+  addEventListener('pointerdown', () => { touched = performance.now(); }, true);
+  /* Somebody walked away: nothing about them waits for the next person. */
+  setInterval(() => {
+    if (hf.preview) return; if (hf.paused) { touched = performance.now(); return; } const n = document.getElementById('hck-n');
+    if (left) { if (--left) { n.textContent = left; return; } over.hidden = true; return home(); }
+    const max = view in LEAVE ? LEAVE[view] : 0; if (performance.now() - touched < (max || 40000)) return; if (max) return home();
+    left = 10; n.textContent = left; over.hidden = false; over.querySelector('button').focus({ preventScroll: true }); hf.announce('Are you still there? Touch the screen to carry on.');
+  }, 1000);
+  /* Gallery card: walks through the steps by itself. */
+  function play(list) { let i = 0; const step = () => { if (!hf.paused) { const [v, set] = list[i++ % list.length]; S = fresh(); set?.(); go(v); } if (!hf.reducedMotion) setTimeout(step, 3200); }; step(); }
+  const erik = () => { S.bk = BOOK[204718]; };
+  if (hf.preview) play([['key', erik], ['start'], ['stay', erik], ['id', erik], ['pay', erik]]); else go('start');
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

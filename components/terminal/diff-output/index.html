@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What changed</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .dfo.is-narrow { max-width: 480px; border-right: 1px dashed var(--border); }
+  .cases { display: flex; flex-wrap: wrap; gap: 6px 5px; align-items: center; padding: 10px 16px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .cases[hidden] { display: none; }
+  .cases span { margin-right: 4px; color: var(--text-muted); } .cases button + span { margin-left: 14px; }
+  .cases button { min-height: 32px; padding: 0 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); cursor: pointer; }
+  .cases button:hover { border-color: var(--text-muted); }
+  .cases button[aria-pressed=true] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dfo { display: flex; flex: 1; flex-direction: column; width: 100%; min-height: 0; background: var(--bg); color: var(--text); font: 16px/25px var(--font-mono); font-variant-ligatures: none; }
+  .dfo-out { flex: 1; min-height: 0; padding: 16px 0; overflow-y: auto; outline: 0; scrollbar-width: thin; }
+  .dfo-out > p { margin: 0; padding: 0 20px; } .dfo p i { color: var(--text-muted); font-style: normal; }
+  .dfo h2 { display: flex; gap: 14px; margin: 20px 0 6px; padding: 0 20px; font: inherit; font-weight: 700; } .dfo h2 span { min-width: 0; overflow-wrap: anywhere; }
+  .dfo h2 b { flex: none; } .dfo .plus { color: var(--good); } .dfo .minus { color: var(--bad); } .dfo h2 i { flex: none; color: var(--text-muted); font-style: normal; font-weight: 400; }
+  .dfo-l { display: grid; grid-template-columns: 5ch 3ch minmax(0, 1fr); padding: 0 20px 0 8px; }
+  .dfo-l > i, .dfo-l > b { user-select: none; -webkit-user-select: none; } .dfo-l > i { padding-right: 1ch; color: var(--text-muted); font-style: normal; text-align: right; } .dfo-l > b { text-align: center; }
+  .dfo-l > span { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .dfo-l.add { background: color-mix(in oklab, var(--good) 15%, var(--bg)); } .dfo-l.del { background: color-mix(in oklab, var(--bad) 14%, var(--bg)); }
+  .dfo-l.add > b { color: color-mix(in oklab, var(--good) 70%, var(--text)); } .dfo-l.del > b { color: color-mix(in oklab, var(--bad) 70%, var(--text)); } .dfo-l.add > i, .dfo-l.del > i { color: var(--text); }
+  .dfo ins, .dfo del { border-radius: 2px; color: var(--text); text-decoration: none; }
+  .dfo ins { background: color-mix(in oklab, var(--good) 31%, var(--bg)); } .dfo del { background: color-mix(in oklab, var(--bad) 31%, var(--bg)); }
+  .dfo.by-word .both del { text-decoration: line-through; } .dfo.by-word .both ins { text-decoration: underline; text-underline-offset: 4px; }
+  .dfo.is-side .dfo-pair { display: grid; grid-template-columns: 1fr 1fr; } .dfo.is-side .dfo-l { padding-right: 10px; } .dfo.is-side .dfo-pair > :last-child { border-left: 1px solid var(--border); }
+  .dfo-fold { display: block; width: 100%; padding: 0 20px 0 calc(8px + 8ch); border: 0; background: var(--surface-2); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .dfo-fold:hover { text-decoration: underline; }
+  .dfo-hunk.at { position: relative; } .dfo-hunk.at::before { position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--accent); content: ""; }
+  .dfo-keys { display: flex; flex-wrap: wrap; gap: 0 22px; padding: 7px 20px; border-top: 1px solid var(--border); }
+  .dfo-keys button { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; } .dfo-keys b { color: var(--accent); } .dfo-keys span { margin-left: auto; color: var(--text-muted); }
+  @media (max-width: 600px) { .dfo { font-size: 14px; line-height: 23px; } }
+</style>
+<main class="dfo"><div class="dfo-out" tabindex="0" role="region" aria-label="Changes"></div><div class="dfo-keys"><button type="button" data-n="1"><b>n</b> next change</button><button type="button" data-n="-1"><b>p</b> previous</button><span></span></div></main>
+<script>
+(() => {
+  const app = document.querySelector('.dfo'), out = app.querySelector('.dfo-out'), pos = app.querySelector('.dfo-keys span');
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  let files = [], look = 'inline', at = -1, open = new Set();
+
+  /* Longest common run of two lists: [kind, old index, new index] with kind '=', '-' or '+'. */
+  function lcs(a, b) {
+    const n = a.length, m = b.length, t = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1)), r = [];
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) t[i][j] = a[i] === b[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+    for (let i = 0, j = 0; i < n || j < m;) if (i < n && j < m && a[i] === b[j]) r.push(['=', i++, j++]); else if (i < n && (j >= m || t[i + 1][j] >= t[i][j + 1])) r.push(['-', i++, j]); else r.push(['+', i, j++]);
+    return r;
+  }
+  /* The changed words of two lines that belong together. Null when they share too little to be the same line. */
+  function words(a, b) {
+    const x = a.match(/\w+|\s+|[^\w\s]/g) || [], y = b.match(/\w+|\s+|[^\w\s]/g) || [], d = lcs(x, y);
+    const same = d.filter((q) => q[0] === '=').reduce((s, q) => s + x[q[1]].trim().length, 0); if (same < Math.max(a.trim().length, b.trim().length) * .35) return null;
+    const runs = []; for (const [k, i, j] of d) { const s = k === '+' ? y[j] : x[i], l = runs.at(-1); if (l && l[0] === k) l[1] += s; else runs.push([k, s]); }
+    /* One blank between two changed words reads better as part of the change. */
+    const tag = (k, s) => k === '=' ? esc(s) : k === '-' ? `<del>${esc(s)}</del>` : `<ins>${esc(s)}</ins>`;
+    return { a: runs.filter((q) => q[0] !== '+').map((q) => tag(...q)).join(''), b: runs.filter((q) => q[0] !== '-').map((q) => tag(...q)).join(''), both: runs.map((q) => tag(...q)).join('') };
+  }
+  const line = (c, n, s, h) => `<div class="dfo-l ${c}"><i>${n}</i><b${s.trim() ? ` aria-label="${s === '+' ? 'added' : 'removed'}"` : ''}>${s}</b><span>${h || ' '}</span></div>`;
+  function hunk(f, dels, adds, mode) {
+    const w = dels.map((d, i) => adds[i] && words(f.a[d[1]], f.b[adds[i][2]])), D = (d, i) => line('del', d[1] + 1, '-', w[i] ? w[i].a : esc(f.a[d[1]])), A = (x, i) => line('add', x[2] + 1, '+', w[i] ? w[i].b : esc(f.b[x[2]]));
+    if (mode === 'side') return Array.from({ length: Math.max(dels.length, adds.length) }, (_, i) => `<div class="dfo-pair">${dels[i] ? D(dels[i], i) : line('', '', ' ', '')}${adds[i] ? A(adds[i], i) : line('', '', ' ', '')}</div>`).join('');
+    if (mode === 'word') return Array.from({ length: Math.max(dels.length, adds.length) }, (_, i) => w[i] ? line('both', adds[i][2] + 1, ' ', w[i].both) : (dels[i] ? D(dels[i], i) : '') + (adds[i] ? A(adds[i], i) : '')).join('');
+    return dels.map(D).join('') + adds.map(A).join('');
+  }
+  function file(f, fi, mode) {
+    const d = f.note ? [] : lcs(f.a, f.b), plus = d.filter((x) => x[0] === '+').length, minus = d.filter((x) => x[0] === '-').length;
+    let h = `<h2><span>${esc(f.name)}</span>${f.is ? `<i>${f.is}</i>` : ''}${plus ? `<b class="plus">+${plus}</b>` : ''}${minus ? `<b class="minus">-${minus}</b>` : ''}</h2>`; if (f.note) return h + `<p><i>${esc(f.note)}</i></p>`;
+    const same = ([, i, j]) => mode === 'side' ? `<div class="dfo-pair">${line('', i + 1, ' ', esc(f.a[i]))}${line('', j + 1, ' ', esc(f.b[j]))}</div>` : line('', j + 1, ' ', esc(f.b[j]));
+    for (let k = 0; k < d.length;) {
+      let e = k; if (d[k][0] === '=') {
+        while (e < d.length && d[e][0] === '=') e++; const run = d.slice(k, e), head = k ? 2 : 0, tail = e < d.length ? 2 : 0, id = `${fi}-${k}`, hid = run.length - head - tail;
+        h += hid < 2 || open.has(id) ? run.map(same).join('') : run.slice(0, head).map(same).join('') + `<button type="button" class="dfo-fold" data-open="${id}">▸ ${hid} lines without changes</button>` + (tail ? run.slice(-tail).map(same).join('') : '');
+      } else { while (e < d.length && d[e][0] !== '=') e++; const g = d.slice(k, e); h += `<div class="dfo-hunk">${hunk(f, g.filter((x) => x[0] === '-'), g.filter((x) => x[0] === '+'), mode)}</div>`; }
+      k = e;
+    }
+    return h;
+  }
+  function draw() {
+    const thin = app.clientWidth < 700, mode = look === 'side' && thin ? 'inline' : look, top = out.scrollTop;
+    app.classList.toggle('is-side', mode === 'side'); app.classList.toggle('by-word', mode === 'word');
+    out.innerHTML = `<p><i>~/shop $</i> git diff</p>` + (files.length ? `${look !== mode ? '<p><i>Too narrow for two columns, so the changes are below each other.</i></p>' : ''}${files.map((f, i) => file(f, i, mode)).join('')}` : '<p>Nothing has changed since your last commit.</p>');
+    out.scrollTop = top; const n = hunks().length; app.querySelector('.dfo-keys').hidden = false; app.querySelectorAll('.dfo-keys button').forEach((b) => { b.style.visibility = n > 1 ? '' : 'hidden'; }); mark(false);
+  }
+  const hunks = () => [...out.querySelectorAll('.dfo-hunk')];
+  function mark(move) {
+    const l = hunks(); at = Math.min(at, l.length - 1); l.forEach((h, i) => h.classList.toggle('at', i === at)); pos.textContent = l.length ? at < 0 ? `${l.length} change${l.length > 1 ? 's' : ''}` : `${at + 1} of ${l.length}` : '';
+    if (move && l[at]) { out.scrollTo({ top: l[at].offsetTop - out.offsetTop - out.clientHeight / 3, behavior: hf.reducedMotion ? 'auto' : 'smooth' }); hf.announce(`Change ${at + 1} of ${l.length}. ${l[at].textContent.slice(0, 160)}`); }
+  }
+  const go = (d) => { const n = hunks().length; if (n) { at = Math.max(0, Math.min(n - 1, at + d)); mark(true); } };
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return; const inBar = e.target.closest?.('.cases');
+    const f = { n: () => go(1), p: () => go(-1), N: () => go(-1), ArrowDown: () => out.scrollBy(0, 50), ArrowUp: () => out.scrollBy(0, -50), j: () => out.scrollBy(0, 50), k: () => out.scrollBy(0, -50) }[e.key];
+    if (f && !(inBar && e.key.startsWith('Arrow'))) { e.preventDefault(); f(); }
+  });
+  app.addEventListener('click', (e) => { const o = e.target.closest('[data-open]'), n = e.target.closest('[data-n]'); if (n) go(+n.dataset.n); if (o) { open.add(o.dataset.open); draw(); out.focus({ preventScroll: true }); } });
+  let w = 0; new ResizeObserver(() => { if (app.clientWidth !== w) { w = app.clientWidth; draw(); } }).observe(app);
+  window.dfo = { look: (l) => { look = l; draw(); }, show: (f) => { files = f.map((x) => ({ ...x, a: x.a ? x.a.split('\n') : [], b: x.b ? x.b.split('\n') : [] })); open.clear(); at = -1; draw(); out.scrollTop = 0; } };
+  if (!hf.preview) out.focus({ preventScroll: true });
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="cases" aria-label="Look and example"><span>Look</span>
+  <button type="button" data-l="inline" aria-pressed="true">Inline</button><button type="button" data-l="side" aria-pressed="false">Side by side</button><button type="button" data-l="word" aria-pressed="false">By word</button>
+  <span>Example</span><button type="button" data-c="two" aria-pressed="true">Two files</button><button type="button" data-c="one" aria-pressed="false">One line</button><button type="button" data-c="long" aria-pressed="false">Long lines</button><button type="button" data-c="whole" aria-pressed="false">Whole files</button><button type="button" data-c="none" aria-pressed="false">Nothing</button>
+  <button type="button" data-w aria-pressed="false" style="margin-left:14px">Narrow window</button>
+</nav>
+<script>
+(() => {
+  const mail = ['Hello {{name}},', '', 'Thank you for your order.', 'Your invoice {{number}} is attached.', 'Please pay it within 14 days.', '', 'You can pay by card or bank transfer.', 'Our bank details are on the invoice.', '', 'Do you have a question?', 'Call us on weekdays from 9 to 5.', '', 'Kind regards,', 'The shop team'];
+  const mail2 = [...mail]; mail2[4] = 'Please pay it within 30 days.'; mail2.splice(10, 1, 'Reply to this email.', 'We answer within one day.');
+  const js = ['const TAX = 0.19;', 'const FREE_FROM = 50;', '', 'export function total(order) {', '  const items = sum(order.items);', '  const shipping = 4.9;', '  return (items + shipping) * (1 + TAX);', '}'];
+  const js2 = [...js]; js2[5] = '  const shipping = items >= FREE_FROM ? 0 : 4.9;';
+  const T = (l) => l.join('\n'), long = 'The delivery takes three to five working days inside the country and up to two weeks for all other countries, and you get an email with the tracking number as soon as the parcel has left our warehouse.';
+  const CASES = {
+    two: [{ name: 'emails/invoice.txt', a: T(mail), b: T(mail2) }, { name: 'src/total.js', a: T(js), b: T(js2) }],
+    one: [{ name: 'src/total.js', a: T(js), b: T(js2) }],
+    long: [{ name: 'pages/help/shipping/international-delivery-times-and-customs-information-for-customers.txt', a: long + '\nhttps://shop.example/help/shipping?country=all&show=times', b: long.replace('three to five', 'two to four').replace('tracking number', 'tracking link') + '\nhttps://shop.example/help/shipping?country=all&show=times-and-prices' }],
+    whole: [{ name: 'pages/returns.txt', is: 'new file', a: '', b: 'You can send items back for 30 days.\nThe return label is free.' }, { name: 'pages/old-terms.txt', is: 'deleted', a: 'Terms of 2019', b: '' }, { name: 'images/logo.png', is: 'changed', note: 'A picture: 14 KB before, 9 KB now. It cannot be shown as text.' }, { name: 'pages/contact-us.txt', is: 'renamed', note: 'It was called pages/contact.txt. The text is the same.' }],
+    none: [],
+  };
+  const bar = document.querySelector('.cases'); bar.hidden = hf.preview; dfo.show(CASES.two);
+  const press = (k, b) => bar.querySelectorAll(`[data-${k}]`).forEach((x) => x.setAttribute('aria-pressed', x === b));
+  bar.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+    if ('l' in b.dataset) { press('l', b); dfo.look(b.dataset.l); } else if ('c' in b.dataset) { press('c', b); dfo.show(CASES[b.dataset.c]); } else { const on = document.querySelector('.dfo').classList.toggle('is-narrow'); b.setAttribute('aria-pressed', on); }
+    if (e.detail) document.querySelector('.dfo-out').focus({ preventScroll: true }); });
+  if (hf.preview && !hf.reducedMotion) { let i = 0; setInterval(() => { if (!hf.paused) dfo.look(['inline', 'side', 'word'][++i % 3]); }, 3200); }
+})();
+</script>
+</body>
+</html>

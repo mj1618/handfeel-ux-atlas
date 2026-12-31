@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy or rent chooser on TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .br { display: grid; grid-template-columns: 520px 1fr; gap: 64px; width: 100%; height: 100%; min-height: 720px; padding: 56px 64px; overflow: hidden; background: var(--bg); font-size: 28px; line-height: 36px; user-select: none; -webkit-user-select: none; }
+  .br [hidden] { display: none !important; } .br button { border: 0; cursor: pointer; } :where(.br) button:focus { outline: none; }
+  .br-film svg { display: block; width: 100%; height: 340px; border-radius: 20px; } .br-film h1 { margin: 28px 0 0; font-family: var(--font-display); font-size: 52px; line-height: 60px; } .br-film p { margin: 8px 0 0; } .br-film h1 + p { color: var(--text-muted); font-size: 26px; }
+  .br-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .br-q { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; } .br-q > span { margin-right: auto; font-size: 26px; color: var(--text-muted); } .br-q button { min-height: 56px; padding: 0 24px; border-radius: 28px; background: none; font-weight: 650; box-shadow: inset 0 0 0 3px var(--border); } .br-q [aria-checked=true] { background: var(--text); color: var(--bg); box-shadow: none; }
+  .br-offer { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 24px; width: 100%; padding: 28px 32px; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); text-align: left; }
+  .br-offer b { font-size: 40px; line-height: 48px; } .br-offer .is-wide { grid-column: 1 / -1; } .br-offer b + b { text-align: right; font-variant-numeric: tabular-nums; } .br-offer span { font-size: 26px; line-height: 34px; color: var(--text-muted); } .br-offer span + span { text-align: right; }
+  .br .is-on { background: var(--accent); color: var(--on-accent); box-shadow: none; outline: 5px solid var(--accent); outline-offset: 5px; } .br-offer.is-on span { color: inherit; }
+  .br-ask { display: grid; align-content: center; gap: 18px; height: 100%; } .br-ask h2:focus { outline: none; } .br-ask h2 { margin: 0; font-family: var(--font-display); font-size: 48px; line-height: 56px; text-wrap: balance; } .br-ask p { margin: 0; font-size: 30px; line-height: 40px; text-wrap: pretty; }
+  .br-card { display: flex; align-items: center; justify-content: space-between; min-height: 76px; padding: 0 28px; border-radius: 16px; background: var(--surface-2); text-align: left; font-size: 28px; } .br-card span + span { font-weight: 650; }
+  .br-bad { display: flex; gap: 14px; color: var(--bad); font-weight: 650; } .br-bad svg { flex: none; width: 36px; height: 36px; margin-top: 2px; }
+  .br-go { display: flex; gap: 24px; margin-top: 10px; } .br-go button { min-height: 80px; padding: 0 40px; border-radius: 40px; background: var(--surface-2); font-size: 32px; font-weight: 700; white-space: nowrap; }
+  .br-ok { width: 84px; height: 84px; color: var(--good); }
+  .br-in { animation: br-in 220ms var(--ease-out); } @keyframes br-in { from { opacity: 0; transform: translateX(30px); } }
+  @media (prefers-reduced-motion: reduce) { .br-in { animation: none; } }
+</style>
+<main class="br" id="br">
+  <section class="br-film">
+    <svg viewBox="0 0 520 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h520v340H0z" fill="#16324a"/><path d="M0 150h520v80H0z" fill="#e58e5a"/><path d="M0 100h520v60H0z" fill="#a85a63"/><path d="M0 60h520v50H0z" fill="#5c4766"/><circle cx="390" cy="196" r="44" fill="#ffd9a0"/><path d="M0 214h520v126H0z" fill="#12293c"/><path d="M330 236h120v5H330zM350 256h84v5h-84zM366 276h50v5h-50z" fill="#e58e5a"/><path d="M60 222h230l-26 44H92z" fill="#0a151f"/><path d="M96 190h150v32H96zM128 160h84v30h-84zM176 124h22v36h-22z" fill="#e9edf0"/><path d="M176 124h22v12h-22z" fill="#c9432f"/><path d="M106 198h16v12h-16zM132 198h16v12h-16zM158 198h16v12h-16zM184 198h16v12h-16zM210 198h16v12h-16zM140 168h16v12h-16zM166 168h16v12h-16z" fill="#ffd978"/></svg>
+    <h1>The Last Ferry</h1><p>2026 · Drama · 1 h 52 min · Age 12</p><p>A storm keeps nine strangers on the night boat. Only one of them wanted to leave.</p>
+  </section>
+  <section class="br-side" id="side"></section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), side = $('side');
+  const PRICE = { '4K': [4.99, 14.99], HD: [3.99, 12.99], SD: [2.99, 9.99] }, PLUS = 8.99, money = (n) => '$' + n.toFixed(2);
+  const CARDS = [['Card ending 4471', true], ['Card ending 0920', false]];
+  const day = new Date(Date.now() + 30 * 864e5).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+  let q = '4K', view = 'offers', what = null, card = 0, error = false, owned = null, cur = null, timer = 0;
+
+  const ring = (el) => { if (!el) return; if (cur) cur.classList.remove('is-on'); cur = el; el.classList.add('is-on'); if (!hf.preview) el.focus({ preventScroll: true }); };
+  const cost = (w) => w === 'rent' ? PRICE[q][0] : w === 'buy' ? PRICE[q][1] : PLUS;
+  const offer = (k, name, price, line, right = '') => `<button type="button" class="br-offer" data-offer="${k}"><b>${name}</b><b>${price}</b><span${right ? '' : ' class="is-wide"'}>${line}</span>${right ? `<span>${right}</span>` : ''}</button>`;
+  const go = (...b) => `<div class="br-go">${b.map(([k, t]) => `<button type="button" data-do="${k}">${t}</button>`).join('')}</div>`;
+
+  /* What you get stands beside what it costs. The time limit of a rental is said before paying, not after. */
+  function draw(focus) {
+    const p = money(cost(what || 'rent'));
+    if (view === 'offers') side.innerHTML = owned && owned.what !== 'rent'
+      ? `<div class="br-ask"><h2>${owned.what === 'buy' ? 'You own this film' : 'Included in your Plus'}</h2><p>${owned.what === 'buy' ? `Watch it in ${owned.q} whenever you like.` : 'Watch it as long as you have Plus.'}</p>${go(['watch', 'Watch now'])}</div>`
+      : `<div class="br-q" role="radiogroup" aria-label="Picture quality"><span>Picture quality</span>${Object.keys(PRICE).map((k) => `<button type="button" role="radio" aria-checked="${k === q}" data-q="${k}">${k}</button>`).join('')}</div>`
+        + (owned ? offer('watch', 'Watch now', 'Rented', `Start by ${day}`) : offer('rent', 'Rent', money(PRICE[q][0]), '30 days to start, then 48 hours to finish'))
+        + offer('buy', 'Buy', money(PRICE[q][1]), 'Keep it and watch it any time') + offer('plus', 'Join Plus', money(PLUS), 'This film and 3,000 others', 'every month');
+    else if (view === 'ask') side.innerHTML = `<div class="br-ask"><h2>${what === 'plus' ? `Join Plus for ${p} a month?` : `${what === 'rent' ? 'Rent' : 'Buy'} in ${q} for ${p}?`}</h2><p>${what === 'rent' ? `Start by ${day}. Once you press play, you have 48 hours.` : what === 'buy' ? 'It stays in your library, on all your devices.' : `You pay ${p} today and every month until you cancel.`}</p>`
+      + `<button type="button" class="br-card" data-do="card" aria-label="Pay with ${CARDS[card][0]}. Change"><span>${CARDS[card][0]}</span><span>Change</span></button>${error ? '<p class="br-bad" role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 17.6v.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>This card has expired. You have not paid anything.</p>' : ''}`
+      + go(['pay', what === 'plus' ? `Pay ${p} a month` : `Pay ${p}`], ['back', 'Go back']) + '</div>';
+    else if (view === 'busy') side.innerHTML = '<div class="br-ask"><h2 tabindex="-1" id="busy">Paying…</h2></div>';
+    else if (view === 'done') side.innerHTML = `<div class="br-ask"><svg class="br-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.500 12.500l4 4 7.500-8.500" fill="none" stroke="var(--bg)" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>${owned.what === 'rent' ? 'Rented' : owned.what === 'buy' ? 'It is yours' : 'Welcome to Plus'}</h2><p>${owned.what === 'rent' ? `You paid ${owned.p}. Start by ${day}, then you have 48 hours.` : owned.what === 'buy' ? `You paid ${owned.p}. Find it in your library any time.` : `You paid ${owned.p}. The next payment is in a month.`}</p>${go(['watch', 'Watch now'], ['later', 'Watch later'])}</div>`;
+    else side.innerHTML = `<div class="br-ask"><h2>Playing in ${owned.what === 'plus' ? 'HD' : owned.q}</h2><p>${owned.what === 'rent' ? 'Your 48 hours have started.' : 'Enjoy the film.'}</p>${go(['later', 'Stop'])}</div>`;
+    ring(side.querySelector(focus || 'button') || side.querySelector('button')); if (view === 'busy' && !hf.preview) $('busy').focus();
+  }
+  const enter = (v, focus) => { view = v; draw(focus); side.firstElementChild.classList.add('br-in'); const h = side.querySelector('h2'); if (h) hf.announce(`${h.textContent} ${h.nextElementSibling ? h.nextElementSibling.textContent : ''}`); };
+  function back() {
+    if (view === 'ask') { error = false; enter('offers', `[data-offer=${what}]`); } else if (view === 'done' || view === 'play') enter('offers', '[data-offer=watch]');
+    else if (view === 'busy') return;
+  }
+  function act(b) {
+    const d = b.dataset;
+    if (d.q) { q = d.q; draw(`[data-q="${q}"]`); return hf.announce(`${q}. Rent ${money(PRICE[q][0])}, buy ${money(PRICE[q][1])}`); }
+    if (d.offer === 'watch' || d.do === 'watch') return enter('play');
+    if (d.offer) { what = d.offer; error = false; return enter('ask', '[data-do=pay]'); }
+    if (d.do === 'card') { card = 1 - card; error = false; draw('[data-do=card]'); return hf.announce(CARDS[card][0]); }
+    if (d.do === 'pay') { enter('busy'); clearTimeout(timer); timer = setTimeout(() => { if (!CARDS[card][1]) { error = true; view = 'ask'; return draw('[data-do=card]'); } owned = { what, q, p: money(cost(what)) }; enter('done'); }, 1200); return; }
+    back();
+  }
+  $('br').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) act(b); });
+  $('br').addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (b && b !== cur) ring(b); });
+  /* Lines from top to bottom, buttons from left to right. */
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key;
+    if (/^Arrow/.test(k)) {
+      e.preventDefault(); if (view === 'busy') return; const lines = [...side.querySelectorAll('.br-q, .br-offer, .br-card, .br-go')].map((n) => n.matches('button') ? [n] : [...n.querySelectorAll('button')]);
+      const y = lines.findIndex((l) => l.includes(cur)), x = lines[y].indexOf(cur);
+      if (/Left|Right/.test(k)) return ring(lines[y][x + (k === 'ArrowRight' ? 1 : -1)]);
+      const l = lines[y + (k === 'ArrowDown' ? 1 : -1)]; if (l) ring(l.find((n) => n.getAttribute('aria-checked') === 'true') || l[0]);
+    } else if (k === 'Escape' || k === 'Backspace') { e.preventDefault(); back(); }
+    else if (k === 'Enter' && (e.repeat || document.activeElement === document.body)) { e.preventDefault(); if (!e.repeat && view !== 'busy') cur.click(); }
+  });
+  /* Voice may choose, but never pay. */
+  hf.on('voice', (t) => { if (view === 'busy') return; const s = t.toLowerCase(), k = /\brent\b/.test(s) ? 'rent' : /\bbuy\b/.test(s) ? 'buy' : /plus|join/.test(s) ? 'plus' : null, n = /4k/.test(s) ? '4K' : /\bhd\b/.test(s) ? 'HD' : /\bsd\b/.test(s) ? 'SD' : null; if (/back/.test(s)) return back(); if (owned && (k === owned.what || owned.what !== 'rent')) return enter('play'); if (n) q = n; if (k) { what = k; error = false; enter('ask', '[data-do=pay]'); } else if (n) enter('offers', `[data-q="${n}"]`); else hf.announce('Say rent, buy or join Plus'); });
+
+  draw('[data-offer=rent]');
+  if (hf.preview && !hf.reducedMotion) { const path = ['buy', 'plus', 'buy', 'rent']; let n = 0; setInterval(() => { if (!hf.paused) ring(side.querySelector(`[data-offer=${path[n++ % 4]}]`)); }, 1700); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

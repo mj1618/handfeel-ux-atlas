@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading toolbar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  /* Paper screen: black lines, no shadows, nothing slides. The bars lie over the page, so the text never moves. */
+  .rtb { position: relative; height: 100%; min-height: 480px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .rtb [hidden] { display: none !important; }
+  .rtb button { border: 0; background: none; padding: 0; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  .rtb :focus-visible { outline: 3px solid var(--text); outline-offset: -5px; }
+  .rtb svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .rtb-read { position: absolute; inset: 60px 0 48px; padding: 0 52px; cursor: pointer; } .rtb-flow { column-count: 1; column-gap: 60px; column-fill: auto; overflow: hidden; font: 26px/40px Georgia, "Iowan Old Style", "Noto Serif", serif; orphans: 1; widows: 1; }
+  .rtb-flow section { break-before: column; } .rtb-flow h2 { margin: 0 0 1lh; font: inherit; font-weight: 700; } .rtb-flow h2 small { display: block; font-family: var(--font-ui); font-size: 16px; font-weight: 400; }
+  .rtb-flow p { margin: 0; text-indent: 1.4em; overflow-wrap: anywhere; } .rtb-flow h2 + p { text-indent: 0; }
+  .rtb-foot { position: absolute; inset: auto 0 0; height: 48px; text-align: center; font-size: 16px; line-height: 40px; }
+  .rtb .rtb-menu { position: absolute; top: 8px; right: 40px; height: 44px; padding: 0 12px; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; } .rtb-menu svg { width: 20px; height: 20px; }
+  .rtb-ribbon { position: absolute; top: 0; left: 52px; width: 24px; height: 40px; background: var(--text); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%); }
+
+  .rtb-top { position: absolute; inset: 0 0 auto; display: grid; grid-template-columns: 1fr repeat(3, minmax(84px, 104px)); padding: 0 12px; background: var(--bg); border-bottom: 3px solid var(--text); }
+  .rtb-top button { height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 16px; font-weight: 600; }
+  .rtb .rtb-back { flex-direction: row; justify-content: flex-start; gap: 6px; padding-left: 12px; font-size: 18px; }
+  .rtb-top button[aria-expanded=true] { background: var(--text); color: var(--bg); } .rtb-top button[aria-expanded=true]:focus-visible { outline-color: var(--bg); } .rtb-top [aria-pressed=true] svg { fill: currentColor; }
+  .rtb-bot { position: absolute; inset: auto 0 0; padding: 16px 40px 14px; background: var(--bg); border-top: 3px solid var(--text); }
+  .rtb-where { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 18px; } .rtb-where b { min-width: 0; } .rtb-where span { flex: none; font-variant-numeric: tabular-nums; }
+  .rtb-bot input { display: block; width: 100%; height: 48px; margin: 4px 0 0; appearance: none; -webkit-appearance: none; background: none; cursor: pointer; touch-action: none; }
+  .rtb-bot input::-webkit-slider-runnable-track { height: 4px; background: var(--text); border-radius: 2px; } .rtb-bot input::-moz-range-track { height: 4px; background: var(--text); }
+  .rtb-bot input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -13px; border-radius: 50%; background: var(--text); border: 0; } .rtb-bot input::-moz-range-thumb { width: 30px; height: 30px; border: 0; border-radius: 50%; background: var(--text); }
+  .rtb .rtb-return { display: block; margin: 4px auto 0; height: 46px; padding: 0 20px; border: 2px solid var(--text); border-radius: 23px; font-size: 17px; font-weight: 600; }
+
+  .rtb-drop { position: absolute; top: 87px; left: 40px; right: 40px; background: var(--bg); border: 3px solid var(--text); border-top: 0; border-radius: 0 0 12px 12px; padding: 10px 0; }
+  .rtb-drop > button { display: flex; justify-content: space-between; gap: 16px; width: 100%; min-height: 54px; align-items: center; padding: 0 24px; font-size: 19px; text-align: left; } .rtb-drop > [aria-current] { font-weight: 700; } .rtb-drop > [aria-current] span::before { content: "You are here   "; white-space: pre; font-weight: 400; font-size: 16px; }
+  .rtb-size { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 8px 22px; } .rtb-size button { height: 64px; border: 2px solid var(--text); border-radius: 12px; font: 700 20px Georgia, "Noto Serif", serif; } .rtb-size button:last-child { font-size: 32px; } .rtb-size button[aria-disabled=true] { border-style: dashed; font-weight: 400; } .rtb-size span { min-width: 120px; text-align: center; font-size: 18px; }
+  .rtb-lib { position: absolute; inset: 0; background: var(--bg); padding: 40px; } .rtb-lib h1 { margin: 0 0 24px; font-size: 32px; } .rtb-lib button { display: flex; gap: 24px; align-items: center; width: 100%; padding: 16px 0; border-top: 2px solid var(--text); border-bottom: 2px solid var(--text); text-align: left; font-size: 18px; } .rtb-lib b { display: block; font-size: 24px; } .rtb-lib i { flex: none; width: 90px; height: 126px; border: 3px solid var(--text); display: grid; place-items: center; padding: 6px; text-align: center; font: 700 17px/22px Georgia, "Noto Serif", serif; }
+</style>
+<main class="rtb" id="rtb">
+  <div class="rtb-read" id="read"><div class="rtb-flow" id="flow"></div></div>
+  <div class="rtb-ribbon" id="ribbon" role="img" aria-label="Bookmarked" hidden></div>
+  <button class="rtb-menu" id="menu" aria-expanded="false">Menu<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+  <div class="rtb-foot" id="foot"></div>
+  <div id="bars">
+    <div class="rtb-top" role="toolbar" aria-label="Book">
+      <button class="rtb-back" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Library</button>
+      <button data-drop="toc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Contents</button>
+      <button data-drop="size" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 19 5.500-14L13 19M4 14.500h7M15 19l3.500-9 3.500 9M16.200 16h4.600"/></svg>Text size</button>
+      <button id="mark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>Bookmark</button>
+    </div>
+    <div class="rtb-drop" id="drop" hidden></div>
+    <div class="rtb-bot"><div class="rtb-where"><b id="chap"></b><span id="pg"></span></div><input type="range" id="slide" min="1" aria-label="Page"><button class="rtb-return" id="ret" hidden></button></div>
+  </div>
+  <section class="rtb-lib" id="lib" hidden><h1>Library</h1><button id="open"><i aria-hidden="true">Bread at Home</i><span><b>Bread at Home</b><span id="kept"></span></span></button></section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const CH = [
+    ["Four ingredients", [
+      "Bread needs flour, water, salt and yeast. Everything else is a choice. A loaf with four ingredients can taste of more than a cake with twelve, because time does most of the work.",
+      "Flour is the largest part, so spend your money there. Strong white flour is the easiest to begin with. Wholemeal tastes of more, but it drinks more water and rises less, so start with one part in four.",
+      "Weigh everything, even the water. A cup of flour can be a third heavier when it has been pressed down, and that is the difference between a soft dough and a stiff one.",
+      "For one loaf you need 500 grams of flour, 340 grams of water, 10 grams of salt and 5 grams of dried yeast. Write this on a card and keep it in the flour tin."]],
+    ["Mixing", [
+      "Put the flour in a wide bowl, with the salt on one side and the yeast on the other. Pour in the water and stir with one hand until no dry flour is left. It will look like a mistake. Leave it alone for twenty minutes.",
+      "This rest is worth more than ten minutes of kneading. The flour takes up the water by itself, and the dough turns from lumpy to smooth without any help from you.",
+      "Now fold. Wet your hand, take the edge of the dough, pull it up and press it into the middle. Turn the bowl a little and do it again, eight times in all. Cover the bowl. Fold three more times, with half an hour in between.",
+      "By the last time the dough is smooth, holds together and comes away from the bowl in one piece. That is all the strength it needs."]],
+    ["Waiting", [
+      "Dough does not read the clock. In a warm kitchen it can double in an hour and a half. In a cold one it may need four. Look at the dough, not at the time.",
+      "It is ready when it has grown to about twice its size and shakes a little when you push the bowl. Press it with a wet finger: if the mark fills slowly, go on. If it springs back at once, wait.",
+      "You can also let the fridge do the waiting. A dough that spends the night in the cold tastes better the next day, and you choose when to bake. Take it out one hour before you shape it.",
+      "Dough can also wait too long. Then it has fallen back a little and smells of beer. It is not lost: press the air out, shape it again and give it one more hour.",
+      "Use a bowl with straight sides if you have one, and mark the height of the dough with a rubber band. You will see at once when it has doubled, and you can stop guessing.",
+      "Most flat, heavy loaves have one cause: somebody was in a hurry. When in doubt, wait another half hour."]],
+    ["Shaping", [
+      "Tip the dough onto a lightly floured table. Be gentle, because the bubbles you see are the bubbles you will eat.",
+      "Fold the far edge to the middle, then the two sides, then roll the whole thing towards you. The outside should feel tight, like a well made bed. Put it in a tin with the fold underneath.",
+      "A round loaf without a tin is the same movement in a circle. Pull the edges to the middle, turn it over, and drag it across the table with both hands until the skin is smooth.",
+      "Cover it and let it rise once more, until it stands just above the edge of the tin."]],
+    ["The oven", [
+      "Heat the oven to 230 degrees for at least half an hour. The air is hot long before the walls are, and bread needs both.",
+      "Cut the top of the loaf once, along its length, with a sharp knife. The bread will open somewhere, and it is better if you decide where.",
+      "Put a small tray of hot water at the bottom of the oven. The steam keeps the crust soft for the first minutes, so that the loaf can grow. After fifteen minutes take the tray out and turn the heat down to 200.",
+      "Bake for another twenty minutes. Knock on the bottom of the loaf. If it sounds hollow, it is done. If it sounds dull, give it five minutes more without the tin."]],
+    ["Keeping bread", [
+      "Let the loaf cool on a rack for an hour before you cut it. The inside is still setting, and a warm loaf turns to glue under the knife.",
+      "Keep it in a cloth or a paper bag, cut side down on the board. The fridge is the worst place, because bread goes stale fastest when it is cold but not frozen.",
+      "The freezer is the best place. Slice the loaf first, freeze it on the day you bake it, and take out what you need. A slice goes straight from the freezer into the toaster.",
+      "Old bread is not waste. Toast it, fry it as crumbs, or put it in soup. A good loaf has three lives, and the last one is often the best."]]];
+  /* The text flows into columns as wide as the page; one column is one page. Every word is a span, so a place in the book is a word, not a page. */
+  const flow = $('flow'); let words = [], at = [], first = [], total = 1, stride = 1, page = 0, chapterPage = [];
+  flow.innerHTML = CH.map(([t, ps], i) => `<section><h2><small>Chapter ${i + 1}</small>${t}</h2>${ps.map((p) => `<p>${p.split(' ').map((w) => `<span>${w}</span>`).join(' ')}</p>`).join('')}</section>`).join('');
+  words = [...flow.querySelectorAll('p span')]; const heads = [...flow.querySelectorAll('h2')];
+  function layout(keep = first[page] ?? 0) {
+    const line = parseFloat(getComputedStyle(flow).lineHeight); flow.style.height = Math.floor(flow.parentElement.clientHeight / line) * line + 'px';
+    stride = flow.clientWidth + parseFloat(getComputedStyle(flow).columnGap); const left = flow.getBoundingClientRect().left - flow.scrollLeft, on = (el) => Math.floor((el.getClientRects()[0].left - left + 2) / stride);
+    at = words.map(on); total = at.at(-1) + 1; first = []; at.forEach((p, i) => { first[p] ??= i; });
+    chapterPage = heads.map(on); page = at[keep];
+  }
+  const chapterOf = (p) => chapterPage.findLastIndex((c) => c <= p);
+  const SIZES = [[20, 32], [23, 36], [26, 40], [31, 46], [37, 54]], marks = new Set(); /* bookmarks are words too: they survive a new text size */
+  let size = 2, open = true, drop = '', from = null;
+  const marked = () => [...marks].find((w) => at[w] === page);
+
+  function paint() {
+    flow.scrollLeft = page * stride; const c = chapterOf(page), n = page + 1;
+    $('bars').hidden = !open; $('menu').hidden = open; $('foot').hidden = open; $('menu').setAttribute('aria-expanded', open);
+    $('foot').textContent = $('pg').textContent = `Page ${n} of ${total}`; $('chap').textContent = `${c + 1}. ${CH[c][0]}`;
+    $('slide').max = total; $('slide').value = n; $('slide').setAttribute('aria-valuetext', `Page ${n} of ${total}, ${CH[c][0]}`);
+    $('ribbon').hidden = open || marked() === undefined; $('mark').setAttribute('aria-pressed', marked() !== undefined);
+    $('ret').hidden = from === null || at[from] === page; if (from !== null) $('ret').textContent = `Back to page ${at[from] + 1}`;
+    document.querySelectorAll('.rtb [data-drop]').forEach((b) => b.setAttribute('aria-expanded', b.dataset.drop === drop)); $('drop').hidden = !drop;
+    if (drop === 'toc') $('drop').innerHTML = CH.map(([t], i) => `<button data-c="${i}" ${i === c ? 'aria-current="true"' : ''}>${i + 1}. ${t}<span>${chapterPage[i] + 1}</span></button>`).join('');
+    if (drop === 'size' && !$('drop').querySelector('.rtb-size')) $('drop').innerHTML = '<div class="rtb-size"><button data-s="-1" aria-label="Smaller text">A</button><span id="sz"></span><button data-s="1" aria-label="Larger text">A</button></div>';
+    if (drop === 'size') { $('sz').textContent = `Size ${size + 1} of 5`; $('drop').querySelectorAll('[data-s]').forEach((b) => b.setAttribute('aria-disabled', !SIZES[size + +b.dataset.s])); }
+  }
+  const show = (on, focus) => { if (on && !open) from = null; open = on; drop = ''; paint(); if (focus) (on ? document.querySelector('.rtb [data-drop]') : $('menu')).focus(); };
+  const go = (p) => { page = Math.max(0, Math.min(total - 1, p)); paint(); };
+  const jump = (p) => { from ??= first[page]; go(p); };                /* a jump keeps the way back, a turned page does not need one */
+  function resize(d) { if (!SIZES[size + d]) return; size += d; flow.style.fontSize = SIZES[size][0] + 'px'; flow.style.lineHeight = SIZES[size][1] + 'px'; layout(); paint(); hf.announce(`Text size ${size + 1} of 5`); }
+
+  $('read').addEventListener('click', (e) => {
+    if (open) return show(false);                                       /* with the bars open, any tap on the page only puts them away */
+    const r = $('read').getBoundingClientRect(), x = (e.clientX - r.left) / r.width; if (x < .25) go(page - 1); else if (x > .75) go(page + 1); else show(true);
+  });
+  $('menu').onclick = (e) => show(true, e.detail === 0);
+  $('mark').onclick = () => { const m = marked(); if (m === undefined) marks.add(first[page]); else marks.delete(m); paint(); hf.announce(m === undefined ? 'Bookmark added' : 'Bookmark removed'); };
+  document.querySelector('.rtb-top').addEventListener('click', (e) => { const b = e.target.closest('[data-drop]'); if (b) { drop = drop === b.dataset.drop ? '' : b.dataset.drop; $('drop').innerHTML = ''; paint(); } });
+  $('drop').addEventListener('click', (e) => { const c = e.target.closest('[data-c]'), s = e.target.closest('[data-s]'); if (s) resize(+s.dataset.s); if (c) { page = chapterPage[+c.dataset.c]; show(false, e.detail === 0); hf.announce(CH[+c.dataset.c][0]); } });
+  $('slide').addEventListener('input', () => { drop = ''; jump($('slide').value - 1); });
+  $('ret').onclick = () => { page = at[from]; from = null; paint(); $('slide').focus({ focusVisible: false }); };
+  $('back').onclick = () => { $('lib').hidden = false; $('kept').textContent = `Go on at page ${page + 1} of ${total}`; document.querySelectorAll('.rtb > :not(#lib)').forEach((x) => { x.inert = true; }); $('open').focus({ focusVisible: false }); };
+  $('open').onclick = () => { $('lib').hidden = true; document.querySelectorAll('.rtb > :not(#lib)').forEach((x) => { x.inert = false; }); show(false, true); };
+
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || !$('lib').hidden) return; const el = document.activeElement, dir = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
+    if (e.key === 'Escape' && open) { if (drop) { const b = document.querySelector(`.rtb [data-drop=${drop}]`); drop = ''; paint(); b.focus(); } else show(false, true); return; }
+    if (!open) {
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(page - 1); else if (['ArrowRight', 'PageDown', ' '].includes(e.key) && !(e.key === ' ' && el === $('menu'))) go(page + 1);
+      else if (dir || (e.key === 'Enter' && el !== $('menu'))) show(true, true); else return;
+      return e.preventDefault();
+    }
+    if (!dir) return; e.preventDefault();
+    if (el === $('slide') && /Left|Right/.test(e.key)) return jump(page + dir);
+    const stops = [...document.querySelectorAll('.rtb #bars button, .rtb #slide')].filter((b) => b.offsetParent), i = stops.indexOf(el);
+    stops[Math.max(0, Math.min(stops.length - 1, i + dir))].focus({ focusVisible: true });
+  });
+  layout(); page = chapterPage[2]; paint(); addEventListener('resize', () => { layout(); paint(); });
+  if (hf.preview) { const S = [() => show(true), () => { drop = 'toc'; paint(); }, () => show(false), () => go(page < 6 ? page + 1 : 4)]; let i = 0; setInterval(() => { if (!hf.paused) S[i = (i + 1) % S.length](); }, 2600); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

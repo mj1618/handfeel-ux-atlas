@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low battery warning</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .lob { position: fixed; inset: 0; overflow: hidden; background: var(--bg); color: var(--text); font: 16px/1.2 var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .lob button { border: 0; margin: 0; padding: 0; background: none; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .lob button:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .lob svg { display: block; } .lob [hidden] { display: none !important; }
+  .lob-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 24px 10px 12px; } .lob-face p { margin: 0; font-size: 17px; font-weight: 600; color: var(--accent); } .lob-face time { font-size: 76px; line-height: 90px; font-weight: 650; letter-spacing: -3px; }
+  .lob .lob-chip { margin-top: auto; display: flex; align-items: center; gap: 9px; height: 46px; padding: 0 18px; border-radius: 23px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 18px; font-weight: 700; }
+  .lob-cell { --c: var(--bad); position: relative; flex: none; width: 74px; height: 36px; border: 3px solid var(--text); border-radius: 10px; } .lob-cell::after { content: ""; position: absolute; right: -8px; top: 9px; width: 4px; height: 12px; border-radius: 0 3px 3px 0; background: var(--text); } .lob-cell i { position: absolute; left: 3px; top: 3px; bottom: 3px; border-radius: 4px; background: var(--c); transition: width .5s linear; }
+  .is-saver .lob-cell { --c: var(--warn); } .is-charge .lob-cell { --c: var(--good); }
+  .lob-chip .lob-cell { width: 34px; height: 18px; border-width: 2px; border-radius: 5px; } .lob-chip .lob-cell::after { right: -5px; top: 4px; width: 2.500px; height: 6px; } .lob-chip .lob-cell i { left: 2px; top: 2px; bottom: 2px; border-radius: 2px; }
+  .lob-note { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 20px 10px 10px; background: var(--bg); text-align: center; outline: 0; animation: lob-in var(--dur-3) var(--ease-out); } @keyframes lob-in { from { transform: translateY(30px); opacity: 0; } }
+  .lob-note h1 { margin: 10px 0 0; font-size: 23px; line-height: 27px; font-weight: 750; } .lob-note p { margin: 3px 4px 0; font-size: 16px; line-height: 20px; color: var(--text-muted); text-wrap: balance; }
+  .lob-btns { width: 100%; margin-top: auto; display: grid; gap: 6px; } .lob .lob-btns button { height: 44px; border-radius: 22px; background: var(--surface-2); font-size: 17px; font-weight: 650; } .lob .lob-btns .is-main { background: var(--accent); color: var(--on-accent); }
+  @media (prefers-reduced-motion: reduce) { .lob * { animation: none !important; transition: none !important; } }
+</style>
+<main class="lob" id="lob">
+  <section class="lob-face" aria-label="Watch face"><p>Tue 12 May</p><time>2:50</time><button class="lob-chip"><span class="lob-cell" aria-hidden="true"><i></i></span><span class="lob-pc"></span></button></section>
+  <section class="lob-note" role="alertdialog" aria-label="Battery" tabindex="-1" hidden></section>
+</main>
+<script>
+(() => {
+  const root = document.getElementById('lob'), q = (s) => root.querySelector(s), face = q('.lob-face'), chip = q('.lob-chip'), note = q('.lob-note');
+  let level = 10, saver = false, charge = false, asked = 10, keys = false, calm = 0, drain = 0, plug = 0, fill = 0;
+  const cell = () => `<div class="lob-cell" aria-hidden="true"><i style="width:${Math.max(6, level * .62)}px"></i></div>`;
+  const until = () => saver ? (level > 5 ? '6:40 pm' : '5:05 pm') : (level > 5 ? '4:20 pm' : '3:35 pm');
+  function draw() {
+    root.classList.toggle('is-saver', saver); root.classList.toggle('is-charge', charge);
+    chip.querySelector('i').style.width = Math.max(4, level * .26) + 'px'; q('.lob-pc').textContent = level + '%'; chip.setAttribute('aria-label', `Battery ${level} percent${charge ? ', charging' : saver ? ', battery saver is on' : ''}`);
+  }
+  function show(title, text, list, words) {
+    calm = performance.now() + 350; draw(); note.innerHTML = `${cell()}<h1>${title}</h1><p>${text}</p><div class="lob-btns">${list.map(([t, a, main]) => `<button data-do="${a}" class="${main ? 'is-main' : ''}">${t}</button>`).join('')}</div>`;
+    note.hidden = false; face.inert = true; if (words !== false) hf.announce(`${title}. ${text}`); if (keys) (note.querySelector('.is-main') || note.querySelector('button')).focus();
+  }
+  function close() { note.hidden = true; face.inert = false; calm = performance.now() + 350; draw(); if (keys) chip.focus(); next(); }
+  /* one warning at 10 percent, a last one at 5, and nothing in between */
+  function warn() { asked = level; show(`${level}% battery`, `Lasts until about ${until()}`, [['Battery saver', 'save', 1], ['Not now', 'close']]); }
+  function look() {
+    if (charge) show(`${level}%, charging`, saver ? 'Battery saver goes off at 80%' : 'Full at about 4:10 pm', [['OK', 'close', 1]]);
+    else if (saver) show(`${level}% battery`, `Saver is on. Lasts until about ${until()}`, [['OK', 'close', 1], ['Turn saver off', 'unsave']]); else warn();
+  }
+  function next() {
+    clearTimeout(drain); clearTimeout(plug); if (charge || hf.preview) return;
+    if (!saver && asked > 5) drain = setTimeout(() => { level = 5; warn(); }, 9000);
+    if (saver) plug = setTimeout(start, 9000);
+  }
+  function start() {   // somebody puts the watch on its charger
+    charge = true; level++; look(); clearInterval(fill);
+    fill = setInterval(() => {
+      if (hf.paused) return; level = Math.min(80, level + 3); draw();
+      if (level >= 80) { clearInterval(fill); const had = saver; saver = false; show('80%', had ? 'Battery saver is off again' : 'Still charging', [['OK', 'close', 1]]); return; }
+      if (!note.hidden) { const h = note.querySelector('h1'); if (/charging/.test(h.textContent)) h.textContent = `${level}%, charging`; note.querySelector('.lob-cell i').style.width = level * .62 + 'px'; }
+    }, 350);
+  }
+  const act = {
+    close, save: () => { saver = true; show('Saver is on', `Until about ${until()}, mail comes hourly`, [['OK', 'close', 1], ['Undo', 'unsave']]); },
+    unsave: () => { saver = false; hf.announce('Battery saver is off'); close(); },
+  };
+  root.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || performance.now() < calm) return; if (b === chip) { clearTimeout(drain); clearTimeout(plug); look(); } else act[b.dataset.do](); });
+  addEventListener('pointerdown', () => { keys = false; }, true);
+  addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
+  addEventListener('keydown', (e) => {
+    keys = true; if (e.key === 'Escape') { if (!note.hidden) close(); return; }
+    const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const b = note.hidden ? [chip] : [...note.querySelectorAll('button')], i = b.indexOf(document.activeElement); b[i < 0 ? 0 : Math.max(0, Math.min(b.length - 1, i + d))].focus();
+  });
+  draw(); if (hf.preview) warn(); else setTimeout(warn, 700);
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

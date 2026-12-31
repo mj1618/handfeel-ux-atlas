@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal pager</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface-2); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .try button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; cursor: pointer; }
+  .try button:hover { border-color: var(--text-muted); } .try button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .try .gap { width: 14px; } [data-preview] .try { display: none; } @media (max-width: 600px) { .try { padding: 8px 12px; } .try button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .pgr { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 16px/26px var(--font-mono); font-variant-ligatures: none; }
+  .pgr-text { flex: none; overflow: hidden auto; scrollbar-width: thin; outline: 0; } .pgr-text div { min-height: 26px; padding: 0 24px; white-space: pre-wrap; overflow-wrap: anywhere; } .pgr-text .is-in { padding-left: calc(24px + 4ch); text-indent: -4ch; } .pgr-text h2 { display: inline; margin: 0; color: var(--accent); font: inherit; font-weight: 700; } .pgr-text b { color: var(--text-muted); }
+  .pgr mark { background: color-mix(in srgb, var(--warn) 26%, var(--bg)); color: var(--text); } .pgr mark.is-now { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+  .pgr-gap { flex: 1; min-height: 0; }
+  .pgr-bar { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 0 3ch; min-height: 38px; padding: 6px 24px; background: var(--surface-2); color: var(--text); } .pgr-bar .pgr-msg { flex: 1; min-width: 0; }
+  .pgr-bar button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; white-space: pre; } .pgr-bar button b { color: var(--accent); } .pgr-bar button:hover { text-decoration: underline; }
+  .pgr-find { flex: 1 1 24ch; min-width: 0; display: flex; } .pgr-find label { color: var(--accent); font-weight: 700; white-space: pre; } .pgr-find input { flex: 1; min-width: 0; height: 26px; padding: 0; border: 0; outline: 0; background: none; font: inherit; caret-color: var(--accent); } .pgr-find input::placeholder { color: var(--text-muted); opacity: 1; }
+  .pgr-shell { flex: 1; min-height: 0; padding: 20px 24px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; outline: 0; } .pgr-shell i { display: inline-block; width: 1ch; height: 20px; vertical-align: -4px; background: var(--accent); } .pgr-shell em { font-style: normal; color: var(--text-muted); }
+  .pgr [hidden] { display: none; }
+  @media (max-width: 600px) { .pgr { font-size: 14px; } .pgr-text div { padding: 0 12px; } .pgr-text .is-in { padding-left: calc(12px + 4ch); } .pgr-bar { padding: 4px 12px; } .pgr-bar button { min-height: 44px; } .pgr-bar .pgr-msg { flex-basis: 100%; } }
+</style>
+<main class="pgr" id="pgr">
+  <div class="pgr-text" id="text" tabindex="0" role="region" aria-label="CHANGES.txt"></div><div class="pgr-gap" id="gap"></div>
+  <div class="pgr-bar" id="bar"><span class="pgr-msg" id="msg"></span><div class="pgr-find" id="find" hidden><label for="q">Search: </label><input id="q" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="a word in this text"></div><span id="keys" style="display:contents"></span></div>
+  <div class="pgr-shell" id="shell" tabindex="0" role="log" aria-label="Terminal" hidden></div>
+</main>
+<!-- handfeel:component:end -->
+<div class="try" role="group" aria-label="Text to open">Open <button data-f="long">Long text</button><button data-f="short">Text that fits</button><button data-f="none">Mistyped name</button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), say = (t) => { if (!hf.preview) hf.announce(t); };
+  const L = 26, THINGS = ['Invoices', 'Orders', 'Customers', 'Products', 'Refunds', 'Reports', 'Price lists', 'Reminders'];
+  const NEW = ['can be sorted by date, name or amount.', 'can be saved as a spreadsheet, with one row for each entry and the same columns you see on the screen.', 'can be found by phone number.', 'show who changed them last.', 'can be printed two to a page.', 'can carry a note that only your team sees.', 'open in half the time when there are thousands of them.'];
+  const FIX = ['with a very long name no longer push the total off the page.', 'no longer lose their date when they are copied.', 'from last year are counted in the right month again.', 'no longer appear twice after a slow connection.', 'keep their order after you go back.'];
+  const lines = ['What changed in Shopkeeper, newest first', ''];
+  for (let v = 0; v < 24; v++) {
+    const d = new Date(Date.UTC(2026, 11 - v, 14 - v % 9)); lines.push(`# Version ${7 - Math.floor(v / 6)}.${5 - v % 6}, ${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}`, '', '* New');
+    for (let i = 0; i < 2 + v % 3; i++) lines.push(`  - ${THINGS[(v * 3 + i * 5) % 8]} ${NEW[(v + i * 2) % 7]}`); lines.push('* Fixed');
+    for (let i = 0; i < 1 + v % 2; i++) lines.push(`  - ${THINGS[(v * 5 + i * 3 + 4) % 8]} ${FIX[(v + i) % 5]}`); lines.push('');
+  }
+  lines.push('For versions before 4.0 see OLDER.txt.');
+  const text = $('text'); let mode = 'page', word = '', hits = [], cur = -1, note = '', from = 0, kept = 0;
+  const btn = (k, key, what) => `<button data-k="${k}" tabindex="-1"><b>${key}</b> ${what}</button>`;
+  function paint() {
+    const w = word.toLowerCase(); let n = 0; hits = [];
+    text.innerHTML = lines.map((l, i) => {
+      const kind = l[0] === '#' ? 'h2' : l[0] === '*' ? 'b' : '', t = kind ? l.slice(2) : l; let out = '', at = 0;
+      if (w) for (let p; (p = t.toLowerCase().indexOf(w, at)) >= 0; at = p + w.length) { out += esc(t.slice(at, p)) + `<mark id="m${n++}">${esc(t.substr(p, w.length))}</mark>`; hits.push(i); }
+      out += esc(t.slice(at)); return `<div${/^  - /.test(t) ? ' class="is-in"' : ''}>${kind ? `<${kind}>${out}</${kind}>` : out}</div>`;
+    }).join('');
+  }
+  const top = () => { const kids = text.children; let i = 0; while (i < kids.length - 1 && kids[i].offsetTop - text.offsetTop + kids[i].offsetHeight <= text.scrollTop + 2) i++; return i; };
+  const last = () => { const kids = text.children, end = text.scrollTop + text.clientHeight; let i = kids.length - 1; while (i > 0 && kids[i].offsetTop - text.offsetTop >= end - 2) i--; return i; };
+  const max = () => text.scrollHeight - text.clientHeight;
+  function bar() {
+    if (mode === 'shell') return; const a = top() + 1, b = last() + 1, end = text.scrollTop >= max() - 2;
+    $('msg').hidden = mode === 'find'; $('find').hidden = mode !== 'find'; const pos = `Line ${a}-${b} of ${lines.length}${end ? ', the end' : `, ${Math.round(b / lines.length * 100)}%`}`;
+    $('msg').textContent = note || (word && hits.length ? `“${word}” ${cur + 1} of ${hits.length}` : pos);
+    $('keys').innerHTML = mode === 'find' ? `<span>${word ? (hits.length ? `${hits.length} found` : 'not in this text') : ''}</span>` + (hits.length ? btn('Enter', 'Enter', 'stay here') : '') + btn('Escape', 'Esc', 'go back')
+      : word && hits.length ? btn('n', 'n', 'next') + btn('N', 'N', 'previous') + btn('Escape', 'Esc', 'done') : (end ? btn('g', 'g', 'to the top') : btn(' ', 'Space', 'next page')) + btn('b', 'b', 'back') + btn('/', '/', 'search') + btn('q', 'q', 'close');
+  }
+  function size() { if (mode === 'shell') return; const at = text.scrollTop; $('gap').style.flex = '0'; text.style.height = '0px'; const room = $('pgr').clientHeight - $('bar').offsetHeight; text.style.height = Math.max(3, Math.floor(room / L)) * L + 'px'; $('gap').style.flex = '1'; text.scrollTop = at; }
+  function go(y) { note = ''; text.scrollTop = Math.max(0, Math.min(max(), Math.round(y / L) * L)); if (y >= max()) text.scrollTop = max(); bar(); }
+  function show(i) { document.querySelector('.is-now')?.classList.remove('is-now'); cur = i; const m = $('m' + i); if (!m) return; m.classList.add('is-now'); const y = m.offsetTop - text.offsetTop; if (y < text.scrollTop || y > text.scrollTop + text.clientHeight - 2 * L) go(y - 4 * L); }
+  function seek(w) { word = w; note = ''; paint(); text.scrollTop = from; const first = top(); if (hits.length) { const i = hits.findIndex((l) => l >= first); show(i < 0 ? 0 : i); } else cur = -1; bar(); }
+  function next(d) { if (!hits.length) return; const to = cur + d, wrap = to < 0 || to >= hits.length; show((to + hits.length) % hits.length); if (wrap && hits.length > 1) note = d > 0 ? `“${word}” 1 of ${hits.length}, from the top again` : `“${word}” ${hits.length} of ${hits.length}, from the end`; bar(); say(`${cur + 1} of ${hits.length}. ${lines[hits[cur]].trim()}`); }
+  function shell(html) { mode = 'shell'; ['text', 'gap', 'bar'].forEach((x) => $(x).hidden = true); const s = $('shell'); s.hidden = false; s.innerHTML = html; if (!hf.preview) s.focus({ preventScroll: true }); say(s.textContent); }
+  function open(at = 0) { mode = 'page'; $('shell').hidden = true; ['text', 'gap', 'bar'].forEach((x) => $(x).hidden = false); word = ''; note = ''; paint(); bar(); size(); go(at); if (!hf.preview) text.focus({ preventScroll: true }); }
+  function press(k) {
+    if (mode === 'shell') { if (k !== 'Enter') return false; mark('long'); open(kept); return true; }
+    if (mode === 'find') { if (k === 'Enter') { if (word && !hits.length) return true; mode = 'page'; if (!word) from = text.scrollTop; bar(); } else if (k === 'Escape') { mode = 'page'; word = ''; paint(); text.scrollTop = from; bar(); } else return false; size(); bar(); if (!hf.preview) text.focus({ preventScroll: true }); return true; }
+    const page = text.clientHeight - L;
+    if ([' ', 'f', 'PageDown'].includes(k)) go(text.scrollTop + page); else if (k === 'b' || k === 'PageUp') go(text.scrollTop - page);
+    else if (k === 'ArrowDown' || k === 'j' || k === 'Enter') go(text.scrollTop + L); else if (k === 'ArrowUp' || k === 'k') go(text.scrollTop - L);
+    else if (k === 'g' || k === 'Home') go(0); else if (k === 'G' || k === 'End') go(max()); else if (k === 'n' || k === 'N') { if (!word) { note = 'Nothing to look for yet. / starts a search'; bar(); } else next(k === 'n' ? 1 : -1); }
+    else if (k === '/') { from = text.scrollTop; mode = 'find'; $('q').value = ''; if (word) { word = ''; paint(); } bar(); size(); if (!hf.preview) $('q').focus({ preventScroll: true }); }
+    else if (k === 'Escape') { if (word) { word = ''; note = ''; const y = text.scrollTop; paint(); text.scrollTop = y; bar(); } }
+    else if (k === 'q') { kept = text.scrollTop; const l = top() + 1; shell(`$ changes\n$ <i></i>\n\n<em>Closed at line ${l}. Press Enter to open it there again.</em>`); }
+    else return false; return true;
+  }
+  addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('.try')) return; const k = e.key === ' ' && e.shiftKey ? 'b' : e.key; if (mode === 'find' && k !== 'Enter' && k !== 'Escape') return; if (press(k)) e.preventDefault(); });
+  $('q').addEventListener('input', (e) => { seek(e.target.value); clearTimeout(seek.t); seek.t = setTimeout(() => word && say(hits.length ? `${hits.length} found` : 'Not in this text'), 600); });
+  text.addEventListener('scroll', () => { if (mode === 'page') bar(); }); text.addEventListener('wheel', () => { note = ''; }, { passive: true });
+  $('bar').addEventListener('pointerdown', (e) => { if (!e.target.closest('input')) e.preventDefault(); }); $('bar').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) press(b.dataset.k); }); $('shell').addEventListener('click', () => { if (!String(getSelection())) press('Enter'); });
+  addEventListener('resize', () => { size(); bar(); });
+  const mark = (f) => document.querySelectorAll('[data-f]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.f === f));
+  document.querySelectorAll('[data-f]').forEach((b) => b.onclick = () => { const f = b.dataset.f; kept = 0; mark(f); if (f === 'long') open(); else if (f === 'short') shell(`$ changes --newest\n${lines.slice(2, 9).map((l) => esc(l.replace(/^[#*] /, ''))).join('\n')}\n$ <i></i>\n\n<em>It fits on the screen, so nothing opened and there is nothing to close.\nPress Enter for the whole text.</em>`); else shell(`$ show CHANGS.txt\nThere is no file CHANGS.txt here. Did you mean CHANGES.txt?\n$ <i></i>\n\n<em>Press Enter to open CHANGES.txt.</em>`); });
+  mark('long'); open();
+  if (hf.preview) { const type = (t) => () => { $('q').value = t; seek(t); }, go2 = [() => press('/'), type('ref'), type('refund'), () => press('Enter'), () => press('n'), () => press('n'), () => press('Escape'), () => press(' '), () => press('g')]; [0, 1, 2, 3, 4].forEach((i) => go2[i]()); let i = 5; setInterval(() => { if (!hf.paused) go2[i++ % go2.length](); }, 1500); }
+})();
+</script>
+</body>
+</html>

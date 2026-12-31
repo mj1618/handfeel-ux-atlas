@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medicine reminder on the wrist</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .mrw { position: relative; height: 100%; min-height: 248px; background: var(--bg); color: var(--text); overflow: hidden; user-select: none; -webkit-user-select: none; }
+  .mrw-page { position: absolute; inset: 0; padding: 12px 10px; display: flex; flex-direction: column; gap: 6px; overflow: hidden auto; scrollbar-width: none; }
+  .mrw-page::-webkit-scrollbar { display: none; }
+  .mrw-when { display: flex; align-items: center; gap: 6px; padding: 0 8px; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--accent); }
+  .mrw svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .mrw-what { flex: 1 0 auto; padding: 0 8px; }
+  .mrw-what h1 { margin: 0; font-size: 27px; line-height: 30px; font-weight: 700; letter-spacing: -.02em; overflow-wrap: anywhere; }
+  .mrw-what h1.is-long { font-size: 18px; line-height: 21px; }
+  .mrw-what p { margin: 2px 0 0; font-size: 16px; line-height: 19px; }
+  .mrw button { flex: none; border: 0; margin: 0; padding: 0 8px; border-radius: 24px; background: var(--surface-2); color: var(--text); font: inherit; font-size: 16px; font-weight: 650; cursor: pointer; touch-action: manipulation; }
+  .mrw button:active { filter: brightness(.88); }
+  .mrw button:focus-visible { outline: 3px solid var(--text); outline-offset: -5px; }
+  .mrw .mrw-yes { height: 56px; border-radius: 28px; background: var(--accent); color: var(--on-accent); font-size: 21px; font-weight: 700; }
+  .mrw .mrw-yes:focus-visible { outline-color: var(--on-accent); }
+  .mrw-pair { flex: none; display: grid; grid-template-columns: 1.35fr 1fr; gap: 6px; } .mrw-pair button, .mrw .mrw-more { height: 44px; }
+  /* the answer */
+  .mrw-done { align-items: center; justify-content: center; text-align: center; }
+  .mrw-done i { width: 76px; height: 76px; display: grid; place-items: center; border-radius: 50%; background: var(--good); color: var(--bg); animation: mrw-in var(--dur-3) var(--ease-spring); }
+  .mrw-done i.is-quiet { background: var(--surface-2); color: var(--text); }
+  .mrw-done b { margin-top: 4px; font-size: 24px; line-height: 27px; } .mrw-done span { font-size: 15px; line-height: 18px; max-height: 36px; overflow: hidden; }
+  .mrw-done button { width: 100%; height: 44px; margin-top: 8px; }
+  @keyframes mrw-in { from { transform: scale(.4); opacity: 0; } }
+  /* today */
+  .mrw-page h2 { margin: 0; padding: 0 8px 2px; font-size: 19px; line-height: 24px; }
+  .mrw .mrw-row { display: grid; grid-template-columns: minmax(0, 1fr) 24px; align-items: center; gap: 6px; min-height: 54px; padding: 7px 12px 7px 14px; border-radius: 18px; text-align: left; }
+  .mrw-row b { overflow-wrap: anywhere; font-size: 16px; line-height: 19px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .mrw-row small { display: block; font-size: 14px; line-height: 18px; font-weight: 500; }
+  .mrw-row .ok { color: var(--good); } .mrw-row .late { color: var(--warn); font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { .mrw-done i { animation: none; } }
+</style>
+<main class="mrw" id="mrw"></main>
+<script>
+(() => {
+  const app = document.getElementById('mrw');
+  const meds = [
+    { at: [8, 0], name: 'Ramipril', dose: '1 tablet' },
+    { at: [13, 0], name: 'Metformin', dose: '2 tablets' }, { at: [13, 0], name: 'Omeprazole', dose: '1 capsule' }, { at: [13, 0], name: 'Vitamin D', dose: '1 capsule' },
+    { at: [21, 0], name: 'Hydrochloro\u00adthiazide and lisinopril combination tablets', dose: '1 tablet' },
+  ];
+  const clock = ([h, m], plus = 0) => { const t = h * 60 + m + plus, H = Math.floor(t / 60); return `${H % 12 || 12}:${String(t % 60).padStart(2, '0')} ${H < 12 ? 'am' : 'pm'}`; };
+  const svg = (d, s = 24, w = 2.4) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" style="stroke-width:${w}" aria-hidden="true">${d}</svg>`;
+  const PILL = '<rect x="2.6" y="7.6" width="18.8" height="8.8" rx="4.4" transform="rotate(-45 12 12)"/><path d="M8.9 8.9l6.2 6.2"/>', TICK = '<path d="M5 12.5l4.6 4.6L19 7.5"/>', DASH = '<path d="M6 12h12"/>', CLOCK = '<circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3 2"/>';
+  let view = 'ask', ask = [meds[0]], split = false, last = null, calm = 0, timer = 0, again = 0;
+  const say = (t) => { if (!hf.preview) hf.announce(t); };
+  const names = (l) => l.map((m) => m.name).join(', ');
+
+  function draw(focus) {
+    clearTimeout(timer);
+    const m = ask[0], set = split ? [m] : ask;
+    if (view === 'ask') {
+      const many = set.length > 1, group = meds.filter((x) => x.at === m.at || String(x.at) === String(m.at));
+      app.innerHTML = `<section class="mrw-page" role="alertdialog" aria-labelledby="mrw-h" aria-describedby="mrw-p">
+        <div class="mrw-when">${svg(PILL, 20)}<span>${clock(m.at, m.state === 'later' ? 10 : 0)}${split ? `, ${group.indexOf(m) + 1} of ${group.length}` : m.state === 'later' ? ', again' : ''}</span></div>
+        <div class="mrw-what"><h1 id="mrw-h" class="${!many && m.name.length > 24 ? 'is-long' : ''}">${many ? `${set.length} medicines` : m.name}</h1><p id="mrw-p">${many ? set.map((x) => x.name).join('<br>') : m.dose}</p></div>
+        <button class="mrw-yes" data-do="taken">${many ? `All ${set.length} taken` : 'Taken'}</button>
+        <div class="mrw-pair"><button data-do="later" aria-label="Remind me in 10 minutes">In 10 min</button><button data-do="skipped">Skip</button></div>
+        ${many ? '<button class="mrw-more" data-do="split">One at a time</button>' : ''}</section>`;
+    } else if (view === 'saved') {
+      const s = last.what, at = last.list[0].at;
+      app.innerHTML = `<section class="mrw-page mrw-done"><i class="${s === 'taken' ? '' : 'is-quiet'}">${svg(s === 'taken' ? TICK : s === 'later' ? CLOCK : DASH, 46, s === 'taken' ? 3 : 2.4)}</i>
+        <b>${s === 'taken' ? 'Taken' : s === 'later' ? `Again at ${clock(at, 10).replace(/ .m/, '')}` : 'Skipped'}</b><span>${last.list.length > 1 ? `${last.list.length} medicines` : last.list[0].name}</span><button data-do="undo">Undo</button></section>`;
+      timer = setTimeout(() => { if (hf.paused) return; next(); }, app.querySelector('button').matches(':focus') ? 9000 : 5000);
+    } else if (view === 'change') {
+      app.innerHTML = `<section class="mrw-page"><div class="mrw-when">${svg(PILL, 20)}<span>${clock(m.at)}</span></div>
+        <div class="mrw-what"><h1 class="${m.name.length > 24 ? 'is-long' : ''}">${m.name}</h1><p>${m.state === 'taken' ? `Taken at ${clock(m.at, 2)}` : 'Skipped'}</p></div>
+        <button class="mrw-yes" data-do="list">Keep it</button><button class="mrw-more" data-do="clear">${m.state === 'taken' ? 'I did not take it' : 'I did not skip it'}</button></section>`;
+    } else {
+      const open = meds.filter((x) => !x.state || x.state === 'later').length;
+      app.innerHTML = `<section class="mrw-page" aria-label="Medicines today"><h2>${open ? 'Today' : 'All done today'}</h2>${meds.map((x, i) => {
+        const s = x.state === 'taken' ? `<small class="ok">Taken ${clock(x.at, 2)}</small>` : x.state === 'skipped' ? '<small>Skipped</small>' : x.state === 'later' ? `<small class="late">Again at ${clock(x.at, 10)}</small>` : x.seen ? '<small class="late">Not answered</small>' : `<small>${clock(x.at)}</small>`;
+        return `<button class="mrw-row" data-i="${i}"><span><b>${x.name}</b>${s}</span>${x.state === 'taken' ? `<span class="ok">${svg(TICK, 24, 3)}</span>` : x.state === 'skipped' ? svg(DASH) : svg('<path d="M9.5 6l6 6-6 6"/>', 20)}</button>`; }).join('')}</section>`;
+    }
+    if (focus) app.querySelector('button')?.focus();
+  }
+  function next() { /* the rest of a group first, otherwise the day */
+    if (split && ask.length) view = 'ask'; else { view = 'list'; split = false; }
+    draw(app.contains(document.activeElement)); calm = performance.now() + 400;
+  }
+  const act = {
+    split() { split = true; view = 'ask'; },
+    undo() { clearTimeout(again); last.list.forEach((m, i) => { m.state = last.before[i]; }); ask = last.ask; split = last.split; view = 'ask'; say('Taken back'); },
+    list() { view = 'list'; },
+    clear() { ask[0].state = null; ask[0].seen = true; view = 'list'; say(`${ask[0].name} is open again`); },
+  };
+  function record(what) {
+    const list = split ? [ask[0]] : ask;
+    last = { what, list, before: list.map((m) => m.state), ask: [...ask], split };
+    list.forEach((m) => { m.state = what; }); ask = split ? ask.slice(1) : [];
+    view = 'saved'; navigator.userActivation?.hasBeenActive && navigator.vibrate?.(what === 'taken' ? [30, 60, 30] : 30);
+    say(what === 'taken' ? `${names(list)} taken` : what === 'later' ? 'I will ask again in 10 minutes' : `${names(list)} skipped`);
+    if (what === 'later') { clearTimeout(again); const wait = () => { again = setTimeout(() => { /* in the demo ten minutes pass in ten seconds */
+      if (view !== 'list' || hf.paused) return wait(); ask = list.filter((m) => m.state === 'later'); if (!ask.length) return; split = false; view = 'ask'; calm = performance.now() + 700; draw(); navigator.userActivation?.hasBeenActive && navigator.vibrate?.([80, 80, 80]); say(`Reminder again: ${names(ask)}`); }, 10000); }; wait(); }
+  }
+  app.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || (performance.now() < calm && e.isTrusted)) return;
+    const key = e.detail === 0, what = b.dataset.do;
+    if (b.dataset.i) { const m = meds[b.dataset.i]; split = false; if (m.state === 'taken' || m.state === 'skipped') { ask = [m]; view = 'change'; } else { ask = meds.filter((x) => String(x.at) === String(m.at) && x.state !== 'taken' && x.state !== 'skipped'); view = 'ask'; } }
+    else if (act[what]) act[what](); else record(what);
+    calm = performance.now() + 450; /* a second tap must not answer the next screen */
+    draw(key);
+  });
+  const scroll = (d) => { app.firstElementChild.scrollTop += d; };
+  addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); scroll(e.deltaY); }, { passive: false });
+  addEventListener('keydown', (e) => {
+    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (d) { e.preventDefault(); const all = [...app.querySelectorAll('button')], at = all.indexOf(document.activeElement); all[at < 0 ? 0 : Math.max(0, Math.min(all.length - 1, at + d))].focus(); }
+    if (e.key === 'Escape' && view !== 'list') { if (view === 'ask') ask.forEach((m) => { m.seen = true; }); view = 'list'; split = false; draw(true); }
+  });
+  draw();
+  if (hf.preview) setInterval(() => { if (hf.paused) return; clearTimeout(timer); if (view === 'ask') { ask = [meds[0]]; record('taken'); } else { meds[0].state = null; ask = [meds[0]]; view = 'ask'; } draw(); clearTimeout(timer); }, 3200);
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

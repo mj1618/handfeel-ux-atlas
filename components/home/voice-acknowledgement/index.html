@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice acknowledgement</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Only for this demo: the switch, and the person in the room */
+  body { display: flex; flex-direction: column; min-height: 480px; overflow-x: hidden; }
+  .dm-top { flex: none; display: flex; justify-content: space-between; gap: 12px; margin: 14px 32px 0; } .dm-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 30px; background: var(--surface-2); }
+  .dm-top button, .dm-you button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 24px; background: none; font-size: 17px; white-space: nowrap; cursor: pointer; }
+  .dm-tabs button[aria-pressed="true"] { background: var(--surface); font-weight: 650; box-shadow: 0 0 0 1px var(--border); }
+  .dm-you { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 32px 14px; border-top: 1px solid var(--border); background: var(--surface-2); }
+  .dm-you b { flex: none; font-size: 16px; font-weight: 600; } .dm-you button { flex: none; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 16px; }
+  .dm-you input { flex: 1 1 130px; min-width: 0; min-height: 48px; padding: 0 16px; border: 1px solid var(--text-muted); border-radius: 24px; background: var(--surface); font-size: 16px; } .dm-you input::placeholder { color: var(--text-muted); opacity: 1; }
+  .dm-top button:focus-visible, .dm-you :focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  [data-preview] .dm-you { display: none; }
+  @media (max-width: 640px) { .dm-top { margin: 12px 16px 0; flex-wrap: wrap; } .dm-top button { padding: 0 13px; font-size: 16px; } .dm-you { flex-wrap: wrap; padding: 10px 16px 14px; } .dm-you button { max-width: 100%; white-space: normal; } }
+</style>
+</head>
+<body>
+<div class="dm-top"><div class="dm-tabs" role="group" aria-label="How it shows that it heard"><button type="button" data-k="word" aria-pressed="true">A word</button><button type="button" data-k="tone" aria-pressed="false">A tone</button><button type="button" data-k="light" aria-pressed="false">A light</button></div></div>
+<!-- handfeel:component:start -->
+<style>
+.vak { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 280px; padding: 0 32px; } .vak [hidden] { display: none !important; }
+  .vak-say { position: relative; display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 0 28px 12px 0; } .vak-you { margin: 0; font-size: 20px; line-height: 27px; min-height: 27px; color: var(--text-muted); overflow-wrap: anywhere; }
+  .vak-ack { display: flex; align-items: center; gap: 20px; min-height: 108px; font-size: 84px; line-height: 92px; font-weight: 750; letter-spacing: -.035em; } .vak-ack.is-mid { font-size: 54px; line-height: 60px; } .vak-ack.is-in > * { animation: vak-pop var(--dur-2) var(--ease-out); } @keyframes vak-pop { from { transform: scale(.7); opacity: 0; } }
+  .vak-ack svg { width: 100px; height: 72px; color: var(--accent); } .vak-ack small { font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: 0; } .vak-dots { display: inline-flex; gap: 8px; } .vak-dots i { width: 13px; height: 13px; border-radius: 50%; background: var(--accent); animation: vak-dot .8s ease-in-out infinite alternate; } .vak-dots i:nth-child(2) { animation-delay: .2s; } .vak-dots i:nth-child(3) { animation-delay: .4s; } @keyframes vak-dot { to { opacity: .2; } }
+  .vak-res { margin: 0; min-height: 34px; font-size: 26px; line-height: 34px; }
+  .vak-lamp { flex: none; width: 240px; height: 22px; border-radius: 11px; background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--border); } .vak-lamp.is-lit { background: var(--accent); box-shadow: 0 0 34px 4px color-mix(in srgb, var(--accent) 55%, transparent); } .vak-lamp.is-was { background: color-mix(in srgb, var(--accent) 45%, var(--surface-2)); box-shadow: none; } .vak-lamp.is-red { background: var(--bad); box-shadow: none; } .vak-lamp.is-busy { background: var(--accent); animation: vak-dot .7s ease-in-out infinite alternate; }
+  .vak-list { align-self: center; min-width: 0; padding: 14px 8px 12px 20px; border-radius: 20px; background: var(--surface); box-shadow: 0 0 0 1px var(--border); } .vak-list h2 { margin: 0 0 4px; font-size: 20px; line-height: 28px; } .vak-list ul { margin: 0; padding: 0; list-style: none; max-height: 208px; overflow-y: auto; } .vak-list li { display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-top: 1px solid var(--border); font-size: 21px; line-height: 25px; overflow-wrap: anywhere; } .vak-list li.is-new { font-weight: 700; } .vak-list li span { min-width: 0; } .vak-list p { margin: 0; padding: 12px 0; font-size: 19px; color: var(--text-muted); }
+  .vak-list button { flex: none; width: 48px; height: 48px; border: 0; border-radius: 50%; background: none; color: var(--text-muted); cursor: pointer; } .vak-list button svg { width: 20px; height: 20px; display: block; margin: auto; }
+  .vak button:focus-visible { outline: 4px solid var(--accent); outline-offset: -2px; }
+  @media (max-width: 640px) { .vak { grid-template-columns: minmax(0, 1fr); align-content: center; padding: 16px; gap: 20px; } .vak-say { padding: 0; } .vak-ack { font-size: 64px; } }
+  @media (prefers-reduced-motion: reduce) { .vak-ack.is-in > *, .vak-dots i, .vak-lamp.is-busy { animation: none; } }
+</style>
+<main class="vak" id="vak"><div class="vak-say"><p class="vak-you" id="vak-you"></p><div class="vak-ack" id="vak-ack"></div><p class="vak-res" id="vak-res"></p></div>
+  <section class="vak-list" aria-labelledby="vak-h"><h2 id="vak-h">Shopping list</h2><ul id="vak-ul"></ul></section></main>
+<script>
+(() => {
+const $ = (i) => document.getElementById('vak-' + i), WAVE = '<svg viewBox="0 0 100 72" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" aria-hidden="true"><path d="M8 30v12M25 18v36M42 6v60M59 18v36M76 26v20M92 32v8"/></svg>';
+  let way = 'word', items = ['Bread', 'Coffee'], fresh = null, last = null, spun = 0, streak = 0, streakAt = 0, t1, t2, audio;
+  /* "Yes" words for a yes, neutral words for a no. Never the same one twice running */
+  const YES = ['Okay.', 'Got it.', 'Sure.', 'Done.'], NO = ['Okay.', 'No problem.', 'All right.']; let was = ''; const word = (a) => { let w; do w = a[spun++ % a.length]; while (w === was); return was = w; };
+  const cap = (s) => s[0].toUpperCase() + s.slice(1), low = (s) => s[0].toLowerCase() + s.slice(1);
+  function tone(up) { if (hf.preview || !navigator.userActivation?.hasBeenActive) return; try { audio ??= new AudioContext(); [up ? 520 : 390, up ? 780 : 300].forEach((f, i) => { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * .11; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .015); g.gain.exponentialRampToValueAtTime(.001, t + .22); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .24); }); } catch { /* no sound here */ } }
+  function list() { $('ul').replaceChildren(...(items.length ? items.map((n) => { const li = document.createElement('li'); li.className = n === fresh ? 'is-new' : ''; li.innerHTML = '<span></span><button type="button"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>'; li.firstChild.textContent = n; li.lastChild.setAttribute('aria-label', 'Remove ' + n); li.lastChild.onclick = () => { items = items.filter((x) => x !== n); list(); const b = $('ul').querySelector('button'); if (b && !hf.preview) b.focus({ preventScroll: true }); }; return li; }) : [Object.assign(document.createElement('p'), { textContent: 'Nothing on it. Say “Add milk”.' })])); $('ul').querySelector('.is-new')?.scrollIntoView({ block: 'nearest' }); }
+  function ack(kind, text) {
+    const a = $('ack'); a.className = 'vak-ack is-in'; a.replaceChildren();
+    if (way === 'light') { const l = document.createElement('div'); l.className = 'vak-lamp' + (kind === 'busy' ? ' is-busy' : kind === 'sorry' ? ' is-red' : kind ? ' is-lit' : ''); l.setAttribute('aria-hidden', 'true'); a.append(l); if (kind === 'yes' || kind === 'no') t2 = setTimeout(() => l.classList.replace('is-lit', 'is-was'), 3500); return; }
+    if (!kind) return; if (way === 'tone' && kind !== 'sorry') { a.innerHTML = WAVE + '<small></small>'; a.lastChild.textContent = kind === 'busy' ? 'Tick, tick' : kind === 'no' ? 'Low tone' : 'Ding'; tone(kind !== 'no'); return; }
+    const s = document.createElement('span'); s.textContent = text; a.append(s); if (text.length > 9) a.classList.add('is-mid'); if (kind === 'busy') { const d = document.createElement('span'); d.className = 'vak-dots'; d.innerHTML = '<i></i><i></i><i></i>'; a.append(d); }
+  }
+  /* First the proof that it was heard, at once. Then what it did */
+  function answer(said, kind, text, result, change, slow) {
+    clearTimeout(t1); clearTimeout(t2); $('you').textContent = said ? 'You: “' + said + '”' : ''; $('res').textContent = ''; ack('');
+    t1 = setTimeout(() => { ack(slow ? 'busy' : kind, slow ? 'Let me check' : text); const end = () => { if (slow) { $('ack').className = 'vak-ack'; if (way === 'light') ack('yes'); else $('ack').replaceChildren(); } change?.(); list(); $('res').textContent = result; hf.announce((way === 'word' || kind === 'sorry' ? text + ' ' : '') + result); window.voicePiece?.changed?.(); }; if (slow) hf.announce('Let me check'); t1 = setTimeout(end, slow ? 2600 : hf.preview ? 200 : 350); }, 180);
+  }
+  function hear(said) {
+    const t = String(said ?? '').trim().replace(/[.!?]+$/, ''); if (!t) return; let m;
+    if (/how much|cost|price/i.test(t)) { streak = 0; return answer(t, 'yes', '', items.length ? 'About ' + items.length * 4 + ' dollars in all.' : 'Nothing is on the list yet.', null, true); }
+    if (/^(no|nope|never mind|that.?s all|that is all|nothing else)\b/i.test(t) && !(m = t.match(/^no,? (?!that|thank|never|nothing)(.+)$/i))) { streak = 0; last = null; return answer(t, 'no', word(NO), 'The list has ' + items.length + (items.length === 1 ? ' thing.' : ' things.')); }
+    if (m && last) { const n = cap(m[1]), o = last; streak = 0; last = n; return answer(t, 'yes', 'Sorry.', n + ', not ' + low(o) + '.', () => { items = items.map((x) => x === o ? n : x); fresh = n; }); }
+    if ((m = t.match(/^(?:take off|remove|delete|cross off)(?: the)? (.+?)(?: from the list| off)?$/i))) { const x = items.find((i) => i.toLowerCase() === m[1].toLowerCase()); streak = 0; return x ? answer(t, 'yes', word(YES), x + ' is off the list.', () => { items = items.filter((i) => i !== x); last = null; }) : answer(t, 'sorry', 'Sorry.', cap(m[1]) + ' is not on the list.'); }
+    if ((m = t.match(/^(?:add|and|put|also|we need|buy)(?: some)? (.+?)(?: (?:to|on) (?:the|my) (?:shopping )?list)?$/i))) {
+      const n = cap(m[1].slice(0, 60)); if (items.some((i) => i.toLowerCase() === n.toLowerCase())) return answer(t, 'sorry', 'All set.', n + ' is already on the list.');
+      streak = Date.now() - streakAt < 15000 ? streak + 1 : 1; streakAt = Date.now(); last = n;
+      /* Quick additions one after the other: from the third on, only the thing itself */
+      return answer(t, 'yes', streak > 2 ? n + '.' : word(YES), streak > 2 ? '' : n + (/[^s]s$/i.test(n) ? ' are' : ' is') + ' on the list.', () => { items.push(n); fresh = n; });
+    }
+    streak = 0; answer(t, 'sorry', 'Sorry.', 'I can only keep the list. Say “Add milk”.');
+  }
+  const NEXT = ['Milk', 'Eggs', 'Apples', 'Rice']; const phrases = () => { const n = NEXT.find((x) => !items.includes(x)); return [...(n ? [(last ? 'And ' : 'Add ') + n.toLowerCase()] : []), last && last !== 'Oat milk' ? 'No, oat milk' : 'How much is that?', 'That is all'].filter((p, i, a) => a.indexOf(p) === i); };
+  function start() { items = ['Bread', 'Coffee']; fresh = last = null; streak = 0; $('you').textContent = ''; list(); ack(''); if (way !== 'light') { const s = document.createElement('small'); s.textContent = 'Shall I add something?'; $('ack').append(s); } $('res').textContent = way === 'light' ? 'Shall I add something?' : ''; }
+  hf.on('voice', hear);
+  window.voicePiece = { hear, phrases, start, way: (k) => { way = k; clearTimeout(t1); clearTimeout(t2); if (hf.preview) { start(); hear('Add milk'); } else { start(); hear('Add milk'); } window.voicePiece.changed?.(); } };
+  start(); hear('Add milk');
+})();
+</script>
+<!-- handfeel:component:end -->
+<form class="dm-you" autocomplete="off"><b>You:</b><span class="dm-list" style="display:contents"></span><input aria-label="Say something else" placeholder="Or type"></form>
+<script>
+(() => {
+  /* The room: a press here is somebody speaking. The component tells which answers make sense now. */
+  const form = document.querySelector('.dm-you'), list = form.querySelector('.dm-list'), box = form.querySelector('input'), c = window.voicePiece;
+  const say = (t, b) => { if (c.hear(t) !== false || !b) return; const w = b.offsetWidth, old = b.textContent; b.style.minWidth = w + 'px'; b.textContent = 'Not heard'; setTimeout(() => { b.textContent = old; }, 1600); };
+  function phrases() {
+    const at = [...list.children].indexOf(document.activeElement);
+    list.replaceChildren(...c.phrases().map((t) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = '“' + t + '”'; b.onclick = () => say(t, b); return b; }));
+    if (at >= 0 && !hf.preview) (list.children[at] ?? list.lastElementChild ?? box).focus({ preventScroll: true });
+  }
+  c.changed = phrases; phrases();
+  box.oninput = () => c.wait?.();
+  form.onsubmit = (e) => { e.preventDefault(); const t = box.value.trim(); if (t) { box.value = ''; if (c.hear(t) === false) { box.placeholder = 'Not heard'; setTimeout(() => { box.placeholder = 'Or type'; }, 1600); } } };
+  document.querySelectorAll('.dm-tabs button').forEach((b) => { b.onclick = () => { document.querySelectorAll('.dm-tabs button').forEach((x) => x.setAttribute('aria-pressed', x === b)); c.way(b.dataset.k); }; });
+  if (hf.preview) {
+    const tab = (k) => document.querySelector('.dm-tabs [data-k="' + k + '"]').click();
+    const steps = [[2400, () => c.hear('And eggs')], [2400, () => c.hear('That is all')], [3000, () => tab('tone')], [3000, () => tab('light')], [300, () => tab('word')]]; let i = 0, timer;
+    const next = () => { if (hf.paused) return; steps[i][1](); timer = setTimeout(next, steps[i][0]); i = (i + 1) % steps.length; };
+    timer = setTimeout(next, 2600); hf.on('pause', () => clearTimeout(timer)); hf.on('resume', () => { clearTimeout(timer); timer = setTimeout(next, 1200); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car grid with states</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface-2); }
+  .stage { flex: 1; min-height: 0; } .stage > main { width: 100%; height: 100%; }
+  .ways { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { min-width: 0; min-height: 60px; padding: 0 4px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 4px var(--text); background: var(--surface); } .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+</style>
+</head>
+<body>
+<div class="stage">
+<!-- handfeel:component:start -->
+<style>
+  .cgt { position: relative; container: cgt / size; overflow: hidden; box-sizing: border-box; background: var(--bg); color: var(--text); font: 24px/30px var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .cgt [hidden] { display: none !important; } .cgt *, .cgt { box-sizing: border-box; } .cgt h1, .cgt p { margin: 0; }
+  .cgt button { border: 0; margin: 0; padding: 0; font: inherit; font-weight: 700; color: inherit; background: var(--surface); cursor: pointer; touch-action: manipulation; } .cgt button:focus-visible { outline: 5px solid var(--text); outline-offset: 3px; }
+  .cgt svg.i { width: 40px; height: 40px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cgt { display: flex; flex-direction: column; gap: 14px; padding: 16px 22px 22px; }
+  .cgt h1 { flex: none; padding-left: 8px; font-size: 32px; line-height: 44px; }
+  .cgt-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 16px; }
+  .cgt .cgt-it { min-width: 0; min-height: 60px; display: grid; justify-items: center; align-content: center; gap: 2px; padding: 8px; border-radius: 26px; box-shadow: inset 0 0 0 1px var(--border); font-size: 28px; line-height: 34px; text-align: center; }
+  .cgt-it > span { display: block; max-width: 100%; overflow-wrap: anywhere; } .cgt-it small { font-size: 24px; line-height: 30px; font-weight: 550; color: var(--text-muted); }
+  .cgt-it i { position: relative; width: 92px; height: 92px; margin-bottom: 8px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); } .cgt .cgt-it svg { width: 54px; height: 54px; stroke-width: 2; }
+  .cgt-it.is-on i { background: var(--accent); color: var(--on-accent); } .cgt-it.is-on small { color: var(--text); }
+  .cgt-it.is-bad i { background: color-mix(in srgb, var(--bad) 16%, var(--surface)); color: var(--bad); } .cgt-it.is-bad small { color: var(--bad); font-weight: 700; }
+  .cgt-it.is-busy i::after { content: ''; position: absolute; inset: -7px; border-radius: 50%; border: 6px solid transparent; border-top-color: var(--accent); border-right-color: var(--accent); animation: cgt-turn 1s linear infinite; }
+  @keyframes cgt-turn { to { transform: rotate(1turn); } } @media (prefers-reduced-motion: reduce) { .cgt-it.is-busy i::after { animation: none; border-color: var(--accent); border-style: dashed; } }
+  .cgt-grid.is-eight { grid-template-columns: repeat(4, minmax(0, 1fr)); } .is-eight .cgt-it { font-size: 25px; line-height: 30px; }
+  @container cgt (max-width: 620px) { .cgt-grid, .cgt-grid.is-eight { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+  @container cgt (max-height: 440px) { .cgt-it i { width: 64px; height: 64px; } .cgt .cgt-it svg { width: 40px; height: 40px; } }
+</style>
+<main class="cgt" id="cgt" aria-label="My home"><h1>My home</h1><div class="cgt-grid" id="cgt-grid"></div></main>
+<script>
+(() => {
+  const app = document.getElementById('cgt'), grid = document.getElementById('cgt-grid');
+  /* name, word at rest, word when on, words while it changes (to on, to rest), icon at rest, icon when on */
+  const IT = [
+    ['gate', 'Gate', 'Closed', 'Open', 'Opening', 'Closing', '<path d="M4 20V6M20 20V6M4 9h16M4 17h16M8 9v8M12 9v8M16 9v8"/>', '<path d="M4 20V6M20 20V6M4 9l5 2v8l-5-2M20 9l-5 2v8l5-2"/>'],
+    ['garage', 'Garage', 'Closed', 'Open', 'Opening', 'Closing', '<path d="M3 20V9l9-5 9 5v11M7 20v-9h10v9M7 14h10M7 17h10"/>', '<path d="M3 20V9l9-5 9 5v11M7 20v-9h10v9M9 20v-3l1-2h4l1 2v3M9 18h6"/>'],
+    ['door', 'Front door', 'Locked', 'Unlocked', 'Unlocking', 'Locking', '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/>', '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.700-1.500M12 15v2"/>'],
+    ['lights', 'Outdoor lights', 'Off', 'On', 'Turning on', 'Turning off', '<path d="M9 18h6M10 21h4M8.500 15A6 6 0 1 1 15.500 15c-.6.500-.8 1.200-.8 3H9.300c0-1.800-.2-2.500-.8-3z"/>'],
+    ['heating', 'Heating', 'Off', 'On, 21°', 'Turning on', 'Turning off', '<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM12 9v8"/>'],
+    ['alarm', 'Alarm', 'Off', 'On', 'Turning on', 'Turning off', '<path d="M12 3l8 3v5c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10V6zM9 12l2 2 4-4"/>'],
+    ['blinds', 'Blinds', 'Closed', 'Open', 'Opening', 'Closing', '<path d="M4 4h16M6 8h12M6 12h12M6 16h12M6 20h12M6 4v16M18 4v16"/>', '<path d="M4 4h16M6 7h12M6 10h12M6 4v16M18 4v16"/>'],
+    ['water', 'Hot water', 'Off', 'On', 'Turning on', 'Turning off', '<path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>'],
+  ].map((a) => ({ id: a[0], name: a[1], words: [a[2], a[3]], doing: [a[5], a[4]], icon: [a[6], a[7] || a[6]], on: /heating|alarm/.test(a[0]), busy: false, bad: false }));
+  const WARN = '<path d="M12 4 2.500 20h19zM12 10v4M12 17v.1"/>';
+  let eight = false, gateFails = 1;
+  const word = (x) => x.busy ? x.doing[+!x.on] : x.bad ? 'No answer. Try again' : x.words[+x.on];
+  function paint(x) { const b = grid.querySelector(`[data-id=${x.id}]`); if (!b) return; b.className = `cgt-it${x.on && !x.bad ? ' is-on' : ''}${x.busy ? ' is-busy' : ''}${x.bad ? ' is-bad' : ''}`; b.setAttribute('aria-label', `${x.name}: ${word(x)}`); b.setAttribute('aria-busy', x.busy); b.innerHTML = `<i><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${x.bad ? WARN : x.icon[+x.on]}</svg></i><span>${x.name}</span>${eight ? '' : `<small>${word(x)}</small>`}`; }
+  function draw() { const l = IT.slice(0, eight ? 8 : 6); grid.classList.toggle('is-eight', eight); grid.innerHTML = l.map((x) => `<button type="button" data-id="${x.id}"></button>`).join(''); l.forEach(paint); }
+  /* The word changes at once to what is happening, and to the result only when the house has answered. */
+  function press(x) { if (x.busy) return; x.busy = true; x.bad = false; paint(x); hf.announce(`${x.name}: ${word(x)}`); setTimeout(() => { x.busy = false; if (x.id === 'gate' && gateFails-- > 0 && !hf.preview) x.bad = true; else x.on = !x.on; paint(x); hf.announce(`${x.name}: ${word(x)}`); }, 1600); }
+  grid.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) press(IT.find((x) => x.id === b.dataset.id)); });
+  app.addEventListener('way', (e) => { eight = e.detail === 'eight'; draw(); });
+  function back() {}
+  /* Knob or arrow keys go from button to button. Enter presses. A second press within half a second does not count. */
+  let knob = false, turned = 0, last = -999;
+  const stops = () => [...app.querySelectorAll('button')].filter((b) => b.offsetParent && !b.disabled && b.tabIndex >= 0);
+  const focusSoft = (el) => { if (knob && !hf.preview) el?.focus({ preventScroll: true, focusVisible: true }); };
+  function move(d) { knob = true; const all = stops(), i = all.indexOf(document.activeElement); focusSoft(all[i < 0 ? 0 : Math.max(0, Math.min(all.length - 1, i + d))]); }
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY || e.deltaX; if (Math.abs(turned) >= 40) { move(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('keydown', (e) => { if (e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return; const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') knob = true; if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape') back(); });
+  const twice = (e) => { if (e.timeStamp - last < 450) return true; last = e.timeStamp; return false; };
+  hf.on('voice', (t) => { const w = t.toLowerCase(), x = IT.slice(0, eight ? 8 : 6).find((q) => w.includes(q.id) || w.includes(q.name.toLowerCase())); if (!x) return hf.announce('Say the name, for example: open the garage'); const want = /unlock|open|\bon\b/.test(w) ? true : /lock|close|off/.test(w) ? false : !x.on; if (want === x.on && !x.busy) hf.announce(`${x.name} is already ${x.words[+x.on].toLowerCase()}`); else press(x); });
+  draw();
+  if (hf.preview) { let i = 0; const seq = ['garage', 'lights', 'garage', 'lights']; press(IT[1]); setInterval(() => { if (!hf.paused) press(IT.find((x) => x.id === seq[(1 + i++) % 4])); }, 2800); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</div>
+<nav class="ways" aria-label="Kind of grid"><button type="button" aria-pressed="true" data-w="six">Six, with a line of text</button><button type="button" aria-pressed="false" data-w="eight">Eight, names only</button></nav>
+<script>
+  document.querySelector('.ways').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('.ways button').forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('cgt').dispatchEvent(new CustomEvent('way', { detail: b.dataset.w })); };
+</script>
+</body>
+</html>

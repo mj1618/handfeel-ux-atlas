@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiosk order number</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Not part of the piece: whether the ticket printer works. */
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  .way { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 8px; background: var(--surface-2); border-top: 2px dashed var(--text-muted); }
+  .way button { min-height: 60px; padding: 0 24px; border: 2px solid var(--border); border-radius: 12px; background: var(--surface); font-size: 20px; font-weight: 600; cursor: pointer; } .way button[aria-pressed=true] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  html[data-preview] .way { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .kon { min-height: 0; height: 100%; overflow: hidden; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--surface); color: var(--text); text-align: center; user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+  .kon h1, .kon p { margin: 0; } .kon h1:focus { outline: 0; } .kon svg { display: block; flex: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+  .kon button { border: 0; border-radius: 22px; background: var(--surface-2); color: var(--text); font-size: 30px; line-height: 36px; font-weight: 700; cursor: pointer; touch-action: manipulation; } .kon button:active { filter: brightness(.93); } .kon button:focus-visible { outline: 6px solid var(--accent); outline-offset: 3px; } .kon .is-main { background: var(--accent); color: var(--on-accent); }
+  .kon-top { min-height: 0; display: flex; flex-direction: column; align-items: center; padding: 28px 40px 0; }
+  .kon-ok { display: flex; align-items: center; gap: 14px; color: var(--good); font-size: 30px; line-height: 38px; font-weight: 700; } .kon-ok svg { width: 38px; stroke-width: 4; }
+  /* The number is the screen. Everything else is there to say what to do with it. */
+  .kon h1 { margin-top: 14px; font-size: 46px; line-height: 54px; font-weight: 750; letter-spacing: -.02em; } .kon h1 b { display: block; font-size: 310px; line-height: 280px; font-weight: 850; letter-spacing: -.05em; }
+  .kon-go { display: flex; align-items: center; justify-content: center; gap: 30px; align-self: stretch; margin-top: 24px; padding: 22px 30px; border-radius: 28px; background: var(--accent); color: var(--on-accent); text-align: left; } .kon-go svg { width: 120px; stroke-width: 3; animation: kon-point 1.6s ease-in-out 6; } .kon-go p { font-size: 28px; line-height: 37px; } .kon-go p b { display: block; font-size: 44px; line-height: 52px; font-weight: 800; }
+  @keyframes kon-point { 50% { transform: translateX(12px); } }
+  .kon-wait { margin-top: 20px !important; font-size: 34px; line-height: 44px; font-weight: 700; } .kon-wait small { display: block; font-size: 26px; line-height: 34px; font-weight: 500; color: var(--text-muted); }
+  .kon-foot { padding: 0 40px 0; } .kon-two { display: grid; grid-template-columns: 1.7fr 1fr; gap: 16px; } .kon-two button { min-height: 104px; padding: 10px 18px; } .kon-two small { font-size: 24px; font-weight: 500; }
+  /* The slot at the lower edge, where the paper comes out */
+  .kon-slot { display: flex; align-items: flex-end; justify-content: center; gap: 28px; height: 138px; margin-top: 18px; overflow: hidden; } .kon-slot p { display: flex; align-items: center; gap: 14px; height: 116px; font-size: 28px; line-height: 34px; font-weight: 700; } .kon-slot p svg { width: 48px; stroke-width: 3; }
+  .kon-paper { width: 190px; height: 128px; padding-top: 14px; background: #fff; color: #16181a; box-shadow: 0 0 0 2px #16181a; border-top: 0; font-size: 21px; line-height: 24px; font-weight: 600; transform-origin: top; animation: kon-print 1.4s linear both; } .kon-paper b { display: block; font-size: 72px; line-height: 74px; font-weight: 850; letter-spacing: -.03em; }
+  @keyframes kon-print { from { transform: translateY(-100%); } }
+  .kon-none { align-items: center; height: 60px; } .kon-none p { height: auto; font-size: 25px; font-weight: 500; }
+
+  /* Phone number */
+  .kon-field { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 108px; margin-top: 22px; border: 4px solid var(--accent); border-radius: 22px; font-size: 54px; font-weight: 750; letter-spacing: .02em; } .kon-field.is-empty { color: var(--text-muted); font-size: 32px; font-weight: 500; letter-spacing: 0; }
+  .kon-keys { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; max-height: 520px; margin: 22px 0; } .kon-keys button { min-height: 84px; font-size: 44px; } .kon-keys button.is-word { font-size: 27px; background: none; box-shadow: inset 0 0 0 2px var(--border); }
+  .kon .kon-small { margin-top: 8px; font-size: 27px; line-height: 36px; color: var(--text-muted); text-wrap: balance; } .kon-foot.is-form { padding-bottom: 32px; } .kon button[aria-disabled=true] { background: var(--surface-2); color: var(--text-muted); cursor: default; }
+  .kon-bye { flex: 1; display: grid; place-content: center; justify-items: center; gap: 24px; } .kon-bye h1 { font-size: 70px; line-height: 78px; }
+  @media (prefers-reduced-motion: reduce) { .kon * { animation: none !important; } }
+</style>
+<main class="kon" id="kon"><div class="kon-top" id="kon-top"></div><div class="kon-foot" id="kon-foot"></div></main>
+<script>
+(() => {
+  const root = document.getElementById('kon'), $ = (i) => document.getElementById('kon-' + i);
+  const I = { ok: '<path d="m4 13 5 5L20 6"/>', right: '<path d="M3 12h18M14 5l7 7-7 7"/>', down: '<path d="M12 3v18M5 14l7 7 7-7"/>' }, svg = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+  const STAY = 30; /* seconds until the screen is free for the next customer */
+  let n = 47, at = 'number', phone = '', sent = false, paper = true, touched = 0, shown = 0, swapped = -1e9;
+  const pretty = (p) => [p.slice(0, 3), p.slice(3, 6), p.slice(6)].filter(Boolean).join(' '), left = () => Math.max(0, STAY - Math.floor((performance.now() - touched) / 1000));
+
+  function draw(move) {
+    if (at === 'number') {
+      $('top').innerHTML = `<div class="kon-ok">${svg('ok')}<span>Paid, thank you</span></div><h1 tabindex="-1">${paper ? 'Your number' : 'Remember your number'}<b>${n}</b></h1><div class="kon-go">${svg('right')}<p><b>Wait at Pick-up</b>Right of the tills, under the big screen.</p></div><p class="kon-wait">Ready in about 8 minutes<small>${sent ? `We text ${pretty(phone)} when it is ready.` : 'Your number comes up on the big screen.'}</small></p>`;
+      const text = sent ? '' : `<button type="button" data-a="text" class="${paper ? '' : 'is-main'}">Text me when it is ready</button>`;
+      $('foot').className = 'kon-foot'; $('foot').innerHTML = `<div class="kon-two" style="${sent ? 'grid-template-columns:1fr' : ''}">${text}<button type="button" data-a="done" class="${paper || sent ? 'is-main' : ''}">Done <small id="kon-left" aria-hidden="true"></small></button></div>${paper ? `<div class="kon-slot"><p>${svg('down')}Take your ticket</p><div class="kon-paper" ${move === 'print' ? '' : 'style="animation:none"'}>Order<b>${n}</b></div></div>` : '<div class="kon-slot kon-none"><p>No ticket today: the printer is out of paper.</p></div>'}`;
+    } else if (at === 'text') {
+      $('top').innerHTML = `<h1 tabindex="-1" style="margin-top:0">Your mobile number</h1><p class="kon-small">One text when order ${n} is ready. Then we delete it.</p><div class="kon-field ${phone ? '' : 'is-empty'}" aria-live="polite">${phone ? pretty(phone) : 'For example 555 010 4477'}</div><div class="kon-keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => `<button type="button" data-k="${k}">${k}</button>`).join('')}<button type="button" class="is-word" data-k="clear">Clear</button><button type="button" data-k="0">0</button><button type="button" class="is-word" data-k="del">Delete</button></div>`;
+      const ready = phone.length === 10; $('foot').className = 'kon-foot is-form';
+      $('foot').innerHTML = `<div class="kon-two" style="grid-template-columns:1fr 1.7fr"><button type="button" data-a="back">Back</button><button type="button" data-a="send" class="is-main" aria-disabled="${!ready}">${ready ? 'Text this number' : `${10 - phone.length} more ${phone.length === 9 ? 'digit' : 'digits'}`}</button></div>`;
+    } else { $('top').innerHTML = `<div class="kon-bye"><h1 tabindex="-1">Enjoy your meal</h1><p class="kon-wait">Order ${n}: wait at Pick-up</p></div>`; $('foot').className = 'kon-foot is-form'; $('foot').innerHTML = '<div class="kon-two" style="grid-template-columns:1fr"><button type="button" data-a="next" class="is-main">Next order</button></div>'; }
+    if (move) { swapped = touched = performance.now(); const h = $('top').querySelector('h1'); if (!hf.preview && move !== 'first') h.focus({ preventScroll: true }); hf.announce(at === 'number' ? `Your number is ${n}. Wait at Pick-up, right of the tills. About 8 minutes.${sent ? ` We text ${pretty(phone)}.` : ''}` : h.textContent); }
+    tick();
+  }
+  const go = (s, move = true) => { at = s; draw(move); };
+  const ACT = { text: () => { phone = ''; go('text'); }, back: () => { phone = ''; go('number'); }, send: () => { if (phone.length === 10) { sent = true; go('number'); } }, done: () => { shown = performance.now(); phone = ''; go('bye'); }, next: () => { n = n > 98 ? 1 : n + 1; sent = false; phone = ''; go('number', 'print'); } };
+  function type(k, key) {
+    if (at !== 'text') return; phone = k === 'clear' ? '' : k === 'del' ? phone.slice(0, -1) : (phone + k).slice(0, 10); draw(); if (key && !hf.preview) root.querySelector(`[data-k="${k}"]`)?.focus();
+  }
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; if (b.dataset.k) return type(b.dataset.k, !e.detail);
+    if (e.detail && performance.now() - swapped < 450) return; /* the second half of a double press */
+    ACT[b.dataset.a]();
+  });
+  addEventListener('keydown', (e) => { if (/^\d$/.test(e.key)) type(e.key); else if (e.key === 'Backspace') type('del'); else if (e.key === 'Escape' && at === 'text') ACT.back(); else if (e.key === 'Enter' && at === 'text' && e.target.tagName !== 'BUTTON') ACT.send(); });
+  ['pointerdown', 'keydown'].forEach((t) => addEventListener(t, () => { touched = performance.now(); tick(); }, true));
+
+  /* The number leaves by itself, and never while somebody is still typing or touching. */
+  function tick() {
+    if (hf.preview || hf.paused) return; const s = left(), el = $('left'); if (el) el.textContent = s <= 15 ? s : '';
+    if (at === 'number' && !s) ACT.done(); else if (at === 'text' && !s) ACT.back(); else if (at === 'bye' && performance.now() - shown > 6000) ACT.next();
+  }
+  setInterval(tick, 250); hf.on('resume', () => { touched = shown = performance.now(); });
+  window.kon = { paper(on) { paper = on; sent = false; phone = ''; go('number', 'print'); } };
+  go('number', hf.preview ? 'print' : 'first');
+
+  if (hf.preview && !hf.reducedMotion) {
+    let t, i = 0; const plan = [() => go('text'), () => { phone = '555010'; draw(); }, () => { phone = '5550104477'; draw(); }, () => ACT.send(), () => {}, () => ACT.next(), () => {}];
+    const run = () => { clearInterval(t); t = setInterval(() => plan[i++ % plan.length](), 2200); }; hf.on('pause', () => clearInterval(t)); hf.on('resume', run); if (!hf.paused) run();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="way" role="group" aria-label="The ticket printer"><button type="button" aria-pressed="true">Prints a ticket</button><button type="button" aria-pressed="false">Printer out of paper</button></div>
+<script>
+document.querySelector('.way').addEventListener('click', (e) => { const b = e.target.closest('button'), l = [...e.currentTarget.children]; if (!b) return; l.forEach((x) => x.setAttribute('aria-pressed', x === b)); kon.paper(l.indexOf(b) === 0); });
+</script>
+</body>
+</html>

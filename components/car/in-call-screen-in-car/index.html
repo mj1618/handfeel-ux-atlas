@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In-call screen in car</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .ics { flex: 1; min-height: 0; position: relative; overflow: hidden; background: var(--bg); color: var(--text); font: 24px/30px var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .ics [hidden] { display: none !important; }
+  .ics button { border: 0; margin: 0; padding: 0; min-width: 0; font: inherit; color: inherit; background: none; cursor: pointer; touch-action: manipulation; border-radius: 18px; } .ics :is(button, [role=slider]):focus-visible { outline: 5px solid var(--text); outline-offset: 3px; } .ics button:active { filter: brightness(.93); }
+  .ics h1, .ics p { margin: 0; }
+  .ics button svg, .ics-turn svg, .ics-ic svg { width: 42px; height: 42px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+  .ics-map { position: absolute; inset: 0; width: 100%; height: 100%; } .ics-turn { position: absolute; left: 22px; top: 20px; display: flex; align-items: center; gap: 16px; padding: 12px 26px 12px 16px; border-radius: 20px; background: var(--text); color: var(--bg); font-size: 26px; } .ics-turn b { font-size: 36px; line-height: 44px; } .ics .ics-turn svg { width: 52px; height: 52px; }
+  .ics-full { position: absolute; inset: 0; z-index: 1; display: grid; grid-template-rows: minmax(0, 1fr) 186px; justify-items: center; padding: 20px 24px 14px; background: radial-gradient(circle at 50% 20%, color-mix(in oklab, var(--c1) 20%, var(--bg)), var(--bg) 75%); }
+  .ics .ics-tomap { position: absolute; left: 22px; top: 20px; height: 76px; padding: 0 26px 0 20px; display: flex; align-items: center; gap: 12px; border-radius: 38px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-weight: 650; }
+  .ics-who { align-self: center; min-width: 0; max-width: 900px; display: grid; justify-items: center; text-align: center; gap: 6px; } .ics-face { width: 116px; height: 116px; border-radius: 50%; display: grid; place-items: center; font-size: 44px; font-weight: 700; background: color-mix(in oklab, var(--c1) 34%, var(--surface)); }
+  .ics h1 { font-size: 50px; line-height: 58px; letter-spacing: -.02em; overflow-wrap: anywhere; } .ics-time { font-size: 36px; line-height: 44px; color: var(--text-muted); } .ics-is { min-height: 40px; font-size: 26px; line-height: 40px; font-weight: 650; padding: 0 20px; border-radius: 20px; } .ics-is.is-on { background: var(--text); color: var(--bg); }
+  .ics-do { display: flex; justify-content: center; gap: 44px; } .ics .ics-do button { width: 150px; display: grid; justify-items: center; align-content: start; gap: 8px; font-size: 24px; line-height: 30px; font-weight: 650; } .ics .ics-do svg { box-sizing: border-box; width: 122px; height: 122px; padding: 35px; border-radius: 50%; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); } .ics .ics-do [aria-pressed=true] svg { background: var(--text); color: var(--bg); } .ics .ics-do .is-no svg { background: var(--bad); color: var(--bg); padding: 28px; } .ics .ics-do .is-yes svg { background: var(--good); color: var(--bg); padding: 28px; }
+  .ics-full.is-keys { grid-template: minmax(0, 1fr) 186px / minmax(0, 1fr) 420px; column-gap: 30px; } .is-keys .ics-face { display: none; } .is-keys .ics-who { max-width: 460px; padding-top: 60px; } .is-keys h1 { font-size: 40px; line-height: 46px; } .is-keys .ics-do { grid-area: 2 / 1; gap: 10px; } .ics .is-keys .ics-do button { width: 112px; font-size: 21px; } .ics .is-keys .ics-do svg { width: 104px; height: 104px; padding: 30px; }
+  .ics-keys { grid-area: 1 / 2 / 3; width: 100%; display: grid; grid-template: repeat(4, 1fr) / repeat(3, 1fr); gap: 10px; } .ics .ics-keys button { background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 40px; font-weight: 600; } .ics-typed { min-height: 48px; font-size: 38px; line-height: 48px; font-weight: 700; letter-spacing: .12em; max-width: 440px; overflow: hidden; direction: rtl; white-space: nowrap; }
+  .ics-bar { position: absolute; left: 22px; right: 22px; bottom: 20px; display: flex; gap: 14px; padding: 14px; border-radius: 34px; background: var(--surface); box-shadow: var(--shadow); } .ics .ics-bar button { height: 104px; min-width: 128px; padding: 0 20px; display: grid; place-items: center; align-content: center; border-radius: 24px; background: var(--surface-2); font-size: 22px; line-height: 27px; font-weight: 700; } .ics .ics-bar .ics-open { flex: 1; display: flex; justify-content: start; gap: 20px; text-align: left; } .ics-open > span { flex: 1; min-width: 0; } .ics-open :is(b, small) { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ics-open b { font-size: 34px; line-height: 40px; } .ics-open small { font-size: 26px; line-height: 32px; font-weight: 500; color: var(--text-muted); } .ics .ics-bar [aria-pressed=true] { background: var(--text); color: var(--bg); } .ics .ics-bar .is-no { background: var(--bad); color: var(--bg); } .ics .ics-bar .is-yes { background: var(--good); color: var(--bg); }
+  @media (max-width: 760px) { .ics-do { gap: 6px; } .ics .ics-do button { width: 84px; font-size: 18px; } .ics .ics-do svg, .ics .is-keys .ics-do svg { width: 80px; height: 80px; padding: 22px !important; } .ics-full.is-keys { grid-template: auto minmax(0, 1fr) 130px / 1fr; } .ics-keys { grid-area: 2 / 1; } .is-keys .ics-do { grid-area: 3 / 1; } .is-keys .ics-who { padding-top: 90px; } .ics h1 { font-size: 34px; line-height: 40px; } .ics-bar { flex-wrap: wrap; } .ics .ics-bar .ics-open { flex-basis: 100%; } .ics .ics-bar button { flex: 1; } }
+</style>
+<main class="ics" id="ics" aria-label="Phone call">
+<svg class="ics-map" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none"><path d="M0 0h960v540H0z" fill="var(--surface-2)"/><path d="M620 0h340v170q-190 60-340-20zM0 330q170-50 250 40t-40 170H0z" fill="color-mix(in oklab, var(--good) 16%, var(--surface-2))"/><g stroke="var(--surface)" stroke-width="22"><path d="M0 250h960M210 0v540M420 0l60 540M720 0v540M0 90l960 60M0 440l960-50"/></g><path d="M470 540 444 250H720V0" stroke="var(--accent)" stroke-width="16" stroke-linejoin="round"/><path d="m455 330 26 48-28-12-24 17z" fill="var(--text)" stroke="var(--surface)" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/></svg><div class="ics-turn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20v-8a3 3 0 0 1 3-3h9M14.500 4.500 19 9l-4.500 4.500"/></svg><b>300 m</b><span>Station Road</span></div>
+  <section class="ics-full" id="ics-full"></section><section class="ics-bar" id="ics-bar" aria-label="Phone call"></section>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('ics'), $ = (i) => document.getElementById('ics-' + i), svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  /* Draw only what changed, and keep the marked button marked. */
+  const drawn = new WeakMap();
+  function put(el, h) { if (drawn.get(el) === h) return; drawn.set(el, h); const a = document.activeElement, f = el.contains(a) && a.dataset.a, seen = f && a.matches(':focus-visible'); el.innerHTML = h; if (f) el.querySelector(`[data-a="${f}"]`)?.focus({ preventScroll: true, focusVisible: seen }); }
+  /* The knob goes from button to button. Touching the screen puts it away. */
+  let knob = false, turned = 0;
+  const ring = (b) => b?.focus({ preventScroll: true, focusVisible: true }), all = () => [...app.querySelectorAll('button, [role=slider]')].filter((b) => b.getClientRects().length && (b.ariaDisabled !== 'true' || b === document.activeElement));
+  const first = () => app.querySelector('.is-first') || all()[0], mark = () => { if (knob && !app.contains(document.activeElement)) ring(first()); };
+  function move(d) { knob = true; const l = all(), k = l.indexOf(document.activeElement); ring(k < 0 ? first() : l[Math.max(0, Math.min(l.length - 1, k + d))]); }
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY; if (Math.abs(turned) >= 40) { const d = Math.sign(turned); turned = 0; if (!grab(d)) move(d); } }, { passive: false });
+  addEventListener('keydown', (e) => { if (e.defaultPrevented || e.target.closest?.('.ways')) return; const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') { knob = true; if (document.activeElement === document.body) { e.preventDefault(); move(0); } } else if (d) { e.preventDefault(); if (!grab(d, e.key)) move(d); } else if (e.key === 'Escape') back(); });
+  /* One thing at a time can be waiting to happen. It stands still while the page is hidden. */
+  let left = 0, then = null, t0 = performance.now(); const wait = (ms = 0, fn = null) => { left = ms; then = fn; };
+  setInterval(() => { const n = performance.now(), dt = hf.paused ? 0 : Math.min(500, n - t0); t0 = n; if (dt) tick(dt); if (!then) return; left -= dt; if (left <= 0) { const f = then; then = null; f(); } }, 100);
+  /* In a gallery card it plays by itself. */
+  function loop(ms, seq) { if (!hf.preview || hf.reducedMotion) return; let k = 0; setInterval(() => { if (!hf.paused) seq[k++ % seq.length](); }, ms); }
+  app.addEventListener('click', (e) => { const x = e.target.closest('[data-a]'); if (x && x.ariaDisabled !== 'true') { act(x.dataset.a); mark(); } });
+  const IC = { call: '<path d="M6.600 3.500 9.500 3l2 5-2.300 1.800a12 12 0 0 0 5 5L16 12.500l5 2-.5 2.900A3.500 3.500 0 0 1 17 20.500 14 14 0 0 1 3.500 7a3.500 3.500 0 0 1 3.100-3.500z" fill="currentColor" stroke="none"/>', end: '<g transform="rotate(135 12 12)"><path d="M6.600 3.500 9.500 3l2 5-2.300 1.800a12 12 0 0 0 5 5L16 12.500l5 2-.5 2.900A3.500 3.500 0 0 1 17 20.500 14 14 0 0 1 3.500 7a3.500 3.500 0 0 1 3.100-3.500z" fill="currentColor" stroke="none"/></g>', mute: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3M4 3l16 18"/>', pad: '<path d="M6 5v.1M12 5v.1M18 5v.1M6 12v.1M12 12v.1M18 12v.1M6 19v.1M12 19v.1M18 19v.1" stroke-width="4"/>', phone: '<rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 18h2"/>', map: '<path d="m3.500 6.500 5.500-2 6 2 5.500-2v13l-5.500 2-6-2-5.500 2zM9 4.500v13M15 6.500v13"/>', up: '<path d="m5 15 7-7 7 7"/>', shut: '<path d="m6 6 12 12M18 6 6 18"/>' };
+  const b = (a, ic, label, c = '', more = '') => `<button type="button" data-a="${a}" class="${c}" ${more}>${ic ? svg(IC[ic]) : ''}<span>${label}</span></button>`;
+  const NAME = 'City Garage', KEYS = '123456789*0#', S = { s: 'on', mini: false, mute: false, keys: false, phone: false, typed: '' }; let secs = 134;
+  const time = () => `${Math.floor(secs / 60)}:${String(Math.floor(secs) % 60).padStart(2, '0')}`, grab = () => false, clock = () => app.querySelectorAll('time').forEach((t) => { t.textContent = time(); }), on = (x) => `aria-pressed="${x}"`;
+  function draw() {
+    const { s, mini, mute, keys, phone, typed } = S, live = s === 'on', line = { on: '<time></time>', calling: 'Calling…', end: `Call ended, ${time()}` }[s];
+    const is = !live ? '' : mute ? 'You are muted' : phone ? 'You talk on your phone' : ''; $('full').hidden = mini; $('bar').hidden = !mini; $('full').classList.toggle('is-keys', keys);
+    if (mini) put($('bar'), `<button type="button" data-a="full" class="ics-open is-first" aria-label="${NAME}, open the call">${svg(IC.up)}<span><b>${NAME}</b><small>${line}${is ? `, ${is.replace('You are', 'you are').replace('You talk', 'you talk')}` : ''}</small></span></button>${s === 'end' ? b('again', 'call', 'Call again', 'is-yes') + b('close', 'shut', 'Close') : (live ? b('mute', 'mute', mute ? 'Unmute' : 'Mute', '', on(mute)) : '') + b('end', 'end', 'Hang up', 'is-no')}`);
+    else put($('full'), `<button type="button" class="ics-tomap" data-a="mini">${svg(IC.map)}<span>Map</span></button><div class="ics-who"><span class="ics-face" aria-hidden="true">CG</span><h1>${NAME}</h1><p class="ics-time">${line}</p>${keys ? `<p class="ics-typed" aria-label="Typed">${typed}</p>` : ''}<p class="ics-is ${is ? 'is-on' : ''}">${is}</p></div>${keys ? `<div class="ics-keys" role="group" aria-label="Keypad">${[...KEYS].map((k) => `<button type="button" data-a="k${k}" aria-label="${{ '*': 'Star', '#': 'Hash' }[k] || k}">${k}</button>`).join('')}</div>` : ''}<div class="ics-do">${s === 'end' ? b('again', 'call', 'Call again', 'is-yes is-first') + b('close', 'shut', 'Close') : (live ? b('mute', 'mute', mute ? 'Unmute' : 'Mute', 'is-first', on(mute)) + b('keys', 'pad', 'Keypad', '', on(keys)) + b('phone', 'phone', phone ? 'Use car' : 'Use phone', '', on(phone)) : '') + b('end', 'end', 'Hang up', 'is-no')}</div>`);
+    clock();
+  }
+  function act(a) {
+    if (a === 'mini') { S.mini = true; S.keys = false; } else if (a === 'full') S.mini = false; else if (a === 'mute') { S.mute = !S.mute; hf.announce(S.mute ? 'You are muted' : 'They can hear you'); } else if (a === 'keys') { S.keys = !S.keys; S.typed = ''; } else if (a === 'phone') { S.phone = !S.phone; hf.announce(S.phone ? 'The call is on your phone' : 'The call is in the car'); }
+    else if (a[0] === 'k' && a.length === 2) S.typed += a[1];
+    else if (a === 'end') { Object.assign(S, { s: 'end', mute: false, keys: false, phone: false }); if (secs < 0) secs = 0; hf.announce('Call ended'); wait(15000, () => act('close')); }
+    else if (a === 'again') { S.s = 'calling'; secs = 0; hf.announce(`Calling ${NAME}`); wait(2500, () => { S.s = 'on'; secs = 0; draw(); mark(); hf.announce('On the line'); }); } else if (a === 'close') { wait(); Object.assign(S, { s: 'end', mini: true, done: true }); }
+    if (a !== 'close') S.done = false; draw();
+    if (S.done) put($('bar'), `<button type="button" data-a="again" class="ics-open is-first">${svg(IC.call)}<span><b>${NAME}</b><small>Last call, ${time()}. Press to call again</small></span></button>`);
+  }
+  function back() { if (S.keys) act('keys'); else if (S.s === 'end' && !S.done) act('close'); else if (!S.mini) act('mini'); mark(); }
+  function tick(dt) { if (S.s === 'on') { secs += dt / 1000; clock(); } }
+  addEventListener('keydown', (e) => { if (S.keys && KEYS.includes(e.key)) act('k' + e.key); });
+  hf.on('voice', (x) => { const w = x.toLowerCase(); if (/hang|end/.test(w) && /on|calling/.test(S.s)) act('end'); else if (/call/.test(w) && S.s === 'end') act('again'); else if (/unmute/.test(w)) { if (S.mute) act('mute'); } else if (/mute/.test(w) && S.s === 'on') { if (!S.mute) act('mute'); } else if (/map/.test(w)) act('mini'); else if (/keypad/.test(w) && S.s === 'on') { S.mini = false; if (!S.keys) act('keys'); } else if (/phone|car/.test(w) && S.s === 'on') act('phone'); else hf.announce('I did not get that. Nothing changed'); });
+  draw(); loop(2400, [() => act('mute'), () => act('mute'), () => act('mini'), () => act('full'), () => act('keys'), () => act('k1'), () => act('keys')]);
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

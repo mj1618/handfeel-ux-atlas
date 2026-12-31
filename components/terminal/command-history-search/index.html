@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command history search</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface-2); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .try button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; cursor: pointer; }
+  .try button:hover { border-color: var(--text-muted); } .try button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .try .gap { width: 14px; } [data-preview] .try { display: none; } @media (max-width: 600px) { .try { padding: 8px 12px; } .try button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .chs { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 20px 24px; overflow: hidden; background: var(--bg); color: var(--text); font: 16px/28px var(--font-mono); font-variant-ligatures: none; }
+  .chs-log { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-muted); } .chs-log b { color: var(--text); font-weight: 400; }
+  .chs-line { flex: none; display: flex; gap: 1ch; } .chs-line label { flex: none; color: var(--accent); font-weight: 700; }
+  .chs-line input { flex: 1; min-width: 0; height: 28px; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; caret-color: var(--accent); } .chs-line input::placeholder { color: var(--text-muted); opacity: 1; }
+  .chs-line output { flex: none; color: var(--text-muted); }
+  .chs-list { flex: 0 1 auto; min-height: 0; margin: 6px 0; overflow: hidden auto; scrollbar-width: thin; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .chs-row { display: flex; gap: 2ch; padding: 1px 1ch; white-space: pre; cursor: pointer; } .chs-row > * { overflow: hidden; text-overflow: ellipsis; }
+  .chs-cmd { flex: 1; min-width: 0; } .chs-row span { flex: none; color: var(--text-muted); } .chs-dir { width: 16ch; } .chs-ago { width: 12ch; text-align: right; } .chs-row .chs-x { color: var(--bad); }
+  .chs mark { background: none; color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .chs-row:hover { background: var(--surface-2); } .chs-row[aria-selected=true] { background: color-mix(in srgb, var(--accent) 18%, var(--bg)); box-shadow: inset 4px 0 var(--accent); } .chs-row[aria-selected=true] .chs-cmd { font-weight: 700; } .chs-row[aria-selected=true] span { color: var(--text); }
+  .chs-row.is-long[aria-selected=true] .chs-cmd { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .chs-none { padding: 8px 1ch; } .chs-one { padding: 6px 0; overflow-wrap: anywhere; } .chs-one em { font-style: normal; color: var(--text-muted); }
+  .chs-foot { flex: none; color: var(--text-muted); } .chs-foot button { margin: 0 3ch 0 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; } .chs-foot b { color: var(--text); } .chs-foot button:hover { text-decoration: underline; }
+  @media (max-width: 600px) { .chs { padding: 14px 12px; font-size: 14px; } .chs-dir { display: none; } .chs-row { padding: 8px 1ch; } .chs-foot button { min-height: 44px; } }
+</style>
+<main class="chs" id="chs">
+  <div class="chs-log" id="log"></div>
+  <div class="chs-line"><label for="in" id="ps">$</label><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false"><output id="count"></output></div>
+  <div class="chs-list" id="list" role="listbox" aria-label="Earlier commands" hidden></div>
+  <div class="chs-one" id="one" hidden></div>
+  <div class="chs-foot" id="foot"></div>
+</main>
+<!-- handfeel:component:end -->
+<div class="try" role="group" aria-label="Way to search">Search as <button data-way="list">Full list</button><button data-way="one">One line</button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), input = $('in'), esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const HERE = '~/shop';
+  /* command, folder, minutes ago, failed */
+  let all = [['npm test', HERE, 4, 1], ['git commit -m "New prices for January"', HERE, 11], ['npm run build', HERE, 26], ['cd ~/shop', '~', 31], ['invoice send 1042 --copy', '~/office', 58], ['invoice list --unpaid', '~/office', 63], ['ssh priya@backup.harbour.example', '~', 125],
+    ['git switch new-prices', HERE, 190], ['tar -czf photos-december.tar.gz photos/2026/december', '~', 240], ['deploy --to test', HERE, 300], ['deploy --to live --message "Winter sale starts, all wool and candles 20 percent off until the end of January"', HERE, 1500], ['npm install', HERE, 1560], ['git push', HERE, 1580], ['invoice send 1038', '~/office', 1700, 1], ['report sales --year 2026 --as csv', '~/office', 2900], ['find . -name "*.jpg" -size +5M', '~/photos', 4400], ['convert banner.png -resize 1200x banner-small.png', '~/shop/images', 5900], ['git log --oneline', HERE, 6100], ['df -h', '~', 7300]];
+  for (let i = 0; i < 260; i++) all.push([['invoice send ', 'invoice remind ', 'customer show ', 'open letters/letter-'][i % 4] + (1037 - i), i % 4 === 3 ? '~' : '~/office', 8700 + i * 610, i % 37 === 9 ? 1 : 0]);
+  all = all.map(([cmd, dir, min, bad]) => ({ cmd, dir, min, bad }));
+  let way = 'list', on = false, hits = [], cur = 0, only = false, saved = '', at = -1;
+  const DAY = 1440, ago = (m) => m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 600 ? Math.round(m / 60) + ' h ago' : m < 2 * DAY ? 'yesterday' : m < 14 * DAY ? Math.floor(m / DAY) + ' days ago' : new Date(Date.UTC(2027, 0, 1) - m * 6e4).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const words = () => input.value.toLowerCase().split(/\s+/).filter(Boolean);
+  function mark(t) { const w = words().sort((a, b) => b.length - a.length); if (!w.length) return esc(t); const re = new RegExp(w.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'gi'); let out = '', i = 0; for (const m of t.matchAll(re)) { out += esc(t.slice(i, m.index)) + `<mark>${esc(m[0])}</mark>`; i = m.index + m[0].length; } return out + esc(t.slice(i)); }
+  const btn = (k, key, what) => `<button data-k="${k}" tabindex="-1"><b>${key}</b> ${what}</button>`;
+  function find() { const w = words(); hits = all.filter((h) => (!only || h.dir === HERE) && w.every((x) => h.cmd.toLowerCase().includes(x))); cur = 0; if (on && !hf.preview) { clearTimeout(find.t); find.t = setTimeout(() => hf.announce(hits.length ? `${hits.length} found. ${hits[0].cmd}` : 'Nothing found'), 500); } }
+  function draw(fresh) {
+    const l = $('list'), o = $('one'), h = hits[cur]; $('ps').textContent = on ? 'Find:' : '$'; input.placeholder = on ? 'part of an old command' : ''; input.setAttribute('aria-label', on ? 'Part of an old command' : 'Command');
+    l.hidden = !on || way !== 'list'; o.hidden = !on || way !== 'one'; $('count').textContent = on ? (way === 'one' && h ? `${cur + 1} of ${hits.length}` : `${hits.length} found`) : '';
+    const list = !l.hidden; input.setAttribute('role', list ? 'combobox' : 'textbox'); if (list) { input.setAttribute('aria-expanded', 'true'); input.setAttribute('aria-controls', 'list'); if (h) input.setAttribute('aria-activedescendant', 'h' + cur); } else ['aria-expanded', 'aria-controls'].forEach((a) => input.removeAttribute(a)); if (!list || !h) input.removeAttribute('aria-activedescendant');
+    const none = `${all.length ? `No ${only ? `command from ${HERE}` : 'earlier command'}${input.value.trim() ? ` has "${esc(input.value.trim())}" in it.` : '.'}` : 'No commands yet. Those you run will be here.'}`;
+    if (list) {
+      if (fresh) { l.innerHTML = hits.map((x, i) => `<div class="chs-row${x.cmd.length > 50 ? ' is-long' : ''}" role="option" id="h${i}" data-i="${i}" aria-selected="false" title="${esc(x.cmd)}"><div class="chs-cmd">${mark(x.cmd)}</div>${x.bad ? '<span class="chs-x">failed</span>' : ''}<span class="chs-dir">${x.dir}</span><span class="chs-ago">${ago(x.min)}</span></div>`).join('') || `<div class="chs-none">${none}</div>`; l.scrollTop = 0; }
+      l.querySelector('[aria-selected=true]')?.setAttribute('aria-selected', 'false'); const r = $('h' + cur); if (r) { r.setAttribute('aria-selected', 'true'); r.scrollIntoView({ block: 'nearest' }); }
+    }
+    if (!o.hidden) o.innerHTML = h ? `$ ${mark(h.cmd)}\n<br><em>${ago(h.min)}, in ${h.dir}${h.bad ? ', it failed' : ''}</em>` : none;
+    $('foot').innerHTML = !on ? btn('find', 'Ctrl+R', 'find an old command') : (h ? btn('take', 'Enter', 'put it in the line') : '') + (way === 'one' && hits.length > 1 ? btn('next', 'Ctrl+R', 'older one') : '') + btn('only', 'Tab', only ? 'all folders' : `only ${HERE}`) + btn('stop', 'Esc', 'back');
+  }
+  function start() { on = true; saved = input.value; find(); draw(true); }
+  function stop() { on = false; input.value = saved; input.setSelectionRange(999, 999); draw(); if (!hf.preview) hf.announce('Search closed'); }
+  function take(i = cur) { const h = hits[i]; if (!h) return; on = false; input.value = h.cmd; input.setSelectionRange(999, 999); draw(); if (!hf.preview) { input.focus({ preventScroll: true }); hf.announce(`${h.cmd}. Enter runs it.`); } $('foot').innerHTML = btn('run', 'Enter', 'run it') + btn('find', 'Ctrl+R', 'search again'); }
+  function move(d) { if (!hits.length) return; const to = Math.max(0, Math.min(hits.length - 1, cur + d)); if (way === 'one' && !hf.preview && to !== cur) hf.announce(hits[to].cmd); cur = to; draw(); }
+  function run() { const c = input.value.trim(); input.value = saved = ''; at = -1; if (c) { let out = 'Done.'; if (c === 'history -c') { all = []; out = 'All earlier commands are forgotten.'; } else { all.forEach((h) => { h.min += 1; }); all = [{ cmd: c, dir: HERE, min: 0 }, ...all.filter((h) => h.cmd !== c)]; } const l = $('log'); l.insertAdjacentHTML('beforeend', `<div>$ <b>${esc(c)}</b>\n${out}</div>`); while (l.children.length > 2) l.firstChild.remove(); if (!hf.preview) hf.announce(out); } draw(); }
+  const act = { find: start, take: () => take(), next: () => move(1), only: () => { only = !only; find(); draw(true); }, stop, run };
+  addEventListener('keydown', (e) => {
+    if (e.target.closest?.('.try')) return; const k = e.key;
+    if (e.ctrlKey && k.toLowerCase() === 'r' && !e.metaKey) { e.preventDefault(); return on ? move(1) : start(); }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!on) { if (k === 'Enter') { e.preventDefault(); run(); } else if (k === 'ArrowUp' || k === 'ArrowDown') { e.preventDefault(); at = Math.max(-1, Math.min(all.length - 1, at + (k === 'ArrowUp' ? 1 : -1))); input.value = all[at]?.cmd || ''; input.setSelectionRange(999, 999); } return; }
+    const d = { ArrowDown: 1, ArrowUp: -1, PageDown: 8, PageUp: -8 }[k];
+    if (d) { e.preventDefault(); move(d); } else if (k === 'Enter') { e.preventDefault(); take(); } else if (k === 'Escape') { e.preventDefault(); stop(); } else if (k === 'Tab' && !e.shiftKey) { e.preventDefault(); act.only(); }
+  });
+  input.addEventListener('input', () => { if (on) { find(); draw(true); } else if ($('foot').querySelector('[data-k=run]')) draw(); });
+  $('foot').addEventListener('pointerdown', (e) => e.preventDefault()); $('foot').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { act[b.dataset.k](); input.focus({ preventScroll: true }); } });
+  $('list').addEventListener('pointerdown', (e) => e.preventDefault()); $('list').addEventListener('click', (e) => { const r = e.target.closest('.chs-row'); if (r) take(+r.dataset.i); });
+  $('chs').addEventListener('click', () => { if (!String(getSelection())) input.focus({ preventScroll: true }); });
+  function set(w) { way = w; document.querySelectorAll('[data-way]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.way === w)); if (!on) { input.value = ''; start(); } else draw(true); }
+  document.querySelectorAll('[data-way]').forEach((b) => b.onclick = (e) => { set(b.dataset.way); if (e.detail) input.focus({ preventScroll: true }); });
+  set('list'); if (!hf.preview) input.focus({ preventScroll: true });
+  else { input.value = 'send'; find(); draw(true); const type = (t) => () => { input.value = t; find(); draw(true); }, go = [() => move(1), () => take(), () => { input.value = ''; start(); }, type('de'), type('dep'), type('deploy'), () => move(1), type(''), type('se'), type('send')]; let i = 0; setInterval(() => { if (!hf.paused) go[i++ % go.length](); }, 1200); }
+})();
+</script>
+</body>
+</html>

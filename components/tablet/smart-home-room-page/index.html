@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart home room page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--surface-2); }
+  /* Not on the device's screen: how wide the page is. */
+  .frame { width: 100%; height: 100%; min-height: 0; margin: 0 auto; }
+  .stand-in { display: flex; gap: 6px; justify-content: center; padding: 6px 12px; border-top: 2px dashed var(--text-muted); font-size: 15px; }
+  .stand-in button { flex: 0 1 160px; min-height: 48px; border: 0; border-radius: 10px; background: none; color: var(--text); font-weight: 600; cursor: pointer; }
+  .stand-in button[aria-pressed=true] { background: var(--text); color: var(--bg); }
+  html[data-preview] .stand-in { display: none; } @media (max-width: 599px) { .stand-in { display: none; } }
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+<!-- handfeel:component:start -->
+<style>
+  .shr { height: 100%; container-type: inline-size; background: var(--bg); font-size: 17px; line-height: 23px; position: relative; overflow: hidden; }
+  .shr button { border: 0; background: none; color: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; } .shr p { margin: 0; } .shr h1, .shr h2 { margin: 0; }
+  .shr-in { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; }
+  .shr-rooms { display: flex; gap: 6px; overflow-x: auto; padding: 40px 14px 8px; scrollbar-width: none; } .shr-rooms button { flex: none; min-height: 48px; padding: 0 16px; border-radius: 24px; background: var(--surface-2); white-space: nowrap; } .shr-rooms small { display: none; font-weight: 400; font-size: 15px; line-height: 19px; }
+  .shr-rooms [aria-current=page] { background: var(--text); color: var(--bg); }
+  .shr-page { overflow-y: auto; padding: 14px 14px 90px; }
+  .shr-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 0 4px 16px; } .shr h1 { font-size: 32px; line-height: 38px; overflow-wrap: anywhere; } .shr h1:focus { outline: 0; } .shr-off { min-height: 50px; padding: 0 20px; border-radius: 25px; background: var(--text) !important; color: var(--bg) !important; }
+  .shr-warn { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-bottom: 12px; padding: 12px 12px 12px 18px; border-radius: 18px; background: color-mix(in srgb, var(--warn) 18%, var(--surface)); font-weight: 600; } .shr-warn button { min-height: 48px; padding: 0 18px; border-radius: 14px; background: var(--surface); }
+  .shr-grid { display: grid; gap: 12px; align-items: start; } .shr-col { display: grid; gap: 12px; min-width: 0; }
+  .shr-card { min-width: 0; padding: 16px 18px; border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); } .shr h2 { font-size: 20px; line-height: 26px; }
+  .shr-lamps { margin: 6px 0 0; padding: 0; list-style: none; } .shr-lamps li { padding: 8px 0 10px; } .shr-lamps li + li { border-top: 1px solid var(--border); } .shr-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; } .shr-row span { min-width: 0; overflow-wrap: anywhere; } .shr-row b { font-weight: 600; } .shr-row small { display: block; font-size: 15px; line-height: 19px; color: var(--text-muted); } .shr-row .is-lost { color: var(--bad); }
+  .shr-sw { flex: none; position: relative; width: 66px; height: 48px; } .shr-sw::before { content: ""; position: absolute; inset: 6px 1px; border: 2px solid var(--text-muted); border-radius: 18px; background: var(--surface-2); } .shr-sw::after { content: ""; position: absolute; left: 7px; top: 12px; width: 24px; height: 24px; border-radius: 50%; background: var(--text-muted); transition: transform var(--dur-2) var(--ease-out); } .shr-sw[aria-checked=true]::before { background: var(--accent); border-color: var(--accent); } .shr-sw[aria-checked=true]::after { background: var(--on-accent); transform: translateX(28px); }
+  .shr-sl { position: relative; height: 46px; margin-top: 4px; border-radius: 14px; background: color-mix(in srgb, var(--text) 13%, var(--surface)); overflow: hidden; cursor: ew-resize; touch-action: pan-y; } .shr-sl i { position: absolute; inset: 0 auto 0 0; width: max(10px, calc(var(--v) * 1%)); border-right: 5px solid var(--text); background: color-mix(in srgb, var(--c4) 60%, var(--surface)); }
+  .shr-heat { display: grid; grid-template-columns: 60px 1fr 60px; align-items: center; margin-top: 10px; text-align: center; } .shr-heat button { height: 60px; border-radius: 50%; background: var(--surface-2); font-size: 28px; } .shr-heat b { font-size: 46px; line-height: 52px; font-weight: 700; font-variant-numeric: tabular-nums; } .shr-heat small { display: block; font-size: 15px; line-height: 19px; color: var(--text-muted); }
+  .shr-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; } .shr-seg button { min-height: 52px; border-radius: 14px; background: var(--surface-2); } .shr-seg [aria-pressed=true] { background: var(--text); color: var(--bg); }
+  .shr-play { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--surface-2) !important; } .shr-again { flex: none; min-height: 46px; padding: 0 16px; border-radius: 23px; background: var(--surface-2) !important; }
+  .shr-facts { margin: 8px 0 0; } .shr-facts div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; } .shr-facts dt { color: var(--text-muted); } .shr-facts dd { margin: 0; text-align: right; font-weight: 600; }
+  .shr-none { max-width: 420px; margin: 9vh auto 0; text-align: center; } .shr-none h2 { margin-bottom: 6px; font-size: 24px; line-height: 30px; } .shr-none button { min-height: 54px; margin-top: 18px; padding: 0 26px; border-radius: 27px; background: var(--accent); color: var(--on-accent); }
+  .shr-wait { height: 170px; border-radius: 22px; background: var(--surface-2); animation: shr-wait .8s ease-in-out infinite alternate; } @keyframes shr-wait { to { opacity: .5; } }
+  .shr-toast { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; width: min(430px, 100% - 24px); display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 58px; padding: 6px 6px 6px 18px; border-radius: 14px; background: var(--text); color: var(--bg); } .shr-toast button { min-height: 46px; padding: 0 14px; text-decoration: underline; } .shr-toast button:focus-visible { outline-color: var(--bg); outline-offset: -4px; } .shr [hidden] { display: none !important; }
+  @container (min-width: 600px) { .shr-rooms { padding-top: 20px; } .shr-page { padding-inline: 20px; } .shr-grid { grid-template-columns: 1.15fr 1fr; } }
+  @container (min-width: 900px) { .shr-in { grid-template: 100% / 236px minmax(0, 1fr); } .shr-rooms { flex-direction: column; overflow: hidden auto; padding: 24px 12px; border-right: 1px solid var(--border); background: var(--surface); } .shr-rooms button { min-height: 64px; padding: 8px 16px; border-radius: 16px; background: none; text-align: left; white-space: normal; } .shr-rooms [aria-current=page] { background: var(--text); } .shr-rooms small { display: block; } .shr-page { padding: 26px 26px 90px; } }
+  @media (prefers-reduced-motion: reduce) { .shr *, .shr *::after { animation: none !important; transition: none !important; } }
+</style>
+<main class="shr" id="shr"><div class="shr-in"><nav class="shr-rooms" id="shr-rooms" aria-label="Rooms"></nav><div class="shr-page" id="shr-page"></div></div><div class="shr-toast" id="shr-toast" hidden><span></span><button type="button">Undo</button></div></main>
+<script>
+(() => {
+  const root = document.getElementById('shr'), $ = (i) => document.getElementById('shr-' + i), page = $('page'), nav = $('rooms'), toast = $('toast');
+  const lamp = (n, v, on = true, lost) => ({ n, v, on, lost });
+  const ROOMS = {
+    living: { n: 'Living room', lamps: [lamp('Ceiling light', 70), lamp('Floor lamp', 35), lamp('Bookshelf reading lamp beside the old armchair', 50, false), lamp('Window lamp', 40, false, true)], set: 21, now: 19.5, blinds: 'Open', music: { t: 'Morning Light', a: 'The Paper Boats', on: true, v: 30 }, window: true, facts: [['Air', 'Fresh'], ['Humidity', '48%']] },
+    kitchen: { n: 'Kitchen', lamps: [lamp('Worktop light', 100), lamp('Table lamp', 60, false)], set: 20, now: 20, facts: [['Smoke alarm', 'Battery low'], ['Fridge', '5°']] },
+    bedroom: { n: 'Bedroom', lamps: [lamp('Bedside lamp', 20, false)], set: 17, now: 17.5, blinds: 'Closed' },
+    bath: { n: 'Bathroom', lamps: [lamp('Mirror light', 80, false)] }, hall: { n: 'Hallway', lamps: [] }, office: { n: 'Office', lamps: [lamp('Desk lamp', 90)], set: 19, now: 18, fail: true }
+  };
+  let at = 'living', wait = false, undo = null, toastT = 0;
+  const R = () => ROOMS[at], lit = (r) => r.lamps.filter((l) => l.on && !l.lost).length, deg = (x) => `${x}°`;
+  const sum = (r) => r.fail ? 'No connection' : !r.lamps.length ? 'No devices' : (r.now ? `${deg(r.now)}, ` : '') + (lit(r) ? `${lit(r)} light${lit(r) > 1 ? 's' : ''} on` : r.now ? 'lights off' : 'Lights off');
+  const busy = (r) => lit(r) || (r.music && r.music.on);
+  function say(t, back) { clearTimeout(toastT); toast.hidden = false; toast.firstChild.textContent = t; toast.lastChild.hidden = !back; undo = back; if (!hf.preview) hf.announce(t); toastT = setTimeout(() => { toast.hidden = true; }, back ? 8000 : 3500); }
+  toast.lastChild.onclick = () => { toast.hidden = true; if (undo) undo(); };
+  const sl = (key, label, v) => `<div class="shr-sl" role="slider" tabindex="0" data-a="v${key}" data-v="${key}" aria-label="${label}" aria-valuemin="${key === 'm' ? 0 : 5}" aria-valuemax="100" aria-valuenow="${v}" aria-valuetext="${v}%" style="--v:${v}"><i></i></div>`;
+  const drawNav = () => { nav.innerHTML = Object.entries(ROOMS).map(([k, r]) => `<button type="button" data-a="r${k}" data-room="${k}"${k === at ? ' aria-current="page"' : ''}>${r.n}<small>${sum(r)}</small></button>`).join(''); };
+
+  function draw(fresh) {
+    const r = R(), f = root.contains(document.activeElement) ? document.activeElement.dataset.a : '', y = page.scrollTop, x = nav.scrollLeft; drawNav(); nav.scrollLeft = x;
+    const head = `<div class="shr-top"><div><h1 tabindex="-1" data-a="h">${r.n}</h1>${r.lamps.length && !r.fail && !wait ? `<p id="shr-sum">${sum(r)}</p>` : ''}</div>${busy(r) && !r.fail ? '<button type="button" class="shr-off" data-a="off">' + (r.music ? 'Lights and music off' : 'Lights off') + '</button>' : ''}</div>`;
+    if (wait) page.innerHTML = head + '<div class="shr-grid"><div class="shr-wait"></div><div class="shr-wait"></div></div>';
+    else if (r.fail) page.innerHTML = head + '<div class="shr-none"><h2>The office does not answer</h2><p>Last seen at 14:20. Check that the hub in this room has power.</p><button type="button" data-a="retry">Try again</button></div>';
+    else if (!r.lamps.length) page.innerHTML = head + '<div class="shr-none"><h2>Nothing here yet</h2><p>Add a lamp, a sensor or a speaker to control it from this page.</p><button type="button" data-a="add">Add a device</button></div>';
+    else {
+      const lights = `<section class="shr-card"><h2>${r.lamps.length > 1 ? 'Lights' : 'Light'}</h2><ul class="shr-lamps">${r.lamps.map((l, i) => `<li><div class="shr-row"><span><b>${l.n}</b><small id="shr-l${i}" class="${l.lost ? 'is-lost' : ''}">${l.lost ? 'No connection' : l.on ? l.v + '%' : 'Off'}</small></span>${l.lost ? `<button type="button" class="shr-again" data-a="a${i}">Try again</button>` : `<button type="button" class="shr-sw" role="switch" data-a="s${i}" aria-checked="${l.on}" aria-label="${l.n}"></button>`}</div>${l.on && !l.lost ? sl(i, `Brightness, ${l.n}`, l.v) : ''}</li>`).join('')}</ul></section>`;
+      const heat = r.set ? `<section class="shr-card"><h2>Heating</h2><div class="shr-heat"><button type="button" data-a="cool" aria-label="Half a degree less">−</button><div><b>${r.set === 5 ? 'Off' : deg(r.set)}</b><small>Now ${deg(r.now)}${r.set > r.now ? ', warming' : ''}</small></div><button type="button" data-a="warm" aria-label="Half a degree more">+</button></div></section>` : '';
+      const blinds = r.blinds ? `<section class="shr-card"><h2>Blinds</h2><div class="shr-seg">${['Open', 'Half', 'Closed'].map((b) => `<button type="button" data-a="b${b}" aria-pressed="${r.blinds === b}">${b}</button>`).join('')}</div></section>` : '';
+      const m = r.music, music = m ? `<section class="shr-card"><h2>Speaker</h2><div class="shr-row" style="margin:6px 0 8px"><span><b>${m.t}</b><small>${m.a}</small></span><button type="button" class="shr-play" data-a="play" aria-label="${m.on ? 'Pause' : 'Play'}"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="${m.on ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M8 5v14l11-7z'}"/></svg></button></div>${sl('m', 'Volume', m.v)}</section>` : '';
+      const facts = r.facts ? `<section class="shr-card"><h2>Sensors</h2><dl class="shr-facts">${(r.window === undefined ? [] : [['Window', r.window ? 'Open' : 'Closed']]).concat(r.facts).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>` : '';
+      page.innerHTML = head + (r.window && r.set > 5 ? '<div class="shr-warn"><span>The window is open and the heating is on</span><button type="button" data-a="cold">Turn heating off</button></div>' : '') + `<div class="shr-grid"><div class="shr-col">${lights}${music}</div><div class="shr-col">${heat}${blinds}${facts}</div></div>`;
+    }
+    page.scrollTop = fresh ? 0 : y; if (hf.preview || !f) return;
+    const el = root.querySelector(`[data-a="${f}"]`); if (el) el.focus({ preventScroll: true }); else page.querySelector('h1').focus({ preventScroll: true, focusVisible: false });
+  }
+  const copy = () => { const k = at, old = JSON.parse(JSON.stringify(ROOMS[k])); return () => { ROOMS[k] = old; draw(); }; };
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-a]'); if (!b) return; const a = b.dataset.a, r = R(), i = +a.slice(1);
+    if (b.dataset.room) { at = b.dataset.room; toast.hidden = true; draw(true); const t = nav.querySelector('[aria-current]'); t.scrollIntoView({ block: 'nearest', inline: 'center' }); if (!hf.preview) hf.announce(`${R().n}. ${sum(R())}`); }
+    else if (a === 'off') { const back = copy(); r.lamps.forEach((l) => { l.on = false; }); if (r.music) r.music.on = false; draw(); say(r.music ? 'Lights and music are off' : 'Lights are off', back); }
+    else if (a === 'cold') { const back = copy(); r.set = 5; draw(); say('Heating is off', back); }
+    else if (a === 'warm' || a === 'cool') { r.set = r.set === 5 ? (a === 'warm' ? 16 : 5) : r.set + (a === 'warm' ? .5 : -.5); if (r.set < 16) r.set = 5; r.set = Math.min(28, r.set); draw(); if (!hf.preview) hf.announce(r.set === 5 ? 'Heating off' : `${r.set} degrees`); }
+    else if (a === 'play') { r.music.on = !r.music.on; draw(); }
+    else if (a === 'retry') { wait = true; draw(); setTimeout(() => { wait = false; ROOMS.office.fail = false; draw(); say('The office is back'); }, 1400); }
+    else if (a === 'add') { const back = copy(); r.lamps.push(lamp('New lamp', 60)); draw(); say('New lamp added', back); }
+    else if (a[0] === 's') { r.lamps[i].on = !r.lamps[i].on; draw(); }
+    else if (a[0] === 'a') { if (b.textContent === 'Looking…') return; b.textContent = 'Looking…'; setTimeout(() => { r.lamps[i].lost = false; draw(); say(`${r.lamps[i].n} is back`); }, 1200); }
+    else if (a[0] === 'b') { r.blinds = a.slice(1); draw(); }
+  });
+  function set(el, v) { const m = el.dataset.v === 'm'; v = Math.round(Math.max(m ? 0 : 5, Math.min(100, v))); el.style.setProperty('--v', v); el.setAttribute('aria-valuenow', v); el.setAttribute('aria-valuetext', `${v}%`); if (m) R().music.v = v; else { R().lamps[el.dataset.v].v = v; $('l' + el.dataset.v).textContent = `${v}%`; } }
+  let g = null; const to = (e) => { const b = g.el.getBoundingClientRect(); set(g.el, (e.clientX - b.left) / b.width * 100); };
+  root.addEventListener('pointerdown', (e) => { const el = e.target.closest('.shr-sl'); if (!el || e.button || g) return; g = { el, id: e.pointerId, v: +el.getAttribute('aria-valuenow') }; el.setPointerCapture(e.pointerId); to(e); });
+  root.addEventListener('pointermove', (e) => { if (g && e.pointerId === g.id) to(e); });
+  const end = (e) => { if (!g || e.pointerId !== g.id) return; if (e.type === 'pointercancel') set(g.el, g.v); g = null; }; root.addEventListener('pointerup', end); root.addEventListener('pointercancel', end);
+  addEventListener('keydown', (e) => { const el = e.target.closest && e.target.closest('.shr-sl'); if (!el) return; const v = +el.getAttribute('aria-valuenow'), n = { ArrowRight: v + 5, ArrowUp: v + 5, ArrowLeft: v - 5, ArrowDown: v - 5, PageUp: v + 20, PageDown: v - 20, Home: 0, End: 100 }[e.key]; if (n !== undefined) { e.preventDefault(); set(el, n); } });
+  draw();
+  if (hf.preview) { let i = 0; setInterval(() => { if (hf.paused) return; const l = ROOMS.living.lamps[2]; i++ % 2 ? (l.on = false) : (l.on = true); draw(); }, 2400); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</div>
+<div class="stand-in" role="group" aria-label="Width of the page"><button type="button" aria-pressed="false" data-w="390">Narrow</button><button type="button" aria-pressed="false" data-w="720">Medium</button><button type="button" aria-pressed="true" data-w="">Wide</button></div>
+<script>
+  document.querySelectorAll('.stand-in button').forEach((b, i, all) => { b.onclick = () => { all.forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('frame').style.maxWidth = b.dataset.w ? b.dataset.w + 'px' : ''; }; });
+</script>
+</body>
+</html>

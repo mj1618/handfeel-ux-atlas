@@ -293,7 +293,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Catering and event food order `catering-request` | flow | 31 | built | `wedding-and-catering-websites` | 3 of 3 | Food for many people on a date |
 | Collection desk list `click-collect-desk` | screen | 31 | reviewed | `order-handling` | 1 of 3 | Orders waiting to be picked up, found fast |
 | Today's menu `daily-specials` | section | 31 | built | `food-menus` | 1 of 3 | What is on only today or this week |
-| In-app purchase sheet `in-app-purchase` | component | 31 | mapped |  | 0 of 3 | The system sheet that confirms a purchase in an app |
+| In-app purchase sheet `in-app-purchase` | component | 31 | built | `in-app-purchase` | 0 of 4 | The system sheet that confirms a purchase in an app |
 | Look inside preview `look-inside` | component | 31 | built | `book-pages` | 3 of 3 | Read or hear a part before buying |
 | Loyalty programme setup `loyalty-setup` | screen | 31 | built | `rewards-referrals` | 1 of 2 | Rules for points and rewards, with what it costs |
 | Meal planner `meal-planner` | screen | 31 | built | `meal-planners` | 4 of 8 | Dishes on the days of a week, then one shopping list |

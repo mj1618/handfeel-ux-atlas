@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATM amount entry</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* What is not on the screen: the notes inside the machine. */
+  .stand-in { padding: 14px 40px 26px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); }
+  .stand-in p { margin: 0 0 8px; font-size: 18px; line-height: 24px; }
+  .stand-in div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stand-in button { min-height: 60px; padding: 4px 6px; border: 2px dashed var(--text-muted); border-radius: 10px; background: var(--surface); font-size: 18px; line-height: 24px; font-weight: 600; cursor: pointer; }
+  .stand-in button[aria-pressed=true] { border: 2px solid var(--text); background: var(--text); color: var(--bg); }
+  .stand-in button:disabled { border-color: var(--border); color: var(--text-muted); cursor: default; }
+  .stand-in label { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 4px; font-size: 14px; font-weight: 600; cursor: pointer; } .stand-in input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .atm { min-height: 0; height: 100%; display: flex; flex-direction: column; padding: 52px 40px 30px; overflow: auto; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .atm h1 { margin: 0; font-size: 44px; line-height: 52px; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; } .atm h1:focus { outline: 0; }
+  .atm p { margin: 12px 0 0; font-size: 26px; line-height: 36px; text-wrap: balance; }
+  .atm-rule { margin-top: 10px; font-size: 26px; line-height: 36px; } .atm-rule b { font-weight: 750; }
+  .atm-sum { margin-top: 26px; padding: 14px 28px; border: 3px solid var(--text-muted); border-radius: 18px; background: var(--surface); font-size: 92px; line-height: 104px; font-weight: 700; letter-spacing: -.03em; text-align: right; font-variant-numeric: tabular-nums; }
+  .atm-sum.is-zero { color: var(--text-muted); } .atm-sum.is-off { border-color: var(--warn); }
+  .atm-help { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; min-height: 76px; margin: 14px 0; font-size: 24px; line-height: 31px; }
+  .atm button { min-height: 76px; border: 0; border-radius: 16px; background: var(--surface-2); font-size: 28px; line-height: 34px; font-weight: 700; cursor: pointer; touch-action: manipulation; } .atm button:active { filter: brightness(.92); }
+  .atm-help button { padding: 0 26px; background: var(--accent); color: var(--on-accent); font-variant-numeric: tabular-nums; }
+  .atm-pad { display: grid; grid-template-columns: repeat(3, 1fr) 1.35fr; grid-auto-rows: minmax(76px, 1fr); gap: 12px; flex: 1; max-height: 470px; margin-top: auto; }
+  .atm-pad .is-num { background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 42px; font-weight: 600; }
+  .atm-pad .is-take { grid-column: 4; grid-row: 3 / span 2; padding: 0 10px; background: var(--accent); color: var(--on-accent); font-size: 32px; line-height: 40px; }
+  .atm-pad .is-take[aria-disabled=true] { background: var(--surface-2); color: var(--text-muted); cursor: default; filter: none; }
+  .atm-pad .is-side { grid-column: 4; }
+  .atm-end { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; } .atm-end svg { width: 260px; height: 220px; margin-bottom: 32px; fill: none; stroke: currentColor; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+  .atm-end button { width: 100%; max-width: 480px; margin-top: 44px; background: var(--accent); color: var(--on-accent); }
+  .atm-out { animation: atm-out 1.4s var(--ease-out) both; } @keyframes atm-out { from { transform: translateY(-46px); } }
+  .atm [hidden], .atm[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .atm-out { animation: none; } }
+</style>
+<main class="atm" id="atm"></main>
+<script>
+(() => {
+  const root = document.getElementById('atm'), MAX = 400;
+  let typed = '', step = 20, timer = 0, late = 0, swapped = -1e9, screen = '';
+  const $ = (s) => root.querySelector(s), money = (n) => '$' + n;
+  /* What the machine can pay next to what was typed: the one below and the one above. */
+  function near(v) { if (v > MAX) return [MAX]; const low = Math.floor(v / step) * step; return [low, low + step].filter((x) => x >= step && x <= MAX); }
+  function entry(again) {
+    clearTimeout(timer); screen = 'entry'; swapped = performance.now();
+    root.innerHTML = `<h1 tabindex="-1">How much cash?</h1><div class="atm-rule" id="atm-rule"></div><div class="atm-sum" id="atm-sum" role="img"></div><div class="atm-help" id="atm-help" role="status"></div>
+      <div class="atm-pad" role="group" aria-label="Amount keys">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', ''].map((k, i) => k ? `<button type="button" class="is-num" data-k="${k}" style="grid-area:${Math.floor(i / 3) + 1}/${i % 3 + 1}">${k}</button>` : '').join('')}
+      <button type="button" class="is-side" data-k="cancel" style="grid-row:1">Cancel</button><button type="button" class="is-side" data-k="clear" style="grid-row:2">Clear</button><button type="button" class="is-take" data-k="take"></button></div>`;
+    draw(); if (again && !hf.preview) $('h1').focus({ preventScroll: true });
+  }
+  function draw(now) {
+    clearTimeout(late); const v = +typed || 0, ok = v >= step && v <= MAX && v % step === 0, sum = $('#atm-sum'), help = $('#atm-help'), take = $('.is-take');
+    $('#atm-rule').innerHTML = `In steps of <b>${money(step)}</b>, up to <b>${money(MAX)}</b>`;
+    sum.textContent = money(v); sum.setAttribute('aria-label', `Amount ${money(v)}`); sum.classList.toggle('is-zero', !v); 
+    take.setAttribute('aria-disabled', !ok); take.innerHTML = ok ? `Take<br>${money(v)}` : 'Take<br>cash';
+    /* "1" on the way to "100" is not a mistake yet: wait a moment while another digit could still make it right. */
+    const open = v > 0 && !ok && !now && v * 10 <= MAX; if (open) late = setTimeout(() => draw(true), 1300);
+    sum.classList.toggle('is-off', v > 0 && !ok && !open);
+    const say = !v || ok || open ? '' : v > MAX ? `The most you can take today is ${money(MAX)}.` : `This machine cannot pay ${money(v)}. Choose:`;
+    const html = say ? `<span>${say}</span>${near(v).map((n) => `<button type="button" data-n="${n}">${money(n)}</button>`).join('')}` : '';
+    if (help.dataset.is !== html) { help.dataset.is = html; help.innerHTML = html; }
+  }
+  const NOTE = '<path d="M30 40h200v26H30z" fill="var(--surface-2)"/><g class="atm-out"><rect x="62" y="66" width="136" height="96" rx="4"/><circle cx="130" cy="114" r="22"/><path d="M78 82h14M168 146h14"/></g>';
+  function end(kind, h, p, b) {
+    screen = kind; swapped = performance.now();
+    root.innerHTML = `<div class="atm-end"><svg viewBox="0 0 260 190" aria-hidden="true">${kind === 'cash' ? NOTE : '<path d="M30 40h200v26H30z" fill="var(--surface-2)"/><rect x="82" y="66" width="96" height="112" rx="8"/><path d="M104 66v112"/>'}</svg><h1 tabindex="-1">${h}</h1>${p ? `<p>${p}</p>` : ''}${b ? `<button type="button" data-k="again">${b}</button>` : ''}</div>`;
+    hf.announce(`${h}. ${p}`); if (!hf.preview) $('h1').focus({ preventScroll: true });
+  }
+  function press(k) {
+    clearTimeout(late); if (k === 'again') { typed = ''; return entry(true); }
+    if (screen !== 'entry') return;
+    if (k === 'cancel') return end('card', 'Take your card', 'No cash was taken from your account.', 'Start again');
+    if (k === 'clear') typed = '';
+    else if (k === 'back') typed = typed.slice(0, -1);
+    else if (k === 'take') {
+      const v = +typed || 0;
+      if (!v) return hf.announce('Type an amount first'); if (v > MAX || v % step) return;
+      end('card', 'Take your card', `Then your ${money(v)} comes out.`, ''); timer = setTimeout(() => end('cash', `Take your ${money(v)}`, '', 'Start again'), 2200); return;
+    } else if (typed.length < 4) typed = (typed + k).replace(/^0+/, '');
+    draw(); if (k !== 'take') $('#atm-help').textContent || hf.announce(money(+typed || 0));
+  }
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.n) { typed = b.dataset.n; draw(); hf.announce(money(+typed)); if (!hf.preview) $('.is-take').focus({ preventScroll: true }); return; }
+    if (e.detail && screen !== 'entry' && performance.now() - swapped < 350) return; press(b.dataset.k);
+  });
+  root.addEventListener('mousedown', (e) => { if (e.target.closest('.is-num, .is-side')) e.preventDefault(); }); /* so Enter still means Take */
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || screen !== 'entry') return;
+    if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('back'); else if (e.key === 'Delete') press('clear'); else if (e.key === 'Escape') press('cancel');
+    else if (e.key === 'Enter' && !e.repeat && !e.target.closest?.('button')) press('take');
+  });
+  /* The machine reports which steps it can pay: 20 when it has only $20 notes, 10 when it has $10 notes too. */
+  root.addEventListener('atm-step', (e) => { step = e.detail; if (screen === 'entry') draw(); });
+  typed = hf.preview ? '50' : ''; entry();
+  if (hf.preview && !hf.reducedMotion) {
+    const acts = [() => { typed = '60'; draw(); }, () => { typed = ''; draw(); }, () => press('5'), () => press('0')], waits = [2600, 2200, 700, 700]; let i = 0, t = 0;
+    const run = () => { clearTimeout(t); t = setTimeout(() => { acts[i](); i = (i + 1) % 4; run(); }, waits[i]); };
+    hf.on('pause', () => clearTimeout(t)); hf.on('resume', run); if (!hf.paused) run();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+<aside class="stand-in" aria-label="Stand-in for the notes in the machine">
+  <p>Notes in this machine, for trying it here</p>
+  <div style="grid-template-columns:1fr 1fr"><button type="button" data-s="20" aria-pressed="true">Only $20</button><button type="button" data-s="10" aria-pressed="false">$10 and $20</button></div>
+</aside>
+<script>
+  { const box = document.querySelector('.stand-in');
+    box.onclick = (e) => { const s = e.target.dataset?.s; if (!s) return; box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === e.target)); document.getElementById('atm').dispatchEvent(new CustomEvent('atm-step', { detail: +s })); }; }
+</script>
+</body>
+</html>

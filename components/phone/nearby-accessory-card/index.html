@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nearby accessory card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  .stand-in { padding: 8px 16px 16px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); } .stand-in p { margin: 0 0 6px; font-size: 14px; line-height: 18px; } .stand-in div { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .stand-in button { min-height: 46px; padding: 4px 6px; border: 2px dashed var(--text-muted); border-radius: 10px; background: var(--surface); color: var(--text); font-size: 15px; line-height: 18px; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .nac { position: relative; min-height: 0; height: 100%; overflow: hidden; background: linear-gradient(170deg, color-mix(in srgb, var(--c1) 42%, var(--bg)), color-mix(in srgb, var(--c3) 34%, var(--bg))); color: var(--text); line-height: 1.35; }
+  .nac [hidden] { display: none !important; }
+  .nac-home { padding: 54px 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 18px; } .nac-home time { grid-column: 1 / -1; margin: 0 0 14px; text-align: center; font-size: 62px; line-height: 68px; font-weight: 600; letter-spacing: -.03em; } .nac-home i { aspect-ratio: 1; border-radius: 26%; background: color-mix(in srgb, var(--surface) 62%, transparent); }
+  .nac-dim { position: absolute; inset: 0; background: rgb(0 0 0 / .32); opacity: 0; transition: opacity .25s; pointer-events: none; } .nac.up .nac-dim { opacity: 1; pointer-events: auto; }
+  .nac-card { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 22px 20px 20px; border-radius: 34px; background: var(--surface); text-align: center; transform: translateY(calc(100% + 20px)); visibility: hidden; transition: transform .38s var(--ease-out), visibility 0s .38s; touch-action: none; } .nac.up .nac-card { transform: translateY(var(--pull, 0)); visibility: visible; transition-delay: 0s; } .nac-card.held { transition: none !important; }
+  .nac-card h2 { margin: 0 44px; font-size: 25px; line-height: 31px; letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; } .nac-card h2:focus { outline: 0; } .nac-card p { margin: 4px 8px 0; font-size: 17px; line-height: 23px; color: var(--text-muted); text-wrap: balance; }
+  .nac-x { position: absolute; right: 10px; top: 10px; width: 44px; height: 44px; border: 0; border-radius: 22px; background: none; color: var(--text); display: grid; place-items: center; cursor: pointer; } .nac-x::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--surface-2); } .nac-x svg { position: relative; width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+  .nac-pic { height: 156px; margin: 10px 0 6px; display: flex; justify-content: center; align-items: center; } .nac-pic svg { height: 100%; max-width: 100%; }
+  .nac-body { fill: color-mix(in srgb, var(--text) 9%, var(--surface)); stroke: var(--text); stroke-width: 3.5; stroke-linejoin: round; } .nac-line { fill: none; stroke: var(--text); stroke-width: 3.5; stroke-linecap: round; } .nac-dark { fill: var(--text); } .nac-lamp { fill: var(--accent); } .busy .nac-lamp { animation: nac-blink .7s infinite alternate; } @keyframes nac-blink { to { opacity: .2; } }
+  /* Battery: number first, and low is said in words as well as in colour. */
+  .nac-bat { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; } .nac-bat li { padding: 10px 6px 12px; border-radius: 18px; background: var(--surface-2); font-size: 15px; } .nac-bat b { display: block; font-size: 27px; line-height: 32px; font-variant-numeric: tabular-nums; } .nac-bat i { display: block; height: 8px; margin: 8px 8px 0; border-radius: 4px; background: color-mix(in srgb, var(--text) 18%, transparent); overflow: hidden; } .nac-bat i::after { content: ""; display: block; height: 100%; width: var(--v); border-radius: 4px; background: var(--good); } .nac-bat .is-low b { color: var(--bad); } .nac-bat .is-low i::after { background: var(--bad); }
+  .nac-go { width: 100%; min-height: 54px; margin-top: 16px; border: 0; border-radius: 18px; background: var(--accent); color: var(--on-accent); font-size: 18px; font-weight: 650; cursor: pointer; touch-action: manipulation; } .nac-go[aria-disabled=true] { background: var(--surface-2); color: var(--text); cursor: default; } .nac-go:focus-visible { outline-offset: 3px; }
+  .nac-note { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 18px; border-radius: 18px; background: var(--text); color: var(--bg); font-size: 16px; } .nac-note button { flex: none; min-height: 44px; padding: 0 14px; border: 0; background: none; color: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; } .nac-note button:focus-visible { outline-color: currentColor; }
+  @media (prefers-reduced-motion: reduce) { .nac * { transition: none !important; animation: none !important; } }
+</style>
+<main class="nac" id="nac">
+  <div class="nac-home" aria-hidden="true"><time>9:41</time></div>
+  <div class="nac-dim" id="dim"></div>
+  <section class="nac-card" id="card" role="dialog" aria-labelledby="h"><button class="nac-x" id="x" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14"/></svg></button><h2 id="h" tabindex="-1"></h2><p id="p"></p><div class="nac-pic" id="pic" aria-hidden="true"></div><ul class="nac-bat" id="bat" aria-label="Battery"></ul><button class="nac-go" id="go"></button></section>
+  <div class="nac-note" id="note" role="status" hidden><span></span><button></button></div>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), nac = $('nac'), card = $('card');
+  document.querySelector('.nac-home').insertAdjacentHTML('beforeend', '<i></i>'.repeat(16));
+  const bud = (x, f) => `<g transform="translate(${x} 0) scale(${f} 1)"><path class="nac-body" d="M-6 22c14-14 34-2 30 16-2 10-10 14-16 14v32q0 7-7 7t-7-7z"/><path class="nac-dark" d="M22 26q10 6 4 18z"/></g>`;
+  const PIC = {
+    buds: `<svg viewBox="0 0 240 156">${bud(94, -1)}${bud(146, 1)}<path class="nac-body" d="M52 88h136v26q0 34-34 34H86q-34 0-34-34z"/><circle class="nac-lamp" cx="120" cy="118" r="5"/></svg>`,
+    watch: '<svg viewBox="0 0 240 156"><path class="nac-body" d="M92 44 98 6h44l6 38M92 112l6 38h44l6-38"/><rect class="nac-body" x="78" y="36" width="84" height="84" rx="24"/><rect class="nac-dark" x="87" y="45" width="66" height="66" rx="16"/><rect class="nac-dark" x="163" y="66" width="7" height="20" rx="3"/><circle class="nac-lamp" cx="120" cy="78" r="7"/></svg>',
+    speaker: '<svg viewBox="0 0 240 156"><rect class="nac-body" x="78" y="8" width="84" height="140" rx="26"/><circle class="nac-line" cx="120" cy="98" r="27"/><circle class="nac-dark" cx="120" cy="98" r="11"/><circle class="nac-lamp" cx="120" cy="38" r="6"/></svg>',
+  };
+  const ITEM = {
+    buds: { name: 'Aria Buds', bat: [['Left', 90], ['Right', 15], ['Case', 60]] },
+    watch: { name: 'Pace Watch', bat: [['Watch', 74]] },
+    speaker: { name: 'Speaker in the Kitchen on the Windowsill', bat: [['Speaker', 48]], fails: true },
+    other: { name: 'Aria Buds', pic: 'buds', taken: true },
+  };
+  const known = {}; let id = 'buds', step = 'find', timer, hide, pull = 0, calm = 0;
+  function show() {
+    const it = ITEM[id], low = it.bat?.filter((b) => b[1] <= 20).map((b) => b[0]) || []; let h = it.name, p = '', go = '', bat = false;
+    if (it.taken) { p = 'These belong to somebody else. To use them, press the button on the case for 5 seconds.'; go = 'OK'; }
+    else if (step === 'find') { p = 'New and near your phone'; go = 'Connect'; }
+    else if (step === 'busy') { p = 'Keep it near your phone'; go = 'Connecting…'; }
+    else if (step === 'fail') { p = 'Could not connect. Bring it closer and check that it is switched on.'; go = 'Try again'; }
+    else { p = low.length ? `Connected. ${low.join(' and ')} ${low.length > 1 ? 'are' : 'is'} almost empty.` : 'Connected'; go = 'Done'; bat = true; }
+    $('h').textContent = h; $('p').textContent = p; $('pic').innerHTML = PIC[it.pic || id]; $('pic').classList.toggle('busy', step === 'busy');
+    $('bat').hidden = !bat; if (bat) $('bat').innerHTML = it.bat.map(([n, v]) => `<li class="${v <= 20 ? 'is-low' : ''}" style="--v:${v}%">${n}<b>${v}%</b><i></i></li>`).join('');
+    $('go').textContent = go; $('go').setAttribute('aria-disabled', step === 'busy');
+  }
+  function open(k) { clearTimeout(timer); clearTimeout(hide); id = k; step = known[k] ? 'on' : 'find'; $('note').hidden = true; card.style.removeProperty('--pull'); show(); nac.classList.add('up'); if (!hf.preview) { $('h').focus({ preventScroll: true }); hf.announce(`${$('h').textContent}. ${$('p').textContent}`); } }
+  function close(say) { clearTimeout(timer); nac.classList.remove('up'); if (say) { const n = $('note'); n.hidden = false; n.firstElementChild.textContent = `${say} You find it in Settings.`; n.lastElementChild.textContent = 'Show again'; hide = setTimeout(() => { n.hidden = true; }, 7000); } }
+  /* Closing during a connection stops it. Closing a new one says where it can be found again. */
+  const dismiss = () => { if (!nac.classList.contains('up')) return; close(step === 'on' || ITEM[id].taken ? '' : step === 'busy' ? 'Stopped.' : 'Not connected.'); };
+  function connect() { step = 'busy'; show(); hf.announce('Connecting'); timer = setTimeout(() => { const it = ITEM[id]; if (it.fails) { it.fails = false; step = 'fail'; } else { step = 'on'; known[id] = true; } show(); if (!hf.preview) hf.announce($('p').textContent); }, 1600); }
+  $('go').onclick = () => { if (step === 'busy') return; if (ITEM[id].taken || step === 'on') close(''); else connect(); };
+  $('x').onclick = $('dim').onclick = dismiss; $('note').lastElementChild.onclick = () => open(id);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') dismiss(); });
+  let held = null, y0; card.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) return; held = e.pointerId; y0 = e.clientY; card.setPointerCapture(held); card.classList.add('held'); });
+  card.addEventListener('pointermove', (e) => { if (e.pointerId === held) { pull = Math.max(0, e.clientY - y0); card.style.setProperty('--pull', `${pull}px`); } });
+  for (const t of ['pointerup', 'pointercancel']) card.addEventListener(t, () => { if (held === null) return; held = null; card.classList.remove('held'); if (t === 'pointerup' && pull > 90) dismiss(); card.style.removeProperty('--pull'); pull = 0; });
+  addEventListener('nac:near', (e) => open(e.detail));
+  open('buds');
+  if (hf.preview) { known.buds = true; step = 'on'; show(); if (!hf.reducedMotion) setInterval(() => { if (hf.paused) return; calm = (calm + 1) % 4; if (calm === 1) { known.buds = false; step = 'find'; show(); } if (calm === 2) connect(); }, 2400); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<aside class="stand-in" id="demo" aria-label="The things around the phone, for trying it out"><p>Hold something near the phone:</p><div><button data-k="buds">Open the earbud case</button><button data-k="other">Somebody else’s earbuds</button><button data-k="watch">Watch</button><button data-k="speaker">Speaker (fails once)</button></div></aside>
+<script>
+  { const d = document.getElementById('demo'); d.hidden = hf.preview; d.onclick = (e) => { const b = e.target.closest('button'); if (b) dispatchEvent(new CustomEvent('nac:near', { detail: b.dataset.k })); }; }
+</script>
+</body>
+</html>

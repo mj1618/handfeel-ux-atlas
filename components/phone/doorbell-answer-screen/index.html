@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doorbell answer screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* Not on the phone's screen: what happens at the door. */
+  .stand-in { display: flex; gap: 4px; justify-content: center; padding: 6px 8px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); font-size: 15px; }
+  .stand-in button { flex: 0 1 180px; min-height: 48px; padding: 0 6px; border: 0; border-radius: 10px; background: none; color: var(--text); font-weight: 600; cursor: pointer; }
+  .stand-in button[aria-pressed=true] { background: var(--text); color: var(--bg); }
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  /* Words on the picture are white on a dark veil in every theme, because the picture does not follow the theme. */
+  .dba { position: relative; height: 100%; min-height: 0; overflow: hidden; background: var(--bg); font-size: 17px; line-height: 23px; container-type: size; }
+  .dba button { border: 0; color: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; } .dba p { margin: 0; } .dba h1, .dba h2 { margin: 0; } .dba h1:focus { outline: 0; }
+  .dba-full { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; }
+  .dba-pic { position: relative; min-height: 0; overflow: hidden; background: #1b2226; color: #fff; } .dba-pic svg.dba-cam { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .dba-pic::after { content: ""; position: absolute; inset: 0 0 auto; height: 150px; background: linear-gradient(rgb(8 12 15 / .85), rgb(8 12 15 / .6) 60%, transparent); }
+  .dba-top { position: absolute; z-index: 1; left: 18px; right: 74px; top: 44px; } .dba-top h1 { font-size: 25px; line-height: 31px; text-wrap: balance; } .dba-top p { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+  .dba-top p::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #ff6b5e; } .is-still .dba-top p::before { background: #c9d0d4; }
+  .dba-x { position: absolute; z-index: 1; right: 14px; top: 44px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: rgb(8 12 15 / .72); } .dba-pic button:focus-visible { outline-color: #fff; }
+  .dba-note { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 14px; padding: 10px 16px; border-radius: 14px; background: rgb(8 12 15 / .85); font-weight: 600; } .dba-note button { display: block; min-height: 44px; margin-top: 6px; padding: 0 16px; border-radius: 12px; background: #fff; color: #10181c; }
+  .is-still .dba-cam { filter: grayscale(1) brightness(.5); }
+  .dba-who { transition: transform 1.4s ease-in-out, opacity .5s 1s; transform-box: view-box; animation: dba-sway 4s ease-in-out infinite alternate; } @keyframes dba-sway { to { translate: 3px 1px; } }
+  .is-away .dba-who { transform: translate(240px, -30px) scale(.85); opacity: 0; } .dba-left { opacity: 0; } .has-box .dba-left { opacity: 1; transition: opacity .3s; } .has-box .dba-held { opacity: 0; }
+  .dba-panel { padding: 16px 16px 22px; background: var(--bg); }
+  .dba-panel h2 { margin: 0 4px 8px; font-size: 17px; line-height: 23px; font-weight: 600; }
+  .dba-says { display: grid; gap: 8px; } .dba-says button { min-height: 50px; padding: 8px 16px; border-radius: 16px 16px 16px 5px; background: var(--surface-2); text-align: left; }
+  .dba-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; } .dba-acts button { display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 66px; border-radius: 20px; background: var(--surface-2); font-size: 18px; }
+  .dba .is-main { background: var(--accent); color: var(--on-accent); } .dba .is-live { background: var(--bad); color: var(--bg); }
+  .dba-ask b { display: block; font-size: 23px; line-height: 29px; } .dba-ask p { margin: 6px 0 4px; } .dba-ask .dba-acts { grid-template-columns: 1fr; } 
+  .dba-door { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; padding: 8px 8px 8px 16px; border-radius: 16px; background: color-mix(in srgb, var(--warn) 18%, var(--surface)); font-weight: 600; } .dba-door button { min-height: 48px; padding: 0 16px; border-radius: 12px; background: var(--text); color: var(--bg); }
+  /* pop-up over whatever the phone was showing */
+  .dba-under { height: 100%; overflow-y: auto; padding: 56px 20px; } .dba-under h2 { font-size: 30px; line-height: 36px; margin-bottom: 10px; } .dba-under li { padding: 15px 0; border-top: 1px solid var(--border); } .dba-under ul { margin: 0; padding: 0; list-style: none; color: var(--text-muted); }
+  .dba-missed { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 26px; padding: 12px 12px 12px 18px; border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); } .dba-missed b, .dba-missed small { display: block; } .dba-missed small { font-size: 15px; color: var(--text-muted); } .dba-missed button { min-height: 48px; padding: 0 18px; border-radius: 14px; background: var(--surface-2); }
+  .dba-pop { position: absolute; left: 10px; right: 10px; top: 12px; max-width: 460px; margin: auto; overflow: hidden; border-radius: 26px; background: var(--surface); box-shadow: var(--shadow), 0 0 0 100vmax rgb(0 0 0 / .4); animation: dba-in var(--dur-3) var(--ease-out); } @keyframes dba-in { from { transform: translateY(-60%); opacity: 0; } }
+  .dba-pop .dba-pic { height: 210px; } .dba-pop .dba-pic::after { display: none; } .dba-pop .dba-panel { background: none; padding: 14px 14px 16px; } .dba-pop h1 { margin: 0 4px 12px; font-size: 21px; line-height: 27px; } .dba-pop .dba-acts { margin: 0; } .dba-pop .dba-says { margin-bottom: 12px; } .dba-pop .dba-acts button { min-height: 56px; }
+  @container (min-width: 640px) { .dba-full { grid-template: 100% / minmax(0, 1.25fr) minmax(300px, 1fr); } .dba-top, .dba-x { top: 18px; } .dba-full .dba-panel { align-self: center; } }
+  @media (prefers-reduced-motion: reduce) { .dba * { animation: none !important; transition: none !important; } }
+</style>
+<main class="dba" id="dba"></main>
+<script>
+(() => {
+  const root = document.getElementById('dba');
+  const svg = (d) => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const MIC = svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>'), KEY = svg('<rect x="5" y="11" width="14" height="10" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 7.500-2"/>'), X = svg('<path d="m6 6 12 12M18 6 6 18"/>');
+  /* The drawn camera picture. box: the part of it that is shown. */
+  const cam = (box) => `<svg class="dba-cam" viewBox="${box}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Picture from the front door"><path fill="#b9d3df" d="M-200 0h800v200h-800z"/><path fill="#c98f6d" d="M20 70h130v120H20z"/><path fill="#7a4636" d="M8 74 85 24l77 50z"/><path fill="#eaf2f4" d="M42 96h30v32H42zM98 96h30v32H98z"/><path fill="#8d9ba2" d="M-200 188h800v44h-800z"/><path fill="#5f8a54" d="M-200 176q60-34 120-8 60-30 130 6v76h-250zM300 178q50-36 110-8 90-30 190 0v80H300z"/><path fill="#74a066" d="M-200 226h800v220h-800z"/><path fill="#cfc6b8" d="M160 226h72l118 220H40z"/><path stroke="#b3a997" stroke-width="3" d="M144 262h104M124 302h144M100 350h190"/><path fill="#6d5a4b" d="M96 392h204l18 40H78z"/>
+    <g class="dba-left"><path fill="#c99a62" d="M160 336h84v62h-84z"/><path fill="#b48248" d="M196 336h12v62h-12z"/><path fill="#fff" d="M216 350h20v14h-20z"/></g>
+    <g class="dba-who"><path fill="#28445c" d="M142 420V250q0-44 56-44t56 44v170z"/><path fill="#1d3448" d="M142 300q-22 40 14 60l10-26zM254 300q22 40-14 60l-10-26z"/><path fill="#d9a07c" d="M184 176h28v36q-14 14-28 0z"/><path fill="#e3ad89" d="M166 132q0-34 32-34t32 34v18q0 38-32 38t-32-38z"/><path fill="#d3563c" d="M162 132q0-44 36-44t36 44l14 8q-50-10-86-8z"/><path fill="#3a2a22" d="M182 146h6v7h-6zM208 146h6v7h-6z"/><path d="M188 168q10 8 20 0" fill="none" stroke="#3a2a22" stroke-width="3" stroke-linecap="round"/>
+      <g class="dba-held"><path fill="#c99a62" d="M148 272h100v78H148z"/><path fill="#b48248" d="M191 272h14v78h-14z"/><path fill="#fff" d="M214 288h24v16h-24z"/><path fill="#e3ad89" d="M138 318h20v18h-20zM238 318h20v18h-20z"/></g></g></svg>`;
+  const SAY = [['Please leave it at the door', 'box'], ['One moment, I am coming', 'wait'], ['Nobody can come right now', 'go']];
+  let view, talk, still, note, unlock, ask, away, box, secs, replies, runs = [];
+  const later = (f, ms) => { const r = runs; const t = setTimeout(() => { if (r === runs) f(); }, ms); runs.push(t); };
+  const start = (v) => { runs.forEach(clearTimeout); runs = []; view = v === 'still' ? 'full' : v; talk = ask = away = replies = false; still = v === 'still'; note = ''; unlock = 0; box = false; secs = 8; if (v === 'parcel') { box = away = true; } draw(true); if (v !== 'parcel') say('Somebody is at the front door'); };
+  const say = (t) => { if (!hf.preview) hf.announce(t); };
+  const time = () => still ? 'Front door, no live picture' : away ? 'Front door, live' : `Front door, rang ${secs} s ago`;
+  const title = () => box && away ? 'A parcel is at your door' : away ? 'Nobody is at the door' : 'Somebody is at the door';
+  const pic = (b, extra) => `<div class="dba-pic">${cam(b)}${extra || ''}</div>`;
+
+  function draw(fresh) {
+    const f = root.contains(document.activeElement) ? document.activeElement.dataset.a : '';
+    root.className = `dba${still ? ' is-still' : ''}${away ? ' is-away' : ''}${box ? ' has-box' : ''}`;
+    const says = `<div class="dba-says">${SAY.map(([t], i) => `<button type="button" data-a="s${i}">${t}</button>`).join('')}</div>`;
+    const under = (extra) => `<div class="dba-under"${view === 'pop' ? ' inert' : ''}>${extra || ''}<h2>Shopping</h2><ul><li>Bread</li><li>Milk, two bottles</li><li>Apples</li><li>Washing powder</li><li>Coffee</li><li>Rice</li><li>Tomatoes</li><li>Olive oil</li><li>Light bulbs</li><li>Dishwasher tablets</li><li>Cat food</li></ul></div>`;
+    if (view === 'pop') root.innerHTML = under() + `<div class="dba-pop" role="alertdialog" aria-labelledby="dba-h">${pic('0 60 390 220')}<div class="dba-panel"><h1 id="dba-h" tabindex="-1">Somebody is at the front door</h1>${replies ? says : ''}<div class="dba-acts"><button type="button" class="is-main" data-a="open">See and talk</button>${replies ? '<button type="button" data-a="close">Ignore</button>' : '<button type="button" data-a="replies">Send a reply</button><button type="button" data-a="close" style="grid-column:1/-1">Ignore</button>'}</div></div></div>`;
+    else if (view === 'gone') root.innerHTML = under(`<div class="dba-missed"><span><b>Somebody rang</b><small>Front door, just now</small></span><button type="button" data-a="open">See door</button></div>`);
+    else {
+      const parcel = box && away && !talk;
+      const panel = ask ? '<div class="dba-ask"><b>Unlock the front door?</b><p>Whoever is outside can walk in. It locks again after 10 seconds.</p><div class="dba-acts"><button type="button" class="is-main" data-a="yes">Unlock for 10 seconds</button><button type="button" data-a="no">Keep it locked</button></div></div>'
+        : `${unlock ? `<div class="dba-door"><span id="dba-lock">Unlocked. Locks in ${unlock} s</span><button type="button" data-a="lock">Lock now</button></div>` : ''}${away ? '' : `<h2>Reply without talking</h2>${says}`}<div class="dba-acts"${away ? ' style="margin:0"' : ''}>${parcel ? '<button type="button" class="is-main" data-a="got" style="grid-column:1/-1">I have it</button>' : ''}<button type="button" class="${talk ? 'is-live' : parcel ? '' : 'is-main'}" data-a="talk">${MIC}${talk ? 'Stop' : 'Talk'}</button><button type="button" data-a="unlock"${unlock ? ' disabled style="opacity:.5"' : ''}>${KEY}Unlock</button></div>`;
+      const word = still ? '<div class="dba-note">The picture does not load. You can still talk.<button type="button" data-a="again">Load the picture again</button></div>' : talk || note ? `<div class="dba-note">${talk ? 'They can hear you' : note}</div>` : '';
+      root.innerHTML = `<div class="dba-full">${pic(view === 'parcel' ? '90 230 220 200' : '0 -20 390 450', `<div class="dba-top"><h1 id="dba-h" tabindex="-1">${title()}</h1><p id="dba-t">${time()}</p></div><button type="button" class="dba-x" data-a="close" aria-label="Close">${X}</button>${word}`)}<div class="dba-panel">${panel}</div></div>`;
+    }
+    if (hf.preview) return; const el = f && root.querySelector(`[data-a="${f}"]`); if (el && !el.disabled) el.focus({ preventScroll: true }); else if (!fresh || f) { const h = root.querySelector('h1, .dba-missed button'); if (h) h.focus({ preventScroll: true, focusVisible: false }); }
+  }
+  function reply(i) {
+    const [t, what] = SAY[i]; replies = false; if (view === 'pop') view = 'full'; talk = false; note = `Playing at the door: ${t}`; draw(); say(note);
+    later(() => { note = `Played: ${t}`; draw(); }, 1600);
+    if (what !== 'wait') later(() => { if (what === 'box') box = true; draw(); later(() => { root.classList.add('is-away'); later(() => { away = true; note = ''; draw(); say(title()); }, 1700); }, 900); }, 2300);
+  }
+  const DO = {
+    open: () => { if (view === 'gone' && away) { view = box ? 'parcel' : 'full'; } else view = 'full'; draw(); }, replies: () => { replies = true; draw(); },
+    close: () => { view = 'gone'; talk = ask = false; note = ''; draw(); say('Closed'); }, talk: () => { talk = !talk; note = ''; draw(); say(talk ? 'They can hear you' : 'Microphone off'); },
+    unlock: () => { ask = true; draw(); }, no: () => { ask = false; draw(); }, yes: () => { ask = false; unlock = 10; draw(); say('Unlocked for 10 seconds'); }, lock: () => { unlock = 0; note = 'The door is locked'; draw(); say(note); },
+    again: () => { root.querySelector('.dba-note').textContent = 'Loading…'; later(() => { still = false; draw(); say('The picture is live'); }, 1200); }, got: () => { box = false; note = ''; view = 'gone'; draw(); root.querySelector('.dba-missed').outerHTML = '<div class="dba-missed"><span><b>Parcel taken in</b><small>Front door, just now</small></span></div>'; say('Parcel taken in'); }
+  };
+  root.onclick = (e) => { const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a; if (/^s\d$/.test(a)) reply(+a[1]); else DO[a](); };
+  addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (ask) DO.no(); else if (view !== 'gone') DO.close(); });
+  setInterval(() => {
+    if (hf.preview && hf.paused) return; secs++; const t = document.getElementById('dba-t'); if (t) t.textContent = time();
+    if (unlock) { unlock--; if (!unlock) DO.lock(); else { const l = document.getElementById('dba-lock'); if (l) l.textContent = `Unlocked. Locks in ${unlock} s`; } }
+  }, 1000);
+  root.show = start; start('full');
+  if (hf.preview) { const loop = () => { if (!hf.paused) { start('full'); later(() => reply(0), 2500); } }; later(() => reply(0), 3000); setInterval(loop, 12000); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="stand-in" role="group" aria-label="At the door"><button type="button" aria-pressed="true" data-v="full">Full screen</button><button type="button" aria-pressed="false" data-v="pop">Pop-up</button><button type="button" aria-pressed="false" data-v="parcel">Parcel</button><button type="button" aria-pressed="false" data-v="still">No picture</button></div>
+<script>
+  document.querySelectorAll('.stand-in button').forEach((b, i, all) => { b.onclick = () => { all.forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('dba').show(b.dataset.v); }; });
+</script>
+</body>
+</html>

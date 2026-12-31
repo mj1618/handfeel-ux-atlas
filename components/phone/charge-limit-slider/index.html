@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charge limit slider</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; } .chl { flex: 1; }
+  .stand-in { padding: 10px 16px 18px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); }
+  .stand-in button { width: 100%; min-height: 48px; padding: 4px 6px; border: 2px dashed var(--text-muted); border-radius: 10px; background: var(--surface); color: var(--text); font-size: 15px; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .chl { padding: 48px 16px 20px; background: var(--bg); color: var(--text); line-height: 1.35; }
+  .chl [hidden] { display: none !important; }
+  .chl button { border: 0; background: none; padding: 0; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  .chl h1 { margin: 0 4px 12px; font-size: 26px; line-height: 32px; letter-spacing: -.02em; }
+  .chl-card { padding: 18px 20px; border-radius: 24px; background: var(--surface); }
+  .chl-big { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; } .chl-big span { font-size: 18px; font-weight: 600; } .chl-big b { font-size: 56px; line-height: 58px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .chl-when { margin: 2px 0 0; font-size: 16px; color: var(--text-muted); }
+  /* The slider is the battery itself: solid is charged, striped will be charged, empty stays empty. */
+  .chl-bat { position: relative; height: 84px; margin: 40px 10px 0 0; border: 3px solid var(--text); border-radius: 18px; touch-action: pan-y; cursor: pointer; } .chl-bat::after { content: ""; position: absolute; right: -11px; top: 25px; width: 6px; height: 28px; border-radius: 0 5px 5px 0; background: var(--text); }
+  .chl-in { position: absolute; inset: 4px; } .chl-in i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 10px; } .chl-in .now { background: var(--good); } .chl-in .plan { background: repeating-linear-gradient(115deg, color-mix(in srgb, var(--good) 60%, var(--surface)) 0 6px, color-mix(in srgb, var(--good) 22%, var(--surface)) 6px 13px); }
+  .chl-in em { position: absolute; left: 12px; top: 50%; translate: 0 -50%; font-style: normal; font-size: 18px; font-weight: 700; color: var(--bg); }
+  .chl-knob { position: absolute; top: -34px; bottom: -6px; width: 44px; margin-left: -22px; touch-action: none; cursor: ew-resize; border-radius: 12px; } .chl-knob::before { content: ""; position: absolute; left: 20px; top: 20px; bottom: 0; width: 4px; border-radius: 2px; background: var(--text); box-shadow: 0 0 0 2px var(--surface); }
+  .chl-knob::after { content: ""; position: absolute; left: 8px; top: 0; width: 28px; height: 28px; border-radius: 14px; background: var(--accent); border: 4px solid var(--surface); box-shadow: 0 0 0 2px var(--accent); } .chl-knob.low { top: -6px; bottom: -34px; } .chl-knob.low::before { top: 0; bottom: 20px; } .chl-knob.low::after { top: auto; bottom: 0; }
+  .chl-ends { position: relative; height: 22px; margin: 10px 17px 0 7px; font-size: 14px; color: var(--text-muted); } .chl.two .chl-ends { margin-top: 36px; } .chl-ends span { position: absolute; translate: -50% 0; } .chl-ends span:first-child { translate: 0; } .chl-ends span:last-child { translate: -100% 0; }
+  .chl-tip { display: grid; grid-template-columns: 26px 1fr; gap: 0 10px; min-height: 48px; margin: 14px 0 0; font-size: 16px; } .chl-tip svg { width: 26px; height: 26px; fill: none; stroke: var(--good); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } .chl-tip.far svg { stroke: var(--warn); } .chl-tip b { display: block; } .chl-tip span { color: var(--text-muted); font-size: 15px; }
+  .chl-once { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 12px; padding: 4px; border-radius: 16px; background: var(--surface-2); } .chl .chl-once button { min-height: 44px; border-radius: 12px; font-size: 16px; font-weight: 600; } .chl-once [aria-checked=true] { background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / .2), inset 0 0 0 2px var(--accent); }
+  .chl-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 64px; margin-top: 12px; text-align: left; } .chl .chl-row { padding: 10px 20px; border-radius: 20px; background: var(--surface); font-size: 17px; font-weight: 600; } .chl-row small { display: block; font-size: 15px; font-weight: 400; color: var(--text-muted); }
+  .chl-sw { flex: none; position: relative; width: 52px; height: 32px; border-radius: 16px; background: var(--text-muted); transition: background .2s; } .chl-sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 13px; background: var(--surface); transition: transform .2s var(--ease-out); } [aria-checked=true] > .chl-sw { background: var(--accent); } [aria-checked=true] > .chl-sw::after { transform: translateX(20px); }
+  .chl-sent { margin: 14px 4px 0; min-height: 44px; font-size: 15px; color: var(--text-muted); } .chl-sent.wait { color: var(--warn); font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { .chl *, .chl *::after { transition: none !important; } }
+</style>
+<main class="chl" id="chl">
+  <h1>Charge limit</h1>
+  <section class="chl-card">
+    <div class="chl-big"><span>Stop charging at</span><b id="big"></b></div><p class="chl-when" id="when"></p>
+    <div class="chl-bat" id="bat"><div class="chl-in" id="in"><i class="plan"></i><i class="now"></i><em id="nowt"></em>
+      <div class="chl-knob low" id="low" role="slider" tabindex="0" aria-label="Always keep at least" aria-valuemin="10" aria-valuemax="50" hidden></div>
+      <div class="chl-knob" id="top" role="slider" tabindex="0" aria-label="Stop charging at" aria-valuemin="50" aria-valuemax="100"></div></div></div>
+    <div class="chl-ends" aria-hidden="true"><span style="left:0">0</span><span style="left:50%">50</span><span style="left:80%">80</span><span style="left:100%">100%</span></div>
+    <div class="chl-tip" id="tip"></div>
+    <div class="chl-once" id="once" role="radiogroup" aria-label="How long this limit counts"><button role="radio" data-o="1">Only this time</button><button role="radio" data-o="0">Every time</button></div>
+  </section>
+  <button class="chl-row" id="keep" role="switch"><span>Always keep some charge<small id="keeps"></small></span><i class="chl-sw"></i></button>
+  <p class="chl-sent" id="sent" role="status"></p>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), five = (v) => Math.round(v / 5) * 5;
+  /* 62 kWh battery, 11 kW at home, 4.1 km for each percent. The clock in the demo stands at 18:30. */
+  const NOW = 58, KM = 4.1, clock = (min) => { const t = Math.round((18 * 60 + 30 + min) / 5) * 5; return `${String(Math.floor(t / 60) % 24).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; };
+  let top = 80, low = 30, two = false, once = true, away = false, timer;
+  function draw() {
+    $('big').textContent = `${top}%`; $('when').textContent = top > NOW ? `About ${Math.round(top * KM / 10) * 10} km. Full to here at ${clock((top - NOW) * 3.4)}.` : `Already at ${NOW}%, so it will not charge now.`;
+    $('in').querySelector('.now').style.width = `${NOW}%`; const p = $('in').querySelector('.plan'); p.style.width = `${Math.max(top, NOW)}%`; $('nowt').textContent = two ? `${NOW}%` : `${NOW}% now`; $('nowt').style.left = two && low <= 25 ? `calc(${low}% + 12px)` : '12px';
+    for (const [k, v] of [['top', top], ['low', low]]) { $(k).style.left = `${v}%`; $(k).setAttribute('aria-valuenow', v); $(k).setAttribute('aria-valuetext', `${v} percent${k === 'top' ? (v > 80 ? ', for long trips' : ', good for every day') : ''}`); }
+    const far = top > 80; $('tip').className = `chl-tip${far ? ' far' : ''}`;
+    $('tip').innerHTML = far ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.5 20h19zM12 10v4.5M12 17.2v.1"/></svg><div><b>For long trips</b><span>${once ? 'Goes back to 80% after this charge.' : 'Every day this full wears the battery.'}</span></div>` : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><b>Good for every day</b><span>The battery lasts longest up to 80%.</span></div>';
+    $('once').style.visibility = far ? '' : 'hidden'; for (const b of $('once').children) { const on = (b.dataset.o === '1') === once; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; }
+    $('low').hidden = !two; $('chl').classList.toggle('two', two); $('keep').setAttribute('aria-checked', two); $('keeps').textContent = two ? `Below ${low}% it charges at once, at any price` : 'For a drive you did not plan';
+  }
+  /* The car has the last word: the page says what was sent and what the car has confirmed. */
+  function send() { clearTimeout(timer); const s = $('sent'); s.className = 'chl-sent'; if (hf.preview) return; s.textContent = 'Sending to the car…'; timer = setTimeout(() => { s.className = `chl-sent${away ? ' wait' : ''}`; s.textContent = away ? 'The car has no signal. It still uses the old limit and gets this one later.' : `The car has set ${top}%${two ? ` and keeps at least ${low}%` : ''}.`; }, 900); }
+  function set(k, v) { if (k === 'top') { const was = top; top = clamp(five(v), 50, 100); if (top > 80 && was <= 80) once = true; } else low = clamp(five(v), 10, 50); if (low > top - 10) low = top - 10; draw(); }
+  function drag(el, k) {
+    let held = null; const at = (e) => { const r = $('in').getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
+    el.addEventListener('pointerdown', (e) => { if (e.button) return; e.stopPropagation(); held = [e.pointerId, (k === 'top' ? top : low) - at(e)]; el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointermove', (e) => { if (held?.[0] === e.pointerId) set(k, at(e) + held[1]); });
+    el.addEventListener('pointerup', () => { if (held) send(); held = null; }); el.addEventListener('pointercancel', () => { if (held) send(); held = null; });
+    el.addEventListener('keydown', (e) => { const d = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5, PageUp: 10, PageDown: -10, Home: -100, End: 100 }[e.key]; if (!d) return; e.preventDefault(); set(k, (k === 'top' ? top : low) + d); send(); });
+  }
+  drag($('top'), 'top'); drag($('low'), 'low');
+  $('bat').onclick = (e) => { if (e.target.closest('.chl-knob')) return; const r = $('in').getBoundingClientRect(), v = (e.clientX - r.left) / r.width * 100; if (v < 45) return; set('top', v); send(); };
+  $('once').onclick = (e) => { const b = e.target.closest('button'); if (b) { once = b.dataset.o === '1'; draw(); send(); } }; $('once').onkeydown = (e) => { if (/^Arrow/.test(e.key)) { e.preventDefault(); once = !once; draw(); send(); $('once').children[once ? 0 : 1].focus(); } };
+  $('keep').onclick = () => { two = !two; draw(); send(); };
+  addEventListener('chl:signal', (e) => { const back = away && !e.detail; away = e.detail; if (away || back) send(); });
+  draw(); $('sent').textContent = 'The car has set 80%.';
+  if (hf.preview && !hf.reducedMotion) { let t = 0; setInterval(() => { if (!hf.paused) { t += .05; set('top', 80 + 20 * Math.sin(t)); } }, 60); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<aside class="stand-in" id="demo" aria-label="The car, for trying it out"><button id="sig" aria-pressed="false">Park the car where it has no signal</button></aside>
+<script>
+  document.getElementById('demo').hidden = hf.preview;
+  document.getElementById('sig').onclick = (e) => { const on = e.target.getAttribute('aria-pressed') !== 'true'; e.target.setAttribute('aria-pressed', on); e.target.textContent = on ? 'Give the car its signal back' : 'Park the car where it has no signal'; dispatchEvent(new CustomEvent('chl:signal', { detail: on })); };
+</script>
+</body>
+</html>

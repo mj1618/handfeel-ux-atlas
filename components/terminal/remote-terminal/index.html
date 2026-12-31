@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal on another computer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .cases { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 9px 20px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; } .cases[hidden] { display: none; }
+  .cases span { margin-right: 4px; color: var(--text-muted); } .cases button { min-height: 32px; padding: 0 11px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); cursor: pointer; }
+  .cases button[aria-pressed=true] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .rtm { display: flex; flex: 1; flex-direction: column; min-height: 0; background: var(--bg); color: var(--text); }
+  .rtm-bar { display: flex; flex: none; flex-wrap: wrap; gap: 4px 14px; align-items: center; min-height: 58px; padding: 9px 20px; border-bottom: 1px solid var(--border); background: var(--surface); }
+  .rtm-bar h1 { flex: 0 1 auto; min-width: 0; margin: 0; overflow: hidden; font-size: 18px; line-height: 26px; text-overflow: ellipsis; white-space: nowrap; }
+  .rtm-live { padding: 1px 9px; border: 1.5px solid var(--bad); border-radius: 5px; color: var(--bad); font-size: 14px; font-weight: 700; }
+  .rtm-state { display: flex; flex: 1 1 auto; gap: 8px; align-items: center; font-size: 15px; } .rtm-state::before { width: 9px; height: 9px; border-radius: 50%; background: var(--dot, var(--good)); content: ""; }
+  .rtm-state.slow { --dot: var(--warn); } .rtm-state.lost { --dot: var(--bad); color: var(--bad); font-weight: 600; } .rtm-state.wait { --dot: var(--text-muted); }
+  .rtm button { cursor: pointer; } .rtm-btn { min-height: 38px; padding: 0 15px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); font-weight: 600; } .rtm-btn:hover { border-color: var(--text-muted); } .rtm-btn.main { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+  .rtm-term { flex: 1; min-height: 0; padding: 14px 20px; overflow-y: auto; font: 16px/24px var(--font-mono); font-variant-ligatures: none; cursor: text; scrollbar-width: thin; }
+  .rtm-term div { min-height: 24px; white-space: pre-wrap; overflow-wrap: anywhere; } .rtm-term .rtm-log { min-height: 0; } .rtm-term i { color: var(--text-muted); font-style: normal; } .rtm-term .g { color: var(--good); } .rtm-term .r { color: var(--bad); } .rtm-term .w { color: var(--warn); }
+  .rtm-term label { display: flex; } .rtm-term label[hidden] { display: none; } .rtm-term label span { flex: none; color: var(--good); white-space: pre; } .rtm-term input { flex: 1; min-width: 0; height: 24px; padding: 0; border: 0; outline: 0; background: none; font: inherit; caret-color: var(--accent); caret-shape: block; }
+  .rtm-term .cmd { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; } .rtm-term .cmd:hover { text-decoration: underline; }
+  .rtm.is-lost .rtm-term { background: color-mix(in oklab, var(--bad) 4%, var(--bg)); }
+  .rtm-line { flex: none; padding: 9px 20px; border-top: 1px solid var(--border); background: var(--surface); font-size: 15px; } .rtm-line[hidden] { display: none; }
+  .rtm-pick { flex: 1; min-height: 0; padding: 26px 20px; overflow-y: auto; } .rtm-pick[hidden] { display: none; } .rtm-pick h1 { margin: 0 auto 14px; max-width: 680px; font-size: 24px; }
+  .rtm-pick ul { max-width: 680px; margin: 0 auto; padding: 0; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); list-style: none; } .rtm-pick li { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 13px 16px; } .rtm-pick li + li { border-top: 1px solid var(--border); }
+  .rtm-pick li > div { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; } .rtm-pick li b { margin-right: 8px; } .rtm-pick small { display: block; color: var(--text-muted); font-size: 14px; } .rtm-pick small.r { color: var(--bad); }
+  @media (max-width: 600px) { .rtm-term { padding: 12px 14px; font-size: 14px; } .rtm-bar { padding: 9px 14px; } .rtm-btn { min-height: 44px; } .rtm-state { flex-basis: 50%; } }
+</style>
+<main class="rtm" id="rtm">
+  <header class="rtm-bar" id="rtmbar"><h1 id="rtmn"></h1><span class="rtm-live" id="rtmv">Live shop</span><span class="rtm-state" id="rtms"></span><button type="button" class="rtm-btn main" id="rtmt" hidden>Try now</button><button type="button" class="rtm-btn" id="rtmc">Disconnect</button></header>
+  <div class="rtm-term" id="rtme"><div class="rtm-log" id="rtml"></div><label id="rtmp"><span></span><input aria-label="Command" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div>
+  <div class="rtm-line" id="rtmi" hidden></div>
+  <section class="rtm-pick" id="rtmk" hidden><h1>Which computer?</h1><ul></ul></section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), log = $('rtml'), term = $('rtme'), box = $('rtmp').querySelector('input'), esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const M = [{ n: 'shop-server', where: 'London', live: true }, { n: 'test-server', where: 'London' }, { n: 'warehouse-label-printer-and-barcode-scanner-controller', where: 'Hamburg warehouse', deny: true }, { n: 'office-pc', where: 'Office, first floor', off: 'Switched off since yesterday, 18:40' }];
+  let m = M[0], net = 'good', state = 'on', job = null, held = [], lostAt = 0, retry = 0, timer, hist = [], at = 0, ask = null, epoch = 0;
+  const prompt = () => `ava@${m.n.length > 22 ? m.n.slice(0, 21) + '…' : m.n}:~$ `, delay = () => net === 'slow' ? 900 : 30, bottom = () => { term.scrollTop = term.scrollHeight; };
+  const say = (h) => { const d = document.createElement('div'); d.innerHTML = h || ' '; log.append(d); while (log.childElementCount > 400) log.firstChild.remove(); bottom(); return d; };
+  const link = (c) => `<button type="button" class="cmd" data-run="${c}">${c}</button>`;
+  /* What the far computer prints arrives only while there is a connection. Until then it waits there. */
+  const far = (f) => { const e = epoch; setTimeout(() => { if (e === epoch) state === 'on' ? f() : held.push(f); }, delay()); };
+  const idle = (v) => { $('rtmp').hidden = !v; $('rtmp').firstElementChild.textContent = ask ? ask.q : prompt(); if (v) { bottom(); focus(); } };
+  const focus = () => { if (!hf.preview && $('rtmk').hidden) box.focus({ preventScroll: true }); };
+  function status(t, c = '') { const s = $('rtms'); s.className = `rtm-state ${c}`; if (s.textContent !== t) s.textContent = t; }
+  function head() { $('rtmn').textContent = $('rtmn').title = m.n; $('rtmv').hidden = !m.live; $('rtm').classList.toggle('is-lost', state === 'lost'); $('rtmt').hidden = state !== 'lost'; if (state === 'on') net === 'slow' ? status('Connected, but slow', 'slow') : status(`Connected, ${m.where}`); }
+  function note(t) { $('rtmi').hidden = !t; $('rtmi').textContent = t || ''; }
+
+  function lose() { if (state !== 'on') return; state = 'lost'; lostAt = Date.now(); retry = 5; head(); hf.announce(`No connection to ${m.n}`); clearInterval(timer); const f = () => { status(retry > 0 ? `No connection. Trying again in ${retry} s` : 'Trying again ...', 'lost'); if (retry-- <= 0) { retry = 8; if (net !== 'lost') back(); } }; f(); timer = setInterval(() => { if (!hf.paused) f(); }, 1000); note(job ? `${job.name} goes on running on ${m.n}.` : 'You can keep typing. Nothing is sent until the connection is back.'); }
+  function back() { if (state !== 'lost') return; clearInterval(timer); state = 'on'; const s = Math.max(1, Math.round((Date.now() - lostAt) / 1000)); head(); note(''); say(`<i>── connection was gone for ${s} s ──</i>`); held.splice(0).forEach((f) => f()); hf.announce(`Connected to ${m.n} again`); focus(); }
+  $('rtmt').onclick = () => { if (net === 'lost') { status('Trying again ...', 'lost'); retry = 8; setTimeout(() => { if (state === 'lost') status('Still no connection. Trying again in 8 s', 'lost'); }, 700); } else back(); };
+
+  /* Jobs run on the far computer, so they do not stop when the connection does. */
+  function start(name, ms, step, end) { let i = 0, line; const e = epoch; idle(false); job = { name, stop: (t) => { clearInterval(job.t); job = null; if (t) say(t); idle(true); } }; job.t = setInterval(() => { if (e !== epoch) return; if (hf.paused) return; const v = step(i++); if (v === null) { clearInterval(job.t); const f = () => { job = null; if (line) line.innerHTML = end[0]; say(end[1]); idle(true); }; if (state === 'on') f(); else { held.push(f); note(`${name} goes on running on ${m.n}.`); } return; } if (state !== 'on') { if (!line || !end) held.push(() => say(v)); return; } if (end) { if (!line) line = say(v); else line.innerHTML = v; } else say(v); }, ms); }
+  const CUST = ['Harbour Bakery', 'Miller & Sons', 'Lakeside Hotel', 'Corner Cafe', 'Novak Travel'], SUM = ['420.00', '96.50', '1,249.00', '75.00', '612.25'];
+  const DO = {
+    help: () => [`Try ${link('df -h')}   ${link('ls')}   ${link('./backup.sh')}   ${link('tail -f orders.log')}   ${link('reboot')}   ${link('exit')}`],
+    ls: () => ['backup.sh   orders.log   settings.txt   <span class="w">uploads/</span>'], uptime: () => ['up 41 days, 1 person signed in'], hostname: () => [m.n], whoami: () => ['ava'],
+    'df -h': () => m.live ? ['<i>Disk       Size   Used  Free</i>', '/          40G    22G   18G', '/uploads   200G   <span class="r">188G  12G</span>   94 % full'] : ['<i>Disk       Size   Used  Free</i>', '/          40G     9G   31G'],
+  };
+  function run(raw) {
+    const t = raw.trim(); say(`<span class="g">${esc(ask ? ask.q : prompt())}</span>${esc(raw)}`); if (ask) { const f = ask.f; ask = null; return f(t); } if (!t) return; hist.push(t); at = hist.length;
+    if (t === 'clear') return log.replaceChildren(); if (t === 'exit') return leave();
+    if (/^(\.\/)?backup(\.sh)?$/.test(t)) return start('The backup', 350, (i) => i > 30 ? null : `Backing up orders  ${'█'.repeat(Math.floor(i / 1.5)).padEnd(20, '░')}  ${Math.round(i / 30 * 100)} %`, [`Backing up orders  ${'█'.repeat(20)}  100 %`, '<span class="g">Backup finished.</span> 1.2 GB, 8,214 orders']);
+    if (/^tail -f/.test(t)) return start('orders.log', 1300, (i) => `<i>10:${String(20 + Math.floor(i * 7 / 60)).padStart(2, '0')}:${String(i * 7 % 60).padStart(2, '0')}</i>  order ${1255 + i}  ${esc(CUST[i % 5].padEnd(15))} EUR ${SUM[(i * 3) % 5]}`), note('Ctrl+C stops the list');
+    if (/^(sudo )?(reboot|shutdown)/.test(t)) { if (!m.live) return restart(); ask = { q: `Customers use ${m.n}. Type its name to restart it: `, f: (v) => v === m.n ? restart() : say('Not restarted.') }; return idle(true); }
+    idle(false); const f = DO[t] || DO[t.replace(/\s.*/, '')]; far(() => { (f ? f() : [`${esc(t.split(' ')[0])}: command not found. ${link('help')} shows what works here.`]).forEach(say); idle(true); });
+  }
+  function restart() { say(`${m.n} is restarting ...`); idle(false); const e = ++epoch; state = 'boot'; $('rtmt').hidden = true; status('Waiting for it to start', 'wait'); setTimeout(() => { if (e !== epoch) return; state = 'on'; head(); say('<span class="g">Started again.</span>'); idle(true); if (net === 'lost') lose(); }, 3200); }
+  function close() { clearInterval(timer); clearInterval(job?.t); job = null; ask = null; held = []; epoch++; state = 'off'; note(''); box.value = ''; $('rtm').classList.remove('is-lost'); }
+  function leave() { const was = m; close(); pick(was); }
+  function pick(was) {
+    $('rtmbar').hidden = term.hidden = true; $('rtmbar').style.display = term.style.display = 'none'; $('rtmk').hidden = false;
+    $('rtmk').querySelector('ul').innerHTML = M.map((x, i) => `<li><div><b>${esc(x.n)}</b>${x.live ? '<span class="rtm-live">Live shop</span>' : ''}<small${x.err ? ' class="r"' : ''}>${x.err || x.off || (x === was ? `${x.where}. Disconnected just now` : x.where)}</small></div>${x.off ? '' : `<button type="button" class="rtm-btn${x === (was || M[0]) ? ' main' : ''}" data-m="${i}">${x.err ? 'Try again' : 'Connect'}</button>`}</li>`).join('');
+    if (!hf.preview) $('rtmk').querySelector(`[data-m="${M.indexOf(was || M[0])}"]`)?.focus({ preventScroll: true });
+  }
+  function join(x) {
+    m = x; close(); state = 'join'; const e = epoch; $('rtmk').hidden = true; $('rtmbar').style.display = term.style.display = ''; $('rtmbar').hidden = term.hidden = false; log.replaceChildren(); $('rtmp').hidden = true; head(); $('rtmt').hidden = true; status('Connecting ...', 'wait'); $('rtmc').textContent = 'Cancel'; if (!hf.preview) $('rtmc').focus({ preventScroll: true });
+    setTimeout(() => { if (e !== epoch) return; $('rtmc').textContent = 'Disconnect'; const bad = net === 'lost' ? 'Could not connect. This device has no internet connection.' : x.deny ? 'You are not allowed on this computer. Priya Shah can give you access.' : ''; if (bad) { x.err = bad; state = 'off'; hf.announce(bad); return pick(x); } delete x.err; state = 'on'; head(); hf.announce(`Connected to ${x.n}`); say(`Welcome, Ava. You are on ${x.n} in ${x.where}.`); DO.help().forEach(say); say(); idle(true); }, net === 'slow' ? 1800 : 700);
+  }
+  $('rtmc').onclick = leave;
+  $('rtmk').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (b) join(M[b.dataset.m]); });
+  const send = (v) => { if (state === 'lost') { $('rtmi').textContent = 'Not sent. Your line stays here; press Enter again when the connection is back.'; hf.announce($('rtmi').textContent); return; } if (state !== 'on' || job) return; box.value = ''; run(v); };
+  box.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) send(box.value); } else if (!ask && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); at = Math.max(0, Math.min(hist.length, at + (e.key === 'ArrowUp' ? -1 : 1))); box.value = hist[at] || ''; } });
+  addEventListener('keydown', (e) => { if (e.key !== 'c' || !e.ctrlKey || String(getSelection()) || state !== 'on') return; e.preventDefault(); if (job) { const n = job.name; note(''); job.stop(`^C  ${n} stopped`); } else { say(`<span class="g">${esc(ask ? ask.q : prompt())}</span>${esc(box.value)}^C`); ask = null; box.value = ''; idle(true); } });
+  term.addEventListener('click', (e) => { if (String(getSelection())) return; const b = e.target.closest('[data-run]'); if (b) send(b.dataset.run); focus(); });
+  window.rtmNet = (v) => { net = v; if (v === 'lost') lose(); else if (state === 'lost') back(); else if (state === 'on') head(); focus(); };
+  head(); say('<i>Last here today, 9:12, from this laptop.</i>'); run('df -h'); setTimeout(() => { say(hf.preview ? '' : `<i>Type</i> ${link('help')} <i>to see what works here.</i>`); if (hf.preview) loop(); }, 60);
+  function loop() { if (hf.reducedMotion) return; run('./backup.sh'); let n = 0; setInterval(() => { if (hf.paused) return; n = (n + 1) % 14; if (n === 3) rtmNet('lost'); if (n === 8) rtmNet('good'); if (n === 13) { if (log.childElementCount > 14) [...log.children].slice(5).forEach((x) => x.remove()); if (!job) run('./backup.sh'); } }, 1000); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="cases" aria-label="Connection"><span>Your internet</span><button type="button" data-n="good" aria-pressed="true">Good</button><button type="button" data-n="slow" aria-pressed="false">Slow</button><button type="button" data-n="lost" aria-pressed="false">Gone</button></nav>
+<script>
+  const cases = document.querySelector('.cases'); cases.hidden = hf.preview;
+  cases.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; cases.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); rtmNet(b.dataset.n); });
+</script>
+</body>
+</html>

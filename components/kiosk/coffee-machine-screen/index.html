@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coffee machine screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Not part of the piece: what the machine notices about itself. */
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  .way { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 8px; background: var(--surface-2); border-top: 2px dashed var(--text-muted); }
+  .way button { min-height: 60px; padding: 0 24px; border: 2px dashed var(--text-muted); border-radius: 12px; background: var(--surface); font-size: 20px; font-weight: 600; cursor: pointer; } .way button[aria-pressed=true] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  html[data-preview] .way { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cms { min-height: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+  .cms h1, .cms p { margin: 0; } .cms h1 { font-size: 46px; line-height: 54px; font-weight: 750; letter-spacing: -.02em; } .cms h1:focus { outline: 0; } .cms svg { display: block; }
+  .cms button { border: 0; border-radius: 24px; background: var(--surface); color: var(--text); font-size: 26px; line-height: 32px; font-weight: 700; cursor: pointer; touch-action: manipulation; } .cms button:active { background: var(--surface-2); } .cms button:focus-visible { outline: 6px solid var(--accent); outline-offset: 3px; }
+
+  .cms-home { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 20px; padding: 26px 32px 30px; } .cms-home header { display: flex; align-items: center; justify-content: space-between; gap: 20px; } .cms-home header p { font-size: 23px; line-height: 30px; color: var(--text-muted); }
+  .cms-grid { min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 16px; } .cms-grid button { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; min-height: 0; padding: 14px 8px 18px; box-shadow: inset 0 0 0 2px var(--border); } .cms-grid svg { flex: 1; min-height: 0; height: 0; width: 100%; } .cms-grid small { font-size: 21px; line-height: 26px; font-weight: 600; }
+  .cms-grid [aria-disabled=true] { background: transparent; color: var(--text-muted); cursor: default; } .cms-grid [aria-disabled=true] svg { opacity: .3; filter: grayscale(1); }
+
+  /* One drink: the cup on the left is what will come out */
+  .cms-one { height: 100%; display: grid; grid-template-columns: 38% minmax(0, 1fr); } .cms-cup { position: relative; display: grid; place-items: center; min-height: 0; padding: 10px 20px 60px; background: var(--surface-2); } .cms-cup svg { width: 88%; max-height: 100%; }
+  .cms-cup svg .grow { transform-origin: 100px 210px; transition: transform var(--dur-3) var(--ease-spring); }
+  .cms-set { min-width: 0; display: flex; flex-direction: column; padding: 24px 36px 26px; } .cms-set h2 { margin: 16px 0 8px; font-size: 24px; line-height: 30px; font-weight: 600; }
+  .cms-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; } .cms-seg button { min-height: 96px; padding: 10px 6px; border-radius: 18px; box-shadow: inset 0 0 0 2px var(--border); } .cms-seg small { display: block; font-size: 21px; line-height: 26px; font-weight: 500; color: var(--text-muted); } .cms-seg svg { height: 28px; margin: 0 auto 4px; } .cms-seg [aria-checked=true] { box-shadow: inset 0 0 0 5px var(--accent); } .cms-seg svg .on { fill: #7a4a2a; } .cms-seg svg .off { fill: none; stroke: var(--text-muted); stroke-width: 1.500; }
+  .cms-act { display: grid; grid-template-columns: 1fr 1.9fr; gap: 14px; margin-top: auto; } .cms-act button { min-height: 108px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); font-size: 28px; } .cms-act .is-main { background: var(--accent); color: var(--on-accent); box-shadow: none; font-size: 38px; } .cms-act .is-stop { background: var(--bad); color: var(--bg); box-shadow: none; font-size: 38px; } .cms-act.is-one { grid-template-columns: 1fr; }
+  .cms-warn { margin: 16px 0 !important; padding: 13px 22px; border: 3px solid var(--warn); border-radius: 18px; background: var(--surface); font-size: 25px; line-height: 32px; font-weight: 600; }
+
+  .cms-now { margin-top: 10px !important; font-size: 30px; line-height: 38px; color: var(--text-muted); } .cms-left { margin-top: auto !important; font-size: 120px; line-height: 120px; font-weight: 800; letter-spacing: -.04em; } .cms-left small { font-size: 34px; letter-spacing: 0; font-weight: 600; } .cms-bar { height: 22px; margin: 18px 0 0; border-radius: 11px; background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--border); overflow: hidden; } .cms-bar i { display: block; height: 100%; width: 0; border-radius: 11px; background: var(--accent); }
+  .cms-steam path { animation: cms-steam 2.6s ease-in-out infinite; } .cms-steam path:nth-child(2) { animation-delay: .5s; } .cms-steam path:nth-child(3) { animation-delay: 1s; } @keyframes cms-steam { 0% { opacity: 0; transform: translateY(8px); } 45% { opacity: .8; } 100% { opacity: 0; transform: translateY(-10px); } }
+  @media (prefers-reduced-motion: reduce) { .cms *, .cms-cup svg .grow { animation: none !important; transition: none !important; } }
+</style>
+<main class="cms" id="cms"></main>
+<script>
+(() => {
+  const root = document.getElementById('cms');
+  /* What a drink is made of, from the bottom of the cup up. Coffee, milk and foam keep their own colours. */
+  const C = { coffee: '#4a2a18', water: '#7a4b2b', milk: '#e2bf93', foam: '#fbf3e6', choc: '#6d3b22', tea: '#c9d9dc' };
+  const D = [['espresso', 'Espresso', [['coffee', 34]], 40, 1, 14], ['black', 'Black coffee', [['water', 78]], 180, 1, 24], ['cappuccino', 'Cappuccino', [['coffee', 24], ['milk', 26], ['foam', 32]], 180, 1, 28, 1], ['latte', 'Latte', [['coffee', 18], ['milk', 50], ['foam', 12]], 240, 1, 30, 1], ['flat', 'Flat white', [['coffee', 30], ['milk', 42], ['foam', 6]], 160, 1, 26, 1], ['macchiato', 'Espresso with milk foam', [['coffee', 32], ['foam', 16]], 60, 1, 18, 1], ['choc', 'Hot chocolate', [['choc', 66], ['foam', 12]], 200, 0, 22, 1], ['tea', 'Hot water for tea', [['tea', 78]], 200, 0, 16]].map(([id, name, mix, ml, beans, sec, milk]) => ({ id, name, mix, ml, beans, sec, milk }));
+  const SIZE = [['Small', .75], ['Medium', 1], ['Large', 1.35]], POWER = ['Mild', 'Normal', 'Strong'];
+  let at = 'home', drink = null, size = 1, power = 1, level = 0, frame = 0, timer = 0, noMilk = false, noCup = false, ask = false, swapped = -1e9, stopped = false, phase = '';
+  const ml = (i = size) => Math.round(drink.ml * SIZE[i][1] / 10) * 10;
+  /* A glass cup, cut open. fill runs from 0 to 1, so the same picture shows the choice and the progress. */
+  function cup(d, fill = 1, scale = 1, steam) {
+    let y = 194, left = d.mix.reduce((s, m) => s + m[1], 0) * 1.2 * fill; const id = 'cms-c-' + d.id;
+    const layers = d.mix.map(([k, h]) => { const t = Math.min(left, h * 1.2); left -= t; y -= t; return t > 0 ? `<rect x="30" y="${y.toFixed(1)}" width="140" height="${(t + .6).toFixed(1)}" fill="${C[k]}"/>` : ''; }).join('');
+    return `<svg viewBox="0 0 200 220" aria-hidden="true"><defs><clipPath id="${id}"><path d="M44 74h100l-8 104q-2 16-18 16H70q-16 0-18-16z"/></clipPath></defs>${steam ? '<g class="cms-steam" fill="none" stroke="var(--text-muted)" stroke-width="5" stroke-linecap="round"><path d="M72 56q-8-12 0-24t0-24"/><path d="M94 56q-8-12 0-24t0-24"/><path d="M116 56q-8-12 0-24t0-24"/></g>' : ''}<g class="grow" style="transform:scale(${scale})"><path d="M142 96h16q22 0 20 26-2 32-42 34" fill="none" stroke="#b9b0a2" stroke-width="10" stroke-linecap="round"/><path d="M38 68h112l-9 112q-2 22-24 22H71q-22 0-24-22z" fill="#fffdf9" stroke="#b9b0a2" stroke-width="3"/><g clip-path="url(#${id})">${layers}</g></g><ellipse cx="96" cy="211" rx="76" ry="6" fill="#b9b0a2" opacity=".6"/></svg>`;
+  }
+  const bean = (n) => `<svg viewBox="0 0 ${3 * 26} 28" aria-hidden="true">${[0, 1, 2].map((i) => `<ellipse class="${i < n ? 'on' : 'off'}" cx="${13 + i * 26}" cy="14" rx="8" ry="11.500" transform="rotate(24 ${13 + i * 26} 14)"/>`).join('')}</svg>`;
+
+  function draw(move) {
+    if (at === 'home') root.innerHTML = `<div class="cms-home"><header><h1 tabindex="-1">Choose your drink</h1>${noMilk ? '<p>Milk is empty. Reception refills it.</p>' : ''}</header><div class="cms-grid">${D.map((d) => { const out = noMilk && d.milk; return `<button type="button" data-d="${d.id}" ${out ? 'aria-disabled="true"' : ''}>${cup(d)}<span>${d.name}</span>${out ? '<small>No milk</small>' : ''}</button>`; }).join('')}</div></div>`;
+    else {
+      const s = .78 + size * .11, pane = (inner) => `<div class="cms-one"><div class="cms-cup" id="cms-cup">${cup(drink, at === 'set' ? 1 : level, s, at === 'end')}</div><div class="cms-set">${inner}</div></div>`;
+      if (at === 'set') root.innerHTML = pane(`<h1 tabindex="-1">${drink.name}</h1><h2 id="cms-l1">Size</h2><div class="cms-seg" role="radiogroup" aria-labelledby="cms-l1">${SIZE.map(([n], i) => `<button type="button" role="radio" data-s="${i}" aria-checked="${i === size}" tabindex="${i === size ? 0 : -1}">${n}<small>${ml(i)} ml</small></button>`).join('')}</div>${drink.beans ? `<h2 id="cms-l2">Strength</h2><div class="cms-seg" role="radiogroup" aria-labelledby="cms-l2">${POWER.map((n, i) => `<button type="button" role="radio" data-p="${i}" aria-checked="${i === power}" tabindex="${i === power ? 0 : -1}">${bean(i + 1)}${n}</button>`).join('')}</div>` : ''}${ask ? '<p class="cms-warn" role="alert">Put a cup under the spout, then press Start.</p>' : ''}<div class="cms-act"><button type="button" data-a="home">Back</button><button type="button" class="is-main" data-a="start">Start</button></div>`);
+      if (at === 'run') root.innerHTML = pane(`<h1 tabindex="-1">${drink.name}</h1><p class="cms-now" id="cms-now"></p><p class="cms-left"><span id="cms-sec"></span> <small>seconds left</small></p><div class="cms-bar" role="progressbar" aria-label="${drink.name}" aria-valuemin="0" aria-valuemax="100" id="cms-bar"><i></i></div><div class="cms-act is-one"><button type="button" class="is-stop" data-a="stop">Stop</button></div>`);
+      if (at === 'end') root.innerHTML = pane(`<h1 tabindex="-1">${stopped ? (level ? 'Stopped' : 'Stopped, nothing came out') : `Your ${drink.id === 'tea' ? 'hot water' : drink.name.toLowerCase()} is ready`}</h1><p class="cms-now">${stopped && !level ? 'You can choose again.' : `${stopped ? 'Your cup is not full. ' : ''}Careful, it is hot.`}</p><div class="cms-act"><button type="button" data-a="again">Same again</button><button type="button" class="is-main" data-a="home">Choose a drink</button></div>`);
+    }
+    if (move) { swapped = performance.now(); const h = root.querySelector('h1'); if (!hf.preview && move !== 'first') h.focus({ preventScroll: true }); hf.announce(h.textContent); }
+  }
+  const go = (s) => { cancelAnimationFrame(frame); clearTimeout(timer); at = s; draw(true); };
+  const home = () => { drink = null; ask = false; go('home'); };
+  function start() {
+    if (noCup) { ask = true; draw(); hf.announce('Put a cup under the spout, then press Start.'); if (!hf.preview) root.querySelector('[data-a=start]').focus({ focusVisible: key }); return; }
+    ask = false; stopped = false; level = 0; phase = ''; go('run');
+    const all = drink.sec * (.8 + size * .2), speed = 3; let done = 0, last = performance.now(); /* the demo runs three times as fast as a machine */
+    const grind = drink.beans ? .2 : .06, total = drink.mix.reduce((s, m) => s + m[1], 0);
+    const step = () => {
+      const now = performance.now(); if (!hf.paused) done += Math.min(now - last, 100) / 1000 * speed; last = now; const p = Math.min(1, done / all); level = Math.max(0, (p - grind) / (1 - grind));
+      let sum = 0, k = 'end'; for (const [n, h] of drink.mix) { sum += h / total; if (level <= sum) { k = n; break; } }
+      const word = p < grind ? (drink.beans ? `Grinding the beans, ${POWER[power].toLowerCase()}` : 'Heating the water') : { coffee: 'Pouring the coffee', water: 'Pouring the coffee', milk: 'Adding hot milk', foam: 'Milk foam on top', choc: 'Pouring the chocolate', tea: 'Pouring hot water' }[k] || '';
+      if (word && word !== phase) { phase = word; root.querySelector('#cms-now').textContent = word; hf.announce(word); }
+      root.querySelector('#cms-sec').textContent = Math.max(1, Math.ceil(all - done)); const b = root.querySelector('#cms-bar'); b.firstChild.style.width = p * 100 + '%'; b.setAttribute('aria-valuenow', Math.round(p * 100));
+      root.querySelector('#cms-cup').innerHTML = cup(drink, level, .78 + size * .11);
+      if (p < 1) frame = requestAnimationFrame(step); else end();
+    }; step();
+  }
+  function end() { go('end'); if (!hf.preview) timer = setTimeout(home, 12000); }
+  let key = false;
+  const ACT = { home, start, stop: () => { stopped = true; end(); }, again: () => { go('set'); } };
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const d = b.dataset; key = !e.detail;
+    if (e.detail && performance.now() - swapped < 400 && d.a !== 'stop') return; /* the second half of a double press */
+    if (e.detail && d.a === 'stop' && performance.now() - swapped < 400) return;
+    if (d.d) { drink = D.find((x) => x.id === d.d); size = 1; power = 1; return go('set'); }
+    if (d.s || d.p) return set(d.s ? 's' : 'p', +(d.s || d.p)); ACT[d.a]?.();
+  });
+  function set(w, v) {
+    if (w === 's') size = v; else power = v; root.querySelectorAll(`[data-${w}]`).forEach((b, i) => { b.setAttribute('aria-checked', i === v); b.tabIndex = i === v ? 0 : -1; });
+    root.querySelector('.grow').style.transform = `scale(${.78 + size * .11})`; if (!hf.preview) root.querySelector(`[data-${w}="${v}"]`).focus({ focusVisible: key });
+  }
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') return at === 'run' ? ACT.stop() : at !== 'home' && home();
+    const n = { ArrowRight: 1, ArrowDown: at === 'home' ? 4 : 1, ArrowLeft: -1, ArrowUp: at === 'home' ? -4 : -1 }[e.key]; if (!n) return; key = true;
+    if (at === 'home') { const l = [...root.querySelectorAll('[data-d]')], i = l.indexOf(document.activeElement); e.preventDefault(); l[i < 0 ? 0 : Math.max(0, Math.min(l.length - 1, i + n))].focus(); }
+    else if (at === 'set') { const d = document.activeElement?.dataset || {}, w = d.s ? 's' : d.p ? 'p' : ''; if (w) { e.preventDefault(); set(w, (+(d.s || d.p) + n + 3) % 3); } }
+  });
+  window.cms = { milk(empty) { noMilk = empty; if (at === 'home') draw(); else if (at === 'set' && empty && drink.milk) home(); }, cup(gone) { noCup = gone; if (!gone && ask) { ask = false; draw(); } } };
+  draw('first'); swapped = -1e9;
+
+  if (hf.preview) {
+    drink = D[2]; go('set'); let t, i = 0; const plan = [() => set('s', 2), () => start(), () => {}, () => {}, () => {}, () => home(), () => { drink = D[2]; size = 1; go('set'); }];
+    const run = () => { clearInterval(t); t = setInterval(() => plan[i++ % plan.length](), 2800); }; hf.on('pause', () => clearInterval(t)); hf.on('resume', run); if (!hf.reducedMotion && !hf.paused) run();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="way" role="group" aria-label="What the machine notices"><button type="button" aria-pressed="false">Milk is empty</button><button type="button" aria-pressed="false">No cup in place</button></div>
+<script>
+document.querySelector('.way').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); cms[b.previousElementSibling ? 'cup' : 'milk'](on); });
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Door lock control</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* Not on the phone's screen: the way to unlock, and what happens at the door. */
+  .stand-in { display: flex; gap: 4px; padding: 6px 8px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); font-size: 15px; }
+  .stand-in button { flex: 1 1 auto; min-height: 48px; padding: 0 6px; border: 0; border-radius: 10px; background: none; color: var(--text); font-weight: 600; cursor: pointer; }
+  .stand-in button[aria-pressed=true] { background: var(--text); color: var(--bg); } .stand-in span { width: 2px; margin: 8px 2px; background: var(--border); }
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dlk { --s: var(--good); height: 100%; min-height: 0; overflow-y: auto; padding: 40px 18px 24px; background: var(--bg); font-size: 17px; line-height: 23px; }
+  .dlk.is-open { --s: var(--warn); } .dlk.is-bad { --s: var(--bad); }
+  .dlk button, .dlk select { border: 0; color: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+  .dlk h1 { margin: 0; text-align: center; font-size: 19px; line-height: 26px; font-weight: 600; } .dlk p { margin: 0; }
+  .dlk-ring { position: relative; display: grid; place-items: center; width: 168px; height: 168px; margin: 18px auto 14px; border-radius: 50%; background: color-mix(in srgb, var(--s) 15%, var(--surface)); color: var(--s); }
+  .dlk-ring > svg { width: 92px; height: 92px; overflow: visible; } .dlk-arc { position: absolute; inset: 0; width: 168px !important; height: 168px !important; transform: rotate(-90deg); } .dlk-arc circle { fill: none; stroke: var(--s); stroke-width: 6; }
+  .dlk-shackle { transition: transform var(--dur-3) var(--ease-out); } .is-open .dlk-shackle { transform: translateY(-3px) rotate(-24deg); transform-origin: 8px 11px; } .is-bad .dlk-shackle { transform: translateY(-2px); }
+  .dlk-state { text-align: center; } .dlk-state b { display: block; font-size: 42px; line-height: 48px; font-weight: 700; letter-spacing: -.02em; } .dlk-state p { min-height: 46px; margin-top: 6px; text-wrap: balance; } 
+  .dlk-do { height: 76px; margin: 14px 0 26px; }
+  .dlk-slide { --x: 0px; position: relative; display: block; width: 100%; height: 76px; padding: 0 20px 0 84px; border-radius: 38px; background: color-mix(in srgb, var(--text) 13%, var(--surface)); font-size: 19px; text-align: center; overflow: hidden; touch-action: pan-y !important; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .dlk-slide i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--x) + 76px); border-radius: 38px; background: color-mix(in srgb, var(--accent) 35%, var(--surface)); }
+  .dlk-slide u { position: absolute; left: 6px; top: 6px; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--accent); color: var(--on-accent); transform: translateX(var(--x)); }
+  .dlk-slide span { position: relative; } .dlk-slide.is-back i, .dlk-slide.is-back u { transition: transform var(--dur-3) var(--ease-out), width var(--dur-3) var(--ease-out); }
+  .dlk-slide.is-hint u { animation: dlk-hint .5s var(--ease-out) 2; } @keyframes dlk-hint { 50% { transform: translateX(46px); } }
+  .dlk-hold { position: relative; display: block; width: 100%; height: 76px; border-radius: 22px; background: color-mix(in srgb, var(--text) 13%, var(--surface)); font-size: 19px; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .dlk-hold i { position: absolute; inset: 0; background: color-mix(in srgb, var(--accent) 45%, var(--surface)); transform: scaleX(0); transform-origin: 0 0; transition: transform .2s; } .dlk-hold.is-down i { transform: scaleX(1); transition: transform 1s linear; } .dlk-hold span { position: relative; }
+  .dlk-lock { width: 100%; height: 76px; border-radius: 22px; background: var(--accent); color: var(--on-accent) !important; font-size: 20px; } .dlk-lock[aria-disabled=true] { background: var(--surface-2); color: var(--text-muted) !important; cursor: default; }
+  .dlk-auto { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 62px; padding: 0 8px 0 16px; border-radius: 16px; background: var(--surface); font-weight: 600; } .dlk-auto select { height: 46px; padding: 0 8px; border: 2px solid var(--text-muted); border-radius: 12px; background: var(--surface); }
+  .dlk h2 { margin: 24px 4px 6px; font-size: 20px; line-height: 26px; }
+  .dlk-log { margin: 0; padding: 0; list-style: none; } .dlk-log li { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; padding: 10px 4px; border-top: 1px solid var(--border); } .dlk-log b { font-weight: 600; overflow-wrap: anywhere; } .dlk-log small { grid-column: 1; font-size: 15px; line-height: 20px; color: var(--text-muted); } .dlk-log time { font-variant-numeric: tabular-nums; }
+  .dlk-more { width: 100%; min-height: 48px; border-radius: 14px; background: var(--surface-2); }
+  @media (prefers-reduced-motion: reduce) { .dlk *, .dlk *::before { animation: none !important; transition: none !important; } .dlk-hold.is-down i { transform: scaleX(.5); } }
+</style>
+<main class="dlk" id="dlk">
+  <h1>Front door</h1>
+  <div class="dlk-ring"><svg class="dlk-arc" viewBox="0 0 168 168" aria-hidden="true"><circle id="dlk-arc" cx="84" cy="84" r="81" pathLength="100" stroke-dasharray="100"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dlk-shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="10" rx="2.500" fill="currentColor"/></svg></div>
+  <div class="dlk-state"><b id="dlk-b"></b><p id="dlk-p"></p></div>
+  <div class="dlk-do" id="dlk-do"></div>
+  <label class="dlk-auto">Locks itself after<select id="dlk-auto"><option value="30">30 seconds</option><option value="120">2 minutes</option><option value="300">5 minutes</option><option value="0">Never</option></select></label>
+  <h2>Who came in</h2>
+  <ul class="dlk-log" id="dlk-log"></ul><button type="button" class="dlk-more" id="dlk-more">Show all of today</button>
+</main>
+<script>
+(() => {
+  const root = document.getElementById('dlk'), $ = (i) => document.getElementById('dlk-' + i), box = $('do');
+  const ARROW = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const log = [['Anna Berger', 'Code at the door', '14:20'], ['You', 'With this phone', '12:47'], ['Clara, cleaning', 'Code at the door', '09:02'], ['Ben Berger', 'Fingerprint', '07:55'], ['You', 'With this phone', '07:31'], ['Unknown code', 'Tried twice, stayed locked', '02:14']];
+  let state = 'locked', way = 'slide', ajar = false, stuck = false, left = 0, tick = 0, all = false, why = 'Locked by itself at 14:20', armed = 0;
+  const t0 = performance.now(), clock = () => { const m = 32 + Math.floor((performance.now() - t0) / 60000); return `${14 + Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; }, wait = () => +$('auto').value, mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  const say = (t) => { if (!hf.preview) hf.announce(t); };
+
+  function text() {
+    const w = wait(), arc = $('arc');
+    $('b').textContent = { locked: 'Locked', unlocking: 'Unlocking…', open: 'Unlocked', locking: 'Locking…', stuck: 'Not locked' }[state];
+    $('p').textContent = state === 'locked' ? why : state === 'stuck' ? 'Something is in the way of the bolt. Push the door shut, then try again.' : state !== 'open' ? 'Stay near the door' : ajar ? (w ? 'The door is open. It locks once the door is closed.' : 'The door is open') : w ? `Locks itself in ${mmss(left)}` : 'Stays unlocked until you lock it';
+    arc.style.strokeDashoffset = state === 'open' && w && !ajar ? 100 - left / w * 100 : 0; arc.style.opacity = state === 'open' && w && !ajar ? 1 : 0;
+    root.classList.toggle('is-open', state === 'open' || state === 'unlocking'); root.classList.toggle('is-bad', state === 'stuck');
+  }
+  function draw() {
+    const had = box.contains(document.activeElement); text();
+    if (state === 'locked') {
+      box.innerHTML = way === 'slide' ? `<button type="button" class="dlk-slide" aria-label="Unlock"><i></i><u>${ARROW}</u><span>Slide to unlock</span></button>` : '<button type="button" class="dlk-hold" aria-label="Unlock"><i></i><span>Hold to unlock</span></button>';
+      way === 'slide' ? slide(box.firstChild) : hold(box.firstChild);
+    } else {
+      const busy = state === 'unlocking' || state === 'locking';
+      box.innerHTML = `<button type="button" class="dlk-lock" aria-disabled="${busy || ajar}">${busy ? 'One moment' : ajar ? 'Close the door to lock it' : state === 'stuck' ? 'Try again' : 'Lock now'}</button>`;
+      box.firstChild.onclick = () => { if (!busy && !ajar) lock('Locked by you'); };
+    }
+    if (had) box.firstChild.focus({ preventScroll: true });
+  }
+  const drawLog = () => { $('log').innerHTML = log.slice(0, all ? 99 : 3).map(([n, h, t]) => `<li><b>${n}</b><time>${t}</time><small>${h}</small></li>`).join(''); $('more').textContent = all ? 'Show less' : 'Show all of today'; };
+  function unlock() { if (state !== 'locked') return; armed = 0; state = 'unlocking'; draw(); setTimeout(() => { state = 'open'; left = wait(); log.unshift(['You', 'With this phone', clock()]); drawLog(); draw(); say(`Unlocked. ${$('p').textContent}`); }, 1100); }
+  function lock(by) { state = 'locking'; draw(); setTimeout(() => { if (stuck || ajar) state = ajar ? 'open' : 'stuck'; else { state = 'locked'; why = `${by} at ${clock()}`; } draw(); say(`${$('b').textContent}. ${$('p').textContent}`); }, 1100); }
+  setInterval(() => { if (state !== 'open' || ajar || !wait() || (hf.preview && hf.paused)) return; left--; if (left <= 0) lock('Locked by itself'); else text(); }, 1000);
+
+  /* A tap never unlocks. Keyboards and screen readers have no slide, so there a second press within 5 seconds does it. */
+  const twice = (b, span, was) => { if (armed) return unlock(); armed = 1; span.textContent = 'Press again to unlock'; say('Press again to unlock'); setTimeout(() => { if (armed && b.isConnected) { armed = 0; span.textContent = was; } armed = 0; }, 5000); };
+  function slide(b) {
+    const span = b.querySelector('span'), max = () => b.clientWidth - 76; let g = null, moved = false;
+    b.onpointerdown = (e) => { if (e.button || g) return; moved = false; const k = e.clientX - b.getBoundingClientRect().left; g = { id: e.pointerId, x: e.clientX, d: 0, ok: k < 92 }; b.classList.remove('is-back', 'is-hint'); b.setPointerCapture(e.pointerId); };
+    b.onpointermove = (e) => { if (!g || e.pointerId !== g.id || !g.ok) return; g.d = Math.max(0, Math.min(max(), e.clientX - g.x)); if (g.d > 4) moved = true; b.style.setProperty('--x', g.d + 'px'); span.style.opacity = 1 - g.d / max() * 1.6; };
+    const up = (e) => { if (!g || e.pointerId !== g.id) return; const done = e.type === 'pointerup' && g.d > max() * .88, d = g.d; g = null; if (done) return unlock(); b.classList.add('is-back'); b.style.setProperty('--x', '0px'); span.style.opacity = 1; if (d < 5 && e.type === 'pointerup') { void b.offsetWidth; b.classList.add('is-hint'); } };
+    b.onpointerup = up; b.onpointercancel = up;
+    b.onclick = (e) => { if (!e.detail) twice(b, span, 'Slide to unlock'); };
+  }
+  function hold(b) {
+    const span = b.querySelector('span'); let t = 0, by = '';
+    const go = () => { if (t) return; b.classList.add('is-down'); span.textContent = 'Keep holding'; t = setTimeout(() => { t = 0; unlock(); }, 1000); }, stop = () => { if (!t) return; clearTimeout(t); t = 0; b.classList.remove('is-down'); span.textContent = 'Hold for one second'; setTimeout(() => { if (b.isConnected && !t && !armed) span.textContent = 'Hold to unlock'; }, 1800); };
+    b.onpointerdown = (e) => { if (!e.button) { by = 'pointer'; b.setPointerCapture(e.pointerId); go(); } }; b.onpointerup = b.onpointercancel = stop; b.oncontextmenu = (e) => e.preventDefault();
+    b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); by = 'key'; if (!e.repeat) go(); } }; b.onkeyup = b.onblur = stop;
+    b.onclick = (e) => { if (!e.detail && !by) twice(b, span, 'Hold to unlock'); by = ''; };
+  }
+  $('auto').onchange = () => { left = wait(); text(); };
+  $('more').onclick = () => { all = !all; drawLog(); };
+  root.setWay = (w) => { way = w; draw(); };
+  root.door = (o) => { ajar = o; if (o && state === 'locked') { state = 'open'; why = ''; log.unshift(['Somebody inside', 'Handle inside the door', clock()]); drawLog(); } if (!o) left = wait(); draw(); say(o ? 'The door is open' : 'The door is closed'); };
+  root.block = (o) => { stuck = o; };
+  drawLog(); draw();
+  if (hf.preview) {
+    const s = $('do'); let n = 0;
+    setInterval(() => { if (hf.paused) return; n = (n + 1) % 90; const b = s.firstChild; if (state === 'locked' && b.style) { const p = Math.max(0, Math.min(1, (n - 15) / 18)); b.style.setProperty('--x', p * (b.clientWidth - 76) + 'px'); b.querySelector('span').style.opacity = 1 - p * 1.6; if (p === 1) unlock(); } if (n === 85 && state === 'open') lock('Locked by itself'); }, 60);
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="stand-in"><button type="button" aria-pressed="true" data-w="slide">Slide</button><button type="button" aria-pressed="false" data-w="hold">Hold</button><span></span><button type="button" aria-pressed="false" data-door>Door opens</button><button type="button" aria-pressed="false" data-block>Bolt blocked</button></div>
+<script>
+  { const lock = document.getElementById('dlk'), q = (s) => document.querySelectorAll('.stand-in ' + s);
+    q('[data-w]').forEach((b) => { b.onclick = () => { q('[data-w]').forEach((x) => x.setAttribute('aria-pressed', x === b)); lock.setWay(b.dataset.w); }; });
+    const flip = (b, f) => { b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); f(on); }; };
+    flip(q('[data-door]')[0], (on) => lock.door(on)); flip(q('[data-block]')[0], (on) => lock.block(on)); }
+</script>
+</body>
+</html>

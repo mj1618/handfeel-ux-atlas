@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fall detection alert</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .fda { position: fixed; inset: 0; overflow: hidden; background: var(--bg); color: var(--text); font: 16px/1.25 var(--font-ui); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+  .fda [hidden] { display: none !important; } .fda section { position: absolute; inset: 0; padding: 12px 10px 9px; display: flex; flex-direction: column; gap: 6px; }
+  .fda button { border: 0; margin: 0; padding: 0 10px; font: inherit; cursor: pointer; border-radius: 24px; font-weight: 700; } .fda button:focus-visible { outline: 3px solid var(--text); outline-offset: -5px; }
+  .fda h1 { margin: 0; font-size: 23px; line-height: 27px; padding: 0 6px; }
+  .fda-mid { flex: 1; min-height: 0; display: flex; align-items: center; gap: 9px; padding: 0 6px; }
+
+  .fda-n { min-width: 82px; font-size: 66px; line-height: 62px; font-weight: 800; letter-spacing: -.05em; font-variant-numeric: tabular-nums; color: var(--bad); } .fda-mid span { font-size: 16px; line-height: 20px; font-weight: 600; }
+  .fda .fda-ok { height: 62px; border-radius: 31px; background: var(--good); color: var(--bg); font-size: 24px; } .fda .fda-now { height: 44px; background: var(--surface-2); color: var(--bad); font-size: 17px; }
+  /* the last ten seconds: the whole face warns, for you and for anybody near */
+  .fda-ask.is-loud { background: var(--bad); color: var(--bg); } .is-loud .fda-n { color: inherit; } .fda .is-loud .fda-ok { background: var(--bg); color: var(--text); } .fda .is-loud .fda-now { background: none; box-shadow: inset 0 0 0 2px var(--bg); color: var(--bg); } .fda .is-loud .fda-now:focus-visible { outline-color: var(--bg); }
+  .is-loud .fda-n { animation: fda-beat 1s infinite; } @keyframes fda-beat { 0% { transform: scale(1.12); } 40% { transform: none; } }
+
+  .fda-call { background: var(--bad); color: var(--bg); } .fda-call h1 { font-size: 22px; line-height: 27px; } .fda-call .fda-t { padding: 0 6px; font-size: 16px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .fda-list { flex: 1; margin: 4px 0 0; padding: 0 6px; list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 16px; line-height: 20px; font-weight: 600; } .fda-list li { display: flex; gap: 8px; } .fda-list svg { flex: none; margin-top: 1px; }
+  .fda .fda-stop { height: 46px; background: var(--bg); color: var(--text); font-size: 17px; }
+  .fda-sure p, .fda-well p { margin: 0; padding: 0 6px; flex: 1; font-size: 17px; line-height: 22px; } .fda .fda-a { height: 50px; background: var(--accent); color: var(--on-accent); font-size: 17px; } .fda .fda-a:focus-visible { outline-color: var(--on-accent); } .fda .fda-b { height: 46px; background: var(--surface-2); color: var(--text); font-size: 17px; }
+  .fda-idle { text-align: center; } .fda-idle .fda-mid { flex-direction: column; justify-content: center; gap: 4px; } .fda-idle svg { color: var(--good); } .fda-idle b { font-size: 21px; line-height: 25px; } .fda-idle .fda-mid span { font-weight: 400; color: var(--text-muted); }
+  @media (prefers-reduced-motion: reduce) { .fda * { animation: none !important; } }
+</style>
+<main class="fda" id="fda">
+  <section class="fda-ask" role="alertdialog" aria-labelledby="fda-h" aria-describedby="fda-d" hidden>
+    <h1 id="fda-h">Did you fall?</h1>
+    <div class="fda-mid"><div class="fda-n" aria-hidden="true">30</div><span id="fda-d">seconds until we call 112</span></div>
+    <button class="fda-ok" data-do="ok">I’m OK</button><button class="fda-now" data-do="call">Call 112 now</button>
+  </section>
+  <section class="fda-call" hidden>
+    <h1></h1><div class="fda-t"></div><ul class="fda-list"></ul><button class="fda-stop" data-do="stop">End call</button>
+  </section>
+  <section class="fda-sure" role="alertdialog" aria-labelledby="fda-s" hidden><h1 id="fda-s">End the call?</h1><p>Only if you do not need help.</p><button class="fda-a" data-do="back">Keep calling</button><button class="fda-b" data-do="end">End call</button></section>
+  <section class="fda-well" hidden><h1></h1><p></p><button class="fda-a" data-do="fell">I fell, but I’m OK</button><button class="fda-b" data-do="not">I did not fall</button></section>
+  <section class="fda-idle" hidden><div class="fda-mid"><svg width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6zM8.5 12l2.5 2.5 4.5-5"/></svg><b>Fall alert is on</b><span></span></div><button class="fda-b" data-do="test">Try the alert</button></section>
+</main>
+<script>
+(() => {
+  const root = document.getElementById('fda'), q = (s) => root.querySelector(s), names = ['ask', 'call', 'sure', 'well', 'idle'], el = Object.fromEntries(names.map((n) => [n, q('.fda-' + n)]));
+  const FULL = 30, LOUD = 10; let at = 'ask', left = FULL, talk = 0, line = '', keys = false;
+  const TICK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>';
+  const DOTS = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="4" cy="13" r="2.5"/><circle cx="12" cy="13" r="2.5"/><circle cx="20" cy="13" r="2.5"/></svg>';
+  const buzz = (p) => { if (!hf.preview && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(p); };
+  function show(s) { at = s; for (const n of names) el[n].hidden = n !== s; if (!hf.preview && keys) el[s].querySelector('button').focus({ preventScroll: true }); }
+  function count() { const n = Math.ceil(left); q('.fda-n').textContent = n; q('#fda-d').textContent = `second${n === 1 ? '' : 's'} until we call 112`; el.ask.classList.toggle('is-loud', n <= LOUD); }
+  function ask() { left = FULL; count(); show('ask'); hf.announce('Did you fall? We call 112 in 30 seconds. Press I’m OK to cancel'); buzz([200, 100, 200, 100, 200]); }
+  function call() { talk = 0; line = ''; phone(); show('call'); hf.announce('Calling 112'); buzz(800); }
+  function phone() {
+    const on = talk >= 4, key = on ? 'on' : 'ring';
+    if (key !== line) { line = key; q('.fda-call h1').textContent = on ? '112 can hear you' : 'Calling 112'; q('.fda-list').innerHTML = (on ? ['Location shared', 'Emma was told'] : ['Reporting the fall', 'Sending location']).map((t) => `<li>${on ? TICK : DOTS}${t}</li>`).join(''); if (on) hf.announce('112 can hear you. Your location is shared. Emma was told'); }
+    q('.fda-t').textContent = on ? `Speak now  0:${String(Math.floor(talk - 4)).padStart(2, '0')}` : 'Stay still if you are hurt';
+  }
+  function well(text, note) { el.well.querySelector('h1').textContent = text; el.well.querySelector('p').textContent = note; show('well'); hf.announce(`${text}. ${note}`); }
+  function idle(note) { el.idle.querySelector('.fda-mid span').textContent = note; show('idle'); hf.announce(`Fall alert is on. ${note}`); }
+  let was = performance.now(), beat = FULL;
+  setInterval(() => {
+    const now = performance.now(), dt = Math.min(1, (now - was) / 1000); was = now; if (hf.paused) return;
+    if (at === 'ask') {
+      left -= dt; if (left <= 0) { if (hf.preview) { left = FULL; count(); } else call(); return; } count();
+      const n = Math.ceil(left); if (n !== beat) { beat = n; buzz(n <= LOUD ? 400 : 120); if ([20, 10, 5].includes(n) && !hf.preview) hf.announce(`${n} seconds until we call 112`); }
+    } else if (at === 'call' || at === 'sure') { talk += dt; phone(); }        /* asking twice never holds up the call */
+  }, 100);
+  const DO = {
+    ok: () => well('Good to hear', 'Nobody was called. What happened?'), call, stop: () => show('sure'), back: () => show('call'),
+    end: () => well('Call ended', 'What happened?'), fell: () => idle('Fall saved at 2:50'), not: () => idle('Thanks, noted'), test: ask,
+  };
+  root.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) DO[b.dataset.do](); });
+  addEventListener('pointerdown', () => { keys = false; }, true);
+  addEventListener('wheel', (e) => { if (!e.ctrlKey) e.preventDefault(); }, { passive: false });       /* a knock on the crown must not answer */
+  addEventListener('keydown', (e) => {
+    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (d) { e.preventDefault(); keys = true; const b = [...el[at].querySelectorAll('button')], i = b.indexOf(document.activeElement); b[i < 0 ? 0 : (i + d + b.length) % b.length].focus({ preventScroll: true }); }
+    else if (e.key === 'Tab' || e.key === 'Enter') keys = true; else if (e.key === 'Escape' && at === 'sure') show('call');
+  });
+  if (hf.preview) { left = 24; count(); show('ask'); } else ask();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Look up word card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  /* Paper screen: lines instead of shadows, black instead of grey, and nothing moves. */
+  .luw { position: relative; min-height: 100%; height: 100%; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--text); }
+  .luw button { border: 0; background: none; padding: 0; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; } .luw :focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  .luw-top { flex: none; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 28px; font-size: 16px; } .luw .luw-top button { height: 44px; min-width: 100px; text-align: right; font-weight: 600; }
+  .luw-page { flex: 1; padding: 14px 52px 0; font: 25px/38px Georgia, "Iowan Old Style", "Noto Serif", serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } .luw-page h1 { margin: 0 0 18px; font-size: 25px; line-height: 38px; text-align: center; } .luw-page p { margin: 0; text-indent: 1.4em; }
+  .luw-w { cursor: pointer; border-radius: 2px; padding: 5px 0; } .luw-w.on { background: var(--text); color: var(--bg); box-shadow: 0 0 0 3px var(--text); } .luw-w:focus-visible { outline-offset: 3px; }
+  .luw-foot { flex: none; height: 48px; text-align: center; font-size: 16px; }
+  .luw-card { position: absolute; left: 20px; right: 20px; height: 346px; display: flex; flex-direction: column; background: var(--bg); border: 3px solid var(--text); border-radius: 12px; } .luw-card[hidden] { display: none; } .luw-card.low { bottom: 20px; } .luw-card.high { top: 8px; }
+  .luw-head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 0 22px; } .luw-head h2 { margin: 0; min-width: 0; overflow-wrap: anywhere; font: 700 32px/40px Georgia, "Iowan Old Style", "Noto Serif", serif; } .luw-head h2 small { margin-left: 10px; font: 17px/24px var(--font-ui); }
+  .luw .luw-head button { flex: none; height: 48px; padding: 0 16px; font-size: 18px; font-weight: 600; }
+  .luw-body { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 22px 10px; font-size: 20px; line-height: 28px; } .luw-body p { margin: 0 0 8px; } .luw-body ol { margin: 0; padding-left: 26px; } .luw-body li { margin-bottom: 6px; } .luw-body em { font-family: Georgia, "Noto Serif", serif; } .luw-body small { font-size: 17px; }
+  .luw-body b.big { display: block; font: 700 32px/42px Georgia, "Noto Serif", serif; } .luw .luw-act { height: 48px; padding: 0 18px; border: 2px solid var(--text); border-radius: 24px; font-size: 18px; font-weight: 600; }
+  .luw-lang { display: flex; gap: 8px; margin-bottom: 12px; } .luw .luw-lang button { height: 46px; padding: 0 16px; border: 2px solid var(--text); border-radius: 23px; font-size: 17px; font-weight: 600; } .luw .luw-lang [aria-pressed=true] { background: var(--text); color: var(--bg); }
+  .luw-tabs { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--text); } .luw .luw-tabs button { height: 56px; font-size: 18px; font-weight: 600; border-radius: 0; } .luw-tabs button + button { border-left: 2px solid var(--text) !important; } .luw .luw-tabs [aria-selected=true] { background: var(--text); color: var(--bg); } .luw-tabs button:last-child { border-bottom-right-radius: 8px !important; } .luw-tabs button:first-child { border-bottom-left-radius: 8px !important; } .luw-tabs :focus-visible { outline-offset: -7px; } .luw-tabs [aria-selected=true]:focus-visible { outline-color: var(--bg); }
+</style>
+<main class="luw" id="luw">
+  <header class="luw-top"><span>The Shop on Mill Street</span><button id="wifi"></button></header>
+  <article class="luw-page" id="page" aria-label="Page 84"><h1>Chapter seven</h1><p id="p"></p></article>
+  <footer class="luw-foot">Page 84 of 212</footer>
+  <section class="luw-card" id="card" role="dialog" aria-labelledby="word" hidden>
+    <div class="luw-head"><h2 id="word"></h2><button id="close">Close</button></div>
+    <div class="luw-body" id="body" role="tabpanel" aria-live="polite"></div>
+    <div class="luw-tabs" role="tablist" id="tabs"><button role="tab" data-t="mean">Meaning</button><button role="tab" data-t="wiki">Encyclopedia</button><button role="tab" data-t="lang">Translation</button></div>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), card = $('card'), body = $('body'), low = (t) => t.toLowerCase();
+  const TEXT = 'By October the orders had dwindled to a trickle, and Nora kept the ledger closed so that nobody would ask. The bakery was solvent, but only just. Her brother, a frugal man who mended his own shoes, offered to lend her the rent. She was reluctant. Money between relatives, their father used to say in Lisbon, turns a gift into a grievance. Still, the oven was warm, and at seven the first customer came in for bread, as she had every morning for eleven years.';
+  /* word in the text: [form in the dictionary, kind, meanings (the one that fits here first), Spanish, German, French, encyclopedia] */
+  const D = {
+    october: ['October', 'noun', ['The tenth month of the year.'], 'octubre', 'Oktober', 'octobre', 'The tenth month in the calendar, with 31 days. Its name comes from the Latin word for eight, because the oldest Roman year began in March.'],
+    orders: ['order', 'noun', ['A request for goods that will be paid for.', 'The way in which things follow each other.'], 'pedido', 'Bestellung', 'commande'],
+    dwindled: ['dwindle', 'verb', ['To become smaller or fewer, little by little.'], 'disminuir', 'schwinden', 'diminuer'],
+    trickle: ['trickle', 'noun', ['A small number of people or things that come slowly.', 'A thin, slow flow of water.'], 'goteo', 'Rinnsal', 'filet'],
+    ledger: ['ledger', 'noun', ['A book in which a business writes down the money it gets and spends.'], 'libro de cuentas', 'Kassenbuch', 'registre', 'The main book of accounts of a business. Each entry has a date, a reason and an amount. Clay tablets with such lists are among the oldest writing we have.'],
+    bakery: ['bakery', 'noun', ['A place where bread and cakes are made or sold.'], 'panadería', 'Bäckerei', 'boulangerie', 'A business that makes food from flour in an oven. Public bakeries were already common in ancient Rome.'],
+    solvent: ['solvent', 'adjective', ['Having enough money to pay what one owes.', 'As a noun: a liquid in which other things dissolve.'], 'solvente', 'zahlungsfähig', 'solvable', 'In business, a company is solvent when it can pay its debts on time. In chemistry, a solvent is a liquid, such as water, that dissolves other substances.'],
+    brother: ['brother', 'noun', ['A boy or man with the same parents as another person.'], 'hermano', 'Bruder', 'frère'],
+    frugal: ['frugal', 'adjective', ['Careful to spend only what is needed.', 'Of a meal: simple and small.'], 'frugal', 'sparsam', 'économe'],
+    mended: ['mend', 'verb', ['To repair something that is torn or broken.'], 'arreglar', 'flicken', 'réparer'],
+    shoes: ['shoe', 'noun', ['A covering for the foot, with a firm sole.'], 'zapato', 'Schuh', 'chaussure'],
+    offered: ['offer', 'verb', ['To say that you will give or do something if it is wanted.'], 'ofrecer', 'anbieten', 'proposer'],
+    lend: ['lend', 'verb', ['To give something for a time and expect it back.'], 'prestar', 'leihen', 'prêter'],
+    rent: ['rent', 'noun', ['Money paid regularly to use a building or a room.', 'A tear in cloth.'], 'alquiler', 'Miete', 'loyer'],
+    reluctant: ['reluctant', 'adjective', ['Not willing at first, and slow to agree.'], 'reacio', 'widerwillig', 'réticent'],
+    money: ['money', 'noun', ['Coins and notes, or what stands in a bank account.'], 'dinero', 'Geld', 'argent'],
+    relatives: ['relative', 'noun', ['A member of your family.', 'As an adjective: seen in comparison with something else.'], 'pariente', 'Verwandte', 'parent'],
+    father: ['father', 'noun', ['A man who has a child.'], 'padre', 'Vater', 'père'],
+    lisbon: ['Lisbon', 'name', null, 'Lisboa', 'Lissabon', 'Lisbonne', 'The capital of Portugal, on hills beside the mouth of the river Tagus. It is the largest city of the country and has been a port for more than two thousand years.'],
+    gift: ['gift', 'noun', ['Something given without asking for payment.', 'A natural ability.'], 'regalo', 'Geschenk', 'cadeau'],
+    grievance: ['grievance', 'noun', ['A feeling of having been treated unfairly, kept for a long time.', 'A formal complaint at work.'], 'agravio', 'Groll', 'grief'],
+    oven: ['oven', 'noun', ['A closed, heated space for baking and roasting.'], 'horno', 'Ofen', 'four'],
+    warm: ['warm', 'adjective', ['Pleasantly hot, but not too much.', 'Friendly.'], 'caliente', 'warm', 'chaud'],
+    customer: ['customer', 'noun', ['A person who buys something from a shop or a business.'], 'cliente', 'Kunde', 'client'],
+    bread: ['bread', 'noun', ['Food made from flour and water and baked.'], 'pan', 'Brot', 'pain', 'A basic food in much of the world, baked from flour, water and usually yeast. People have made flat bread for more than ten thousand years.'],
+    morning: ['morning', 'noun', ['The part of the day before noon.'], 'mañana', 'Morgen', 'matin'],
+    years: ['year', 'noun', ['Twelve months.'], 'año', 'Jahr', 'année'] };
+  const LANGS = ['Spanish', 'German', 'French'];
+  let words, cur = 0, tab = 'mean', lang = 0, wifi = true, busy = false, timer; const had = new Set();
+
+  $('p').innerHTML = TEXT.split(' ').map((t) => t.replace(/^([\p{L}]+)(.*)$/u, '<span class="luw-w" role="button" tabindex="-1">$1</span>$2')).join(' ');
+  words = [...$('p').querySelectorAll('.luw-w')];
+
+  function openAt(i) {
+    cur = i; const w = words[i], r = w.getBoundingClientRect(), top = $('luw').getBoundingClientRect(); card.hidden = false;
+    card.className = `luw-card ${r.bottom - top.top > top.height - 364 ? 'high' : 'low'}`;        /* never on top of the word */
+    tab = D[low(w.textContent)]?.[2] === null ? 'wiki' : 'mean'; load();
+    if (!hf.preview) $('tabs').querySelector('[aria-selected=true]').focus({ preventScroll: true });
+  }
+  function shut() { if (card.hidden) return; card.hidden = true; clearTimeout(timer); paint(); if (!hf.preview) words[cur].focus({ preventScroll: true }); }
+  /* The dictionary is on the device. The other two ask the network, and what has been fetched once stays. */
+  function load() {
+    clearTimeout(timer); busy = false; const key = tab + cur;
+    if (tab !== 'mean' && wifi && !had.has(key) && D[low(words[cur].textContent)] && !hf.preview) { busy = true; timer = setTimeout(() => { busy = false; had.add(key); paint(); }, 600); }
+    paint();
+  }
+  function paint() {
+    $('wifi').textContent = wifi ? 'Wi-Fi on' : 'Wi-Fi off'; $('wifi').setAttribute('aria-pressed', wifi);
+    words.forEach((w, i) => { w.classList.toggle('on', i === cur && !card.hidden); w.tabIndex = i === cur ? 0 : -1; });
+    if (card.hidden) return;
+    const said = words[cur].textContent, d = D[low(said)], focus = body.contains(document.activeElement) ? document.activeElement.dataset : null;
+    $('word').innerHTML = `${d ? d[0] : said}${d ? `<small>${d[1]}</small>` : ''}`;
+    [...$('tabs').children].forEach((b) => { const on = b.dataset.t === tab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+    const langs = `<div class="luw-lang" role="group" aria-label="Translate into">${LANGS.map((l, i) => `<button data-l="${i}" aria-pressed="${i === lang}">${l}</button>`).join('')}</div>`;
+    const off = tab !== 'mean' && !wifi && !had.has(tab + cur);
+    body.innerHTML = said === 'Nora' ? `<p>${tab === 'lang' ? 'A name. It stays the same in other languages.' : 'A person in this book. She runs the bakery on Mill Street and first appears on page 3.'}</p>`
+      : !d ? `<p>${tab === 'mean' ? 'Not in this dictionary. It leaves out the most common words.' : 'Nothing found for this word.'}</p>`
+      : off ? `<p><b>No connection.</b> ${tab === 'wiki' ? 'The encyclopedia' : 'Translation'} needs Wi-Fi. Meanings work without it.</p><button class="luw-act" data-do="wifi">Turn Wi-Fi on</button>`
+      : busy ? '<p>Looking it up…</p>'
+      : tab === 'mean' ? (d[2] ? (d[2].length > 1 ? `<ol>${d[2].map((m) => `<li>${m}</li>`).join('')}</ol>` : `<p>${d[2][0]}</p>`) : '<p>A name of a place. The encyclopedia has more.</p>') + (low(d[0]) !== low(said) ? `<p><small>In the text: <em>${said}</em></small></p>` : '')
+      : tab === 'wiki' ? (d[6] ? `<p>${d[6]}</p>` : `<p>No article about “${d[0]}”.</p>`)
+      : `${langs}<b class="big" lang="${['es', 'de', 'fr'][lang]}">${d[3 + lang]}</b>`;
+    body.scrollTop = 0; if (focus?.l) body.querySelector(`[data-l="${focus.l}"]`)?.focus();
+  }
+
+  $('page').addEventListener('click', (e) => { const w = e.target.closest('.luw-w'); if (w) openAt(words.indexOf(w)); else shut(); });
+  $('page').addEventListener('contextmenu', (e) => e.preventDefault());
+  $('tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) { tab = b.dataset.t; load(); } });
+  body.addEventListener('click', (e) => { const l = e.target.closest('[data-l]'); if (l) { lang = +l.dataset.l; paint(); } else if (e.target.closest('[data-do]')) { flip(); $('tabs').querySelector('[aria-selected=true]').focus(); } });
+  const flip = () => { wifi = !wifi; card.hidden ? paint() : load(); };
+  $('wifi').onclick = flip; $('close').onclick = shut;
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return; const el = document.activeElement, dir = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -2, ArrowDown: 2 }[e.key];
+    if (e.key === 'Escape') { shut(); return; }
+    if (!card.hidden) {
+      if (!dir) return; const tabs = [...$('tabs').children];
+      if (Math.abs(dir) === 1 && !body.contains(el)) { const here = Math.max(0, tabs.findIndex((b) => b.dataset.t === tab)); tabs[(here + dir + 3) % 3].click(); $('tabs').querySelector('[aria-selected=true]').focus(); }
+      else { const stops = [$('close'), ...body.querySelectorAll('button'), $('tabs').querySelector('[aria-selected=true]')]; stops[(stops.indexOf(el) + Math.sign(dir) + stops.length) % stops.length].focus(); }
+      e.preventDefault(); return;
+    }
+    if ((e.key === 'Enter' || e.key === ' ') && !el.closest('button')) { openAt(cur); e.preventDefault(); return; }
+    if (!dir) return; e.preventDefault();
+    if (Math.abs(dir) === 1) cur = Math.max(0, Math.min(words.length - 1, cur + dir));
+    else {
+      const r = words[cur].getBoundingClientRect(), x = r.left + r.width / 2, far = (w) => { const q = w.getBoundingClientRect(); return { dy: (q.top - r.top) * Math.sign(dir), dx: Math.abs(q.left + q.width / 2 - x) }; };
+      const next = words.map((w, i) => ({ i, ...far(w) })).filter((q) => q.dy > 10 && q.dy < 60).sort((p, q) => p.dx - q.dx)[0]; if (next) cur = next.i;
+    }
+    paint(); words[cur].focus({ preventScroll: true });
+  });
+
+  const go = (t) => words.findIndex((w) => low(w.textContent) === t);
+  cur = go('dwindled'); card.hidden = false; card.className = 'luw-card low'; paint();
+  if (hf.preview && !hf.reducedMotion) { const S = [['dwindled', 'mean'], ['dwindled', 'lang'], ['ledger', 'mean'], ['ledger', 'wiki']]; let i = 0; setInterval(() => { if (hf.paused) return; i = (i + 1) % S.length; cur = go(S[i][0]); tab = S[i][1]; paint(); }, 3000); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

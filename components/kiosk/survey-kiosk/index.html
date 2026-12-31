@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survey kiosk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .svk { --f1: #2f9e55; --f2: #9ccb4a; --f3: #f5a13d; --f4: #e2574c; position: relative; height: 100%; min-height: 560px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 40px; background: var(--bg); color: var(--text); text-align: center; user-select: none; -webkit-user-select: none; }
+  .svk h1 { margin: 0; font-size: 72px; line-height: 80px; font-weight: 800; letter-spacing: -.035em; text-wrap: balance; } .svk h1:focus { outline: 0; } .svk p { margin: 0; font-size: 32px; line-height: 42px; color: var(--text-muted); }
+  .svk button { margin: 0; border: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; } .svk button:focus-visible { outline: 6px solid var(--accent); outline-offset: 6px; }
+  .svk-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; width: 100%; max-width: 1080px; } .svk-row button { display: grid; justify-items: center; align-content: start; gap: 20px; padding: 14px 4px; border-radius: 32px; font-size: 32px; line-height: 38px; font-weight: 700; transition: transform var(--dur-1); } .svk-row button:active { transform: scale(.93); }
+  .svk-face { display: block; width: 100%; max-width: 220px; aspect-ratio: 1; } .svk-face > circle { fill: var(--c); }
+  .svk-why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; width: 100%; max-width: 1080px; } .svk-why button { min-height: 128px; padding: 12px 20px; border-radius: 28px; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); font-size: 34px; line-height: 40px; font-weight: 700; } .svk-why button:active { background: var(--accent); color: var(--on-accent); }
+  .svk .svk-skip { min-width: 300px; min-height: 80px; border-radius: 40px; box-shadow: inset 0 0 0 3px var(--border); font-size: 29px; font-weight: 650; }
+  .svk-head { display: flex; align-items: center; justify-content: center; gap: 34px; } .svk-head .svk-face { flex: none; width: 130px; } .svk-head h1 { font-size: 60px; line-height: 66px; } .svk-thx .svk-face { width: 260px; max-width: none; animation: svk-pop 500ms var(--ease-spring); } @keyframes svk-pop { from { transform: scale(.6); } }
+  .svk-thx { display: grid; justify-items: center; gap: 28px; }
+  /* The same question on a printed sign above four real buttons: no screen at all. */
+  .svk[data-way=buttons] { gap: 0; justify-content: center; background: var(--surface-2); } .svk-sign { width: 100%; max-width: 940px; padding: 44px 40px 40px; background: var(--surface); border-radius: 16px 16px 0 0; box-shadow: var(--shadow); } .svk-sign h1 { font-size: 64px; line-height: 70px; } .svk-sign p { margin-top: 12px; min-height: 42px; }
+  .svk-panel { width: 100%; max-width: 1040px; padding: 40px 34px 34px; border-radius: 40px; background: #2b3135; color: #fff; box-shadow: var(--shadow), inset 0 3px 0 #59636a; } .svk-panel .svk-row { gap: 24px; } .svk .svk-panel button { padding: 0; gap: 18px; font-size: 27px; line-height: 34px; } .svk .svk-panel button:active { transform: none; } .svk-panel button:focus-visible { outline-color: #fff !important; }
+  .svk-cap { position: relative; display: block; width: 176px; height: 176px; border-radius: 50%; background: #14181a; padding: 10px; } .svk-cap .svk-face { border-radius: 50%; box-shadow: 0 12px 0 color-mix(in srgb, var(--c) 55%, #000), 0 20px 18px rgb(0 0 0 / .5); transform: translateY(-8px); transition: transform 70ms, box-shadow 70ms; } .svk-panel button:active .svk-face, .svk-panel .hit .svk-face { transform: translateY(3px); box-shadow: 0 1px 0 color-mix(in srgb, var(--c) 55%, #000); } .svk-panel .hit .svk-cap { box-shadow: 0 0 0 8px #fff; }
+  @media (prefers-reduced-motion: reduce) { .svk * { animation: none !important; transition: none !important; } }
+</style>
+<main class="svk" id="svk"></main>
+<script>
+(() => {
+  const root = document.getElementById('svk'), Q = 'How was your visit today?';
+  const MOUTH = ['M58 118c18 44 66 44 84 0z', 'M62 126c18 22 58 22 76 0', 'M62 142c18-20 58-20 76 0', 'M58 150c14-38 70-38 84 0'], FACES = ['Very good', 'Good', 'Not good', 'Bad'];
+  /* Only an unhappy visitor is asked why, and only once. */
+  const WHY = ['Waiting time', 'Staff', 'Cleanliness', 'Prices', 'Hard to find things', 'Something else'];
+  const face = (i) => `<svg class="svk-face" style="--c:var(--f${i + 1})" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98"/><g fill="#1b1f21"><circle cx="70" cy="80" r="11"/><circle cx="130" cy="80" r="11"/></g>${i === 3 ? '<path d="M52 56l26 12M148 56l-26 12" stroke="#1b1f21" stroke-width="9" stroke-linecap="round"/>' : ''}<path d="${MOUTH[i]}" fill="${i ? 'none' : '#1b1f21'}" stroke="#1b1f21" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const answers = []; let view = 'ask', mood = 0, timer, born = -1e4, way = 'screen', hit = -1;
+  const row = () => `<div class="svk-row" role="group" aria-label="${Q}">${FACES.map((t, i) => `<button type="button" data-f="${i}" class="${hit === i ? 'hit' : ''}">${way === 'buttons' ? `<span class="svk-cap">${face(i)}</span>` : face(i)}${t}</button>`).join('')}</div>`;
+  const VIEW = {
+    ask: () => way === 'buttons' ? `<div class="svk-sign"><h1 tabindex="-1">${Q}</h1><p>${hit < 0 ? 'Please press a button' : 'Thank you!'}</p></div><div class="svk-panel">${row()}</div>` : `<h1 tabindex="-1">${Q}</h1>${row()}`,
+    why: () => `<div class="svk-head">${face(mood)}<h1 tabindex="-1">Sorry! What was wrong?</h1></div><div class="svk-why">${WHY.map((t) => `<button type="button" data-w="${t}">${t}</button>`).join('')}</div><button type="button" class="svk-skip" data-w="">Skip</button>`,
+    thanks: () => `<div class="svk-thx">${face(mood > 1 ? 1 : mood)}<h1 tabindex="-1">Thank you!</h1><p>${mood > 1 ? 'We read every answer.' : 'See you again soon.'}</p></div>`
+  };
+  function go(v, ms) { clearTimeout(timer); view = v; born = performance.now(); root.innerHTML = VIEW[v](); if (hf.preview) return; root.querySelector('h1').focus({ preventScroll: true }); if (v === 'thanks') hf.announce('Thank you!'); if (ms) timer = setTimeout(() => go('ask'), ms); }
+  function rate(i) {
+    if (way === 'buttons') { if (hit >= 0) return; /* Hammering the button counts once. */ answers.push({ mood: i }); hit = i; paint(); hf.announce('Thank you!'); timer = setTimeout(() => { hit = -1; paint(); }, 2500); return; }
+    mood = i; answers.push({ mood: i }); i > 1 ? go('why', 15000) : go('thanks', 4000);
+  }
+  function paint() { root.querySelectorAll('[data-f]').forEach((b, i) => b.classList.toggle('hit', i === hit)); root.querySelector('.svk-sign p').textContent = hit < 0 ? 'Please press a button' : 'Thank you!'; }
+  root.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || (way === 'screen' && e.detail && performance.now() - born < 400)) return; if (b.dataset.f) rate(+b.dataset.f); else { answers.at(-1).why = b.dataset.w; go('thanks', 4000); } });
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return; if (view === 'ask' && /^[1-4]$/.test(e.key)) return rate(+e.key - 1); if (e.key === 'Escape' && view === 'why') return go('thanks', 4000);
+    const d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3 }[e.key]; if (!d) return; e.preventDefault(); const all = [...root.querySelectorAll('button')], i = all.indexOf(document.activeElement); all[i < 0 ? 0 : Math.max(0, Math.min(all.length - 1, i + (view === 'why' ? d : Math.sign(d))))]?.focus();
+  });
+  root.addEventListener('svk-way', (e) => { way = root.dataset.way = e.detail; hit = -1; go('ask'); });
+  if (hf.preview) { const L = [['ask'], ['why', 3], ['thanks', 3], ['ask'], ['thanks', 0]]; let i = 0; const step = () => { if (!hf.paused) { const [v, m = 0] = L[i++ % L.length]; mood = m; go(v); } if (!hf.reducedMotion) setTimeout(step, 2600); }; step(); } else go('ask');
+})();
+</script>
+<!-- handfeel:component:end -->
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; } .way { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 8px; border-top: 2px solid var(--border); background: var(--surface-2); font-size: 20px; } .way button { min-height: 60px; padding: 0 22px; border: 0; border-radius: 10px; background: none; cursor: pointer; } .way [aria-pressed=true] { background: var(--surface); box-shadow: inset 0 0 0 3px var(--accent); font-weight: 700; } [data-preview] .way { display: none; }
+</style>
+<div class="way" role="group" aria-label="Kind of kiosk, for trying it here"><button type="button" data-w="screen" aria-pressed="true">On a screen</button><button type="button" data-w="buttons" aria-pressed="false">Real buttons</button></div>
+<script>
+  document.querySelector('.way').addEventListener('click', (e) => { const w = e.target.dataset.w; if (!w) return; document.getElementById('svk').dispatchEvent(new CustomEvent('svk-way', { detail: w })); document.querySelectorAll('.way button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.w === w)); });
+</script>
+</body>
+</html>

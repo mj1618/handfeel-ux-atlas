@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dev server start banner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface-2); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .try button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; cursor: pointer; }
+  .try button:hover { border-color: var(--text-muted); } .try button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .try .gap { width: 14px; } [data-preview] .try { display: none; } @media (max-width: 600px) { .try { padding: 8px 12px; } .try button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dsb { flex: 1; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--bg); color: var(--text); font: 17px/28px var(--font-mono); font-variant-ligatures: none; outline-offset: -3px; }
+  .dsb-cmd b { color: var(--accent); } .dsb-ban { margin: 12px 0 18px; }
+  .dsb-head b { margin-right: 1ch; padding: 1px 1ch; background: var(--good); color: var(--bg); }
+  .dsb-warn { color: var(--warn); }
+  .dsb-urls { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 3ch; margin: 12px 0; } .dsb-urls dt { color: var(--text-muted); } .dsb-urls dd { margin: 0; overflow-wrap: anywhere; }
+  .dsb button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .dsb-url { color: var(--accent) !important; font-weight: 700 !important; text-decoration: underline; text-underline-offset: 4px; }
+  .dsb-keys { display: flex; flex-wrap: wrap; column-gap: 3ch; color: var(--text-muted); } .dsb-keys b { color: var(--text); } .dsb-keys button:hover { color: var(--text); text-decoration: underline; }
+  .dsb-log > div { white-space: pre-wrap; overflow-wrap: anywhere; } .dsb-log time { color: var(--text-muted); } .dsb-ok { color: var(--good); }
+  .dsb-log > .dsb-ban { white-space: normal; }
+  .dsb-err { margin: 10px 0; padding: 6px 2ch; border-left: 4px solid var(--bad); background: color-mix(in srgb, var(--bad) 8%, var(--bg)); } .dsb-err b { color: var(--bad); }
+  @media (max-width: 600px) { .dsb { padding: 14px 12px; font-size: 14px; line-height: 24px; } .dsb-keys button { min-height: 40px; } .dsb-urls { column-gap: 2ch; } }
+</style>
+<main class="dsb" id="dsb" tabindex="0" aria-label="Terminal"><div class="dsb-log" id="log"></div></main>
+<!-- handfeel:component:end -->
+<div class="try"><span>In your editor</span> <button id="ok">Save a change</button><button id="bad">Save a mistake</button><span class="gap"></span><button id="port" aria-pressed="false">Port 3000 is taken</button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), root = $('dsb'), log = $('log');
+  let state = 'off', taken = false, wifi = false, broken = false, timer = 0, sec = 9 * 3600 + 14 * 60 + 5, page = 0;
+  const PAGES = ['cart.html', 'prices.html', 'contact.html'];
+  const now = () => { sec += 7; return [sec / 3600, sec / 60 % 60, sec % 60].map((x) => String(Math.floor(x)).padStart(2, '0')).join(':'); };
+  const say = (t) => { if (!hf.preview) hf.announce(t); }, port = () => taken ? 3001 : 3000;
+  function add(html, cls = '') { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; log.append(d); root.scrollTop = root.scrollHeight; return d; }
+  const line = (html) => add(`<time>${now()}</time>  ${html}`);
+  const link = (host) => `<button class="dsb-url" data-open="${host}:${port()}">http://${host}:${port()}</button>`;
+  /* The banner: is it ready, where is it, what can I press. Nothing else. */
+  function banner(again) {
+    add(`<div class="dsb-head">${again ? '' : '<b>READY</b>'}${again ? 'Your shop is here:' : 'Your shop runs. Started in 0.4 s.'}</div>${!again && taken ? '<div class="dsb-warn">Port 3000 is in use by another program, so this is 3001.</div>' : ''}
+      <dl class="dsb-urls"><dt>On this computer</dt><dd>${link('localhost')}</dd><dt>On your phone</dt><dd>${wifi ? link('192.168.0.12') : '<button data-k="w">off, press <b>w</b> to share it on your Wi-Fi</button>'}</dd></dl>
+      <div class="dsb-keys">${[['o', 'open in browser'], ['r', 'restart'], ['u', 'addresses again'], ['c', 'clear'], ['q', 'quit']].map(([k, t]) => `<button data-k="${k}"><b>${k}</b> ${t}</button>`).join('')}</div>`, 'dsb-ban');
+  }
+  function start(fast) {
+    state = 'starting'; const w = add('Starting...'); clearTimeout(timer);
+    const done = () => { w.remove(); state = 'on'; banner(); say(`Ready. Your shop is at localhost ${port()}.`); if (broken) fail(); };
+    fast ? done() : timer = setTimeout(done, 400);
+  }
+  function command(fast) { log.innerHTML = ''; add('<b aria-hidden="true">$</b> npm run dev', 'dsb-cmd'); start(fast); }
+  function fail() { add(`<b>Cannot show cart.html</b>\nLine 14: the &lt;table&gt; is never closed.\n\n  13   &lt;h1&gt;Your cart&lt;/h1&gt;\n<b>&gt; 14   &lt;table&gt;</b>\n  15   &lt;p&gt;Total: $412.00&lt;/p&gt;\n\nThe server still runs. Fix the file and save, and it tries again.`, 'dsb-err'); say('Cannot show cart.html. Line 14, the table is never closed. The server still runs.'); }
+  function save(bad) {
+    if (state !== 'on') return;
+    if (bad) { if (broken) return line('<span class="dsb-warn">cart.html still has the mistake in line 14</span>'); broken = true; line('cart.html saved'); return fail(); }
+    if (broken) { broken = false; line('<span class="dsb-ok">cart.html works again</span>'); return say('cart.html works again'); }
+    const p = PAGES[page++ % 3]; line(`${p} saved, page updated in 0.${page % 3 + 1} s`);
+  }
+  function key(k) {
+    if (state === 'off') { if (k === 'Enter') { command(); return true; } return false; }
+    if (k === 'q') { clearTimeout(timer); state = 'off'; add('Stopped. Your shop is no longer at this address.'); add('<b aria-hidden="true">$</b> <button data-k="Enter">npm run dev   (Enter starts it again)</button>', 'dsb-cmd'); say('Stopped'); return true; }
+    if (state !== 'on') return false;
+    if (k === 'o') line(`Opened localhost:${port()} in your browser`); else if (k === 'u') banner(true); else if (k === 'r') { line('Restarting'); start(); }
+    else if (k === 'c') { log.innerHTML = ''; add('<b aria-hidden="true">$</b> npm run dev', 'dsb-cmd'); banner(true); if (broken) fail(); }
+    else if (k === 'w') { wifi = !wifi; line(wifi ? 'Shared. Everybody on your Wi-Fi can open it now.' : 'No longer shared.'); banner(true); say(wifi ? 'Shared on your Wi-Fi' : 'No longer shared'); }
+    else return false;
+    return true;
+  }
+  addEventListener('keydown', (e) => { if (e.ctrlKey && e.key === 'c' && !String(getSelection()) && state !== 'off') { e.preventDefault(); return key('q'); } if (e.ctrlKey || e.metaKey || e.altKey || (e.key === 'Enter' && e.target.closest?.('button'))) return; if (key(e.key.length === 1 ? e.key.toLowerCase() : e.key)) e.preventDefault(); });
+  root.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.open) { if (state === 'on') line(`Opened ${b.dataset.open} in your browser`); } else key(b.dataset.k); root.focus({ preventScroll: true }); });
+  $('ok').onclick = () => save(false); $('bad').onclick = () => save(true);
+  $('port').onclick = () => { taken = !taken; $('port').setAttribute('aria-pressed', taken); wifi = false; broken = false; command(); };
+  /* After a click with the mouse the keys go to the terminal again, not to the button. */
+  document.querySelector('.try').addEventListener('click', (e) => { if (e.detail && e.target.closest('button')) root.focus({ preventScroll: true }); });
+  command(true); save();
+  if (hf.preview) { const steps = [() => save(), () => save(true), () => {}, () => save(), () => { command(true); save(); }]; let i = 0; setInterval(() => { if (!hf.paused) steps[i++ % 5](); }, 2200); }
+
+})();
+</script>
+</body>
+</html>

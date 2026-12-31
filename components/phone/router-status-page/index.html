@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Router status page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .rsp { height: 100%; overflow: hidden auto; scrollbar-width: none; background: var(--bg); color: var(--text); font-size: 17px; line-height: 22px; -webkit-user-select: none; user-select: none; } .rsp::-webkit-scrollbar { display: none; }
+  .rsp-in { max-width: 520px; min-height: 100%; margin: 0 auto; padding: 56px 16px 32px; display: flex; flex-direction: column; }
+  .rsp [hidden], .rsp-dlg [hidden] { display: none !important; }
+  .rsp svg, .rsp-dlg svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.900; stroke-linecap: round; stroke-linejoin: round; }
+  .rsp button, .rsp-dlg button { border: 0; background: none; color: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
+  .rsp h1 { margin: 0; font-size: 34px; line-height: 40px; letter-spacing: -.02em; text-wrap: balance; } .rsp-sub { margin: 6px 0 0; min-height: 44px; color: var(--text-muted); }
+  .rsp h1, .rsp-sub { text-align: center; }
+  /* the way of the internet into the house: the break is drawn where it is */
+  .rsp-way { display: grid; grid-template-columns: 72px 1fr 72px 1fr 72px; align-items: center; margin: 22px 0 18px; }
+  .rsp-node { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--surface); color: var(--good); box-shadow: inset 0 0 0 3px currentColor; } .rsp-node svg { width: 34px; height: 34px; color: var(--text); }
+  .rsp-line { position: relative; height: 3px; color: var(--good); background: currentColor; } .rsp-line b { position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px; display: grid; place-items: center; border-radius: 50%; background: currentColor; } .rsp-line svg { width: 18px; height: 18px; stroke: var(--bg); stroke-width: 3; }
+  .rsp-node.is-bad, .rsp-line.is-bad { color: var(--bad); } .rsp-line.is-bad { background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 11px); }
+  .rsp-node.is-wait, .rsp-line.is-wait { color: var(--border); } .rsp-line.is-wait b { display: none; }
+  .rsp-way span { margin-top: 8px; text-align: center; font-size: 15px; line-height: 20px; color: var(--text-muted); } .rsp-way span:nth-of-type(1) { grid-column: 1; } .rsp-way span:nth-of-type(2) { grid-column: 3; } .rsp-way span:nth-of-type(3) { grid-column: 5; }
+  .rsp-bar { height: 8px; margin: 0 0 18px; border-radius: 4px; overflow: hidden; background: var(--surface-2); } .rsp-bar i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+  .rsp-btn { width: 100%; min-height: 52px; border-radius: 14px !important; font-weight: 650; text-align: center !important; background: var(--surface) !important; box-shadow: inset 0 0 0 1px var(--border); } .rsp-btn.is-main { background: var(--accent) !important; color: var(--on-accent) !important; box-shadow: none; } .rsp-btn:active { filter: brightness(.95); }
+  .rsp h2 { margin: 26px 4px 8px; font-size: 20px; line-height: 26px; }
+  .rsp-list { margin: 0; padding: 0; list-style: none; border-radius: 16px; overflow: hidden; background: var(--surface); }
+  .rsp-list li + li { border-top: 1px solid var(--border); } .rsp-list button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 14px; } .rsp-list button:active { background: var(--surface-2); } .rsp-list button:focus-visible { outline-offset: -3px; border-radius: 16px; }
+  .rsp-list button > svg { width: 26px; height: 26px; color: var(--text-muted); } .rsp-list span { flex: 1; min-width: 0; } .rsp-list b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rsp-list small { display: block; font-size: 15px; line-height: 20px; color: var(--text-muted); } .rsp-list small.is-warn { color: var(--warn); font-weight: 600; } .rsp-list button > svg:last-child { width: 18px; height: 18px; }
+  .rsp-none { padding: 22px 16px; color: var(--text-muted); text-align: center; }
+  .rsp-more { width: 100%; min-height: 48px; margin-top: 4px; color: var(--accent) !important; font-weight: 600; text-align: center !important; }
+  .rsp-end { margin-top: auto; padding-top: 22px; }
+  .rsp-dlg { width: min(100%, 520px); max-width: none; margin: auto auto 0; padding: 22px 20px 26px; border: 0; border-radius: 24px 24px 0 0; background: var(--surface); color: var(--text); font-size: 17px; line-height: 23px; } .rsp-dlg::backdrop { background: rgb(0 0 0 / .45); }
+  .rsp-dlg h3 { margin: 0; font-size: 24px; line-height: 30px; overflow-wrap: anywhere; } .rsp-dlg p { margin: 6px 0 18px; color: var(--text-muted); } .rsp-dlg label { display: block; margin-bottom: 6px; font-weight: 600; } .rsp-dlg input { width: 100%; height: 50px; margin-bottom: 14px; padding: 0 14px; border: 1px solid var(--text-muted); border-radius: 12px; background: var(--bg); user-select: text; -webkit-user-select: text; } .rsp-dlg .rsp-btn + .rsp-btn { margin-top: 10px; }
+  @media (prefers-reduced-motion: no-preference) { .rsp-dlg[open] { animation: rsp-up var(--dur-2) var(--ease-out); } @keyframes rsp-up { from { transform: translateY(40px); opacity: 0; } } .rsp-bar i { transition: transform .25s linear; } }
+</style>
+<main class="rsp"><div class="rsp-in">
+  <h1 id="rsp-h"></h1><p class="rsp-sub" id="rsp-s"></p>
+  <div class="rsp-way" id="rsp-way" role="img"></div>
+  <div class="rsp-bar" id="rsp-bar" role="progressbar" aria-label="Restarting" hidden><i></i></div>
+  <button type="button" class="rsp-btn is-main" id="rsp-check" hidden>Check again</button>
+  <h2 id="rsp-dh"></h2><ul class="rsp-list" id="rsp-list"></ul><button type="button" class="rsp-more" id="rsp-more"></button>
+  <div class="rsp-end"><button type="button" class="rsp-btn" id="rsp-restart">Restart router</button></div>
+</div></main>
+<dialog class="rsp-dlg" id="rsp-ask" aria-labelledby="rsp-ah"><h3 id="rsp-ah">Restart the router?</h3><p>Everything at home is offline for about 2 minutes, calls too.</p><button type="button" class="rsp-btn is-main" id="rsp-yes">Restart</button><button type="button" class="rsp-btn" data-close>Cancel</button></dialog>
+<dialog class="rsp-dlg" id="rsp-dev" aria-labelledby="rsp-n"><h3 id="rsp-n"></h3><p id="rsp-info"></p><form id="rsp-form" hidden><label for="rsp-name">Name</label><input id="rsp-name" maxlength="60" autocomplete="off"><button class="rsp-btn is-main">Save name</button></form><button type="button" class="rsp-btn" id="rsp-pause"></button><button type="button" class="rsp-btn" id="rsp-ren">Change name</button><button type="button" class="rsp-btn" data-close>Close</button></dialog>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('rsp-' + i);
+  const P = {
+    web: '<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"/>', router: '<rect x="3.500" y="13" width="17" height="6.500" rx="2"/><path d="M7.500 16.250h.1M11 16.250h.1M17 13V9M14.500 7a3.500 3.500 0 0 1 5 0M12.700 4.700a6 6 0 0 1 8.600 0"/>',
+    home: '<path d="M4 11.500L12 5l8 6.500M6.500 10v9.500h11V10"/>', phone: '<rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 18h2"/>', laptop: '<rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M2.500 19h19"/>', tv: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8.500 20.500h7"/>',
+    thing: '<rect x="5" y="5" width="14" height="14" rx="4"/><path d="M12 9.500v5M9.500 12h5"/>', ask: '<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1 .9-1 1.700M12 16.800v.1"/>', ok: '<path d="M5 12.500l4.500 4.500L19 7.500"/>', no: '<path d="M7 7l10 10M17 7L7 17"/>', go: '<path d="M9 5l7 7-7 7"/>',
+  };
+  const svg = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+  /* name, picture, signal: 2 good, 1 weak. The ones that need a look come first. */
+  const D = [['Unknown device', 'ask', 2, 'New today at 4:05 pm'], ['Garden camera', 'thing', 1], ['Anna’s phone', 'phone', 2], ['Ben’s laptop', 'laptop', 2], ['Living room TV', 'tv', 2], ['Tablet of Alexandra Papadopoulos-Whitfield in the guest room', 'phone', 2], ['android-7f3e9b2c41d8a6f05c17e2b94d3a8867', 'phone', 2], ['Printer', 'thing', 2], ['Doorbell', 'thing', 1], ['Thermostat', 'thing', 2], ['Kitchen speaker', 'thing', 2], ['Washing machine', 'thing', 2], ['Work laptop', 'laptop', 2], ['Bedroom lamp', 'thing', 2]]
+    .map((d) => ({ n: d[0], i: d[1], sig: d[2], neu: d[3], off: false }));
+  let state = 'ok', here = D.length, all = false, restarts = 0, cur = null, timer = 0;
+  const say = (t) => { if (!hf.preview) hf.announce(t); };
+  function draw() {
+    const T = { ok: ['Internet is working', 'Fast enough for films and video calls.'], down: ['No internet', 'Your router is fine. The line to your home is down.'], check: ['Checking', 'Looking for the internet.'], restart: ['Restarting', 'About 2 minutes. You do not have to do anything.'] }[state];
+    $('h').textContent = T[0]; $('s').textContent = T[1];
+    const [web, l1, r, l2] = { ok: ['', '', '', ''], down: ['is-bad', 'is-bad', '', ''], check: ['is-wait', 'is-wait', '', ''], restart: ['is-wait', 'is-wait', 'is-wait', 'is-wait'] }[state], end = here ? l2 : 'is-wait';
+    $('way').innerHTML = `<div class="rsp-node ${web}">${svg('web')}</div><div class="rsp-line ${l1}"><b>${svg(l1 === 'is-bad' ? 'no' : 'ok')}</b></div><div class="rsp-node ${r}">${svg('router')}</div><div class="rsp-line ${end}"><b>${svg('ok')}</b></div><div class="rsp-node ${end}">${svg('home')}</div><span>Internet</span><span>Router</span><span>Home</span>`;
+    $('way').setAttribute('aria-label', { ok: 'Internet to router: connected. Router to home: connected.', down: 'Internet to router: broken. Router to home: connected.', check: 'Internet to router: checking.', restart: 'Router is restarting.' }[state]);
+    $('bar').hidden = state !== 'restart'; $('check').hidden = state !== 'down'; $('restart').hidden = state === 'restart' || state === 'check';
+    $('dh').textContent = here ? `${here} ${here === 1 ? 'device' : 'devices'} on your Wi-Fi` : 'Devices';
+    const shown = D.slice(0, here).slice(0, all ? 99 : 4), list = $('list');
+    list.innerHTML = here ? '' : '<li class="rsp-none">No devices yet. They come back by themselves.</li>';
+    shown.forEach((d) => {
+      const li = document.createElement('li'); li.innerHTML = `<button type="button">${svg(d.i)}<span><b></b><small></small></span>${svg('go')}</button>`; const b = li.firstChild, s = li.querySelector('small');
+      li.querySelector('b').textContent = d.n; s.textContent = d.off ? 'Internet paused' : d.neu || (d.sig === 1 ? 'Weak signal' : 'Good signal'); s.className = d.off || d.neu || d.sig === 1 ? 'is-warn' : '';
+      b.onclick = () => device(d); d.b = b; list.append(li);
+    });
+    $('more').hidden = here <= 4; $('more').textContent = all ? 'Show fewer' : `Show all ${here}`;
+  }
+  $('more').onclick = () => { all = !all; draw(); };
+  function device(d) { cur = d; face(false); $('dev').showModal(); }
+  function face(edit) {
+    const d = cur; $('n').textContent = d.n; $('info').textContent = (d.neu ? d.neu + '. If nobody knows it, pause it. ' : '') + (d.off ? 'It cannot use the internet now.' : d.sig === 1 ? 'Weak signal. Move it or the router closer.' : 'Good signal.');
+    $('form').hidden = !edit; $('pause').hidden = $('ren').hidden = edit; $('pause').textContent = d.off ? 'Turn internet back on' : 'Pause internet'; $('ren').textContent = d.neu ? 'I know it, give it a name' : 'Change name';
+    if (edit) { $('name').value = d.neu ? '' : d.n; $('name').focus(); }
+  }
+  $('pause').onclick = () => { cur.off = !cur.off; say(`${cur.n}: internet ${cur.off ? 'paused' : 'back on'}`); face(false); draw(); };
+  $('ren').onclick = () => face(true);
+  $('form').onsubmit = (e) => { e.preventDefault(); const v = $('name').value.trim(); if (!v) return $('name').focus(); cur.n = v; cur.neu = ''; if (cur.i === 'ask') cur.i = 'thing'; draw(); face(false); $('ren').focus(); say('Name saved'); };
+  $('dev').addEventListener('close', () => { if (cur && cur.b && cur.b.isConnected) cur.b.focus({ preventScroll: true }); });
+  document.querySelectorAll('.rsp-dlg').forEach((d) => { d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); }); });
+  $('restart').onclick = () => $('ask').showModal(); $('yes').onclick = () => { $('ask').close(); restart(); };
+  function comeBack() { clearInterval(timer); timer = setInterval(() => { if (state === 'restart' || here >= D.length) return clearInterval(timer); here = Math.min(D.length, here + 1 + (here > 3 ? 3 : 0)); draw(); }, 500); }
+  /* two minutes pass in five seconds. The first restart finds a broken line, the later ones work. */
+  function restart() {
+    restarts++; state = 'restart'; here = 0; all = false; clearInterval(timer); draw(); say('Router is restarting'); document.querySelector('.rsp').scrollTop = 0;
+    let p = 0; const t = setInterval(() => { p += .05; $('bar').firstChild.style.transform = `scaleX(${p})`; $('bar').setAttribute('aria-valuenow', Math.round(p * 100)); if (p >= 1) { clearInterval(t); state = restarts === 1 && !hf.preview ? 'down' : 'ok'; draw(); say($('h').textContent); setTimeout(comeBack, 900); } }, 250);
+  }
+  $('check').onclick = () => { state = 'check'; draw(); setTimeout(() => { state = 'ok'; draw(); say('Internet is working'); }, 1500); };
+  draw();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

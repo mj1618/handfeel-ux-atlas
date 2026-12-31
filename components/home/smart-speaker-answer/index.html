@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart speaker answer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Only for this demo: the switch, and the person in the room */
+  body { display: flex; flex-direction: column; min-height: 480px; overflow-x: hidden; }
+  .dm-top { flex: none; display: flex; justify-content: space-between; gap: 12px; margin: 14px 32px 0; } .dm-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 30px; background: var(--surface-2); }
+  .dm-top button, .dm-you button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 24px; background: none; font-size: 17px; white-space: nowrap; cursor: pointer; }
+  .dm-tabs button[aria-pressed="true"] { background: var(--surface); font-weight: 650; box-shadow: 0 0 0 1px var(--border); }
+  .dm-you { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 32px 14px; border-top: 1px solid var(--border); background: var(--surface-2); }
+  .dm-you b { flex: none; font-size: 16px; font-weight: 600; } .dm-you button { flex: none; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 16px; }
+  .dm-you input { flex: 1 1 130px; min-width: 0; min-height: 48px; padding: 0 16px; border: 1px solid var(--text-muted); border-radius: 24px; background: var(--surface); font-size: 16px; } .dm-you input::placeholder { color: var(--text-muted); opacity: 1; }
+  .dm-top button:focus-visible, .dm-you :focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  [data-preview] .dm-you { display: none; }
+  @media (max-width: 640px) { .dm-top { margin: 12px 16px 0; flex-wrap: wrap; } .dm-top button { padding: 0 13px; font-size: 16px; } .dm-you { flex-wrap: wrap; padding: 10px 16px 14px; } .dm-you button { max-width: 100%; white-space: normal; } }
+</style>
+</head>
+<body>
+<div class="dm-top"><div class="dm-tabs" role="group" aria-label="Kind of device"><button type="button" data-k="speaker" aria-pressed="true">Speaker only</button><button type="button" data-k="screen" aria-pressed="false">With a screen</button></div><button type="button" id="dm-sound" aria-pressed="false" style="align-self: center; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border)">Read aloud: off</button></div>
+<!-- handfeel:component:start -->
+<style>
+.ssa { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr; align-content: center; gap: 22px; padding: 6px 32px 12px; } .ssa [hidden] { display: none !important; }
+  .ssa.is-screen { grid-template-columns: minmax(0, 1fr) 300px; align-items: center; gap: 28px; }
+  .ssa-you { margin: 0 0 8px; font-size: 20px; line-height: 27px; color: var(--text-muted); overflow-wrap: anywhere; } .ssa-one { margin: 0; font-size: 58px; line-height: 64px; font-weight: 700; letter-spacing: -.025em; text-wrap: balance; } .ssa-two { margin: 10px 0 0; font-size: 28px; line-height: 37px; text-wrap: pretty; } .is-screen .ssa-one { font-size: 44px; line-height: 50px; } .is-screen .ssa-two { font-size: 23px; line-height: 31px; } .ssa-one.is-plain { font-size: 40px; line-height: 48px; }
+  .ssa .is-next { opacity: .32; } .ssa-one span, .ssa-two span { transition: opacity var(--dur-2); }
+  /* the light on the speaker: moving while it talks, steady while it listens */
+  .ssa-foot { display: flex; align-items: center; gap: 16px; min-height: 48px; font-size: 19px; color: var(--text-muted); } .ssa-light { flex: none; display: flex; align-items: center; gap: 6px; height: 40px; } .ssa-light i { width: 8px; height: 10px; border-radius: 4px; background: var(--border); transition: height var(--dur-2), background var(--dur-2); } .is-talking .ssa-light i { background: var(--accent); height: 34px; animation: ssa-talk .5s ease-in-out infinite alternate; } .ssa-light i:nth-child(2n) { animation-delay: .17s !important; } .ssa-light i:nth-child(3n) { animation-delay: .31s !important; } @keyframes ssa-talk { from { transform: scaleY(.3); } } .is-open .ssa-light i { background: var(--good); height: 10px; }
+  .is-screen .ssa-foot { grid-column: 1 / -1; }
+  .ssa-card { padding: 14px 20px 10px; border-radius: 22px; background: var(--surface); box-shadow: 0 0 0 1px var(--border); } .ssa-card h2 { margin: 0 0 6px; font-size: 20px; line-height: 26px; } .ssa-card dl { margin: 0; } .ssa-card div { display: flex; justify-content: space-between; gap: 12px; min-height: 46px; align-items: center; border-top: 1px solid var(--border); font-size: 20px; } .ssa-card dt { color: var(--text-muted); } .ssa-card dd { margin: 0; font-weight: 600; text-align: right; } .ssa-card .is-hit { margin: 0 -12px; padding: 0 12px; border: 0; border-radius: 10px; background: color-mix(in srgb, var(--accent) 13%, transparent); } .ssa-card .is-hit dt { color: inherit; font-weight: 600; } .is-hit + div { border-top-color: transparent; }
+  @media (max-width: 640px) { .ssa, .ssa.is-screen { grid-template-columns: minmax(0, 1fr); padding: 16px; } .ssa-one, .is-screen .ssa-one { font-size: 40px; line-height: 46px; } .ssa-two { font-size: 23px; line-height: 31px; } }
+  @media (prefers-reduced-motion: reduce) { .is-talking .ssa-light i { animation: none; } .ssa-one span, .ssa-two span { transition: none; } }
+</style>
+<main class="ssa" id="ssa"><div><p class="ssa-you" id="ssa-you"></p><p class="ssa-one" id="ssa-one"></p><p class="ssa-two" id="ssa-two"></p></div><section class="ssa-card" id="ssa-card" aria-label="On the screen" hidden></section>
+  <div class="ssa-foot"><span class="ssa-light" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="ssa-now"></span></div></main>
+<script>
+(() => {
+const $ = (i) => document.getElementById('ssa-' + i), root = document.getElementById('ssa');
+  /* one: the answer itself, first. two: one thing that helps, or nothing. more: only when asked */
+  const A = {
+    rain: { one: 'Yes, from about three.', two: 'Take an umbrella this afternoon.', more: ['It stops around seven.', 'About 5 millimetres in all.'], card: ['Today', [['Noon', 'Dry'], ['3 pm', 'Rain', 1], ['7 pm', 'Dry']]], next: ['And tomorrow?', 'Tell me more'] },
+    rain2: { one: 'Tomorrow stays dry.', two: '18 degrees and some sun.', more: ['Rain comes back on Sunday.', ''], card: ['Tomorrow', [['Morning', '12°'], ['Afternoon', '18°, sun', 1], ['Evening', '14°']]], next: ['Tell me more', 'When does the pharmacy close?'] },
+    shop: { one: 'At eight tonight.', two: 'That is in two hours.', more: ['Tomorrow it opens at nine.', 'It is closed on Sunday.'], card: ['Corner Pharmacy', [['Today', '8 am to 8 pm', 1], ['Tomorrow', '9 am to 6 pm'], ['Sunday', 'Closed']]], next: ['And tomorrow?', 'How long do I boil an egg?'] },
+    shop2: { one: 'Nine to six.', two: '', more: ['It is closed on Sunday.', ''], card: ['Corner Pharmacy', [['Today', '8 am to 8 pm'], ['Tomorrow', '9 am to 6 pm', 1], ['Sunday', 'Closed']]], next: ['How long do I boil an egg?'] },
+    egg: { one: 'Seven minutes.', two: 'That gives a soft yolk.', more: ['Ten minutes for a hard one.', 'Start when the water boils.'], card: ['Boiled egg', [['Runny', '5 min'], ['Soft', '7 min', 1], ['Hard', '10 min']]], next: ['Tell me more', 'Will it rain today?'] },
+    none: { plain: true, one: 'I do not know that.', two: 'I can help with weather, opening times and cooking.', next: ['Will it rain today?', 'When does the pharmacy close?'] } };
+  let key = 'rain', now = A.rain, rest = [], timer, open, onspeak = null, asked = 'Will it rain today?';
+  const FOLLOW = { rain: 'rain2', shop: 'shop2' };
+  function speak(a, you, k = key) {
+    clearTimeout(timer); clearTimeout(open); key = k; now = a; rest = []; $('you').textContent = you ? 'You: “' + you + '”' : '';
+    for (const p of ['one', 'two']) { const e = $(p); e.replaceChildren(); e.hidden = !a[p]; (a[p] ? a[p].split(' ') : []).forEach((w, i) => { const s = document.createElement('span'); s.textContent = (i ? ' ' : '') + w; s.className = 'is-next'; e.append(s); rest.push(s); }); } $('one').classList.toggle('is-plain', !!a.plain);
+    card(); root.classList.remove('is-open'); root.classList.add('is-talking'); $('now').textContent = 'Speaking'; hf.announce([a.one, a.two].filter(Boolean).join(' ')); onspeak?.([a.one, a.two].filter(Boolean).join(' ')); window.voicePiece?.changed?.();
+    if (hf.reducedMotion) { rest.forEach((s) => { s.className = ''; }); rest = []; timer = setTimeout(done, 2500); } else word();
+  }
+  function word() { if (!rest.length) return done(); const s = rest.shift(); s.className = ''; timer = setTimeout(word, /[.?,]$/.test(s.textContent) ? 480 : 210); }
+  /* After the answer it listens for a moment, so that a second question needs no wake word */
+  function done(cut) { clearTimeout(timer); root.classList.remove('is-talking'); if (cut) { rest = []; $('now').textContent = 'Stopped'; return window.voicePiece?.changed?.(); } root.classList.add('is-open'); $('now').textContent = 'Listening. Just go on asking.'; window.voicePiece?.changed?.(); if (!hf.preview) open = setTimeout(() => { root.classList.remove('is-open'); $('now').textContent = 'Say “Hey Juno” to ask again.'; }, 8000); }
+  function card() { const s = root.classList.contains('is-screen') && now.card; $('card').hidden = !s; if (!s) return; $('card').innerHTML = '<h2></h2><dl></dl>'; $('card').firstChild.textContent = now.card[0]; $('card').lastChild.append(...now.card[1].map(([a, b, hit]) => { const d = document.createElement('div'); d.className = hit ? 'is-hit' : ''; d.innerHTML = '<dt></dt><dd></dd>'; d.firstChild.textContent = a; d.lastChild.textContent = b; return d; })); }
+  function hear(said) {
+    const t = String(said ?? '').trim(); if (!t) return;
+    if (/^(stop|quiet|enough|thanks?|thank you|ok|okay)\b/i.test(t)) { onspeak?.(''); return done(true); }
+    if (/\b(again|repeat|what did you say|pardon)\b/i.test(t)) return speak(now, t);
+    if (/\bmore\b/i.test(t) && now.more) { const m = now; return speak({ one: m.more[0], two: m.more[1], card: m.card, plain: true, next: [FOLLOW[key] ? 'And tomorrow?' : 'Will it rain today?', 'Say that again'] }, t); }
+    if (/\bmore\b/i.test(t)) return speak({ plain: true, one: 'That is all I know.', two: '', next: A.none.next }, t);
+    const morrow = /\btomorrow\b/i.test(t), k = /\b(rain|weather|umbrella|sunny|cold|warm)\b/i.test(t) ? 'rain' : /\b(pharmacy|open|opens|close|closes)\b/i.test(t) ? 'shop' : /\beggs?\b/i.test(t) ? 'egg' : morrow && /^(rain|shop)/.test(key) ? key.slice(0, 4) : '';
+    if (!k) return speak(A.none, t, 'none'); const full = morrow && FOLLOW[k] ? FOLLOW[k] : k; speak(A[full], t, full);
+  }
+  hf.on('voice', hear); hf.on('pause', () => clearTimeout(timer)); hf.on('resume', () => { if (rest.length) word(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('is-talking')) hear('Stop'); });
+  window.voicePiece = { hear, phrases: () => root.classList.contains('is-talking') ? ['Stop', ...now.next.slice(0, 1)] : now.next, say: (fn) => { onspeak = fn; }, again: () => speak(now, ''), way: (k) => { root.classList.toggle('is-screen', k === 'screen'); speak(A.rain, 'Will it rain today?', 'rain'); } };
+  speak(A.rain, asked);
+})();
+</script>
+<!-- handfeel:component:end -->
+<form class="dm-you" autocomplete="off"><b>You:</b><span class="dm-list" style="display:contents"></span><input aria-label="Say something else" placeholder="Or type"></form>
+<script>
+(() => {
+  /* The room: a press here is somebody speaking. The component tells which answers make sense now. */
+  const form = document.querySelector('.dm-you'), list = form.querySelector('.dm-list'), box = form.querySelector('input'), c = window.voicePiece;
+  const say = (t, b) => { if (c.hear(t) !== false || !b) return; const w = b.offsetWidth, old = b.textContent; b.style.minWidth = w + 'px'; b.textContent = 'Not heard'; setTimeout(() => { b.textContent = old; }, 1600); };
+  function phrases() {
+    const at = [...list.children].indexOf(document.activeElement);
+    list.replaceChildren(...c.phrases().map((t) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = '“' + t + '”'; b.onclick = () => say(t, b); return b; }));
+    if (at >= 0 && !hf.preview) (list.children[at] ?? list.lastElementChild ?? box).focus({ preventScroll: true });
+  }
+  c.changed = phrases; phrases();
+  box.oninput = () => c.wait?.();
+  form.onsubmit = (e) => { e.preventDefault(); const t = box.value.trim(); if (t) { box.value = ''; if (c.hear(t) === false) { box.placeholder = 'Not heard'; setTimeout(() => { box.placeholder = 'Or type'; }, 1600); } } };
+  document.querySelectorAll('.dm-tabs button').forEach((b) => { b.onclick = () => { document.querySelectorAll('.dm-tabs button').forEach((x) => x.setAttribute('aria-pressed', x === b)); c.way(b.dataset.k); }; });
+  if (hf.preview) {
+    const tab = (k) => document.querySelector('.dm-tabs [data-k="' + k + '"]').click();
+    const steps = [[4600, () => {}], [4600, () => c.hear('And tomorrow?')], [4600, () => tab('screen')], [4400, () => c.hear('When does the pharmacy close?')], [200, () => tab('speaker')]]; let i = 0, timer;
+    const next = () => { if (hf.paused) return; steps[i][1](); timer = setTimeout(next, steps[i][0]); i = (i + 1) % steps.length; };
+    timer = setTimeout(next, 2600); hf.on('pause', () => clearTimeout(timer)); hf.on('resume', () => { clearTimeout(timer); timer = setTimeout(next, 1200); });
+  }
+})();
+</script><script>
+/* Reads the answer aloud with a voice that is installed on this computer. Off until somebody asks for it. */
+(() => {
+  const b = document.getElementById('dm-sound'), s = window.speechSynthesis; if (!s || hf.preview) { b.hidden = true; return; } let on = false;
+  const voice = () => s.getVoices().find((v) => v.localService && /^en/i.test(v.lang));
+  window.voicePiece.say((t) => { s.cancel(); if (!on || !t) return; const v = voice(); if (!v) return; const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; s.speak(u); });
+  b.onclick = () => { on = !on; b.setAttribute('aria-pressed', on); b.textContent = 'Read aloud: ' + (on ? 'on' : 'off'); if (on && !voice()) b.textContent = 'No voice here'; if (on) window.voicePiece.again(); else s.cancel(); }; hf.on('pause', () => s.cancel()); s.getVoices();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ongoing activity on a watch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .oaw { position: relative; height: 100%; min-height: 248px; background: var(--bg); color: var(--text); overflow: hidden; user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+  .oaw button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .oaw button:active { filter: brightness(.88); } .oaw :focus-visible { outline: 3px solid var(--text); outline-offset: 1px; }
+  .oaw svg { display: block; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+  .oaw-page { position: absolute; inset: 0; } .oaw-page[hidden] { display: none; }
+  /* the clock */
+  .oaw-face { display: flex; flex-direction: column; align-items: center; padding: 26px 8px 16px; }
+  .oaw .oaw-time { flex: 1; width: 100%; font-size: 72px; line-height: 70px; font-weight: 300; letter-spacing: -.05em; border-radius: 24px; } .oaw-time small { display: block; font-size: 16px; line-height: 20px; font-weight: 600; letter-spacing: 0; color: var(--text-muted); }
+  .oaw-run { display: flex; gap: 8px; }
+  /* the way back: a ring, an icon and the one figure that matters */
+  .oaw .oaw-pill { display: flex; align-items: center; gap: 9px; height: 56px; padding: 0 20px 0 6px; border-radius: 28px; background: color-mix(in srgb, var(--accent) 20%, var(--bg)); font-size: 23px; font-weight: 700; animation: oaw-in var(--dur-3) var(--ease-spring); }
+  .oaw .oaw-pill.is-small { width: 56px; padding: 0 6px; } .oaw-pill.is-small b { display: none; }
+  .oaw-ring { position: relative; flex: none; width: 44px; height: 44px; display: grid; place-items: center; color: var(--accent); } .oaw-ring > svg:first-child { position: absolute; inset: 0; rotate: -90deg; stroke-width: 4; } .oaw-ring circle:first-child { opacity: .28; }
+  /* two at once: both a little smaller, so that they fit side by side */
+  .oaw-run.is-two { gap: 6px; } .oaw .is-two .oaw-pill { height: 52px; gap: 6px; padding: 0 12px 0 6px; font-size: 19px; } .oaw .is-two .oaw-pill.is-small { width: 52px; padding: 0 6px; } .is-two .oaw-ring { width: 40px; height: 40px; }
+  .oaw-pill.is-still { background: var(--surface-2); } .oaw .oaw-pill.is-over { background: var(--accent); color: var(--on-accent); font-size: 19px; } .is-over .oaw-ring { color: inherit; }
+  .oaw .oaw-start { height: 52px; padding: 0 22px; border-radius: 26px; box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent); font-size: 17px; font-weight: 650; }
+  @keyframes oaw-in { from { transform: scale(.7); opacity: 0; } }
+  /* the app */
+  .oaw-app { display: flex; flex-direction: column; padding: 6px 10px 12px; text-align: center; background: var(--bg); }
+  .oaw .oaw-back { align-self: flex-start; min-height: 40px; padding: 0 8px; color: var(--accent); font-size: 16px; font-weight: 650; }
+  .oaw-main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; } .oaw-main b { font-size: 60px; line-height: 60px; letter-spacing: -.04em; } .oaw-main b.is-far { font-size: 48px; } .oaw-main b, .oaw-pill b { white-space: nowrap; } .oaw-main b.is-words { white-space: normal; font-size: 21px; line-height: 25px; letter-spacing: 0; } .oaw-main span { font-size: 17px; line-height: 22px; }
+  .oaw-keys { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; } .oaw .oaw-keys button { height: 52px; border-radius: 26px; background: var(--surface-2); font-size: 18px; font-weight: 700; } .oaw .oaw-keys .main { background: var(--accent); color: var(--on-accent); }
+  /* all apps */
+  .oaw-apps { padding: 6px 10px 26px; overflow: hidden auto; scrollbar-width: none; background: var(--bg); } .oaw-apps::-webkit-scrollbar { display: none; }
+  .oaw-apps h2 { margin: 6px 8px 5px; font-size: 15px; line-height: 19px; } .oaw .oaw-apps .oaw-item { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 56px; margin-bottom: 6px; padding: 5px 12px 5px 8px; border-radius: 20px; background: var(--surface-2); text-align: left; }
+  .oaw-item .oaw-ring { width: 38px; height: 38px; } .oaw-item span { min-width: 0; } .oaw-item b, .oaw-item small { display: block; font-size: 17px; line-height: 21px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .oaw-item small { font-size: 15px; line-height: 19px; }
+  .oaw .oaw-item.is-on { background: color-mix(in srgb, var(--accent) 20%, var(--bg)); }
+  @media (prefers-reduced-motion: reduce) { .oaw * { animation: none !important; } }
+</style>
+<main class="oaw" id="oaw"><section class="oaw-page oaw-face" aria-label="Clock"><button class="oaw-time" data-do="apps"></button><div class="oaw-run"></div></section><section class="oaw-page oaw-app" hidden></section><section class="oaw-page oaw-apps" aria-label="Apps" hidden></section></main>
+<script>
+(() => {
+  const app = document.getElementById('oaw'), [face, one, apps] = app.children, runs = face.querySelector('.oaw-run');
+  const KIND = {
+    timer: { name: 'Timer', start: '1 min', icon: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4M9.5 2.5h5"/>' },
+    walk: { name: 'Walk', start: 'Start a walk', icon: '<circle cx="13.5" cy="4" r="1.6"/><path d="M12.5 8.5L11 14l3.2 2.8L15 21.5M11 14l-1.2 4-2.8 3.3M12.5 8.5l-4 2.2-.8 3M12.5 8.5l2.2 3 3.3.8"/>' },
+    music: { name: 'Music', start: 'Play', icon: '<path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>' },
+  };
+  const LONG = 'The Long Evening Orchestra: Slow Songs for a Rainy Sunday Afternoon';
+  let run = [{ kind: 'timer', len: 600, t: 272 }], where = 'face', cur = null, calm = 0, sig = '';
+  const two = (n) => String(n).padStart(2, '0'), ms = (s) => `${Math.floor(s / 60)}:${two(Math.floor(s) % 60)}`, say = (t) => { if (!hf.preview) hf.announce(t); };
+  const fig = (r) => r.over ? 'Time is up' : r.kind === 'timer' ? ms(Math.ceil(r.t)) : r.kind === 'walk' ? `${(r.t * .0014).toFixed(2)} km` : r.still ? 'Paused' : 'Playing';
+  const part = (r) => r.over ? 1 : r.kind === 'timer' ? r.t / r.len : r.kind === 'walk' ? Math.min(1, r.t * .0014 / 3) : (r.t % 240) / 240;
+  const mark = (r, k = r.kind) => `<span class="oaw-ring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19.5"/>${r ? '<circle cx="22" cy="22" r="19.5" pathLength="100" stroke-dasharray="100"/>' : ''}</svg><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true">${r?.still ? '<path d="M9 6v12M15 6v12"/>' : KIND[k].icon}</svg></span>`;
+  const label = (r) => `Back to ${KIND[r.kind].name}, ${r.over ? 'time is up' : fig(r)}${r.still ? ', paused' : ''}`;
+  /* the newest is written out, an older one keeps its icon. What is over always comes first */
+  const order = () => [...run].sort((a, b) => !!b.over - !!a.over || run.indexOf(b) - run.indexOf(a));
+  function draw(focus) {
+    face.hidden = where !== 'face'; one.hidden = where !== 'one'; apps.hidden = where !== 'apps';
+    runs.classList.toggle('is-two', run.length > 1);
+    runs.innerHTML = run.length ? order().slice(0, 2).map((r, i) => `<button class="oaw-pill ${i ? 'is-small' : ''} ${r.still ? 'is-still' : ''} ${r.over ? 'is-over' : ''}" data-open="${r.kind}">${mark(r)}<b></b></button>`).join('') : '<button class="oaw-start" data-do="apps">Start something</button>';
+    if (where === 'one') { const r = cur; one.innerHTML = `<button class="oaw-back" data-do="face">&lsaquo; Clock</button><div class="oaw-main"><b class="${r.kind === 'music' || r.over ? 'is-words' : r.kind === 'walk' ? 'is-far' : ''}"></b><span></span></div><div class="oaw-keys">${r.over ? '<button class="main" data-do="end">OK</button>' : `<button data-do="end">${r.kind === 'music' ? 'Stop' : 'End'}</button><button class="main" data-do="still">${r.still ? 'Go on' : 'Pause'}</button>`}</div>`; }
+    if (where === 'apps') apps.innerHTML = `<button class="oaw-back" data-do="face">&lsaquo; Clock</button>${run.length ? `<h2>Running now</h2>${order().map((r) => `<button class="oaw-item is-on" data-open="${r.kind}">${mark(r)}<span><b>${r.kind === 'music' ? LONG : KIND[r.kind].name}</b><small></small></span></button>`).join('')}` : ''}<h2>${run.length ? 'Start' : 'Nothing is running'}</h2>${Object.keys(KIND).filter((k) => !run.some((r) => r.kind === k)).map((k) => `<button class="oaw-item" data-start="${k}">${mark(null, k)}<span><b>${KIND[k].name}</b><small>${KIND[k].start}</small></span></button>`).join('')}`;
+    tick(); if (focus) (where === 'one' ? one : where === 'apps' ? apps : runs).querySelector('button').focus();
+  }
+  function tick() {
+    const d = new Date(), t = `${two(d.getHours())}:${two(d.getMinutes())}`, day = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+    if (sig !== t + day) { sig = t + day; face.firstElementChild.innerHTML = `<small>${day}</small>${t}`; face.firstElementChild.setAttribute('aria-label', `${t}. Open the apps`); }
+    app.querySelectorAll('[data-open]').forEach((b) => { const r = run.find((x) => x.kind === b.dataset.open); if (!r) return; (b.querySelector('small') || b.querySelector('b')).textContent = fig(r); if (b.matches('.oaw-pill')) b.setAttribute('aria-label', label(r)); b.querySelector('circle + circle').style.strokeDashoffset = 100 * (1 - part(r)); });
+    if (where === 'one' && cur) { one.querySelector('.oaw-main b').textContent = cur.over ? 'Time is up' : cur.kind === 'music' ? LONG : fig(cur); one.querySelector('.oaw-main span').textContent = cur.kind === 'timer' ? (cur.still ? 'Paused' : `${cur.len / 60} min timer`) : cur.kind === 'walk' ? (cur.still ? 'Paused' : ms(cur.t)) : fig(cur); }
+  }
+  setInterval(() => {
+    if (hf.paused) return;
+    for (const r of run) { if (r.still || r.over) continue; r.t += r.kind === 'timer' ? -.25 : .25; if (r.kind === 'timer' && r.t <= 0) { if (hf.preview) { r.t = 272; continue; } r.over = true; calm = performance.now() + 500; draw(one.contains(document.activeElement)); navigator.userActivation?.hasBeenActive && navigator.vibrate?.([200, 100, 200]); say('Time is up'); } }
+    tick();
+  }, 250);
+  function go(w, key) { where = w; calm = performance.now() + 300; draw(key); }
+  app.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || moved || (e.detail && performance.now() < calm)) return; const key = e.detail === 0, what = b.dataset.do;
+    if (b.dataset.open) { cur = run.find((r) => r.kind === b.dataset.open); go('one', key); }
+    else if (b.dataset.start) { const kind = b.dataset.start; cur = { kind, len: 60, t: kind === 'timer' ? 60 : 0 }; run.push(cur); go('one', key); say(`${KIND[kind].name} started`); }
+    else if (what === 'still') { cur.still = !cur.still; say(cur.still ? 'Paused' : 'Going on'); draw(); if (key) one.querySelector('.main').focus(); }
+    else if (what === 'end') { run = run.filter((r) => r !== cur); say(`${KIND[cur.kind].name} ended`); go('face', key); }
+    else go(what, key);
+  });
+  /* Escape stands for the crown button, a swipe right goes back */
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') go(where === 'face' ? 'apps' : 'face', true);
+    const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); const f = [...app.querySelectorAll('.oaw-page:not([hidden]) button')], i = f.indexOf(document.activeElement); f[Math.max(0, Math.min(f.length - 1, i + d))].focus(); }
+  });
+  addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); if (where === 'apps') apps.scrollTop += e.deltaY; }, { passive: false });
+  let g = null, moved = false;
+  app.addEventListener('pointerdown', (e) => { moved = false; g = { x: e.clientX, y: e.clientY, s: apps.scrollTop, mouse: e.pointerType === 'mouse' }; });
+  addEventListener('pointermove', (e) => { if (!g) return; if (Math.hypot(e.clientX - g.x, e.clientY - g.y) > 8) moved = true; if (moved && g.mouse && where === 'apps') apps.scrollTop = g.s - (e.clientY - g.y); });
+  addEventListener('pointerup', (e) => { if (g && where !== 'face' && e.clientX - g.x > 50 && Math.abs(e.clientY - g.y) < 40) go('face'); g = null; setTimeout(() => { moved = false; }, 0); }); addEventListener('pointercancel', () => { g = null; moved = false; });
+  draw();
+  if (hf.preview) setInterval(() => { if (hf.paused) return; cur = run[0]; go(where === 'face' ? 'one' : 'face'); }, 3000);
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

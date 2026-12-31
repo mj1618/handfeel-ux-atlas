@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio tuner in a car</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .rtc { flex: 1; min-height: 0; position: relative; overflow: hidden; background: var(--bg); color: var(--text); font: 24px/30px var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .rtc [hidden] { display: none !important; }
+  .rtc button { border: 0; margin: 0; padding: 0; min-width: 0; font: inherit; color: inherit; background: none; cursor: pointer; touch-action: manipulation; border-radius: 18px; } .rtc :is(button, [role=slider]):focus-visible { outline: 5px solid var(--text); outline-offset: 3px; } .rtc button:active { filter: brightness(.93); }
+  .rtc h1, .rtc p { margin: 0; }
+  .rtc button svg, .rtc-turn svg, .rtc-ic svg { width: 42px; height: 42px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+  .rtc { display: grid; grid-template-rows: 206px 76px minmax(0, 1fr); }
+  .rtc-now { display: grid; grid-template-columns: 132px minmax(0, 1fr) 132px 132px; align-items: center; gap: 16px; padding: 20px 20px 14px; background: linear-gradient(100deg, color-mix(in oklab, var(--c4) 30%, var(--surface)), var(--surface) 80%); } .rtc .rtc-now button { height: 132px; border-radius: 28px; background: color-mix(in srgb, var(--surface) 70%, transparent); box-shadow: inset 0 0 0 1px var(--border); display: grid; place-items: center; align-content: center; gap: 4px; font-size: 21px; line-height: 26px; font-weight: 700; } .rtc .rtc-now button svg { width: 50px; height: 50px; } .rtc-now [aria-pressed=true] svg, .rtc-st .is-star { fill: var(--c4) !important; }
+  .rtc-what { text-align: center; min-width: 0; } .rtc-what b { display: block; font-size: 72px; line-height: 74px; font-weight: 700; letter-spacing: -.03em; } .rtc-what b small { font-size: 28px; letter-spacing: 0; font-weight: 600; color: var(--text-muted); margin-left: 8px; } .rtc h1 { font-size: 32px; line-height: 38px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rtc h1.is-long { font-size: 26px; line-height: 30px; white-space: normal; } .rtc-what p { font-size: 23px; line-height: 30px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rtc-tabs { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 20px; background: var(--surface); border-block: 1px solid var(--border); } .rtc .rtc-tabs button { border-radius: 0; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 25px; font-weight: 650; color: var(--text-muted); } .rtc .rtc-tabs [aria-selected=true] { color: var(--text); box-shadow: inset 0 -6px var(--c4); } .rtc-tabs button:focus-visible { outline-offset: -5px; } .rtc-tabs svg { width: 34px; height: 34px; }
+  .rtc-view { min-height: 0; padding: 14px 20px 18px; }
+  .rtc-favs { height: 100%; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: 12px; } .rtc-ask { grid-template-rows: 32px repeat(2, minmax(0, 1fr)); gap: 9px 12px; } .rtc-ask p { grid-column: 1 / 4; font-weight: 650; text-align: center; }
+  .rtc .rtc-st { min-width: 0; padding: 4px 18px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); display: flex; align-items: center; gap: 14px; text-align: left; } .rtc-st > span { flex: 1; min-width: 0; } .rtc-st :is(b, small) { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rtc-st b { font-size: 27px; line-height: 33px; } .rtc-st small { font-size: 22px; line-height: 27px; color: var(--text-muted); } .rtc .rtc-st[aria-current=true] { background: var(--text); color: var(--bg); } .rtc-st[aria-current=true] small { color: inherit; } .rtc .rtc-st.is-free { background: none; box-shadow: none; border: 3px dashed var(--border); color: var(--text-muted); } .rtc .rtc-st svg { width: 32px; height: 32px; }
+  .rtc-list { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 12px; } .rtc-page { display: grid; grid-template: repeat(3, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); gap: 8px 12px; } .rtc-side { display: grid; grid-template-rows: 1fr auto 1fr; gap: 4px; text-align: center; font-size: 19px; font-weight: 600; color: var(--text-muted); } .rtc .rtc-side button { display: grid; place-items: center; background: var(--surface-2); color: var(--text); } .rtc-side button span { display: none; } .rtc .rtc-side [aria-disabled=true] { opacity: .4; cursor: default; }
+  .rtc-page.is-load i { border-radius: 18px; background: var(--surface-2); animation: rtc-load 1s infinite alternate; } @keyframes rtc-load { to { opacity: .4; } } .rtc-none { height: 100%; display: grid; justify-items: center; align-content: center; gap: 14px; text-align: center; font-size: 27px; } .rtc .rtc-none button { height: 84px; padding: 0 44px; border-radius: 42px; background: var(--accent); color: var(--on-accent); font-weight: 700; }
+  .rtc-dial { height: 100%; display: grid; grid-template-columns: 104px minmax(0, 1fr) 104px; gap: 16px; } .rtc .rtc-dial > button { background: var(--surface-2); display: grid; place-items: center; align-content: center; font-size: 21px; font-weight: 700; } .rtc-scale { position: relative; border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); touch-action: none; cursor: ew-resize; } .rtc .rtc-scale.is-grab { box-shadow: inset 0 0 0 5px var(--c4); } .rtc-scale > div { position: absolute; inset: 0 28px; } .rtc-scale i { position: absolute; bottom: 62px; width: 3px; height: 26px; margin-left: -1px; background: var(--border); } .rtc-scale i.is-st { width: 6px; margin-left: -3px; height: 64px; border-radius: 3px; background: var(--text-muted); } .rtc-scale em { position: absolute; bottom: 16px; width: 80px; margin-left: -40px; text-align: center; font: 600 24px/32px var(--font-ui); color: var(--text-muted); } .rtc-scale u { position: absolute; top: 16px; bottom: 54px; width: 10px; margin-left: -5px; border-radius: 5px; background: var(--bad); } .rtc-scale u::before { content: ""; position: absolute; left: -15px; top: -4px; width: 40px; height: 40px; border-radius: 50%; background: var(--bad); }
+  @media (prefers-reduced-motion: reduce) { .rtc-page.is-load i { animation: none; } }
+  @media (max-width: 760px) { .rtc { grid-template-rows: auto 76px minmax(0, 1fr); } .rtc-now { grid-template-columns: repeat(3, 1fr); } .rtc-what { grid-column: 1 / -1; grid-row: 1; } .rtc .rtc-now button { height: 84px; } .rtc-favs { grid-template: repeat(3, 1fr) / repeat(2, minmax(0, 1fr)); } .rtc-ask { grid-template-rows: auto repeat(3, 1fr); } .rtc-ask p { grid-column: 1 / 3; } .rtc-page { grid-template: repeat(6, 1fr) / 1fr; } .rtc .rtc-tabs button { font-size: 20px; } .rtc-tabs svg { display: none; } .rtc-dial { grid-template: 180px 84px / 1fr 1fr; } .rtc-scale { grid-area: 1 / 1 / 2 / 3; } .rtc-scale em:nth-of-type(even) { display: none; } }
+</style>
+<main class="rtc" id="rtc" aria-label="Radio">
+<section class="rtc-now" aria-label="Playing now"><button type="button" data-a="prev" aria-label="Previous station" id="rtc-prev"></button><div class="rtc-what"><b><span id="rtc-freq"></span><small>FM</small></b><h1 id="rtc-name"></h1><p id="rtc-song"></p></div><button type="button" data-a="next" aria-label="Next station" id="rtc-next"></button><button type="button" data-a="star" id="rtc-star"></button></section>
+  <div class="rtc-tabs" id="rtc-tabs" role="tablist" aria-label="Find a station"></div><section class="rtc-view" id="rtc-view"></section>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('rtc'), $ = (i) => document.getElementById('rtc-' + i), svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  /* Draw only what changed, and keep the marked button marked. */
+  const drawn = new WeakMap();
+  function put(el, h) { if (drawn.get(el) === h) return; drawn.set(el, h); const a = document.activeElement, f = el.contains(a) && a.dataset.a, seen = f && a.matches(':focus-visible'); el.innerHTML = h; if (f) el.querySelector(`[data-a="${f}"]`)?.focus({ preventScroll: true, focusVisible: seen }); }
+  /* The knob goes from button to button. Touching the screen puts it away. */
+  let knob = false, turned = 0;
+  const ring = (b) => b?.focus({ preventScroll: true, focusVisible: true }), all = () => [...app.querySelectorAll('button, [role=slider]')].filter((b) => b.getClientRects().length && (b.ariaDisabled !== 'true' || b === document.activeElement));
+  const first = () => app.querySelector('.is-first') || all()[0], mark = () => { if (knob && !app.contains(document.activeElement)) ring(first()); };
+  function move(d) { knob = true; const l = all(), k = l.indexOf(document.activeElement); ring(k < 0 ? first() : l[Math.max(0, Math.min(l.length - 1, k + d))]); }
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY; if (Math.abs(turned) >= 40) { const d = Math.sign(turned); turned = 0; if (!grab(d)) move(d); } }, { passive: false });
+  addEventListener('keydown', (e) => { if (e.defaultPrevented || e.target.closest?.('.ways')) return; const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') { knob = true; if (document.activeElement === document.body) { e.preventDefault(); move(0); } } else if (d) { e.preventDefault(); if (!grab(d, e.key)) move(d); } else if (e.key === 'Escape') back(); });
+  /* One thing at a time can be waiting to happen. It stands still while the page is hidden. */
+  let left = 0, then = null, t0 = performance.now(); const wait = (ms = 0, fn = null) => { left = ms; then = fn; };
+  setInterval(() => { const n = performance.now(), dt = hf.paused ? 0 : Math.min(500, n - t0); t0 = n; if (dt) tick(dt); if (!then) return; left -= dt; if (left <= 0) { const f = then; then = null; f(); } }, 100);
+  /* In a gallery card it plays by itself. */
+  function loop(ms, seq) { if (!hf.preview || hf.reducedMotion) return; let k = 0; setInterval(() => { if (!hf.paused) seq[k++ % seq.length](); }, ms); }
+  app.addEventListener('click', (e) => { const x = e.target.closest('[data-a]'); if (x && x.ariaDisabled !== 'true') { act(x.dataset.a); mark(); } });
+  const IC = { prev: '<path d="M18 6v12l-8-6zM7 6v12"/>', next: '<path d="M6 6v12l8-6zM17 6v12"/>', star: '<path d="m12 4 2.500 5.200 5.700.8-4.100 4 1 5.700-5.100-2.700-5.100 2.700 1-5.700-4.100-4 5.700-.8z"/>', list: '<path d="M4 6h16M4 12h16M4 18h16"/>', dial: '<path d="M4 17V9M8 17v-4M12 19V6M16 17v-4M20 17V9"/>', up: '<path d="m5 15 7-7 7 7"/>', down: '<path d="m5 9 7 7 7-7"/>', plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>' };
+  const b = (a, ic, label, c = '', more = '') => `<button type="button" data-a="${a}" class="${c}" ${more}>${ic ? svg(IC[ic]) : ''}<span>${label}</span></button>`;
+  /* Frequencies are kept in tenths, so 98.4 is 984. */
+  const LOW = 875, HIGH = 1080, ST = [[883, 'City Radio', 'Morning show'], [891, 'Classic FM', 'Piano Concerto No. 2'], [904, 'News Live', 'Headlines at ten'], [917, 'Radio One', 'Top 40'], [932, 'Rock Station', 'Guitar hour'], [945, 'Jazz 94', 'Late Train, The Quartet'], [958, 'Sports Talk', 'Match preview'], [971, 'The Northern Coast and Highlands Community Radio', 'Local events'], [984, 'Smooth FM', 'Golden Hour, The Lanterns'], [997, 'Talk Radio', 'Your calls'], [1012, 'Dance FM', 'Weekend mix'], [1026, 'Oldies 102', 'Hits of the 70s'], [1043, 'Campus Radio', 'New bands'], [1061, 'Country 106', 'Long Road Home']];
+  const S = { f: 984, tab: 'favs', page: 0, favs: [984, 904, 883, 971, 1012, null], ask: false, look: '', tries: 0, grab: false }; let song = '';
+  const st = (f) => ST.find((x) => x[0] === f), mhz = (f) => (f / 10).toFixed(1), name = (f) => st(f)?.[1] || `${mhz(f)} FM`;
+  const tile = (a, f, star) => `<button type="button" class="rtc-st" data-a="${a}" aria-current="${!S.ask && f === S.f}"><span><b>${name(f)}</b><small>${mhz(f)}</small></span>${star ? svg(IC.star).replace('<svg', '<svg class="is-star"') : ''}</button>`;
+  function draw() {
+    const x = st(S.f), kept = S.favs.includes(S.f); $('freq').textContent = mhz(S.f); $('name').textContent = x ? x[1] : 'No station here'; $('name').classList.toggle('is-long', !!x && x[1].length > 28); $('song').textContent = song || (x ? x[2] : 'Next finds the nearest one');
+    put($('prev'), svg(IC.prev) + 'Previous'); put($('next'), svg(IC.next) + 'Next'); put($('star'), svg(IC.star) + (kept ? 'Saved' : 'Save')); $('star').setAttribute('aria-pressed', kept);
+    put($('tabs'), [['favs', 'star', 'Favourites'], ['list', 'list', 'All stations'], ['dial', 'dial', 'Dial']].map(([k, i, n]) => b('tab-' + k, i, n, '', `role="tab" aria-selected="${S.tab === k}"`)).join(''));
+    if (S.tab === 'favs') put($('view'), `<div class="rtc-favs ${S.ask ? 'rtc-ask' : ''}">${S.ask ? `<p>All six are taken. Which one should ${mhz(S.f)} replace?</p>` : ''}${S.favs.map((f, i) => f ? tile('fav' + i, f) : `<button type="button" class="rtc-st is-free" data-a="fav${i}">${svg(IC.plus)}<span><b>${kept ? 'Free' : `Save ${mhz(S.f)}`}</b></span></button>`).join('')}</div>`);
+    else if (S.tab === 'list') {
+      const cells = [...ST.map((x) => x[0]), 'look'], pages = Math.ceil(cells.length / 6);
+      put($('view'), S.look === 'load' ? `<div class="rtc-list" aria-busy="true"><div class="rtc-page is-load">${'<i></i>'.repeat(6)}</div><div class="rtc-side"><b></b><span>…</span><b></b></div></div>` : S.look === 'none' ? `<div class="rtc-none"><p>No stations found. Are you in a tunnel?<br>Your favourites are still saved.</p>${b('look', '', 'Search again', 'is-first')}</div>` : `<div class="rtc-list"><div class="rtc-page">${cells.slice(S.page * 6, S.page * 6 + 6).map((f) => f === 'look' ? `<button type="button" class="rtc-st is-free" data-a="look"><span><b>Search again</b></span></button>` : tile('go' + f, f, S.favs.includes(f))).join('')}</div><div class="rtc-side">${b('up', 'up', '', '', `aria-label="Page up" aria-disabled="${!S.page}"`)}<p>${S.page + 1} of ${pages}</p>${b('down', 'down', '', '', `aria-label="Page down" aria-disabled="${S.page >= pages - 1}"`)}</div></div>`);
+    } else {
+      const at = (f) => `left:${((f - LOW) / (HIGH - LOW) * 100).toFixed(2)}%`;
+      put($('view'), `<div class="rtc-dial">${b('minus', 'minus', '0.1', '', 'aria-label="Down 0.1"')}<div class="rtc-scale is-first" id="rtc-scale" role="slider" tabindex="0" aria-label="Frequency" aria-valuemin="87.5" aria-valuemax="108"><div>${Array.from({ length: 21 }, (_, i) => `<i style="${at(880 + i * 10)}"></i>`).join('')}${ST.map((x) => `<i class="is-st" style="${at(x[0])}"></i>`).join('')}${[88, 92, 96, 100, 104, 108].map((n) => `<em style="${at(n * 10)}">${n}</em>`).join('')}<u id="rtc-u"></u></div></div>${b('plus', 'plus', '0.1', '', 'aria-label="Up 0.1"')}</div>`);
+      $('u').style.cssText = at(S.f); $('scale').setAttribute('aria-valuenow', mhz(S.f)); $('scale').setAttribute('aria-valuetext', `${mhz(S.f)}, ${x ? x[1] : 'no station'}`); $('scale').classList.toggle('is-grab', S.grab);
+    }
+  }
+  const tune = (f, say = true) => { S.f = Math.max(LOW, Math.min(HIGH, f)); song = ''; S.ask = false; draw(); if (say) hf.announce(st(S.f) ? `${name(S.f)}, ${mhz(S.f)}` : `${mhz(S.f)}, no station here`); };
+  const seek = (d) => { const l = ST.map((x) => x[0]), n = d > 0 ? l.find((f) => f > S.f) ?? l[0] : l.findLast((f) => f < S.f) ?? l.at(-1); tune(n); if (S.tab === 'list') { S.page = Math.floor(l.indexOf(n) / 6); draw(); } };
+  /* The knob turns the dial after a press on it. Left and right always do. */
+  function grab(d, key = '') { if (document.activeElement?.id !== 'rtc-scale' || !(S.grab || /Left|Right/.test(key))) return false; tune(S.f + (key === 'ArrowUp' ? 1 : key === 'ArrowDown' ? -1 : d)); return true; }
+  function save(i) { S.favs[i] = S.f; S.ask = false; song = 'Saved to your favourites'; draw(); hf.announce(`${name(S.f)} saved`); }
+  function look() { S.look = 'load'; draw(); hf.announce('Looking for stations'); wait(2200, () => { S.look = S.tries++ % 2 ? '' : 'none'; S.page = 0; draw(); mark(); hf.announce(S.look ? 'No stations found' : `${ST.length} stations found`); }); }
+  function act(a) {
+    if (a === 'prev' || a === 'next') seek(a === 'next' ? 1 : -1); else if (a === 'minus' || a === 'plus') tune(S.f + (a === 'plus' ? 1 : -1));
+    else if (a === 'star') { const i = S.favs.indexOf(S.f), free = S.favs.indexOf(null); if (S.ask) { S.ask = false; draw(); } else if (i >= 0) { S.favs[i] = null; song = 'No longer saved'; draw(); hf.announce('Removed from favourites'); } else if (free >= 0) save(free); else { S.ask = true; S.tab = 'favs'; draw(); hf.announce('All six are taken. Which one should it replace?'); } }
+    else if (a.startsWith('fav')) { const i = +a[3]; if (S.ask) save(i); else if (S.favs[i]) tune(S.favs[i]); else if (!S.favs.includes(S.f)) save(i); }
+    else if (a.startsWith('go')) tune(+a.slice(2)); else if (a.startsWith('tab-')) { S.tab = a.slice(4); S.ask = S.grab = false; if (S.tab === 'list') S.page = Math.max(0, Math.floor(ST.findIndex((x) => x[0] === S.f) / 6)); draw(); } else if (a === 'up') { S.page--; draw(); } else if (a === 'down') { S.page++; draw(); } else if (a === 'look') look();
+  }
+  function back() { if (S.grab) S.grab = false; else if (S.ask) S.ask = false; else S.tab = 'favs'; draw(); }
+  function tick() {}
+  /* Drag anywhere on the scale. Let go near a station and it catches. */
+  let drag = false, was = 0; const place = (e) => { const r = $('scale').firstElementChild.getBoundingClientRect(); tune(Math.round(LOW + (e.clientX - r.left) / r.width * (HIGH - LOW)), false); };
+  const near = () => { const n = ST.map((x) => x[0]).sort((a, c) => Math.abs(a - S.f) - Math.abs(c - S.f))[0]; tune(Math.abs(n - S.f) <= 4 ? n : S.f); };
+  app.addEventListener('pointerdown', (e) => { const x = e.target.closest('#rtc-scale'); if (!x || e.button) return; drag = true; was = S.f; x.setPointerCapture(e.pointerId); place(e); });
+  app.addEventListener('pointermove', (e) => { if (drag) place(e); }); app.addEventListener('pointerup', () => { if (drag) { drag = false; near(); } }); app.addEventListener('pointercancel', () => { if (drag) { drag = false; tune(was); } });
+  app.addEventListener('keydown', (e) => { if (e.target.id === 'rtc-scale' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); S.grab = !S.grab; draw(); hf.announce(S.grab ? 'Turn to tune, press when done' : 'Done'); } });
+  hf.on('voice', (x) => { const w = x.toLowerCase(), n = w.match(/(\d{2,3})(?:[.,]| point )(\d)/), hit = ST.find((s) => w.includes(s[1].toLowerCase())); if (hit) tune(hit[0]); else if (n) tune(+n[1] * 10 + +n[2]); else if (/next/.test(w)) seek(1); else if (/previous|back/.test(w)) seek(-1); else if (/save/.test(w)) { if (!S.favs.includes(S.f)) act('star'); } else hf.announce('I did not get that. Nothing changed'); });
+  draw(); loop(2000, [() => act('next'), () => act('fav1'), () => act('tab-list'), () => act('go917'), () => act('tab-dial'), () => act('next'), () => act('tab-favs'), () => act('fav0')]);
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

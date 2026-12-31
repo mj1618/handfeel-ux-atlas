@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiosk meal builder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Not part of the piece: which of the two ways the kiosk uses. */
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  .way { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 8px; background: var(--surface-2); border-top: 2px dashed var(--text-muted); font-size: 20px; }
+  .way button { min-height: 60px; padding: 0 24px; border: 2px solid var(--border); border-radius: 12px; background: var(--surface); font-weight: 600; cursor: pointer; } .way button[aria-pressed=true] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  html[data-preview] .way { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .kmb { position: relative; min-height: 0; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .kmb h1, .kmb h2, .kmb p { margin: 0; } .kmb h1:focus { outline: 0; } .kmb [hidden] { display: none !important; }
+  .kmb button { border: 0; background: var(--surface); color: var(--text); font-weight: 700; cursor: pointer; touch-action: manipulation; } .kmb button:focus-visible { outline: 6px solid var(--accent); outline-offset: 3px; }
+  .kmb svg { display: block; }
+
+  /* The tray: what the meal is made of so far. Each part is also the way back to its question. */
+  .kmb-tray { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 18px 28px 16px; background: var(--surface); border-bottom: 2px solid var(--border); }
+  .kmb-tray button { display: grid; justify-items: center; align-content: start; gap: 6px; min-height: 142px; padding: 8px 4px; border-radius: 18px; font-size: 21px; line-height: 25px; font-weight: 600; } .kmb-tray button[aria-disabled=true] { cursor: default; color: var(--text-muted); }
+  .kmb-tray i { display: grid; place-items: center; width: 78px; height: 78px; border-radius: 50%; border: 3px dashed var(--text-muted); font-style: normal; font-size: 32px; font-weight: 700; } .kmb-tray svg { width: 54px; }
+  .kmb-tray .is-set i { border: 0; background: var(--surface-2); } .kmb-tray [aria-current] { background: var(--accent); color: var(--on-accent); } .kmb-tray [aria-current] i { border-color: currentColor; } .kmb-tray [aria-current].is-set i { background: var(--surface); color: var(--text); }
+
+  .kmb-tray { grid-row: 1; } .kmb-foot { grid-row: 3; }
+  .kmb-body { grid-row: 2; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 22px; padding: 28px 32px 20px; }
+  .kmb h1 { font-size: 50px; line-height: 58px; font-weight: 800; letter-spacing: -.02em; } .kmb h2 { font-size: 27px; line-height: 34px; font-weight: 700; }
+  .kmb-grid { flex: 1; min-height: 0; display: grid; gap: 16px; max-height: 660px; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+  .kmb-grid button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 60px; padding: 14px 10px; border-radius: 24px; box-shadow: inset 0 0 0 2px var(--border); font-size: 28px; line-height: 33px; text-align: center; }
+  .kmb-grid svg { flex: 0 1 190px; height: 0; min-height: 0; width: 190px; max-width: 100%; } .kmb-grid small { font-size: 24px; line-height: 30px; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .kmb-grid button:active { background: var(--surface-2); } .kmb-grid [aria-pressed=true] { box-shadow: inset 0 0 0 6px var(--accent); }
+  .kmb-grid [aria-pressed=true]::after { content: "✓"; position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 25px; line-height: 40px; }
+  .kmb-grid [aria-disabled=true] { background: transparent; color: var(--text-muted); cursor: default; } .kmb-grid [aria-disabled=true] svg { opacity: .3; filter: grayscale(1); }
+  .kmb-size { grid-auto-flow: row; --n: 1; } .kmb-size button { flex-direction: row; justify-content: flex-start; gap: 28px; padding: 10px 32px; font-size: 38px; line-height: 44px; text-align: left; } .kmb-size svg { flex: 0 0 236px; height: 100px; } .kmb-size small { display: block; font-size: 30px; line-height: 38px; } .kmb-size [aria-pressed=true]::after { text-align: center; }
+
+  /* Changes: what is in it is on until it is taken off. */
+  .kmb-in { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .kmb-in button { display: flex; align-items: center; gap: 16px; min-height: 84px; padding: 8px 22px; border-radius: 18px; box-shadow: inset 0 0 0 2px var(--border); font-size: 26px; line-height: 31px; text-align: left; } .kmb-in span { flex: 1; } .kmb-in em { font-style: normal; font-weight: 600; color: var(--text-muted); font-size: 24px; }
+  .kmb-in button::before { content: ""; flex: none; width: 40px; height: 40px; border-radius: 10px; box-shadow: inset 0 0 0 3px var(--text-muted); font-size: 28px; line-height: 40px; text-align: center; } .kmb-in [aria-checked=true]::before { content: "✓"; background: var(--accent); color: var(--on-accent); box-shadow: none; }
+  .kmb-in .is-off span { text-decoration: line-through; text-decoration-thickness: 3px; color: var(--text-muted); }
+
+  .kmb-foot { display: flex; align-items: center; gap: 18px; padding: 16px 32px 26px; border-top: 2px solid var(--border); background: var(--surface); } .kmb-foot button { min-height: 100px; padding: 0 34px; border-radius: 22px; background: var(--surface-2); font-size: 29px; } .kmb-foot .is-main { flex: 1; background: var(--accent); color: var(--on-accent); font-size: 34px; }
+  .kmb-foot .is-main[aria-disabled=true] { background: var(--surface-2); box-shadow: inset 0 0 0 3px var(--border); } .kmb-foot p { margin-left: auto; text-align: right; font-size: 24px; line-height: 30px; color: var(--text-muted); } .kmb-foot p b { display: block; font-size: 46px; line-height: 50px; color: var(--text); font-variant-numeric: tabular-nums; }
+
+  /* All on one page */
+  .is-page .kmb-tray { display: none; } .is-page .kmb-body { gap: 8px; padding: 16px 32px 12px; } .is-page h1 { font-size: 40px; line-height: 46px; } .is-page .kmb-grid { flex: none; grid-auto-rows: 136px; gap: 10px; }
+  .is-page .kmb-grid button { padding: 8px 6px; font-size: 21px; line-height: 25px; border-radius: 18px; gap: 2px; } .is-page .kmb-grid svg { flex: 0 1 74px; width: 100px; } .is-page .kmb-grid small { font-size: 20px; line-height: 24px; } .is-page .kmb-size { --n: 3; } .is-page .kmb-size button { flex-direction: column; justify-content: center; text-align: center; } .is-page .kmb-size svg { width: 130px; } .is-page .kmb-size span { display: grid; }
+  .is-page .kmb-drink { grid-auto-rows: 130px; } .is-page .is-miss { color: var(--bad); } .kmb-more { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 70px; margin-top: 4px; padding: 6px 24px; border-radius: 18px; box-shadow: inset 0 0 0 2px var(--border); font-size: 24px; text-align: left; }
+
+  .kmb-end { flex: 1; display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; } .kmb-end svg { width: 420px; } .kmb-end p { max-width: 600px; font-size: 30px; line-height: 40px; text-wrap: balance; }
+  .kmb-body.is-in > * { animation: kmb-in var(--dur-2) var(--ease-out); } @keyframes kmb-in { from { opacity: 0; transform: translateX(28px); } }
+  @media (prefers-reduced-motion: reduce) { .kmb * { animation: none !important; } }
+</style>
+<main class="kmb" id="kmb"><nav class="kmb-tray" id="kmb-tray" aria-label="Your meal so far"></nav><div class="kmb-body" id="kmb-body"></div><div class="kmb-foot" id="kmb-foot"></div></main>
+<script>
+(() => {
+  const root = document.getElementById('kmb'), $ = (i) => document.getElementById('kmb-' + i), usd = (n) => '$' + n.toFixed(2);
+  /* Pictures, drawn on a 100 by 100 field. Food keeps its own colours in every theme. */
+  const cup = (c) => `<path d="M58 6 53 26" stroke="#d9534a" stroke-width="5" stroke-linecap="round"/><path d="M28 30h44l-6 62H34z" fill="${c}"/><path d="M30 50h40l-2 22H32z" fill="#fff" opacity=".75"/><rect x="24" y="22" width="52" height="10" rx="4" fill="#f3efe8" stroke="#b9b0a2" stroke-width="1.500"/>`;
+  const sticks = (c, d) => `<g fill="${c}" stroke="${d}" stroke-width="1.500">${[[24, 22, -8], [34, 12, -4], [44, 20, 2], [53, 9, 0], [62, 18, 4], [71, 24, 9]].map(([x, y, r]) => `<rect x="${x}" y="${y}" width="9" height="50" rx="2" transform="rotate(${r} ${x} 60)"/>`).join('')}</g><path d="M20 46q30 14 60 0l-8 46H28z" fill="#cf4436"/><path d="M34 62h32" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/>`;
+  const PIC = {
+    burger: '<path d="M12 44q2-30 38-30t38 30z" fill="#d9964a"/><g fill="#fbe6bd"><ellipse cx="36" cy="27" rx="3" ry="2"/><ellipse cx="52" cy="22" rx="3" ry="2"/><ellipse cx="66" cy="30" rx="3" ry="2"/></g><path d="M9 47q7 9 14 2t14 2 14 0 14 0 14 0 12-4v-4H9z" fill="#6fa443"/><rect x="12" y="55" width="76" height="14" rx="7" fill="#6b3b22"/><path d="M14 54h72L70 66 58 54z" fill="#f3b732"/><path d="M12 72h76v6q0 10-10 10H22q-10 0-10-10z" fill="#d9964a"/>',
+    fries: sticks('#f4c64f', '#c9952a'), sweet: sticks('#ec8a3a', '#b85f1c'), rings: '<g fill="none" stroke="#8d5519" stroke-width="17"><circle cx="34" cy="60" r="20"/><circle cx="67" cy="62" r="19"/><circle cx="50" cy="33" r="19"/></g><g fill="none" stroke="#dc9a45" stroke-width="13"><circle cx="34" cy="60" r="20"/><circle cx="67" cy="62" r="19"/><circle cx="50" cy="33" r="19"/></g>',
+    salad: '<g fill="#6fa443"><circle cx="30" cy="42" r="15"/><circle cx="70" cy="42" r="15"/></g><circle cx="50" cy="34" r="17" fill="#8cc15a"/><circle cx="36" cy="38" r="8" fill="#d9483b"/><circle cx="64" cy="36" r="8" fill="#d9483b"/><path d="M10 48h80q-4 40-28 40H38Q14 88 10 48z" fill="#f3efe8" stroke="#b9b0a2" stroke-width="2"/>',
+    cola: cup('#5a2a1c'), zero: cup('#2e2e33'), lemon: cup('#eed34a'), orange: cup('#ee8b2d'), shake: cup('#e79ab2'), water: '<path d="M42 8h16v10l8 14v54q0 6-6 6H40q-6 0-6-6V32l8-14z" fill="#a9d5ec" stroke="#5d9dbf" stroke-width="2"/><rect x="40" y="5" width="20" height="9" rx="2" fill="#2f7ba6"/><path d="M34 44h32v22H34z" fill="#fff"/>'
+  };
+  const pic = (n, big) => n === 'one' || n === 'meal' ? `<svg viewBox="0 0 240 100" aria-hidden="true"><g transform="translate(${n === 'one' ? 70 : 0} 0)">${PIC.burger}</g>${n === 'meal' ? `<g transform="translate(${big ? 88 : 98} ${big ? 0 : 20}) scale(${big ? 1 : .78})">${PIC.fries}</g><g transform="translate(${big ? 160 : 166} ${big ? 0 : 20}) scale(${big ? 1 : .78})">${PIC.cola}</g>` : ''}</svg>` : `<svg viewBox="0 0 100 100" aria-hidden="true">${PIC[n]}</svg>`;
+
+  const SIZE = [['one', 'Just the burger', 7.9], ['regular', 'Regular meal', 11.4], ['large', 'Large meal', 12.9]];
+  const SIDE = [['fries', 'Fries', 0], ['sweet', 'Sweet potato fries', .8], ['rings', 'Onion rings', .5, 1], ['salad', 'Side salad', 0]];
+  const DRINK = [['cola', 'Cola', 0], ['zero', 'Cola zero', 0], ['lemon', 'Lemonade', 0], ['orange', 'Orange juice', .6], ['water', 'Water', 0], ['shake', 'Strawberry shake', 1.5]];
+  const IN = ['Onions', 'Pickles', 'Tomato', 'Cheese', 'Lettuce', 'Burger sauce'], ADD = [['Bacon', 1.5], ['Second patty', 2.5]];
+  const STEPS = ['size', 'side', 'drink', 'changes'], ASK = { size: 'Make it a meal?', side: 'Which side?', drink: 'Which drink?', changes: 'Any changes to the burger?' };
+  let m, at = 'size', page = false, sheet = false, busy = 0, missed = '', swapped = -1e9;
+  const fresh = () => { m = { size: '', side: '', drink: '', off: [], add: [] }; at = 'size'; sheet = false; missed = ''; };
+  const one = () => m.size === 'one', of = (l, id) => l.find((x) => x[0] === id), needs = () => STEPS.slice(0, 3).filter((s) => !m[s] && !(one() && s !== 'size'));
+  const total = () => (of(SIZE, m.size)?.[2] || 0) + (one() ? 0 : (of(SIDE, m.side)?.[2] || 0) + (of(DRINK, m.drink)?.[2] || 0)) + m.add.reduce((s, a) => s + of(ADD, a)[1], 0);
+  const changes = () => [...m.off.map((o) => 'no ' + o.toLowerCase()), ...m.add.map((a) => 'add ' + a.toLowerCase())];
+
+  const tile = (g, [id, name, price, out]) => `<button type="button" data-g="${g}" data-v="${id}" aria-pressed="${m[g] === id}" ${out ? 'aria-disabled="true"' : ''}>${pic(g === 'size' ? (id === 'one' ? 'one' : 'meal') : id, id === 'large')}<span>${name}${g === 'size' ? `<small>${usd(price)}</small>` : ''}</span>${g !== 'size' && (out || price) ? `<small>${out ? 'Sold out' : '+' + usd(price)}</small>` : ''}</button>`;
+  const grid = (g) => `<div class="kmb-grid kmb-${g}" role="group" aria-label="${ASK[g]}" style="${page ? { side: '--n:4', drink: '--n:3' }[g] || '' : g === 'drink' ? '--n:2' : ''}">${{ size: SIZE, side: SIDE, drink: DRINK }[g].map((o) => tile(g, o)).join('')}</div>`;
+  const box = (n, on, price) => `<button type="button" role="checkbox" data-c="${n}" aria-checked="${on}" class="${price || on ? '' : 'is-off'}"><span>${n}</span>${price ? `<em>+${usd(price)}</em>` : on ? '' : '<em>Without</em>'}</button>`;
+  const boxes = () => `<h2>Touch what you do not want</h2><div class="kmb-in">${IN.map((n) => box(n, !m.off.includes(n))).join('')}</div><h2>Add more</h2><div class="kmb-in">${ADD.map(([n, p]) => box(n, m.add.includes(n), p)).join('')}</div>`;
+
+  function draw(move) {
+    const ask = page ? (at === 'end' ? 'end' : sheet ? 'changes' : 'page') : at, foot = (back, main) => { $('foot').innerHTML = (back ? `<button type="button" data-a="back">Back</button>` : '') + main; };
+    root.classList.toggle('is-page', ask === 'page'); $('foot').hidden = false; $('tray').hidden = page || ask === 'end';
+    const part = (s, name, inner, set) => { const open = s === 'changes' ? !needs().length : s === 'size' || (m.size && !(one())); return `<button type="button" data-t="${s}" class="${set ? 'is-set' : ''}" ${at === s ? 'aria-current="step"' : ''} ${open ? '' : 'aria-disabled="true"'}><i>${inner}</i><span>${name}</span></button>`; };
+    $('tray').innerHTML = part('size', m.size ? { one: 'Burger only', regular: 'Regular', large: 'Large' }[m.size] : 'Size', m.size ? pic('burger') : 1, m.size) + ['side', 'drink'].map((s, i) => { const o = !one() && of(s === 'side' ? SIDE : DRINK, m[s]); return part(s, one() ? `No ${s}` : o ? o[1] : ['Side', 'Drink'][i], one() ? '–' : o ? pic(o[0]) : i + 2, o); }).join('') + part('changes', changes().length ? `${changes().length} ${changes().length > 1 ? 'changes' : 'change'}` : 'Changes', changes().length ? '✓' : 4, changes().length);
+    const sum = `<p>${m.size ? 'So far' : 'Meal from'}<b>${usd(m.size ? total() : 11.4)}</b></p>`, buy = `<button type="button" class="is-main" data-a="add">Add to order&ensp;${usd(total())}</button>`;
+    if (ask === 'end') {
+      $('body').innerHTML = `<div class="kmb-end">${pic(one() ? 'one' : 'meal', m.size === 'large')}<h1 tabindex="-1">Added to your order</h1><p><b>${one() ? 'Cheeseburger' : `${m.size === 'large' ? 'Large' : 'Regular'} cheeseburger meal`}</b><br>${[...(one() ? [] : [of(SIDE, m.side)[1], of(DRINK, m.drink)[1]]), ...changes()].join(', ') || 'As it comes'}</p></div>`;
+      $('foot').innerHTML = '<button type="button" data-a="edit">Change it</button><button type="button" class="is-main" data-a="more">Order something else</button>';
+    } else if (ask === 'page') {
+      const h = (g, t) => `<h2 class="${missed === g ? 'is-miss' : ''}" id="kmb-s-${g}">${t}${missed === g ? ': please choose one' : ''}</h2>`;
+      $('body').innerHTML = `<h1 tabindex="-1">Cheeseburger</h1>${h('size', 'Meal or burger')}${grid('size')}${one() ? '' : h('side', 'Side') + grid('side') + h('drink', 'Drink') + grid('drink')}<button type="button" class="kmb-more" data-a="sheet"><span>${changes().length ? 'With ' + changes().join(', ') : 'Take something off or add bacon'}</span><span>Change</span></button>`;
+      $('foot').innerHTML = needs().length ? `<button type="button" class="is-main" data-a="miss">Choose a ${needs()[0]}</button>` : buy;
+    } else if (ask === 'changes') { $('body').innerHTML = `<h1 tabindex="-1">${ASK.changes}</h1>${boxes()}`; foot(true, page ? '<button type="button" class="is-main" data-a="back">Done</button>' : buy); }
+    else { $('body').innerHTML = `<h1 tabindex="-1">${ASK[ask]}</h1>${grid(ask)}`; foot(ask !== 'size', sum); }
+    $('body').classList.toggle('is-in', !!move);
+    if (move) { swapped = performance.now(); $('body').scrollTop = 0; const h = $('body').querySelector('h1'); if (!hf.preview) h.focus({ preventScroll: true }); hf.announce(h.textContent); }
+  }
+  const go = (s) => { at = s; draw(true); };
+  function choose(g, v) {
+    m[g] = v; if (missed === g) missed = '';
+    if (page) { draw(); again(`[data-v="${v}"]`); return hf.announce(`${usd(total())}`); }
+    draw(); clearTimeout(busy); /* the tick is seen before the next question comes */
+    busy = setTimeout(() => { busy = 0; go(needs()[0] || 'changes'); }, 260);
+  }
+  let key = false; const again = (q) => { if (!hf.preview) root.querySelector(q)?.focus({ preventScroll: true, focusVisible: key }); };
+  const back = () => { if (sheet) { sheet = false; draw(true); } else if (at === 'end') go('changes'); else if (!page && at !== 'size') go(one() ? 'size' : STEPS[STEPS.indexOf(at) - 1]); };
+  const ACT = { back, add: () => go('end'), more: () => { fresh(); draw(true); }, edit: () => { at = 'changes'; draw(true); }, sheet: () => { sheet = true; draw(true); }, miss: () => { missed = needs()[0]; draw(); $('s-' + missed).scrollIntoView({ block: 'nearest' }); hf.announce(`Please choose a ${missed}`); again('[data-a=miss]'); } };
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || busy) return; key = !e.detail; const d = b.dataset;
+    if (e.detail && performance.now() - swapped < 400) return; /* the second half of a double press */
+    if (b.getAttribute('aria-disabled') === 'true') return;
+    if (d.g) return choose(d.g, d.v); if (d.t) return d.t !== at && go(d.t); if (d.a) return ACT[d.a]();
+    const l = of(ADD, d.c) ? m.add : m.off, i = l.indexOf(d.c); i < 0 ? l.push(d.c) : l.splice(i, 1); const y = $('body').scrollTop; draw(); $('body').scrollTop = y; again(`[data-c="${d.c}"]`); hf.announce(`${d.c} ${root.querySelector(`[data-c="${d.c}"]`).ariaChecked === 'true' ? 'on' : 'off'}, ${usd(total())}`);
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') return back();
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!step || !root.contains(document.activeElement)) return;
+    const l = [...$('body').querySelectorAll('button')]; if (!l.length) return; e.preventDefault(); const i = l.indexOf(document.activeElement); l[i < 0 ? 0 : (i + step + l.length) % l.length].focus();
+  });
+  window.kmb = { page(on) { page = on; sheet = false; if (at !== 'end') at = 'size'; draw(true); } };
+  fresh(); draw(); swapped = -1e9;
+
+  if (hf.preview) {
+    choose('size', 'large'); clearTimeout(busy); busy = 0; go('side'); let i = 0, t; const plan = [() => choose('side', 'fries'), () => choose('drink', 'lemon'), () => {}, () => go('end'), () => { fresh(); choose('size', 'large'); }];
+    const run = () => { clearInterval(t); t = setInterval(() => plan[i++ % plan.length](), 2600); }; hf.on('pause', () => clearInterval(t)); hf.on('resume', run); if (!hf.reducedMotion && !hf.paused) run();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="way" role="group" aria-label="How the kiosk asks"><button type="button" aria-pressed="true">Step by step</button><button type="button" aria-pressed="false">One page</button></div>
+<script>
+document.querySelector('.way').addEventListener('click', (e) => { const b = e.target.closest('button'), l = [...e.currentTarget.children]; if (!b) return; l.forEach((x) => x.setAttribute('aria-pressed', x === b)); kmb.page(l.indexOf(b) === 1); });
+</script>
+</body>
+</html>

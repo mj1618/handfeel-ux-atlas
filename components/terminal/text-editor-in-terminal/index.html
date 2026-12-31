@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text editor in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface-2); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .try button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; cursor: pointer; }
+  .try button:hover { border-color: var(--text-muted); } .try button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .try .gap { width: 14px; } [data-preview] .try { display: none; } @media (max-width: 600px) { .try { padding: 8px 12px; } .try button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .ted { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 16px/26px var(--font-mono); font-variant-ligatures: none; }
+  .ted-name { flex: none; display: flex; gap: 2ch; padding: 6px 16px; background: var(--surface-2); } .ted-name b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: pre; } .ted-name span { color: var(--warn); white-space: pre; }
+  .ted-body { flex: 1; min-height: 0; display: flex; padding: 8px 0 0; } .ted-nums { flex: none; width: 7ch; overflow: hidden; color: var(--text-muted); text-align: right; white-space: pre; user-select: none; }
+  .ted-sheet { position: relative; flex: 1; min-width: 0; margin-left: 2ch; overflow: hidden; }
+  .ted-sheet textarea { position: relative; z-index: 1; display: block; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; outline: 0; resize: none; background: none; color: inherit; font: inherit; tab-size: 4; white-space: pre; overflow: auto; caret-color: var(--accent); scrollbar-width: thin; } .ted-sheet textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  /* A block sits on a letter: keys are commands. A thin line stands between letters: keys are text. */
+  .ted-cur, .ted-hit { position: absolute; left: 0; top: 0; height: 26px; background: color-mix(in srgb, var(--accent) 42%, var(--bg)); box-shadow: 0 0 0 1px var(--accent); } .ted-hit { background: color-mix(in srgb, var(--warn) 32%, var(--bg)); box-shadow: 0 0 0 1px var(--warn); }
+  .ted-foot { flex: none; padding: 0 16px 0 0; background: var(--surface-2); } .ted-state { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2ch; min-height: 34px; }
+  .ted-mode { align-self: stretch; padding: 4px 2ch; background: var(--accent); color: var(--on-accent); font-weight: 700; } .ted-mode.is-in { background: var(--accent-2); color: var(--on-accent-2); } .ted-msg { flex: 1; min-width: 0; overflow-wrap: anywhere; } .ted-msg.is-bad { color: var(--bad); font-weight: 700; } .ted-pos { color: var(--text-muted); }
+  .ted-cmd { flex: 1; min-width: 0; display: flex; } .ted-cmd label { color: var(--accent); font-weight: 700; } .ted-cmd input { flex: 1; min-width: 0; height: 26px; padding: 0; border: 0; outline: 0; background: none; font: inherit; caret-color: var(--accent); }
+  .ted-keys { display: flex; flex-wrap: wrap; gap: 0 3ch; padding: 2px 0 8px 2ch; min-height: 36px; } .ted-keys button, .ted-shell button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; white-space: pre; } .ted-keys button b { color: var(--accent); } .ted-keys button:hover { text-decoration: underline; }
+  .ted-shell { flex: 1; padding: 20px 24px; white-space: pre-wrap; outline: 0; } .ted-shell i { display: inline-block; width: 1ch; height: 20px; vertical-align: -4px; background: var(--accent); } .ted-shell em { font-style: normal; color: var(--text-muted); }
+  .ted [hidden] { display: none; }
+  @media (max-width: 600px) { .ted { font-size: 14px; } .ted-nums { width: 4ch; } .ted-sheet { margin-left: 1ch; } .ted-keys button { min-height: 44px; } }
+</style>
+<main class="ted" id="ted">
+  <div class="ted-name"><b id="file"></b><span id="dirty"></span></div>
+  <div class="ted-body"><div class="ted-nums" id="nums" aria-hidden="true"></div><div class="ted-sheet"><div class="ted-hit" id="hit" hidden></div><div class="ted-cur" id="cur"></div><textarea id="a" aria-label="Text" wrap="off" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></div></div>
+  <div class="ted-foot"><div class="ted-state"><span class="ted-mode" id="mode"></span><span class="ted-msg" id="msg" role="status"></span><div class="ted-cmd" id="cmd" hidden><label for="in" id="cl"></label><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false"></div><span class="ted-pos" id="pos"></span></div><div class="ted-keys" id="keys"></div></div>
+  <div class="ted-shell" id="shell" tabindex="0" hidden></div>
+</main>
+<!-- handfeel:component:end -->
+<div class="try" role="group" aria-label="Kind of editor">Editor <button data-way="modes">With modes</button><button data-way="plain">Without modes</button><span class="gap"></span>File <button data-f="hours">Opening hours</button><button data-f="long">Long</button><button data-f="new">New</button><button data-f="locked">Read-only</button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), say = (t) => { if (!hf.preview) hf.announce(t); };
+  const a = $('a'), input = $('in'), LH = 26, FILES = {
+    hours: ['opening-hours.txt', 'Opening hours, Harbour Cafe\n\nMonday      closed\nTuesday     8:00 to 17:00\nWednesday   8:00 to 17:00\nThursday    8:00 to 17:00\nFriday      8:00 to 21:00\nSaturday    9:00 to 21:00\nSunday      9:00 to 15:00\n\nHolidays\nWe are closed on 1 January. The kitchen stops half an hour before we close, and on Fridays there is soup until everything is gone.\n\nQuestions? Ring 555 0142.'],
+    long: ['customers.txt', Array.from({ length: 320 }, (_, i) => `${String(1001 + i)}  ${['Harbour Cafe', 'Bennett Dental', 'Emma Lindgren', 'Northside Garage', 'Lakeview School', 'Corner Books', 'Priya Raman'][i * 3 % 7].padEnd(18)}${['paid', 'due in 9 days', 'paid', 'reminder sent'][i % 4]}`).join('\n')],
+    new: ['notes.txt', ''], locked: ['price-list-2026.txt', 'Prices for 2026\n\nEspresso beans 1 kg    31.00\nOat milk 1 litre        3.90\nGreen tea 50 bags       7.40\nHoney 250 g             6.10'] };
+  let way = 'modes', key = 'hours', name = '', disk = '', mode = 'normal', p = 0, undo = [], redo = [], pend = '', clip = '', word = '', from = 0, msg = '', bad = false, before = null, ch = 9.6;
+  const bol = (i, v = a.value) => v.lastIndexOf('\n', i - 1) + 1, eol = (i, v = a.value) => { const n = v.indexOf('\n', i); return n < 0 ? v.length : n; }, row = (i) => a.value.slice(0, i).split('\n').length - 1, dirty = () => a.value !== disk;
+  const btn = (k, l, what) => `<button data-k="${k}" tabindex="-1"><b>${l}</b> ${what}</button>`, plain = () => way === 'plain', tell = (t, b = false) => { msg = t; bad = b; };
+  function box(el, i, n) { el.style.width = n * ch + 'px'; el.style.transform = `translate(${(i - bol(i)) * ch - a.scrollLeft}px, ${row(i) * LH - a.scrollTop}px)`; }
+  function see(i) { const y = row(i) * LH, x = (i - bol(i)) * ch; if (y < a.scrollTop) a.scrollTop = y; else if (y > a.scrollTop + a.clientHeight - 2 * LH) a.scrollTop = y - a.clientHeight + 3 * LH; if (x < a.scrollLeft + 2 * ch) a.scrollLeft = x < a.clientWidth - 4 * ch ? 0 : x - 4 * ch; else if (x > a.scrollLeft + a.clientWidth - 4 * ch) a.scrollLeft = x - a.clientWidth + 12 * ch; }
+  function clamp() { const e = eol(p), b = bol(p); p = Math.max(b, Math.min(p, mode === 'normal' && e > b ? e - 1 : e)); }
+  function draw(follow = true) {
+    const line = mode === 'cmd' || mode === 'find'; if (mode === 'normal') { clamp(); a.setSelectionRange(p, p); } if (follow && mode !== 'insert') see(p);
+    a.readOnly = mode !== 'insert'; $('file').textContent = name; $('dirty').textContent = dirty() ? '(not saved)' : key === 'locked' ? '(read-only)' : '';
+    const n = a.value.split('\n').length; if (draw.n !== n) { $('nums').textContent = Array.from({ length: n }, (_, i) => i + 1).join('\n') + '\n\n'; draw.n = n; } $('nums').scrollTop = a.scrollTop;
+    $('cur').hidden = plain() || mode === 'insert'; box($('cur'), p, 1); $('hit').hidden = !word || a.value.substr(p, word.length).toLowerCase() !== word.toLowerCase(); if (!$('hit').hidden) { $('cur').hidden = true; box($('hit'), p, word.length); }
+    a.placeholder = plain() ? 'Write here' : mode === 'insert' ? '' : 'Press i, then write';
+    $('mode').hidden = plain(); $('mode').parentNode.style.paddingLeft = plain() ? '2ch' : ''; $('mode').textContent = mode === 'insert' ? 'WRITE' : 'COMMAND'; $('mode').classList.toggle('is-in', mode === 'insert');
+    $('cmd').hidden = !line; $('msg').hidden = line; $('cl').textContent = mode === 'find' ? 'Find: ' : ':'; $('cl').style.whiteSpace = 'pre'; $('msg').textContent = mode === 'ask' ? 'Save your changes before you close?' : msg; $('msg').classList.toggle('is-bad', bad); $('pos').textContent = `line ${row(mode === 'insert' ? a.selectionEnd : p) + 1} of ${n}`;
+    $('keys').innerHTML = mode === 'cmd' ? btn('run:w', ':w', 'save') + btn('run:wq', ':wq', 'save and close') + btn('run:q!', ':q!', 'close without saving') + btn('Escape', 'Esc', 'back') : mode === 'find' ? btn('Enter', 'Enter', 'go there') + btn('Escape', 'Esc', 'back') : mode === 'ask' ? btn('y', 'y', 'save and close') + btn('n', 'n', 'close without saving') + btn('Escape', 'Esc', 'stay') : plain() ? btn('^s', 'Ctrl+S', 'save') + btn('^f', 'Ctrl+F', 'find') + btn('^q', 'Ctrl+Q', 'close') : mode === 'insert' ? btn('Escape', 'Esc', 'back to commands') : btn('i', 'i', 'write') + btn('x', 'x', 'delete letter') + (pend === 'd' ? btn('d', 'd', 'again: delete the line') : btn('dd', 'dd', 'delete line')) + (undo.length ? btn('u', 'u', 'undo') : '') + btn('/', '/', 'find') + btn(':', ':w', 'save') + btn(':', ':q', 'close');
+  }
+  const focus = () => { if (!hf.preview) (mode === 'cmd' || mode === 'find' ? input : a).focus({ preventScroll: true }); };
+  function snap() { undo.push([a.value, p]); if (undo.length > 200) undo.shift(); redo = []; }
+  function put(v, at) { snap(); a.value = v; p = Math.max(0, Math.min(at, v.length)); word = ''; }
+  function insert(at) { before = [a.value, p]; mode = 'insert'; word = ''; a.readOnly = false; p = at; a.setSelectionRange(at, at); }
+  function leave() { mode = 'normal'; const now = a.value; p = a.selectionEnd; if (before && before[0] !== now) { undo.push(before); redo = []; } before = null; if (p > bol(p)) p--; tell(''); }
+  function save(as) { if (key === 'locked' && !as) { tell(plain() ? 'Not saved. You may read this file, but not change it.' : 'Not saved. You may only read this file. :w and a new name saves a copy.', true); say(msg); return false; } if (as) { name = as; key = 'copy'; } disk = a.value; tell(`Saved ${name}, ${disk.split('\n').length} ${disk.includes('\n') ? 'lines' : 'line'}`); return true; }
+  function close(t) { mode = 'shell'; [...$('ted').children].forEach((x) => { x.hidden = x.id !== 'shell'; }); $('shell').innerHTML = `$ edit ${esc(name)}\n${t}\n$ <i></i>\n\n<em>Press Enter to open it again.</em>`; if (!hf.preview) $('shell').focus({ preventScroll: true }); say(t); }
+  function load(f, keep) { if (!keep) { key = f; [name, disk] = FILES[f]; } [...$('ted').children].forEach((x) => { x.hidden = x.id === 'shell'; }); a.value = disk; undo = []; redo = []; p = 0; pend = ''; word = ''; before = null; mode = plain() ? 'insert' : 'normal'; a.scrollTop = a.scrollLeft = 0; a.setSelectionRange(0, 0); tell(disk ? '' : 'New file'); size(); draw(); document.querySelectorAll('[data-f]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.f === key)); focus(); }
+  function run(c) {
+    mode = 'normal'; c = c.trim(); const [w, ...r] = c.split(/\s+/), arg = r.join(' ');
+    if (!c) tell(''); else if (/^\d+$/.test(c)) { p = a.value.split('\n').slice(0, c - 1).join('\n').length + (c > 1 ? 1 : 0); p = Math.min(p, a.value.length); tell(''); } else if (w === 'w') save(arg); else if (w === 'wq' || w === 'x') { if (save(arg)) return close(msg); } else if (w === 'q!') return close(dirty() ? 'Closed. Your changes were not saved.' : 'Closed.');
+    else if (w === 'q') { if (!dirty()) return close('Closed.'); tell('Not saved yet. :wq saves and closes, :q! closes without saving.', true); } else tell(`There is no command :${w}. Try :w to save or :q to close.`, true);
+    draw(); focus();
+  }
+  function seek(w, start, d = 1) { const v = a.value.toLowerCase(), t = w.toLowerCase(); if (!t) return -1; let i = d > 0 ? v.indexOf(t, start) : start < 0 ? -1 : v.lastIndexOf(t, start); if (i < 0) i = d > 0 ? v.indexOf(t) : v.lastIndexOf(t); return i; }
+  function normal(k) {
+    const v = a.value, b = bol(p), e = eol(p), col = p - b, had = pend, two = pend + k; pend = ''; tell('');
+    const vert = (d) => { if (d < 0) { if (b > 0) { const q = bol(b - 1); p = Math.min(q + col, b - 1); } } else if (e < v.length) p = Math.min(e + 1 + col, eol(e + 1)); }, nextW = () => { const m = /^(\w+|[^\w\s]+)?\s*/.exec(v.slice(p)); return Math.min(v.length, p + Math.max(1, m[0].length)); };
+    if (two === 'dd') { clip = v.slice(b, e) + '\n'; const cut = v.slice(0, b) + v.slice(e + 1); put(e < v.length ? cut : v.slice(0, Math.max(0, b - 1)), e < v.length ? b : bol(Math.max(0, b - 1), v)); tell('Line deleted. p puts it back, u undoes it'); }
+    else if (two === 'yy') { clip = v.slice(b, e) + '\n'; tell('Line copied. p puts it below'); } else if (two === 'gg') p = 0; else if (two === 'dw') put(v.slice(0, p) + v.slice(Math.min(nextW(), e)), p); else if (two === 'cw') { const m = /^\w+|^\S+/.exec(v.slice(p)); put(v.slice(0, p) + v.slice(p + (m ? m[0].length : 0)), p); insert(p); }
+    else if (had) tell(`${two} does nothing here`); else if (k.length === 1 && 'dygc'.includes(k)) pend = k;
+    else if (k === 'h' || k === 'ArrowLeft') p = Math.max(b, p - 1); else if (k === 'l' || k === 'ArrowRight' || k === ' ') p = Math.min(e, p + 1); else if (k === 'j' || k === 'ArrowDown' || k === 'Enter') vert(1); else if (k === 'k' || k === 'ArrowUp') vert(-1);
+    else if (k === 'PageDown' || k === 'PageUp') { const n = Math.floor(a.clientHeight / LH) - 2, l = v.split('\n'), to = Math.max(0, Math.min(l.length - 1, row(p) + (k === 'PageDown' ? n : -n))); p = l.slice(0, to).join('\n').length + (to ? 1 : 0); }
+    else if (k === '0' || k === 'Home') p = b; else if (k === '$' || k === 'End') p = e; else if (k === 'G') p = bol(v.length); else if (k === 'w') p = nextW(); else if (k === 'b') p -= /(\w+|[^\w\s]+)?\s*$/.exec(v.slice(0, p))[0].length || 0;
+    else if (k === 'i' || k === 'Insert') insert(p); else if (k === 'a') insert(Math.min(e, p + 1)); else if (k === 'I') insert(b); else if (k === 'A') insert(e);
+    else if (k === 'o' || k === 'O') { const at = k === 'o' ? e : b, keep = [v, p]; a.value = v.slice(0, at) + '\n' + v.slice(at); insert(k === 'o' ? at + 1 : at); before = keep; }
+    else if (k === 'x' || k === 'Delete') { if (e > b) { clip = v[p]; put(v.slice(0, p) + v.slice(p + 1), p); } } else if (k === 'D') { clip = v.slice(p, e); put(v.slice(0, p) + v.slice(e), p); }
+    else if (k === 'p') { if (clip.endsWith('\n')) put(e < v.length ? v.slice(0, e + 1) + clip + v.slice(e + 1) : v + '\n' + clip.slice(0, -1), e + 1); else if (clip) put(v.slice(0, p + 1) + clip + v.slice(p + 1), p + 1); }
+    else if (k === 'u' || k === '^r') { const [f, t] = k === 'u' ? [undo, redo] : [redo, undo], s = f.pop(); if (s) { t.push([v, p]); [a.value, p] = s; tell(k === 'u' ? 'Undone. Ctrl+R brings it back' : 'Done again'); } else tell(k === 'u' ? 'Nothing more to undo' : 'Nothing to bring back'); }
+    else if (k === ':' || k === '/') { mode = k === ':' ? 'cmd' : 'find'; from = p; input.value = ''; word = ''; input.setAttribute('aria-label', k === ':' ? 'Command' : 'Find'); } else if (k === 'n' || k === 'N') { if (!word) tell('Nothing to look for yet. / starts a search'); else p = seek(word, k === 'n' ? p + 1 : p - 1, k === 'n' ? 1 : -1); } else if (k === 'Escape') word = '';
+    else if (k.length === 1) tell(`${k} does nothing here. To write text, press i first.`); else return false;
+    if (undo.length === 1 && pend === '' && mode === 'normal' && k === 'x') tell('u undoes it'); draw(); focus(); if (mode === 'insert') { see(p); say('Writing'); } return true;
+  }
+  function press(k) {
+    if (mode === 'shell') { if (k === 'Enter') load(key, true); return true; } if (k.startsWith('run:')) return run(k.slice(4)), true;
+    if (mode === 'ask') { if (k === 'y') { mode = 'insert'; if (save()) close(msg); else draw(), focus(); } else if (k === 'n') close('Closed. Your changes were not saved.'); else if (k === 'Escape') { mode = 'insert'; tell(''); draw(); focus(); } return true; }
+    if (mode === 'cmd' || mode === 'find') { if (k === 'Escape' || (k === 'Backspace' && !input.value)) { if (mode === 'find') { p = from; word = ''; } mode = plain() ? 'insert' : 'normal'; tell(''); draw(); if (plain()) a.setSelectionRange(p, p); focus(); return true; } if (k !== 'Enter') return false; if (mode === 'cmd') { run(input.value); return true; } const i = seek(word, from); mode = plain() ? 'insert' : 'normal'; tell(i < 0 && word ? `“${word}” is not in this text` : plain() || !word ? '' : 'n goes to the next one', i < 0 && !!word); draw(); if (plain()) a.setSelectionRange(p, p + (i < 0 ? 0 : word.length)); focus(); if (plain()) word = ''; return true; }
+    if (plain()) { if (k === '^s') { save(); draw(); focus(); } else if (k === '^q') { if (dirty()) { p = a.selectionEnd; mode = 'ask'; draw(); say('Save your changes? y, n or Escape'); } else close('Closed.'); } else if (k === '^f') { mode = 'find'; from = p = a.selectionEnd; input.value = ''; word = ''; draw(); focus(); } else return false; return true; }
+    if (mode === 'insert') { if (k !== 'Escape') return false; leave(); draw(); say('Commands'); return true; } if (k === 'dd') { normal('d'); return normal('d'); } return normal(k);
+  }
+  addEventListener('keydown', (e) => { if (e.target.closest?.('.try') || e.altKey) return; let k = e.key; if (['Tab', 'Shift', 'Control', 'Meta'].includes(k)) { if (k === 'Tab' && mode === 'insert' && !e.shiftKey && !plain()) { e.preventDefault(); a.setRangeText('    ', a.selectionStart, a.selectionEnd, 'end'); draw(); } return; } if (e.ctrlKey || e.metaKey) { k = '^' + k.toLowerCase(); if (!(plain() ? ['^s', '^q', '^f'] : ['^r']).includes(k) || (k === '^r' && (mode !== 'normal' || e.metaKey))) return; } if (press(k)) e.preventDefault(); });
+  a.addEventListener('input', () => { if (msg) tell(''); draw(false); }); a.addEventListener('scroll', () => { $('nums').scrollTop = a.scrollTop; box($('cur'), p, 1); if (word) box($('hit'), p, word.length); }); a.addEventListener('keyup', () => { if (mode === 'insert') draw(false); });
+  a.addEventListener('click', () => { if (mode === 'normal') { p = a.selectionStart; word = ''; tell(''); draw(false); } else if (mode === 'insert') draw(false); });
+  input.addEventListener('input', () => { if (mode !== 'find') return; word = input.value; const i = seek(word, from); p = i < 0 ? from : i; draw(); });
+  $('keys').addEventListener('pointerdown', (e) => e.preventDefault()); $('keys').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) press(b.dataset.k); }); $('shell').addEventListener('click', () => press('Enter'));
+  function size() { const m = document.createElement('span'); m.textContent = '0'.repeat(100); m.style.cssText = 'position:absolute;visibility:hidden;white-space:pre'; $('nums').parentNode.append(m); ch = m.getBoundingClientRect().width / 100; m.remove(); } addEventListener('resize', () => { size(); draw(false); });
+  document.querySelectorAll('[data-f]').forEach((b) => b.onclick = () => load(b.dataset.f)); function set(w) { way = w; document.querySelectorAll('[data-way]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.way === w)); load(FILES[key] ? key : 'hours'); } document.querySelectorAll('[data-way]').forEach((b) => b.onclick = () => set(b.dataset.way));
+  set('modes');
+  if (hf.preview) { const ty = (t) => () => { a.setRangeText(t, a.selectionStart, a.selectionEnd, 'end'); draw(false); }, go = ['j', 'j', 'w', 'cw', ty('9:00'), ty(' to 12:00'), 'Escape', 'j', 'j', 'dd', 'u', 'u', 'gg0'].map((x) => typeof x === 'string' ? () => x === 'cw' ? (press('c'), press('w')) : x === 'gg0' ? (press('g'), press('g')) : press(x) : x); for (let i = 0; i < 5; i++) go[i](); let i = 5; setInterval(() => { if (!hf.paused) go[i++ % go.length](); }, 1100); }
+})();
+</script>
+</body>
+</html>

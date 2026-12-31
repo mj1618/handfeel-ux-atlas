@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lane guidance</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: flex; background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { flex: 1; min-width: 0; min-height: 60px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 4px var(--text); background: var(--surface); }
+  .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+  .ways button.is-act { color: var(--text); background: var(--bg); touch-action: none; }
+  .ways button.is-act:active { background: var(--surface); }
+  @media (max-width: 600px) { .ways { flex-wrap: wrap; } .ways button { flex: 1 1 30%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .lgd { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 600 30px/36px var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .lgd [hidden] { display: none !important; }
+  .lgd-ln { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .lgd-turn { flex: none; display: flex; align-items: center; gap: 24px; padding: 18px 32px; }
+  .lgd-turn > svg { flex: none; width: 92px; height: 92px; }
+  .lgd-turn b { display: block; font-size: 64px; line-height: 66px; font-weight: 750; letter-spacing: -.02em; white-space: nowrap; }
+  .lgd-turn div { min-width: 0; } .lgd-turn span { display: block; overflow-wrap: anywhere; }
+  .lgd.is-any .lgd-turn { flex: 1; justify-content: center; }
+  /* The road from above: a solid line at each side, dashes between the lanes. A lane you may use is filled, and its arrow is heavier: not by colour alone. */
+  .lgd-lanes { flex: 1; min-height: 0; display: flex; justify-content: center; padding: 0 24px; background: var(--surface-2); }
+  .lgd-lane { flex: 1; max-width: 190px; min-width: 0; display: grid; place-items: center; color: var(--text-muted); border-left: 5px dashed color-mix(in srgb, var(--text) 35%, var(--surface-2)); }
+  .lgd-lane:first-child { border-left: 5px solid var(--text); } .lgd-lane:last-child { border-right: 5px solid var(--text); }
+  .lgd-lane svg { width: min(100%, 136px); height: auto; max-height: 100%; } .lgd-lane .lgd-ln { stroke-width: 1.7; }
+  .lgd-lane.is-yes { background: var(--accent); color: var(--on-accent); } .lgd-lane.is-yes .lgd-ln { opacity: .5; } .lgd-lane.is-yes .lgd-ln.is-way { opacity: 1; stroke-width: 3.4; }
+  .lgd-pic { flex: 1; min-width: 0; min-height: 0; }
+  .lgd-pic svg { display: block; width: 100%; height: 100%; }
+  .lgd[data-look=picture] { flex-direction: row; } .lgd[data-look=picture] .lgd-turn { flex: 0 0 38%; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; }
+  .lgd[data-look=picture].is-any .lgd-turn { flex: 1; align-items: center; text-align: center; }
+  @media (max-width: 640px) { .lgd[data-look=picture] { flex-direction: column; } .lgd[data-look=picture] .lgd-turn { flex: none; } }
+</style>
+<main class="lgd" id="lgd" data-look="strip" aria-label="Lane guidance">
+  <div class="lgd-turn" id="lgd-turn"></div>
+  <div class="lgd-lanes" id="lgd-lanes" role="img"></div>
+  <div class="lgd-pic" id="lgd-pic" role="img" hidden></div>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('lgd'), $ = (i) => document.getElementById('lgd-' + i);
+  /* Lanes from left to right. Each has its painted arrows; "!" marks the arrow you follow. No list: any lane will do, so no lanes are shown. */
+  const JUNCTIONS = [
+    { from: 480, turn: 'slightright', road: 'Exit 12, Harbour', lanes: ['on', 'on', 'on', 'on slightright!', 'slightright!'] },
+    { from: 260, turn: 'right', road: 'Mill Road', lanes: ['left on', 'on', 'right!'] },
+    { from: 420, turn: 'slightleft', road: 'City centre', lanes: ['slightleft!', 'slightleft!', 'slightright', 'slightright'] },
+    { from: 350, turn: 'on', road: 'Bridge Street' },
+    { from: 500, turn: 'on', road: 'Ring road to University Hospital and Northgate Business Park', lanes: ['left', 'left on', 'on!', 'on!', 'on!', 'right', 'right'] },
+  ];
+  const ARROW = { on: 'M12 21V4M7 9l5-5 5 5', right: 'M12 21v-6a5 5 0 0 1 5-5h3.500M16.500 6l4 4-4 4', left: 'M12 21v-6a5 5 0 0 0-5-5H3.500M7.500 6l-4 4 4 4', slightright: 'M12 21v-4c0-2.500 1-4 2.500-5.500L20 6M14 6h6v6', slightleft: 'M12 21v-4c0-2.500-1-4-2.500-5.500L4 6M10 6H4v6' };
+  const SAY = { on: 'go straight on', right: 'turn right', left: 'turn left', slightright: 'keep right', slightleft: 'keep left' };
+  const arrow = (dirs) => `<svg viewBox="0 0 24 24" aria-hidden="true">${dirs.map((d) => `<path class="lgd-ln${d.endsWith('!') ? ' is-way' : ''}" d="${ARROW[d.replace('!', '')]}"/>`).join('')}</svg>`;
+  let at = 0, m = JUNCTIONS[0].from, told = '', shown = '', t0 = performance.now();
+
+  function words(lanes) {
+    const n = lanes.length, yes = lanes.flatMap((l, i) => l.includes('!') ? [i] : []), k = yes.length, side = yes[0] === 0 ? 'left' : yes[k - 1] === n - 1 ? 'right' : '';
+    return k === n ? 'any lane' : side ? (k === 1 ? `the ${side} lane` : `the ${k} ${side} lanes`) : k === 1 ? `lane ${yes[0] + 1} from the left` : `lanes ${yes[0] + 1} to ${yes[k - 1] + 1} from the left`;
+  }
+  /* The same lanes on a drawn junction: every lane is a ribbon that gets narrower with distance and leaves to its own side. */
+  function picture(lanes) {
+    const n = lanes.length, W = 600, H = 360, w = Math.min(120, 590 / n), BEND = { on: 0, right: 1500, left: -1500, slightright: 560, slightleft: -560 };
+    const p = (u, t, d) => [W / 2 + (u - n / 2) * w * (1 - .84 * t) + BEND[d] * Math.max(0, t - .3) ** 2 * (1 - .2 * t), H - 290 * t + (Math.abs(BEND[d]) > 1000 ? 210 * Math.max(0, t - .3) ** 2 : 0)];
+    const pts = (u, d, a = 0, b = 1) => Array.from({ length: 21 }, (_, i) => p(u, a + (b - a) * i / 20, d).map((x) => x.toFixed(1)).join(' '));
+    const ribbon = (i, d, c) => `<path style="fill:${c}" d="M${pts(i, d).join('L')}L${pts(i + 1, d).reverse().join('L')}Z"/>`, line = (u, d, dash) => `<path style="fill:none;stroke:var(--text);stroke-width:4${dash ? ';stroke-dasharray:22 20;opacity:.55' : ''}" d="M${pts(u, d).join('L')}"/>`;
+    const all = lanes.flatMap((l, i) => l.split(' ').map((d) => ({ i, d: d.replace('!', ''), yes: d.endsWith('!') })));
+    const road = all.map((x) => ribbon(x.i, x.d, 'color-mix(in srgb, var(--text) 16%, var(--surface))')).join(''), lit = all.filter((x) => x.yes);
+    const edge = ['on', 'left', 'slightleft', 'right', 'slightright'].flatMap((d) => { const g = all.filter((x) => x.d === d).map((x) => x.i); const both = (i) => lanes[i].split(' ').length > 1, a = g[0], z = g[g.length - 1]; /* where a lane splits, no line crosses it */ return g.length ? [d === 'on' && both(a) || d === 'right' && both(a) ? '' : line(a, d), d === 'on' && both(z) || d === 'left' && both(z) ? '' : line(z + 1, d), ...g.slice(1).map((i) => line(i, d, 1))] : []; }).join('');
+    const tips = lit.flatMap((x) => [.1, .27, .43, .57, .69].map((t) => { const s = (u, k) => p(x.i + u, t + k, x.d).map((q) => q.toFixed(1)).join(' '); return `<path style="fill:none;stroke:var(--on-accent);stroke-width:${(11 * (1 - t)).toFixed(1)};stroke-linecap:round;stroke-linejoin:round" d="M${s(.25, 0)}L${s(.5, .055)}L${s(.75, 0)}"/>`; })).join('');
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect x="-600" width="1800" height="${H}" style="fill:color-mix(in srgb, var(--good) 20%, var(--bg))"/><rect x="-600" y="-400" width="1800" height="470" style="fill:color-mix(in srgb, var(--info) 14%, var(--bg))"/>${road}${edge}${lit.map((x) => ribbon(x.i, x.d, 'var(--accent)')).join('')}${tips}</svg>`;
+  }
+  function draw() {
+    const j = JUNCTIONS[at], look = app.dataset.look, key = at + look, far = m < 25 ? 'Now' : `${Math.round(m / 10) * 10} m`;
+    if (shown !== key) {
+      shown = key; app.classList.toggle('is-any', !j.lanes);
+      $('turn').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="lgd-ln" d="${ARROW[j.turn]}"/></svg><div><b id="lgd-far"></b><span>${j.road}</span></div>`;
+      $('lanes').hidden = !j.lanes || look !== 'strip'; $('pic').hidden = !j.lanes || look !== 'picture';
+      if (j.lanes) { for (const i of ['lanes', 'pic']) $(i).setAttribute('aria-label', `Use ${words(j.lanes)}`); $('lanes').innerHTML = j.lanes.map((l) => `<div class="lgd-lane${l.includes('!') ? ' is-yes' : ''}">${arrow(l.split(' '))}</div>`).join(''); $('pic').innerHTML = look === 'picture' ? picture(j.lanes) : ''; }
+    }
+    if ($('far').textContent !== far) $('far').textContent = far;
+    /* Lanes are said early, while there is still time to change over. Close to the turn only the turn is said. */
+    const stage = m < 60 ? 'now' : 'early'; if (told !== at + stage) { told = at + stage; if (!hf.preview) hf.announce(stage === 'now' ? `Now ${SAY[j.turn]}` : `In ${far}, ${SAY[j.turn]}, ${j.road}. ${j.lanes ? `Use ${words(j.lanes)}` : 'Any lane'}`); }
+  }
+  function go(d) { at = (at + d + JUNCTIONS.length) % JUNCTIONS.length; m = JUNCTIONS[at].from; draw(); }
+  setInterval(() => { const t = performance.now(), dt = Math.min(300, t - t0) / 1000; t0 = t; if (hf.paused) return; m -= 34 * dt; if (m < -20) go(1); draw(); }, 100);
+  app.addEventListener('lgd:look', (e) => { app.dataset.look = e.detail; draw(); }); app.addEventListener('lgd:go', (e) => go(e.detail));
+  let turned = 0; addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY; if (Math.abs(turned) >= 40) { go(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); go(d); } });
+  hf.on('voice', () => { const j = JUNCTIONS[at]; hf.announce(`${j.lanes ? `Use ${words(j.lanes)}` : 'Any lane'}, then ${SAY[j.turn]}`); });
+  draw();
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="ways" aria-label="Try it"><button type="button" aria-pressed="true" data-w="strip">Row of lanes</button><button type="button" aria-pressed="false" data-w="picture">Junction picture</button><button type="button" class="is-act" id="next">Next junction</button></nav>
+<script>
+  (() => { const app = document.getElementById('lgd'), b = [...document.querySelectorAll('.ways [data-w]')]; b.forEach((x) => { x.onclick = () => { b.forEach((y) => y.setAttribute('aria-pressed', y === x)); app.dispatchEvent(new CustomEvent('lgd:look', { detail: x.dataset.w })); }; }); document.getElementById('next').onclick = () => app.dispatchEvent(new CustomEvent('lgd:go', { detail: 1 })); })();
+</script>
+</body>
+</html>

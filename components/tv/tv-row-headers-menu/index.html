@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV row headers menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .rh { --menu: 368px; position: relative; width: 100%; height: 100%; min-height: 720px; overflow: hidden; background: var(--bg); font-size: 28px; line-height: 34px; user-select: none; -webkit-user-select: none; }
+  .rh button { border: 0; cursor: pointer; text-align: left; } .rh button:focus { outline: none; } .rh [hidden] { display: none !important; }
+  .rh-menu { position: absolute; z-index: 2; inset: 0 auto 0 0; width: var(--menu); padding: 30px 20px 24px 40px; overflow-y: auto; scrollbar-width: none; background: var(--surface-2); transition: transform var(--dur-3) var(--ease-out), visibility 0s; } .rh-menu::-webkit-scrollbar { display: none; }
+  .rh-menu h2 { margin: 14px 0 2px 22px; font-size: 24px; line-height: 30px; font-weight: 500; color: var(--text-muted); } .rh-menu h2:first-child { margin-top: 0; }
+  .rh-name { display: block; width: 100%; min-height: 50px; padding: 0 22px; border-radius: 12px; background: none; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rh .rh-name.is-on { background: var(--accent); color: var(--on-accent); }
+  /* All rows in one tall column. The menu moves it up and down; a row moves sideways by itself. */
+  .rh-view { position: absolute; inset: 0; transform: translateX(calc(var(--menu) + 40px)); transition: transform var(--dur-3) var(--ease-out); } .rh-rows { transition: transform var(--dur-3) var(--ease-out); padding-top: 64px; }
+  .rh-row { height: 340px; opacity: .5; transition: opacity var(--dur-2); } .rh-row.is-cur { opacity: 1; } .rh-row h3 { margin: 0 0 16px; font-family: var(--font-display); font-size: 36px; line-height: 44px; }
+  .rh-line { display: flex; gap: 28px; transition: transform var(--dur-2) var(--ease-out); }
+  .rh-card { flex: none; width: 300px; padding: 0; background: none; } .rh-card svg { display: block; width: 300px; height: 168px; border-radius: 14px; } .rh-card span { display: block; margin-top: 14px; font-size: 26px; line-height: 32px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rh-card.is-on svg { outline: 6px solid var(--accent); outline-offset: 5px; } .rh-card.is-on span { font-weight: 700; }
+  .is-in .rh-menu { transform: translateX(-100%); visibility: hidden; transition: transform var(--dur-3) var(--ease-out), visibility 0s var(--dur-3); } .is-in .rh-view { transform: translateX(104px); }
+  .rh-open { position: absolute; z-index: 1; left: 20px; top: 56px; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 30px; background: var(--surface-2); visibility: hidden; } .rh-open svg { width: 32px; height: 32px; } .is-in .rh-open { visibility: visible; }
+  .rh-film { position: absolute; z-index: 3; inset: 0; display: grid; place-content: center; justify-items: center; gap: 20px; background: #0b0d10; color: #fff; font-size: 30px; line-height: 38px; } .rh-film b { font-size: 60px; line-height: 70px; text-align: center; }
+  .rh-film button { min-height: 68px; margin-top: 16px; padding: 0 34px; border-radius: 34px; background: #fff; color: #0b0d10; font-weight: 650; outline: 5px solid #fff !important; outline-offset: 5px; }
+  @media (prefers-reduced-motion: reduce) { .rh * { transition: none !important; } }
+</style>
+<main class="rh" id="rh">
+  <nav class="rh-menu" id="menu" aria-label="Rows"></nav>
+  <button type="button" class="rh-open" id="open" tabindex="-1" aria-label="Show the list of rows"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+  <div class="rh-view"><div class="rh-rows" id="rows"></div></div>
+  <div class="rh-film" id="film" hidden><b id="title"></b><span>Playing</span><button type="button" id="back">Back to the list</button></div>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), root = $('rh');
+  const GROUPS = [
+    ['Yours', [['Keep watching', 'Night Train|The Hill House|Island Doctors|Bread and Butter|Two Sisters'], ['My list', 'Snow Season|The Long Way Home from the Lighthouse|Garden Rescue|Blue Harbour']]],
+    ['Films', [['New films', 'Paper Moon Hotel|The Last Ferry|Runaway Summer|Northern Lights|A Loud House|Copper Street'], ['Comedy', 'My Cousin the Mayor|Wedding Number Five|Room for Seven|The Wrong Dog|Office Party'], ['Thrillers', 'Cold Platform|The Neighbour|Eleven Minutes|Without a Trace|Deep Water Road'], ['For children', 'Pip and the Moon|Robot Picnic|The Tiny Fire Engine|Otter School|Cloud Farm'], ['Documentaries', 'Inside the Reef|Built by Hand|The Night Shift|Rivers|Second Chances']]],
+    ['Series', [['Crime', 'Harbour Police|The Quiet Village|Case 41|Old Friends|Evidence'], ['Cooking', 'Ten Minute Dinners|The Baking Table|Street Food Stories|Sunday Lunch|One Pot'], ['Nature', 'Wild Coast|The Four Seasons|Birds at Home|Forest Year|Under the Ice']]],
+  ];
+  const ROWS = GROUPS.flatMap((g) => g[1].map(([name, films]) => ({ name, films: films.split('|'), at: 0 })));
+  let row = 0, inside = false, playing = false;
+
+  const mix = (n, p, to) => `color-mix(in oklab,var(--c${n}) ${p}%,${to})`;
+  const art = (r, i) => { // one small landscape per film: sky, sun, hills or houses
+    const n = 1 + (r * 2 + i) % 6, k = (r * 7 + i * 5) % 4, x = 60 + (r * 53 + i * 71) % 180;
+    const front = [`<path d="M0 126l70-52 60 40 70-62 100 70v46H0z"`, `<path d="M20 168V84h50v84zM84 168V54h44v114zM142 168V96h60v72zM216 168V40h48v128z"`, `<path d="M0 118q75-44 150 0t150 0v50H0z"`, `<path d="M96 168q0-70 54-70t54 70zM128 70a22 22 0 1 1 44 0 22 22 0 0 1-44 0z"`][k];
+    return `<svg viewBox="0 0 300 168" aria-hidden="true"><path d="M0 0h300v168H0z" fill="${mix(n, 42, '#fff')}"/><circle cx="${x}" cy="46" r="24" fill="${mix(n, 10, '#fff')}"/>${front} fill="${mix(n, 66, '#111')}"/><path d="M0 148h300v20H0z" fill="${mix(n, 34, '#111')}"/></svg>`;
+  };
+  let c = 0; $('menu').innerHTML = GROUPS.map(([g, list]) => `<h2>${g}</h2>` + list.map(([n]) => `<button type="button" class="rh-name" data-row="${c++}">${n}</button>`).join('')).join('');
+  $('rows').innerHTML = ROWS.map((r, i) => `<section class="rh-row" aria-label="${r.name}"><h3>${r.name}</h3><div class="rh-line">${r.films.map((f, j) => `<button type="button" class="rh-card" data-at="${i},${j}" tabindex="-1">${art(i, j)}<span>${f}</span></button>`).join('')}</div></section>`).join('');
+  const names = [...root.querySelectorAll('.rh-name')], secs = [...$('rows').children];
+
+  function draw() {
+    root.classList.toggle('is-in', inside);
+    $('rows').style.transform = `translateY(${-row * 340}px)`;
+    names.forEach((n, i) => { n.classList.toggle('is-on', i === row); i === row ? n.setAttribute('aria-current', 'true') : n.removeAttribute('aria-current'); });
+    secs.forEach((s, i) => { s.classList.toggle('is-cur', i === row); const r = ROWS[i], shift = Math.max(0, r.at - 2) * 328; s.lastChild.style.transform = inside && shift ? `translateX(${-shift}px)` : ''; [...s.lastChild.children].forEach((b, j) => b.classList.toggle('is-on', inside && i === row && j === r.at)); });
+    if (hf.preview) return;
+    if (inside) secs[row].lastChild.children[ROWS[row].at].focus({ preventScroll: true }); else { names[row].focus({ preventScroll: true }); const m = $('menu'), n = names[row]; if (n.offsetTop < m.scrollTop + 50) m.scrollTop = n.offsetTop - 60; else if (n.offsetTop + 70 > m.scrollTop + m.clientHeight) m.scrollTop = n.offsetTop + 70 - m.clientHeight; }
+  }
+  const move = (d) => { const n = row + d; if (n < 0 || n >= ROWS.length) return; row = n; draw(); };
+  function play() { playing = true; $('title').textContent = ROWS[row].films[ROWS[row].at]; $('film').hidden = false; if (!hf.preview) $('back').focus({ preventScroll: true }); }
+  function stop() { playing = false; $('film').hidden = true; draw(); }
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'back') return stop(); if (b.id === 'open') { inside = false; return draw(); }
+    if (b.dataset.row) { const same = +b.dataset.row === row; row = +b.dataset.row; if (same) inside = true; return draw(); }
+    const [r, i] = b.dataset.at.split(',').map(Number), same = inside && r === row && i === ROWS[r].at; row = r; ROWS[r].at = i; inside = true; draw(); if (same || e.pointerType !== undefined) play();
+  });
+  root.addEventListener('focusin', (e) => { const n = names.indexOf(e.target); if (n >= 0 && (n !== row || inside)) { row = n; inside = false; draw(); } });
+  addEventListener('wheel', (e) => { if (playing || Math.abs(e.deltaY) < 4 || wait) return; wait = setTimeout(() => { wait = 0; }, 160); move(e.deltaY > 0 ? 1 : -1); }, { passive: true }); let wait = 0;
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; const r = ROWS[row], k = e.key;
+    if (playing) { if (k === 'Escape' || k === 'Backspace' || k === 'Enter') { e.preventDefault(); if (!e.repeat) stop(); } return; }
+    if (/^Arrow|^Enter$|^Escape$|^Backspace$/.test(k)) e.preventDefault(); else return;
+    if (k === 'ArrowDown') move(1); else if (k === 'ArrowUp') move(-1);
+    else if (k === 'ArrowRight') { if (!inside) inside = true; else if (r.at < r.films.length - 1) r.at++; draw(); }
+    else if (k === 'ArrowLeft') { if (inside && r.at) r.at--; else inside = false; draw(); }
+    else if (k === 'Enter') { if (e.repeat) return; if (inside) play(); else { inside = true; draw(); } }
+    else if (inside) { inside = false; draw(); }
+  });
+  hf.on('voice', (t) => { const q = t.toLowerCase(), i = ROWS.findIndex((r) => q.includes(r.name.toLowerCase())); if (i < 0) return hf.announce('Say the name of a row, for example Comedy'); if (playing) stop(); row = i; inside = false; draw(); });
+
+  if (hf.preview) row = 3; draw();
+  if (hf.preview && !hf.reducedMotion) { const path = [4, 5, 6, 5, 4, 3]; let n = 0; setInterval(() => { if (hf.paused) return; row = path[n++ % 6]; draw(); }, 1300); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

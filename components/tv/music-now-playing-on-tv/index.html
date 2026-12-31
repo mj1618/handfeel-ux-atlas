@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music now playing on a TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body style="overflow:hidden">
+<!-- handfeel:component:start -->
+<style>
+  .mnp { position: fixed; inset: 0; overflow: hidden; background: var(--bg); color: var(--text); font-size: 28px; line-height: 36px; user-select: none; -webkit-user-select: none; }
+  .mnp::before { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, color-mix(in oklab, var(--c) 34%, var(--bg)), var(--bg) 75%); }
+  .mnp > * { position: absolute; } .mnp [hidden] { display: none !important; } .mnp svg { display: block; }
+  .mnp button { border: 0; margin: 0; padding: 0; background: none; font: inherit; color: inherit; cursor: pointer; } .mnp button:focus { outline: none; }
+  .mnp-art { left: 64px; top: 56px; width: 440px; height: 440px; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); transition: all var(--dur-3) var(--ease-out); } .mnp-art svg { width: 100%; height: 100%; }
+  .mnp-words { left: 560px; right: 64px; top: 56px; height: 440px; display: flex; flex-direction: column; justify-content: center; } .mnp-words h1 { margin: 0; font-size: 68px; line-height: 76px; font-weight: 780; letter-spacing: -.02em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; } .mnp-words p { margin: 14px 0 0; font-size: 38px; line-height: 48px; color: var(--text-muted); }
+  /* With words or a list, the cover steps back to the left. */
+  .is-lyrics .mnp-art, .is-queue .mnp-art { width: 310px; height: 310px; } .is-lyrics .mnp-words, .is-queue .mnp-words { left: 64px; right: auto; width: 400px; top: 386px; height: 120px; justify-content: flex-start; }
+  .is-lyrics .mnp-words h1, .is-queue .mnp-words h1 { font-size: 34px; line-height: 40px; -webkit-line-clamp: 2; } .is-lyrics .mnp-words p, .is-queue .mnp-words p { margin-top: 4px; font-size: 28px; line-height: 36px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mnp-side { left: 520px; right: 64px; top: 40px; height: 470px; overflow: hidden; } .is-lyrics .mnp-side { -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 80%, transparent); }
+  .mnp-lines { position: absolute; left: 0; right: 0; top: 0; margin: 0; padding: 0; list-style: none; transition: transform var(--dur-3) var(--ease-out); } .mnp-lines li { min-height: 60px; padding: 14px 0; font-size: 44px; line-height: 54px; font-weight: 700; color: var(--text-muted); } .mnp-lines li.is-sung { color: var(--text); font-size: 52px; line-height: 62px; }
+  .mnp-note { height: 100%; display: grid; align-content: center; } .mnp-note b { font-size: 44px; line-height: 54px; } .mnp-note span { margin-top: 10px; font-size: 30px; color: var(--text-muted); }
+  .mnp-list { display: grid; gap: 12px; padding: 12px; } .mnp-list h2 { margin: 0; font-size: 30px; line-height: 40px; }
+  .mnp .mnp-row { display: grid; grid-template-columns: 68px minmax(0, 1fr) auto; align-items: center; gap: 20px; height: 88px; padding: 0 22px 0 10px; border-radius: 18px; text-align: left; background: color-mix(in srgb, var(--text) 7%, var(--surface)); } .mnp-row svg { width: 68px; height: 68px; border-radius: 12px; } .mnp-row b, .mnp-row small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .mnp-row b { font-size: 28px; line-height: 34px; } .mnp-row small { font-size: 24px; line-height: 30px; color: var(--text-muted); }
+  .mnp .mnp-row.is-cur { background: var(--accent); color: var(--on-accent); outline: 5px solid var(--text); outline-offset: 3px; } .mnp-row.is-cur small { color: inherit; }
+  .mnp-waves { inset: 0; } .mnp-waves svg { width: 100%; height: 100%; } .is-visual .mnp-art { opacity: 0; } .is-visual .mnp-words { left: 64px; top: 40px; height: 140px; justify-content: flex-start; } .is-visual .mnp-words h1 { font-size: 48px; line-height: 56px; -webkit-line-clamp: 1; } .is-visual .mnp-words p { font-size: 30px; margin-top: 4px; }
+
+  .mnp-foot { left: 64px; right: 64px; bottom: 44px; transition: transform var(--dur-3) var(--ease-out); } .is-idle .mnp-foot { transform: translateY(84px); } .mnp-time { display: flex; align-items: center; gap: 22px; font-size: 26px; font-variant-numeric: tabular-nums; color: var(--text); } .mnp-time i { flex: 1; height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--text) 24%, var(--bg)); overflow: hidden; } .mnp-time i::before { content: ""; display: block; height: 100%; width: calc(var(--p) * 100%); background: var(--accent); }
+  .mnp-btns { display: flex; align-items: center; gap: 16px; margin-top: 24px; transition: opacity var(--dur-3), visibility var(--dur-3); } .is-idle .mnp-btns { visibility: hidden; opacity: 0; }
+  .mnp .mnp-btn { display: grid; place-items: center; height: 76px; min-width: 76px; border-radius: 38px; background: color-mix(in srgb, var(--text) 12%, var(--bg)); font-size: 28px; font-weight: 650; } .mnp-btn.is-view { padding: 0 32px !important; } .mnp-btn.is-view:first-of-type { margin-left: auto; } .mnp-btns .is-first { margin-left: auto; } .mnp-btn[aria-pressed=true] { background: var(--text); color: var(--bg); } .mnp-btn svg { width: 38px; height: 38px; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .mnp .mnp-btn.is-cur { background: var(--accent); color: var(--on-accent); outline: 5px solid var(--text); outline-offset: 4px; }
+  .is-idle.is-cover .mnp-art { top: 74px; width: 500px; height: 500px; } .is-idle.is-cover .mnp-words { left: 624px; top: 104px; }
+  @media (prefers-reduced-motion: reduce) { .mnp * { transition: none !important; } }
+</style>
+<main class="mnp is-cover" id="mnp" aria-label="Now playing">
+  <div class="mnp-waves" id="waves" aria-hidden="true" hidden></div>
+  <div class="mnp-art" id="art"></div>
+  <div class="mnp-words"><h1 id="title"></h1><p id="by"></p></div>
+  <section class="mnp-side" id="side" hidden></section>
+  <div class="mnp-foot"><div class="mnp-time"><span id="at"></span><i id="bar"></i><span id="len"></span></div><div class="mnp-btns" id="btns"></div></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), root = $('mnp'), IDLE = 12;
+  const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const IC = { prev: svg('<path d="M18 6v12l-9-6zM6 6v12"/>'), next: svg('<path d="M6 6v12l9-6zM18 6v12"/>'), play: svg('<path d="M8 5v14l11-7z"/>'), pause: svg('<path d="M7 5h3v14H7zM14 5h3v14h-3z"/>') };
+  const ART = [
+    (a, b, c) => `<circle cx="50" cy="54" r="27" fill="${c}"/><path fill="${b}" d="M0 62q25-9 50 0t50 0v38H0z"/><path fill="${a}" opacity=".5" d="M0 76q25-8 50 0t50 0v24H0z"/>`,
+    (a, b, c) => `<path fill="${b}" d="M0 100V52h16V34h15v28h14V20h17v36h13V42h25v58z"/><path fill="${c}" d="M21 42h5v6h-5zM51 30h6v7h-6zM51 44h6v7h-6zM82 52h7v7h-7zM5 62h5v6H5zM35 72h6v6h-6z"/>`,
+    (a, b, c) => `<path fill="${b}" d="M0 100L36 34l22 36 12-18 30 48z"/><path fill="${c}" d="M36 34l10 17-9 5-9-6zM70 52l7 11-8 3-5-5z"/><circle cx="78" cy="22" r="8" fill="${c}"/>`,
+    (a, b, c) => `<circle cx="50" cy="50" r="38" fill="${b}"/><circle cx="50" cy="50" r="26" fill="${a}"/><circle cx="50" cy="50" r="13" fill="${c}"/>`];
+  const cover = (s) => { const a = `color-mix(in oklab, var(--c${s.c}) 62%, #0b0f14)`, b = `var(--c${s.c % 6 + 1})`, c = `color-mix(in oklab, var(--c${s.c % 5 + 2}) 40%, #fff6e6)`; return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0h100v100H0z" fill="${a}"/>${ART[s.a](a, b, c)}</svg>`; };
+  /* Words written for this demo. One line every four seconds, after a short start. */
+  const SONGS = [
+    { t: 'Long Way Home', by: 'Miles & June', len: 214, from: 58, a: 2, c: 1, w: ['The bus was gone by half past ten', 'So we walked home along the shore', 'You told me all your jokes again', 'And I asked you for just one more', 'The streetlights blinked, the sea was low', 'Your shoes were full of sand', 'It’s two more miles, and still I know', 'I’d never want a faster road', 'Take the long way home with me', 'There’s nothing that can’t wait', 'The kettle and the evening news', 'The key beside the gate'] },
+    { t: 'City Lights', by: 'Nora Field', len: 187, a: 1, c: 3, w: ['Thirty floors of yellow squares', 'Someone cooking, someone there', 'Dancing slowly round a chair', 'Without a sound for me to hear', 'City lights, say good night', 'One by one and out of sight'] },
+    { t: 'Morning Without Words', by: 'The Lanterns', len: 241, a: 0, c: 6 },
+    { t: 'The Song We Always Sing in the Car When Nobody Remembers the Second Verse', by: 'Miles & June', len: 202, a: 3, c: 2, w: ['First verse loud and windows down', 'Every one of us knows this part', 'Second verse, we hum along', 'And clap to hide that it went wrong'] },
+    { t: 'Round and Round', by: 'The Lanterns', len: 176, a: 3, c: 5 }, { t: 'Winter Coat', by: 'Nora Field', len: 229, a: 2, c: 4, w: ['There’s a ticket in the pocket', 'From a train we took in May'] },
+    { t: 'Paper Boats', by: 'Ida Vale', len: 198, a: 0, c: 3 }, { t: 'Half Past Summer', by: 'The Lanterns', len: 205, a: 1, c: 5 }];
+  let i = 0, at = 58, on = true, view = 'cover', idle = 0, end = false;
+  const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+  function onAim() { idle = 0; wake(); }
+  function wake() { if (!root.classList.contains('is-idle')) return false; root.classList.remove('is-idle'); return true; }
+  function onKey(e) {
+    idle = 0;
+    if (/^(Arrow|Enter$|Escape$| $)/.test(e.key) && wake()) { aim(cur?.isConnected ? cur : $('btns').querySelector('[data-do=play]')); return true; }   // the first press only brings the buttons back
+    if (e.key === 'Escape') { if (view !== 'cover') { show('cover'); aim($('btns').querySelector('[data-v=cover]')); } return true; }
+    return false;
+  }
+  /* The remote: arrows go to the nearest button, OK presses it. A finger or mouse takes the ring along. */
+  let cur = null;
+  const all = () => [...document.querySelectorAll('button')].filter((b) => b.getClientRects().length && !b.closest('[inert]') && getComputedStyle(b).visibility !== 'hidden');
+  function aim(b) {
+    if (!b) return;
+    cur?.classList.remove('is-cur'); cur = b; b.classList.add('is-cur');
+    if (!hf.preview && document.activeElement !== b) b.focus({ preventScroll: true });
+    onAim(b);
+  }
+  function step(dx, dy) {
+    if (!cur?.isConnected || !all().includes(cur)) return aim(all()[0]);
+    const a = cur.getBoundingClientRect(); let best = null, low = Infinity;
+    for (const b of all()) {
+      if (b === cur) continue;
+      const r = b.getBoundingClientRect();
+      const ahead = dx > 0 ? r.left - a.right : dx < 0 ? a.left - r.right : dy > 0 ? r.top - a.bottom : a.top - r.bottom;
+      const aside = dx ? Math.max(0, r.top - a.bottom, a.top - r.bottom) : Math.max(0, r.left - a.right, a.left - r.right);
+      const mid = dx ? Math.abs(r.top + r.bottom - a.top - a.bottom) / 2 : Math.abs(r.left + r.right - a.left - a.right) / 2;
+      if (ahead < -16 || (dx && aside)) continue;
+      const far = Math.max(0, ahead) + aside * 2 + mid * .3;
+      if (far < low) { low = far; best = b; }
+    }
+    aim(best);
+  }
+  document.addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (b && b !== cur) aim(b); });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (onKey(e)) return e.preventDefault();
+    if (d) { e.preventDefault(); step(...d); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) (cur?.isConnected ? cur : all()[0])?.click(); }
+  });
+
+  const lineNow = () => Math.min((SONGS[i].w || []).length - 1, Math.floor((at - 8) / 4) % Math.max(1, (SONGS[i].w || []).length));
+  function buttons() {
+    const b = (d, l, h) => `<button type="button" class="mnp-btn" data-do="${d}" aria-label="${l}">${h}</button>`, v = (k, l, c = '') => `<button type="button" class="mnp-btn is-view ${c}" data-v="${k}" aria-pressed="${view === k}">${l}</button>`;
+    const had = cur?.closest('#btns') ? cur.dataset : null;
+    $('btns').innerHTML = b('prev', 'Previous song', IC.prev) + b('play', on ? 'Pause' : 'Play', on ? IC.pause : IC.play) + b('next', 'Next song', IC.next) + v('cover', 'Cover', 'is-first') + v('lyrics', 'Lyrics') + v('queue', 'Up next') + v('visual', 'Visualiser');
+    if (had) aim($('btns').querySelector(had.do ? `[data-do=${had.do}]` : `[data-v=${had.v}]`));
+  }
+  function show(v) {
+    view = v; const s = SONGS[i], idleNow = root.classList.contains('is-idle'); root.className = `mnp is-${v}${idleNow ? ' is-idle' : ''}`; root.style.setProperty('--c', `var(--c${s.c})`);
+    $('art').innerHTML = cover(s); $('title').textContent = s.t; $('by').textContent = s.by; $('len').textContent = clock(s.len);
+    $('side').hidden = v !== 'lyrics' && v !== 'queue'; $('waves').hidden = v !== 'visual';
+    if (v === 'lyrics') $('side').innerHTML = s.w ? `<ul class="mnp-lines" id="lines">${s.w.map((l) => `<li>${l}</li>`).join('')}</ul>` : '<div class="mnp-note"><b>No lyrics for this song</b><span>The words come back with the next one that has them.</span></div>';
+    if (v === 'queue') { const rest = SONGS.slice(i + 1); $('side').innerHTML = rest.length ? `<div class="mnp-list"><h2>${rest.length} ${rest.length === 1 ? 'song' : 'songs'} to come</h2>${rest.slice(0, 4).map((x, k) => `<button type="button" class="mnp-row" data-song="${i + 1 + k}" title="${x.t}">${cover(x)}<span style="min-width:0"><b>${x.t}</b><small>${x.by}</small></span><span>${clock(x.len)}</span></button>`).join('')}</div>` : '<div class="mnp-note"><b>This is the last song</b><span>After it the music stops.</span></div>'; }
+    buttons(); tick(true);
+  }
+  let sung = -1;
+  function tick(now) {
+    const s = SONGS[i]; $('at').textContent = clock(at); $('bar').style.setProperty('--p', at / s.len);
+    if (view === 'lyrics' && s.w) { const n = at < 8 ? 0 : lineNow(); if (n !== sung || now) { sung = n; const l = [...$('lines').children]; l.forEach((x, k) => { x.classList.toggle('is-sung', k === n); k === n ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'); }); $('lines').style.transform = `translateY(${190 - l[n].offsetTop}px)`; } }
+  }
+  function play(k) { i = k; at = SONGS[i].from && k === 0 ? 0 : 0; on = true; end = false; show(view); hf.announce(`${SONGS[i].t}, ${SONGS[i].by}`); }
+  root.addEventListener('click', (e) => {
+    idle = 0; if (wake()) return; const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.song) { play(+d.song); aim($('side').querySelector('.mnp-row') || $('btns').querySelector('[data-v=queue]')); }
+    else if (d.v) { show(d.v); hf.announce(b.textContent); }
+    else if (d.do === 'play') { if (end) return play(0); on = !on; buttons(); hf.announce(on ? 'Playing' : 'Paused'); }
+    else if (d.do === 'next') i < SONGS.length - 1 ? play(i + 1) : hf.announce('This is the last song');
+    else if (d.do === 'prev') at > 4 || !i ? play(i) : play(i - 1);
+  });
+  addEventListener('pointermove', () => { idle = 0; wake(); });
+  hf.on('voice', (t) => { const w = t.toLowerCase(), k = SONGS.findIndex((s) => w.includes(s.t.toLowerCase())); wake(); idle = 0; if (k >= 0) play(k); else if (/lyric|words/.test(w)) show('lyrics'); else if (/next song|skip/.test(w)) { if (i < SONGS.length - 1) play(i + 1); } else if (/up next|queue/.test(w)) show('queue'); else if (/pause|stop/.test(w)) { on = false; buttons(); } else if (/play/.test(w)) { on = true; buttons(); } });
+
+  /* The visualiser: slow hills in the colours of the cover. No flashing. */
+  function waves(t) {
+    const c = SONGS[i].c; $('waves').innerHTML = `<svg viewBox="0 0 1280 720" preserveAspectRatio="none">${[0, 1, 2, 3].map((k) => { let d = 'M0 720'; for (let x = 0; x <= 1280; x += 40) d += `L${x} ${(330 + k * 62 + Math.sin(x / (170 - k * 22) + t * (.5 + k * .16) + k) * (54 - k * 6) * (.6 + .4 * Math.sin(t * 1.3 + x / 400))).toFixed(1)}`; return `<path d="${d}L1280 720z" fill="color-mix(in oklab, var(--c${(c + k - 1) % 6 + 1}) ${24 + k * 5}%, var(--bg))"/>`; }).join('')}</svg>`;
+  }
+  let was = performance.now(), wt = 0;
+  setInterval(() => {
+    const n = performance.now(), dt = Math.min(1, (n - was) / 1000); was = n; if (hf.paused) return;
+    if (on && !end) { at += dt; if (at >= SONGS[i].len) { if (i < SONGS.length - 1) play(i + 1); else { at = SONGS[i].len; end = true; on = false; buttons(); } } tick(); }
+    idle += dt; if (idle > IDLE && on && view !== 'queue' && !hf.preview) root.classList.add('is-idle');
+  }, 200);
+  (function loop() { if (view === 'visual' && !hf.paused) { if (on && !hf.reducedMotion) wt += .016; waves(wt); } requestAnimationFrame(loop); })();
+
+  show(hf.preview ? 'lyrics' : 'cover'); aim($('btns').querySelector(hf.preview ? '[data-v=lyrics]' : '[data-do=play]'));
+})();
+</script>
+</body>
+</html>

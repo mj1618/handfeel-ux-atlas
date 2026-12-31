@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tab completion menu in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface-2); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .try button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; cursor: pointer; }
+  .try button:hover { border-color: var(--text-muted); } .try button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .try .gap { width: 14px; } [data-preview] .try { display: none; } @media (max-width: 600px) { .try { padding: 8px 12px; } .try button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tcm { flex: 1; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--bg); color: var(--text); font: 17px/28px var(--font-mono); font-variant-ligatures: none; }
+  .tcm-log { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-muted); } .tcm-log b { color: var(--text); font-weight: 400; }
+  .tcm-line { display: flex; } .tcm-line > span { flex: none; width: 2ch; color: var(--accent); font-weight: 700; }
+  .tcm-box { position: relative; flex: 1; min-width: 0; overflow: hidden; }
+  .tcm-box input { position: relative; display: block; width: 100%; height: 28px; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; caret-color: var(--accent); }
+  .tcm-ghost { position: absolute; top: 0; left: 0; white-space: pre; color: var(--text-muted); pointer-events: none; } .tcm-ghost i { visibility: hidden; }
+  .tcm-menu { max-width: 74ch; margin: 6px 0 0 var(--at, 0); background: var(--surface-2); }
+  .tcm-row { display: flex; gap: 2ch; padding: 1px 1ch; cursor: pointer; white-space: pre; }
+  .tcm-row b { flex: none; min-width: var(--w, 10ch); max-width: min(46ch, 100%); overflow: hidden; text-overflow: ellipsis; font-weight: 700; } .tcm-row span { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-muted); }
+  .tcm-row:hover { background: color-mix(in srgb, var(--accent) 12%, var(--surface-2)); }
+  .tcm-row[aria-selected=true] { background: var(--accent); color: var(--on-accent); } .tcm-row[aria-selected=true] span { color: inherit; white-space: normal; }
+  .tcm-foot { margin-top: 6px; color: var(--text-muted); font-size: 15px; white-space: pre-wrap; } .tcm-foot b { color: var(--text); } .tcm-foot .bad { color: var(--bad); }
+  @media (max-width: 600px) { .tcm { padding: 14px 12px; font-size: 14px; } .tcm-menu { margin-left: 0; } .tcm-row { padding: 8px 1ch; } .tcm-foot { font-size: 13px; } }
+</style>
+<main class="tcm" id="tcm">
+  <div class="tcm-log" id="log"></div>
+  <div class="tcm-line"><span aria-hidden="true">$</span><div class="tcm-box"><div class="tcm-ghost" id="ghost" aria-hidden="true"></div><input id="in" role="combobox" aria-label="Command" aria-expanded="false" aria-controls="menu" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>
+  <div class="tcm-menu" id="menu" role="listbox" aria-label="What can come next" hidden></div>
+  <div class="tcm-foot" id="foot"></div>
+</main>
+<!-- handfeel:component:end -->
+<div class="try" role="group" aria-label="Way to complete">Complete with <button data-way="menu">Menu with notes</button><button data-way="grey">Grey text</button><button data-way="cycle">One at a time</button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), input = $('in'), esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const NAMES = ['Harbour Cafe', 'Bennett Dental', 'Emma Lindgren', 'Northside Garage', 'Lakeview School', 'Priya Raman', 'Featherstonehaugh, Wojciechowska and Partners Architects Limited', 'Corner Books'];
+  const slug = (n) => n.toLowerCase().replace(/[^a-z]+/g, '-');
+  const INV = Array.from({ length: 240 }, (_, i) => [String(1042 - i), `${NAMES[i % 8]}, $${(412 + (i * 137) % 900)}.00`]);
+  const CUST = NAMES.map((n) => [slug(n), n]);
+  const TREE = {
+    '': [['invoice', 'Make, send and find invoices'], ['customer', 'Look up a customer'], ['report', 'Sales or tax as a file']],
+    invoice: [['list', 'Show invoices, newest first'], ['new', 'Make an invoice for a customer'], ['send', 'Email an invoice to the customer'], ['remind', 'Email a reminder to pay'], ['cancel', 'Cancel an invoice you sent']],
+    customer: [['show', 'Address, phone and open invoices'], ['add', 'Add a customer']], report: [['sales', 'Sales for each month'], ['tax', 'Tax to pay this quarter']],
+    'invoice list': [['--unpaid', 'Only those not paid yet'], ['--late', 'Only those past the due date']],
+    'invoice send *': [['--copy', 'Send a copy to yourself'], ['--message', 'Add a few words to the email'], ['--tomorrow', 'Send it at 8 tomorrow morning']] };
+  /* These have to be looked up, so they can be slow and they can fail. The customers fail the first time. */
+  const LOOK = { 'invoice send': ['invoices', INV], 'invoice remind': ['invoices', INV], 'invoice cancel': ['invoices', INV], 'invoice new': ['customers', CUST], 'customer show': ['customers', CUST] };
+  const got = {}, failed = {};
+  const past = ['invoice list --unpaid', 'report sales', 'invoice remind 1038', 'invoice send 1042 --copy'];
+  let way = 'menu', open = false, list = [], cur = 0, note = '', busy = '', timer = 0, ring = null, back = -1;
+
+  function where() { const at = input.selectionStart ?? input.value.length, left = input.value.slice(0, at), word = left.match(/\S*$/)[0]; return { left: left.slice(0, left.length - word.length), word, right: input.value.slice(at) }; }
+  function source() { const w = where().left.trim().split(/\s+/).filter(Boolean), k = w.join(' '); if (LOOK[k]) return { need: LOOK[k][0], all: LOOK[k][1] }; if (w[0] === 'invoice' && w[1] === 'send' && w.length > 2) return { all: TREE['invoice send *'].filter(([f]) => !w.includes(f)) }; if (w[0] === 'invoice' && w[1] === 'list') return { all: TREE['invoice list'].filter(([f]) => !w.includes(f)) }; return { all: TREE[k] || [] }; }
+  /* Names that start with the typed letters first, then those with the letters in their name or note. */
+  function find(all, word) { const q = word.toLowerCase(), a = all.filter((o) => o[0].toLowerCase().startsWith(q)); return q ? a.concat(all.filter((o) => !a.includes(o) && (o[0] + ' ' + o[1]).toLowerCase().includes(q))) : a; }
+  function put(text) { const { left, right } = where(); input.value = left + text + right; const at = (left + text).length; input.setSelectionRange(at, at); }
+  function close() { open = false; ring = null; clearTimeout(timer); busy = ''; }
+  function look(then) {
+    const s = source(); if (!s.need || got[s.need]) return then(s.all);
+    busy = s.need; note = ''; open = false; draw(); clearTimeout(timer);
+    timer = setTimeout(() => { busy = ''; if (s.need === 'customers' && !failed.customers) { failed.customers = true; note = 'bad:Could not get the customers. Your command is still here. Press Tab to try again.'; say('Could not get the customers. Press Tab to try again.'); return draw(); } got[s.need] = true; then(s.all); }, 700);
+  }
+  const say = (t) => { if (!hf.preview) hf.announce(t); };
+  function tab(step = 1) {
+    note = '';
+    if (way === 'grey') { const g = grey(); if (g) { input.value += g; draw(); } else { note = 'No earlier command starts like this.'; draw(); } return; }
+    if (open) { cur = (cur + step + list.length) % list.length; return draw(); }
+    if (ring) { ring.i = (ring.i + step + ring.l.length) % ring.l.length; input.value = ring.left + ring.l[ring.i][0] + ring.right; const at = input.value.length - ring.right.length; input.setSelectionRange(at, at); say(`${ring.l[ring.i][0]}, ${ring.l[ring.i][1]}, ${ring.i + 1} of ${ring.l.length}`); return draw(); }
+    look((all) => {
+      const { word, left, right } = where(); list = find(all, word); cur = 0;
+      if (!list.length) { note = all.length ? `Nothing here has "${word}" in it.` : 'Nothing more to add. Enter runs it.'; say(note); return draw(); }
+      if (list.length === 1) { put(list[0][0] + ' '); say(list[0][0]); return draw(); }
+      if (way === 'cycle') { ring = { left, right, l: list, i: step > 0 ? -1 : 0 }; return tab(step); }
+      if (list.every((o) => o[0].startsWith(word))) { let p = list[0][0]; for (const [n] of list) while (!n.startsWith(p)) p = p.slice(0, -1); if (p.length > word.length) put(p); }
+      open = true; say(`${list.length} choices`); draw();
+    });
+  }
+  function take(i = cur) { const t = list[i][0]; put(t + (where().right.startsWith(' ') ? '' : ' ')); close(); say(t); draw(); }
+  const grey = () => { const v = input.value; if (!v || input.selectionStart !== v.length) return ''; const h = [...past].reverse().find((c) => c.startsWith(v) && c !== v); return h ? h.slice(v.length) : ''; };
+  function draw() {
+    const m = $('menu'), g = way === 'grey' ? grey() : ''; $('ghost').innerHTML = g ? `<i>${esc(input.value)}</i>${esc(g)}` : '';
+    m.hidden = !open; input.setAttribute('aria-expanded', open); if (open) input.setAttribute('aria-activedescendant', 'o' + cur); else input.removeAttribute('aria-activedescendant');
+    if (open) {
+      const n = innerWidth < 600 ? 5 : 7, from = Math.max(0, Math.min(cur - (n >> 1), list.length - n)), vis = list.slice(from, from + n);
+      m.style.setProperty('--at', innerWidth < 600 ? 0 : `${Math.min(where().left.length + 1, 20)}ch`); m.style.setProperty('--w', Math.min(innerWidth < 600 ? 14 : 30, Math.max(...vis.map((o) => o[0].length))) + 'ch');
+      m.innerHTML = vis.map((o, i) => `<div class="tcm-row" role="option" id="o${from + i}" data-i="${from + i}" aria-setsize="${list.length}" aria-posinset="${from + i + 1}" aria-selected="${from + i === cur}" title="${esc(o[1])}"><b>${esc(o[0])}</b><span>${esc(o[1])}</span></div>`).join('');
+    }
+    const f = $('foot'); f.style.marginLeft = open ? getComputedStyle(m).marginLeft : '';
+    f.innerHTML = busy ? `Looking up ${busy}...` : note ? (note.startsWith('bad:') ? `<span class="bad">${esc(note.slice(4))}</span>` : esc(note))
+      : open ? `${cur + 1} of ${list.length}   <b>↑↓</b> move   <b>Enter</b> take it   ${list.length > 7 ? '<b>type</b> to narrow' : '<b>Esc</b> close'}`
+      : ring ? `${ring.i + 1} of ${ring.l.length}: ${esc(ring.l[ring.i][1])}   <b>Tab</b> next` : g ? '<b>→</b> take the grey text   <b>Alt →</b> one word' : way === 'grey' ? '' : '<b>Tab</b> what can come next';
+    const el = $('tcm'); el.scrollTop = el.scrollHeight;
+  }
+  function run() {
+    const v = input.value.trim(), w = v.split(/\s+/), who = (INV.find((x) => x[0] === w[2]) || ['', ''])[1].split(', $')[0]; let out;
+    if (!v) out = ''; else if (w[0] === 'invoice' && w[1] === 'list') out = INV.slice(0, 3).map((x) => x.join('  ')).join('\n');
+    else if (w[0] === 'invoice' && ['send', 'remind', 'cancel'].includes(w[1])) out = !w[2] ? 'Which invoice? Press Tab after a space to choose one.' : !who ? `There is no invoice ${w[2]}.` : w[1] === 'send' ? `Invoice ${w[2]} ${w.includes('--tomorrow') ? 'goes' : 'went'} to ${who}${w.includes('--tomorrow') ? ' tomorrow at 8:00' : ''}.` : w[1] === 'remind' ? `Reminder for ${w[2]} went to ${who}.` : `Invoice ${w[2]} for ${who} is cancelled.`;
+    else if (w.length > 1 && TREE[w[0]]?.some((o) => o[0] === w[1])) { const c = CUST.find((x) => x[0] === w[2]); out = LOOK[w[0] + ' ' + w[1]] && !c ? 'Which customer? Press Tab after a space to choose one.' : c ? (w[1] === 'new' ? `Invoice 1043 is ready for ${c[1]}.` : `${c[1]}, 2 open invoices`) : 'Done.'; }
+    else out = TREE[w[0]] && w[0] ? 'Something is missing. Press Tab to see what can come next.' : `There is no command "${w[0]}". Press Tab on an empty line to see all.`;
+    if (v) { past.push(v); $('log').insertAdjacentHTML('beforeend', `$ <b>${esc(v)}</b>\n${esc(out)}\n\n`); say(out); } input.value = ''; back = -1; note = ''; close(); draw();
+  }
+  addEventListener('keydown', (e) => {
+    if (e.target.closest?.('.try')) return; const k = e.key;
+    if (k === 'Tab' && !e.ctrlKey && !e.altKey) { if (e.shiftKey && !open && !ring) return; e.preventDefault(); return tab(e.shiftKey ? -1 : 1); }
+    if (e.ctrlKey || e.metaKey) return;
+    if (open && (k === 'ArrowDown' || k === 'ArrowUp')) { e.preventDefault(); return tab(k === 'ArrowDown' ? 1 : -1); }
+    if (open && k === 'Enter') { e.preventDefault(); return take(); }
+    if (k === 'Escape') { if (ring) { input.value = ring.left + ring.right; } close(); note = ''; return draw(); }
+    if (k === 'Enter') { e.preventDefault(); return run(); }
+    if (way === 'grey' && (k === 'ArrowRight' || k === 'End')) { const g = grey(); if (g) { e.preventDefault(); input.value += e.altKey ? g.match(/^\s*\S+/)[0] : g; return draw(); } }
+    if (k === 'ArrowUp' || k === 'ArrowDown') { e.preventDefault(); back = Math.max(-1, Math.min(past.length - 1, back + (k === 'ArrowUp' ? 1 : -1))); input.value = back < 0 ? '' : past[past.length - 1 - back]; close(); return draw(); }
+    if (k === 'ArrowLeft' || k === 'ArrowRight' || k === 'Home' || k === 'End') { close(); setTimeout(draw); }
+  });
+  input.addEventListener('input', () => { note = ''; ring = null; if (busy) close(); if (open) { const { word } = where(); list = find(source().all, word); cur = 0; if (!list.length) { open = false; note = word ? `Nothing here has "${word}" in it.` : ''; } else if (/\s$/.test(input.value) && !word) open = false; } draw(); });
+  $('menu').addEventListener('pointerdown', (e) => e.preventDefault());
+  $('menu').addEventListener('click', (e) => { const r = e.target.closest('.tcm-row'); if (r) take(+r.dataset.i); });
+  $('tcm').addEventListener('click', () => { if (!String(getSelection())) input.focus({ preventScroll: true }); });
+  function set(w) { way = w; close(); note = ''; document.querySelectorAll('[data-way]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.way === w)); input.value = w === 'grey' ? 'invoice se' : 'invoice '; input.setSelectionRange(99, 99); if (w !== 'grey') tab(); else draw(); }
+  document.querySelectorAll('[data-way]').forEach((b) => b.onclick = (e) => { set(b.dataset.way); if (e.detail) input.focus({ preventScroll: true }); });
+  addEventListener('resize', draw);
+  set('menu'); if (!hf.preview) input.focus({ preventScroll: true });
+  else { got.invoices = true; cur = 2; draw(); const steps = [() => tab(), () => tab(-1), () => take(), () => tab(), () => tab(), () => tab(), () => { set('menu'); cur = 1; draw(); }, () => tab()]; let i = 0; setInterval(() => { if (!hf.paused) steps[i++ % steps.length](); }, 1500); }
+})();
+</script>
+</body>
+</html>

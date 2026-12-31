@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Several named timers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Only for this demo: the switch, and the person in the room */
+  body { display: flex; flex-direction: column; min-height: 480px; overflow-x: hidden; }
+  .dm-top { flex: none; display: flex; justify-content: space-between; gap: 12px; margin: 14px 32px 0; } .dm-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 30px; background: var(--surface-2); }
+  .dm-top button, .dm-you button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 24px; background: none; font-size: 17px; white-space: nowrap; cursor: pointer; }
+  .dm-tabs button[aria-pressed="true"] { background: var(--surface); font-weight: 650; box-shadow: 0 0 0 1px var(--border); }
+  .dm-you { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 32px 14px; border-top: 1px solid var(--border); background: var(--surface-2); }
+  .dm-you b { flex: none; font-size: 16px; font-weight: 600; } .dm-you button { flex: none; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 16px; }
+  .dm-you input { flex: 1 1 130px; min-width: 0; min-height: 48px; padding: 0 16px; border: 1px solid var(--text-muted); border-radius: 24px; background: var(--surface); font-size: 16px; } .dm-you input::placeholder { color: var(--text-muted); opacity: 1; }
+  .dm-top button:focus-visible, .dm-you :focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  [data-preview] .dm-you { display: none; }
+  @media (max-width: 640px) { .dm-top { margin: 12px 16px 0; flex-wrap: wrap; } .dm-top button { padding: 0 13px; font-size: 16px; } .dm-you { flex-wrap: wrap; padding: 10px 16px 14px; } .dm-you button { max-width: 100%; white-space: normal; } }
+</style>
+</head>
+<body>
+<div class="dm-top"><div class="dm-tabs" role="group" aria-label="How the timers look"><button type="button" data-k="cards" aria-pressed="true">Cards</button><button type="button" data-k="rings" aria-pressed="false">Rings</button></div></div>
+<!-- handfeel:component:start -->
+<style>
+.snt { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 32px 14px; } .snt [hidden] { display: none !important; }
+  .snt-say { flex: none; display: flex; align-items: center; gap: 12px; min-height: 52px; font-size: 20px; line-height: 26px; } .snt-say p { margin: 0; }
+  .snt-say button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 24px; background: none; box-shadow: inset 0 0 0 2px var(--border); font-size: 18px; font-weight: 650; cursor: pointer; }
+  .snt-list { flex: 1; min-height: 0; display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+  .snt-card { --c: var(--c1); position: relative; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 14px 16px 16px; border-radius: 22px; background: var(--surface); box-shadow: 0 0 0 1px var(--border); overflow: hidden; }
+  .snt-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 48px; } .snt-name { margin: 0; min-width: 0; font-size: 25px; line-height: 29px; font-weight: 650; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .snt-hold { flex: none; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--surface-2); cursor: pointer; } .snt-hold svg { width: 22px; height: 22px; fill: currentColor; }
+  .snt-time { font-size: 72px; line-height: 76px; font-weight: 500; letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; } .snt-card.is-hour .snt-time { font-size: 54px; } .is-paused .snt-time { color: var(--text-muted); }
+  .snt-bar { height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; } .snt-bar i { display: block; height: 100%; border-radius: 5px; background: var(--c); }
+  .snt-ring { display: none; } .snt-note { font-size: 17px; line-height: 22px; }
+  .snt-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .snt-acts button, .snt-none button { min-height: 56px; padding: 0 8px; border: 0; border-radius: 28px; background: var(--surface-2); font-size: 19px; font-weight: 650; white-space: nowrap; cursor: pointer; }
+  /* finished: the one card that is loud */
+  .snt-card.is-done { background: var(--accent); color: var(--on-accent); box-shadow: none; } .is-done .snt-acts button { background: color-mix(in srgb, var(--on-accent) 0%, transparent); box-shadow: inset 0 0 0 2px currentColor; } .is-done .snt-acts button:first-child { background: var(--on-accent); color: var(--accent); } .is-done .snt-bar, .is-done .snt-hold { visibility: hidden; }
+  .is-done { animation: snt-ring 1.1s ease-in-out infinite alternate; } @keyframes snt-ring { to { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 35%, transparent); } }
+  .snt-card.is-asked { box-shadow: 0 0 0 4px var(--accent); }
+  /* rings */
+  .is-rings .snt-dial { position: relative; align-self: center; display: grid; place-items: center; width: 130px; height: 130px; margin-top: -14px; } .is-rings .snt-ring { display: block; position: absolute; inset: 0; transform: rotate(-90deg); } .snt-ring circle { fill: none; stroke: var(--surface-2); stroke-width: 9; } .snt-ring .go { stroke: var(--c); stroke-linecap: round; }
+  .is-rings .snt-time { font-size: 38px; line-height: 42px; } .is-rings .is-hour .snt-time { font-size: 28px; } .is-rings .snt-bar { display: none; } .is-rings .snt-note { position: absolute; top: 86px; font-size: 14px; } .is-rings .is-done .snt-ring circle { stroke: currentColor; }
+  /* four and more: two in a row, and the list scrolls */
+  .snt.is-many .snt-list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: min-content; gap: 12px; overflow-y: auto; margin: 0 -8px; padding: 4px 8px 2px; } .is-many .snt-card { display: grid; grid-template-columns: minmax(0, 1fr) 48px 140px; align-items: center; gap: 2px 8px; padding: 8px 12px 10px 14px; } .is-many .snt-head { display: contents; }
+  .is-many .snt-name { grid-column: 1 / -1; font-size: 20px; line-height: 22px; min-height: 44px; } .is-many .snt-hold { grid-area: 2 / 2; } .is-many .snt-dial { grid-area: 2 / 1; } .is-many .snt-acts { grid-area: 2 / 3; gap: 6px; } .is-many .snt-time { font-size: 44px; line-height: 48px; } .is-many .is-hour .snt-time { font-size: 33px; } .is-many .snt-bar { grid-column: 1 / -1; margin-top: 4px; height: 7px; } .is-many .snt-acts button { font-size: 16px; min-height: 48px; padding: 0 4px; } .is-many .snt-note { display: none; } .is-many .is-paused .snt-name::after { content: " (paused)"; font-weight: 400; }
+  .is-many.is-rings .snt-card { grid-template-columns: 96px 1fr 48px 140px; } .is-many.is-rings .snt-dial { grid-area: 1 / 1 / 3; width: 96px; height: 96px; margin: 0; } .is-many.is-rings .snt-name { grid-column: 2 / -1; } .is-many.is-rings .snt-hold { grid-area: 2 / 3; } .is-many.is-rings .snt-acts { grid-area: 2 / 4; } .is-many.is-rings .snt-time { font-size: 26px; } .is-many.is-rings .is-hour .snt-time { font-size: 19px; }
+  .snt-none { margin: auto 0; } .snt-none h2 { margin: 0 0 6px; font-size: 40px; line-height: 48px; } .snt-none p { margin: 0 0 22px; font-size: 22px; color: var(--text-muted); } .snt-none div { display: flex; flex-wrap: wrap; gap: 12px; } .snt-none button { padding: 0 26px; min-height: 64px; border-radius: 32px; font-size: 21px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); }
+  .snt button:focus-visible { outline: 4px solid var(--text); outline-offset: 2px; } .is-done button:focus-visible { outline-color: var(--on-accent); }
+  @media (max-width: 640px) { .snt { padding: 0 16px 14px; } .snt .snt-list, .snt.is-many .snt-list { grid-template-columns: minmax(0, 1fr); grid-auto-rows: min-content; overflow-y: auto; margin: 0 -8px; padding: 4px 8px 8px; } }
+  @media (prefers-reduced-motion: reduce) { .is-done { animation: none; } }
+</style>
+<main class="snt" id="snt" aria-label="Timers">
+  <div class="snt-say"><p id="snt-say" role="status"></p><button type="button" id="snt-undo" hidden>Undo</button></div>
+  <ul class="snt-list" id="snt-list"></ul>
+  <div class="snt-none" id="snt-none" hidden><h2>No timers</h2><p>Say “10 minutes for pasta”, or start one here.</p><div></div></div>
+</main>
+<script>
+(() => {
+const $ = (i) => document.getElementById('snt-' + i), root = document.getElementById('snt'), list = $('list');
+  const M = 60000, NUM = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, forty: 40, 'forty-five': 45, fifty: 50, ninety: 90 };
+  const PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>', PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
+  let all = [], seq = 0, want = null, undo = null, undoT;
+  const left = (t) => t.held ?? t.end - Date.now(), clock = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s % 60).padStart(2, '0'); };
+  const words = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60); const n = (v, w) => v + ' ' + w + (v === 1 ? '' : 's'); return m >= 60 ? n(Math.floor(m / 60), 'hour') + (m % 60 ? ' ' + n(m % 60, 'minute') : '') : m >= 5 || (m && !(s % 60)) ? n(m, 'minute') : m ? n(m, 'minute') + ' ' + n(s % 60, 'second') : n(s, 'second'); };
+  const either = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' or ' + a[a.length - 1];
+  function add(name, ms, gone = 0) {
+    const same = (n) => all.some((t) => t.name.toLowerCase() === n.toLowerCase()); let n = name || words(ms), i = 2; const base = n; while (same(n)) n = base + ' ' + i++;
+    const t = { id: ++seq, name: n, total: ms, end: Date.now() + ms - gone, held: null, done: false, color: 'var(--c' + ((seq - 1) % 6 + 1) + ')' }; all.push(t); return t;
+  }
+  function say(text, back) { $('say').textContent = text; clearTimeout(undoT); undo = back ?? null; $('undo').hidden = !back; if (back) undoT = setTimeout(() => { $('undo').hidden = true; undo = null; }, 8000); }
+  /* Finished ones first, then the next to end, paused ones last */
+  const order = () => all.sort((a, b) => (b.done - a.done) || ((a.held !== null) - (b.held !== null)) || left(a) - left(b));
+  function draw() {
+    order(); const at = document.activeElement?.closest?.('.snt-card')?.dataset.id, act = document.activeElement?.dataset?.act, top = list.scrollTop;
+    root.style.setProperty('--n', Math.max(1, Math.min(3, all.length))); root.classList.toggle('is-many', all.length > 3); list.hidden = !all.length; $('none').hidden = !!all.length;
+    list.replaceChildren(...all.map((t) => {
+      const li = document.createElement('li'); li.className = 'snt-card' + (t.done ? ' is-done' : '') + (t.held !== null ? ' is-paused' : '') + (want ? ' is-asked' : ''); li.dataset.id = t.id; li.style.setProperty('--c', t.color);
+      li.innerHTML = '<div class="snt-head"><h2 class="snt-name"></h2><button type="button" class="snt-hold" data-act="hold"></button></div><div class="snt-dial"><svg class="snt-ring" viewBox="0 0 148 148" aria-hidden="true"><circle cx="74" cy="74" r="68"/><circle class="go" cx="74" cy="74" r="68" pathLength="100"/></svg><div class="snt-time" role="timer" aria-live="off"></div><div class="snt-note"></div></div><div class="snt-bar" aria-hidden="true"><i></i></div><div class="snt-acts"><button type="button" data-act="stop"></button><button type="button" data-act="more">+1 min</button></div>';
+      const q = (s) => li.querySelector(s); q('.snt-name').textContent = t.name; q('.snt-name').title = t.name; q('.snt-hold').innerHTML = t.held !== null ? PLAY : PAUSE; q('.snt-hold').setAttribute('aria-label', (t.held !== null ? 'Go on: ' : 'Pause ') + t.name);
+      const s = q('[data-act=stop]'); s.textContent = t.done ? 'OK' : 'Stop'; s.setAttribute('aria-label', (t.done ? 'OK, ' : 'Stop ') + t.name); q('[data-act=more]').setAttribute('aria-label', '+1 min for ' + t.name);
+      li.onclick = (e) => { const a = e.target.closest('button')?.dataset.act; if (a === 'stop') stop([t]); else if (a === 'more') more(t, M); else if (a === 'hold') hold(t); };
+      return li;
+    }));
+    tick(); list.scrollTop = top; if (at && !hf.preview) (list.querySelector('[data-id="' + at + '"] [data-act="' + act + '"]') ?? list.querySelector('[data-act=stop]') ?? $('none').querySelector('button')).focus({ preventScroll: true });
+    window.voicePiece?.changed?.();
+  }
+  function tick() {
+    let ended = false;
+    for (const t of all) {
+      if (!t.done && left(t) <= 0) { t.done = true; t.held = null; ended = true; continue; }
+      const li = list.querySelector('[data-id="' + t.id + '"]'); if (!li) continue; const q = (s) => li.querySelector(s), ms = left(t), part = t.done ? 100 : Math.max(0, Math.min(100, ms / t.total * 100));
+      q('.snt-time').textContent = t.done ? 'Done' : clock(ms); li.classList.toggle('is-hour', !t.done && ms >= 3600000); q('.snt-note').textContent = t.done ? (-ms < 5000 ? 'just now' : words(-ms - 999) + ' ago') : t.held !== null ? 'Paused' : ''; q('.snt-bar i').style.width = part + '%'; q('.go').style.strokeDasharray = part + ' 100';
+    }
+    if (ended) { want = null; const d = all.filter((t) => t.done).map((t) => t.name); say(d.join(' and ') + ': time is up.'); draw(); }
+  }
+  function stop(ts) {
+    want = null; const names = ts.map((t) => t.name), rang = ts.every((t) => t.done), were = ts.slice(); all = all.filter((t) => !ts.includes(t));
+    say(names.length > 1 ? 'All ' + names.length + ' timers stopped.' : names[0] + (rang ? ' is off.' : ' stopped.'), rang ? null : () => { all.push(...were); say(names.length > 1 ? 'They are running again.' : names[0] + ' is running again.'); draw(); }); draw();
+  }
+  function more(t, ms) { want = null; if (t.done) { t.done = false; t.end = Date.now() + ms; t.total = ms; } else { if (t.held !== null) t.held += ms; else t.end += ms; t.total = Math.max(t.total, left(t)); } say(t.name + ': ' + words(left(t)) + ' left.'); draw(); }
+  function hold(t) { want = null; if (t.done) return; if (t.held !== null) { t.end = Date.now() + t.held; t.held = null; say(t.name + ' goes on.'); } else { t.held = left(t); say(t.name + ' paused.'); } draw(); }
+  const tell = (t) => { say(t.done ? t.name + ' is done.' : t.name + ': ' + words(left(t)) + ' left.'); };
+  function length(t) {
+    let ms = 0, rest = t.replace(/\bhalf an hour\b/i, () => { ms += 30 * M; return ' '; }).replace(/\b(\d+|[a-z]+(?:-five)?)( and a half)?[\s-]*(hours?|minutes?|mins?|seconds?|secs?)\b/gi, (all, n, half, unit) => { const v = NUM[n.toLowerCase()] ?? +n; if (!v) return all; ms += (v + (half ? .5 : 0)) * (/^h/i.test(unit) ? 60 * M : /^m/i.test(unit) ? M : 1000); return ' '; });
+    return [Math.min(ms, 24 * 60 * M), rest];
+  }
+  const named = (t) => all.filter((x) => { const n = x.name.toLowerCase(), s = ' ' + t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, ' ') + ' '; return s.includes(' ' + n + ' ') || s.includes(' ' + n.replace(/s$/, '') + ' ') || s.includes(' ' + n + 's '); }).sort((a, b) => b.name.length - a.name.length)[0];
+  const ORD = [/\b(first|number one|one|1)\b/i, /\b(second|number two|two|2)\b/i, /\b(third|number three|three|3)\b/i];
+  function act(kind, t, ms) { if (kind === 'stop') stop([t]); else if (kind === 'more') more(t, ms); else if (kind === 'hold') { t.held === null ? hold(t) : say(t.name + ' is already paused.'); } else if (kind === 'go') { t.held !== null ? hold(t) : say(t.name + ' is already running.'); } else { want = null; tell(t); draw(); } }
+  function hear(said) {
+    const t = String(said ?? '').trim(); if (!t) return; const who = named(t); let [ms, rest] = length(t);
+    const kind = /\b(stop|cancel|delete|turn off|end)\b/i.test(t) ? 'stop' : /\bhow (long|much)|\bleft\b/i.test(t) ? 'left' : /\b(resume|go on|continue)\b/i.test(t) ? 'go' : /\b(pause|hold)\b/i.test(t) ? 'hold' : /\b(add|more|extra|longer)\b/i.test(t) ? 'more' : '';
+    if (want && (!kind || who)) { const o = who ?? all[ORD.findLastIndex((r) => r.test(t))]; if (o) return act(kind || want.kind, o, want.ms); if (/\b(all|both|every)/i.test(t) && want.kind === 'stop') return stop(all.slice()); if (/\b(none|never mind|no)\b/i.test(t)) { want = null; say('Nothing changed.'); return draw(); } }
+    if (/\bundo\b/i.test(t) && undo) return $('undo').click();
+    const ringing = all.filter((x) => x.done);
+    if (!kind && !ms && ringing.length && /^(ok|okay|thanks|thank you|got it)\b/i.test(t)) return stop(ringing.slice(0, 1));
+    if (kind) {
+      if (!all.length) return say('No timer is running.');
+      if (/\b(all|every|both)\b/i.test(t) && kind === 'stop') return stop(all.slice());
+      if (who) return act(kind, who, ms || M);
+      if (kind === 'stop' && ringing.length && !/\btimer\b/i.test(t)) return stop(ringing.slice(0, 1));
+      const other = rest.replace(/\b(stop|cancel|delete|turn|off|end|how|long|much|time|is|are|there|left|on|the|my|timers?|for|to|of|pause|hold|resume|go|continue|add|more|extra|longer|minutes?|please|a|an|do|does|have|need|it|that|one)\b|[^\p{L} ]/giu, ' ').trim();
+      const nth = ms ? null : order()[ORD.findLastIndex((r) => r.test(other))]; if (nth && !/\bmore\b/i.test(t)) return act(kind, nth, M);
+      if (other) return say('There is no ' + other.replace(/\s+/g, ' ') + ' timer. You have ' + all.slice(0, 3).map((x) => x.name).join(', ') + (all.length > 3 ? ' and ' + (all.length - 3) + ' more' : '') + '.');
+      if (all.length === 1) return act(kind, all[0], ms || M);
+      if (kind === 'left') return tell(order().find((x) => !x.done) ?? all[0]);
+      want = { kind, ms: ms || M }; say('Which one? ' + either(all.slice(0, 3).map((x) => x.name)) + (all.length > 3 ? ', or another?' : '?')); return draw();
+    }
+    if (!ms) return say(/\btimer|minute/i.test(t) ? 'For how long? Say “10 minutes for pasta”.' : 'I did not understand “' + t.slice(0, 40) + '”.');
+    let name = rest.replace(/\btimers?\b|[^\p{L}\p{N}’'& -]/giu, ' ').replace(/\s+/g, ' ').trim(), was; const FILL = '(?:set|start|put|make|give|me|a|an|the|my|new|another|for|please|on|called|named|with|name|in|of|and)';
+    do { was = name; name = name.replace(new RegExp('^' + FILL + '(?: |$)|(?:^| )' + FILL + '$', 'i'), '').trim(); } while (name !== was);
+    name = name && name[0].toUpperCase() + name.slice(1);
+    const x = add(name, ms); want = null; say((name ? x.name + ', ' : '') + words(ms) + ', starting now.'); draw();
+  }
+  const phrases = () => { if (want) return all.slice(0, 3).map((t) => t.name); const d = all.find((t) => t.done), run = all.filter((t) => !t.done); if (d) return ['Stop', 'One more minute for ' + d.name.toLowerCase()].map((s) => s.slice(0, 40)); if (!run.length) return ['10 minutes for pasta', '7 minutes for eggs']; return [...(run[0].name.length < 14 ? ['How long for the ' + run[0].name.toLowerCase() + '?'] : []), 'Stop the timer', '12 minutes for rice']; };
+  function start() { all = []; seq = 0; want = null; add('Pasta', 9 * M, 9 * M - 250000); add('Eggs', 7 * M, 7 * M - (hf.preview ? 9000 : 42000)); add('Bread', 40 * M, 40 * M - 1590000); say('Eggs are next.'); draw(); }
+  [['Tea', 4], ['Eggs', 7], ['Pasta', 10]].forEach(([n, m]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n + ', ' + m + ' min'; b.onclick = () => { add(n, m * M); say(n + ', ' + m + ' minutes, starting now.'); draw(); if (!hf.preview) list.querySelector('[data-act=stop]').focus(); }; $('none').querySelector('div').append(b); });
+  $('undo').onclick = () => { const u = undo; undo = null; $('undo').hidden = true; clearTimeout(undoT); u?.(); };
+  let beat = setInterval(tick, 250); hf.on('pause', () => { if (hf.preview) clearInterval(beat); }); hf.on('resume', () => { clearInterval(beat); beat = setInterval(tick, 250); });
+  hf.on('voice', hear); addEventListener('keydown', (e) => { if (e.key === 'Escape' && want) { want = null; say('Nothing changed.'); draw(); } });
+  window.voicePiece = { hear, phrases, start, way: (k) => { root.classList.toggle('is-rings', k === 'rings'); } };
+  start();
+})();
+</script>
+<!-- handfeel:component:end -->
+<form class="dm-you" autocomplete="off"><b>You:</b><span class="dm-list" style="display:contents"></span><input aria-label="Say something else" placeholder="Or type"></form>
+<script>
+(() => {
+  /* The room: a press here is somebody speaking. The component tells which answers make sense now. */
+  const form = document.querySelector('.dm-you'), list = form.querySelector('.dm-list'), box = form.querySelector('input'), c = window.voicePiece;
+  const say = (t, b) => { if (c.hear(t) !== false || !b) return; const w = b.offsetWidth, old = b.textContent; b.style.minWidth = w + 'px'; b.textContent = 'Not heard'; setTimeout(() => { b.textContent = old; }, 1600); };
+  function phrases() {
+    const at = [...list.children].indexOf(document.activeElement);
+    list.replaceChildren(...c.phrases().map((t) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = '“' + t + '”'; b.onclick = () => say(t, b); return b; }));
+    if (at >= 0 && !hf.preview) (list.children[at] ?? list.lastElementChild ?? box).focus({ preventScroll: true });
+  }
+  c.changed = phrases; phrases();
+  box.oninput = () => c.wait?.();
+  form.onsubmit = (e) => { e.preventDefault(); const t = box.value.trim(); if (t) { box.value = ''; if (c.hear(t) === false) { box.placeholder = 'Not heard'; setTimeout(() => { box.placeholder = 'Or type'; }, 1600); } } };
+  document.querySelectorAll('.dm-tabs button').forEach((b) => { b.onclick = () => { document.querySelectorAll('.dm-tabs button').forEach((x) => x.setAttribute('aria-pressed', x === b)); c.way(b.dataset.k); }; });
+  if (hf.preview) {
+    const tab = (k) => document.querySelector('.dm-tabs [data-k="' + k + '"]').click();
+    const steps = [[8000, () => {}], [2600, () => c.hear('Stop')], [2600, () => c.hear('12 minutes for rice')], [4200, () => tab('rings')], [400, () => tab('cards')], [2600, () => c.start()]]; let i = 0, timer;
+    const next = () => { if (hf.paused) return; steps[i][1](); timer = setTimeout(next, steps[i][0]); i = (i + 1) % steps.length; };
+    timer = setTimeout(next, 2600); hf.on('pause', () => clearTimeout(timer)); hf.on('resume', () => { clearTimeout(timer); timer = setTimeout(next, 1200); });
+  }
+})();
+</script>
+</body>
+</html>

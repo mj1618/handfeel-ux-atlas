@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV battery and range</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: flex; background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { flex: 1; min-width: 0; min-height: 60px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); background: var(--surface); box-shadow: inset 0 4px var(--text); }
+  .ways button:last-child { border-left: 1px solid var(--border); }
+  .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .evr { flex: 1; min-height: 0; display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 26px; padding: 26px 36px 24px; overflow: hidden; background: var(--bg); color: var(--text); font: 22px/28px var(--font-ui); font-variant-numeric: tabular-nums; }
+  .evr-top { display: flex; align-items: end; justify-content: space-between; gap: 30px; min-height: 120px; }
+  .evr-big { margin: 0; font-size: 128px; line-height: 116px; font-weight: 720; letter-spacing: -.045em; white-space: nowrap; }
+  .evr-big small { margin-left: 12px; font-size: 48px; font-weight: 600; letter-spacing: 0; color: var(--text-muted); }
+  .evr-big.is-two { font-size: 104px; }
+  .evr-side { margin: 0 0 4px; text-align: right; color: var(--text-muted); }
+  .evr-side b { display: block; font-size: 44px; line-height: 50px; font-weight: 680; color: var(--text); white-space: nowrap; }
+  .evr.is-low .evr-big, .evr.is-low .evr-side b { color: var(--bad); }
+
+  /* One bar. Solid is what you can count on; stripes are what is not certain or not there yet. */
+  .evr-bar { position: relative; height: 78px; margin-right: 14px; border-radius: 18px; background: color-mix(in srgb, var(--text) 13%, var(--bg)); }
+  .evr-bar i { position: absolute; top: 0; bottom: 0; transition: left var(--dur-3) var(--ease-out), width var(--dur-3) var(--ease-out); }
+  .evr-fill { left: 0; border-radius: 18px; background: var(--good); }
+  .evr.is-low .evr-fill { background: var(--bad); }
+  .evr-part { border-radius: 0 18px 18px 0; }
+  .evr-part.is-cold { background: repeating-linear-gradient(115deg, var(--c1) 0 9px, color-mix(in srgb, var(--c1) 45%, var(--bg)) 9px 18px); }
+  .evr-part.is-maybe { background: color-mix(in srgb, var(--good) 42%, var(--bg)); }
+  .evr-bar.is-battery::after { content: ""; position: absolute; right: -14px; top: 24px; width: 9px; height: 30px; border-radius: 0 6px 6px 0; background: color-mix(in srgb, var(--text) 32%, var(--bg)); }
+  .evr-bar.has-part .evr-fill { border-radius: 18px 0 0 18px; }
+  .evr-mark { width: 6px; margin: -9px 0 -9px -3px; border-radius: 3px; background: var(--text); }
+  .evr-ends { position: relative; height: 56px; margin: 12px 14px 0 0; font-size: 20px; line-height: 26px; color: var(--text-muted); }
+  .evr-ends span { position: absolute; top: 0; white-space: nowrap; }
+  .evr-ends b { display: block; font-size: 22px; color: var(--text); }
+
+  .evr-why { align-self: end; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: center; gap: 0; }
+  .evr-why div { padding: 2px 16px 2px 20px; border-left: 2px solid var(--border); }
+  .evr-why div:first-child { padding-left: 0; border: 0; }
+  .evr-why span { display: block; font-size: 20px; line-height: 26px; color: var(--text-muted); }
+  .evr-why b { font-size: 32px; line-height: 40px; font-weight: 680; }
+  .evr-why p { grid-column: 1 / 4; margin: 0; padding-right: 24px; font-size: 28px; line-height: 36px; font-weight: 650; }
+  .evr-why p small { display: block; font-size: 22px; line-height: 28px; font-weight: 400; color: var(--text-muted); }
+  .evr button { min-height: 84px; margin: 0; padding: 0 28px; border: 0; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); color: var(--text); font: 700 24px/28px var(--font-ui); cursor: pointer; touch-action: manipulation; }
+  .evr button small { display: block; font-size: 20px; font-weight: 500; color: var(--text-muted); }
+  .evr button.is-main { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+  .evr button:focus-visible { outline: 5px solid var(--accent); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .evr-bar i { transition: none; } }
+  @media (max-width: 760px) { .evr { padding: 20px; overflow: auto; } .evr-top { flex-wrap: wrap; } .evr-big, .evr-big.is-two { font-size: 72px; line-height: 76px; } .evr-side { text-align: left; } .evr-why { grid-template-columns: 1fr; gap: 14px; } .evr-why p { grid-column: 1; } .evr-why div { padding: 0; border: 0; } .evr-ends span { white-space: normal; max-width: 45%; } }
+</style>
+<main class="evr" id="evr" aria-label="Battery and range">
+  <div class="evr-top" id="evr-top"></div>
+  <div><div class="evr-bar" id="evr-bar" role="img"><i class="evr-fill"></i><i class="evr-part"></i><i class="evr-mark"></i></div><div class="evr-ends" id="evr-ends"></div></div>
+  <section class="evr-why" id="evr-why" aria-label="What changes the range"></section>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('evr'), $ = (i) => document.getElementById('evr-' + i);
+  const S = { view: 'distance', p: 62, eco: false, go: false };
+  /* 4.1 km for each percent on a mild day at an easy speed. The rest are the things that take some of it away. */
+  const LOCKED = 14, KM = 4.1;
+  function sums() {
+    const locked = S.view === 'cold' ? Math.min(LOCKED, Math.max(0, S.p - 4)) : 0, use = S.p - locked, base = use * KM;
+    const speed = Math.round(base * .1), heat = Math.round(base * (S.eco ? .018 : .056)), cold = Math.round(base * .044);
+    return { locked, use, speed, heat, cold, save: Math.round(base * .038), likely: Math.round(base) - speed - heat - cold, high: Math.round(base), low: Math.round(base * .66), back: Math.round(locked * KM * .8) };
+  }
+  const drawn = new WeakMap();
+  function put(el, h) { if (drawn.get(el) === h) return; drawn.set(el, h); const f = el.contains(document.activeElement); el.innerHTML = h; if (f) el.querySelector('button')?.focus({ preventScroll: true }); }
+
+  function draw() {
+    const n = sums(), v = S.view, low = S.p <= 12, km = (x) => `${x}<small>km</small>`;
+    app.classList.toggle('is-low', low);
+    const [big, side] = v === 'percent' ? [`${S.p}<small>%</small>`, `<b>${n.likely} km</b>is likely`]
+      : v === 'span' ? [`${n.low} to ${n.high}<small>km</small>`, `<b>${n.likely} km</b>is most likely`]
+      : v === 'cold' ? [km(n.likely), `<b>${n.use} %</b>can be used now`]
+      : [km(n.likely), `<b>${S.p} %</b>battery`];
+    put($('top'), `<p class="evr-big${v === 'span' ? ' is-two' : ''}">${big}</p><p class="evr-side">${side}</p>`);
+
+    const bar = $('bar'), [fill, part, mark] = bar.children, span = v === 'span', at = (x) => x / (100 * KM) * 100;
+    bar.className = `evr-bar${span ? '' : ' is-battery'}${span || n.locked ? ' has-part' : ''}`;
+    fill.style.width = `${span ? at(n.low) : n.use}%`;
+    part.className = `evr-part ${span ? 'is-maybe' : 'is-cold'}`; part.style.left = fill.style.width; part.style.width = `${span ? at(n.high - n.low) : n.locked}%`;
+    mark.hidden = !span; mark.style.display = span ? '' : 'none'; mark.style.left = `${at(n.likely)}%`;
+    bar.setAttribute('aria-label', span ? `At least ${n.low}, at most ${n.high} kilometres` : `Battery ${n.use} percent${n.locked ? `, and ${n.locked} percent held back by the cold` : ''}`);
+    put($('ends'), span ? (low ? '' : `<span style="right:${100 - at(n.low)}%;text-align:right"><b>${n.low} km</b>Fast road, heating high</span><span style="left:${at(n.high)}%"><b>${n.high} km</b>Slow roads, heating off</span>`)
+      : n.locked ? `<span style="right:0;text-align:right"><b>${n.locked} % held back by the cold</b>${n.back} km come back as the battery warms up</span>` : '');
+
+    put($('why'), low ? `<p>${S.go ? 'On the way to Mill Street' : 'Charge soon'}<small>${S.go ? `You arrive with about ${Math.max(1, n.use - 2)} %` : 'Nearest charger: Mill Street, 6 km'}</small></p><button type="button" data-a="go" class="${S.go ? '' : 'is-main'}">${S.go ? 'Cancel' : 'Go there'}</button>`
+      : `<div><span>Speed 120 km/h</span><b>−${n.speed} km</b></div><div><span>Heating ${S.eco ? '19°' : '22°'}</span><b>−${n.heat} km</b></div><div><span>Outside ${v === 'cold' ? '−8°' : '3°'}</span><b>−${n.cold} km</b></div>
+        <button type="button" data-a="eco">${S.eco ? `Heat to 22° again<small>−${n.save} km</small>` : `Heat less<small>+${n.save} km</small>`}</button>`);
+    document.querySelectorAll('.ways [data-v]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v));
+    document.querySelector('.ways [data-low]')?.setAttribute('aria-pressed', low);
+  }
+  function act(a) {
+    if (a === 'eco') { S.eco = !S.eco; draw(); hf.announce(`Heating at ${S.eco ? 19 : 22} degrees. ${sums().likely} kilometres`); }
+    if (a === 'go') { S.go = !S.go; draw(); hf.announce(S.go ? 'On the way to the charger, 6 kilometres' : 'Stop removed'); }
+  }
+  app.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) act(b.dataset.a); });
+
+  /* One button on the screen: the knob marks it, a press uses it. */
+  let turned = 0;
+  const mark = () => app.querySelector('button')?.focus({ preventScroll: true, focusVisible: true });
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += Math.abs(e.deltaY); if (turned >= 40) { turned = 0; mark(); } }, { passive: false });
+  addEventListener('keydown', (e) => { if (/^Arrow/.test(e.key)) { e.preventDefault(); mark(); } else if (e.key === 'Enter' && document.activeElement === document.body) { e.preventDefault(); mark(); } });
+  hf.on('voice', (x) => { const w = x.toLowerCase(), n = sums(); if (/heat|warm/.test(w) && S.p > 12) act('eco'); else if (/charg/.test(w) && S.p <= 12 && !S.go) act('go'); else hf.announce(`${n.use} percent. About ${n.likely} kilometres, between ${n.low} and ${n.high}`); });
+
+  /* The car is driving: one percent every eight seconds. */
+  setInterval(() => { if (hf.paused || S.p <= 6) return; S.p--; if (S.p === 12) hf.announce('Battery low. Charge soon'); draw(); }, 8000);
+  document.addEventListener('click', (e) => { const b = e.target.closest('.ways button'); if (!b) return; if (b.dataset.v) S.view = b.dataset.v; else { S.p = S.p <= 12 ? 62 : 9; S.go = false; } draw(); });
+  if (hf.preview) S.view = 'cold';
+  draw();
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="ways" aria-label="Ways to show it"><button type="button" data-v="distance" aria-pressed="true">Distance first</button><button type="button" data-v="percent" aria-pressed="false">Percent first</button><button type="button" data-v="span" aria-pressed="false">Low to high</button><button type="button" data-v="cold" aria-pressed="false">Cold battery</button><button type="button" data-low aria-pressed="false">Nearly empty</button></nav>
+</body>
+</html>

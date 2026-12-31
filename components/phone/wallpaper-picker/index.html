@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallpaper picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .wpp { position: relative; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); line-height: 1.35; user-select: none; -webkit-user-select: none; }
+  .wpp [hidden] { display: none !important; }
+  .wpp button { border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  .wpp-page { height: 100%; overflow-y: auto; padding: 48px 16px 28px; scrollbar-width: none; } .wpp h1 { margin: 0 4px 12px; font-size: 30px; line-height: 36px; letter-spacing: -.02em; }
+  .wpp-now { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 22px 20px; } .wpp-now figure { margin: 0; text-align: center; font-size: 15px; font-weight: 600; } .wpp-mini { position: relative; aspect-ratio: 9 / 17; margin-bottom: 6px; border-radius: 22px; overflow: hidden; border: 4px solid var(--text); container-type: inline-size; }
+  .wpp-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* What stands on the picture, sized by the width of the screen it is on, so small and large previews are the same. */
+  .wpp-on { position: absolute; inset: 0; color: #fff; text-align: center; pointer-events: none; background: linear-gradient(rgb(0 0 0 / .42), rgb(0 0 0 / .3) 34%, rgb(0 0 0 / 0) 52%); } .wpp-on span { display: block; margin-top: 14cqw; font-size: 6cqw; line-height: 7cqw; font-weight: 600; } .wpp-mini .wpp-on span { visibility: hidden; } .wpp-on b { display: block; font-size: 25cqw; line-height: 27cqw; font-weight: 600; letter-spacing: -.03em; }
+  .wpp-on.home { background: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 7cqw 6cqw; align-content: start; padding: 18cqw 7cqw; } .wpp-on.home i { aspect-ratio: 1; border-radius: 26%; background: #f4f5f6; box-shadow: 0 .4cqw 1.6cqw rgb(0 0 0 / .35); } .wpp-on.home i:nth-child(3n) { background: #1f2a33; } .wpp-on.home i:nth-child(5n) { background: #e8b64a; }
+  .wpp-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin-bottom: 14px; border-radius: 16px; background: var(--surface-2); } .wpp .wpp-tabs button { min-height: 44px; border-radius: 12px; font-size: 15px; font-weight: 600; } .wpp-tabs :is([aria-selected=true], [aria-checked=true]) { background: var(--surface); box-shadow: inset 0 0 0 2px var(--accent); }
+  .wpp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .wpp .wpp-pic { position: relative; aspect-ratio: 9 / 14; border-radius: 16px; overflow: hidden; } .wpp-pic:active { scale: .97; } .wpp .wpp-pic:focus-visible { outline-offset: 2px; } .wpp-pic em { position: absolute; left: 6px; right: 6px; bottom: 6px; padding: 3px 4px; border-radius: 9px; background: rgb(0 0 0 / .72); color: #fff; font-style: normal; font-size: 13px; line-height: 17px; font-weight: 600; } .wpp-hint { grid-column: 1 / -1; margin: 0 4px; font-size: 15px; color: var(--text-muted); }
+  .wpp-try { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; max-width: none; max-height: none; padding: 0; border: 0; background: #000; color: #fff; overflow: hidden; } .wpp-shot { position: absolute; inset: 0; overflow: hidden; container-type: inline-size; touch-action: none; cursor: grab; } .wpp-shot .wpp-art { transform-origin: center; will-change: transform; }
+  .wpp-dark { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .wpp-bar { position: absolute; left: 10px; right: 10px; bottom: 10px; padding: 12px 14px 14px; border-radius: 26px; background: var(--surface); color: var(--text); } .wpp-bar .wpp-tabs { grid-template-columns: 1fr 1fr; margin: 0 0 6px; }
+  .wpp-tool { display: grid; grid-template-columns: 62px 1fr; align-items: center; font-size: 15px; font-weight: 600; } .wpp-tool input { width: 100%; height: 44px; margin: 0; accent-color: var(--accent); }
+  .wpp-warn { margin: 0 0 6px; padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, var(--warn) 14%, var(--surface)); font-size: 15px; font-weight: 600; } .wpp-set { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; } .wpp .wpp-set button { min-height: 48px; border-radius: 15px; background: var(--surface-2); font-size: 16px; font-weight: 650; } .wpp .wpp-set .main { grid-column: 1 / -1; min-height: 54px; background: var(--accent); color: var(--on-accent); font-size: 17px; }
+  .wpp .wpp-x { position: absolute; left: 12px; top: 14px; min-width: 44px; height: 44px; padding: 0 16px; border-radius: 22px; background: rgb(0 0 0 / .72); color: #fff; font-weight: 600; } .wpp .wpp-x:focus-visible, .wpp-shot:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
+  .wpp-note { position: absolute; left: 14px; right: 14px; bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 18px; border-radius: 18px; background: var(--text); color: var(--bg); font-size: 16px; } .wpp .wpp-note button { min-height: 44px; padding: 0 14px; font-weight: 700; text-decoration: underline; } .wpp .wpp-note button:focus-visible { outline-color: currentColor; }
+  @media (prefers-reduced-motion: reduce) { .wpp * { transition: none !important; } }
+</style>
+<main class="wpp" id="wpp">
+  <div class="wpp-page" id="page"><h1>Wallpaper</h1><div class="wpp-now" id="now"></div><div class="wpp-tabs" id="tabs" role="tablist" aria-label="Pictures"></div><div class="wpp-grid" id="grid" role="tabpanel"></div></div>
+  <dialog class="wpp-try" id="try" aria-label="Try the wallpaper">
+    <div class="wpp-shot" id="shot" tabindex="0" role="group" aria-label="Picture. Drag or use the arrow keys to move it"><div id="art"></div><div class="wpp-dark" id="dark"></div><div id="over"></div></div>
+    <button class="wpp-x" id="x">Cancel</button>
+    <div class="wpp-bar"><p class="wpp-warn" id="warn">This picture is small and will look blurred.</p><div class="wpp-tabs" id="side" role="radiogroup" aria-label="Preview on"><button role="radio" data-s="lock">Lock screen</button><button role="radio" data-s="home">Home screen</button></div>
+      <label class="wpp-tool" id="zoomrow">Size<input type="range" id="zoom" min="1" max="2.5" step=".05"></label><label class="wpp-tool" id="timerow" hidden>Time<input type="range" id="time" min="0" max="23" step="1"></label><label class="wpp-tool">Darken<input type="range" id="dim" min="0" max="60" step="5"></label>
+      <div class="wpp-set"><button class="main" data-set="both">Use for both</button><button data-set="lock">Only lock screen</button><button data-set="home">Only home screen</button></div></div>
+  </dialog>
+  <div class="wpp-note" id="note" role="status" hidden><span></span><button>Undo</button></div>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)); let uid = 0;
+  /* Pictures are drawn from a few colours: sky at the top, sky at the bottom, far hills, near hills, sun. */
+  const scene = (k, c, blur) => { const g = `wppg${uid++}`, [a, b, f, n, s] = c; const P = {
+    hills: `<circle cx="66" cy="78" r="10" fill="${s}"/><path d="M0 118q22-26 46-10t54-14v106H0z" fill="${f}"/><path d="M0 146q30-24 58-6t42-8v68H0z" fill="${n}"/>`,
+    sea: `<circle cx="50" cy="104" r="17" fill="${s}"/><path d="M0 108h100v92H0z" fill="${f}"/><path d="M0 150q14-7 26 0t26 0 26 0 26 0v50H0z" fill="${n}"/><path d="M36 118h28M41 126h18M45 134h10" stroke="${s}" stroke-width="2" stroke-linecap="round"/>`,
+    peak: `<path d="M-6 170 38 82l22 40 14-22 40 70v40H-6z" fill="${f}"/><path d="m38 82 11 20-8-4-5 8-7-6z" fill="${s}"/><path d="M0 164q26-16 50-4t50-6v46H0z" fill="${n}"/>`,
+    bend: `<path d="M-10 60C40 40 60 120 110 90v120H-10z" fill="${f}"/><path d="M-10 120c50-20 70 50 120 20v70H-10z" fill="${n}"/><circle cx="74" cy="66" r="13" fill="${s}"/>`,
+    town: `<circle cx="28" cy="84" r="9" fill="${s}"/><path d="M0 130h14v-22h16v14h12V92h16v32h12v-14h16v20h14v70H0z" fill="${f}"/><path d="M0 160h20v-14h18v10h22v-18h18v16h22v46H0z" fill="${n}"/>` };
+    return `<svg class="wpp-art" viewBox="0 0 100 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"${blur ? ' style="filter:blur(.8cqw)"' : ''}><defs><linearGradient id="${g}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset=".62" stop-color="${b}"/></linearGradient></defs><path d="M-20-20h140v240H-20z" fill="url(#${g})"/>${P[k]}</svg>`; };
+  const DAY = [['#0c1638', '#2b3a6b', '#1a2750', '#0b1330', '#e8ecf5'], ['#5b6fa8', '#f0a98a', '#8d6f8f', '#4a4568', '#ffd9a0'], ['#3d86c6', '#b9def2', '#5d9a76', '#2f6b52', '#fff3c4'], ['#4a3f7d', '#ee8a5f', '#7c4a68', '#3c2947', '#ffc46b']];
+  const part = (h) => h < 5 || h > 21 ? 0 : h < 9 ? 1 : h < 18 ? 2 : 3;
+  const PICS = [
+    { set: 'ready', name: 'Green hills', k: 'hills', c: ['#4f94c4', '#cfe6e4', '#6da07c', '#2f6a55', '#fff1c2'] }, { set: 'ready', name: 'Evening sea', k: 'sea', c: ['#39366e', '#ef9a6e', '#5a4a7e', '#2e2a55', '#ffd08a'] }, { set: 'ready', name: 'Snowy peak', k: 'peak', c: ['#27547f', '#a9cce0', '#5a7690', '#1f3a4f', '#ffffff'] },
+    { set: 'ready', name: 'Coral shapes', k: 'bend', c: ['#f3c9b0', '#eba78c', '#d3664f', '#8c2f3b', '#fbe9d2'] }, { set: 'ready', name: 'Mint shapes', k: 'bend', c: ['#d5ebdf', '#a9d5c4', '#4f9c8a', '#1e5a56', '#f6d27a'] }, { set: 'ready', name: 'Night town', k: 'town', c: ['#0f1a3c', '#3b4a80', '#27315f', '#121939', '#f0e6b8'] },
+    { set: 'mine', name: 'Beach, 12 August', k: 'sea', c: ['#5aa7d6', '#d8eef5', '#2f86a8', '#e7cf9f', '#fff6d6'] }, { set: 'mine', name: 'Autumn walk, 20 October', k: 'hills', c: ['#a9bccb', '#eee3cf', '#c98842', '#7d4a26', '#fbe5b5'] }, { set: 'mine', name: 'Picture from a chat, small', k: 'town', c: ['#8aa0b5', '#e2d6c4', '#9a7a68', '#5d4a45', '#f7e3b0'], small: true },
+    { set: 'time', name: 'Hills all day', k: 'hills', day: true }, { set: 'time', name: 'Sea all day', k: 'sea', day: true }, { set: 'time', name: 'Town all day', k: 'town', day: true },
+  ];
+  const SETS = [['ready', 'Ready-made'], ['mine', 'My photos'], ['time', 'Day and night']], HINT = { mine: 'Pictures on this phone', time: 'The light changes with the time of day' };
+  const paint = (l) => { const p = PICS[l.i]; return `<div style="position:absolute;inset:0;transform:translate(${l.x}%,${l.y}%) scale(${l.z})">${scene(p.k, p.day ? DAY[part(l.h ?? 10)] : p.c, p.small)}</div>`; };
+  const over = (s, h = 10) => s === 'lock' ? `<div class="wpp-on"><span>Friday 14 March</span><b>${h}:24</b></div>` : `<div class="wpp-on home">${'<i></i>'.repeat(16)}</div>`;
+  const look = (i) => ({ i, x: 0, y: 0, z: 1, d: 0, h: 10 });
+  let used = { lock: look(0), home: look(0) }, tab = 'ready', now, side = 'lock', from, timer;
+  function draw() {
+    $('now').innerHTML = [['lock', 'Lock screen'], ['home', 'Home screen']].map(([s, n]) => `<figure role="img" aria-label="${n}: ${PICS[used[s].i].name}"><div class="wpp-mini">${paint(used[s])}<div class="wpp-dark" style="opacity:${used[s].d / 100}"></div>${over(s)}</div>${n}</figure>`).join('');
+    $('tabs').innerHTML = SETS.map(([k, n]) => `<button role="tab" data-t="${k}" aria-selected="${k === tab}" tabindex="${k === tab ? 0 : -1}">${n}</button>`).join('');
+    $('grid').innerHTML = PICS.map((p, i) => p.set !== tab ? '' : `<button class="wpp-pic" data-i="${i}" aria-label="${p.name}">${scene(p.k, p.day ? DAY[1 + i % 3] : p.c, p.small)}${used.lock.i === i || used.home.i === i ? '<em>In use</em>' : ''}</button>`).join('') + (HINT[tab] ? `<p class="wpp-hint">${HINT[tab]}</p>` : '');
+  }
+  function drawTry() {
+    const p = PICS[now.i]; $('art').innerHTML = paint(now); $('dark').style.opacity = now.d / 100; $('over').innerHTML = over(side, p.day ? now.h : 10); $('warn').hidden = !p.small; $('zoomrow').hidden = !!p.day; $('timerow').hidden = !p.day;
+    $('zoom').value = now.z; $('zoom').setAttribute('aria-valuetext', `${Math.round(now.z * 100)} percent`); $('dim').value = now.d; $('dim').setAttribute('aria-valuetext', `${now.d} percent`); $('time').value = now.h; $('time').setAttribute('aria-valuetext', `${now.h}:00`);
+    for (const b of $('side').children) { const on = b.dataset.s === side; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; }
+  }
+  const keep = () => { const m = (now.z - 1) * 50; now.x = clamp(now.x, -m, m); now.y = clamp(now.y, -m, m); };
+  function tryOn(i) { now = look(i); now.z = PICS[i].day ? 1 : 1.2; side = 'lock'; from = i; $('note').hidden = true; drawTry(); if (hf.preview) $('try').setAttribute('open', ''); else { $('try').showModal(); $('x').focus(); } }
+  function shut() { $('try').close(); $('grid').querySelector(`[data-i="${from}"]`)?.focus(); }
+  function note(t, undo) { clearTimeout(timer); const n = $('note'); n.hidden = false; n.firstElementChild.textContent = t; n.lastElementChild.hidden = !undo; n.lastElementChild.onclick = undo; timer = setTimeout(() => { n.hidden = true; }, 8000); }
+  $('tabs').onclick = (e) => { const b = e.target.closest('button'); if (b) { tab = b.dataset.t; draw(); $('tabs').querySelector('[aria-selected=true]').focus(); } };
+  $('tabs').onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); tab = SETS[(SETS.findIndex((s) => s[0] === tab) + d + 3) % 3][0]; draw(); $('tabs').querySelector('[aria-selected=true]').focus(); } };
+  $('grid').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) tryOn(+b.dataset.i); };
+  $('side').onclick = (e) => { const b = e.target.closest('button'); if (b) { side = b.dataset.s; drawTry(); } }; $('side').onkeydown = (e) => { if (/^Arrow/.test(e.key)) { e.preventDefault(); side = side === 'lock' ? 'home' : 'lock'; drawTry(); $('side').querySelector('[aria-checked=true]').focus(); } };
+  $('zoom').oninput = (e) => { now.z = +e.target.value; keep(); drawTry(); }; $('dim').oninput = (e) => { now.d = +e.target.value; drawTry(); }; $('time').oninput = (e) => { now.h = +e.target.value; drawTry(); };
+  $('x').onclick = shut; $('try').addEventListener('cancel', (e) => { e.preventDefault(); shut(); });
+  document.querySelector('.wpp-set').onclick = (e) => { const s = e.target.closest('button')?.dataset.set; if (!s) return; const was = used; used = { lock: s === 'home' ? was.lock : { ...now }, home: s === 'lock' ? was.home : { ...now } }; draw(); shut(); $('page').scrollTop = 0; note(`${PICS[now.i].name} is on ${s === 'both' ? 'both screens' : `the ${s} screen`}.`, () => { used = was; draw(); note('Changed back.'); }); };
+  /* One finger moves the picture, two make it larger or smaller. It never leaves a gap at the edge. */
+  const pts = new Map(), shot = $('shot'); let gap = 0;
+  shot.addEventListener('pointerdown', (e) => { if (PICS[now.i].day) return; shot.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); gap = 0; });
+  shot.addEventListener('pointermove', (e) => { const o = pts.get(e.pointerId); if (!o) return; const r = shot.getBoundingClientRect(); pts.set(e.pointerId, [e.clientX, e.clientY]); now.x += (e.clientX - o[0]) / r.width * 100 / pts.size; now.y += (e.clientY - o[1]) / r.height * 100 / pts.size; if (pts.size === 2) { const [a, b] = [...pts.values()], g = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) now.z = clamp(now.z * g / gap, 1, 2.5); gap = g; } keep(); drawTry(); });
+  for (const t of ['pointerup', 'pointercancel']) shot.addEventListener(t, (e) => { pts.delete(e.pointerId); gap = 0; });
+  shot.addEventListener('wheel', (e) => { e.preventDefault(); if (PICS[now.i].day) return; now.z = clamp(now.z - e.deltaY / 400, 1, 2.5); keep(); drawTry(); }, { passive: false });
+  shot.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-3, 0], ArrowRight: [3, 0], ArrowUp: [0, -3], ArrowDown: [0, 3] }[e.key]; if (!d || PICS[now.i].day) return; e.preventDefault(); now.x += d[0]; now.y += d[1]; keep(); drawTry(); });
+  draw();
+  if (hf.preview && !hf.reducedMotion) { let n = 0; setInterval(() => { if (hf.paused) return; n = (n + 1) % 6; used = { lock: look(n), home: look(n) }; draw(); }, 2200); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

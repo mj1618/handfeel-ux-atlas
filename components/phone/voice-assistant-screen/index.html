@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice assistant screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<style>
+  /* Only for this demo: which of the two looks */
+  body { display: flex; flex-direction: column; } .dm { flex: none; display: flex; gap: 4px; margin: 10px 16px; padding: 4px; border-radius: 26px; background: var(--surface-2); } .dm button { flex: 1; min-height: 44px; border: 0; border-radius: 22px; background: none; font-size: 16px; cursor: pointer; } .dm button[aria-pressed="true"] { background: var(--surface); font-weight: 650; box-shadow: 0 0 0 1px var(--border); }
+</style>
+<div class="dm" role="group" aria-label="Look"><button type="button" data-k="orb" aria-pressed="true">Orb, full screen</button><button type="button" data-k="edge" aria-pressed="false">Glow at the edge</button></div>
+<!-- handfeel:component:start -->
+<style>
+.vas { --hue: var(--accent); position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--bg); } .vas [hidden] { display: none !important; }
+  .vas-under { position: absolute; inset: 0; padding: 26px 20px; } .vas-under h2 { margin: 0 0 14px; font-size: 28px; } .vas-under div { padding: 13px 16px; margin-bottom: 10px; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--border); font-size: 17px; line-height: 23px; } .vas-under span { display: block; font-size: 15px; color: var(--text-muted); }
+  .vas-front { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 8px 20px 20px; background: var(--bg); }
+  .vas-main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+  .vas-words { margin: 0; font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; outline: 0; } .is-answer .vas-words { font-size: 19px; line-height: 26px; font-weight: 500; letter-spacing: 0; color: var(--text-muted); }
+  .vas-card { padding: 20px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); } .vas-card b { display: block; font-size: 44px; line-height: 50px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .vas-card b.is-long { font-size: 27px; line-height: 34px; } .vas-card p { margin: 4px 0 0; font-size: 18px; line-height: 25px; } .vas-card div { display: flex; gap: 10px; margin-top: 16px; } .vas-card div:empty { display: none; }
+  .vas-card button { min-height: 48px; padding: 0 22px; border: 0; border-radius: 24px; background: var(--surface-2); font-size: 17px; font-weight: 650; cursor: pointer; } .vas-card .is-main { background: var(--accent); color: var(--on-accent); }
+  .vas-tips { display: flex; flex-wrap: wrap; gap: 8px; } .vas-tips button { min-height: 46px; padding: 0 16px; border: 1px solid var(--border); border-radius: 23px; background: var(--surface); font-size: 16px; cursor: pointer; }
+  .vas-orb { flex: none; align-self: center; position: relative; width: 132px; height: 132px; margin: 4px 0 18px; padding: 0; border: 0; border-radius: 50%; color: var(--on-accent); cursor: pointer; display: grid; place-items: center; background: radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--accent) 62%, white), var(--accent) 52%, color-mix(in srgb, var(--accent) 70%, black)); transition: transform 90ms linear, width var(--dur-2), height var(--dur-2); transform: scale(calc(.9 + var(--level, 0) * .16)); }
+  .vas-orb::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 22%, transparent); transform: scale(calc(.9 + var(--level, 0) * .3)); z-index: -1; } .vas-orb svg { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; } .is-listen .vas-orb svg, .is-think .vas-orb svg { opacity: 0; }
+  .is-think .vas-orb { animation: vas-think 1s ease-in-out infinite alternate; } @keyframes vas-think { from { transform: scale(.72); } to { transform: scale(.86); } } .is-answer .vas-orb { width: 84px; height: 84px; } .is-answer .vas-orb svg { width: 34px; height: 34px; }
+  .vas-state { margin: 12px 0 10px; min-height: 24px; text-align: center; font-size: 17px; line-height: 24px; color: var(--text-muted); }
+  .vas-foot { display: flex; gap: 10px; } .vas-foot input { flex: 1; min-width: 0; height: 48px; padding: 0 18px; border: 1px solid var(--text-muted); border-radius: 24px; background: var(--surface); font-size: 16px; } .vas-foot input::placeholder { color: var(--text-muted); opacity: 1; } .vas-foot button { flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; cursor: pointer; } .vas-foot svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  /* The other look: the page you were on stays, a sheet holds the words, and light at the edge says that the phone listens */
+  .is-edge .vas-front { inset: auto 0 0; max-height: 88%; padding-top: 22px; border-radius: 26px 26px 0 0; box-shadow: var(--shadow); } .is-edge .vas-orb { width: 60px; height: 60px; margin: 16px 0 0; } .is-edge .vas-orb svg, .is-edge.is-listen .vas-orb svg { width: 28px; height: 28px; opacity: 1; } .is-edge .vas-orb::before { display: none; } .is-edge .vas-words { font-size: 28px; line-height: 35px; } .is-edge.is-answer .vas-words { font-size: 18px; line-height: 25px; }
+  .vas-edge { position: absolute; inset: 0; pointer-events: none; z-index: 2; display: none; box-shadow: inset 0 0 0 4px var(--accent), inset 0 0 calc(18px + var(--level, 0) * 34px) 6px color-mix(in srgb, var(--accent) 75%, transparent); } .is-edge.is-listen .vas-edge, .is-edge.is-think .vas-edge { display: block; } .is-edge.is-think .vas-edge { animation: vas-dim .8s ease-in-out infinite alternate; } @keyframes vas-dim { to { opacity: .4; } }
+  .vas-open { position: absolute; right: 20px; bottom: 24px; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; cursor: pointer; } .vas-open svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .vas :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .vas-orb, .is-think .vas-orb, .is-edge.is-think .vas-edge { animation: none; transition: none; } }
+</style>
+<main class="vas" id="vas">
+  <div class="vas-under" id="vas-under"><h2>Today</h2><div>Team meeting<span>10:00 to 10:30</span></div><div>Lunch with Anna<span>12:30, Corner Café</span></div><div>Dentist<span>16:15</span></div></div>
+  <button type="button" class="vas-open" id="vas-open" aria-label="Ask the assistant" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button>
+  <section class="vas-front" id="vas-front" aria-label="Assistant">
+    <div class="vas-main"><h1 class="vas-words" id="vas-words" tabindex="-1"></h1><div class="vas-card" id="vas-card" aria-live="polite" hidden></div><div class="vas-tips" id="vas-tips" role="group" aria-label="You could say"></div></div>
+    <button type="button" class="vas-orb" id="vas-orb" aria-label="Speak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button>
+    <p class="vas-state" id="vas-state" role="status"></p>
+    <form class="vas-foot" id="vas-form" autocomplete="off"><input id="vas-text" aria-label="Type instead" placeholder="Type instead"><button type="button" id="vas-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  </section>
+  <div class="vas-edge"></div>
+</main>
+<script>
+(() => {
+const $ = (i) => document.getElementById('vas-' + i), root = document.getElementById('vas');
+  const TIPS = ['Will it rain tomorrow?', 'Set a timer for 10 minutes', 'Call Anna', 'Play some jazz'];
+  let state, timers = [], tick, level, online = false, last = '';
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms)), clear = () => { timers.forEach(clearTimeout); timers = []; clearInterval(level); clearInterval(tick); root.style.setProperty('--level', 0); };
+  function go(name, words, note) {
+    clear(); state = name; for (const s of ['idle', 'listen', 'think', 'answer']) root.classList.toggle('is-' + s, s === name); $('words').textContent = words; $('state').textContent = note; $('card').hidden = name !== 'answer'; $('tips').hidden = name !== 'idle';
+    $('orb').ariaLabel = name === 'listen' ? 'Stop listening' : name === 'think' ? 'Cancel' : 'Speak';
+  }
+  const tips = () => $('tips').replaceChildren(...TIPS.map((t) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = '“' + t + '”'; b.onclick = () => speak(t); return b; }));
+  const idle = () => go('idle', 'How can I help?', 'Tap to speak');
+  /* The words appear while they are spoken, so a wrong one is seen before the answer comes */
+  function sound() { if (hf.reducedMotion) return; level = setInterval(() => root.style.setProperty('--level', (.25 + Math.random() * .75).toFixed(2)), 130); }
+  function listen() { go('listen', 'I am listening', 'Tap to stop'); if (!hf.preview) later(() => card('I did not hear anything', 'Try again, or type it below.', [['Try again', listen, 1]], ''), 8000); }
+  function speak(said) {
+    const t = String(said ?? '').trim(); if (!t) return; const held = $('tips').contains(document.activeElement); open(true); go('listen', '', 'Tap to stop'); sound(); const w = t.split(/\s+/); if (held && !hf.preview) $('orb').focus({ preventScroll: true });
+    w.forEach((_, i) => later(() => { $('words').textContent = w.slice(0, i + 1).join(' '); }, 160 * (i + 1))); later(() => think(t), 160 * w.length + 550);
+  }
+  function think(t) { const held = $('card').contains(document.activeElement); last = t; go('think', t, 'One moment'); if (held && !hf.preview) $('orb').focus({ preventScroll: true }); later(() => answer(t), 900); }
+  function card(big, small, acts, said = last) {
+    const held = $('front').contains(document.activeElement) && document.activeElement !== $('text'); go('answer', said ? '“' + said + '”' : '', 'Tap to ask something else'); const c = $('card'), b = document.createElement('b'), p = document.createElement('p'), d = document.createElement('div'); b.textContent = big; b.classList.toggle('is-long', big.length > 11); p.textContent = small;
+    acts.forEach(([n, fn, main]) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = n; if (main) x.className = 'is-main'; x.onclick = fn; d.append(x); }); c.replaceChildren(b, p, d); if (held && !hf.preview) (d.querySelector('button') ?? $('orb')).focus({ preventScroll: true }); return b;
+  }
+  function answer(t) {
+    const n = +(t.match(/\d+/) ?? [10])[0];
+    if (/rain|weather/i.test(t)) return card('Yes, from 3 pm', 'Rain tomorrow, 17 degrees.', [['Remind me: umbrella', () => card('Reminder set', 'Tomorrow at 2 pm: take an umbrella.', [['Undo', idle]], '')]]);
+    if (/timer/i.test(t)) { const end = Date.now() + n * 60000, b = card('', 'Timer is running.', [['Stop', () => card('Timer stopped', '', [['Start again', () => answer(t)]], '')]]); b.setAttribute('role', 'timer'); b.setAttribute('aria-live', 'off'); const draw = () => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); b.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }; b.className = ''; draw(); tick = setInterval(draw, 500); return; }
+    if (/^call/i.test(t)) { const who = t.replace(/^call\s*/i, '') || 'Anna'; return card('Call ' + who + '?', 'Mobile', [['Call', () => card('Calling ' + who, 'Mobile', [['Hang up', idle, 1]], ''), 1], ['Cancel', idle]]); }
+    if (/play|music/i.test(t)) { if (online) return card('Playing jazz', 'Evening mix', [['Stop', idle]]); online = true; return card('No connection', 'I heard you, but music needs the internet.', [['Try again', () => think(t), 1]]); }
+    card('I cannot do that yet', 'Try the weather, a timer or a call.', [['Show examples', idle, 1]]);
+  }
+  function open(on) { const was = !$('front').hidden, held = document.activeElement === document.body || $(on ? 'open' : 'front').contains(document.activeElement); $('front').hidden = !on; $('open').hidden = on; $('under').inert = on; if (!on) { clear(); root.classList.remove('is-listen', 'is-think'); } if (was !== on && !hf.preview && held) $(on ? 'orb' : 'open').focus({ preventScroll: true }); }
+  $('orb').onclick = () => state === 'listen' || state === 'think' ? idle() : listen(); $('close').onclick = () => { idle(); open(false); }; $('open').onclick = () => { open(true); listen(); };
+  $('form').onsubmit = (e) => { e.preventDefault(); const t = $('text').value.trim(); if (t) { $('text').value = ''; think(t); } };
+  $('text').onfocus = () => { if (state === 'listen') idle(); }; addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('front').hidden) $('close').click(); });
+  hf.on('voice', speak); hf.on('pause', () => { if (state === 'listen' || state === 'think') idle(); }); tips(); idle(); $('under').inert = true;
+  window.assistant = { look: (k) => root.classList.toggle('is-edge', k === 'edge'), speak, open };
+})();
+</script>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const b = [...document.querySelectorAll('.dm button')]; b.forEach((x) => { x.onclick = () => { b.forEach((y) => y.setAttribute('aria-pressed', y === x)); assistant.look(x.dataset.k); assistant.open(true); }; });
+  if (hf.preview) { let n = 0, t; const go = () => { if (hf.paused) return; if (n && n % 2 === 0) b[(n / 2) % 2].click(); assistant.speak(['Will it rain tomorrow?', 'Set a timer for 10 minutes'][n++ % 2]); t = setTimeout(go, 5200); }; t = setTimeout(go, 300); hf.on('pause', () => clearTimeout(t)); hf.on('resume', () => { clearTimeout(t); t = setTimeout(go, 800); }); }
+})();
+</script>
+</body>
+</html>

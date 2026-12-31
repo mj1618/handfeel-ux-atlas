@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curved scroll indicator</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style> body { overflow: hidden; display: grid; place-items: center; } </style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .csi { position: relative; width: 240px; height: 240px; overflow: hidden; clip-path: circle(120px); background: var(--surface); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .csi-list { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 34px 0 84px; outline: 0; } .csi-list::-webkit-scrollbar { display: none; }
+  .csi:has(.csi-list:focus-visible)::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--accent); border-radius: 50%; pointer-events: none; }
+  .csi h1 { margin: 0 auto 6px; width: 170px; text-align: center; font-size: 17px; line-height: 22px; } .csi h1 small { display: block; font-size: 13px; line-height: 17px; font-weight: 400; color: var(--text-muted); }
+  .csi-row { display: flex; flex-direction: column; justify-content: center; width: 180px; min-height: 52px; margin: 0 auto 4px; padding: 6px 14px; border: 0; background: none; text-align: left; transform-origin: center; }
+  .csi-row b { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; font-size: 16px; line-height: 20px; font-weight: 600; } .csi-row span { font-size: 13px; line-height: 17px; color: var(--text-muted); }
+  button.csi-row { border-radius: 26px; background: var(--surface-2); cursor: pointer; } button.csi-row:focus-visible { outline-offset: -3px; }
+  .csi-back { display: block; width: 100px; height: 38px; margin: -26px auto 0; border: 0; background: none; font-size: 14px; font-weight: 600; color: var(--accent); cursor: pointer; }
+
+  /* The indicator: a short arc in the middle of the edge beside the crown. Never as long as the screen, never pressed. */
+  .csi-arc { position: absolute; inset: 0; pointer-events: none; fill: none; stroke-width: 6; stroke-linecap: round; opacity: 0; transition: opacity .5s; }
+  .csi-arc.on { opacity: 1; transition-duration: .1s; }
+  .csi-arc .track { stroke: color-mix(in oklab, var(--text) 24%, var(--surface)); } .csi-arc .thumb { stroke: var(--text); }
+  @media (prefers-reduced-motion: reduce) { .csi-arc { transition: none; } }
+</style>
+<main class="csi" id="csi">
+  <div class="csi-list" id="list" tabindex="0" role="region"></div>
+  <svg class="csi-arc" id="arc" viewBox="0 0 240 240" aria-hidden="true"><path class="track"/><path class="thumb"/></svg>
+</main>
+<script>
+(() => {
+  const box = document.getElementById('csi'), list = document.getElementById('list'), arc = document.getElementById('arc'), [track, thumb] = arc.children;
+  const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const FIRST = ['Emma', 'James', 'Sofia', 'Daniel', 'Priya', 'Tom', 'Hannah', 'Marcus', 'Leila', 'Owen', 'Grace', 'Viktor'], LAST = ['Bennett', 'Carter', 'Diaz', 'Fischer', 'Hughes', 'Khan', 'Lindgren', 'Moreau', 'Novak', 'Okafor', 'Patel', 'Rossi', 'Silva', 'Turner', 'Walsh', 'Young', 'Zhang', 'Ward'];
+  const customers = LAST.sort().flatMap((l) => FIRST.map((f) => [`${f} ${l}`, l[0] + ' · Customer']));
+  customers[1] = ['Bartholomew-Featherstonehaugh Wojciechowska and Partners', 'B · Company'];
+  const LISTS = {
+    Orders: [['Harbour Cafe', '$412.00 · packed'], ['Emma Lindgren', '$47.80 · new'], ['Bennett Dental', '$96.40 · sent'], ['Tom Hughes', '$18.00 · new'], ['Green Street School', '$260.00 · packed'], ['Priya Patel', '$35.50 · sent'], ['Corner Bakery', '$128.90 · new'], ['Daniel Novak', '$72.00 · sent'], ['Sofia Diaz', '$22.40 · sent'], ['Walsh & Sons', '$540.00 · packed'], ['Grace Young', '$14.90 · sent'], ['Owen Carter', '$61.20 · sent']],
+    Customers: customers, Messages: [['Leila Khan', 'Is it in stock?']], Returns: [] };
+  const NONE = { Returns: 'Nothing has been sent back.' }, WORD = { Orders: 'order', Customers: 'customer', Messages: 'message', Returns: 'return' };
+  const R = 114, HALF = 20 /* degrees above and below the middle: about 80 px in all */, MIN = 8;
+  const at = (deg) => { const a = deg * Math.PI / 180; return `${(120 + R * Math.cos(a)).toFixed(2)} ${(120 + R * Math.sin(a)).toFixed(2)}`; };
+  const bow = (from, to) => `M${at(from)}A${R} ${R} 0 0 1 ${at(to)}`;
+  track.setAttribute('d', bow(-HALF, HALF));
+  let view = '', squeeze = 0, idle, relax;
+
+  function draw() {
+    const room = list.scrollHeight - list.clientHeight, share = list.clientHeight / list.scrollHeight;
+    arc.style.display = room > 2 ? '' : 'none';                      /* everything fits: nothing to show */
+    const long = Math.max(MIN, HALF * 2 * share) * (1 - squeeze), part = room > 0 ? Math.min(1, Math.max(0, list.scrollTop / room)) : 0;
+    const from = -HALF + (HALF * 2 - long) * part; thumb.setAttribute('d', bow(from, from + long));
+    /* Rows get smaller towards the top and the bottom, where a round screen is narrow. */
+    const mid = list.getBoundingClientRect().top + 120;
+    for (const r of list.querySelectorAll('.csi-row')) {
+      const y = r.offsetTop + r.offsetHeight / 2 - list.scrollTop - 120; if (Math.abs(y) > 170) continue;
+      const k = Math.max(0, Math.abs(y) - 44) / 76; r.style.transform = `scale(${1 - Math.min(1, k) * .4})`;
+    }
+  }
+  function wake(ms = 1500) { arc.classList.add('on'); clearTimeout(idle); idle = setTimeout(() => arc.classList.remove('on'), ms); }
+  /* Turning on past the end squeezes the thumb against it: the end is felt, not guessed. */
+  function turn(dy) {
+    const room = list.scrollHeight - list.clientHeight, to = list.scrollTop + dy, over = to < 0 ? -to : Math.max(0, to - room);
+    list.scrollTop = to; wake();
+    if (over && room > 2) { squeeze = Math.min(.5, squeeze + over / 160); clearTimeout(relax); relax = setTimeout(() => { squeeze = 0; draw(); }, 140); }
+    draw();
+  }
+  function show(name, top = 0) {
+    const from = view; view = name; const rows = LISTS[name];
+    list.setAttribute('aria-label', name || 'Shop');
+    list.innerHTML = name
+      ? `<button class="csi-back">Back</button><h1>${name}<small>${rows.length ? `${rows.length} ${WORD[name]}${rows.length === 1 ? '' : 's'}` : NONE[name]}</small></h1><div role="list">${rows.map(([a, b]) => `<div class="csi-row" role="listitem"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`
+      : `<h1>Shop</h1>${Object.keys(LISTS).map((k) => `<button class="csi-row" data-go="${k}"><b>${k}</b><span>${LISTS[k].length || 'None'}</span></button>`).join('')}`;
+    list.scrollTop = top; draw(); wake(2600);                         /* seen for a moment on arrival: there is more below */
+    if (!hf.preview && document.hasFocus()) (name ? list : list.querySelector(`[data-go="${from}"]`))?.focus({ preventScroll: true });
+  }
+  list.addEventListener('scroll', () => { draw(); wake(); }, { passive: true });
+  list.addEventListener('click', (e) => { if (performance.now() - pulled < 60) return; const go = e.target.closest('[data-go]'); if (go) show(go.dataset.go); else if (e.target.closest('.csi-back')) show(''); });
+  addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); turn(e.deltaY); }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const by = { ArrowDown: 56, ArrowUp: -56, PageDown: 180, PageUp: -180, Home: -1e6, End: 1e6 }[e.key];
+    if (by) turn(Math.abs(by) > 1e5 ? (by < 0 ? -list.scrollTop : list.scrollHeight - list.clientHeight - list.scrollTop) : by); else if (e.key === 'Escape' && view) show(''); else return;
+    e.preventDefault();
+  });
+  /* A mouse can pull the list too, as a finger does. */
+  let pull = null, pulled = -1e3;
+  list.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && !e.button) pull = { y: e.clientY, top: list.scrollTop }; });
+  addEventListener('pointermove', (e) => { if (!pull) return; const d = pull.y - e.clientY; if (Math.abs(d) > 5 || pull.on) { pull.on = true; list.scrollTop = pull.top + d; } });
+  const drop = () => { if (pull?.on) pulled = performance.now(); pull = null; };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+
+  show('Orders', 150);
+  if (hf.preview) {
+    clearTimeout(idle); let t = 0;
+    if (!hf.reducedMotion) setInterval(() => { if (hf.paused) return; t += .03; list.scrollTop = (list.scrollHeight - 240) * (.5 - .5 * Math.cos(t * .5 + 1)); draw(); wake(); }, 40);
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car status and nav bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: flex; background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { flex: 1; min-width: 0; min-height: 60px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 4px var(--text); background: var(--surface); }
+  .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+  @media (max-width: 600px) { .ways { flex-wrap: wrap; } .ways button { flex: 1 1 30%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .csn { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 24px/30px var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .csn .ic { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; width: 40px; height: 40px; }
+  .csn-app { position: relative; flex: 1; min-width: 0; min-height: 0; overflow: hidden; }
+  .csn-bar { flex: none; display: flex; align-items: center; gap: 6px; padding: 8px 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--border); position: relative; z-index: 1; }
+  .csn button { border: 0; color: var(--text); font: inherit; cursor: pointer; } .csn button:focus-visible { outline: 5px solid var(--text); outline-offset: -4px; }
+  .csn-bar button { position: relative; flex: 1 1 0; min-width: 0; min-height: 76px; display: grid; place-items: center; border-radius: 18px; background: none; } .csn-bar button[aria-current], .csn-bar button[aria-expanded=true] { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); } .csn-bar button[aria-current] .ic { color: var(--accent); }
+  .csn-bar button.csn-deg { flex: 1.5 1 0; font-size: 32px; font-weight: 720; }
+  .csn-bar button em { position: absolute; left: calc(50% + 8px); top: 10px; min-width: 28px; padding: 0 6px; border-radius: 14px; background: var(--bad); color: var(--bg); font: 750 19px/28px var(--font-ui); }
+  .csn-bar hr { flex: none; width: 1px; height: 48px; margin: 0 4px; border: 0; background: var(--border); }
+  .csn-stat { flex: 1.6 1 0; min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 0 8px; } .csn-stat b { font-size: 30px; font-weight: 720; } .csn-stat .ic { width: 32px; height: 32px; }
+  /* Beside the screen when the screen is wide, turned round when the driver sits on the right. */
+  .csn[data-way=side] { flex-direction: row-reverse; } .csn[data-way=side] .csn-bar { flex-direction: column; width: 124px; padding: 6px 10px; gap: 0; } .csn[data-way=side] .csn-bar button { width: 100%; min-height: 60px; flex: 1.2 1 0; } .csn[data-way=side] .csn-bar button.csn-deg { flex: 1.2 1 0; } .csn[data-way=side] :is(hr, .csn-stat .ic) { display: none; } .csn[data-way=side] .csn-stat { flex: none; justify-content: center; padding: 2px 0; } .csn[data-way=side] .csn-bar button em { top: 4px; }
+  .csn[data-way=right] .csn-stat { justify-content: flex-start; flex-direction: row-reverse; }
+  .csn-pop { position: absolute; z-index: 1; bottom: 14px; right: 14px; display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 28px; background: var(--surface); box-shadow: var(--shadow); } .csn[data-way=right] .csn-pop { right: auto; left: 14px; } .csn[data-way=side] .csn-pop { right: auto; left: 14px; bottom: auto; top: 14px; }
+  .csn-pop b { min-width: 130px; text-align: center; font-size: 54px; line-height: 60px; font-weight: 740; } .csn-pop button { width: 88px; height: 88px; border-radius: 50%; background: var(--surface-2); font-size: 46px; line-height: 46px; }
+  .csn-page { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 24px 36px; } .csn-page h2 { margin: 0; font-size: 44px; line-height: 50px; font-weight: 750; } .csn-page p { margin: 0; font-size: 28px; line-height: 34px; color: var(--text-muted); }
+  .csn-map { width: 100%; height: 100%; display: block; } .csn-map path { fill: none; } .csn-tag { position: absolute; left: 18px; top: 18px; padding: 12px 22px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); font-size: 26px; } .csn-tag b { display: block; font-size: 38px; line-height: 42px; }
+  .csn-grid { height: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 14px; padding: 18px; } .csn-grid.is-two { grid-template-columns: 1.5fr 1fr; } .csn-grid button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-width: 0; padding: 8px; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); font-weight: 650; } .csn-grid .ic { width: 60px; height: 60px; color: var(--accent); } .csn-grid small { font-size: 22px; font-weight: 500; color: var(--text-muted); } .csn-grid.is-two button:first-child { grid-row: span 2; }
+  .csn-news { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; } .csn-news li { padding: 14px 22px; border-radius: 18px; background: var(--surface); font-size: 27px; line-height: 33px; }
+  @media (max-width: 620px) { .csn[data-way] .csn-bar { flex-wrap: wrap; } .csn:not([data-way=side]) .csn-bar button { flex: 1 1 18%; min-height: 64px; } .csn:not([data-way=side]) .csn-bar hr { display: none; } .csn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .csn-page { padding: 20px; } }
+</style>
+<main class="csn" id="csn" data-way="bottom">
+  <section class="csn-app" id="csn-app" aria-live="off"></section>
+  <nav class="csn-bar" id="csn-bar" aria-label="Car"></nav>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('csn'), $ = (i) => document.getElementById('csn-' + i);
+  const svg = (d) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  /* Draw only what changed, and keep the marked button marked. */
+  const drawn = new WeakMap();
+  function put(el, h) { if (drawn.get(el) === h) return; drawn.set(el, h); const a = document.activeElement, f = el.contains(a) && a.dataset.a, seen = f && a.matches(':focus-visible'); el.innerHTML = h; if (f) (el.querySelector(`[data-a="${f}"]`) || (seen ? el.querySelector('.is-main, button') : null))?.focus({ preventScroll: true, focusVisible: seen }); }
+  /* The knob goes from button to button. Touching the screen puts it away. */
+  let knob = false, turned = 0;
+  const ring = (b) => b?.focus({ preventScroll: true, focusVisible: true }), keys = () => [...app.querySelectorAll('button:not(:disabled)')].filter((b) => b.getClientRects().length && !b.closest('[inert]'));
+  function move(d) { knob = true; const l = keys(), k = l.indexOf(document.activeElement); ring(k < 0 ? app.querySelector('.is-main') || l[0] : l[Math.max(0, Math.min(l.length - 1, k + d))]); }
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY; if (Math.abs(turned) >= 40) { move(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { if (e.defaultPrevented) return; const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') { knob = true; if (document.activeElement === document.body) { e.preventDefault(); move(0); } } else if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape') back(); });
+  const I = {
+    home: '<path d="M3.500 11 12 3.500 20.500 11M5.500 9.500v11h13v-11M10 20.500v-6h4v6"/>', apps: '<circle cx="5.500" cy="5.500" r="1.600"/><circle cx="12" cy="5.500" r="1.600"/><circle cx="18.500" cy="5.500" r="1.600"/><circle cx="5.500" cy="12" r="1.600"/><circle cx="12" cy="12" r="1.600"/><circle cx="18.500" cy="12" r="1.600"/><circle cx="5.500" cy="18.500" r="1.600"/><circle cx="12" cy="18.500" r="1.600"/><circle cx="18.500" cy="18.500" r="1.600"/>',
+    map: '<path d="M20.500 3.500 3.500 10.500l7.500 2.500 2.500 7.500z"/>', music: '<path d="M9 17.500V5.500l11-2v12"/><circle cx="6.300" cy="17.500" r="2.700"/><circle cx="17.300" cy="15.500" r="2.700"/>', phone: '<path d="M5 3.500h4l1.700 4.500-2.300 1.700a12 12 0 0 0 5.900 5.900l1.700-2.300 4.500 1.700v4a1.500 1.500 0 0 1-1.700 1.500C10.500 19.800 4.200 13.500 3.500 5.200A1.500 1.500 0 0 1 5 3.500z"/>',
+    news: '<path d="M6 16.500V10.500a6 6 0 0 1 12 0v6l1.500 1.500h-15zM10 21h4"/>', cal: '<path d="M4 5.500h16v15H4zM4 10h16M8.500 3v4M15.500 3v4"/>', radio: '<path d="M3.500 9h17v11.500h-17zM6 9l11-5.500"/><circle cx="8.500" cy="14.800" r="2.500"/><path d="M14 13h3.500M14 16.500h3.500"/>', car: '<path d="M3.500 17v-4.500l2-1L7.500 7h9l2 4.500 2 1V17zM6 12h12"/><circle cx="7.500" cy="17.500" r="1.800"/><circle cx="16.500" cy="17.500" r="1.800"/>', set: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>', signal: '<path d="M4 20v-4M9.300 20v-8M14.600 20V8M20 20V4"/>',
+  };
+  const NAME = { home: 'Home', apps: 'All apps', map: 'Map', music: 'Music', phone: 'Phone', news: 'Messages', cal: 'Calendar', radio: 'Radio', car: 'Car', set: 'Settings' };
+  /* The last keys are the apps used most recently. An app opened from All apps takes the place of the one used longest ago. */
+  let view = 'map', dock = ['map', 'music', 'phone'], used = ['map', 'music', 'phone'], deg = 21, warm = false, unread = 2, calm = 0;
+  const ed = 'color-mix(in srgb, var(--text) 20%, var(--bg))', ro = 'color-mix(in srgb, var(--text) 4%, var(--surface))', l = (d, c, w) => `<path d="${d}" style="stroke:${c};stroke-width:${w}"/>`, SIDE = 'M-20 90 980 30M-20 330 980 270M180-20 230 480M700-20 740 480M420-20 450 480', WAY = 'M570 480V230Q570 200 600 198L980 172';
+  const page = (t, s) => `<div class="csn-page"><h2>${t}</h2><p>${s}</p></div>`, tile = (k, s) => `<button type="button" data-a="${k}">${svg(I[k])}<span>${NAME[k]}</span>${s ? `<small>${s}</small>` : ''}</button>`;
+  const VIEW = {
+    map: () => `<svg class="csn-map" viewBox="0 0 960 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map with your route">${l(SIDE, ed, 24) + l(WAY, ed, 36) + l(SIDE, ro, 18) + l(WAY, ro, 29) + l(WAY, 'var(--accent)', 15)}<g transform="translate(570 330)"><circle r="28" style="fill:var(--surface);stroke:var(--text);stroke-width:2"/><path d="M0-17 12 13 0 7-12 13Z" style="fill:var(--accent)"/></g></svg><div class="csn-tag"><b>350 m</b>Turn right</div>`,
+    home: () => `<div class="csn-grid is-two">${tile('map', 'Turn right in 350 m')}${tile('music', 'Golden Hour')}${tile('cal', '3:00 Priya Shah')}</div>`,
+    apps: () => `<div class="csn-grid">${['map', 'music', 'phone', 'cal', 'radio', 'car', 'news', 'set'].map((k) => tile(k)).join('')}</div>`,
+    music: () => page('Golden Hour', 'The Lanterns, playing now'), phone: () => page('Phone', 'Last call: Tom Baker, yesterday'), cal: () => page('3:00 Priya Shah', 'Next appointment, Northgate Office'), radio: () => page('City Radio', '98.4 FM'), car: () => page('All good', 'Next service in 1,200 km'), set: () => page('Settings', 'Sound, screen, connections'),
+    news: () => '<div class="csn-page"><ul class="csn-news"><li><b>Priya Shah</b>, 2:31</li><li><b>Tom Baker</b>, 2:10</li></ul></div>',
+  };
+  function draw() {
+    const k = (i, extra = '', label) => `<button type="button" data-a="${i}" aria-label="${label || NAME[i]}"${i === view ? ' aria-current="page"' : ''}>${svg(I[i])}${extra}</button>`;
+    put($('app'), VIEW[view]() + (warm ? `<div class="csn-pop" role="group" aria-label="Temperature"><button type="button" data-a="less" aria-label="Cooler">−</button><b>${deg}°</b><button type="button" data-a="more" aria-label="Warmer">+</button></div>` : ''));
+    /* Home stays next to the driver: turned round, the order of the keys turns too, also for the knob. */
+    const all = [k('home'), k('apps'), '<hr>', ...dock.map((i) => k(i)), '<hr>', k('news', unread ? `<em>${unread}</em>` : '', unread ? `Messages, ${unread} new` : 'Messages'), `<button type="button" class="csn-deg" data-a="deg" aria-expanded="${warm}" aria-label="Temperature, ${deg} degrees">${deg}°</button>`, `<div class="csn-stat">${svg(I.signal).replace('aria-hidden="true"', 'role="img" aria-label="Good signal"')}<b>2:41</b></div>`];
+    put($('bar'), (app.dataset.way === 'bottom' ? all : all.reverse()).join(''));
+  }
+  function open(k) { view = k; warm = false; if (k === 'news') unread = 0; if (!['home', 'apps', 'news'].includes(k)) { used = [k, ...used.filter((x) => x !== k)]; if (!dock.includes(k)) { const old = dock.reduce((a, b) => (used.indexOf(b) > used.indexOf(a) ? b : a)); dock[dock.indexOf(old)] = k; } } draw(); if (knob && !$('bar').contains(document.activeElement)) ring($('bar').querySelector(`[data-a=${k}]`)); hf.announce(NAME[k]); }
+  function heat(d) { deg = Math.max(16, Math.min(28, deg + d)); calm = 6000; draw(); hf.announce(`${deg} degrees`); }
+  function pop(on) { warm = on; calm = 6000; draw(); if (knob) ring(app.querySelector(on ? '[data-a=more]' : '[data-a=deg]')); }
+  function act(k) { if (k === 'deg') pop(!warm); else if (k === 'less' || k === 'more') heat(k === 'more' ? 1 : -1); else open(k); }
+  function back() { if (warm) pop(false); else if (view !== 'home') open('home'); }
+  app.addEventListener('click', (e) => { const k = e.target.closest('[data-a]')?.dataset.a; if (k) act(k); else if (warm && !e.target.closest('.csn-pop')) pop(false); });
+  app.addEventListener('focusin', () => { calm = 6000; });
+  hf.on('voice', (t) => { const w = t.toLowerCase(), n = w.match(/\b(1[6-9]|2[0-8])\b/), k = Object.keys(NAME).find((i) => w.includes(NAME[i].toLowerCase())); if (n) { deg = +n[1]; pop(true); hf.announce(`${deg} degrees`); } else if (/warmer|cold/.test(w)) { warm = true; heat(1); } else if (/cooler|hot/.test(w)) { warm = true; heat(-1); } else if (k) open(k); });
+  setInterval(() => { if (warm && !hf.paused && (calm -= 500) <= 0) { if (knob && $('app').querySelector('.csn-pop').contains(document.activeElement)) pop(false); else { warm = false; draw(); } } }, 500);
+  app.addEventListener('csn:way', (e) => { app.dataset.way = e.detail; draw(); });
+  draw();
+  if (hf.preview) { const loop = ['home', 'music', 'deg', 'more', 'map']; let i = 0; setInterval(() => { if (!hf.paused) act(loop[i++ % 5]); }, 2200); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="ways" aria-label="Where the bar sits"><button type="button" data-k="bottom" aria-pressed="true">Bottom</button><button type="button" data-k="side" aria-pressed="false">Side, wide screen</button><button type="button" data-k="right" aria-pressed="false">Driver on the right</button></nav>
+<script>document.querySelectorAll('.ways button').forEach((b, i, all) => { b.onclick = () => { all.forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('csn').dispatchEvent(new CustomEvent('csn:way', { detail: b.dataset.k })); }; });</script>
+</body>
+</html>

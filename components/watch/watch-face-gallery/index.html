@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch face gallery</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .wfg { position: fixed; inset: 0; overflow: hidden; background: var(--bg); color: var(--text); font: 15px/1.2 var(--font-ui); user-select: none; -webkit-user-select: none; }
+  .wfg button { border: 0; margin: 0; padding: 0; background: none; font: inherit; color: inherit; cursor: pointer; } .wfg [hidden] { display: none !important; }
+  .wfg button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .wfg svg { display: block; } .wfg .wfg-pic { overflow: hidden; background: #000; }
+  .wfg-pic svg { width: 100%; height: 100%; }
+
+  /* My faces: one large picture, its neighbours look in from the sides */
+  .wfg-row { position: absolute; left: 0; right: 0; top: 0; height: 168px; touch-action: none; cursor: grab; }
+  .wfg-strip { position: absolute; left: 50%; top: 12px; display: flex; gap: 12px; margin-left: -62px; transition: transform var(--dur-2) var(--ease-out); } .wfg-strip.is-held { transition: none; }
+  .wfg .wfg-card { flex: none; width: 124px; height: 148px; border-radius: 26px; transform: scale(.86); opacity: .6; transition: transform var(--dur-2), opacity var(--dur-2); touch-action: none; box-shadow: 0 0 0 1px var(--border); }
+  .wfg .wfg-card.is-mid { transform: none; opacity: 1; } .wfg .wfg-card.is-on { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--accent); }
+  .wfg .wfg-new { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: var(--surface); color: var(--accent); font-size: 17px; font-weight: 700; }
+  .wfg-name { position: absolute; left: 8px; right: 8px; top: 172px; text-align: center; font-size: 17px; line-height: 22px; font-weight: 700; } .wfg-name small { font-size: 14px; font-weight: 400; color: var(--text-muted); }
+  .wfg-foot { position: absolute; left: 12px; right: 12px; bottom: 7px; display: flex; gap: 8px; } .wfg-foot button { height: 42px; border-radius: 21px; font-weight: 700; font-size: 16px; }
+  .wfg .wfg-main { flex: 1; background: var(--accent); color: var(--on-accent); } .wfg .wfg-main:focus-visible { outline-color: var(--text); outline-offset: -4px; } .wfg .wfg-main:disabled { background: var(--surface-2); color: var(--text); cursor: default; }
+  .wfg .wfg-bin { flex: none; width: 42px; display: grid; place-items: center; background: var(--surface-2); color: var(--bad); }
+
+  /* The gallery: two pictures side by side, the names below */
+  .wfg-all { position: absolute; inset: 0; overflow: hidden auto; scrollbar-width: none; padding: 0 10px 26px; touch-action: pan-y; background: var(--bg); } .wfg-all::-webkit-scrollbar { display: none; }
+  .wfg .wfg-back { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 6px; width: calc(100% + 20px); height: 42px; margin: 0 -10px; padding: 0 16px; background: var(--bg); font-size: 17px; font-weight: 700; } .wfg .wfg-back:focus-visible { outline-offset: -4px; } .wfg-back svg { color: var(--accent); }
+  .wfg-all h2 { margin: 8px 6px 8px; font-size: 15px; line-height: 18px; color: var(--text-muted); font-weight: 600; } .wfg-back + h2 { margin-top: 0; }
+  .wfg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; margin-bottom: 14px; }
+  .wfg-grid button { text-align: center; font-size: 14px; line-height: 17px; font-weight: 600; border-radius: 20px; } .wfg-grid .wfg-pic { height: 106px; margin-bottom: 5px; border-radius: 19px; box-shadow: 0 0 0 1px var(--border); }
+  .wfg-grid small { display: block; font-size: 13px; color: var(--good); font-weight: 600; }
+
+  /* On the watch */
+  .wfg-full { position: absolute; inset: 0; background: #000; } .wfg-full > svg { width: 100%; height: 100%; }
+  .wfg-full:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .wfg .wfg-change { position: absolute; left: 34px; right: 34px; bottom: 7px; height: 42px; border-radius: 21px; background: #2b2b2b; color: #fff; font-weight: 700; font-size: 16px; } .wfg .wfg-change:focus-visible { outline-color: #fff; outline-offset: -4px; }
+  @media (prefers-reduced-motion: reduce) { .wfg * { transition: none !important; } }
+</style>
+<main class="wfg" id="wfg">
+  <section class="wfg-mine" aria-label="My faces">
+    <div class="wfg-row"><div class="wfg-strip"></div></div>
+    <div class="wfg-name"></div>
+    <div class="wfg-foot"></div>
+  </section>
+  <section class="wfg-all" aria-label="All faces" hidden></section>
+  <section class="wfg-full" aria-label="Your watch" hidden></section>
+</main>
+<script>
+(() => {
+  const root = document.getElementById('wfg'), q = (s) => root.querySelector(s), mine = q('.wfg-mine'), row = q('.wfg-row'), strip = q('.wfg-strip'), all = q('.wfg-all'), full = q('.wfg-full');
+  /* Every face is drawn on 208 by 248, so the small picture is the real thing made smaller. */
+  const F = 'font-family="system-ui, sans-serif"';
+  const T = (x, y, s, t, c = '#fff', w = 600, a = 'middle') => `<text x="${x}" y="${y}" font-size="${s}" fill="${c}" font-weight="${w}" text-anchor="${a}" ${F}>${t}</text>`;
+  const P = (r, d, cx = 104, cy = 124) => [cx + r * Math.sin(d * Math.PI / 180), cy - r * Math.cos(d * Math.PI / 180)].map((n) => n.toFixed(1)).join(' ');
+  const L = (d, a, b, w, c, cy = 124) => `<path d="M${P(a, d, 104, cy)}L${P(b, d, 104, cy)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const hands = (c, s, cy = 124, k = 1) => L(304.5, 0, 50 * k, 9, c, cy) + L(54, 0, 78 * k, 7, c, cy) + L(180, -16, 84 * k, 2.5, s, cy) + `<circle cx="104" cy="${cy}" r="6" fill="${s}"/>`;
+  const ring = (r, part, c) => `<circle cx="104" cy="124" r="${r}" fill="none" stroke="${c}" stroke-opacity=".25" stroke-width="13"/><circle cx="104" cy="124" r="${r}" fill="none" stroke="${c}" stroke-width="13" stroke-linecap="round" pathLength="100" stroke-dasharray="${part} 100" transform="rotate(-90 104 124)"/>`;
+  const FACES = {
+    digital: ['Digital', () => T(104, 42, 20, 'Tue 12 May', '#ff9f43') + T(104, 124, 74, "10:09") + T(40, 206, 20, '17°') + T(104, 206, 20, '6,412') + T(168, 206, 20, '64%') + T(40, 184, 13, 'Sunny', '#b9b9b9', 500) + T(104, 184, 13, 'Steps', '#b9b9b9', 500) + T(168, 184, 13, 'Battery', '#b9b9b9', 500)],
+    classic: ['Classic', () => Array.from({ length: 12 }, (_, i) => { const [x, y] = P(80, i * 30).split(' '); return T(x, +y + 9, 25, i || 12, '#fff', 600); }).join('') + hands('#fff', '#ff6b57', 124, .85)],
+    photo: ['Photo', () => '<defs><linearGradient id="wfgsky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#27477c"/><stop offset=".6" stop-color="#e58a6d"/><stop offset="1" stop-color="#ffd08a"/></linearGradient></defs><rect width="208" height="248" fill="url(#wfgsky)"/><circle cx="142" cy="140" r="19" fill="#ffe9bd"/><path d="M0 178l46-44 34 30 30-22 98 60v46H0z" fill="#43476f"/><path d="M0 214c60-32 120 8 208-24v58H0z" fill="#1e2a43"/>' + T(104, 82, 72, '10:09') + T(104, 28, 17, 'Tue 12 May')],
+    large: ['Large numbers', () => T(104, 116, 136, '10', '#6db7ff', 800) + T(104, 226, 136, '09', '#fff', 800)],
+    rings: ['Activity', () => ring(88, 78, '#ff6b7d') + ring(72, 52, '#9be15d') + ring(56, 90, '#5ad1e6') + T(104, 135, 32, '10:09', '#fff', 700)],
+    plan: ['Day plan', () => T(18, 58, 50, '10:09', '#fff', 650, 'start') + [['10:30', 'Design review', '#6db7ff'], ['12:00', 'Lunch with Emma', '#ffd54a'], ['14:15', 'Dentist', '#63dd8a']].map(([h, n, c], i) => `<rect x="18" y="${82 + i * 53}" width="5" height="40" rx="2.5" fill="${c}"/>` + T(34, 98 + i * 53, 16, h, '#b9b9b9', 500, 'start') + T(34, 119 + i * 53, 19, n, '#fff', 600, 'start')).join('')],
+    weather: ['Weather', () => '<rect width="208" height="248" fill="#1c5f92"/><circle cx="150" cy="62" r="29" fill="#ffd54a"/><path d="M100 104a22 22 0 0 1 4-43 29 29 0 0 1 55 9 18 18 0 0 1 5 34z" fill="#fff"/>' + T(18, 88, 58, '17°', '#fff', 600, 'start') + T(104, 172, 62, '10:09') + ['11', '12', '13', '14'].map((h, i) => T(32 + i * 48, 206, 14, h, '#d5e8f7', 500) + T(32 + i * 48, 228, 18, `${18 + i}°`)).join('')],
+    thin: ['Simple hands', () => '<rect width="208" height="248" fill="#e9e2d3"/>' + Array.from({ length: 12 }, (_, i) => L(i * 30, i % 3 ? 86 : 78, 92, i % 3 ? 2 : 5, '#4b4437')).join('') + hands('#2a251d', '#b2452f', 124, .9)],
+    world: ['Two cities', () => T(104, 44, 19, 'London', '#ffd54a') + T(104, 106, 68, '10:09') + '<path d="M24 126h160" stroke="#555" stroke-width="2"/>' + T(104, 158, 19, 'New York', '#6db7ff') + T(104, 220, 68, '05:09')],
+    heart: ['Heart rate', () => T(104, 74, 66, '10:09') + '<path d="M8 150h46l10-26 16 60 16-82 14 62 8-14h82" fill="none" stroke="#ff6b7d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>' + T(104, 226, 34, '72 bpm', '#ff6b7d', 700)],
+  };
+  const SHELVES = [['Large time', ['large', 'digital', 'world']], ['With hands', ['classic', 'thin']], ['Your day', ['plan', 'weather', 'rings', 'heart']], ['Pictures', ['photo']]];
+  const pic = (k) => `<svg viewBox="0 0 208 248" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${FACES[k][1]()}</svg>`, name = (k) => FACES[k][0];
+  const BIN = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg>';
+  const PLUS = '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>';
+  let have = ['digital', 'classic', 'photo'], on = 'digital', at = 0, screen = 'mine', gone = null, keys = false, calm = 0;
+  const STEP = 136;
+
+  function cards() {
+    strip.innerHTML = have.map((k, i) => `<button class="wfg-card wfg-pic" data-i="${i}" tabindex="-1" aria-label="${name(k)}${k === on ? ', on your watch now' : ''}">${pic(k)}</button>`).join('') + `<button class="wfg-card wfg-new" data-i="${have.length}" tabindex="-1">${PLUS}Add face</button>`;
+  }
+  function place(dx = 0) { strip.style.transform = `translateX(${-at * STEP + dx}px)`; }
+  function draw() {
+    const k = have[at], add = !k; place();
+    [...strip.children].forEach((c, i) => { c.classList.toggle('is-mid', i === at); c.classList.toggle('is-on', have[i] === on); });
+    q('.wfg-name').innerHTML = gone ? `${name(gone.k)} <small>removed</small>` : add ? '<small>More in the gallery</small>' : `${name(k)} <small>${at + 1} of ${have.length}</small>`;
+    q('.wfg-foot').innerHTML = gone ? '<button class="wfg-main" data-do="undo">Undo</button>' : add ? '<button class="wfg-main" data-do="gallery">See all faces</button>'
+      : k === on ? '<button class="wfg-main" data-do="use">Keep this face</button>' : `<button class="wfg-main" data-do="use">Use this face</button><button class="wfg-bin" data-do="remove" aria-label="Remove ${name(k)}">${BIN}</button>`;
+  }
+  function go(i, say = true) { i = Math.max(0, Math.min(have.length, i)); if (i !== at) gone = null; at = i; draw(); if (say) hf.announce(have[at] ? `${name(have[at])}, ${at + 1} of ${have.length}${have[at] === on ? ', on your watch now' : ''}` : 'Add face'); }
+  function show(s) { screen = s; mine.hidden = s !== 'mine'; all.hidden = s !== 'all'; full.hidden = s !== 'full'; calm = performance.now() + 250; }
+  const focus = (s) => { if (keys && !hf.preview) q(s)?.focus({ preventScroll: true }); };
+
+  function gallery() {
+    all.innerHTML = `<button class="wfg-back" data-do="mine" aria-label="Back to my faces"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All faces</button>` +
+      SHELVES.map(([t, l]) => `<h2>${t}</h2><div class="wfg-grid">${l.map((k) => `<button data-add="${k}"><div class="wfg-pic">${pic(k)}</div>${name(k)}${have.includes(k) ? '<small>Added</small>' : ''}</button>`).join('')}</div>`).join('');
+    show('all'); all.scrollTop = 0; hf.announce('All faces'); focus('.wfg-grid button');
+  }
+  /* A tap adds the face and goes straight to it: seen large, with Use right below. */
+  function add(k) { if (!have.includes(k)) { have.push(k); hf.announce(`${name(k)} added`); } gone = null; at = have.indexOf(k); cards(); draw(); show('mine'); focus('.wfg-main'); }
+  function use() { on = have[at]; gone = null; cards(); draw(); full.innerHTML = `${pic(on)}<button class="wfg-change" data-do="mine">Change face</button>`; show('full'); hf.announce(`${name(on)} is on your watch`); clearTimeout(use.t); use.t = setTimeout(() => { q('.wfg-change')?.toggleAttribute('hidden', !keys); }, 4000); focus('.wfg-change'); }
+  function remove() { const k = have[at]; gone = { k, i: at }; have.splice(at, 1); at = Math.min(at, have.length - 1); cards(); draw(); hf.announce(`${name(k)} removed. Undo is possible`); focus('.wfg-main'); }
+  function undo() { have.splice(gone.i, 0, gone.k); at = gone.i; gone = null; cards(); draw(); hf.announce(`${name(have[at])} is back`); focus('.wfg-main'); }
+  function toMine() { at = Math.max(0, screen === 'full' ? have.indexOf(on) : at); draw(); show('mine'); focus('.wfg-main'); }
+
+  let g = null, moved = false;
+  root.addEventListener('click', (e) => {
+    if (moved || performance.now() < calm) return;
+    if (screen === 'full') { const c = q('.wfg-change'); if (e.target.closest('.wfg-change')) toMine(); else c.hidden = !c.hidden; return; }
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.add) add(d.add); else if (d.i) { const i = +d.i; if (i !== at) go(i); else if (have[i]) use(); else gallery(); }
+    else ({ use, remove, undo, gallery, mine: toMine })[d.do]?.();
+  });
+  row.addEventListener('pointerdown', (e) => { moved = false; if (!e.button) g = { x: e.clientX, t: performance.now(), id: e.pointerId }; });
+  addEventListener('pointermove', (e) => {
+    if (!g || e.pointerId !== g.id) return; let dx = e.clientX - g.x;
+    if (!moved && Math.abs(dx) > 7) { moved = true; row.setPointerCapture(g.id); strip.classList.add('is-held'); }
+    if (moved) { if ((at === 0 && dx > 0) || (at === have.length && dx < 0)) dx /= 3; place(dx); }
+  });
+  const end = (e) => {
+    if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x, fast = Math.abs(dx) / (performance.now() - g.t) > .4; g = null; strip.classList.remove('is-held');
+    if (!moved) return; setTimeout(() => { moved = false; }, 0); const n = e.type === 'pointercancel' ? 0 : fast && Math.abs(dx) > 18 ? Math.sign(-dx) * Math.max(1, Math.round(Math.abs(dx) / STEP)) : Math.round(-dx / STEP); go(at + n);
+  };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  addEventListener('pointerdown', () => { keys = false; }, true);
+  let sum = 0;
+  addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); if (screen === 'all') { all.scrollTop += e.deltaY; return; } if (screen !== 'mine') return; sum = Math.sign(sum) === Math.sign(e.deltaY) ? sum + e.deltaY : e.deltaY; if (Math.abs(sum) >= 30) { go(at + Math.sign(sum)); sum = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    keys = true; const v = { ArrowDown: 1, ArrowUp: -1 }[e.key], h = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (e.key === 'Escape') { if (screen === 'all') toMine(); else if (screen === 'mine') { at = have.indexOf(on); use(); } return; }
+    if (!v && !h) { if (e.key === 'Enter' && document.activeElement === document.body) { e.preventDefault(); if (screen === 'full') toMine(); else if (screen === 'mine') q('.wfg-main').click(); } return; }
+    e.preventDefault();
+    if (screen === 'mine') { const bin = document.activeElement?.closest('.wfg-foot'); go(at + (v || h)); if (bin) focus('.wfg-main'); }
+    else if (screen === 'all') { const b = [...all.querySelectorAll('button')], i = b.indexOf(document.activeElement); const to = b[Math.max(0, Math.min(b.length - 1, i + (v || h)))]; to.focus({ preventScroll: true }); all.scrollTop += to.getBoundingClientRect().top - (to.matches('.wfg-back') ? 0 : 70); }
+  });
+  cards(); draw();
+  if (hf.preview) { at = 1; draw(); if (!hf.reducedMotion) setInterval(() => { if (!hf.paused) go(at === have.length ? 0 : at + 1, false); }, 1700); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

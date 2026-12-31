@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speedometer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: flex; background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { flex: 1; min-width: 0; min-height: 60px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 4px var(--text); background: var(--surface); }
+  .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+  .ways button.is-act { color: var(--text); background: var(--bg); touch-action: none; }
+  .ways button.is-act:active { background: var(--surface); }
+  @media (max-width: 600px) { .ways { flex-wrap: wrap; } .ways button { flex: 1 1 30%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .spd { flex: 1; min-height: 0; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .spd svg { display: block; width: 100%; height: 100%; }
+  .spd text { fill: var(--text); text-anchor: middle; font-weight: 600; font-size: 26px; } .spd .mut { fill: var(--text-muted); }
+  .spd .now { font-weight: 750; letter-spacing: -.03em; }
+  .spd .face { fill: var(--surface); stroke: var(--border); stroke-width: 2; }
+  .spd .arc { fill: none; stroke-width: 18; } .spd .rest { stroke: var(--surface-2); } .spd .on { stroke: var(--accent); } .spd .over { stroke: color-mix(in srgb, var(--bad) 45%, var(--surface-2)); } .spd .is-over .on { stroke: var(--bad); }
+  .spd .tick { stroke: var(--text-muted); stroke-width: 3; } .spd .big { stroke: var(--text); stroke-width: 5; }
+  .spd .needle { stroke: var(--text); stroke-width: 9; stroke-linecap: round; }
+  .spd .plate { fill: none; } .spd .is-over .now { fill: var(--bad); } .spd .is-far .plate { fill: var(--bad); } .spd .is-far :is(.now, .unit) { fill: var(--bg); }
+  .spd .sign { fill: #fff; stroke: #d0212e; stroke-width: 9; } .spd .sign + text { fill: #111; font-weight: 750; font-size: 34px; }
+</style>
+<main class="spd" id="spd" data-look="dial"><svg viewBox="0 0 720 420" id="spd-svg" role="img"></svg></main>
+<script>
+(() => {
+  const app = document.getElementById('spd'), svg = document.getElementById('spd-svg'), MAX = 180;
+  /* The trip drives itself: limit, the speed this driver settles at, seconds. It goes a little over, then far over. */
+  const TRIP = [[50, 49, 7], [80, 78, 8], [80, 91, 6], [50, 74, 5], [50, 48, 7], [100, 98, 9]];
+  let v = hf.preview ? 78 : 42, face = Math.round(v), part = 0, inPart = 0, push = 0, hand = 0, lost = false, faceAt = 0, t0 = performance.now(), told = '';
+  const limit = () => TRIP[part][0], over = () => lost ? 0 : v > limit() + 19 ? 2 : v > limit() + 3 ? 1 : 0;
+  const P = (r, a) => { a = a * Math.PI / 180; return [(360 + Math.cos(a) * r).toFixed(1), (212 + Math.sin(a) * r).toFixed(1)]; }, A = (x) => 145 + 250 * Math.max(0, Math.min(MAX, x)) / MAX;
+  const arc = (a, b, c) => b - a < .2 ? '' : `<path class="arc ${c}" d="M${P(174, a)}A174 174 0 ${b - a > 180 ? 1 : 0} 1 ${P(174, b)}"/>`;
+  const sign = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><circle class="sign" r="38"/><text y="12"${limit() > 99 ? ' style="font-size:30px"' : ''}>${limit()}</text></g>`;
+  const now = (x, y, size) => `<text class="now" x="${x}" y="${y}" style="font-size:${size}px">${lost ? '– –' : face}</text>`, unit = (x, y) => `<text class="${over() === 2 ? 'unit' : 'mut'}" x="${x}" y="${y}">${lost ? 'No signal' : 'km/h'}</text>`;
+  function dial() {
+    let s = `<circle class="face" cx="360" cy="212" r="194"/>` + arc(145, 395, 'rest') + arc(A(limit()), 395, 'over') + (lost ? '' : arc(145, A(v), 'on'));
+    for (let x = 0; x <= MAX; x += 10) { const big = x % 20 === 0, a = P(158, A(x)), b = P(big ? 140 : 148, A(x)), n = P(118, A(x)); s += `<path class="tick${big ? ' big' : ''}" d="M${a}L${b}"/>` + (big ? `<text class="mut" x="${n[0]}" y="${+n[1] + 7}" style="font-size:21px">${x}</text>` : ''); }
+    return s + (lost ? '' : `<path class="needle" d="M${P(134, A(v))}L${P(184, A(v))}"/>`) + `<circle class="plate" cx="360" cy="208" r="88"/>` + now(360, 234, 100) + unit(360, 272) + sign(360, 354, .9);
+  }
+  const digits = () => `<rect class="plate" x="52" y="64" width="410" height="296" rx="36"/>` + now(257, 268, 236) + unit(257, 326) + sign(584, 212, 1.75);
+  /* The limit stands on the scale itself, so "how much is left" is a gap you can see. */
+  function bar() { const X = (x) => 60 + 600 * Math.max(0, Math.min(MAX, x)) / MAX, l = X(limit()); let s = `<rect x="60" y="292" width="600" height="46" rx="10" style="fill:var(--surface-2)"/><path d="M${l} 292H650a10 10 0 0 1 10 10V328a10 10 0 0 1-10 10H${l}Z" style="fill:color-mix(in srgb, var(--bad) 45%, var(--surface-2))"/>` + (lost ? '' : `<rect x="60" y="292" width="${Math.max(10, X(v) - 60)}" height="46" rx="10" style="fill:var(--${over() ? 'bad' : 'accent'})"/>`) + `<path d="M${l} 252V346" style="stroke:var(--text);stroke-width:5"/>`; for (let x = 0; x <= MAX; x += 40) s += `<text class="mut" x="${X(x)}" y="380" style="font-size:22px">${x}</text>`; const left = l > 360, tx = left ? 172 : 548; return s + `<rect class="plate" x="${tx - 122}" y="52" width="244" height="190" rx="28"/>` + now(tx, 182, 140) + unit(tx, 222) + sign(l, 210, 1); }
+  function draw() {
+    const o = over(), k = { dial, digits, bar }[app.dataset.look](); svg.innerHTML = `<g class="${o ? 'is-over' : ''}${o > 1 ? ' is-far' : ''}">${k}</g>`;
+    svg.setAttribute('aria-label', `${lost ? 'Speed not known, no signal' : `${face} kilometres an hour`}, limit ${limit()}`);
+    const say = lost ? 'Speed not known. No signal' : o ? `${o > 1 ? 'Much too fast' : 'Too fast'}. The limit is ${limit()}` : ''; if (say !== told) { told = say; if (say && !hf.preview) hf.announce(say); }
+  }
+  function frame(t) {
+    const dt = Math.min(100, t - t0) / 1000; t0 = t;
+    if (!hf.paused) {
+      if (push) { hand = t + 5000; v += push * (push > 0 ? 18 : 34) * dt; } else if (t > hand) { inPart += dt; if (inPart > TRIP[part][2]) { inPart = 0; part = (part + 1) % TRIP.length; } const want = TRIP[part][1]; v += Math.sign(want - v) * Math.min(Math.abs(want - v), 10 * dt); }
+      v = Math.max(0, Math.min(MAX, v));
+      /* The number changes at most four times a second, and not for half a kilometre: figures that flicker cannot be read. */
+      if (t - faceAt > 250 && Math.abs(v - face) > .6) { face = Math.round(v); faceAt = t; draw(); } else if (!hf.reducedMotion) draw();
+    }
+    requestAnimationFrame(frame);
+  }
+  app.addEventListener('spd:look', (e) => { app.dataset.look = e.detail; draw(); }); app.addEventListener('spd:push', (e) => { push = e.detail; }); app.addEventListener('spd:lost', (e) => { lost = e.detail; draw(); });
+  let lift = 0, roll = 0; const tapPush = (d, ms) => { clearTimeout(lift); push = d; if (ms) lift = setTimeout(() => { push = 0; }, ms); };
+  addEventListener('keydown', (e) => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); tapPush(e.key === 'ArrowUp' ? 1 : -1); } });
+  addEventListener('keyup', (e) => { if (/Arrow(Up|Down)/.test(e.key)) tapPush(push, 180); }); addEventListener('blur', () => { push = 0; });
+  addEventListener('wheel', (e) => { e.preventDefault(); roll += e.deltaY; if (Math.abs(roll) >= 40) { tapPush(roll < 0 ? 1 : -1, 260); roll = 0; } }, { passive: false });
+  hf.on('voice', () => hf.announce(svg.getAttribute('aria-label')));
+  draw(); requestAnimationFrame(frame);
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="ways" aria-label="Try it"><button type="button" aria-pressed="true" data-w="dial">Dial</button><button type="button" aria-pressed="false" data-w="digits">Digits</button><button type="button" aria-pressed="false" data-w="bar">Bar</button><button type="button" class="is-act" data-p="-1">Slower</button><button type="button" class="is-act" data-p="1">Faster</button><button type="button" id="lost" aria-pressed="false">No signal</button></nav>
+<script>
+  (() => { const app = document.getElementById('spd'), send = (n, d) => app.dispatchEvent(new CustomEvent('spd:' + n, { detail: d })), b = [...document.querySelectorAll('.ways [data-w]')], lost = document.getElementById('lost');
+    b.forEach((x) => { x.onclick = () => { b.forEach((y) => y.setAttribute('aria-pressed', y === x)); send('look', x.dataset.w); }; });
+    lost.onclick = () => { const on = lost.getAttribute('aria-pressed') !== 'true'; lost.setAttribute('aria-pressed', on); send('lost', on); };
+    document.querySelectorAll('.ways [data-p]').forEach((x) => { const d = +x.dataset.p; x.onpointerdown = (e) => { x.setPointerCapture(e.pointerId); send('push', d); }; x.onpointerup = x.onpointercancel = x.onlostpointercapture = () => setTimeout(() => send('push', 0), 160); x.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); send('push', d); } }; x.onkeyup = x.onblur = () => setTimeout(() => send('push', 0), 160); }); })();
+</script>
+</body>
+</html>

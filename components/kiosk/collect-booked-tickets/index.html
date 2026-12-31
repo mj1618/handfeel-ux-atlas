@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collect booked tickets</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cbt { position: relative; flex: 1; min-height: 0; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .cbt button { border: 0; border-radius: 18px; background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 2px var(--border); font-size: 28px; line-height: 34px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+  .cbt button:active { background: var(--surface-2); } .cbt button:focus-visible { outline: 6px solid var(--accent); outline-offset: 3px; }
+  .cbt .is-main { min-height: 112px; padding: 0 28px; background: var(--accent); color: var(--on-accent); box-shadow: none; font-size: 36px; line-height: 42px; } .cbt .is-main:active { background: var(--accent); filter: brightness(.9); } .cbt button[aria-disabled=true] { background: transparent; color: var(--text-muted); box-shadow: inset 0 0 0 2px var(--border); cursor: default; }
+  .cbt h1 { margin: 0; } .cbt h1:focus { outline: 0; } .cbt p { margin: 0; } .cbt svg { display: block; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+  .cbt header { padding: 34px 44px 18px; } .cbt header p { display: flex; justify-content: space-between; font-size: 26px; line-height: 32px; color: var(--text-muted); } .cbt h1 { margin-top: 10px; font-size: 56px; line-height: 62px; font-weight: 800; letter-spacing: -.035em; }
+  .cbt-body { min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 0 44px; } .cbt footer { display: flex; justify-content: space-between; gap: 14px; padding: 14px 44px 28px; } .cbt footer button { min-height: 78px; padding: 0 32px; } .cbt footer button:only-child { margin-left: auto; } .cbt-body > .is-main { flex: none; min-height: 100px; }
+  .cbt .cbt-scan { flex: none; display: grid; grid-template-columns: 180px 1fr; align-items: center; gap: 20px; min-height: 132px; padding: 10px 24px; border-radius: 22px; text-align: left; font-size: 32px; line-height: 40px; } .cbt-scan svg { width: 180px; color: var(--accent); }
+  .cbt-or { font-size: 28px; line-height: 36px; font-weight: 700; padding-top: 4px; }
+  .cbt-in { width: 100%; height: 108px; padding: 0 20px; border: 4px solid var(--accent); border-radius: 16px; background: var(--surface); font-size: 56px; font-weight: 750; letter-spacing: .08em; text-align: center; text-transform: uppercase; user-select: text; -webkit-user-select: text; } .cbt-in:focus { outline: 0; } .cbt-in.is-bad { border-color: var(--bad); }
+  .cbt-hint { min-height: 72px; font-size: 26px; line-height: 36px; text-align: center; color: var(--text-muted); } .cbt-hint.is-bad { color: var(--bad); font-weight: 700; }
+  .cbt-kb { margin: 0 -20px; } .cbt-kb div { display: flex; justify-content: center; } .cbt .cbt-kb button { flex: 0 0 10%; height: 82px; padding: 4px; border-radius: 0; background: none; box-shadow: none; } .cbt-kb span { display: grid; place-items: center; height: 100%; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); font-size: 32px; } .cbt .cbt-kb .w2 { flex-basis: 25%; } .cbt-kb .w2 span { font-size: 26px; } .cbt .cbt-kb button:active span { background: var(--accent); color: var(--on-accent); } .cbt .cbt-kb.is-num button { flex-basis: 30%; height: 84px; } .cbt-kb.is-num span { font-size: 42px; } .cbt .cbt-kb.is-num .w2 { flex-basis: 60%; }
+  .cbt .cbt-in { flex: none; height: 92px; border-radius: 14px; } .cbt-hint { min-height: 72px; } .cbt-kb { margin-top: auto; } .cbt .cbt-kb button { height: 72px; }
+  /* a ticket: two parts with a line to tear between them */
+  .cbt-tick { flex: none; margin: 8px 0; filter: drop-shadow(0 2px 6px rgb(0 0 0 / .16)); } .cbt-tick div { padding: 40px 34px; border-radius: 22px; background: var(--surface); } .cbt-tick div + div { border-top: 4px dotted var(--border); display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; } .cbt-tick b { display: block; color: var(--text); font-size: 46px; line-height: 58px; letter-spacing: -.02em; } .cbt-tick span { font-size: 26px; line-height: 34px; color: var(--text-muted); } .cbt-tick div + div b { font-size: 36px; line-height: 44px; }
+  .cbt .cbt-who { margin: 22px 6px auto; font-size: 36px; line-height: 46px; font-weight: 700; }
+  .cbt-out { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center; font-size: 32px; line-height: 44px; } .cbt-out b { font-size: 40px; line-height: 50px; }
+  .cbt-slot { position: relative; width: 460px; height: 330px; overflow: hidden; border-top: 26px solid var(--text); border-radius: 14px 14px 0 0; } .cbt-paper { position: absolute; left: 60px; right: 60px; top: 0; height: 180px; padding: 24px 26px; text-align: left; border-radius: 0 0 14px 14px; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); font-size: 28px; line-height: 36px; font-weight: 700; transition: transform .7s var(--ease-out); } .cbt-paper.is-new { transform: translateY(-190px); }
+  .cbt .cbt-pic { flex: 1; display: grid; place-content: center; justify-items: center; gap: 24px; background: none; box-shadow: none; font-size: 36px; } .cbt-count { font-size: 130px; line-height: 140px; font-weight: 800; }
+  .cbt-move { animation: cbt-dip 2.4s var(--ease-out) infinite; } @keyframes cbt-dip { 0%, 20%, 100% { transform: none; } 55%, 78% { transform: translateY(3px); } } @media (prefers-reduced-motion: reduce) { .cbt-move { animation: none; } } @media (prefers-reduced-motion: reduce) { .cbt-paper { transition: none; } }
+</style>
+<main class="cbt" id="cbt"><header><p><span>Riverside station</span><span>2:15 PM</span></p><h1 id="cbt-h" tabindex="-1"></h1></header><div class="cbt-body" id="cbt-body"></div><footer id="cbt-foot"></footer></main>
+<script>
+(() => {
+  const root = document.getElementById('cbt'), $ = (i) => document.getElementById('cbt-' + i), usd = (n) => '$' + n.toFixed(2);
+  const btn = (a, t, c = '') => `<button type="button" data-a="${a}" class="${c}">${t}</button>`;
+  let at = '', before = '', timer = 0, swapped = -1e9, touched = performance.now();
+  function go(next, keep) {
+    clearTimeout(timer); touched = performance.now(); if (!keep) swapped = touched;
+    if (['help', 'still'].includes(next) && !['help', 'still'].includes(at)) before = at;
+    const held = document.activeElement?.dataset?.a, seen = document.activeElement?.matches?.(':focus-visible'); at = next;
+    const [h, b, f = ''] = DRAW[next](); $('h').innerHTML = h; $('body').innerHTML = b; $('foot').innerHTML = f; root.dataset.at = next; HOOK[next]?.();
+    if (keep) { if (held) root.querySelector(`[data-a="${held}"]`)?.focus({ preventScroll: true, focusVisible: seen }); return; }
+    if (!hf.preview) ($('in') || $('h')).focus({ preventScroll: true });
+    hf.announce([$('h'), ...root.querySelectorAll('[data-say]')].map((e) => e.innerText.replace(/\s*\n+\s*/g, ', ').replace(/[.?!]\s*$/, '')).join('. '));
+  }
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const [a, v] = b.dataset.a.split(':');
+    if (e.detail && a !== 'k' && !b.dataset.fast && performance.now() - swapped < 400) return; /* the second half of a double press */
+    ACT[a]?.(v);
+  });
+  /* The next person never finds somebody else's half-finished payment. */
+  ['pointerdown', 'keydown'].forEach((t) => addEventListener(t, () => { touched = performance.now(); }, true));
+  setInterval(() => {
+    if (hf.preview || hf.paused) { touched = performance.now(); return; } const quiet = performance.now() - touched;
+    if (at === 'still') { const s = 10 - Math.floor(quiet / 1000); if (s <= 0) reset(); else $('left').textContent = s; }
+    else if (quiet > 40000 && !REST()) go('still');
+  }, 250);
+  const PHONE = '<svg viewBox="0 0 40 24" aria-hidden="true" stroke-width="1.3"><g class="cbt-move"><rect x="13" y="1" width="14" height="13" rx="2"/><path d="M16.500 4.500h2.500V7h-2.500zM21 4.500h2.500V7H21zM16.500 9h2.500v2h-2.500zM21 9h1M23.500 11h-1.500"/></g><path d="M7 19.500h26V23H7z"/><path d="M14 17.500h12" stroke="var(--bad)" stroke-width="1.600"/></svg>', TRIP = [['1 adult'], ['2 adults', '1 child']];
+  let text = '', hint = '', short = '', out = 0, job = null; const printed = new Set(['USED2222']);
+  const LONG = () => 12, CLEAN = () => /[^A-Z0-9]/g, REST = () => (at === 'start' && !text) || ['print', 'done', 'short'].includes(at);
+  const all = () => job.n, tickets = (n) => n + (n === 1 ? ' ticket' : ' tickets'), reset = () => { text = ''; hint = ''; job = null; out = 0; go('start'); }, HELP = btn('help', 'Help');
+  const papers = (k) => `<div class="cbt-slot" aria-hidden="true">${Array.from({ length: k }, (_, i) => `<div class="cbt-paper${i === k - 1 ? ' is-new' : ''}" style="margin-top:${(k - 1 - i) * 34}px;z-index:${i}">Riverside<br>to Lakeview<br>${i + 1} of ${all()}</div>`).join('')}</div>`;
+  const DRAW = {
+    start() { return ['Collect your tickets', `<button type="button" class="cbt-scan" data-a="scan">${PHONE}<span>Hold the code from your email under the reader</span></button><p class="cbt-or" id="cbt-or">Or type your collection code</p><input class="cbt-in" id="cbt-in" inputmode="none" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-labelledby="cbt-or" aria-describedby="cbt-hint" value="${text}"><p class="cbt-hint" id="cbt-hint"></p>${kb()}${btn('find', 'Find my tickets', 'is-main')}`, HELP]; },
+    found() { return ['Is this your trip?', `<div class="cbt-tick" data-say><div><span>Friday, January 1</span><b>Riverside to Lakeview </b></div><div><span>Leaves<b>3:05 PM </b></span><span>Platform<b>4 </b></span><span>${all() === 1 ? 'Seat' : 'Seats'}<b>${all() === 1 ? 'C 12' : 'C 12–14'}</b></span></div></div><p class="cbt-who" data-say>${TRIP[all() === 1 ? 0 : 1].join(', ')}</p>${btn('print', `Print ${tickets(all())}`, 'is-main')}`, btn('stop', 'Not my trip') + HELP]; },
+    print() { return [all() === 1 ? 'Printing your ticket' : `Printing ${Math.min(out + 1, all())} of ${all()}`, `<div class="cbt-out">${papers(out)}<span>Please wait until all are printed.</span></div>`]; },
+    done() { return [all() === 1 ? 'Take your ticket' : `Take your ${tickets(all())}`, `<div class="cbt-out">${papers(all())}<b data-say>3:05 PM from platform 4</b></div>`, btn('stop', 'Finish')]; },
+    short() { return ['1 ticket is missing', `<div class="cbt-out">${papers(2)}<span data-say><b>This machine is out of paper.</b><br>Take these 2. Then type your code at the next machine: it prints the last one.</span></div>`, btn('stop', 'Finish') + HELP]; },
+    used() { return ['Already printed', '<div class="cbt-out"><span data-say>The tickets for this code were printed today at 1:50 PM. They can only be printed once.</span><b>Not you, or lost them? Press Help.</b></div>', btn('stop', 'Back') + HELP]; },
+    help() { return ['Help is on its way', '<div class="cbt-out"><span data-say>Somebody from the station is coming to this machine.</span></div>', btn('unhelp', 'Back')]; },
+    still() { return ['Still there?', '<button type="button" class="cbt-pic" data-a="unhelp"><span data-say>Touch the screen to carry on</span><span class="cbt-count" id="cbt-left">10</span></button>']; }
+  };
+  const slide = () => { const e = root.querySelector('.is-new'); if (e) { e.offsetWidth; e.classList.remove('is-new'); } };
+  const HOOK = {
+    start: () => typed(true),
+    print() { slide(); hf.announce($('h').textContent); timer = setTimeout(() => { if (out === 2 && job.jam) { short = job.code; return go('short'); } if (out < all()) { out++; go('print', true); } else { printed.add(job.code); go('done'); } }, out ? 1500 : 900); },
+    done() { root.querySelector('.is-new')?.classList.remove('is-new'); if (!hf.preview) timer = setTimeout(reset, 20000); }, short() { root.querySelector('.is-new')?.classList.remove('is-new'); if (!hf.preview) timer = setTimeout(reset, 40000); }
+  };
+  const KEYS = ['1234567890', 'QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'], key = (c) => `<button type="button" tabindex="-1" data-a="k:${c}"><span>${c}</span></button>`;
+  const kb = (num) => `<div class="cbt-kb${num ? ' is-num' : ''}">${(num ? ['123', '456', '789', '0'] : KEYS).map((r, i) => `<div>${[...r].map(key).join('')}${i === 3 ? '<button type="button" tabindex="-1" class="w2" data-a="k:del"><span>Delete</span></button>' : ''}</div>`).join('')}</div>`;
+  const press = (k) => { text = k === 'del' ? text.slice(0, -1) : (text + k).slice(0, LONG()); $('in').value = text; typed(); };
+  root.addEventListener('mousedown', (e) => { if (e.target.closest('.cbt-kb')) e.preventDefault(); });
+  root.addEventListener('input', (e) => { text = e.target.value.toUpperCase().replace(CLEAN(), '').slice(0, LONG()); e.target.value = text; typed(); });
+  addEventListener('keydown', (e) => {
+    const i = $('in'); if (i && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && e.key !== ' ' && document.activeElement !== i) i.focus();
+    if (e.key === 'Enter' && i && document.activeElement === i) root.querySelector('.is-main')?.click();
+    if (e.key === 'Escape') ACT.esc();
+  });
+  function typed(keep) { if (!keep) hint = ''; const e = $('hint'); e.textContent = hint || '8 letters and numbers. It is in your email.'; e.classList.toggle('is-bad', !!hint); $('in').classList.toggle('is-bad', !!hint); }
+  const no = (t) => { hint = t; typed(true); hf.announce(t); };
+  const ACT = {
+    k: press, scan() { job = { code: 'SCAN', n: 3 }; go('found'); },
+    find() {
+      if (!text) return no('Type the code from your email first.');
+      if (/^\d{9,}$/.test(text)) return no('That is your booking number. The collection code has 8 letters and numbers.');
+      if (text.length !== 8) return no(`The code has 8 letters and numbers. You typed ${text.length}.`);
+      if (text === 'WRONG000') return no('No tickets for this code. Compare it with your email.');
+      if (printed.has(text)) return go('used'); const rest = text === short; job = { code: text, n: rest || text === 'ONLYONE1' ? 1 : 3, jam: text === 'PAPER333' && !rest }; go('found');
+    },
+    print() { out = 0; go('print'); }, stop: () => at === 'used' ? go('start') : reset(), help: () => go('help'), unhelp: () => go(before), esc: () => ({ found: () => go('start'), used: () => go('start'), help: ACT.unhelp, still: ACT.unhelp })[at]?.()
+  };
+  reset();
+  if (hf.preview) { ACT.scan(); if (!hf.reducedMotion) { let loop, i = 0; const S = [ACT.print, () => 0, () => { if (at === 'print') i--; }, () => 0, reset, ACT.scan, () => 0], run = () => { clearInterval(loop); loop = setInterval(() => S[i++ % 7](), 1900); }; hf.on('pause', () => { clearInterval(loop); clearTimeout(timer); }); hf.on('resume', () => { if (at === 'print') go('print', true); run(); }); if (!hf.paused) run(); } }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

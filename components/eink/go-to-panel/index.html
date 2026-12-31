@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go to panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  /* Paper screen: black on white, solid lines, nothing moves. */
+  .gtp { --hl: color-mix(in srgb, var(--text) 16%, var(--bg)); position: relative; height: 100%; min-height: 640px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .gtp [hidden] { display: none !important; }
+  .gtp button { border: 0; background: none; padding: 0; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  .gtp :focus-visible { outline: 3px solid var(--text); outline-offset: -5px; }
+  .gtp svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .gtp-read { position: absolute; inset: 64px 0 64px; padding: 0 52px; } .gtp-flow { column-count: 1; column-gap: 60px; column-fill: auto; overflow: hidden; font: 26px/40px Georgia, "Iowan Old Style", "Noto Serif", serif; orphans: 1; widows: 1; }
+  .gtp-flow section { break-before: column; } .gtp-flow h2 { margin: 0 0 1lh; font: inherit; font-weight: 700; } .gtp-flow h2 small { display: block; font-family: var(--font-ui); font-size: 16px; font-weight: 400; }
+  .gtp-flow p { margin: 0; text-indent: 1.4em; overflow-wrap: anywhere; } .gtp-flow h2 + p { text-indent: 0; } .gtp-flow .hl { background: var(--hl); box-shadow: .3em 0 0 var(--hl); } .gtp-flow .hl.end { box-shadow: none; }
+  .gtp-head { position: absolute; inset: 0 0 auto; height: 60px; padding: 0 52px; display: flex; align-items: center; justify-content: space-between; font-size: 16px; }
+  .gtp .gtp-open { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px; border: 2px solid var(--text); border-radius: 23px; font-size: 18px; font-weight: 600; }
+  .gtp-foot { position: absolute; inset: auto 0 0; height: 60px; padding: 0 52px; display: flex; align-items: center; justify-content: center; gap: 20px; font-size: 16px; }
+  .gtp .gtp-back { height: 46px; padding: 0 20px; border-radius: 23px; background: var(--text); color: var(--bg); font-size: 18px; font-weight: 600; }
+
+  .gtp-panel { position: absolute; left: 20px; right: 20px; top: 12px; height: 580px; display: flex; flex-direction: column; background: var(--bg); border: 3px solid var(--text); border-radius: 14px; overflow: hidden; }
+  .gtp-top { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 10px 8px 4px 24px; } .gtp-top h1 { margin: 0; font-size: 26px; line-height: 40px; } .gtp .gtp-top button { height: 48px; padding: 0 16px; font-size: 18px; font-weight: 600; }
+  .gtp-tabs { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); border-block: 2px solid var(--text); } .gtp-tabs button { height: 54px; font-size: 19px !important; font-weight: 600 !important; } .gtp-tabs button + button { border-left: 2px solid var(--text); } .gtp-tabs [aria-selected=true] { background: var(--text); color: var(--bg); } .gtp-tabs [aria-selected=true]:focus-visible { outline-color: var(--bg); }
+  .gtp-body { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 0; }
+  .gtp-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center; width: 100%; min-height: 66px; padding: 6px 24px !important; text-align: left; font-size: 21px !important; } .gtp-row + .gtp-row { border-top: 1px solid var(--text) !important; }
+  .gtp-row[aria-current] { font-weight: 700; } .gtp-row small { display: block; font-size: 16px; font-weight: 400; } .gtp-row q { font: 20px/28px Georgia, "Noto Serif", serif; quotes: none; background: var(--hl); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 2px 4px; } .gtp-row > span:last-child { font-variant-numeric: tabular-nums; }
+  .gtp-num { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; height: 100%; padding: 14px 24px; align-items: start; }
+  .gtp-num label { display: block; font-size: 18px; } .gtp-num input { display: block; width: 100%; height: 84px; margin: 8px 0 12px; border: 3px solid var(--text); border-radius: 12px; background: var(--bg); color: var(--text); font-size: 44px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; caret-color: var(--text); } .gtp-num p { min-height: 78px; margin: 0; font-size: 18px; line-height: 26px; }
+  .gtp-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .gtp-keys button { height: 66px; border: 2px solid var(--text); border-radius: 12px; font-size: 25px; font-weight: 600; } .gtp-keys .word { font-size: 17px; }
+  .gtp .gtp-go { width: 100%; height: 62px; margin-top: 0; border-radius: 12px; background: var(--text); color: var(--bg); font-size: 19px; font-weight: 700; } .gtp .gtp-go[aria-disabled=true] { background: none; color: var(--text); border: 2px dashed var(--text); font-weight: 400; } .gtp-go:focus-visible { outline-offset: 3px; }
+  @media (max-width: 520px) { .gtp-num { grid-template-columns: 1fr; gap: 12px; } .gtp-panel { height: auto; bottom: 12px; } .gtp-read, .gtp-head { padding-inline: 24px; } }
+</style>
+<main class="gtp" id="gtp">
+  <div id="under">
+    <header class="gtp-head"><span>Bread at Home</span><button class="gtp-open" id="open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Go to</button></header>
+    <div class="gtp-read" id="read"><div class="gtp-flow" id="flow"></div></div>
+    <footer class="gtp-foot"><button class="gtp-back" id="ret" hidden></button><span id="foot"></span></footer>
+  </div>
+  <section class="gtp-panel" id="panel" role="dialog" aria-labelledby="h" hidden>
+    <div class="gtp-top"><h1 id="h">Go to</h1><button id="close">Close</button></div>
+    <div class="gtp-tabs" role="tablist" id="tabs"><button role="tab" data-t="toc" aria-controls="body">Contents</button><button role="tab" data-t="num" aria-controls="body">Page</button><button role="tab" data-t="notes" aria-controls="body">Notes</button></div>
+    <div class="gtp-body" role="tabpanel" id="body"></div>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const CH = [
+    ["Four ingredients", [
+      "Bread needs flour, water, salt and yeast. Everything else is a choice. A loaf with four ingredients can taste of more than a cake with twelve, because time does most of the work.",
+      "Flour is the largest part, so spend your money there. Strong white flour is the easiest to begin with. Wholemeal tastes of more, but it drinks more water and rises less, so start with one part in four.",
+      "Weigh everything, even the water. A cup of flour can be a third heavier when it has been pressed down, and that is the difference between a soft dough and a stiff one.",
+      "For one loaf you need 500 grams of flour, 340 grams of water, 10 grams of salt and 5 grams of dried yeast. Write this on a card and keep it in the flour tin."]],
+    ["Mixing", [
+      "Put the flour in a wide bowl, with the salt on one side and the yeast on the other. Pour in the water and stir with one hand until no dry flour is left. It will look like a mistake. Leave it alone for twenty minutes.",
+      "This rest is worth more than ten minutes of kneading. The flour takes up the water by itself, and the dough turns from lumpy to smooth without any help from you.",
+      "Now fold. Wet your hand, take the edge of the dough, pull it up and press it into the middle. Turn the bowl a little and do it again, eight times in all. Cover the bowl. Fold three more times, with half an hour in between.",
+      "By the last time the dough is smooth, holds together and comes away from the bowl in one piece. That is all the strength it needs."]],
+    ["Waiting", [
+      "Dough does not read the clock. In a warm kitchen it can double in an hour and a half. In a cold one it may need four. Look at the dough, not at the time.",
+      "It is ready when it has grown to about twice its size and shakes a little when you push the bowl. Press it with a wet finger: if the mark fills slowly, go on. If it springs back at once, wait.",
+      "You can also let the fridge do the waiting. A dough that spends the night in the cold tastes better the next day, and you choose when to bake. Take it out one hour before you shape it.",
+      "Dough can also wait too long. Then it has fallen back a little and smells of beer. It is not lost: press the air out, shape it again and give it one more hour.",
+      "Use a bowl with straight sides if you have one, and mark the height of the dough with a rubber band. You will see at once when it has doubled, and you can stop guessing.",
+      "Most flat, heavy loaves have one cause: somebody was in a hurry. When in doubt, wait another half hour."]],
+    ["Shaping", [
+      "Tip the dough onto a lightly floured table. Be gentle, because the bubbles you see are the bubbles you will eat.",
+      "Fold the far edge to the middle, then the two sides, then roll the whole thing towards you. The outside should feel tight, like a well made bed. Put it in a tin with the fold underneath.",
+      "A round loaf without a tin is the same movement in a circle. Pull the edges to the middle, turn it over, and drag it across the table with both hands until the skin is smooth.",
+      "Cover it and let it rise once more, until it stands just above the edge of the tin."]],
+    ["The oven", [
+      "Heat the oven to 230 degrees for at least half an hour. The air is hot long before the walls are, and bread needs both.",
+      "Cut the top of the loaf once, along its length, with a sharp knife. The bread will open somewhere, and it is better if you decide where.",
+      "Put a small tray of hot water at the bottom of the oven. The steam keeps the crust soft for the first minutes, so that the loaf can grow. After fifteen minutes take the tray out and turn the heat down to 200.",
+      "Bake for another twenty minutes. Knock on the bottom of the loaf. If it sounds hollow, it is done. If it sounds dull, give it five minutes more without the tin."]],
+    ["Keeping bread", [
+      "Let the loaf cool on a rack for an hour before you cut it. The inside is still setting, and a warm loaf turns to glue under the knife.",
+      "Keep it in a cloth or a paper bag, cut side down on the board. The fridge is the worst place, because bread goes stale fastest when it is cold but not frozen.",
+      "The freezer is the best place. Slice the loaf first, freeze it on the day you bake it, and take out what you need. A slice goes straight from the freezer into the toaster.",
+      "Old bread is not waste. Toast it, fry it as crumbs, or put it in soup. A good loaf has three lives, and the last one is often the best."]]];
+  /* The text flows into columns as wide as the page; one column is one page. Every word is a span, so a place in the book is a word, not a page. */
+  const flow = $('flow'); let words = [], at = [], first = [], total = 1, stride = 1, page = 0, chapterPage = [];
+  flow.innerHTML = CH.map(([t, ps], i) => `<section><h2><small>Chapter ${i + 1}</small>${t}</h2>${ps.map((p) => `<p>${p.split(' ').map((w) => `<span>${w}</span>`).join(' ')}</p>`).join('')}</section>`).join('');
+  words = [...flow.querySelectorAll('p span')]; const heads = [...flow.querySelectorAll('h2')];
+  function layout(keep = first[page] ?? 0) {
+    const line = parseFloat(getComputedStyle(flow).lineHeight); flow.style.height = Math.floor(flow.parentElement.clientHeight / line) * line + 'px';
+    stride = flow.clientWidth + parseFloat(getComputedStyle(flow).columnGap); const left = flow.getBoundingClientRect().left - flow.scrollLeft, on = (el) => Math.floor((el.getClientRects()[0].left - left + 2) / stride);
+    at = words.map(on); total = at.at(-1) + 1; first = []; at.forEach((p, i) => { first[p] ??= i; });
+    chapterPage = heads.map(on); page = at[keep];
+  }
+  const chapterOf = (p) => chapterPage.findLastIndex((c) => c <= p);
+  const find = (q) => { const a = q.split(' '), i = words.findIndex((_, i) => a.every((w, k) => words[i + k]?.textContent === w)); return [i, i + a.length - 1]; };
+  const NOTES = [['Weigh everything, even the water.', 'The scale is in the top drawer'], ['Look at the dough, not at the time.', ''], ['After fifteen minutes take the tray out and turn the heat down to 200.', 'Our oven runs hot: 190'], ['Slice the loaf first, freeze it on the day you bake it, and take out what you need.', '']].map(([q, n]) => ({ q, n, w: find(q) }));
+  NOTES.forEach(({ w: [a, b] }) => { for (let i = a; i <= b; i++) words[i].className = i === b ? 'hl end' : 'hl'; });
+  let open = false, tab = 'toc', typed = '', from = null;
+
+  function paint() {
+    flow.scrollLeft = page * stride; $('foot').textContent = `Page ${page + 1} of ${total}`;
+    const away = from !== null && at[from] !== page; $('ret').hidden = !away; if (away) $('ret').textContent = `Back to page ${at[from] + 1}`;
+    $('panel').hidden = !open; $('under').inert = open; $('open').style.visibility = open ? 'hidden' : '';
+    [...$('tabs').children].forEach((b) => { const on = b.dataset.t === tab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+  }
+  function fill() {
+    const c = chapterOf(page);
+    $('body').innerHTML = tab === 'toc' ? CH.map(([t], i) => `<button class="gtp-row" data-p="${chapterPage[i]}" ${i === c ? 'aria-current="true"' : ''}><span>${i + 1}. ${t}${i === c ? `<small>You are here, on page ${page + 1}</small>` : ''}</span><span>${chapterPage[i] + 1}</span></button>`).join('')
+      : tab === 'notes' ? NOTES.map((m) => `<button class="gtp-row" data-p="${at[m.w[0]]}"><span><q>${m.q}</q>${m.n ? `<small>${m.n}</small>` : ''}</span><span>${at[m.w[0]] + 1}</span></button>`).join('')
+      : `<div class="gtp-num"><div><label for="n">Page number</label><input id="n" inputmode="none" autocomplete="off" maxlength="3" aria-describedby="hint"><p id="hint" aria-live="polite"></p><button class="gtp-go" id="go"></button></div><div class="gtp-keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `<button data-d="${d}">${d}</button>`).join('')}<button class="word" data-d="clear">Clear</button><button data-d="0">0</button><button class="word" data-d="del">Delete</button></div></div>`;
+    $('body').scrollTop = 0; if (tab === 'num') number();
+  }
+  /* The number says at once where it leads, before anybody goes there. */
+  function number() {
+    const n = +typed, ok = n >= 1 && n <= total; $('n').value = typed;
+    $('hint').textContent = !typed ? `From 1 to ${total}. You are on page ${page + 1}.` : ok ? `Chapter ${chapterOf(n - 1) + 1}: ${CH[chapterOf(n - 1)][0]}` : `There is no page ${n}. The last one is ${total}.`;
+    $('go').textContent = ok ? `Go to page ${n}` : 'Go'; $('go').setAttribute('aria-disabled', !ok);
+  }
+  const show = (on, t = tab) => { open = on; tab = t; typed = ''; if (on) fill(); paint(); if (!hf.preview) (on ? $('tabs').querySelector('[aria-selected=true]') : $('open')).focus({ focusVisible: false }); };
+  function leave(p) { if (p !== page) { from ??= first[page]; page = p; } show(false); hf.announce(`Page ${page + 1}, ${CH[chapterOf(page)][0]}`); }
+  function turn(d) { page = Math.max(0, Math.min(total - 1, page + d)); if (from !== null && at[from] === page) from = null; paint(); }
+  function key(d) { if (d === 'clear') typed = ''; else if (d === 'del') typed = typed.slice(0, -1); else if (typed.length < 3) typed = String(+(typed + d) || ''); number(); }
+
+  $('open').onclick = () => show(true); $('close').onclick = () => show(false);
+  $('ret').onclick = () => { page = at[from]; from = null; paint(); $('open').focus({ focusVisible: false }); };
+  $('tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) { tab = b.dataset.t; typed = ''; fill(); paint(); } });
+  $('body').addEventListener('click', (e) => { const r = e.target.closest('[data-p]'), d = e.target.closest('[data-d]'); if (r) leave(+r.dataset.p); else if (d) key(d.dataset.d); else if (e.target.id === 'go' && e.target.getAttribute('aria-disabled') === 'false') leave(typed - 1); });
+  $('body').addEventListener('input', (e) => { typed = String(+e.target.value.replace(/\D/g, '') || ''); number(); });
+  $('gtp').addEventListener('click', (e) => { if (open && !e.target.closest('#panel') && !e.target.closest('#open') && !e.composedPath().includes($('panel'))) show(false); });
+  $('read').addEventListener('click', (e) => { const x = e.clientX / innerWidth; if (!open) turn(x < .35 ? -1 : 1); });
+
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return; const el = document.activeElement, dir = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key], side = /Left|Right/.test(e.key);
+    if (!open) { if (dir) { turn(dir); e.preventDefault(); } else if (e.key === 'Enter' && el === document.body) { show(true); e.preventDefault(); } return; }
+    if (e.key === 'Escape') return show(false);
+    if (/^\d$/.test(e.key) && el !== $('n')) { if (tab !== 'num') { tab = 'num'; typed = ''; fill(); paint(); $('n').focus(); } return key(e.key), e.preventDefault(); }
+    if (e.key === 'Backspace' && tab === 'num' && el !== $('n')) return key('del');
+    if (e.key === 'Enter' && el === $('n')) { $('go').click(); return e.preventDefault(); }
+    if (!dir || (el === $('n') && side && typed)) return; e.preventDefault();
+    const tabs = [...$('tabs').children], ti = tabs.indexOf(el);
+    if (side && ti >= 0) { const b = tabs[(ti + dir + 3) % 3]; b.click(); return b.focus({ focusVisible: true }); }
+    const pad = [...$('body').querySelectorAll('[data-d]')], pi = pad.indexOf(el);
+    if (pi >= 0) { const to = side ? (pi % 3 + dir >= 0 && pi % 3 + dir < 3 ? pi + dir : -1) : pi + dir * 3; if (pad[to]) return pad[to].focus({ focusVisible: true }); if (!side && dir > 0) return $('go').focus({ focusVisible: true }); }
+    const stops = [$('close'), $('tabs').querySelector('[aria-selected=true]'), ...(tab === 'num' ? [$('n'), $('go'), pad[0]] : $('body').querySelectorAll('button'))], i = pi >= 0 ? (side ? 4 : 2) : stops.indexOf(el);
+    stops[Math.max(0, Math.min(stops.length - 1, i + dir))].focus({ focusVisible: true });
+  });
+  layout(); page = chapterPage[2]; open = true; fill(); paint(); addEventListener('resize', () => { layout(); if (open) fill(); paint(); });
+  if (hf.preview) { const S = [() => { tab = 'num'; fill(); paint(); }, () => key('1'), () => key('1'), () => leave(10), () => { from = null; page = chapterPage[2]; show(true, 'notes'); }, () => show(true, 'toc')]; let i = -1; setInterval(() => { if (!hf.paused) S[i = (i + 1) % S.length](); }, 2000); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

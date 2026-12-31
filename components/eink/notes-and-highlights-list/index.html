@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes and highlights list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  /* Paper screen: the list turns like pages instead of scrolling, and nothing moves by itself. */
+  .nhl { --hl: color-mix(in srgb, var(--text) 16%, var(--bg)); position: relative; height: 100%; min-height: 560px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 18px; line-height: 26px; user-select: none; -webkit-user-select: none; }
+  .nhl [hidden] { display: none !important; }
+  .nhl button { border: 0; background: none; padding: 0; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  .nhl :focus-visible { outline: 3px solid var(--text); outline-offset: -4px; }
+  .nhl svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; display: block; }
+  .nhl-list, .nhl-book { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--bg); }
+  .nhl .nhl-back { flex: none; align-self: flex-start; display: flex; align-items: center; gap: 4px; height: 52px; margin: 6px 0 0 24px; padding-right: 14px; font-weight: 600; }
+  .nhl h1 { flex: none; margin: 2px 32px 14px; font-size: 30px; line-height: 38px; }
+  .nhl-tabs { flex: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 32px 6px; } .nhl-tabs button { height: 46px; padding: 0 16px; border: 2px solid var(--text); border-radius: 23px; font-size: 17px; font-weight: 600; } .nhl-tabs [aria-pressed=true] { background: var(--text); color: var(--bg); } .nhl-tabs [aria-pressed=true]:focus-visible { outline-offset: 3px; }
+  .nhl-view { flex: 1; min-height: 0; margin: 0 32px; overflow: hidden; column-count: 1; column-gap: 40px; column-fill: auto; }
+  .nhl-view h2 { margin: 0; padding: 18px 0 6px; font-size: 18px; line-height: 26px; border-bottom: 3px solid var(--text); break-after: avoid; break-inside: avoid; } .nhl-view h2 small { font-size: 16px; font-weight: 400; }
+  .nhl-item { display: grid; grid-template-columns: minmax(0, 1fr) 52px; break-inside: avoid; border-bottom: 1px solid var(--text); }
+  .nhl .nhl-go { padding: 12px 4px 13px 0; text-align: left; } .nhl-go q { quotes: none; font: 20px/29px Georgia, "Iowan Old Style", "Noto Serif", serif; background: var(--hl); padding: 3px 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .nhl-note { display: grid; grid-template-columns: 24px 1fr; gap: 8px; margin-top: 8px; font-weight: 600; overflow-wrap: anywhere; } .nhl-go > small { display: block; margin-top: 6px; font-size: 16px; line-height: 22px; } .nhl-bm { display: grid; grid-template-columns: 24px 1fr; gap: 8px; font-weight: 600; } .nhl-bm svg { fill: currentColor; }
+  .nhl .nhl-del { width: 52px; min-height: 52px; display: grid; place-items: center; }
+  .nhl-gone { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 66px; break-inside: avoid; border-bottom: 1px solid var(--text); } .nhl .nhl-gone button, .nhl .nhl-none button { height: 48px; padding: 0 22px; border: 2px solid var(--text); border-radius: 24px; font-weight: 700; }
+  .nhl-none { padding-top: 60px; font-size: 20px; line-height: 30px; } .nhl-none b { display: block; font-size: 24px; margin-bottom: 8px; } .nhl-none p { margin: 0 0 22px; }
+  .nhl-nav { flex: none; display: grid; grid-template-columns: 130px 1fr 130px; align-items: center; height: 68px; padding: 0 32px; text-align: center; } .nhl-nav button { height: 48px; border: 2px solid var(--text); border-radius: 24px; font-weight: 600; } .nhl-nav [aria-disabled=true] { border-style: dashed; font-weight: 400; }
+  .nhl-read { flex: 1; min-height: 0; padding: 8px 52px 0; } .nhl-flow { column-count: 1; column-gap: 60px; column-fill: auto; overflow: hidden; font: 26px/40px Georgia, "Iowan Old Style", "Noto Serif", serif; orphans: 1; widows: 1; }
+  .nhl-flow section { break-before: column; } .nhl-flow h2 { margin: 0 0 1lh; font: inherit; font-weight: 700; } .nhl-flow h2 small { display: block; font-family: var(--font-ui); font-size: 16px; font-weight: 400; }
+  .nhl-flow p { margin: 0; text-indent: 1.4em; overflow-wrap: anywhere; } .nhl-flow h2 + p { text-indent: 0; } .nhl-flow .hl { background: var(--hl); box-shadow: .3em 0 0 var(--hl); } .nhl-flow .hl.end { box-shadow: none; }
+  .nhl-flow .now { background: var(--text); color: var(--bg); box-shadow: .3em 0 0 var(--text); } .nhl-flow .now.end { box-shadow: none; }
+  .nhl-foot { flex: none; height: 50px; text-align: center; font-size: 16px; }
+  @media (max-width: 480px) { .nhl-tabs, .nhl h1, .nhl-view { margin-inline: 20px; } .nhl-nav { padding: 0 20px; grid-template-columns: 110px 1fr 110px; } .nhl-read { padding-inline: 24px; } .nhl .nhl-back { margin-left: 12px; } }
+</style>
+<main class="nhl" id="nhl">
+  <section class="nhl-book" id="book"><button class="nhl-back" id="tolist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Notes and highlights</button><div class="nhl-read" id="read"><div class="nhl-flow" id="flow"></div></div><div class="nhl-foot" id="foot"></div></section>
+  <section class="nhl-list" id="list">
+    <button class="nhl-back" id="tobook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Bread at Home</button>
+    <h1>Notes and highlights</h1>
+    <div class="nhl-tabs" role="group" aria-label="Show" id="tabs"></div>
+    <div class="nhl-view" id="view"></div>
+    <div class="nhl-nav" id="nav"><button id="prev">Previous</button><span id="count" aria-live="polite"></span><button id="next">Next</button></div>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const CH = [
+    ["Four ingredients", [
+      "Bread needs flour, water, salt and yeast. Everything else is a choice. A loaf with four ingredients can taste of more than a cake with twelve, because time does most of the work.",
+      "Flour is the largest part, so spend your money there. Strong white flour is the easiest to begin with. Wholemeal tastes of more, but it drinks more water and rises less, so start with one part in four.",
+      "Weigh everything, even the water. A cup of flour can be a third heavier when it has been pressed down, and that is the difference between a soft dough and a stiff one.",
+      "For one loaf you need 500 grams of flour, 340 grams of water, 10 grams of salt and 5 grams of dried yeast. Write this on a card and keep it in the flour tin."]],
+    ["Mixing", [
+      "Put the flour in a wide bowl, with the salt on one side and the yeast on the other. Pour in the water and stir with one hand until no dry flour is left. It will look like a mistake. Leave it alone for twenty minutes.",
+      "This rest is worth more than ten minutes of kneading. The flour takes up the water by itself, and the dough turns from lumpy to smooth without any help from you.",
+      "Now fold. Wet your hand, take the edge of the dough, pull it up and press it into the middle. Turn the bowl a little and do it again, eight times in all. Cover the bowl. Fold three more times, with half an hour in between.",
+      "By the last time the dough is smooth, holds together and comes away from the bowl in one piece. That is all the strength it needs."]],
+    ["Waiting", [
+      "Dough does not read the clock. In a warm kitchen it can double in an hour and a half. In a cold one it may need four. Look at the dough, not at the time.",
+      "It is ready when it has grown to about twice its size and shakes a little when you push the bowl. Press it with a wet finger: if the mark fills slowly, go on. If it springs back at once, wait.",
+      "You can also let the fridge do the waiting. A dough that spends the night in the cold tastes better the next day, and you choose when to bake. Take it out one hour before you shape it.",
+      "Dough can also wait too long. Then it has fallen back a little and smells of beer. It is not lost: press the air out, shape it again and give it one more hour.",
+      "Use a bowl with straight sides if you have one, and mark the height of the dough with a rubber band. You will see at once when it has doubled, and you can stop guessing.",
+      "Most flat, heavy loaves have one cause: somebody was in a hurry. When in doubt, wait another half hour."]],
+    ["Shaping", [
+      "Tip the dough onto a lightly floured table. Be gentle, because the bubbles you see are the bubbles you will eat.",
+      "Fold the far edge to the middle, then the two sides, then roll the whole thing towards you. The outside should feel tight, like a well made bed. Put it in a tin with the fold underneath.",
+      "A round loaf without a tin is the same movement in a circle. Pull the edges to the middle, turn it over, and drag it across the table with both hands until the skin is smooth.",
+      "Cover it and let it rise once more, until it stands just above the edge of the tin."]],
+    ["The oven", [
+      "Heat the oven to 230 degrees for at least half an hour. The air is hot long before the walls are, and bread needs both.",
+      "Cut the top of the loaf once, along its length, with a sharp knife. The bread will open somewhere, and it is better if you decide where.",
+      "Put a small tray of hot water at the bottom of the oven. The steam keeps the crust soft for the first minutes, so that the loaf can grow. After fifteen minutes take the tray out and turn the heat down to 200.",
+      "Bake for another twenty minutes. Knock on the bottom of the loaf. If it sounds hollow, it is done. If it sounds dull, give it five minutes more without the tin."]],
+    ["Keeping bread", [
+      "Let the loaf cool on a rack for an hour before you cut it. The inside is still setting, and a warm loaf turns to glue under the knife.",
+      "Keep it in a cloth or a paper bag, cut side down on the board. The fridge is the worst place, because bread goes stale fastest when it is cold but not frozen.",
+      "The freezer is the best place. Slice the loaf first, freeze it on the day you bake it, and take out what you need. A slice goes straight from the freezer into the toaster.",
+      "Old bread is not waste. Toast it, fry it as crumbs, or put it in soup. A good loaf has three lives, and the last one is often the best."]]];
+  /* The text flows into columns as wide as the page; one column is one page. Every word is a span, so a place in the book is a word, not a page. */
+  const flow = $('flow'); let words = [], at = [], first = [], total = 1, stride = 1, page = 0, chapterPage = [];
+  flow.innerHTML = CH.map(([t, ps], i) => `<section><h2><small>Chapter ${i + 1}</small>${t}</h2>${ps.map((p) => `<p>${p.split(' ').map((w) => `<span>${w}</span>`).join(' ')}</p>`).join('')}</section>`).join('');
+  words = [...flow.querySelectorAll('p span')]; const heads = [...flow.querySelectorAll('h2')];
+  function layout(keep = first[page] ?? 0) {
+    const line = parseFloat(getComputedStyle(flow).lineHeight); flow.style.height = Math.floor(flow.parentElement.clientHeight / line) * line + 'px';
+    stride = flow.clientWidth + parseFloat(getComputedStyle(flow).columnGap); const left = flow.getBoundingClientRect().left - flow.scrollLeft, on = (el) => Math.floor((el.getClientRects()[0].left - left + 2) / stride);
+    at = words.map(on); total = at.at(-1) + 1; first = []; at.forEach((p, i) => { first[p] ??= i; });
+    chapterPage = heads.map(on); page = at[keep];
+  }
+  const chapterOf = (p) => chapterPage.findLastIndex((c) => c <= p);
+  const find = (q) => { const a = q.split(' '), i = words.findIndex((_, i) => a.every((w, k) => words[i + k]?.textContent === w)); return [i, i + a.length - 1]; };
+  /* A passage and maybe your note on it. Without a note it is a highlight; a bookmark belongs to a page. */
+  let marks = [
+    ['Weigh everything, even the water.', 'The scale is in the top drawer'], ['Write this on a card and keep it in the flour tin.'],
+    ['Leave it alone for twenty minutes.'], ['This rest is worth more than ten minutes of kneading.', 'Tried on Sunday. True'],
+    ['Look at the dough, not at the time.'], ['If it springs back at once, wait.'],
+    ['You can also let the fridge do the waiting. A dough that spends the night in the cold tastes better the next day, and you choose when to bake. Take it out one hour before you shape it.', 'For Saturday: mix on Friday after dinner, shape at eight, bake at half past nine, so that it has cooled down before everybody arrives at eleven'],
+    ['Dough can also wait', null], ['The outside should feel tight, like a well made bed.'],
+    ['Heat the oven to 230 degrees for at least half an hour.'], ['After fifteen minutes take the tray out and turn the heat down to 200.', 'Our oven runs hot: 190'],
+    ['The fridge is the worst place, because bread goes stale fastest when it is cold but not frozen.'], ['The freezer is the best', null], ['Slice the loaf first, freeze it on the day you bake it, and take out what you need.']
+  ].map(([q, note], id) => ({ id, q, note: note || '', kind: note === null ? 'mark' : 'text', w: find(q), c: 0 }));
+  marks.forEach((m) => { m.c = CH.findIndex(([, ps]) => ps.some((p) => p.includes(m.q))); });
+  const SHOW = { all: ['All', () => true], text: ['Highlights', (m) => m.kind === 'text'], note: ['With a note', (m) => m.note], mark: ['Bookmarks', (m) => m.kind === 'mark'] };
+  const PEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-4.500L16.500 4 20 7.500 8.500 19zM14 6.500l3.500 3.500"/></svg>', BIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>', RIB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18l-5-4.500L7 21z"/></svg>';
+  let show = 'all', sheet = 0, sheets = 1, gone = null, inBook = false, now = null;
+  const esc = (s) => s.replace(/[&<]/g, (c) => (c === '&' ? '&amp;' : '&lt;'));
+
+  function draw() {
+    $('tabs').innerHTML = Object.entries(SHOW).map(([k, [t, f]]) => `<button data-k="${k}" aria-pressed="${k === show}">${t} ${marks.filter((m) => m !== gone && f(m)).length}</button>`).join('');
+    const seen = marks.filter(SHOW[show][1]), left = seen.filter((m) => m !== gone).length, any = marks.some((m) => m !== gone);
+    $('view').innerHTML = seen.length ? CH.map(([t], c) => {
+      const own = seen.filter((m) => m.c === c); if (!own.length) return '';
+      return `<h2>${t} <small>Chapter ${c + 1}</small></h2>` + own.map((m) => m === gone ? `<div class="nhl-gone"><span>${m.kind === 'mark' ? 'Bookmark' : m.note ? 'Highlight and note' : 'Highlight'} deleted</span><button data-undo>Undo</button></div>`
+        : `<div class="nhl-item"><button class="nhl-go" data-id="${m.id}">${m.kind === 'mark' ? `<span class="nhl-bm">${RIB}<span>Bookmark</span></span>` : `<q>${esc(m.q)}</q>`}${m.note ? `<span class="nhl-note">${PEN}<span>${esc(m.note)}</span></span>` : ''}<small>Page ${at[m.w[0]] + 1}</small></button><button class="nhl-del" data-del="${m.id}" aria-label="Delete ${m.kind === 'mark' ? 'bookmark on page ' + (at[m.w[0]] + 1) : esc(m.q.slice(0, 40)).replace(/"/g, '')}">${BIN}</button></div>`).join('');
+    }).join('') : `<div class="nhl-none">${any ? `<b>No ${show === 'mark' ? 'bookmarks' : show === 'note' ? 'notes' : 'highlights'} in this book</b><p>${marks.length} other ${marks.length === 1 ? 'mark is' : 'marks are'} still here.</p><button data-all>Show all</button>` : '<b>Nothing marked yet</b><p>Hold a sentence in the book to highlight it or to write a note. You find it here, by chapter.</p><button data-read>Go on reading</button>'}</div>`;
+    turn(0); return left;
+  }
+  /* Columns do the paging: a passage never breaks across two sheets. What is on another sheet cannot be focused. */
+  function turn(d) {
+    const v = $('view'), step = v.clientWidth + 40; v.scrollLeft = 0; const x = v.getBoundingClientRect().left, kids = [...v.children].map((k) => [k, Math.floor((k.getBoundingClientRect().left - x + 2) / step)]);
+    sheets = 1 + Math.max(0, ...kids.map((k) => k[1])); sheet = Math.max(0, Math.min(sheets - 1, sheet + d)); kids.forEach(([k, s]) => { k.inert = s !== sheet; }); v.scrollLeft = sheet * step;
+    $('nav').style.visibility = sheets > 1 ? '' : 'hidden'; $('count').textContent = `${sheet + 1} of ${sheets}`; $('prev').setAttribute('aria-disabled', sheet === 0); $('next').setAttribute('aria-disabled', sheet === sheets - 1);
+  }
+  function ink() { words.forEach((w) => { w.className = ''; }); marks.forEach((m) => { if (m !== gone && m.kind === 'text') for (let i = m.w[0]; i <= m.w[1]; i++) words[i].className = `${m === now ? 'now' : 'hl'}${i === m.w[1] ? ' end' : ''}`; }); }
+  function side(book, m) { inBook = book; if (book) { now = m ?? null; if (m) page = at[m.w[0]]; ink(); } flip(0); $('list').hidden = book; $('book').inert = !book; if (!book) draw(); if (!hf.preview) (book ? $('tolist') : $('view').querySelector(`[data-id="${now?.id}"]`) ?? $('tobook')).focus({ focusVisible: false }); }
+  const flip = (d) => { page = Math.max(0, Math.min(total - 1, page + d)); flow.scrollLeft = page * stride; $('foot').textContent = `Page ${page + 1} of ${total}`; };
+  const settle = () => { if (gone) { marks = marks.filter((m) => m !== gone); gone = null; } };
+
+  $('tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; settle(); show = b.dataset.k; sheet = 0; draw(); $('tabs').querySelector('[aria-pressed=true]').focus({ focusVisible: e.detail === 0 }); });
+  $('view').addEventListener('click', (e) => {
+    const b = e.target.closest('button'), keys = e.detail === 0; if (!b) return;
+    if (b.dataset.id) { const m = marks.find((k) => k.id === +b.dataset.id); settle(); side(true, m); hf.announce(`Page ${page + 1}`); }
+    else if (b.dataset.del) { settle(); gone = marks.find((m) => m.id === +b.dataset.del); draw(); $('view').querySelector('[data-undo]').focus({ focusVisible: keys }); hf.announce('Deleted. Undo is here.'); }
+    else if ('undo' in b.dataset) { const id = gone.id; gone = null; draw(); $('view').querySelector(`[data-id="${id}"]`)?.focus({ focusVisible: keys }); hf.announce('It is back'); }
+    else if ('all' in b.dataset) { show = 'all'; sheet = 0; draw(); $('tabs').firstChild.focus({ focusVisible: keys }); } else side(true);
+  });
+  $('prev').onclick = () => turn(-1); $('next').onclick = () => turn(1); $('tobook').onclick = () => { settle(); side(true); }; $('tolist').onclick = () => side(false);
+  $('read').addEventListener('click', (e) => flip(e.clientX < innerWidth * .35 ? -1 : 1));
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return; const el = document.activeElement, dir = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key], flat = /Left|Right/.test(e.key);
+    if (inBook) { if (dir) { flip(dir); e.preventDefault(); } else if (e.key === 'Escape') side(false); return; }
+    if (e.key === 'Escape') return side(true);
+    if (!dir) return; e.preventDefault();
+    if (flat) { const row = el.closest('#tabs, .nhl-item, #nav'); if (!row) return turn(dir); const b = [...row.querySelectorAll('button')]; return b[Math.max(0, Math.min(b.length - 1, b.indexOf(el) + dir))].focus({ focusVisible: true }); }
+    /* Down past the last one turns the sheet, up past the first one turns it back. */
+    const rows = () => [...$('view').querySelectorAll('.nhl-go, [data-undo], .nhl-none button')].filter((b) => !b.closest('[inert]')), own = el.closest('.nhl-item')?.querySelector('.nhl-go') ?? el, r = rows(), i = r.indexOf(own);
+    if (i < 0) return (dir > 0 ? (el === $('tobook') ? $('tabs').querySelector('[aria-pressed=true]') : r[0]) : el.closest('#tabs') ? $('tobook') : r.at(-1))?.focus({ focusVisible: true });
+    if (r[i + dir]) return r[i + dir].focus({ focusVisible: true });
+    const was = sheet; turn(dir); if (sheet !== was) rows().at(dir > 0 ? 0 : -1).focus({ focusVisible: true }); else if (dir < 0) $('tabs').querySelector('[aria-pressed=true]').focus({ focusVisible: true });
+  });
+  $('book').inert = true; layout(); page = chapterPage[2]; draw(); flip(0); ink(); addEventListener('resize', () => { layout(); flip(0); draw(); });
+  if (hf.preview) { const S = [() => turn(1), () => side(true, marks[10]), () => side(false), () => { show = 'note'; sheet = 0; draw(); }, () => { show = 'all'; sheet = 0; draw(); }]; let i = -1; setInterval(() => { if (!hf.paused) S[i = (i + 1) % S.length](); }, 2800); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pop-up window in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface-2); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .try button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; cursor: pointer; }
+  .try button:hover { border-color: var(--text-muted); } .try button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .try .gap { width: 14px; } [data-preview] .try { display: none; } @media (max-width: 600px) { .try { padding: 8px 12px; } .try button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tpp { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 16px/26px var(--font-mono); font-variant-ligatures: none; }
+  .tpp-back { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 14px 16px 8px; }
+  .tpp-panes { flex: 1; min-height: 0; display: flex; gap: 1ch; } .tpp-pane { position: relative; min-width: 0; margin: 0; padding: 14px 1ch 6px; border: 1px solid var(--border); overflow: hidden; } .tpp-pane:first-child { flex: 3; } .tpp-pane + .tpp-pane { flex: 2; }
+  .tpp-pane h2 { position: absolute; top: 0; left: 1ch; margin: 0; padding: 0 1ch; font: inherit; font-weight: 700; line-height: 1; } .tpp-list { position: absolute; inset: 22px 0 4px; overflow: hidden auto; outline: 0; scrollbar-width: thin; }
+  .tpp-row { display: flex; gap: 2ch; padding: 0 1ch; white-space: pre; cursor: pointer; } .tpp-row span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .tpp-row span:last-child { width: 8ch; color: var(--text-muted); } .tpp-row[aria-selected=true] { background: color-mix(in srgb, var(--accent) 18%, var(--bg)); box-shadow: inset 4px 0 var(--accent); font-weight: 700; } .tpp-row[aria-selected=true] span:last-child { color: var(--text); }
+  .tpp-text { margin-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; } .tpp em { font-style: normal; color: var(--text-muted); }
+  .tpp-keys { flex: none; display: flex; flex-wrap: wrap; gap: 0 3ch; padding-top: 8px; color: var(--text-muted); } .tpp-keys button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; white-space: pre; } .tpp-keys b { color: var(--text); } .tpp-keys button:hover { text-decoration: underline; } .tpp-keys output { flex: 1; text-align: right; color: var(--good); }
+  /* Everything behind loses its colour, so only one thing on the screen is alive. */
+  .tpp-veil { position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; background: color-mix(in srgb, var(--bg) 72%, transparent); } .tpp-veil[hidden] { display: none; } .tpp-back[inert] { filter: grayscale(1); }
+  .tpp-win { position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: min(100%, var(--w)); max-height: 100%; padding: 20px 2ch 12px; background: var(--bg); border: 2px solid var(--accent); outline: 0; }
+  .tpp-win h1 { position: absolute; top: -14px; left: 1ch; max-width: calc(100% - 4ch); margin: 0; padding: 0 1ch; box-sizing: border-box; background: var(--bg); color: var(--accent); font: inherit; font-weight: 700; white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+  .tpp-in { min-height: 0; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; scrollbar-width: thin; outline: 0; } .tpp-win .tpp-keys { padding-top: 12px; }
+  .tpp-opt { display: flex; gap: 1ch; padding: 0 1ch; cursor: pointer; white-space: pre; } .tpp-opt[aria-selected=true] { background: var(--accent); color: var(--on-accent); font-weight: 700; } .tpp-opt em { color: inherit; font-weight: 400; }
+  .tpp-in textarea { display: block; width: 100%; height: 80px; box-sizing: border-box; padding: 0; border: 0; outline: 0; resize: none; background: none; color: inherit; font: inherit; caret-color: var(--accent); } .tpp-in textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .tpp-line { display: flex; gap: 2ch; } .tpp-line span:first-child { flex: 1; }
+  @media (max-width: 640px) { .tpp { font-size: 14px; } .tpp-back { padding: 12px 10px 6px; } .tpp-pane + .tpp-pane { display: none; } .tpp-keys button { min-height: 44px; } .tpp-row, .tpp-opt { padding-top: 9px; padding-bottom: 9px; } }
+</style>
+<main class="tpp" id="tpp">
+  <div class="tpp-back" id="back"><div class="tpp-panes"><section class="tpp-pane"><h2>Orders</h2><div class="tpp-list" id="list" role="listbox" aria-label="Orders" tabindex="0"></div></section><section class="tpp-pane"><h2 id="dh"></h2><div class="tpp-text" id="side"></div></section></div><div class="tpp-keys" id="keys"></div></div>
+  <div class="tpp-veil" id="veil" hidden><div class="tpp-win" id="win" role="dialog" aria-modal="true" aria-labelledby="wt" tabindex="-1"><h1 id="wt"></h1><div class="tpp-in" id="in"></div><div class="tpp-keys" id="wk"></div></div></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const NAMES = ['Harbour Cafe', 'Bennett Dental', 'Emma Lindgren', 'Northside Garage', 'Lakeview School', 'Featherstonehaugh, Wojciechowska and Partners Architects', 'Corner Books', 'Priya Raman'], GOODS = [['Espresso beans 1 kg', 31], ['Oat milk 1 litre', 3.9], ['Green tea 50 bags', 7.4], ['Paper cups 100', 9.5], ['Brown sugar 2 kg', 5.2], ['Cocoa 500 g', 8.6], ['Honey 250 g', 6.1], ['Napkins 200', 4.4]];
+  const ST = [['New', 'nobody has started on it'], ['Packed', 'ready to go'], ['Sent', 'the customer gets an email'], ['On hold', 'waiting for something']];
+  const orders = Array.from({ length: 18 }, (_, i) => ({ no: 1042 - i, who: NAMES[i % 8], st: ['New', 'New', 'Packed', 'On hold', 'Sent'][Math.min(4, i % 7)], n: i === 1 ? 1 : i === 0 ? 14 : 3 + i % 4, note: i === 3 ? 'Wants it on a Friday.' : '', draft: null }));
+  const items = (o) => Array.from({ length: o.n }, (_, i) => { const g = GOODS[(i + o.no) % 8], q = 1 + (i * 3 + o.no) % 5; return [`${q} x ${g[0]}${i > 7 ? ', second box' : ''}`, q * g[1]]; }), total = (o) => '$' + items(o).reduce((a, x) => a + x[1], 0).toFixed(2);
+  let cur = 0, win = null, pick = 0, said = '', undo = null; const now = () => orders[cur];
+  const hint = (k, key, what) => `<button data-k="${k}" tabindex="-1"><b>${key}</b> ${what}</button>`;
+  function draw() {
+    const o = now(); $('list').innerHTML = orders.map((x, i) => `<div class="tpp-row" role="option" id="r${i}" data-i="${i}" aria-selected="${i === cur}"><span>${x.no}</span><span title="${esc(x.who)}">${esc(x.who)}</span><span>${x.st}</span></div>`).join(''); $('list').setAttribute('aria-activedescendant', 'r' + cur); $('r' + cur).scrollIntoView({ block: 'nearest' });
+    $('dh').textContent = `Order ${o.no}`; $('side').innerHTML = `${esc(o.who)}\n${o.n} ${o.n === 1 ? 'item' : 'items'}, ${total(o)}\n\n${o.st}${o.note ? `\n\n<em>Note:</em> ${esc(o.note)}` : ''}`;
+    $('keys').innerHTML = hint('s', 's', 'status') + hint('n', 'n', 'note') + hint('Enter', 'Enter', 'open') + (undo ? hint('u', 'u', 'undo') : '') + `<output>${esc(said)}</output>`;
+  }
+  const WIN = {
+    s: { w: '46ch', title: (o) => `Status of ${o.no}`, body: () => `<div role="listbox" aria-label="Status">${ST.map(([n, t], i) => `<div class="tpp-opt" role="option" data-p="${i}" aria-selected="${i === pick}">${n.padEnd(8)}<em>${t}</em></div>`).join('')}</div>`, keys: [['Enter', 'Enter', 'set it'], ['Escape', 'Esc', 'leave it']] },
+    n: { w: '56ch', title: (o) => `Note for ${o.no}`, body: (o) => `<textarea aria-label="Note" placeholder="For example: ring the back door bell" maxlength="300">${esc(o.draft ?? o.note)}</textarea>`, keys: [['Enter', 'Enter', 'save'], ['Escape', 'Esc', 'close']] },
+    Enter: { w: '64ch', title: (o) => `Order ${o.no}, ${o.who}`, body: (o) => items(o).map((x) => `<div class="tpp-line"><span>${x[0]}</span><span>${x[1].toFixed(2)}</span></div>`).join('') + `<div class="tpp-line"><span><b>Total</b></span><b>${total(o)}</b></div>`, keys: [['Escape', 'Esc', 'close']] } };
+  function open(k) {
+    const o = now(); win = k; said = ''; if (k === 's') pick = ST.findIndex((x) => x[0] === o.st); $('win').style.setProperty('--w', WIN[k].w); $('wt').textContent = WIN[k].title(o); $('in').innerHTML = WIN[k].body(o); $('veil').hidden = false; $('back').inert = true;
+    const long = $('in').scrollHeight > $('in').clientHeight + 2; $('wk').innerHTML = (k === 'Enter' && long ? hint('ArrowDown', '↑↓', 'more') : '') + WIN[k].keys.map((x) => hint(...x)).join(''); $('in').scrollTop = 0;
+    if (hf.preview) return; const t = $('in').querySelector('textarea'); (t || $('win')).focus({ preventScroll: true }); if (t) t.setSelectionRange(999, 999); if (k === 's') hf.announce(`Now ${o.st}`);
+  }
+  function close(msg = '') { win = null; $('veil').hidden = true; $('back').inert = false; said = msg; draw(); if (!hf.preview) { $('list').focus({ preventScroll: true }); if (msg) hf.announce(msg); } }
+  function done() {
+    const o = now(), was = { st: o.st, note: o.note }, back = () => { Object.assign(o, was); said = 'Taken back'; undo = null; };
+    if (win === 's') { const to = ST[pick][0]; if (to === o.st) return close(`${o.no} stays ${to}`); o.st = to; undo = back; close(`${o.no} is now ${to}`); }
+    else if (win === 'n') { const t = $('in').querySelector('textarea').value.trim(); o.draft = null; if (t === o.note) return close(); o.note = t; undo = back; close(t ? 'Note saved' : 'Note removed'); } else close();
+  }
+  function leave() { const o = now(); if (win === 'n') { const t = $('in').querySelector('textarea').value; if (t.trim() && t.trim() !== o.note) { o.draft = t; return close('Not saved. Your text waits under n'); } o.draft = null; } close(); }
+  function press(k) {
+    const d = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1 }[k];
+    if (win) { if (k === 'Escape') leave(); else if (k === 'Enter') done(); else if (win === 's' && d) { pick = (pick + d + 4) % 4; $('in').innerHTML = WIN.s.body(); if (!hf.preview) hf.announce(ST[pick][0]); } else if (win === 'Enter' && d) $('in').scrollTop += d * 52; else return win !== 'n'; return true; }
+    if (d) { cur = Math.max(0, Math.min(orders.length - 1, cur + d)); said = ''; draw(); return true; }
+    if (k === 'Home' || k === 'End') { cur = k === 'Home' ? 0 : orders.length - 1; draw(); return true; } if (k === 'u' && undo) { undo(); draw(); if (!hf.preview) hf.announce(said); return true; }
+    if (WIN[k]) { open(k); return true; } return false;
+  }
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === 'Tab') { if (win) e.preventDefault(); return; }
+    if (win === 'n' && ((e.key === 'Enter' && e.shiftKey) || e.key.startsWith('Arrow') || e.key.length === 1)) return; if (press(e.key)) e.preventDefault();
+  });
+  $('tpp').addEventListener('pointerdown', (e) => { if (e.target.closest('.tpp-keys')) e.preventDefault(); });
+  $('tpp').addEventListener('click', (e) => { const t = e.target, b = t.closest('[data-k]'), r = t.closest('.tpp-row'), p = t.closest('.tpp-opt'); if (b) press(b.dataset.k); else if (p) { pick = +p.dataset.p; done(); } else if (r) { cur = +r.dataset.i; said = ''; draw(); if (e.detail === 2) open('Enter'); } else if (t === $('veil')) leave(); });
+  draw(); if (!hf.preview) open('s');
+  else { open('s'); const go = ['ArrowDown', 'Enter', 'u', 'ArrowDown', 'n', 'Escape', 'ArrowUp', 'Enter', 'Escape', 's']; let i = 0; setInterval(() => { if (!hf.paused) press(go[i++ % go.length]); }, 1700); }
+})();
+</script>
+</body>
+</html>

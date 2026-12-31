@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car contact card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: flex; background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { flex: 1; min-width: 0; min-height: 60px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 4px var(--text); background: var(--surface); }
+  .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+  @media (max-width: 600px) { .ways { flex-wrap: wrap; } .ways button { flex: 1 1 30%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .ccc { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 36px; padding: 28px 40px; background: var(--bg); color: var(--text); font: 26px/32px var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; container-type: inline-size; }
+  .ccc .ic { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .ccc-who { display: flex; align-items: center; gap: 28px; min-width: 0; } .ccc-face { flex: none; display: grid; place-items: center; width: 136px; height: 136px; border-radius: 50%; background: color-mix(in srgb, var(--hue) 26%, var(--surface)); font-size: 52px; font-weight: 700; } .ccc-face .ic { width: 72px; height: 72px; }
+  .ccc-who > div { min-width: 0; } .ccc-who h1 { margin: 0; font-size: 50px; line-height: 54px; font-weight: 760; letter-spacing: -.015em; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } .ccc-who h1.is-long { font-size: 38px; line-height: 43px; } .ccc-who p { margin: 6px 0 0; font-size: 28px; line-height: 34px; color: var(--text-muted); }
+  .ccc-do { display: flex; gap: 18px; min-height: 176px; }
+  .ccc-do button { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px 10px; border: 0; border-radius: 28px; background: var(--surface); box-shadow: var(--shadow); color: var(--text); font: 700 30px/34px var(--font-ui); cursor: pointer; }
+  .ccc-do button .ic { width: 58px; height: 58px; margin-bottom: 6px; color: var(--accent); } .ccc-do button small { max-width: 100%; font-size: 22px; line-height: 27px; font-weight: 500; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ccc-do button.is-main { background: var(--accent); color: var(--on-accent); } .ccc-do button.is-main :is(.ic, small) { color: inherit; } .ccc-do button.is-end { background: var(--bad); color: var(--bg); } .ccc-do button.is-end .ic { color: inherit; }
+  .ccc-do button.is-side { flex: 0 1 220px; } .ccc button:focus-visible { outline: 5px solid var(--text); outline-offset: 4px; }
+  .ccc-hear { flex: 1 1 40%; min-width: 0; align-self: center; margin: 0; font-size: 34px; line-height: 41px; font-weight: 600; } .ccc-hear.is-ear::before { content: ""; display: inline-block; width: 26px; height: 26px; margin-right: 16px; border-radius: 50%; background: var(--accent); animation: ccc-ear .8s ease-in-out infinite alternate; } @keyframes ccc-ear { to { transform: scale(1.5); opacity: .5; } }
+  @container (max-width: 620px) { .ccc-who { gap: 18px; } .ccc-face { width: 88px; height: 88px; font-size: 34px; } .ccc-who h1 { font-size: 34px; line-height: 38px; } .ccc-who h1.is-long { font-size: 27px; line-height: 32px; } .ccc-do { flex-direction: column; } .ccc-do button { flex: none; min-height: 96px; } .ccc-do button.is-side { flex: none; } .ccc-do button .ic { display: none; } .ccc-hear { flex: none; align-self: stretch; } }
+  @media (max-width: 620px) { .ccc { padding: 20px; gap: 24px; } }
+  @media (prefers-reduced-motion: reduce) { .ccc-hear.is-ear::before { animation: none; } }
+</style>
+<main class="ccc" id="ccc">
+  <section class="ccc-who" id="ccc-who"></section>
+  <section class="ccc-do" id="ccc-do" aria-label="What to do"></section>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('ccc'), $ = (i) => document.getElementById('ccc-' + i);
+  const svg = (d) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  /* Draw only what changed, and keep the marked button marked. */
+  const drawn = new WeakMap();
+  function put(el, h) { if (drawn.get(el) === h) return; drawn.set(el, h); const a = document.activeElement, f = el.contains(a) && a.dataset.a, seen = f && a.matches(':focus-visible'); el.innerHTML = h; if (f) (el.querySelector(`[data-a="${f}"]`) || (seen ? el.querySelector('.is-main, button') : null))?.focus({ preventScroll: true, focusVisible: seen }); }
+  /* The knob goes from button to button. Touching the screen puts it away. */
+  let knob = false, turned = 0;
+  const ring = (b) => b?.focus({ preventScroll: true, focusVisible: true }), keys = () => [...app.querySelectorAll('button:not(:disabled)')].filter((b) => b.getClientRects().length && !b.closest('[inert]'));
+  function move(d) { knob = true; const l = keys(), k = l.indexOf(document.activeElement); ring(k < 0 ? app.querySelector('.is-main') || l[0] : l[Math.max(0, Math.min(l.length - 1, k + d))]); }
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY; if (Math.abs(turned) >= 40) { move(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { if (e.defaultPrevented) return; const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') { knob = true; if (document.activeElement === document.body) { e.preventDefault(); move(0); } } else if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape') back(); });
+  const TEL = '<path d="M5 3.500h4l1.700 4.500-2.300 1.700a12 12 0 0 0 5.900 5.900l1.700-2.300 4.500 1.700v4a1.500 1.500 0 0 1-1.700 1.500C10.500 19.800 4.200 13.500 3.500 5.200A1.500 1.500 0 0 1 5 3.500z"/>', MSG = '<path d="M4 4.500h16a1.500 1.500 0 0 1 1.500 1.500v9.500A1.500 1.500 0 0 1 20 17h-8.500L6.500 21v-4H4a1.500 1.500 0 0 1-1.500-1.500V6A1.500 1.500 0 0 1 4 4.500zM7.500 9h9M7.500 12.500h5.500"/>', WAY = '<path d="M12 2.300 21.700 12 12 21.700 2.300 12zM8.500 14.500V12a1 1 0 0 1 1-1h6M13 8.500l2.500 2.500-2.500 2.500"/>', END = '<path d="M3 15.500v-2.300c4.500-5 13.500-5 18 0v2.300l-4.800 1-.9-3a11 11 0 0 0-6.600 0l-.9 3z"/>', SHOP = '<path d="M4 10v10.500h16V10M2.500 9.500 5 3.500h14l2.500 6zM9.500 20.500V14h5v6.500"/>';
+  /* tel: the number people use most comes first. A button that cannot work is not shown. */
+  const PEOPLE = {
+    priya: { name: 'Priya Shah', sub: 'Last called yesterday', hue: 'var(--c3)', tel: ['Mobile', 'Work'], place: ['Home', 18], said: 'I am running ten minutes late' },
+    clinic: { name: 'Northgate Family Dental Practice and Orthodontics', sub: 'Open until 18:00', hue: 'var(--c6)', shop: true, tel: ['Reception'], place: ['Northgate 12', 9] },
+    tom: { name: 'Tom Baker', sub: 'Mobile', hue: 'var(--c2)', tel: ['Mobile'], said: 'I am on my way' },
+  };
+  let who = 'priya', view = 'card', line = 0, text = '', secs = 0, way = null, gen = 0;
+  const P = () => PEOPLE[who], later = (f, ms) => { const g = gen; setTimeout(() => { if (g === gen) f(); }, ms); };
+  function draw() {
+    const x = P(), b = (k, i, t, s, c = '') => `<button type="button" data-a="${k}"${c ? ` class="${c}"` : ''}>${i ? svg(i) : ''}<span>${t}</span>${s ? `<small>${s}</small>` : ''}</button>`;
+    const time = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`, sub = { ring: `Calling ${x.tel[line].toLowerCase()}`, talk: time, ear: 'New message', read: 'Send this?', sent: 'Message sent', way: `Arrive in ${x.place?.[1]} min` }[view] || x.sub;
+    put($('who'), `<div class="ccc-face" style="--hue:${x.hue}" aria-hidden="true">${x.shop ? svg(SHOP) : x.name.split(' ').map((w) => w[0]).join('')}</div><div><h1${x.name.length > 24 ? ' class="is-long"' : ''}>${x.name}</h1><p>${sub}</p></div>`);
+    put($('do'), view === 'ring' || view === 'talk' ? b('end', END, 'End call', '', 'is-end')
+      : view === 'ear' ? `<p class="ccc-hear is-ear">Say your message</p>${b('cancel', '', 'Cancel', '', 'is-side')}`
+      : view === 'read' ? `<p class="ccc-hear">“${text}”</p>${b('send', '', 'Send', '', 'is-side is-main')}${b('again', '', 'Say again', '', 'is-side')}${b('cancel', '', 'Cancel', '', 'is-side')}`
+      : view === 'way' ? `<p class="ccc-hear">Directions to ${x.place[0]} have started</p>${b('stop', '', 'Undo', '', 'is-side')}`
+      : b('call', TEL, 'Call', x.tel[0], 'is-main') + (x.said ? b('msg', MSG, 'Message', 'By voice') : '') + (x.place ? b('go', WAY, 'Directions', `${x.place[0]}, ${x.place[1]} min`) : '') + (x.tel[1] ? b('call2', TEL, `Call ${x.tel[1].toLowerCase()}`, 'Other number') : ''));
+  }
+  function to(v, say, focus) { gen++; view = v; draw(); if (knob) ring(app.querySelector(focus || '.is-main') || keys()[0]); if (say) hf.announce(say); }
+  function hear(t) { text = t.trim().replace(/^./, (c) => c.toUpperCase()); to('read', `Your message: ${text}. Send it?`); }
+  function act(k) {
+    const x = P(), first = x.name.split(' ')[0];
+    if (k === 'call' || k === 'call2') { line = k === 'call2' ? 1 : 0; secs = 0; to('ring', `Calling ${x.name}, ${x.tel[line]}`); later(() => { view = 'talk'; draw(); hf.announce('Connected'); }, 2600); }
+    else if (k === 'end') to('card', 'Call ended');
+    else if (k === 'msg' || k === 'again') { to('ear', `Say your message to ${first}`); later(() => hear(x.said), 3000); }
+    else if (k === 'send') { to('sent', 'Message sent'); later(() => { view = 'card'; draw(); }, 5000); }
+    else if (k === 'cancel') to('card', 'Nothing sent', '[data-a=msg]');
+    else if (k === 'go') { to('way', `Directions to ${x.place[0]} have started, ${x.place[1]} minutes`); }
+    else if (k === 'stop') to('card', 'Directions ended', '[data-a=go]');
+  }
+  function back() { act({ ring: 'end', talk: 'end', ear: 'cancel', read: 'cancel', way: 'stop' }[view]); }
+  app.addEventListener('click', (e) => { const k = e.target.closest('[data-a]')?.dataset.a; if (k) act(k); });
+  hf.on('voice', (t) => { const w = t.toLowerCase(), x = P(); if (view === 'ear') return /^cancel/.test(w) ? act('cancel') : hear(t); if (view === 'read') return act(/^(yes|send|ok)/.test(w) ? 'send' : /again|change/.test(w) ? 'again' : 'cancel'); if (view === 'ring' || view === 'talk') { if (/end|hang/.test(w)) act('end'); return; } if (view === 'way') { if (/undo|stop|end/.test(w)) act('stop'); return; } if (/call|phone|ring/.test(w)) act(x.tel[1] && w.includes(x.tel[1].toLowerCase()) ? 'call2' : 'call'); else if (/message|text|tell|write/.test(w) && x.said) act('msg'); else if (/direction|navigate|take me|drive/.test(w) && x.place) act('go'); });
+  setInterval(() => { if (view === 'talk' && !hf.paused) { secs++; draw(); } }, 1000);
+  app.addEventListener('ccc:show', (e) => { who = e.detail; gen++; view = 'card'; draw(); hf.announce(P().name); });
+  draw();
+  if (hf.preview) { const loop = [() => {}, () => act('msg'), () => {}, () => act('send'), () => {}]; let i = 0; setInterval(() => { if (!hf.paused) loop[i++ % 5](); }, 2400); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="ways" aria-label="Show another contact"><button type="button" data-k="priya" aria-pressed="true">Two numbers</button><button type="button" data-k="clinic" aria-pressed="false">Business, long name</button><button type="button" data-k="tom" aria-pressed="false">No address</button></nav>
+<script>document.querySelectorAll('.ways button').forEach((b, i, all) => { b.onclick = () => { all.forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('ccc').dispatchEvent(new CustomEvent('ccc:show', { detail: b.dataset.k })); }; });</script>
+</body>
+</html>

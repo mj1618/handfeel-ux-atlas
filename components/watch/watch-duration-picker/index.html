@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duration picker on a watch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<style>
+  html, body { overflow: hidden; } body { display: flex; flex-direction: column; } body > main { flex: 1; min-height: 0; }
+  /* only in the demo: the three ways to pick */
+  .demo-ways { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); padding: 5px 12px 0; } .demo-ways[hidden] { display: none; }
+  .demo-ways button { height: 38px; border: 0; padding: 0; background: none; font-size: 15px; font-weight: 600; color: var(--text-muted); border-bottom: 3px solid transparent; cursor: pointer; } .demo-ways [aria-pressed=true] { color: var(--text); border-color: var(--accent); }
+  .demo-ways button:focus-visible { outline-offset: -3px; }
+</style>
+<div class="demo-ways" id="ways" role="group" aria-label="Way to pick"><button data-way="columns" aria-pressed="true">Wheels</button><button data-way="dial" aria-pressed="false">Dial</button><button data-way="presets" aria-pressed="false">Usual</button></div>
+<!-- handfeel:component:start -->
+<style>
+  .wdp { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 6px 10px 12px; background: var(--bg); color: var(--text); overflow: hidden; user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+  .wdp button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; } .wdp button:active { filter: brightness(.88); }
+  .wdp :focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .wdp-in { flex: 1; min-height: 0; }
+  .wdp .wdp-go { flex: none; height: 50px; border-radius: 25px; background: var(--accent); color: var(--on-accent); font-size: 18px; font-weight: 700; white-space: nowrap; } .wdp .wdp-go[aria-disabled=true] { background: var(--surface-2); color: var(--text); cursor: default; } .wdp .wdp-go:focus-visible { outline-color: var(--on-accent); }
+  /* wheels */
+  .wdp-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; height: 100%; }
+  .wdp-col { position: relative; border-radius: 18px; overflow: hidden; text-align: center; cursor: ns-resize; touch-action: none; } .wdp-col.is-on { background: var(--surface-2); box-shadow: inset 0 0 0 2.5px var(--accent); }
+  .wdp-col small { position: absolute; inset: 6px 0 auto; font-size: 14px; line-height: 17px; font-weight: 600; } .wdp-col.is-on small { color: var(--accent); }
+  .wdp-col div { position: absolute; inset: 24px 0 3px; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 34% 66%, transparent); mask: linear-gradient(transparent, #000 34% 66%, transparent); }
+  .wdp-col span { position: absolute; inset: 50% 0 auto; margin-top: -21px; font-size: 40px; line-height: 42px; font-weight: 650; letter-spacing: -.03em; }
+  /* dial */
+  .wdp-dial { position: relative; display: grid; place-items: center; height: 100%; touch-action: none; cursor: grab; border-radius: 24px; } .wdp-dial svg { position: absolute; inset: 0; width: 100%; height: 100%; } .wdp-dial circle { fill: none; stroke-width: 15; stroke: var(--surface-2); }
+  .wdp-dial .arc { stroke: var(--accent); stroke-linecap: round; } .wdp-dial .knob { fill: var(--bg); stroke: var(--accent); stroke-width: 5; }
+  .wdp-dial p { position: absolute; margin: 0; text-align: center; font-size: 15px; line-height: 17px; pointer-events: none; } .wdp-dial b { display: block; font-size: 40px; line-height: 40px; letter-spacing: -.03em; } .wdp-dial b.is-far { font-size: 31px; }
+  /* usual lengths: one tap starts */
+  .wdp-pre { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; height: 100%; } .wdp .wdp-pre button { border-radius: 26px; background: var(--accent); color: var(--on-accent); font-size: 15px; } .wdp .wdp-pre :focus-visible { outline-color: var(--on-accent); } .wdp-pre b { font-size: 27px; margin-right: 3px; }
+  /* started */
+  .wdp-run { flex: 1; display: grid; place-content: center; text-align: center; font-size: 16px; line-height: 21px; } .wdp-run b { font-size: 56px; line-height: 60px; letter-spacing: -.04em; } .wdp-run b.is-far { font-size: 44px; }
+  .wdp .wdp-stop { flex: none; height: 50px; border-radius: 25px; background: var(--surface-2); font-size: 18px; font-weight: 700; }
+</style>
+<main class="wdp" id="wdp" data-way="columns"></main>
+<script>
+(() => {
+  const app = document.getElementById('wdp'), UNIT = [3600, 60, 1], TOP = [23, 59, 59], NAME = ['hours', 'minutes', 'seconds'], TAG = ['hr', 'min', 'sec'], USUAL = [60, 180, 300, 600, 1800, 3600];
+  let way = 'columns', len = 300, on = 1, run = null, calm = 0;
+  const part = (i) => i === 0 ? Math.floor(len / 3600) : i === 1 ? Math.floor(len / 60) % 60 : len % 60, two = (n) => String(n).padStart(2, '0');
+  const words = (s) => [[Math.floor(s / 3600), 'h'], [Math.floor(s / 60) % 60, 'min'], [s % 60, 's']].filter((x) => x[0]).map((x) => x.join('\u00a0')).join(' ');
+  const clock = (s) => s >= 3600 ? `${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}` : `${Math.floor(s / 60)}:${two(s % 60)}`;
+  const say = (t) => { if (!hf.preview) hf.announce(t); }, go = () => `<button class="wdp-go" data-do="go"></button>`;
+  function draw() {
+    if (run) { app.innerHTML = `<div class="wdp-run"><span>Ends at ${new Date(run.end).toTimeString().slice(0, 5)}</span><b></b><span>${words(run.len)}</span></div><button class="wdp-stop" data-do="stop">Cancel</button>`; return tick(); }
+    if (way === 'columns') app.innerHTML = `<div class="wdp-in wdp-cols">${NAME.map((n, i) => `<div class="wdp-col" data-i="${i}" role="spinbutton" tabindex="0" aria-label="${n[0].toUpperCase() + n.slice(1)}" aria-valuemin="0" aria-valuemax="${TOP[i]}"><small>${TAG[i]}</small><div aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div>`).join('')}</div>${go()}`;
+    else if (way === 'dial') app.innerHTML = `<div class="wdp-in"><div class="wdp-dial" role="slider" tabindex="0" aria-label="Length in minutes, one turn is an hour" aria-valuemin="0" aria-valuemax="1439"><svg viewBox="-3 -3 126 126" aria-hidden="true"><circle cx="60" cy="60" r="50"/><circle class="arc" cx="60" cy="60" r="50" pathLength="60" transform="rotate(-90 60 60)"/><circle class="knob" r="9"/></svg><p></p></div></div>${go()}`;
+    else app.innerHTML = `<div class="wdp-in wdp-pre">${USUAL.map((s) => `<button data-len="${s}" aria-label="Start ${words(s)}"><b>${s < 3600 ? s / 60 : s / 3600}</b>${s < 3600 ? 'min' : 'hour'}</button>`).join('')}</div>`;
+    show();
+  }
+  const off = [0, 0, 0]; /* how far a finger has pulled a wheel between two numbers, in rows */
+  function show() {
+    const b = app.querySelector('.wdp-go'); if (b) { b.textContent = len ? `Start ${words(len)}` : 'Set a time'; b.style.fontSize = b.textContent.length > 19 ? '15px' : ''; b.setAttribute('aria-disabled', !len); }
+    app.querySelectorAll('.wdp-col').forEach((c, i) => {
+      const v = part(i), n = TOP[i] + 1; c.classList.toggle('is-on', i === on); c.setAttribute('aria-valuenow', v); c.setAttribute('aria-valuetext', `${v} ${NAME[i]}`);
+      c.querySelectorAll('span').forEach((s, k) => { const x = (v + k - 2 + n) % n; s.textContent = i ? two(x) : x; s.style.transform = `translateY(${(2 - k + off[i]) * 40}px)`; s.style.opacity = k === 2 ? 1 : .55; });
+    });
+    const d = app.querySelector('.wdp-dial'); if (d) {
+      const m = Math.floor(len / 60), h = Math.floor(m / 60), r = m % 60, a = r / 60 * Math.PI * 2; d.setAttribute('aria-valuenow', m); d.setAttribute('aria-valuetext', words(len) || 'nothing');
+      d.querySelector('.arc').setAttribute('stroke-dasharray', `${r} 60`); d.querySelector('.arc').style.opacity = r ? 1 : 0; const k = d.querySelector('.knob'); k.setAttribute('cx', 60 + 50 * Math.sin(a)); k.setAttribute('cy', 60 - 50 * Math.cos(a));
+      d.querySelector('p').innerHTML = h ? `<b class="is-far">${h}:${two(r)}</b>hours` : `<b>${m}</b>min`;
+    }
+  }
+  function turn(d) { /* a wheel goes round on its own, the dial carries into the hours */
+    if (run || way === 'presets') return; const was = len;
+    if (way === 'dial') len = Math.max(0, Math.min(1439, Math.floor(len / 60) + d)) * 60; else { const n = TOP[on] + 1, v = part(on); len += ((((v + d) % n) + n) % n - v) * UNIT[on]; }
+    if (len !== was) { navigator.userActivation?.hasBeenActive && navigator.vibrate?.(6); show(); }
+  }
+  function start(s) { run = { len: s, end: Date.now() + s * 1000 }; calm = performance.now() + 500; draw(); say(`${words(s)} started`); }
+  function tick() { const b = app.querySelector('.wdp-run b'); if (!b || !run) return; const s = Math.max(0, Math.ceil((run.end - Date.now()) / 1000)); b.textContent = s ? clock(s) : 'Done'; b.className = s >= 3600 ? 'is-far' : ''; if (!s && !run.over) { run.over = true; app.querySelector('.wdp-stop').textContent = 'OK'; say('Time is up'); } }
+  setInterval(() => { if (!hf.paused) tick(); }, 250);
+  app.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || (e.detail && performance.now() < calm)) return; const key = e.detail === 0;
+    if (b.dataset.len) { len = +b.dataset.len; start(len); } else if (b.dataset.do === 'stop') { const over = run.over; run = null; calm = performance.now() + 500; draw(); if (!over) say('Cancelled'); } else if (len) start(len); else return say('Set a time first');
+    if (key) app.querySelector(run ? 'button' : '[tabindex], button').focus();
+  });
+  app.addEventListener('focusin', (e) => { const c = e.target.closest('.wdp-col'); if (c && on !== +c.dataset.i) { on = +c.dataset.i; show(); } });
+  /* finger: pull a wheel, or go round the dial */
+  let g = null; const angle = (e, d) => { const r = d.getBoundingClientRect(); return Math.atan2(e.clientX - r.x - r.width / 2, r.y + r.height / 2 - e.clientY) / Math.PI / 2 * 60; };
+  app.addEventListener('pointerdown', (e) => {
+    if (e.button || g) return; const c = e.target.closest('.wdp-col'), d = e.target.closest('.wdp-dial'); if (!c && !d) return; (c || d).setPointerCapture(e.pointerId);
+    if (c) { on = +c.dataset.i; g = { id: e.pointerId, c, y: e.clientY, y0: e.clientY, top: c.getBoundingClientRect() }; show(); }
+    else { g = { id: e.pointerId, d, a: angle(e, d), sum: 0 }; const m = Math.floor(len / 60) % 60, r = Math.round(g.a + 60) % 60, b = d.getBoundingClientRect(), far = Math.hypot(e.clientX - b.x - b.width / 2, e.clientY - b.y - b.height / 2); let j = r - m; if (Math.abs(Math.abs(j) - 30) < 30 && Math.abs(j) > 30) j -= Math.sign(j) * 60; if (far > b.height * .27) turn(Math.floor(len / 60) + j < 0 ? j + 60 : j); }
+  });
+  addEventListener('pointermove', (e) => {
+    if (!g || g.id !== e.pointerId) return;
+    if (g.c) { const i = +g.c.dataset.i, d = e.clientY - g.y, n = Math.round(d / 40); if (n) { g.y += n * 40; turn(n); } off[i] = (e.clientY - g.y) / 40; show(); }
+    else { const a = angle(e, g.d); let d = a - g.a; if (d > 30) d -= 60; if (d < -30) d += 60; g.a = a; g.sum += d; const n = Math.trunc(g.sum); if (n) { g.sum -= n; turn(n); } }
+  });
+  const drop = (e) => {
+    if (!g || g.id !== e.pointerId) return; const h = g; g = null; off.fill(0);
+    if (h.c && e.type === 'pointerup' && Math.abs(e.clientY - h.y0) < 6) { const y = (e.clientY - h.top.top) / h.top.height; if (y < .36 && y > .16) turn(1); else if (y > .76) turn(-1); } /* a tap on the number above or below */
+    show();
+  };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  let sum = 0;
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return; e.preventDefault(); const p = Math.abs(e.deltaY); if (!p) return;
+    sum = Math.sign(sum) === Math.sign(e.deltaY) ? sum + e.deltaY : e.deltaY; const n = p >= 100 ? 1 : Math.floor(Math.abs(sum) / 40); if (n) { sum = 0; turn(-Math.sign(e.deltaY) * n); }
+  }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && run) return app.querySelector('.wdp-stop').click(); if (e.target.closest?.('#ways')) return;
+    const d = { ArrowUp: 1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key], s = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (d && way !== 'presets' && !run) { e.preventDefault(); turn(d); } else if (s && !run) { e.preventDefault(); if (way === 'columns') { on = Math.max(0, Math.min(2, on + s)); app.querySelectorAll('.wdp-col')[on].focus(); } else if (way === 'dial') turn(s); }
+    if ((s || d) && way === 'presets' && !run) { e.preventDefault(); const f = [...app.querySelectorAll('.wdp-pre button')], i = f.indexOf(document.activeElement); f[i < 0 ? 0 : Math.max(0, Math.min(5, i + (s || -Math.sign(d) * 2)))].focus(); }
+    if (e.key === 'Enter' && !e.target.closest?.('button') && !run && way !== 'presets') { e.preventDefault(); if (way === 'columns' && on < 2 && e.target.closest?.('.wdp-col')) app.querySelectorAll('.wdp-col')[on + 1].focus(); else app.querySelector('.wdp-go').click(); }
+  });
+  app.setWay = (w) => { way = w; app.dataset.way = w; run = null; if (w === 'dial') len -= len % 60; draw(); };
+  draw();
+  if (hf.preview) { let i = 0; setInterval(() => { if (!hf.paused) turn([1, 1, 1, -1, -1, -1][i++ % 6]); }, 1000); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<script>
+  const ways = document.getElementById('ways'); ways.hidden = hf.preview;
+  ways.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; ways.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('wdp').setWay(b.dataset.way); });
+</script>
+</body>
+</html>

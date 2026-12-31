@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATM main menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* What is not on the screen: which machine it is, and whose card. */
+  .stand-in { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; padding: 12px 32px 20px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); }
+  .stand-in p { margin: 0 0 6px; font-size: 18px; line-height: 24px; }
+  .stand-in div div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stand-in button { min-height: 60px; padding: 4px 6px; border: 2px dashed var(--text-muted); border-radius: 10px; background: var(--surface); font-size: 18px; line-height: 22px; font-weight: 600; cursor: pointer; }
+  .stand-in button[aria-pressed=true] { border: 2px solid var(--text); background: var(--text); color: var(--bg); }
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .atmm { min-height: 0; height: 100%; display: grid; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .atmm h1, .atmm p { margin: 0; } .atmm h1 { font-size: 46px; line-height: 54px; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; } .atmm h1:focus { outline: 0; }
+  .atmm p { margin-top: 10px; font-size: 26px; line-height: 36px; color: var(--text-muted); text-wrap: balance; }
+  .atmm-big { display: block; margin-top: 18px; font-size: 84px; line-height: 92px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .atmm button { cursor: pointer; touch-action: manipulation; }
+
+  /* Touch: the choice is the button. */
+  .atmm-scr { min-height: 0; display: flex; flex-direction: column; padding: 48px 40px 36px; }
+  .atmm-list { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 150px); align-content: start; gap: 14px; margin-top: 34px; }
+  .atmm-c { display: flex; align-items: center; gap: 18px; padding: 0 24px; border: 2px solid var(--border); border-radius: 18px; background: var(--surface); font-size: 30px; line-height: 36px; font-weight: 700; text-align: left; }
+  .atmm-c svg { flex: none; width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .atmm-c small { display: block; font-size: 22px; line-height: 30px; font-weight: 500; }
+  .atmm-c.is-usual { grid-column: 1 / -1; border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-size: 40px; line-height: 48px; } .atmm-c.is-usual svg { width: 56px; height: 56px; }
+  .atmm-c.is-out { grid-column: 1 / -1; min-height: 84px; justify-content: center; border-color: transparent; background: var(--surface-2); }
+  .atmm button.atmm-c:active { filter: brightness(.92); }
+
+  /* Keys: the choice is only a label, and a line leads to the real key next to it. */
+  .atmm.is-keys { grid-template-columns: 92px minmax(0, 1fr) 92px; background: var(--surface-2); }
+  .is-keys .atmm-scr { padding: 40px 0 0; background: var(--bg); border: solid var(--text-muted); border-width: 0 3px; }
+  .is-keys .atmm-head { flex: 0 0 200px; padding: 0 26px; text-align: center; }
+  .is-keys .atmm-side, .is-keys .atmm-list { display: grid; grid-template-rows: repeat(4, 1fr); gap: 0; }
+  .is-keys .atmm-side { padding-top: 240px; justify-items: center; align-items: center; }
+  .is-keys .atmm-list { grid-auto-flow: column; grid-auto-rows: auto; margin: 0; align-content: stretch; }
+  .atmm-key { width: 68px; height: 68px; border: 2px solid var(--text-muted); border-radius: 12px; background: linear-gradient(var(--surface), var(--surface-2)); box-shadow: 0 5px 0 var(--text-muted); } .atmm-key:active, .atmm-key.is-hit { transform: translateY(4px); box-shadow: 0 1px 0 var(--text-muted); }
+  .atmm-key.is-hint { outline: 5px solid var(--accent); outline-offset: 3px; } .atmm-key.is-none { opacity: .45; cursor: default; }
+  .is-keys .atmm-c { position: relative; gap: 12px; padding: 0 12px 0 34px; border: 0; border-radius: 0; background: none; font-size: 26px; line-height: 32px; } .is-keys .atmm-c svg { display: none; } .is-keys .atmm-c small { font-size: 20px; line-height: 26px; }
+  .is-keys .atmm-c.is-r { padding: 0 34px 0 12px; justify-content: flex-end; text-align: right; }
+  .is-keys .atmm-c::before { content: ""; position: absolute; left: 0; top: calc(50% - 2px); width: 24px; height: 4px; background: currentColor; } .is-keys .atmm-c.is-r::before { left: auto; right: 0; }
+  .is-keys .atmm-c.is-usual { background: var(--accent); grid-column: auto; margin: 14px 0; border-radius: 0 14px 14px 0; font-size: 28px; line-height: 34px; } .is-keys .atmm-c.is-out { grid-column: auto; min-height: 0; background: none; }
+  .is-keys h1 { font-size: 38px; line-height: 46px; } .is-keys p { font-size: 24px; line-height: 32px; } .is-keys .atmm-big { font-size: 60px; line-height: 70px; margin-top: 8px; }
+</style>
+<main class="atmm" id="atmm"></main>
+<script>
+(() => {
+  const root = document.getElementById('atmm');
+  const ICON = {
+    heart: '<path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7a4.200 4.200 0 0 1 8 2.200C20 15 12 20 12 20Z"/>', cash: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.600"/>', bal: '<path d="M4 6h16M4 12h10M4 18h7"/>',
+    dep: '<path d="M12 3v11m-4.500-4L12 14.500 16.500 10M4 16v4h16v-4"/>', move: '<path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/>', list: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>', pin: '<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>', back: '<path d="M15 5l-7 7 7 7"/>', out: ''
+  };
+  let keys = false, own = true, at = 'menu', timer = 0, idle = 0, swapped = -1e9, choices = [];
+  const back = { t: 'Back', i: 'back', go: 'menu', side: 'r' }, out = { t: 'Take my card', go: 'bye', cls: 'is-out', side: 'r', row: 4 };
+  const amount = (v, go) => ({ t: '$' + v, i: 'cash', go: () => go(v) });
+  const S = {
+    menu: () => ({ h: 'What would you like to do?', p: own ? '' : 'Your bank may charge a fee for this machine.', c: own ? [
+      { t: 'Take $60', n: 'Your usual, no receipt', i: 'heart', cls: 'is-usual', go: () => pay(60) }, { t: 'Take cash', i: 'cash', go: 'cash' }, { t: 'Balance', i: 'bal', go: 'balance' }, { t: 'Put money in', i: 'dep', go: 'deposit' },
+      { t: 'Move money', i: 'move', go: 'move' }, { t: 'Statement', i: 'list', go: 'statement' }, { t: 'Change PIN', i: 'pin', go: 'pin' }, out] : [{ t: 'Take cash', i: 'cash', go: 'cash' }, { t: 'Balance', i: 'bal', go: 'balance' }, out] }),
+    cash: () => ({ h: 'How much cash?', c: [...[20, 40, 60, 100, 200].map((v) => amount(v, pay)), back] }),
+    balance: () => ({ h: 'Your balance', big: '$1,284.50', p: 'Main account', c: [{ ...back, t: 'Back to menu' }, out] }),
+    deposit: () => ({ h: 'Put your notes in the slot', p: 'Up to 50 at once. No coins.', c: [back, out] }),
+    move: () => ({ h: 'Move money to', p: 'From your main account', c: [{ t: 'Savings', i: 'move', go: () => to('Savings') }, { t: 'Joint account', i: 'move', go: () => to('Joint account') }, back] }),
+    statement: () => ({ h: 'Take your statement', p: 'Your last 10 payments are printed.', c: [{ ...back, t: 'Back to menu' }, out] }),
+    pin: () => ({ h: 'Type your new PIN', p: 'Use the number keys below the screen. Cover them with your hand.', c: [back] }),
+    bye: () => ({ h: 'Take your card', p: 'Thank you.', c: [], then: ['menu', 3500] }),
+    more: () => ({ h: 'Do you need more time?', p: 'Otherwise you get your card back.', c: [{ t: 'Yes, more time', go: 'menu', cls: keys ? '' : 'is-usual' }, out], then: ['bye', 15000] })
+  };
+  const pay = (v) => show({ h: 'Take your card', p: `Then your $${v} comes out.`, c: [], then: [() => show({ h: `Take your $${v}`, p: 'Thank you.', c: [], then: ['menu', 3500] }), 2600] });
+  const to = (a) => show({ h: 'How much?', p: 'To ' + a, c: [...[50, 100, 200, 500].map((v) => amount(v, () => show({ h: 'Moved', big: '$' + v, p: 'To ' + a, c: [{ ...back, t: 'Back to menu' }, out] }))), back] });
+
+  let now = null;
+  function show(s) {
+    const held = document.activeElement === document.body || root.contains(document.activeElement);
+    clearTimeout(timer); clearTimeout(idle); at = typeof s === 'string' ? s : ''; now = s; s = at ? S[at]() : s; swapped = performance.now();
+    choices = s.c; root.className = 'atmm' + (keys ? ' is-keys' : '');
+    const head = `<div class="atmm-head"><h1 tabindex="-1">${s.h}</h1>${s.big ? `<b class="atmm-big">${s.big}</b>` : ''}${s.p ? `<p>${s.p}</p>` : ''}</div>`;
+    const text = (c) => `<span>${c.t}${c.n ? `<small>${c.n}</small>` : ''}</span>`, icon = (c) => ICON[c.i] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[c.i]}</svg>` : '';
+    if (!keys) root.innerHTML = `<div class="atmm-scr">${head}<div class="atmm-list">${choices.map((c, i) => `<button type="button" class="atmm-c ${c.cls || ''}" data-i="${i}">${icon(c)}${text(c)}</button>`).join('')}</div></div>`;
+    else {
+      /* Left column first, then right. "Back" and "Take my card" always sit on the right, at the bottom. */
+      const spot = {}; let l = 0; choices.forEach((c, i) => { if (c.side) return; spot[l] = i; l++; });
+      const tail = choices.map((c, i) => [c, i]).filter(([c]) => c.side); tail.forEach(([, i], n) => spot[8 - tail.length + n] = i);
+      const key = (k) => spot[k] == null ? '<button type="button" class="atmm-key is-none" disabled aria-label="Not used"></button>' : `<button type="button" class="atmm-key" data-i="${spot[k]}" aria-label="${choices[spot[k]].t}${choices[spot[k]].n ? ', ' + choices[spot[k]].n : ''}"></button>`;
+      const lab = (k) => spot[k] == null ? '<span></span>' : `<span class="atmm-c ${choices[spot[k]].cls || ''} ${k > 3 ? 'is-r' : ''}" data-l="${spot[k]}" aria-hidden="true">${text(choices[spot[k]])}</span>`;
+      root.innerHTML = `<div class="atmm-side">${[0, 1, 2, 3].map(key).join('')}</div><div class="atmm-scr">${head}<div class="atmm-list">${[0, 1, 2, 3, 4, 5, 6, 7].map(lab).join('')}</div></div><div class="atmm-side">${[4, 5, 6, 7].map(key).join('')}</div>`;
+    }
+    if (s.then && !hf.preview) timer = setTimeout(() => typeof s.then[0] === 'function' ? s.then[0]() : show(s.then[0]), s.then[1]);
+    else if (at !== 'more' && !hf.preview) idle = setTimeout(() => show('more'), 90000);
+    if (!hf.preview && held) root.querySelector('h1').focus({ preventScroll: true }); hf.announce([s.h, s.big, s.p].filter(Boolean).join('. '));
+  }
+  const act = (i) => { const c = choices[i]; if (c) typeof c.go === 'function' ? c.go() : show(c.go); };
+  root.addEventListener('click', (e) => {
+    if (e.detail && performance.now() - swapped < 400) return; /* the second half of a double press */
+    const b = e.target.closest('[data-i]'); if (b) return act(+b.dataset.i);
+    /* Somebody presses the glass of a machine that has keys: show them which key. */
+    const l = e.target.closest('[data-l]'); if (l) { const k = root.querySelector(`.atmm-key[data-i="${l.dataset.l}"]`); k.classList.add('is-hint'); setTimeout(() => k.classList.remove('is-hint'), 1400); }
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !['menu', 'bye'].includes(at) && choices.length) return show('menu');
+    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; const all = [...root.querySelectorAll('button:not(:disabled)')]; if (!all.length) return; e.preventDefault();
+    const n = all.indexOf(document.activeElement); all[n < 0 ? (d > 0 ? 0 : all.length - 1) : (n + d + all.length) % all.length].focus({ preventScroll: true });
+  });
+  /* The machine says what it is and whose card is in it. */
+  root.addEventListener('atmm-set', (e) => { if ('keys' in e.detail) { keys = e.detail.keys; show(now); } if ('own' in e.detail) { own = e.detail.own; show('menu'); } });
+  show('menu');
+  if (hf.preview && !hf.reducedMotion) { let n = 0, loop; const go = () => { clearInterval(loop); loop = setInterval(() => { keys = ++n % 2 === 1; show('menu'); }, 4200); }; hf.on('pause', () => clearInterval(loop)); hf.on('resume', go); if (!hf.paused) go(); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<aside class="stand-in" aria-label="Stand-in for the machine and the card">
+  <div><p>This machine has</p><div><button type="button" data-k="keys" data-v="" aria-pressed="true">Touch screen</button><button type="button" data-k="keys" data-v="1" aria-pressed="false">Keys at the side</button></div></div>
+  <div><p>The card is from</p><div><button type="button" data-k="own" data-v="1" aria-pressed="true">This bank</button><button type="button" data-k="own" data-v="" aria-pressed="false">Another bank</button></div></div>
+</aside>
+<script>
+  document.querySelector('.stand-in').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; b.parentElement.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('atmm').dispatchEvent(new CustomEvent('atmm-set', { detail: { [b.dataset.k]: !!b.dataset.v } })); };
+</script>
+</body>
+</html>

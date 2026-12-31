@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice confirmation</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Only for this demo: the switch, and the person in the room */
+  body { display: flex; flex-direction: column; min-height: 480px; overflow: hidden; }
+  .dm-tabs { flex: none; display: flex; align-self: flex-start; gap: 4px; margin: 14px 32px 0; padding: 4px; border-radius: 30px; background: var(--surface-2); }
+  .dm-tabs button, .dm-you button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 24px; background: none; font-size: 17px; white-space: nowrap; cursor: pointer; }
+  .dm-tabs button[aria-pressed="true"] { background: var(--surface); font-weight: 650; box-shadow: 0 0 0 1px var(--border); }
+  .dm-you { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 32px 14px; border-top: 1px solid var(--border); background: var(--surface-2); overflow-x: auto; scrollbar-width: none; }
+  .dm-you b { flex: none; font-size: 16px; font-weight: 600; } .dm-you button { flex: none; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 16px; }
+  .dm-you input { flex: 1 0 150px; min-width: 0; min-height: 48px; padding: 0 16px; border: 1px solid var(--text-muted); border-radius: 24px; background: var(--surface); font-size: 16px; } .dm-you input::placeholder { color: var(--text-muted); opacity: 1; }
+  .dm-tabs button:focus-visible, .dm-you :focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  [data-preview] .dm-you { display: none; }
+</style>
+</head>
+<body>
+<div class="dm-tabs" role="group" aria-label="How sure it makes"><button type="button" data-k="ask" aria-pressed="true">Ask first</button><button type="button" data-k="back" aria-pressed="false">Say it back</button><button type="button" data-k="none" aria-pressed="false">Just do it</button></div>
+<!-- handfeel:component:start -->
+<style>
+.vcf { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 8px 32px 12px; }
+  .vcf-card { display: flex; flex-direction: column; gap: 12px; } .vcf [hidden] { display: none !important; }
+  .vcf-you { margin: 0; font-size: 19px; line-height: 26px; color: var(--text-muted); }
+  .vcf-back { margin: 0; font-size: 38px; line-height: 50px; font-weight: 600; letter-spacing: -.01em; outline: 0; text-wrap: pretty; }
+  .vcf-back button { display: inline; padding: 0 8px; margin: 0; border: 0; border-radius: 10px; font-weight: 750; text-align: left; background: color-mix(in srgb, var(--accent) 14%, transparent); cursor: pointer; }
+  .vcf-back.is-long { font-size: 28px; line-height: 38px; }
+  .vcf-acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+  .vcf-acts button { min-height: 68px; padding: 0 32px; border: 0; border-radius: 34px; font-size: 23px; font-weight: 650; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); cursor: pointer; } .vcf-acts .is-main { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+  .vcf-time { font-size: 92px; line-height: 92px; font-weight: 300; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+  .vcf-lamp { display: flex; align-items: center; gap: 32px; } .vcf-lamp svg { width: 170px; height: 170px; } .vcf-lamp b { display: block; font-size: 38px; line-height: 46px; } .vcf-lamp span { font-size: 28px; }
+  .vcf-lamp .glow { fill: var(--warn); opacity: 0; transition: opacity var(--dur-3); } .is-on .glow { opacity: .28; } .vcf-lamp .bulb { fill: var(--surface-2); stroke: var(--text-muted); stroke-width: 2; transition: fill var(--dur-3); } .is-on .bulb { fill: var(--warn); }
+  @media (prefers-reduced-motion: reduce) { .vcf-lamp .glow, .vcf-lamp .bulb { transition: none; } }
+  .vcf button:focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; }
+</style>
+<main class="vcf" id="vcf"><div class="vcf-card" id="vcf-card" aria-live="polite"></div></main>
+<script>
+(() => {
+const card = document.getElementById('vcf-card'), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const btn = (t, fn, cls = '') => { const b = el('button', cls, t); b.type = 'button'; b.onclick = fn; return b; };
+  let state, who = 'Anna Berg', words = 'I am running 10 minutes late', mins = 10, ends = 0, tick, quit, on = true, phr = [];
+  /* parts: strings and buttons. A button inside the sentence is something that can be wrong, and pressing it puts it right. */
+  function show(name, you, parts, acts, say, extra) {
+    const held = card.contains(document.activeElement); state = name; phr = say; clearTimeout(quit); clearInterval(tick);
+    const back = el('h2', 'vcf-back'), row = el('div', 'vcf-acts'); back.tabIndex = -1; back.append(...parts); back.classList.toggle('is-long', back.textContent.length > 90); row.append(...acts);
+    card.replaceChildren(...[you && el('p', 'vcf-you', 'You: “' + you + '”'), parts.length && back, extra, acts.length && row].filter(Boolean));
+    if (held && !hf.preview) (row.querySelector('button') ?? back).focus({ preventScroll: true });
+    window.voicePiece?.changed?.();
+  }
+  /* 1. Ask first: a message cannot be taken back, so everything that was heard is read out and nothing happens without a yes */
+  function ask(you = 'Tell Anna I am running ten minutes late') {
+    show('ask', you, ['To ', btn(who, whom), ': ', btn('“' + words + '”', what), document.createElement('br'), 'Send it?'], [btn('Send', send, 'is-main'), btn('Don’t send', drop)], ['Yes', 'No, to Anna Lind', 'No, 20 minutes']);
+    if (!hf.preview && live) quit = setTimeout(() => show('kept', '', ['Not sent. I did not hear a yes.'], [btn('Ask me again', () => ask(), 'is-main')], ['Send it']), 20000);
+  }
+  const whom = () => { live = true; show('whom', '', ['Which Anna?'], ['Anna Berg', 'Anna Lind'].map((n) => btn(n, () => { who = n; ask(''); })), ['Anna Berg', 'Anna Lind']); };
+  const what = () => { live = true; show('what', '', ['What should it say?'], [btn('Leave it as it is', () => ask(''))], ['I will be there at six', 'I cannot come today']); };
+  const send = () => show('sent', '', ['Sent to ' + who + '.'], [btn('Send another', () => { who = 'Anna Berg'; words = 'I am running 10 minutes late'; ask(); })], ['Send another']);
+  const drop = () => show('kept', '', ['Not sent.'], [btn('Ask me again', () => ask(), 'is-main')], ['Send it']);
+  /* 2. Say it back: it has already started. What was heard is part of the answer, and a correction needs no "no" first */
+  function back(you = 'Set a timer for ten minutes') {
+    ends = Date.now() + mins * 60000; const t = el('div', 'vcf-time'); t.setAttribute('role', 'timer'); t.setAttribute('aria-live', 'off');
+    const draw = () => { const s = Math.max(0, Math.round((ends - Date.now()) / 1000)); t.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+    show('back', you, [btn(mins + (mins === 1 ? ' minute' : ' minutes'), howLong), ', starting now.'], [btn('Stop timer', stop)], ['No, 15 minutes', 'Stop'], t); draw(); tick = setInterval(draw, 500);
+  }
+  const howLong = () => show('long', '', ['How long, then?'], [5, 15, 20].map((n) => btn(n + ' minutes', () => { mins = n; back(''); })), ['15 minutes', '20 minutes']);
+  const stop = () => show('off', '', ['Timer stopped.'], [btn('Start again', () => back(), 'is-main')], ['Set a timer for 10 minutes']);
+  /* 3. Just do it: the light is the answer. No words */
+  function lamp(you, now) {
+    on = now; const l = el('div', 'vcf-lamp'); l.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="glow" cx="60" cy="66" r="52"/><path d="M60 0v26" stroke="currentColor" stroke-width="3"/><path d="M60 24c-22 0-34 16-36 34h72c-2-18-14-34-36-34z" fill="currentColor"/><path class="bulb" d="M46 59h28a14 14 0 0 1-28 0z"/></svg><div><b>Kitchen light</b><span></span></div>';
+    l.querySelector('span').textContent = on ? 'On' : 'Off'; show('lamp', you, [], [btn(on ? 'Turn off' : 'Turn on', () => lamp('', !on))], [on ? 'Turn off the kitchen light' : 'Turn on the kitchen light'], l); l.classList.toggle('is-on', !on); void l.offsetWidth; l.classList.toggle('is-on', on);
+  }
+  let live = false; const N = { one: 1, two: 2, three: 3, five: 5, ten: 10, fifteen: 15, twenty: 20, thirty: 30 }, num = (t) => { const m = t.match(/\b(\d{1,3})\b/) ?? t.match(new RegExp('\\b(' + Object.keys(N).join('|') + ')\\b', 'i')); return m ? N[m[1].toLowerCase()] ?? +m[1] : 0; };
+  const cant = (t) => { const p = card.querySelector('.vcf-you') ?? card.insertBefore(el('p', 'vcf-you'), card.firstChild); p.textContent = 'I did not understand “' + t + '”. Nothing has changed.'; };
+  function hear(said) {
+    const t = String(said ?? '').trim(), n = num(t); live = true; if (!t) return;
+    const name = (t.match(/\banna (berg|lind)\b/i) ?? [])[1];
+    if (/\blight\b/i.test(t)) return tab('none'), lamp(t, !/\boff\b/i.test(t));
+    if (/\btimer\b/i.test(t) && !/stop/i.test(t)) return tab('back'), mins = n || 10, back(t);
+    if (/^(tell|text) anna/i.test(t)) { if (name) who = 'Anna ' + name[0].toUpperCase() + name.slice(1).toLowerCase(); words = t.replace(/^(tell|text) anna( berg| lind)?( that)? ?/i, '') || words; return tab('ask'), ask(t); }
+    if (state === 'what') { words = t.replace(/[.“”]/g, ''); return ask(''); }
+    if (['ask', 'whom', 'kept'].includes(state)) {
+      if (name) { who = 'Anna ' + name[0].toUpperCase() + name.slice(1).toLowerCase(); return ask(t); }
+      if (state === 'ask' && n) { words = words.replace(/\d+/, n); return ask(t); }
+      if (state === 'kept' && /send|again/i.test(t)) return ask('');
+      if (/\b(no|don.?t|not|cancel|stop)\b/i.test(t)) return drop();
+      if (state === 'ask' && /^(yes|yeah|yep|ok|okay|send)\b/i.test(t)) return send();
+      return cant(t);
+    }
+    if (state === 'sent' && /another/i.test(t)) return card.querySelector('button').click();
+    if (['back', 'long'].includes(state)) { if (n) { mins = n; return back(t); } if (/\b(stop|cancel|no)\b/i.test(t)) return stop(); }
+    cant(t);
+  }
+  const tab = (k) => window.voicePiece.tab?.(k);
+  const way = (k) => { who = 'Anna Berg'; words = 'I am running 10 minutes late'; mins = 10; ({ ask: () => ask(), back: () => back(), none: () => lamp('Turn on the kitchen light', true) })[k](); };
+  hf.on('voice', hear); hf.on('pause', () => clearTimeout(quit));
+  window.voicePiece = { hear, way, silence() {}, phrases: () => phr, tab: (k) => document.querySelectorAll('.dm-tabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === k)) };
+  ask();
+})();
+</script>
+<!-- handfeel:component:end -->
+<form class="dm-you" autocomplete="off"><b>You:</b><span class="dm-list" style="display:contents"></span><input aria-label="Say something else" placeholder="Something else"></form>
+<script>
+(() => {
+  /* The room: a press here is somebody speaking. The component tells which answers make sense now. */
+  const form = document.querySelector('.dm-you'), list = form.querySelector('.dm-list'), box = form.querySelector('input'), c = window.voicePiece;
+  const say = (t) => c.hear(t);
+  function phrases() {
+    const at = [...list.children].indexOf(document.activeElement);
+    list.replaceChildren(...c.phrases().map((p) => { const [label, said] = Array.isArray(p) ? p : ['“' + p + '”', p], b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = () => said === null ? c.silence() : typeof said === 'function' ? said() : say(said); return b; }));
+    if (at >= 0 && !hf.preview) (list.children[at] ?? list.lastElementChild ?? box).focus({ preventScroll: true });
+  }
+  c.changed = phrases; phrases();
+  box.oninput = () => c.wait?.();
+  form.onsubmit = (e) => { e.preventDefault(); const t = box.value.trim(); if (t) { box.value = ''; say(t); } };
+  document.querySelectorAll('.dm-tabs button').forEach((b) => { b.onclick = () => { document.querySelectorAll('.dm-tabs button').forEach((x) => x.setAttribute('aria-pressed', x === b)); c.way(b.dataset.k); }; });
+  if (hf.preview) {
+    const tab = (k) => document.querySelector('.dm-tabs [data-k="' + k + '"]').click();
+    const steps = [[2800, () => c.hear('No, 20 minutes')], [1800, () => c.hear('Yes')], [3400, () => tab('back')], [3000, () => tab('none')], [3000, () => tab('ask')]]; let i = 0, timer;
+    const next = () => { if (hf.paused) return; steps[i][1](); timer = setTimeout(next, steps[i][0]); i = (i + 1) % steps.length; };
+    timer = setTimeout(next, 2600); hf.on('pause', () => clearTimeout(timer)); hf.on('resume', () => { clearTimeout(timer); timer = setTimeout(next, 1200); });
+  }
+})();
+</script>
+</body>
+</html>

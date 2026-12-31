@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workout controls page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .wcp { position: relative; width: 100%; height: 100%; min-height: 248px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; touch-action: none; font-variant-numeric: tabular-nums; }
+  .wcp [hidden] { display: none !important; }
+  .wcp button { border: 0; margin: 0; padding: 0; font: inherit; color: inherit; background: var(--surface-2); cursor: pointer; touch-action: none; }
+  .wcp button:active { filter: brightness(.9); }
+  .wcp :focus-visible { outline: 3px solid var(--text); outline-offset: -5px; }
+  .wcp svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .wcp-top { position: absolute; inset: 0 0 auto; height: 36px; padding: 8px 16px 0; display: flex; justify-content: space-between; align-items: baseline; }
+  .wcp-top span { font-size: 16px; font-weight: 650; color: var(--good); } .wcp-top b { font-size: 21px; letter-spacing: -.02em; } .wcp.off .wcp-top span { color: var(--warn); }
+  .wcp-view { position: absolute; inset: 38px 0 16px; overflow: hidden; } .wcp-row { display: flex; height: 100%; transition: transform .28s var(--ease-out); } .wcp-row.held { transition: none; } .wcp-row > section { flex: 0 0 100%; min-width: 0; }
+  .wcp-keys { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; padding: 0 8px; }
+  .wcp .wcp-keys button { border-radius: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 18px; line-height: 21px; font-weight: 700; } .wcp-keys svg { width: 32px; height: 32px; }
+  .wcp .wcp-keys .main { background: var(--accent); color: var(--on-accent); } .wcp .wcp-keys .end { color: var(--bad); } .wcp .wcp-keys .done { color: var(--good); } .wcp-keys .done b { font-size: 26px; line-height: 29px; }
+  .wcp-figs { padding: 0 18px; display: flex; flex-direction: column; justify-content: space-evenly; } .wcp-figs div { display: flex; align-items: baseline; gap: 8px; } .wcp-figs b { font-size: 52px; line-height: 54px; letter-spacing: -.04em; } .wcp-figs span { font-size: 17px; font-weight: 600; color: var(--text-muted); }
+  .wcp-dots { position: absolute; inset: auto 0 5px; display: flex; justify-content: center; gap: 6px; } .wcp-dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--text-muted); opacity: .5; } .wcp-dots i.on { width: 16px; background: var(--text); opacity: 1; }
+  .wcp-lock, .wcp-full { position: absolute; inset: 0; background: var(--bg); display: flex; flex-direction: column; padding: 14px 10px 10px; text-align: center; }
+  .wcp-lock > b { font-size: 60px; line-height: 62px; letter-spacing: -.04em; margin-top: auto; } .wcp-lock > span { font-size: 24px; line-height: 28px; font-weight: 650; color: var(--text-muted); margin-bottom: auto; }
+  .wcp-badge { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 17px; font-weight: 700; color: var(--info); } .wcp-badge svg { width: 20px; height: 20px; }
+  .wcp .wcp-hold { position: relative; overflow: hidden; flex: none; height: 50px; border-radius: 25px; font-size: 15px; line-height: 18px; font-weight: 700; } .wcp-hold i { position: absolute; inset: 0; background: color-mix(in srgb, var(--info) 34%, transparent); transform: scaleX(0); transform-origin: 0 0; transition: transform .15s linear; } .wcp-hold span { position: relative; }
+  .wcp-lock.no { animation: wcp-no .3s; } .wcp .no .wcp-hold { box-shadow: inset 0 0 0 3px var(--info); } @keyframes wcp-no { 25% { translate: -5px 0; } 75% { translate: 5px 0; } }
+  .wcp-full h2 { margin: auto 0 2px; font-size: 25px; line-height: 29px; } .wcp-full p { margin: 0 0 auto; font-size: 18px; line-height: 23px; color: var(--text-muted); } .wcp-full button { flex: none; height: 50px; margin-top: 6px; border-radius: 25px; font-size: 18px; font-weight: 700; } .wcp .wcp-full .red { background: var(--bad); color: var(--bg); } .wcp .wcp-full .main { background: var(--accent); color: var(--on-accent); }
+  @media (prefers-reduced-motion: reduce) { .wcp *, .wcp-lock.no { transition: none !important; animation: none !important; } }
+</style>
+<main class="wcp" id="wcp">
+  <div class="wcp-base">
+    <div class="wcp-top"><span role="status"></span><b data-f="time"></b></div>
+    <div class="wcp-view"><div class="wcp-row">
+      <section class="wcp-keys" aria-label="Controls">
+        <button class="main" data-do="pause"></button>
+        <button class="end" data-do="end"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>End</button>
+        <button data-do="lap"></button>
+        <button data-do="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Lock</button>
+      </section>
+      <section class="wcp-figs" aria-label="Figures"><div><b data-f="km"></b><span>km</span></div><div><b data-f="pace"></b><span>per km</span></div><div><b data-f="heart"></b><span>heart</span></div></section>
+    </div></div>
+    <div class="wcp-dots" aria-hidden="true"><i></i><i></i></div>
+  </div>
+  <section class="wcp-lock" aria-label="Screen locked" hidden>
+    <div class="wcp-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Locked</div>
+    <b data-f="time2"></b><span data-f="km2"></span>
+    <button class="wcp-hold"><i></i><span>Turn the crown<br>or hold to unlock</span></button>
+  </section>
+  <section class="wcp-full" hidden></section>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('wcp'), $ = (s) => app.querySelector(s), base = $('.wcp-base'), row = $('.wcp-row'), lockEl = $('.wcp-lock'), full = $('.wcp-full'), keys = $('.wcp-keys'), bar = $('.wcp-hold i');
+  const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, PAUSE = svg('<path d="M9 6v12M15 6v12"/>'), PLAY = svg('<path d="M8 5.5v13l10.5-6.500z"/>'), FLAG = svg('<path d="M6 21V4h11l-2.500 4L17 12H6"/>');
+  const mmss = (s) => { s = Math.floor(s); const h = Math.floor(s / 3600); return (h ? h + ':' + String(Math.floor(s / 60) % 60).padStart(2, '0') : Math.floor(s / 60)) + ':' + String(s % 60).padStart(2, '0'); };
+  let page = 0, rest = 0, on = true, time = 1282, dist = 3.97, lap = 4, lapAt = 1152, wall = 0, lapT, calm = 0, moved = false, turn = 0, turnT, holdT;
+  const f = (k, t) => { const e = $(`[data-f="${k}"]`); if (e.textContent !== t) e.textContent = t; };
+  function draw() {
+    f('time', mmss(time)); f('time2', mmss(time)); f('km', dist.toFixed(2)); f('km2', dist.toFixed(2) + ' km');
+    f('pace', on ? mmss(322 + 7 * Math.sin(wall / 9)) : '--'); f('heart', String(Math.round((on ? 151 : 126) + 5 * Math.sin(wall / 11))));
+  }
+  const lapKey = () => { const b = $('[data-do=lap]'); b.classList.remove('done'); b.innerHTML = FLAG + 'Lap'; b.setAttribute('aria-label', 'Mark a lap'); };
+  function set(run) { on = run; app.classList.toggle('off', !on); $('.wcp-top span').textContent = on ? 'Running' : 'Paused'; $('[data-do=pause]').innerHTML = on ? PAUSE + 'Pause' : PLAY + 'Go on'; draw(); }
+  function go(n, quiet) { n = Math.max(0, Math.min(1, n)); if (n !== page && !quiet) hf.announce(['Controls', 'Figures'][n]); page = n; row.style.transform = `translateX(${-n * 100}%)`; [...$('.wcp-dots').children].forEach((d, i) => d.classList.toggle('on', i === n)); [...row.children].forEach((s, i) => { s.inert = i !== n; }); }
+  function cover(el, html) { calm = performance.now() + 350; full.hidden = el !== full; lockEl.hidden = el !== lockEl; base.inert = !!el; if (html) full.innerHTML = html; if (el && app.dataset.keys) el.querySelector('button').focus({ preventScroll: true, focusVisible: true }); }
+  const act = {
+    pause: () => { set(!on); }, 
+    lap: () => { const t = time - lapAt, b = $('[data-do=lap]'); if (t < 2) { hf.announce('Lap already marked'); return; } b.classList.add('done'); b.innerHTML = `Lap ${lap}<b>${mmss(t)}</b>marked`; b.removeAttribute('aria-label'); hf.announce(`Lap ${lap} marked, ${mmss(t)}`); navigator.userActivation?.hasBeenActive && navigator.vibrate?.(40); lap++; lapAt = time; clearTimeout(lapT); lapT = setTimeout(lapKey, 3500); },
+    lock: () => { fill(0); cover(lockEl); hf.announce('Screen locked. Turn the crown to unlock.'); },
+    end: () => { cover(full, `<h2>End this run?</h2><p>${dist.toFixed(2)} km so far</p><button data-do="back">Keep going</button><button class="red" data-do="stop">End run</button>`); hf.announce('End this run?'); },
+    back: () => cover(null), stop: () => { act.was = on; set(false); cover(full, `<h2>Run ended</h2><p>${dist.toFixed(2)} km in ${mmss(time)}<br>${lap - 1} lap${lap === 2 ? '' : 's'}</p><button data-do="more">Not finished yet</button><button class="main" data-do="fresh">New run</button>`); hf.announce('Run ended'); },
+    more: () => { set(act.was); cover(null); }, fresh: () => { time = dist = wall = lapAt = 0; lap = 1; lapKey(); clearTimeout(lapT); go(0, 1); set(true); cover(null); hf.announce('New run started'); },
+  };
+  /* locked: only the crown or a long hold gets out, so a sleeve or a raindrop cannot */
+  function fill(v) { turn = Math.max(0, Math.min(1, v)); bar.style.transform = `scaleX(${turn})`; if (turn >= 1) { clearInterval(holdT); holdT = 0; clearTimeout(turnT); rest = performance.now() + 700; cover(null); hf.announce('Unlocked'); if (app.dataset.keys) $('[data-do=lock]').focus({ preventScroll: true, focusVisible: true }); fill(0); } }
+  const crown = (amount) => { fill(turn + amount); clearTimeout(turnT); turnT = setTimeout(() => fill(0), 1200); };
+  const refuse = () => { lockEl.classList.remove('no'); void lockEl.offsetWidth; lockEl.classList.add('no'); setTimeout(() => lockEl.classList.remove('no'), 900); hf.announce('Locked. Turn the crown to unlock.'); };
+  const hold = () => { clearInterval(holdT); clearTimeout(turnT); holdT = setInterval(() => fill(turn + .05), 60); }, letGo = () => { if (!holdT) return; clearInterval(holdT); holdT = 0; if (turn < .25 && !lockEl.hidden) refuse(); fill(0); };
+  lockEl.addEventListener('pointerdown', (e) => { if (performance.now() < calm || e.button) return; if (e.target.closest('.wcp-hold')) hold(); else refuse(); });
+  addEventListener('pointerup', letGo); addEventListener('pointercancel', letGo);
+  lockEl.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  app.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b || moved || performance.now() < calm) return; if (b.matches(':focus-visible')) app.dataset.keys = 1; else delete app.dataset.keys; const k = b.dataset.do; act[k](); if (app.dataset.keys && k === 'back') $('[data-do=end]').focus({ preventScroll: true, focusVisible: true }); });
+  let g = null;
+  app.addEventListener('pointerdown', (e) => { moved = false; if (!e.button && !base.inert) g = { x: e.clientX, y: e.clientY, id: e.pointerId, t: performance.now() }; });
+  app.addEventListener('pointermove', (e) => { if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x; if (!moved && Math.abs(dx) > 8) { moved = true; row.classList.add('held'); try { app.setPointerCapture(g.id); } catch {} } if (moved) row.style.transform = `translateX(calc(${-page * 100}% + ${(page === 0 && dx > 0) || (page === 1 && dx < 0) ? dx / 3 : dx}px))`; });
+  const up = (e) => { if (!g || e.pointerId !== g.id) return; const d = e.clientX - g.x, fast = Math.abs(d) / (performance.now() - g.t) > .3; g = null; row.classList.remove('held'); if (moved) setTimeout(() => { moved = false; }, 30); go(moved && e.type === 'pointerup' && (Math.abs(d) > 50 || (fast && Math.abs(d) > 16)) ? page - Math.sign(d) : page); };
+  app.addEventListener('pointerup', up); app.addEventListener('pointercancel', up);
+  let sum = 0, last = 0;
+  addEventListener('wheel', (e) => { e.preventDefault(); const d = e.deltaY || e.deltaX, now = performance.now(); if (!lockEl.hidden) return crown(Math.min(.25, Math.abs(d) / 160)); if (base.inert) return; if (now - last > 200) sum = 0; last = now; if (now < rest) { sum = 0; return; } sum += d; if (Math.abs(sum) >= 30) { go(page + Math.sign(sum)); sum = 0; rest = now + 260; } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!lockEl.hidden) { if (d) { e.preventDefault(); crown(.25); } else if (['Enter', ' ', 'Escape'].includes(e.key)) { e.preventDefault(); refuse(); } return; }
+    if (d) { e.preventDefault(); if (!base.inert) go(page + d); }
+    else if (e.key === 'p' && !base.inert) act.pause(); /* the two side buttons pressed together */
+    else if (e.key === 'Escape' && !full.hidden) act[full.querySelector('[data-do=back]') ? 'back' : 'more']();
+  });
+
+  let was = performance.now();
+  setInterval(() => { const now = performance.now(), dt = Math.min(1.5, (now - was) / 1000); was = now; if (hf.paused) return; wall += dt; if (on) { time += dt; dist += dt / 322; } draw(); }, 250);
+  lapKey(); set(true); go(0);
+  if (hf.preview) { let loop; const run = () => { clearInterval(loop); loop = setInterval(() => go(1 - page, 1), 3200); }; hf.on('pause', () => clearInterval(loop)); hf.on('resume', run); if (!hf.paused) run(); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcel locker pick-up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .plp { position: relative; height: 100%; min-height: 960px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 28px; line-height: 38px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .plp h1, .plp h2, .plp p, .plp ul, .plp ol { margin: 0; padding: 0; list-style: none; } .plp h1:focus { outline: 0; } .plp p { text-wrap: pretty; }
+  .plp button { margin: 0; padding: 0 16px; border: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; } .plp :focus-visible { outline: 6px solid var(--accent); outline-offset: 4px; } .plp button:active { filter: brightness(.93); }
+  .plp-v { height: 100%; display: flex; flex-direction: column; gap: 26px; padding: 50px 40px 36px; } .plp-fill { flex: 1; min-height: 0; } .plp-sub { margin-top: 12px !important; font-size: 31px; line-height: 41px; color: var(--text-muted); }
+  .plp .main { width: 100%; min-height: 124px; padding: 12px 28px; background: var(--accent); color: var(--on-accent); font-size: 40px; line-height: 46px; font-weight: 700; } .plp .side { width: 100%; min-height: 96px; padding: 10px 24px; box-shadow: inset 0 0 0 3px var(--border); background: var(--surface); font-size: 31px; line-height: 38px; font-weight: 650; }
+  .plp-stack { display: grid; gap: 16px; } .plp .low { margin-top: auto; } .plp .low + .plp-foot { margin-top: 0; } .plp-foot { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 16px; margin-top: auto; } .plp-foot button { min-height: 80px; font-size: 27px; font-weight: 650; color: var(--text); box-shadow: inset 0 0 0 3px var(--border); }
+  .plp-key { display: grid; gap: 12px; } .plp-key button { padding: 0; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); font-size: 40px; font-weight: 650; } .plp-key button.on { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+  .plp-box { display: flex; justify-content: center; gap: 12px; } .plp-box i { display: grid; place-items: center; width: 84px; height: 104px; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); font-style: normal; font-size: 54px; font-weight: 700; } .plp-box i.at { box-shadow: inset 0 0 0 5px var(--accent); }
+  .plp-err { min-height: 40px; color: var(--bad); font-weight: 650; text-align: center; }
+  .plp-over { position: absolute; inset: 0; z-index: 5; display: grid; align-content: center; justify-items: center; gap: 22px; padding: 56px; text-align: center; background: var(--bg); font-size: 34px; line-height: 44px; } .plp-over[hidden] { display: none; } .plp-over strong { font-size: 62px; line-height: 70px; } .plp-over b { font-size: 160px; line-height: 170px; }
+  .plp h1 { font-size: 66px; line-height: 70px; font-weight: 800; letter-spacing: -.035em; text-wrap: balance; } .plp button, .plp-box i { border-radius: 14px; } .plp { min-height: 940px; }
+  .plp-scan { display: grid; grid-template-columns: 210px 1fr; align-items: center; gap: 30px; width: 100%; height: 230px; padding: 0 34px 0 24px !important; background: color-mix(in oklab, var(--accent) 16%, var(--surface)) !important; text-align: left; font-size: 36px; line-height: 44px; font-weight: 700; } .plp-scan svg { width: 210px; height: 210px; }
+  .plp-in { animation: plp-in 3s var(--ease-out) infinite; } @keyframes plp-in { 0% { transform: translateY(-34px); } 40%, 88% { transform: none; } }
+  .plp-or { font-size: 31px; line-height: 38px; } .plp-pad { flex: 1; grid-template-columns: repeat(3, 1fr); } .plp-pad .w { font-size: 28px; }
+  .plp-wall { flex: 1; min-height: 0; width: 100%; } .plp-wall text { font-family: var(--font-ui); font-weight: 600; font-size: 25px; fill: var(--text-muted); } .plp-wall .me text { fill: var(--on-accent-2); font-size: 22px; font-weight: 700; } .plp-wall .hit { fill: var(--accent); } .plp-wall .hit-t { fill: var(--on-accent); font-size: 46px; font-weight: 800; }
+  .plp-wall [data-a] { cursor: pointer; } .plp-leaf { transform-box: fill-box; transform-origin: left center; animation: plp-leaf 700ms var(--ease-out) both; } @keyframes plp-leaf { from { transform: scaleX(1.9); opacity: 0; } } .plp-ring { animation: plp-ring 1.2s ease-in-out infinite alternate; } @keyframes plp-ring { to { stroke-width: 14; } }
+  .plp-big { font-size: 190px; line-height: 170px; font-weight: 800; letter-spacing: -.06em; color: var(--accent); } .plp-say { display: flex; align-items: center; gap: 34px; } .plp-say h1 { font-size: 54px; line-height: 60px; } .plp-say .plp-sub { font-size: 32px; }
+  .plp .plp-warn { flex: none; padding: 20px 28px; border-radius: 14px; background: var(--warn); color: var(--bg); font-size: 34px; line-height: 42px; font-weight: 700; }
+  .plp-slide { position: relative; height: 136px; flex: none; border-radius: 68px; background: color-mix(in oklab, var(--accent) 18%, var(--surface)); touch-action: none; cursor: grab; } .plp-slide b { position: absolute; inset: 0; display: grid; place-items: center; padding-left: 110px; font-size: 40px; } .plp-slide i { position: absolute; left: 10px; top: 10px; width: 116px; height: 116px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; transition: transform var(--dur-2) var(--ease-out); } .plp-slide.held i { transition: none; } .plp-slide svg { width: 60px; height: 60px; } .plp-slide.hint i { animation: plp-hint 600ms ease-in-out; } @keyframes plp-hint { 50% { transform: translateX(90px); } }
+  @media (prefers-reduced-motion: reduce) { .plp *, .plp *::before { animation: none !important; transition: none !important; } }
+</style>
+<main class="plp" id="plp">
+  <div class="plp-v" id="plp-s"></div>
+  <div class="plp-over" id="plp-over" role="alertdialog" aria-labelledby="plp-ot" hidden><strong id="plp-ot">Are you still there?</strong><span>Touch the screen to carry on.</span><b id="plp-n"></b><button type="button" class="main">Yes, carry on</button></div>
+</main>
+<script>
+(() => {
+  /* The wall as it stands: each column is a list of door heights. The third column holds this screen. */
+  const COLS = [[70, 70, 110, 70, 140], [110, 110, 70, 70, 100], [0, 90, 90], [70, 110, 70, 110, 100], [140, 70, 70, 110, 70], [110, 70, 100, 110, 70]], DOORS = {}; let count = 0;
+  COLS.forEach((c, i) => { let y = 0; c.forEach((h, j) => { if (h) DOORS[++count] = { x: i * 106, y, h, col: i, row: j, of: c.length }; else h = 280; y += h; }); });
+  const where = (n) => { const d = DOORS[n], far = d.col - 2, side = !far ? 'Under this screen' : `${Math.abs(far) === 1 ? 'Next to this screen' : ['', '', 'Second', 'Third'][Math.abs(far)] + ' column'} on the ${far < 0 ? 'left' : 'right'}`; return `${side}, ${d.row === d.of - 1 ? 'at the bottom' : d.row === 0 ? 'at the top' : d.row < d.of / 2 - .5 ? 'above the middle' : 'in the middle'}.`; };
+  /* One code can hold several parcels. jam: the door sticks once. */
+  const CODES = { 482913: { doors: [8] }, 551204: { doors: [23, 5] }, 730118: { doors: [14], jam: 1 }, 640077: { gone: 'Wednesday' } };
+  function fresh() { return { code: '', err: '', tries: 0, doors: [], i: 0, late: false, jam: false }; }
+  const door = () => S.doors[S.i], more = () => S.doors.length > 1 ? `Parcel ${S.i + 1} of ${S.doors.length}. ` : '';
+  const wall = (n, open) => { const d = DOORS[n]; return `<svg class="plp-wall" viewBox="-14 -14 660 488" role="img" aria-label="Map of the lockers. Door ${n}: ${where(n)}"><rect x="-10" y="-10" width="652" height="480" rx="16" fill="var(--border)"/>${Object.entries(DOORS).map(([k, o]) => +k === n ? '' : `<g><rect x="${o.x + 3}" y="${o.y + 3}" width="100" height="${o.h - 6}" rx="6" fill="var(--surface)"/><text x="${o.x + 53}" y="${o.y + o.h / 2 + 9}" text-anchor="middle">${k}</text></g>`).join('')}
+    <g class="me"><rect x="215" y="3" width="100" height="274" rx="8" fill="var(--accent-2)"/><rect x="229" y="70" width="72" height="96" rx="6" fill="var(--on-accent-2)"/><text x="265" y="205" text-anchor="middle">You are</text><text x="265" y="231" text-anchor="middle">here</text></g>
+    ${open ? `<g data-a="shut"><rect x="${d.x + 3}" y="${d.y + 3}" width="100" height="${d.h - 6}" rx="6" fill="var(--text)"/><path d="M${d.x + 34} ${d.y + d.h - 12}v-34h48v34zM${d.x + 58} ${d.y + d.h - 46}v12" fill="#c99a5b" stroke="#5e3f17" stroke-width="3"/><path class="plp-leaf" d="M${d.x + 3} ${d.y + 3}l-34 -14v${d.h + 22}l34 -14z" fill="var(--accent)" stroke="var(--bg)" stroke-width="3"/></g>` : `<rect class="hit" x="${d.x + 3}" y="${d.y + 3}" width="100" height="${d.h - 6}" rx="6"/><text class="hit-t" x="${d.x + 53}" y="${d.y + d.h / 2 + 16}" text-anchor="middle">${n}</text>`}
+    <rect class="plp-ring" x="${d.x - 3}" y="${d.y - 3}" width="112" height="${d.h + 6}" rx="11" fill="none" stroke="var(--accent)" stroke-width="7" pointer-events="none"/></svg>`; };
+  const say = (h, p) => `<div class="plp-say"><p class="plp-big" aria-hidden="true">${door()}</p>${head(h, p)}</div>`;
+  const VIEW = {
+    start: () => `${head('Pick up a parcel')}<button type="button" class="plp-scan" data-a="scan"><svg viewBox="0 0 210 210" aria-hidden="true"><path d="M30 168h150l18 30H12z" fill="var(--accent)"/><g class="plp-in"><rect x="62" y="16" width="86" height="136" rx="14" fill="var(--text)"/><rect x="69" y="23" width="72" height="122" rx="8" fill="#fff"/><path fill="#14181b" fill-rule="evenodd" d="M78 56h24v24H78zm6 6v12h12V62zM108 56h24v24h-24zm6 6v12h12V62zM78 86h24v24H78zm6 6v12h12V92zM108 86h10v10h-10zM122 98h10v12h-10z"/></g></svg><span>Hold the code from your text message under the reader</span></button><p class="plp-or">Or type the 6 numbers</p>${boxes(S.code, 6)}<p class="plp-err" role="alert">${S.err}</p><div class="plp-key plp-pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => b(`n:${n}`, n)).join('')}${b('help', 'Get help', 'w')}${b('n:0', 0)}${b('del', 'Delete', 'w')}</div>`,
+    slide: () => `${say(`Go to door ${door()}`, more() + where(door()))}${wall(door())}<div class="plp-slide" id="plp-slide" role="button" tabindex="0" aria-label="Open door ${door()}"><b>Slide to open</b><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></div>${foot(['home', 'Not now'], ['help', 'Get help'])}`,
+    open: () => `${say(`Door ${door()} is open`, more() + where(door()))}${wall(door(), true)}${S.late ? `<p class="plp-warn" role="alert">Please close door ${door()}</p>` : ''}${b('shut', 'I closed the door', 'main')}${foot(['stuck', 'Door did not open'], ['help', 'Get help'])}`,
+    stuck: () => `${head(`Door ${door()} is stuck`, 'Your parcel is safe behind it.')}${wall(door())}${b('again', 'Try to open it again', 'main')}${foot(['help', 'Call somebody'])}`,
+    done: () => `${head(S.doors.length > 1 ? 'That was all of them' : 'All done', S.doors.length > 1 ? `${S.doors.length} parcels picked up, every door is closed. Goodbye!` : `Door ${door()} is closed. Goodbye!`)}<svg class="plp-fill" viewBox="0 0 640 400" aria-hidden="true"><g transform="translate(200 80)"><path d="M0 60L120 10l120 50v140l-120 50L0 200z" fill="#c99a5b"/><path d="M0 60l120 50 120-50M120 110v140" fill="none" stroke="#5e3f17" stroke-width="7" stroke-linejoin="round"/></g><circle cx="430" cy="300" r="62" fill="var(--good)"/><path d="M402 301l20 20 38-42" fill="none" stroke="var(--bg)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>${b('home', 'Next person', 'side')}`,
+    gone: () => `${head('This parcel went back', `It waited here for 3 days and left on ${CODES[S.code].gone}.`)}<p style="font-size:34px;line-height:46px">The sender gives your money back or sends it again. You do not have to do anything.</p><div class="plp-stack low">${b('home', 'OK', 'main')}${b('help', 'Talk to somebody', 'side')}</div>`,
+    wrong: () => `${head('That code does not work', 'We tried it 3 times.')}<ul style="display:grid;gap:22px;font-size:34px;line-height:46px"><li><b>Use the newest message.</b> Each parcel has its own code.</li><li><b>Check the address in it.</b> This is Locker 27, Station Road.</li></ul><div class="plp-stack low">${b('home', 'Try again', 'main')}${b('help', 'Talk to somebody', 'side')}</div>`,
+    help: () => `${head('Calling the helpline…', 'Speak towards the screen. Say “Locker 27” and what happened.')}<div class="low">${b('unhelp', 'End the call', 'side')}</div>`
+  };
+  const slides = () => root.dataset.way === 'slide', next = () => go(slides() ? 'slide' : 'open'), HELD = ['482913', '551204']; let held = 0;
+  const use = (c) => { S.code = c; const p = CODES[c]; if (p?.gone) return go('gone'); if (p) { S.doors = p.doors; S.jam = !!p.jam; S.i = 0; return next(); } S.wrong = 1; if (++S.tries > 2) return go('wrong'); S.err = 'No parcel for this code. Check your message.'; draw(true); };
+  const ENTER = { slide, open: () => { if (S.jam) return later(() => { S.jam = false; go('stuck'); }, 1200); S.late = false; later(() => { S.late = true; draw(true); hf.announce(`Please close door ${door()}`); }, 20000); } };
+  const BACK = {}, LEAVE = { start: 30000, open: 90000, stuck: 60000, done: 8000, gone: 25000, wrong: 25000, help: 90000 };
+  const digit = (n) => { if (S.wrong || S.code.length > 5) { S.code = ''; S.wrong = 0; } S.err = ''; S.code += n; draw(true); if (S.code.length === 6) use(S.code); };
+  const ACT = { scan: () => use(HELD[held++ % 2]), n: digit, del: () => { S.code = S.code.slice(0, -1); S.err = ''; S.wrong = 0; draw(true); }, shut: () => { if (S.i < S.doors.length - 1) { S.i++; return next(); } go('done'); }, stuck: () => go('stuck'), again: () => go('open') };
+  const KEY = { start: (k) => /^\d$/.test(k) ? (digit(k), true) : k === 'Backspace' && (ACT.del(), true) };
+  /* Slide: a touch alone never opens a door. */
+  function slide() {
+    const el = $('#plp-slide'), knob = el.querySelector('i'); let x0 = null, id, dx = 0; const max = () => el.clientWidth - 136, set = (v) => { dx = Math.max(0, Math.min(max(), v)); knob.style.transform = `translateX(${dx}px)`; };
+    el.addEventListener('pointerdown', (e) => { if (e.button || x0 !== null) return; el.classList.remove('hint'); x0 = e.clientX; id = e.pointerId; el.setPointerCapture(id); el.classList.add('held'); });
+    el.addEventListener('pointermove', (e) => { if (x0 !== null && e.pointerId === id) set(e.clientX - x0); });
+    const up = (e) => { if (e.pointerId !== id) return; el.classList.remove('held'); x0 = null; id = null; if (e.type === 'pointerup' && dx > max() * .8) return go('open'); if (dx < 12) { void el.offsetWidth; el.classList.add('hint'); } set(0); }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go('open'); } });
+  }
+  /* ---- One step at a time. VIEW draws a step, ENTER runs when it opens, BACK says where Back goes, LEAVE how long it may stand there untouched. ---- */
+  const root = document.getElementById('plp'), screen = document.getElementById('plp-s'), over = document.getElementById('plp-over'), $ = (s) => root.querySelector(s);
+  const b = (a, t, c = '', x = '') => `<button type="button" class="${c}" data-a="${a}" ${x}>${t}</button>`, head = (h, p = '') => `<header><h1 tabindex="-1">${h}</h1>${p ? `<p class="plp-sub">${p}</p>` : ''}</header>`;
+  const foot = (...l) => `<div class="plp-foot">${l.map(([a, t]) => b(a, t)).join('')}</div>`, BH = [['back', 'Back'], ['help', 'Get help']];
+  const boxes = (t, n) => `<div class="plp-box" role="img" aria-label="${t ? [...t].join(' ') : 'Nothing typed yet'}">${Array.from({ length: n }, (_, i) => `<i class="${i === t.length ? 'at' : ''}">${t[i] || ''}</i>`).join('')}</div>`;
+  let view = 'start', S = fresh(), born = 0, touched = performance.now(), left = 0, timers = [], from = 'start';
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  function draw(keep) {
+    const a = keep && document.activeElement?.dataset?.a; screen.innerHTML = VIEW[view](); if (hf.preview) return;
+    if (keep) { if (a) $(`[data-a="${a}"]`)?.focus({ preventScroll: true }); } else { $('h1')?.focus({ preventScroll: true }); hf.announce($('.plp-sub')?.textContent || ''); }
+  }
+  function go(v) { timers.forEach(clearTimeout); timers = []; if (v === 'help' && view !== 'help') from = view; view = v; born = touched = performance.now(); draw(); if (!hf.preview) ENTER[v]?.(); }
+  function home() { S = fresh(); hf.announce(''); go('start'); }
+  function act(a) { const [name, arg] = a.split(':'); if (name === 'back') { const t = BACK[view]; return typeof t === 'function' ? t() : t ? go(t) : home(); } if (name === 'help') return go('help'); if (name === 'home') return home(); if (name === 'unhelp') return go(from); ACT[name](arg); }
+  function stay() { left = 0; over.hidden = true; touched = born = performance.now(); $('h1')?.focus({ preventScroll: true }); }
+  /* A new step puts other buttons under the same finger, so the second half of a double tap does nothing. */
+  root.addEventListener('click', (e) => { if (left) return stay(); const t = e.target.closest('[data-a]'); if (t && !(e.detail && performance.now() - born < 350)) act(t.dataset.a); });
+  function move(x, y) {
+    const all = [...root.querySelectorAll('button, [tabindex="0"]')].filter((o) => o.offsetParent), a = document.activeElement; if (!all.includes(a)) return ($('.main') || all[0])?.focus();
+    const c = (o) => { const r = o.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, [ax, ay] = c(a); let best, far = 1e9;
+    for (const o of all) { const [ox, oy] = c(o), on = (ox - ax) * x + (oy - ay) * y, off = Math.abs((ox - ax) * y) + Math.abs((oy - ay) * x), d = on + off * 2; if (o !== a && on > 6 && d < far) { far = d; best = o; } } best?.focus();
+  }
+  addEventListener('keydown', (e) => {
+    touched = performance.now(); if (e.metaKey || e.ctrlKey || e.altKey) return; if (left) { e.preventDefault(); return stay(); }
+    if (KEY[view]?.(e.key)) return e.preventDefault();
+    if (e.key === 'Escape' && view !== 'start') { e.preventDefault(); return $('[data-a="back"]') ? act('back') : $('[data-a="unhelp"]') ? act('unhelp') : undefined; }
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); move(...d); }
+  });
+  addEventListener('pointerdown', () => { touched = performance.now(); }, true);
+  /* Somebody walked away: nothing about them waits for the next person. */
+  setInterval(() => {
+    if (hf.preview) return; if (hf.paused) { touched = performance.now(); return; } const n = document.getElementById('plp-n');
+    if (left) { if (--left) { n.textContent = left; return; } over.hidden = true; return home(); }
+    const max = view in LEAVE ? LEAVE[view] : 0; if (performance.now() - touched < (max || 40000)) return; if (max) return home();
+    left = 10; n.textContent = left; over.hidden = false; over.querySelector('button').focus({ preventScroll: true }); hf.announce('Are you still there? Touch the screen to carry on.');
+  }, 1000);
+  /* Gallery card: walks through the steps by itself. */
+  function play(list) { let i = 0; const step = () => { if (!hf.paused) { const [v, set] = list[i++ % list.length]; S = fresh(); set?.(); go(v); } if (!hf.reducedMotion) setTimeout(step, 3200); }; step(); }
+  const at = (n) => () => { S.doors = [n]; };
+  if (hf.preview) play([['open', at(8)], ['start'], ['start', () => { S.code = '4829'; }], ['open', at(8)], ['done', at(8)]]); else go('start');
+})();
+</script>
+<!-- handfeel:component:end -->
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; } .way { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 8px; border-top: 2px solid var(--border); background: var(--surface-2); font-size: 20px; } .way button { min-height: 60px; padding: 0 22px; border: 0; border-radius: 10px; background: none; cursor: pointer; } .way [aria-pressed=true] { background: var(--surface); box-shadow: inset 0 0 0 3px var(--accent); font-weight: 700; } [data-preview] .way { display: none; }
+</style>
+<div class="way" role="group" aria-label="How the door opens, for trying it here"><span>The door opens</span><button type="button" data-w="code" aria-pressed="true">With the code</button><button type="button" data-w="slide" aria-pressed="false">Code, then slide</button></div>
+<script>
+  document.querySelector('.way').addEventListener('click', (e) => { const w = e.target.dataset.w; if (!w) return; document.getElementById('plp').dataset.way = w; document.querySelectorAll('.way button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.w === w)); });
+</script>
+</body>
+</html>

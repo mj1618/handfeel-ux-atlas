@@ -226,7 +226,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Preview of what was just copied `clipboard-chip` | component | 24 | built | `copy-and-paste` | 1 of 1 | Shows the copied text or picture to edit or send |
 | Customise the toolbar `customise-toolbar` | component | 24 | built | `toolbars` | 1 of 4 | Choose and order the buttons you want in view |
 | Desktop surface `desktop` | screen | 24 | built | `web-desktops` | 1 of 3 | Files and widgets behind the windows |
-| Second screen chooser `display-chooser` | component | 24 | mapped |  | 0 of 3 | Mirror, extend or use one screen only |
+| Second screen chooser `display-chooser` | component | 24 | built | `display-chooser` | 0 of 4 | Mirror, extend or use one screen only |
 | Event app home `event-guide-home` | screen | 24 | built | `trade-fair-guides` | 3 of 3 | What is on now, what comes next, map and news |
 | Button that grows into its content `morphing-button` (for show) | component | 24 | mapped |  | 0 of 3 | A button opens in place into the form or menu it holds |
 | Recently closed `recently-closed` | component | 24 | built | `browser-tabs` | 2 of 3 | Brings back a page or tab you closed |

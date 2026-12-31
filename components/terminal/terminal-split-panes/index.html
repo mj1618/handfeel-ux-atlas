@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split panes in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface-2); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .try button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; cursor: pointer; }
+  .try button:hover { border-color: var(--text-muted); } .try button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .try .gap { width: 14px; } [data-preview] .try { display: none; } @media (max-width: 600px) { .try { padding: 8px 12px; } .try button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tsp { position: relative; flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; container-type: inline-size; background: var(--bg); color: var(--text); }
+  .tsp-term { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 10px 12px 0; background: var(--bg); font: 15px/24px var(--font-mono); font-variant-ligatures: none; }
+  .tsp-tabs { flex: none; display: flex; gap: 1ch; padding-bottom: 8px; overflow-x: auto; scrollbar-width: none; } .tsp button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; white-space: pre; } .tsp-tabs button { padding: 2px 2ch; color: var(--text-muted); border-bottom: 3px solid var(--border); } .tsp-tabs button[aria-selected=true] { color: var(--text); font-weight: 700; border-color: var(--accent); }
+  .tsp-area { flex: 1; min-height: 0; display: flex; } .tsp-split { flex: 1; min-width: 0; min-height: 0; display: flex; } .tsp-split.is-col { flex-direction: column; }
+  .tsp-bar { flex: none; width: 12px; cursor: col-resize; touch-action: none; } .is-col > .tsp-bar { width: auto; height: 14px; cursor: row-resize; } .tsp-bar:hover, .tsp-bar:focus-visible { background: color-mix(in srgb, var(--accent) 35%, transparent); outline: 0; }
+  .tsp-pane { position: relative; flex: 1; min-width: 0; min-height: 0; margin: 10px 0 0; border: 1px solid var(--border); display: flex; } .tsp-pane.is-on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .tsp-pane h2 { position: absolute; top: -12px; left: 1ch; max-width: calc(100% - 3ch); margin: 0; padding: 0 1ch; overflow: hidden; text-overflow: ellipsis; background: var(--bg); color: var(--text-muted); font: inherit; white-space: pre; } .tsp-pane.is-on h2 { color: var(--accent); font-weight: 700; }
+  .tsp-out { flex: 1; min-width: 0; margin: 12px 0 6px; padding: 0 1ch; overflow: hidden auto; scrollbar-width: thin; } .tsp-log { white-space: pre-wrap; overflow-wrap: anywhere; } .tsp-pane:not(.is-on) .tsp-log { color: var(--text-muted); } .tsp-log b { color: var(--warn); }
+  .tsp-in { display: flex; } .tsp-in label { flex: none; color: var(--accent); white-space: pre; } .tsp-in input { flex: 1; min-width: 0; height: 24px; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; caret-color: var(--accent); }
+  /* Typing into several computers at once is easy to forget, so every pane that gets the keys says so. */
+  .tsp-pane.is-all { border-color: var(--warn); box-shadow: 0 0 0 1px var(--warn); } .tsp-pane.is-all h2 { color: var(--warn); }
+  .tsp-foot { flex: none; display: flex; flex-wrap: wrap; gap: 0 2.5ch; padding: 8px 0 10px; color: var(--text-muted); } .tsp-foot b { color: var(--text); } .tsp-foot button:hover { text-decoration: underline; } .tsp-foot output { flex: 1 1 100%; color: var(--warn); font-weight: 700; } .tsp-foot output:empty { display: none; }
+  .tsp-none { margin: auto; } .tsp [hidden] { display: none; } .tsp-area.is-one .tsp-pane:not(.is-all) h2 { display: none; } .tsp-area.is-one .tsp-pane { margin-top: 0; } .tsp-area.is-one .is-all { margin-top: 10px; }
+  .tsp-app { display: none; position: absolute; inset: 0; padding: 28px 36px; background: var(--surface); font: 16px/1.5 var(--font-ui); } .tsp-app h1 { margin: 0 0 12px; font-size: 24px; } .tsp-app p { max-width: 62ch; margin: 0 0 12px; } .tsp-app button { min-height: 36px; padding: 0 14px; border: 1px solid var(--border); border-radius: 6px; }
+  .tsp.is-drop .tsp-app { display: block; } .tsp.is-drop .tsp-term { flex: none; height: 64%; border-bottom: 2px solid var(--accent); box-shadow: var(--shadow); z-index: 1; transition: transform var(--dur-2) var(--ease-out), visibility var(--dur-2); } .tsp.is-drop.is-up .tsp-term { transform: translateY(-104%); visibility: hidden; }
+  @container (max-width: 620px) { .tsp-term { font-size: 14px; } .tsp-foot button, .tsp-tabs button { min-height: 44px; } .tsp-app { padding: 20px; } }
+  @media (prefers-reduced-motion: reduce) { .tsp.is-drop .tsp-term { transition: none; } }
+</style>
+<main class="tsp" id="tsp">
+  <div class="tsp-app"><h1>Letter to our suppliers</h1><p>From February we order twice a month instead of every week. Each order will be larger, and we will send it on a Monday.</p><p>Please write to Emma Lindgren if a Monday does not suit you. She can agree on another day with each of you, as long as the goods are here by Thursday.</p><p>Prices stay as they are until the end of the year. Invoices go to the same address as before, one for each delivery.</p><p>What we need from you by 20 January: the smallest amount you deliver, and the last hour at which we can still change an order.</p><p>Thank you for the good work together. We look forward to another year.</p><p>Priya Raman, Harbour Cafe</p><button id="call">Show the terminal</button></div>
+  <div class="tsp-term" id="term"><div class="tsp-tabs" id="tabs" role="tablist" aria-label="Terminals" hidden></div><div class="tsp-area" id="area"></div><div class="tsp-foot" id="foot"></div></div>
+</main>
+<!-- handfeel:component:end -->
+<div class="try" role="group" aria-label="Way and width">Show as <button data-way="split">Split</button><button data-way="tabs">Tabs</button><button data-way="drop">Slides down</button><span class="gap"></span>Width <button data-w="420px">Narrow</button><button data-w="720px">Medium</button><button data-w="">Full</button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), say = (t) => { if (!hf.preview) hf.announce(t); };
+  const area = $('area'), HOSTS = { 'web server': ['up 41 days, 2 people signed in', '71% of the disk is full, 58 GB free', 'web'], database: ['up 212 days, 1 person signed in', '94% of the disk is full, 6 GB free', 'data'], 'this computer': ['up 3 days, 1 person signed in', '48% of the disk is full, 240 GB free', 'here'] };
+  const HITS = ['GET /shop 200', 'GET /shop/coffee 200', 'POST /basket 200', 'GET /images/tea.jpg 200', 'GET /old-page 404', 'POST /order 200'];
+  let panes = [], tree = null, on = null, way = 'split', zoom = false, all = false, msg = '', serial = 0, sure = null, up = false;
+  const btn = (k, l, what) => `<button data-k="${k}" tabindex="-1"><b>${l}</b> ${what}</button>`, one = () => way === 'tabs' || zoom || $('tsp').clientWidth <= 620, busy = (p) => !!p.job, getters = () => all ? panes.filter((p) => !busy(p)) : [on];
+  function make(host) {
+    const p = { n: ++serial, host, hist: [], h: -1 }, el = p.el = document.createElement('section'); el.className = 'tsp-pane'; el.innerHTML = `<h2></h2><div class="tsp-out"><div class="tsp-log"></div><div class="tsp-in"><label>${HOSTS[host][2]} $ </label><input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command for ${host}"></div></div>`;
+    p.out = el.querySelector('.tsp-out'); p.log = el.querySelector('.tsp-log'); p.in = el.querySelector('input'); el.setAttribute('aria-label', host); el.addEventListener('pointerdown', () => { if (on !== p) { on = p; msg = ''; paint(); } }); el.addEventListener('click', () => { if (!String(getSelection())) focus(); });
+    p.in.addEventListener('focus', () => { if (on !== p) { on = p; paint(); } }); p.in.addEventListener('input', () => { if (all) getters().forEach((q) => { q.in.value = p.in.value; }); }); panes.push(p); return p;
+  }
+  const print = (p, t) => { p.log.insertAdjacentHTML('beforeend', `<div>${t}</div>`); while (p.log.children.length > 120) p.log.firstChild.remove(); p.out.scrollTop = 1e6; };
+  function start(p) { p.in.parentNode.hidden = true; p.in.parentNode.style.display = 'none'; p.job = setInterval(() => { if (!hf.paused) print(p, line(p)); }, 1600); } function halt(p) { clearInterval(p.job); p.job = 0; p.in.parentNode.style.display = ''; p.in.parentNode.hidden = false; }
+  const line = (p) => { p.t = (p.t || 32400) + 3 + (p.k = (p.k || 0) + 1) * 7 % 11; const h = HITS[p.k * 5 % 6]; return `${[p.t / 3600, p.t / 60 % 60, p.t % 60].map((x) => String(Math.floor(x)).padStart(2, '0')).join(':')}  ${h.includes('404') ? h.replace('404', '<b>404</b>') : h}`; };
+  function exec(p) {
+    const c = p.in.value.trim(); p.in.value = ''; p.h = -1; print(p, `${HOSTS[p.host][2]} $ ${esc(c)}`); if (!c) return; p.hist.unshift(c); const [w, ...r] = c.split(/\s+/);
+    if (w === 'uptime') print(p, HOSTS[p.host][0]); else if (w === 'disk') print(p, HOSTS[p.host][1].replace(/^(9\d%)/, '<b>$1</b>')); else if (w === 'log') { print(p, 'Ctrl+C stops it'); start(p); } else if (w === 'echo') print(p, esc(r.join(' '))); else if (w === 'clear') p.log.innerHTML = ''; else if (w === 'exit') return close(p, true); else if (w === 'help') print(p, 'disk    how full it is\nuptime  how long it has run\nlog     visitors, as they come\nclear, echo, exit'); else print(p, `There is no command ${esc(w)}. Type help to see them.`);
+  }
+  const focus = () => { if (hf.preview || !on || (way === 'drop' && up)) return; if (busy(on)) { on.out.tabIndex = -1; on.out.style.outline = '0'; on.out.focus({ preventScroll: true }); } else on.in.focus({ preventScroll: true }); };
+  function build(t) {
+    if (t.el) { t.el.style.flex = '1'; return t.el; } const d = document.createElement('div'), a = build(t.a), b = build(t.b), bar = document.createElement('div'); d.className = 'tsp-split' + (t.d === 'col' ? ' is-col' : ''); bar.className = 'tsp-bar'; bar.tabIndex = 0;
+    const set = (r) => { t.r = Math.max(.15, Math.min(.85, r)); a.style.flex = `${t.r} 1 0`; b.style.flex = `${1 - t.r} 1 0`; bar.setAttribute('aria-valuenow', Math.round(t.r * 100)); }; Object.entries({ role: 'separator', 'aria-label': 'Size of the panes', 'aria-orientation': t.d === 'col' ? 'horizontal' : 'vertical', 'aria-valuemin': 15, 'aria-valuemax': 85 }).forEach((x) => bar.setAttribute(...x)); set(t.r);
+    let was = null; bar.onpointerdown = (e) => { was = t.r; bar.setPointerCapture(e.pointerId); e.preventDefault(); }; bar.onpointermove = (e) => { if (was === null) return; const q = d.getBoundingClientRect(); set(t.d === 'col' ? (e.clientY - q.top) / q.height : (e.clientX - q.left) / q.width); }; bar.onpointerup = () => { was = null; focus(); }; bar.onpointercancel = () => { if (was !== null) set(was); was = null; }; bar.ondblclick = () => set(.5);
+    bar.onkeydown = (e) => { const s = { ArrowLeft: -.05, ArrowUp: -.05, ArrowRight: .05, ArrowDown: .05 }[e.key]; if (s && !e.altKey) { e.preventDefault(); e.stopPropagation(); set(t.r + s); } }; d.append(a, bar, b); return d;
+  }
+  function layout() { const tops = panes.map((p) => p.out.scrollTop); if (!tree) { area.innerHTML = '<div class="tsp-none">No terminal is open. Press Enter to open one.</div>'; } else area.replaceChildren(one() ? build(on) : build(tree)); paint(); panes.forEach((p, i) => { p.out.scrollTop = tops[i] || 1e6; }); focus(); }
+  function paint() {
+    const g = all ? getters() : []; area.classList.toggle('is-one', one()); panes.forEach((p, i) => { p.el.classList.toggle('is-on', p === on); p.el.classList.toggle('is-all', g.includes(p)); p.el.querySelector('h2').textContent = `${i + 1} ${p.host}${all ? (g.includes(p) ? ', gets what you type' : ', busy, gets nothing') : zoom && p === on && way !== 'tabs' ? ', enlarged' : ''}`; });
+    $('tabs').hidden = !tree || !one(); $('tabs').innerHTML = panes.map((p, i) => `<button role="tab" tabindex="-1" data-tab="${i}" aria-selected="${p === on}">${i + 1} ${p.host}</button>`).join('');
+    $('foot').innerHTML = `<output>${esc(msg || (all ? `You are typing in ${g.length} of ${panes.length} terminals at once` : ''))}</output>` + (!tree ? btn('open', 'Enter', 'open one') : (on && busy(on) ? btn('stop', 'Ctrl+C', 'stop the log') : '') + (one() && !zoom ? btn('right', 'Alt+D', 'new tab') : btn('right', 'Alt+D', 'split right') + btn('below', 'Alt+S', 'split below')) + (panes.length > 1 ? btn('next', 'Alt+arrows', one() ? 'next tab' : 'move') + (way !== 'tabs' && $('tsp').clientWidth > 620 ? btn('zoom', 'Alt+Z', zoom ? 'back to all' : 'enlarge') : '') + btn('all', 'Alt+A', all ? 'type in one again' : 'type in all') : '') + btn('close', 'Alt+W', 'close')) + (way === 'drop' ? btn('drop', 'Ctrl+`', 'hide') : '');
+  }
+  const swap = (t, from, to) => t === from ? to : t.el ? t : { ...t, a: swap(t.a, from, to), b: swap(t.b, from, to) };
+  function split(d) { if (!tree) return open(); const q = on.el.getBoundingClientRect(); if (way !== 'tabs' && !one() && (d === 'row' ? q.width < 380 : q.height < 190)) { msg = 'No room to split this one. Enlarge the window or close a terminal'; paint(); return say(msg); } if (panes.length > 8) { msg = 'Nine terminals are open. Close one first'; return paint(); } msg = ''; const old = on; on = make('this computer'); tree = swap(tree, old, { d, r: .5, a: old, b: on }); zoom = false; layout(); say(`Terminal ${panes.length} opened`); }
+  function open() { msg = ''; on = make('this computer'); tree = on; layout(); }
+  function close(p, force) {
+    if (busy(p) && !force && sure !== p) { sure = p; msg = 'The log is still running here. Alt+W again closes it'; paint(); return say(msg); } sure = null; msg = ''; halt(p); const i = panes.indexOf(p), cut = (t) => t === p ? null : t.el ? t : ((a, b) => a && b ? { ...t, a, b } : a || b)(cut(t.a), cut(t.b)); panes.splice(i, 1); tree = cut(tree); on = panes[Math.max(0, i - 1)] || null; if (panes.length < 2) all = zoom = false; layout(); if (!hf.preview) hf.announce(on ? `Closed. Now in ${on.host}` : 'Closed');
+  }
+  function move(dx, dy) { if (panes.length < 2) return; msg = ''; if (one()) { on = panes[(panes.indexOf(on) + (dx + dy > 0 ? 1 : -1) + panes.length) % panes.length]; layout(); return say(on.host); } const c = (p) => { const q = p.el.getBoundingClientRect(); return [(q.left + q.right) / 2, (q.top + q.bottom) / 2, q]; }, [x, y, q] = c(on), best = panes.filter((p) => p !== on).map((p) => { const [a, b, r] = c(p), ahead = dx ? (dx > 0 ? r.left >= q.right - 2 : r.right <= q.left + 2) : (dy > 0 ? r.top >= q.bottom - 14 : r.bottom <= q.top + 14); return [ahead ? Math.abs(a - x) + Math.abs(b - y) : 1e9, p]; }).sort((a, b) => a[0] - b[0])[0]; if (best[0] < 1e9) { on = best[1]; paint(); focus(); say(on.host); } }
+  const act = { open, right: () => split('row'), below: () => split('col'), close: () => on && close(on), zoom: () => { if (panes.length > 1 && way !== 'tabs') { zoom = !zoom; layout(); } }, all: () => { if (panes.length < 2) return; all = !all; msg = ''; const v = on.in.value; getters().forEach((p) => { p.in.value = all ? v : p === on ? v : ''; }); paint(); say(all ? `Typing in ${getters().length} terminals` : 'Typing in one'); }, stop: () => { halt(on); print(on, 'Stopped'); paint(); focus(); }, next: () => { if (panes.length < 2) return; on = panes[(panes.indexOf(on) + 1) % panes.length]; msg = ''; if (one()) layout(); else { paint(); focus(); } say(on.host); }, drop: () => { up = !up; $('tsp').classList.toggle('is-up', up); if (up) { if (!hf.preview) $('call').focus({ preventScroll: true }); } else focus(); } };
+  addEventListener('keydown', (e) => {
+    if (e.target.closest?.('.try')) return; if (e.ctrlKey && e.code === 'Backquote' && way === 'drop') { e.preventDefault(); return act.drop(); } if (way === 'drop' && up) return;
+    if (e.altKey && !e.ctrlKey && !e.metaKey) { const a = { KeyD: 'right', KeyS: 'below', KeyW: 'close', KeyZ: 'zoom', KeyA: 'all' }[e.code], m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (a) { e.preventDefault(); act[a](); } else if (m && on) { e.preventDefault(); move(...m); } else if (/^Digit[1-9]$/.test(e.code) && panes[e.code[5] - 1]) { e.preventDefault(); on = panes[e.code[5] - 1]; if (one()) layout(); else { paint(); focus(); } } return; }
+    if (e.ctrlKey && e.key === 'c' && on && !String(getSelection())) { e.preventDefault(); if (busy(on)) act.stop(); else getters().forEach((p) => { p.in.value = ''; }); return; } if (e.ctrlKey || e.metaKey) return;
+    if (!tree) { if (e.key === 'Enter') { e.preventDefault(); open(); } return; } if (e.target !== on.in) return;
+    if (e.key === 'Enter') { e.preventDefault(); sure = null; msg = ''; getters().forEach(exec); if (on) { paint(); focus(); } } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); on.h = Math.max(-1, Math.min(on.hist.length - 1, on.h + (e.key === 'ArrowUp' ? 1 : -1))); const v = on.hist[on.h] || ''; getters().forEach((p) => { p.in.value = v; }); on.in.setSelectionRange(999, 999); }
+  });
+  $('foot').addEventListener('pointerdown', (e) => e.preventDefault()); $('foot').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) act[b.dataset.k](); }); $('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { on = panes[+b.dataset.tab]; msg = ''; layout(); } }); $('call').onclick = () => act.drop();
+  const mark = () => document.querySelectorAll('.try button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.way ? b.dataset.way === way : b.dataset.w === ($('tsp').style.maxWidth || '')));
+  document.querySelectorAll('.try button').forEach((b) => b.onclick = () => { if (b.dataset.way) { way = b.dataset.way; zoom = false; up = false; msg = ''; $('tsp').classList.toggle('is-drop', way === 'drop'); $('tsp').classList.remove('is-up'); } else $('tsp').style.maxWidth = b.dataset.w; mark(); layout(); });
+  let wasOne; new ResizeObserver(() => { if (tree && wasOne !== one()) { wasOne = one(); layout(); } }).observe($('tsp'));
+  const A = make('web server'), B = make('database'), C = make('this computer'); tree = { d: 'row', r: .5, a: A, b: { d: 'col', r: .5, a: B, b: C } }; on = C; for (let i = 0; i < 9; i++) print(A, line(A)); start(A); B.in.value = 'uptime'; exec(B); C.in.value = 'disk'; exec(C); mark(); layout();
+  if (hf.preview) { const ty = (t) => () => { getters().forEach((p) => { p.in.value = t; }); }, go = [act.next, act.stop, act.all, ty('di'), ty('disk'), () => getters().forEach(exec), () => 0, act.all, () => { A.in.value = 'log'; exec(A); paint(); }, act.next, act.next]; let i = 0; setInterval(() => { if (!hf.paused) go[i++ % go.length](); }, 1400); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In-app purchase sheet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* What is not on the screen: the side button of the phone, and the parent. */
+  .stand-in { padding: 10px 16px 22px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); }
+  .stand-in p { margin: 0 0 8px; font-size: 14px; line-height: 20px; }
+  .stand-in div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stand-in button { min-height: 48px; padding: 4px 6px; border: 2px dashed var(--text-muted); border-radius: 10px; background: var(--surface); font-size: 14px; line-height: 18px; font-weight: 600; cursor: pointer; }
+  .stand-in button[aria-pressed=true] { border: 2px solid var(--text); background: var(--text); color: var(--bg); }
+  .stand-in button:disabled { border-color: var(--border); color: var(--text-muted); cursor: default; }
+  .stand-in label { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 4px; font-size: 14px; font-weight: 600; cursor: pointer; } .stand-in input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .iap { position: relative; min-height: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .iap button { cursor: pointer; touch-action: manipulation; } .iap [hidden] { display: none !important; }
+  /* The app underneath: one thing for sale. */
+  .iap-app { height: 100%; display: flex; flex-direction: column; padding: 56px 24px 20px; overflow: auto; }
+  .iap-app h1 { margin: 20px 0 0; font-size: 30px; line-height: 36px; font-weight: 750; letter-spacing: -.02em; } .iap-app h1:focus, .iap-sheet h2:focus { outline: 0; }
+  .iap-app ul { margin: 18px 0; padding: 0; list-style: none; display: grid; gap: 12px; font-size: 18px; line-height: 25px; } .iap-app li { display: flex; gap: 12px; } .iap-app li svg { flex: none; width: 22px; margin-top: 2px; fill: none; stroke: var(--good); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .iap-icon { flex: none; width: 60px; height: 60px; border-radius: 15px; background: var(--accent); fill: none; stroke: var(--on-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .iap-foot { display: grid; gap: 6px; margin-top: auto; } .iap-note { min-height: 48px; margin: 0; font-size: 16px; line-height: 23px; text-align: center; text-wrap: balance; display: grid; align-items: end; padding-bottom: 8px; }
+  .iap-main { width: 100%; min-height: 56px; padding: 8px 14px; border: 0; border-radius: 16px; background: var(--accent); color: var(--on-accent); font-size: 19px; line-height: 24px; font-weight: 700; } .iap-main[aria-disabled=true] { background: var(--surface-2); color: var(--text-muted); cursor: default; }
+  .iap-quiet { min-height: 48px; border: 0; background: none; color: var(--accent); font-size: 17px; font-weight: 600; } .iap button:active { filter: brightness(.92); }
+
+  .iap-shade { position: absolute; inset: 0; background: rgb(0 0 0 / .5); opacity: 0; transition: opacity var(--dur-2); pointer-events: none; }
+  .iap-sheet { position: absolute; inset: auto 0 0; padding: 14px 20px 22px; border-radius: 26px 26px 0 0; background: var(--surface); box-shadow: var(--shadow); transform: translateY(102%); visibility: hidden; transition: transform var(--dur-3) var(--ease-out), visibility 0s var(--dur-3); }
+  .iap.is-open .iap-shade { opacity: 1; pointer-events: auto; } .iap.is-open .iap-sheet { transform: none; visibility: visible; transition: transform var(--dur-3) var(--ease-out); }
+  .iap-top { display: flex; align-items: center; justify-content: space-between; } .iap-top h2 { margin: 0; font-size: 19px; line-height: 26px; font-weight: 700; } .iap-top button { min-height: 44px; margin-right: -8px; padding: 0 8px; border: 0; background: none; color: var(--accent); font-size: 17px; font-weight: 600; }
+  .iap-item { display: flex; align-items: center; gap: 14px; margin: 12px 0 14px; } .iap-item b { display: block; font-size: 19px; line-height: 25px; } .iap-item span { display: block; font-size: 15px; line-height: 21px; color: var(--text-muted); }
+  .iap-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 0; border: 0; border-top: 1px solid var(--border); background: none; font-size: 16px; line-height: 22px; text-align: left; } .iap-row > :first-child { color: var(--text-muted); } .iap-row > :last-child { text-align: right; }
+  .iap-row.is-sum { min-height: 66px; } .iap-row.is-sum b { font-size: 32px; line-height: 38px; font-variant-numeric: tabular-nums; }
+  .iap-row u { color: var(--accent); text-decoration: none; font-weight: 600; margin-left: 8px; }
+  .iap-do { display: grid; justify-items: center; align-content: center; min-height: 112px; padding-top: 10px; border-top: 1px solid var(--border); text-align: center; font-size: 19px; line-height: 26px; font-weight: 700; }
+  .iap-do p { margin: 0; } .iap-do small { display: block; margin-top: 2px; font-size: 15px; line-height: 21px; font-weight: 400; } .iap-do.is-bad p { color: var(--bad); } .iap-do.is-good p { color: var(--good); }
+  .iap-do svg.is-state { width: 46px; height: 46px; margin-bottom: 6px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .iap-turn { transform-origin: 24px 24px; animation: iap-turn 1s linear infinite; } @keyframes iap-turn { to { transform: rotate(360deg); } }
+  /* Points at the real button: right edge of the phone. */
+  .iap-side { position: absolute; right: 0; top: 150px; display: flex; align-items: center; gap: 10px; padding: 10px 0 10px 16px; border-radius: 14px 0 0 14px; background: var(--surface); box-shadow: var(--shadow); font-size: 17px; line-height: 22px; font-weight: 700; }
+  .iap-side i { width: 9px; height: 74px; border-radius: 5px 0 0 5px; background: var(--accent); animation: iap-push 2.2s infinite; } .iap-side.is-one i { background: var(--good); } @keyframes iap-push { 0%, 12%, 24%, 100% { transform: none; } 6%, 18% { transform: translateX(6px); } }
+  @media (prefers-reduced-motion: reduce) { .iap-sheet, .iap-shade { transition: none !important; } .iap-side i, .iap-turn { animation: none; } }
+</style>
+<main class="iap" id="iap">
+  <div class="iap-app" id="iap-app">
+    <svg class="iap-icon" viewBox="0 0 30 30" aria-hidden="true"><path d="M9 6.500h9l4 4V23.500H9zM12.500 13h6M12.500 17h6"/></svg>
+    <h1 id="iap-h" tabindex="-1">Pocket Notes Pro</h1>
+    <ul><li><svg viewBox="0 0 22 22" aria-hidden="true"><path d="m4 11.500 4.500 4.500L18 6"/></svg>Notes on all your devices</li><li><svg viewBox="0 0 22 22" aria-hidden="true"><path d="m4 11.500 4.500 4.500L18 6"/></svg>Search inside photos</li><li><svg viewBox="0 0 22 22" aria-hidden="true"><path d="m4 11.500 4.500 4.500L18 6"/></svg>Pay once, keep it</li></ul>
+    <div class="iap-foot"><p class="iap-note" id="iap-note" role="status"></p><button type="button" class="iap-main" id="iap-buy"></button><button type="button" class="iap-quiet" id="iap-restore">Restore purchases</button></div>
+  </div>
+  <div class="iap-shade" id="iap-shade"></div>
+  <div class="iap-side" id="iap-side" hidden><span id="iap-side-t">Press twice</span><i></i></div>
+  <section class="iap-sheet" id="iap-sheet" role="dialog" aria-modal="true" aria-labelledby="iap-t">
+    <div class="iap-top"><h2 id="iap-t" tabindex="-1">Confirm purchase</h2><button type="button" id="iap-x">Cancel</button></div>
+    <div class="iap-item"><svg class="iap-icon" viewBox="0 0 30 30" aria-hidden="true"><path d="M9 6.500h9l4 4V23.500H9zM12.500 13h6M12.500 17h6"/></svg><div><b>Pocket Notes Pro</b><span>One payment, no subscription</span></div></div>
+    <button type="button" class="iap-row" id="iap-card"><span>Pay with</span><span><span id="iap-card-t"></span><u>Change</u></span></button>
+    <div class="iap-row is-sum"><span>Total</span><b>$29.99</b></div>
+    <div class="iap-do" id="iap-do"></div>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById('iap-' + id), root = document.getElementById('iap');
+  const CARDS = ['Visa ending 4417', 'Store credit, $36.00'];
+  let way = 'side', owned = false, asked = false, refuse = false, card = 0, state = 'shut', once = 0, timer = 0;
+  const STATE = { wait: '<circle cx="24" cy="24" r="20" opacity=".2"/><path class="iap-turn" d="M24 4a20 20 0 0 1 20 20"/>', ok: '<circle cx="24" cy="24" r="21"/><path d="m14.500 25 6.500 6.500L34 17"/>' };
+  function app(note) {
+    $('buy').textContent = owned ? 'You have Pro' : asked ? 'Waiting for Dana' : 'Get Pro for $29.99'; $('buy').setAttribute('aria-disabled', owned || asked);
+    $('restore').hidden = owned; if (note !== undefined) $('note').textContent = note;
+  }
+  function doing(html, cls = '') { $('do').className = 'iap-do ' + cls; $('do').innerHTML = html; }
+  /* The last line of the sheet is the only thing that changes: how to confirm, then what came of it. */
+  function ready(problem) {
+    state = 'ready'; once = 0; $('card-t').textContent = CARDS[card]; $('card').disabled = false; $('x').hidden = false; $('card').hidden = way === 'parent';
+    $('t').textContent = way === 'parent' ? 'Ask before buying' : 'Confirm purchase';
+    $('side').hidden = way !== 'side'; $('side').classList.remove('is-one'); $('side-t').textContent = 'Press twice';
+    const bad = problem ? `<p style="margin-bottom:8px;font-size:16px;line-height:22px">${problem}</p>` : '';
+    if (way === 'side') doing(`${bad || '<p>Press the side button twice</p><small>Then look at the phone</small>'}`, problem ? 'is-bad' : '');
+    else { doing(`${bad}<button type="button" class="iap-main" id="iap-go">${way === 'parent' ? 'Ask Dana to buy it' : 'Buy for $29.99'}</button>${way === 'parent' ? '<small>Dana gets a message and says yes or no</small>' : ''}`, problem ? 'is-bad' : ''); $('go').onclick = confirm; }
+    if (problem) hf.announce(problem);
+  }
+  let lifted = null;
+  function open(first) {
+    if (owned || asked || state !== 'shut') return; lifted = document.activeElement; app('');
+    ready(); root.classList.add('is-open'); $('app').inert = true; if (first === true) return; if (!hf.preview) $('t').focus({ preventScroll: true });
+    hf.announce(`Pocket Notes Pro, $29.99, one payment. ${way === 'side' ? 'Press the side button twice to buy' : ''}`);
+  }
+  function shut(note) {
+    clearTimeout(timer); state = 'shut'; $('side').hidden = true; root.classList.remove('is-open'); $('app').inert = false; app(note);
+    if (!hf.preview) (lifted?.isConnected && !lifted.hidden && lifted !== document.body ? lifted : $('buy')).focus({ preventScroll: true });
+  }
+  function confirm() {
+    if (state !== 'ready') return; state = 'busy'; $('side').hidden = true; $('card').disabled = true; $('x').hidden = true; $('t').focus?.({ preventScroll: true });
+    doing(`<svg class="is-state" viewBox="0 0 48 48" aria-hidden="true">${STATE.wait}</svg><p>${way === 'parent' ? 'Asking' : 'Paying'}</p>`);
+    timer = setTimeout(() => {
+      if (refuse && way !== 'parent') return ready('The payment did not go through. You have not been charged. Change how you pay, or try again.');
+      const say = way === 'parent' ? 'Dana has been asked' : 'Done'; state = 'done';
+      doing(`<svg class="is-state" viewBox="0 0 48 48" aria-hidden="true">${STATE.ok}</svg><p>${say}</p>`, 'is-good'); hf.announce(say);
+      timer = setTimeout(() => { if (way === 'parent') asked = true; else owned = true; shut(way === 'parent' ? 'Pro starts by itself as soon as Dana says yes.' : 'Thank you. Pro is on.'); tell(); }, 1200);
+    }, 1300);
+  }
+  function side() {
+    if (state !== 'ready' || way !== 'side') return;
+    if (performance.now() - once < 1500) return confirm();
+    once = performance.now(); $('side').classList.add('is-one'); $('side-t').textContent = 'Once more';
+    const mine = once; setTimeout(() => { if (state === 'ready' && once === mine) { $('side').classList.remove('is-one'); $('side-t').textContent = 'Press twice'; } }, 1500);
+  }
+  const tell = () => root.dispatchEvent(new CustomEvent('iap-at', { detail: { asked } }));
+  $('buy').onclick = open; $('x').onclick = $('shade').onclick = () => { if (state === 'ready') shut('Nothing was bought.'); };
+  $('card').onclick = () => { card = 1 - card; $('card-t').textContent = CARDS[card]; hf.announce('Pay with ' + CARDS[card]); if ($('do').classList.contains('is-bad')) ready(); };
+  $('restore').onclick = () => { $('note').textContent = 'Looking for earlier purchases'; clearTimeout(timer); timer = setTimeout(() => { if (state === 'shut') $('note').textContent = 'Nothing to restore. Pro was not bought with this account.'; if (bought) { owned = true; asked = false; app('Welcome back. Pro is on again, at no charge.'); tell(); } }, 1000); };
+  let bought = false;
+  addEventListener('keydown', (e) => {
+    if (state === 'shut') return;
+    if (e.key === 'Escape' && state === 'ready') return shut('Nothing was bought.');
+    if (e.key === 'Tab') { const f = [...$('sheet').querySelectorAll('button')].filter((b) => !b.hidden && !b.disabled); if (!f.length) return e.preventDefault(); const i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } }
+  });
+  /* From outside: the side button, the way to confirm, the bank, and the parent's answer. */
+  root.addEventListener('iap-side', side);
+  root.addEventListener('iap-way', (e) => { clearTimeout(timer); way = e.detail; bought = bought || owned; owned = asked = false; app(''); if (state !== 'shut') { state = 'ready'; ready(); } tell(); });
+  root.addEventListener('iap-refuse', (e) => { refuse = e.detail; });
+  root.addEventListener('iap-parent', (e) => { if (!asked) return; asked = false; owned = e.detail; app(e.detail ? 'Dana said yes. Pro is on.' : 'Dana said no this time. Nothing was bought.'); tell(); });
+  app(''); open(true); /* the sheet is what this is about: it stands open at the start */
+  if (hf.preview) {
+    if (!hf.reducedMotion) {
+      let t = 0, i = 0; const acts = [[side, 3400], [side, 500], [() => { owned = false; app(''); open(); }, 4200]];
+      const run = () => { clearTimeout(t); t = setTimeout(() => { acts[i][0](); i = (i + 1) % 3; run(); }, acts[i][1]); };
+      hf.on('pause', () => clearTimeout(t)); hf.on('resume', run); if (!hf.paused) run();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+<aside class="stand-in" aria-label="Side button, parent and bank">
+  <p>How this phone confirms, for trying it here</p>
+  <div><button type="button" data-w="side" aria-pressed="true">Side button</button><button type="button" data-w="button" aria-pressed="false">Button on screen</button><button type="button" data-w="parent" aria-pressed="false">Child’s phone</button></div>
+  <div style="grid-template-columns:1fr 1fr;margin-top:8px" id="extra"></div>
+</aside>
+<script>
+  { const scr = document.getElementById('iap'), box = document.querySelector('.stand-in'), extra = document.getElementById('extra'), send = (t, detail) => scr.dispatchEvent(new CustomEvent('iap-' + t, { detail })); let way = 'side', no = false;
+    const REFUSE = () => `<label style="margin:0"><input type="checkbox"${no ? ' checked' : ''}> Bank says no</label>`;
+    const draw = (asked) => { extra.innerHTML = way === 'side' ? `<button type="button" data-do="side">Press side button</button>${REFUSE()}` : way === 'button' ? REFUSE() : `<button type="button" data-do="yes"${asked ? '' : ' disabled'}>Dana says yes</button><button type="button" data-do="no"${asked ? '' : ' disabled'}>Dana says no</button>`; };
+    box.onclick = (e) => { const d = e.target.dataset || {}; if (d.w) { way = d.w; box.querySelectorAll('[data-w]').forEach((b) => b.setAttribute('aria-pressed', b === e.target)); send('way', way); } else if (d.do === 'side') send('side'); else if (d.do) send('parent', d.do === 'yes'); };
+    box.onchange = (e) => { no = e.target.checked; send('refuse', no); };
+    scr.addEventListener('iap-at', (e) => draw(e.detail.asked)); draw(false); }
+</script>
+</body>
+</html>

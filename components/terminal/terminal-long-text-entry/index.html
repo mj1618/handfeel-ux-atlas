@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing several lines in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface-2); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .try button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; cursor: pointer; }
+  .try button:hover { border-color: var(--text-muted); } .try button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .try .gap { width: 14px; } [data-preview] .try { display: none; } @media (max-width: 600px) { .try { padding: 8px 12px; } .try button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tle { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 16px/26px var(--font-mono); font-variant-ligatures: none; }
+  .tle-main { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 20px 24px; overflow: auto; } .tle-main > * { flex: none; } .tle em { font-style: normal; color: var(--text-muted); } .tle b { font-weight: 700; }
+  .tle-q { margin: 0; font: inherit; font-weight: 700; } .tle-q i { font-style: normal; color: var(--accent); }
+  .tle textarea { display: block; width: 100%; box-sizing: border-box; margin: 0; border: 0; border-radius: 0; outline: 0; resize: none; background: none; color: inherit; font: inherit; caret-color: var(--accent); scrollbar-width: thin; } .tle textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .tle-box textarea { max-width: 76ch; margin: 8px 0 6px; padding: 0 0 0 2ch; border-left: 4px solid var(--accent); } .tle-box.is-over textarea { border-color: var(--bad); }
+  .tle-keys { display: flex; flex-wrap: wrap; gap: 0 3ch; color: var(--text-muted); } .tle-keys button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; white-space: pre; } .tle-keys button:hover { text-decoration: underline; } .tle-keys b { color: var(--text); }
+  .tle-count { color: var(--text-muted); } .tle-count.is-over, .tle-bad { color: var(--bad); font-weight: 700; } .tle-good { color: var(--good); font-weight: 700; }
+  .tle-quote { max-width: 76ch; margin: 8px 0; padding-left: 2ch; border-left: 4px solid var(--border); white-space: pre-wrap; overflow-wrap: anywhere; }
+  /* The editor takes the whole window, so nobody mistakes it for the prompt. */
+  .tle-ed { flex: 1; min-height: 0; display: flex; flex-direction: column; } .tle-ed textarea { flex: 1; min-height: 0; padding: 10px 24px; } .tle-bar { flex: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 3ch; padding: 6px 24px; background: var(--surface-2); } .tle-bar .tle-keys { color: var(--text); }  .tle-bar .tle-keys b { color: var(--accent); }
+  .tle [hidden] { display: none; }
+  @media (max-width: 600px) { .tle { font-size: 14px; } .tle-main { padding: 14px 12px; } .tle-ed textarea, .tle-bar { padding-left: 12px; padding-right: 12px; } .tle-keys button { min-height: 44px; } }
+</style>
+<main class="tle" id="tle"></main>
+<!-- handfeel:component:end -->
+<div class="try" role="group" aria-label="Where to write">Write <button data-way="place">In place</button><button data-way="editor">In your editor</button><span class="gap"></span><button data-off>No connection</button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), say = (t) => { if (!hf.preview) hf.announce(t); };
+  const MAX = 500, START = 'Hello Priya,\n\ninvoice 1042 was due last Friday.\nCould you pay it this week?', HELP = '\n\n# Write your message above. Lines that start with # are not sent.\n# If nothing is left, nothing is sent.';
+  let step = 'write', way = 'place', text = START, off = false, bad = '', msg = '';
+  const root = $('tle'), btn = (k, key, what) => `<button data-k="${k}" tabindex="-1"><b>${key}</b> ${what}</button>`, CMD = '<div>$ invoice remind 1042</div>', Q = '<h1 class="tle-q"><i>?</i> Message to Harbour Cafe</h1>';
+  const clean = (t) => t.split('\n').filter((l) => l[0] !== '#').join('\n').replace(/\s+$/, '').replace(/^\s*\n/, ''), lines = (t) => { const n = t.split('\n').length; return n === 1 ? '1 line' : n + ' lines'; };
+  const area = () => root.querySelector('textarea'), focus = (el) => { if (!hf.preview && el) { el.focus({ preventScroll: true }); if (el.setSelectionRange) { const p = el.dataset.end ? +el.dataset.end : el.value.length; el.setSelectionRange(p, p); } } };
+  function fit() {
+    const a = area(); if (!a) return; if (step === 'write') { a.style.height = '0'; const room = Math.max(4, Math.floor((root.clientHeight - 190) / 26)); a.style.height = Math.max(4, Math.min(room, Math.ceil(a.scrollHeight / 26))) * 26 + 'px'; a.scrollTop = a.selectionEnd === a.value.length ? 1e6 : a.scrollTop; }
+    const n = (step === 'edit' ? clean(a.value) : a.value.trim()).length, c = root.querySelector('.tle-count'), over = n > MAX; c.textContent = over ? `${n - MAX} ${n - MAX === 1 ? 'letter' : 'letters'} too many` : n > MAX - 100 ? `${MAX - n} letters left` : ''; c.classList.toggle('is-over', over); root.querySelector('.tle-box')?.classList.toggle('is-over', over); if (bad && a.value.trim()) { bad = ''; root.querySelector('.tle-bad')?.remove(); }
+  }
+  function draw() {
+    if (step === 'write') root.innerHTML = `<div class="tle-main tle-box">${CMD}${Q}<textarea aria-label="Message to Harbour Cafe" spellcheck="false" placeholder="For example: when it was due, and how to pay">${esc(text)}</textarea><div class="tle-count" aria-live="polite"></div>${bad ? `<div class="tle-bad">${bad}</div>` : ''}<div class="tle-keys">${btn('done', 'Ctrl+D', 'done')}<span><b>Enter</b> new line</span>${btn('edit', 'Ctrl+E', 'open in your editor')}${btn('stop', 'Esc', 'stop')}</div></div>`;
+    else if (step === 'edit') root.innerHTML = `<div class="tle-ed"><div class="tle-bar"><span>Editor: message-1042.txt</span><span class="tle-count" aria-live="polite"></span></div><textarea aria-label="Message to Harbour Cafe, in the editor" spellcheck="false" data-end="${text.length}">${esc(text + HELP)}</textarea><div class="tle-bar"><div class="tle-keys">${btn('done', 'Ctrl+S', 'save and close')}${btn('stop', 'Esc', 'close without saving')}</div></div></div>`;
+    else if (step === 'check') root.innerHTML = `<div class="tle-main">${CMD}${Q}<div class="tle-quote">${esc(text)}</div><em>${lines(text)}. Not sent yet.</em>${bad ? `<div class="tle-bad">${bad}</div>` : ''}<div class="tle-keys">${btn('send', 'Enter', bad ? 'try again' : 'send it')}${btn('back', 'e', 'change it')}${btn('stop', 'Esc', 'stop')}</div></div>`;
+    else if (step === 'wait') root.innerHTML = `<div class="tle-main">${CMD}${Q}<div class="tle-quote">${esc(text)}</div><em>Sending...</em></div>`;
+    else root.innerHTML = `<div class="tle-main">${CMD}${Q}${step === 'sent' ? `<div class="tle-quote">${esc(text)}</div>` : ''}<div class="${step === 'sent' ? 'tle-good' : ''}">${msg}</div><div>&nbsp;</div><div class="tle-keys">${btn('again', 'Enter', step === 'sent' ? 'write another' : 'go on writing')}</div></div>`;
+    fit(); focus(area()); root.querySelector('.tle-main')?.scrollTo(0, 0);
+  }
+  function to(s, m = '') { step = s; msg = m; bad = ''; draw(); }
+  const act = {
+    done() { const t = clean(area().value), was = step; if (t.length > MAX) { root.querySelector('.tle-count').textContent = `${t.length - MAX} letters too many. Shorten it first`; say('Too long'); return; } if (!t) { text = ''; if (was === 'edit') return to('stopped', 'Nothing was written, so nothing was sent.'), say(msg); bad = 'Write something first, or press Esc to stop.'; draw(); return say(bad); } text = t; to('check'); say(`${lines(t)}. Enter sends it.`); },
+    edit() { text = area().value; to('edit'); say('Your editor is open'); }, back() { to(way === 'editor' ? 'edit' : 'write'); },
+    send() { to('wait'); setTimeout(() => { if (step !== 'wait') return; if (off) { step = 'check'; bad = 'Not sent: no connection. Your text is kept.'; draw(); return say(bad); } to('sent', 'Sent to Harbour Cafe.'); say(msg); }, hf.preview ? 700 : 900); },
+    stop() { if (step === 'edit' && way !== 'editor') { to('write'); return say('Closed, nothing changed'); } if (step === 'write') text = area().value.trimEnd(); to('stopped', text ? 'Stopped. Nothing was sent, and your text is kept.' : 'Stopped. Nothing was sent.'); say(msg); },
+    again() { if (step === 'sent') text = ''; to(way === 'editor' ? 'edit' : 'write'); }
+  };
+  addEventListener('keydown', (e) => {
+    if (e.target.closest?.('.try')) return; const k = e.key, c = (e.ctrlKey || e.metaKey) && !e.altKey, l = k.toLowerCase(), wr = step === 'write', ed = step === 'edit'; let a;
+    if (c) a = wr ? { d: 'done', e: 'edit', enter: 'done' }[l] : ed ? { s: 'done', d: 'done', enter: 'done' }[l] : ''; else if (k === 'Escape') a = ['write', 'edit', 'check'].includes(step) ? 'stop' : ''; else if (k === 'Enter') a = { check: 'send', sent: 'again', stopped: 'again' }[step]; else if (k === 'e' && step === 'check') a = 'back';
+    if (a) { e.preventDefault(); act[a](); } else if (c && 'sde'.includes(l)) e.preventDefault();
+  });
+  root.addEventListener('input', fit); root.addEventListener('pointerdown', (e) => { if (e.target.closest('.tle-keys')) e.preventDefault(); }); root.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) act[b.dataset.k](); }); addEventListener('resize', fit);
+  function set(w) { way = w; document.querySelectorAll('[data-way]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.way === w)); if (step === 'write') text = area()?.value ?? text; else if (step === 'edit') text = clean(area().value); else if (step === 'sent') text = START; to(w === 'editor' ? 'edit' : 'write'); }
+  document.querySelectorAll('[data-way]').forEach((b) => b.onclick = () => set(b.dataset.way)); const o = document.querySelector('[data-off]'); o.setAttribute('aria-pressed', false); o.onclick = () => { off = !off; o.setAttribute('aria-pressed', off); };
+  set('place');
+  if (hf.preview) { const add = (t) => () => { const a = area(); if (a) { a.value += t; fit(); } }, go = [add('\n\nYou can pay by card'), add(' or bank transfer.'), add('\n\nThank you,\nEmma'), act.done, act.send, () => 0, () => { text = START; to('write'); }]; let i = 0; setInterval(() => { if (!hf.paused) go[i++ % go.length](); }, 1500); }
+})();
+</script>
+</body>
+</html>

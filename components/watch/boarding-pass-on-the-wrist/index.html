@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boarding pass on the wrist</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .bpw { position: relative; height: 100%; min-height: 248px; overflow: hidden; background: #fff; color: #000; user-select: none; -webkit-user-select: none; }
+  .bpw button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .bpw-roll { position: absolute; inset: 0; overflow: hidden auto; scrollbar-width: none; touch-action: pan-y; } .bpw-roll::-webkit-scrollbar { display: none; }
+  /* Black on white in every theme: a scanner needs the contrast, and the light */
+  .bpw-front { height: 242px; padding: 10px 16px 0; background: #fff; color: #000; }
+  .bpw-top { display: flex; justify-content: space-between; gap: 8px; height: 50px; } .bpw-top div:last-child { text-align: right; }
+  .bpw-top small { display: block; font-size: 13px; line-height: 15px; font-weight: 600; white-space: nowrap; } .bpw-top b { display: block; font-size: 31px; line-height: 33px; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; } .bpw-top b.is-words { font-size: 20px; letter-spacing: 0; }
+  .bpw-top .is-new { margin: -4px 0 0 -8px; padding: 4px 9px 0 8px; height: 53px; border-radius: 14px; background: #b3001e; color: #fff; }
+  .bpw .bpw-code { display: block; width: 176px; height: 176px; margin: 4px auto 0; background: #fff; border-radius: 6px; } .bpw .bpw-code:focus-visible { outline: 3px solid #0050c8; outline-offset: -3px; }
+  .bpw-code svg { display: block; width: 100%; height: 100%; shape-rendering: crispEdges; }
+  .bpw-more { padding: 14px 16px 30px; border-radius: 22px 22px 0 0; background: var(--bg); color: var(--text); box-shadow: 0 -1px 0 1px var(--border); }
+  .bpw-more h1 { margin: 0; font-size: 19px; line-height: 23px; } .bpw-more > p { margin: 1px 0 6px; font-size: 15px; line-height: 20px; }
+  .bpw-more dl { margin: 0; } .bpw-more dl div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--border); font-size: 16px; line-height: 20px; } .bpw-more dt { flex: none; color: var(--text-muted); } .bpw-more dd { margin: 0; text-align: right; font-weight: 650; overflow-wrap: anywhere; }
+  .bpw .bpw-next { width: 100%; min-height: 52px; margin-top: 8px; padding: 6px 14px; border-radius: 26px; background: var(--accent); color: var(--on-accent); font-size: 16px; line-height: 19px; font-weight: 700; } .bpw .bpw-next:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  /* as large as the glass allows */
+  .bpw-big { position: absolute; inset: 0; display: grid; place-items: center; background: #fff; } .bpw-big[hidden] { display: none; } .bpw .bpw-big .bpw-code { width: 208px; height: 208px; margin: 0; }
+</style>
+<main class="bpw" id="bpw"><section class="bpw-roll" tabindex="-1" aria-label="Boarding pass"></section><section class="bpw-big" aria-label="Large code" hidden></section></main>
+<script>
+(() => {
+  const app = document.getElementById('bpw'), roll = app.querySelector('.bpw-roll'), big = app.querySelector('.bpw-big');
+  /* Real QR codes, worked out beforehand: every word is one row of 27 dots, in base 36. They hold an invented name and flight. */
+  const CODE = ['0 13qvwe kdzeq t5m7u t2wmy t42wq kcc5e 13qvwe 2cxs oxy5q na4uk 7fpi4 11kva8 2d7n2 mle38 ujsvg s3sdy mf1mg 46k8 13r5bo kevcq t4v6y t3z5i t2pza kcjnw 13qzi6 0',
+    '0 13r27y kfwxu t6htm t364a t4qm2 kaz5u 13qvwe v7k oylv2 bd898 q0mvw x5heo 320ha on82c wuwa4 p7r7a o7kl4 367s 13sdkk kefjw t6g30 t4wc2 t1jba kb1xo 13rake 0'];
+  const FLIGHT = [
+    { gate: 'B14', time: '10:25', no: 'NW 418', to: 'Gothenburg', from: 'Oslo', off: '10:55', seat: '14C', group: '2' },
+    { gate: '', time: '13:05', no: 'NW 77', to: 'Reykjavik', from: 'Gothenburg', off: '13:35', seat: '3A', group: '1' },
+  ];
+  let at = 0, calm = 0;
+  const say = (t) => { if (!hf.preview) hf.announce(t); };
+  const qr = (i) => { const rows = CODE[i].split(' ').map((w) => parseInt(w, 36).toString(2).padStart(27, '0')); let d = ''; rows.forEach((r, y) => { for (const m of r.matchAll(/1+/g)) d += `M${m.index} ${y}h${m[0].length}v1h-${m[0].length}z`; }); return `<svg viewBox="-1 -1 29 29" aria-hidden="true"><path d="${d}" fill="#000"/></svg>`; };
+  const top = (f) => `<div class="${f.was ? 'is-new' : ''}"><small>${f.was ? 'New gate' : 'Gate'}</small><b class="${f.gate ? '' : 'is-words'}">${f.gate || 'Not yet'}</b></div><div><small>Boarding</small><b>${f.time}</b></div>`;
+  function draw() {
+    const f = FLIGHT[at], o = FLIGHT[1 - at];
+    roll.innerHTML = `<div class="bpw-front"><div class="bpw-top">${top(f)}</div><button class="bpw-code" data-do="big" aria-label="Boarding code for ${f.to}. Make it larger">${qr(at)}</button></div>
+      <div class="bpw-more"><h1>${f.from} to ${f.to}</h1><p>${f.no}, leaves ${f.off}</p><dl><div><dt>Seat</dt><dd>${f.seat}</dd></div><div><dt>Group</dt><dd>${f.group}</dd></div>${f.was ? `<div><dt>Old gate</dt><dd>${f.was}</dd></div>` : ''}<div><dt>Name</dt><dd>Maya Andersson</dd></div><div><dt>Booking</dt><dd>K7Q2MX</dd></div></dl>
+      <button class="bpw-next" data-do="next">${at ? 'First' : 'Next'} flight: ${o.to}</button></div>`;
+  }
+  function large(on, key) { big.hidden = !on; roll.inert = on; big.innerHTML = on ? `<button class="bpw-code" data-do="small" aria-label="Boarding code, large. Make it smaller">${qr(at)}</button>` : ''; if (key) app.querySelector(on ? '.bpw-big button' : '.bpw-roll button').focus(); }
+  app.addEventListener('click', (e) => {
+    const what = e.target.closest('button')?.dataset.do || (!big.hidden && 'small'); if (!what || moved || (e.detail && performance.now() < calm)) return; const key = e.detail === 0; calm = performance.now() + 300;
+    if (what === 'next') { at = 1 - at; draw(); roll.scrollTop = 0; say(`${FLIGHT[at].from} to ${FLIGHT[at].to}, ${FLIGHT[at].gate ? `gate ${FLIGHT[at].gate}` : 'no gate yet'}, boarding ${FLIGHT[at].time}`); if (key) roll.querySelector('button').focus(); }
+    else large(what === 'big', key);
+  });
+  /* The gate changes once while the pass is open. Only the top line is redrawn, so the code stays under the scanner */
+  let left = 12; const clock = setInterval(() => {
+    if (hf.paused || --left) return; clearInterval(clock); const f = FLIGHT[0]; f.was = f.gate; f.gate = 'C3';
+    if (at === 0) { roll.querySelector('.bpw-top').innerHTML = top(f); roll.querySelector('dl div:nth-child(2)').insertAdjacentHTML('afterend', `<div><dt>Old gate</dt><dd>${f.was}</dd></div>`); }
+    navigator.userActivation?.hasBeenActive && navigator.vibrate?.([120, 80, 120]); say('New gate: C3. It was B14.');
+  }, 1000);
+  const by = (d) => { if (big.hidden) roll.scrollTo({ top: roll.scrollTop + d, behavior: hf.reducedMotion || Math.abs(d) < 60 ? 'auto' : 'smooth' }); };
+  addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); if (big.hidden) roll.scrollTop += e.deltaY; }, { passive: false });
+  addEventListener('keydown', (e) => { const d = { ArrowDown: 70, ArrowUp: -70, PageDown: 200, PageUp: -200, Home: -999, End: 999 }[e.key]; if (d) { e.preventDefault(); by(d); } if (e.key === 'Escape') { if (!big.hidden) large(false, true); else by(-999); } });
+  let g = null, moved = false;
+  roll.addEventListener('pointerdown', (e) => { moved = false; g = { y: e.clientY, s: roll.scrollTop, mouse: e.pointerType === 'mouse' }; });
+  addEventListener('pointermove', (e) => { if (!g) return; const d = e.clientY - g.y; if (Math.abs(d) > 7) moved = true; if (moved && g.mouse) roll.scrollTop = g.s - d; });
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { g = null; setTimeout(() => { moved = false; }, 0); });
+  draw();
+  if (hf.preview) { clearInterval(clock); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

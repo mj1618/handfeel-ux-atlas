@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR code to pay on terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* What is not on the screen: the customer's phone. */
+  .stand-in { padding: 10px 16px 22px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); }
+  .stand-in p { margin: 0 0 8px; font-size: 14px; line-height: 20px; }
+  .stand-in div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stand-in button { min-height: 48px; padding: 4px 6px; border: 2px dashed var(--text-muted); border-radius: 10px; background: var(--surface); font-size: 14px; line-height: 18px; font-weight: 600; cursor: pointer; }
+  .stand-in button[aria-pressed=true] { border: 2px solid var(--text); background: var(--text); color: var(--bg); }
+  .stand-in button:disabled { border-color: var(--border); color: var(--text-muted); cursor: default; }
+  .stand-in label { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 4px; font-size: 14px; font-weight: 600; cursor: pointer; } .stand-in input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .qpt { min-height: 0; height: 100%; display: flex; flex-direction: column; align-items: center; padding: 34px 20px 18px; overflow: auto; text-align: center; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .qpt h1 { margin: 0; font-size: 26px; line-height: 32px; font-weight: 700; text-wrap: balance; } .qpt h1:focus { outline: 0; }
+  .qpt-sum { font-size: 52px; line-height: 60px; font-weight: 750; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .qpt p { margin: 8px 0 0; font-size: 18px; line-height: 25px; text-wrap: balance; }
+  /* Always black on white with a white edge, in every theme: cameras need it. */
+  .qpt-code { width: min(300px, 100%); margin: 12px 0 0; padding: 18px; border-radius: 16px; background: #fff; box-shadow: var(--shadow); } .qpt-code svg { display: block; width: 100%; }
+  .qpt-time { width: min(300px, 100%); margin-top: 14px; } .qpt-time b { font-size: 18px; line-height: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .qpt-time i { display: block; height: 6px; margin-top: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; } .qpt-time i::before { content: ""; display: block; height: 100%; width: calc(var(--left) * 100%); border-radius: 3px; background: var(--accent); }
+  .qpt-time.is-low b { color: var(--bad); } .qpt-time.is-low i::before { background: var(--bad); }
+  .qpt-mark { width: 168px; height: 168px; margin: 30px 0 22px; fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .qpt-turn { transform-origin: 60px 60px; animation: qpt-turn 1.2s linear infinite; } @keyframes qpt-turn { to { transform: rotate(360deg); } }
+  .qpt-foot { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; width: 100%; margin-top: auto; padding-top: 14px; }
+  .qpt-foot button { min-height: 60px; padding: 6px 10px; border: 0; border-radius: 16px; background: var(--surface-2); font-size: 18px; line-height: 23px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+  .qpt-foot button.is-main { background: var(--accent); color: var(--on-accent); } .qpt-foot button:active { filter: brightness(.92); }
+  .qpt[data-at=paid] { background: var(--good); color: var(--bg); } .qpt[data-at=paid] button { background: var(--bg); color: var(--text); } .qpt[data-at=paid] button:focus-visible { outline-color: var(--bg); }
+  @media (prefers-reduced-motion: reduce) { .qpt-turn { animation: none; } }
+</style>
+<main class="qpt" id="qpt"></main>
+<script>
+(() => {
+  const root = document.getElementById('qpt'), SUM = '$18.40', LIFE = 300;
+  let at = '', left = LIFE, tick = 0, swapped = -1e9, turn = 0, started = false;
+
+  /* A real QR code: version 3, level M, byte mode, up to 42 characters. Returns rows of 0 and 1. */
+  function qr(text) {
+    const N = 29, DATA = 44, EC = 26, bytes = [...new TextEncoder().encode(text)];
+    if (bytes.length > 42) throw new Error('Too long for this size of code');
+    let bits = '0100' + bytes.length.toString(2).padStart(8, '0') + bytes.map((b) => b.toString(2).padStart(8, '0')).join('') + '0000';
+    bits = bits.padEnd(Math.ceil(bits.length / 8) * 8, '0').slice(0, DATA * 8);
+    const words = bits.match(/.{8}/g).map((b) => parseInt(b, 2));
+    for (let p = 0xec; words.length < DATA; p ^= 0xec ^ 0x11) words.push(p);
+    const mul = (a, b) => { let r = 0; for (; b; b >>= 1) { if (b & 1) r ^= a; a = (a << 1) ^ (a & 128 ? 0x11d : 0); } return r; };
+    let gen = [1], root2 = 1;
+    for (let i = 0; i < EC; i++) { const next = [...gen, 0]; gen.forEach((g, k) => { next[k + 1] ^= mul(g, root2); }); gen = next; root2 = mul(root2, 2); }
+    const rest = [...words, ...Array(EC).fill(0)];
+    for (let i = 0; i < DATA; i++) { const f = rest[i]; if (f) gen.forEach((g, k) => { rest[i + k] ^= mul(g, f); }); }
+    const all = [...words, ...rest.slice(DATA)];
+    const m = Array.from({ length: N }, () => Array(N).fill(0)), fixed = m.map((r) => r.slice());
+    const set = (x, y, v) => { if (x >= 0 && y >= 0 && x < N && y < N) { m[y][x] = +v; fixed[y][x] = 1; } };
+    for (let i = 0; i < N; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    [[3, 3], [N - 4, 3], [3, N - 4]].forEach(([cx, cy]) => { for (let dy = -4; dy < 5; dy++) for (let dx = -4; dx < 5; dx++) { const d = Math.max(Math.abs(dx), Math.abs(dy)); set(cx + dx, cy + dy, d !== 2 && d !== 4); } });
+    for (let dy = -2; dy < 3; dy++) for (let dx = -2; dx < 3; dx++) set(22 + dx, 22 + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+    let bch = 0; /* level M, mask 0 */ const f = ((0 << 10) | bch) ^ 0x5412, bit = (i) => (f >> i) & 1;
+    for (let i = 0; i < 6; i++) set(8, i, bit(i)); set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+    for (let i = 0; i < 8; i++) set(N - 1 - i, 8, bit(i)); for (let i = 8; i < 15; i++) set(8, N - 15 + i, bit(i)); set(8, N - 8, 1);
+    let n = 0;
+    for (let right = N - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let v = 0; v < N; v++) for (let j = 0; j < 2; j++) {
+        const x = right - j, y = ((right + 1) & 2) === 0 ? N - 1 - v : v;
+        if (fixed[y][x]) continue;
+        const b = n < all.length * 8 ? (all[n >> 3] >> (7 - (n & 7))) & 1 : 0; n++;
+        m[y][x] = b ^ ((x + y) % 2 === 0 ? 1 : 0);
+      }
+    }
+    return m;
+  }
+  const draw = (text) => `<svg viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR code to pay ${SUM}"><path fill="#000" d="${qr(text).map((r, y) => r.map((v, x) => v ? `M${x} ${y}h1v1h-1z` : '').join('')).join('')}"/></svg>`;
+  const mark = (d) => `<svg class="qpt-mark" viewBox="0 0 120 120" aria-hidden="true">${d}</svg>`;
+  const PHONE = '<rect x="42" y="30" width="36" height="60" rx="7"/><path d="M56 82h8"/>';
+  const VIEW = {
+    code: () => ['Scan to pay', `<div class="qpt-code">${draw(`https://pay.example/t/7F3K${turn}?a=18.40`)}</div><div class="qpt-time"><b></b><i></i></div><p>Use your phone camera or bank app</p>`, [['Cancel', 'cancel'], ['Pay by card', 'card']]],
+    phone: () => ['Finish on your phone', `${mark('<circle cx="60" cy="60" r="54" opacity=".2"/><path class="qpt-turn" d="M60 6a54 54 0 0 1 54 54"/>' + PHONE)}<p>The code was scanned. Check the amount on your phone and press Pay.</p>`, [['Show the code again', 'code']]],
+    paid: () => ['Paid', `${mark('<circle cx="60" cy="60" r="54"/><path d="m36 62 17 17 32-36" stroke-width="9"/>')}<p>Thank you</p>`, [['Next customer', 'new', 1]]],
+    late: () => ['This code has run out', `${mark('<circle cx="60" cy="60" r="54"/><path d="M60 30v32l20 12"/>')}<p>You have not been charged.</p>`, [['Pay by card', 'card'], ['Show a new code', 'new', 1]]],
+    card: () => ['Hold your card here', `${mark('<rect x="16" y="34" width="88" height="56" rx="8"/><path d="M16 52h88M28 76h20"/>')}<p>Or go back and scan the code.</p>`, [['Back to the code', 'code', 1]]],
+    off: () => ['Cancelled', `${mark('<circle cx="60" cy="60" r="54"/><path d="M42 42l36 36M78 42 42 78"/>')}<p>You have not been charged.</p>`, [['Start again', 'new', 1]]]
+  };
+  function clock() {
+    const t = root.querySelector('.qpt-time'); if (!t) return;
+    t.querySelector('b').textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} left`;
+    t.style.setProperty('--left', left / LIFE); t.classList.toggle('is-low', left <= 30);
+  }
+  function show(next) {
+    at = next; swapped = performance.now(); root.dataset.at = at;
+    const [h, body, b] = VIEW[at]();
+    root.innerHTML = `<h1 tabindex="-1">${h}</h1><div class="qpt-sum">${SUM}</div>${body}<div class="qpt-foot">${b.map(([t, a, main]) => `<button type="button" data-a="${a}"${main ? ' class="is-main"' : ''}>${t}</button>`).join('')}</div>`;
+    clock(); clearInterval(tick);
+    /* The time runs on while the customer looks for a card or pays on the phone. */
+    if (at === 'code' || at === 'card') tick = setInterval(() => { left--; clock(); if (left === 60 || left === 30) hf.announce(`${left} seconds left`); if (left <= 0) show('late'); }, 1000);
+    if (started) { hf.announce(`${h}, ${SUM}`); if (!hf.preview) root.querySelector('h1').focus({ preventScroll: true }); }
+    started = true; root.dispatchEvent(new CustomEvent('qpt-at', { detail: at }));
+  }
+  function act(a) { if (a === 'new') { left = LIFE; turn = (turn + 1) % 10; show('code'); } else if (a === 'cancel') show('off'); else show(a); }
+  root.addEventListener('click', (e) => { const a = e.target.closest('button')?.dataset.a; if (a && !(e.detail && performance.now() - swapped < 350)) act(a); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (at === 'code') act('cancel'); else if (at === 'card' || at === 'phone') act('code'); } });
+  /* The payment service reports here: "phone" (scanned), "paid", or "soon" to jump to the last seconds. */
+  root.addEventListener('qpt-news', (e) => { if (e.detail === 'soon') { if (at !== 'code') { turn = (turn + 1) % 10; show('code'); } left = 11; clock(); } else show(e.detail); });
+  left = 272; show('code');
+  if (hf.preview && !hf.reducedMotion) {
+    const seq = [['code', 5200], ['phone', 2600], ['paid', 2400]]; let i = 0, t = 0;
+    const run = () => { clearTimeout(t); t = setTimeout(() => { i = (i + 1) % 3; if (!i) left = 272; show(seq[i][0]); run(); }, seq[i][1]); };
+    hf.on('pause', () => { clearTimeout(t); clearInterval(tick); }); hf.on('resume', () => { show(seq[i][0]); run(); }); if (!hf.paused) run();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+<aside class="stand-in" aria-label="Stand-in for the customer's phone">
+  <p>The customer’s phone, for trying it here</p>
+  <div><button type="button" data-n="phone">Phone scans it</button><button type="button" data-n="paid">Payment goes through</button><button type="button" data-n="soon">Time nearly up</button></div>
+</aside>
+<script>
+  { const scr = document.getElementById('qpt'), box = document.querySelector('.stand-in'), scan = box.querySelector('[data-n=phone]'), pay = box.querySelector('[data-n=paid]');
+    box.onclick = (e) => { const n = e.target.dataset?.n; if (n) scr.dispatchEvent(new CustomEvent('qpt-news', { detail: n })); };
+    const sync = (at) => { scan.disabled = at !== 'code'; pay.disabled = at !== 'phone' && at !== 'card'; }; scr.addEventListener('qpt-at', (e) => sync(e.detail)); sync('code'); }
+</script>
+</body>
+</html>

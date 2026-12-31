@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch map</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .wmp { position: fixed; inset: 0; overflow: hidden; background: var(--surface-2); color: var(--text); font: 16px/1.2 var(--font-ui); user-select: none; -webkit-user-select: none; }
+  .wmp [hidden] { display: none !important; } .wmp button { border: 0; margin: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; } .wmp button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .wmp-map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; } .wmp-map:focus, .wmp-map:focus-visible { outline: 0; } .wmp:has(.wmp-map:focus-visible)::after { content: ""; position: absolute; inset: 0; border: 3px solid var(--accent); border-radius: 30px; pointer-events: none; }
+  .land { fill: var(--surface); } .park { fill: color-mix(in oklab, var(--good) 26%, var(--surface)); } .water { fill: none; stroke: color-mix(in oklab, var(--c1) 45%, var(--surface)); stroke-linecap: round; } .block { fill: var(--surface-2); }
+  .case { fill: none; stroke: color-mix(in oklab, var(--text) 40%, var(--surface)); stroke-linejoin: round; stroke-linecap: round; } .road { fill: none; stroke: color-mix(in oklab, var(--text) 16%, var(--surface)); stroke-linejoin: round; stroke-linecap: round; }
+  .wmp-map text { fill: var(--text); stroke: var(--surface); paint-order: stroke; stroke-linejoin: round; font-weight: 650; text-anchor: middle; }
+  .route { fill: none; stroke: var(--accent); stroke-linejoin: round; stroke-linecap: round; } .trail { fill: none; stroke: var(--accent); stroke-linecap: round; }
+  .me { fill: var(--accent); stroke: var(--surface); } .cone { fill: var(--accent); opacity: .3; } .pin { fill: var(--text); stroke: var(--surface); }
+
+  .wmp-scale { position: absolute; left: 50%; top: 9px; transform: translateX(-50%); padding: 1px 7px 4px; font-size: 14px; line-height: 17px; font-weight: 700; text-align: center; border-radius: 6px; background: color-mix(in oklab, var(--bg) 82%, transparent); pointer-events: none; } .wmp-scale i { display: block; height: 5px; border: solid var(--text); border-width: 0 2px 2px; }
+  .wmp-note { position: absolute; left: 50%; top: 40px; transform: translateX(-50%); padding: 3px 9px 4px; white-space: nowrap; font-size: 14px; line-height: 17px; font-weight: 700; border-radius: 8px; background: var(--text); color: var(--bg); pointer-events: none; }
+  .wmp-bar { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; justify-content: space-between; gap: 6px; pointer-events: none; } .wmp-bar button { pointer-events: auto; height: 44px; border-radius: 22px; background: var(--bg); box-shadow: 0 0 0 1px var(--border), 0 2px 6px rgb(0 0 0 / .25); font-weight: 700; }
+  .wmp .wmp-me { width: 44px; display: grid; place-items: center; color: var(--accent); } .wmp .wmp-me.is-away { width: auto; display: flex; align-items: center; gap: 6px; padding: 0 14px 0 11px; background: var(--accent); color: var(--on-accent); } .wmp .wmp-me.is-away:focus-visible { outline-color: var(--on-accent); }
+  .wmp .wmp-more { padding: 0 15px; }
+  .wmp-list { position: absolute; inset: 0; padding: 12px 10px 9px; display: flex; flex-direction: column; gap: 6px; background: var(--bg); } .wmp-list h1 { margin: 0; padding: 0 8px; font-size: 18px; line-height: 24px; } .wmp .wmp-list button { flex: 1; padding: 0 14px; border-radius: 18px; background: var(--surface-2); text-align: left; font-size: 17px; line-height: 20px; font-weight: 650; } .wmp-list small { display: block; font-size: 14px; line-height: 17px; font-weight: 500; } .wmp .wmp-list [aria-checked=true] { background: var(--accent); color: var(--on-accent); } .wmp .wmp-list [aria-checked=true]:focus-visible { outline-color: var(--on-accent); }
+</style>
+<main class="wmp" id="wmp">
+  <svg class="wmp-map" tabindex="0" role="application" aria-label="Map. Up and Down zoom, Left and Right move"></svg>
+  <div class="wmp-scale"><span></span><i></i></div>
+  <div class="wmp-note" hidden>End of saved map</div>
+  <div class="wmp-bar"><button class="wmp-me"></button><button class="wmp-more" aria-haspopup="true"></button></div>
+  <div class="wmp-list" role="radiogroup" aria-label="Show on the map" hidden></div>
+</main>
+<script>
+(() => {
+  const root = document.getElementById('wmp'), q = (s) => root.querySelector(s), svg = q('.wmp-map'), me = q('.wmp-me'), more = q('.wmp-more'), list = q('.wmp-list');
+  /* One unit is one metre. The town is 1200 by 1200 m: that is the part saved on the watch. */
+  const SIZE = 1200;
+  const STREETS = [['Station Road', 'M0 330H1200', 1], ['Mill Street', 'M330 0V560L380 760V1200', 1], ['Park Lane', 'M0 760H380L620 800L1200 760', 1], ['High Street', 'M700 0V330L680 560V1200', 1], ['', 'M0 560H330L680 560H1200', 0], ['', 'M120 330V1200M540 0V560M900 0V760M1040 330V1200M120 170H540M700 170H1200M380 980H1200M0 980H380M530 790V1200M860 780V1200M210 330V560M440 330V560M790 330V560', 0]];
+  const LABELS = [['Station Road', 210, 330, 0], ['Station Road', 1000, 330, 0], ['High Street', 690, 450, -88], ['High Street', 680, 900, -90], ['Mill Street', 330, 230, -90], ['Mill Street', 380, 1080, -90], ['Park Lane', 210, 760, 0], ['Park Lane', 960, 779, -4], ['City Park', 510, 672, 0, 1], ['Harbour', 1100, 80, 0, 1]];
+  /* the way walked: from home, along the park, to the station */
+  const WAY = [[120, 1080], [120, 980], [380, 980], [380, 760], [330, 560], [330, 330], [540, 330], [700, 330], [900, 330], [900, 170]];
+  const lens = WAY.slice(1).map((p, i) => Math.hypot(p[0] - WAY[i][0], p[1] - WAY[i][1])), total = lens.reduce((a, b) => a + b);
+  const at = (d) => { let i = 0; while (i < lens.length - 1 && d > lens[i]) d -= lens[i++]; const a = WAY[i], b = WAY[i + 1], k = Math.min(1, d / lens[i]); return { x: a[0] + (b[0] - a[0]) * k, y: a[1] + (b[1] - a[1]) * k, i, turn: Math.atan2(b[0] - a[0], a[1] - b[1]) * 180 / Math.PI }; };
+  const pts = (l) => 'M' + l.map((p) => p.map(Math.round).join(' ')).join('L');
+  svg.innerHTML = `<rect class="land" width="${SIZE}" height="${SIZE}"/><path class="park" d="M352 580H660V782L620 782L395 742z"/>
+    <path class="water" stroke-width="90" d="M960 -40C980 60 1090 90 1240 70"/>
+    ${[[140, 350, 55, 60], [230, 350, 85, 70], [230, 460, 85, 80], [355, 350, 70, 90], [460, 350, 65, 190], [560, 350, 105, 120], [560, 490, 100, 55], [715, 350, 60, 80], [810, 350, 75, 190], [920, 350, 100, 130], [140, 190, 170, 120], [350, 190, 170, 120], [350, 20, 170, 130], [720, 190, 160, 120], [720, 20, 160, 130], [140, 580, 180, 160], [140, 790, 220, 170], [20, 580, 85, 160], [700, 580, 180, 90], [920, 580, 100, 150], [400, 820, 110, 140], [550, 820, 110, 140], [700, 820, 140, 140], [880, 820, 140, 140], [140, 1000, 220, 90], [400, 1000, 110, 90], [560, 190, 125, 120], [920, 190, 180, 120], [1060, 350, 120, 190]].map(([x, y, w, h]) => `<rect class="block" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`).join('')}
+    ${STREETS.map(([, d, big]) => `<path class="case" d="${d}" stroke-width="${big ? 25 : 16}"/>`).join('')}${STREETS.map(([, d, big]) => `<path class="road" d="${d}" stroke-width="${big ? 21 : 12}"/>`).join('')}
+    <path class="route"/><path class="trail"/><g class="names"></g><g class="goal"><circle class="pin"/></g><g class="who"><path class="cone" d="M0 0L-15 -34A38 38 0 0 1 15 -34z"/><circle class="me" r="9.5" stroke-width="3.5"/></g>`;
+  const route = q('.route'), trail = q('.trail'), names = q('.names'), who = q('.who'), goal = q('.goal');
+  const SHOW = [['route', 'Route', 'Way to the station'], ['trail', 'My trail', 'Where I came from'], ['none', 'Only me', 'A clean map']];
+  const MIN = .2, MAX = 1.3;                         /* pixels for one metre */
+  let gone = 860, zoom = .5, x = 0, y = 0, follow = true, show = 'route', keys = false, glide = null;
+  const W = () => root.clientWidth, H = () => root.clientHeight, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  let lastNames = '';
+  function draw() {
+    const p = at(gone); if (follow && !glide) { x = p.x; y = p.y; }
+    if (glide) { const k = Math.min(1, (performance.now() - glide.t) / 280), e = 1 - (1 - k) ** 3; x = glide.x + (p.x - glide.x) * e; y = glide.y + (p.y - glide.y) * e; if (k >= 1) glide = null; }
+    const w = W() / zoom, h = H() / zoom, s = 1 / zoom; svg.setAttribute('viewBox', `${(x - w / 2).toFixed(1)} ${(y - h / 2).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+    who.setAttribute('transform', `translate(${p.x} ${p.y}) scale(${s}) rotate(${p.turn})`);
+    const end = WAY[WAY.length - 1]; route.style.display = show === 'route' ? '' : 'none'; trail.style.display = show === 'trail' ? '' : 'none'; goal.style.display = show === 'route' ? '' : 'none';
+    route.setAttribute('d', pts([[p.x, p.y], ...WAY.slice(p.i + 1)])); route.setAttribute('stroke-width', 7 * s);
+    trail.setAttribute('d', pts([...WAY.slice(0, p.i + 1), [p.x, p.y]])); trail.setAttribute('stroke-width', 7 * s); trail.setAttribute('stroke-dasharray', `.1 ${12 * s}`);
+    goal.setAttribute('transform', `translate(${end}) scale(${s})`); goal.innerHTML = '<path class="pin" stroke-width="2.5" d="M0 0C-4 -9 -13 -14 -13 -24A13 13 0 0 1 13 -24C13 -14 4 -9 0 0z"/><circle cy="-24" r="4.5" fill="var(--surface)"/>';
+    /* names keep their size on the screen, and small maps show fewer */
+    const key = zoom.toFixed(3); if (key !== lastNames) { lastNames = key; names.innerHTML = LABELS.filter((l, i) => zoom > .4 || [0, 5, 7, 8].includes(i)).map(([t, a, b, r, big]) => `<text transform="translate(${a} ${b}) rotate(${r})" dy=".35em" font-size="${(big ? 15 : 14) * s}" stroke-width="${4 * s}">${t}</text>`).join('')
+;
+      const m = [50, 100, 200, 500].reduce((a, b) => Math.abs(b * zoom - 56) < Math.abs(a * zoom - 56) ? b : a); q('.wmp-scale span').textContent = `${m} m`; q('.wmp-scale i').style.width = `${m * zoom}px`; }
+    q('.wmp-note').hidden = follow || (x - w / 2 > -w * .3 && x + w / 2 < SIZE + w * .3 && y - h / 2 > -h * .3 && y + h / 2 < SIZE + h * .3);
+    const away = !follow; if (away !== me.away) { me.away = away; me.classList.toggle('is-away', away); me.setAttribute('aria-label', away ? 'Back to me' : 'The map follows me'); me.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 3L3 10.5l7.5 3L13.5 21z"/></svg>${away ? 'Me' : ''}`; }
+    if (away) me.firstChild.style.transform = `rotate(${(Math.atan2(p.x - x, y - p.y) * 180 / Math.PI - 45).toFixed(0)}deg)`;   /* points to where I am */
+  }
+  function word() { more.textContent = SHOW.find((s) => s[0] === show)[1]; more.setAttribute('aria-label', `On the map: ${more.textContent}. Change`); }
+  const pan = (dx, dy) => { follow = false; glide = null; x = clamp(x - dx / zoom, 0, SIZE); y = clamp(y - dy / zoom, 0, SIZE); draw(); };
+  /* The crown keeps the middle where it is. A double tap keeps the spot under the finger. */
+  function scale(k, px = W() / 2, py = H() / 2) { const was = zoom; zoom = clamp(zoom * k, MIN, MAX); if (follow && px === W() / 2) return draw(); const ox = px - W() / 2, oy = py - H() / 2; follow = false; x = clamp(x + ox / was - ox / zoom, 0, SIZE); y = clamp(y + oy / was - oy / zoom, 0, SIZE); draw(); }
+  function back() { if (follow) return; follow = true; glide = hf.reducedMotion ? null : { t: performance.now(), x, y }; hf.announce('Back to you'); frame(); }
+  const frame = () => { draw(); if (glide) requestAnimationFrame(frame); };
+  function open() { list.innerHTML = `<h1>Show</h1>${SHOW.map(([k, n, d]) => `<button role="radio" aria-checked="${k === show}" data-k="${k}">${n}<small>${d}</small></button>`).join('')}`; list.hidden = false; if (keys) q('[aria-checked=true]').focus({ preventScroll: true }); }
+  function shut(k) { if (k) show = k; list.hidden = true; word(); draw(); if (k) hf.announce(`Map shows: ${more.textContent}`); if (keys) more.focus({ preventScroll: true }); }
+
+  const on = new Map(); let tap = null, spread = 0;
+  svg.addEventListener('pointerdown', (e) => { if (e.button) return; svg.setPointerCapture(e.pointerId); on.set(e.pointerId, [e.clientX, e.clientY]); if (on.size === 1) svg.from = [e.clientX, e.clientY, false]; else spread = 0; });
+  svg.addEventListener('pointermove', (e) => {
+    const was = on.get(e.pointerId); if (!was) return; on.set(e.pointerId, [e.clientX, e.clientY]);
+    if (on.size > 1) { const [a, b] = [...on.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (spread) scale(d / spread, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); spread = d; svg.from[2] = true; return; }
+    if (!svg.from[2] && Math.hypot(e.clientX - svg.from[0], e.clientY - svg.from[1]) < 6) return; if (!svg.from[2]) { svg.from[2] = true; pan(e.clientX - svg.from[0], e.clientY - svg.from[1]); } else pan(e.clientX - was[0], e.clientY - was[1]);
+  });
+  const lift = (e) => { if (!on.delete(e.pointerId) || on.size || e.type !== 'pointerup' || svg.from[2]) return; const now = performance.now(); if (tap && now - tap.t < 350 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 30) { tap = null; scale(1.7, e.clientX, e.clientY); } else tap = { t: now, x: e.clientX, y: e.clientY }; };
+  svg.addEventListener('pointerup', lift); svg.addEventListener('pointercancel', lift);
+  me.addEventListener('click', back); more.addEventListener('click', open); list.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) shut(b.dataset.k); });
+  addEventListener('pointerdown', () => { keys = false; }, true);
+  addEventListener('wheel', (e) => { e.preventDefault(); if (list.hidden) scale(Math.exp(-clamp(e.deltaY, -60, 60) * .0045)); }, { passive: false });
+  let told; const tell = () => { clearTimeout(told); told = setTimeout(() => hf.announce(`Scale ${q('.wmp-scale span').textContent}`), 500); };
+  addEventListener('keydown', (e) => {
+    keys = true; const v = { ArrowDown: 1, ArrowUp: -1 }[e.key], h = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (e.key === 'Escape') { if (!list.hidden) shut(); else back(); return; } if (!v && !h) return; e.preventDefault();
+    if (!list.hidden) { const b = [...list.querySelectorAll('button')], i = b.indexOf(document.activeElement); b[clamp(i + (v || h), 0, b.length - 1)].focus({ preventScroll: true }); }
+    else if (h) pan(-h * 40, 0); else if (e.shiftKey) pan(0, -v * 40); else { scale(v < 0 ? 1.2 : 1 / 1.2); tell(); }
+  });
+  /* walking, a little faster than life; at the station it starts again */
+  setInterval(() => { if (hf.paused) return; gone += hf.preview ? 1.1 : .35; if (gone > total) gone = 300; if (list.hidden) draw(); }, 100);
+  addEventListener('resize', draw); word(); draw();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

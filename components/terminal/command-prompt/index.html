@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command prompt</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface-2); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .try button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; cursor: pointer; }
+  .try button:hover { border-color: var(--text-muted); } .try button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .try .gap { width: 14px; } [data-preview] .try { display: none; } @media (max-width: 600px) { .try { padding: 8px 12px; } .try button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cpr { flex: 1; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--bg); color: var(--text); font: 17px/28px var(--font-mono); font-variant-ligatures: none; }
+  .cpr-old { margin-bottom: 14px; } .cpr-out { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-muted); }
+  .cpr-p { display: flex; flex-wrap: wrap; column-gap: 1ch; }
+  .cpr-seg { display: flex; gap: 2ch; min-width: 0; max-width: 100%; white-space: pre; } .cpr-seg > * { min-width: 0; max-width: 34ch; overflow: hidden; text-overflow: ellipsis; }
+  .cpr-dir { color: var(--accent); font-weight: 700; } .cpr-br { color: var(--good); } .cpr-took { color: var(--text-muted); } .cpr-bad { color: var(--bad); font-weight: 700; } .cpr-live { padding: 0 1ch; background: var(--warn); color: var(--bg); font-weight: 700; }
+  .cpr-sign { flex: none; color: var(--accent); font-weight: 700; } .cpr-p.is-bad .cpr-sign { color: var(--bad); }
+  .cpr-cmd { flex: 1 1 12ch; min-width: 0; overflow-wrap: anywhere; } .cpr-cmd input { display: block; width: 100%; height: 28px; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; caret-color: var(--accent); }
+  .cpr[data-way=two] .cpr-seg { flex: 0 0 100%; }
+  .cpr[data-way=right] .cpr-p { flex-wrap: nowrap; } .cpr[data-way=right] .cpr-rest { order: 9; }
+  .cpr[data-short=on] .cpr-old .cpr-seg { display: none; }
+  @media (max-width: 600px) { .cpr { padding: 14px 12px; font-size: 14px; } .cpr-seg > * { max-width: 20ch; } }
+</style>
+<main class="cpr" id="cpr" data-way="one"><div id="log"></div><div class="cpr-p" id="now"><span class="cpr-seg" id="seg"></span><span class="cpr-seg cpr-rest" id="rest"></span><span class="cpr-sign" aria-hidden="true">❯</span><span class="cpr-cmd"><input id="in" aria-label="Command" autocomplete="off" autocapitalize="off" spellcheck="false"></span></div></main>
+<!-- handfeel:component:end -->
+<div class="try"><span>Prompt</span> <button data-way="one">One line</button><button data-way="two">Two lines</button><button data-way="right">Details at the right</button><span class="gap"></span><button id="short" aria-pressed="false">Shorten old prompts</button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), input = $('in'), root = $('cpr'), esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const DIRS = { '~': ['letters', 'photos', 'shop'], '~/letters': [], '~/photos': ['2026'], '~/photos/2026': [], '~/shop': ['images', 'pages'], '~/shop/pages': [], '~/shop/images': ['products'], '~/shop/images/products': ['winter-sale'], '~/shop/images/products/winter-sale': [] };
+  const LONG = 'price-list-for-featherstonehaugh-wojciechowska-and-partners', FILES = { '~/shop': ['prices.csv', 'readme.txt'] };
+  const s = { dir: '~/shop', branch: 'main', changed: 0, code: 0, took: 0 }, past = []; let way = 'one', at = -1, job = null;
+  const inShop = () => s.dir.startsWith('~/shop');
+  /* A deep folder keeps its start and its last two names. The full one is in the tooltip and behind pwd. */
+  const short = (d) => { const p = d.split('/'); return p.length > 4 ? [p[0], p[1], '…', p.at(-1)].join('/') : d; };
+  /* Only what matters now: a branch only in a project, a number only after a failure, a time only when it was long. */
+  function parts(typed = '') {
+    const rest = [];
+    if (inShop()) rest.push(`<span class="cpr-br" title="Branch ${s.branch}">${s.branch}</span>`); if (inShop() && s.changed) rest.push(`<span class="cpr-br">${s.changed} changed</span>`);
+    if (s.code) rest.push(`<span class="cpr-bad">${s.code === 130 ? 'stopped' : `failed (${s.code})`}</span>`); if (s.took > 2) rest.push(`<span class="cpr-took">took ${s.took} s</span>`);
+    if (/^\s*deploy\b/.test(typed)) rest.push('<span class="cpr-live">live shop</span>');
+    return [`<span class="cpr-dir" title="${s.dir}">${short(s.dir)}</span>`, rest.join('')];
+  }
+  function draw() {
+    const [a, b] = parts(input.value); if ($('seg').innerHTML !== a) $('seg').innerHTML = a; if ($('rest').innerHTML !== b) $('rest').innerHTML = b; $('rest').hidden = !b; $('now').hidden = !!job; $('now').classList.toggle('is-bad', !!s.code);
+    input.setAttribute('aria-label', `Command, in ${s.dir}${inShop() ? `, branch ${s.branch}` : ''}${s.code ? ', the last command failed' : ''}`); root.scrollTop = root.scrollHeight;
+  }
+  function exec(line) {
+    const [c, ...r] = line.split(/\s+/), arg = r.join(' '), ok = (out = '') => ({ out }), bad = (out, code = 1) => ({ out, code });
+    if (c === 'help') return ok('cd photos        go to a folder, cd .. goes back\nls               what is in here\nedit prices.csv  change a file\ngit commit       keep the changes\ngit switch main  change the branch, git branch lists them\nnpm test         runs the tests, one fails\nnpm run build    takes 4 seconds\ndeploy           puts the shop live\nclear            empties the screen');
+    if (c === 'pwd') return ok(s.dir.replace('~', '/home/priya')); if (c === 'clear') { $('log').innerHTML = ''; return null; }
+    if (c === 'ls') return ok([...DIRS[s.dir].map((d) => d + '/'), ...(FILES[s.dir] || [])].join('   ') || 'This folder is empty.');
+    if (c === 'cd') { let d = s.dir; for (const p of (arg || '~').replace(/\/$/, '').split('/')) d = p === '~' ? '~' : p === '..' ? d.split('/').slice(0, -1).join('/') || '~' : p === '.' ? d : d + '/' + p; if (!DIRS[d]) return bad(`There is no folder "${arg}" here.${DIRS[s.dir].length ? ` There is: ${DIRS[s.dir].join(', ')}` : ''}`); s.dir = d; return ok(); }
+    if (['git', 'npm', 'deploy', 'edit'].includes(c) && !inShop()) return bad('This works only in the shop folder. Type cd ~/shop');
+    if (c === 'edit') { if (!arg) return bad('Which file? For example: edit prices.csv'); s.changed++; return ok(`${arg} is changed.`); }
+    if (c === 'git') { const [g, b] = r; if (g === 'commit') { const n = s.changed; s.changed = 0; return n ? ok(`Kept ${n} ${n === 1 ? 'change' : 'changes'}.`) : bad('Nothing has changed.'); } if (g === 'branch') return ok(['main', 'new-prices', LONG].map((x) => (x === s.branch ? '* ' : '  ') + x).join('\n')); if (g === 'switch') { if (!['main', 'new-prices', LONG].includes(b)) return bad(`There is no branch "${b || ''}". Type git branch to see them.`); s.branch = b; return ok(); } return ok(`On ${s.branch}. ${s.changed || 'No'} ${s.changed === 1 ? 'file' : 'files'} changed.`); }
+    if (line === 'npm test') return bad('47 passed, 1 failed: prices have two decimals'); if (line === 'npm run build') return { out: 'Built 12 pages.', took: 4 }; if (c === 'deploy') return { out: 'The shop is live with version 84.', took: 3 };
+    return bad(`There is no command "${c}". Type help to see what works here.`, 127);
+  }
+  function add(line) { const [a, b] = parts(line), d = document.createElement('div'); d.className = 'cpr-old'; d.innerHTML = `<div class="cpr-p${s.code ? ' is-bad' : ''}"><span class="cpr-seg">${a}</span>${b ? `<span class="cpr-seg cpr-rest">${b}</span>` : ''}<span class="cpr-sign">❯</span><span class="cpr-cmd">${esc(line)}</span></div><div class="cpr-out"></div>`; $('log').append(d); return d.lastChild; }
+  function finish(o, r) { o.textContent = r.out; s.code = r.code || 0; s.took = r.took || 0; job = null; draw(); if (!hf.preview) hf.announce(r.out || `In ${s.dir}`); }
+  function run(line, now) {
+    line = line.trim(); at = -1; input.value = ''; if (!line) { s.code = 0; s.took = 0; return draw(); }
+    past.push(line); const o = add(line), r = exec(line); if (!r) { s.code = 0; s.took = 0; return draw(); }
+    if (!r.took || now) return finish(o, r);
+    let n = 0; const tick = () => { o.textContent = `Working, ${n} s   Ctrl+C stops it`; root.scrollTop = root.scrollHeight; if (n++ >= r.took) { clearInterval(job.t); finish(o, r); if (!hf.preview) input.focus({ preventScroll: true }); } };
+    job = { t: setInterval(tick, 1000), o }; draw(); tick();
+  }
+  addEventListener('keydown', (e) => {
+    if (e.target.closest?.('.try')) return;
+    if (e.ctrlKey && e.key === 'c' && !String(getSelection())) { e.preventDefault(); if (job) { clearInterval(job.t); finish(job.o, { out: 'Stopped.', code: 130 }); input.focus({ preventScroll: true }); } else { input.value = ''; draw(); } return; }
+    if (job || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Enter') { e.preventDefault(); run(input.value); }
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); at = Math.max(-1, Math.min(past.length - 1, at + (e.key === 'ArrowUp' ? 1 : -1))); input.value = at < 0 ? '' : past[past.length - 1 - at]; draw(); }
+    else if (e.key === 'Escape') { input.value = ''; draw(); }
+  });
+  input.addEventListener('input', draw); root.addEventListener('click', () => { if (!String(getSelection())) input.focus({ preventScroll: true }); });
+  function set(w) { way = root.dataset.way = w; document.querySelectorAll('[data-way]').forEach((b) => { if (b !== root) b.setAttribute('aria-pressed', b.dataset.way === w); }); draw(); }
+  document.querySelectorAll('.try [data-way]').forEach((b) => b.onclick = (e) => { set(b.dataset.way); if (e.detail) input.focus({ preventScroll: true }); });
+  $('short').onclick = (e) => { const on = root.dataset.short !== 'on'; root.dataset.short = on ? 'on' : ''; $('short').setAttribute('aria-pressed', on); draw(); if (e.detail) input.focus({ preventScroll: true }); };
+  s.dir = '~'; run('cd shop', 1); run('edit prices.csv', 1); run('npm test', 1); past.length = 0; set('one'); input.placeholder = 'type help to see what works here';
+  if (hf.preview) { input.placeholder = ''; const go = ['', 'deploy', '', 'npm run build', 'cd ..', 'cd shop', 'npm test'], w = ['one', 'two', 'right']; let i = 0; input.value = 'deploy'; draw(); setInterval(() => { if (hf.paused || job) return; const c = go[i++ % go.length]; if (i % go.length === 0) set(w[(w.indexOf(way) + 1) % 3]); if (c === 'deploy' || !c) { input.value = c; draw(); } else { while ($('log').children.length > 3) $('log').firstChild.remove(); run(c, 1); } }, 2000); }
+  else input.focus({ preventScroll: true });
+})();
+</script>
+</body>
+</html>

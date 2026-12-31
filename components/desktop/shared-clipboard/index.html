@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared clipboard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .shc { container-type: inline-size; height: 100%; overflow: auto; background: var(--surface-2); color: var(--text); font-size: 16px; line-height: 1.4; }
+  .shc [hidden] { display: none !important; }
+  .shc-two { min-height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 28px; align-items: center; padding: 24px 28px; }
+  .shc button, .shc textarea, .shc input { font: inherit; color: inherit; } .shc button { cursor: pointer; }
+  .shc-lap { min-width: 0; border: 10px solid var(--text); border-bottom-width: 22px; border-radius: 18px 18px 24px 24px; background: var(--surface); } .shc-tel { border: 8px solid var(--text); border-radius: 38px; background: var(--bg); overflow: hidden; }
+  .shc-cap { display: block; padding: 10px 18px; font-size: 14px; font-weight: 650; color: var(--text-muted); border-bottom: 1px solid var(--border); } .shc-tel .shc-cap { text-align: center; }
+  .shc-mail { padding: 16px 22px 20px; } .shc-mail h1 { margin: 0 0 2px; font-size: 22px; line-height: 28px; } .shc-mail p { margin: 0 0 12px; color: var(--text-muted); }
+  .shc-mail label { display: block; margin-bottom: 6px; font-weight: 600; } .shc textarea { display: block; width: 100%; height: 178px; padding: 12px 14px; border: 1px solid var(--text-muted); border-radius: 12px; background: var(--surface); resize: none; line-height: 1.45; }
+  /* The offer stands right where the text will go, names the other device and shows what will be pasted. */
+  .shc-clip { display: flex; align-items: center; gap: 12px; min-height: 60px; margin-top: 10px; padding: 8px 8px 8px 12px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 11%, var(--surface)); } .shc-clip.none { background: none; padding-left: 0; color: var(--text-muted); font-size: 15px; } .shc-clip.new { animation: shc-in .5s var(--ease-out); } @keyframes shc-in { from { transform: translateX(60px); opacity: 0; } }
+  .shc-clip div { flex: 1; min-width: 0; } .shc-clip small { display: block; font-size: 14px; line-height: 18px; color: var(--text-muted); } .shc-clip b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .shc-clip svg { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .shc .shc-go { flex: none; min-height: 44px; padding: 0 18px; border: 0; border-radius: 11px; background: var(--accent); color: var(--on-accent); font-weight: 650; } .shc .shc-go kbd { margin-left: 8px; font: inherit; font-weight: 500; opacity: .9; }
+  .shc-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; } .shc-plain { min-height: 44px; padding: 0 16px; border: 1px solid var(--text-muted); border-radius: 11px; background: var(--surface); font-weight: 600; } .shc-foot span { font-size: 15px; color: var(--text-muted); }
+  .shc-list { list-style: none; margin: 0; padding: 4px 14px; } .shc-list li { display: flex; align-items: center; gap: 10px; min-height: 74px; padding: 10px 0; border-bottom: 1px solid var(--border); } .shc-list div { flex: 1; min-width: 0; } .shc-list small { display: block; font-size: 14px; color: var(--text-muted); } .shc-list b { font-weight: 600; font-size: 15px; line-height: 19px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+  .shc-list .shc-plain { flex: none; padding: 0 12px; } .shc .shc-list .did { border-color: var(--good); color: var(--good); }
+  .shc-tel .shc-clip { margin: 10px 10px 0; } .shc-tel .shc-clip.none { margin: 10px 14px 0; } .shc-tel .shc-clip svg { display: none; } .shc-tel .shc-go { padding: 0 14px; } .shc-tel input { width: calc(100% - 20px); min-height: 46px; margin: 8px 10px 14px; padding: 0 14px; border: 1px solid var(--text-muted); border-radius: 23px; background: var(--surface); }
+  .shc-near { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 10px; border-top: 1px solid var(--border); font-size: 15px; font-weight: 600; cursor: pointer; } .shc-near input { all: revert; width: 22px; height: 22px; min-height: 0; margin: 0; accent-color: var(--accent); }
+  @container (max-width: 740px) { .shc-two { grid-template-columns: minmax(0, 1fr); padding: 14px; gap: 16px; align-items: start; } .shc-tel { width: 100%; max-width: 330px; margin: 0 auto; } .shc-mail { padding: 12px 14px 14px; } .shc textarea { height: 120px; } .shc-go kbd { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .shc * { animation: none !important; } }
+</style>
+<main class="shc" id="shc"><div class="shc-two">
+  <section class="shc-lap" aria-label="Laptop"><span class="shc-cap">Laptop</span><div class="shc-mail">
+    <h1>New message</h1><p>To: Harbour Couriers</p><label for="txt">Message</label><textarea id="txt" spellcheck="false">Hello, please pick up order 1042 and bring it to: </textarea>
+    <div class="shc-clip" id="lapclip"></div>
+    <div class="shc-foot"><button class="shc-plain" id="copy">Copy message</button><span id="lapsay" role="status"></span></div>
+  </div></section>
+  <section class="shc-tel" aria-label="Phone"><span class="shc-cap">Phone</span><ul class="shc-list" id="list"></ul><div class="shc-clip" id="telclip"></div><input id="reply" aria-label="Reply on the phone" placeholder="Reply"><label class="shc-near"><input type="checkbox" id="near" checked>Phone is near the laptop</label></section>
+</div></main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = (t) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), mac = /Mac|iPhone|iPad/.test(navigator.platform), LIFE = 120000;
+  const THINGS = [['Address', '14 Harbour Street, Flat 3, Bristol BS1 4RN'], ['Tracking link', 'https://track.example/parcel/7731-0098-2241-5560'], ['Photo of the parcel', 'Photo, 4 MB', 'photo'], ['Password', '••••••••••', 'secret']];
+  /* One shared place: a new copy on either side replaces the old one, and after two minutes it is empty. */
+  let clip = null, near = true, load = null, timer, told = '', copied = -1;
+  const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>';
+  function draw(fresh) {
+    $('list').innerHTML = THINGS.map(([n, t], i) => `<li><div><small>${n}</small><b>${esc(t)}</b></div><button class="shc-plain${copied === i ? ' did' : ''}" data-i="${i}" aria-label="Copy ${n.toLowerCase()}">${copied === i ? 'Copied' : 'Copy'}</button></li>`).join('');
+    const a = $('lapclip'), b = $('telclip'), fromTel = clip?.from === 'tel', fromLap = clip?.from === 'lap';
+    a.className = `shc-clip${fromTel && near ? fresh ? ' new' : '' : ' none'}`; b.className = `shc-clip${fromLap && near ? fresh ? ' new' : '' : ' none'}`;
+    a.innerHTML = !near ? '<div>Phone out of reach. What you copy there stays there.</div>' : !fromTel ? `<div>${told || 'Copy something on the phone to paste it here.'}</div>` : load !== null ? `${ICON}<div><small>Getting it from your phone</small><b>${load}% of 4 MB</b></div><button class="shc-plain" data-stop>Stop</button>` : `${ICON}<div><small>Copied on your phone</small><b>${esc(clip.text)}</b></div><button class="shc-go" data-paste>Paste<kbd>${mac ? '⌘V' : 'Ctrl V'}</kbd></button>`;
+    b.innerHTML = fromLap && near ? `<div><small>Copied on your laptop</small><b>${esc(clip.text)}</b></div><button class="shc-go" data-paste>Paste</button>` : `<div>${near ? 'Copy on the laptop to paste here.' : 'Laptop out of reach.'}</div>`;
+  }
+  function share(from, text, photo) { clearTimeout(timer); load = null; told = ''; clip = { from, text, photo }; $('lapsay').textContent = ''; timer = setTimeout(() => { clip = null; copied = -1; told = 'The last copy was removed after 2 minutes. Copy it again.'; draw(); }, LIFE); draw(true); if (!hf.preview) hf.announce(near ? `Copied. Ready to paste on the ${from === 'tel' ? 'laptop' : 'phone'}` : 'Copied on this device only'); }
+  $('list').onclick = (e) => {
+    const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i, [, text, kind] = THINGS[i]; copied = i;
+    if (kind === 'secret') { clearTimeout(timer); clip = null; load = null; told = 'Passwords are not sent. Paste it on the phone itself.'; draw(); hf.announce(told); } else share('tel', text, kind === 'photo');
+    $('list').querySelector(`[data-i="${i}"]`).focus({ preventScroll: true });
+  };
+  function put(el, text) { const s = el.selectionStart, t = el.selectionEnd; el.setRangeText(text, s, t, 'end'); if (!hf.preview) el.focus({ preventScroll: true }); }
+  function paste(side) {
+    if (!clip || !near) return false; const el = side === 'lap' ? $('txt') : $('reply'); if (clip.from === side) return false;
+    if (clip.photo) { if (load !== null) return true; load = 0; $('lapsay').textContent = ''; draw(); const step = () => { if (load === null || !clip) return; load = Math.min(100, load + 20); if (load < 100) { draw(); setTimeout(step, 350); } else { load = null; put(el, ' [Photo of the parcel]'); done(); } }; setTimeout(step, 350); return true; }
+    put(el, clip.text); if (side === 'lap') done(); else hf.announce('Pasted'); return true;
+  }
+  function done() { draw(); $('lapsay').textContent = 'Pasted from your phone'; }
+  for (const [box, side] of [['lapclip', 'lap'], ['telclip', 'tel']]) $(box).onclick = (e) => { if (e.target.closest('[data-paste]')) paste(side); if (e.target.closest('[data-stop]')) { load = null; draw(); $('lapsay').textContent = 'Stopped. Nothing was pasted.'; } };
+  /* The usual keys work in both fields. Without a shared copy they do what they always do. */
+  for (const [f, side] of [['txt', 'lap'], ['reply', 'tel']]) {
+    $(f).addEventListener('paste', (e) => { if (paste(side)) e.preventDefault(); });
+    $(f).addEventListener('copy', () => { const el = $(f), t = el.value.slice(el.selectionStart, el.selectionEnd); if (t) { copied = -1; share(side, t); } });
+  }
+  $('copy').onclick = () => { copied = -1; share('lap', $('txt').value.trim()); $('lapsay').textContent = near ? 'Copied. Paste it on the phone too.' : 'Copied on this laptop'; };
+  $('near').onchange = (e) => { near = e.target.checked; load = null; draw(near); hf.announce(near ? 'Phone connected' : 'Phone out of reach'); };
+  $('txt').setSelectionRange(999, 999); copied = 0; share('tel', THINGS[0][1]);
+  if (hf.preview && !hf.reducedMotion) { const first = $('txt').value; let n = 0; setInterval(() => { if (hf.paused) return; n = (n + 1) % 3; if (n === 1) paste('lap'); if (n === 0) { $('txt').value = first; $('txt').setSelectionRange(999, 999); share('tel', THINGS[0][1]); } }, 1700); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

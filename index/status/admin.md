@@ -295,7 +295,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Subprocessor list `subprocessors` | page | 26 | built | `policy-pages` | 1 of 3 | Which other firms handle our customers' data |
 | Unlock settings button `unlock-settings-button` | component | 26 | reviewed | `extra-checks` | 1 of 1 | Unlocks protected controls after asking for a password |
 | Validation rules settings `validation-rules-settings` | page | 26 | built | `data-validation` | 1 of 3 | Which entries are refused, and the message shown |
-| Battery and power settings `battery-settings` | page | 25 | mapped |  | 0 of 2 | What drains the battery and how to save |
+| Battery and power settings `battery-settings` | page | 25 | built | `battery-settings` | 0 of 3 | What drains the battery and how to save |
 | Erase a person but keep the records `erase-person-from-records` | flow | 25 | built | `privacy-choices` | 1 of 3 | Blank out who somebody was while orders, posts and totals stay |
 | Reset or erase a device `factory-reset` | flow | 25 | built | `remote-device-management` | 1 of 3 | Start fresh or prepare a device for someone else |
 | Leaked data alert `leak-alert` | screen | 25 | built | `data-leak-alerts` | 5 of 6 | Which of my details leaked, where, and what to do now |

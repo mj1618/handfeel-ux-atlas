@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On-screen display for hardware keys</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .keys { flex: none; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; padding: 12px 18px 14px; background: var(--surface-2); border-top: 1px solid var(--border); }
+  .keys div { display: flex; gap: 7px; } .keys button { cursor: pointer; font: 600 13px/16px var(--font-ui); touch-action: manipulation; }
+  .kc { width: 66px; height: 56px; padding: 4px 2px; border: 1px solid var(--border); border-bottom-width: 4px; border-radius: 9px; background: var(--surface); display: grid; place-items: center; align-content: center; gap: 2px; } .kc:active { transform: translateY(2px); border-bottom-width: 2px; }
+  .keys svg { width: 24px; height: 22px; } .pl { min-height: 44px; padding: 0 12px; border: 0; border-radius: 9px; background: none; color: var(--text-muted); } .pl[aria-pressed=true] { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 2px var(--text); }
+  html[data-preview] .keys { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .osd { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--bg); color: var(--text); }
+  .osd-film { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .osd-dim { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity var(--dur-1); }
+  .osd-box { position: absolute; display: flex; align-items: center; background: var(--surface); color: var(--text); box-shadow: var(--shadow); font-variant-numeric: tabular-nums; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; user-select: none; -webkit-user-select: none; }
+  .osd-box.is-on { opacity: 1; visibility: visible; transition: opacity 80ms; }
+  .osd-ic { flex: none; } .osd-ic svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .osd-lv { position: relative; flex: 1; } .osd-lv::before, .osd-lv i { content: ""; position: absolute; left: 0; top: calc(50% - var(--h) / 2); height: var(--h); border-radius: var(--h); } .osd-lv::before { width: 100%; background: color-mix(in srgb, var(--text) 20%, transparent); } .osd-lv i { width: calc(var(--v) * 1%); background: var(--accent); transition: width 90ms; } .is-mute .osd-lv i { background: var(--text-muted); }
+  .osd-n { font-weight: 650; text-align: right; } .osd-t { font-weight: 600; }
+  .osd-box.is-end .osd-ic { animation: osd-nudge .22s; } @keyframes osd-nudge { 50% { transform: scale(1.18); } }
+
+  .at-bottom { left: 50%; bottom: 34px; width: min(380px, calc(100% - 32px)); height: 64px; margin-left: calc(min(380px, 100% - 32px) / -2); gap: 14px; padding: 0 20px 0 18px; border-radius: 32px; }
+  .at-bottom .osd-ic { width: 30px; height: 30px; } .at-bottom .osd-lv { --h: 8px; height: 48px; cursor: pointer; touch-action: none; } .at-bottom .osd-lv b { position: absolute; top: 14px; left: calc(var(--v) * 1%); width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: var(--accent); } .at-bottom.is-mute .osd-lv b { background: var(--text-muted); } .at-bottom .osd-n { width: 42px; font-size: 20px; } .at-bottom .osd-t { display: none; }
+  .at-bottom.is-word .osd-t { display: block; flex: 1; font-size: 19px; }
+  .at-centre { left: 50%; top: 50%; width: 220px; height: 220px; margin: -110px; flex-direction: column; justify-content: center; gap: 16px; padding: 22px; border-radius: 30px; pointer-events: none; background: color-mix(in srgb, var(--surface) 92%, transparent); } .at-centre .osd-ic { width: 92px; height: 92px; } .at-centre .osd-lv { --h: 10px; flex: none; width: 100%; height: 14px; } .at-centre .osd-n { display: none; } .at-centre .osd-t { font-size: 18px; text-align: center; }
+  .at-corner { right: 18px; top: 18px; width: 250px; padding: 14px 18px; gap: 6px 14px; border-radius: 18px; flex-wrap: wrap; pointer-events: none; } .at-corner .osd-ic { width: 26px; height: 26px; } .at-corner .osd-t { flex: 1; font-size: 16px; } .at-corner .osd-n { font-size: 16px; } .at-corner .osd-lv { --h: 6px; flex: 1 0 100%; order: 5; height: 12px; }
+  .is-word .osd-lv, .is-word .osd-n { display: none; }
+  .osd-lv:focus-visible { outline-offset: 0; border-radius: 10px; }
+  @media (prefers-reduced-motion: reduce) { .osd *, .osd-box { transition-duration: 1ms !important; animation: none !important; } }
+</style>
+<main class="osd" id="osd" aria-label="Film, playing">
+  <svg class="osd-film" viewBox="0 0 900 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="900" height="460" fill="#f2b880"/><circle cx="640" cy="190" r="62" fill="#fff0cf"/><path d="M0 290 170 170l130 100 150-140 190 170 120-70 140 90v170H0z" fill="#b2606a"/><path d="M0 360q200-70 430-10t470-30v140H0z" fill="#5c3a5c"/><path d="M0 420q260-50 480 0t420-14v54H0z" fill="#2f2440"/></svg>
+  <div class="osd-dim" id="osd-dim"></div>
+  <div class="osd-box at-bottom" id="osd-box"><span class="osd-ic" id="osd-ic" aria-hidden="true"></span><span class="osd-t" id="osd-t"></span><span class="osd-lv" id="osd-lv" role="slider" tabindex="-1" aria-label="Volume" aria-valuemin="0" aria-valuemax="100"><i></i><b></b></span><span class="osd-n" id="osd-n"></span></div>
+</main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('osd-' + i), box = $('box'), lv = $('lv');
+  const S = { vol: 50, light: 80, mute: false, mic: true, kind: 'vol', at: 'bottom' }; let hide, held = false, over = false;
+  const spk = '<path d="M3 9.500v5h3.500L11 18.500v-13L6.500 9.500z" fill="currentColor"/>';
+  const ICON = {
+    vol: () => `<svg viewBox="0 0 24 24">${spk}${S.mute || !S.vol ? '<path d="M15.500 9.500l5 5m0-5-5 5"/>' : `<path d="M14.500 9.500a3.500 3.500 0 0 1 0 5"/>${S.vol > 33 ? '<path d="M17 7a7 7 0 0 1 0 10"/>' : ''}${S.vol > 66 ? '<path d="M19.500 4.500a10.500 10.500 0 0 1 0 15"/>' : ''}`}</svg>`,
+    light: () => `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 3v1.500M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1 1M17.400 17.400l1 1M5.600 18.400l1-1M17.400 6.600l1-1"/></svg>`,
+    mic: () => `<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>${S.mic ? '' : '<path d="M4 3l16 18" stroke="var(--surface)" stroke-width="6"/><path d="M4 3l16 18"/>'}</svg>`,
+  };
+  function draw() {
+    const k = S.kind, v = k === 'light' ? S.light : S.vol, off = k === 'vol' && S.mute, word = k === 'mic';
+    box.className = `osd-box at-${S.at}${box.classList.contains('is-on') ? ' is-on' : ''}${off ? ' is-mute' : ''}${word ? ' is-word' : ''}`;
+    $('ic').innerHTML = ICON[k](); $('t').textContent = word ? S.mic ? 'Microphone on' : 'Microphone off' : k === 'light' ? 'Brightness' : off ? 'Sound off' : 'Volume';
+    box.style.setProperty('--v', v); $('n').textContent = off ? 'Off' : v; lv.setAttribute('aria-valuenow', v); lv.setAttribute('aria-label', k === 'light' ? 'Brightness' : 'Volume'); lv.tabIndex = S.at === 'bottom' && box.classList.contains('is-on') ? 0 : -1;
+    $('dim').style.opacity = (100 - S.light) / 100 * .8;
+  }
+  const later = () => { clearTimeout(hide); hide = setTimeout(() => { if (held || over || document.activeElement === lv) return later(); box.classList.remove('is-on'); draw(); }, 1600); };
+  function show(kind) { S.kind = kind; box.classList.add('is-on'); draw(); later(); }
+  function press(kind, by) {
+    if (kind === 'mute') { S.mute = !S.mute; show('vol'); return hf.announce(S.mute ? 'Sound off' : `Volume ${S.vol}`); }
+    if (kind === 'mic') { S.mic = !S.mic; show('mic'); return hf.announce(S.mic ? 'Microphone on' : 'Microphone off'); }
+    const old = S[kind], low = kind === 'light' ? 5 : 0; S[kind] = Math.max(low, Math.min(100, by > 0 ? Math.floor(old / 5) * 5 + 5 : Math.ceil(old / 5) * 5 - 5)); if (kind === 'vol') S.mute = false;
+    show(kind); box.classList.remove('is-end'); if (old === S[kind]) { void box.offsetWidth; box.classList.add('is-end'); }
+    hf.announce(`${kind === 'vol' ? 'Volume' : 'Brightness'} ${S[kind]}`);
+  }
+  const slide = (e) => { const r = lv.getBoundingClientRect(), k = S.kind; S[k] = Math.round(Math.max(k === 'light' ? .05 : 0, Math.min(1, (e.clientX - r.left) / r.width)) * 100); if (k === 'vol') S.mute = false; draw(); later(); };
+  lv.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); lv.setPointerCapture(e.pointerId); held = true; slide(e); });
+  lv.addEventListener('pointermove', (e) => { if (held) slide(e); });
+  ['pointerup', 'pointercancel'].forEach((t) => lv.addEventListener(t, () => { held = false; later(); }));
+  box.addEventListener('pointerenter', (e) => { over = e.pointerType === 'mouse'; }); box.addEventListener('pointerleave', () => { over = false; later(); });
+  const KEY = { ArrowUp: ['vol', 1], ArrowDown: ['vol', -1], ArrowRight: ['light', 1], ArrowLeft: ['light', -1], AudioVolumeUp: ['vol', 1], AudioVolumeDown: ['vol', -1], BrightnessUp: ['light', 1], BrightnessDown: ['light', -1], AudioVolumeMute: ['mute'], m: ['mute'], n: ['mic'] };
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { lv.blur(); over = false; box.classList.remove('is-on'); return draw(); }
+    if (e.metaKey || e.ctrlKey || e.altKey) return; let k = KEY[e.key]; if (!k) return; e.preventDefault();
+    if (document.activeElement === lv && /^Arrow/.test(e.key)) k = [S.kind, /Up|Right/.test(e.key) ? 1 : -1]; press(...k);
+  });
+  /* Held down, a key repeats like a real one. */
+  let rep; const stopRep = () => { clearTimeout(rep); clearInterval(rep); };
+  document.addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-k]'); if (!b || e.button) return; const a = b.dataset.k.split(' '); press(a[0], +a[1]); stopRep(); if (a[1]) rep = setTimeout(() => { rep = setInterval(() => press(a[0], +a[1]), 90); }, 420); });
+  ['pointerup', 'pointercancel', 'blur'].forEach((t) => addEventListener(t, stopRep));
+  document.addEventListener('click', (e) => { const b = e.target.closest('.keys button'); if (!b) return; if (b.dataset.k) { if (e.detail === 0) { const a = b.dataset.k.split(' '); press(a[0], +a[1]); } return; } S.at = b.dataset.at; document.querySelectorAll('.pl').forEach((o) => o.setAttribute('aria-pressed', o === b)); show(S.kind); });
+  draw();
+  if (hf.preview) { let i = 0; const seq = [['vol', 1], ['vol', 1], ['vol', 1], 0, ['light', -1], ['light', -1], ['light', -1], 0, ['vol', -1], ['vol', -1], ['vol', -1], 0, ['light', 1], ['light', 1], ['light', 1], 0]; const go = () => { if (hf.paused) return; const s = seq[i++ % seq.length]; if (s) press(...s); }; go(); setInterval(go, 520); } else setTimeout(() => { if (!box.classList.contains('is-on')) show('vol'); }, 500);
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="keys" aria-label="Keyboard keys and position"><div>
+<button type="button" class="kc" data-k="light -1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 6v.01M12 18v.01M6 12h.01M18 12h.01"/></svg>Darker</button>
+<button type="button" class="kc" data-k="light 1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/></svg>Brighter</button>
+<button type="button" class="kc" data-k="mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9.500v5h3.500L11 18.500v-13L6.500 9.500zM15.500 9.500l5 5m0-5-5 5"/></svg>Mute</button>
+<button type="button" class="kc" data-k="vol -1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9.500v5h3.500L11 18.500v-13L6.500 9.500zM15.500 12h5"/></svg>Quieter</button>
+<button type="button" class="kc" data-k="vol 1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9.500v5h3.500L11 18.500v-13L6.500 9.500zM15.500 12h5M18 9.500v5"/></svg>Louder</button>
+<button type="button" class="kc" data-k="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>Mic</button></div>
+<div role="group" aria-label="Where it appears"><button type="button" class="pl" data-at="bottom" aria-pressed="true">Slider below</button><button type="button" class="pl" data-at="centre" aria-pressed="false">Large in the centre</button><button type="button" class="pl" data-at="corner" aria-pressed="false">In the corner</button></div></nav>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find a nearby item</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  .stand-in { padding: 8px 16px 16px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); } .stand-in p { margin: 0 0 6px; font-size: 14px; line-height: 18px; } .stand-in div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .stand-in div + div { grid-template-columns: 1fr; margin-top: 8px; }
+  .stand-in button { min-height: 48px; padding: 4px 6px; border: 2px dashed var(--text-muted); border-radius: 10px; background: var(--surface); color: var(--text); font-size: 15px; line-height: 18px; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .fni { --ink: var(--text); position: relative; min-height: 0; height: 100%; display: flex; flex-direction: column; padding: 44px 20px 16px; overflow: hidden; background: var(--bg); color: var(--ink); transition: background .35s, color .35s; }
+  .fni [hidden] { display: none !important; }
+  /* Right direction = the whole screen changes. That can be seen without looking straight at it. */
+  .fni.ahead { --ink: var(--on-accent); background: var(--accent); }
+  .fni header { text-align: center; } .fni h1 { margin: 0; font-size: 24px; line-height: 30px; letter-spacing: -.01em; }
+  .fni-mid { flex: 1; min-height: 0; display: grid; place-items: center; }
+  .fni-mid svg { width: 230px; height: 230px; max-height: 100%; overflow: visible; }
+  .fni-arrow { transform-origin: 100px 100px; transition: transform .28s var(--ease-out); } .fni-arrow path { fill: none; stroke: currentColor; stroke-width: 19; stroke-linecap: round; stroke-linejoin: round; }
+  .fni-spot { fill: currentColor; } .fni-ring { fill: none; stroke: currentColor; stroke-width: 5; transform-origin: 100px 100px; animation: fni-out var(--beat, 1.2s) infinite ease-out; } .fni-ring + .fni-ring { animation-delay: calc(var(--beat, 1.2s) / -2); } @keyframes fni-out { from { transform: scale(.5); opacity: .9; } to { transform: scale(1.12); opacity: 0; } }
+  .fni-warm { fill: none; stroke: color-mix(in srgb, currentColor 25%, transparent); stroke-width: 6; } .fni-warm.on { stroke: currentColor; stroke-width: 11; }
+  .fni-far { margin: 0; font-size: 76px; line-height: 80px; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; } .fni-far small { font-size: 36px; letter-spacing: 0; margin-left: 6px; } .fni-far.word { font-size: 60px; }
+  .fni-way { margin: 0 0 18px; min-height: 34px; font-size: 25px; line-height: 34px; font-weight: 600; }
+  .fni-do { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .fni-do button { min-height: 56px; border: 2px solid currentColor; border-radius: 18px; background: none; color: var(--ink); font-size: 17px; font-weight: 650; cursor: pointer; touch-action: manipulation; } .fni-do .main { background: var(--ink); color: var(--bg); border-color: var(--ink); } .fni.ahead .fni-do .main { color: var(--accent); } .fni-do .wide { grid-column: 1 / -1; }
+  .fni button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .fni-ok path { fill: none; stroke: currentColor; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+  @media (prefers-reduced-motion: reduce) { .fni, .fni * { transition: none !important; } .fni-ring { animation: none; } .fni-ring + .fni-ring { transform: scale(.7); } }
+</style>
+<main class="fni" id="fni">
+  <header><h1 id="ttl">Finding your keys</h1></header>
+  <div class="fni-mid"><svg id="pic" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
+  <p class="fni-far" id="far"></p><p class="fni-way" id="way"></p>
+  <div class="fni-do" id="do"></div>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), deg = 180 / Math.PI;
+  /* The keys lie at 0, 0. The phone knows two things: how far, and at what angle from where it points. */
+  let x, y, head, arrow = true, found = false, ring = false, last = null, trend = '', turn = 0, shape = '', said = '', beep;
+  const start = () => { x = -4.6; y = 7.9; head = -14; found = ring = false; last = null; trend = ''; shape = ''; };
+  const dist = () => Math.hypot(x, y), angle = () => { const a = Math.atan2(-x, y) * deg - head; return ((a % 360) + 540) % 360 - 180; };
+  const ICON = {
+    arrow: '<g class="fni-arrow"><path d="M100 178V26M38 88l62-62 62 62"/></g>',
+    here: '<circle class="fni-ring" cx="100" cy="100" r="92"/><circle class="fni-ring" cx="100" cy="100" r="92"/><circle class="fni-spot" cx="100" cy="100" r="40"/>',
+    warm: '<circle class="fni-spot" cx="100" cy="100" r="13"/>' + [30, 47, 64, 81, 98].map((r) => `<circle class="fni-warm" cx="100" cy="100" r="${r}"/>`).join(''),
+    ok: '<g class="fni-ok"><path d="m42 104 40 40 78-84"/></g>',
+  };
+  function draw() {
+    const d = dist(), a = angle(), near = d < .8, ahead = arrow && !near && Math.abs(a) < 14, s = found ? 'ok' : near ? 'here' : arrow ? 'arrow' : 'warm';
+    if (s !== shape) { $('pic').innerHTML = ICON[s]; shape = s; }
+    $('fni').classList.toggle('ahead', found || near || ahead);
+    if (s === 'arrow') { turn += ((a - turn) % 360 + 540) % 360 - 180; $('pic').firstChild.style.transform = `rotate(${turn}deg)`; }
+    if (s === 'warm') { const on = d > 9 ? 1 : d > 6.5 ? 2 : d > 4 ? 3 : d > 2 ? 4 : 5; [...$('pic').querySelectorAll('.fni-warm')].forEach((c, i) => c.classList.toggle('on', i >= 5 - on)); }
+    $('pic').style.setProperty('--beat', `${Math.max(.6, d * 1.5)}s`);
+    $('ttl').textContent = found ? 'Your keys' : 'Finding your keys'; $('far').className = `fni-far${found || near ? ' word' : ''}`;
+    $('far').innerHTML = found ? 'Found' : near ? 'Here' : `${d.toFixed(1)}<small>m</small>`;
+    const side = a > 0 ? 'right' : 'left', b = Math.abs(a);
+    const way = found ? 'Last seen here, just now' : near ? 'Look under and behind things' : !arrow ? (trend || 'Walk a few steps') : b < 14 ? 'Straight ahead' : b < 55 ? `A little to the ${side}` : b < 130 ? `To your ${side}` : 'Behind you';
+    $('way').textContent = way; const talk = `${way}. ${found || near ? '' : Math.round(d) + ' metres'}`; if (talk !== said && !hf.preview && said) hf.announce(talk); said = talk;
+    const html = found ? '<button class="wide" data-do="again">Search again</button>' : `<button data-do="ring" aria-pressed="${ring}">${ring ? 'Stop the sound' : 'Play sound'}</button><button data-do="found"${near ? ' class="main"' : ''}>Found it</button>`; if ($('do').innerHTML !== html) { const f = document.activeElement?.dataset?.do; $('do').innerHTML = html; if (f) ($('do').querySelector(`[data-do="${f}"]`) || $('do').firstChild).focus(); }
+  }
+  /* The keys chirp, louder the nearer you are. Only after a press on Play sound. */
+  function chirp() { if (!ring || hf.paused) return; try { const c = beep ||= new AudioContext(), g = c.createGain(), o = c.createOscillator(), t = c.currentTime; o.frequency.value = 2100; g.gain.setValueAtTime(Math.min(.12, .12 / Math.max(1, dist())), t); g.gain.exponentialRampToValueAtTime(.0001, t + .16); o.connect(g).connect(c.destination); o.start(t); o.stop(t + .17); } catch {} }
+  setInterval(chirp, 700);
+  function move(k) {
+    if (found) return; const was = dist();
+    if (k === 'left' || k === 'right') head += k === 'right' ? 20 : -20;
+    else { const n = k === 'back' ? -.9 : Math.min(.9, Math.max(.35, was)); x += Math.sin(head / deg) * n; y -= Math.cos(head / deg) * n; const now = dist(); trend = now < was - .05 ? 'Getting closer' : now > was + .05 ? 'Getting further away' : 'About the same'; if (navigator.vibrate && now < was && !hf.preview) try { navigator.vibrate(now < 2 ? [20, 40, 20] : 15); } catch {} }
+    draw();
+  }
+  $('do').onclick = (e) => { const k = e.target.closest('button')?.dataset.do; if (k === 'ring') { ring = !ring; chirp(); } if (k === 'found') { found = true; ring = false; } if (k === 'again') start(); draw(); };
+  addEventListener('keydown', (e) => { const k = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'step', ArrowDown: 'back' }[e.key]; if (k) { e.preventDefault(); move(k); } });
+  addEventListener('fni:move', (e) => move(e.detail)); addEventListener('fni:arrow', (e) => { arrow = e.detail; trend = ''; draw(); });
+  start(); draw();
+  if (hf.preview && !hf.reducedMotion) { let wait = 0; setInterval(() => { if (hf.paused) return; if (dist() < .8) { if (++wait > 5) { wait = 0; start(); draw(); } return; } const a = angle(); move(Math.abs(a) > 11 ? (a > 0 ? 'right' : 'left') : 'step'); }, 650); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<aside class="stand-in" id="demo" aria-label="You, for trying it out"><p>You, walking with the phone:</p><div><button data-m="left">Turn left</button><button data-m="step">Step forward</button><button data-m="right">Turn right</button></div><div><button id="old" aria-pressed="false">Try a phone that knows only the distance</button></div></aside>
+<script>
+  { const d = document.getElementById('demo'); d.hidden = hf.preview; let only = false;
+    d.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.m) return dispatchEvent(new CustomEvent('fni:move', { detail: b.dataset.m })); only = !only; b.setAttribute('aria-pressed', only); b.textContent = only ? 'Back to a phone with an arrow' : 'Try a phone that knows only the distance'; dispatchEvent(new CustomEvent('fni:arrow', { detail: !only })); }; }
+</script>
+</body>
+</html>

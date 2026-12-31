@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split toggle row</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .str { position: relative; height: 100%; min-height: 248px; background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .str [hidden] { display: none !important; }
+  .str button { border: 0; padding: 0; color: inherit; background: none; cursor: pointer; }
+  .str svg { fill: none; stroke: currentColor; stroke-width: 2.500; stroke-linecap: round; stroke-linejoin: round; }
+  .str-list { height: 100%; padding: 10px 8px 36px; overflow: hidden auto; scrollbar-width: none; touch-action: pan-y; } .str-list::-webkit-scrollbar { display: none; }
+  .str-list h2 { margin: 0; padding: 12px 12px 5px; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--text-muted); } .str-list h2:first-child { padding-top: 0; text-align: center; }
+  /* one pill, cut in two: the left part opens, the darker right part switches */
+  .str-row { display: grid; grid-template-columns: minmax(0, 1fr) 62px; gap: 2px; margin-bottom: 6px; }
+  .str-row button { min-height: 56px; transition: background-color var(--dur-2); touch-action: pan-y; }
+  .str .str-open { padding: 8px 8px 8px 16px; border-radius: 28px 6px 6px 28px; background: var(--surface); text-align: left; overflow-wrap: anywhere; }
+  .str-open b { display: block; font-size: 17px; line-height: 20px; font-weight: 650; } .str-open small { display: block; font-size: 13px; line-height: 17px; color: var(--text-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .str .str-flip { display: grid; place-items: center; border-radius: 6px 28px 28px 6px; background: var(--surface-2); }
+  .str-row button:active { filter: brightness(.92); }
+  .str button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .str-sw { position: relative; width: 40px; height: 24px; border-radius: 12px; box-shadow: inset 0 0 0 2px var(--text-muted); transition: background-color var(--dur-2); } .str-sw::after { content: ""; position: absolute; left: 5px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--text-muted); transition: transform var(--dur-2) var(--ease-out); }
+  [aria-checked=true] .str-sw { background: var(--accent); box-shadow: none; } [aria-checked=true] .str-sw::after { background: var(--on-accent); transform: translateX(16px) scale(1.2); }
+  .str-ck { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; box-shadow: inset 0 0 0 2px var(--text-muted); color: transparent; } .str-ck svg { width: 20px; height: 20px; stroke-width: 3; } [aria-checked=true] .str-ck { background: var(--accent); box-shadow: none; color: var(--on-accent); }
+  .str-rd { width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--text-muted); } [aria-checked=true] .str-rd { box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 7px var(--surface-2); background: var(--accent); }
+  .str-page { position: absolute; inset: 0; padding: 8px 10px 14px; display: flex; flex-direction: column; background: var(--bg); text-align: center; }
+  .str .str-back { align-self: flex-start; display: flex; align-items: center; gap: 2px; height: 40px; padding: 0 12px 0 4px; font-size: 15px; font-weight: 600; color: var(--accent); } .str-back svg { width: 22px; height: 22px; }
+  .str-page h3 { margin: 2px 0 0; font-size: 15px; line-height: 19px; font-weight: 500; color: var(--text-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; } .str-page output { flex: 1; display: grid; place-items: center; font-size: 40px; line-height: 44px; font-weight: 700; letter-spacing: -.03em; white-space: nowrap; }
+  .str-pm { display: flex; gap: 8px; } .str .str-pm button { flex: 1; height: 56px; border-radius: 28px; background: var(--surface-2); } .str-pm svg { display: block; width: 26px; height: 26px; margin: auto; } .str-pm button:active { filter: brightness(.92); }
+  @media (min-width: 320px) { .str-list, .str-page { padding-left: 16px; padding-right: 16px; } .str-row { grid-template-columns: minmax(0, 1fr) 76px; } }
+  @media (prefers-reduced-motion: reduce) { .str * , .str *::after { transition: none !important; } }
+</style>
+<main class="str" id="str">
+  <div class="str-list" id="str-list"></div>
+  <section class="str-page" id="str-page" aria-labelledby="str-name" hidden>
+    <button type="button" class="str-back" id="str-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5l-7 7 7 7"/></svg>Back</button>
+    <h3 id="str-name"></h3><output id="str-val"></output>
+    <div class="str-pm"><button type="button" id="str-less" aria-label="Less"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" id="str-more" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('str-' + i), list = $('list'), page = $('page');
+  const clock = (m) => { m = (m + 1440) % 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+  const wrap = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  /* b = the bold line, s = the small line, v = the value that the opened page changes */
+  const G = [
+    { title: 'Alarms', role: 'switch', mark: '<span class="str-sw"></span>', show: clock, step: (v, d) => (v + d * 5 + 1440) % 1440, flip: 'On or off',
+      rows: [{ n: 'Weekdays', v: 420, on: true }, { n: 'Weekend', v: 540, on: false }, { n: 'Take the medicine with a full glass of water', v: 1200, on: true }] },
+    { title: 'Shopping', role: 'checkbox', mark: '<span class="str-ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span>', show: (v) => `Buy ${v}`, step: (v, d) => wrap(v + d, 1, 99), nameFirst: true, flip: 'In the basket',
+      rows: [{ n: 'Milk', v: 2, on: true }, { n: 'Eggs', v: 1, on: false }, { n: 'Apples', v: 6, on: false }] },
+    { title: 'Timer to start', role: 'radio', mark: '<span class="str-rd"></span>', show: (v) => `${v} min`, step: (v, d) => wrap(v + d, 1, 99), nameFirst: true, flip: 'Choose',
+      rows: [{ n: 'Tea', v: 3, on: false }, { n: 'Eggs', v: 7, on: true }, { n: 'Pasta', v: 10, on: false }] },
+  ];
+  let open = null, dragged = false, g = null, roll = 0;
+  G.forEach((grp, a) => {
+    const h = document.createElement('h2'); h.textContent = grp.title; h.id = 'str-h' + a; list.append(h);
+    const box = document.createElement('div'); box.setAttribute('role', grp.role === 'radio' ? 'radiogroup' : 'group'); box.setAttribute('aria-labelledby', h.id); list.append(box);
+    grp.rows.forEach((r) => {
+      const row = document.createElement('div'); row.className = 'str-row'; row.innerHTML = `<button type="button" class="str-open"></button><button type="button" class="str-flip" role="${grp.role}">${grp.mark}</button>`; box.append(row);
+      r.grp = grp; [r.o, r.f] = row.children; draw(r);
+      r.o.onclick = () => { if (!dragged) show(r); }; r.f.onclick = () => { if (!dragged) flip(r); };
+    });
+  });
+  function draw(r) {
+    const val = r.grp.show(r.v), two = r.grp.nameFirst ? [r.n, val] : [val, r.n];
+    r.o.innerHTML = '<b></b><small></small>'; r.o.firstChild.textContent = two[0]; r.o.lastChild.textContent = two[1];
+    r.o.setAttribute('aria-label', `${two.join(', ')}, change`); r.f.setAttribute('aria-label', two.join(', ')); r.f.setAttribute('aria-checked', r.on);
+  }
+  function flip(r) { if (r.grp.role === 'radio') r.grp.rows.forEach((x) => { x.on = x === r; draw(x); }); else { r.on = !r.on; draw(r); } }
+  function show(r) { open = r; $('name').textContent = r.n; $('val').textContent = r.grp.show(r.v); page.hidden = false; list.inert = true; if (!hf.preview) $('back').focus({ preventScroll: true }); }
+  function back() { if (!open) return; const r = open; open = null; page.hidden = true; list.inert = false; if (!hf.preview) r.o.focus({ preventScroll: true }); }
+  function change(d) { open.v = open.grp.step(open.v, d); $('val').textContent = open.grp.show(open.v); draw(open); }
+  $('back').onclick = back; $('less').onclick = () => change(-1); $('more').onclick = () => change(1);
+  /* crown: scrolls the list, or changes the value of the opened row */
+  addEventListener('wheel', (e) => { e.preventDefault(); if (!open) { list.scrollTop += e.deltaY; return; } roll += e.deltaY; if (Math.abs(roll) >= 30) { change(roll < 0 ? 1 : -1); roll = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    const d = { ArrowUp: 1, ArrowDown: -1 }[e.key];
+    if (e.key === 'Escape') back();
+    else if (d && open) { e.preventDefault(); change(d); }
+    else if (d) { e.preventDefault(); list.scrollBy({ top: -d * 62, behavior: hf.reducedMotion ? 'auto' : 'smooth' }); }
+    else if (!open && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { const row = e.target.closest && e.target.closest('.str-row'); if (row) { e.preventDefault(); row.children[e.key === 'ArrowLeft' ? 0 : 1].focus(); } }
+  });
+  list.addEventListener('pointerdown', (e) => { dragged = false; if (e.pointerType === 'mouse' && !e.button) g = { y: e.clientY, s: list.scrollTop }; });
+  addEventListener('pointermove', (e) => { if (!g) return; const d = e.clientY - g.y; if (Math.abs(d) > 6) dragged = true; if (dragged) list.scrollTop = g.s - d; });
+  addEventListener('pointerup', () => { g = null; }); addEventListener('pointercancel', () => { g = null; });
+  if (hf.preview) { let n = 0; setInterval(() => { if (!hf.paused) flip(G[0].rows[n++ % 2]); }, 1800); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

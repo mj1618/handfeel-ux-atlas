@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Input source picker on a TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body style="overflow:hidden">
+<style>
+  /* Only for this demo: three ways to lay out the same choice. */
+  .demo-ways { position: fixed; left: 64px; top: 36px; z-index: 5; display: flex; gap: 4px; padding: 5px; border-radius: 14px; background: var(--bg); }
+  .demo-ways button { height: 50px; padding: 0 20px; border: 0; border-radius: 10px; background: none; color: var(--text-muted); font-size: 24px; cursor: pointer; }
+  .demo-ways [aria-pressed=true] { background: var(--surface-2); color: var(--text); font-weight: 650; }
+  .demo-ways button:focus { outline: 0; } .demo-ways button.is-cur { background: var(--accent); color: var(--on-accent); }
+</style>
+<!-- handfeel:component:start -->
+<style>
+  .isp { position: fixed; inset: 0; overflow: hidden; background: #0c1017; color: var(--text); font-size: 24px; line-height: 30px; user-select: none; -webkit-user-select: none; }
+  .isp [hidden] { display: none !important; } .isp button { border: 0; margin: 0; padding: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-align: left; } .isp button:focus { outline: none; }
+  .isp-ic { display: block; width: 48px; height: 48px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .isp-now, .isp-now svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .isp-panel { position: absolute; background: var(--bg); } .isp-panel h2 { margin: 0; font-size: 32px; line-height: 40px; }
+  .isp-panel ul { list-style: none; margin: 0; padding: 0; } .isp-in b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font-size: 26px; line-height: 31px; font-weight: 700; } .isp-in small { font-size: 24px; color: var(--text-muted); white-space: nowrap; }
+  .isp .isp-in { box-sizing: border-box; border-radius: 20px; background: var(--surface-2); } .isp .isp-in.is-on { background: color-mix(in oklab, var(--accent) 20%, var(--surface)); } .is-on .isp-in small, .isp-in.is-on small { color: var(--text); font-weight: 650; }
+  .isp .isp-in.is-empty { background: none; box-shadow: inset 0 0 0 3px var(--border); color: var(--text-muted); }
+  .isp .isp-in.is-cur, .isp .isp-in.is-cur small { background: var(--accent); color: var(--on-accent); box-shadow: none; } .isp .isp-in.is-cur { outline: 5px solid var(--text); outline-offset: 4px; }
+  .isp .isp-btn { min-height: 64px; padding: 0 28px; border-radius: 32px; background: var(--surface-2); font-size: 26px; font-weight: 650; white-space: nowrap; } .isp .isp-btn.is-cur { background: var(--accent); color: var(--on-accent); outline: 5px solid var(--text); outline-offset: 4px; }
+
+  /* Bar along the bottom: the picture stays in view. */
+  .is-bar .isp-panel { left: 0; right: 0; bottom: 0; padding: 22px 64px 48px; } .isp-head { display: flex; align-items: center; justify-content: space-between; min-height: 64px; margin-bottom: 20px; }
+  .is-bar .isp-panel ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; } .is-bar .isp-in { display: flex; flex-direction: column; width: 100%; height: 190px; padding: 18px; } .is-bar .isp-in b { margin: 8px 0 auto; }
+  /* List at the side. */
+  .is-list .isp-panel { top: 0; right: 0; bottom: 0; width: 560px; padding: 30px 48px 0; box-sizing: border-box; } .is-list .isp-panel ul { display: grid; gap: 12px; }
+  .is-list .isp-in { display: flex; align-items: center; gap: 20px; width: 100%; height: 84px; padding: 0 22px; } .is-list .isp-in b { flex: 1; -webkit-line-clamp: 1; } .is-list .isp-head { margin-bottom: 12px; }
+  /* A picture of what each one shows right now. */
+  .is-live .isp-panel { inset: 0; padding: 112px 64px 0; } .is-live .isp-panel ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 28px; } .is-live .isp-head { display: none; }
+  .is-live .isp-in { display: block; width: 100%; padding: 8px 8px 12px; } .isp-shot { display: grid; place-items: center; height: 188px; margin-bottom: 8px; border-radius: 14px; overflow: hidden; background: #0c1017; color: #c3cad4; } .isp-shot svg:not(.isp-ic) { width: 100%; height: 100%; } .is-live .isp-in b { display: inline; margin: 0 12px 0 8px; }
+
+  .isp-tag { position: absolute; left: 64px; bottom: 48px; display: flex; align-items: center; gap: 22px; padding: 14px 14px 14px 28px; border-radius: 46px; background: var(--bg); font-size: 28px; } .isp-tag b { font-weight: 700; } .isp-tag span { color: var(--text-muted); }
+  .isp-mid { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 800px; box-sizing: border-box; padding: 44px; border-radius: 28px; background: var(--bg); } .isp-mid h2 { margin: 0 0 10px; font-size: 40px; line-height: 48px; } .isp-mid p { margin: 0 0 30px; font-size: 28px; line-height: 38px; color: var(--text-muted); }
+  #names { box-shadow: 0 0 0 1300px rgb(0 0 0 / .62); }
+  .isp-row { display: flex; gap: 18px; } .isp-names { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .isp-names .isp-btn { display: flex; align-items: center; gap: 18px; min-height: 80px; border-radius: 20px; }
+</style>
+<main class="isp is-bar" id="isp">
+  <div class="isp-now" id="now"></div>
+  <div class="isp-tag" id="tag" hidden></div>
+  <section class="isp-mid" id="dead" hidden aria-labelledby="dead-t"></section>
+  <section class="isp-panel" id="panel" aria-label="Inputs"><div class="isp-head"><h2>Inputs</h2><button type="button" class="isp-btn" id="rename"></button></div><ul id="list"></ul></section>
+  <section class="isp-mid" id="names" role="dialog" aria-modal="true" aria-labelledby="names-t" hidden></section>
+</main>
+<!-- handfeel:component:end -->
+<div class="demo-ways" id="ways" role="group" aria-label="Ways to show the inputs"><button type="button" data-w="bar" aria-pressed="true">Bar</button><button type="button" data-w="list" aria-pressed="false">Side list</button><button type="button" data-w="live" aria-pressed="false">Live pictures</button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), root = $('isp');
+  const icon = (k) => `<svg class="isp-ic" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+  const I = { tv: '<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 3l4 4 4-4"/>', stick: '<rect x="3" y="8" width="13" height="8" rx="2"/><path d="M16 10h5v4h-5M7 12h3"/>', game: '<path d="M7 8h10a5 5 0 0 1 4.600 7l-1 2.300a2 2 0 0 1-3.300.5L15 16H9l-2.300 1.800a2 2 0 0 1-3.300-.5l-1-2.300A5 5 0 0 1 7 8zM8 10.500v3M6.500 12h3M16 11v.1M17.500 13v.1"/>', disc: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.500"/>', laptop: '<rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M2 19h20"/>', box: '<rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h5M17 12v.1"/>', cam: '<rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3"/>', plug: '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>', phone: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>' };
+  const KINDS = [['Streaming stick', 'stick'], ['Game console', 'game'], ['Blu-ray player', 'disc'], ['Laptop', 'laptop'], ['Cable box', 'box'], ['Camera', 'cam']];
+  const IN = [{ n: 'TV channels', port: 'Antenna', k: 'tv' }, { n: 'Streaming stick', port: 'HDMI 1', k: 'stick' }, { n: 'Game console', port: 'HDMI 2', k: 'game', off: true }, { n: 'New device', port: 'HDMI 3', k: 'plug', fresh: true }, { n: 'Phone screen', port: 'Wireless', k: 'phone' }, { n: 'Empty', port: 'HDMI 4', k: 'plug', empty: true }];
+  let on = 1, pick = 1, open = true, naming = false, way = 'bar';
+
+  /* What each input shows. */
+  const wrap = (s) => `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
+  const tile = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="${c}"/>`;
+  const SHOT = {
+    tv: () => wrap(`<path d="M0 0h1280v720H0z" fill="#3f8f55"/><path d="M0 120h1280v150H0zM0 420h1280v150H0z" fill="#4a9d61"/><path d="M640 0v720M100 60h1080v600H100z" fill="none" stroke="#eef6ee" stroke-width="7"/><circle cx="640" cy="360" r="100" fill="none" stroke="#eef6ee" stroke-width="7"/>${[[420, 250], [520, 470], [300, 380]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="24" fill="#d9483b"/>`).join('')}${[[760, 220], [860, 440], [1010, 330]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="24" fill="#f2f2ee"/>`).join('')}<circle cx="690" cy="330" r="12" fill="#fff"/>`),
+    stick: () => wrap(`<path d="M0 0h1280v720H0z" fill="#1c2436"/>${tile(64, 60, 1152, 330, '#7fb3c8')}<path d="M64 372l260-190 200 150 180-120 330 180z" fill="#33556b"/><circle cx="1050" cy="150" r="44" fill="#fff2cf"/>${['#c9764b', '#6f9e6a', '#8a6fa8', '#d1a64a'].map((c, i) => tile(64 + i * 296, 430, 264, 150, c)).join('')}`),
+    game: () => wrap(`<path d="M0 0h1280v720H0z" fill="#6b4fa0"/><circle cx="960" cy="190" r="90" fill="#f6c667"/><path d="M0 560l200-130 200 90 220-160 240 170 180-90 240 120v160H0z" fill="#3c2b66"/><path d="M0 610h1280v110H0z" fill="#2a1d4b"/><path d="M300 540h60v70h-60z" fill="#f2efe8"/><circle cx="330" cy="510" r="32" fill="#e8763a"/>${[470, 550, 630].map((x) => `<circle cx="${x}" cy="500" r="18" fill="#f6c667"/>`).join('')}`),
+    laptop: () => wrap(`<path d="M0 0h1280v720H0z" fill="#cfd8df"/>${tile(160, 90, 960, 500, '#fff')}<path d="M220 160h360v26H220zM220 230h840v14H220zM220 270h780v14H220zM220 310h820v14H220zM220 390h380v130H220z" fill="#8b9aa6"/><path d="M660 520V450h60v70zM750 520V410h60v110zM840 520V430h60v90z" fill="#3f7fb8"/>`),
+    phone: () => wrap(`<path d="M0 0h1280v720H0z" fill="#e9d6c3"/><rect x="470" y="30" width="340" height="660" rx="44" fill="#22262c"/><path d="M490 60h300v600H490z" fill="#9fcbe0"/><path d="M490 470l110-130 80 90 60-60 50 60v230H490z" fill="#4d8a63"/><circle cx="720" cy="170" r="36" fill="#fff2cf"/>`),
+  };
+  const shot = (d) => (SHOT[d.k] || SHOT.laptop)();
+  const word = (d, i) => d.empty ? 'Nothing in it' : i === on ? 'On now' : d.off ? 'Off' : 'Ready';
+
+  function onAim(b) { if (b.dataset.i) { pick = +b.dataset.i; renameWord(); } }
+  function onKey(e) {
+    if (e.key === 'Escape') { if (naming) shutNames(); else if (open) shut(); return true; }
+    if (/^i$/i.test(e.key)) { open ? shut() : show(); return true; }
+    return false;
+  }
+  /* The remote: arrows go to the nearest button, OK presses it. A finger or mouse takes the ring along. */
+  let cur = null;
+  const all = () => [...document.querySelectorAll('button')].filter((b) => b.getClientRects().length && !b.closest('[inert]') && getComputedStyle(b).visibility !== 'hidden');
+  function aim(b) {
+    if (!b) return;
+    cur?.classList.remove('is-cur'); cur = b; b.classList.add('is-cur');
+    if (!hf.preview && document.activeElement !== b) b.focus({ preventScroll: true });
+    onAim(b);
+  }
+  function step(dx, dy) {
+    if (!cur?.isConnected || !all().includes(cur)) return aim(all()[0]);
+    const a = cur.getBoundingClientRect(); let best = null, low = Infinity;
+    for (const b of all()) {
+      if (b === cur) continue;
+      const r = b.getBoundingClientRect();
+      const ahead = dx > 0 ? r.left - a.right : dx < 0 ? a.left - r.right : dy > 0 ? r.top - a.bottom : a.top - r.bottom;
+      const aside = dx ? Math.max(0, r.top - a.bottom, a.top - r.bottom) : Math.max(0, r.left - a.right, a.left - r.right);
+      const mid = dx ? Math.abs(r.top + r.bottom - a.top - a.bottom) / 2 : Math.abs(r.left + r.right - a.left - a.right) / 2;
+      if (ahead < -16 || (dx && aside)) continue;
+      const far = Math.max(0, ahead) + aside * 2 + mid * .3;
+      if (far < low) { low = far; best = b; }
+    }
+    aim(best);
+  }
+  document.addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (b && b !== cur) aim(b); });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (onKey(e)) return e.preventDefault();
+    if (d) { e.preventDefault(); step(...d); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) (cur?.isConnected ? cur : all()[0])?.click(); }
+  });
+
+  function renameWord() { const d = IN[pick]; $('rename').textContent = d.n === 'Empty' ? `Name ${d.port}` : `Rename ${d.n}`; }
+  function draw() {
+    const d = IN[on]; root.className = `isp is-${way}`;
+    $('now').innerHTML = d.off || d.empty ? '' : shot(d);
+    $('panel').hidden = !open; $('dead').hidden = open || !d.off; $('tag').hidden = open || d.off;
+    $('list').innerHTML = IN.map((x, i) => `<li><button type="button" class="isp-in ${i === on ? 'is-on' : ''} ${x.empty ? 'is-empty' : ''}" data-i="${i}" ${i === on ? 'aria-current="true"' : ''} aria-label="${x.n}, ${x.port}, ${word(x, i)}">${way === 'live' ? `<span class="isp-shot">${x.off || x.empty || x.fresh ? icon(x.k) : shot(x)}</span>` : icon(x.k)}<b>${x.n}</b><small>${i === on || x.off ? word(x, i) : x.port}</small></button></li>`).join('');
+    renameWord();
+    $('tag').innerHTML = `<div><b>${d.n}</b> &nbsp;<span>${d.port}</span></div><button type="button" class="isp-btn" data-do="show">Inputs</button>`;
+    $('dead').innerHTML = `<h2 id="dead-t">No picture from ${d.n}</h2><p>It is plugged into ${d.port} but seems to be off. Turn it on.</p><div class="isp-row"><button type="button" class="isp-btn" data-do="retry">Try again</button><button type="button" class="isp-btn" data-do="show">Pick another input</button></div>`;
+  }
+  const at = (i) => $('list').querySelector(`[data-i="${i}"]`);
+  function show() { open = true; pick = on; draw(); aim(at(on)); hf.announce('Inputs'); }
+  function shut() { open = false; draw(); aim((IN[on].off ? $('dead') : $('tag')).querySelector('button')); }
+  function use(i) {
+    const d = IN[i]; pick = i;
+    if (d.empty) { const b = at(i).querySelector('small'); b.textContent = 'Plug it in'; hf.announce(`Nothing is plugged into ${d.port}`); return; }
+    if (d.fresh) return names();
+    on = i; shut(); hf.announce(d.off ? `No picture from ${d.n}` : `${d.n}, ${d.port}`);
+  }
+  function names() {
+    const d = IN[pick]; naming = true; $('panel').inert = true;
+    $('names').innerHTML = `<h2 id="names-t">${d.fresh ? `What is plugged into ${d.port}?` : `A new name for ${d.port}`}</h2><p>The name shows in the list of inputs.</p><div class="isp-names">${KINDS.map(([n, k]) => `<button type="button" class="isp-btn" data-name="${n}" data-k="${k}">${icon(k)}${n}</button>`).join('')}</div>`;
+    $('names').hidden = false; aim($('names').querySelector(`[data-name="${d.n}"]`) || [...$('names').querySelectorAll('button')].find((b) => !IN.some((x) => x.n === b.dataset.name)));
+  }
+  function shutNames() { naming = false; $('panel').inert = false; $('names').hidden = true; const p = pick; draw(); aim(at(p)); }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) { return; } const d = b.dataset;
+    if (d.i) use(+d.i);
+    else if (b.id === 'rename') names();
+    else if (d.name) { const x = IN[pick], fresh = x.fresh; Object.assign(x, { n: d.name, k: x.k === 'tv' || x.k === 'phone' ? x.k : d.k, fresh: false }); hf.announce(`${x.port} is now ${x.n}`); const p = pick; shutNames(); if (fresh) use(p); }
+    else if (d.do === 'show') show();
+    else if (d.do === 'retry') { IN[on].off = false; shut(); hf.announce(`${IN[on].n} is on`); }
+    else if (d.w) { way = d.w; [...$('ways').children].forEach((o) => o.setAttribute('aria-pressed', o === b)); if (naming) shutNames(); open = true; draw(); aim(b); }
+  });
+  hf.on('voice', (t) => { const w = t.toLowerCase(), i = IN.findIndex((d) => !d.empty && (w.includes(d.n.toLowerCase()) || w.includes(d.port.toLowerCase()))); if (i >= 0) { if (naming) shutNames(); use(i); } else if (/input|source/.test(w)) show(); });
+
+  if (hf.preview) $('ways').remove();
+  draw(); aim(at(hf.preview ? 2 : 1));
+  if (hf.preview && !hf.reducedMotion) { let i = 2; setInterval(() => { if (!hf.paused) { i = (i + 1) % 5; aim(at(i)); } }, 2200); }
+})();
+</script>
+</body>
+</html>

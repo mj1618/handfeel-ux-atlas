@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive interpreter in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface-2); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .try button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; cursor: pointer; }
+  .try button:hover { border-color: var(--text-muted); } .try button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .try .gap { width: 14px; } [data-preview] .try { display: none; } @media (max-width: 600px) { .try { padding: 8px 12px; } .try button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .rpl { flex: 1; min-height: 0; padding: 18px 24px; overflow: auto; background: var(--bg); color: var(--text); font: 16px/26px var(--font-mono); font-variant-ligatures: none; scrollbar-width: thin; }
+  .rpl em { font-style: normal; color: var(--text-muted); } .rpl-log > div { white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: 10px; }
+  .rpl-in { font-weight: 700; } .rpl-in i { font-style: normal; color: var(--accent); } .rpl-in u { color: var(--bad); text-decoration-thickness: 2px; text-underline-offset: 5px; } .rpl-err { color: var(--bad); } .rpl-num { color: var(--info); } .rpl-str { color: var(--good); }
+  .rpl-table { display: block; max-width: 100%; overflow-x: auto; white-space: pre; scrollbar-width: thin; } .rpl-table b { color: var(--text-muted); font-weight: 400; }
+  .rpl-line { display: flex; } .rpl-line label { flex: none; color: var(--accent); font-weight: 700; white-space: pre; } .rpl-line input { flex: 1; min-width: 0; height: 26px; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-weight: 700; caret-color: var(--accent); }
+  .rpl-hint { min-height: 26px; padding-left: 2ch; color: var(--text-muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .rpl-tips { margin: 4px 0 4px 2ch; max-width: 70ch; border: 1px solid var(--border); } .rpl-tip { display: flex; gap: 2ch; padding: 0 1ch; cursor: pointer; } .rpl-tip b { flex: none; width: 12ch; font-weight: 700; } .rpl-tip span { color: var(--text-muted); } .rpl-tip[aria-selected=true] { background: var(--accent); color: var(--on-accent); } .rpl-tip[aria-selected=true] span { color: inherit; }
+  .rpl-keys { display: flex; flex-wrap: wrap; gap: 0 3ch; margin-top: 10px; color: var(--text-muted); } .rpl button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; white-space: pre; } .rpl-keys b { color: var(--text); } .rpl button:hover { text-decoration: underline; } .rpl-log button { color: var(--accent); font-weight: 700; }
+  .rpl [hidden] { display: none; }
+  @media (max-width: 600px) { .rpl { padding: 14px 12px; font-size: 14px; } .rpl-keys button, .rpl-log button { min-height: 44px; } .rpl-tip { padding-top: 9px; padding-bottom: 9px; } }
+</style>
+<main class="rpl" id="rpl">
+  <div class="rpl-log" id="log"></div>
+  <div class="rpl-line" id="line"><label for="in" id="ps">&gt; </label><input id="in" role="combobox" aria-label="Line to work out" aria-expanded="false" aria-controls="tips" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+  <div class="rpl-tips" id="tips" role="listbox" aria-label="Names" hidden></div><div class="rpl-hint" id="hint"></div>
+  <div class="rpl-keys" id="keys"></div>
+</main>
+<!-- handfeel:component:end -->
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), say = (t) => { if (!hf.preview) hf.announce(t); };
+  const input = $('in'), NAMES = ['Harbour Cafe', 'Bennett Dental', 'Emma Lindgren', 'Northside Garage', 'Lakeview School', 'Featherstonehaugh and Partners', 'Corner Books', 'Priya Raman'];
+  const ORDERS = Array.from({ length: 24 }, (_, i) => ({ number: 1042 - i, customer: NAMES[i * 3 % 8], total: 18 + (i * 7919 % 4100) / 10, paid: i % 5 !== 2 }));
+  class Oops extends Error { constructor(m, a = 0, b = a + 1, more = false) { super(m); Object.assign(this, { a, b, more }); } }
+  const nums = (l, n) => { const r = Array.isArray(l) ? l : [l]; const odd = r.find((x) => typeof x !== 'number'); if (!Array.isArray(l) || odd !== undefined) throw new Oops(`${n} needs a list of numbers${Array.isArray(l) && l[0]?.total !== undefined ? `, for example ${n}(orders.total)` : ''}`); return r; }, tidy = (x) => +x.toPrecision(12);
+  const FUN = { sum: ['adds up a list', (l) => tidy(nums(l, 'sum').reduce((a, b) => a + b, 0))], average: ['the middle value of a list', (l) => { if (!nums(l, 'average').length) throw new Oops('average of an empty list'); return tidy(l.reduce((a, b) => a + b, 0) / l.length); }], max: ['the largest in a list', (l) => Math.max(...nums(l, 'max'))], min: ['the smallest in a list', (l) => Math.min(...nums(l, 'min'))],
+    count: ['how many are in a list', (l) => { if (l?.length === undefined) throw new Oops('count needs a list or a text'); return l.length; }], round: ['round(x, 2) keeps 2 decimals', (x, d = 0) => { if (typeof x !== 'number') throw new Oops('round needs a number'); return +(Math.round(x + 'e' + d) + 'e-' + d); }], first: ['first(list, 3) takes 3 from the top', (l, n = 1) => { if (!Array.isArray(l)) throw new Oops('first needs a list'); return l.slice(0, n); }], sort: ['smallest first', (l) => { if (!Array.isArray(l)) throw new Oops('sort needs a list'); return [...l].sort((a, b) => typeof a === 'object' ? a.total - b.total : a > b ? 1 : a < b ? -1 : 0); }] };
+  const WORDS = { help: 'what you can do here', clear: 'empty the screen, keep your names', exit: 'close' };
+  let vars = {}, hist = [], h = -1, draft = '', buf = [], tips = [], pick = -1, base = '', tail = '', closed = false;
+  const lookup = () => ({ orders: ORDERS, true: true, false: false, ...vars });
+  function near(w, list) { const d = (a, b) => { let r = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) n[j] = Math.min(n[j - 1] + 1, r[j] + 1, r[j - 1] + (a[i - 1] !== b[j - 1])); r = n; } return r[b.length]; }; const s = list.map((x) => [d(w, x), x]).sort((a, b) => a[0] - b[0])[0]; return s && s[0] <= Math.min(2, w.length - 1) ? ` Did you mean ${s[1]}?` : ''; }
+  /* A small language of our own: numbers, texts, lists, names, functions, and list[test] to keep the rows that pass. */
+  function parse(src) {
+    const toks = [], re = /\s+|(\d+(?:\.\d+)?)|("[^"\n]*"?|'[^'\n]*'?)|([A-Za-z_]\w*)|(==|!=|<=|>=|\*\*|[-+*\/%<>=()[\],.])|(.)/gy; let m, i = 0;
+    while (re.lastIndex < src.length && (m = re.exec(src))) { const a = m.index, b = re.lastIndex; if (m[5]) throw new Oops(`${m[5]} has no meaning here`, a, b); if (m[2] && (m[2].length < 2 || m[2].at(-1) !== m[2][0])) throw new Oops('This text has no closing quote', a, b); if (m[1]) toks.push({ k: 'n', v: +m[1], a, b }); else if (m[2]) toks.push({ k: 's', v: m[2].slice(1, -1), a, b }); else if (m[3]) toks.push({ k: ['and', 'or', 'not'].includes(m[3]) ? 'o' : 'w', v: m[3], a, b }); else if (m[4]) toks.push({ k: 'o', v: m[4], a, b }); }
+    const end = { k: 'end', a: src.length, b: src.length }, t = () => toks[i] || end, is = (v) => t().k === 'o' && t().v === v, eat = (v) => is(v) && toks[i++], need = (v) => { if (!eat(v)) throw t() === end ? new Oops(`A ${v} is missing at the end`, src.length - 1, src.length, true) : new Oops(`Expected ${v} here`, t().a, t().b); return toks[i - 1]; };
+    const left = (next, ops) => () => { let l = next(); while (t().k === 'o' && ops.includes(t().v)) { const o = toks[i++]; l = { t: 'bin', o: o.v, l, r: next(), a: l.a, b: toks[i - 1].b }; } return l; };
+    function atom() {
+      const x = t(); if (x === end) throw new Oops('Something is missing at the end', src.length - 1, src.length, true); i++; let n;
+      if (x.k === 'n' || x.k === 's') n = { t: 'val', v: x.v, a: x.a, b: x.b }; else if (x.k === 'w') n = { t: 'name', v: x.v, a: x.a, b: x.b }; else if (x.v === '(') { n = expr(); need(')'); } else if (x.v === '[') { n = { t: 'list', l: args(']'), a: x.a }; n.b = toks[i - 1].b; } else throw new Oops(`${x.v} cannot stand here`, x.a, x.b);
+      for (;;) { if (eat('.')) { const f = t(); if (f.k !== 'w') throw new Oops('A name belongs after the dot', f.a - (f === end), f.b, false); i++; n = { t: 'get', o: n, f: f.v, a: f.a, b: f.b }; } else if (is('(')) { i++; const l = args(')'); n = { t: 'call', f: n, l, a: n.a, b: toks[i - 1].b }; } else if (is('[')) { i++; const e = expr(); need(']'); n = { t: 'at', o: n, e, a: n.a, b: toks[i - 1].b }; } else return n; }
+    }
+    function args(close) { const l = []; if (!eat(close)) { do l.push(expr()); while (eat(',')); need(close); } return l; }
+    const pow = () => { const l = atom(); return eat('**') ? { t: 'bin', o: '**', l, r: un(), a: l.a, b: toks[i - 1].b } : l; }, un = () => { const x = t(); return eat('-') ? { t: 'neg', e: un(), a: x.a, b: toks[i - 1].b } : pow(); }, cmp = left(left(left(un, ['*', '/', '%']), ['+', '-']), ['==', '!=', '<', '>', '<=', '>=']), not = () => { const x = t(); return eat('not') ? { t: 'not', e: not(), a: x.a, b: toks[i - 1].b } : cmp(); }, expr = left(left(not, ['and']), ['or']);
+    let set = null; if (toks[0]?.k === 'w' && toks[1]?.k === 'o' && toks[1].v === '=') { set = toks[0]; i = 2; if (FUN[set.v] || WORDS[set.v] || ['orders', 'true', 'false'].includes(set.v)) throw new Oops(`${set.v} is taken. Choose another name`, set.a, set.b); }
+    const e = expr(); if (t() !== end) throw new Oops(is('=') ? 'Use == to compare' : `Did not expect ${t().v} here`, t().a, t().b); return { set: set?.v, e };
+  }
+  function run(n, s, row) {
+    const go = (x) => run(x, s, row); try {
+      if (n.t === 'val') return n.v; if (n.t === 'list') return n.l.map(go); if (n.t === 'not') return !go(n.e); if (n.t === 'neg') { const v = go(n.e); if (typeof v !== 'number') throw new Oops('Only a number can be negative'); return -v; }
+      if (n.t === 'name') { if (row && n.v in row) return row[n.v]; if (Object.hasOwn(s, n.v)) return s[n.v]; if (Object.hasOwn(FUN, n.v)) return FUN[n.v][1]; throw new Oops(`There is no ${n.v}.${near(n.v, [...Object.keys(s), ...Object.keys(FUN)])}`, n.a, n.b); }
+      if (n.t === 'get') { const o = go(n.o), one = Array.isArray(o) ? o[0] : o; if (typeof one !== 'object' || !one || !Object.hasOwn(one, n.f)) throw new Oops(one && typeof one === 'object' ? `Orders have no ${n.f}. They have ${Object.keys(one).join(', ')}` : `There is no .${n.f} here`, n.a, n.b); return Array.isArray(o) ? o.map((x) => x[n.f]) : o[n.f]; }
+      if (n.t === 'call') { const f = go(n.f); if (typeof f !== 'function') throw new Oops('This is not a function', n.f.a, n.f.b); return f(...n.l.map(go)); }
+      if (n.t === 'at') { const l = go(n.o); if (!Array.isArray(l)) throw new Oops('Only a list can have [ ]'); if (l[0] && typeof l[0] === 'object' && n.e.t !== 'val' && n.e.t !== 'neg') { const r = l.map((x) => [run(n.e, s, x), x]); if (typeof r[0][0] === 'boolean') return r.filter((x) => x[0]).map((x) => x[1]); } const i = go(n.e); if (typeof i !== 'number') throw new Oops('Use a number, or a test such as [total > 100]', n.e.a, n.e.b); const v = l.at(i); if (v === undefined) throw new Oops(`The list has ${l.length}, counted from 0`, n.e.a, n.e.b); return v; }
+      const a = go(n.l), b = go(n.r), o = n.o; if (o === '==') return a === b; if (o === '!=') return a !== b; if (o === 'and') return a && b; if (o === 'or') return a || b; if (o === '+' && (typeof a === 'string' || typeof b === 'string')) return String(a) + b;
+      const bin = (x, y) => { if (typeof x !== typeof y || !['number', ...('<>='.includes(o[0]) ? ['string'] : [])].includes(typeof x)) throw new Oops(`${o} needs two numbers`); if (o === '/' && y === 0) throw new Oops('Cannot divide by 0'); return { '+': () => tidy(x + y), '-': () => tidy(x - y), '*': () => tidy(x * y), '/': () => tidy(x / y), '%': () => x % y, '**': () => tidy(x ** y), '<': () => x < y, '>': () => x > y, '<=': () => x <= y, '>=': () => x >= y }[o](); };
+      return Array.isArray(a) && !Array.isArray(b) ? a.map((x) => bin(x, b)) : bin(a, b);
+    } catch (e) { if (e instanceof Oops && !e.a && e.b === 1) { e.a = n.a; e.b = n.b; } throw e; }
+  }
+  const short = (v) => typeof v === 'string' ? `"${v}"` : typeof v === 'function' ? 'a function, add ( ) to use it' : Array.isArray(v) ? (v.length ? `${v.length} ${typeof v[0] === 'object' ? (v.length === 1 ? 'order' : 'orders') : (v.length === 1 ? 'value' : 'values')}` : 'nothing') : v && typeof v === 'object' ? `order ${v.number}, ${v.customer}` : String(v);
+  function show(v) {
+    if (Array.isArray(v) && !v.length) return '<em>Nothing. The list is empty.</em>';
+    if (Array.isArray(v) && typeof v[0] === 'object') { const part = v.length > 10 ? v.slice(0, 8) : v; return `<span class="rpl-table"><b>number  customer                          total  paid</b>\n${part.map((o) => `${o.number}    ${esc(o.customer.padEnd(30))}${o.total.toFixed(2).padStart(9)}  ${o.paid ? 'yes' : 'no'}`).join('\n')}</span>${v.length > 10 ? `<em>and ${v.length - 8} more</em>` : ''}`; }
+    if (Array.isArray(v)) return `[${v.slice(0, 12).map(show).join(', ')}${v.length > 12 ? `, <em>and ${v.length - 12} more</em>` : ''}]`; if (v && typeof v === 'object') return show([v]);
+    return typeof v === 'string' ? `<span class="rpl-str">"${esc(v)}"</span>` : typeof v === 'number' ? `<span class="rpl-num">${v}</span>` : `<span>${esc(short(v))}</span>`;
+  }
+  const add = (html) => $('log').insertAdjacentHTML('beforeend', `<div>${html}</div>`), btn = (k, l, what) => `<button data-k="${k}" tabindex="-1"><b>${l}</b> ${what}</button>`, echo = (t) => t.split('\n').map((l, i) => `<i>${i ? '... ' : '&gt; '}</i>${l}`).join('\n');
+  const HELP = () => `<em>Type a line and press Enter to see its value. Click one to try it.</em>\n${['120 * 1.2', 'sum(orders.total)', 'orders[paid == false]', 'late = orders[paid == false]', 'round(average(late.total), 2)'].map((x) => `<button data-try="${esc(x)}">${esc(x)}</button>`).join('\n')}\n<em>Functions: ${Object.keys(FUN).join(', ')}. The last value is called _</em>`;
+  function enter() {
+    const t = input.value; if (!buf.length && !t.trim()) return; const src = [...buf, t].join('\n'), cmd = src.trim(); let html, spoken;
+    if (cmd === 'clear') { $('log').innerHTML = ''; done(cmd); return; } if (cmd === 'exit') { done(cmd); const n = Object.keys(vars).filter((x) => x !== '_').length; add(`<span class="rpl-in">${echo('exit')}</span>\nClosed.${n ? ` The ${n === 1 ? 'name' : n + ' names'} you made ${n === 1 ? 'is' : 'are'} gone.` : ''}`); vars = {}; closed = true; draw(); return; }
+    if (cmd === 'help') { html = `<span class="rpl-in">${echo('help')}</span>\n${HELP()}`; spoken = 'Help'; } else try {
+      const p = parse(src), v = run(p.e, lookup()); if (typeof v !== 'function') vars._ = v; if (p.set) vars[p.set] = v; html = `<span class="rpl-in">${echo(esc(src))}</span>\n${p.set ? `<em>${p.set} is now</em> ${Array.isArray(v) || (v && typeof v === 'object') ? short(v) : show(v)}` : show(v)}`; spoken = short(v);
+    } catch (e) { if (!(e instanceof Oops)) throw e; if (e.more && t.trim()) { buf.push(t); input.value = ''; draw(); return say('Goes on. Finish the line'); } const a = Math.max(0, e.a), b = Math.max(a + 1, e.b); html = `<span class="rpl-in">${echo(esc(src.slice(0, a)) + `<u>${esc(src.slice(a, b))}</u>` + esc(src.slice(b)))}</span>\n<span class="rpl-err">${esc(e.message)}</span>`; spoken = e.message; }
+    add(html); done(src.replace(/\n/g, ' ')); say(spoken);
+  }
+  function done(t) { if (hist[0] !== t) hist.unshift(t); h = -1; buf = []; input.value = ''; draw(); }
+  function names() { const w = /(\.?)([A-Za-z_]\w*)?$/.exec(input.value.slice(0, input.selectionStart)), dot = w[1], p = w[2] || ''; base = input.value.slice(0, input.selectionStart - p.length); tail = input.value.slice(input.selectionStart); const all = dot ? { number: 'of the order', customer: 'who bought', total: 'what it costs', paid: 'true or false' } : { ...Object.fromEntries(Object.entries(vars).filter(([k]) => k !== '_').map(([k, v]) => [k, `yours: ${short(v)}`])), orders: '24 orders', ...Object.fromEntries(Object.entries(FUN).map(([k, v]) => [k, v[0]])), ...(/^\s*$/.test(base) ? WORDS : {}) }; return Object.entries(all).filter(([k]) => k.startsWith(p) && k !== p); }
+  const fill = (n) => { const x = n + (FUN[n] && !base.endsWith('.') && tail[0] !== '(' ? '(' : ''); input.value = base + x + tail; const at = base.length + x.length; if (!hf.preview) input.setSelectionRange(at, at); };
+  function tab(d) { if (tips.length) { pick = (pick + d + tips.length) % tips.length; fill(tips[pick][0]); return draw(); } const l = names(); if (!l.length) { draw(); $('hint').textContent = 'No name starts like this'; return; } if (l.length === 1) { fill(l[0][0]); return draw(); } tips = l; pick = 0; fill(l[0][0]); draw(); }
+  function draw() {
+    $('line').hidden = closed; $('ps').textContent = buf.length ? '... ' : '> '; $('tips').hidden = !tips.length; input.setAttribute('aria-expanded', String(tips.length > 0)); $('tips').innerHTML = tips.map(([n, d], i) => `<div class="rpl-tip" role="option" id="t${i}" data-t="${i}" aria-selected="${i === pick}"><b>${n}</b><span>${esc(d)}</span></div>`).join(''); if (tips.length) input.setAttribute('aria-activedescendant', 't' + pick); else input.removeAttribute('aria-activedescendant');
+    let g = ''; const src = [...buf, input.value].join('\n'); if (!closed && input.value.trim() && !tips.length) try { const p = parse(src), v = run(p.e, lookup()); if (p.e.t !== 'val' && typeof v !== 'function') g = `= ${short(v)}`; } catch (e) { if (!(e instanceof Oops)) throw e; } $('hint').textContent = g; $('hint').hidden = closed || tips.length > 0;
+    $('keys').innerHTML = closed ? btn('Enter', 'Enter', 'open it again') : btn('Enter', 'Enter', tips.length ? 'take it' : buf.length ? 'go on' : 'work it out') + btn('Tab', 'Tab', tips.length ? 'next name' : 'finish the name') + (hist.length && !tips.length ? btn('ArrowUp', '↑', 'earlier line') : '') + (buf.length || tips.length ? btn('Escape', 'Esc', tips.length ? 'close the list' : 'drop these lines') : '');
+    $('rpl').scrollTop = 1e6;
+  }
+  const HELLO = '<b>Shop console</b>\n<em>24 orders are loaded as</em> orders<em>. Type</em> help <em>for examples.</em>';
+  function press(k) {
+    if (closed) { if (k !== 'Enter') return false; closed = false; $('log').innerHTML = ''; add(HELLO); draw(); if (!hf.preview) input.focus({ preventScroll: true }); return true; }
+    if (k === 'Enter') { if (tips.length) { tips = []; draw(); } else enter(); } else if (k === 'Tab') tab(1); else if (k === 'BackTab') { if (!tips.length) return false; tab(-1); } else if (k === 'ArrowUp' || k === 'ArrowDown') { const d = k === 'ArrowUp' ? 1 : -1; if (tips.length) tab(-d); else { if (h < 0) draft = input.value; h = Math.max(-1, Math.min(hist.length - 1, h + d)); input.value = h < 0 ? draft : hist[h]; if (!hf.preview) input.setSelectionRange(999, 999); draw(); } }
+    else if (k === 'Escape') { if (tips.length) { tips = []; input.value = base + tail; } else { buf = []; input.value = ''; } draw(); } else return false; return true;
+  }
+  addEventListener('keydown', (e) => { if (e.ctrlKey && e.key === 'c' && !String(getSelection())) { e.preventDefault(); return press('Escape'); } if (e.ctrlKey || e.metaKey || e.altKey || (e.target.closest?.('button') && e.key === 'Enter')) return; if (press(e.key === 'Tab' && e.shiftKey ? 'BackTab' : e.key)) e.preventDefault(); });
+  input.addEventListener('input', () => { tips = []; h = -1; draw(); }); $('keys').addEventListener('pointerdown', (e) => e.preventDefault()); $('keys').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) press(b.dataset.k); });
+  $('tips').addEventListener('pointerdown', (e) => e.preventDefault()); $('tips').addEventListener('click', (e) => { const t = e.target.closest('.rpl-tip'); if (t) { pick = +t.dataset.t; fill(tips[pick][0]); tips = []; draw(); } });
+  $('rpl').addEventListener('click', (e) => { const b = e.target.closest('[data-try]'); if (b && !closed) { tips = []; input.value = b.dataset.try; draw(); } if (!String(getSelection())) input.focus({ preventScroll: true }); });
+  add(HELLO); const type = (t) => { input.value = t; tips = []; draw(); }; for (const l of ['120 * 1.2', 'late = orders[paid == false]', 'sum(late.totl)']) { input.value = l; enter(); }
+  if (!hf.preview) { type(''); input.focus({ preventScroll: true }); } else { type('sum(late.total)'); const go = [enter, () => type('late[total > 200]'), enter, () => type('average(orders.total)'), enter, () => type('round(_'), () => type('round(_, 2)'), enter, () => type('sum(late.to'), () => type('sum(late.total)')]; let i = 0; setInterval(() => { if (hf.paused) return; go[i++ % go.length](); while ($('log').children.length > 6) $('log').firstChild.remove(); }, 1500); }
+})();
+</script>
+</body>
+</html>

@@ -80,6 +80,10 @@ Photograph your signature on paper. The paper disappears and only the ink stays.
 - No copy. After signing, show the signed document and send it to everybody who signed.
 - Storing only a picture. Keep who signed, when, how, and the exact version of the text.
 
+## On other devices
+
+[Kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/signature-fields-on-kiosk/component.json)
+
 ## Often used with it
 
 [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md), [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md), [Pay runs and payslips](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md), [Patient registration and requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md), [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md)

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound or picture format badge</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<style>
+  .now { position: relative; display: grid; grid-template-columns: 440px 1fr; align-items: center; gap: 72px; width: 100%; height: 100%; min-height: 720px; padding: 0 88px; overflow: hidden; background: var(--bg); font-size: 28px; line-height: 36px; user-select: none; -webkit-user-select: none; }
+  .now [hidden] { display: none !important; } .now button { border: 0; cursor: pointer; } :where(.now) button:focus { outline: none; }
+  .now-art svg { display: block; width: 440px; height: 440px; border-radius: 24px; } .now-text { min-width: 0; }
+  .now h1 { margin: 0; font-family: var(--font-display); font-size: 56px; line-height: 64px; } .now-text > p { margin: 6px 0 24px; font-size: 32px; line-height: 40px; color: var(--text-muted); }
+  .now-line { height: 10px; margin: 34px 0 30px; border-radius: 5px; background: color-mix(in srgb, var(--text) 20%, var(--bg)); overflow: hidden; } .now-line i { display: block; width: 0; height: 100%; background: var(--text); }
+  .now-keys { display: flex; gap: 20px; } .now-keys button { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--surface-2); } .now-keys svg { width: 38px; height: 38px; }
+  .now .is-on { background: var(--accent); color: var(--on-accent); outline: 5px solid var(--accent); outline-offset: 5px; }
+</style>
+<!-- handfeel:component:start -->
+<style>
+  .fb-row { display: flex; gap: 18px; min-height: 60px; } /* the room is kept while the format is not known yet */
+  .fb { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 0 24px 0 18px; border-radius: 14px; background: var(--surface-2); color: var(--text); font-size: 30px; line-height: 36px; font-weight: 700; white-space: nowrap; }
+  .fb svg { width: 38px; height: 38px; } .fb.is-plain { font-weight: 500; }
+  .fb-panel { position: absolute; z-index: 2; right: 0; top: 0; bottom: 0; width: 720px; display: flex; flex-direction: column; padding: 64px 64px 48px 56px; background: var(--surface); box-shadow: var(--shadow); animation: fb-in 240ms var(--ease-out); } @keyframes fb-in { from { transform: translateX(60px); opacity: 0; } }
+  .fb-panel h2 { display: flex; align-items: center; gap: 18px; margin: 0; font-family: var(--font-display); font-size: 48px; line-height: 56px; } .fb-panel h2 svg { width: 56px; height: 56px; }
+  .fb-panel > p { margin: 12px 0 0; font-size: 30px; line-height: 40px; text-wrap: pretty; }
+  .fb-way { display: grid; gap: 18px; margin: 34px 0 0; padding: 0; list-style: none; } .fb-way li { display: grid; grid-template-columns: 1fr auto; gap: 20px; padding-top: 18px; border-top: 2px solid var(--border); } .fb-way li > span:last-child { font-weight: 650; text-align: right; }
+  .fb-acts { display: grid; gap: 22px; margin-top: auto; } .fb-acts button { min-height: 76px; padding: 0 30px; border-radius: 38px; background: var(--surface-2); font-size: 28px; font-weight: 650; }
+  @media (prefers-reduced-motion: reduce) { .fb-panel { animation: none; } }
+</style>
+<main class="now" id="now">
+  <div class="now-art" id="art" aria-hidden="true"></div>
+  <section class="now-text" id="player"><h1 id="title"></h1><p id="by"></p><div class="fb-row" id="badges"></div>
+    <div class="now-line" aria-hidden="true"><i id="fill"></i></div>
+    <div class="now-keys"><button type="button" data-do="prev" aria-label="Back one"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button><button type="button" data-do="play" id="play" aria-label="Pause"></button><button type="button" data-do="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h3v14h-3zM4 5v14l11-7z"/></svg></button></div>
+  </section>
+  <aside class="fb-panel" id="panel" role="dialog" aria-labelledby="ptitle" hidden></aside>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const line = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+  /* What a listener would call it, what it means, and the figures for those who want them. */
+  const F = {
+    lossless: { name: 'Lossless', icon: line('M2 12h2l2-6 3 13 3-16 3 14 3-9 2 4h2'), say: 'You hear the full studio recording.', fact: '24-bit, 96 kHz' },
+    surround: { name: 'Surround 5.1', icon: line('M12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5M7 6.500a8 8 0 0 0 0 11M17 6.500a8 8 0 0 1 0 11M4 3.500a12.500 12.500 0 0 0 0 17M20 3.500a12.500 12.500 0 0 1 0 17'), say: 'Sound comes from all around you.', fact: '5.1 channels' },
+    stereo: { name: 'Stereo', icon: line('M8 5v14M4 9v6M16 5v14M20 9v6'), say: 'Sound comes from left and right.', fact: '256 kbps', plain: 1 },
+    hdr: { name: '4K HDR', icon: line('M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M19 5l-1.400 1.400M6.400 17.600L5 19'), say: 'Sharp picture, with brighter lights and deeper darks.', fact: '3840 × 2160, HDR' },
+  };
+  const PLAY = [
+    { title: 'Slow Morning', by: 'Ada Lindgren', sound: 'lossless', kind: 'Song' }, { title: 'Under the Bridge Lights', by: 'The Harbour Quartet', sound: 'surround', kind: 'Song' },
+    { title: 'Live at the Town Hall, 1974', by: 'Joe Marchetti', sound: 'stereo', kind: 'Song' }, { title: 'The Last Ferry', by: 'Film, 1 h 52 min', sound: 'surround', picture: 'hdr', kind: 'Film' },
+  ];
+  const OUT = [['Soundbar', null], ['Wireless headphones', 'stereo']];
+  let at = 0, out = 0, playing = true, known = true, open = null, cur = null, pos = 38, wait = 0;
+  const ring = (el) => { if (!el) return; if (cur) cur.classList.remove('is-on'); cur = el; el.classList.add('is-on'); if (!hf.preview) el.focus({ preventScroll: true }); };
+
+  /* The badge names what comes out of the speakers now, not what the file could do. */
+  const heard = (p, kind) => kind === 'picture' ? p.picture : OUT[out][1] && p.sound !== 'stereo' ? OUT[out][1] : p.sound;
+  function badges() {
+    const p = PLAY[at]; $('badges').innerHTML = known ? (p.picture ? ['picture', 'sound'] : ['sound']).map((k) => { const f = F[heard(p, k)]; return `<button type="button" class="fb ${f.plain ? 'is-plain' : ''}" data-badge="${k}" aria-haspopup="dialog" aria-label="${k === 'sound' ? 'Sound' : 'Picture'}: ${f.name}. Details">${f.icon}${f.name}</button>`; }).join('') : '';
+  }
+  function panel() {
+    const p = PLAY[at], id = heard(p, open), f = F[id], best = F[p[open]], less = f !== best, sound = open === 'sound';
+    $('panel').innerHTML = `<h2 id="ptitle">${f.icon}${f.name}</h2><p>${less ? `${OUT[out][0]} cannot play ${best.name}. You hear stereo.` : f.say}</p><ul class="fb-way"><li><span>This ${p.kind.toLowerCase()}</span><span>${best.name}<br>${best.fact}</span></li><li><span>${sound ? OUT[out][0] : 'This TV'}</span><span>${less ? 'Stereo' : `Plays ${best.name}`}</span></li></ul><div class="fb-acts">${sound ? `<button type="button" data-do="out">Play on ${OUT[1 - out][0].toLowerCase()}</button>` : ''}<button type="button" data-do="close">Close</button></div>`;
+  }
+  function draw() {
+    const p = PLAY[at], n = 1 + at; $('title').textContent = p.title; $('by').textContent = p.by; $('fill').style.width = pos + '%';
+    $('play').innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="${playing ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4l13 8-13 8z'}"/></svg>`; $('play').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+    const m = (k, t) => `color-mix(in oklab,var(--c${n}) ${k}%,${t})`;
+    $('art').innerHTML = `<svg viewBox="0 0 440 440"><path d="M0 0h440v440H0z" fill="${m(50, '#fff')}"/>${[`<circle cx="220" cy="250" r="120" fill="${m(12, '#fff')}"/><path d="M0 270h440v170H0z" fill="${m(75, '#111')}"/><path d="M130 300h180v8H130zM160 330h120v8H160zM190 360h60v8h-60z" fill="${m(12, '#fff')}"/>`, `<path d="M0 300q220-260 440 0v30q-220-240-440 0z" fill="${m(60, '#111')}"/>${[60, 140, 220, 300, 380].map((x) => `<circle cx="${x}" cy="${320 - Math.abs(x - 220) * -.2}" r="16" fill="#fff"/>`).join('')}<path d="M0 370h440v70H0z" fill="${m(60, '#111')}"/>`, `<path d="M60 440V190l160-90 160 90v250z" fill="${m(70, '#111')}"/><path d="M120 440V250h40v190zM200 440V250h40v190zM280 440V250h40v190z" fill="${m(14, '#fff')}"/>`, `<circle cx="310" cy="210" r="54" fill="${m(10, '#fff')}"/><path d="M0 260h440v180H0z" fill="${m(50, '#111')}"/><path d="M60 270h260l-34 56H94zM104 226h160v44H104zM150 186h70v40h-70z" fill="#fff"/>`][at]}</svg>`;
+  }
+  /* A new song: say nothing about its quality until it is known. */
+  function go(d) { at = (at + d + PLAY.length) % PLAY.length; pos = 2; known = false; draw(); badges(); clearTimeout(wait); wait = setTimeout(() => { known = true; badges(); hf.announce(`${PLAY[at].title}, ${F[heard(PLAY[at], 'sound')].name}`); }, 600); }
+  function show(k) { open = k; panel(); $('panel').hidden = false; $('player').inert = true; ring($('panel').querySelector('[data-do=close]')); hf.announce(`${$('ptitle').textContent}. ${$('panel').querySelector('p').textContent}`); }
+  function close() { const k = open; open = null; $('panel').hidden = true; $('player').inert = false; badges(); ring($('badges').querySelector(`[data-badge=${k}]`)); }
+  function act(b) {
+    const d = b.dataset; if (d.badge) return show(d.badge);
+    if (d.do === 'close') close(); else if (d.do === 'out') { out = 1 - out; panel(); badges(); ring($('panel').querySelector('[data-do=out]')); hf.announce(`Playing on ${OUT[out][0]}. ${F[heard(PLAY[at], 'sound')].name}`); }
+    else if (d.do === 'play') { playing = !playing; draw(); } else go(d.do === 'next' ? 1 : -1);
+  }
+  $('now').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { ring(b); act(b); } });
+  $('now').addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (b && b !== cur) ring(b); });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key;
+    if (/^Arrow/.test(k)) {
+      e.preventDefault(); if (open) { const a = [...$('panel').querySelectorAll('button')]; return ring(a[a.indexOf(cur) + (/Down|Right/.test(k) ? 1 : -1)]); }
+      const top = [...$('badges').children], low = [...document.querySelectorAll('.now-keys button')], up = top.includes(cur), l = up ? top : low;
+      if (/Left|Right/.test(k)) ring(l[l.indexOf(cur) + (k === 'ArrowRight' ? 1 : -1)]); else if (k === 'ArrowDown' && up) ring($('play')); else if (k === 'ArrowUp' && !up) ring(top[0]);
+    } else if (k === 'Escape' || k === 'Backspace') { e.preventDefault(); if (open) close(); }
+    else if (k === 'Enter' && (e.repeat || document.activeElement === document.body)) { e.preventDefault(); if (!e.repeat) cur.click(); }
+  });
+  hf.on('voice', (t) => { const s = t.toLowerCase(); if (/next/.test(s)) { if (open) close(); go(1); ring($('play')); } else if (/quality|format|sound/.test(s)) show('sound'); else if (/picture/.test(s) && PLAY[at].picture) show('picture'); else if (/close|back/.test(s) && open) close(); else if (/pause|play/.test(s)) { playing = !playing; draw(); } else hf.announce('Say: sound quality, next or pause'); });
+  setInterval(() => { if (!playing || hf.paused || hf.preview) return; pos += .5; if (pos >= 100) { if (open) pos = 99; else { const lost = $('badges').contains(cur); go(1); if (lost) ring($('play')); } } $('fill').style.width = pos + '%'; }, 1000);
+
+  draw(); badges(); ring($('badges').firstElementChild);
+  if (hf.preview && !hf.reducedMotion) { let n = 0; setInterval(() => { if (hf.paused) return; if (++n % 2) show('sound'); else { close(); at = (at + 1) % 4; draw(); badges(); ring($('badges').lastElementChild); } }, 2200); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

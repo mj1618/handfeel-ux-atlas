@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recordings library</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Only for this demo: how full the recorder is. */
+  .demo { position: fixed; left: 50%; top: 14px; translate: -50% 0; z-index: 5; display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--surface-2); white-space: nowrap; }
+  .demo button { height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: none; color: var(--text-muted); font-size: 24px; cursor: pointer; }
+  .demo [aria-pressed=true] { background: var(--surface); color: var(--text); font-weight: 650; } .demo button:focus-visible { outline: 0; background: var(--accent); color: var(--on-accent); }
+  .has-demo .rec { padding-top: 80px; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .rec { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 720px; max-height: 100vh; padding: 48px 64px 0; overflow: hidden; background: var(--bg); font-size: 26px; line-height: 34px; user-select: none; -webkit-user-select: none; }
+  .rec [hidden] { display: none !important; } .rec button { border: 0; cursor: pointer; } .rec button:focus { outline: none; }
+  .rec-head { display: grid; grid-template-columns: 1fr 520px; gap: 40px; align-items: start; min-height: 128px; }
+  .rec h1 { margin: 0; font-family: var(--font-display); font-size: 48px; line-height: 56px; }
+  .rec-tabs { display: flex; gap: 8px; margin: 14px 0 0 -20px; } .rec-tabs button { min-height: 58px; padding: 0 20px; border-radius: 14px; background: none; color: var(--text-muted); font-weight: 600; white-space: nowrap; } .rec-tabs [aria-selected=true] { color: var(--text); box-shadow: inset 0 -4px 0 var(--text); border-radius: 0; }
+  .rec-room b { font-size: 34px; line-height: 40px; } .rec-room p { margin: 0; color: var(--text-muted); font-size: 24px; line-height: 30px; } .rec-room .is-bad { color: var(--bad); font-weight: 650; }
+  .rec-bar { display: flex; height: 16px; margin: 8px 0 10px; border-radius: 8px; overflow: hidden; background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--border); } .rec-bar i { transition: width var(--dur-3) var(--ease-out); background: var(--text-muted); } .rec-bar i + i { background: repeating-linear-gradient(120deg, var(--warn) 0 7px, var(--bg) 7px 12px); }
+  .rec-list { position: relative; flex: 1; min-height: 0; margin: 6px -20px 0; padding: 14px 0 40px; overflow-y: auto; scrollbar-width: none; -webkit-mask: linear-gradient(transparent, #000 14px); mask: linear-gradient(transparent, #000 14px); } .rec-list::-webkit-scrollbar { display: none; }
+  .rec-row { display: grid; grid-template-columns: 146px 1fr auto; gap: 24px; align-items: center; width: 100%; min-height: 102px; padding: 10px 24px 10px 20px; border-radius: 18px; background: none; text-align: left; }
+  .rec-pic { height: 82px; border-radius: 10px; overflow: hidden; } .rec-pic svg { display: block; width: 100%; height: 100%; }
+  .rec-row > span { min-width: 0; } .rec-row b { display: block; font-size: 30px; line-height: 38px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rec-row small { font-size: 24px; line-height: 32px; color: var(--text-muted); } .is-on.rec-row b { white-space: normal; }
+  .rec-tag { font-size: 24px; font-weight: 650; color: var(--text-muted); text-align: right; } .rec-tag.is-go { color: var(--warn); }
+  .rec .is-on { background: var(--accent); color: var(--on-accent); box-shadow: none; border-radius: 16px; } .rec .is-on small, .rec .is-on .rec-tag { color: inherit; }
+  .rec-gone { grid-template-columns: 1fr auto; } .rec-gone b { font-weight: 500; }
+  .rec-msg { padding: 90px 20px; text-align: center; } .rec-msg h2 { margin: 0 0 8px; font-size: 40px; line-height: 48px; } .rec-msg p { margin: 0 0 30px; color: var(--text-muted); }
+  .rec-btn { min-height: 76px; padding: 12px 28px; border-radius: 16px; background: var(--surface-2); font-size: 28px; font-weight: 650; }
+  .rec-wait { height: 82px; margin: 10px 20px 20px; border-radius: 14px; background: var(--surface-2); }
+
+  .rec-shade { position: absolute; inset: 0; z-index: 6; display: flex; justify-content: flex-end; background: rgb(0 0 0 / .6); }
+  .rec-side { display: flex; flex-direction: column; gap: 12px; width: 560px; padding: 44px 64px 36px 48px; background: var(--bg); animation: rec-in 220ms var(--ease-out); } @keyframes rec-in { from { transform: translateX(60px); opacity: 0; } }
+  .rec-side > * { flex: none; } .rec-side h2 { margin: 0; font-size: 36px; line-height: 42px; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } .rec-side p { margin: 0; color: var(--text-muted); } .rec-side p.is-go { color: var(--warn); font-weight: 650; }
+  .rec-side .rec-btn { text-align: left; } .rec-side .rec-btn:first-of-type { margin-top: auto; } .rec-btn small { display: block; font-size: 24px; line-height: 30px; font-weight: 500; color: var(--text-muted); }
+  .rec-play { position: absolute; inset: 0; z-index: 7; background: #000; } .rec-play > svg { width: 100%; height: 100%; } .rec-play div { position: absolute; left: 64px; right: 64px; bottom: 44px; display: flex; gap: 30px; align-items: center; padding: 20px 28px; border-radius: 18px; background: var(--bg); } .rec-play b { flex: 1; font-size: 32px; line-height: 40px; }
+  @media (prefers-reduced-motion: reduce) { .rec-side { animation: none; } .rec-bar i { transition: none; } }
+</style>
+<main class="rec" id="rec">
+  <div class="rec-head" id="head"><div><h1>Recordings</h1><div class="rec-tabs" id="tabs" role="tablist" aria-label="Show"></div></div><div class="rec-room" id="room"></div></div>
+  <div class="rec-list" id="list"></div>
+  <div class="rec-shade" id="shade" hidden><section class="rec-side" id="side" role="dialog" aria-modal="true" aria-labelledby="side-h"></section></div>
+  <section class="rec-play" id="play" aria-label="Playing" hidden></section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), root = $('rec'), hrs = (n) => `${+n.toFixed(1)} h`, s = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  /* eps episodes of h hours, seen = how many were watched, day = days ago, keep = never delete by itself. A film has one. */
+  const ALL = [
+    { t: 'Harbour Street', eps: 6, seen: 4, h: 1, day: 1, on: 'yesterday' }, { t: 'The Long Winter', eps: 1, seen: 0, h: 2.5, day: 2, on: 'Tuesday' }, { t: 'Garden Hour', eps: 3, seen: 0, h: .5, day: 3, on: 'Monday' },
+    { t: 'City Cup, semi-final', eps: 1, seen: 1, h: 3, day: 4, on: 'Sunday' }, { t: 'Around the Northern Islands by Train, Bicycle and Ferry in Thirty Days', eps: 8, seen: 1, h: 1, day: 6, on: 'Friday' }, { t: 'Baking with Mara', eps: 12, seen: 12, h: .5, day: 9, on: '20 March', keep: true },
+    { t: 'Night Train', eps: 1, seen: 0, h: 2, day: 12, on: '17 March' }, { t: 'Oceans', eps: 5, seen: 5, h: 1, day: 16, on: '13 March' }, { t: 'Quiz Night', eps: 20, seen: 11, h: 1, day: 20, on: '9 March' }, { t: 'Grandma’s Wedding Film', eps: 1, seen: 1, h: 1.5, day: 31, on: '26 February', keep: true },
+    { t: 'The Old Lighthouse', eps: 1, seen: 1, h: 2, day: 38, on: '19 February' }, { t: 'Detective Lund', eps: 24, seen: 0, h: 1, day: 45, on: '12 February' },
+  ].map((r, i) => ({ ...r, i }));
+  const TONIGHT = [['Quiz Night', 1], ['City Cup, final', 3], ['Evening film', 2.5]], NEED = TONIGHT.reduce((a, x) => a + x[1], 0);
+  let size = 83, recs = [], tab = 'all', on = null, mode = 'ok', open = null, undo = null;
+
+  /* What goes tonight: watched things first, the oldest first, then what nobody has watched. Never what is kept. */
+  const used = () => recs.reduce((a, r) => a + r.eps * r.h, 0);
+  function plan() {
+    let free = size - used(); const go = new Map(), old = recs.filter((r) => !r.keep).sort((a, b) => b.day - a.day);
+    for (const seen of [true, false]) for (const r of old) { const n = Math.min(seen ? r.seen : r.eps - r.seen, Math.ceil((NEED - free) / r.h)); if (n < 1) continue; free += n * r.h; const g = go.get(r) || { seen: 0, rest: 0 }; g[seen ? 'seen' : 'rest'] = n; go.set(r, g); }
+    const miss = []; let f = free; for (const [t, h] of TONIGHT) { if (h > f) miss.push(t); else f -= h; }
+    return { go, miss, hours: [...go].reduce((a, [r, g]) => a + (g.seen + g.rest) * r.h, 0) };
+  }
+  const goes = (r, g) => { const n = g.seen + g.rest; return r.eps === 1 ? 'Deleted tonight' : `${n === r.eps ? `All ${n}` : n} ${g.rest ? '' : 'watched '}${n === 1 ? 'episode' : 'episodes'} deleted tonight`; };
+  const facts = (r) => `${r.eps === 1 ? `${hrs(r.h)}, ${r.seen ? 'watched' : 'not watched'}` : `${r.eps} episodes, ${r.seen === r.eps ? 'all watched' : r.seen ? `${r.seen} watched` : 'none watched'}`}`;
+
+  const tone = (n, p, to) => `color-mix(in oklab,var(--c${n}) ${p}%,${to})`;
+  function pic(i) {
+    const n = 1 + i % 6, a = tone(n, 45, '#fff'), b = tone(n, 80, '#222'), c = tone(1 + (n + 2) % 6, 55, '#111'), l = tone(1 + (n + 1) % 6, 25, '#fff');
+    const art = [`<path d="M0 60l40-26 40 26v80H0zM90 74l36-24 36 24v66H90zM172 48l38-26 38 26v92h-76z" fill="${b}"/><path d="M20 78h16v20H20zM108 92h14v18h-14zM194 70h14v18h-14zM214 70h14v18h-14z" fill="${l}"/><path d="M0 128h256v16H0z" fill="${c}"/>`,
+      `<circle cx="196" cy="40" r="18" fill="${l}"/><path d="M0 112L70 34l44 50 34-30 108 72v18H0z" fill="${b}"/><path d="M70 34l20 23-14 8-10-8-14 6zM0 124q120-26 256 4v16H0z" fill="${l}"/>`,
+      `<path d="M128 144V74" stroke="${c}" stroke-width="8"/>${[0, 60, 120, 180, 240, 300].map((d) => `<ellipse cx="128" cy="32" rx="14" ry="26" transform="rotate(${d} 128 62)" fill="${b}"/>`).join('')}<circle cx="128" cy="62" r="15" fill="${l}"/>`,
+      `<path d="M0 72h256v72H0z" fill="${b}"/><path d="M0 108h256M128 72v72" stroke="${l}" stroke-width="4"/><circle cx="128" cy="84" r="24" fill="${l}"/><path d="M128 72l12 9-5 14h-14l-5-14z" fill="${c}"/>`,
+      `<path d="M0 104h256v40H0z" fill="${c}"/><path d="M26 56h150q36 6 48 48H26z" fill="${b}"/><path d="M44 68h28v18H44zM84 68h28v18H84zM124 68h28v18h-28z" fill="${l}"/><circle cx="62" cy="108" r="10" fill="${l}"/><circle cx="180" cy="108" r="10" fill="${l}"/>`,
+      `<path d="M58 72h140l-14 52H72z" fill="${b}"/><path d="M52 72q-4-28 24-26 14-24 44-14 30-18 48 8 34-2 36 32z" fill="${l}"/><circle cx="128" cy="30" r="11" fill="${c}"/>`,
+      `<path d="M0 60q32-26 64 0t64 0 64 0 64 0v84H0z" fill="${b}"/><path d="M0 96q32-26 64 0t64 0 64 0 64 0v48H0z" fill="${c}"/><path d="M96 84q34-34 74 0l22-16v32l-22-14q-40 32-74-2z" fill="${l}"/>`,
+      `<path d="M52 24h152v78h-96l-26 24V102H52z" fill="${b}"/><path d="M112 54q0-16 17-16t17 14-17 18v10" fill="none" stroke="${l}" stroke-width="9"/><circle cx="129" cy="92" r="5" fill="${l}"/>`,
+      `<path d="M128 124C40 72 74 20 128 52c54-32 88 20 0 72z" fill="${b}"/>`,
+      `<path d="M0 118q128-34 256 0v26H0z" fill="${c}"/><path d="M112 42h32l10 74h-52z" fill="${b}"/><path d="M108 26h40v16h-40z" fill="${c}"/><path d="M108 28L0 8v36zM148 28L256 8v36z" fill="${l}"/>`,
+      `<circle cx="116" cy="62" r="36" fill="${l}" stroke="${b}" stroke-width="12"/><path d="M142 90l40 38" stroke="${c}" stroke-width="16" stroke-linecap="round"/>`][[0, 1, 2, 3, 4, 5, 4, 6, 7, 8, 9, 10][i]];
+    return `<svg viewBox="0 0 256 144" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h256v144H0z" fill="${a}"/>${art}</svg>`;
+  }
+
+  const ring = (el, quiet) => {
+    if (!el) return; if (on) on.classList.remove('is-on');
+    if (undo && el.dataset.undo === undefined && !el.closest('#side')) { const k = el.dataset.r, t = el.dataset.t; undo = null; draw(); el = k !== undefined ? $('list').querySelector(`[data-r="${k}"]`) || $('tabs').children[0] : t ? $('tabs').querySelector(`[data-t="${t}"]`) : el; }
+    on = el; el.classList.add('is-on'); if (!hf.preview && !quiet) el.focus({ preventScroll: true });
+    if (el.closest('#list')) { const l = $('list'); l.scrollTop = el.offsetTop - (l.clientHeight - el.offsetHeight) / 2 + 10; } else if (el.closest('#tabs')) $('list').scrollTop = 0;
+  };
+  const rows = () => [...$('list').querySelectorAll('button')];
+
+  function draw() {
+    const p = plan(), free = size - used(), n = p.go.size, ok = mode === 'ok';
+    const tabs = [['all', `All ${recs.length}`], ['new', `Not watched ${recs.filter((r) => r.seen < r.eps).length}`], ['go', `Deleted tonight ${n}`]];
+    if (!$('tabs').children.length) $('tabs').innerHTML = tabs.map(([k]) => `<button type="button" role="tab" data-t="${k}"></button>`).join('');
+    [...$('tabs').children].forEach((b, i) => { b.textContent = tabs[i][1]; b.setAttribute('aria-selected', tab === tabs[i][0]); }); $('tabs').hidden = !ok || !(recs.length || undo); $('room').hidden = !ok;
+    $('room').innerHTML = `<b>${hrs(free)} free</b><div class="rec-bar" aria-hidden="true"><i style="width:${(used() - p.hours) / size * 100}%"></i><i style="width:${p.hours / size * 100}%"></i></div><p class="${p.miss.length ? 'is-bad' : ''}">${p.miss.length ? `No room tonight for ${p.miss.join(' and ')}. Delete something.` : `Tonight needs ${hrs(NEED)}. ${n ? `${hrs(p.hours)} will be deleted.` : 'That fits.'}`}</p>`;
+    const l = $('list');
+    if (mode === 'load') { l.innerHTML = '<div class="rec-wait"></div>'.repeat(5); return; }
+    if (mode === 'error') { l.innerHTML = '<div class="rec-msg"><h2>Your recordings did not load</h2><p>They are safe. The recorder does not answer at the moment.</p><button type="button" class="rec-btn" data-retry>Try again</button></div>'; return; }
+    let show = recs.filter((r) => tab === 'all' || (tab === 'new' ? r.seen < r.eps : p.go.has(r))); if (undo && !show.includes(undo.now)) { show = [...show, undo.was]; } show = [...show].sort((a, b) => a.day - b.day);
+    l.innerHTML = show.map((r) => {
+      const gone = undo && r.i === undo.was.i, row = `<button type="button" class="rec-row" data-r="${r.i}"><span class="rec-pic">${pic(r.i)}</span><span><b>${r.t}</b><small>${facts(r)}</small></span><span class="rec-tag${p.go.has(r) ? ' is-go' : ''}">${p.go.has(r) ? goes(r, p.go.get(r)) : r.keep ? 'Kept' : ''}</span></button>`;
+      return gone ? `<button type="button" class="rec-row rec-gone" data-undo><span><b>Deleted ${undo.what}</b><small>${hrs(undo.h)} more room</small></span><span class="rec-tag">Undo</span></button>${recs.includes(r) ? row : ''}` : row;
+    }).join('') || (recs.length ? `<div class="rec-msg"><h2>${tab === 'go' ? 'Nothing will be deleted tonight' : 'You have watched everything'}</h2><p>${tab === 'go' ? (p.miss.length ? 'Everything is kept, so new recordings have no room.' : 'There is room for all of tonight’s recordings.') : 'New recordings appear here.'}</p></div>` : '<div class="rec-msg"><h2>No recordings yet</h2><p>Press Record on a programme in the TV guide. It then waits for you here.</p><button type="button" class="rec-btn" data-guide>Open the TV guide</button></div>');
+  }
+
+  function side(r) {
+    open = r; const g = plan().go.get(r), one = r.eps === 1, left = r.eps - r.seen;
+    $('side').innerHTML = `<h2 id="side-h">${r.t}</h2><p>${facts(r)}. ${one ? 'Recorded' : 'Last one recorded'} ${r.on}.</p>${g ? `<p class="is-go">${goes(r, g)}, to make room.</p>` : ''}`
+      + [['play', one ? (r.seen ? 'Watch again' : 'Play') : left ? `Play episode ${r.seen + 1}` : 'Play from episode 1'], ['keep', r.keep ? 'Stop keeping' : 'Keep', r.keep ? 'May be deleted when room is needed' : 'Never deleted by itself'], !one && r.seen && left ? ['seen', `Delete ${s(r.seen, 'watched episode')}`] : 0, ['all', one ? 'Delete' : `Delete all ${r.eps} episodes`]].filter(Boolean).map(([k, t, m]) => `<button type="button" class="rec-btn" data-do="${k}">${t}${m ? `<small>${m}</small>` : ''}</button>`).join('');
+    $('shade').hidden = false; $('head').inert = $('list').inert = true; ring($('side').querySelector('button')); hf.announce(`${r.t}. ${g ? goes(r, g) : ''}`);
+  }
+  const row = (i) => $('list').querySelector(`[data-r="${i}"]`);
+  function shut() { const i = open.i; open = null; $('shade').hidden = true; $('head').inert = $('list').inert = false; draw(); ring($('list').querySelector('[data-undo]') || row(i) || rows()[0] || $('tabs').children[0]); }
+  function act(k) {
+    const r = open, at = recs.indexOf(r);
+    if (k === 'play') { $('play').innerHTML = `${pic(r.i)}<div><b>${r.t}${r.eps > 1 ? `, episode ${r.seen < r.eps ? r.seen + 1 : 1}` : ''}</b><button type="button" class="rec-btn">Stop</button></div>`; $('play').hidden = false; $('side').inert = true; ring($('play').querySelector('button')); return hf.announce(`Playing ${r.t}`); }
+    if (k === 'keep') { r.keep = !r.keep; shut(); const m = plan().miss; return hf.announce(`${r.t}: ${r.keep ? 'kept' : 'no longer kept'}. ${m.length ? `No room tonight for ${m.join(' and ')}` : ''}`); }
+    const was = { ...r }, n = k === 'seen' ? r.seen : r.eps; let now = null;
+    if (k === 'seen') recs[at] = now = { ...r, eps: r.eps - r.seen, seen: 0 }; else recs.splice(at, 1);
+    undo = { was, now, at, h: n * r.h, what: k === 'seen' ? `${s(n, 'watched episode')} of ${r.t}` : r.t }; shut(); hf.announce(`Deleted ${undo.what}. Press OK to undo.`);
+  }
+  function undone() { const u = undo; undo = null; if (u.now) recs[recs.indexOf(u.now)] = u.was; else recs.splice(u.at, 0, u.was); draw(); ring(row(u.was.i)); hf.announce(`${u.was.t} is back`); }
+  const stop = () => { $('play').hidden = true; $('side').inert = false; ring($('side').querySelector('button')); };
+
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'), d = b && b.dataset; if (e.target === $('shade')) return shut(); if (!b) return;
+    if (b.closest('#play')) stop(); else if (d.do) act(d.do); else if (d.t) { tab = d.t; undo = null; draw(); ring(b); } else if (d.undo !== undefined) undone();
+    else if (d.retry !== undefined) { mode = 'load'; draw(); hf.announce('Loading'); setTimeout(() => { if (mode !== 'load') return; mode = 'ok'; draw(); ring(rows()[0]); }, 1200); }
+    else if (d.guide !== undefined) hf.announce('The TV guide opens'); else { const id = +d.r; ring(b); const r = recs.find((x) => x.i === id); if (r) side(r); }
+  });
+  root.addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (b && b !== on) ring(b); });
+  addEventListener('keydown', (e) => {
+    const k = e.key, f = document.activeElement; if (e.ctrlKey || e.metaKey || e.altKey || (f !== document.body && !root.contains(f))) return;
+    if (k === 'Enter') { if (e.repeat) e.preventDefault(); else if (f === document.body && on) { e.preventDefault(); on.click(); } return; }
+    if (k === 'Escape') { e.preventDefault(); if (!$('play').hidden) stop(); else if (open) shut(); else if (on && on.closest('#list') && !$('tabs').hidden) ring($('tabs').querySelector('[aria-selected=true]')); return; }
+    if (!/^Arrow/.test(k)) return; e.preventDefault(); if (!$('play').hidden) return; const y = { ArrowUp: -1, ArrowDown: 1 }[k] || 0, x = { ArrowLeft: -1, ArrowRight: 1 }[k] || 0;
+    if (open) { const a = [...$('side').querySelectorAll('button')]; if (k === 'ArrowLeft') shut(); else if (y) ring(a[a.indexOf(on) + y]); return; }
+    if (on && on.closest('#tabs')) { const t = [...$('tabs').children], n = t[t.indexOf(on) + x]; if (y > 0) ring(rows()[0]); else if (x && n) n.click(); return; }
+    const a = rows(), i = a.indexOf(on); if (y) ring(a[i + y] || (y < 0 && !$('tabs').hidden ? $('tabs').querySelector('[aria-selected=true]') : null));
+  });
+  hf.on('voice', (t) => { if (open || mode !== 'ok') return; const r = recs.find((x) => t.toLowerCase().includes(x.t.toLowerCase())); if (r) { tab = 'all'; undo = null; draw(); ring(row(r.i)); side(r); } else hf.announce('Say the name of a recording'); });
+
+  root.state = (k) => { mode = k === 'error' ? 'error' : 'ok'; recs = k === 'none' ? [] : ALL.map((r) => ({ ...r })); size = k === 'room' ? 200 : 83; tab = 'all'; undo = open = null; $('shade').hidden = $('play').hidden = true; $('side').inert = $('head').inert = $('list').inert = false; draw(); ring(rows()[0] || null, true); };
+  root.state('full'); if (!hf.preview) ring(rows()[0]);
+  if (hf.preview && !hf.reducedMotion) { let n = 0; const path = [1, 2, 3, 2, 1, 0]; setInterval(() => { if (!hf.paused) ring(rows()[path[n++ % 6]]); }, 1500); }
+  if (hf.preview) ring(rows()[0]);
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="demo" id="demo" role="group" aria-label="How full the recorder is"><button type="button" data-s="full" aria-pressed="true">Nearly full</button><button type="button" data-s="room" aria-pressed="false">Lots of room</button><button type="button" data-s="none" aria-pressed="false">Nothing recorded</button><button type="button" data-s="error" aria-pressed="false">Does not load</button></div>
+<script>
+(() => {
+  const demo = document.getElementById('demo'), rec = document.getElementById('rec'), all = [...demo.children];
+  if (hf.preview) { demo.remove(); return; } document.body.classList.add('has-demo');
+  all.forEach((b) => { b.onclick = () => { all.forEach((o) => o.setAttribute('aria-pressed', o === b)); rec.state(b.dataset.s); }; });
+  addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' && demo.contains(document.activeElement)) { e.preventDefault(); rec.querySelector('.is-on')?.focus(); } });
+})();
+</script>
+</body>
+</html>

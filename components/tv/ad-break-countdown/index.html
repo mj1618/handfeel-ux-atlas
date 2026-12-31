@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad break countdown on a TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body style="overflow:hidden">
+<style>
+  /* Only for this demo: choose how the countdown looks. */
+  .demo-ways { position: fixed; left: 64px; top: 36px; z-index: 5; display: flex; gap: 4px; padding: 5px; border-radius: 14px; background: var(--bg); }
+  .demo-ways button { height: 50px; padding: 0 20px; border: 0; border-radius: 10px; background: none; color: var(--text-muted); font-size: 24px; cursor: pointer; }
+  .demo-ways [aria-pressed=true] { background: var(--surface-2); color: var(--text); font-weight: 650; }
+  .demo-ways button:focus-visible { outline: 0; background: var(--accent); color: var(--on-accent); }
+</style>
+<!-- handfeel:component:start -->
+<style>
+  .abc { position: fixed; inset: 0; overflow: hidden; background: #0c1017; color: var(--text); font-size: 26px; line-height: 32px; user-select: none; -webkit-user-select: none; }
+  .abc [hidden] { display: none !important; } .abc-pic, .abc-pic svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* The label: which ad this is, and when the show goes on. One clock, not two. */
+  .abc-tag { position: absolute; right: 64px; top: 36px; display: flex; align-items: center; min-height: 64px; border-radius: 16px; overflow: hidden; background: var(--bg); font-size: 30px; line-height: 38px; font-variant-numeric: tabular-nums; }
+  .abc-tag b { align-self: stretch; display: flex; align-items: center; padding: 0 22px; background: var(--warn); color: var(--bg); font-weight: 750; } .abc-tag span { padding: 0 24px; font-weight: 600; }
+  .abc-note { position: absolute; right: 64px; top: 116px; padding: 16px 32px; border-radius: 16px; background: var(--bg); font-size: 28px; line-height: 36px; font-weight: 600; white-space: nowrap; }
+  .abc-box { position: absolute; left: 64px; right: 64px; bottom: 44px; padding: 22px 30px 28px; border-radius: 20px; background: var(--bg); }
+  .abc-line { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; font-variant-numeric: tabular-nums; } .abc-line b { font-size: 30px; line-height: 38px; } .abc-line span { margin-left: auto; color: var(--text-muted); font-size: 26px; }
+  .abc-play { flex: none; width: 60px; height: 60px; border: 0; padding: 0; border-radius: 50%; background: var(--surface-2); color: var(--text); display: grid; place-items: center; cursor: pointer; } .abc-play svg { width: 32px; height: 32px; fill: currentColor; } .abc-play:focus-visible { outline: 5px solid var(--accent); outline-offset: 3px; }
+  .abc-track { position: relative; height: 14px; margin: 14px 0; border-radius: 7px; background: color-mix(in srgb, var(--text) 24%, var(--bg)); cursor: pointer; } .abc-track::before { content: ""; position: absolute; inset: -22px 0; }
+  .abc-track > i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; background: var(--accent); } .abc-track > em { position: absolute; top: 50%; width: 34px; height: 34px; margin: -17px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--bg); }
+  .abc-track:focus { outline: none; } .abc-track:focus-visible > em, .abc-track.is-cur > em { box-shadow: 0 0 0 5px var(--bg), 0 0 0 11px var(--accent); }
+  /* An ad break on the timeline: a bright block. Once seen it is an empty outline, and does not play again. */
+  .abc-track > s { position: absolute; top: -7px; width: 14px; height: 28px; margin-left: -7px; border-radius: 4px; background: var(--warn); box-shadow: 0 0 0 4px var(--bg); box-sizing: border-box; } .abc-track > s.is-seen { background: var(--bg); border: 3px solid var(--text-muted); }
+  .abc-key { display: inline-block; width: 12px; height: 24px; margin-right: 12px; border-radius: 4px; background: var(--warn); vertical-align: -4px; }
+  .abc-parts { display: flex; gap: 12px; } .abc-parts i { height: 16px; border-radius: 8px; background: color-mix(in srgb, var(--text) 24%, var(--bg)); overflow: hidden; } .abc-parts i::before { content: ""; display: block; height: 100%; width: calc(var(--p) * 100%); background: var(--warn); }
+</style>
+<main class="abc" id="abc">
+  <div class="abc-pic" id="pic"></div>
+  <div class="abc-tag" id="tag" hidden></div>
+  <div class="abc-note" id="note" hidden></div>
+  <section class="abc-box" id="bar" hidden aria-label="Ad break"><div class="abc-line"><b id="which"></b><span id="when" style="color:var(--text);font-size:30px"></span></div><div class="abc-parts" id="parts" aria-hidden="true"></div></section>
+  <section class="abc-box" id="ctl" aria-label="Player"><div class="abc-line"><button type="button" class="abc-play" id="play"></button><b id="title">Harbour Street</b><span id="time"></span></div>
+    <div class="abc-track" id="track" role="slider" tabindex="0" aria-label="Place in the episode" aria-valuemin="0" aria-valuemax="1440"></div></section>
+</main>
+<!-- handfeel:component:end -->
+<div class="demo-ways" id="ways" role="group" aria-label="How the countdown looks"><button type="button" data-w="tag" aria-pressed="true">Label</button><button type="button" data-w="bar" aria-pressed="false">Bar</button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), LEN = 1440, JUMP = 30, SHOW = 'Harbour Street';
+  const ADS = { bread: ['Miller’s Bakery', 'Fresh bread from six o’clock', '#f3d9a4', '#8a4b22', '<g class="m"><ellipse cx="640" cy="330" rx="230" ry="110" fill="#c98542"/><path d="M500 270l60 100M600 240l60 120M700 245l50 105" stroke="#f0c98d" stroke-width="22" stroke-linecap="round"/></g>'],
+    rail: ['Northline Trains', 'The coast in two hours', '#bcd9e8', '#1f4a63', '<path d="M0 440h1280" stroke="#4b6472" stroke-width="14"/><g class="m"><rect x="330" y="250" width="620" height="170" rx="60" fill="#d64b3c"/><path d="M400 290h110v60H400zM540 290h110v60H540zM680 290h110v60H680zM820 290h70q24 24 30 60H820z" fill="#eef7fb"/></g>'],
+    paint: ['Colour House', 'One tin, one weekend', '#e8e2f1', '#4b3570', '<g class="m" transform="translate(0 45)"><path d="M520 240h240v220H520z" fill="#f7f7f7"/><path d="M520 240q120 60 240 0v70q-30 50-60 0t-60 20-60-30-60 10z" fill="#7a52b3"/><path d="M520 240q120-150 240 0" fill="none" stroke="#777" stroke-width="10"/></g>'] };
+  const BREAKS = [{ at: 360, ads: [['bread', 15], ['rail', 10]] }, { at: 780, ads: [['paint', 15], ['bread', 10], ['rail', 10]] }, { at: 1140, ads: [['paint', 10]], broken: true }];
+  let at = 352, brk = null, ad = 0, spent = 0, on = true, goal = null, way = 'tag', noteT, said = '';
+  const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>', PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+  const put = (el, h) => { if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h; } };
+
+  function film() {   // the same street, later and later in the day
+    const p = Math.floor(at / 240), sky = ['#9fcbe0', '#b9dbe4', '#f0c795', '#e39a6b', '#51608f', '#2b3760'][Math.min(5, p)], night = p > 3;
+    let s = `<path d="M0 0h1280v720H0z" fill="${sky}"/><circle cx="${240 + p * 150}" cy="${160 + Math.abs(p - 2) * 34}" r="52" fill="#fff2cf"/>`;
+    ['#b8543f', '#d9a441', '#5f8a7a', '#cfc3ad', '#7b5f86', '#c9764b', '#4f7690', '#b8543f'].forEach((c, i) => { const x = i * 165 - 20, h = 180 + (i * 53) % 110, y = 490 - h; s += `<path d="M${x} 490V${y}l75-58 75 58v${h}z" fill="${c}"/>` + [0, 1, 2, 3].map((w) => `<rect x="${x + 28 + (w % 2) * 58}" y="${y + 24 + (w >> 1) * 66}" width="34" height="42" fill="${night && (i + w) % 3 ? '#ffdf8c' : '#2b3946'}"/>`).join(''); });
+    return `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}<path d="M0 488h1280v24H0z" fill="#4a4038"/><path d="M0 512h1280v208H0z" fill="#3f6f86"/></svg>`;
+  }
+  const advert = (k) => { const [n, t, bg, ink, art] = ADS[k]; return `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Advert: ${n}"><path d="M0 0h1280v720H0z" fill="${bg}"/>${art}<text x="640" y="190" text-anchor="middle" font-size="68" font-weight="800" fill="${ink}">${n}</text><text x="640" y="535" text-anchor="middle" font-size="36" fill="${ink}">${t}</text></svg>`; };
+
+  const total = () => brk.ads.reduce((a, [, s]) => a + s, 0);
+  const rest = () => total() - brk.ads.slice(0, ad).reduce((a, [, s]) => a + s, 0) - spent;
+  const nextBreak = () => BREAKS.find((b) => !b.seen && b.at > at);
+  function note(t) { $('note').textContent = t; $('note').hidden = false; hf.announce(t); clearTimeout(noteT); noteT = setTimeout(() => { $('note').hidden = true; }, 3200); }
+
+  function draw() {
+    const inAd = !!brk;
+    $('ctl').hidden = inAd; $('bar').hidden = !inAd || way !== 'bar';
+    if (inAd) {
+      const n = brk.ads.length, which = n > 1 ? `Ad ${ad + 1} of ${n}` : 'Ad', when = on ? `${SHOW} goes on in ${clock(Math.ceil(rest()))}` : 'Paused';
+      put($('pic'), advert(brk.ads[ad][0])); $('tag').hidden = way !== 'tag'; put($('tag'), `<b>${which}</b><span>${when}</span>`);
+      $('which').textContent = which; $('when').textContent = when;
+      if ($('parts').childElementCount !== n || $('parts').dataset.at !== String(brk.at)) { $('parts').dataset.at = brk.at; $('parts').innerHTML = brk.ads.map(([, s]) => `<i style="flex:${s}"></i>`).join(''); }
+      [...$('parts').children].forEach((p, i) => p.style.setProperty('--p', i < ad ? 1 : i > ad ? 0 : spent / brk.ads[ad][1]));
+      if (said !== which + brk.at) { said = which + brk.at; hf.announce(`${which}. ${SHOW} goes on in ${Math.ceil(rest())} seconds`); }
+      return;
+    }
+    put($('pic'), film()); const nb = nextBreak(), gap = nb ? Math.ceil(nb.at - at) : 99, open = BREAKS.filter((b) => !b.seen).length;
+    $('tag').hidden = gap > 10 || !on; if (gap <= 10) put($('tag'), `<b>Ads</b><span>in ${gap} ${gap === 1 ? 'second' : 'seconds'}</span>`);
+    put($('play'), on ? PAUSE : PLAY); $('play').setAttribute('aria-label', on ? 'Pause' : at >= LEN ? 'Play again' : 'Play');
+    put($('time'), `${open ? `<i class="abc-key"></i>${open} ${open === 1 ? 'ad break' : 'ad breaks'} left &nbsp;·&nbsp; ` : 'No more ads &nbsp;·&nbsp; '}${clock(at)} of ${clock(LEN)}`);
+    const x = at / LEN * 100;
+    if (!$('track').firstChild) $('track').innerHTML = '<i></i>' + BREAKS.map((b) => `<s style="left:${b.at / LEN * 100}%"></s>`).join('') + '<em></em>';
+    $('track').children[0].style.width = x + '%'; $('track').lastChild.style.left = x + '%'; BREAKS.forEach((b, i) => $('track').children[i + 1].classList.toggle('is-seen', !!b.seen));
+    $('track').setAttribute('aria-valuenow', Math.floor(at)); $('track').setAttribute('aria-valuetext', `${clock(at)} of ${clock(LEN)}, ${open} ${open === 1 ? 'ad break' : 'ad breaks'} left`);
+  }
+  function startBreak(b, to) {
+    at = b.at; goal = to;
+    if (b.broken) { b.seen = true; if (to) at = to; goal = null; note('The ad did not load. No ads this time.'); return draw(); }
+    brk = b; ad = 0; spent = 0; on = true; $('note').hidden = true; if (to) note(`Ads first, then on to ${clock(to)}`); draw();
+  }
+  function endBreak() { brk.seen = true; brk = null; if (goal) at = goal; goal = null; said = ''; hf.announce(`${SHOW} goes on`); draw(); if (!hf.preview) $('track').focus({ preventScroll: true }); }
+  /* Going over breaks you have not seen plays the last one of them, once. */
+  function seek(to) {
+    if (brk) return note('These ads cannot be skipped');
+    to = Math.max(0, Math.min(LEN, to)); const missed = BREAKS.filter((b) => !b.seen && b.at > at && b.at <= to).pop();
+    if (missed) { BREAKS.forEach((b) => { if (b.at < missed.at && b.at > at) b.seen = true; }); return startBreak(missed, Math.max(to, missed.at + 1)); }
+    at = to; draw();
+  }
+  function toggle() { if (!brk && at >= LEN) { at = 0; BREAKS.forEach((b) => { b.seen = false; }); on = true; } else on = !on; hf.announce(on ? 'Playing' : 'Paused'); draw(); }
+
+  $('play').onclick = toggle;
+  $('track').addEventListener('pointerdown', (e) => { const r = $('track').getBoundingClientRect(); seek((e.clientX - r.left) / r.width * LEN); });
+  let was = performance.now();
+  setInterval(() => {
+    const n = performance.now(), dt = Math.min(1, (n - was) / 1000); was = n; if (hf.paused || !on) return;
+    if (brk) { spent += dt; if (spent >= brk.ads[ad][1]) { spent = 0; if (++ad >= brk.ads.length) { if (hf.preview) ad = 0; else { ad--; return endBreak(); } } } }
+    else { const b = nextBreak(); at = Math.min(LEN, at + dt); if (b && at >= b.at) return startBreak(b, null); if (at >= LEN) on = false; }
+    draw();
+  }, 100);
+
+  const ways = $('ways'), opts = [...ways.children];
+  opts.forEach((b) => { b.onclick = () => { way = b.dataset.w; opts.forEach((o) => o.setAttribute('aria-pressed', o === b)); draw(); }; });
+  if (hf.preview) ways.remove();
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key, f = document.activeElement, w = opts.indexOf(f), d = k === 'ArrowRight' ? 1 : k === 'ArrowLeft' ? -1 : 0;
+    if (!d && !['ArrowUp', 'ArrowDown', 'Enter', ' '].includes(k)) return; e.preventDefault();
+    if (k === 'ArrowUp') { if (w < 0) opts.find((b) => b.getAttribute('aria-pressed') === 'true').focus(); }
+    else if (k === 'ArrowDown') brk ? f.blur() : $('track').focus();
+    else if (w >= 0) { if (d) opts[Math.max(0, Math.min(1, w + d))].focus(); else if (!e.repeat) f.click(); }
+    else if (d) seek(at + d * JUMP); else if (!e.repeat) toggle();
+  });
+  hf.on('voice', (t) => { if (/pause|stop/i.test(t) && on) toggle(); else if (/play|go on/i.test(t) && !on) toggle(); else if (/skip/i.test(t)) seek(at + JUMP); });
+
+  if (hf.preview) { startBreak(BREAKS[0], null); spent = 4; }
+  draw(); if (!hf.preview) $('track').focus({ preventScroll: true });
+})();
+</script>
+</body>
+</html>

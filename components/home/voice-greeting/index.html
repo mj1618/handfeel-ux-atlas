@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice greeting</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Only for this demo: the switch, and the person in the room */
+  body { display: flex; flex-direction: column; min-height: 480px; overflow: hidden; }
+  .dm-tabs { flex: none; display: flex; align-self: flex-start; gap: 4px; margin: 14px 32px 0; padding: 4px; border-radius: 30px; background: var(--surface-2); }
+  .dm-tabs button, .dm-you button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 24px; background: none; font-size: 17px; white-space: nowrap; cursor: pointer; }
+  .dm-tabs button[aria-pressed="true"] { background: var(--surface); font-weight: 650; box-shadow: 0 0 0 1px var(--border); }
+  .dm-you { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 32px 14px; border-top: 1px solid var(--border); background: var(--surface-2); overflow-x: auto; scrollbar-width: none; }
+  .dm-you b { flex: none; font-size: 16px; font-weight: 600; } .dm-you button { flex: none; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 16px; }
+  .dm-you input { flex: 1 0 150px; min-width: 0; min-height: 48px; padding: 0 16px; border: 1px solid var(--text-muted); border-radius: 24px; background: var(--surface); font-size: 16px; } .dm-you input::placeholder { color: var(--text-muted); opacity: 1; }
+  .dm-tabs button:focus-visible, .dm-you :focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  [data-preview] .dm-you { display: none; }
+</style>
+</head>
+<body>
+<div class="dm-tabs" role="group" aria-label="Who is there"><button type="button" data-k="new" aria-pressed="true">First time</button><button type="button" data-k="back" aria-pressed="false">Coming back</button></div>
+<!-- handfeel:component:start -->
+<style>
+.vgr { flex: 1; min-height: 0; display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: 36px; padding: 8px 40px 12px 44px; }
+  .vgr-box { position: relative; justify-self: center; width: 150px; height: 220px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 40px; } .vgr-box svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .vgr-ring { fill: none; stroke: var(--border); stroke-width: 7; transition: stroke var(--dur-2); } .is-talking .vgr-ring { stroke: var(--accent); animation: vgr-talk .7s ease-in-out infinite alternate; } .is-open .vgr-ring { stroke: var(--good); stroke-width: 9; } @keyframes vgr-talk { from { opacity: .45; } }
+  .vgr-say { position: relative; padding: 22px 28px; border-radius: 26px; background: var(--surface); box-shadow: 0 0 0 1px var(--border); } .vgr-say::before { content: ""; position: absolute; left: -11px; top: 50%; width: 22px; height: 22px; margin-top: -11px; background: inherit; transform: rotate(45deg); box-shadow: -1px 1px 0 var(--border); }
+  .vgr p { margin: 0; transition: color var(--dur-2); } .vgr p + p { margin-top: 12px; } .vgr-who { font-size: 28px; line-height: 36px; } .vgr-can { font-size: 23px; line-height: 32px; } .vgr-ask { font-size: 38px; line-height: 45px; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+  .vgr p span { transition: color var(--dur-2); } .vgr p .is-next { color: var(--text-muted); }
+  .vgr-now { grid-column: 2; margin-top: -20px !important; padding-left: 28px; font-size: 18px; line-height: 24px; color: var(--text-muted); }
+  .vgr button:focus-visible { outline: 4px solid var(--accent); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .is-talking .vgr-ring { animation: none; } }
+</style>
+<main class="vgr" id="vgr">
+  <button type="button" class="vgr-box" id="vgr-box" aria-label="Juno speaker"><svg viewBox="0 0 150 220" aria-hidden="true"><path d="M8 34v152c0 15 30 26 67 26s67-11 67-26V34z" fill="var(--surface-2)" stroke="var(--border)" stroke-width="2"/><g fill="var(--text-muted)" opacity=".5"><circle cx="27" cy="82" r="2.4"/><circle cx="39" cy="86" r="2.4"/><circle cx="51" cy="89" r="2.4"/><circle cx="63" cy="90" r="2.4"/><circle cx="75" cy="91" r="2.4"/><circle cx="87" cy="90" r="2.4"/><circle cx="99" cy="89" r="2.4"/><circle cx="111" cy="86" r="2.4"/><circle cx="123" cy="82" r="2.4"/><circle cx="27" cy="99" r="2.4"/><circle cx="39" cy="103" r="2.4"/><circle cx="51" cy="106" r="2.4"/><circle cx="63" cy="107" r="2.4"/><circle cx="75" cy="108" r="2.4"/><circle cx="87" cy="107" r="2.4"/><circle cx="99" cy="106" r="2.4"/><circle cx="111" cy="103" r="2.4"/><circle cx="123" cy="99" r="2.4"/><circle cx="27" cy="116" r="2.4"/><circle cx="39" cy="120" r="2.4"/><circle cx="51" cy="123" r="2.4"/><circle cx="63" cy="124" r="2.4"/><circle cx="75" cy="125" r="2.4"/><circle cx="87" cy="124" r="2.4"/><circle cx="99" cy="123" r="2.4"/><circle cx="111" cy="120" r="2.4"/><circle cx="123" cy="116" r="2.4"/><circle cx="27" cy="133" r="2.4"/><circle cx="39" cy="137" r="2.4"/><circle cx="51" cy="140" r="2.4"/><circle cx="63" cy="141" r="2.4"/><circle cx="75" cy="142" r="2.4"/><circle cx="87" cy="141" r="2.4"/><circle cx="99" cy="140" r="2.4"/><circle cx="111" cy="137" r="2.4"/><circle cx="123" cy="133" r="2.4"/><circle cx="27" cy="150" r="2.4"/><circle cx="39" cy="154" r="2.4"/><circle cx="51" cy="157" r="2.4"/><circle cx="63" cy="158" r="2.4"/><circle cx="75" cy="159" r="2.4"/><circle cx="87" cy="158" r="2.4"/><circle cx="99" cy="157" r="2.4"/><circle cx="111" cy="154" r="2.4"/><circle cx="123" cy="150" r="2.4"/><circle cx="27" cy="167" r="2.4"/><circle cx="39" cy="171" r="2.4"/><circle cx="51" cy="174" r="2.4"/><circle cx="63" cy="175" r="2.4"/><circle cx="75" cy="176" r="2.4"/><circle cx="87" cy="175" r="2.4"/><circle cx="99" cy="174" r="2.4"/><circle cx="111" cy="171" r="2.4"/><circle cx="123" cy="167" r="2.4"/><circle cx="27" cy="184" r="2.4"/><circle cx="39" cy="188" r="2.4"/><circle cx="51" cy="191" r="2.4"/><circle cx="63" cy="192" r="2.4"/><circle cx="75" cy="193" r="2.4"/><circle cx="87" cy="192" r="2.4"/><circle cx="99" cy="191" r="2.4"/><circle cx="111" cy="188" r="2.4"/><circle cx="123" cy="184" r="2.4"/></g><ellipse cx="75" cy="34" rx="67" ry="25" fill="var(--surface)"/><ellipse class="vgr-ring" cx="75" cy="34" rx="58" ry="19"/></svg></button>
+  <div class="vgr-say" id="vgr-say"></div>
+  <p class="vgr-now" id="vgr-now"></p>
+</main>
+<script>
+(() => {
+const $ = (i) => document.getElementById('vgr-' + i), root = document.getElementById('vgr');
+  /* who I am, what I can do (three things at most), one question that is easy to answer. Somebody who comes back gets less, and not the same words each time. */
+  const FIRST = { who: 'Hi, I am Juno.', can: 'I can play music, set timers and tell you the weather.', ask: 'Shall we start with some music?', say: ['Yes, please', 'How is the weather?', 'What else can you do?'] };
+  const AGAIN = [
+    { who: 'Welcome back, Mia.', ask: 'Carry on with your audiobook?', say: ['Yes, please', 'No, some music'] },
+    { who: 'Hello again.', ask: 'Your usual 6 o’clock news?', say: ['Yes, please', 'Set a timer for 10 minutes'] },
+    { who: 'Hi Mia.', can: 'New: you can say “louder in the kitchen”.', ask: 'What would you like?', say: ['Some music', 'How is the weather?'] }];
+  let way = 'new', turn = 0, now, rest = [], timer, phr = [];
+  function speak(g) {
+    clearTimeout(timer); now = g; phr = g.say; const say = $('say'); say.replaceChildren(); rest = [];
+    for (const k of ['who', 'can', 'ask']) if (g[k]) { const p = document.createElement('p'); p.className = 'vgr-' + k; g[k].split(' ').forEach((w, i) => { const s = document.createElement('span'); s.textContent = (i ? ' ' : '') + w; s.className = 'is-next'; p.append(s); rest.push(s); }); say.append(p); }
+    root.classList.remove('is-open'); root.classList.add('is-talking'); $('now').textContent = 'Speaking'; hf.announce([g.who, g.can, g.ask].filter(Boolean).join(' ')); window.voicePiece?.changed?.(); hf.preview || hf.reducedMotion ? done() : word();
+  }
+  function word() { if (!rest.length) return done(); const s = rest.shift(); s.className = ''; timer = setTimeout(word, /[.?,]$/.test(s.textContent) ? 420 : 170); }
+  function done() { clearTimeout(timer); rest.forEach((s) => { s.className = ''; }); rest = []; root.classList.remove('is-talking'); root.classList.toggle('is-open', !!now.ask); $('now').textContent = now.ask ? 'Listening' : ''; }
+  const greet = () => speak(way === 'new' ? FIRST : AGAIN[turn++ % AGAIN.length]);
+  function hear(said) {
+    const t = String(said ?? '').trim().toLowerCase(), more = ['Hello Juno']; if (!t) return;
+    if (/^(hello|hi|hey)\b/.test(t) && !/music|weather|timer/.test(t)) return greet();
+    if (/louder/.test(t)) return speak({ who: 'Louder in the kitchen.', say: more });
+    if (/what|else|help/.test(t) && !/weather/.test(t)) return speak({ who: 'I also read the news, call people and keep your shopping list.', ask: 'Shall I read the news?', say: ['Yes, please', 'Some music'] });
+    if (/weather/.test(t)) return speak({ who: '18 degrees and dry until this evening.', say: more }); if (/news/.test(t)) return speak({ who: 'Here is the news.', say: more });
+    if (/timer/.test(t)) { const n = (t.match(/\d+/) ?? ['10'])[0]; return speak({ who: n + ' minutes, starting now.', say: more }); }
+    if (/music|play/.test(t)) return speak({ who: 'Here is some quiet jazz.', say: more });
+    if (/^(yes|yeah|ok|sure|please)/.test(t) && now.ask) return speak({ who: /audiobook/.test(now.ask) ? 'Chapter 7, from where you stopped.' : /news/.test(now.ask) ? 'Here is the news.' : 'Here is some quiet jazz.', say: more });
+    if (/^(no|stop|not now|bye)/.test(t)) return speak({ who: 'OK. Just say “Hello Juno” when you need me.', say: more });
+    speak({ who: 'I cannot help with that.', ask: 'Music, a timer or the weather?', say: ['Some music', 'How is the weather?'] });
+  }
+  $('box').onclick = () => root.classList.contains('is-talking') ? done() : greet();
+  hf.on('voice', hear); hf.on('pause', done);
+  window.voicePiece = { hear, silence() {}, way: (k) => { way = k; if (k === 'new') turn = 0; greet(); }, phrases: () => phr }; greet();
+})();
+</script>
+<!-- handfeel:component:end -->
+<form class="dm-you" autocomplete="off"><b>You:</b><span class="dm-list" style="display:contents"></span><input aria-label="Say something else" placeholder="Something else"></form>
+<script>
+(() => {
+  /* The room: a press here is somebody speaking. The component tells which answers make sense now. */
+  const form = document.querySelector('.dm-you'), list = form.querySelector('.dm-list'), box = form.querySelector('input'), c = window.voicePiece;
+  const say = (t) => c.hear(t);
+  function phrases() {
+    const at = [...list.children].indexOf(document.activeElement);
+    list.replaceChildren(...c.phrases().map((p) => { const [label, said] = Array.isArray(p) ? p : ['“' + p + '”', p], b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = () => said === null ? c.silence() : typeof said === 'function' ? said() : say(said); return b; }));
+    if (at >= 0 && !hf.preview) (list.children[at] ?? list.lastElementChild ?? box).focus({ preventScroll: true });
+  }
+  c.changed = phrases; phrases();
+  box.oninput = () => c.wait?.();
+  form.onsubmit = (e) => { e.preventDefault(); const t = box.value.trim(); if (t) { box.value = ''; say(t); } };
+  document.querySelectorAll('.dm-tabs button').forEach((b) => { b.onclick = () => { document.querySelectorAll('.dm-tabs button').forEach((x) => x.setAttribute('aria-pressed', x === b)); c.way(b.dataset.k); }; });
+  if (hf.preview) {
+    const tab = (k) => document.querySelector('.dm-tabs [data-k="' + k + '"]').click();
+    const steps = [[3600, () => tab('back')], [3200, () => tab('back')], [3600, () => tab('new')]]; let i = 0, timer;
+    const next = () => { if (hf.paused) return; steps[i][1](); timer = setTimeout(next, steps[i][0]); i = (i + 1) % steps.length; };
+    timer = setTimeout(next, 2600); hf.on('pause', () => clearTimeout(timer)); hf.on('resume', () => { clearTimeout(timer); timer = setTimeout(next, 1200); });
+  }
+})();
+</script>
+</body>
+</html>

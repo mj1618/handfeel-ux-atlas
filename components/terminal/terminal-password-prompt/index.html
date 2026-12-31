@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Password prompt in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface-2); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .try button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; cursor: pointer; }
+  .try button:hover { border-color: var(--text-muted); } .try button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .try .gap { width: 14px; } [data-preview] .try { display: none; } @media (max-width: 600px) { .try { padding: 8px 12px; } .try button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tpw { flex: 1; min-height: 0; overflow: auto; padding: 28px 32px; background: var(--bg); color: var(--text); font: 18px/30px var(--font-mono); font-variant-ligatures: none; }
+  .tpw-log { white-space: pre-wrap; overflow-wrap: anywhere; } .tpw em { font-style: normal; color: var(--text-muted); } .tpw .bad { color: var(--bad); } .tpw .good { color: var(--good); }
+  .tpw-line { display: flex; } .tpw-line label { flex: none; white-space: pre; font-weight: 700; } .tpw-line.is-shell label { color: var(--accent); }
+  .tpw-box { position: relative; flex: 1; min-width: 0; height: 30px; overflow: hidden; }
+  .tpw-box input { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; outline: 0; background: none; font: inherit; color: transparent; caret-color: transparent; } .tpw-box input::selection { background: transparent; }
+  .tpw-ink { position: absolute; right: auto; left: 0; white-space: pre; pointer-events: none; } .tpw-ink i { display: inline-block; width: 1ch; height: 1.15em; vertical-align: -.2em; background: var(--accent); }
+  .tpw-box input:not(:focus) + .tpw-ink i { background: none; box-shadow: inset 0 0 0 1px var(--accent); }
+  .tpw-tip { min-height: 60px; font-size: 16px; color: var(--text-muted); } .tpw-tip .warn { color: var(--warn); font-weight: 700; } .tpw-tip button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; margin-right: 3ch; } .tpw-tip button b { color: var(--text); } .tpw-tip button:hover { text-decoration: underline; }
+  @media (max-width: 600px) { .tpw { padding: 16px 12px; font-size: 14px; } .tpw-tip { font-size: 13px; } .tpw-tip button { min-height: 44px; } }
+</style>
+<main class="tpw" id="tpw">
+  <div class="tpw-log" id="log"></div>
+  <div class="tpw-line" id="line"><label for="in" id="ps"></label><div class="tpw-box"><input id="in" type="password" aria-describedby="tip" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="tpw-ink" id="ink" aria-hidden="true"></div></div></div>
+  <div class="tpw-tip" id="tip"></div>
+</main>
+<!-- handfeel:component:end -->
+<div class="try"><span>While typing</span> <button data-way="stars">Stars</button><button data-way="none">Nothing shown</button><span class="gap"></span><span>The right password here is <b>blue-kettle</b></span></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), input = $('in'), esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const RIGHT = 'blue-kettle', TRIES = 3; let way = 'stars', step = 'pass', tries = TRIES, shown = false, caps = false, note = '', timer = 0;
+  const say = (html, text) => { $('log').insertAdjacentHTML('beforeend', html + '\n'); if (text && !hf.preview) hf.announce(text); };
+  function draw() {
+    const v = input.value, pass = step === 'pass', at = input.selectionStart ?? v.length; input.type = pass && !shown ? 'password' : 'text'; $('line').hidden = step === 'check'; $('line').classList.toggle('is-shell', !pass);
+    $('ps').textContent = pass ? 'Password: ' : '$ '; if (pass) input.removeAttribute('aria-label'); else input.setAttribute('aria-label', 'Command');
+    const text = !pass || shown ? v : way === 'stars' ? '*'.repeat(v.length) : '', c = way === 'none' && pass && !shown ? 0 : at;
+    $('ink').innerHTML = esc(text.slice(0, c)) + '<i></i>' + esc(text.slice(c + 1)); if (text[c]) $('ink').querySelector('i').outerHTML = `<i style="color:var(--on-accent);height:auto;vertical-align:0">${esc(text[c])}</i>`;
+    const over = $('ink').offsetWidth - $('ink').parentNode.clientWidth; $('ink').style.left = over > 0 && at > v.length / 2 ? -over + 'px' : 0;
+    $('tip').innerHTML = step === 'check' ? '' : !pass ? 'Type <b>backup open</b> to be asked again' : `${caps ? '<div class="warn">Caps Lock is on</div>' : ''}${note ? `<div>${note}</div>` : way === 'none' && !shown ? '<div>You will not see what you type. That is normal.</div>' : ''}<button data-k="show" tabindex="-1"><b>Ctrl+O</b> ${shown ? 'hide it' : 'show it'}</button><button data-k="stop" tabindex="-1"><b>Ctrl+C</b> stop</button>`;
+  }
+  /* What stays on the screen always has the same length, so nobody can count the letters later. */
+  const closeLine = () => say(`<b>Password:</b> <em>${way === 'stars' ? '********' : ''}</em>`);
+  function ask() { step = 'pass'; shown = false; note = ''; input.value = ''; draw(); if (!hf.preview) input.focus({ preventScroll: true }); }
+  function shell() { step = 'shell'; shown = false; note = ''; input.value = ''; draw(); if (!hf.preview) input.focus({ preventScroll: true }); }
+  function open() { tries = TRIES; say('<b>$ backup open</b>\n\nThe backup of <b>Harbour Cafe</b> is locked.'); ask(); }
+  function enter() {
+    const v = input.value;
+    if (step === 'shell') { if (!v.trim()) return; if (v.trim() === 'backup open') return open(); say(`<b>$ ${esc(v)}</b>\n<em>Only this works here: backup open</em>\n`, 'Only this works here: backup open'); return shell(); }
+    if (step !== 'pass') return; if (!v) { note = 'Type the password first. No try was used.'; if (!hf.preview) hf.announce(note); return draw(); }
+    closeLine(); step = 'check'; draw(); say('<em id="wait">Checking...</em>'); 
+    timer = setTimeout(() => {
+      const w = $('wait'); w.nextSibling?.remove(); w.remove();
+      if (v === RIGHT) { say('<span class="good">Open.</span> 1,204 files, last saved today at 07:40.\n', 'Open. 1,204 files.'); return shell(); }
+      tries--; if (!tries) { say('<span class="bad">Wrong password, three times.</span> The backup stays locked. Nothing was changed.\n<em>Forgot it? Type backup reset on the computer that made it.</em>\n', 'Wrong password, three times. The backup stays locked.'); return shell(); }
+      const t = `${tries} ${tries === 1 ? 'try' : 'tries'} left.`; say(`<span class="bad">Wrong password.</span> ${t}`, 'Wrong password. ' + t); ask();
+    }, 900);
+  }
+  function stop() { if (step === 'shell') { input.value = ''; return draw(); } clearTimeout(timer); $('wait')?.remove(); if (step === 'pass') closeLine(); say('Stopped. The backup stays locked.\n', 'Stopped. The backup stays locked.'); shell(); }
+  function show() { if (step !== 'pass') return; const at = input.selectionStart; shown = !shown; draw(); input.setSelectionRange(at, at); draw(); if (!hf.preview) hf.announce(shown ? 'Password is shown' : 'Password is hidden'); }
+  addEventListener('keydown', (e) => {
+    if (e.target.closest?.('.try')) return; const was = caps; caps = !!e.getModifierState?.('CapsLock'); if (caps !== was) draw();
+    if (e.ctrlKey && !e.metaKey && !e.altKey) { const k = e.key.toLowerCase(); if (k === 'c') { e.preventDefault(); stop(); } if (k === 'o') { e.preventDefault(); show(); } if (k === 'u') { e.preventDefault(); input.value = ''; draw(); } return; }
+    if (e.key === 'Enter') { e.preventDefault(); enter(); } else if (e.key === 'Escape') { e.preventDefault(); input.value = ''; draw(); } else setTimeout(draw);
+  });
+  input.addEventListener('input', () => { note = ''; draw(); }); ['focus', 'blur', 'select', 'pointerup'].forEach((t) => input.addEventListener(t, () => setTimeout(draw)));
+  $('tip').addEventListener('pointerdown', (e) => e.preventDefault()); $('tip').addEventListener('click', (e) => { const k = e.target.closest('button')?.dataset.k; if (k === 'show') show(); if (k === 'stop') stop(); });
+  $('tpw').addEventListener('click', () => { if (!String(getSelection())) input.focus({ preventScroll: true }); });
+  function set(w) { way = w; document.querySelectorAll('[data-way]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.way === w)); draw(); }
+  document.querySelectorAll('[data-way]').forEach((b) => b.onclick = (e) => { set(b.dataset.way); if (e.detail) input.focus({ preventScroll: true }); });
+  set('stars'); open();
+  if (hf.preview) { input.value = 'blue-ke'; draw(); let n = 7; setInterval(() => { if (hf.paused || step === 'check') return; if (step === 'shell') { $('log').innerHTML = ''; n = 0; return open(); } if (n < RIGHT.length) { input.value = RIGHT.slice(0, ++n); draw(); } else enter(); }, 420); }
+})();
+</script>
+</body>
+</html>

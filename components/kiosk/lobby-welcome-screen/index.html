@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lobby welcome screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .lws { container-type: size; height: 100%; min-height: 0; background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; overflow: hidden; } .lws h1, .lws h2, .lws p, .lws ol { margin: 0; padding: 0; list-style: none; }
+  .lws-in { height: 100%; display: grid; grid-template-columns: 34cqw minmax(0, 1fr); --u: min(1cqw, 1.6cqh); }
+  .lws-side { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: calc(var(--u) * 4); background: var(--accent); color: var(--on-accent); min-width: 0; } .lws-side h1 { font-size: calc(var(--u) * 6); line-height: 1.04; font-weight: 750; letter-spacing: -.04em; text-wrap: balance; } .lws-side p { margin-top: calc(var(--u) * 1.4); font-size: calc(var(--u) * 2.4); line-height: 1.3; } .lws .lws-side .lws-time { font-size: calc(var(--u) * 9); line-height: 1; font-weight: 300; letter-spacing: -.05em; } .lws-time small { font-size: .35em; letter-spacing: 0; font-weight: 500; }
+  .lws-main { min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: calc(var(--u) * 3.4) calc(var(--u) * 4) calc(var(--u) * 2.4); } .lws-main h2 { font-size: calc(var(--u) * 3); line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
+  .lws-list { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(var(--n), minmax(0, 1fr)); margin-top: calc(var(--u) * 1.4) !important; } .lws-list li { display: grid; grid-template-columns: calc(var(--u) * 11.4) minmax(0, 1fr) auto; align-items: center; gap: calc(var(--u) * 1.6); border-top: 3px solid var(--border); max-height: calc(var(--u) * 14); }
+  .lws-list time { font-size: calc(var(--u) * 2.6); line-height: 1.2; } .lws-list b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: calc(var(--u) * 2.75); line-height: 1.12; font-weight: 700; letter-spacing: -.02em; overflow-wrap: anywhere; } .lws-list b.long { -webkit-line-clamp: 3; font-size: calc(var(--u) * 2.05); line-height: 1.12; letter-spacing: 0; } .lws-list small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(var(--u) * 1.9); line-height: 1.35; color: var(--text-muted); } .lws-list .new { color: var(--warn); font-weight: 700; }
+  .lws-now time { color: var(--good); font-weight: 750; } .lws-go { display: flex; align-items: center; justify-content: flex-end; gap: calc(var(--u) * 1.6); text-align: right; } .lws-go b { font-size: calc(var(--u) * 3.4); display: block; } .lws-go svg { flex: none; width: calc(var(--u) * 5.4); height: calc(var(--u) * 5.4); color: var(--accent); }
+  .lws-foot { flex: none; display: flex; justify-content: space-between; gap: 20px; padding-top: calc(var(--u) * 1.4); border-top: 3px solid var(--border); font-size: calc(var(--u) * 2); line-height: 1.4; color: var(--text-muted); }
+  .lws-call { flex: 1.3; min-height: 0; margin-top: calc(var(--u) * 1.6); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: calc(var(--u) * 3); padding: calc(var(--u) * 3); border-radius: calc(var(--u) * 1.6); background: var(--accent); color: var(--on-accent); } .lws-call p { font-size: calc(var(--u) * 2.4); line-height: 1.3; } .lws-call strong { display: block; font-size: calc(var(--u) * 6.4); line-height: 1.05; letter-spacing: -.04em; overflow-wrap: anywhere; } .lws-call svg { width: calc(var(--u) * 13); height: calc(var(--u) * 13); }
+  .lws-call.is-new { animation: lws-new 900ms ease-in-out 4 alternate; } @keyframes lws-new { to { background: color-mix(in oklab, var(--accent) 72%, var(--text)); } } .lws[data-what=next] .lws-side { background: var(--surface); color: var(--text); }
+  .lws[data-what=next] .lws-list { flex: 1; } .lws[data-what=next] .lws-list li { grid-template-columns: minmax(0, 1fr) auto; } .lws-list i { font-style: normal; font-size: calc(var(--u) * 2.4); color: var(--text-muted); }
+  .lws-none { flex: 1; display: grid; align-content: center; gap: calc(var(--u) * 1.6); font-size: calc(var(--u) * 2.8); line-height: 1.35; } .lws-none b { font-size: calc(var(--u) * 5.4); line-height: 1.1; letter-spacing: -.035em; }
+  @container (aspect-ratio < 1.15) {
+    .lws-in { --u: min(1.42cqw, 1cqh); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); } .lws-side { flex-direction: row; align-items: flex-end; } .lws-time { white-space: nowrap; } .lws-list li { max-height: calc(var(--u) * 12); }
+  }
+  @media (prefers-reduced-motion: reduce) { .lws * { animation: none !important; } }
+</style>
+<main class="lws" id="lws" data-what="on"></main>
+<script>
+(() => {
+  const root = document.getElementById('lws'), esc = (s) => s.replace(/&/g, '&amp;');
+  /* Minutes since midnight. dir: the way to walk from where this screen hangs. */
+  const E = (a, z, what, who, room, floor, dir, note) => ({ a, z, what, who, room, floor, dir, note });
+  const DAY = [
+    E(480, 560, 'Early team breakfast', 'Bright Cleaning', 'Café', 'Ground floor', 'left'),
+    E(540, 690, 'First aid course', 'City Physio', 'Room 1', 'Ground floor', 'right'),
+    E(570, 660, 'New staff welcome', 'Harbour Bakery', 'Room 4', '1st floor', 'up'),
+    E(600, 720, 'Budget workshop', 'Bennett Accounting', 'Room 2', 'Ground floor', 'right', 'New room'),
+    E(660, 750, 'Customer meeting', 'Oak Furniture', 'Room 6', '1st floor', 'up'),
+    E(780, 900, 'Annual general meeting', 'Station Road Homeowners', 'Main hall', 'Ground floor', 'left'),
+    E(840, 960, 'Job interviews', 'Lakeside Hotel', 'Room 3', 'Ground floor', 'right')
+  ];
+  const BUSY = [...DAY, E(585, 640, 'Information evening planning and volunteer coordination committee', 'Featherstonehaugh Property Management and Partners', 'Room 12', '3rd floor', 'up'), E(600, 690, 'Language class', 'Open School', 'Room 5', '1st floor', 'up'), E(610, 700, 'Sales training', 'Fresh Fields Grocers', 'Room 7', '2nd floor', 'up'), E(630, 720, 'Photo club', 'Corner Books', 'Room 8', '2nd floor', 'up'), E(690, 780, 'Yoga at lunch', 'City Physio', 'Room 1', 'Ground floor', 'right'), E(720, 780, 'Tax questions, open to all', 'Bennett Accounting', 'Room 2', 'Ground floor', 'right'), E(810, 870, 'Board meeting', 'Harbour Health', 'Room 9', '2nd floor', 'up'), E(900, 990, 'Homework help', 'Open School', 'Room 5', '1st floor', 'up')].sort((x, y) => x.a - y.a);
+  /* First name and one letter: everybody in the room can read this. */
+  const PEOPLE = [['Priya S.', 'Room 3', 'right'], ['Daniel K.', 'Room 1', 'right'], ['Elena M.', 'Room 4', 'up'], ['Maximiliana-Alexandra F.', 'Room 3', 'right'], ['Tom R.', 'Room 1', 'right'], ['Grace L.', 'Room 4', 'up'], ['Omar H.', 'Room 3', 'right']];
+  const arrow = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="${{ left: 'to the left', right: 'to the right', up: 'upstairs' }[d]}"><path d="${{ left: 'M20 12H4M11 5l-7 7 7 7', right: 'M4 12h16M13 5l7 7-7 7', up: 'M3 20h5v-5h5v-5h5V5h3M5 9l5-5M5.500 4H10v4.500' }[d]}"/></svg>`;
+  let what = 'on', day = 'normal', now = 585, page = 0, called = 0, fresh = false, since = 0;
+  const hm = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')}`, ap = (m) => m < 720 ? 'am' : 'pm', PER = 5;
+  const list = () => (day === 'empty' ? [] : day === 'busy' ? BUSY : DAY).filter((e) => e.z > now), pages = () => Math.max(1, Math.ceil(list().length / PER));
+  const side = () => `<section class="lws-side"><div><h1>${now < 720 ? 'Good morning' : now < 1080 ? 'Good afternoon' : 'Good evening'}</h1><p>${what === 'on' ? 'Welcome to Station Road Centre' : 'Welcome to Station Road Clinic'}</p></div><p class="lws-time">${hm(now)} <small>${ap(now)}</small></p></section>`;
+  function on() {
+    const l = list(); if (!l.length) return `<section class="lws-main"><div class="lws-none"><b>${day === 'empty' ? 'Nothing is planned today' : 'That was all for today'}</b><p>Are you expected? Reception, on your left, calls your host.</p></div></section>`;
+    page %= pages(); const show = l.slice(page * PER, page * PER + PER);
+    return `<section class="lws-main"><h2>Today</h2><ol class="lws-list" style="--n:${PER}">${show.map((e) => { const live = e.a <= now; return `<li class="${live ? 'lws-now' : ''}"><time>${live ? `Now<small>until ${hm(e.z)}</small>` : `${hm(e.a)} ${ap(e.a)}`}</time><div><b class="${e.what.length > 34 ? 'long' : ''}">${esc(e.what)}</b><small>${esc(e.who)}</small></div><div class="lws-go"><div><b>${e.room}</b><small class="${e.note ? 'new' : ''}">${e.note || e.floor}</small></div>${arrow(e.dir)}</div></li>`; }).join('')}</ol><p class="lws-foot"><span>Not on the list? Ask at reception, on your left.</span>${pages() > 1 ? `<span>${page + 1} of ${pages()}</span>` : ''}</p></section>`;
+  }
+  function next() {
+    const n = day === 'empty' ? 0 : PEOPLE.length, p = PEOPLE[called % PEOPLE.length], wait = PEOPLE.slice(called % PEOPLE.length + 1, called % PEOPLE.length + 4), rest = PEOPLE.length - called % PEOPLE.length - 1 - wait.length;
+    if (!n) return `<section class="lws-main"><div class="lws-none"><b>Nobody is waiting</b><p>Please check in at the kiosk beside the door. Your name then shows here.</p></div></section>`;
+    return `<section class="lws-main"><h2>Please come in</h2><div class="lws-call ${fresh ? 'is-new' : ''}"><div><strong>${p[0]}</strong><strong style="font-weight:400">${p[1]}</strong></div>${arrow(p[2])}</div><h2 style="margin-top:calc(var(--u) * 2.4)">Next</h2>${wait.length ? `<ol class="lws-list" style="--n:3">${wait.map((w, i) => `<li><b>${w[0]}</b><i>about ${(i + 1) * 5} min</i></li>`).join('')}</ol>` : '<p class="lws-none" style="align-content:start;padding-top:.6em">Nobody else is waiting.</p>'}<p class="lws-foot"><span>Waited longer than this? Tell the front desk.</span>${rest > 0 ? `<span>and ${rest} more</span>` : ''}</p></section>`;
+  }
+  function draw() { root.dataset.what = what; root.innerHTML = `<div class="lws-in">${side()}${what === 'on' ? on() : next()}</div>`; root.dispatchEvent(new CustomEvent('lws-drew', { detail: { what, day, pages: what === 'on' ? pages() : 1 } })); }
+  const DO = {
+    what: (w) => { what = w; since = page = 0; fresh = false; }, day: (d) => { day = d; since = page = called = 0; fresh = false; if (d !== 'normal') now = 585; },
+    step: () => { if (what === 'next') { if (day === 'empty') day = 'normal'; else called = (called + 1) % PEOPLE.length; fresh = true; now += 5; const p = PEOPLE[called]; hf.announce(`${p[0]} Please go to ${p[1]}`); } else { now += 60; page = 0; if (now > 1080) now = 585; } since = 0; }
+  };
+  root.addEventListener('lws-do', (e) => { DO[e.detail[0]](e.detail[1]); draw(); });
+  addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && what === 'on' && pages() > 1) { page = (page + d + pages()) % pages(); since = 0; draw(); } });
+  /* A long day turns its pages by itself, slowly enough to read five lines. A minute passes every minute. */
+  let sec = 0; setInterval(() => { if (hf.paused) return; sec++; since++; if (what === 'on' && pages() > 1 && since % 12 === 0) { page = (page + 1) % pages(); draw(); } else if (sec % 60 === 0) { now++; draw(); } if (hf.preview && sec % 6 === 0) { if (what === 'on') DO.what('next'); else { DO.step(); if (called === 2) { called = 0; DO.what('on'); } } draw(); } }, 1000);
+  draw();
+})();
+</script>
+<!-- handfeel:component:end -->
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; } .stage { display: contents; } #lws.tall { width: min(100%, 440px); justify-self: center; box-shadow: 0 0 0 3px var(--border); }
+  .way { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 26px; padding: 6px 10px; border-top: 2px solid var(--border); background: var(--surface-2); font-size: 18px; } .way div { display: flex; } .way button { min-height: 60px; padding: 0 16px; border: 0; border-radius: 10px; background: none; cursor: pointer; } .way [aria-pressed=true] { background: var(--surface); box-shadow: inset 0 0 0 3px var(--accent); font-weight: 700; } .way .step { background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); } [data-preview] .way { display: none; }
+</style>
+<div class="way" aria-label="For trying it here" role="group">
+  <div role="group" aria-label="What it shows"><button type="button" data-k="what" data-v="on" aria-pressed="true">What is on</button><button type="button" data-k="what" data-v="next" aria-pressed="false">Who is next</button></div>
+  <div role="group" aria-label="Kind of day"><button type="button" data-k="day" data-v="normal" aria-pressed="true">Normal day</button><button type="button" data-k="day" data-v="busy" aria-pressed="false">Busy</button><button type="button" data-k="day" data-v="empty" aria-pressed="false">Empty</button></div>
+  <div role="group" aria-label="Shape of the screen"><button type="button" data-k="shape" data-v="wide" aria-pressed="true">Wide</button><button type="button" data-k="shape" data-v="tall" aria-pressed="false">Upright</button></div>
+  <button type="button" class="step" data-k="step">One hour later</button>
+</div>
+<script>
+  (() => { const s = document.getElementById('lws'), w = document.querySelector('.way'); let shape = 'wide', at = { what: 'on', day: 'normal' };
+    const sync = () => w.querySelectorAll('[data-v]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === { ...at, shape }[b.dataset.k])); s.addEventListener('lws-drew', (e) => { at = e.detail; sync(); w.querySelector('.step').textContent = at.what === 'on' ? 'One hour later' : 'Call next'; });
+    w.addEventListener('click', (e) => { const { k, v } = e.target.dataset; if (!k) return; if (k === 'shape') { shape = v; s.classList.toggle('tall', v === 'tall'); return sync(); } s.dispatchEvent(new CustomEvent('lws-do', { detail: [k, v] })); }); })();
+</script>
+</body>
+</html>

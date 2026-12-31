@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vending machine screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Not part of the piece: which kind of machine this is, and a snack that gets stuck. */
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  .way { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 8px; background: var(--surface-2); border-top: 2px dashed var(--text-muted); }
+  .way button { min-height: 60px; padding: 0 20px; border: 2px solid var(--border); border-radius: 12px; background: var(--surface); font-size: 20px; font-weight: 600; cursor: pointer; } .way button[aria-pressed=true] { background: var(--text); color: var(--bg); border-color: var(--text); } .way button:last-child { margin-left: 26px; border-style: dashed; border-color: var(--text-muted); }
+  html[data-preview] .way { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .vms { position: relative; min-height: 0; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+  .vms h1, .vms p { margin: 0; } .vms h1 { font-size: 46px; line-height: 54px; font-weight: 800; letter-spacing: -.02em; } .vms h1:focus { outline: 0; }
+  .vms button { border: 0; border-radius: 22px; background: var(--surface-2); color: var(--text); font-size: 30px; line-height: 36px; font-weight: 700; cursor: pointer; touch-action: manipulation; } .vms button:active { filter: brightness(.93); } .vms button:focus-visible { outline: 6px solid var(--accent); outline-offset: 3px; }
+  .vms .is-main { background: var(--accent); color: var(--on-accent); } .vms svg { display: block; }
+  .vms-body { grid-row: 1; min-height: 0; display: flex; flex-direction: column; gap: 20px; padding: 28px 28px 16px; }
+
+  /* The shelf: picture first, then the price, then the name */
+  .vms-shelf { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 12px; }
+  .vms-shelf button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; min-height: 0; padding: 10px 8px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); font-size: 21px; line-height: 25px; font-weight: 600; }
+  .vms-shelf svg { flex: 0 1 128px; height: 0; width: 100%; } .vms-shelf b { font-size: 30px; line-height: 34px; font-weight: 800; }
+  .vms-shelf [aria-disabled=true] { background: transparent; color: var(--text-muted); cursor: default; } .vms-shelf [aria-disabled=true] svg { opacity: .28; filter: grayscale(1); } .vms-shelf [aria-disabled=true] b { font-size: 24px; }
+  .vms-shelf .is-in { box-shadow: inset 0 0 0 6px var(--accent); } .vms-shelf i { position: absolute; top: 12px; right: 12px; min-width: 46px; height: 46px; border-radius: 23px; background: var(--accent); color: var(--on-accent); font-size: 26px; font-style: normal; font-weight: 800; line-height: 46px; }
+
+  .vms-foot { grid-row: 2; display: flex; align-items: center; gap: 14px; min-height: 146px; padding: 16px 28px 24px; border-top: 2px solid var(--border); background: var(--surface); } .vms-foot p { font-size: 27px; line-height: 35px; color: var(--text-muted); }
+  .vms-foot .is-main { margin-left: auto; min-height: 104px; padding: 0 40px; font-size: 36px; } .vms-foot .is-wide { flex: 1; margin: 0; } .vms-foot button { min-height: 104px; padding: 0 32px; }
+  .vms-foot .vms-got { position: relative; width: 104px; padding: 8px; } .vms-got svg { height: 88px; width: 100%; } .vms-got::after { content: "×"; position: absolute; top: -10px; right: -8px; width: 40px; height: 40px; border-radius: 50%; background: var(--text); color: var(--bg); font-size: 30px; line-height: 38px; }
+
+  /* One product, large, with what is in it */
+  .vms-veil { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; background: color-mix(in srgb, #000 55%, transparent); animation: vms-fade var(--dur-2); }
+  .vms-sheet { display: grid; justify-items: center; gap: 12px; padding: 36px 36px 32px; border-radius: 36px 36px 0 0; background: var(--surface); text-align: center; animation: vms-up var(--dur-2) var(--ease-out); } .vms-sheet svg { height: 270px; width: 100%; } .vms-sheet p { font-size: 26px; line-height: 35px; color: var(--text-muted); } .vms-sheet button { width: 100%; min-height: 104px; } .vms-sheet .is-main { margin-top: 16px; min-height: 120px; font-size: 38px; } .vms-price { font-size: 62px; line-height: 68px; font-weight: 800; }
+  .vms-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; }
+  @keyframes vms-fade { from { opacity: 0; } } @keyframes vms-up { from { transform: translateY(30%); } }
+
+  .vms-mid { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; } .vms-mid p { max-width: 600px; font-size: 30px; line-height: 40px; text-wrap: balance; } .vms-mid .vms-price { font-size: 112px; line-height: 116px; letter-spacing: -.03em; } .vms-mid button { width: 100%; padding: 26px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); } .vms-mid button svg { height: 260px; margin: 0 auto; }
+  .vms-dip { animation: vms-dip 2.2s var(--ease-out) infinite; } @keyframes vms-dip { 0%, 20%, 100% { transform: none; } 55%, 80% { transform: translateY(26px); } }
+  .vms-drop { position: relative; width: 360px; height: 470px; border-radius: 28px; background: var(--surface-2); overflow: hidden; } .vms-drop svg { position: absolute; left: 90px; top: 30px; width: 180px; height: 180px; } .vms-drop .is-fall { animation: vms-fall 1.5s cubic-bezier(.5, 0, .9, .6) .2s both; } @keyframes vms-fall { 25% { transform: translateY(14px); } 80% { transform: translateY(268px) rotate(8deg); } 90% { transform: translateY(250px) rotate(4deg); } 100% { transform: translateY(262px); } }
+  .vms-drop .is-down { top: 292px; } .vms-drop .is-tilt { transform: translateY(24px) rotate(24deg); } .vms-drop::before { content: ""; position: absolute; left: 0; right: 0; top: 214px; height: 12px; background: linear-gradient(90deg, var(--border) 22%, transparent 22% 78%, var(--border) 78%); }
+  .vms-note { width: 100%; padding: 18px 24px; border: 3px solid var(--bad); border-radius: 20px; background: var(--surface); font-size: 27px !important; line-height: 36px !important; } .vms-note b { display: block; color: var(--bad); }
+
+  /* The number way: the snacks stand behind glass, the screen only has the keys */
+  .vms-glass { flex: 1.15; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(0, 1fr); padding: 10px 16px; border-radius: 22px; background: var(--surface-2); } .vms-glass div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 0; border-bottom: 6px solid var(--border); } .vms-glass div:nth-last-child(-n+4) { border: 0; } .vms-glass svg { flex: 1; min-height: 0; height: 0; width: 100%; } .vms-glass .is-out svg { visibility: hidden; } .vms-glass span { display: flex; gap: 10px; align-items: center; padding: 4px 0; font-size: 21px; line-height: 28px; font-weight: 600; } .vms-glass b { padding: 0 9px; border-radius: 6px; background: var(--text); color: var(--bg); font-size: 24px; }
+  .vms-code { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .vms-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .vms-keys button { min-height: 62px; font-size: 38px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); } .vms-keys button[data-k=del], .vms-keys button[data-k=clear] { font-size: 22px; background: var(--surface-2); box-shadow: none; }
+  .vms-show { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; min-width: 0; border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); text-align: center; padding: 14px; font-size: 25px; line-height: 32px; } .vms-show > b { font-size: 96px; line-height: 104px; letter-spacing: .06em; } .vms-show svg { flex: 0 1 150px; min-height: 0; width: 100%; } .vms-show strong { font-size: 42px; line-height: 48px; }
+  @media (prefers-reduced-motion: reduce) { .vms * { animation: none !important; } .vms-drop .is-fall { top: 292px; } }
+</style>
+<main class="vms" id="vms"><div class="vms-body" id="vms-body"></div><div class="vms-foot" id="vms-foot"></div><div id="vms-over"></div></main>
+<script>
+(() => {
+  const root = document.getElementById('vms'), $ = (i) => document.getElementById('vms-' + i), usd = (n) => '$' + n.toFixed(2);
+  /* Packets drawn on a 100 by 100 field. Packaging keeps its own colours in every theme. */
+  const bag = (c, d, art) => `<path d="M24 8h52l-3 8q7 34 0 68l3 8H24l3-8q-7-34 0-68z" fill="${c}"/><path d="M24 8h52l-3 8H27zM27 84h46l3 8H24z" fill="${d}"/><ellipse cx="50" cy="52" rx="19" ry="17" fill="#fff" opacity=".92"/>${art}`;
+  const bar = (c, d) => `<g transform="rotate(-14 50 50)"><path d="M8 34h84v32H8z" fill="${c}"/><path d="M8 34l-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4zM92 34l4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 4z" fill="${d}"/><path d="M18 34h22v32H18z" fill="${d}"/><path d="M50 45h32M50 55h22" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>`;
+  const can = (c, d) => `<path d="M30 16h40l5 8v58l-5 8H30l-5-8V24z" fill="${c}"/><path d="M30 16h40l3 5H27zM27 85h46l-3 5H30z" fill="#c9ced2"/><path d="M25 62q25-26 50-14v18q-25-12-50 14z" fill="${d}"/><rect x="42" y="12" width="16" height="4" rx="2" fill="#a9b0b5"/>`;
+  const chip = '<path d="M38 54q8-16 24-6-2 14-13 14-8 0-11-8z" fill="#f0bd3c" stroke="#c9902a" stroke-width="1.500"/>', knot = '<path d="M50 60c-20-4-14-20-4-14 6 4 8 10 12 16M50 60c20-4 14-20 4-14-6 4-8 10-12 16" fill="none" stroke="#a7601f" stroke-width="4.500" stroke-linecap="round"/>', nuts = '<g fill="#cf8f45"><ellipse cx="43" cy="50" rx="7" ry="5"/><ellipse cx="56" cy="47" rx="7" ry="5"/><ellipse cx="51" cy="58" rx="7" ry="5"/></g>', gums = '<g><circle cx="42" cy="48" r="6" fill="#d9483b"/><circle cx="57" cy="47" r="6" fill="#6fa443"/><circle cx="50" cy="59" r="6" fill="#ee8b2d"/></g>';
+  const PIC = { salt: bag('#2f7ba6', '#215c7e', chip), hot: bag('#cf4436', '#9c2f24', chip), pretzel: bag('#e0a02f', '#ac761a', knot), nuts: bag('#5b7f3a', '#435f2a', nuts), milk: bar('#6f4ba0', '#503379'), dark: bar('#3b2a24', '#c79a4b'), cookie: '<circle cx="50" cy="52" r="36" fill="#d5a05c"/><circle cx="50" cy="52" r="36" fill="none" stroke="#b47d3b" stroke-width="3"/><g fill="#5a3422"><circle cx="38" cy="40" r="5"/><circle cx="60" cy="36" r="4"/><circle cx="66" cy="56" r="5"/><circle cx="46" cy="60" r="5"/><circle cx="32" cy="58" r="3.500"/><circle cx="56" cy="74" r="4"/></g>', gums: bag('#e26a92', '#b14468', gums), cola: can('#b3281f', '#fff'), lemon: can('#efd23f', '#5d9a3c'), water: '<path d="M42 8h16v10l9 14v54q0 6-6 6H39q-6 0-6-6V32l9-14z" fill="#a9d5ec" stroke="#5d9dbf" stroke-width="2"/><rect x="40" y="5" width="20" height="9" rx="2" fill="#2f7ba6"/><path d="M33 46h34v22H33z" fill="#fff"/><path d="M40 60q5-10 10-3t10-3" fill="none" stroke="#2f7ba6" stroke-width="4" stroke-linecap="round"/>', juice: '<path d="M62 4 56 18" stroke="#e26a92" stroke-width="5" stroke-linecap="round"/><path d="M28 18h44v74H28z" fill="#6fa443"/><path d="M28 18h44v12H28z" fill="#4f7c2c"/><circle cx="50" cy="60" r="16" fill="#d9483b"/><path d="M50 45q2-7 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>' };
+  const pic = (id, c = '') => `<svg class="${c}" viewBox="0 0 100 100" aria-hidden="true">${PIC[id]}</svg>`;
+  const G = [['salt', 11, 'Salted chips', 1.8, '45 g, 240 calories. No known allergens.'], ['hot', 12, 'Paprika chips', 1.8, '45 g, 238 calories. Contains milk.'], ['pretzel', 13, 'Pretzels', 1.5, '50 g, 190 calories. Contains wheat.'], ['nuts', 14, 'Roasted peanuts', 2, '50 g, 305 calories. Contains peanuts.'], ['milk', 21, 'Milk chocolate', 1.6, '45 g, 240 calories. Contains milk and soy.'], ['dark', 22, 'Dark chocolate with hazelnuts', 1.9, '45 g, 255 calories. Contains nuts and soy.'], ['cookie', 23, 'Oat cookie', 1.4, '60 g, 270 calories. Contains wheat, oats and egg.'], ['gums', 24, 'Fruit gums', 1.5, '80 g, 270 calories. Contains gelatine.', 1], ['cola', 31, 'Cola', 2, '330 ml, 139 calories. Contains caffeine.'], ['lemon', 32, 'Lemonade', 2, '330 ml, 120 calories. No known allergens.'], ['water', 33, 'Water', 1.2, '500 ml. Still, no gas.'], ['juice', 34, 'Apple juice', 1.7, '200 ml, 92 calories. No known allergens.']].map(([id, code, name, price, inside, out]) => ({ id, code, name, price, inside, out }));
+  const MAX = 3, by = (id) => G.find((g) => g.id === id);
+  let cart = [], at = 'shelf', look = 'pictures', code = '', timer = 0, swapped = -1e9, jam = false;
+  const sum = () => cart.reduce((s, id) => s + by(id).price, 0), later = (f, ms) => { clearTimeout(timer); timer = setTimeout(f, ms); };
+  const btn = (a, t, c = '') => `<button type="button" data-a="${a}" class="${c}">${t}</button>`;
+  const count = (id) => cart.filter((c) => c === id).length;
+
+  function foot() {
+    $('foot').innerHTML = cart.length ? cart.map((id, i) => `<button type="button" class="vms-got" data-x="${i}" aria-label="Take out ${by(id).name}">${pic(id)}</button>`).join('') + btn('pay', `Pay ${usd(sum())}`, 'is-main') : '<p>Cards, phones and coins.<br>You pay after you have chosen.</p>';
+  }
+  function shelf(focus) {
+    at = 'shelf'; clearTimeout(timer); $('over').innerHTML = '';
+    if (look === 'pictures') $('body').innerHTML = `<h1 tabindex="-1">${cart.length ? `Anything else? Up to ${MAX}` : 'Touch what you want'}</h1><div class="vms-shelf">${G.map((g) => `<button type="button" data-g="${g.id}" class="${count(g.id) ? 'is-in' : ''}" ${g.out ? 'aria-disabled="true"' : ''}>${pic(g.id)}<b>${g.out ? 'Sold out' : usd(g.price)}</b><span>${g.name}</span>${count(g.id) ? `<i>${count(g.id)}</i>` : ''}</button>`).join('')}</div>`;
+    else { $('body').innerHTML = `<div class="vms-glass" role="img" aria-label="${G.map((g) => `${g.code} ${g.name}${g.out ? ', empty' : ''}`).join('. ')}">${G.map((g) => `<div class="${g.out ? 'is-out' : ''}">${pic(g.id)}<span><b>${g.code}</b>${g.out ? 'Empty' : usd(g.price)}</span></div>`).join('')}</div><h1 tabindex="-1" style="font-size:38px;line-height:44px">Type the number under the snack</h1><div class="vms-code"><div class="vms-show" id="vms-show" aria-live="polite"></div><div class="vms-keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button type="button" data-k="${n}">${n}</button>`).join('')}<button type="button" data-k="clear">Clear</button><button type="button" data-k="0">0</button><button type="button" data-k="del">Delete</button></div></div>`; show(); }
+    if (look === 'pictures' || !code) foot(); if (focus) land($('body'));
+  }
+  /* Two figures name a shelf. The picture and price prove it is the right one before anybody pays. */
+  function show() {
+    const g = G.find((x) => x.code === +code), full = code.length === 2;
+    $('show').innerHTML = !full ? `<b>${(code + '––').slice(0, 2)}</b>` : g && !g.out ? `${pic(g.id)}<span>${code}: ${g.name}</span><strong>${usd(g.price)}</strong>` : `<b>${code}</b><span>${g ? `${g.name} are sold out.<br>Please choose another.` : 'There is no shelf with this number.'}</span>`;
+    if (full && g && !g.out) $('foot').innerHTML = btn('buycode', `Buy ${usd(g.price)}`, 'is-main is-wide'); else foot();
+  }
+  function type(k) { if (at !== 'shelf' || look !== 'code') return; code = k === 'clear' ? '' : k === 'del' ? code.slice(0, -1) : code.length === 2 ? k : code + k; show(); }
+  const land = (el) => { swapped = performance.now(); const h = el.querySelector('h1'); if (h) { if (!hf.preview) h.focus({ preventScroll: true }); hf.announce(h.textContent); } };
+
+  let open = '';
+  function detail(id) {
+    const g = by(id), full = cart.length >= MAX; at = 'detail'; open = id;
+    $('over').innerHTML = `<div class="vms-veil"><div class="vms-sheet" role="dialog" aria-modal="true" aria-labelledby="vms-n">${pic(id)}<h1 id="vms-n" tabindex="-1">${g.name}</h1><p>${g.inside}</p><div class="vms-price">${usd(g.price)}</div>${full ? `<p>You have ${MAX} things, the most for one go.</p>${btn('close', 'Back to the shelf', 'is-main')}` : cart.length ? btn('add', 'Add this', 'is-main') + btn('close', 'Back') : btn('buy', `Buy ${usd(g.price)}`, 'is-main') + `<div class="vms-two">${btn('close', 'Back')}${btn('add', 'Add, and choose more')}</div>`}</div></div>`;
+    land($('over'));
+  }
+  function pay() {
+    at = 'pay'; $('over').innerHTML = '';
+    $('body').innerHTML = `<div class="vms-mid"><div class="vms-price">${usd(sum())}</div><button type="button" data-a="paid"><svg viewBox="0 0 260 200" aria-hidden="true"><rect x="50" y="150" width="160" height="46" rx="12" fill="var(--text)"/><rect x="100" y="162" width="60" height="6" rx="3" fill="var(--good)"/><g class="vms-dip"><rect x="70" y="14" width="120" height="76" rx="10" fill="var(--accent)"/><rect x="84" y="34" width="24" height="19" rx="4" fill="var(--on-accent)"/><path d="M84 72h54" stroke="var(--on-accent)" stroke-width="6" stroke-linecap="round"/></g></svg></button><h1 tabindex="-1">Hold your card or phone on the reader</h1><p>Or put in coins. You get change.</p></div>`;
+    $('foot').innerHTML = btn('cancel', 'Cancel', 'is-wide'); land($('body'));
+  }
+  /* One at a time, and money is only taken for what really came down. */
+  function drop(i, lost) {
+    at = 'drop'; $('foot').innerHTML = `<p>${cart.length > 1 ? `${i + 1} of ${cart.length}` : 'One moment'}</p>`;
+    const g = by(cart[i]), stuck = jam && i === cart.length - 1;
+    $('body').innerHTML = `<div class="vms-mid"><h1 tabindex="-1">${g.name}: on its way</h1><div class="vms-drop">${pic(g.id, stuck ? 'is-tilt' : 'is-fall')}</div></div>`; land($('body'));
+    later(() => { if (stuck) lost = [...lost, g]; if (i + 1 < cart.length) drop(i + 1, lost); else end(lost); }, 2300);
+  }
+  function end(lost) {
+    at = 'end'; const got = cart.filter((id, i) => !(lost.length && i === cart.length - 1)), paid = sum() - lost.reduce((s, g) => s + g.price, 0);
+    $('body').innerHTML = `<div class="vms-mid">${got.length ? `<h1 tabindex="-1">Take it from the flap below</h1><div class="vms-drop" style="height:300px">${pic(got.at(-1)).replace('<svg', '<svg style="top:60px"')}</div><svg viewBox="0 0 24 24" width="110" height="110" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg><p>You paid ${usd(paid)}.</p>` : '<h1 tabindex="-1">Nothing was sold</h1>'}${lost.length ? `<p class="vms-note"><b>${lost[0].name} did not come out</b>You did not pay for it. You can choose something else.</p>` : ''}</div>`;
+    $('foot').innerHTML = btn('fresh', 'Buy something else', 'is-main is-wide'); land($('body')); if (!hf.preview) later(fresh, 15000);
+  }
+  const fresh = () => { cart = []; code = ''; shelf(true); };
+  const ACT = { close: () => { shelf(); again(open); }, add: () => { cart.push(open); shelf(); hf.announce(`${by(open).name} added, ${usd(sum())}`); swapped = performance.now(); again(open); }, buy: () => { cart = [open]; pay(); }, buycode: () => { cart = [G.find((g) => g.code === +code).id]; pay(); }, pay, paid: () => drop(0, []), cancel: () => { if (look === 'code') { cart = []; code = ''; } shelf(true); }, fresh };
+  const again = (id) => { if (!hf.preview) root.querySelector(`[data-g="${id}"]`)?.focus({ preventScroll: true, focusVisible: key }); };
+  let key = false;
+  root.addEventListener('click', (e) => {
+    if (e.target.classList.contains('vms-veil')) return ACT.close();
+    const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const d = b.dataset; key = !e.detail;
+    if (d.k) return type(d.k);
+    if (e.detail && performance.now() - swapped < 400) return; /* the second half of a double press */
+    if (d.g) return detail(d.g); if (d.x) { const [id] = cart.splice(+d.x, 1); shelf(); hf.announce(`${by(id).name} taken out`); return again(id); } ACT[d.a]?.();
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (at === 'detail') ACT.close(); else if (at === 'pay') ACT.cancel(); else if (at === 'shelf') type('clear'); return; }
+    if (/^\d$/.test(e.key)) return type(e.key); if (e.key === 'Backspace') return type('del');
+    if (e.key === 'Tab' && at === 'detail') { const l = [...$('over').querySelectorAll('button')], i = l.indexOf(document.activeElement); e.preventDefault(); l[(i + (e.shiftKey ? -1 : 1) + l.length) % l.length].focus(); return; }
+    const l = [...root.querySelectorAll('.vms-shelf button')], i = l.indexOf(document.activeElement), n = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 3, ArrowUp: -3 }[e.key]; if (n && at === 'shelf' && l.length) { e.preventDefault(); l[i < 0 ? 0 : Math.max(0, Math.min(l.length - 1, i + n))].focus(); }
+  });
+  window.vms = { look(l) { look = l; fresh(); }, jam(on) { jam = on; } };
+  shelf(); 
+
+  if (hf.preview) {
+    cart = ['salt']; shelf(); let i = 0, t; const plan = [() => detail('cola'), () => ACT.add(), () => pay(), () => drop(0, []), () => {}, () => { cart = ['salt']; shelf(); }];
+    const run = () => { clearInterval(t); t = setInterval(() => plan[i++ % plan.length](), 2800); }; hf.on('pause', () => clearInterval(t)); hf.on('resume', run); if (!hf.reducedMotion && !hf.paused) run();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="way"><button type="button" data-l="pictures" aria-pressed="true">Pictures</button><button type="button" data-l="code" aria-pressed="false">Number keypad</button><button type="button" data-j aria-pressed="false">Last item gets stuck</button></div>
+<script>
+document.querySelector('.way').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.l) { document.querySelectorAll('[data-l]').forEach((x) => x.setAttribute('aria-pressed', x === b)); vms.look(b.dataset.l); }
+  else { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); vms.jam(on); }
+});
+</script>
+</body>
+</html>

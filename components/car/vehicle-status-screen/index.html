@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicle status screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: flex; background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { flex: 1; min-width: 0; min-height: 60px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); background: var(--surface); box-shadow: inset 0 4px var(--text); }
+  .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .vss { flex: 1; min-height: 0; display: grid; grid-template: auto minmax(0, 1fr) / 400px minmax(0, 1fr); gap: 16px 24px; padding: 22px 28px 24px; overflow: hidden; background: var(--bg); color: var(--text); font: 22px/28px var(--font-ui); font-variant-numeric: tabular-nums; }
+  .vss h1 { grid-column: 1 / 3; margin: 0; font-size: 46px; line-height: 54px; font-weight: 720; letter-spacing: -.025em; }
+  .vss.is-stop h1 { color: var(--bad); }
+  .vss button { margin: 0; border: 0; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  .vss button:focus-visible { outline: 5px solid var(--accent); outline-offset: -5px; }
+  .vss-list { display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+  .vss-row { flex: none; display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 0 16px; min-height: 88px; padding: 10px 18px; border-radius: 16px; background: none; text-align: left; }
+  .vss-row[aria-current=true] { background: var(--surface); box-shadow: inset 0 0 0 2px var(--text); }
+  .vss-row svg { width: 40px; height: 40px; }
+  .vss-row b { display: block; font-size: 25px; line-height: 30px; font-weight: 680; overflow-wrap: anywhere; }
+  .vss-row span span { font-size: 20px; line-height: 26px; color: var(--text-muted); }
+  .vss .stop { color: var(--bad); } .vss .soon { color: var(--warn); } .vss .later { color: var(--text-muted); } .vss .fine { color: var(--good); }
+
+  .vss-one { position: relative; display: flex; flex-direction: column; min-height: 0; padding: 22px 26px; border-radius: 24px; background: var(--surface); overflow: hidden; }
+  .vss-one.is-wide { grid-column: 1 / 3; }
+  .vss-car { position: absolute; right: 26px; top: 20px; width: 118px; height: 226px; }
+  .vss-car path, .vss-car rect { fill: none; stroke: var(--text-muted); stroke-width: 3; stroke-linejoin: round; }
+  .vss-car .wheel { fill: var(--text-muted); stroke: none; } .vss-car .hit { fill: currentColor; stroke: currentColor; }
+  .vss-one.has-car h2, .has-car .vss-fig { padding-right: 150px; }
+  .vss-one h2 { margin: 0; font-size: 24px; line-height: 30px; font-weight: 600; }
+  .vss-fig { margin: 12px 0 0; font-size: 68px; line-height: 72px; font-weight: 720; letter-spacing: -.035em; } .vss-fig small { display: block; margin-top: 4px; font-size: 22px; line-height: 28px; letter-spacing: 0; font-weight: 400; color: var(--text-muted); }
+  .vss-note { margin: auto 0 16px; font-size: 25px; line-height: 32px; }
+  .vss-do { display: flex; gap: 14px; } .vss-do button { flex: 1; min-height: 80px; padding: 8px 18px; border-radius: 16px; background: var(--surface-2); font-size: 24px; font-weight: 700; } .vss-do button.is-main { background: var(--accent); color: var(--on-accent); }
+  .vss-do button:focus-visible { outline-offset: 3px; }
+  .vss-ok { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 24px; line-height: 32px; } .vss-ok li { display: flex; align-items: center; gap: 12px; } .vss-ok svg { flex: none; width: 30px; height: 30px; }
+  .is-wide .vss-ok { grid-template-columns: repeat(3, 1fr); gap: 26px 20px; margin-top: 26px; }
+  .vss-wait { width: 44px; height: 44px; margin: 30px 0 12px; border: 5px solid var(--surface-2); border-top-color: var(--accent); border-radius: 50%; animation: vss-turn 1s linear infinite; } @keyframes vss-turn { to { transform: rotate(1turn); } }
+  @media (prefers-reduced-motion: reduce) { .vss-wait { animation-duration: 4s; } }
+  @media (max-width: 820px) { .vss { display: block; overflow: auto; padding: 18px; } .vss h1 { font-size: 34px; line-height: 40px; } .vss-list { margin: 14px 0; } .vss-one { min-height: 420px; } .vss-do { flex-wrap: wrap; } }
+</style>
+<main class="vss" id="vss"><h1 id="vss-h"></h1><nav class="vss-list" id="vss-list" aria-label="Messages"></nav><section class="vss-one" id="vss-one" aria-live="off"></section></main>
+<script>
+(() => {
+  const app = document.getElementById('vss'), $ = (i) => document.getElementById('vss-' + i);
+  /* Shape and word say how urgent it is, not only the colour. */
+  const mark = { stop: '<path d="M13 3h14l10 10v14L27 37H13L3 27V13z" fill="currentColor"/><path d="M20 11v11M20 28v.5" stroke="var(--surface)" stroke-width="4" stroke-linecap="round"/>', soon: '<path d="M20 4 38 35H2z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M20 15v9M20 29.500v.5" stroke="var(--surface)" stroke-width="4" stroke-linecap="round"/>', later: '<circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="3.500"/><path d="M20 11v10l6 4" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>', fine: '<circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="m12 20 6 6 11-12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' };
+  const ic = (l) => `<svg viewBox="0 0 40 40" class="${l}" aria-hidden="true">${mark[l]}</svg>`;
+  const TIMES = ['Thursday 14 January, 8:00', 'Friday 15 January, 10:30', 'Monday 18 January, 7:30'];
+  const ALL = {
+    oil: { l: 'stop', name: 'Oil pressure lost', when: 'Stop now', fig: 'Stop now', sub: 'The engine has no oil pressure', note: 'Pull over where it is safe and switch the engine off. Do not drive on.', part: 'engine', call: 1 },
+    tyre: { l: 'soon', name: 'Front left tyre is low', when: 'Fill up today', fig: '1.8 bar', sub: 'It should be 2.5 bar', note: 'You can drive. Stay under 80 km/h until it is filled.', part: 'fl', near: ['Find air nearby', 'Hill Road, 2 km'], done: 'I filled it up' },
+    brake: { l: 'soon', name: 'Front brake pads are thin', when: 'Within 800 km', fig: '800 km', sub: 'left on the front brake pads', note: 'The brakes work. Have the pads changed soon.', part: 'front', book: 1 },
+    lamp: { l: 'soon', name: 'Rear right light is out', when: 'Before dark', fig: 'No light', sub: 'Rear right', note: 'Others see you badly at night. Change the bulb before dark.', part: 'rr', done: 'I changed it' },
+    service: { l: 'later', name: 'Service', when: 'In 23 days or 1,200 km', fig: '23 days', sub: 'or 1,200 km, whichever comes first', book: 1 },
+    washer: { l: 'later', name: 'Washer fluid is low', when: 'When it suits you', fig: '0.5 litres', sub: 'left of 3.5 litres', note: 'The filler has a blue cap, at the front on the left.', part: 'engine', done: 'I topped it up' },
+    key: { l: 'later', name: 'Key battery is weak', when: 'This month', fig: 'Weak', sub: 'Key 2, the one with you', note: 'It takes one CR2032 battery. The car still opens with it held to the door.', done: 'I changed it' },
+    test: { l: 'later', name: 'Yearly inspection', when: 'By 31 March', fig: '31 March', sub: 'The sticker runs out that day', book: 1 }
+  };
+  const OK = ['Brakes', 'Engine oil', 'Coolant', 'Lights', '12 V battery', 'Airbags'];
+  const SETS = { some: ['tyre', 'service', 'washer'], none: [], stop: ['oil', 'tyre', 'service', 'washer'], many: ['tyre', 'brake', 'lamp', 'service', 'washer', 'key', 'test'], error: [] };
+  let S, timer;
+  function load(set) { clearTimeout(timer); S = { set, ids: [...SETS[set]], on: SETS[set][0] || 'fine', slot: {}, booked: {}, near: false, call: false, wait: '' }; draw(); $('list').scrollTop = 0; }
+
+  const car = (p, l) => `<svg class="vss-car ${l}" viewBox="0 0 118 226" aria-hidden="true"><rect class="${p === 'fl' || p === 'front' ? 'hit' : 'wheel'}" x="2" y="38" width="15" height="40" rx="5"/><rect class="${p === 'front' ? 'hit' : 'wheel'}" x="101" y="38" width="15" height="40" rx="5"/><rect class="wheel" x="2" y="150" width="15" height="40" rx="5"/><rect class="wheel" x="101" y="150" width="15" height="40" rx="5"/>
+    <path d="M32 10c14-7 40-7 54 0 9 6 12 18 12 32v146c0 16-4 26-13 30-14 5-38 5-52 0-9-4-13-14-13-30V42c0-14 3-26 12-32z"/><path d="M29 82c16-10 44-10 60 0l-6 20c-12-5-36-5-48 0zM34 172c12 4 38 4 50 0l5 18c-14 6-46 6-60 0z"/>${p === 'engine' ? '<rect class="hit" x="38" y="26" width="42" height="34" rx="7"/>' : ''}${p === 'rr' ? '<path class="hit" d="M80 205l14-6c-1 10-5 15-14 17z"/>' : ''}</svg>`;
+  const btn = (a, t, main) => `<button type="button" data-a="${a}"${main ? ' class="is-main"' : ''}>${t}</button>`;
+  const okList = () => `<ul class="vss-ok">${OK.filter((x) => !(x === 'Brakes' && S.ids.includes('brake')) && !(x === 'Lights' && S.ids.includes('lamp')) && !(x === 'Engine oil' && S.ids.includes('oil'))).concat(S.ids.includes('tyre') ? [] : ['Tyres']).concat(S.set === 'none' ? ['Washer fluid', 'Key battery'] : []).map((x) => `<li>${ic('fine')}${x}</li>`).join('')}</ul>`;
+  function one() {
+    if (S.set === 'error') return S.wait ? '<div class="vss-wait"></div><p class="vss-note" style="margin:0">Checking the car…</p>' : `<h2>The car did not answer</h2><p class="vss-fig" style="font-size:44px;line-height:52px">Last check: yesterday, 18:10<small>Nothing was wrong then. Warning lights behind the wheel still work.</small></p><p class="vss-note"></p><div class="vss-do" style="max-width:360px">${btn('retry', 'Check again', 1)}</div>`;
+    if (S.on === 'fine') return S.ids.length ? `<h2>These are fine</h2>${okList()}` : `<h2>Next service in 9 months or 14,000 km</h2>${okList()}`;
+    const m = ALL[S.on], head = `${m.part ? car(m.part, m.l) : ''}<h2>${m.name}</h2>`;
+    if (S.wait === S.on) return `${head}<div class="vss-wait"></div><p>Checking again…</p>`;
+    const fig = `<p class="vss-fig"><span class="${m.l === 'later' ? '' : m.l}">${m.fig}</span><small>${m.sub}</small></p>`, k = S.slot[S.on] || 0;
+    if (m.book) return S.booked[S.on] ? `${head}${fig}<p class="vss-note"><b class="fine">Booked</b><br>${TIMES[k]}<br>Mill Street Garage</p><div class="vss-do">${btn('unbook', 'Cancel booking')}</div>` : `${head}${fig}<p class="vss-note">${m.note ? `${m.note}<br>` : ''}<b>${TIMES[k]}</b><br>is free at Mill Street Garage</p><div class="vss-do">${btn('book', 'Book this', 1)}${btn('other', 'Other time')}</div>`;
+    if (m.call) return `${head}${fig}<p class="vss-note">${S.call ? '<b>Help is on the way, about 35 minutes.</b><br>Get out on the side away from the traffic.' : m.note}</p><div class="vss-do">${S.call ? btn('uncall', 'Cancel help') : btn('call', 'Call for help', 1)}</div>`;
+    return `${head}${fig}<p class="vss-note">${S.near && m.near ? `<b>Route set: ${m.near[1]}</b><br>` : ''}${m.note}</p><div class="vss-do">${m.near ? (S.near ? btn('unnear', 'Stop route') : btn('near', m.near[0], 1)) : ''}${m.done ? btn('done', m.done) : ''}</div>`;
+  }
+  let was = '';
+  function draw() {
+    const n = { stop: 0, soon: 0, later: 0 }; S.ids.forEach((i) => n[ALL[i].l]++);
+    app.classList.toggle('is-stop', !!n.stop);
+    const h = S.set === 'error' ? 'Could not check your car' : n.stop ? 'Stop the car where it is safe' : n.soon ? `${n.soon} thing${n.soon > 1 ? 's' : ''} to do soon` : n.later ? 'Nothing urgent' : 'Your car is fine';
+    const f = document.activeElement, a = app.contains(f) ? f.dataset.i ? `[data-i="${f.dataset.i}"]` : '.vss-do button' : '', y = $('list').scrollTop;
+    $('h').textContent = h; $('list').hidden = !S.ids.length; $('list').style.display = S.ids.length ? '' : 'none'; $('one').classList.toggle('is-wide', !S.ids.length); $('one').classList.toggle('has-car', !!ALL[S.on]?.part);
+    $('list').innerHTML = S.ids.map((i) => { const m = ALL[i]; return `<button type="button" class="vss-row" data-i="${i}" aria-current="${S.on === i}">${ic(m.l)}<span><b>${m.name}</b><span>${S.booked[i] ? `Booked: ${TIMES[S.slot[i] || 0].split(',')[0]}` : m.when}</span></span></button>`; }).join('') + `<button type="button" class="vss-row" data-i="fine" aria-current="${S.on === 'fine'}">${ic('fine')}<span><b>Everything else</b><span>Fine</span></span></button>`;
+    $('list').scrollTop = y; $('one').innerHTML = one();
+    if (a) (app.querySelector(a) || app.querySelector('[aria-current=true]') || app.querySelector('button'))?.focus({ preventScroll: true });
+    if (h !== was) { if (was) hf.announce(h); was = h; }
+    document.querySelectorAll('.ways button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.s === S.set));
+  }
+  function pick(i) { S.on = i; draw(); app.querySelector('[aria-current=true]')?.scrollIntoView({ block: 'nearest' }); const m = ALL[i]; hf.announce(m ? `${m.name}. ${m.fig}, ${m.sub}` : 'Everything else is fine'); }
+  function act(a) {
+    const i = S.on;
+    if (a === 'retry') { S.wait = 'all'; draw(); timer = setTimeout(() => load('none'), 1800); }
+    else if (a === 'done') { S.wait = i; draw(); timer = setTimeout(() => { S.wait = ''; S.near = false; S.ids = S.ids.filter((x) => x !== i); S.on = S.ids[0] || 'fine'; if (!S.ids.length) S.set = 'none'; draw(); hf.announce('Checked. It is fine now'); }, 1800); }
+    else if (a === 'other') { S.slot[i] = ((S.slot[i] || 0) + 1) % TIMES.length; draw(); hf.announce(TIMES[S.slot[i]]); app.querySelector('[data-a=other]')?.focus({ preventScroll: true }); }
+    else { const [k, v, say] = { book: ['booked', true, 'Booked'], unbook: ['booked', false, 'Booking cancelled'], near: ['near', true, 'Route set'], unnear: ['near', false, 'Route stopped'], call: ['call', true, 'Help is on the way'], uncall: ['call', false, 'Help cancelled'] }[a]; if (k === 'booked') S.booked[i] = v; else S[k] = v; draw(); hf.announce(say); }
+  }
+  app.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.i) { if (!S.wait) pick(b.dataset.i); } else act(b.dataset.a); });
+
+  let turned = 0;
+  const all = () => [...app.querySelectorAll('button')].filter((b) => b.getClientRects().length);
+  function move(d) { const l = all(), k = l.indexOf(document.activeElement), b = l[k < 0 ? 0 : Math.max(0, Math.min(l.length - 1, k + d))]; b?.focus({ focusVisible: true, preventScroll: true }); if (b?.dataset.i) b.scrollIntoView({ block: 'nearest' }); }
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY; if (Math.abs(turned) >= 40) { move(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); move(d); } else if (e.key === 'Enter' && document.activeElement === document.body) { e.preventDefault(); move(0); } });
+  hf.on('voice', (x) => { const w = x.toLowerCase(), i = S.ids.find((k) => ALL[k].name.toLowerCase().split(' ').some((p) => p.length > 3 && w.includes(p))); if (/help/.test(w) && S.ids.includes('oil')) { S.on = 'oil'; act('call'); } else if (/book/.test(w) && S.ids.includes('service')) { S.on = ALL[S.on]?.book ? S.on : 'service'; act('book'); } else if (i) pick(i); else hf.announce(`${$('h').textContent}. ${S.ids.map((k) => ALL[k].name).join('. ')}`); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('.ways button'); if (b) load(b.dataset.s); });
+  load('some');
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="ways" aria-label="Show the car with"><button type="button" data-s="some" aria-pressed="true">One soon</button><button type="button" data-s="stop" aria-pressed="false">Stop now</button><button type="button" data-s="many" aria-pressed="false">Many</button><button type="button" data-s="none" aria-pressed="false">All fine</button><button type="button" data-s="error" aria-pressed="false">No answer</button></nav>
+</body>
+</html>

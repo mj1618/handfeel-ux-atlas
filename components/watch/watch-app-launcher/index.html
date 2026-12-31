@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch app launcher</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .wal { position: fixed; inset: 0; overflow: hidden; background: var(--bg); color: var(--text); font: 16px/1.2 var(--font-ui); user-select: none; -webkit-user-select: none; }
+  .wal button { border: 0; margin: 0; padding: 0; background: none; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .wal button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .wal svg { display: block; flex: none; }
+  .wal-ico { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c); color: var(--bg); }
+
+  .wal-list { position: absolute; inset: 0; overflow: hidden auto; padding: 8px 10px 12px; scrollbar-width: none; } .wal-list::-webkit-scrollbar { display: none; }
+  .wal-top { display: flex; align-items: center; justify-content: space-between; height: 38px; margin: 0 2px 4px 10px; } .wal h1 { margin: 0; font-size: 18px; font-weight: 700; }
+  .wal .wal-view { display: grid; place-items: center; width: 44px; height: 38px; border-radius: 19px; background: var(--surface-2); color: var(--accent); }
+  .wal h2 { margin: 8px 10px 5px; font-size: 14px; line-height: 17px; font-weight: 600; color: var(--text-muted); } .wal-top + h2 { margin-top: 2px; }
+  .wal .wal-row { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 50px; padding: 5px 10px; margin-bottom: 4px; border-radius: 25px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); text-align: left; font-size: 17px; font-weight: 600; line-height: 19px; }
+  .wal-row span { min-width: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .wal-comb { position: absolute; inset: 0 0 52px; overflow: hidden; touch-action: none; cursor: grab; }
+  .wal-comb .wal-app { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; display: grid; place-items: center; touch-action: none; will-change: transform; }
+  .wal-comb .wal-ico { width: 56px; height: 56px; } .wal-comb .is-at { box-shadow: 0 0 0 3px var(--text); }
+  .wal-comb.is-calm .wal-app { transition: transform var(--dur-2) var(--ease-out); }
+  .wal-name { position: absolute; left: 10px; right: 64px; bottom: 10px; height: 38px; display: flex; align-items: center; justify-content: center; padding: 0 12px; border-radius: 19px; background: var(--surface); box-shadow: 0 0 0 1px var(--border); font-size: 16px; font-weight: 650; pointer-events: none; } .wal-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wal .wal-comb + .wal-name + .wal-view { position: absolute; right: 10px; bottom: 10px; width: 48px; box-shadow: 0 0 0 1px var(--border); background: var(--surface); }
+
+  .wal-open { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 14px; background: var(--bg); text-align: center; animation: wal-grow var(--dur-2) var(--ease-out); } @keyframes wal-grow { from { transform: scale(.4); opacity: 0; border-radius: 40px; } }
+  .wal-open .wal-ico { width: 76px; height: 76px; } .wal-open h1 { font-size: 20px; line-height: 23px; }
+  .wal .wal-back { position: absolute; left: 10px; right: 10px; bottom: 10px; height: 44px; border-radius: 22px; background: var(--surface-2); font-weight: 650; } .wal-open { padding-bottom: 64px; }
+  @media (prefers-reduced-motion: reduce) { .wal * { animation: none !important; transition: none !important; } }
+</style>
+<main class="wal" id="wal"></main>
+<script>
+(() => {
+  const root = document.getElementById('wal');
+  const ico = (d, s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const A = [   // name, colour, picture
+    ['Alarm', 2, '<circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l2.500 2M3.500 6.500l3-3M20.500 6.500l-3-3"/>'],
+    ['Calculator', 4, '<rect x="5" y="3" width="14" height="18" rx="2.500"/><path d="M8.500 7.500h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16.500h.01M12 16.500h.01M15.500 16.500h.01"/>'],
+    ['Calendar', 5, '<rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 2.500v4M16 2.500v4"/>'],
+    ['Company phone book and contacts', 3, '<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.5-4.500 3.500-6.500 7.500-6.500s7 2 7.500 6.500"/>'],
+    ['Heart rate', 5, '<path d="M12 20.500S3.500 15.500 3.500 9.300A4.600 4.600 0 0 1 12 6.800a4.600 4.600 0 0 1 8.500 2.500c0 6.200-8.500 11.200-8.500 11.200z"/>'],
+    ['Invoices', 6, '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9.500 8h5M9.500 12h5"/>'],
+    ['Mail', 1, '<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3.500 6.500L12 13l8.500-6.500"/>'],
+    ['Maps', 6, '<path d="M12 21.500s7-6.300 7-11.500a7 7 0 0 0-14 0c0 5.200 7 11.500 7 11.500z"/><circle cx="12" cy="10" r="2.500"/>'],
+    ['Messages', 6, '<path d="M4 5h16v11.500H11L6.500 20.500v-4H4z"/>'],
+    ['Music', 2, '<circle cx="7.500" cy="17.500" r="3"/><path d="M10.500 17.500V5l8.500-2v12.500"/><circle cx="16" cy="15.500" r="3"/>'],
+    ['Notes', 4, '<path d="M5 3.500h14v11l-6 6H5zM13 20.500v-6h6M8.500 8h7M8.500 11.500h4"/>'],
+    ['Phone', 1, '<path d="M5 3.500h4l1.500 5-2.500 2a12 12 0 0 0 5.500 5.500l2-2.500 5 1.500v4a2 2 0 0 1-2 2C10.500 20.500 3.500 13.500 3 5.500a2 2 0 0 1 2-2z"/>'],
+    ['Photos', 3, '<rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M3.500 17l5-5.500 4 4 3-3 5 4.500"/><circle cx="15.500" cy="8.500" r="1"/>'],
+    ['Settings', 3, '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'],
+    ['Tasks', 1, '<path d="M4 12.500l5.500 5.500L20 6.500"/>'],
+    ['Timers', 2, '<path d="M7 3h10M7 21h10M8 3c0 5 3 6 4 9 1-3 4-4 4-9M8 21c0-5 3-6 4-9 1 3 4 4 4 9"/>'],
+    ['Wallet', 4, '<rect x="3" y="5.500" width="18" height="13.500" rx="2.500"/><path d="M3 10h18"/>'],
+    ['Weather', 1, '<path d="M7 18a4.500 4.500 0 0 1 .4-9 5.800 5.800 0 0 1 11 1.600A3.800 3.800 0 0 1 18 18z"/>'],
+  ];
+  const n = (name) => A.findIndex((a) => a[0] === name);
+  const order = ['Mail', 'Messages', 'Calendar', 'Maps', 'Timers', 'Phone', 'Wallet', 'Tasks', 'Music', 'Weather', 'Alarm', 'Photos', 'Notes', 'Heart rate', 'Invoices', 'Calculator', 'Settings', 'Company phone book and contacts'].map(n);
+  let recent = ['Calendar', 'Timers', 'Messages'].map(n), view = 'list', open = -1, keys = false, calm = 0, listTop = 0;
+  const disc = (i, s) => `<i class="wal-ico" style="--c:var(--c${A[i][1]})">${ico(A[i][2], s)}</i>`;
+  const row = (i) => `<button class="wal-row" data-app="${i}">${disc(i, 21)}<span>${A[i][0]}</span></button>`;
+  const HEX = '<circle cx="8" cy="5.500" r="2.300" fill="currentColor"/><circle cx="16" cy="5.500" r="2.300" fill="currentColor"/><circle cx="4" cy="12" r="2.300" fill="currentColor"/><circle cx="12" cy="12" r="2.300" fill="currentColor"/><circle cx="20" cy="12" r="2.300" fill="currentColor"/><circle cx="8" cy="18.500" r="2.300" fill="currentColor"/><circle cx="16" cy="18.500" r="2.300" fill="currentColor"/>', ROWS = '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>';
+
+  /* honeycomb: rows of 3 and 2, one turn of the crown is one app */
+  const X = 65, Y = 57; let comb, at = 1, y = 57, held = null, dragged = false;
+  const spot = order.map((_, k) => { const b = Math.floor(k / 5), r = k % 5; return r < 3 ? [(r - 1) * X, b * 2 * Y] : [(r - 3.5) * X, (b * 2 + 1) * Y]; });
+  const minY = Y, maxY = spot.at(-1)[1] - Y;
+  function place() {
+    [...comb.children].forEach((el, k) => {
+      const dx = spot[k][0], dy = spot[k][1] - y, far = Math.max(0, Math.abs(dy) - 44) / 62, s = Math.max(0, 1 - far * .55);
+      el.style.transform = `translate(${(dx * (1 - far * .16)).toFixed(1)}px,${(dy * (1 - far * .2)).toFixed(1)}px) scale(${s.toFixed(3)})`;
+      el.style.visibility = s < .3 ? 'hidden' : ''; el.classList.toggle('is-at', k === at); el.tabIndex = k === at ? 0 : -1;
+    });
+    root.querySelector('.wal-name span').textContent = A[order[at]][0];
+  }
+  function pick(k, move = true) { at = Math.max(0, Math.min(order.length - 1, k)); if (move) { comb.classList.add('is-calm'); y = Math.max(minY, Math.min(maxY, spot[at][1])); } place(); if (keys) comb.children[at].focus({ preventScroll: true }); }
+  const middle = () => { let best = 0; spot.forEach((s, k) => { if (Math.hypot(s[0], s[1] - y) < Math.hypot(spot[best][0], spot[best][1] - y)) best = k; }); return best; };
+
+  function draw(focus) {
+    calm = performance.now() + 250;
+    if (open >= 0) root.innerHTML = `<section class="wal-open" aria-label="${A[open][0]}">${disc(open, 42)}<h1>${A[open][0]}</h1><button class="wal-back" data-do="back">All apps</button></section>`;
+    else if (view === 'list') {
+      root.innerHTML = `<section class="wal-list" aria-label="Apps"><div class="wal-top"><h1>Apps</h1><button class="wal-view" data-do="view" aria-label="Show as honeycomb">${ico(HEX, 24)}</button></div><h2>Last used</h2>${recent.map(row).join('')}<h2>All apps</h2>${A.map((_, i) => row(i)).join('')}</section>`;
+      root.firstChild.scrollTop = listTop;
+    } else {
+      root.innerHTML = `<section class="wal-comb" aria-label="Apps">${order.map((i) => `<button class="wal-app" data-app="${i}" aria-label="${A[i][0]}">${disc(i, 30)}</button>`).join('')}</section><div class="wal-name" aria-hidden="true"><span></span></div><button class="wal-view" data-do="view" aria-label="Show as list">${ico(ROWS, 24)}</button>`;
+      comb = root.firstChild; place();
+    }
+    if (keys && focus !== false) (root.querySelector(focus || (open >= 0 ? '.wal-back' : view === 'list' ? '.wal-row' : '.is-at')) || root.querySelector('button')).focus({ preventScroll: !!listTop });
+  }
+  function launch(i) { listTop = 0; recent = [i, ...recent.filter((x) => x !== i)].slice(0, 3); at = order.indexOf(i); open = i; hf.announce(A[i][0] + ' opened'); draw(); }
+  const back = () => { open = -1; if (view === 'comb') y = Math.max(minY, Math.min(maxY, spot[at][1])); draw(); };
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || dragged || performance.now() < calm) return;
+    if (b.dataset.app) launch(+b.dataset.app); else if (b.dataset.do === 'back') back(); else { view = view === 'list' ? 'comb' : 'list'; listTop = 0; draw('.wal-view'); hf.announce(view === 'list' ? 'Shown as a list' : 'Shown as a honeycomb'); }
+  });
+  root.addEventListener('pointerdown', (e) => { dragged = false; if (e.target.closest('.wal-comb') && !e.button) held = { id: e.pointerId, from: e.clientY, y, v: 0, last: e.clientY }; });
+  addEventListener('pointermove', (e) => {
+    if (!held || e.pointerId !== held.id) return; const d = e.clientY - held.from;
+    if (!dragged && Math.abs(d) > 6) { dragged = true; comb.setPointerCapture(e.pointerId); comb.classList.remove('is-calm'); }
+    if (dragged) { held.v = e.clientY - held.last; held.last = e.clientY; const to = held.y - d; y = to < minY ? minY + (to - minY) / 3 : to > maxY ? maxY + (to - maxY) / 3 : to; at = middle(); place(); }
+  });
+  const drop = () => { if (!held) return; const v = held.v; held = null; if (dragged) { y = Math.max(minY, Math.min(maxY, y - v * 5)); pick(middle()); setTimeout(() => { dragged = false; }, 0); } };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  addEventListener('pointerdown', () => { keys = false; }, true);
+  let turned = 0;
+  addEventListener('wheel', (e) => {
+    e.preventDefault(); if (open >= 0) return;
+    if (view === 'list') { root.firstChild.scrollTop += e.deltaY; return; }
+    turned += e.deltaY; const s = Math.trunc(turned / 30); if (s) { turned = 0; pick(at + Math.max(-3, Math.min(3, s))); }
+  }, { passive: false });
+  addEventListener('keydown', (e) => {
+    keys = true; if (e.key === 'Escape') { if (open >= 0) back(); return; }
+    if (view === 'comb' && open < 0) {
+      if (e.key === 'Enter' && !document.activeElement.closest('button')) return launch(order[at]);
+      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick(at + d); } return;
+    }
+    const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault();
+    const b = [...root.querySelectorAll('button')], i = b.indexOf(document.activeElement); b[i < 0 ? 0 : Math.max(0, Math.min(b.length - 1, i + d))].focus();
+  });
+  if (hf.preview) {
+    view = 'comb'; draw(); let dir = 1;
+    if (!hf.reducedMotion) setInterval(() => { if (hf.paused) return; if (at + dir > 12 || at + dir < 2) dir = -dir; pick(at + dir); }, 1400);
+  } else draw();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

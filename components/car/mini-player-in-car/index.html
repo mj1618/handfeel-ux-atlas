@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini player in a car</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body style="overflow:hidden">
+<!-- handfeel:component:start -->
+<style>
+  .mpc { position: fixed; inset: 0; overflow: hidden; display: grid; grid-template-columns: 128px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; background: var(--bg); color: var(--text); font-size: 24px; line-height: 30px; user-select: none; -webkit-user-select: none; }
+  .mpc [hidden] { display: none !important; } .mpc svg { display: block; } .mpc button { border: 0; margin: 0; padding: 0; background: none; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; text-align: left; } .mpc button:focus-visible { outline: 6px solid var(--text); outline-offset: -6px; }
+  .mpc-ic { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .mpc-nav { grid-row: 1 / 3; display: grid; grid-auto-rows: 1fr; gap: 10px; padding: 14px 10px; background: var(--surface); } .mpc-nav button { display: grid; place-content: center; justify-items: center; gap: 6px; border-radius: 22px; font-size: 22px; font-weight: 600; color: var(--text-muted); } .mpc-nav [aria-current] { background: var(--surface-2); color: var(--text); }
+  .mpc-page { position: relative; overflow: hidden; } .mpc-map, .mpc-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .mpc-turn { position: absolute; left: 24px; top: 24px; display: flex; align-items: center; gap: 18px; padding: 16px 28px 16px 18px; border-radius: 22px; background: var(--text); color: var(--bg); } .mpc-turn .mpc-ic { width: 64px; height: 64px; stroke-width: 2.6; } .mpc-turn b { display: block; font-size: 36px; line-height: 42px; } .mpc-turn span { font-size: 26px; }
+  .mpc-list { position: absolute; inset: 0; padding: 20px 24px; display: grid; grid-template-rows: 44px; grid-auto-rows: minmax(0, 104px); gap: 14px; } .mpc-list h2 { margin: 0; font-size: 30px; line-height: 44px; } .mpc-list button { display: flex; align-items: center; gap: 22px; padding: 0 22px 0 12px; border-radius: 22px; background: var(--surface); min-height: 76px; } .mpc-list .mpc-art { width: 72px; height: 72px; } .mpc-list b { display: block; font-size: 28px; line-height: 34px; } .mpc-list small { font-size: 22px; color: var(--text-muted); } .mpc-list b, .mpc-list small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .mpc-list span:not(.mpc-art) { min-width: 0; display: grid; }
+  .mpc-art { flex: none; border-radius: 16px; overflow: hidden; } .mpc-art svg { width: 100%; height: 100%; }
+
+  /* The bar. The left part is one large target that opens the player; two controls at the right. */
+  .mpc-bar { grid-column: 2; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 108px 108px; height: 116px; background: color-mix(in oklab, var(--c) 24%, var(--surface)); touch-action: none; } .mpc-bar::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; height: 6px; width: calc(var(--p) * 100%); background: var(--accent); }
+  .mpc-open { display: flex; align-items: center; gap: 20px; padding: 6px 12px 0 16px !important; } .mpc-open .mpc-art { width: 84px; height: 84px; } .mpc-open span:last-child { min-width: 0; } .mpc-open b, .mpc-open small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .mpc-open b { font-size: 30px; line-height: 38px; } .mpc-open small { font-size: 24px; line-height: 30px; }
+  .mpc-bar > button:not(.mpc-open) { display: grid; place-content: center; justify-items: center; font-size: 20px; line-height: 22px; font-weight: 700; } .mpc-bar .mpc-ic { width: 62px; height: 62px; } .mpc-bar button:has(em) .mpc-ic { width: 48px; height: 48px; } .mpc em { font-style: normal; }
+
+  .mpc-full { position: absolute; inset: 0 0 0 128px; z-index: 2; display: grid; grid-template-rows: 84px minmax(0, 1fr) 132px; gap: 16px; padding: 16px 24px 24px; background: linear-gradient(120deg, color-mix(in oklab, var(--c) 34%, var(--bg)), var(--bg)); animation: mpc-up 240ms var(--ease-out); touch-action: none; } @keyframes mpc-up { from { transform: translateY(60%); opacity: 0; } }
+  .mpc-pill { justify-self: start; display: flex; align-items: center; gap: 12px; height: 84px; padding: 0 32px 0 22px !important; border-radius: 42px; background: var(--surface) !important; font-size: 26px !important; font-weight: 700 !important; } .mpc-top { display: flex; justify-content: space-between; }
+  .mpc-now { display: flex; align-items: center; gap: 32px; min-width: 0; } .mpc-now .mpc-art { height: 100%; aspect-ratio: 1; } .mpc-now h1 { margin: 0; font-size: 44px; line-height: 50px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } .mpc-now p { margin: 8px 0 0; font-size: 30px; line-height: 38px; }
+  .mpc-ctl { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 16px; } .mpc-ctl button { display: grid; place-content: center; justify-items: center; border-radius: 28px; background: color-mix(in srgb, var(--text) 10%, var(--surface)); font-weight: 700; } .mpc-ctl .mpc-ic { width: 72px; height: 72px; } .mpc-ctl button:has(em) .mpc-ic { width: 56px; height: 56px; } .mpc-ctl .is-main { background: var(--accent); color: var(--on-accent); }
+  @media (prefers-reduced-motion: reduce) { .mpc-full { animation: none; } }
+</style>
+<main class="mpc" id="mpc">
+  <nav class="mpc-nav" id="nav" aria-label="Car screen"></nav>
+  <section class="mpc-page" id="page"></section>
+  <section class="mpc-bar" id="bar" aria-label="Now playing"></section>
+  <section class="mpc-full" id="full" aria-label="Player" hidden></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), root = $('mpc');
+  const icon = (d) => `<svg class="mpc-ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const IC = { map: icon('<path d="M12 21s7-6 7-11.500a7 7 0 0 0-14 0C5 15 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>'), music: icon('<circle cx="7" cy="17" r="3"/><circle cx="17" cy="15" r="3"/><path d="M10 17V6l10-2v11"/>'), phone: icon('<path d="M6 3h3l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/>'),
+    play: icon('<path d="M8 5v14l11-7z" fill="currentColor"/>'), pause: icon('<path d="M8.500 6v12M15.500 6v12" stroke-width="4.400"/>'), next: icon('<path d="M5.500 6v12l9.500-6z" fill="currentColor"/><path d="M18.500 6v12"/>'), prev: icon('<path d="M18.500 6v12L9 12z" fill="currentColor"/><path d="M5.500 6v12"/>'), on: icon('<path d="M4 12a8 8 0 1 0 3-6.200M7 2v4.500h4.500"/>').replace('class="mpc-ic"', 'class="mpc-ic" style="transform:scaleX(-1)"').replace('scaleX(-1)', 'scaleX(-1)'), back: icon('<path d="M4 12a8 8 0 1 0 3-6.200M7 2v4.500h4.500"/>'), down: icon('<path d="M5 9l7 7 7-7"/>'), again: icon('<path d="M20 11a8 8 0 1 0-1.500 6M20 4v7h-7"/>'), left: icon('<path d="M19 20v-8a3 3 0 0 0-3-3H5M9 4L4 9l5 5"/>'), stop: icon('<path d="M7 7h10v10H7z" fill="currentColor"/>') };
+  const ART = [(b, c) => `<circle cx="50" cy="54" r="27" fill="${c}"/><path fill="${b}" d="M0 62q25-9 50 0t50 0v38H0z"/>`, (b, c) => `<path fill="${b}" d="M0 100V52h16V34h15v28h14V20h17v36h13V42h25v58z"/><path fill="${c}" d="M21 42h5v6h-5zM51 30h6v7h-6zM51 44h6v7h-6zM82 52h7v7h-7z"/>`, (b, c) => `<path fill="${b}" d="M22 24h56a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10H50L32 86V70H22a10 10 0 0 1-10-10V34a10 10 0 0 1 10-10z"/><path stroke="${c}" stroke-width="6" stroke-linecap="round" d="M28 40h44M28 54h28"/>`, (b, c) => `<circle cx="50" cy="50" r="38" fill="${b}"/><circle cx="50" cy="50" r="13" fill="${c}"/>`];
+  const art = (s) => `<span class="mpc-art"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0h100v100H0z" fill="color-mix(in oklab, var(--c${s.c}) 60%, #0b0f14)"/>${ART[s.a](`var(--c${s.c % 6 + 1})`, `color-mix(in oklab, var(--c${s.c % 5 + 2}) 40%, #fff6e6)`)}</svg></span>`;
+  const Q = [{ t: 'Golden Hour', by: 'The Lanterns', len: 214, a: 0, c: 1 }, { t: 'City Lights', by: 'Nora Field', len: 187, a: 1, c: 3 }, { t: 'How to ask for a pay rise, and what to say when the answer is no', by: 'Work Matters, podcast', len: 1680, a: 2, c: 5, talk: true }, { t: 'Round and Round', by: 'The Lanterns', len: 202, a: 3, c: 2, weak: true }];
+  let i = 0, at = 72, on = true, bad = false, live = true, full = false, page = 'map';
+  const clock = (s) => s >= 600 ? `${Math.round(s / 60)} minutes left` : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')} left`;
+
+  const PAGE = {
+    map: () => `<div class="mpc-map"><svg viewBox="0 0 832 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h832v540H0z" fill="var(--surface-2)"/><path d="M560 0h272v230q-150 40-272-60z" fill="color-mix(in oklab, var(--c3) 26%, var(--surface-2))"/><path d="M0 330q120-40 220 30t180 180H0z" fill="color-mix(in oklab, var(--c1) 22%, var(--surface-2))"/><path d="M-20 250h880M300-20v600M620-20v600M-20 440h880M-20 90h880" stroke="var(--bg)" stroke-width="20" fill="none"/><path d="M430 560V250H620V-20" stroke="var(--bg)" stroke-width="30" fill="none"/><path d="M430 560V250H620V-20" stroke="var(--accent)" stroke-width="16" stroke-linejoin="round" fill="none"/><path d="M430 340l26 58-26-14-26 14z" fill="var(--text)" stroke="var(--bg)" stroke-width="5"/></svg></div><div class="mpc-turn">${IC.left.replace('class="mpc-ic"', 'class="mpc-ic" style="transform:scaleX(-1)"')}<div><b>300 m</b><span>Station Road</span></div></div>`,
+    music: () => `<div class="mpc-list"><h2>Music</h2>${Q.map((s, k) => `<button type="button" data-song="${k}">${art(s)}<span><b>${s.t}</b><small>${s.by}</small></span></button>`).slice(0, live ? 3 : 4).join('')}</div>`,
+    phone: () => `<div class="mpc-list"><h2>Recent calls</h2>${[['Anna Berg', '10 minutes ago'], ['Office', 'This morning'], ['Tom Okafor', 'Yesterday']].map(([n, w]) => `<button type="button" data-call="${n}">${IC.phone}<span><b>${n}</b><small>${w}</small></span></button>`).join('')}</div>`,
+  };
+  const btn = (a, ic, l, w = '', c = '') => `<button type="button" class="${c}" data-a="${a}" aria-label="${l}">${IC[ic]}${w ? `<em>${w}</em>` : ''}</button>`;
+  const second = () => Q[i].talk ? btn('more', 'on', 'Forward 30 seconds', '30 s') : btn('next', 'next', 'Next song');
+  const main = (c = '') => btn('play', bad ? 'again' : on ? 'pause' : 'play', bad ? 'Try again' : on ? 'Pause' : 'Play', '', c);
+  const under = () => bad ? 'No signal here' : Q[i].by;
+  function draw() {
+    const s = Q[i], f = document.activeElement?.closest?.('#mpc button'), key = f && Object.entries(f.dataset)[0], inFull = f && $('full').contains(f), ring = f?.matches(':focus-visible');
+    root.style.setProperty('--c', `var(--c${s.c})`);
+    $('nav').innerHTML = [['map', 'Map'], ['music', 'Music'], ['phone', 'Phone']].map(([k, n]) => `<button type="button" data-p="${k}" ${k === page ? 'aria-current="page"' : ''}>${IC[k]}${n}</button>`).join('');
+    $('page').innerHTML = PAGE[page](); $('bar').hidden = !live; $('full').hidden = !full; $('bar').style.visibility = full ? 'hidden' : ''; for (const x of [$('page'), $('bar')]) x.inert = full;
+    if (live) $('bar').innerHTML = `<button type="button" class="mpc-open" data-a="open" aria-label="${s.t}, ${under()}. Open the player">${art(s)}<span><b>${s.t}</b><small>${under()}</small></span></button>${main()}${second()}`;
+    if (full) $('full').innerHTML = `<div class="mpc-top"><button type="button" class="mpc-pill" data-a="close">${IC.down}Make small</button><button type="button" class="mpc-pill" data-a="stop">${IC.stop}Stop</button></div><div class="mpc-now">${art(s)}<div style="min-width:0"><h1>${s.t}</h1><p>${under()}</p><p id="left" style="font-size:26px"></p></div></div><div class="mpc-ctl">${s.talk ? btn('less', 'back', 'Back 15 seconds', '15 s') : btn('prev', 'prev', 'Previous song')}${main('is-main')}${second()}</div>`;
+    if (key) { const near = { more: 'next', next: 'more', prev: 'less', less: 'prev' }[key[1]], g = (v) => (inFull && full ? $('full') : root).querySelector(`[data-${key[0]}="${v}"]`); (g(key[1]) || g(near))?.focus({ preventScroll: true, focusVisible: ring }); }
+    tick();
+  }
+  function tick() { $('bar').style.setProperty('--p', at / Q[i].len); if ($('left')) $('left').textContent = bad ? '' : clock(Q[i].len - at); }
+  function play(k) { i = k; at = 0; live = true; on = true; bad = !!Q[k].weak; if (bad) on = false; draw(); hf.announce(bad ? 'No signal here' : `${Q[k].t}, ${Q[k].by}`); }
+  const focus = (s) => { if (!hf.preview) root.querySelector(s)?.focus({ preventScroll: true, focusVisible: knob }); };
+  const act = {
+    open() { if (!live) return; full = true; draw(); focus('#full .is-main'); hf.announce('Player open'); }, close() { full = false; draw(); focus('[data-a=open]'); hf.announce('Player small'); },
+    stop() { full = false; live = false; on = false; page = 'music'; draw(); focus('[data-song]'); hf.announce('Stopped'); },
+    play() { if (bad) { Q[i].weak = false; return play(i); } on = !on; draw(); hf.announce(on ? 'Playing' : 'Paused'); },
+    next() { play((i + 1) % Q.length); }, prev() { play(at > 5 ? i : (i + Q.length - 1) % Q.length); }, more() { at = Math.min(Q[i].len - 1, at + 30); tick(); hf.announce(clock(Q[i].len - at)); }, less() { at = Math.max(0, at - 15); tick(); hf.announce(clock(Q[i].len - at)); },
+  };
+  let swiped = 0, knob = false, y0 = null;
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || performance.now() - swiped < 400) return; const d = b.dataset;
+    if (d.p) { page = d.p; full = false; draw(); } else if (d.song) play(+d.song); else if (d.a) act[d.a](); else if (d.call) { b.querySelector('small').textContent = 'Calling…'; if (on) { on = false; setTimeout(draw, 1800); } hf.announce(`Calling ${d.call}`); }
+  });
+  /* Up on the bar opens the player, down on the player makes it small. The buttons do the same. */
+  root.addEventListener('pointerdown', (e) => { knob = false; y0 = e.target.closest('.mpc-bar, .mpc-full') ? e.clientY : null; });
+  root.addEventListener('pointerup', (e) => { if (y0 === null) return; const d = e.clientY - y0; y0 = null; if (Math.abs(d) < 50 || (d < 0) === full) return; swiped = performance.now(); d < 0 ? act.open() : act.close(); });
+  root.addEventListener('pointercancel', () => { y0 = null; });
+  let turned = 0;
+  function move(d) { knob = true; const l = [...root.querySelectorAll('button')].filter((b) => b.getClientRects().length && !b.closest('[inert]')), k = l.indexOf(document.activeElement); l[k < 0 ? 0 : Math.max(0, Math.min(l.length - 1, k + d))].focus({ preventScroll: true, focusVisible: true }); }
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY; if (Math.abs(turned) >= 40) { move(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape') { if (full) { knob = true; act.close(); } } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); knob = true; if (!e.repeat) document.activeElement?.closest?.('button')?.click(); }
+  });
+  hf.on('voice', (t) => { const w = t.toLowerCase(), k = Q.findIndex((q) => w.includes(q.t.toLowerCase().slice(0, 14))); if (k >= 0) play(k); else if (/pause|stop/.test(w)) { if (on) act.play(); } else if (/next/.test(w)) act.next(); else if (/play/.test(w)) { if (live && !on) act.play(); else if (!live) play(0); } else if (PAGE[w.trim()]) { page = w.trim(); full = false; draw(); } });
+  let was = performance.now();
+  setInterval(() => { const n = performance.now(), dt = Math.min(1, (n - was) / 1000); was = n; if (hf.paused || !on || !live) return; at += dt; if (at >= Q[i].len) return play((i + 1) % Q.length); tick(); }, 250);
+  draw();
+  if (hf.preview && !hf.reducedMotion) { let k = 0; setInterval(() => { if (hf.paused) return; page = ['map', 'music', 'phone'][++k % 3]; draw(); }, 3200); }
+})();
+</script>
+</body>
+</html>

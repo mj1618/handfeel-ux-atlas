@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital car key share</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; }
+  /* Only for this demo: how the phone is set. */
+  .demo-set { position: fixed; z-index: 2; right: 16px; top: 46px; }
+  .demo-set select { height: 44px; padding: 0 10px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--text); font-size: 15px; cursor: pointer; }
+  .is-flow ~ .demo-set, html[data-preview] .demo-set { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dks { position: fixed; inset: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font-size: 17px; line-height: 23px; }
+  .dks-in { flex: 1; min-height: 0; overflow-y: auto; padding: 48px 16px 20px; scrollbar-width: none; } .dks-in::-webkit-scrollbar { display: none; }
+  .dks button, .dks input { margin: 0; border: 0; background: none; color: inherit; font: inherit; } .dks button { cursor: pointer; touch-action: manipulation; padding: 0; }
+  .dks h1 { margin: 0 4px 14px; font-size: 30px; line-height: 38px; font-weight: 720; letter-spacing: -.02em; outline: 0; overflow-wrap: anywhere; } .dks h2 { margin: 24px 4px 8px; font-size: 20px; line-height: 26px; }
+  .dks svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* The key itself, with the lock under the thumb */
+  .dks-key { padding: 18px; border-radius: 24px; background: var(--accent); color: var(--on-accent); }
+  .dks-key > div { display: flex; justify-content: space-between; align-items: start; gap: 12px; } .dks-key b { display: block; font-size: 22px; line-height: 28px; } .dks-key svg.car { display: block; width: 100%; height: 104px; margin: 4px 0 10px; stroke-width: 3; }
+  .dks .dks-lock { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 64px; border-radius: 32px; background: color-mix(in srgb, var(--on-accent) 18%, var(--accent)); font-size: 19px; font-weight: 680; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .dks-lock svg { width: 24px; height: 24px; } .dks-lock > * { position: relative; }
+  .dks-lock .fill { position: absolute; inset: 0; background: color-mix(in srgb, var(--on-accent) 26%, var(--accent)); transform: scaleX(0); transform-origin: left; transition: transform .2s; } .dks-lock.is-held .fill { transform: none; transition: transform .8s linear; }
+  .dks-lock .knob { position: absolute; left: 5px; top: 5px; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--on-accent); color: var(--accent); transition: transform var(--dur-2) var(--ease-out); } .dks-lock.is-drag .knob { transition: none; }
+  .dks-lock:focus-visible { outline-color: var(--text); }
+
+  .dks-rows { overflow: hidden; border-radius: 18px; background: var(--surface); }
+  .dks .dks-row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 68px; padding: 10px 14px; text-align: left; } .dks-row + .dks-row { border-top: 1px solid var(--border); } .dks-row:focus-visible { outline-offset: -3px; }
+  .dks-row > span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .dks-row b { display: block; font-weight: 640; } .dks-row small { display: block; font-size: 15px; line-height: 20px; color: var(--text-muted); } .dks-row small.is-wait { color: var(--warn); }
+  .dks-row i { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface-2); font: 650 16px/1 var(--font-ui); } .dks-row > svg { flex: none; width: 20px; height: 20px; color: var(--text-muted); }
+  .dks-none { margin: 0; padding: 20px 18px; border-radius: 18px; background: var(--surface); color: var(--text-muted); }
+  .dks-foot { flex: none; padding: 12px 16px 26px; background: var(--bg); } .dks-foot p { margin: 0 4px 10px; } .dks-foot p.is-bad { color: var(--bad); }
+  .dks .dks-main { width: 100%; min-height: 56px; padding: 8px 18px; border-radius: 28px; background: var(--accent); color: var(--on-accent); font-size: 18px; font-weight: 680; overflow-wrap: anywhere; } .dks .dks-main.is-red { background: var(--surface); color: var(--bad); box-shadow: inset 0 0 0 2px var(--bad); } .dks .dks-main.is-quiet { margin-top: 10px; background: var(--surface-2); color: var(--text); }
+  .dks .dks-back { display: flex; align-items: center; gap: 4px; min-height: 44px; margin: -4px 0 4px; padding: 0 12px 0 0; font-weight: 600; color: var(--accent); } .dks-back svg { width: 24px; height: 24px; }
+
+  .dks .dks-find { width: 100%; height: 48px; margin-bottom: 12px; padding: 0 16px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+  /* Limits */
+  .dks-opt { display: flex; align-items: center; gap: 14px; min-height: 66px; padding: 10px 16px; margin-bottom: 8px; border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); cursor: pointer; }
+  .dks-opt:has(:checked) { box-shadow: inset 0 0 0 3px var(--accent); } .dks-opt:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; } .dks-opt input { flex: none; width: 22px; height: 22px; accent-color: var(--accent); outline: 0; }
+  .dks-opt b { display: block; } .dks-opt small { display: block; font-size: 15px; line-height: 20px; color: var(--text-muted); }
+  .dks-when { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .dks-when .dks-opt { margin: 0; min-height: 58px; padding: 8px 14px; gap: 10px; }
+  .dks .dks-date { width: 100%; height: 52px; margin-top: 8px; padding: 0 16px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+
+  .dks-sent { padding-top: 40px; text-align: center; } .dks-sent > svg { width: 76px; height: 76px; color: var(--good); stroke-width: 1.6; } .dks-sent h1 { margin-top: 12px; }
+  .dks-code { margin: 22px 0 14px; padding: 22px 10px; border-radius: 22px; background: var(--surface); font-size: 46px; line-height: 52px; font-weight: 700; letter-spacing: .06em; font-variant-numeric: tabular-nums; } .dks-code small { display: block; font-size: 17px; line-height: 23px; font-weight: 400; letter-spacing: 0; }
+  .dks-spin { display: inline-block; width: 20px; height: 20px; margin: 0 10px -4px 0; border: 3px solid color-mix(in srgb, currentColor 35%, transparent); border-top-color: currentColor; border-radius: 50%; animation: dks-turn .9s linear infinite; } @keyframes dks-turn { to { transform: rotate(1turn); } }
+  @media (prefers-reduced-motion: reduce) { .dks-spin { animation-duration: 4s; } .dks-lock .knob, .dks-lock .fill { transition-duration: 1ms; } }
+</style>
+<main class="dks" id="dks"><div class="dks-in" id="dks-in"></div><div class="dks-foot" id="dks-foot"></div></main>
+<script>
+(() => {
+  const app = document.getElementById('dks'), IN = document.getElementById('dks-in'), FOOT = document.getElementById('dks-foot');
+  const ic = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt()};`);
+  const I = { lock: ic('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'), open: ic('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.500-2"/>'), go: ic('<path d="m9 5 7 7-7 7"/>'), back: ic('<path d="m15 5-7 7 7 7"/>'), ok: ic('<circle cx="12" cy="12" r="10"/><path d="m7.500 12.500 3 3 6-7"/>') };
+  const CAR = '<svg class="car" viewBox="0 0 320 104" aria-hidden="true"><path d="M30 78H18c-4 0-6-3-6-7V57c0-6 4-10 10-11l46-8 34-22c6-4 12-5 19-5h62c8 0 14 2 20 7l30 24 58 9c10 2 16 8 16 17v5c0 3-2 5-6 5h-14M92 78h136"/><path d="M84 40l26-17c4-3 8-4 13-4h26v21zM162 19h20c5 0 9 1 13 5l20 16h-53z"/><circle cx="61" cy="78" r="20"/><circle cx="257" cy="78" r="20"/><path d="M120 56h14M178 56h14"/></svg>';
+  const PEOPLE = ['Ben Carter', 'Anna Berg', 'Sam Okoro', 'Maria Konstantinopoulou-Papadimitriou', 'Daniel Fischer', 'Ella Novak', 'Hugo Martin', 'Ines Duarte', 'Jonas Weber', 'Lena Schmidt', 'Omar Haddad', 'Tom Reed'], OLD = 'Sam Okoro', MAX = 5;
+  const MAY = { drive: ['Drive', 'Open, start and drive', 'can drive'], open: ['Open only', 'Doors and boot. The car will not start', 'can open the car, not drive it'], garage: ['Garage or valet', 'Drive up to 40 km/h. The boot stays shut', 'can move the car slowly'] };
+  const WHEN = { night: ['Tonight', '22:00'], sunday: ['Sunday', '20:00'], pick: ['Other time', ''], ever: ['No end', ''] };
+  const first = (n) => n.split(' ')[0], short = (n) => n.split(' ').map((x) => x[0]).slice(0, 2).join('');
+  const S = { page: 'home', locked: true, how: 'hold', off: false, find: '', who: '', may: 'drive', when: 'night', date: '2027-01-16T12:00', busy: false, err: '', sure: false, keys: [{ n: 'Anna Berg', may: 'drive', when: 'ever' }, { n: 'Tom Reed', may: 'open', when: 'sunday' }] };
+  const until = (k) => k.when === 'ever' ? 'no end' : k.when === 'pick' ? `until ${new Date(k.date).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}` : `until ${WHEN[k.when][0].toLowerCase().replace('sunday', 'Sunday')}, ${WHEN[k.when][1]}`;
+  const has = (n) => S.keys.find((k) => k.n === n), cap = (s) => s[0].toUpperCase() + s.slice(1);
+
+  const lock = () => S.how === 'slide' ? `<button type="button" class="dks-lock" data-lock><span class="knob">${S.locked ? I.lock : I.open}</span><span>${S.locked ? 'Slide to unlock' : 'Slide to lock'}</span></button>` : `<button type="button" class="dks-lock" data-lock><span class="fill"></span>${S.locked ? I.lock : I.open}<span>${S.locked ? 'Hold to unlock' : 'Hold to lock'}</span></button>`;
+  const row = (k) => `<button type="button" class="dks-row" data-a="see" data-n="${k.n}"><i>${short(k.n)}</i><span><b>${k.n}</b>${k.gone ? '<small class="is-wait">Taking the key back…</small>' : k.wait ? `<small class="is-wait">Has not added the key yet</small>` : `<small>${cap(MAY[k.may][2])}<br>${cap(until(k))}</small>`}</span>${I.go}</button>`;
+  const names = () => { const l = PEOPLE.filter((n) => n.toLowerCase().includes(S.find.toLowerCase().trim())); return l.length ? `<div class="dks-rows">${l.map((n) => `<button type="button" class="dks-row" data-a="who" data-n="${n}"><i>${short(n)}</i><span><b>${n}</b>${has(n) ? '<small>Already has a key</small>' : ''}</span>${I.go}</button>`).join('')}</div>` : `<p class="dks-none">Nobody called “${esc(S.find)}” in your contacts.</p>`; };
+  const back = (t) => `<button type="button" class="dks-back" data-a="back">${I.back}${t}</button>`;
+  const main = (a, t, c = '') => `<button type="button" class="dks-main ${c}" data-a="${a}">${t}</button>`;
+
+  const pages = {
+    home: () => [`<h1 tabindex="-1">Car key</h1><section class="dks-key" aria-label="Your key"><div><span><b>Family car</b>${S.locked ? 'Locked' : 'Unlocked'}</span></div>${CAR}${lock()}</section><h2>Who else has a key</h2>${S.keys.length ? `<div class="dks-rows">${S.keys.map(row).join('')}</div>` : '<p class="dks-none">Only you. Share a key and the person opens the car with their phone.</p>'}`,
+      S.keys.length >= MAX ? `<p>All ${MAX} shared keys are in use. Take one back to share another.</p>` : main('share', 'Share key')],
+    who: () => [`${back('Car key')}<h1 tabindex="-1">Who gets a key?</h1><input class="dks-find" type="search" placeholder="Search contacts" aria-label="Search contacts" value="${esc(S.find)}"><div id="dks-names">${names()}</div>`, ''],
+    old: () => [`${back('Contacts')}<h1 tabindex="-1">${first(S.who)}’s phone cannot hold a car key</h1><p style="margin:0 4px">It needs a newer system. Ask ${first(S.who)} to update the phone, then try again. Until then only the real key works.</p>`, main('back', 'Choose somebody else')],
+    limits: () => [`${back(S.edit ? 'Back' : 'Contacts')}<h1 tabindex="-1">What may ${first(S.who)} do?</h1><div role="radiogroup" aria-label="What may they do">${Object.entries(MAY).map(([k, [t, d]]) => `<label class="dks-opt"><input type="radio" name="may" value="${k}"${S.may === k ? ' checked' : ''}><span><b>${t}</b><small>${d}</small></span></label>`).join('')}</div><h2>Until when?</h2><div class="dks-when" role="radiogroup" aria-label="Until when">${Object.entries(WHEN).map(([k, [t, d]]) => `<label class="dks-opt"><input type="radio" name="when" value="${k}"${S.when === k ? ' checked' : ''}><span><b>${t}</b>${d ? `<small>${d}</small>` : ''}</span></label>`).join('')}</div>${S.when === 'pick' ? `<input class="dks-date" type="datetime-local" aria-label="Key ends" min="2027-01-11T18:00" value="${S.date}">` : ''}`,
+      `<p id="dks-sum"${S.err ? ' class="is-bad" role="alert"' : ''}>${S.err || sum()}</p>${main('send', S.busy ? '<span class="dks-spin"></span>Sending' : S.err ? 'Try again' : S.edit ? 'Save' : `Send key to ${first(S.who)}`)}`],
+    sent: () => { const k = has(S.who); return [`<div class="dks-sent">${I.ok}<h1 tabindex="-1">Key sent to ${first(S.who)}</h1><p class="dks-code"><small>Tell ${first(S.who)} this code</small>${k.code}</p><p style="margin:0 12px">Say it by phone or in person. Without the code the key does not work.</p></div>`, main('home', 'Done')]; },
+    one: () => { const k = has(S.who); return [`${back('Car key')}<h1 tabindex="-1">${k.n}</h1><div class="dks-rows"><button type="button" class="dks-row" data-a="edit"><span><b>${cap(MAY[k.may][2])}</b><small>${cap(until(k))}</small></span><span style="flex:none;color:var(--accent);font-weight:640">Change</span></button></div>${k.wait ? `<h2>Waiting for ${first(k.n)}</h2><p style="margin:0 4px">${first(k.n)} opens the link in the message and types this code:</p><p class="dks-code" style="text-align:center">${k.code}</p>` : ''}`,
+      k.gone ? `<p><span class="dks-spin"></span>Taking the key back. The car has to be online.</p>` : S.sure ? `<p><b>Take the key back?</b> ${first(k.n)} can no longer open the car. A drive that has begun can be finished.</p>${main('take', 'Take key back', 'is-red')}${main('keep', 'Leave it', 'is-quiet')}` : main('sure', 'Take key back', 'is-red')]; }
+  };
+  const sum = () => `<b>${first(S.who)} ${MAY[S.may][2]}</b>, ${S.when === 'ever' ? 'until you take the key back' : until(S)}.`;
+  function draw(move) {
+    if (/one|sent/.test(S.page) && !has(S.who)) S.page = 'home';
+    const [a, b] = pages[S.page](), y = IN.scrollTop, f = document.activeElement, key = app.contains(f) ? f.dataset.a ? `[data-a="${f.dataset.a}"]${f.dataset.n ? `[data-n="${f.dataset.n}"]` : ''}` : f.name ? `[name=${f.name}]:checked` : f.matches('[data-lock]') ? '[data-lock]' : '' : '';
+    app.classList.toggle('is-flow', S.page !== 'home'); IN.innerHTML = a; FOOT.innerHTML = b; FOOT.hidden = !b;
+    IN.scrollTop = move ? 0 : y;
+    if (move) IN.querySelector('h1').focus({ preventScroll: true }); else if (key) (app.querySelector(key) || FOOT.querySelector('button') || IN.querySelector('h1')).focus({ preventScroll: true });
+  }
+  const go = (p) => { S.page = p; S.err = ''; S.sure = false; draw(true); };
+
+  function send() {
+    if (S.busy) return; if (S.when === 'pick' && !(S.date > '2027-01-11T18:00')) { S.err = 'Pick a time that is still to come.'; return draw(); }
+    S.busy = true; S.err = ''; draw(); hf.announce('Sending');
+    setTimeout(() => {
+      S.busy = false; if (S.off) { S.err = 'Not sent, because there is no signal. Nothing has changed.'; return draw(); }
+      const k = has(S.who); if (k) { Object.assign(k, { may: S.may, when: S.when, date: S.date }); go('one'); return hf.announce('Saved'); }
+      const n = { n: S.who, may: S.may, when: S.when, date: S.date, wait: true, code: `${100 + Math.floor(Math.random() * 900)} ${100 + Math.floor(Math.random() * 900)}` };
+      S.keys.unshift(n); go('sent'); hf.announce(`Key sent. The code is ${n.code}`);
+      setTimeout(() => { if (!S.keys.includes(n) || n.gone) return; n.wait = false; if (S.page === 'home' || S.page === 'one') draw(); hf.announce(`${first(n.n)} has added the key`); }, 14000);
+    }, 1100);
+  }
+  function act(a, n) {
+    if (a === 'share') { S.find = ''; S.edit = false; go('who'); }
+    else if (a === 'who') { S.who = n; if (has(n)) return go('one'); S.may = 'drive'; S.when = 'night'; S.edit = false; go(n === OLD ? 'old' : 'limits'); }
+    else if (a === 'see') { S.who = n; go('one'); }
+    else if (a === 'edit') { const k = has(S.who); if (k.gone) return; Object.assign(S, { may: k.may, when: k.when, date: k.date || S.date, edit: true }); go('limits'); }
+    else if (a === 'send') send();
+    else if (a === 'sure') { S.sure = true; draw(); FOOT.querySelector('[data-a=keep]').focus({ preventScroll: true }); }
+    else if (a === 'keep') { S.sure = false; draw(); }
+    else if (a === 'take') { const k = has(S.who); k.gone = true; S.sure = false; draw(); hf.announce('Taking the key back'); setTimeout(() => { S.keys = S.keys.filter((x) => x !== k); if (S.page === 'home' || (S.page === 'one' && S.who === k.n)) go('home'); hf.announce(`${first(k.n)}’s key no longer works`); }, 2600); }
+    else if (a === 'home') go('home');
+    else if (a === 'back' && !S.busy) go(S.page === 'limits' ? (S.edit ? 'one' : 'who') : S.page === 'old' ? 'who' : 'home');
+  }
+  app.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) act(b.dataset.a, b.dataset.n); });
+  app.addEventListener('input', (e) => {
+    const t = e.target; if (t.type === 'search') { S.find = t.value; document.getElementById('dks-names').innerHTML = names(); }
+    else if (t.name) { S[t.name] = t.value; S.err = ''; draw(); } else if (t.type === 'datetime-local' && t.value) { S.date = t.value; S.err = ''; const p = document.getElementById('dks-sum'); p.className = ''; p.innerHTML = sum(); }
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.page !== 'home') act(S.sure ? 'keep' : S.page === 'sent' ? 'home' : 'back'); });
+
+  /* The lock. Hold it, or slide it: a touch in a pocket does neither. */
+  let held, from, at = 0;
+  const L = () => IN.querySelector('[data-lock]');
+  function turn() { S.locked = !S.locked; draw(); hf.announce(S.locked ? 'Locked' : 'Unlocked'); navigator.vibrate?.(20); }
+  function press() { if (held) return; L().classList.add('is-held'); held = setTimeout(() => { held = 0; turn(); }, hf.reducedMotion ? 600 : 800); }
+  function let_go() { clearTimeout(held); held = 0; L()?.classList.remove('is-held'); }
+  IN.addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-lock]'); if (!b || e.button) return; if (S.how === 'hold') return press(); if (!e.target.closest('.knob')) return; b.setPointerCapture(e.pointerId); from = e.clientX; at = 0; b.classList.add('is-drag'); });
+  addEventListener('pointermove', (e) => { if (from == null) return; const b = L(), end = b.clientWidth - 64; at = Math.max(0, Math.min(end, e.clientX - from)); b.querySelector('.knob').style.transform = `translateX(${at}px)`; });
+  function drop(ok) { if (from == null) return; const b = L(), won = ok && at > (b.clientWidth - 64) * .85; from = null; b.classList.remove('is-drag'); b.querySelector('.knob').style.transform = ''; if (won) turn(); }
+  addEventListener('pointerup', () => { let_go(); drop(true); }); addEventListener('pointercancel', () => { let_go(); drop(false); });
+  IN.addEventListener('contextmenu', (e) => { if (e.target.closest('[data-lock]')) e.preventDefault(); });
+  IN.addEventListener('keydown', (e) => { if (!e.target.matches('[data-lock]')) return; if (S.how === 'slide') { if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) turn(); } } else if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); press(); } });
+  IN.addEventListener('keyup', let_go); IN.addEventListener('focusout', (e) => { if (e.target.matches('[data-lock]')) let_go(); });
+  /* A screen reader sends a click without a press: it counts, because it was meant. */
+  IN.addEventListener('click', (e) => { if (e.detail === 0 && e.target.closest('[data-lock]') && !e.pointerType) turn(); });
+
+  document.addEventListener('change', (e) => { if (!e.target.closest('.demo-set')) return; const v = e.target.value; S.how = v === 'slide' ? 'slide' : 'hold'; S.off = v === 'off'; if (v === 'none') S.keys = []; else if (!S.keys.length) S.keys = [{ n: 'Anna Berg', may: 'drive', when: 'ever' }]; draw(); });
+  if (hf.preview) { S.who = 'Ben Carter'; S.page = 'limits'; const seq = [['drive', 'night'], ['open', 'night'], ['open', 'sunday'], ['drive', 'sunday']]; let i = 0; setInterval(() => { if (!hf.paused) { [S.may, S.when] = seq[++i % 4]; draw(); } }, 2200); }
+  draw();
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="demo-set"><select aria-label="Show"><option value="hold">Hold to unlock</option><option value="slide">Slide to unlock</option><option value="off">No signal</option><option value="none">No keys shared</option></select></div>
+</body>
+</html>

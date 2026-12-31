@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heart rate zone meter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<style>
+  html, body { overflow: hidden; }
+  .demo { display: grid; grid-template-rows: 1fr 38px; gap: 4px; height: 100%; min-height: 248px; padding-bottom: 7px; background: var(--bg); }
+  .demo-pick { display: flex; margin: 0 8px; border-radius: 19px; background: var(--surface-2); } .demo-pick button { flex: 1; border: 0; padding: 0; border-radius: 19px; background: none; color: var(--text-muted); font: 650 16px var(--font-ui); cursor: pointer; } .demo-pick [aria-pressed=true] { background: var(--text); color: var(--bg); } .demo-pick button:focus-visible { outline: 3px solid var(--accent); outline-offset: -1px; }
+</style>
+<div class="demo">
+<!-- handfeel:component:start -->
+<style>
+  .hrz { position: relative; min-height: 0; overflow: hidden; color: var(--text); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; --z: var(--text-muted); }
+  .hrz[data-zone="2"] { --z: var(--info); } .hrz[data-zone="3"] { --z: var(--good); } .hrz[data-zone="4"] { --z: var(--warn); } .hrz[data-zone="5"] { --z: var(--bad); }
+  .hrz > div { position: absolute; inset: 0; display: none; } .hrz[data-view=bar] .hrz-bar, .hrz[data-view=arc] .hrz-arc, .hrz[data-view=colour] .hrz-colour { display: flex; flex-direction: column; }
+  .hrz .heart { width: 22px; height: 22px; fill: var(--z); animation: hrz-beat var(--beat, .4s) infinite; } @keyframes hrz-beat { 0%, 60%, 100% { scale: 1; } 25% { scale: 1.18; } }
+  /* bar */
+  .hrz-bar { padding: 14px 14px 6px; justify-content: space-between; } .hrz-bar [data-f=zone] { font-size: 20px; line-height: 22px; font-weight: 650; color: var(--text-muted); } .hrz-bar [data-f=name] { font-size: 40px; line-height: 42px; font-weight: 700; letter-spacing: -.035em; color: var(--z); }
+  .hrz-segs { position: relative; display: flex; gap: 4px; align-items: flex-end; height: 52px; } .hrz-segs i { flex: 1; height: 26px; border-radius: 7px; display: grid; place-items: center; font: 700 15px var(--font-ui); color: var(--text-muted); background: var(--surface-2); transition: flex .3s, height .3s; } .hrz-segs i.on { flex: 2.4; height: 52px; font-size: 26px; background: var(--z); color: var(--bg); }
+  .hrz-line { display: flex; align-items: center; gap: 6px; } .hrz-line b { font-size: 30px; line-height: 32px; letter-spacing: -.03em; } .hrz-line span { margin-left: auto; font-size: 17px; color: var(--text-muted); font-weight: 600; }
+  .hrz[data-zone="0"] .hrz-bar [data-f=name] { font-size: 31px; }
+  /* arc */
+  .hrz-arc { align-items: center; justify-content: center; } .hrz-arc > svg { position: absolute; top: 18px; left: 50%; width: 194px; height: 194px; translate: -50% 0; fill: none; stroke-width: 15; } .hrz-arc path { stroke: var(--surface-2); } .hrz-arc path.on { stroke: var(--z); stroke-width: 21; } .hrz-arc circle { fill: var(--text); stroke: var(--bg); stroke-width: 4; }
+  .hrz-arc [data-f=bpm] { font-size: 62px; line-height: 60px; letter-spacing: -.05em; margin-top: 30px; } .hrz-arc [data-f=zone] { font-size: 19px; line-height: 23px; font-weight: 650; color: var(--text-muted); } .hrz-arc [data-f=name] { font-size: 24px; line-height: 28px; font-weight: 700; color: var(--z); }
+  /* colour */
+  .hrz-colour { align-items: center; justify-content: center; background: var(--z); color: var(--bg); border-radius: 0 0 26px 26px; transition: background .4s; } .hrz-colour [data-f=digit] { font-size: 118px; line-height: 100px; letter-spacing: -.05em; } .hrz-colour [data-f=name] { font-size: 30px; line-height: 36px; font-weight: 700; } .hrz-colour span:last-child { font-size: 20px; line-height: 24px; font-weight: 650; }
+  .hrz.lost .heart { animation: none; opacity: .4; } .hrz.lost .hrz-bar [data-f=name], .hrz.lost .hrz-colour [data-f=name] { font-size: 26px; } .hrz.lost .hrz-arc [data-f=name] { font-size: 19px; }
+  @media (prefers-reduced-motion: reduce) { .hrz * { transition: none !important; animation: none !important; } }
+</style>
+<section class="hrz" id="hrz" data-view="bar" aria-label="Heart rate zone">
+  <div class="hrz-bar"><div><div data-f="zone"></div><div data-f="name"></div></div><div class="hrz-segs" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div><div class="hrz-line"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.500 2.500 12 2.500 8.300A5.300 5.300 0 0 1 12 5.200a5.300 5.300 0 0 1 9.500 3.100C21.500 12 19 15.500 12 21z"/></svg><b data-f="bpm"></b><span data-f="for"></span></div></div>
+  <div class="hrz-arc"><svg viewBox="0 0 194 194" aria-hidden="true"></svg><b data-f="bpm"></b><span data-f="name"></span><span data-f="zone"></span></div>
+  <div class="hrz-colour"><b data-f="digit"></b><span data-f="name"></span><span data-f="bpmu"></span></div>
+</section>
+<script>
+(() => {
+  const app = document.getElementById('hrz'), segs = [...app.querySelectorAll('.hrz-segs i')], arc = app.querySelector('.hrz-arc > svg');
+  const NAMES = ['Warming up', 'Easy', 'Light', 'Steady', 'Hard', 'Maximum'], FROM = [70, 100, 118, 137, 155, 172, 190]; /* where each zone begins, for a top pulse of 190 */
+  const at = (t, r = 84) => { const a = (t * 270 - 225) * Math.PI / 180; return [97 + r * Math.cos(a), 97 + r * Math.sin(a)]; }; /* 0..1 along the arc */
+  arc.innerHTML = [0, 1, 2, 3, 4].map((i) => { const [x, y] = at(i / 5 + .012), [u, v] = at((i + 1) / 5 - .012); return `<path d="M${x} ${y}A84 84 0 0 1 ${u} ${v}"/>`; }).join('') + '<circle r="11"/>';
+  let zone = 3, inZone = 128, wall = 0, hand = 0, set = 148, shown = 148, was = performance.now();
+  const f = (k, t) => app.querySelectorAll(`[data-f="${k}"]`).forEach((e) => { if (e.textContent !== t) e.textContent = t; });
+  function draw() {
+    const auto = 146 + 24 * Math.sin(wall / 13) + 3 * Math.sin(wall / 2.7), lost = hand <= 0 && wall % 75 > 50 && wall % 75 < 57;
+    shown += ((hand > 0 ? set : auto) - shown) * .25; const beat = Math.round(shown);
+    let z = FROM.slice(1, 6).filter((x) => beat >= x).length; if (z === zone - 1 && beat >= FROM[zone] - 1) z = zone; /* one beat of slack, so it does not flicker on the edge */
+    if (z !== zone) { zone = z; inZone = 0; hf.announce(z ? `Zone ${z}, ${NAMES[z]}` : NAMES[0]); }
+    if (lost !== app.classList.contains('lost')) { app.classList.toggle('lost', lost); hf.announce(lost ? 'No pulse. Tighten the strap.' : `Pulse ${beat}`); }
+    app.dataset.zone = lost ? 0 : z; app.style.setProperty('--beat', 60 / beat + 's');
+    f('zone', lost ? 'No pulse' : z ? `Zone ${z} of 5` : 'Below zone 1'); f('name', lost ? 'Tighten strap' : NAMES[z]); f('bpm', lost ? '--' : String(beat)); f('bpmu', lost ? 'No pulse' : `${beat} bpm`); f('digit', lost ? '?' : String(z)); f('for', lost ? '' : `for ${Math.floor(inZone / 60)}:${String(Math.floor(inZone % 60)).padStart(2, '0')}`);
+    segs.forEach((s, i) => s.classList.toggle('on', !lost && i === z - 1)); [...arc.querySelectorAll('path')].forEach((s, i) => s.classList.toggle('on', !lost && i === z - 1));
+    const t = z ? (z - 1 + Math.min(1, Math.max(0, (beat - FROM[z]) / (FROM[z + 1] - FROM[z])))) / 5 : 0, [x, y] = at(Math.min(.99, Math.max(.01, t))), dot = arc.lastChild; dot.setAttribute('cx', x); dot.setAttribute('cy', y); dot.style.display = lost ? 'none' : '';
+  }
+  setInterval(() => { const now = performance.now(), dt = Math.min(1, (now - was) / 1000); was = now; if (hf.paused) return; if (hand > 0) hand -= dt; else wall += dt; inZone += dt; draw(); }, 200);
+  /* only for trying it out: the crown pushes the pulse up or down for 12 seconds */
+  const push = (d) => { if (hand <= 0) set = shown; set = Math.max(84, Math.min(188, set + d)); hand = 12; };
+  addEventListener('wheel', (e) => { e.preventDefault(); push(-Math.sign(e.deltaY) * Math.min(6, Math.abs(e.deltaY) / 8)); }, { passive: false });
+  addEventListener('keydown', (e) => { const d = { ArrowUp: 5, ArrowDown: -5 }[e.key]; if (d) { e.preventDefault(); push(d); } });
+  draw();
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="demo-pick" role="group" aria-label="Look"><button data-v="bar">Bar</button><button data-v="arc">Arc</button><button data-v="colour">Colour</button></div>
+</div>
+<script>
+(() => {
+  const m = document.getElementById('hrz'), all = [...document.querySelectorAll('.demo-pick button')], pick = (v) => { m.dataset.view = v; all.forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v)); };
+  all.forEach((b) => b.addEventListener('click', () => pick(b.dataset.v)));
+  addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); pick(all[(all.findIndex((b) => b.dataset.v === m.dataset.view) + d + 3) % 3].dataset.v); } });
+  pick('bar');
+  if (hf.preview) { let loop, n = 0; const go = () => { clearInterval(loop); loop = setInterval(() => pick(all[n = (n + 1) % 3].dataset.v), 3000); }; hf.on('pause', () => clearInterval(loop)); hf.on('resume', go); if (!hf.paused) go(); }
+})();
+</script>
+</body>
+</html>

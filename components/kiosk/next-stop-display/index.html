@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next stop display</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Not part of the piece: the bus itself, and the choice of layout. */
+  body { display: flex; flex-direction: column; }
+  .way { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 16px; background: var(--surface-2); border-top: 2px dashed var(--text-muted); font-size: 19px; }
+  .way button { min-height: 60px; padding: 0 16px; border: 2px solid var(--border); border-radius: 12px; background: var(--surface); font-weight: 600; cursor: pointer; } .way button[aria-pressed=true] { background: var(--text); color: var(--bg); border-color: var(--text); } .way .go { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .way div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .way div + div { margin-left: auto; }
+  [data-preview] .way { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  /* --u is one 720th of the screen height: the sign scales with the screen it hangs on. */
+  .nsd { container-type: size; flex: 1; min-height: 0; width: 100%; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+  .nsd-in { --u: min(100cqw / 1280, 100cqh / 720); height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .nsd h1, .nsd p, .nsd ol { margin: 0; padding: 0; } .nsd ol { list-style: none; }
+  .nsd-top { display: flex; align-items: center; gap: calc(22 * var(--u)); padding: calc(18 * var(--u)) calc(44 * var(--u)); background: var(--text); color: var(--bg); font-size: calc(38 * var(--u)); line-height: 1.25; font-weight: 650; } .nsd-top time { margin-left: auto; font-weight: 700; }
+  .nsd-line { display: inline-grid; place-items: center; min-width: 1.9em; padding: .06em .4em; border-radius: .22em; background: var(--l, var(--accent)); color: var(--on-l, var(--on-accent)); font-weight: 800; }
+  .nsd-main { min-height: 0; display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); }
+  .nsd-next { min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: calc(20 * var(--u)) calc(44 * var(--u)); background: var(--surface); transition: background var(--dur-3), color var(--dur-3); }
+  .nsd-next h2 { margin: 0; font-size: calc(46 * var(--u)); line-height: 1.2; font-weight: 600; } .nsd-next h2 b { font-weight: 800; }
+  .nsd-next h1 { margin: calc(8 * var(--u)) 0 0; font-size: calc(var(--big, 118) * var(--u)); line-height: 1.02; font-weight: 850; letter-spacing: -.035em; text-wrap: balance; overflow-wrap: break-word; }
+  .nsd-in.is-at .nsd-next { background: var(--accent); color: var(--on-accent); }
+  .nsd-chg { display: flex; flex-wrap: wrap; align-items: center; gap: calc(14 * var(--u)); margin-top: calc(34 * var(--u)) !important; font-size: calc(36 * var(--u)); line-height: 1.3; font-weight: 600; } .nsd-chg .nsd-line, .nsd li .nsd-line { background: var(--text); color: var(--bg); } .is-at .nsd-chg .nsd-line { background: var(--on-accent); color: var(--accent); }
+
+  /* The stops after that, on the line they lie on */
+  .nsd-list { position: relative; display: flex; flex-direction: column; justify-content: center; padding: calc(16 * var(--u)) calc(44 * var(--u)) calc(16 * var(--u)) calc(40 * var(--u)) !important; }
+  .nsd-list li { position: relative; flex: 0 1 calc(104 * var(--u)); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: calc(18 * var(--u)); padding-left: calc(56 * var(--u)); font-size: calc(35 * var(--u)); line-height: 1.12; font-weight: 650; } .nsd-list li::before { content: ""; position: absolute; left: calc(8 * var(--u)); top: 0; bottom: 0; width: calc(12 * var(--u)); background: var(--accent); } .nsd-list li:last-child.is-end::before { bottom: 50%; } .nsd-list li::after { content: ""; position: absolute; left: 0; top: calc(50% - 14 * var(--u)); width: calc(28 * var(--u)); height: calc(28 * var(--u)); border: calc(6 * var(--u)) solid var(--text); border-radius: 50%; background: var(--bg); }
+  .nsd-list small { display: flex; gap: calc(8 * var(--u)); margin-top: calc(5 * var(--u)); font-size: calc(24 * var(--u)); } .nsd-list i { font-style: normal; font-weight: 700; white-space: nowrap; } .nsd .is-off > * { color: var(--text-muted); } .nsd .is-off span { text-decoration: line-through; } .nsd .is-off i { font-size: calc(27 * var(--u)); } .nsd-list .is-off::after { border-color: var(--text-muted); }
+
+  /* Line diagram */
+  .is-line .nsd-main { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); } .is-line .nsd-next { padding-block: calc(10 * var(--u)); } .is-line .nsd-chg { margin-top: calc(20 * var(--u)) !important; }
+  .nsd-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: calc(34 * var(--u)) calc(20 * var(--u)) calc(24 * var(--u)) !important; } .nsd-strip li { position: relative; padding: calc(58 * var(--u)) calc(6 * var(--u)) 0; text-align: center; font-size: calc(27 * var(--u)); line-height: 1.15; font-weight: 650; min-height: calc(214 * var(--u)); } .nsd-strip li::before { content: ""; position: absolute; left: 0; right: 0; top: calc(12 * var(--u)); height: calc(14 * var(--u)); background: var(--accent); } .nsd-strip li.is-past::before { background: var(--border); } .nsd-strip li.is-past { color: var(--text-muted); } .nsd-strip li:first-child.is-first::before { left: 50%; } .nsd-strip li.is-end::before { right: 50%; }
+  .nsd-strip li::after { content: ""; position: absolute; left: calc(50% - 19 * var(--u)); top: 0; width: calc(38 * var(--u)); height: calc(38 * var(--u)); border: calc(7 * var(--u)) solid var(--text); border-radius: 50%; background: var(--bg); } .nsd-strip li.is-past::after { border-color: var(--text-muted); } .nsd-strip li.is-next::after { background: var(--accent); box-shadow: 0 0 0 calc(8 * var(--u)) color-mix(in srgb, var(--accent) 35%, transparent); } .nsd-strip i { display: block; margin-top: calc(6 * var(--u)); font-style: normal; font-weight: 800; font-size: calc(30 * var(--u)); } .nsd-strip small { display: none; }
+
+  /* Name only */
+  .is-name .nsd-main { grid-template-columns: minmax(0, 1fr); } .is-name .nsd-next { align-items: center; text-align: center; } .is-name .nsd-next h1 { --big: 158; } .is-name .nsd-next h1.is-long { --big: 112; } .is-name .nsd-next h2 { font-size: calc(62 * var(--u)); }
+  .nsd-next h1.is-long { --big: 80; } .is-line .nsd-next h1.is-long { --big: 78; }
+
+  .nsd .nsd-say { display: flex; align-items: center; gap: calc(20 * var(--u)); min-height: calc(82 * var(--u)); padding: calc(12 * var(--u)) calc(44 * var(--u)); font-size: calc(36 * var(--u)); line-height: 1.25; font-weight: 700; background: var(--surface-2); } .nsd .nsd-say:empty { display: none; } .nsd .nsd-say.is-warn { background: var(--warn); color: var(--bg); } .nsd .nsd-say.is-stop { background: var(--bad); color: var(--bg); }
+  .nsd-in.is-moved .nsd-next > *, .nsd-in.is-moved .nsd-list li { animation: nsd-up 500ms var(--ease-out); } @keyframes nsd-up { from { opacity: 0; transform: translateY(calc(40 * var(--u))); } }
+  @container (aspect-ratio < 1.2) { .nsd-in { --u: min(100cqw / 760, 100cqh / 1200); } .nsd-main, .is-name .nsd-main { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); } .is-line .nsd-strip li:nth-child(n+6) { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .nsd * { animation: none !important; transition: none !important; } }
+</style>
+<main class="nsd" aria-label="Next stops"><div class="nsd-in" id="nsd"></div></main>
+<script>
+(() => {
+  const root = document.getElementById('nsd');
+  const STOPS = [['Riverside', 0, []], ['Harbour', 2, ['4']], ['Market Square', 3, ['4', '7', 'Metro']], ['City Hospital', 2, ['7']], ['University and Botanical Gardens', 4, ['15']], ['Central Station', 3, ['Train', 'Metro', '15']], ['Stadium', 4, []], ['Bridge Street', 2, ['21']], ['Milton Park', 3, []], ['Airport', 7, ['Train']]].map(([name, min, change]) => ({ name, min, change }));
+  const SKIP = ['City Hospital', 'University and Botanical Gardens'], RIDE = 9000, HALT = 5000;
+  let i = 2, stopped = false, look = 'list', rang = false, detour = false, lost = false, since = performance.now(), before = 0;
+  const skip = (s) => detour && SKIP.includes(s.name), last = () => i === STOPS.length - 1;
+  /* Minutes count from where the bus is now. Without a position nobody knows them, so none are shown. */
+  const mins = (k) => { let m = 0; for (let j = i; j <= k; j++) m += STOPS[j].min; return stopped ? m - STOPS[i].min : Math.max(1, m - (performance.now() - since > RIDE / 2 ? 1 : 0)); };
+  const when = (k) => lost ? '' : `${mins(k)} min`;
+  const tag = (c) => `<span class="nsd-line">${c}</span>`;
+
+  function draw(moved) {
+    const s = STOPS[i], long = s.name.length > 18;
+    root.className = `nsd-in is-${look}${stopped ? ' is-at' : ''}${moved ? ' is-moved' : ''}`;
+    const head = stopped ? (last() ? 'Last stop' : 'This stop is') : `${last() ? 'Last stop' : 'Next stop'}${lost ? '' : `<b> in ${mins(i)} min</b>`}`;
+    const next = `<section class="nsd-next"><h2>${head}</h2><h1 class="${long ? 'is-long' : ''}">${s.name}</h1>${s.change.length ? `<p class="nsd-chg">Change here for ${s.change.map(tag).join('')}</p>` : ''}</section>`;
+    const row = (x, k, cls = '') => `<li class="${cls}${skip(x) ? ' is-off' : ''}${k === STOPS.length - 1 ? ' is-end' : ''}${k ? '' : ' is-first'}"><div><span>${x.name}</span>${look === 'list' && x.change.length && !skip(x) ? `<small>${x.change.map(tag).join('')}</small>` : ''}</div><i>${skip(x) ? 'No stop' : k < i || (k === i && stopped) ? '' : when(k)}</i></li>`;
+    let side = ''; const rest = STOPS.map((x, k) => [x, k]);
+    if (look === 'list') side = `<ol class="nsd-list" aria-label="After that">${rest.slice(i + 1, i + 6).map(([x, k]) => row(x, k)).join('') || '<p style="font-size:calc(44 * var(--u));line-height:1.3;font-weight:650;text-align:center">Thank you for riding with us</p>'}</ol>`;
+    if (look === 'line') { const from = Math.max(0, Math.min(i - 1, STOPS.length - 7)); side = `<ol class="nsd-strip" aria-label="The line">${rest.slice(from, from + 7).map(([x, k]) => row(x, k, k < i ? 'is-past' : k === i ? 'is-next' : '')).join('')}</ol>`; }
+    const say = last() && stopped ? ['stop', 'This bus ends here. Please get off and take your bags.'] : rang && !stopped ? ['', 'The bus will stop at the next stop'] : detour && STOPS.slice(i).some(skip) ? ['warn', 'Road closed. For City Hospital and University get off at Market Square.'] : lost ? ['', 'Arrival times are not available right now'] : ['', ''];
+    root.innerHTML = `<header class="nsd-top"><span class="nsd-line">12</span><span>to Airport</span><time>${new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}</time></header><div class="nsd-main">${next}${side}</div><p class="nsd-say ${say[0] ? 'is-' + say[0] : ''}">${say[1]}</p>`;
+    if (moved) hf.announce(`${stopped ? 'This stop is' : last() ? 'Last stop' : 'Next stop'} ${s.name}.${s.change.length ? ` Change here for ${s.change.join(', ')}.` : ''}`);
+  }
+  function drive() {
+    since = performance.now(); before = 0;
+    if (!stopped) { stopped = true; rang = false; } else { stopped = false; do i = (i + 1) % STOPS.length; while (skip(STOPS[i]) || !i); }
+    draw(true);
+  }
+  setInterval(() => {
+    if (hf.paused) { since += 500; return; } const age = performance.now() - since;
+    if (age > (stopped ? (last() ? HALT * 2 : HALT) : RIDE)) drive(); else if (!before && age > RIDE / 2) { before = 1; draw(); }
+  }, 500);
+  addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); drive(); } });
+  window.nsd = { drive, look(l) { look = l; draw(); }, ring() { if (!stopped) { rang = true; draw(); hf.announce('The bus will stop at the next stop'); } }, detour(on) { detour = on; if (on) { while (skip(STOPS[i])) i++; } draw(); }, lost(on) { lost = on; draw(); } };
+  draw();
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="way">
+  <div role="group" aria-label="What happens on the bus"><button type="button" class="go" data-do="drive">Drive on</button><button type="button" data-do="ring">Press stop button</button><button type="button" data-on="detour" aria-pressed="false">Road closed</button><button type="button" data-on="lost" aria-pressed="false">No signal</button></div>
+  <div role="group" aria-label="The screen shows"><button type="button" data-l="list" aria-pressed="true">List</button><button type="button" data-l="line" aria-pressed="false">Line diagram</button><button type="button" data-l="name" aria-pressed="false">Name only</button></div>
+</div>
+<script>
+document.querySelector('.way').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const { do: act, on, l } = b.dataset;
+  if (l) { document.querySelectorAll('[data-l]').forEach((x) => x.setAttribute('aria-pressed', x === b)); nsd.look(l); }
+  else if (on) { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v); nsd[on](v); } else nsd[act]();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status badge in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface-2); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .try button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; cursor: pointer; }
+  .try button:hover { border-color: var(--text-muted); } .try button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .try .gap { width: 14px; } [data-preview] .try { display: none; } @media (max-width: 600px) { .try { padding: 8px 12px; } .try button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .sbt { flex: 1; min-height: 0; overflow: auto; padding: 22px 24px; background: var(--bg); color: var(--text); font: 18px/34px var(--font-mono); font-variant-ligatures: none; }
+  .sbt-cmd { margin-bottom: 8px; } .sbt-cmd b { color: var(--accent); }
+  .sbt ul { margin: 0; padding: 0; list-style: none; }
+  .sbt li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 2ch; align-items: baseline; }
+  .sbt-name { overflow-wrap: anywhere; } .sbt-note { color: var(--text-muted); text-align: right; }
+  .sbt-sum { margin-top: 10px; } .sbt-again { margin-top: 2px; color: var(--text-muted); } .sbt-again button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; } .sbt-again button b { color: var(--text); } .sbt-again button:hover { color: var(--text); text-decoration: underline; }
+  /* The badge. One word, always in the same place and the same width, so the eye can run down the column. */
+  .sbt-badge { --tone: var(--text-muted); display: inline-block; min-width: 9ch; padding: 0 1ch; line-height: 26px; font-weight: 700; white-space: pre; background: var(--tone); color: var(--bg); }
+  .sbt-badge[data-s=done] { --tone: var(--good); } .sbt-badge[data-s=failed] { --tone: var(--bad); } .sbt-badge[data-s=running] { --tone: var(--info); } .sbt-badge[data-s=late] { --tone: var(--warn); }
+  /* Waiting and skipped need nobody, so they are not filled. */
+  .sbt-badge[data-s=waiting], .sbt-badge[data-s=skipped] { background: var(--surface-2); color: var(--text-muted); }
+  .sbt[data-way=word] .sbt-badge, .sbt[data-way=sign] .sbt-badge { min-width: 0; padding: 0; background: none; color: var(--tone); }
+  .sbt[data-colour=off] .sbt-badge { min-width: 0; padding: 0; background: none; color: var(--text); }
+  @media (max-width: 600px) { .sbt { padding: 14px 12px; font-size: 14px; line-height: 28px; } .sbt li { grid-template-columns: auto minmax(0, 1fr); row-gap: 0; padding-bottom: 6px; } .sbt-badge { line-height: 22px; } .sbt-note { grid-column: 2; text-align: left; line-height: 20px; } }
+</style>
+<main class="sbt" id="sbt" data-way="block" tabindex="0" aria-label="Terminal">
+  <div class="sbt-cmd"><b aria-hidden="true">$</b> shop jobs</div>
+  <ul id="list"></ul>
+  <div class="sbt-sum" id="sum"></div>
+  <div class="sbt-again" id="again"></div>
+</main>
+<!-- handfeel:component:end -->
+<div class="try"><span>Badge</span> <button data-way="block">Coloured block</button><button data-way="word">Coloured word</button><button data-way="sign">Sign and word</button><span class="gap"></span><button id="mono" aria-pressed="false">No colours</button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), root = $('sbt');
+  const SIGN = { done: '✓', failed: '✗', running: '●', waiting: '○', skipped: '-', late: '!' };
+  const START = [['Back up customers', 'done', '12 s'], ['Send invoices', 'failed', '3 of 48 were not sent'], ['Update prices', 'late', '4 min, usually 1 min'], ['Email payment reminders', 'running', '18 s'], ['Print packing slips for Featherstonehaugh, Wojciechowska and Partners', 'waiting', ''], ['Monthly report', 'skipped', 'only on the 1st']];
+  const AFTER = [['done', '11 s'], ['done', '48 sent'], ['done', '52 s'], ['done', '9 s'], ['done', '4 s'], ['skipped', 'only on the 1st']];
+  let jobs, way = 'block', timer = 0, busy = false;
+  /* The word is always the same word. Colour, block and sign only repeat it, so it survives a pipe, a log file and NO_COLOR. */
+  function text(s) { const w = s.toUpperCase(); if (root.dataset.colour === 'off') return way === 'sign' ? `${SIGN[s]} ${s.padEnd(7)}` : `[${w}]`.padEnd(9); return way === 'sign' ? `${SIGN[s]} ${s.padEnd(7)}` : way === 'word' ? s.padEnd(7) : w; }
+  function draw() {
+    root.dataset.way = way;
+    $('list').innerHTML = jobs.map(([n, s, note]) => `<li><span class="sbt-badge" data-s="${s}" role="img" aria-label="${s}">${text(s)}</span><span class="sbt-name">${n}</span><span class="sbt-note">${note}</span></li>`).join('');
+    const c = (s) => jobs.filter((j) => j[1] === s).length, bits = [['failed', c('failed')], ['late', c('late')], ['running', c('running')], ['waiting', c('waiting')], ['done', c('done')], ['skipped', c('skipped')]].filter((x) => x[1]);
+    $('sum').textContent = bits.map((b) => `${b[1]} ${b[0]}`).join(', ');
+    if (!$('again').firstChild) $('again').innerHTML = '<button><b>r</b> run them again</button>'; $('again').style.visibility = busy ? 'hidden' : '';
+  }
+  function reset() { jobs = START.map((j) => [...j]); }
+  function again() {
+    if (busy) return; busy = true; let i = 0; jobs = jobs.map((j) => [j[0], 'waiting', '']); if (!hf.preview) hf.announce('Running again');
+    const step = () => { if (hf.paused) { timer = setTimeout(step, 500); return; } if (i) jobs[i - 1] = [jobs[i - 1][0], ...AFTER[i - 1]]; if (i < jobs.length) { if (AFTER[i][0] === 'done') jobs[i] = [jobs[i][0], 'running', '']; } else { busy = false; draw(); if (!hf.preview) hf.announce($('sum').textContent); return; } i++; draw(); timer = setTimeout(step, 800); };
+    step();
+  }
+  $('again').addEventListener('click', () => { again(); root.focus({ preventScroll: true }); });
+  addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'r' && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); again(); } });
+  const press = () => document.querySelectorAll('.try [data-way]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.way === way));
+  document.querySelectorAll('.try [data-way]').forEach((b) => b.onclick = () => { way = b.dataset.way; press(); draw(); });
+  $('mono').onclick = () => { const on = root.dataset.colour !== 'off'; root.dataset.colour = on ? 'off' : ''; $('mono').setAttribute('aria-pressed', on); draw(); };
+  reset(); press(); draw();
+  if (hf.preview) { let n = 0; setInterval(() => { if (hf.paused || busy) return; n++; if (n === 3) again(); else if (n === 5) { reset(); draw(); n = 0; } }, 1600); }
+})();
+</script>
+</body>
+</html>

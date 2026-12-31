@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group speakers in rooms</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* Not on the phone's screen: the switch between the two ways. */
+  .stand-in { display: flex; gap: 6px; padding: 6px 12px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); font-size: 15px; }
+  .stand-in button { flex: 1; min-height: 48px; border: 0; border-radius: 10px; background: none; color: var(--text); font-weight: 600; cursor: pointer; }
+  .stand-in button[aria-pressed=true] { background: var(--text); color: var(--bg); }
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .rsg { position: relative; height: 100%; min-height: 0; overflow: hidden; background: var(--bg); font-size: 16px; line-height: 21px; }
+  .rsg-page { height: 100%; overflow-y: auto; padding: 44px 14px 96px; }
+  .rsg button { border: 0; background: none; color: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+  .rsg h1 { margin: 0 4px 14px; font-size: 30px; line-height: 36px; } .rsg h2 { margin: 0; font-size: 21px; line-height: 27px; overflow-wrap: anywhere; } .rsg h1:focus, .rsg h2:focus { outline: 0; } .rsg p { margin: 0; }
+  .rsg-card { margin-bottom: 12px; padding: 16px; border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+  .rsg-now { display: grid; grid-template-columns: 52px 1fr 56px; gap: 12px; align-items: center; margin: 12px 0 14px; }
+  .rsg-art { height: 52px; border-radius: 12px; background: radial-gradient(circle at 30% 100%, var(--bg) 0 24%, transparent 25%), radial-gradient(circle at 78% 24%, var(--bg) 0 11%, transparent 12%), var(--k); }
+  .rsg-now b, .rsg-now small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rsg-now b { font-weight: 600; } .rsg small { font-size: 15px; line-height: 20px; color: var(--text-muted); }
+  .rsg-play { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50% !important; background: var(--surface-2) !important; }
+  .rsg-vol { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: center; }
+  .rsg-sl { position: relative; height: 44px; border-radius: 14px; background: color-mix(in srgb, var(--text) 13%, var(--surface)); overflow: hidden; cursor: ew-resize; touch-action: pan-y; }
+  .rsg-sl i { position: absolute; inset: 0 auto 0 0; width: max(10px, calc(var(--v) * 1%)); border-right: 5px solid var(--text); background: color-mix(in srgb, var(--accent) 55%, var(--surface)); }
+  .rsg-wide { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; min-height: 50px; margin-top: 12px; border-radius: 14px; background: var(--surface-2) !important; }
+  .rsg-main { background: var(--accent) !important; color: var(--on-accent) !important; }
+  .rsg h3 { margin: 22px 4px 8px; font-size: 18px; line-height: 24px; } .rsg-quiet { margin: 0; padding: 0; list-style: none; }
+  .rsg-quiet li { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 0 4px; border-top: 1px solid var(--border); } .rsg-quiet span { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; } .rsg-quiet small { display: block; font-weight: 400; } .rsg-quiet button { min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--surface-2); }
+  .rsg-bad { color: var(--bad) !important; }
+  /* drag */
+  .rsg-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; min-height: 48px; }
+  .rsg-chip { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px 0 10px; border-radius: 24px !important; background: var(--surface-2) !important; cursor: grab !important; touch-action: none !important; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .rsg-chip.is-picked { background: var(--text) !important; color: var(--bg) !important; } .rsg-chip.is-gone { opacity: .3; }
+  .rsg-ghost { position: absolute; z-index: 5; pointer-events: none; background: var(--accent) !important; color: var(--on-accent) !important; box-shadow: var(--shadow); }
+  .rsg-card.is-over { box-shadow: inset 0 0 0 3px var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+  /* sheet */
+  .rsg-shade { position: absolute; inset: 0; z-index: 2; background: rgb(0 0 0 / .5); }
+  .rsg-sheet { position: absolute; z-index: 3; inset: auto 0 0; max-height: 94%; overflow-y: auto; padding: 22px 16px 20px; border-radius: 26px 26px 0 0; background: var(--surface); box-shadow: var(--shadow); animation: rsg-up var(--dur-2) var(--ease-out); } @keyframes rsg-up { from { transform: translateY(50%); opacity: 0; } }
+  .rsg-sheet > small { display: block; margin-bottom: 10px; }
+  .rsg-rooms { margin: 0; padding: 0; list-style: none; } .rsg-rooms li { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 10px; align-items: center; min-height: 62px; border-top: 1px solid var(--border); }
+  .rsg-tick { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0; text-align: left; overflow-wrap: anywhere; } .rsg-tick::before { content: ""; flex: none; width: 28px; height: 28px; border: 2px solid var(--text-muted); border-radius: 9px; }
+  .rsg-tick { position: relative; } .rsg-tick[aria-checked=true]::after { content: ""; position: absolute; left: 10px; top: 50%; width: 8px; height: 14px; margin-top: -10px; border: solid var(--on-accent); border-width: 0 3px 3px 0; transform: rotate(42deg); } .rsg-tick[aria-checked=true]::before { border-color: var(--accent); background: var(--accent); }
+  .rsg-from { display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: center; width: 100%; min-height: 76px; border-top: 1px solid var(--border) !important; text-align: left; }
+  .rsg-toast { position: absolute; z-index: 4; left: 12px; right: 12px; bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 56px; padding: 6px 6px 6px 18px; border-radius: 14px; background: var(--text); color: var(--bg); } .rsg-toast button { min-height: 44px; padding: 0 14px; text-decoration: underline; } .rsg-toast button:focus-visible { outline-color: var(--bg); outline-offset: -4px; }
+  .rsg.has-sheet .rsg-toast { bottom: auto; top: 40px; } .rsg-sheet > .rsg-vol { margin-bottom: 12px; }
+  .rsg [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .rsg * { animation: none !important; } }
+</style>
+<main class="rsg" id="rsg">
+  <div class="rsg-page" id="rsg-page"></div>
+  <div class="rsg-shade" id="rsg-shade" hidden></div>
+  <div class="rsg-sheet" id="rsg-sheet" role="dialog" aria-modal="true" aria-labelledby="rsg-h" hidden></div>
+  <div class="rsg-toast" id="rsg-toast" hidden><span></span><button type="button">Undo</button></div>
+</main>
+<script>
+(() => {
+  const root = document.getElementById('rsg'), $ = (i) => document.getElementById('rsg-' + i), page = $('page'), sheet = $('sheet'), toast = $('toast');
+  const ICON = { play: '<path d="M8 5v14l11-7z" fill="currentColor"/>', pause: '<path d="M8 5v14M16 5v14" stroke-width="4"/>', vol: '<path d="M4 9.500v5h3.500L12 19V5L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>', room: '<rect x="7" y="3" width="10" height="18" rx="2.500"/><circle cx="12" cy="14.500" r="2.800"/><path d="M12 7h.01"/>', grip: '<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3"/>' };
+  const svg = (n) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+  const ROOM = { kitchen: { n: 'Kitchen', v: 45 }, living: { n: 'Living room', v: 30 }, bedroom: { n: 'Bedroom', v: 20 }, bath: { n: 'Bathroom', v: 35 }, office: { n: 'Office', v: 25 }, garden: { n: 'Garden', v: 50, lost: true } }, KEYS = Object.keys(ROOM);
+  let groups = [ { id: 1, t: 'Morning Light', a: 'The Paper Boats', k: 'var(--c2)', on: true, rooms: ['kitchen', 'living'] }, { id: 2, t: 'Rain on the Roof', a: 'Sleep sounds', k: 'var(--c3)', on: true, rooms: ['bedroom'] } ];
+  let way = 'tick', picked = null, open = null, undo = null, toastT = 0, before = null;
+  const live = () => KEYS.filter((k) => !ROOM[k].lost), of = (r) => groups.find((g) => g.rooms.includes(r)), byId = (id) => groups.find((g) => g.id === +id);
+  const names = (g) => g.rooms.length > 2 && g.rooms.length === live().length ? 'Everywhere' : g.rooms.length > 2 ? `${ROOM[g.rooms[0]].n} + ${g.rooms.length - 1} rooms` : g.rooms.map((r) => ROOM[r].n).join(' + ');
+  const mean = (g) => Math.round(g.rooms.reduce((s, r) => s + ROOM[r].v, 0) / g.rooms.length);
+  const slider = (key, label, v) => `<div class="rsg-sl" role="slider" tabindex="0" data-f="v${key}" data-v="${key}" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}" aria-valuetext="${v}%" style="--v:${v}"><i></i></div>`;
+
+  function say(t, back) { clearTimeout(toastT); toast.hidden = false; toast.firstChild.textContent = t; toast.lastChild.hidden = !back; undo = back; hf.announce(t); toastT = setTimeout(() => { toast.hidden = true; }, back ? 8000 : 3500); }
+  toast.lastChild.onclick = () => { toast.hidden = true; if (undo) undo(); };
+  const keep = () => { const old = groups.map((g) => ({ ...g, rooms: [...g.rooms] })); return () => { groups = old; draw(); }; };
+
+  /* One rule for ticking and dragging: a room plays one thing. Joining one group leaves the other. */
+  function move(r, id) {
+    const from = of(r), to = id ? byId(id) : null, back = keep();
+    if (from === to) return;
+    if (from) from.rooms = from.rooms.filter((x) => x !== r);
+    if (to) to.rooms = KEYS.filter((x) => to.rooms.includes(x) || x === r);
+    groups = groups.filter((g) => g.rooms.length); picked = null; draw();
+    say(!to ? `${ROOM[r].n} is quiet` : from ? `${ROOM[r].n} left ${from.t}` : `${ROOM[r].n} plays along`, back);
+  }
+
+  function draw() {
+    const f = document.activeElement && root.contains(document.activeElement) ? document.activeElement.dataset.f : null, y = sheet.scrollTop;
+    const quiet = KEYS.filter((k) => !of(k)), drag = way === 'drag';
+    const chips = (rs) => `<div class="rsg-chips">${rs.map((r) => ROOM[r].lost ? '' : `<button type="button" class="rsg-chip${picked === r ? ' is-picked' : ''}" data-f="c${r}" data-chip="${r}" aria-pressed="${picked === r}">${svg('grip')}${ROOM[r].n}</button>`).join('')}</div>`;
+    const put = (id, on) => drag && picked && on ? `<button type="button" class="rsg-wide rsg-main" data-put="${id}">${id ? `Play in ${ROOM[picked].n} too` : `Make ${ROOM[picked].n} quiet`}</button>` : '';
+    page.innerHTML = `<h1 tabindex="-1">Speakers</h1>${groups.map((g) => `<section class="rsg-card" data-drop="${g.id}"><h2>${names(g)}</h2>
+        <div class="rsg-now"><span class="rsg-art" style="--k:${g.k}"></span><div><b>${g.t}</b><small>${g.a}</small></div><button type="button" class="rsg-play" data-f="p${g.id}" data-play="${g.id}" aria-label="${g.on ? 'Pause' : 'Play'} ${g.t}">${svg(g.on ? 'pause' : 'play')}</button></div>
+        <div class="rsg-vol">${svg('vol')}${slider('g' + g.id, `Volume, ${names(g)}`, mean(g))}</div>
+        ${drag ? chips(g.rooms) + put(g.id, !g.rooms.includes(picked)) : `<button type="button" class="rsg-wide" data-f="r${g.id}" data-rooms="${g.id}">${svg('room')}Choose rooms</button>`}</section>`).join('') || '<p style="margin:0 4px">Nothing is playing. Start music in any music app, and it shows up here.</p>'}
+      ${drag ? `<section class="rsg-card" data-drop="0"><h2>Quiet rooms</h2>${chips(quiet)}${put(0, picked && of(picked))}</section>`
+      : quiet.length ? `<h3>Quiet rooms</h3><ul class="rsg-quiet">${quiet.map((k) => `<li><span>${ROOM[k].n}${ROOM[k].lost ? '<small class="rsg-bad">No connection</small>' : ''}</span>${ROOM[k].lost ? `<button type="button" data-f="q${k}" data-retry="${k}">Try again</button>` : groups.length ? `<button type="button" data-f="q${k}" data-join="${k}" aria-label="Play along in ${ROOM[k].n}">Play along</button>` : ''}</li>`).join('')}</ul>` : ''}`;
+    if (open && open.id && !byId(open.id)) shut(); else if (open) drawSheet();
+    sheet.scrollTop = y;
+    if (f) { const el = root.querySelector(`${open ? '.rsg-sheet' : '.rsg-page'} [data-f="${f}"]`); (el || (open ? $('h') : page.querySelector('h1'))).focus({ preventScroll: true }); }
+  }
+  function drawSheet() {
+    if (open.join) {
+      sheet.innerHTML = `<h2 id="rsg-h" tabindex="-1">What should play in the ${ROOM[open.join].n}?</h2><small></small>${groups.map((g) => `<button type="button" class="rsg-from" data-to="${g.id}"><span class="rsg-art" style="--k:${g.k}"></span><span>${g.t}<small style="display:block;font-weight:400">Same as ${names(g)}</small></span></button>`).join('')}<button type="button" class="rsg-wide" data-close>Cancel</button>`;
+      return;
+    }
+    const g = byId(open.id), all = g.rooms.length === live().length;
+    sheet.innerHTML = `<h2 id="rsg-h" tabindex="-1">Where should it play?</h2><small>${g.t}</small>
+      <div class="rsg-vol">${svg('vol')}${slider('g' + g.id, 'Volume of all ticked rooms', mean(g))}</div>
+      <ul class="rsg-rooms"><li><button type="button" class="rsg-tick" role="checkbox" aria-checked="${all}" data-f="all" data-all>All rooms</button></li>
+      ${KEYS.map((k) => { const r = ROOM[k], on = g.rooms.includes(k), o = of(k); return `<li>${r.lost ? `<span style="padding-left:40px">${r.n}</span>` : `<button type="button" class="rsg-tick" role="checkbox" aria-checked="${on}" data-f="t${k}" data-tick="${k}">${r.n}</button>`}${on ? slider(k, `Volume, ${r.n}`, r.v) : `<small${r.lost ? ' class="rsg-bad"' : ''}>${r.lost ? 'No connection' : o ? `Plays ${o.t}` : 'Quiet'}</small>`}</li>`; }).join('')}</ul>
+      <button type="button" class="rsg-wide rsg-main" data-close>Done</button>`;
+  }
+  function show(what, from) { before = from; open = what; toast.hidden = true; drawSheet(); sheet.hidden = $('shade').hidden = false; page.inert = true; root.classList.add('has-sheet'); sheet.scrollTop = 0; if (!hf.preview) $('h').focus({ preventScroll: true, focusVisible: false }); }
+  function shut() { open = null; sheet.hidden = $('shade').hidden = true; page.inert = false; root.classList.remove('has-sheet'); const el = before && page.querySelector(`[data-f="${before}"]`); if (el && !hf.preview) el.focus({ preventScroll: true }); }
+  $('shade').onclick = shut;
+
+  let dragged = false;
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || !b.closest('.rsg-page, .rsg-sheet')) return; const d = b.dataset;
+    if (d.play) { const g = byId(d.play); g.on = !g.on; draw(); hf.announce(g.on ? 'Playing' : 'Paused'); }
+    else if (d.rooms) show({ id: +d.rooms }, d.f);
+    else if ('close' in d) shut();
+    else if (d.tick) { const g = byId(open.id); if (g.rooms.includes(d.tick) && g.rooms.length === 1) return say('One room has to stay. Pause to stop the music.'); move(d.tick, g.rooms.includes(d.tick) ? 0 : g.id); }
+    else if ('all' in d) { const g = byId(open.id), back = keep(), all = g.rooms.length === live().length; g.rooms = all ? [g.rooms[0]] : live(); groups = groups.filter((x) => x === g || all || !x.rooms.every((r) => g.rooms.includes(r))); draw(); say(all ? `Only ${ROOM[g.rooms[0]].n} plays now` : 'Plays in all rooms', back); }
+    else if (d.join) { if (groups.length === 1) move(d.join, groups[0].id); else show({ join: d.join }, d.f); }
+    else if (d.to) { const r = open.join; shut(); move(r, +d.to); }
+    else if (d.retry) { if (b.textContent === 'Looking…') return; b.textContent = 'Looking…'; setTimeout(() => { ROOM[d.retry].lost = false; draw(); say(`${ROOM[d.retry].n} is back`); }, 1200); }
+    else if (d.chip) { if (dragged) return; picked = picked === d.chip ? null : d.chip; draw(); }
+    else if (d.put) move(picked, +d.put);
+  });
+
+  /* Volume. The one for the group moves every room and keeps the difference between them. */
+  function setVol(el, v, base) {
+    const key = el.dataset.v; v = Math.round(Math.max(0, Math.min(100, v)));
+    if (key[0] === 'g' && byId(key.slice(1))) { const g = byId(key.slice(1)), m = base.reduce((s, x) => s + x, 0) / base.length; g.rooms.forEach((r, i) => { ROOM[r].v = Math.round(Math.max(0, Math.min(100, m ? base[i] * v / m : v))); }); } else ROOM[key].v = v;
+    root.querySelectorAll('.rsg-sl').forEach((s) => { const k = s.dataset.v, g = k[0] === 'g' && byId(k.slice(1)), n = s === el ? v : g ? mean(g) : ROOM[k].v; s.style.setProperty('--v', n); s.setAttribute('aria-valuenow', n); s.setAttribute('aria-valuetext', `${n}%`); });
+  }
+  const bases = (el) => { const g = byId(el.dataset.v.slice(1)); return el.dataset.v[0] === 'g' && g ? g.rooms.map((r) => ROOM[r].v) : [ROOM[el.dataset.v].v]; };
+  let hold = null, chip = null;
+  const at = (el, x) => { const r = el.getBoundingClientRect(); return (x - r.left) / r.width * 100; };
+  root.addEventListener('pointerdown', (e) => {
+    if (e.button || hold || chip) return; dragged = false;
+    const s = e.target.closest('.rsg-sl'), c = e.target.closest('.rsg-chip');
+    if (s) { hold = { s, id: e.pointerId, base: bases(s), v: +s.getAttribute('aria-valuenow') }; s.setPointerCapture(e.pointerId); setVol(s, at(s, e.clientX), hold.base); }
+    else if (c) { chip = { c, id: e.pointerId, r: c.dataset.chip, x: e.clientX, y: e.clientY, ghost: null, over: null }; c.setPointerCapture(e.pointerId); }
+  });
+  root.addEventListener('pointermove', (e) => {
+    if (hold && e.pointerId === hold.id) return setVol(hold.s, at(hold.s, e.clientX), hold.base);
+    if (!chip || e.pointerId !== chip.id) return;
+    if (!chip.ghost) { if (Math.hypot(e.clientX - chip.x, e.clientY - chip.y) < 7) return; dragged = true; chip.ghost = chip.c.cloneNode(true); chip.ghost.className = 'rsg-chip rsg-ghost'; chip.ghost.removeAttribute('data-f'); chip.ghost.setAttribute('aria-hidden', 'true'); chip.ghost.tabIndex = -1; root.append(chip.ghost); chip.c.classList.add('is-gone'); }
+    const o = root.getBoundingClientRect(); chip.ghost.style.left = `${e.clientX - o.left - 60}px`; chip.ghost.style.top = `${e.clientY - o.top - 40}px`;
+    if (e.clientY > o.bottom - 60) page.scrollTop += 8; else if (e.clientY < o.top + 60) page.scrollTop -= 8;
+    const t = document.elementFromPoint(e.clientX, e.clientY), over = t && t.closest('[data-drop]');
+    if (over !== chip.over) { if (chip.over) chip.over.classList.remove('is-over'); if (over && over !== chip.c.closest('[data-drop]')) over.classList.add('is-over'); chip.over = over; }
+  });
+  const end = (e) => {
+    if (hold && e.pointerId === hold.id) { if (e.type === 'pointercancel') { hold.s.dataset.v[0] === 'g' && byId(hold.s.dataset.v.slice(1)) ? (byId(hold.s.dataset.v.slice(1)).rooms.forEach((r, i) => { ROOM[r].v = hold.base[i]; }), draw()) : setVol(hold.s, hold.v, hold.base); } hold = null; }
+    if (!chip || e.pointerId !== chip.id) return; const { ghost, over, r, c } = chip; chip = null;
+    if (ghost) { ghost.remove(); c.classList.remove('is-gone'); if (over) over.classList.remove('is-over'); if (over && e.type === 'pointerup') move(r, +over.dataset.drop); setTimeout(() => { dragged = false; }, 0); }
+  };
+  root.addEventListener('pointerup', end); root.addEventListener('pointercancel', end);
+
+  addEventListener('keydown', (e) => {
+    const s = e.target.closest && e.target.closest('.rsg-sl');
+    if (s) { const now = +s.getAttribute('aria-valuenow'), to = { ArrowRight: now + 5, ArrowUp: now + 5, ArrowLeft: now - 5, ArrowDown: now - 5, PageUp: now + 20, PageDown: now - 20, Home: 0, End: 100 }[e.key]; if (to !== undefined) { e.preventDefault(); setVol(s, to, bases(s)); } }
+    if (e.key === 'Escape') { if (open) shut(); else if (picked) { picked = null; draw(); } }
+    if (e.key === 'Tab' && open) { const a = [...sheet.querySelectorAll('button, .rsg-sl')], i = a.indexOf(document.activeElement); if (toast.contains(document.activeElement)) return; if (e.shiftKey ? i <= 0 : i === a.length - 1) { e.preventDefault(); (toast.hidden || toast.lastChild.hidden ? (e.shiftKey ? a[a.length - 1] : a[0]) : toast.lastChild).focus(); } }
+  });
+  root.setWay = (w) => { way = w; picked = null; toast.hidden = true; if (open) shut(); draw(); };
+  draw();
+  if (hf.preview) { show({ id: 1 }); let i = 0; const ids = ['bath', 'bath']; setInterval(() => { if (hf.paused) return; const r = ids[i++ % 2]; move(r, of(r) ? 0 : 1); toast.hidden = true; }, 2200); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="stand-in" role="group" aria-label="Way of grouping"><button type="button" aria-pressed="true" data-w="tick">Tick rooms</button><button type="button" aria-pressed="false" data-w="drag">Drag rooms</button></div>
+<script>
+  document.querySelectorAll('.stand-in button').forEach((b, i, all) => { b.onclick = () => { all.forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('rsg').setWay(b.dataset.w); }; });
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First power-on setup</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .fps { height: 100%; min-height: 480px; overflow: hidden; padding: 22px 32px 28px; display: flex; flex-direction: column; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .fps [hidden] { display: none !important; }
+  .fps button { border: 0; background: var(--surface); color: var(--text); cursor: pointer; touch-action: manipulation; }
+  .fps svg { fill: none; stroke: currentColor; stroke-width: 2.400; stroke-linecap: round; stroke-linejoin: round; }
+  .fps-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 52px; } .fps .fps-back { justify-self: start; display: flex; align-items: center; gap: 6px; min-height: 52px; margin-left: -10px; padding: 0 16px 0 8px; border-radius: 14px; background: none; font-size: 20px; font-weight: 600; color: var(--accent); }
+  .fps-dots { grid-column: 2; display: flex; gap: 10px; } .fps-dots i { width: 40px; height: 6px; border-radius: 3px; background: var(--border); } .fps-dots i.is-on { background: var(--accent); }
+  .fps h1 { margin: 12px 0 0; font-size: 40px; line-height: 46px; letter-spacing: -.025em; text-align: center; text-wrap: balance; outline: none; } .fps-sub { margin: 6px 0 0; font-size: 20px; line-height: 27px; text-align: center; color: var(--text-muted); }
+  .fps-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; margin-top: 18px; }
+  .fps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; min-height: 0; } .fps-grid.is-two { grid-template-columns: repeat(2, 1fr); } .fps-grid.is-four { grid-template-columns: repeat(4, 1fr); align-content: start; height: 100%; overflow: hidden auto; scrollbar-width: none; padding: 4px; }
+  .fps-grid button { min-height: 104px; padding: 8px 12px; border-radius: 20px; font-size: 26px; line-height: 31px; font-weight: 650; box-shadow: inset 0 0 0 2px var(--border); } .fps-grid.is-four button { min-height: 72px; font-size: 21px; line-height: 25px; } .fps-grid small { display: block; font-size: 17px; line-height: 22px; font-weight: 400; color: var(--text-muted); }
+  .fps-grid button[aria-pressed=true] { box-shadow: inset 0 0 0 4px var(--accent); } .fps button:active { filter: brightness(.95); }
+  .fps-clock { text-align: center; font-variant-numeric: tabular-nums; } .fps-clock b { display: block; font-size: 112px; line-height: 116px; letter-spacing: -.045em; } .fps-clock span { font-size: 26px; line-height: 34px; }
+  .fps-set { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; font-variant-numeric: tabular-nums; } .fps-set div { display: grid; text-align: center; } .fps-set button { height: 58px; border-radius: 16px; background: var(--surface-2); } .fps-set svg { display: block; margin: auto; width: 28px; height: 28px; } .fps-set output { font-size: 36px; line-height: 56px; font-weight: 700; } .fps-set span { font-size: 16px; line-height: 22px; color: var(--text-muted); }
+  .fps-acts { display: flex; justify-content: center; gap: 14px; margin-top: 18px; } .fps-acts button { min-width: 230px; min-height: 76px; padding: 0 26px; border-radius: 20px; font-size: 24px; font-weight: 700; box-shadow: inset 0 0 0 2px var(--border); } .fps .fps-acts .is-main { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+  .fps-ok { width: 120px; height: 120px; margin: 0 auto; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; } .fps-ok svg { width: 68px; height: 68px; }
+  @media (max-width: 640px) { .fps { padding: 14px 16px 16px; } .fps h1 { font-size: 28px; line-height: 33px; } .fps-grid, .fps-grid.is-four { grid-template-columns: 1fr 1fr; } .fps-grid button { min-height: 76px; font-size: 21px; } .fps-clock b { font-size: 72px; line-height: 78px; } .fps-acts button { min-width: 0; flex: 1; font-size: 20px; } .fps-set output { font-size: 24px; } }
+  @media (prefers-reduced-motion: no-preference) { .fps-body.is-in { animation: fps-in var(--dur-2) var(--ease-out); } @keyframes fps-in { from { opacity: 0; transform: translateX(24px); } } }
+</style>
+<main class="fps" id="fps">
+  <div class="fps-top"><button type="button" class="fps-back" id="fps-back"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5l-7 7 7 7"/></svg><span></span></button><div class="fps-dots" id="fps-dots" role="img"><i></i><i></i><i></i><i></i></div></div>
+  <h1 id="fps-h" tabindex="-1"></h1><p class="fps-sub" id="fps-s"></p>
+  <div class="fps-body" id="fps-body"></div>
+</main>
+<script>
+(() => {
+  const root = document.getElementById('fps'), $ = (i) => document.getElementById('fps-' + i);
+  /* every word of the setup in each language, so the first answer changes the second question */
+  const L = {
+    en: { own: 'English', at: ['GB', 'US', 'IE', 'AU', 'CA'], back: 'Back', where: 'Where are you?', whereS: 'Sets the clock and the units', more: 'Another country', clock: 'Is this the right time?', yes: 'Yes', change: 'Change', save: 'Save', set: 'Set date and time', parts: ['Hour', 'Minute', 'Day', 'Month', 'Year'], water: 'How hard is your water?', waterS: 'So the machine knows when to clean out the lime', w: ['Soft', 'Medium', 'Hard', 'I don’t know'], ws: ['No lime in the kettle', 'Some lime', 'A lot of lime', 'We use Hard, to be safe'], done: 'Ready', doneS: 'You can change all of this in Settings.', first: 'Make the first coffee', again: 'Check the answers' },
+    de: { own: 'Deutsch', at: ['DE', 'AT', 'CH', 'LU', 'BE'], back: 'Zurück', where: 'Wo sind Sie?', whereS: 'Stellt Uhr und Einheiten ein', more: 'Anderes Land', clock: 'Stimmt die Uhrzeit?', yes: 'Ja', change: 'Ändern', save: 'Speichern', set: 'Datum und Uhrzeit', parts: ['Stunde', 'Minute', 'Tag', 'Monat', 'Jahr'], water: 'Wie hart ist Ihr Wasser?', waterS: 'Damit die Maschine weiß, wann sie entkalkt werden muss', w: ['Weich', 'Mittel', 'Hart', 'Weiß ich nicht'], ws: ['Kein Kalk im Kocher', 'Etwas Kalk', 'Viel Kalk', 'Dann nehmen wir Hart'], done: 'Fertig', doneS: 'Alles lässt sich in den Einstellungen ändern.', first: 'Ersten Kaffee machen', again: 'Antworten prüfen' },
+    fr: { own: 'Français', at: ['FR', 'BE', 'CH', 'CA', 'LU'], back: 'Retour', where: 'Où êtes-vous ?', whereS: 'Règle l’heure et les unités', more: 'Autre pays', clock: 'Est-ce la bonne heure ?', yes: 'Oui', change: 'Modifier', save: 'Enregistrer', set: 'Date et heure', parts: ['Heure', 'Minute', 'Jour', 'Mois', 'Année'], water: 'Votre eau est-elle dure ?', waterS: 'Pour savoir quand détartrer la machine', w: ['Douce', 'Moyenne', 'Dure', 'Je ne sais pas'], ws: ['Pas de calcaire', 'Un peu de calcaire', 'Beaucoup de calcaire', 'Nous prenons Dure'], done: 'C’est prêt', doneS: 'Tout peut être changé dans les réglages.', first: 'Faire le premier café', again: 'Revoir les réponses' },
+    es: { own: 'Español', at: ['ES', 'MX', 'AR', 'US', 'CO'], back: 'Atrás', where: '¿Dónde está?', whereS: 'Ajusta la hora y las unidades', more: 'Otro país', clock: '¿Es la hora correcta?', yes: 'Sí', change: 'Cambiar', save: 'Guardar', set: 'Fecha y hora', parts: ['Hora', 'Minuto', 'Día', 'Mes', 'Año'], water: '¿Es dura el agua?', waterS: 'Para saber cuándo quitar la cal', w: ['Blanda', 'Media', 'Dura', 'No lo sé'], ws: ['Sin cal', 'Algo de cal', 'Mucha cal', 'Usamos Dura'], done: 'Listo', doneS: 'Puede cambiarlo todo en Ajustes.', first: 'Hacer el primer café', again: 'Revisar respuestas' },
+    it: { own: 'Italiano', at: ['IT', 'CH', 'DE', 'US', 'FR'], back: 'Indietro', where: 'Dove si trova?', whereS: 'Imposta l’ora e le unità', more: 'Altro paese', clock: 'L’ora è giusta?', yes: 'Sì', change: 'Cambia', save: 'Salva', set: 'Data e ora', parts: ['Ora', 'Minuto', 'Giorno', 'Mese', 'Anno'], water: 'Quanto è dura l’acqua?', waterS: 'Per sapere quando togliere il calcare', w: ['Dolce', 'Media', 'Dura', 'Non lo so'], ws: ['Niente calcare', 'Un po’ di calcare', 'Molto calcare', 'Usiamo Dura'], done: 'Pronto', doneS: 'Può cambiare tutto nelle impostazioni.', first: 'Fare il primo caffè', again: 'Rivedere le risposte' },
+    nl: { own: 'Nederlands', at: ['NL', 'BE', 'DE', 'LU', 'GB'], back: 'Terug', where: 'Waar bent u?', whereS: 'Stelt de klok en eenheden in', more: 'Ander land', clock: 'Klopt de tijd?', yes: 'Ja', change: 'Wijzigen', save: 'Opslaan', set: 'Datum en tijd', parts: ['Uur', 'Minuut', 'Dag', 'Maand', 'Jaar'], water: 'Hoe hard is uw water?', waterS: 'Zo weet de machine wanneer ontkalken nodig is', w: ['Zacht', 'Gemiddeld', 'Hard', 'Weet ik niet'], ws: ['Geen kalk', 'Een beetje kalk', 'Veel kalk', 'Dan nemen we Hard'], done: 'Klaar', doneS: 'U kunt alles wijzigen bij Instellingen.', first: 'Eerste koffie zetten', again: 'Antwoorden bekijken' },
+  };
+  const ZONE = { GB: 'Europe/London', US: 'America/New_York', IE: 'Europe/Dublin', AU: 'Australia/Sydney', CA: 'America/Toronto', DE: 'Europe/Berlin', AT: 'Europe/Vienna', CH: 'Europe/Zurich', LU: 'Europe/Luxembourg', BE: 'Europe/Brussels', FR: 'Europe/Paris', ES: 'Europe/Madrid', MX: 'America/Mexico_City', AR: 'America/Argentina/Buenos_Aires', CO: 'America/Bogota', IT: 'Europe/Rome', NL: 'Europe/Amsterdam', DK: 'Europe/Copenhagen', SE: 'Europe/Stockholm', NO: 'Europe/Oslo', FI: 'Europe/Helsinki', PL: 'Europe/Warsaw', PT: 'Europe/Lisbon', NZ: 'Pacific/Auckland' };
+  const STEPS = ['lang', 'place', 'time', 'water', 'done'];
+  let at = 0, lang = 'en', place = '', hard = -1, part = '', wall = null; /* wall: the clock as a Date read in UTC */
+  const country = (c) => new Intl.DisplayNames([lang], { type: 'region' }).of(c);
+  const loc = () => `${lang}-${place || 'GB'}`;
+  function zoned() { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: ZONE[place], year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(hf.preview ? new Date(Date.UTC(2027, 0, 1, 9, 41)) : new Date()).map((x) => [x.type, +x.value])); return new Date(Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute)); }
+  const fmt = (o) => new Intl.DateTimeFormat(loc(), { timeZone: 'UTC', ...o }).format(wall);
+  const btn = (text, fn, cls = '', on) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; if (Array.isArray(text)) { b.textContent = text[0]; const s = document.createElement('small'); s.textContent = text[1]; b.append(s); } else b.textContent = text; if (on !== undefined) b.setAttribute('aria-pressed', on); b.onclick = fn; return b; };
+  const div = (cls, ...kids) => { const d = document.createElement('div'); d.className = cls; d.append(...kids); return d; };
+  function draw(move = true) {
+    const T = L[lang], body = $('body'), s = STEPS[at]; body.innerHTML = ''; document.documentElement.lang = lang;
+    $('back').hidden = at === 0 || s === 'done'; $('back').lastChild.textContent = T.back;
+    $('dots').hidden = s === 'done'; $('dots').setAttribute('aria-label', `${Math.min(4, at + 1)} / 4`); [...$('dots').children].forEach((d, i) => d.classList.toggle('is-on', i <= at));
+    let h = '', sub = '';
+    if (s === 'lang') { h = 'Hello · Hallo · Bonjour'; body.append(div('fps-grid', ...Object.keys(L).map((k) => { const b = btn(L[k].own, () => { if (lang !== k) place = ''; lang = k; go(1); }, '', k === lang && place !== ''); b.lang = k; return b; }))); }
+    if (s === 'place') {
+      h = T.where; sub = T.whereS; const all = part === 'all', list = all ? Object.keys(ZONE).sort((a, b) => country(a).localeCompare(country(b), lang)) : T.at;
+      const g = div('fps-grid' + (all ? ' is-four' : ''), ...list.map((c) => btn(country(c), () => { place = c; wall = zoned(); go(1); }, '', c === place))); if (!all) g.append(btn(T.more, () => { part = 'all'; draw(); })); body.append(g);
+    }
+    if (s === 'time' && part !== 'set') { h = T.clock; const b = document.createElement('b'), d = document.createElement('span'); b.textContent = fmt({ hour: 'numeric', minute: '2-digit' }); d.textContent = fmt({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); body.append(div('fps-clock', b, d), div('fps-acts', btn(T.yes, () => go(1), 'is-main'), btn(T.change, () => { part = 'set'; draw(); }))); }
+    if (s === 'time' && part === 'set') {
+      h = T.set; const h12 = new Intl.DateTimeFormat(loc(), { hour: 'numeric' }).resolvedOptions().hour12;
+      const cols = ['Hours', 'Minutes', 'Date', 'Month', 'FullYear'].map((u, i) => {
+        const o = document.createElement('output'), n = document.createElement('span'); n.textContent = T.parts[i];
+        const show = () => { o.textContent = [h12 ? fmt({ hour: 'numeric' }) : String(wall.getUTCHours()).padStart(2, '0'), String(wall.getUTCMinutes()).padStart(2, '0'), wall.getUTCDate(), fmt({ month: 'short' }), wall.getUTCFullYear()][i]; };
+        const step = (d) => { /* each part turns by itself: 59 minutes and one more is 0, the hour stays */
+          const y = wall.getUTCFullYear(), m = wall.getUTCMonth(), len = (yy, mm) => new Date(Date.UTC(yy, mm + 1, 0)).getUTCDate(), day = wall.getUTCDate();
+          if (i === 0) wall.setUTCHours((wall.getUTCHours() + d + 24) % 24); if (i === 1) wall.setUTCMinutes((wall.getUTCMinutes() + d + 60) % 60); if (i === 2) wall.setUTCDate((day - 1 + d + len(y, m)) % len(y, m) + 1);
+          if (i === 3) { const nm = (m + d + 12) % 12; wall.setUTCMonth(nm, Math.min(day, len(y, nm))); } if (i === 4) { const ny = Math.max(2026, y + d); wall.setUTCFullYear(ny, m, Math.min(day, len(ny, m))); }
+          cols.forEach((c) => c.show()); if (!hf.preview) hf.announce(`${T.parts[i]} ${o.textContent}`);
+        };
+        const mk = (d) => { const b = btn('', () => step(d)); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14${d > 0 ? 'M12 5v14' : ''}"/></svg>`; b.setAttribute('aria-label', `${T.parts[i]} ${d > 0 ? '+' : '−'}`); return b; };
+        const el = div('', n, mk(1), o, mk(-1)); el.show = show; show(); return el;
+      });
+      cols.forEach((c) => c.show()); body.append(div('fps-set', ...cols), div('fps-acts', btn(T.save, () => go(1), 'is-main')));
+    }
+    if (s === 'water') { h = T.water; sub = T.waterS; body.append(div('fps-grid is-two', ...T.w.map((w, i) => btn([w, T.ws[i]], () => { hard = i; go(1); }, '', i === hard)))); }
+    if (s === 'done') { h = T.done; sub = T.doneS; const ok = div('fps-ok'); ok.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>'; body.append(ok, div('fps-acts', btn(T.first, () => { at = 0; place = ''; hard = -1; lang = 'en'; draw(); }, 'is-main'), btn(T.again, () => { at = 0; draw(); }))); }
+    $('h').textContent = h; $('s').textContent = sub; $('s').hidden = !sub;
+    if (move) { body.classList.remove('is-in'); void body.offsetWidth; body.classList.add('is-in'); if (!hf.preview) $('h').focus({ preventScroll: true }); }
+  }
+  function go(d) { part = ''; at = Math.max(0, Math.min(4, at + d)); draw(); }
+  function back() { if (part) { part = ''; draw(); } else if (at && STEPS[at] !== 'done') go(-1); }
+  $('back').onclick = back;
+  /* the dial of the machine walks through the buttons, a press takes one */
+  function walk(d) { const b = [...$('body').querySelectorAll('button')], i = b.indexOf(document.activeElement); const n = i < 0 ? (d > 0 ? 0 : b.length - 1) : (i + d + b.length) % b.length; b[n].focus({ focusVisible: true }); }
+  let roll = 0;
+  addEventListener('wheel', (e) => { const g = e.target.closest && e.target.closest('.is-four'); if (g && e.isTrusted) return; e.preventDefault(); roll += e.deltaY; if (Math.abs(roll) >= 30) { walk(roll > 0 ? 1 : -1); roll = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); walk(d); } else if (e.key === 'Escape') back(); });
+  draw(false);
+  if (hf.preview) { place = 'GB'; wall = zoned(); at = 2; draw(false); const demo = [1, 2, 3]; let n = 1; setInterval(() => { if (hf.paused) return; n = (n + 1) % 3; at = demo[n]; draw(); }, 3500); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

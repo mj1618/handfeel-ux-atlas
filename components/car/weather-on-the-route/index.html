@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather on the route</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: flex; background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { flex: 1; min-width: 0; min-height: 60px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 4px var(--text); background: var(--surface); }
+  .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+  @media (max-width: 600px) { .ways { flex-wrap: wrap; } .ways button { flex: 1 1 30%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .wor { --rain: #3583c6; flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 24px/30px var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; container-type: inline-size; }
+  .wor .ic { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .wor-say { flex: none; display: flex; align-items: center; gap: 20px; min-height: 140px; padding: 16px 24px; }
+  .wor-say > .ic { width: 68px; height: 68px; color: var(--tone, var(--good)); }
+  .wor-say > div { flex: 1; min-width: 0; } .wor-say h2 { margin: 0; font-size: 38px; line-height: 42px; font-weight: 750; letter-spacing: -.01em; } .wor-say p { margin: 4px 0 0; font-size: 26px; line-height: 31px; color: var(--text-muted); }
+  .wor-say button { flex: none; min-height: 88px; max-width: 280px; padding: 10px 24px; border: 0; border-radius: 20px; background: var(--accent); color: var(--on-accent); font: 700 26px/30px var(--font-ui); cursor: pointer; }
+  .wor-say button small { display: block; font-size: 20px; line-height: 25px; font-weight: 500; }
+  .wor-say button.is-quiet { background: var(--surface-2); color: var(--text); }
+  /* One panel for each part of the way, in the colour of its sky. */
+  .wor-way { flex: 1; min-height: 0; display: flex; margin: 0; padding: 0; list-style: none; } .wor-way li { flex: 1; min-width: 0; display: flex; }
+  .wor-way button { position: relative; overflow: hidden; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 20px 8px 18px; border: 0; background: var(--sky); color: var(--text); font: inherit; cursor: pointer; }
+  .wor-way li + li button { border-left: 2px solid var(--bg); }
+  .wor-way b { font-size: 30px; line-height: 34px; } .wor-way .ic { width: 88px; height: 88px; } .wor-way strong { font-size: 46px; line-height: 48px; font-weight: 700; } .wor-way span { max-width: 100%; font-size: 22px; line-height: 26px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wor-way button > * { position: relative; }
+  .wor-way button[aria-pressed=true] { box-shadow: inset 0 0 0 6px var(--text); } .wor button:focus-visible { outline: 5px solid var(--text); outline-offset: -9px; } .wor-say button:focus-visible { outline-offset: 3px; }
+  .wor-way .wet::before { content: ""; position: absolute; inset: -60px 0; background: repeating-linear-gradient(104deg, transparent 0 15px, color-mix(in srgb, var(--rain) 34%, transparent) 15px 17px); -webkit-mask: repeating-linear-gradient(180deg, #000 0 22px, transparent 22px 60px); mask: repeating-linear-gradient(180deg, #000 0 22px, transparent 22px 60px); opacity: .5; animation: wor-fall 1s linear infinite; } .wor-way .wet.is-hard::before { opacity: 1; animation-duration: .5s; }
+  @keyframes wor-fall { to { transform: translateY(60px); } }
+  .wor.is-off .wet::before { animation-play-state: paused; }
+  .wor.is-wait .wor-way button > * { visibility: hidden; } .wor.is-wait .wor-way button { background: var(--surface-2); }
+  @container (max-width: 640px) { .wor-say { flex-wrap: wrap; gap: 12px 16px; padding: 14px 16px; } .wor-say h2 { font-size: 30px; line-height: 34px; } .wor-say > div { flex: 1 1 60%; } .wor-say button { flex: 1 1 100%; max-width: none; min-height: 72px; }
+    .wor-way { flex-direction: column; } .wor-way button { flex-direction: row; padding: 4px 16px; gap: 14px; } .wor-way li + li button { border: 0; border-top: 2px solid var(--bg); } .wor-way .ic { width: 52px; height: 52px; } .wor-way strong { font-size: 34px; order: 3; } .wor-way span { flex: 1; text-align: left; } }
+  @media (prefers-reduced-motion: reduce) { .wor-way .wet::before { animation: none; } }
+</style>
+<main class="wor" id="wor" aria-label="Weather on your route">
+  <section class="wor-say" id="wor-say"></section>
+  <ol class="wor-way" id="wor-way" aria-label="Weather when you get there"></ol>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('wor'), $ = (i) => document.getElementById('wor-' + i);
+  const svg = (d) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  /* Draw only what changed, and keep the marked button marked. */
+  const drawn = new WeakMap();
+  function put(el, h) { if (drawn.get(el) === h) return; drawn.set(el, h); const a = document.activeElement, f = el.contains(a) && a.dataset.a, seen = f && a.matches(':focus-visible'); el.innerHTML = h; if (f) (el.querySelector(`[data-a="${f}"]`) || (seen ? el.querySelector('.is-main, button') : null))?.focus({ preventScroll: true, focusVisible: seen }); }
+  /* The knob goes from button to button. Touching the screen puts it away. */
+  let knob = false, turned = 0;
+  const ring = (b) => b?.focus({ preventScroll: true, focusVisible: true }), keys = () => [...app.querySelectorAll('button:not(:disabled)')].filter((b) => b.getClientRects().length && !b.closest('[inert]'));
+  function move(d) { knob = true; const l = keys(), k = l.indexOf(document.activeElement); ring(k < 0 ? app.querySelector('.is-main') || l[0] : l[Math.max(0, Math.min(l.length - 1, k + d))]); }
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY; if (Math.abs(turned) >= 40) { move(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { if (e.defaultPrevented) return; const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') { knob = true; if (document.activeElement === document.body) { e.preventDefault(); move(0); } } else if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape') back(); });
+  const CLOUD = 'M7 16.500a4 4 0 0 1-.4-8A5.500 5.500 0 0 1 17 7.700a4.400 4.400 0 0 1 .4 8.800z';
+  const SKY = {
+    sun: { say: 'Sunny', c: 'var(--warn) 16%', d: '<circle cx="12" cy="12" r="4.300"/><path d="M12 2.500v2.300M12 19.200v2.300M2.500 12h2.300M19.200 12h2.300M5.300 5.300l1.600 1.600M17.100 17.100l1.600 1.600M5.300 18.700l1.600-1.600M17.100 6.900l1.600-1.600"/>' },
+    cloud: { say: 'Cloudy', c: 'var(--text) 7%', d: `<path d="${CLOUD}" transform="translate(0 1)"/>` },
+    rain: { say: 'Light rain', wet: 'wet', c: 'var(--rain) 14%', d: `<path d="${CLOUD}" transform="translate(0 -2)"/><path d="M9 18l-.8 2.500M15 18l-.8 2.500"/>` },
+    pour: { say: 'Heavy rain', wet: 'wet is-hard', c: 'var(--rain) 27%', d: `<path d="${CLOUD}" transform="translate(0 -3)"/><path d="M7.500 16.500 6 21.500M12 16.500l-1.500 5M16.500 16.500 15 21.500"/>` },
+    ice: { say: 'Icy road', c: 'var(--bad) 20%', d: '<path d="M12 2.500v19M3.800 7.200l16.400 9.600M20.200 7.200 3.800 16.800M9.500 4 12 6.500 14.500 4M9.500 20l2.500-2.500 2.500 2.500M4 11l3.300-.9L6.400 6.700M20 13l-3.300.9.900 3.400M4 13l3.300.9-.9 3.400M20 11l-3.300-.9.900-3.400"/>' },
+  };
+  const p = (t, where, k, c) => ({ t, where, k, c });
+  /* Every forecast is for the minute you get to that place, not for now. */
+  const TRIPS = {
+    rain: { icon: 'pour', tone: 'var(--rain)', title: 'Heavy rain in 55 min', text: 'Near Marlow, for about 25 min', act: ['Take a drier road', '9 min longer'], way: [p('14:20', 'Here', 'sun', 19), p('14:50', 'Aldbury', 'cloud', 17), p('15:15', 'Marlow', 'pour', 14), p('15:40', 'Henfield', 'rain', 14), p('16:05', 'Brightsea', 'sun', 18)],
+      other: { icon: 'cloud', tone: 'var(--good)', title: 'Dry on the new road', text: 'You arrive at 16:14', way: [p('14:20', 'Here', 'sun', 19), p('14:50', 'Aldbury', 'cloud', 17), p('15:20', 'Easton', 'cloud', 16), p('15:50', 'Portway', 'cloud', 17), p('16:14', 'Brightsea', 'sun', 18)] } },
+    dry: { icon: 'sun', tone: 'var(--good)', title: 'Dry all the way', text: 'Sunny when you arrive at 16:05', way: [p('14:20', 'Here', 'sun', 19), p('14:50', 'Aldbury', 'sun', 19), p('15:15', 'Marlow', 'cloud', 18), p('15:40', 'Henfield', 'cloud', 18), p('16:05', 'Brightsea', 'sun', 20)] },
+    ice: { icon: 'ice', tone: 'var(--bad)', title: 'Icy road in 30 min', text: 'Slow down before the bridge at Aldbury', act: ['Go round it', '12 min longer'], way: [p('07:20', 'Here', 'cloud', 1), p('07:50', 'Aldbury', 'ice', -3), p('08:15', 'Marlow', 'cloud', 0), p('08:40', 'Henfield', 'sun', 2), p('09:05', 'Brightsea', 'sun', 4)],
+      other: { icon: 'cloud', tone: 'var(--good)', title: 'No ice on the new road', text: 'You arrive at 09:17', way: [p('07:20', 'Here', 'cloud', 1), p('07:50', 'Tarring', 'cloud', 2), p('08:20', 'Easton', 'cloud', 2), p('08:50', 'Portway', 'sun', 3), p('09:17', 'Brightsea', 'sun', 4)] } },
+  };
+  const deg = (c) => `${c < 0 ? '−' + -c : c}°`;
+  let trip = 'rain', other = false, off = false, busy = false, pick = -1, calm = 0, gen = 0;
+  const now = () => (other ? TRIPS[trip].other : TRIPS[trip]);
+  function draw() {
+    const n = now(), w = n.way[pick], s = w && SKY[w.k]; app.classList.toggle('is-off', off); app.classList.toggle('is-wait', busy); app.setAttribute('aria-busy', busy);
+    $('say').style.setProperty('--tone', w ? 'var(--text)' : n.tone);
+    const b = (k, a, sub, quiet) => `<button type="button" data-a="${k}" class="${quiet ? 'is-quiet' : 'is-main'}">${a}${sub ? `<small>${sub}</small>` : ''}</button>`;
+    put($('say'), busy ? '<div><h2>Getting the forecast</h2><p>For your route to Brightsea</p></div>'
+      : w ? `${svg(s.d)}<div><h2>${s.say}, ${deg(w.c)}</h2><p>${pick ? `${w.where}, when you get there at ${w.t}` : 'Where you are now'}</p></div>${b('all', 'Whole route', '', 1)}`
+      : `${svg(SKY[n.icon].d)}<div><h2>${n.title}</h2><p>${off ? 'No signal. Forecast from 14:05' : n.text}</p></div>${off ? b('retry', 'Try again', '', 1) : other ? b('undo', 'Undo', '', 1) : n.act ? b('go', ...n.act) : ''}`);
+    put($('way'), n.way.map((x, i) => `<li><button type="button" data-a="w${i}" class="${SKY[x.k].wet || ''}" style="--sky:color-mix(in srgb, ${SKY[x.k].c}, var(--surface))" aria-pressed="${i === pick}" aria-label="${x.t}, ${x.where}: ${SKY[x.k].say}, ${deg(x.c)}"><b>${i ? x.t : 'Now'}</b>${svg(SKY[x.k].d)}<strong>${deg(x.c)}</strong><span>${x.where}</span></button></li>`).join(''));
+  }
+  function say() { const n = now(); hf.announce(`${n.title}. ${off ? 'No signal. Forecast from 14:05' : n.text}`); }
+  function choose(i) { pick = i === pick ? -1 : i; calm = pick < 0 ? 0 : 10000; draw(); if (pick >= 0) { const w = now().way[pick]; hf.announce(`${w.where}, ${w.t}: ${SKY[w.k].say}, ${deg(w.c)}`); } }
+  function act(k) {
+    if (k === 'go' && now().act && !off) { other = true; pick = -1; draw(); say(); }
+    else if (k === 'undo' && other) { other = false; pick = -1; draw(); hf.announce('Back to your old route'); }
+    else if (k === 'all') { const i = pick; choose(pick); if (knob) ring($('way').children[i]?.firstChild); }
+    else if (k === 'retry') { const g = ++gen, had = app.contains(document.activeElement); busy = true; draw(); setTimeout(() => { if (g !== gen) return; busy = off = false; way(); draw(); say(); if (had && knob) ring(app.querySelector('.is-main') || keys()[0]); }, 1200); }
+    else if (/^w\d$/.test(k)) choose(+k[1]);
+  }
+  function back() { if (pick >= 0) choose(pick); else if (other) act('undo'); }
+  app.addEventListener('click', (e) => { const k = e.target.closest('[data-a]')?.dataset.a; if (k && !busy) act(k); });
+  hf.on('voice', (t) => { const w = t.toLowerCase(), i = now().way.findIndex((x) => w.includes(x.where.toLowerCase())); if (i >= 0) { pick = -1; choose(i); } else if (/undo|old|back/.test(w)) back(); else if (/drier|other|take|round|avoid|yes/.test(w)) act('go'); else say(); });
+  /* A place you looked at gives way to the answer for the whole route again. */
+  setInterval(() => { if (!hf.paused && calm > 0 && (calm -= 500) <= 0 && pick >= 0) { if ($('way').contains(document.activeElement) && knob) { calm = 5000; return; } pick = -1; draw(); } }, 500);
+  const way = () => app.dispatchEvent(new CustomEvent('wor:now', { detail: off ? 'off' : trip }));
+  app.addEventListener('wor:show', (e) => { gen++; busy = false; off = e.detail === 'off'; trip = off ? 'rain' : e.detail; other = false; pick = -1; draw(); say(); });
+  draw();
+  if (hf.preview) { const loop = [() => {}, () => act('go'), () => {}, () => act('undo')]; let i = 0; setInterval(() => { if (!hf.paused) loop[i++ % 4](); }, 2200); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="ways" aria-label="Show another trip"><button type="button" data-k="rain" aria-pressed="true">Rain ahead</button><button type="button" data-k="dry" aria-pressed="false">Dry</button><button type="button" data-k="ice" aria-pressed="false">Ice ahead</button><button type="button" data-k="off" aria-pressed="false">No signal</button></nav>
+<script>(() => { const all = [...document.querySelectorAll('.ways button')], app = document.getElementById('wor'), on = (k) => all.forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === k)); all.forEach((b) => { b.onclick = () => { on(b.dataset.k); app.dispatchEvent(new CustomEvent('wor:show', { detail: b.dataset.k })); }; }); app.addEventListener('wor:now', (e) => on(e.detail)); })();</script>
+</body>
+</html>

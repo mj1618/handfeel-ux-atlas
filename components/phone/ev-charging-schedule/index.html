@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV charging schedule</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; }
+  /* Only for this demo: what the car and the prices are doing. */
+  .demo-set { position: fixed; z-index: 2; right: 16px; top: 46px; }
+  .demo-set select { height: 44px; padding: 0 10px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--text); font-size: 15px; cursor: pointer; }
+  html[data-preview] .demo-set { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .ecs { position: fixed; inset: 0; overflow-y: auto; padding: 48px 16px 28px; background: var(--bg); color: var(--text); font-size: 17px; line-height: 23px; font-variant-numeric: tabular-nums; scrollbar-width: none; } .ecs::-webkit-scrollbar { display: none; }
+  .ecs button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  .ecs-car { margin: 0 4px; min-height: 40px; padding: 8px 150px 0 0; color: var(--text-muted); }
+  .ecs h1 { margin: 14px 4px 2px; font-size: 38px; line-height: 44px; font-weight: 730; letter-spacing: -.03em; } .ecs h1.is-short { color: var(--warn); }
+  .ecs-sub { min-height: 92px; margin: 0 4px; } .ecs-fix { display: inline-block; min-height: 44px !important; padding: 0 !important; color: var(--accent) !important; font-weight: 660 !important; text-decoration: underline !important; text-underline-offset: 4px; }
+
+  .ecs-chart { position: relative; margin: 0; } .ecs-chart svg { display: block; width: 100%; height: 190px; overflow: visible; }
+  .ecs-bar { fill: color-mix(in srgb, var(--text) 20%, var(--bg)); } .ecs-bar.is-sun { fill: color-mix(in srgb, var(--c4) 40%, var(--bg)); } .ecs-bar.is-on { fill: var(--accent); }
+  .ecs-axis { font: 13px var(--font-ui); fill: var(--text-muted); } .ecs-end { stroke: var(--text); stroke-width: 2; } .ecs-endt { font: 650 13px var(--font-ui); fill: var(--text); }
+  .ecs-key { display: flex; justify-content: space-between; gap: 10px; margin: 0 4px 4px; font-size: 14px; line-height: 20px; color: var(--text-muted); } .ecs-key span:first-child::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 7px; border-radius: 3px; background: var(--accent); vertical-align: -1px; }
+  /* The price limit: a line across the bars that a finger can pull. */
+  .ecs-limit { position: absolute; left: 0; right: 0; height: 44px; margin-top: -22px; cursor: ns-resize; touch-action: none; border-radius: 10px; } .ecs-limit::before { content: ""; position: absolute; left: 0; right: 0; top: 21px; border-top: 3px solid var(--text); }
+  .ecs-limit span { position: absolute; left: 0; top: 5px; padding: 0 12px; border-radius: 17px; background: var(--text); color: var(--bg); font-size: 16px; line-height: 34px; font-weight: 680; }
+
+  .ecs-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0 12px; } .ecs .ecs-ways button { min-height: 54px; padding: 6px 12px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-weight: 600; } .ecs .ecs-ways button:disabled { opacity: .45; cursor: default; } .ecs .ecs-ways [aria-checked=true] { box-shadow: inset 0 0 0 3px var(--accent); }
+  .ecs-set { border-radius: 20px; background: var(--surface); } .ecs-set > div { display: flex; align-items: center; min-height: 68px; padding: 8px 10px 8px 18px; } .ecs-set > div + div { border-top: 1px solid var(--border); } .ecs-set span { flex: 1; }
+  .ecs-set b { min-width: 78px; font-size: 22px; text-align: center; } .ecs .ecs-set button { width: 48px; height: 48px; border-radius: 50%; background: var(--surface-2); font-size: 26px; line-height: 46px; } .ecs .ecs-set button:disabled { opacity: .4; cursor: default; }
+</style>
+<main class="ecs" id="ecs"><p class="ecs-car" id="ecs-car"></p><h1 id="ecs-h"></h1><div class="ecs-sub" id="ecs-sub"></div><div class="ecs-chart" id="ecs-chart"></div><div class="ecs-ways" id="ecs-ways" role="radiogroup" aria-label="When to charge"></div><div class="ecs-set" id="ecs-set"></div></main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('ecs-' + i);
+  /* 48 half hours from 18:00 to 18:00. Prices in cents a kWh, spare sun in kW. */
+  const N = 48, PRICE = [38, 40, 42, 42, 41, 39, 36, 34, 31, 29, 27, 25, 23, 21, 19, 18, 16, 15, 14, 14, 15, 16, 18, 21, 26, 31, 35, 37, 36, 33, 30, 27, 25, 23, 22, 21, 21, 22, 23, 24, 26, 28, 30, 32, 34, 36, 37, 38];
+  const SUN = PRICE.map((_, i) => i < 30 || i > 45 ? 0 : +(5.6 * Math.sin((i - 29) / 17 * Math.PI)).toFixed(2)), BIG = 60, KW = 7.4, HAVE = 34;
+  const WAYS = { cheap: 'Cheapest hours', limit: 'Below a price', sun: 'Only spare sun', now: 'Charge now' };
+  const S = { way: 'cheap', ready: 26, goal: 80, limit: 20, state: 'in' };
+  const t = (i) => { const m = (18 * 60 + i * 30) % 1440; return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }, eur = (c) => `€${(c / 100).toFixed(2)}`;
+  function plan(way = S.way) {
+    const need = (S.goal - HAVE) / 100 * BIG, slot = KW / 2, on = Array(N).fill(0); let left = need;
+    const order = way === 'cheap' ? (S.state === 'none' ? [...PRICE.keys()].filter((i) => i < S.ready).sort((a, b) => Math.abs(a - 17) - Math.abs(b - 17)) : [...PRICE.keys()].filter((i) => i < S.ready).sort((a, b) => PRICE[a] - PRICE[b] || a - b))
+      : way === 'limit' ? [...PRICE.keys()].filter((i) => PRICE[i] <= S.limit) : [...PRICE.keys()];
+    for (const i of order) { if (left <= 1e-6) break; const k = Math.min(left, way === 'sun' ? (SUN[i] >= 1.4 ? SUN[i] / 2 : 0) : slot); on[i] = k; left -= k; }
+    const used = on.map((k, i) => k ? i : -1).filter((i) => i >= 0), got = need - left;
+    const runs = used.reduce((r, i) => { const l = r.at(-1); if (l && l[1] === i) l[1] = i + 1; else r.push([i, i + 1]); return r; }, []);
+    return { on, runs, got, full: left < .01, pct: Math.round(HAVE + got / BIG * 100), end: used.length ? used.at(-1) + 1 : 0, cost: on.reduce((s, k, i) => s + k * (way === 'sun' ? 0 : PRICE[i]), 0) };
+  }
+  const say = (r) => r.length > 2 ? `Charges in ${r.length} parts, ${t(r[0][0])} to ${t(r.at(-1)[1])}` : `Charges ${r.map(([a, b]) => `${t(a)} to ${t(b)}`).join(' and ')}`;
+  const H = 150, top = 14, y = (c) => top + H - c / 44 * H, fromY = (v) => (top + H - v) / H * 44;
+
+  let pull = false;
+  function draw(first) {
+    const p = plan(), now = plan('now'), none = S.state === 'none', out = S.state === 'out', w = S.way, sun = w === 'sun';
+    $('car').textContent = out ? `Not plugged in, ${HAVE} %` : w === 'now' ? `Charging, ${HAVE} %` : `Plugged in, ${HAVE} %`;
+    const goal = `${p.pct} % by ${w === 'cheap' ? t(S.ready) : t(p.end)}`;
+    $('h').textContent = !p.got ? 'Will not charge' : out ? (w === 'now' ? 'Plug in to charge' : p.runs[0][0] ? `Plug in by ${t(p.runs[0][0])}` : 'Plug in now') : goal; $('h').className = p.full ? '' : 'is-short';
+    const less = now.cost - p.cost, fix = (a, x) => `<button type="button" class="ecs-fix" data-a="${a}">${x}</button>`;
+    $('sub').innerHTML = `${out && p.got ? `Then it has ${goal}. ` : ''}` + (none && w === 'cheap' ? `Prices did not load. It charges at night, ${say(p.runs).slice(8)}.<br>${fix('retry', 'Load prices again')}`
+      : !p.got ? `No hour is below ${S.limit} ct.<br>${fix('cheap', 'Use the cheapest hours')}`
+      : p.full ? `${say(p.runs)}<br><b>${sun ? 'Free, from your roof' : eur(p.cost)}</b>${w !== 'now' && less > 20 && !none ? `, ${eur(less)} less than now` : ''}`
+      : w === 'cheap' ? `Too short for ${S.goal} %. That needs until ${t(Math.min(N, now.end))}.<br>${fix('later', `Ready by ${t(Math.min(N, now.end))} instead`)}`
+      : `${sun ? 'The sun is not enough' : `Too few hours below ${S.limit} ct`} for ${S.goal} %.<br>${fix('cheap', 'Use the cheapest hours')}`);
+
+    const X = (i) => i * 358 / N, top2 = sun ? 7.4 : 44, vals = sun ? SUN : PRICE, B = top + H;
+    $('chart').hidden = false;
+    $('chart').innerHTML = `<div class="ecs-key"><span>Charging</span><span>${none && !sun ? 'Usual night hours' : sun ? 'Spare sun, up to 5.6 kW' : 'Price, 14 to 42 ct a kWh'}</span></div><svg viewBox="0 0 358 190" role="img" aria-label="${p.got ? say(p.runs) : 'No charging'}">${vals.map((v, i) => { const h = none && !sun ? (p.on[i] ? 90 : 30) : Math.max(2, v / top2 * H); return `<rect class="ecs-bar${p.on[i] ? ' is-on' : sun ? ' is-sun' : ''}" x="${(X(i) + .8).toFixed(1)}" y="${(B - h).toFixed(1)}" width="5.900" height="${h.toFixed(1)}" rx="1.500"/>`; }).join('')}
+      ${[0, 12, 24, 36].map((i) => `<text class="ecs-axis" x="${X(i)}" y="${B + 19}">${t(i)}</text>`).join('')}${w === 'cheap' ? `<path class="ecs-end" d="M${X(S.ready)} 0V${B}"/><text class="ecs-endt" x="${X(S.ready) + (S.ready > 36 ? -6 : 6)}" y="10" text-anchor="${S.ready > 36 ? 'end' : 'start'}">Ready ${t(S.ready)}</text>` : ''}</svg>${w === 'limit' && !none ? `<div class="ecs-limit" role="slider" tabindex="0" aria-label="Highest price" aria-orientation="vertical" aria-valuemin="12" aria-valuemax="42" aria-valuenow="${S.limit}" aria-valuetext="${S.limit} cents" style="top:${y(S.limit) + 24}px"><span>${S.limit} ct</span></div>` : ''}`;
+
+    $('ways').innerHTML = Object.entries(WAYS).map(([k, n]) => `<button type="button" role="radio" data-w="${k}" aria-checked="${k === w}" tabindex="${k === w ? 0 : -1}"${none && k === 'limit' ? ' disabled' : ''}>${n}</button>`).join('');
+    const step = (k, name, val, lo, hi) => `<div role="group" aria-label="${name}"><span>${name}</span><button type="button" data-s="${k}" data-d="-1" aria-label="${name}: less"${lo ? ' disabled' : ''}>−</button><b>${val}</b><button type="button" data-s="${k}" data-d="1" aria-label="${name}: more"${hi ? ' disabled' : ''}>+</button></div>`;
+    $('set').innerHTML = (w === 'cheap' ? step('ready', 'Ready by', t(S.ready), S.ready <= 4, S.ready >= N - 1) : w === 'limit' ? step('limit', 'Highest price', `${S.limit} ct`, S.limit <= 12, S.limit >= 42) : '') + step('goal', 'Charge to', `${S.goal} %`, S.goal <= 40, S.goal >= 100);
+    if (!first) { clearTimeout(draw.say); draw.say = setTimeout(() => hf.announce(`${$('h').textContent}. ${p.got ? say(p.runs) : ''}`), 500); }
+  }
+  const keep = (sel) => $('h').parentElement.querySelector(sel)?.focus({ preventScroll: true });
+  function set(k, d) { if (k === 'ready') S.ready = Math.max(4, Math.min(N - 1, S.ready + d)); if (k === 'goal') S.goal = Math.max(40, Math.min(100, S.goal + d * 5)); if (k === 'limit') S.limit = Math.max(12, Math.min(42, S.limit + d)); draw(); }
+  $('h').parentElement.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const { a, w, s, d } = b.dataset;
+    if (w) { S.way = w; draw(); keep(`[data-w=${w}]`); } else if (s) { set(s, +d); keep(`[data-s=${s}][data-d="${d}"]:not(:disabled)`); }
+    else if (a === 'cheap') { S.way = 'cheap'; draw(); keep('[data-w=cheap]'); } else if (a === 'later') { S.ready = Math.min(N - 1, plan('now').end); draw(); keep('[data-s=ready]'); }
+    else if (a === 'retry') { b.textContent = 'Loading…'; setTimeout(() => { S.state = 'in'; const q = document.querySelector('.demo-set select'); if (q) q.value = 'in'; draw(); hf.announce('Prices loaded'); }, 1200); }
+  });
+  $('ways').addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const k = Object.keys(WAYS); do S.way = k[(k.indexOf(S.way) + d + 4) % 4]; while (S.state === 'none' && S.way === 'limit'); draw(); keep(`[data-w=${S.way}]`); });
+  $('chart').addEventListener('keydown', (e) => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 5, PageDown: -5 }[e.key]; if (d && e.target.matches('.ecs-limit')) { e.preventDefault(); set('limit', d); keep('.ecs-limit'); } });
+  /* The line is drawn anew while it moves, so the chart holds the finger. */
+  $('chart').addEventListener('pointerdown', (e) => { if (!e.target.closest('.ecs-limit')) return; e.preventDefault(); pull = S.limit; $('chart').setPointerCapture(e.pointerId); keep('.ecs-limit'); });
+  $('chart').addEventListener('pointermove', (e) => { if (pull === false) return; const v = Math.round(Math.max(12, Math.min(42, fromY(e.clientY - $('chart').getBoundingClientRect().top - 24)))); if (v !== S.limit) { S.limit = v; draw(); } });
+  $('chart').addEventListener('pointerup', () => { if (pull !== false) { pull = false; keep('.ecs-limit'); } }); $('chart').addEventListener('pointercancel', () => { if (pull !== false) { S.limit = pull; pull = false; draw(); } });
+  document.addEventListener('change', (e) => { if (e.target.closest('.demo-set')) { S.state = e.target.value; if (S.state === 'none') S.way = 'cheap'; draw(); } });
+  if (hf.preview) { const seq = ['cheap', 'limit', 'sun']; let i = 0; setInterval(() => { if (!hf.paused) { S.way = seq[++i % 3]; draw(true); } }, 2800); }
+  draw(true);
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="demo-set"><select aria-label="Show"><option value="in">Plugged in</option><option value="out">Not plugged in</option><option value="none">No prices</option></select></div>
+</body>
+</html>

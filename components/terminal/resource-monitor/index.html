@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What this computer is doing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; }
+  body:has(.size) .rsm { height: calc(100% - 40px); }
+  .size { position: fixed; right: 12px; bottom: 8px; display: flex; gap: 4px; font-size: 13px; }
+  .size button { min-height: 28px; padding: 0 9px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); cursor: pointer; }
+  .size button[aria-pressed=true] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+  @media (max-width: 620px) { .size { display: none; } body:has(.size) .rsm { height: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .rsm { container-type: inline-size; display: flex; flex-direction: column; width: 100%; height: 100%; padding: 14px 16px 6px; background: var(--bg); color: var(--text); font: 15px/23px var(--font-mono); font-variant-ligatures: none; }
+  .rsm-top { flex: none; min-height: 23px; margin: 0 0 12px; font-size: 18px; line-height: 26px; font-weight: 700; }
+  .rsm .hot { color: var(--bad); } .rsm .warm { color: var(--warn); } .rsm .ok { color: var(--good); } .rsm i { color: var(--text-muted); font-style: normal; }
+  .rsm-boxes { display: grid; flex: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .rsm-box { min-width: 0; padding: 6px 10px 8px; border: 1px solid var(--text-muted); border-radius: 5px; background: none; font: inherit; text-align: left; cursor: pointer; }
+  .rsm-box:hover { background: var(--surface); } .rsm-box[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .rsm-box span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rsm-box b { color: var(--accent); } .rsm-box strong { font-size: 20px; line-height: 28px; }
+  .rsm-g { height: 45px; color: var(--text-muted); line-height: 14px; font-size: 13px; letter-spacing: 0; white-space: pre !important; text-overflow: clip !important; }
+  .rsm-bar { display: none !important; }
+  .rsm-head, .rsm-r { display: grid; grid-template-columns: minmax(0, 1fr) 11ch 11ch 12ch 11ch; padding: 0 10px; white-space: pre; } .rsm-head > *, .rsm-r > * { overflow: hidden; text-overflow: ellipsis; text-align: right; } .rsm-head > :first-child, .rsm-r > :first-child { text-align: left; }
+  .rsm-head { flex: none; margin-top: 12px; color: var(--text-muted); } .rsm-head .by { color: var(--accent); font-weight: 700; }
+  .rsm-list { flex: 1; min-height: 0; overflow-y: auto; outline: 0; scrollbar-width: thin; } .rsm-r { cursor: pointer; } .rsm-r:hover { background: var(--surface); }
+  .rsm-r.cur, .rsm-r.cur * { background: var(--accent); color: var(--on-accent); } .rsm-list p { margin: 8px 10px; }
+  .rsm-foot { display: flex; flex: none; flex-wrap: wrap; gap: 0 20px; min-height: 33px; padding: 6px 10px 0; } .rsm-foot button { padding: 0; border: 0; background: none; font: inherit; white-space: nowrap; cursor: pointer; } .rsm-foot button:hover { text-decoration: underline; } .rsm-foot button b, .rsm-foot label { color: var(--accent); font-weight: 700; }
+  .rsm-foot input { flex: 1; min-width: 60px; max-width: 260px; height: 24px; margin-left: -10px; padding: 0; border: 0; outline: 0; background: none; font: inherit; caret-shape: block; }
+  @container (max-width: 800px) { .rsm-boxes { grid-template-columns: 1fr 1fr; } .rsm-g { height: 30px; } .rsm-g em:first-child { display: none; } }
+  @container (max-width: 560px) {
+    .rsm-top { font-size: 16px; } .rsm-boxes { grid-template-columns: 1fr; gap: 0; } .rsm-g { display: none !important; }
+    .rsm-box { display: flex; gap: 1ch; align-items: center; min-height: 40px; padding: 0 8px; border-color: transparent; } .rsm-box > :first-child { flex: 0 0 13ch; } .rsm-box strong { flex: 1; font-size: inherit; text-align: right; white-space: nowrap; } .rsm-box > .rsm-bar { display: block !important; flex: 1 1 60px; color: var(--accent); text-overflow: clip; } .rsm-box > .rsm-sub { display: none; }
+    .rsm-head, .rsm-r { grid-template-columns: minmax(0, 1fr) 11ch; } .rsm-head > :not(:first-child):not(.by), .rsm-r > :not(:first-child):not(.by) { display: none; }
+  }
+  .rsm-g em { display: block; height: 14px; font-style: normal; } .rsm-box[aria-pressed=true] .rsm-g { color: var(--accent); }
+</style>
+<main class="rsm" id="rsm">
+  <h1 class="rsm-top" id="rsmt"></h1>
+  <div class="rsm-boxes" id="rsmb" role="group" aria-label="Sort the programs by"></div>
+  <div class="rsm-head" id="rsmh"></div>
+  <div class="rsm-list" id="rsml" role="listbox" aria-label="Programs" tabindex="0"></div>
+  <div class="rsm-foot" id="rsmf"></div>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), app = $('rsm'), list = $('rsml'), esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  /* name, processor %, memory MB, network KB/s, disk KB/s, system */
+  const P = [['video-export', 71, 2100, 0, 9200], ['browser', 8, 2300, 220, 160], ['photo-backup', 4, 380, 4300, 2600], ['chat', 1.6, 890, 14, 0], ['mail', .8, 460, 6, 20], ['database', 2.2, 1250, 0, 740], ['music-player', 1.1, 310, 42, 0], ['calendar', .2, 210, 1, 0], ['notes', .1, 180, 0, 4], ['system-core', 1.9, 1400, 0, 60, 1], ['screen-drawing', 2.4, 520, 0, 0, 1], ['wifi-service', .3, 40, 3, 0, 1],
+    ['automatic-software-update-checker-for-all-installed-programs', .1, 95, 2, 0]].map(([name, cpu, mem, net, disk, sys]) => ({ name, base: [cpu, mem, net, disk], now: [cpu, mem, net, disk], sys }));
+  const SMALL = 'keyboard,printer,sound,clock,fonts,search-index,clipboard,login,bluetooth,battery,camera,time-sync,file-sync,spell-check'.split(',');
+  for (let i = 0; i < 168; i++) { const b = [0, 3 + (i * 37) % 9, 0, 0]; P.push({ name: `${SMALL[i % 14]}-helper${i < 14 ? '' : '-' + (Math.floor(i / 14) + 1)}`, base: b, now: [...b], sys: 1 }); }
+  const TOTAL = 16384, NAMES = ['Processor', 'Memory', 'Network', 'Disk'], data = (k) => k >= 1000 ? `${(k / 1000).toFixed(1)} MB/s` : k >= 1 ? `${Math.round(k)} KB/s` : '-';
+  const show = [(v) => v >= .05 ? `${v.toFixed(1)} %` : '-', (v) => v >= 1000 ? `${(v / 1024).toFixed(1)} GB` : `${Math.round(v)} MB`, data, data];
+  let by = 0, sel = P[0], order = [], held = false, find = null, ask = null, msg = null, mt, touched = 0, ready = false; const past = [[], [], [], []];
+  const sum = (k) => P.reduce((s, p) => s + p.now[k], 0), level = (k) => k === 0 ? Math.min(100, sum(0)) : k === 1 ? sum(1) / TOTAL * 100 : sum(k) / (k === 2 ? 95 : 330);
+  function measure() { P.forEach((p) => { p.now = p.base.map((b, k) => k === 1 ? b * (1 + (Math.random() - .5) * .01) : b * (.82 + Math.random() * .36)); }); past.forEach((h, k) => { h.push(level(k)); if (h.length > 120) h.shift(); }); }
+  /* Three lines of eighth blocks: the tallest line first. */
+  function graph(h, w) { const v = h.slice(-w), pad = ' '.repeat(Math.max(0, w - v.length)); return [2, 1, 0].map((r) => `<em>${pad}${v.map((x) => ' ▁▂▃▄▅▆▇█'[Math.max(r ? 0 : 1, Math.min(8, Math.round(x / 100 * 24) - r * 8))]).join('')}</em>`).join(''); }
+  function sort() { const q = (find || '').toLowerCase(); order = P.filter((p) => p.name.includes(q)).sort((a, b) => b.now[by] - a.now[by] || b.now[1] - a.now[1]); if (!order.includes(sel)) sel = order[0] || null; }
+  function headline() {
+    const cpu = level(0), top = [...P].sort((a, b) => b.now[0] - a.now[0])[0], mem = level(1);
+    return cpu > 75 ? `The processor is <span class="hot">nearly full</span>. ${top.name} uses most of it.` : mem > 90 ? 'The memory is <span class="hot">nearly full</span>.' : '<span class="ok">Everything is fine.</span> There is room for more.';
+  }
+  function draw() {
+    if (!ready) { $('rsmt').innerHTML = '<i>Measuring ...</i>'; } else { const h = headline(); if ($('rsmt').innerHTML !== h) $('rsmt').innerHTML = h; }
+    const wide = $('rsmb').firstChild?.clientWidth || 210, w = Math.max(8, Math.floor((wide - 22) / 7.85)), last = (k) => past[k].at(-1) || 0, tone = (v) => v > 85 ? 'hot' : v > 70 ? 'warm' : '';
+    const val = [`${Math.round(last(0))} %`, `${(sum(1) / 1024).toFixed(1)} GB`, data(sum(2)), data(sum(3))], sub = ['of 8 cores', 'of 16 GB', 'in and out', 'read and written'];
+    if (!$('rsmb').children.length) $('rsmb').innerHTML = NAMES.map((n, k) => `<button type="button" class="rsm-box" data-by="${k}"><span><b>${k + 1}</b> ${n}</span><strong></strong><span class="rsm-g" aria-hidden="true"></span><span class="rsm-bar" aria-hidden="true"></span><span class="rsm-sub"><i>${sub[k]}</i></span></button>`).join('');
+    [...$('rsmb').children].forEach((b, k) => { b.setAttribute('aria-pressed', k === by); const [, v, g, bar] = b.children; v.textContent = ready ? val[k] : '-'; v.className = k < 2 && ready ? tone(last(k)) : ''; g.innerHTML = ready ? graph(past[k], w) : ''; const f = Math.round(Math.min(100, last(k)) / 10); bar.innerHTML = ready ? '█'.repeat(f) + `<i>${'░'.repeat(10 - f)}</i>` : ''; });
+    $('rsmh').innerHTML = `<span>${find ? `Programs with "${esc(find)}": ${order.length}` : `${P.length} programs`}${held ? ' <span class="warm">paused</span>' : ''}</span>` + NAMES.map((n, k) => `<span class="${k === by ? 'by' : ''}">${n}${k === by ? ' ↓' : ''}</span>`).join('');
+    const top = list.scrollTop; list.innerHTML = !ready ? '' : order.length ? order.map((p, i) => `<div class="rsm-r${p === sel ? ' cur' : ''}" role="option" id="rsm-${i}" aria-selected="${p === sel}" data-i="${i}"><span title="${esc(p.name)}">${esc(p.name)}${p.end ? ' <i>stopping</i>' : ''}</span>${p.now.map((v, k) => `<span class="${k === by ? 'by' : ''}">${show[k](v)}</span>`).join('')}</div>`).join('') : `<p>No program is called "${esc(find)}". Esc shows all of them.</p>`; list.scrollTop = top;
+    list.setAttribute('aria-activedescendant', sel ? `rsm-${order.indexOf(sel)}` : ''); foot();
+  }
+  function foot() {
+    if ($('rsmq')) return; const b = (k, c, t) => `<button type="button" data-key="${k}"><b>${c}</b> ${t}</button>`;
+    $('rsmf').innerHTML = ask ? `<span class="warm">Stop ${esc(short(ask.name))}? What is not saved in it is lost.</span>${b('y', 'y', 'stop it')}${b('Escape', 'Esc', 'leave it')}` : msg ? `<span class="${msg.bad ? 'hot' : 'ok'}">${esc(msg.t)}</span>${msg.force ? b('X', 'X', 'force it') : ''}` : b('x', 'x', `stop ${sel ? esc(short(sel.name)) : ''}`) + b('/', '/', 'find') + b(' ', 'Space', held ? 'go on' : 'pause') + (find ? b('Escape', 'Esc', 'show all') : '');
+  }
+  const short = (n) => n.length > 24 ? n.slice(0, 23) + '…' : n;
+  function say(t, bad, force) { msg = { t, bad, force }; foot(); hf.announce(t); clearTimeout(mt); mt = setTimeout(() => { msg = null; foot(); }, force ? 12000 : 4500); }
+  function keep() { const c = list.querySelector('.cur'); if (!c) return; const p = list.getBoundingClientRect(), q = c.getBoundingClientRect(); if (q.bottom > p.bottom) list.scrollTop += q.bottom - p.bottom; if (q.top < p.top) list.scrollTop += q.top - p.top; }
+  function step(d) { if (!order.length) return; touched = Date.now(); sel = order[Math.max(0, Math.min(order.length - 1, order.indexOf(sel) + d))]; draw(); keep(); hf.announce(`${sel.name}, ${NAMES[by]} ${show[by](sel.now[by])}`); }
+  function rank(k) { by = k; sort(); sel = order[0] || null; draw(); list.scrollTop = 0; if (sel) hf.announce(`Most ${NAMES[k].toLowerCase()} first: ${sel.name}`); }
+  function gone(p) { P.splice(P.indexOf(p), 1); const i = order.indexOf(p); sort(); if (sel === p || !sel) sel = order[Math.min(i, order.length - 1)] || null; measure(); draw(); say(`${p.name} has stopped.`); }
+  function stop() { if (!sel) return; if (sel.sys) return say(`${short(sel.name)} belongs to the system. It cannot be stopped here.`, true); if (sel.end) return; ask = sel; foot(); hf.announce(`Stop ${sel.name}? What is not saved in it is lost. y stops it, Escape leaves it.`); }
+  function yes(force) { const p = ask || msg?.force; ask = null; msg = null; if (!p || !P.includes(p)) return foot(); p.end = true; draw(); setTimeout(() => { if (p.name === 'photo-backup' && !force) { p.end = false; draw(); return say('photo-backup did not stop.', true, p); } gone(p); }, 900); }
+  function search() { $('rsmf').innerHTML = '<label for="rsmq">/</label><input id="rsmq" autocomplete="off" spellcheck="false" aria-label="Find a program"><i>Enter keeps it, Esc shows all</i>'; const q = $('rsmq'); q.value = find || ''; q.focus({ preventScroll: true }); q.oninput = () => { find = q.value.trim(); sort(); sel = order[0] || null; draw(); }; q.onblur = () => { if (q.isConnected) endSearch(); }; }
+  function endSearch(clear) { const q = $('rsmq'); if (clear) find = null; if (q) { q.onblur = null; q.remove(); } sort(); draw(); if (!hf.preview) list.focus({ preventScroll: true }); }
+  const KEY = { ArrowDown: () => step(1), j: () => step(1), ArrowUp: () => step(-1), k: () => step(-1), PageDown: () => step(10), PageUp: () => step(-10), Home: () => step(-999), End: () => step(999), 1: () => rank(0), 2: () => rank(1), 3: () => rank(2), 4: () => rank(3), x: stop, Delete: stop, X: () => yes(true), '/': search, ' ': () => { held = !held; draw(); hf.announce(held ? 'Paused' : 'Going on'); }, Escape: () => { ask = null; msg = null; if (find) endSearch(true); else foot(); } };
+  function press(k) { if (ask) { if (k === 'y' || k === 'Y') return yes(); if (/^(Shift|CapsLock)$/.test(k)) return; ask = null; return say(`Nothing was stopped.`); } const f = KEY[k]; if (!f) return; if (msg && k !== 'X') msg = null; f(); }
+  addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('.size')) return; if (e.target.id === 'rsmq') { if (e.key === 'Enter') { e.preventDefault(); endSearch(); } if (e.key === 'Escape') { e.preventDefault(); endSearch(true); } return; } if (e.key === 'Tab' || e.target.matches?.('button') && (e.key === 'Enter' || e.key === ' ')) return; if (!ask && !KEY[e.key]) return; if (e.repeat && !/^(Arrow|Page|j$|k$)/.test(e.key)) return e.preventDefault(); e.preventDefault(); press(e.key); });
+  app.addEventListener('click', (e) => { const b = e.target.closest('[data-by]'), k = e.target.closest('[data-key]'), r = e.target.closest('[data-i]'); if (k) { press(k.dataset.key); } else if (b) rank(+b.dataset.by); else if (r) { if (ask) { ask = null; } touched = Date.now(); sel = order[+r.dataset.i]; draw(); } if ((r || k && k.dataset.key !== '/') && !hf.preview) list.focus({ preventScroll: true }); });
+  /* The order waits while somebody is moving in the list, so that the row under the finger does not jump away. */
+  function tick() { if (hf.paused || held) return; measure(); if (Date.now() - touched > 3000 && !ask) sort(); ready = true; draw(); }
+  if (hf.preview) { P[0].base[0] = 71; for (let i = 0; i < 60; i++) { P[0].base[0] = i < 48 ? 4 : 71; measure(); } P[0].base[0] = 71; ready = true; sort(); let n = 0; if (!hf.reducedMotion) setInterval(() => { if (!hf.paused) rank(++n % 4); }, 4000); }
+  else { P[0].base[0] = 4; for (let i = 0; i < 60; i++) measure(); P[0].base[0] = 71; for (let i = 0; i < 11; i++) measure(); sort(); setTimeout(() => { ready = true; draw(); }, 700); list.focus({ preventScroll: true }); }
+  draw(); setInterval(tick, 1200); new ResizeObserver(() => { draw(); keep(); }).observe(app);
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="size" role="group" aria-label="Window width"><button type="button" data-w="100%" aria-pressed="true">Wide</button><button type="button" data-w="740px" aria-pressed="false">Medium</button><button type="button" data-w="460px" aria-pressed="false">Narrow</button></div>
+<script>
+  const size = document.querySelector('.size'); if (hf.preview) size.remove(); else size.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; document.getElementById('rsm').style.width = b.dataset.w; size.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); if (e.detail) document.getElementById('rsml').focus({ preventScroll: true }); });
+</script>
+</body>
+</html>

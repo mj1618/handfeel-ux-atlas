@@ -210,7 +210,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Withdraw from a contract `contract-withdrawal` | flow | 24 | built | `withdraw-after-sending` | 1 of 2 | Undo an online order or contract within the legal time |
 | Personal data request `data-rights-request` | flow | 24 | reviewed | `privacy-choices` | 2 of 3 | Ask to see, correct or delete personal data |
 | Try it with a demo account `demo-sign-in` | flow | 24 | reviewed | `sign-in` `first-run` | 2 of 3 | Look at a real product without signing up |
-| New device set-up `device-setup-assistant` | flow | 24 | mapped |  | 0 of 4 | Language, network, account and choices when a device is first switched on |
+| New device set-up `device-setup-assistant` | flow | 24 | built | `device-setup-assistant` | 0 of 5 | Language, network, account and choices when a device is first switched on |
 | NFC tap prompt `nfc-tap-prompt` | component | 24 | built | `field-helpers` | 1 of 1 | Hold the phone near a tag |
 | This or that question `pairwise-question` | component | 24 | built | `ratings` | 1 of 7 | Show two at a time to find out what people prefer |
 | Passport and travel paper details `passport-details` | flow | 24 | built | `traveller-details` | 2 of 4 | Enter number, dates and nationality of a travel paper |

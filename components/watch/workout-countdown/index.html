@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workout countdown</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .wcd { position: fixed; inset: 0; overflow: hidden; background: var(--bg); color: var(--text); font: 16px/1.2 var(--font-ui); text-align: center; user-select: none; -webkit-user-select: none; touch-action: manipulation; font-variant-numeric: tabular-nums; }
+  .wcd [hidden] { display: none !important; } .wcd section { position: absolute; inset: 0; } .wcd svg { display: block; }
+  .wcd button { border: 0; margin: 0; padding: 0; background: none; font: inherit; color: inherit; cursor: pointer; } .wcd button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .wcd h1 { position: absolute; left: 0; right: 0; top: 12px; margin: 0; font-size: 20px; line-height: 24px; }
+  .wcd .wcd-go { position: absolute; left: 50%; top: 45px; width: 132px; height: 132px; margin-left: -66px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 32px; font-weight: 800; } .wcd .wcd-go:focus-visible { outline-color: var(--on-accent); outline-offset: -8px; } .wcd .wcd-go:active { transform: scale(.96); }
+  .wcd-opt { position: absolute; left: 9px; right: 9px; bottom: 8px; display: flex; gap: 7px; } .wcd-opt button { flex: 1; height: 50px; border-radius: 18px; background: var(--surface-2); font-size: 16px; line-height: 19px; font-weight: 700; } .wcd-opt small { display: block; font-size: 13px; line-height: 16px; font-weight: 500; color: var(--text-muted); }
+
+  /* the count: the whole face is one button that means now */
+  .wcd-run { background: var(--accent); color: var(--on-accent); }
+  .wcd .wcd-now { position: absolute; inset: 0; width: 100%; } .wcd .wcd-now:focus-visible { outline-color: var(--on-accent); outline-offset: -6px; border-radius: 30px; }
+  .wcd-ring { position: absolute; left: 50%; top: 14px; width: 176px; height: 176px; margin-left: -88px; transform: rotate(-90deg); fill: none; stroke: currentColor; stroke-width: 9; stroke-linecap: round; } .wcd-ring :first-child { opacity: .28; }
+  .wcd-n { position: absolute; left: 0; right: 0; top: 14px; font-size: 122px; line-height: 176px; font-weight: 800; letter-spacing: -.04em; } .wcd-n.two { font-size: 98px; text-indent: -.12em; } .wcd-n.pop { animation: wcd-pop .35s var(--ease-out); } .wcd-n.go { font-size: 74px; }
+  @keyframes wcd-pop { from { transform: scale(1.35); opacity: .2; } }
+  .wcd-tip { position: absolute; left: 0; right: 0; bottom: 16px; font-size: 18px; line-height: 22px; font-weight: 700; }
+  .wcd .wcd-x { position: absolute; left: 2px; top: 2px; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; } .wcd .wcd-x:focus-visible { outline-color: var(--on-accent); }
+
+  .wcd-rec .wcd-dot { position: absolute; left: 0; right: 0; top: 14px; font-size: 16px; line-height: 20px; font-weight: 700; color: var(--good); } .wcd-t { position: absolute; left: 0; right: 0; top: 46px; font-size: 62px; line-height: 66px; font-weight: 750; letter-spacing: -.03em; } .wcd-km { position: absolute; left: 0; right: 0; top: 122px; font-size: 32px; line-height: 36px; font-weight: 700; } .wcd-km small { font-size: 18px; font-weight: 600; color: var(--text-muted); }
+  .wcd .wcd-end { position: absolute; left: 12px; right: 12px; bottom: 9px; height: 50px; border-radius: 25px; background: var(--surface-2); font-size: 18px; font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { .wcd-n.pop { animation: none; } }
+</style>
+<main class="wcd" id="wcd">
+  <section class="wcd-set"><h1>Outdoor run</h1><button class="wcd-go">Start</button>
+    <div class="wcd-opt"><button data-o="long"></button><button data-o="voice" aria-pressed="false"></button></div></section>
+  <section class="wcd-run" hidden>
+    <svg class="wcd-ring" viewBox="0 0 176 176" aria-hidden="true"><circle cx="88" cy="88" r="83"/><circle class="part" cx="88" cy="88" r="83" pathLength="100"/></svg>
+    <div class="wcd-n" aria-hidden="true"></div><div class="wcd-tip" aria-hidden="true">Tap to start now</div>
+    <button class="wcd-now" aria-label="Start now"></button>
+    <button class="wcd-x" aria-label="Cancel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </section>
+  <section class="wcd-rec" hidden><div class="wcd-dot">Recording</div><div class="wcd-t"></div><div class="wcd-km"></div><button class="wcd-end">End run</button></section>
+</main>
+<script>
+(() => {
+  const root = document.getElementById('wcd'), q = (s) => root.querySelector(s), S = { set: q('.wcd-set'), run: q('.wcd-run'), rec: q('.wcd-rec') }, num = q('.wcd-n'), part = q('.part');
+  const LONG = [3, 5, 10, 0]; let long = 3, voice = false, at = 'set', t0 = 0, last = -1, lost = 0, keys = false, sum = 0;
+  const say = (w) => { if (hf.preview) return; hf.announce(w); if (!voice || !window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en'; u.rate = 1.2; speechSynthesis.speak(u); };
+  const buzz = (p) => { if (!hf.preview && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(p); };
+  function show(s, f) { at = s; for (const k in S) S[k].hidden = k !== s; if (keys && f && !hf.preview) q(f).focus({ preventScroll: true }); }
+  function opts() {
+    q('[data-o=long]').innerHTML = `<small>Count</small>${long ? `${long} sec` : 'Off'}`; const v = q('[data-o=voice]'); v.innerHTML = `<small>Voice</small>${voice ? 'On' : 'Off'}`; v.setAttribute('aria-pressed', voice);
+  }
+  function pop(text, cls = '') { num.className = 'wcd-n ' + cls; num.textContent = text; void num.offsetWidth; num.classList.add('pop'); }
+  function start() { if (!long) return record(); t0 = performance.now(); last = -1; lost = 0; show('run', '.wcd-now'); q('.wcd-tip').style.visibility = ''; tick(); requestAnimationFrame(tick); }
+  /* Recording begins at the moment of zero. "Go" is only laid over its first half second. */
+  function record() { t0 = performance.now(); lost = 0; last = -1; say('Go'); buzz(500); if (long) { at = 'go'; part.style.strokeDasharray = '0 200'; part.style.opacity = 0; q('.wcd-tip').style.visibility = 'hidden'; pop('Go', 'go'); } else show('rec', '.wcd-end'); requestAnimationFrame(tick); }
+  function cancel() { show('set', '.wcd-go'); if (window.speechSynthesis) speechSynthesis.cancel(); hf.announce('Cancelled. Nothing was recorded'); }
+  function tick() {
+    const s = (performance.now() - t0 - lost) / 1000;
+    if (at === 'run') {
+      const n = Math.ceil(long - s); if (n <= 0) return record();
+      if (n !== last) { last = n; pop(n, n > 9 ? 'two' : ''); if (n <= 3 || n === long) say(String(n)); buzz(n <= 3 ? 90 : 30); }
+      part.style.opacity = 1; part.style.strokeDasharray = `${Math.max(.01, 100 - s / long * 100)} 200`;
+    } else if (at === 'go' && s > .6) { if (hf.preview) return start(); show('rec', '.wcd-end'); }
+    if (at === 'rec') { q('.wcd-t').textContent = `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`; q('.wcd-km').innerHTML = `${(s * .0029).toFixed(2)} <small>km</small>`; }
+    if (at !== 'set' && !hf.paused) requestAnimationFrame(tick);
+  }
+  let away = 0; hf.on('pause', () => { away = performance.now(); }); hf.on('resume', () => { if (at === 'run') lost += performance.now() - away; if (at !== 'set') requestAnimationFrame(tick); });
+  const pick = (d) => { if (at !== 'set') return; long = LONG[(LONG.indexOf(long) + d + 4) % 4]; opts(); hf.announce(long ? `Count ${long} seconds` : 'No count'); };
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.o === 'long') pick(1); else if (b.dataset.o) { voice = !voice; opts(); say(voice ? 'Voice on' : 'Voice off'); }
+    else if (b.matches('.wcd-go')) start(); else if (b.matches('.wcd-now')) { if (at === 'run') record(); } else if (b.matches('.wcd-x')) cancel(); else { show('set', '.wcd-go'); hf.announce('Run ended'); }
+  });
+  addEventListener('pointerdown', () => { keys = false; }, true);
+  addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); sum = Math.sign(sum) === Math.sign(e.deltaY) ? sum + e.deltaY : e.deltaY; if (Math.abs(sum) >= 30) { pick(Math.sign(sum)); sum = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    keys = true; const v = { ArrowDown: 1, ArrowUp: -1 }[e.key], h = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (v) { e.preventDefault(); pick(v); } else if (h) { e.preventDefault(); const b = [...S[at === 'go' ? 'run' : at].querySelectorAll('button')], i = b.indexOf(document.activeElement); b[i < 0 ? 0 : (i + h + b.length) % b.length].focus({ preventScroll: true }); }
+    else if (e.key === 'Escape') { if (at === 'run' || at === 'go') cancel(); }
+    else if (e.key === 'Enter' && document.activeElement === document.body) { e.preventDefault(); if (at === 'set') start(); else if (at === 'run') record(); }
+  });
+  opts(); if (hf.preview) start();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel gauge</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: flex; background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { flex: 1; min-width: 0; min-height: 60px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); background: var(--surface); box-shadow: inset 0 4px var(--text); }
+  .ways button[data-l="1"] { border-left: 1px solid var(--border); }
+  .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .fug { flex: 1; min-height: 0; display: grid; grid-template-columns: 480px minmax(0, 1fr); align-items: center; gap: 20px 48px; padding: 24px 40px; overflow: hidden; background: var(--bg); color: var(--text); font: 24px/30px var(--font-ui); font-variant-numeric: tabular-nums; }
+  .fug.is-bar { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 34px; }
+  .fug svg { display: block; width: 100%; overflow: visible; }
+  .fug-tick { stroke: var(--text); stroke-width: 5; } .fug-tick.is-small { stroke: var(--text-muted); stroke-width: 3; }
+  .fug-track { fill: none; stroke: color-mix(in srgb, var(--text) 14%, var(--bg)); stroke-width: 14; }
+  .fug-reserve { fill: none; stroke: var(--bad); stroke-width: 14; }
+  .fug-needle { transform-origin: 240px 226px; transition: transform .7s var(--ease-out); }
+  .fug-needle path { fill: var(--accent-2); } .fug-hub { fill: var(--surface-2); stroke: var(--text); stroke-width: 4; }
+  .fug-letter { font: 750 38px var(--font-ui); fill: var(--text); text-anchor: middle; }
+  .fug-pump { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; color: var(--text); }
+  .fug.is-low .fug-pump { color: var(--warn); } .fug.is-out .fug-pump { color: var(--bad); }
+
+  .fug-segs { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px; font-size: 34px; font-weight: 750; }
+  .fug-segs div { display: flex; gap: 6px; height: 92px; }
+  .fug-segs i { flex: 3; border-radius: 6px; background: color-mix(in srgb, var(--text) 14%, var(--bg)); transition: background var(--dur-2); }
+  .fug-segs i.is-fine { flex: 1; } .fug-segs i.is-on { background: var(--text); }
+  .fug.is-low .fug-segs i.is-on { background: var(--warn); } .fug.is-out .fug-segs i.is-on { background: var(--bad); }
+
+  .fug-say { min-width: 0; } .fug.is-bar .fug-say { display: flex; align-items: center; justify-content: space-between; gap: 30px; min-height: 156px; }
+  .fug-km { margin: 0; font-size: 112px; line-height: 108px; font-weight: 720; letter-spacing: -.045em; white-space: nowrap; }
+  .fug-km small { margin-left: 10px; font-size: 42px; letter-spacing: 0; font-weight: 600; color: var(--text-muted); }
+  .fug-km.is-words { font-size: 62px; line-height: 70px; letter-spacing: -.03em; color: var(--bad); }
+  .fug-note { min-height: 164px; margin-top: 14px; } .fug.is-bar .fug-note { min-height: 0; margin: 0; }
+  .fug-side { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--text-muted); } .fug-side svg { flex: none; width: 34px; }
+  .fug-warn { margin: 0 0 14px; font-weight: 700; color: var(--warn); } .fug.is-out .fug-warn { color: var(--bad); }
+  .fug-warn small { display: block; font-size: 22px; font-weight: 400; color: var(--text-muted); }
+  .fug button { min-height: 76px; margin: 0; padding: 0 30px; border: 0; border-radius: 16px; background: var(--accent); color: var(--on-accent); font: 700 24px/28px var(--font-ui); cursor: pointer; touch-action: manipulation; }
+  .fug button.is-quiet { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 2px var(--border); }
+  .fug button:focus-visible { outline: 5px solid var(--accent); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .fug-needle, .fug-segs i { transition: none; } }
+  @media (max-width: 860px) { .fug { grid-template-columns: minmax(0, 1fr); overflow: auto; padding: 20px; } .fug-km { font-size: 72px; line-height: 76px; } .fug-km.is-words { font-size: 44px; line-height: 50px; } .fug.is-bar .fug-say { flex-wrap: wrap; } }
+</style>
+<main class="fug" id="fug" aria-label="Fuel"><div id="fug-pic" role="img"></div><div class="fug-say"><p class="fug-km" id="fug-km"></p><div class="fug-note" id="fug-note"></div></div></main>
+<script>
+(() => {
+  const app = document.getElementById('fug'), $ = (i) => document.getElementById('fug-' + i);
+  const TANK = 50, USE = 6.2, LOW = 7, S = { l: 33, look: 'dial', go: false };
+  const range = () => Math.floor(S.l / USE * 100 / 5) * 5;
+  const pump = '<path d="M3 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M2 21h13M6 7h5v4H6zM14 12h2a2 2 0 0 1 2 2v3a1.700 1.700 0 0 0 3.400 0V9L18 5.500"/>';
+  /* The dial: E on the left, F on the right, a needle over 120 degrees. */
+  const pt = (f, r) => { const a = (-150 + f * 120) * Math.PI / 180; return [240 + Math.cos(a) * r, 226 + Math.sin(a) * r].map((n) => n.toFixed(1)).join(' '); };
+  const dial = () => `<svg viewBox="0 0 480 300" aria-hidden="true"><path class="fug-track" d="M${pt(0, 196)}A196 196 0 0 1 ${pt(1, 196)}"/><path class="fug-reserve" d="M${pt(0, 196)}A196 196 0 0 1 ${pt(LOW / TANK, 196)}"/>
+    ${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => `<path class="fug-tick${k % 4 ? ' is-small' : ''}" d="M${pt(k / 8, 182)}L${pt(k / 8, k % 4 ? 164 : 150)}"/>`).join('')}
+    <text class="fug-letter" x="${pt(0, 122).split(' ')[0]}" y="184">E</text><text class="fug-letter" x="${pt(1, 122).split(' ')[0]}" y="184">F</text>
+    <g class="fug-needle" id="fug-needle"><path d="M234 226 238 48a2 2 0 0 1 4 0l4 178z"/></g><circle class="fug-hub" cx="240" cy="226" r="20"/>
+    <svg class="fug-pump" x="212" y="250" width="48" height="48" viewBox="0 0 24 24">${pump}</svg><path d="M270 264v20l15-10z" fill="var(--text)"/></svg>`;
+  /* The bar: three wide parts for the first three quarters, five fine ones for the last, where it matters. */
+  const parts = [...Array(5).keys()].map((k) => (k + .2) * TANK / 20).concat([13, 19, 25.5, 31.5, 38, 45]);
+  const bar = () => `<div class="fug-segs"><span>E</span><div>${parts.map((_, k) => `<i class="${k < 5 ? 'is-fine' : ''}"></i>`).join('')}</div><span>F</span></div>`;
+  let shown = '', noted = '', was = 'ok';
+  function draw() {
+    const km = range(), state = km < 15 ? 'out' : S.l <= LOW ? 'low' : 'ok';
+    app.className = `fug is-${S.look} is-${state}`;
+    if (shown !== S.look) { $('pic').innerHTML = S.look === 'dial' ? dial() : bar(); shown = S.look; }
+    if (S.look === 'dial') document.getElementById('fug-needle').style.transform = `rotate(${-60 + S.l / TANK * 120}deg)`;
+    else $('pic').querySelectorAll('i').forEach((i, k) => i.classList.toggle('is-on', S.l > parts[k]));
+    $('pic').setAttribute('aria-label', `Fuel ${Math.round(S.l / TANK * 100)} percent`);
+    $('km').className = `fug-km${state === 'out' ? ' is-words' : ''}`; $('km').innerHTML = state === 'out' ? 'Under 15 km' : `${km}<small>km</small>`;
+    const h = state === 'ok' ? `<p class="fug-side"><svg class="fug-pump" viewBox="0 0 24 24" aria-hidden="true">${pump}</svg>Tank cap on the right</p>`
+      : S.go ? '<p class="fug-warn">Fuel stop added<small>Hill Road, 4 km. Tank cap on the right</small></p><button type="button" class="is-quiet">Remove stop</button>'
+      : `<p class="fug-warn">${state === 'out' ? 'Fill up now' : 'Low fuel'}<small>Nearest: Hill Road, 4 km</small></p><button type="button">Go there</button>`;
+    if (h !== noted) { const f = $('note').contains(document.activeElement); $('note').innerHTML = noted = h; if (f) $('note').querySelector('button')?.focus({ preventScroll: true }); }
+    if (state !== was) { if (state !== 'ok') hf.announce(state === 'low' ? `Low fuel. ${km} kilometres left` : 'Fill up now. Under 15 kilometres left'); was = state; }
+    document.querySelectorAll('.ways [data-w]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.w === S.look));
+  }
+  $('note').addEventListener('click', (e) => { if (!e.target.closest('button')) return; S.go = !S.go; draw(); hf.announce(S.go ? 'Fuel stop added. Hill Road, 4 kilometres' : 'Stop removed'); });
+
+  /* In a car the road empties the tank. Here the knob is the road: one step is 20 km. */
+  let turned = 0, fill;
+  function drive(km) { clearInterval(fill); S.l = Math.max(.4, Math.min(TANK, S.l - km * USE / 100)); draw(); }
+  function to(l) { clearInterval(fill); if (l < S.l || hf.reducedMotion) { S.l = l; if (l > LOW) S.go = false; return draw(); } fill = setInterval(() => { S.l = Math.min(l, S.l + 1.2); if (S.l > LOW) S.go = false; draw(); if (S.l >= l) { clearInterval(fill); hf.announce(`Tank full. ${range()} kilometres`); } }, 60); }
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY; if (Math.abs(turned) >= 40) { drive(Math.sign(turned) * 20); turned = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowLeft: 1, ArrowUp: -1, ArrowRight: -1 }[e.key]; if (d) { e.preventDefault(); drive(d * 20); } else if (e.key === 'Enter' && document.activeElement === document.body) $('note').querySelector('button')?.focus({ focusVisible: true }); });
+  hf.on('voice', (x) => { if (/go|stop|station|fuel stop/i.test(x) && S.l <= LOW && !S.go) $('note').querySelector('button').click(); else hf.announce(`${range() < 15 ? 'Under 15' : range()} kilometres left`); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('.ways button'); if (!b) return; if (b.dataset.w) { S.look = b.dataset.w; draw(); } else { if (b.dataset.l !== '1') S.go = false; to(+b.dataset.f); } });
+  if (hf.preview) { let d = 1; setInterval(() => { if (hf.paused) return; if (S.l < 4) d = -1; if (S.l > 34) d = 1; drive(d * 20); }, 900); S.l = 20; }
+  draw();
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="ways" aria-label="Ways to show it"><button type="button" data-w="dial" aria-pressed="true">Dial</button><button type="button" data-w="bar" aria-pressed="false">Bar</button><button type="button" data-l="1" data-f="6.4">Low</button><button type="button" data-f="0.8">Nearly empty</button><button type="button" data-f="50">Fill up</button></nav>
+</body>
+</html>

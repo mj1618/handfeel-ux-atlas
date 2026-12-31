@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Head-up display in a car</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: flex; background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { flex: 1; min-width: 0; min-height: 60px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 4px var(--text); background: var(--surface); }
+  .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+  .ways button.is-act { color: var(--text); background: var(--bg); touch-action: none; }
+  .ways button.is-act:active { background: var(--surface); }
+  @media (max-width: 600px) { .ways { flex-wrap: wrap; } .ways button { flex: 1 1 30%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .hud { flex: 1; min-height: 0; overflow: hidden; background: #3f464c; color: #fff; font-family: var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .hud svg { display: block; width: 100%; height: 100%; }
+  /* Light thrown on the glass: only light colours show, there is no box behind them, and nothing but what the driver needs now. */
+  .hud text { fill: #fff; font-weight: 600; font-size: 27px; } .hud .mid { text-anchor: middle; } .hud .now { font-size: 104px; font-weight: 700; letter-spacing: -.03em; } .hud .far { font-size: 46px; font-weight: 700; } .hud .unit { font-size: 22px; }
+  .hud .way { fill: none; stroke: color-mix(in srgb, var(--accent) 28%, #fff); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .hud .sign { fill: none; stroke: #ff7d78; stroke-width: 6; } .hud .sign + text { font-size: 27px; font-weight: 700; } .hud .is-over .sign { fill: #d0212e; stroke: #fff; } .hud .is-over .now { fill: #ffb3ae; }
+  .hud .image { filter: drop-shadow(0 0 5px rgb(0 0 0 / .35)); }
+</style>
+<main class="hud" id="hud" data-look="glass"><svg viewBox="0 0 960 480" preserveAspectRatio="xMidYMid slice" id="hud-svg" role="img" aria-label="View through the windscreen">
+  <rect id="hud-sky" x="-900" width="2800" height="196"/><g id="hud-out"></g>
+  <g class="image" id="hud-image"></g>
+  <path d="M-200 480V452Q480 404 1160 452V480Z" style="fill:#14171a"/><path d="M330 440Q480 430 630 440L612 452Q480 444 348 452Z" style="fill:#000;stroke:#33393f;stroke-width:2"/>
+</svg></main>
+<script>
+(() => {
+  const app = document.getElementById('hud'), $ = (i) => document.getElementById('hud-' + i), HZ = 190, F = 480;
+  const ROUTE = [['right', 'Mill Road'], ['left', 'Canal Street'], ['right', 'Station Street']], ICON = { right: 'M7 21v-8a4 4 0 0 1 4-4h9M15 4l5 5-5 5', left: 'M17 21v-8a4 4 0 0 0-4-4H4M9 4 4 9l5 5' };
+  let m = 96, at = 0, way = 0, v = 48, t = 0, turn = 0, brake = 0, van = 20, height = 3, tell = 0, night = false, t0 = performance.now(), told = '', stamp = 0;
+  /* A point on the road, x metres to the side and z metres ahead, seen from the driver's seat. */
+  const at3 = (x, z, up = 0) => [480 + x * F / z, HZ + (1.25 - up) * F / z], pt = (x, z, u) => at3(x, z, u).map((n) => n.toFixed(1)).join(' '), quad = (a, b, z1, z2, c) => `<path d="M${pt(a, z1)}L${pt(b, z1)}L${pt(b, z2)}L${pt(a, z2)}Z" style="fill:${c}"/>`;
+  function sky() { night = getComputedStyle(document.documentElement).colorScheme.includes('dark'); $('sky').style.fill = night ? '#0d1524' : '#a9c4d6'; } sky(); hf.on('theme', sky);
+  function outside() {
+    const C = night ? { land: '#141d18', road: '#24282d', line: '#aab0b5', tree: '#0c1410', house: '#1b2230', lamp: '#ffd98a' } : { land: '#5d7650', road: '#4a5157', line: '#e8eaeb', tree: '#3c5a38', house: '#8d8478', lamp: '#6b7075' };
+    const [dir] = ROUTE[at], sg = dir === 'right' ? 1 : -1, z = m + 4; let s = `<rect x="-900" y="${HZ}" width="2800" height="300" style="fill:${C.land}"/><path d="M-900 ${HZ}V168L-500 150-120 172 180 158 420 178 640 160 980 174 1300 152 1900 170V${HZ}Z" style="fill:${C.tree}"/>` + quad(-5.4, 1.8 + .2, 2, 400, C.road);
+    if (z > 3) { const near = Math.max(2, z - 3.4); s += quad(sg > 0 ? -5.4 : -70, sg > 0 ? 70 : 2, near, z + 3.4, C.road); }
+    for (let k = 0; k < 14; k++) { const q = 9 * (k + 1) - way % 9; if (Math.abs(q - z) > 5 && q > 2.2) s += quad(-1.85, -1.68, q, q + 4, C.line); }
+    for (const e of [1.78, -5.3]) { const open = (e > 0) === (sg > 0); if (open && z > 7) s += quad(e, e + .14, 2, z - 3.6, C.line) + quad(e, e + .14, z + 3.6, 300, C.line); else if (open) s += quad(e, e + .14, z + 3.6, 300, C.line); else s += quad(e, e + .14, 2, 300, C.line); }
+    const things = []; for (let k = 11; k >= 0; k--) for (const d of [-1, 1]) { const q = 15 * (k + 1) - way % 15 + (d > 0 ? 6 : 0); if (q < 5 || Math.abs(q - z) < 7) continue; things.push([q, d, (Math.floor(way / 15) + k) % 3]); }
+    things.sort((a, b) => b[0] - a[0]).forEach(([q, d, kind]) => { const x = d > 0 ? 5.5 : -9, k = F / q; if (kind) { const c = at3(x, q, 3.2); s += `<path d="M${pt(x - .15, q)}L${pt(x + .15, q)}L${pt(x + .15, q, 2.2)}L${pt(x - .15, q, 2.2)}Z" style="fill:${C.tree}"/><ellipse cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${(1.5 * k).toFixed(1)}" ry="${(1.7 * k).toFixed(1)}" style="fill:${C.tree}"/>`; } else s += `<path d="M${pt(x + d * 1, q)}L${pt(x + d * 9, q)}L${pt(x + d * 9, q, 4.6)}L${pt(x + d * 1, q, 4.6)}Z" style="fill:${C.house}"/>` + [2.4, 5.6].map((w) => `<path d="M${pt(x + d * w, q, 1.6)}L${pt(x + d * (w + 1.6), q, 1.6)}L${pt(x + d * (w + 1.6), q, 3.2)}L${pt(x + d * w, q, 3.2)}Z" style="fill:${C.lamp}"/>`).join(''); });
+    const b = (x1, x2, u1, u2, c) => `<path d="M${pt(x1, van, u1)}L${pt(x2, van, u1)}L${pt(x2, van, u2)}L${pt(x1, van, u2)}Z" style="fill:${c}"/>`, red = brake > 0 ? '#ff3b30' : '#8e1f1f';
+    return s + b(-.85, .85, .1, .5, '#111') + b(-.95, .95, .35, 1.95, '#c9ced2') + b(-.8, .8, 1.2, 1.8, '#39424a') + b(-.95, -.65, .7, 1, red) + b(.65, .95, .7, 1, red) + (brake > 0 ? b(-.3, .3, 1.84, 1.92, red) : '');
+  }
+  /* The second way: the arrow lies on the road and leads into the street itself. */
+  function onRoad(top) {
+    const from = 600 / (top - HZ) + .4; /* never behind the speed */
+    const [dir] = ROUTE[at], sg = dir === 'right' ? 1 : -1, z = m + 4; if (z > 62) return `<path d="M${[0, 2.2, 4.8].map((n) => from + n).map((q) => `${pt(-.55, q)}L${pt(0, q + .9)}L${pt(.55, q)}`).join('M')}" class="way" style="stroke-width:9"/>`;
+    const a = []; for (let q = Math.max(from, z - 26); q < z - 1; q += Math.max(2, q * .16)) a.push(`<path d="M${pt(-.6, q)}L${pt(0, q + 1)}L${pt(.6, q)}" class="way" style="stroke-width:${Math.max(3.5, 72 / q).toFixed(1)}"/>`);
+    for (let k = 0; k < 3; k++) { const x = sg * (2.4 + k * 1.9); if (z > 6) a.push(`<path d="M${pt(x, z, 1.7)}L${pt(x + sg * .8, z, .95)}L${pt(x, z, .2)}" class="way" style="stroke-width:${Math.max(4, 110 / z).toFixed(1)}"/>`); }
+    return a.join('');
+  }
+  function image() {
+    const y = 420 - height * 11, [dir, road] = ROUTE[at], road3 = app.dataset.look === 'road', lim = 50, over = v > lim + 3;
+    if (brake > 0) return `<g transform="translate(480 ${y})"><rect x="-150" y="-104" width="300" height="104" rx="18" style="fill:#c81e1e;stroke:#fff;stroke-width:3"/><path d="M-112-34V-56L-102-78H-60L-50-56V-34ZM-104-34V-24M-58-34V-24M-112-56H-50" style="fill:none;stroke:#fff;stroke-width:5;stroke-linejoin:round;stroke-linecap:round"/><text x="-24" y="-36" style="font-size:50px;font-weight:750">Brake</text></g>`;
+    const far = m < 12 ? 'Now' : `${Math.round(m / 10) * 10} m`, sp = `<text class="now mid" y="-26">${Math.round(v)}</text><text class="mid unit" y="0">km/h</text><g transform="translate(-104 -58)"><circle class="sign" r="28"/><text class="mid" y="10">${lim}</text></g>`;
+    const nx = road3 ? `<g transform="translate(84 0)"><text class="far" y="-46">${far}</text><text y="-12">${road}</text></g>` : `<g transform="translate(84 0)"><path class="way" transform="translate(0 -100) scale(3.7)" d="${ICON[dir]}"/><text class="far" x="100" y="-46">${far}</text><text x="100" y="-12">${road}</text></g>`;
+    return `${road3 && tell <= 0 ? onRoad(y - 96) : ''}<g class="${over ? 'is-over' : ''}" transform="translate(${road3 ? 442 : 408} ${y}) scale(.86)">${sp}${nx}</g>` + (tell > 0 ? `<g transform="translate(480 ${y - 116})">${Array.from({ length: 9 }, (_, i) => `<rect x="${-94 + i * 21}" width="15" height="12" rx="3" style="fill:#fff;opacity:${i <= height ? 1 : .35}"/>`).join('')}<text class="mid" y="-12" style="font-size:24px">Height</text></g>` : '');
+  }
+  function draw() {
+    /* Round the corner the whole street swings out of sight and the next one swings in. */
+    const sg = ROUTE[at][0] === 'right' ? 1 : -1, k = turn > 0 ? (turn > .5 ? -(1 - turn) * 2 : turn * 2) * 1000 * sg : 0;
+    $('out').innerHTML = outside(); $('out').setAttribute('transform', hf.reducedMotion ? '' : `translate(${k.toFixed(0)} 0)`); $('image').innerHTML = image();
+    const [dir, road] = ROUTE[at], stage = brake > 0 ? 'brake' : `${at}${m < 12 ? 'now' : m < 60 ? 'soon' : ''}`; if (told !== stage) { told = stage; if (!hf.preview) hf.announce(brake > 0 ? 'Brake!' : m < 12 ? `Now turn ${dir}` : `Turn ${dir} into ${road}`); $('svg').setAttribute('aria-label', `View through the windscreen. ${Math.round(v)} kilometres an hour, limit 50. Turn ${dir} into ${road}`); }
+  }
+  function lift(d) { const h = Math.max(0, Math.min(8, height + d)); if (h === height) hf.announce(d > 0 ? 'Highest' : 'Lowest'); else hf.announce(`Height ${h + 1} of 9`); height = h; tell = 1800; draw(); }
+  function frame(now) {
+    const dt = Math.min(100, now - t0) / 1000; t0 = now;
+    if (!hf.paused) {
+      t += dt; tell -= dt * 1000;
+      if (brake > 0) { brake -= dt; van = Math.max(8, van - 9 * dt); v = Math.max(12, v - 16 * dt); } else { van += Math.sign(20 - van) * Math.min(Math.abs(20 - van), 5 * dt); const want = m < 26 || turn ? 22 : 50 + 5 * Math.sin(t / 3); v += Math.sign(want - v) * Math.min(Math.abs(want - v), 14 * dt); }
+      if (turn > 0) { turn -= dt / 1.4; if (turn <= .5 && m < 5) { m = 150; at = (at + 1) % ROUTE.length; } if (turn < 0) turn = 0; } else { const d = v / 3.6 * dt * .75; way += d; m -= d; if (m < 1) { m = 0; turn = 1; } }
+      if (!hf.reducedMotion || now - stamp > 900) { stamp = now; draw(); }
+    }
+    requestAnimationFrame(frame);
+  }
+  app.addEventListener('hud:look', (e) => { app.dataset.look = e.detail; draw(); }); app.addEventListener('hud:lift', (e) => lift(e.detail)); app.addEventListener('hud:brake', () => { brake = 3; draw(); });
+  let roll = 0; addEventListener('wheel', (e) => { e.preventDefault(); roll += e.deltaY; if (Math.abs(roll) >= 40) { lift(roll < 0 ? 1 : -1); roll = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { const d = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); lift(d); } });
+  hf.on('voice', (x) => { const w = x.toLowerCase(); if (/high|up/.test(w)) lift(1); else if (/low|down/.test(w)) lift(-1); else hf.announce($('svg').getAttribute('aria-label')); });
+  if (hf.preview) m = 48;
+  draw(); requestAnimationFrame(frame);
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="ways" aria-label="Try it"><button type="button" aria-pressed="true" data-w="glass">On the glass</button><button type="button" aria-pressed="false" data-w="road">Arrows on the road</button><button type="button" class="is-act" data-l="-1">Move lower</button><button type="button" class="is-act" data-l="1">Move higher</button><button type="button" class="is-act" id="brake">Car ahead brakes</button></nav>
+<script>
+  (() => { const app = document.getElementById('hud'), send = (n, d) => app.dispatchEvent(new CustomEvent('hud:' + n, { detail: d })), b = [...document.querySelectorAll('.ways [data-w]')]; b.forEach((x) => { x.onclick = () => { b.forEach((y) => y.setAttribute('aria-pressed', y === x)); send('look', x.dataset.w); }; }); document.querySelectorAll('.ways [data-l]').forEach((x) => { x.onclick = () => send('lift', +x.dataset.l); }); document.getElementById('brake').onclick = () => send('brake'); })();
+</script>
+</body>
+</html>

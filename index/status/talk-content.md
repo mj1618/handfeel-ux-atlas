@@ -423,7 +423,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Servings scaler `recipe-scaler` | component | 30 | built | `recipe-pages` | 1 of 4 | Change the number of people, and all amounts follow |
 | Mentions of a brand `social-listening` | screen | 30 | built | `social-dashboards` | 1 of 3 | Collect, sort and count what is said about a name |
 | Story composer `story-composer` | screen | 30 | built | `stories` | 1 of 3 | Photo or film with words and stickers, for a day |
-| Text selection handles and loupe `text-selection-handles-and-loupe` | component | 30 | mapped |  | 0 of 0 | Enlarged view under your finger while placing the cursor |
+| Text selection handles and loupe `text-selection-handles-and-loupe` | component | 30 | built | `text-selection-handles-and-loupe` | 0 of 1 | Enlarged view under your finger while placing the cursor |
 | Thesaurus `thesaurus` | component | 30 | built | `writing-help` | 1 of 3 | Offer words of like meaning for the chosen word and swap it |
 | Print large across several sheets `tiled-print` | component | 30 | built | `page-setup` | 1 of 2 | Splits a big drawing over small pages with marks to join them |
 | Custom vocabulary for speech to text `transcription-vocabulary` | component | 30 | built | `transcription` | 3 of 3 | Names and trade words the transcription should spell right |

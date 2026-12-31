@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV subscription sign-up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tss { position: fixed; inset: 0; overflow: hidden; background: var(--bg); font-size: 28px; line-height: 38px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .tss button { font: inherit; color: inherit; border: 0; text-align: left; cursor: pointer; } .tss :focus { outline: none; } .tss h1, .tss h2, .tss p { margin: 0; } .tss h1 { font-size: 52px; line-height: 60px; letter-spacing: -.025em; } .tss-sub { color: var(--text-muted); }
+  .tss-step { position: absolute; inset: 0; display: grid; align-content: center; justify-items: start; padding: 48px 96px; } .tss-plans, .tss-check { width: 100%; } .tss h2 { line-height: 44px; } .tss .is-cur { outline: 6px solid var(--accent); outline-offset: 4px; }
+  .tss-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 44px 0 36px; } .tss .tss-plan { padding: 36px 40px; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); } .tss-plan > * { display: block; } .tss-plan b { font-size: 32px; } .tss-plan strong { margin: 14px 0 6px; font-size: 64px; line-height: 72px; letter-spacing: -.03em; } .tss-plan i { font-style: normal; color: var(--text-muted); }
+  .tss .tss-plan.is-cur { background: var(--accent); color: var(--on-accent); } .tss-plan.is-cur i { color: inherit; }
+  .tss .tss-btn { min-height: 72px; padding: 0 32px; border-radius: 14px; background: var(--surface-2); font-weight: 650; } .tss .tss-btn.is-cur { background: var(--accent); color: var(--on-accent); }
+
+  .tss-check { display: grid; grid-template-columns: 430px 1fr; gap: 72px; align-items: start; } .tss-sum { padding: 34px 36px; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); } .tss-sum dl { margin: 22px 0 0; } .tss-sum dt { color: var(--text-muted); } .tss-sum dd { margin: 0 0 20px; font-size: 38px; line-height: 46px; font-weight: 700; } .tss-sum dd small { font-size: 28px; font-weight: 500; }
+  .tss-form { display: grid; gap: 20px; } .tss-line { display: flex; align-items: center; gap: 20px; min-height: 92px; padding: 14px 26px; border-radius: 14px; background: var(--surface-2); } .tss-line > div { flex: 1; min-width: 0; } .tss-line small { display: block; font-size: 24px; line-height: 30px; color: var(--text-muted); } .tss-line b { display: block; font-weight: 650; overflow-wrap: anywhere; } .tss-who { background: none; padding: 0; min-height: 76px; }
+  .tss-face { flex: none; display: grid; place-content: center; width: 68px; height: 68px; border-radius: 50%; background: var(--accent-2); color: var(--on-accent-2); font-size: 32px; font-weight: 650; }
+  .tss-pay button { width: 48px; height: 60px; padding: 0; background: none; font-size: 38px; text-align: center !important; } .tss-pay.is-cur { background: var(--accent); color: var(--on-accent); } .tss-pay.is-cur small { color: inherit; } .tss-bad { color: var(--bad); font-weight: 650; }
+  .tss-mid { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 18px; } .tss-tick { width: 120px; height: 120px; } .tss-acts { display: flex; gap: 28px; margin-top: 26px; } .tss-code { font-size: 72px; line-height: 84px; font-weight: 700; letter-spacing: .08em; }
+  .tss-film { display: block; padding: 0; } .tss-film svg { width: 100%; height: 100%; display: block; } .tss-film .tss-btn { position: absolute; left: 64px; bottom: 56px; }
+</style>
+<main class="tss" id="tss"></main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  /* The remote: an arrow goes to the nearest thing in that direction. The ring is real focus, except in a preview card. */
+  let cur = null;
+  const ring = (el) => { if (!el) return; if (cur) cur.classList.remove('is-cur'); cur = el; el.classList.add('is-cur'); if (!hf.preview && document.activeElement !== el) el.focus({ preventScroll: true }); };
+  const near = (dir, list) => {
+    const side = dir === 'ArrowLeft' || dir === 'ArrowRight', plus = dir === 'ArrowRight' || dir === 'ArrowDown', p = cur.getBoundingClientRect();
+    let best = null, low = 1e9;
+    for (const n of list) {
+      const q = n.getBoundingClientRect(); if (n === cur || !q.width) continue;
+      const gap = side ? (plus ? q.left - p.right : p.left - q.right) : (plus ? q.top - p.bottom : p.top - q.bottom); if (gap < -12) continue;
+      const off = side ? Math.max(0, q.top - p.bottom, p.top - q.bottom) : Math.max(0, q.left - p.right, p.left - q.right);
+      const skew = side ? Math.abs(q.top + q.height / 2 - p.top - p.height / 2) : Math.abs(q.left + q.width / 2 - p.left - p.width / 2);
+      const s = Math.max(0, gap) + off * 4 + skew * .3; if (s < low) { low = s; best = n; }
+    }
+    return best;
+  };
+  const tone = (n, p, to) => `style="fill:color-mix(in oklab,var(--c${n}) ${p}%,${to})"`, rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  const SCENE = {
+    hills: (l, m, d) => `<circle cx="200" cy="110" r="34" ${l}/><path d="M0 190q80-60 160-20t140-30v160H0z" ${m}/><path d="M0 230q90-40 170-6t130-14v90H0z" ${d}/>`,
+  };
+  const pic = (name, n) => `<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h300v300H0z" ${tone(n, 62, '#fff')}/>${SCENE[name](tone(n, 16, '#fff'), tone(1 + n % 6, 78, '#333'), tone(n, 42, '#111'))}</svg>`;
+  const root = $('tss'), PLANS = { month: { name: 'Monthly', price: '$8.99', per: 'a month', every: 'every month' }, year: { name: 'Yearly', price: '$89.00', per: 'a year, $18.88 cheaper', every: 'every year' } };
+  const CARDS = [{ t: 'Card ending in 4242' }, { t: 'Card ending in 0081', bad: 'This card has expired. Choose another one.' }], WHO = 'ana.costa@example.com';
+  let step = 'plans', plan = 'month', card = 0, busy = false, wrong = '', note = '', since = 0;
+  const btn = (act, t) => `<button type="button" class="tss-btn" data-act="${act}">${t}</button>`;
+  const VIEW = {
+    plans: () => `<h1>Try Northlight free for 7 days</h1><p class="tss-sub">${note || 'All films and series, without adverts'}</p><div class="tss-plans">${Object.entries(PLANS).map(([k, p]) => `<button type="button" class="tss-plan" data-plan="${k}"><b>${p.name}</b><strong>${p.price}</strong><i>${p.per}</i></button>`).join('')}</div>${btn('have', 'I already subscribe')}`,
+    check: () => { const p = PLANS[plan]; return `<div class="tss-check"><section class="tss-sum" aria-label="What you pay"><h2>Northlight, ${p.name.toLowerCase()}</h2><dl><dt>Today</dt><dd>$0.00</dd><dt>From 8 January</dt><dd>${p.price} <small>${p.every}</small></dd></dl><p class="tss-sub">Cancel before then and you pay nothing.</p></section>
+      <section class="tss-form" aria-label="Your account"><div class="tss-line tss-who"><span class="tss-face" aria-hidden="true">A</span><div><b>Ana Costa</b><small>${WHO}</small></div></div>
+      <div class="tss-line tss-pay" role="spinbutton" tabindex="0" aria-label="Pay with" aria-valuetext="${CARDS[card].t}"><button type="button" tabindex="-1" aria-hidden="true" data-by="-1">‹</button><div><small>Pay with</small><b>${CARDS[card].t}</b></div><button type="button" tabindex="-1" aria-hidden="true" data-by="1">›</button></div>
+      ${wrong ? `<p class="tss-bad" role="alert">${wrong}</p>` : ''}<button type="button" class="tss-btn" data-act="buy" aria-disabled="${busy}">${busy ? 'Starting…' : 'Start 7 free days'}</button>${btn('plans', 'Change plan')}</section></div>`; },
+    done: () => `<svg class="tss-tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--good)"/><path d="M7 12.4l3.4 3.4L17 9" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>You can start watching</h1><p>Your first payment is ${PLANS[plan].price} on 8 January.</p><p class="tss-sub">We sent the details to ${WHO}</p><div class="tss-acts">${btn('watch', 'Start watching')}${btn('stop', 'Cancel subscription')}</div>`,
+    have: () => `<h1>No subscription on this account</h1><p class="tss-sub">We looked for ${WHO}</p><p style="margin-top:20px">Subscribed with another email? On your phone, go to <b>northlight.example/tv</b> and type</p><p class="tss-code">K7X 4MP</p><div class="tss-acts">${btn('plans', 'Back to the plans')}</div>`,
+    film: () => `${pic('hills', 2)}${btn('done', 'Stop and go back')}`,
+  };
+  const stops = () => [...root.querySelectorAll('.tss-plan,.tss-btn,.tss-pay')];
+  function draw(sel) { root.innerHTML = `<div class="tss-step${step === 'done' || step === 'have' ? ' tss-mid' : ''}${step === 'film' ? ' tss-film' : ''}">${VIEW[step]()}</div>`; ring((sel && root.querySelector(sel)) || stops()[0]); }
+  const show = (s, sel, say) => { step = s; busy = false; wrong = ''; since = performance.now(); draw(sel); if (say) hf.announce(say); };
+  function act(a) {
+    if (busy) return; if (a !== 'plans') note = '';
+    if (a === 'plans') show('plans', `[data-plan=${plan}]`); else if (a === 'have') show('have', '', 'No subscription on this account'); else if (a === 'watch') show('film'); else if (a === 'done') show('done'); else if (a === 'stop') { note = 'Cancelled. You were not charged.'; show('plans', '', note); }
+    else if (a === 'buy') {
+      if (performance.now() - since < 700) return; /* the second half of a double press must not buy anything */
+      busy = true; wrong = ''; draw('[data-act=buy]'); hf.announce('Starting');
+      setTimeout(() => { busy = false; if (CARDS[card].bad) { wrong = CARDS[card].bad; draw('.tss-pay'); } else show('done', '', 'You can start watching'); }, 1400);
+    }
+  }
+  const change = (by) => { if (busy) return; card = (card + by + CARDS.length) % CARDS.length; wrong = ''; draw('.tss-pay'); hf.announce(CARDS[card].t); };
+  root.addEventListener('click', (e) => { const p = e.target.closest('[data-plan]'), a = e.target.closest('[data-act]'), b = e.target.closest('[data-by]'); if (p) { plan = p.dataset.plan; note = ''; show('check', '[data-act=buy]', `${PLANS[plan].price} ${PLANS[plan].every} from 8 January. Nothing to pay today.`); } else if (b) change(+b.dataset.by); else if (a) act(a.dataset.act); });
+  root.addEventListener('focusin', (e) => { const b = e.target.closest('.tss-plan,.tss-btn,.tss-pay'); if (b && b !== cur) ring(b); });
+  addEventListener('keydown', (e) => {
+    const k = e.key;
+    if (/^Arrow/.test(k)) { e.preventDefault(); if (busy) return; const pay = cur.matches('.tss-pay'); if (pay && /Left|Right/.test(k)) return change(k === 'ArrowRight' ? 1 : -1); const n = near(k, stops()); if (n) ring(n); }
+    else if (k === 'Enter') { if (e.repeat) e.preventDefault(); else if (cur.matches('.tss-pay')) { e.preventDefault(); ring(root.querySelector('[data-act=buy]')); } }
+    else if (k === 'Escape') { e.preventDefault(); if (step === 'check' || step === 'have') act('plans'); else if (step === 'film') act('done'); }
+  });
+  hf.on('voice', (t) => { const q = t.toLowerCase(); if (step === 'plans' && /month|year/.test(q)) root.querySelector(`[data-plan=${/year/.test(q) ? 'year' : 'month'}]`).click(); else if (/back|change/.test(q)) act('plans'); });
+  draw();
+  if (hf.preview) { show('check', '[data-act=buy]'); let n = 0; if (!hf.reducedMotion) setInterval(() => { if (hf.paused) return; n = (n + 1) % 7; if (n === 1) act('buy'); else if (n === 4) show('plans'); else if (n === 6) show('check', '[data-act=buy]'); }, 1500); }
+})();
+</script>
+</body>
+</html>

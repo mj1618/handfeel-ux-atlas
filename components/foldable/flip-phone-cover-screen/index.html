@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flip phone cover screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .fcs { position: relative; height: 100%; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; }
+  .fcs button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+  .fcs svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .fcs-view { flex: 1; min-height: 0; overflow: hidden; touch-action: pan-y; } .fcs-strip { display: flex; height: 100%; width: 400%; transform: translateX(calc(var(--i) * -25% + var(--dx, 0px))); transition: transform var(--dur-3) var(--ease-out); } .is-held .fcs-strip { transition: none; }
+  .fcs-pg { position: relative; width: 25%; min-width: 0; padding: 18px 18px 6px; display: flex; flex-direction: column; overflow-y: auto; touch-action: pan-y; }
+  /* The two camera lenses sit in the screen, so the bar starts beside them. */
+  .fcs-bar { flex: none; display: flex; align-items: center; height: 76px; padding: 0 12px 6px 126px; } .fcs-lens { position: absolute; bottom: 14px; width: 50px; height: 50px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #2c3a48 0 18%, #10161c 20% 44%, #050607 46%); box-shadow: 0 0 0 2px #3a4148; }
+  .fcs-tab { position: relative; flex: 1; height: 56px; display: grid; place-items: center; border-radius: 18px; color: var(--text-muted) !important; } .fcs-tab svg { width: 27px; height: 27px; } .fcs-tab[aria-selected=true] { background: var(--surface-2); color: var(--text) !important; }
+  .fcs-tab b { position: absolute; left: calc(50% + 4px); top: 5px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-size: 13px; line-height: 20px; }
+  .fcs-date { margin: 0; font-size: 18px; line-height: 24px; font-weight: 550; } .fcs-time { margin: 0 0 auto -3px; font-size: 118px; line-height: 118px; font-weight: 700; letter-spacing: -.055em; }
+  .fcs-next { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 14px; border-radius: 18px; background: var(--surface) !important; text-align: left; font-size: 17px; line-height: 22px; } .fcs-next b { flex: none; color: var(--accent); font-size: 19px; } .fcs-next span { min-width: 0; } .fcs-next small { display: block; font-size: 14px; line-height: 18px; color: var(--text-muted); }
+  .fcs h1 { margin: 0 0 10px; font-size: 21px; line-height: 27px; font-weight: 650; }
+  .fcs-note { display: block; flex: none; width: 100%; min-height: 72px; margin-bottom: 8px; padding: 10px 14px; border-radius: 18px; background: var(--surface) !important; text-align: left; font-size: 17px; line-height: 22px; } .fcs-note b { display: flex; justify-content: space-between; gap: 8px; } .fcs-note time { font-weight: 400; font-size: 14px; color: var(--text-muted); } .fcs-note span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .fcs-over { position: absolute; inset: 0 0 76px; z-index: 2; padding: 10px 18px 4px; display: flex; flex-direction: column; background: var(--bg); overflow-y: auto; } .fcs-over[hidden] { display: none; }
+  .fcs-top { display: flex; align-items: center; gap: 4px; margin-left: -12px; font-size: 19px; font-weight: 650; } .fcs-top button { width: 46px; height: 46px; display: grid; place-items: center; }
+  .fcs-msg { margin: 4px 0 12px; padding: 12px 16px; border-radius: 6px 20px 20px 20px; background: var(--surface); font-size: 20px; line-height: 27px; overflow-wrap: anywhere; }
+  .fcs-qr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; } .fcs-qr button, .fcs-wide { min-height: 50px; padding: 4px 10px; border-radius: 25px; background: var(--accent) !important; color: var(--on-accent) !important; font-size: 17px; line-height: 20px; font-weight: 600; } .fcs-qr .soft, .fcs-wide.soft { background: var(--surface-2) !important; color: var(--text) !important; }
+  .fcs-done { margin: auto 0; text-align: center; font-size: 23px; line-height: 30px; font-weight: 650; } .fcs-done small { display: block; font-size: 17px; line-height: 24px; font-weight: 400; color: var(--text-muted); }
+  .fcs-song { display: flex; gap: 16px; align-items: center; font-size: 21px; line-height: 27px; font-weight: 650; } .fcs-song i { flex: none; width: 104px; height: 104px; border-radius: 20px; background: conic-gradient(from 40deg, var(--c1), var(--c5), var(--c4), var(--c1)); } .fcs-song small { display: block; font-size: 16px; font-weight: 400; color: var(--text-muted); }
+  .fcs-play { display: flex; justify-content: space-evenly; align-items: center; margin: auto 0; } .fcs-play button { width: 72px; height: 72px; display: grid; place-items: center; border-radius: 50%; } .fcs-play svg { width: 34px; height: 34px; } .fcs-play .main { width: 88px; height: 88px; background: var(--accent); color: var(--on-accent); }
+  .fcs-line { height: 6px; margin-top: 18px; border-radius: 3px; background: var(--surface-2); } .fcs-line i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+  .fcs-cam { padding: 0; background: #9cc3d6; overflow: hidden; } .fcs-cam > svg { position: absolute; inset: 0; width: 100%; height: 100%; stroke: none; } .fcs-snap { position: absolute; left: 50%; bottom: 10px; width: 76px; height: 76px; margin-left: -38px; border-radius: 50%; background: #fff !important; box-shadow: 0 0 0 4px rgb(0 0 0 / .55), 0 0 0 8px #fff; transform: scale(.86); }
+  .fcs-count { position: absolute; left: 0; right: 0; top: 50px; text-align: center; font-size: 150px; line-height: 150px; font-weight: 700; color: #fff; text-shadow: 0 2px 20px rgb(0 0 0 / .7); pointer-events: none; } .fcs-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; } .fcs-flash.on { animation: fcs-f .5s; } @keyframes fcs-f { from { opacity: 1; } }
+  .fcs-shots { position: absolute; right: 12px; bottom: 20px; padding: 6px 12px; border-radius: 16px; background: rgb(0 0 0 / .72); color: #fff; font-size: 15px; } .fcs-shots:empty { display: none; }
+  .fcs button:focus-visible { outline-offset: -3px; }
+  @media (prefers-reduced-motion: reduce) { .fcs-strip { transition: none; } .fcs-flash.on { animation: none; } }
+</style>
+<main class="fcs" id="fcs">
+  <div class="fcs-view" id="fcs-view"><div class="fcs-strip" id="fcs-strip">
+    <section class="fcs-pg" id="fcs-p0" role="tabpanel" aria-label="Clock"><p class="fcs-date">Monday 11 January</p><p class="fcs-time">17:42</p><button type="button" class="fcs-next" id="fcs-peek"></button></section>
+    <section class="fcs-pg" id="fcs-p1" role="tabpanel" aria-label="Messages"></section>
+    <section class="fcs-pg" id="fcs-p2" role="tabpanel" aria-label="Music"><div class="fcs-song"><i aria-hidden="true"></i><span>Long Way Home<small>The Late Trains</small></span></div><div class="fcs-line" aria-hidden="true"><i id="fcs-pos" style="width:34%"></i></div><div class="fcs-play"><button type="button" aria-label="Previous song" data-a="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6v12l-9-6zM6 6v12" fill="currentColor"/></svg></button><button type="button" class="main" id="fcs-pp" data-a="play"></button><button type="button" aria-label="Next song" data-a="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v12l9-6zM18 6v12" fill="currentColor"/></svg></button></div></section>
+    <section class="fcs-pg fcs-cam" id="fcs-p3" role="tabpanel" aria-label="Camera"><svg viewBox="0 0 380 344" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 230 90 150l70 60 90-90 130 120v104H0z" fill="#6d9a83"/><path d="M80 344c0-70 50-94 110-94s110 24 110 94z" fill="#33506b"/><path d="M166 214h48v46q-24 18-48 0z" fill="#d79f7c"/><ellipse cx="190" cy="168" rx="54" ry="64" fill="#e6b08c"/><path d="M134 168c-8-60 24-84 58-84s64 24 54 84c-8-30-24-44-40-50-20 14-52 14-72 50z" fill="#4a2f27"/><circle cx="170" cy="170" r="5" fill="#2a1c18"/><circle cx="210" cy="170" r="5" fill="#2a1c18"/><path d="M168 196q22 20 44 0" fill="none" stroke="#7d3f33" stroke-width="5" stroke-linecap="round"/></svg><div class="fcs-flash" id="fcs-flash"></div><div class="fcs-count" id="fcs-count" aria-hidden="true"></div><button type="button" class="fcs-snap" id="fcs-snap" data-a="snap" aria-label="Take a photo in 3 seconds"></button><span class="fcs-shots" id="fcs-shots"></span></section>
+  </div></div>
+  <div class="fcs-over" id="fcs-over" hidden></div>
+  <span class="fcs-lens" style="left:14px" aria-hidden="true"></span><span class="fcs-lens" style="left:70px" aria-hidden="true"></span>
+  <div class="fcs-bar" id="fcs-bar" role="tablist" aria-label="Pages"></div>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('fcs'), $ = (i) => document.getElementById('fcs-' + i);
+  const TABS = [['Clock', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'], ['Messages', '<path d="M4 5h16v11H10l-5 4v-4H4z"/>'], ['Music', '<path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>'], ['Camera', '<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/>']];
+  const N = [{ who: 'Ben', t: '17:40', m: 'I am at the station. Shall I wait for you?', q: ['Yes, 5 minutes', 'No, go ahead', 'Call you now'] }, { who: 'Dr Lowe’s practice', t: '16:55', m: 'Your appointment is on Thursday at 10:30. Can you come?', q: ['Yes', 'No', 'I will call'] }, { who: 'Mum', t: '15:12', m: 'I found the photos from the summer and wrote you a long letter about the house, the garden, who wants which chairs and what we should do about the roof before spring comes. Please read it when you have time, and tell me what you think about the last part.', q: ['Thank you!', 'Later today', 'Love you'] }];
+  const S = { i: 0, play: true, open: -1, sent: '', shots: 0, pos: 34 }; let t, undo;
+  function draw() {
+    app.style.setProperty('--i', S.i); const n = N.length;
+    $('bar').innerHTML = TABS.map((x, i) => `<button type="button" class="fcs-tab" role="tab" aria-selected="${i === S.i}" aria-controls="fcs-p${i}" tabindex="${i === S.i ? 0 : -1}" aria-label="${x[0]}${i === 1 && n ? `, ${n} new` : ''}" data-i="${i}"><svg viewBox="0 0 24 24" aria-hidden="true">${x[1]}</svg>${i === 1 && n ? `<b>${n}</b>` : ''}</button>`).join('');
+    [0, 1, 2, 3].forEach((i) => { $('p' + i).inert = i !== S.i || S.open >= 0; });
+    $('peek').innerHTML = n ? `<b>${n}</b><span>${N[0].who}${n > 1 ? ` and ${n - 1} more` : ''}<small>New messages</small></span>` : '<b>18:30</b><span>Dinner with Ben<small>In 48 minutes</small></span>'; $('peek').disabled = !n;
+    $('p1').innerHTML = n ? N.map((x, i) => `<button type="button" class="fcs-note" data-n="${i}"><b>${x.who}<time>${x.t}</time></b><span>${x.m}</span></button>`).join('') : '<p class="fcs-done">All answered<small>New messages appear here.</small></p>';
+    $('pp').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${S.play ? '<path d="M8 5v14M16 5v14" stroke-width="5"/>' : '<path d="M8 5l11 7-11 7z" fill="currentColor"/>'}</svg>`; $('pp').setAttribute('aria-label', S.play ? 'Pause' : 'Play'); $('shots').textContent = S.shots ? `${S.shots} photo${S.shots > 1 ? 's' : ''} taken` : '';
+    const o = $('over'); o.hidden = S.open < 0; if (S.open < 0) return; const x = S.gone || N[S.open], long = x.m.length > 120;
+    const head = `<div class="fcs-top"><button type="button" data-a="back" aria-label="Back to messages"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>${x.who}</div>`;
+    o.innerHTML = S.sent ? `<p class="fcs-done" role="status">Sent to ${x.who}<small>“${S.sent}”</small></p><button type="button" class="fcs-wide soft" data-a="undo">Undo</button>` : S.inside ? `<p class="fcs-done">Open the phone<small>The message from ${x.who} is already there.</small></p><button type="button" class="fcs-wide soft" data-a="stay">Stay out here</button>` : `${head}<p class="fcs-msg">${long ? x.m.slice(0, 84).replace(/\s\S*$/, '') + ' …' : x.m}</p><div class="fcs-qr">${x.q.map((q) => `<button type="button" data-q="${q}">${q}</button>`).join('')}<button type="button" class="soft" data-a="inside">${long ? 'Read all inside' : 'Write inside'}</button></div>`;
+  }
+  function page(i, focus) { S.i = Math.max(0, Math.min(3, i)); shut(); draw(); if (focus) $('bar').children[S.i].focus({ preventScroll: true }); }
+  function shut() { S.open = -1; S.sent = ''; S.inside = false; if (S.gone) { S.gone = null; clearTimeout(undo); } }
+  function send(q) { S.gone = N.splice(S.open, 1)[0]; S.sentAt = S.open; S.sent = q; draw(); $('over').querySelector('button').focus({ preventScroll: true }); clearTimeout(undo); undo = setTimeout(() => { shut(); draw(); }, 5000); }
+  function snap() { if (t) { clearInterval(t); t = 0; $('count').textContent = ''; return hf.announce('Cancelled'); } let n = 3; $('count').textContent = n; hf.announce('3'); t = setInterval(() => { n--; $('count').textContent = n || ''; if (n) return hf.announce(n); clearInterval(t); t = 0; S.shots++; $('flash').classList.remove('on'); void $('flash').offsetWidth; $('flash').classList.add('on'); draw(); hf.announce('Photo taken'); }, 1000); }
+  let d = null, moved = false;
+  app.addEventListener('click', (e) => {
+    if (moved) { moved = false; return; } const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
+    if (b.dataset.i) page(+b.dataset.i, true); else if (b === $('peek')) page(1, true); else if (b.dataset.n) { S.open = +b.dataset.n; draw(); $('over').querySelector('button').focus({ preventScroll: true }); }
+    else if (b.dataset.q) send(b.dataset.q); else if (a === 'back') { const n = S.open; shut(); draw(); app.querySelector(`[data-n="${n}"]`)?.focus({ preventScroll: true }); }
+    else if (a === 'undo') { clearTimeout(undo); N.splice(S.sentAt, 0, S.gone); S.gone = null; S.sent = ''; draw(); hf.announce('Not sent'); $('over').querySelector('button').focus({ preventScroll: true }); }
+    else if (a === 'inside') { S.inside = true; draw(); $('over').querySelector('button').focus({ preventScroll: true }); } else if (a === 'stay') { S.inside = false; draw(); $('over').querySelector('button').focus({ preventScroll: true }); }
+    else if (a === 'play') { S.play = !S.play; draw(); } else if (a === 'prev' || a === 'next') { S.pos = 0; $('pos').style.width = 0; hf.announce(a === 'next' ? 'Next song' : 'From the start'); } else if (a === 'snap') snap();
+  });
+  const V = $('view');
+  V.addEventListener('pointerdown', (e) => { moved = false; if (!e.button) d = { x: e.clientX, y: e.clientY, on: false }; });
+  addEventListener('pointermove', (e) => { if (!d) return; const x = e.clientX - d.x; if (!d.on && Math.abs(x) > 10 && Math.abs(x) > Math.abs(e.clientY - d.y)) { d.on = true; V.setPointerCapture(e.pointerId); app.classList.add('is-held'); } if (d.on) { moved = true; app.style.setProperty('--dx', `${(S.i === 0 && x > 0) || (S.i === 3 && x < 0) ? x / 4 : x}px`); } });
+  const up = (e) => { if (!d) return; const x = e.clientX - d.x, on = d.on; d = null; app.classList.remove('is-held'); app.style.setProperty('--dx', '0px'); if (on) { if (e.type === 'pointerup' && Math.abs(x) > 50) page(S.i + (x < 0 ? 1 : -1)); setTimeout(() => { moved = false; }, 60); } };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.open >= 0) { const b = $('over').querySelector('[data-a=back],[data-a=stay]'); b ? b.click() : (shut(), draw()); } else if (S.open < 0 && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); page(S.i + (e.key === 'ArrowRight' ? 1 : -1), true); } });
+  setInterval(() => { if (hf.paused || !S.play) return; S.pos = (S.pos + .5) % 100; $('pos').style.width = S.pos + '%'; }, 1000);
+  draw();
+  if (hf.preview) { let i = 0; setInterval(() => { if (!hf.paused) { i = (i + 1) % 4; S.i = i; draw(); } }, 2400); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

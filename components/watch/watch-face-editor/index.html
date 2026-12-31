@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch face editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .wfe { position: fixed; inset: 0; overflow: hidden; background: var(--bg); color: var(--text); font: 15px/1.2 var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .wfe button { border: 0; margin: 0; padding: 0; background: none; font: inherit; color: inherit; cursor: pointer; touch-action: none; }
+  .wfe button:focus-visible { outline: 3px solid var(--accent); outline-offset: -2px; }
+  .wfe svg { display: block; } .wfe [hidden] { display: none !important; }
+  .wfe-tabs { position: absolute; left: 16px; right: 16px; top: 5px; display: flex; } .wfe .wfe-tabs button { flex: 1 1 auto; height: 38px; padding: 0 4px; font-weight: 600; color: var(--text-muted); } .wfe-tabs span { padding: 3px 1px; border-bottom: 3px solid transparent; } .wfe .wfe-tabs [aria-selected=true] { color: var(--text); font-weight: 700; } .wfe-tabs [aria-selected=true] span { border-color: var(--accent); }
+  .wfe-view { position: absolute; left: 50%; top: 45px; width: 124px; height: 128px; margin-left: -62px; overflow: hidden; border-radius: 25px; background: #000; box-shadow: 0 0 0 2px var(--border); }
+  .wfe .wfe-go { position: absolute; top: 45px; width: 40px; height: 128px; display: grid; place-items: center; border-radius: 16px; } .wfe-go[data-d="-1"] { left: 1px; } .wfe-go[data-d="1"] { right: 1px; } .wfe .wfe-go:active { background: var(--surface-2); }
+  .wfe-name { position: absolute; left: 10px; right: 10px; top: 176px; text-align: center; font-size: 16px; line-height: 20px; font-weight: 700; } .wfe-name small { font-size: 14px; font-weight: 400; color: var(--text-muted); }
+  .wfe .wfe-done { position: absolute; left: 30px; right: 30px; bottom: 7px; height: 40px; border-radius: 20px; background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 700; } .wfe .wfe-done:focus-visible { outline-color: var(--text); }
+
+  /* the face itself is always 208 by 248 on black, and only gets smaller in the editor */
+  .wfe-face { position: absolute; left: 0; top: 0; width: 208px; height: 248px; background: #000; color: #fff; transform-origin: 0 0; transition: transform var(--dur-2) var(--ease-out); }
+  .wfe-date { position: absolute; left: 0; right: 0; top: 20px; text-align: center; font-size: 18px; font-weight: 650; color: var(--ink); }
+  .wfe-time { position: absolute; left: 0; right: 0; top: 48px; text-align: center; font-size: 76px; line-height: 88px; font-weight: 600; letter-spacing: -3px; }
+  .is-thin .wfe-time { font-weight: 200; } .is-block .wfe-date { display: none; } .is-block .wfe-time { top: 14px; font-size: 92px; line-height: 76px; font-weight: 800; letter-spacing: -4px; } .is-block .wfe-time i { display: block; font-style: normal; color: var(--ink); }
+  .wfe-dial { position: absolute; left: 27px; top: 10px; }
+  .wfe .wfe-slot { position: absolute; top: 176px; width: 62px; height: 64px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 17px; font-weight: 650; color: #fff; } .wfe-slot svg { color: var(--ink); }
+  .is-details .wfe-slot { box-shadow: inset 0 0 0 2px #6b6b6b; } .is-details .wfe-slot[aria-pressed=true] { box-shadow: inset 0 0 0 5px var(--ink); }
+  .is-details .wfe-date { display: none; } .is-details .wfe-dial { transform: scale(.8); transform-origin: 50% 100%; } .is-details.is-block .wfe-time { top: 42px; font-size: 70px; line-height: 58px; }
+  .wfe-list { position: absolute; inset: 0; z-index: 2; padding: 10px; overflow: hidden auto; background: var(--bg); touch-action: pan-y; scrollbar-width: none; } .wfe .wfe-list button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 0 14px; margin-bottom: 4px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 17px; font-weight: 600; touch-action: pan-y; } .wfe .wfe-list [aria-checked=true] { background: var(--accent); color: var(--on-accent); }
+  .wfe .wfe-edit { position: absolute; left: 62px; right: 62px; bottom: 6px; } .wfe-after { position: absolute; inset: auto 10px 8px; display: flex; gap: 6px; } .wfe .wfe-after button { flex: 1; height: 42px; border-radius: 21px; background: #2b2b2b; color: #fff; font-size: 16px; font-weight: 650; } .wfe .wfe-after button:focus-visible { outline-color: #fff; }
+  .wfe.is-shown .wfe-view { inset: 0; width: auto; height: auto; margin: 0; border-radius: 0; box-shadow: none; } .wfe.is-shown .wfe-slot { top: 136px; } .wfe.is-shown .is-block .wfe-slot { top: 160px; height: 42px; } .wfe.is-shown .is-dial .wfe-slot { top: 157px; height: 40px; } .wfe.is-shown .wfe-dial { top: 4px; transform: scale(.95); transform-origin: 50% 0; } .wfe.is-shown .is-block .wfe-slot svg, .wfe.is-shown .is-dial .wfe-slot svg { height: 18px; }
+  @media (prefers-reduced-motion: reduce) { .wfe * { transition: none !important; } }
+</style>
+<main class="wfe" id="wfe">
+  <div class="wfe-tabs" role="tablist" aria-label="What to change"></div>
+  <button class="wfe-go" data-d="-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="wfe-view"><div class="wfe-face"></div></div>
+  <button class="wfe-go" data-d="1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="wfe-name"></div>
+  <button class="wfe-done">Done</button>
+  <div class="wfe-list" role="radiogroup" aria-label="Show here" hidden></div>
+  <div class="wfe-after" hidden><button data-do="undo">Undo</button><button data-do="edit">Edit</button></div>
+</main>
+<script>
+(() => {
+  const root = document.getElementById('wfe'), q = (s) => root.querySelector(s), face = q('.wfe-face'), list = q('.wfe-list'), after = q('.wfe-after');
+  const ico = (d, s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const PAGES = ['Style', 'Colour', 'Details'];
+  const STYLES = [['digital', 'Digital'], ['block', 'Large'], ['dial', 'Hands'], ['thin', 'Thin']];
+  const COLOURS = [['Orange', '#ff9f43'], ['Yellow', '#ffd54a'], ['Green', '#63dd8a'], ['Blue', '#6db7ff'], ['Purple', '#bd9bff'], ['Pink', '#ff8dbb'], ['White', '#ffffff']];
+  const DATA = [['Weather', '17°', '<path d="M7 18a4.500 4.500 0 0 1 .4-9 5.800 5.800 0 0 1 11 1.600A3.800 3.800 0 0 1 18 18z"/>'], ['Steps', '6,412', '<path d="M4 18c0-3 1-4 1-8 0-3 5-3 5 0 0 4-1 5-1 8 0 2-5 2-5 0zM14.500 20c0-3-1-4-1-8 0-3 5-3 5 0 0 4 1 5 1 8 0 2-5 2-5 0z" transform="translate(0 -1.500)"/>'], ['Battery', '64%', '<rect x="2.500" y="7" width="16.500" height="10" rx="2.500"/><path d="M22 10.500v3M6 10v4M9.500 10v4M13 10v4"/>'], ['Next meeting', '3:30', '<rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 2.500v4M16 2.500v4"/>'], ['Heart rate', '72', '<path d="M12 20.500S3.500 15.500 3.500 9.300A4.600 4.600 0 0 1 12 6.800a4.600 4.600 0 0 1 8.500 2.500c0 6.200-8.500 11.200-8.500 11.200z"/>'], ['New mail', '3', '<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3.500 6.500L12 13l8.500-6.500"/>'], ['Nothing', '', '']];
+  const WHERE = ['Left', 'Middle', 'Right'];
+  let is = { style: 0, colour: 0, slots: [0, 1, 2] }, was = null, page = 1, slot = 0, shown = false, keys = false, calm = 0;
+  const copy = () => JSON.parse(JSON.stringify(is)), mod = (a, n) => (a + n) % n;
+  const dial = () => { const p = (r, d) => [77 + r * Math.sin(d * Math.PI / 180), 77 - r * Math.cos(d * Math.PI / 180)].map((x) => x.toFixed(1)).join(' '); const l = (d, a, b, w, c) => `<path d="M${p(a, d)}L${p(b, d)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`; return `<svg class="wfe-dial" width="154" height="154" viewBox="0 0 154 154" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => l(i * 30, i % 3 ? 66 : 60, 72, i % 3 ? 3 : 6, i % 3 ? '#9a9a9a' : '#fff')).join('')}${l(85, 0, 36, 9, '#fff')}${l(300, 0, 58, 7, '#fff')}${l(150, -12, 62, 2.5, 'var(--ink)')}<circle cx="77" cy="77" r="6" fill="var(--ink)"/></svg>`; };
+  function draw() {
+    const st = STYLES[is.style][0], edit = !shown && page === 2;
+    root.classList.toggle('is-shown', shown);
+    q('.wfe-tabs').innerHTML = PAGES.map((p, i) => `<button role="tab" aria-selected="${i === page}" tabindex="${i === page ? 0 : -1}" data-page="${i}"><span>${p}</span></button>`).join('');
+    face.className = `wfe-face is-${st} ${edit ? 'is-details' : ''}`; face.style.setProperty('--ink', COLOURS[is.colour][1]);
+    face.innerHTML = (st === 'dial' ? dial() : `<div class="wfe-date">Tue 12 May</div><div class="wfe-time">${st === 'block' ? '<i>2</i>50' : '2:50'}</div>`) + is.slots.map((d, i) => { const [n, v, p] = DATA[d], tag = edit ? 'button' : 'div'; return !v && !edit ? '' : `<${tag} class="wfe-slot" style="left:${9 + i * 64}px" ${edit ? `data-slot="${i}" aria-pressed="${i === slot}" aria-label="${WHERE[i]}: ${n}"` : ''}>${v ? ico(p) + v : ico('<path d="M12 5v14M5 12h14"/>', 28)}</${tag}>`; }).join('');
+    face.style.transform = shown ? 'none' : edit ? 'translate(-3px,-22px) scale(.6250)' : 'translateX(5px) scale(.5480) translateY(-7px)';
+    const now = [STYLES[is.style][1], COLOURS[is.colour][0], DATA[is.slots[slot]][0]][page];
+    q('.wfe-name').innerHTML = page === 2 ? `<small>${WHERE[slot]}:</small> ${now}` : now;
+    root.querySelectorAll('.wfe-go').forEach((b) => b.setAttribute('aria-label', `${+b.dataset.d < 0 ? 'Previous' : 'Next'} ${['style', 'colour', 'detail'][page]}`));
+    for (const s of ['.wfe-tabs', '.wfe-name', '.wfe-done']) q(s).hidden = shown; root.querySelectorAll('.wfe-go').forEach((b) => { b.hidden = shown; });
+    after.hidden = !shown; after.firstChild.hidden = !was;
+  }
+  function turn(d) {
+    if (shown || !list.hidden) return;
+    if (page === 0) is.style = mod(is.style + d + STYLES.length, STYLES.length); else if (page === 1) is.colour = mod(is.colour + d + COLOURS.length, COLOURS.length); else is.slots[slot] = mod(is.slots[slot] + d + DATA.length, DATA.length);
+    draw(); hf.announce(q('.wfe-name').textContent);
+  }
+  const go = (p) => { if (shown || p < 0 || p > 2) return; page = p; draw(); hf.announce(PAGES[p] + ', ' + q('.wfe-name').textContent); };
+  let before = copy();
+  function done() { if (shown) return; was = JSON.stringify(before) === JSON.stringify(is) ? null : before; shown = true; calm = performance.now() + 300; draw(); hf.announce('Saved. This is your watch face'); if (keys) after.lastChild.focus(); }
+  function pickList(i) { slot = i; list.innerHTML = DATA.map((d, k) => `<button role="radio" aria-checked="${k === is.slots[i]}" data-pick="${k}">${ico(d[2])}${d[0]}</button>`).join(''); list.hidden = false; list.scrollTop = 0; calm = performance.now() + 250; if (keys) list.querySelector('[aria-checked=true]').focus(); }
+  const shut = () => { list.hidden = true; calm = performance.now() + 250; draw(); if (keys) q(`[data-slot="${slot}"]`).focus({ preventScroll: true }); };
+  let g = null, swiped = false;
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || swiped || performance.now() < calm) return; const d = b.dataset;
+    if (d.page) { go(+d.page); if (keys) q('[aria-selected=true]').focus(); } else if (d.d) turn(+d.d); else if (d.pick) { is.slots[slot] = +d.pick; shut(); }
+    else if (d.slot) { if (+d.slot === slot) pickList(slot); else { slot = +d.slot; draw(); hf.announce(q('.wfe-name').textContent); if (keys) q(`[data-slot="${slot}"]`).focus({ preventScroll: true }); } }
+    else if (d.do) { if (d.do === 'undo') { is = was; was = null; before = copy(); hf.announce('Back to the face from before'); draw(); if (keys) after.lastChild.focus(); } else { before = copy(); shown = false; calm = performance.now() + 300; draw(); if (keys) q('[aria-selected=true]').focus(); } } else done();
+  });
+  root.addEventListener('pointerdown', (e) => { swiped = false; if (list.hidden && !e.button) g = [e.clientX, e.clientY]; });
+  addEventListener('pointerup', (e) => { if (!g) return; const x = e.clientX - g[0], y = e.clientY - g[1]; g = null; if (Math.abs(x) > 35 && Math.abs(x) > Math.abs(y) * 1.3) { swiped = true; setTimeout(() => { swiped = false; }, 0); go(page + (x < 0 ? 1 : -1)); } });
+  addEventListener('pointercancel', () => { g = null; });
+  addEventListener('pointerdown', () => { keys = false; }, true);
+  let turned = 0;
+  addEventListener('wheel', (e) => { e.preventDefault(); if (!list.hidden) { list.scrollTop += e.deltaY; return; } turned += e.deltaY; if (Math.abs(turned) >= 30) { turn(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    keys = true; if (e.key === 'Escape') { if (!list.hidden) shut(); else done(); return; }
+    const v = { ArrowDown: 1, ArrowUp: -1 }[e.key], h = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!v && !h) return; e.preventDefault();
+    const inside = !list.hidden ? list : shown ? after : null;
+    if (inside) { const b = [...inside.querySelectorAll('button:not([hidden])')], i = b.indexOf(document.activeElement); b[i < 0 ? 0 : Math.max(0, Math.min(b.length - 1, i + (v || h)))].focus(); }
+    else if (v) { const s = document.activeElement?.dataset?.slot, t = document.activeElement?.dataset?.page; turn(v); if (s) q(`[data-slot="${s}"]`).focus({ preventScroll: true }); else if (t) q('[aria-selected=true]').focus(); }
+    else { go(page + h); q('[aria-selected=true]').focus(); }
+  });
+  if (hf.preview) { is.colour = 3; if (!hf.reducedMotion) setInterval(() => { if (!hf.paused) turn(1); }, 1500); }
+  draw();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

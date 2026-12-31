@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigation alert</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: flex; background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { flex: 1; min-width: 0; min-height: 60px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 4px var(--text); background: var(--surface); }
+  .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+  .ways button.is-act { color: var(--text); background: var(--bg); touch-action: none; }
+  .ways button.is-act:active { background: var(--surface); }
+  @media (max-width: 600px) { .ways { flex-wrap: wrap; } .ways button { flex: 1 1 30%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .nal { flex: 1; min-height: 0; position: relative; overflow: hidden; background: var(--bg); color: var(--text); font: 24px/30px var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .nal [hidden] { display: none !important; }
+  .nal-map { position: absolute; inset: 0; width: 100%; height: 100%; } .nal-map path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .nal-map text { fill: var(--text); font-size: 20px; font-weight: 600; text-anchor: middle; } .nal-map .st { fill: var(--text-muted); font-weight: 500; }
+  .nal svg.ic { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .nal-turn { position: absolute; left: 20px; top: 20px; width: 340px; display: flex; align-items: center; gap: 14px; padding: 14px 20px 14px 14px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); } .nal-turn svg { width: 72px; height: 72px; } .nal-turn b { display: block; font-size: 44px; line-height: 46px; font-weight: 750; } .nal-turn span { font-size: 26px; }
+  /* The alert takes the place of the arrival time, so the next turn and the road ahead stay in view. */
+  .nal-foot { position: absolute; left: 20px; bottom: 20px; width: min(470px, calc(100% - 40px)); }
+  .nal-trip, .nal-box { border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); }
+  .nal-trip { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 104px; width: fit-content; min-width: 340px; max-width: 100%; padding: 14px 14px 14px 24px; } .nal-trip b { display: block; font-size: 36px; line-height: 40px; } .nal-trip span { color: var(--text-muted); }
+  .nal-box { padding: 20px; animation: nal-in var(--dur-3) var(--ease-out); } @keyframes nal-in { from { transform: translateY(40px); opacity: 0; } }
+  .nal-say { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; } .nal-say svg { width: 64px; height: 64px; color: var(--warn); } .nal-say h2 { margin: 0; font-size: 34px; line-height: 38px; font-weight: 750; } .nal-say p { margin: 4px 0 0; font-size: 26px; line-height: 31px; }
+  .nal-do { display: flex; gap: 14px; }
+  .nal button { position: relative; overflow: hidden; flex: 1; min-height: 84px; padding: 8px 16px; border: 0; border-radius: 18px; background: var(--surface-2); color: var(--text); font: 700 28px/32px var(--font-ui); cursor: pointer; touch-action: manipulation; }
+  .nal button.is-main { background: var(--accent); color: var(--on-accent); }
+  .nal button:focus-visible { outline: 5px solid var(--text); outline-offset: 3px; }
+  /* What happens if you do nothing: this button fills up, then presses itself. */
+  .nal button i { position: absolute; inset: auto 0 0 0; height: 10px; background: currentColor; opacity: .75; transform-origin: 0 0; } .nal button.is-main i { opacity: .85; }
+  .nal-trip button { flex: none; min-height: 76px; min-width: 116px; }
+  @media (prefers-reduced-motion: reduce) { .nal-box { animation: none; } }
+</style>
+<main class="nal" id="nal" aria-label="Navigation">
+  <svg class="nal-map" id="nal-map" viewBox="0 0 960 480" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Map with your route"></svg>
+  <section class="nal-turn" id="nal-turn" aria-label="Next turn"></section>
+  <div class="nal-foot" id="nal-foot"></div>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('nal'), $ = (i) => document.getElementById('nal-' + i), svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  /* Draw only what changed, and keep the marked button marked. */
+  const drawn = new WeakMap();
+  function put(el, h) { if (drawn.get(el) === h) return; drawn.set(el, h); const a = document.activeElement, f = el.contains(a) && a.dataset.a, seen = f && a.matches(':focus-visible'); el.innerHTML = h; if (f) el.querySelector(`[data-a="${f}"]`)?.focus({ preventScroll: true, focusVisible: seen }); }
+  /* The knob goes from button to button. Touching the screen puts it away. */
+  let knob = false, turned = 0;
+  const ring = (b) => b?.focus({ preventScroll: true, focusVisible: true }), all = () => [...app.querySelectorAll('button:not(:disabled), [role=slider]')].filter((b) => b.getClientRects().length && !b.closest('[inert]') && (b.ariaDisabled !== 'true' || b === document.activeElement));
+  const mark = (s) => { if (knob) ring(app.querySelector(s)); };
+  function move(d) { knob = true; const l = all(), k = l.indexOf(document.activeElement); ring(k < 0 ? app.querySelector('.nal-foot button.is-main') || l[0] : l[Math.max(0, Math.min(l.length - 1, k + d))]); }
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY; if (Math.abs(turned) >= 40) { move(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { if (e.defaultPrevented) return; const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') { knob = true; if (document.activeElement === document.body) { e.preventDefault(); move(0); } } else if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape') back(); });
+  const LONG = 12000, ic = (d) => svg(d).replace('<svg', '<svg class="ic"');
+  const WARN = '<path d="M12 3.500 22 20.500H2zM12 10v5M12 17.800v.1"/>', SHUT = '<circle cx="12" cy="12" r="9.500"/><path d="M6.500 12h11"/>', PUMP = '<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M2.500 21h13M6.500 7h5v4h-5zM14 11h2a1.500 1.500 0 0 1 1.500 1.500V17a1.700 1.700 0 0 0 3.500 0V9l-3-3"/>';
+  /* wait: the button that presses itself when the time is up. It is always the choice that is safe without looking. */
+  const ALERTS = {
+    jam: { icon: WARN, title: 'Traffic jam ahead', text: 'Another road is 5 min faster', yes: 'Take it', no: 'Stay', wait: 'no', done: { way: 'other', eta: '2:34', note: 'New road, 5 min faster' } },
+    closed: { icon: SHUT, title: 'Road closed ahead', text: 'New route, 4 min longer', yes: 'OK', wait: 'yes', done: { way: 'other', eta: '2:43', note: 'New route, 4 min longer' } },
+    fuel: { icon: PUMP, title: 'Fuel is low', text: 'Canal Street has fuel, +3 min', yes: 'Add stop', no: 'Not now', wait: 'no', done: { stop: true, eta: '2:42', note: 'With a fuel stop' } },
+  };
+  const CALM = { way: 'main', stop: false, eta: '2:39', note: '18 min, 9.4 km' };
+  let trip = { ...CALM }, before = null, open = null, next = null, left = 0, undo = 0, wait = hf.preview ? 900 : 1200, m = 600, s = 0, t0 = performance.now();
+
+  function map() {
+    const ed = 'color-mix(in srgb, var(--text) 24%, var(--bg))', ro = 'color-mix(in srgb, var(--text) 5%, var(--surface))', side = 'M-20 130 460 60 990 -20M-20 330 990 330M330 -20 350 500M480 -20V500M720 -20V500M930 -20V500M600 380 990 420M-20 220 480 200', MAIN = 'M600 520V282Q600 254 628 247L802 204Q830 197 830 170V-20', OTHER = 'M600 520V100Q600 72 628 66L802 32Q830 26 830 0V-20', p = (d, c, w, o = 1) => `<path d="${d}" style="stroke:${c};stroke-width:${w};opacity:${o}"/>`;
+    const jam = open === 'jam', shut = open === 'closed' || (trip.way === 'other' && trip.eta === '2:43'), other = trip.way === 'other', tag = (x, y, t, c, on) => `<g transform="translate(${x} ${y})"><rect x="${-t.length * 5.600 - 16}" y="-22" width="${t.length * 11.200 + 32}" height="44" rx="14" style="fill:${c}"/><text y="7" style="fill:${on}">${t}</text></g>`;
+    return `<rect x="-600" width="1600" height="480" style="fill:color-mix(in srgb, var(--text) 9%, var(--bg))"/><path d="M640 262 700 246V330H640ZM500 350H580V470H500Z" style="fill:color-mix(in srgb, var(--good) 26%, var(--bg))"/>${p(side, ed, 22)}${p(MAIN + OTHER, ed, 34)}${p(side, ro, 17)}${p(MAIN + OTHER, ro, 28)}<text class="st" x="780" y="358">Mill Road</text>`
+      + (jam ? p(OTHER, 'var(--accent)', 13, .45) : '') + p(other ? OTHER : MAIN, 'var(--accent)', 16) + (jam || shut ? p('M640 244 802 204Q830 197 830 170V130', 'var(--bad)', 18) + `<path d="M640 244 802 204Q830 197 830 170V130" style="stroke:var(--bg);stroke-width:5;stroke-dasharray:1 15"/>` : '')
+      + (jam ? tag(724, 184, '9 min jam', 'var(--bad)', 'var(--bg)') + tag(690, 36, '5 min faster', 'var(--accent)', 'var(--on-accent)') : '') + (shut ? `<g transform="translate(724 223)"><circle r="24" style="fill:#d0212e"/><path d="M-13 0H13" style="stroke:#fff;stroke-width:8"/></g>` : '')
+      + (open === 'fuel' || trip.stop ? `<g transform="translate(600 206)">${p('M0 76H0', 'none', 1)}<circle r="30" style="fill:var(--surface);stroke:var(--accent);stroke-width:5"/><g transform="translate(-17 -17) scale(1.4)" style="color:var(--text);stroke:currentColor;stroke-width:2">${PUMP}</g></g>` : '')
+      + `<g id="nal-car" transform="translate(600 ${400 - s})"><circle r="27" style="fill:var(--surface);stroke:var(--text);stroke-width:2"/><path d="M0-17 12 13 0 7-12 13Z" style="fill:var(--accent)"/></g>`;
+  }
+  function draw() {
+    put($('turn'), `${ic(trip.way === 'other' ? '<path d="M12 21V4M6.500 9.500 12 4l5.500 5.500"/>' : '<path d="M7 21v-8a4 4 0 0 1 4-4h9M15 4l5 5-5 5"/>')}<div><b>${m} m</b><span>${trip.way === 'other' ? 'Park Avenue' : 'Canal Street'}</span></div>`);
+    const a = ALERTS[open], b = (k, main) => `<button type="button" data-a="${k}"${main ? ' class="is-main"' : ''}>${a[k]}${a.wait === k ? '<i></i>' : ''}</button>`;
+    put($('foot'), a ? `<section class="nal-box" role="alertdialog" aria-labelledby="nal-t" aria-describedby="nal-d"><div class="nal-say">${ic(a.icon)}<div><h2 id="nal-t">${a.title}</h2><p id="nal-d">${a.text}</p></div></div><div class="nal-do">${b('yes', true)}${a.no ? b('no') : ''}</div></section>`
+      : `<section class="nal-trip" aria-label="Your trip"><div><b>Arrive ${trip.eta}</b><span>${trip.note}</span></div>${undo > 0 ? '<button type="button" data-a="undo">Undo</button>' : ''}</section>`);
+    put($('map'), map());
+  }
+  function show(k) { wait = 0; if (open) { next = k; return; } trip = { ...CALM }; undo = 0; open = k; left = LONG; draw(); const a = ALERTS[k]; if (!hf.preview) hf.announce(`${a.title}. ${a.text}. ${a.no ? `${a.yes}, or ${a.no}?` : ''} Without an answer: ${a[a.wait]}`); }
+  function answer(k, alone) {
+    const a = ALERTS[open]; if (!a) return; open = null; wait = hf.preview ? 5000 : 0;
+    if (k === 'yes') { before = trip; trip = { ...trip, ...a.done }; undo = 9000; hf.announce(`${a.done.note}. You arrive at ${trip.eta}`); } else hf.announce(alone ? 'No answer. You stay on your route' : 'You stay on your route');
+    draw(); mark('.nal-foot button'); if (next) { const n = next; next = null; setTimeout(() => show(n), 700); }
+  }
+  function takeBack() { if (undo <= 0) return; trip = before; undo = 0; draw(); hf.announce('Back to your old route'); }
+  function back() { if (open) answer(ALERTS[open].no ? 'no' : 'yes'); }
+  app.addEventListener('click', (e) => { const k = e.target.closest('[data-a]')?.dataset.a; if (k === 'undo') takeBack(); else if (k) answer(k); });
+  /* Somebody who has turned the knob to a button is deciding: the time starts again. */
+  app.addEventListener('focusin', () => { if (open && knob) left = LONG; });
+  hf.on('voice', (t) => { const w = t.toLowerCase(); if (open && /^(yes|ok|take|add)|other road/.test(w)) answer('yes'); else if (open && /^(no|stay|not|leave)/.test(w)) back(); else if (/undo|back/.test(w)) takeBack(); else hf.announce(open ? `${ALERTS[open].title}. ${ALERTS[open].text}` : `You arrive at ${trip.eta}`); });
+  app.addEventListener('nal:show', (e) => show(e.detail));
+  function frame(t) {
+    const dt = Math.min(100, t - t0); t0 = t;
+    if (!hf.paused) {
+      s += dt * .0015; if (s > 70) s = open || undo > 0 ? 70 : 0; const d = 600 - Math.floor(s * .8) * 10; if (d !== m) { m = d; draw(); } document.getElementById('nal-car')?.setAttribute('transform', `translate(600 ${(410 - (hf.reducedMotion ? 0 : s)).toFixed(1)})`);
+      if (open) { left -= dt; const i = app.querySelector('.nal-do i'); if (i) i.style.transform = `scaleX(${Math.max(0, 1 - (hf.reducedMotion ? Math.ceil(left / 2000) * 2000 : left) / LONG)})`; if (left <= 0) answer(ALERTS[open].wait, true); }
+      else { if (undo > 0 && (undo -= dt) <= 0) { if (document.activeElement?.dataset.a === 'undo') undo = 3000; else { trip.note = CALM.note.replace('18', { '2:34': 13, '2:43': 22, '2:42': 21 }[trip.eta] || 18); draw(); } } if (wait > 0 && (wait -= dt) <= 0) { show('jam'); if (hf.preview) left = LONG * .7; } }
+    }
+    requestAnimationFrame(frame);
+  }
+  draw(); requestAnimationFrame(frame);
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="ways" aria-label="Show an alert"><button type="button" class="is-act" data-k="jam">Traffic jam</button><button type="button" class="is-act" data-k="closed">Road closed</button><button type="button" class="is-act" data-k="fuel">Fuel low</button></nav>
+<script>document.querySelectorAll('.ways button').forEach((b) => { b.onclick = () => document.getElementById('nal').dispatchEvent(new CustomEvent('nal:show', { detail: b.dataset.k })); });</script>
+</body>
+</html>

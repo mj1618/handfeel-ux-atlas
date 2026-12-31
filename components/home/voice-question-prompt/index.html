@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice question prompt</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Only for this demo: the switch, and the person in the room */
+  body { display: flex; flex-direction: column; min-height: 480px; overflow: hidden; }
+  .dm-tabs { flex: none; display: flex; align-self: flex-start; gap: 4px; margin: 14px 32px 0; padding: 4px; border-radius: 30px; background: var(--surface-2); }
+  .dm-tabs button, .dm-you button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 24px; background: none; font-size: 17px; white-space: nowrap; cursor: pointer; }
+  .dm-tabs button[aria-pressed="true"] { background: var(--surface); font-weight: 650; box-shadow: 0 0 0 1px var(--border); }
+  .dm-you { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 32px 14px; border-top: 1px solid var(--border); background: var(--surface-2); overflow-x: auto; scrollbar-width: none; }
+  .dm-you b { flex: none; font-size: 16px; font-weight: 600; } .dm-you button { flex: none; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 16px; }
+  .dm-you input { flex: 1 0 150px; min-width: 0; min-height: 48px; padding: 0 16px; border: 1px solid var(--text-muted); border-radius: 24px; background: var(--surface); font-size: 16px; } .dm-you input::placeholder { color: var(--text-muted); opacity: 1; }
+  .dm-tabs button:focus-visible, .dm-you :focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  [data-preview] .dm-you { display: none; }
+</style>
+</head>
+<body>
+<div class="dm-tabs" role="group" aria-label="Kind of question"><button type="button" data-k="pair" aria-pressed="true">This or that</button><button type="button" data-k="examples" aria-pressed="false">With examples</button><button type="button" data-k="open" aria-pressed="false">Open</button></div>
+<!-- handfeel:component:start -->
+<style>
+.vqp { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 10px 32px 14px; }
+  .vqp h2 { margin: 0; font-size: 42px; line-height: 50px; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; outline: 0; } .vqp-note { margin: 0; font-size: 20px; line-height: 26px; color: var(--text-muted); }
+  .vqp-two { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; } .vqp-two > span { font-size: 22px; color: var(--text-muted); }
+  .vqp-two button { min-height: 128px; padding: 10px 22px; border: 0; border-radius: 22px; background: var(--accent); color: var(--on-accent); text-align: left; cursor: pointer; } .vqp-two b, .vqp-two small { display: block; } .vqp-two b { font-size: 32px; line-height: 40px; } .vqp-two small { font-size: 25px; line-height: 32px; }
+  .vqp-eg { margin: 0; font-size: 28px; line-height: 40px; } .vqp-eg q { font-style: italic; } .vqp-eg small { font-size: 20px; color: var(--text-muted); }
+  .vqp-foot { display: flex; gap: 12px; align-items: center; } .vqp-foot button { min-height: 56px; padding: 0 24px; border: 0; border-radius: 28px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); font-size: 20px; font-weight: 600; cursor: pointer; }
+  .vqp-ear { display: flex; align-items: center; gap: 6px; height: 56px; color: var(--accent); font-size: 19px; font-weight: 600; } .vqp-ear i { width: 6px; height: 14px; border-radius: 3px; background: currentColor; animation: vqp-ear 1s ease-in-out infinite alternate; } .vqp-ear i:nth-child(2) { animation-delay: -.6s; } .vqp-ear i:nth-child(3) { animation-delay: -.3s; margin-right: 8px; } @keyframes vqp-ear { to { height: 30px; } }
+  .vqp button:focus-visible { outline: 4px solid var(--text); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .vqp-ear i { animation: none; height: 22px; } }
+</style>
+<main class="vqp" id="vqp" aria-live="polite"></main>
+<script>
+(() => {
+const root = document.getElementById('vqp'), DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const FREE = [['Thursday', 10], ['Friday', 14], ['Monday', 9], ['Tuesday', 16], ['Thursday', 15], ['Friday', 11]], hour = (h) => (h > 12 ? h - 12 : h) + (h < 12 ? ' am' : ' pm');
+  const twelve = (h) => h > 12 ? h - 12 : h;
+  let mode = 'pair', open = [], refused = [], phr = [], state;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }, btn = (t, fn) => { const b = el('button', '', t); b.type = 'button'; b.onclick = fn; return b; };
+  const ear = () => { const e = el('div', 'vqp-ear'); e.innerHTML = '<i></i><i></i><i></i>Listening'; return e; };
+  function show(name, note, q, body, foot, say) {
+    const held = root.contains(document.activeElement); state = name; phr = say; const h = el('h2', '', q), f = el('div', 'vqp-foot'); h.tabIndex = -1; f.append(...foot);
+    root.replaceChildren(...[note && el('p', 'vqp-note', note), h, ...body, f].filter(Boolean));
+    if (held && !hf.preview) (root.querySelector('button') ?? h).focus({ preventScroll: true }); window.voicePiece?.changed?.();
+  }
+  /* The narrow question: two real answers, a day and a time each. Everything else ends up here. */
+  function pair(two, note = 'Your haircut') {
+    open = two; const same = two[0][0] === two[1][0], row = el('div', 'vqp-two');
+    const tile = (s) => { const b = btn('', () => book(s)); b.append(el('b', '', s[0]), el('small', '', hour(s[1]))); return b; }; row.append(tile(two[0]), el('span', '', 'or'), tile(two[1]));
+    show('pair', note, two[0][0] + ' at ' + twelve(two[0][1]) + ', or ' + (same ? '' : two[1][0] + ' ') + 'at ' + twelve(two[1][1]) + '?', [row], [ear(), btn('Neither', neither)], [same ? 'The first one' : two[0][0], same ? hour(two[1][1]) : 'The second one', 'Neither']);
+  }
+  function neither() { refused.push(...open); const left = FREE.filter((s) => !refused.includes(s)); left.length > 1 ? pair(left.slice(0, 2)) : show('none', '', 'That was every free time this week.', [], [btn('Start again', start)], ['Start again']); }
+  function book(s) { open = []; show('booked', '', 'Booked: ' + s[0] + ' at ' + hour(s[1]) + '.', [], [btn('Change', start)], ['Change it']); }
+  function start() {
+    refused = []; open = [];
+    if (mode === 'pair') return pair(FREE.slice(0, 2));
+    if (mode === 'open') return show('open', 'Your haircut', 'When would you like to come?', [], [ear()], ['Thursday morning', 'Some time next week', 'Wednesday']);
+    const p = el('p', 'vqp-eg'); p.append(el('small', '', 'For example '), el('q', '', 'Thursday morning'), el('small', '', ' or '), el('q', '', 'Monday at nine')); show('examples', 'Your haircut', 'Which day and time suit you?', [p], [ear()], ['Thursday morning', 'Friday', 'Wednesday']);
+  }
+  const N = { nine: 9, ten: 10, eleven: 11, one: 13, two: 14, three: 15, four: 16, five: 17, six: 18 };
+  function hear(said) {
+    const t = String(said ?? '').trim().toLowerCase(); if (!t) return;
+    if (/again|change/.test(t)) return start(); if (state === 'booked' || state === 'none') return start();
+    if (open.length) { if (/\b(neither|none|no)\b/.test(t)) return neither(); if (/\bfirst\b/.test(t)) return book(open[0]); if (/\b(second|last|other)\b/.test(t)) return book(open[1]); }
+    const days = DAYS.filter((d) => t.includes(d.toLowerCase())), num = t.match(/\b(\d{1,2})\b/), word = Object.keys(N).find((w) => new RegExp('\\b' + w + '\\b').test(t.replace(/\b(this|that|the|any) one\b/g, ''))); let h = word ? N[word] : num ? +num[1] : 0; if (h && h < 9) h += 12;
+    const part = /morning/.test(t) ? (x) => x < 12 : /afternoon|evening|later/.test(t) ? (x) => x >= 12 : null;
+    if (!days.length && !h && !part) return pair(FREE.slice(0, 2), /week|whenever|any|soon|time/.test(t) ? 'Let me suggest two' : 'I did not get a day. These are free');
+    const from = open.length && (!days.length || open.some((s) => days.includes(s[0]) && (!h || s[1] === h) && (!part || part(s[1])))) ? open : FREE, day = from.filter((s) => !days.length || days.includes(s[0])), fit = day.filter((s) => (!h || s[1] === h) && (!part || part(s[1])));
+    if (fit.length === 1) return book(fit[0]); if (fit.length > 1) return pair(fit.slice(0, 2));
+    if (day.length > 1) return pair(day.slice(0, 2), 'That time is taken'); pair(FREE.slice(0, 2), (days[0] ?? 'That time') + ' is full');
+  }
+  hf.on('voice', hear); window.voicePiece = { hear, silence() {}, way: (k) => { mode = k; start(); }, phrases: () => phr }; start();
+})();
+</script>
+<!-- handfeel:component:end -->
+<form class="dm-you" autocomplete="off"><b>You:</b><span class="dm-list" style="display:contents"></span><input aria-label="Say something else" placeholder="Something else"></form>
+<script>
+(() => {
+  /* The room: a press here is somebody speaking. The component tells which answers make sense now. */
+  const form = document.querySelector('.dm-you'), list = form.querySelector('.dm-list'), box = form.querySelector('input'), c = window.voicePiece;
+  const say = (t) => c.hear(t);
+  function phrases() {
+    const at = [...list.children].indexOf(document.activeElement);
+    list.replaceChildren(...c.phrases().map((p) => { const [label, said] = Array.isArray(p) ? p : ['“' + p + '”', p], b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = () => said === null ? c.silence() : typeof said === 'function' ? said() : say(said); return b; }));
+    if (at >= 0 && !hf.preview) (list.children[at] ?? list.lastElementChild ?? box).focus({ preventScroll: true });
+  }
+  c.changed = phrases; phrases();
+  box.oninput = () => c.wait?.();
+  form.onsubmit = (e) => { e.preventDefault(); const t = box.value.trim(); if (t) { box.value = ''; say(t); } };
+  document.querySelectorAll('.dm-tabs button').forEach((b) => { b.onclick = () => { document.querySelectorAll('.dm-tabs button').forEach((x) => x.setAttribute('aria-pressed', x === b)); c.way(b.dataset.k); }; });
+  if (hf.preview) {
+    const tab = (k) => document.querySelector('.dm-tabs [data-k="' + k + '"]').click();
+    const steps = [[3000, () => tab('examples')], [3000, () => tab('open')], [2800, () => c.hear('Some time next week')], [2200, () => c.hear('the first one')], [2800, () => tab('pair')]]; let i = 0, timer;
+    const next = () => { if (hf.paused) return; steps[i][1](); timer = setTimeout(next, steps[i][0]); i = (i + 1) % steps.length; };
+    timer = setTimeout(next, 2600); hf.on('pause', () => clearTimeout(timer)); hf.on('resume', () => { clearTimeout(timer); timer = setTimeout(next, 1200); });
+  }
+})();
+</script>
+</body>
+</html>

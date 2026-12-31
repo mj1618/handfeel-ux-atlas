@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car details with two buttons</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface-2); }
+  .stage { flex: 1; min-height: 0; } .stage > main { width: 100%; height: 100%; }
+  .ways { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { min-width: 0; min-height: 60px; padding: 0 4px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 4px var(--text); background: var(--surface); } .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+</style>
+</head>
+<body>
+<div class="stage">
+<!-- handfeel:component:start -->
+<style>
+  .cpt { position: relative; container: cpt / size; overflow: hidden; box-sizing: border-box; background: var(--bg); color: var(--text); font: 24px/30px var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .cpt [hidden] { display: none !important; } .cpt *, .cpt { box-sizing: border-box; } .cpt h1, .cpt p { margin: 0; }
+  .cpt button { border: 0; margin: 0; padding: 0; font: inherit; font-weight: 700; color: inherit; background: var(--surface); cursor: pointer; touch-action: manipulation; } .cpt button:focus-visible { outline: 5px solid var(--text); outline-offset: 3px; }
+  .cpt svg.i { width: 40px; height: 40px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cpt-in { height: 100%; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) 356px; gap: 20px 26px; padding: 26px; }
+  .cpt-txt { min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding-left: 8px; }
+  .cpt h1 { font-size: 50px; line-height: 56px; letter-spacing: -.015em; } .cpt-sub { font-size: 26px; line-height: 34px; color: var(--text-muted); }
+  .cpt ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; padding-bottom: 10px; } .cpt li { display: flex; align-items: center; gap: 18px; font-size: 27px; line-height: 34px; font-weight: 550; } .cpt li svg { color: var(--text-muted); } .cpt li span { min-width: 0; overflow-wrap: anywhere; } .cpt li b { display: none; }
+  .cpt-pic { min-height: 0; border-radius: 26px; overflow: hidden; } .cpt-pic svg { display: block; width: 100%; height: 100%; }
+  .cpt-btns { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 18px; }
+  .cpt .cpt-btns button { min-height: 104px; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 0 14px; border-radius: 26px; background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--border); font-size: 32px; line-height: 36px; } .cpt .cpt-btns .is-main { background: var(--accent); color: var(--on-accent); box-shadow: none; } .cpt .cpt-btns .is-end { background: var(--bad); color: var(--bg); box-shadow: none; }
+  /* Facts only: a word on the left, the fact on the right, no picture. */
+  .cpt[data-way=facts] .cpt-in { grid-template-columns: minmax(0, 1fr); } .cpt[data-way=facts] .cpt-pic { display: none; } .cpt[data-way=facts] li svg { display: none; } .cpt[data-way=facts] li b { display: block; flex: none; width: 170px; font-weight: 500; color: var(--text-muted); }
+  .cpt[data-way=facts] ul { gap: 0; } .cpt[data-way=facts] li { padding: 12px 0; border-top: 1px solid var(--border); } .cpt[data-way=facts] h1 { font-size: 44px; line-height: 50px; } .cpt[data-way=facts] .cpt-btns button { font-size: 28px; }
+  @container cpt (max-width: 700px) { .cpt .cpt-in { grid-template-columns: minmax(0, 1fr); padding: 20px; } .cpt[data-way=facts] li b { width: 90px; } .cpt-pic { display: none; } .cpt-txt { grid-column: 1 / -1; } .cpt-btns { grid-auto-flow: row; gap: 12px; } .cpt .cpt-btns button { min-height: 80px; } .cpt h1 { font-size: 40px; line-height: 46px; } }
+</style>
+<main class="cpt" id="cpt" data-way="pic" aria-label="Your order"><div class="cpt-in">
+  <div class="cpt-txt"><div><h1 id="cpt-h"></h1><p class="cpt-sub" id="cpt-sub"></p></div><ul id="cpt-facts"></ul></div>
+  <div class="cpt-pic" role="img" aria-label="The shop: red door, striped awning"><svg viewBox="0 0 356 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#a9cbd8" d="M0 0h356v360H0z"/><path fill="#d8c3a0" d="M34 40h288v290H34z"/><path fill="#c4ac84" d="M34 40h288v14H34z"/><path fill="#3b2a20" d="M70 74h216v44H70z"/><g fill="none" stroke="#f3dfb5" stroke-width="6" stroke-linecap="round"><path d="M150 104c-14-22 12-26 28-22s40 2 28 22c-8 6-14-6-28-6s-20 12-28 6z"/><path d="M166 84l2 12M190 84l-2 12"/></g><path fill="#f7f1e6" d="M48 134h260v44H48z"/><path fill="#b8433a" d="M48 134h37v44H48zM122 134h37v44h-37zM196 134h38v44h-38zM271 134h37v44h-37z"/><path fill="#34505c" d="M58 190h140v104H58z"/><path fill="#e9b765" d="M72 262a18 14 0 0 1 36 0zM114 262a18 14 0 0 1 36 0zM156 262a16 14 0 0 1 32 0z"/><path fill="#8a6a45" d="M58 262h140v9H58z"/><path fill="#8f2f28" d="M220 190h76v140h-76z"/><path fill="#34505c" d="M232 202h52v62h-52z"/><circle cx="284" cy="284" r="5" fill="#f3dfb5"/><path fill="#8b9298" d="M0 330h356v30H0z"/></svg></div>
+  <div class="cpt-btns" id="cpt-btns"></div>
+</div></main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('cpt-' + i), app = document.getElementById('cpt');
+  const I = { pin: '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/>', bag: '<path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/>', paid: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>', go: '<path d="M20 4 4 11l7 2 2 7z"/>', call: '<path d="M6 3h3l2 5-2.500 1.500a12 12 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/>', here: '<path d="m5 13 4 4L19 7"/>', undo: '<path d="M9 7 4 12l5 5M4 12h10a5 5 0 0 1 0 10"/>', late: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>' };
+  const svg = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+  let at = 'ready', before = 'ready', told = false;
+  /* The headline is the answer. Below it one line of reason, then the facts, then what can be done. */
+  const VIEW = {
+    ready: () => ['Ready at 12:40', told ? 'They know you come 10 minutes later' : 'Your order from Corner Bakery', [['go', 'Go, 6 min', 'go', 1], ['call', 'Call', 'call'], told ? ['undo', 'Undo late', 'late'] : ['late', '10 min late', 'late']]],
+    way: () => ['There at 12:41', 'Your order is ready at 12:40', [['here', 'I’m here', 'here', 1], ['x', 'End route', 'end'], ['call', 'Call', 'call']]],
+    here: () => ['Stay in the car', 'Corner Bakery knows you are here and brings it out', [['call', 'Call', 'call'], ['undo', 'Undo', 'go']]],
+    call: () => ['Calling …', 'Corner Bakery', [['x', 'Hang up', 'hang', 2]]],
+  };
+  const FACTS = [['pin', 'Where', '14 Mill Street'], ['bag', 'Order', '2 sandwiches, 1 soup'], ['paid', 'Paid', '$24.50']];
+  function draw(focus) { const [h, s, b] = VIEW[at](), three = app.dataset.way === 'facts'; $('h').textContent = h; $('sub').textContent = s; $('facts').innerHTML = FACTS.map(([i, l, v]) => `<li>${svg(i)}<b>${l}</b><span>${!three && l === 'Paid' ? 'Paid, ' : ''}${v}</span></li>`).join(''); $('btns').innerHTML = b.slice(0, three ? 3 : 2).map(([i, t, a, m]) => `<button type="button" data-a="${a}" class="${['', 'is-main', 'is-end'][m || 0]}">${svg(i)}${t}</button>`).join(''); if (focus) { hf.announce(`${h}. ${s}`); focusSoft($('btns').firstElementChild); } }
+  const act = { go() { at = 'way'; }, here() { at = 'here'; }, end() { at = 'ready'; }, call() { if (at !== 'call') before = at; at = 'call'; }, hang() { at = before; }, late() { told = !told; } };
+  const run = (a) => { act[a](); draw(true); };
+  app.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && !twice(e)) run(b.dataset.a); });
+  app.addEventListener('way', (e) => { app.dataset.way = e.detail; at = 'ready'; told = false; draw(); });
+  function back() { const a = { way: 'end', here: 'go', call: 'hang' }[at]; if (a) run(a); }
+  /* Knob or arrow keys go from button to button. Enter presses. A second press within half a second does not count. */
+  let knob = false, turned = 0, last = -999;
+  const stops = () => [...app.querySelectorAll('button')].filter((b) => b.offsetParent && !b.disabled && b.tabIndex >= 0);
+  const focusSoft = (el) => { if (knob && !hf.preview) el?.focus({ preventScroll: true, focusVisible: true }); };
+  function move(d) { knob = true; const all = stops(), i = all.indexOf(document.activeElement); focusSoft(all[i < 0 ? 0 : Math.max(0, Math.min(all.length - 1, i + d))]); }
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY || e.deltaX; if (Math.abs(turned) >= 40) { move(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('keydown', (e) => { if (e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return; const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') knob = true; if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape') back(); });
+  const twice = (e) => { if (e.timeStamp - last < 450) return true; last = e.timeStamp; return false; };
+  hf.on('voice', (t) => { const w = t.toLowerCase(), a = /hang|stop|end/.test(w) ? null : /late/.test(w) ? 'late' : /call/.test(w) ? 'call' : /here/.test(w) ? 'here' : /\bgo\b|drive|navigate/.test(w) ? 'go' : 0; if (a === null) back(); else if (a && !(a === 'late' && at !== 'ready')) run(a); else hf.announce('Say go there, call, or I am here'); });
+  draw();
+  if (hf.preview) { let i = 0; const seq = ['go', 'here', 'go', 'end']; setInterval(() => { if (!hf.paused) run(seq[i++ % 4]); }, 3000); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</div>
+<nav class="ways" aria-label="Kind of page"><button type="button" aria-pressed="true" data-w="pic">Picture and two buttons</button><button type="button" aria-pressed="false" data-w="facts">Facts and three buttons</button></nav>
+<script>
+  document.querySelector('.ways').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('.ways button').forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('cpt').dispatchEvent(new CustomEvent('way', { detail: b.dataset.w })); };
+</script>
+</body>
+</html>

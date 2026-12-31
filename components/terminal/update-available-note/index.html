@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update available note in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface-2); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .try button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; cursor: pointer; }
+  .try button:hover { border-color: var(--text-muted); } .try button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .try .gap { width: 14px; } [data-preview] .try { display: none; } @media (max-width: 600px) { .try { padding: 8px 12px; } .try button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .uan { flex: 1; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--bg); color: var(--text); font: 17px/28px var(--font-mono); font-variant-ligatures: none; }
+  .uan-out { white-space: pre-wrap; overflow-wrap: anywhere; } .uan-in, .uan-line { display: flex; gap: 1ch; } .uan-in > span, .uan-line > span { flex: none; color: var(--accent); font-weight: 700; } .uan-line { margin-top: 14px; } .uan-line b { font-weight: 400; overflow-wrap: anywhere; min-width: 0; }
+  .uan-in { margin-top: 14px; } .uan-in input { flex: 1; min-width: 0; height: 28px; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; caret-color: var(--accent); }
+  /* The note: after the output with an empty line between, never before it and never inside it. */
+  .uan-note { margin-top: 28px; width: fit-content; max-width: 100%; } .uan-note.is-box { padding: 10px 3ch; border: 1px solid var(--warn); border-radius: 6px; }
+  .uan-what b { color: var(--warn); } .uan-old { color: var(--text-muted); } .uan-new { color: var(--good); font-weight: 700; }
+  .uan-get { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; text-align: left; cursor: pointer; } .uan-get:hover { text-decoration: underline; }
+  .uan-more { color: var(--text-muted); }
+  @media (max-width: 600px) { .uan { padding: 14px 12px; font-size: 14px; line-height: 24px; } .uan-note.is-box { padding: 8px 2ch; } }
+</style>
+<main class="uan" id="uan"><div id="log"></div><div class="uan-in" id="line"><span aria-hidden="true">$</span><input id="in" aria-label="Command" autocomplete="off" autocapitalize="off" spellcheck="false"></div></main>
+<!-- handfeel:component:end -->
+<div class="try"><span>Note</span> <button data-way="lines">Plain lines</button><button data-way="box">Box</button><span class="gap"></span><span>Update</span> <button data-big="0">Small</button><button data-big="1">Changes how things work</button><span class="gap"></span><button id="day">Next day</button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), input = $('in'), log = $('log'), root = $('uan'), esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const ORDERS = ['1044   Harbour Cafe       $412.00   paid', '1043   Bennett Dental      $96.50   unpaid', '1042   Emma Lindgren      $128.00   paid'];
+  let way = 'lines', big = false, have = '2.4.1', shown = false, off = false, past = [], at = -1, busy = 0;
+  const next = () => big ? '3.0.0' : '2.5.0', GET = 'shop update';
+  function add(html, cls = 'uan-out') { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; log.append(d); root.scrollTop = root.scrollHeight; return d; }
+  const say = (t) => { if (!hf.preview) hf.announce(t); };
+  /* Three facts: there is a new one, what you have and would get, and the one command. */
+  function note() {
+    if (off || shown || have === next()) return ''; shown = true;
+    add(`<div class="uan-what"><b>Update available</b>  <span class="uan-old">${have}</span> → <span class="uan-new">${next()}</span></div>${big ? '<div>Changes how "shop orders" sorts. Read first: shop news</div>' : ''}<div>To get it, run <button class="uan-get" title="Put it in the line">${GET}</button></div>`, 'uan-note' + (way === 'box' ? ' is-box' : ''));
+    return ` Update available: ${next()}. To get it, run ${GET}.`;
+  }
+  function finish(out) { add(esc(out)); say(out + note()); }
+  function run(v) {
+    v = v.trim(); input.value = ''; at = -1; add(`<span aria-hidden="true">$</span><b>${esc(v)}</b>`, 'uan-line'); if (!v) return; past.push(v);
+    if (v === 'shop orders') return finish(ORDERS.join('\n'));
+    if (v === 'shop orders > orders.txt') { add('Saved in orders.txt.'); return say('Saved. No note, because the output goes to a file.'); }
+    if (v === 'shop --version') return finish(have);
+    if (v === 'shop news') return finish(big ? '3.0.0\n- shop orders starts with the oldest unpaid order. Use --newest for the old way.\n- Lists are twice as fast.' : '2.5.0\n- shop orders is twice as fast.\n- New: shop refund');
+    if (v === 'shop notes off' || v === 'shop notes on') { off = v.endsWith('off'); return finish(off ? 'No more notes about updates. shop notes on brings them back.' : 'You will hear about updates, once a day at most.'); }
+    if (v === GET) {
+      if (have === next()) return finish(`You have the newest version, ${have}.`);
+      const to = next(), o = add(`Getting ${to}...`); $('line').style.visibility = 'hidden'; say(`Getting ${to}`);
+      const done = () => { busy = 0; have = to; o.textContent = `Updated from ${past.old || '2.4.1'} to ${to}. Your settings are kept.`; say(o.textContent); $('line').style.visibility = ''; if (!hf.preview) input.focus({ preventScroll: true }); };
+      past.old = have; busy = setTimeout(done, 1200); return;
+    }
+    if (v === 'help') return finish('shop orders                the newest orders\nshop orders > orders.txt   the same into a file, without a note\nshop update                get the new version\nshop news                  what is new in it\nshop notes off             no more notes about updates');
+    finish(`There is no command "${v}". Type help to see what works here.`);
+  }
+  addEventListener('keydown', (e) => {
+    if (e.target.closest?.('button') || busy || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Enter') { e.preventDefault(); run(input.value); }
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); at = Math.max(-1, Math.min(past.length - 1, at + (e.key === 'ArrowUp' ? 1 : -1))); input.value = at < 0 ? '' : past[past.length - 1 - at]; }
+    else if (e.key === 'Escape') input.value = '';
+  });
+  root.addEventListener('click', (e) => { if (busy) return; if (e.target.closest('.uan-get')) { input.value = GET; hf.announce(`${GET} is in the line. Enter runs it.`); } if (!String(getSelection())) input.focus({ preventScroll: true }); });
+  function press() { document.querySelectorAll('.try [data-way]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.way === way)); document.querySelectorAll('.try [data-big]').forEach((b) => b.setAttribute('aria-pressed', !!+b.dataset.big === big)); }
+  function fresh() { clearTimeout(busy); busy = 0; $('line').style.visibility = ''; log.innerHTML = ''; have = '2.4.1'; shown = off = false; past = []; run('shop orders'); press(); }
+  document.querySelectorAll('.try [data-way]').forEach((b) => b.onclick = (e) => { way = b.dataset.way; fresh(); if (e.detail) input.focus({ preventScroll: true }); });
+  document.querySelectorAll('.try [data-big]').forEach((b) => b.onclick = (e) => { big = !!+b.dataset.big; fresh(); if (e.detail) input.focus({ preventScroll: true }); });
+  $('day').onclick = (e) => { if (busy) return; shown = false; log.innerHTML = ''; run('shop orders'); if (e.detail) input.focus({ preventScroll: true }); };
+  fresh();
+  if (hf.preview) { const steps = [() => { input.value = GET; }, () => run(GET), () => {}, () => { way = way === 'box' ? 'lines' : 'box'; fresh(); }, () => {}]; let i = 0; setInterval(() => { if (!hf.paused) steps[i++ % 5](); }, 1800); }
+  else { input.placeholder = 'type help to see what works here'; input.focus({ preventScroll: true }); }
+})();
+</script>
+</body>
+</html>

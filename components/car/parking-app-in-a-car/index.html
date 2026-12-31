@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parking app in a car</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface-2); }
+  .stage { flex: 1; min-height: 0; } .stage > main { width: 100%; height: 100%; }
+  .ways { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { min-width: 0; min-height: 60px; padding: 0 4px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 4px var(--text); background: var(--surface); } .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+</style>
+</head>
+<body>
+<div class="stage">
+<!-- handfeel:component:start -->
+<style>
+  .pkc { position: relative; container: pkc / size; overflow: hidden; box-sizing: border-box; background: var(--bg); color: var(--text); font: 24px/30px var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .pkc [hidden] { display: none !important; } .pkc *, .pkc { box-sizing: border-box; } .pkc h1, .pkc p { margin: 0; }
+  .pkc button { border: 0; margin: 0; padding: 0; font: inherit; font-weight: 700; color: inherit; background: var(--surface); cursor: pointer; touch-action: manipulation; } .pkc button:focus-visible { outline: 5px solid var(--text); outline-offset: 3px; }
+  .pkc svg.i { width: 40px; height: 40px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .pkc-map { position: absolute; inset: 0; width: 100%; height: 100%; background: color-mix(in srgb, var(--text) 10%, var(--bg)); } .pkc-map path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .pkc-map .wa { fill: color-mix(in srgb, #3f9bd0 35%, var(--bg)); } .pkc-map .pa { fill: color-mix(in srgb, var(--good) 24%, var(--bg)); }
+  .pkc-map .ro { stroke-width: 9px; stroke: light-dark(var(--surface), color-mix(in srgb, var(--text) 26%, var(--bg))); } .pkc-map .ro.big { stroke-width: 16px; } .pkc-map .way { stroke: var(--accent); stroke-width: 11px; }
+  .pkc-me { position: absolute; width: 56px; height: 56px; margin: -28px; pointer-events: none; }
+  .pkc-pin { position: absolute; } .pkc .pkc-pin { width: 60px; height: 60px; margin: -30px; background: none; display: grid; place-items: center; } .pkc-pin i { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--text); color: var(--bg); box-shadow: 0 0 0 4px var(--surface); font: 750 26px/1 var(--font-ui); } .pkc-pin.is-cur { z-index: 1; } .pkc-pin.is-cur i { width: 60px; height: 60px; background: var(--accent); color: var(--on-accent); font-size: 32px; }
+  .pkc-find { position: absolute; left: 16px; top: 16px; bottom: 16px; width: 474px; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 28px; background: var(--surface); box-shadow: var(--shadow); }
+  .pkc h1 { font-size: 34px; line-height: 42px; } .pkc-find h1 { padding-left: 8px; } .pkc-rows { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); gap: 12px; }
+  .pkc .pkc-row { min-width: 0; min-height: 60px; display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 0 16px; padding: 0 18px 0 16px; border-radius: 20px; background: var(--surface-2); text-align: left; font-size: 27px; line-height: 32px; } .pkc-row i { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-style: normal; background: var(--text); color: var(--bg); } .pkc-row small { display: block; font-size: 22px; line-height: 28px; font-weight: 500; color: var(--text-muted); } .pkc-row em { font-style: normal; text-align: right; }
+  .pkc .pkc-row[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); box-shadow: inset 0 0 0 4px var(--accent); } .pkc-row[aria-pressed=true] i { background: var(--accent); color: var(--on-accent); } .pkc-row[aria-pressed=true] small { color: var(--text); }
+  .pkc .pkc-main, .pkc .pkc-more { flex: none; min-height: 96px; padding: 0 20px; border-radius: 22px; background: var(--surface-2); font-size: 28px; line-height: 34px; } .pkc .pkc-main { background: var(--accent); color: var(--on-accent); font-size: 32px; }
+  /* Parked: no map any more. The whole screen is about the time. */
+  .pkc-pay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 24px 28px 28px; background: var(--bg); } .pkc-pay h1 { font-size: 44px; line-height: 50px; } .pkc-pay p { font-size: 25px; line-height: 32px; color: var(--text-muted); } .pkc-pay p.is-bad { color: var(--bad); font-weight: 700; }
+  .pkc-top { display: flex; justify-content: space-between; align-items: center; gap: 20px; } .pkc-top > div { min-width: 0; } .pkc .pkc-top button { flex: none; min-height: 72px; padding: 0 26px; border-radius: 20px; background: var(--surface-2); font-size: 24px; }
+  .pkc-long { flex: 1; min-height: 0; max-height: 210px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } .pkc-long.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pkc .pkc-long button { min-width: 0; min-height: 60px; border-radius: 24px; box-shadow: inset 0 0 0 2px var(--border); font-size: 34px; line-height: 42px; } .pkc-long small { display: block; font-size: 24px; line-height: 32px; font-weight: 550; color: var(--text-muted); } .pkc .pkc-long button[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); box-shadow: inset 0 0 0 5px var(--accent); } .pkc-long button[aria-pressed=true] small { color: var(--text); }
+  .pkc-left { display: grid; gap: 18px; } .pkc-left b { font-size: 104px; line-height: 104px; letter-spacing: -.03em; font-weight: 750; } .pkc-left b.is-low { color: var(--bad); } .pkc-bar { height: 18px; border-radius: 9px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; } .pkc-bar i { display: block; height: 100%; background: var(--accent); } .pkc-bar i.is-low { background: var(--bad); }
+  .pkc-two { display: grid; grid-template-columns: 1.500fr 1fr; gap: 16px; } .pkc .pkc-two button { min-height: 104px; }
+  @container pkc (max-width: 700px) { .pkc-find { right: 16px; width: auto; top: auto; height: 66%; padding: 12px; } .pkc .pkc-row { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 0 10px; padding: 0 12px; font-size: 22px; line-height: 27px; } .pkc-row i { width: 40px; height: 40px; } .pkc-row small { font-size: 19px; line-height: 24px; } .pkc .pkc-main, .pkc .pkc-more { min-height: 76px; font-size: 26px; } .pkc .pkc-pay h1 { font-size: 34px; line-height: 40px; } .pkc-long { max-height: 300px; grid-template-columns: repeat(2, minmax(0, 1fr)); } .pkc-left b { font-size: 80px; line-height: 84px; } .pkc-two { grid-template-columns: 1fr; } .pkc .pkc-two button { min-height: 80px; } }
+</style>
+<main class="pkc" id="pkc" aria-label="Parking">
+  <svg class="pkc-map" id="pkc-map" role="img" aria-label="Map with your car and three places to park"></svg><svg class="pkc-me" id="pkc-me" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" style="fill:var(--surface)"/><path d="M30 10 45 46 30 38 15 46z" style="fill:var(--accent)"/></svg><div id="pkc-pins"></div>
+  <section id="pkc-view"></section>
+</main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('pkc-' + i), app = document.getElementById('pkc');
+  /* An invented town: streets on a turned grid. The car stands on a crossing, so every way there follows the streets. */
+  function town(svg, o) {
+    const c = Math.cos(o.turn), s = Math.sin(o.turn), R = ([x, y]) => [x * c - y * s, x * s + y * c], P = (l) => 'M' + l.map((p) => R(p).map(Math.round).join(' ')).join('L');
+    svg.innerHTML = '<path class="wa" d="' + P(o.water) + 'Z"/>' + o.parks.map((l) => '<path class="pa" d="' + P(l) + 'Z"/>').join('') + o.streets.map((q) => '<path class="ro' + (q[2] ? ' big' : '') + '" d="' + P([q[0], q[1]]) + '"/>').join('') + '<path class="way"/>';
+    let cx = 0, cy = 0, k = 1;
+    const m = {
+      way: (p) => p ? [[0, 0], p[2] ? [0, p[1]] : [p[0], 0], [p[0], p[1]]] : [], km: (p) => (Math.abs(p[0]) + Math.abs(p[1])) / 250, min: (p) => Math.max(2, Math.round((Math.abs(p[0]) + Math.abs(p[1])) / 250 * 2.2)),
+      draw(p) { svg.querySelector('.way').setAttribute('d', p ? P(m.way(p)) : ''); },
+      /* room: the part of the screen no card lies on. Shows all points in it. */
+      see(pts, room, max = 1.1) { const q = pts.map(R), xs = q.map((p) => p[0]), ys = q.map((p) => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), e = Math.min(56, room.h * .17); k = Math.min(max, (room.w - 2 * e) / Math.max(1, x1 - x0), (room.h - 2 * e) / Math.max(1, y1 - y0)); k = Math.max(.12, k); cx = (x0 + x1) / 2 - (room.x + room.w / 2 - svg.clientWidth / 2) / k; cy = (y0 + y1) / 2 - (room.y + room.h / 2 - svg.clientHeight / 2) / k; m.set(); },
+      set() { const W = svg.clientWidth, H = svg.clientHeight; svg.setAttribute('viewBox', [cx - W / 2 / k, cy - H / 2 / k, W / k, H / k].join(' ')); },
+      push(dx, dy) { cx = Math.max(-900, Math.min(900, cx - dx / k)); cy = Math.max(-800, Math.min(800, cy - dy / k)); m.set(); },
+      zoom(f, room) { const ox = room.x + room.w / 2 - svg.clientWidth / 2, oy = room.y + room.h / 2 - svg.clientHeight / 2, wx = cx + ox / k, wy = cy + oy / k; k = Math.max(.25, Math.min(2, k * f)); cx = wx - ox / k; cy = wy - oy / k; m.set(); },
+      at: (p) => { const [x, y] = R(p); return [(x - cx) * k + svg.clientWidth / 2, (y - cy) * k + svg.clientHeight / 2]; },
+      put(el, p) { const [x, y] = m.at(p); el.style.left = x + 'px'; el.style.top = y + 'px'; },
+    };
+    return m;
+  }
+  const map = town($('map'), { turn: .16, water: [[620, -1500], [560, -400], [660, 100], [580, 700], [640, 1500], [1500, 1500], [1500, -1500]], parks: [[[-170, 170], [-20, 170], [-20, 330], [-170, 330]]],
+    streets: [[[0, -1500], [0, 1500], 1], [[-1500, 0], [1500, 0], 1], [[190, -1500], [190, 1500]], [[370, -700], [370, 700]], [[520, -1500], [520, 1500]], [[-180, -800], [-180, 1500]], [[-400, -1500], [-400, 1500]], [[-1500, -190], [520, -190]], [[-1500, -380], [1500, -380]], [[-1500, 160], [520, 160]], [[-1500, 340], [1500, 340]], [[-400, 520], [520, 520]]] });
+  /* street, zone, price of an hour, walk to where you are going, how full, place on the map */
+  const Z = [['Mill Street', '4217', 3, 2, 'About 12 free', [190, -120]], ['Station Garage', '4230', 4.5, 4, 'Half empty', [-180, 90]], ['Park Lane', '4198', 0, 9, 'Often full', [110, 340, 1]]].map(([name, zone, rate, walk, free, p]) => ({ name, zone, rate, walk, free, p, min: map.min(p) }));
+  const LEN = [[30, '30 min'], [60, '1 hour'], [120, '2 hours'], [240, '4 hours']], MAX = 240, NOW = 13 * 60 + 5;
+  let at = 'find', pick = 0, here = 0, len = 60, zones = false, fails = 1, bad = '', now = NOW, start = 0, end = 0, note = '', undo = null, spent = 0, since = 0;
+  const cash = (n) => n ? '$' + n.toFixed(2) : 'Free', price = (min) => Z[here].rate * min / 60, clock = (t) => `${(Math.floor(t / 60) + 11) % 12 + 1}:${String(t % 60).padStart(2, '0')}`, span = (m) => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+  const room = () => { const W = app.clientWidth, H = app.clientHeight; return W <= 700 ? { x: 0, y: 0, w: W, h: H * .33 } : { x: 490, y: 0, w: W - 490, h: H }; };
+  function frame() { map.see([[0, 0], ...(at === 'way' ? map.way(Z[here].p) : Z.map((z) => z.p))], room()); map.put($('me'), [0, 0]); app.querySelectorAll('.pkc-pin').forEach((b) => map.put(b, Z[+b.dataset.i].p)); }
+  function draw() {
+    const z = Z[here], left = end - now, low = left <= 10; let h = '';
+    if (at === 'find') h = `<div class="pkc-find"><h1>Parking nearby</h1><div class="pkc-rows">${Z.map((x, i) => `<button type="button" class="pkc-row" data-i="${i}" aria-pressed="${i === pick}"><i>${i + 1}</i><span>${x.name}<small>${x.free}</small></span><em>${x.rate ? '$' + x.rate.toFixed(2) + ' / h' : 'Free'}<small>${x.walk} min walk</small></em></button>`).join('')}</div><button type="button" class="pkc-main" data-a="go">Go, ${Z[pick].min} min</button></div>`;
+    else if (at === 'way') h = `<div class="pkc-find"><h1>${z.name}</h1><div class="pkc-left" style="flex:1;align-content:center;padding-left:8px"><b>${z.min} min</b><span>There at ${clock(now + z.min)}, zone ${z.zone}</span></div><button type="button" class="pkc-main" data-a="parked">I have parked</button><button type="button" class="pkc-more" data-a="end">End route</button></div>`;
+    else if (at === 'time') h = `<div class="pkc-pay"><div class="pkc-top"><div><h1>${zones ? 'Which zone is on the sign?' : 'How long do you park?'}</h1><p class="${bad ? 'is-bad' : ''}">${bad || (zones ? 'These three are near your car' : `${z.name}, zone ${z.zone}`)}</p></div><button type="button" data-a="zones">${zones ? 'Back' : 'Other zone'}</button></div>
+      ${zones ? `<div class="pkc-long is-three">${Z.map((x, i) => `<button type="button" data-z="${i}" aria-pressed="${i === here}">${x.zone}<small>${x.name}</small></button>`).join('')}</div>` : `<div class="pkc-long">${LEN.map(([m, t]) => `<button type="button" data-m="${m}" aria-pressed="${m === len}">${t}<small>${cash(price(m))}</small></button>`).join('')}</div><button type="button" class="pkc-main" data-a="start">${z.rate ? `${bad ? 'Try again' : 'Start'}, pay ${cash(price(len))}` : 'Start, free'} until ${clock(now + len)}</button>`}</div>`;
+    else if (at === 'on') h = `<div class="pkc-pay"><div class="pkc-top"><div><h1>${left > 0 ? `Parked until ${clock(end)}` : `Your time ended at ${clock(end)}`}</h1><p>${note || `${z.name}, zone ${z.zone}`}</p></div>${undo ? '<button type="button" data-a="undo">Undo</button>' : ''}</div><div class="pkc-left"><b class="${low ? 'is-low' : ''}">${left > 0 ? `${span(left)} left` : 'Time is up'}</b><div class="pkc-bar"><i class="${low ? 'is-low' : ''}" style="width:${Math.max(0, Math.min(100, left / (end - start) * 100))}%"></i></div></div><div class="pkc-two">${end - start + 30 <= MAX ? `<button type="button" class="pkc-main" data-a="add">Add 30 min, ${cash(price(30))}</button>` : `<p style="align-self:center">4 hours is the longest here</p>`}<button type="button" class="pkc-more" data-a="stop">Stop parking</button></div></div>`;
+    else h = `<div class="pkc-pay"><div><h1>Parking stopped</h1><p>${z.name}, zone ${z.zone}</p></div><div class="pkc-left"><b>${spent ? cash(spent) : 'Free'}</b><p>${spent ? 'paid for' : 'for'} ${span(Math.max(1, now - start))}. ${spent && now < end ? 'The time you did not use costs nothing.' : 'The receipt is on your phone.'}</p></div><div class="pkc-two"><button type="button" class="pkc-main" data-a="again">Find parking</button><button type="button" class="pkc-more" data-a="keep">I’m still parked</button></div></div>`;
+    $('view').innerHTML = h; $('pins').innerHTML = at === 'find' ? Z.map((x, i) => `<button type="button" tabindex="-1" class="pkc-pin${i === pick ? ' is-cur' : ''}" data-i="${i}" aria-label="${x.name}"><i>${i + 1}</i></button>`).join('') : at === 'way' ? `<div class="pkc-pin is-cur" data-i="${here}"><i>P</i></div>` : ''; map.draw(at === 'find' ? Z[pick].p : at === 'way' ? z.p : null); frame();
+  }
+  const to = (a, say, q) => { at = a; draw(); hf.announce(say); focusSoft($('view').querySelector(q || '.pkc-main')); };
+  const act = {
+    go() { here = pick; to('way', `Going to ${Z[here].name}, ${Z[here].min} minutes`); }, end() { to('find', 'Route ended'); }, parked() { bad = ''; zones = false; to('time', `How long? Zone ${Z[here].zone}`, '[data-m][aria-pressed=true]'); }, zones() { zones = !zones; bad = ''; to('time', zones ? 'Which zone is on the sign?' : 'How long do you park?', '.pkc-long [aria-pressed=true]'); },
+    start() { if (Z[here].zone === '4230' && fails-- > 0) { bad = 'Not started, no signal. You have paid nothing.'; return to('time', bad); } bad = ''; start = now; end = now + len; note = ''; undo = null; to('on', `Parked until ${clock(end)}`); },
+    add() { const was = end; end = Math.max(end, now) + 30; note = `30 minutes added, ${Z[here].rate ? cash(price(30)) + ' paid' : 'free'}`; undo = () => { end = was; note = 'The 30 minutes are taken off again'; }; to('on', `${note}. Parked until ${clock(end)}`); },
+    undo() { undo(); undo = null; to('on', note); }, stop() { spent = price(Math.max(1, Math.min(now, end) - start)); to('off', `Parking stopped. ${cash(spent)}`); }, keep() { note = 'Parking goes on, nothing was charged twice'; undo = null; to('on', note); }, again() { pick = 0; to('find', 'Parking nearby'); },
+  };
+  app.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset, refocus = (q) => focusSoft($('view').querySelector(q)); if (d.i) { pick = +d.i; draw(); hf.announce(`${Z[pick].name}, ${Z[pick].min} minutes away`); refocus(`.pkc-row[data-i="${pick}"]`); } else if (d.m) { len = +d.m; draw(); hf.announce(`Until ${clock(now + len)}, ${cash(price(len))}`); refocus(`[data-m="${len}"]`); } else if (!twice(e)) { if (d.z) { here = +d.z; zones = false; to('time', `Zone ${Z[here].zone}`, '[data-m][aria-pressed=true]'); } else act[d.a](); } });
+  /* A parked minute lasts three seconds here. Only the words and the bar change, so nothing under a finger is replaced. */
+  setInterval(() => { if (at !== 'on' || hf.paused) { since = 0; return; } if (++since < 12) return; since = 0; now++; const left = end - now, b = app.querySelector('.pkc-left b'), bar = app.querySelector('.pkc-bar i'); if (left <= 0) { if (left === 0) { const f = document.activeElement?.dataset?.a; note = 'Add time or drive off, or you may get a fine'; undo = null; draw(); hf.announce('Your parking time is up'); if (f) $('view').querySelector(`[data-a="${f}"]`)?.focus({ preventScroll: true }); } return; } b.textContent = `${span(left)} left`; bar.style.width = left / (end - start) * 100 + '%'; [b, bar].forEach((x) => x.classList.toggle('is-low', left <= 10)); if (left === 10) hf.announce('10 minutes of parking left'); }, 250);
+  app.addEventListener('way', (e) => { now = NOW; bad = note = ''; undo = null; zones = false; len = 60; pick = here = 0; if (e.detail === 'find') at = 'find'; else if (e.detail === 'parked') at = 'time'; else { since = 0; start = NOW - 52; end = NOW + 8; at = 'on'; } draw(); });
+  function back() { if (at === 'way') act.end(); else if (at === 'time') { if (zones) act.zones(); else to('way', `Zone ${Z[here].zone}`); } else if (at === 'off') act.keep(); }
+  /* Knob or arrow keys go from button to button. Enter presses. A second press within half a second does not count. */
+  let knob = false, turned = 0, last = -999;
+  const stops = () => [...app.querySelectorAll('button')].filter((b) => b.offsetParent && !b.disabled && b.tabIndex >= 0);
+  const focusSoft = (el) => { if (knob && !hf.preview) el?.focus({ preventScroll: true, focusVisible: true }); };
+  function move(d) { knob = true; const all = stops(), i = all.indexOf(document.activeElement); focusSoft(all[i < 0 ? 0 : Math.max(0, Math.min(all.length - 1, i + d))]); }
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY || e.deltaX; if (Math.abs(turned) >= 40) { move(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('keydown', (e) => { if (e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return; const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') knob = true; if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape') back(); });
+  const twice = (e) => { if (e.timeStamp - last < 450) return true; last = e.timeStamp; return false; };
+  hf.on('voice', (t) => { const w = t.toLowerCase(), i = Z.findIndex((z) => w.includes(z.name.toLowerCase()) || w.includes(z.zone)), m = /half|30|thirty/.test(w) ? 30 : /four|4 h/.test(w) ? 240 : /two|2 h/.test(w) ? 120 : /\bone\b|an hour|1 h/.test(w) ? 60 : 0; if (/back/.test(w)) back(); else if (at === 'find' && i >= 0) { pick = i; draw(); hf.announce(`${Z[i].name}, ${Z[i].min} minutes away`); } else if (at === 'find' && /\bgo\b|park/.test(w)) act.go(); else if (at === 'way' && /parked|here/.test(w)) act.parked(); else if (at === 'time' && m) { len = m; zones = false; draw(); hf.announce(`${span(m)}, ${cash(price(m))}. Say start`); } else if (at === 'time' && /start|pay/.test(w)) act.start(); else if (at === 'on' && /add|extend|more|longer/.test(w)) { if (end - start + 30 <= MAX) act.add(); else hf.announce('4 hours is the longest here'); } else if (at === 'on' && /stop|end/.test(w)) act.stop(); else hf.announce({ find: 'Say a street, or go', way: 'Say I have parked', time: 'Say one hour, then start', on: 'Say add time, or stop parking', off: 'Parking has stopped' }[at]); });
+  draw(); new ResizeObserver(frame).observe(app);
+  if (hf.preview) { let i = 0; const seq = [() => act.go(), () => act.parked(), () => act.start(), () => { at = 'find'; now = NOW; draw(); }]; setInterval(() => { if (!hf.paused) seq[i++ % 4](); }, 2800); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</div>
+<nav class="ways" aria-label="Moment"><button type="button" aria-pressed="true" data-w="find">Looking for a space</button><button type="button" aria-pressed="false" data-w="parked">Just parked</button><button type="button" aria-pressed="false" data-w="low">8 minutes left</button></nav>
+<script>
+  document.querySelector('.ways').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('.ways button').forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('pkc').dispatchEvent(new CustomEvent('way', { detail: b.dataset.w })); };
+</script>
+</body>
+</html>

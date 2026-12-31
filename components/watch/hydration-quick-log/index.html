@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hydration quick log</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .hql { position: relative; width: 100%; height: 100%; min-height: 248px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 15px; line-height: 19px; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .hql button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; } .hql button:focus-visible { outline-offset: -3px; }
+  .hql-all { position: absolute; inset: 0; transition: transform .28s var(--ease-out); }
+  .hql-p { position: relative; height: 100%; padding: 10px 18px 10px 14px; display: flex; flex-direction: column; }
+  .hql h2 { margin: 0; display: flex; justify-content: space-between; font-size: 15px; line-height: 20px; font-weight: 650; } .hql time { color: var(--text-muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .hql-dots { position: absolute; right: 5px; top: 50%; translate: 0 -50%; display: grid; gap: 5px; } .hql-dots i { width: 5px; height: 5px; border-radius: 3px; background: var(--text-muted); opacity: .6; } .hql-dots i.on { height: 14px; background: var(--text); opacity: 1; }
+  .hql .hql-big { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; margin: 0 -8px 0 -6px; padding: 0 8px 0 6px; border-radius: 14px; text-align: left; }
+  .hql-big b { font-size: 25px; line-height: 28px; letter-spacing: -.01em; } .hql-big b em { font-style: normal; font-size: 54px; line-height: 52px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin-right: 4px; }
+  .hql-cups { display: flex; gap: 4px; margin-top: 8px; } .hql-cups svg { width: 17px; height: 21px; fill: none; stroke: var(--text-muted); stroke-width: 1.6; stroke-linejoin: round; } .hql-cups .on { stroke: var(--accent); fill: var(--accent); }
+  .hql-line { flex: none; height: 38px; margin-bottom: 5px; display: flex; align-items: center; justify-content: space-between; color: var(--text-muted); white-space: nowrap; } .hql-line strong { color: var(--good); font-weight: 650; }
+  .hql .hql-line button { height: 38px; min-width: 60px; border-radius: 19px; background: var(--surface-2); color: var(--text); font-weight: 600; }
+  .hql .hql-go { flex: none; height: 56px; border-radius: 20px 20px 32px 32px; background: var(--accent); color: var(--on-accent); font-size: 19px; font-weight: 700; } .hql .hql-go:active { scale: .97; }
+  .hql .hql-go.is-done { background: var(--surface-2); color: var(--text); cursor: default; }
+  .hql-moods { flex: 1; display: flex; flex-wrap: wrap; gap: 4px 6px; justify-content: center; align-content: center; }
+  .hql .hql-moods button { width: 54px; height: 72px; border-radius: 18px; background: var(--surface-2); font-size: 13px; line-height: 16px; font-weight: 600; } .hql-moods svg { display: block; width: 34px; height: 34px; margin: 0 auto 2px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+  .hql .hql-moods [aria-pressed=true] { background: var(--accent); color: var(--on-accent); }
+  .hql-face { align-items: center; justify-content: center; text-align: center; } .hql-face > b { font-size: 64px; line-height: 66px; font-weight: 600; letter-spacing: -.04em; font-variant-numeric: tabular-nums; } .hql-face > span { color: var(--text-muted); }
+  .hql .hql-comp { display: flex; align-items: center; gap: 9px; height: 52px; margin-top: 20px; padding: 0 18px 0 8px; border-radius: 26px; background: var(--surface-2); font-size: 17px; font-weight: 650; }
+  .hql-comp i { width: 38px; height: 38px; border-radius: 19px; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-style: normal; font-size: 16px; }
+  .hql-list { position: absolute; inset: 0; background: var(--bg); overflow-y: auto; scrollbar-width: none; padding: 4px 14px 24px; touch-action: pan-y; } .hql-list[hidden] { display: none; }
+  .hql-list > button { height: 40px; min-width: 70px; text-align: left; font-weight: 650; color: var(--accent); } .hql-list ul { margin: 0; padding: 0; list-style: none; } .hql-list li { display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid var(--border); font-size: 16px; font-variant-numeric: tabular-nums; } .hql-list li button { height: 40px; padding: 0 12px; border-radius: 20px; background: var(--surface-2); font-size: 14px; }
+  @media (prefers-reduced-motion: reduce) { .hql-all { transition: none; } .hql .hql-go:active { scale: none; } }
+</style>
+<main class="hql" id="hql">
+  <div class="hql-all">
+    <section class="hql-p hql-face" aria-label="Watch face"></section>
+    <section class="hql-p" aria-label="Water"></section>
+    <section class="hql-p" aria-label="Vitamin D"></section>
+    <section class="hql-p" aria-label="Mood"></section>
+  </div>
+  <div class="hql-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="hql-list" role="dialog" aria-label="Water today" hidden></div>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('hql'), all = app.querySelector('.hql-all'), pages = [...app.querySelectorAll('.hql-p')], dots = app.querySelector('.hql-dots'), today = app.querySelector('.hql-list');
+  const GOAL = 8, began = Date.now();
+  /* It is ten to three on this watch, and time goes on from there. */
+  const now = () => 14 * 60 + 50 + Math.floor((Date.now() - began) / 60000);
+  const clock = (m, half = true) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')}${half ? (m < 720 ? ' am' : ' pm') : ''}`;
+  let water = [8 * 60 + 5, 10 * 60 + 40, 13 * 60 + 10], pill = null, mood = null, at = 1, fresh = '', timer;
+  const glasses = (n) => `${n} ${n === 1 ? 'glass' : 'glasses'}`;
+  const CUP = 'M2 2h13l-1.6 17H3.6z';
+  const MOODS = [['Great', 'M10 20q7 8 14 0'], ['Good', 'M11 21q6 4 12 0'], ['Okay', 'M11 22h12'], ['Low', 'M11 24q6-4 12 0'], ['Bad', 'M10 25q7-8 14 0']];
+  const line = (key, saved, before) => `<div class="hql-line">${fresh === key ? `<strong>${saved}</strong><button data-do="undo">Undo</button>` : `<span>${before}</span>`}</div>`;
+
+  function paint() {
+    const n = water.length, t = clock(now(), false), had = document.activeElement?.dataset?.do, h = (x) => `<h2>${x}<time>${t}</time></h2>`;
+    pages[0].innerHTML = `<b>${t}</b><span>Thursday 31 December</span><button class="hql-comp" data-do="water" aria-label="Water, ${n} of ${GOAL}. Add a glass"><i aria-hidden="true">${fresh === 'water' ? '✓' : '+1'}</i>Water ${n}/${GOAL}</button>`;
+    pages[1].innerHTML = `${h('Water')}<button class="hql-big" data-do="list" aria-label="${glasses(n)} of ${GOAL}. See today"><b><em>${n}</em>${n > GOAL ? (n === 1 ? 'glass' : 'glasses') : `of ${GOAL}`}</b><span class="hql-cups" aria-hidden="true">${Array.from({ length: GOAL }, (_, i) => `<svg viewBox="0 0 17 21" class="${i < n ? 'on' : ''}"><path d="${CUP}"/></svg>`).join('')}</span></button>${line('water', n === GOAL ? 'Goal reached' : 'Added', n ? `Last one ${clock(Math.max(...water))}` : 'Nothing yet today')}<button class="hql-go" data-do="water">+1 glass</button>`;
+    pages[2].innerHTML = `${h('Vitamin D')}<div class="hql-big"><b>${pill == null ? '1 tablet' : 'Done for today'}</b><span style="font-size:16px;line-height:21px;color:var(--text-muted)">${pill == null ? 'Not taken yet today' : `Taken at ${clock(pill)}`}</span></div>${line('pill', 'Saved', pill == null ? 'Once a day' : 'Next one tomorrow')}<button class="hql-go ${pill == null ? '' : 'is-done'}" data-do="pill" ${pill == null ? '' : 'aria-disabled="true"'}>${pill == null ? 'I took it' : 'Taken'}</button>`;
+    pages[3].innerHTML = `${h('Mood now')}<div class="hql-moods">${MOODS.map(([w, d], i) => `<button data-do="mood" data-i="${i}" aria-pressed="${mood?.i === i}"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14.5"/><path d="M12 13v1M22 13v1${d}"/></svg>${w}</button>`).join('')}</div>${line('mood', 'Saved', mood ? `${MOODS[mood.i][0]} at ${clock(mood.t)}` : 'One tap saves it')}`;
+    all.style.transform = `translateY(${-at * 100}%)`; pages.forEach((p, i) => { p.inert = i !== at || !today.hidden; }); [...dots.children].forEach((d, i) => d.classList.toggle('on', i === at)); dots.hidden = !today.hidden;
+    if (!today.hidden) today.innerHTML = `<button data-do="close">Back</button><ul>${n ? water.map((w, i) => `<li>${clock(w)}<button data-do="remove" data-i="${i}" aria-label="Remove the glass at ${clock(w)}">Remove</button></li>`).reverse().join('') : '<li>Nothing yet today</li>'}</ul>`;
+    if (had && !hf.preview) (today.hidden ? pages[at] : today).querySelector(`[data-do="${had}"]`)?.focus({ preventScroll: true });
+  }
+  let back = null;
+  function saved(key, undo, say) {
+    back = undo; fresh = key; clearTimeout(timer); const rest = () => { if (document.activeElement?.dataset?.do === 'undo') { timer = setTimeout(rest, 3000); return; } fresh = ''; paint(); };
+    timer = setTimeout(rest, 8000); paint();
+    if (!hf.preview) { hf.announce(say); if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(12); }
+  }
+  const DO = {
+    water() { const t = now(); water.push(t); saved('water', () => water.splice(water.lastIndexOf(t), 1), `Added. ${glasses(water.length)} of ${GOAL}.`); },
+    pill() { if (pill != null) return; pill = now(); saved('pill', () => { pill = null; }, 'Vitamin D taken.'); },
+    mood(i) { const was = mood; mood = { i, t: now() }; saved('mood', () => { mood = was; }, `Mood saved: ${MOODS[i][0]}.`); },
+    undo() { back?.(); fresh = ''; clearTimeout(timer); paint(); hf.announce('Taken back.'); (pages[at].querySelector('.hql-go') || pages[at].querySelector('button'))?.focus({ preventScroll: true }); },
+    list() { today.hidden = false; paint(); today.querySelector('button').focus({ preventScroll: true }); },
+    remove(i) { water.splice(i, 1); fresh = ''; const top = today.scrollTop; paint(); today.scrollTop = top; hf.announce(`Removed. ${glasses(water.length)} today.`); },
+    close() { today.hidden = true; paint(); pages[1].querySelector('[data-do=list]').focus({ preventScroll: true }); } };
+  function go(to) { to = Math.max(0, Math.min(3, to)); if (to === at) return; at = to; paint(); if (!hf.preview) hf.announce(pages[at].getAttribute('aria-label')); }
+
+  /* A swipe up or down changes the page; anything shorter is a tap. */
+  let start = null, swiped = false;
+  app.addEventListener('pointerdown', (e) => { swiped = false; if (today.hidden) start = { y: e.clientY }; });
+  addEventListener('pointermove', (e) => { if (start && Math.abs(e.clientY - start.y) > 34) { swiped = true; const d = e.clientY < start.y ? 1 : -1; start = null; go(at + d); } });
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { start = null; });
+  app.addEventListener('click', (e) => { if (swiped && e.detail) { swiped = false; return; } const b = e.target.closest('[data-do]'); if (b) DO[b.dataset.do](+b.dataset.i); });
+  let turned = 0, last = 0;
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return; e.preventDefault();
+    if (!today.hidden) { today.scrollTop += e.deltaY; return; }
+    if (e.timeStamp - last > 300) turned = 0; last = e.timeStamp; turned += e.deltaY;
+    if (Math.abs(turned) >= 40) { go(at + Math.sign(turned)); turned = 0; }
+  }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (e.key === 'Enter' && e.repeat) { e.preventDefault(); return; }
+    if (d) today.hidden ? go(at + d) : today.scrollTop += d * 48; else if (e.key === 'Escape') today.hidden ? go(0) : DO.close(); else return;
+    e.preventDefault();
+  });
+  paint();
+  setInterval(() => { if (!hf.paused && app.querySelector('time').textContent !== clock(now(), false)) paint(); }, 5000);
+  if (hf.preview && !hf.reducedMotion) { let k = 0; setInterval(() => { if (hf.paused) return; k++; if (k % 3) DO.water(); else { water.splice(3); fresh = ''; paint(); } }, 1900); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

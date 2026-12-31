@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which one did you mean</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Only for this demo: the switch, and the person in the room */
+  body { display: flex; flex-direction: column; min-height: 480px; overflow-x: hidden; }
+  .dm-top { flex: none; display: flex; justify-content: space-between; gap: 12px; margin: 14px 32px 0; } .dm-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 30px; background: var(--surface-2); }
+  .dm-top button, .dm-you button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 24px; background: none; font-size: 17px; white-space: nowrap; cursor: pointer; }
+  .dm-tabs button[aria-pressed="true"] { background: var(--surface); font-weight: 650; box-shadow: 0 0 0 1px var(--border); }
+  .dm-you { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 32px 14px; border-top: 1px solid var(--border); background: var(--surface-2); }
+  .dm-you b { flex: none; font-size: 16px; font-weight: 600; } .dm-you button { flex: none; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 16px; }
+  .dm-you input { flex: 1 1 130px; min-width: 0; min-height: 48px; padding: 0 16px; border: 1px solid var(--text-muted); border-radius: 24px; background: var(--surface); font-size: 16px; } .dm-you input::placeholder { color: var(--text-muted); opacity: 1; }
+  .dm-top button:focus-visible, .dm-you :focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  [data-preview] .dm-you { display: none; }
+  @media (max-width: 640px) { .dm-top { margin: 12px 16px 0; flex-wrap: wrap; } .dm-top button { padding: 0 13px; font-size: 16px; } .dm-you { flex-wrap: wrap; padding: 10px 16px 14px; } .dm-you button { max-width: 100%; white-space: normal; } }
+</style>
+</head>
+<body>
+<div class="dm-top"><div class="dm-tabs" role="group" aria-label="How many fit"><button type="button" data-k="two" aria-pressed="true">Two fit</button><button type="button" data-k="three" aria-pressed="false">Three fit</button><button type="button" data-k="lots" aria-pressed="false">Many fit</button></div></div>
+<!-- handfeel:component:start -->
+<style>
+.wom { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 4px 32px 10px; } .wom [hidden] { display: none !important; }
+  .wom p { margin: 0; font-size: 20px; line-height: 27px; color: var(--text-muted); overflow-wrap: anywhere; } .wom h2 { margin: 2px 0 0; font-size: 42px; line-height: 46px; letter-spacing: -.015em; outline: 0; text-wrap: balance; }
+  .wom-list { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .wom-list button { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; width: 100%; height: 100%; min-height: 136px; padding: 16px 18px 14px; border: 0; border-radius: 24px; background: var(--surface); box-shadow: 0 0 0 2px var(--border); text-align: left; cursor: pointer; }
+  .wom-list div { display: flex; align-items: center; gap: 10px; } .wom-list i { flex: none; width: 34px; height: 34px; border-radius: 17px; background: var(--surface-2); font-style: normal; font-size: 18px; line-height: 34px; font-weight: 650; text-align: center; }
+  .wom-list b { font-size: 30px; line-height: 33px; overflow-wrap: anywhere; } .wom-list .is-long b { font-size: 21px; line-height: 24px; } .wom-list span { font-size: 18px; line-height: 22px; color: var(--text-muted); }
+  .wom-list button:hover, .wom-list .is-near { box-shadow: 0 0 0 3px var(--accent); }
+  .wom-acts { display: flex; flex-wrap: wrap; gap: 12px; } .wom-acts button { min-height: 56px; padding: 0 26px; border: 0; border-radius: 28px; background: none; box-shadow: inset 0 0 0 2px var(--border); font-size: 20px; font-weight: 650; cursor: pointer; } .wom-acts .is-main { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+  .wom button:focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 640px) { .wom { padding: 16px; } .wom h2 { font-size: 34px; line-height: 40px; } .wom-list { grid-template-columns: minmax(0, 1fr); } .wom-list button { min-height: 88px; } }
+</style>
+<main class="wom" id="wom"><div><p id="wom-you"></p><h2 id="wom-ask" tabindex="-1"></h2></div><ul class="wom-list" id="wom-list"></ul><div class="wom-acts" id="wom-acts"></div></main>
+<script>
+(() => {
+const $ = (i) => document.getElementById('wom-' + i), root = document.getElementById('wom');
+  /* Each option is named by what tells it apart, never by what they share */
+  const ASK = {
+    two: { you: 'Turn on the lamp', ask: 'Which lamp?', it: 'lamp', all: 'Both', opts: [['Living room', 'Off'], ['Bedroom', 'Off']], done: (o) => o ? o[0] + ' lamp is on.' : 'Both lamps are on.', none: 'No lamp was turned on.', undo: 'Turn off' },
+    three: { you: 'Call Anna', ask: 'Which Anna?', it: 'Anna', opts: [['Anna Berg', 'Called yesterday'], ['Anna Lind', 'From work'], ['Anna Novak', 'Dentist']], done: (o) => 'Calling ' + o[0] + '…', none: 'Nobody was called.', undo: 'Hang up' },
+    lots: { you: 'Open the pancake recipe', ask: 'Which pancakes?', it: 'pancakes', opts: [['Classic', '20 minutes, made last week'], ['Banana', '15 minutes'], ['Vegan', '25 minutes'], ['Blueberry', '25 minutes'], ['Potato', '40 minutes'], ['Grandmother’s buttermilk pancakes with maple butter', '35 minutes'], ['Gluten-free', '25 minutes']], done: (o) => o[0] + (/pancake/i.test(o[0]) ? '.' : ' pancakes.') + ' Here is the recipe.', none: 'No recipe was opened.', undo: 'Close it' } };
+  let key = 'two', q = ASK.two, state = 'ask', page = 0, live = false, wait, asked = 0, misses = 0;
+  const shown = () => q.opts.slice(page * 3, page * 3 + 3), either = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' or ' + a[a.length - 1];
+  const btn = (t, fn, cls = '') => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = t; b.onclick = () => { live = true; fn(); }; return b; };
+  function render(line, head, acts, opts, near) {
+    const held = root.contains(document.activeElement); $('you').textContent = line; $('ask').textContent = head; $('list').hidden = !opts; root.style.setProperty('--n', opts ? opts.length === 1 ? 2 : opts.length : 1);
+    $('list').replaceChildren(...(opts ?? []).map((o, i) => { const li = document.createElement('li'), b = btn('', () => pick(o)); b.innerHTML = '<b></b><div><i></i><span></span></div>'; b.querySelector('i').textContent = page * 3 + i + 1; b.querySelector('b').textContent = o[0]; b.querySelector('span').textContent = o[1]; if (o[0].length > 24) b.className = 'is-long'; if (near?.includes(o)) b.classList.add('is-near'); li.append(b); return li; }));
+    $('acts').replaceChildren(...acts); $('acts').hidden = !acts.length; if (held && !hf.preview) (opts ? $('list') : $('acts')).querySelector('button')?.focus({ preventScroll: true });
+    hf.announce(line.startsWith('You:') ? head + (opts ? ' ' + either(opts.map((o) => o[0])) + '?' : '') : line + ' ' + head + (opts ? ' ' + either(opts.map((o) => o[0])) + '?' : '')); window.voicePiece?.changed?.();
+  }
+  function ask(line, near) {
+    state = 'ask'; const last = (page + 1) * 3 >= q.opts.length, acts = [];
+    if (q.all) acts.push(btn(q.all, () => pick(null))); if (q.opts.length > 3) acts.push(btn(last ? 'Back to the first three' : 'Show more', more)); acts.push(btn('None of these', none));
+    render(line ?? 'You: “' + q.you + '”' + (q.opts.length > 3 ? '. ' + q.opts.length + ' recipes fit.' : ''), q.ask, acts, shown(), near); listen();
+  }
+  function listen() { clearTimeout(wait); if (!live || hf.preview) return; wait = setTimeout(() => { if (state !== 'ask') return; if (asked++) return none(); ask('I did not hear anything.'); }, 12000); }
+  const more = () => { page = (page + 1) * 3 >= q.opts.length ? 0 : page + 1; ask(page ? 'There are also these.' : 'The first three again.'); };
+  function pick(o) { clearTimeout(wait); state = 'done'; misses = asked = 0; const rest = q.opts.filter((x) => x !== o); const acts = []; if (o && q.opts.length === 2) acts.push(btn('No, the ' + rest[0][0].toLowerCase() + ' one', () => pick(rest[0]))); else if (o) acts.push(btn('No, another one', () => { page = 0; ask('Not ' + o[0] + '.'); })); acts.push(btn(q.undo, none)); render('', q.done(o), acts); }
+  function none() { clearTimeout(wait); state = 'none'; misses = asked = 0; page = 0; render('Okay.', q.none, [btn('Ask me again', () => ask(), 'is-main')]); }
+  const ORD = [/\b(first|one|1|1st)\b/i, /\b(second|two|2|2nd)\b/i, /\b(third|three|3|3rd)\b/i, /\b(fourth|four|4|4th)\b/i, /\b(fifth|five|5|5th)\b/i, /\b(sixth|six|6|6th)\b/i, /\b(seventh|seven|7|7th)\b/i];
+  const wordsOf = (s) => s.toLowerCase().replace(/[’']s\b/g, '').split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2 && !['the', 'one', 'and', 'with', 'from', 'made', 'minutes', 'lamp', 'anna', 'pancakes', 'pancake', 'off'].includes(w));
+  function match(t) {
+    const said = wordsOf(t); if (!said.length) return []; const score = q.opts.map((o) => { const a = wordsOf(o[0]), b = wordsOf(o[1]); return said.reduce((n, w) => n + (a.includes(w) ? 2 : b.includes(w) ? 1 : 0), 0); }), top = Math.max(...score); return top ? q.opts.filter((o, i) => score[i] === top) : [];
+  }
+  function hear(said) {
+    const t = String(said ?? '').trim(); if (!t) return; live = true;
+    const start = /\blamp\b/i.test(t) && /\bon\b/i.test(t) ? 'two' : /^call\b/i.test(t) ? 'three' : /\brecipe\b/i.test(t) ? 'lots' : '';
+    if (start) { window.voicePiece.tab?.(start); key = start; q = ASK[start]; page = 0; const m = match(t); return m.length === 1 ? pick(m[0]) : ask('You: “' + t + '”' + (start === 'lots' ? '. ' + q.opts.length + ' recipes fit.' : '')); }
+    if (state !== 'ask') { if (/\b(again|another|wrong|no)\b/i.test(t) || match(t).length) { const m = match(t); return m.length === 1 ? pick(m[0]) : /\bno\b/i.test(t) && q.opts.length === 2 && state === 'done' ? $('acts').querySelector('button').click() : (page = 0, ask('Okay.')); } if (/\b(stop|off|hang up|close|cancel)\b/i.test(t) && state === 'done') return none(); return render('I did not understand “' + t + '”.', $('ask').textContent, [...$('acts').children]); }
+    if (/\b(more|others|next)\b/i.test(t) && q.opts.length > 3) return more();
+    if (/\b(both|all)\b/i.test(t)) return q.all ? pick(null) : ask('Only one at a time.');
+    const m = match(t); if (m.length === 1) return pick(m[0]);
+    if (m.length > 1) { page = Math.floor(q.opts.indexOf(m[0]) / 3); return ask('“' + t + '” fits ' + m.length + ' of them. Say the number.', m); }
+    if (/\b(none|neither|never mind|cancel|stop|no)\b/i.test(t)) return none();
+    if (/\blast\b/i.test(t)) return pick(shown().at(-1)); const i = ORD.findLastIndex((r) => r.test(t)); if (i >= 0 && q.opts[i]) return pick(q.opts[i]);
+    if (new RegExp('\\b' + q.it.replace(/s$/, '') + 's?\\b', 'i').test(t)) return ask('That fits all of them. Say ' + (key === 'two' ? 'the room' : key === 'three' ? 'the last name' : 'which kind') + ' or the number.');
+    if (++misses > 2) return none(); ask('“' + t + '” is not one of these. Say a name or a number.');
+  }
+  const phrases = () => state !== 'ask' ? [q.you] : key === 'two' ? ['Bedroom', 'The first one', 'Both'] : key === 'three' ? ['The one from work', 'Number three', 'Anna'] : page ? ['Potato', 'Number six', 'More'] : ['Banana', 'Number three', 'More'];
+  const way = (k) => { key = k; q = ASK[k]; page = asked = misses = 0; ask(); };
+  hf.on('voice', hear); hf.on('pause', () => clearTimeout(wait)); hf.on('resume', () => { if (state === 'ask') listen(); }); addEventListener('keydown', (e) => { if (e.key === 'Escape' && state === 'ask') none(); });
+  window.voicePiece = { hear, phrases, way, wait: () => { live = true; listen(); }, tab: (k) => document.querySelectorAll('.dm-tabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === k)) };
+  way('two');
+})();
+</script>
+<!-- handfeel:component:end -->
+<form class="dm-you" autocomplete="off"><b>You:</b><span class="dm-list" style="display:contents"></span><input aria-label="Say something else" placeholder="Or type"></form>
+<script>
+(() => {
+  /* The room: a press here is somebody speaking. The component tells which answers make sense now. */
+  const form = document.querySelector('.dm-you'), list = form.querySelector('.dm-list'), box = form.querySelector('input'), c = window.voicePiece;
+  const say = (t, b) => { if (c.hear(t) !== false || !b) return; const w = b.offsetWidth, old = b.textContent; b.style.minWidth = w + 'px'; b.textContent = 'Not heard'; setTimeout(() => { b.textContent = old; }, 1600); };
+  function phrases() {
+    const at = [...list.children].indexOf(document.activeElement);
+    list.replaceChildren(...c.phrases().map((t) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = '“' + t + '”'; b.onclick = () => say(t, b); return b; }));
+    if (at >= 0 && !hf.preview) (list.children[at] ?? list.lastElementChild ?? box).focus({ preventScroll: true });
+  }
+  c.changed = phrases; phrases();
+  box.oninput = () => c.wait?.();
+  form.onsubmit = (e) => { e.preventDefault(); const t = box.value.trim(); if (t) { box.value = ''; if (c.hear(t) === false) { box.placeholder = 'Not heard'; setTimeout(() => { box.placeholder = 'Or type'; }, 1600); } } };
+  document.querySelectorAll('.dm-tabs button').forEach((b) => { b.onclick = () => { document.querySelectorAll('.dm-tabs button').forEach((x) => x.setAttribute('aria-pressed', x === b)); c.way(b.dataset.k); }; });
+  if (hf.preview) {
+    const tab = (k) => document.querySelector('.dm-tabs [data-k="' + k + '"]').click();
+    const steps = [[2800, () => c.hear('Bedroom')], [3200, () => tab('three')], [2800, () => c.hear('The one from work')], [3200, () => tab('lots')], [2800, () => c.hear('Banana')], [3000, () => tab('two')]]; let i = 0, timer;
+    const next = () => { if (hf.paused) return; steps[i][1](); timer = setTimeout(next, steps[i][0]); i = (i + 1) % steps.length; };
+    timer = setTimeout(next, 2600); hf.on('pause', () => clearTimeout(timer)); hf.on('resume', () => { clearTimeout(timer); timer = setTimeout(next, 1200); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level indicator on a watch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .lvl { position: relative; width: 240px; height: 240px; margin: 0 auto; overflow: hidden; clip-path: circle(120px); background: var(--surface); color: var(--text); text-align: center; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .lvl [hidden] { display: none !important; }
+  .lvl button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  .lvl svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .lvl :focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .lvl-page { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 14px 0; }
+  .lvl .lvl-step { width: 92px; height: 48px; border-radius: 24px; display: grid; place-items: center; background: var(--surface-2); } .lvl-step svg { width: 26px; height: 26px; } .lvl-step[aria-disabled=true] { color: var(--text-muted); background: none; }
+  .lvl-num { font-size: 60px; line-height: 60px; font-weight: 650; letter-spacing: -.04em; font-variant-numeric: tabular-nums; } .lvl-num.word { font-size: 40px; letter-spacing: -.02em; }
+  .lvl-name { font-size: 15px; line-height: 20px; color: var(--text-muted); }
+  .lvl .lvl-back { position: absolute; left: 6px; top: 98px; width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center; color: var(--accent); } .lvl-back svg { width: 24px; height: 24px; stroke-width: 2.6; }
+  .lvl-music { justify-content: center; gap: 12px; } .lvl-music b { display: block; font-size: 21px; line-height: 26px; } .lvl-music p { margin: 0; font-size: 15px; line-height: 20px; color: var(--text-muted); }
+  .lvl .lvl-play { width: 72px; height: 72px; border-radius: 36px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; } .lvl-play svg { width: 34px; height: 34px; fill: currentColor; } .lvl .lvl-play:focus-visible { outline-offset: 2px; }
+  .lvl-menu { justify-content: center; gap: 5px; } .lvl-menu button { width: 172px; min-height: 50px; padding: 0 16px; border-radius: 25px; background: var(--surface-2); display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 600; } .lvl-menu span { font-size: 14px; font-weight: 400; color: var(--text-muted); }
+
+  /* The indicator: 76 px high, in the middle of the edge beside the crown. It fills from the bottom. */
+  .lvl-arc { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s; } .lvl-arc.on { opacity: 1; transition-duration: .1s; }
+  .lvl svg.lvl-arc { stroke-width: 9; } .lvl-arc .track { stroke: color-mix(in oklab, var(--text) 24%, var(--surface)); } .lvl-arc .fill { stroke: var(--accent); } .lvl-arc g { transition: translate .18s var(--ease-out); } .lvl-arc.top g { translate: 0 -5px; } .lvl-arc.low g { translate: 0 5px; }
+  .lvl-tip { position: absolute; right: 26px; top: 105px; height: 30px; padding: 0 10px; border-radius: 15px; background: var(--text); color: var(--surface); font-size: 17px; line-height: 30px; font-weight: 700; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .5s; pointer-events: none; } .lvl-tip.on { opacity: 1; transition-duration: .1s; }
+  .lvl .lvl-grab { position: absolute; right: 0; top: 56px; width: 40px; height: 128px; touch-action: none; cursor: ns-resize; border-radius: 20px; }
+  @media (prefers-reduced-motion: reduce) { .lvl * { transition: none !important; } }
+</style>
+<main class="lvl" id="lvl">
+  <section class="lvl-page" id="set"><button class="lvl-step" data-d="1"></button><div><div class="lvl-num" id="num"></div><div class="lvl-name" id="name"></div></div><button class="lvl-step" data-d="-1"></button></section>
+  <section class="lvl-page lvl-music" id="music" hidden><div><b>Slow River</b><p>The Lanterns</p></div><button class="lvl-play" id="play"></button></section>
+  <nav class="lvl-page lvl-menu" id="menu" aria-label="Screens" hidden></nav>
+  <svg class="lvl-arc" id="arc" viewBox="0 0 240 240" aria-hidden="true"><g></g></svg>
+  <div class="lvl-tip" id="tip" aria-hidden="true"></div>
+  <div class="lvl-grab" id="grab" role="slider" tabindex="0" aria-orientation="vertical"></div>
+  <button class="lvl-back" id="back" aria-label="All screens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const svg = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`, cone = '<path d="M3.5 9.5v5h3.5l5 4v-13l-5 4z" fill="currentColor"/>', sun = (r) => `<circle cx="12" cy="12" r="${r}" fill="currentColor"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>`;
+  /* Volume runs smoothly. Brightness has five steps, so its bar has five parts that can be counted. */
+  const SET = {
+    volume: { name: 'Volume', v: 45, max: 100, by: 5, say: (v) => v ? String(v) : 'Muted', up: svg(cone + '<path d="M15.5 9.5a4 4 0 0 1 0 5M18.3 7a8 8 0 0 1 0 10"/>'), down: svg(cone + '<path d="M15.5 9.5a4 4 0 0 1 0 5"/>') },
+    bright: { name: 'Brightness', v: 3, max: 5, min: 1, by: 1, parts: 5, say: (v) => `${v} of 5`, up: svg(sun(4)), down: svg(sun(2.2)) },
+  };
+  let view = 'volume', playing = true, calm = 0, timer, edge;
+  const S = () => SET[view] || SET.volume;
+
+  /* A piece of the edge between two shares of the arc, 0 at the bottom and 1 at the top. */
+  const R = 111, HALF = Math.asin(38 / R), at = (p) => { const a = HALF - p * 2 * HALF; return `${(120 + R * Math.cos(a)).toFixed(2)} ${(120 + R * Math.sin(a)).toFixed(2)}`; };
+  const piece = (a, b, c) => `<path class="${c}" d="M${at(a)}A${R} ${R} 0 0 0 ${at(Math.max(b, a + .001))}"/>`;
+  function arc() {
+    const s = S(), n = s.parts, share = s.v / s.max; let out = '';
+    if (n) for (let i = 0; i < n; i++) out += piece(i / n + (i ? .055 : 0), (i + 1) / n - (i < n - 1 ? .055 : 0), i < s.v ? 'fill' : 'track');
+    else out = piece(0, 1, 'track') + (s.v ? piece(0, share, 'fill') : '');
+    $('arc').firstElementChild.innerHTML = out;
+  }
+  function draw() {
+    const s = S(), menu = view === 'menu', music = view === 'music';
+    $('set').hidden = menu || music; $('music').hidden = !music; $('menu').hidden = !menu; $('back').hidden = menu; $('grab').hidden = menu; if (menu) $('arc').classList.remove('on');
+    if (!menu && !music) $('arc').classList.add('on');
+    $('num').textContent = s.say(s.v); $('num').className = `lvl-num${s.v && !s.parts ? '' : ' word'}`; $('name').textContent = s.name;
+    for (const b of document.querySelectorAll('.lvl-step')) { const up = b.dataset.d > 0; b.innerHTML = up ? s.up : s.down; b.setAttribute('aria-label', `${s.name} ${up ? 'up' : 'down'}`); b.setAttribute('aria-disabled', up ? s.v >= s.max : s.v <= (s.min || 0)); }
+    $('play').innerHTML = svg(playing ? '<path d="M8 6v12M16 6v12" stroke-width="4"/>' : '<path d="M8 5.5v13l10.5-6.5z"/>'); $('play').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+    $('menu').innerHTML = `<button data-v="volume">Volume<span>${SET.volume.say(SET.volume.v)}</span></button><button data-v="bright">Brightness<span>${SET.bright.v} of 5</span></button><button data-v="music">Now playing</button>`;
+    $('tip').textContent = s.say(s.v);
+    const g = $('grab'); g.setAttribute('aria-label', s.name); g.setAttribute('aria-valuemin', s.min || 0); g.setAttribute('aria-valuemax', s.max); g.setAttribute('aria-valuenow', s.v); g.setAttribute('aria-valuetext', s.say(s.v)); arc();
+  }
+  /* Over another screen the bar comes with the first turn and goes 1.5 seconds after the last. */
+  function flash() { if (view !== 'music') return; for (const id of ['arc', 'tip']) $(id).classList.add('on'); clearTimeout(timer); timer = setTimeout(() => { if (view === 'music') $('arc').classList.remove('on'); $('tip').classList.remove('on'); }, 1500); }
+  function put(v) {
+    if (view === 'menu') return; const s = S(), want = Math.round(v / s.by) * s.by, was = s.v; s.v = clamp(want, s.min || 0, s.max);
+    if (s.v === was && want !== was) { const c = want > was ? 'top' : 'low'; $('arc').classList.add(c); clearTimeout(edge); edge = setTimeout(() => $('arc').classList.remove('top', 'low'), 140); if (navigator.vibrate && !hf.preview) try { navigator.vibrate(12); } catch {} }
+    draw(); flash();
+  }
+  function go(v) { clearTimeout(timer); $('arc').classList.remove('on'); $('tip').classList.remove('on'); view = v; draw(); if (v === 'music') flash(); if (!hf.preview) (v === 'menu' ? $('menu').firstElementChild : v === 'music' ? $('play') : $('grab')).focus({ preventScroll: true }); }
+
+  let turned = 0; addEventListener('wheel', (e) => { e.preventDefault(); if (view === 'menu') return; turned -= e.deltaY; const n = Math.trunc(turned / 20); if (n) { turned -= n * 20; put(S().v + clamp(n, -4, 4) * S().by); } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (view !== 'menu') go('menu'); return; }
+    const row = e.target.closest?.('#menu button'); if (view === 'menu') { if (/^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); const all = [...$('menu').children], i = all.indexOf(row); all[clamp(i + (e.key === 'ArrowDown' ? 1 : -1), 0, 2)].focus(); } return; }
+    const s = S(), d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 4, PageDown: -4 }[e.key]; if (d) { e.preventDefault(); put(s.v + d * s.by); } else if (e.key === 'Home') put(s.min || 0); else if (e.key === 'End') put(s.max);
+  });
+  $('set').onclick = (e) => { const b = e.target.closest('[data-d]'); if (b) { put(S().v + b.dataset.d * S().by); hf.announce(`${S().name} ${S().say(S().v)}`); } };
+  $('menu').onclick = (e) => { const b = e.target.closest('[data-v]'); if (b) go(b.dataset.v); };
+  $('back').onclick = () => go('menu'); $('play').onclick = () => { playing = !playing; draw(); };
+  /* A finger on the bar moves it from where it is, so touching it never makes the sound jump. */
+  let held = null, y0, v0; const g = $('grab');
+  g.addEventListener('pointerdown', (e) => { held = e.pointerId; g.setPointerCapture(held); y0 = e.clientY; v0 = S().v; flash(); });
+  g.addEventListener('pointermove', (e) => { if (e.pointerId === held) { const s = S(), v = clamp(v0 + (y0 - e.clientY) / 90 * s.max, s.min || 0, s.max); if (Math.round(v / s.by) * s.by !== s.v) put(v); } });
+  for (const t of ['pointerup', 'pointercancel']) g.addEventListener(t, () => { held = null; });
+
+  draw();
+  if (hf.preview && !hf.reducedMotion) setInterval(() => { if (hf.paused) return; calm += .16; put(55 + 32 * Math.sin(calm)); }, 180);
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

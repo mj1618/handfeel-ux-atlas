@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parking meter screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<style>
+  /* Only for this demo: switches between the ways of doing it. */
+  body { display: flex; flex-direction: column; } .way { display: flex; justify-content: center; gap: 4px; padding: 10px; background: var(--surface-2); } .way button { min-height: 60px; padding: 0 26px; border: 0; border-radius: 12px; background: none; color: var(--text); font-size: 20px; font-weight: 600; cursor: pointer; } .way button[aria-pressed=true] { background: var(--surface); box-shadow: 0 0 0 2px var(--text); }
+</style>
+<div class="way" role="group" aria-label="Kind of machine"><button type="button" data-way="plate" aria-pressed="true">Number plate</button><button type="button" data-way="bay" aria-pressed="false">Bay number</button><button type="button" data-way="ticket" aria-pressed="false">Paper ticket</button></div>
+<!-- handfeel:component:start -->
+<style>
+  .pms { position: relative; flex: 1; min-height: 0; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .pms button { border: 0; border-radius: 18px; background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 2px var(--border); font-size: 28px; line-height: 34px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+  .pms button:active { background: var(--surface-2); } .pms button:focus-visible { outline: 6px solid var(--accent); outline-offset: 3px; }
+  .pms .is-main { min-height: 112px; padding: 0 28px; background: var(--accent); color: var(--on-accent); box-shadow: none; font-size: 36px; line-height: 42px; } .pms .is-main:active { background: var(--accent); filter: brightness(.9); } .pms button[aria-disabled=true] { background: transparent; color: var(--text-muted); box-shadow: inset 0 0 0 2px var(--border); cursor: default; }
+  .pms h1 { margin: 0; } .pms h1:focus { outline: 0; } .pms p { margin: 0; } .pms svg { display: block; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+  .pms header { display: grid; gap: 18px; padding: 30px 40px 30px; background: var(--text); color: var(--bg); } .pms header div { display: flex; justify-content: space-between; font-size: 26px; line-height: 32px; font-weight: 600; } .pms h1 { font-size: 54px; line-height: 60px; font-weight: 800; letter-spacing: -.03em; }
+  .pms-body { min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 30px 40px 10px; } .pms footer { display: flex; justify-content: space-between; gap: 14px; padding: 12px 40px 26px; } .pms footer button { min-height: 76px; padding: 0 32px; font-size: 26px; } .pms footer button:only-child { margin-left: auto; }
+  .pms-in { width: 100%; height: 108px; padding: 0 20px; border: 4px solid var(--accent); border-radius: 16px; background: var(--surface); font-size: 56px; font-weight: 750; letter-spacing: .08em; text-align: center; text-transform: uppercase; user-select: text; -webkit-user-select: text; } .pms-in:focus { outline: 0; } .pms-in.is-bad { border-color: var(--bad); }
+  .pms-hint { min-height: 72px; font-size: 26px; line-height: 36px; text-align: center; color: var(--text-muted); } .pms-hint.is-bad { color: var(--bad); font-weight: 700; }
+  .pms-kb { margin: 0 -20px; } .pms-kb div { display: flex; justify-content: center; } .pms .pms-kb button { flex: 0 0 10%; height: 82px; padding: 4px; border-radius: 0; background: none; box-shadow: none; } .pms-kb span { display: grid; place-items: center; height: 100%; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); font-size: 32px; } .pms .pms-kb .w2 { flex-basis: 25%; } .pms-kb .w2 span { font-size: 26px; } .pms .pms-kb button:active span { background: var(--accent); color: var(--on-accent); } .pms .pms-kb.is-num button { flex-basis: 30%; height: 84px; } .pms-kb.is-num span { font-size: 42px; } .pms .pms-kb.is-num .w2 { flex-basis: 60%; }
+  .pms-in { flex: none; } .pms-kb { margin-top: auto; } .pms .is-main { width: 100%; flex: none; }
+  .pms-mid { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; font-size: 30px; line-height: 40px; } .pms-mid p { color: var(--text-muted); } .pms-end { font-size: 104px; line-height: 104px; font-weight: 800; letter-spacing: -.045em; white-space: nowrap; } .pms-end small { font-size: 46px; letter-spacing: 0; }
+  .pms-row { width: 100%; display: grid; grid-template-columns: 132px 1fr 132px; align-items: center; margin-top: 22px; font-size: 38px; line-height: 46px; font-weight: 750; } .pms .pms-row button { height: 118px; display: grid; place-items: center; box-shadow: inset 0 0 0 4px var(--text); } .pms .pms-row button[aria-disabled=true] { box-shadow: inset 0 0 0 3px var(--border); } .pms-row svg { width: 64px; stroke-width: 2.8; } .pms-row small { display: block; font-size: 25px; line-height: 32px; font-weight: 500; color: var(--text-muted); }
+  .pms .pms-max { width: 100%; min-height: 84px; }
+  .pms .pms-pic { flex: 1; display: grid; place-content: center; justify-items: center; gap: 24px; background: none; box-shadow: none; font-size: 36px; line-height: 46px; } .pms-pic svg { width: 280px; color: var(--accent); } .pms-count { font-size: 130px; line-height: 140px; font-weight: 800; }
+  .pms-note { padding: 20px 26px; border-radius: 16px; background: var(--surface-2); font-size: 28px; line-height: 38px; text-align: center; } .pms-note.is-bad { background: var(--bad); color: var(--bg); font-weight: 700; } .pms-tag { padding: 4px 24px; border: 3px solid var(--text); border-radius: 12px; font-size: 38px; line-height: 50px; font-weight: 800; letter-spacing: .06em; }
+  .pms-mid > svg { width: 150px; stroke-width: 1.8; color: var(--good); margin-bottom: 14px; }
+  .pms-move { animation: pms-dip 2.4s var(--ease-out) infinite; } @keyframes pms-dip { 0%, 20%, 100% { transform: none; } 55%, 78% { transform: translateY(3px); } } @media (prefers-reduced-motion: reduce) { .pms-move { animation: none; } }
+</style>
+<main class="pms" id="pms"><header><div><span>Harbour Street</span><span>2:15 PM</span></div><h1 id="pms-h" tabindex="-1"></h1></header><div class="pms-body" id="pms-body"></div><footer id="pms-foot"></footer></main>
+<script>
+(() => {
+  const NOW = 14 * 60 + 15, STEP = 15, MOST = 180, RATE = 2, BAYS = 240;
+  const root = document.getElementById('pms'), $ = (i) => document.getElementById('pms-' + i), usd = (n) => '$' + n.toFixed(2);
+  const btn = (a, t, c = '') => `<button type="button" data-a="${a}" class="${c}">${t}</button>`;
+  let at = '', before = '', timer = 0, swapped = -1e9, touched = performance.now();
+  function go(next, keep) {
+    clearTimeout(timer); touched = performance.now(); if (!keep) swapped = touched;
+    if (['help', 'still'].includes(next) && !['help', 'still'].includes(at)) before = at;
+    const held = document.activeElement?.dataset?.a, seen = document.activeElement?.matches?.(':focus-visible'); at = next;
+    const [h, b, f = ''] = DRAW[next](); $('h').innerHTML = h; $('body').innerHTML = b; $('foot').innerHTML = f; root.dataset.at = next; HOOK[next]?.();
+    if (keep) { if (held) root.querySelector(`[data-a="${held}"]`)?.focus({ preventScroll: true, focusVisible: seen }); return; }
+    if (!hf.preview) ($('in') || $('h')).focus({ preventScroll: true });
+    hf.announce([$('h'), ...root.querySelectorAll('[data-say]')].map((e) => e.innerText.replace(/\s*\n+\s*/g, ', ').replace(/[.?!]\s*$/, '')).join('. '));
+  }
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const [a, v] = b.dataset.a.split(':');
+    if (e.detail && a !== 'k' && !b.dataset.fast && performance.now() - swapped < 400) return; /* the second half of a double press */
+    ACT[a]?.(v);
+  });
+  /* The next person never finds somebody else's half-finished payment. */
+  ['pointerdown', 'keydown'].forEach((t) => addEventListener(t, () => { touched = performance.now(); }, true));
+  setInterval(() => {
+    if (hf.preview || hf.paused) { touched = performance.now(); return; } const quiet = performance.now() - touched;
+    if (at === 'still') { const s = 10 - Math.floor(quiet / 1000); if (s <= 0) reset(); else $('left').textContent = s; }
+    else if (quiet > 40000 && !REST()) go('still');
+  }, 250);
+  const clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m % 1440 < 720 ? 'AM' : 'PM'}`;
+  const long = (m) => [m >= 60 && `${Math.floor(m / 60)} ${m >= 120 ? 'hours' : 'hour'}`, (m % 60 || !m) && `${m % 60} min`].filter(Boolean).join(' ');
+  const CARD = '<svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="1.3"><g class="pms-move"><rect x="4.500" y="2" width="15" height="9.500" rx="1.500"/><path d="M4.500 5.200h15M7 8.700h4"/></g><path d="M3.500 16.500h17v5.500h-17z"/><path d="M10 20a2.800 2.800 0 0 1 4 0M8.600 18.500a5 5 0 0 1 6.800 0"/></svg>', mark = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  let way = 'plate', text = '', from = NOW, mins = 60, refused = false, hint = '', paper = false; const paid = { KLM4821: NOW + 30 };
+  const LONG = () => way === 'bay' ? 3 : 8, CLEAN = () => way === 'bay' ? /[^0-9]/g : /[^A-Z0-9]/g, REST = () => (at === 'start' && !text) || (at === 'time' && way === 'ticket' && mins === 60) || at === 'done';
+  const who = () => way === 'bay' ? 'Bay ' + text : text, most = () => MOST - (from - NOW), price = () => mins / 60 * RATE, end = (m) => { const [a, b] = clock(m).split(' '); return `<div class="pms-end" data-say>${a}<small> ${b}</small></div>`; };
+  const reset = () => { text = ''; hint = ''; from = NOW; mins = 60; refused = false; go(way === 'ticket' ? 'time' : 'start'); };
+  const HELP = btn('help', 'Help');
+  const DRAW = {
+    start() { const bay = way === 'bay'; return [bay ? 'Type your bay number' : 'Type your number plate', `<input class="pms-in" id="pms-in" inputmode="none" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${bay ? 'Bay number' : 'Number plate'}" aria-describedby="pms-hint" value="${text}"><p class="pms-hint" id="pms-hint"></p>${kb(bay)}${btn('next', 'Next', 'is-main')}`, HELP]; },
+    time() { const more = from > NOW; return [more ? 'Add more time' : 'How long?', `<div class="pms-mid">${way === 'ticket' ? '' : `<span class="pms-tag">${who()}</span>`}${more ? `<p data-say>Already paid until ${clock(from)}</p>` : ''}<p>Park until</p>${end(from + mins)}<div class="pms-row"><button type="button" data-fast data-a="step:-1" aria-label="15 minutes less" aria-disabled="${mins <= STEP}">${mark('M5 12h14')}</button><span>${long(mins)}${more ? ' more' : ''}<small>${mins >= most() ? '3 hours is the longest here' : '$2.00 an hour'}</small></span><button type="button" data-fast data-a="step:1" aria-label="15 minutes more" aria-disabled="${mins >= most()}">${mark('M5 12h14M12 5v14')}</button></div></div>${btn('max', `Longest: until ${clock(NOW + MOST)}`, 'pms-max').replace('data-a', `aria-disabled="${mins >= most()}" data-a`)}${btn('pay', `Pay ${usd(price())}`, 'is-main')}`, (way === 'ticket' ? '' : btn('back', 'Back')) + HELP]; },
+    pay() { return [`Pay ${usd(price())}`, `<p class="pms-note" data-say>${way === 'ticket' ? 'Parking' : who()} until <b>${clock(from + mins)}</b></p>${refused === 'now' ? '<p class="pms-note is-bad" data-say>Card refused. Nothing was charged. Try another card.</p>' : ''}<button type="button" class="pms-pic" data-a="card">${CARD}<span data-say>Hold your card on the reader</span></button>`, btn('back', 'Back') + btn('stop', 'Cancel')]; },
+    done() { return [way === 'ticket' ? 'Take your ticket' : 'Paid. You can go.', `<div class="pms-mid">${way === 'ticket' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 4.500h17M6 4.500V20l3-1.600L12 20l3-1.600L18 20V4.500M9.500 9h5M9.500 12.500h5"/></svg>' : mark('M4.500 12.500l5 5 10-11')}<p>Paid until</p>${end(from + mins)}<p data-say>${way === 'ticket' ? 'Put it behind the windscreen, with the time facing up.' : 'For ' + who() + '. You need no ticket in the car.'}</p></div>${way === 'ticket' ? '' : paper ? '<p class="pms-note">Your receipt is in the tray</p>' : btn('receipt', 'Print a receipt', 'pms-max')}${btn('stop', 'Finish', 'is-main')}`]; },
+    help() { return ['Call for help', '<div class="pms-mid"><p>Call and say you are at meter 118</p><div class="pms-end" style="font-size:80px" data-say>555 0118</div><p>Every day from 8 AM to 6 PM</p></div>', btn('unhelp', 'Back')]; },
+    still() { return ['Still there?', '<button type="button" class="pms-pic" data-a="unhelp"><span data-say>Touch the screen to carry on</span><span class="pms-count" id="pms-left">10</span></button>']; }
+  };
+  const HOOK = { start: () => typed(true), done() { if (way !== 'ticket') paid[who()] = from + mins; if (!hf.preview) timer = setTimeout(reset, 15000); } };
+  const KEYS = ['1234567890', 'QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'], key = (c) => `<button type="button" tabindex="-1" data-a="k:${c}"><span>${c}</span></button>`;
+  const kb = (num) => `<div class="pms-kb${num ? ' is-num' : ''}">${(num ? ['123', '456', '789', '0'] : KEYS).map((r, i) => `<div>${[...r].map(key).join('')}${i === 3 ? '<button type="button" tabindex="-1" class="w2" data-a="k:del"><span>Delete</span></button>' : ''}</div>`).join('')}</div>`;
+  const press = (k) => { text = k === 'del' ? text.slice(0, -1) : (text + k).slice(0, LONG()); $('in').value = text; typed(); };
+  root.addEventListener('mousedown', (e) => { if (e.target.closest('.pms-kb')) e.preventDefault(); });
+  root.addEventListener('input', (e) => { text = e.target.value.toUpperCase().replace(CLEAN(), '').slice(0, LONG()); e.target.value = text; typed(); });
+  addEventListener('keydown', (e) => {
+    const i = $('in'); if (i && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && e.key !== ' ' && document.activeElement !== i) i.focus();
+    if (e.key === 'Enter' && i && document.activeElement === i) root.querySelector('.is-main')?.click();
+    if (e.key === 'Escape') ACT.esc();
+  });
+  function typed(keep) {
+    if (!keep) hint = ''; const n = $('hint'); n.textContent = hint || (way === 'bay' ? 'It is painted on the ground.' : 'Letters and numbers, no spaces.'); n.classList.toggle('is-bad', !!hint); $('in').classList.toggle('is-bad', !!hint);
+  }
+  const no = (t) => { hint = t; typed(true); hf.announce(t); };
+  const step = (d) => { const n = Math.max(STEP, Math.min(most(), mins + d * STEP)); if (at !== 'time' || n === mins) return false; mins = n; go('time', true); hf.announce(`Until ${clock(from + mins)}, ${usd(price())}`); return true; };
+  /* Holding a round button keeps going, slowly enough to stop where you want. */
+  let hold = 0, ran = false; const let_go = () => { clearTimeout(hold); hold = 0; };
+  root.addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-fast]'); let_go(); ran = false; if (!b || e.button) return; const d = +b.dataset.a.split(':')[1], run = () => { ran = true; if (step(d)) hold = setTimeout(run, 220); }; hold = setTimeout(run, 500); });
+  ['pointerup', 'pointercancel', 'blur'].forEach((t) => addEventListener(t, let_go)); root.addEventListener('contextmenu', (e) => e.preventDefault());
+  const ACT = {
+    k: press, step: (d) => { if (!ran) step(+d); ran = false; }, max: () => { mins = most(); go('time', true); hf.announce(`Until ${clock(from + mins)}, ${usd(price())}`); },
+    next() {
+      if (way === 'bay' && !(+text >= 1 && +text <= BAYS)) return no(text ? `There is no bay ${text}. Look at the number on the ground.` : 'Type the number of your bay first.');
+      if (way === 'bay') text = String(+text); if (way === 'plate' && text.length < 2) return no(text ? 'That is too short for a number plate.' : 'Type your number plate first.');
+      from = paid[who()] || NOW; if (most() < STEP) { const t = clock(from); from = NOW; return no(`Already paid until ${t}, the longest here.`); } mins = Math.min(60, most()); refused = false; go('time');
+    },
+    pay: () => go('pay'), card() { if (text === 'N0CARD' && !refused) { refused = 'now'; go('pay'); } else { paper = false; go('done'); } }, receipt() { paper = true; go('done', true); hf.announce('Your receipt is in the tray'); if (!hf.preview) $('h').focus({ preventScroll: true }); },
+    back: () => go(at === 'pay' ? 'time' : 'start'), stop: reset, help: () => go('help'), unhelp: () => go(before), esc: () => ({ time: () => way !== 'ticket' && go('start'), pay: () => go('time'), help: ACT.unhelp, still: ACT.unhelp })[at]?.()
+  };
+  addEventListener('keydown', (e) => { const d = at === 'time' && { ArrowUp: 1, ArrowRight: 1, '+': 1, ArrowDown: -1, ArrowLeft: -1, '-': -1 }[e.key]; if (d) { e.preventDefault(); step(d); } });
+  root.addEventListener('way', (e) => { way = e.detail; reset(); });
+  reset();
+  if (hf.preview) { text = 'RVA7302'; go('time'); if (!hf.reducedMotion) { let loop, i = 0; const S = [() => step(1), () => step(1), () => go('pay'), () => go('done'), () => { text = 'RVA7302'; from = NOW; mins = 60; go('time'); }], run = () => { clearInterval(loop); loop = setInterval(() => S[i++ % 5](), 2200); }; hf.on('pause', () => clearInterval(loop)); hf.on('resume', run); if (!hf.paused) run(); } }
+})();
+</script>
+<!-- handfeel:component:end -->
+<script>
+  if (hf.preview) document.querySelector('.way').remove();
+  else document.querySelector('.way').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; b.parentNode.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('pms').dispatchEvent(new CustomEvent('way', { detail: b.dataset.way })); });
+</script>
+</body>
+</html>

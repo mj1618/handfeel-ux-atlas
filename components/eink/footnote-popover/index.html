@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footnote popover</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  /* Paper screen: the note is a box with a black line. It comes and goes without moving the text. */
+  .fnp { position: relative; height: 100%; min-height: 620px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .fnp [hidden] { display: none !important; }
+  .fnp button { border: 0; background: none; padding: 0; margin: 0; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  .fnp :focus-visible { outline: 3px solid var(--text); outline-offset: -4px; }
+  .fnp-page { height: 100%; padding: 26px 52px 0; font: 25px/38px Georgia, "Iowan Old Style", "Noto Serif", serif; } .fnp-page h1 { margin: 0 0 14px; font-size: 28px; line-height: 38px; } .fnp-page p { margin: 0; text-indent: 1.4em; } .fnp-page h1 + p { text-indent: 0; }
+  .fnp-foot { position: absolute; inset: auto 0 14px; text-align: center; font-size: 16px; }
+  /* The number is small, the place to press is not. */
+  .fnp .fnp-ref { position: relative; z-index: 1; display: inline-grid; place-items: center; width: 44px; height: 46px; margin: -10px -11px -10px -9px; vertical-align: 2px; text-indent: 0; }
+  .fnp-ref span { display: block; min-width: 24px; height: 25px; padding: 0 4px; border: 2px solid var(--text); border-radius: 13px; font: 700 15px/21px var(--font-ui); text-align: center; } .fnp-ref[aria-expanded=true] span { background: var(--text); color: var(--bg); }
+  .fnp-box { position: absolute; left: 16px; right: 16px; max-height: 292px; display: flex; flex-direction: column; z-index: 2; background: var(--bg); border: 3px solid var(--text); border-radius: 14px; font-size: 21px; line-height: 31px; } .fnp-box.low { bottom: 16px; } .fnp-box.high { top: 12px; }
+  .fnp-top { flex: none; display: flex; justify-content: space-between; align-items: center; padding: 6px 8px 0 24px; } .fnp-top h2 { margin: 0; font-size: 21px; } .fnp-top button { height: 50px; padding: 0 16px; font-size: 19px; font-weight: 700; }
+  .fnp-text { flex: 0 1 auto; min-height: 0; overflow: hidden; margin: 0 24px; font-family: Georgia, "Iowan Old Style", "Noto Serif", serif; } .fnp-text p { margin: 0; } .fnp-text p + p { text-indent: 1.4em; }
+  .fnp-end { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 10px 8px; } .fnp-end button { height: 48px; padding: 0 14px; font-size: 18px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; } .fnp .fnp-end #more { border: 2px solid var(--text); border-radius: 24px; padding: 0 20px; text-decoration: none; }
+  .fnp-all { position: absolute; inset: 0; z-index: 3; background: var(--bg); padding: 12px 52px; overflow-y: auto; font: 21px/31px Georgia, "Iowan Old Style", "Noto Serif", serif; } .fnp-all h1 { margin: 8px 0 14px; font: 700 28px/38px Georgia, "Iowan Old Style", "Noto Serif", serif; } .fnp-all > button { height: 50px; font: 600 18px var(--font-ui); } .fnp-all li { margin-bottom: 14px; padding-left: 6px; } .fnp-all ol { margin: 0; padding-left: 28px; } .fnp-all p { margin: 0 0 8px; } .fnp-all .now { box-shadow: -40px 0 0 -0px var(--bg), -44px 0 0 0 var(--text); }
+  @media (max-width: 480px) { .fnp-page, .fnp-all { padding-inline: 24px; } .fnp-page { font-size: 21px; line-height: 34px; } }
+</style>
+<main class="fnp" id="fnp">
+  <article class="fnp-page" id="page"><h1>Waiting</h1>
+    <p>Dough does not read the clock. In a warm kitchen it can double in an hour and a half. In a cold one it may need four.<button class="fnp-ref" data-n="1"><span>1</span></button> Look at the dough, not at the time.</p>
+    <p>You can also let the fridge do the waiting. A dough that spends the night in the cold tastes better the next day,<button class="fnp-ref" data-n="2"><span>2</span></button> and you choose when to bake. Take it out one hour before you shape it.</p>
+    <p>Most flat, heavy loaves have one cause: somebody was in a hurry. When in doubt, wait another half hour. Then press the dough with a wet finger. If the mark fills slowly, go on. If it springs back at once, it needs more time.<button class="fnp-ref" data-n="3"><span>3</span></button></p>
+    <div class="fnp-foot">Page 45 of 212</div>
+  </article>
+  <section class="fnp-box" id="box" role="dialog" aria-labelledby="title" hidden><div class="fnp-top"><h2 id="title"></h2><button id="close">Close</button></div><div class="fnp-text" id="text"></div><div class="fnp-end"><button id="all">All notes</button><button id="more" hidden></button></div></section>
+  <section class="fnp-all" id="list" hidden><button id="back">‹ Back to page 45</button><h1>Notes to this chapter</h1><ol id="ol"></ol></section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), box = $('box'), text = $('text'), refs = [...document.querySelectorAll('.fnp-ref')];
+  const NOTES = [
+    ['As a rough guide, a kitchen that is ten degrees cooler needs about twice the time.'],
+    ['In the cold, yeast almost stops working, but the enzymes in the flour go on. They turn starch into sugar, which gives the crust its colour and the bread more taste.', 'Twelve to eighteen hours are enough for most doughs. After three days the dough gets weak, spreads in the tin and smells of alcohol. It still makes a good flatbread.', 'Cover the bowl well. A dry skin on the dough does not go away in the oven.'],
+    ['This is about bread with yeast. Sourdough rises more slowly and often needs four to eight hours in a warm place.']];
+  let now = 0;
+  function paint() { refs.forEach((r) => { const on = +r.dataset.n === now && !box.hidden; r.setAttribute('aria-expanded', on); r.setAttribute('aria-label', `Note ${r.dataset.n}`); }); }
+  function open(n, quiet = hf.preview) {
+    now = n; box.hidden = false; box.className = 'fnp-box low'; $('title').textContent = `Note ${n}`; text.innerHTML = NOTES[n - 1].map((p) => `<p>${p}</p>`).join(''); text.style.height = ''; $('more').hidden = true;
+    /* A long note is read in whole lines, sheet by sheet. */
+    if (text.scrollHeight > text.clientHeight + 2) { $('more').hidden = false; text.style.height = Math.floor(text.clientHeight / 31) * 31 + 'px'; } text.scrollTop = 0; more();
+    const r = refs[n - 1].getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.bottom + 4 > b.top) box.className = 'fnp-box high';   /* never on top of the line it belongs to */
+    paint(); if (quiet) return; $('close').focus({ preventScroll: true, focusVisible: false }); hf.announce(`Note ${n}. ${NOTES[n - 1].join(' ')}`);
+  }
+  const ended = () => text.scrollTop + text.clientHeight >= text.scrollHeight - 3, more = () => { $('more').textContent = ended() ? 'Back to start' : 'Read on'; };
+  function shut(back = true) { if (box.hidden) return; box.hidden = true; paint(); if (back && !hf.preview) refs[now - 1].focus({ preventScroll: true, focusVisible: false }); }
+  $('more').onclick = () => { text.scrollTop = ended() ? 0 : text.scrollTop + text.clientHeight; more(); };
+  $('close').onclick = () => shut();
+  $('page').addEventListener('click', (e) => { const r = e.target.closest('.fnp-ref'); if (!r) return shut(); const n = +r.dataset.n; if (!box.hidden && n === now) shut(); else open(n); });
+  $('all').onclick = () => { shut(false); $('ol').innerHTML = NOTES.map((n, i) => `<li${i + 1 === now ? ' class="now"' : ''}>${n.map((p) => `<p>${p}</p>`).join('')}</li>`).join(''); $('list').hidden = false; $('page').inert = true; $('back').focus({ focusVisible: false }); };
+  $('back').onclick = () => { $('list').hidden = true; $('page').inert = false; refs[now - 1].focus({ focusVisible: true }); };
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return; const d = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key], el = document.activeElement;
+    if (!$('list').hidden) { if (e.key === 'Escape') $('back').click(); else if (/Up|Down/.test(e.key)) { $('list').scrollTop += d * 200; e.preventDefault(); } return; }
+    if (e.key === 'Escape') return shut(); if (!d && !(e.key === 'Tab' && !box.hidden)) return;
+    const set = box.hidden ? refs : [$('close'), $('all'), $('more')].filter((b) => !b.hidden), i = set.indexOf(el), step = d || (e.shiftKey ? -1 : 1); e.preventDefault();
+    set[box.hidden ? Math.max(0, Math.min(set.length - 1, i < 0 ? (d > 0 ? 0 : set.length - 1) : i + step)) : (i + step + set.length) % set.length].focus({ focusVisible: true });
+  });
+  open(1, true);
+  if (hf.preview) { const S = [() => shut(), () => open(2), () => $('more').click(), () => open(3), () => shut(), () => open(1)]; let i = -1; setInterval(() => { if (!hf.paused) S[i = (i + 1) % S.length](); }, 2400); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

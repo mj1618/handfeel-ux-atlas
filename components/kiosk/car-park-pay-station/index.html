@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car park pay station</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<style>
+  /* Only for this demo: switches between the ways of doing it. */
+  body { display: flex; flex-direction: column; } .way { display: flex; justify-content: center; gap: 4px; padding: 10px; background: var(--surface-2); } .way button { min-height: 60px; padding: 0 26px; border: 0; border-radius: 12px; background: none; color: var(--text); font-size: 20px; font-weight: 600; cursor: pointer; } .way button[aria-pressed=true] { background: var(--surface); box-shadow: 0 0 0 2px var(--text); }
+</style>
+<div class="way" role="group" aria-label="Kind of machine"><button type="button" data-way="ticket" aria-pressed="true">Paper ticket</button><button type="button" data-way="plate" aria-pressed="false">Number plate</button></div>
+<!-- handfeel:component:start -->
+<style>
+  .cpp { position: relative; flex: 1; min-height: 0; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .cpp button { border: 0; border-radius: 18px; background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 2px var(--border); font-size: 28px; line-height: 34px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+  .cpp button:active { background: var(--surface-2); } .cpp button:focus-visible { outline: 6px solid var(--accent); outline-offset: 3px; }
+  .cpp .is-main { min-height: 112px; padding: 0 28px; background: var(--accent); color: var(--on-accent); box-shadow: none; font-size: 36px; line-height: 42px; } .cpp .is-main:active { background: var(--accent); filter: brightness(.9); } .cpp button[aria-disabled=true] { background: transparent; color: var(--text-muted); box-shadow: inset 0 0 0 2px var(--border); cursor: default; }
+  .cpp h1 { margin: 0; } .cpp h1:focus { outline: 0; } .cpp p { margin: 0; } .cpp svg { display: block; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+  .cpp header { padding: 40px 44px 0; } .cpp header div { display: flex; align-items: center; gap: 16px; font-size: 26px; line-height: 32px; font-weight: 600; } .cpp header div b { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-size: 38px; } .cpp header div span:last-child { margin-left: auto; } .cpp h1 { margin-top: 26px; font-size: 60px; line-height: 66px; font-weight: 800; letter-spacing: -.035em; }
+  .cpp-body { min-height: 0; display: flex; flex-direction: column; gap: 16px; padding: 20px 44px 10px; } .cpp footer { display: flex; gap: 14px; padding: 12px 44px 32px; } .cpp footer button { flex: 1; min-height: 88px; }
+  .cpp-sub { font-size: 30px; line-height: 40px; color: var(--text-muted); }
+  .cpp-in { width: 100%; height: 108px; padding: 0 20px; border: 4px solid var(--accent); border-radius: 16px; background: var(--surface); font-size: 56px; font-weight: 750; letter-spacing: .08em; text-align: center; text-transform: uppercase; user-select: text; -webkit-user-select: text; } .cpp-in:focus { outline: 0; } .cpp-in.is-bad { border-color: var(--bad); }
+  .cpp-hint { min-height: 72px; font-size: 26px; line-height: 36px; text-align: center; color: var(--text-muted); } .cpp-hint.is-bad { color: var(--bad); font-weight: 700; }
+  .cpp-kb { margin: 0 -20px; } .cpp-kb div { display: flex; justify-content: center; } .cpp .cpp-kb button { flex: 0 0 10%; height: 82px; padding: 4px; border-radius: 0; background: none; box-shadow: none; } .cpp-kb span { display: grid; place-items: center; height: 100%; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); font-size: 32px; } .cpp .cpp-kb .w2 { flex-basis: 25%; } .cpp-kb .w2 span { font-size: 26px; } .cpp .cpp-kb button:active span { background: var(--accent); color: var(--on-accent); } .cpp .cpp-kb.is-num button { flex-basis: 30%; height: 84px; } .cpp-kb.is-num span { font-size: 42px; } .cpp .cpp-kb.is-num .w2 { flex-basis: 60%; }
+  .cpp-in { flex: none; } .cpp-kb { margin-top: auto; } .cpp .cpp-rec, .cpp-body > .is-main { flex: none; min-height: 100px; } .cpp-bad + .cpp-pic svg { width: 210px; }
+  .cpp .cpp-pic { flex: 1; min-height: 0; display: grid; place-content: center; justify-items: center; gap: 26px; border-radius: 28px; font-size: 36px; line-height: 46px; } .cpp-pic svg { width: 300px; color: var(--accent); } .cpp-pic small { display: block; font-size: 27px; line-height: 36px; font-weight: 500; color: var(--text-muted); } .cpp-count { font-size: 130px; line-height: 140px; font-weight: 800; }
+  .cpp-fee { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: 26px 30px; border-radius: 24px; background: var(--surface-2); font-size: 28px; line-height: 38px; } .cpp-fee b { display: block; font-size: 34px; line-height: 44px; } .cpp-fee strong { font-size: 100px; line-height: 92px; font-weight: 800; letter-spacing: -.045em; }
+  .cpp-bad { padding: 20px 26px; border-radius: 18px; background: var(--bad); color: var(--bg); font-size: 28px; line-height: 38px; font-weight: 700; }
+  .cpp-out { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px; text-align: center; font-size: 34px; line-height: 46px; } .cpp-out svg { width: 330px; margin: 0 auto 10px; color: var(--good); } .cpp-out b { font-size: 40px; line-height: 50px; }
+  .cpp-move { animation: cpp-dip 2.4s var(--ease-out) infinite; } @keyframes cpp-dip { 0%, 20%, 100% { transform: none; } 55%, 78% { transform: translateY(3px); } } @media (prefers-reduced-motion: reduce) { .cpp-move { animation: none; } }
+</style>
+<main class="cpp" id="cpp"><header><div><b aria-hidden="true">P</b><span>Market Square car park</span><span>2:15 PM</span></div><h1 id="cpp-h" tabindex="-1"></h1></header><div class="cpp-body" id="cpp-body"></div><footer id="cpp-foot"></footer></main>
+<script>
+(() => {
+  const NOW = 14 * 60 + 15, HOUR = 3, DAY = 24, OUT = 15;
+  const root = document.getElementById('cpp'), $ = (i) => document.getElementById('cpp-' + i), usd = (n) => '$' + n.toFixed(2);
+  const btn = (a, t, c = '') => `<button type="button" data-a="${a}" class="${c}">${t}</button>`;
+  let at = '', before = '', timer = 0, swapped = -1e9, touched = performance.now();
+  function go(next, keep) {
+    clearTimeout(timer); touched = performance.now(); if (!keep) swapped = touched;
+    if (['help', 'still'].includes(next) && !['help', 'still'].includes(at)) before = at;
+    const held = document.activeElement?.dataset?.a, seen = document.activeElement?.matches?.(':focus-visible'); at = next;
+    const [h, b, f = ''] = DRAW[next](); $('h').innerHTML = h; $('body').innerHTML = b; $('foot').innerHTML = f; root.dataset.at = next; HOOK[next]?.();
+    if (keep) { if (held) root.querySelector(`[data-a="${held}"]`)?.focus({ preventScroll: true, focusVisible: seen }); return; }
+    if (!hf.preview) ($('in') || $('h')).focus({ preventScroll: true });
+    hf.announce([$('h'), ...root.querySelectorAll('[data-say]')].map((e) => e.innerText.replace(/\s*\n+\s*/g, ', ').replace(/[.?!]\s*$/, '')).join('. '));
+  }
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const [a, v] = b.dataset.a.split(':');
+    if (e.detail && a !== 'k' && !b.dataset.fast && performance.now() - swapped < 400) return; /* the second half of a double press */
+    ACT[a]?.(v);
+  });
+  /* The next person never finds somebody else's half-finished payment. */
+  ['pointerdown', 'keydown'].forEach((t) => addEventListener(t, () => { touched = performance.now(); }, true));
+  setInterval(() => {
+    if (hf.preview || hf.paused) { touched = performance.now(); return; } const quiet = performance.now() - touched;
+    if (at === 'still') { const s = 10 - Math.floor(quiet / 1000); if (s <= 0) reset(); else $('left').textContent = s; }
+    else if (quiet > 40000 && !REST()) go('still');
+  }, 250);
+  const clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m % 1440 < 720 ? 'AM' : 'PM'}`;
+  const long = (m) => [m >= 60 && `${Math.floor(m / 60)} ${m >= 120 ? 'hours' : 'hour'}`, (m % 60 || !m) && `${m % 60} min`].filter(Boolean).join(' ');
+  const CARD = '<svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="1.3"><g class="cpp-move"><rect x="4.500" y="2" width="15" height="9.500" rx="1.500"/><path d="M4.500 5.200h15M7 8.700h4"/></g><path d="M3.500 16.500h17v5.500h-17z"/><path d="M10 20a2.800 2.800 0 0 1 4 0M8.600 18.500a5 5 0 0 1 6.800 0"/></svg>', TICKET = '<svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="1"><g class="cpp-move"><path d="M7 1.500h10v12H7z"/><path d="M9 4h6M9.200 7v3.500M10.600 7v3.500M12 7v3.500M13.200 7v3.500M14.800 7v3.500"/></g><path d="M3 13.500h18V22H3z" fill="var(--bg)"/><path d="M5.500 16.500h13" stroke-width="1.800"/></svg>', GATE = '<svg viewBox="0 0 32 20" aria-hidden="true" stroke-width="1.200"><path d="M3 18.500h26M5 18.500v-9h4v9M8.500 10.500 26 3"/><path d="M15 18.500v-3.500l1.500-3.500h7L25 15v3.500z"/><path d="M17.500 16h.1M22.500 16h.1" stroke-width="2"/></svg>';
+  /* What the reader finds, one ticket after the other. */
+  const PILE = [{ at: NOW - 139 }, { at: NOW - 55, refuse: true }, { at: NOW - 190, paid: NOW - 5 }, { bad: true }, { at: NOW - 8 }];
+  let way = 'ticket', text = '', hint = '', n = 0, now = null, refused = false, paper = false;
+  const LONG = () => 8, CLEAN = () => /[^A-Z0-9]/g, REST = () => (at === 'start' && !text) || at === 'done', stay = () => NOW - now.at, fee = () => now.lost ? DAY : stay() <= 10 ? 0 : Math.ceil(stay() / 60) * HOUR;
+  const reset = () => { text = ''; hint = ''; now = null; refused = false; paper = false; go('start'); }, HELP = btn('help', 'Help');
+  const DRAW = {
+    start() { return way === 'plate' ? ['Type your number plate', `<input class="cpp-in" id="cpp-in" inputmode="none" autocomplete="off" spellcheck="false" aria-label="Number plate" aria-describedby="cpp-hint" value="${text}"><p class="cpp-hint" id="cpp-hint"></p>${kb()}${btn('find', 'See what I owe', 'is-main')}`, HELP] : ['Put in your ticket', `<p class="cpp-sub">${usd(HOUR)} an hour, ${usd(DAY)} a day</p><button type="button" class="cpp-pic" data-a="ticket">${TICKET}<span>Here, before you go to your car</span></button>`, btn('lost', 'Lost ticket') + HELP]; },
+    fee() { const h = Math.ceil(stay() / 60); return [refused ? 'Card refused' : 'Pay for parking', `<div class="cpp-fee" data-say><span>${now.lost ? '<b>Lost ticket</b>Price for one day' : `<b>${long(stay())}</b>Here since ${clock(now.at)}`}</span><strong> ${usd(fee()).replace('.00', '')}</strong></div>${refused ? '<p class="cpp-bad" data-say>Nothing was charged. Try another card, or pay with cash.</p>' : ''}<button type="button" class="cpp-pic" data-a="card">${CARD}<span data-say>Hold your card on the reader<small>Or put in coins and notes</small></span></button>`, btn('stop', way === 'plate' ? 'Cancel' : now.lost ? 'Cancel' : 'Give my ticket back')]; },
+    lost() { return ['Lost your ticket?', `<div class="cpp-out" style="text-align:left;justify-content:flex-start;padding-top:10px"><span data-say>You pay the price for one day and get a new ticket for the barrier.</span></div>${btn('losing', `Pay ${usd(DAY)}`, 'is-main')}`, btn('stop', 'I found it') + HELP]; },
+    bad() { return ['We cannot read this ticket', `<div class="cpp-out" style="text-align:left;justify-content:flex-start;padding-top:10px"><span data-say>Take it out, turn it round and put it in again.</span></div><button type="button" class="cpp-pic" data-a="ticket">${TICKET}</button>`, btn('lost', 'Lost ticket') + HELP]; },
+    done() { const free = !now.paid && !fee(), until = clock((now.paid || NOW) + (free ? 10 - stay() : OUT)); return [`Drive out by ${until}`, `<div class="cpp-out">${GATE}<b data-say>${free ? 'The first 10 minutes are free' : now.paid ? 'This ticket is already paid' : 'Paid. Thank you.'}</b><span data-say>${way === 'plate' ? `The barrier opens for ${text}.` : now.lost ? 'Take your new ticket. You need it at the barrier.' : 'Take your ticket. You need it at the barrier.'}</span></div>${free || now.paid ? '' : paper ? '<p class="cpp-sub" style="text-align:center">Your receipt is in the tray</p>' : btn('receipt', 'Print a receipt', 'cpp-rec')}`, btn('stop', 'Finish')]; },
+    help() { return ['Help is on the line', '<div class="cpp-out"><span data-say>Speak towards the screen. Somebody can hear you and open the barrier for you.</span></div>', btn('unhelp', 'Back')]; },
+    still() { return ['Still there?', '<button type="button" class="cpp-pic" data-a="unhelp"><span data-say>Touch the screen to carry on</span><span class="cpp-count" id="cpp-left">10</span></button>']; }
+  };
+  const HOOK = { start: () => way === 'plate' && typed(true), done() { if (!hf.preview) timer = setTimeout(reset, 20000); } };
+  const KEYS = ['1234567890', 'QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'], key = (c) => `<button type="button" tabindex="-1" data-a="k:${c}"><span>${c}</span></button>`;
+  const kb = (num) => `<div class="cpp-kb${num ? ' is-num' : ''}">${(num ? ['123', '456', '789', '0'] : KEYS).map((r, i) => `<div>${[...r].map(key).join('')}${i === 3 ? '<button type="button" tabindex="-1" class="w2" data-a="k:del"><span>Delete</span></button>' : ''}</div>`).join('')}</div>`;
+  const press = (k) => { text = k === 'del' ? text.slice(0, -1) : (text + k).slice(0, LONG()); $('in').value = text; typed(); };
+  root.addEventListener('mousedown', (e) => { if (e.target.closest('.cpp-kb')) e.preventDefault(); });
+  root.addEventListener('input', (e) => { text = e.target.value.toUpperCase().replace(CLEAN(), '').slice(0, LONG()); e.target.value = text; typed(); });
+  addEventListener('keydown', (e) => {
+    const i = $('in'); if (i && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && e.key !== ' ' && document.activeElement !== i) i.focus();
+    if (e.key === 'Enter' && i && document.activeElement === i) root.querySelector('.is-main')?.click();
+    if (e.key === 'Escape') ACT.esc();
+  });
+  function typed(keep) { if (!keep) hint = ''; const e = $('hint'); e.textContent = hint || 'Letters and numbers, no spaces.'; e.classList.toggle('is-bad', !!hint); $('in').classList.toggle('is-bad', !!hint); }
+  const no = (t) => { hint = t; typed(true); hf.announce(t); };
+  const open = (t) => { now = t; refused = false; go(t.bad ? 'bad' : t.paid || !fee() ? 'done' : 'fee'); };
+  const ACT = {
+    k: press, ticket: () => open(PILE[n++ % PILE.length]), lost: () => go('lost'), losing: () => open({ at: NOW - 139, lost: true }),
+    find() { if (text.length < 2) return no(text ? 'That is too short for a number plate.' : 'Type your number plate first.'); if (text === 'XYZ999') return no('No car with this plate is in here. Check each letter.'); open(text === 'NEW123' ? PILE[4] : { at: NOW - 139, refuse: text === 'N0CARD' }); },
+    card() { if (now.refuse && !refused) { refused = true; go('fee'); } else go('done'); }, receipt() { paper = true; go('done', true); hf.announce('Your receipt is in the tray'); if (!hf.preview) $('h').focus({ preventScroll: true }); },
+    stop: reset, help: () => go('help'), unhelp: () => go(before), esc: () => ({ fee: reset, lost: reset, bad: reset, help: ACT.unhelp, still: ACT.unhelp })[at]?.()
+  };
+  root.addEventListener('way', (e) => { way = e.detail; reset(); });
+  reset();
+  if (hf.preview) { open(PILE[0]); if (!hf.reducedMotion) { let loop, i = 0; const S = [() => go('done'), reset, () => open(PILE[0])], run = () => { clearInterval(loop); loop = setInterval(() => S[i++ % 3](), 3600); }; hf.on('pause', () => clearInterval(loop)); hf.on('resume', run); if (!hf.paused) run(); } }
+})();
+</script>
+<!-- handfeel:component:end -->
+<script>
+  if (hf.preview) document.querySelector('.way').remove();
+  else document.querySelector('.way').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; b.parentNode.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('cpp').dispatchEvent(new CustomEvent('way', { detail: b.dataset.way })); });
+</script>
+</body>
+</html>

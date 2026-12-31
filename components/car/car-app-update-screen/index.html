@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car app update screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: flex; background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { flex: 1; min-width: 0; min-height: 60px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 4px var(--text); background: var(--surface); }
+  .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+  @media (max-width: 600px) { .ways { flex-wrap: wrap; } .ways button { flex: 1 1 30%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cau { flex: 1; min-height: 0; display: flex; background: var(--bg); color: var(--text); font: 26px/33px var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; container-type: inline-size; }
+  .cau .ic { fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; flex: none; width: 40px; height: 40px; }
+  .cau-page { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: 24px 40px; } .cau-page.is-mid { align-items: center; text-align: center; }
+  .cau h1 { margin: 0; font-size: 46px; line-height: 51px; font-weight: 760; letter-spacing: -.015em; } .cau p { margin: 6px 0 0; font-size: 29px; line-height: 36px; }
+  .cau-warn { display: flex; align-items: center; gap: 16px; margin: 0; padding: 16px 22px; border-radius: 20px; background: color-mix(in srgb, var(--warn) 15%, var(--surface)); font-size: 28px; line-height: 34px; font-weight: 650; } .cau-warn .ic { width: 48px; height: 48px; color: var(--warn); }
+  .cau ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; } .cau li { display: flex; align-items: center; gap: 14px; } .cau li .ic { width: 32px; height: 32px; color: var(--text-muted); }
+  .cau-do { display: flex; flex-wrap: wrap; gap: 14px; } .cau-do button { flex: 1 1 200px; }
+  .cau button { min-height: 84px; padding: 8px 22px; border: 0; border-radius: 20px; background: var(--surface-2); color: var(--text); font: 700 27px/31px var(--font-ui); cursor: pointer; } .cau button.is-main { background: var(--accent); color: var(--on-accent); } .cau .cau-do button.is-main { flex-grow: 1.5; } .cau button:focus-visible { outline: 5px solid var(--text); outline-offset: 3px; }
+  .is-mid .cau-do { width: min(100%, 640px); }
+  .cau-time { display: flex; align-items: center; justify-content: center; gap: 24px; } .cau-time b { min-width: 230px; font-size: 84px; line-height: 88px; font-weight: 760; letter-spacing: -.02em; } .cau-time button { flex: none; width: 96px; min-height: 96px; border-radius: 50%; font-size: 46px; line-height: 46px; }
+  .cau-ring { position: relative; width: 210px; height: 210px; } .cau-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-width: 9; } .cau-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 54px; font-weight: 750; }
+  .cau-big { width: 110px !important; height: 110px !important; color: var(--good); } .cau-big.is-bad { color: var(--warn); }
+  @container (max-width: 620px) { .cau-page { padding: 18px 20px; gap: 16px; } .cau h1 { font-size: 34px; line-height: 38px; } .cau p, .cau-warn { font-size: 23px; line-height: 29px; } .cau li { font-size: 22px; line-height: 28px; } .cau-do button { min-height: 68px; } .cau-time { gap: 14px; } .cau-time b { min-width: 170px; font-size: 62px; } .cau-time button { width: 72px; min-height: 72px; } }
+</style>
+<main class="cau" id="cau" aria-label="Car update"></main>
+<script>
+(() => {
+  const app = document.getElementById('cau');
+  const svg = (d) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  /* Draw only what changed, and keep the marked button marked. */
+  const drawn = new WeakMap();
+  function put(el, h) { if (drawn.get(el) === h) return; drawn.set(el, h); const a = document.activeElement, f = el.contains(a) && a.dataset.a, seen = f && a.matches(':focus-visible'); el.innerHTML = h; if (f) (el.querySelector(`[data-a="${f}"]`) || (seen ? el.querySelector('.is-main, button') : null))?.focus({ preventScroll: true, focusVisible: seen }); }
+  /* The knob goes from button to button. Touching the screen puts it away. */
+  let knob = false, turned = 0;
+  const ring = (b) => b?.focus({ preventScroll: true, focusVisible: true }), keys = () => [...app.querySelectorAll('button:not(:disabled)')].filter((b) => b.getClientRects().length && !b.closest('[inert]'));
+  function move(d) { knob = true; const l = keys(), k = l.indexOf(document.activeElement); ring(k < 0 ? app.querySelector('.is-main') || l[0] : l[Math.max(0, Math.min(l.length - 1, k + d))]); }
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY; if (Math.abs(turned) >= 40) { move(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { if (e.defaultPrevented) return; const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') { knob = true; if (document.activeElement === document.body) { e.preventDefault(); move(0); } } else if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape') back(); });
+  const NOCAR = '<path d="M3.500 16.500v-4l2-1L7.500 7h9l2 4.500 2 1v4zM6 12h12"/><path d="M3 3l18 18"/>', PLUS = '<path d="M12 5v14M5 12h14"/>', TICK = '<circle cx="12" cy="12" r="9.500"/><path d="m7.500 12.500 3 3 6-6.500"/>', WARN = '<path d="M12 3 22 20.500H2zM12 10v5M12 17.700v.1"/>', BAT = '<path d="M3 7.500h15.500v9H3zM18.500 10.500H21v3h-2.500M6 10.500v3"/>', LOCK = '<rect x="4.500" y="10.500" width="15" height="10.500" rx="2"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/>';
+  const NEWS = ['Reversing camera starts faster', 'Charging stops on the map', 'Fixes for Bluetooth calls'], LONG = 45, NOW = 18 * 60 + 40;
+  const at = (m) => { m = ((m % 1440) + 1440) % 1440; return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+  let view = 'ready', when = 120, low = false, fail = false, done = 0, drives = false;
+  const b = (k, t, c) => `<button type="button" data-a="${k}"${c ? ` class="${c}"` : ''}>${t}</button>`, mid = (h) => `<section class="cau-page is-mid">${h}</section>`;
+  const VIEWS = {
+    /* The two things that decide it stand first: how long, and that the car cannot be used. */
+    ready: () => `<section class="cau-page"><div><h1>Update ready</h1></div><p class="cau-warn">${svg(NOCAR)}<span>Takes ${LONG} min. You cannot drive during this time.</span></p><ul aria-label="What is new">${NEWS.map((n) => `<li>${svg(PLUS)}${n}</li>`).join('')}</ul><div class="cau-do">${b('night', `Tonight at ${at(when)}`, 'is-main')}${b('now', 'Install now')}${b('later', 'Not now')}</div></section>`,
+    sure: () => mid(`<div><h1>No driving until ${at(NOW + LONG)}</h1><p>Once it starts, it cannot be stopped.</p></div><div class="cau-do">${b('start', 'Start update', 'is-main')}${b('ready', 'Back')}</div>`),
+    low: () => mid(`${svg(BAT).replace('"ic"', '"ic cau-big is-bad"')}<div><h1>Charge the car first</h1><p>The battery is at 25%. The update needs 40%.</p></div><div class="cau-do">${b('night', `Tonight at ${at(when)}`, 'is-main')}${b('ready', 'Back')}</div>`),
+    set: () => mid(`<div><h1>Updates tonight</h1><p>${low ? 'Plug the car in. ' : ''}Do not drive from ${at(when)} to ${at(when + LONG)}</p></div><div class="cau-time" role="group" aria-label="Start time"><button type="button" data-a="less" aria-label="30 minutes earlier">−</button><b>${at(when)}</b><button type="button" data-a="more" aria-label="30 minutes later">+</button></div><div class="cau-do">${b('ok', 'Done', 'is-main')}${b('off', 'Cancel update')}</div>`),
+    idle: () => mid(`${svg(TICK).replace('"ic"', '"ic cau-big"')}<div><h1>Updates at ${at(when)}</h1><p>${low ? 'Plug the car in tonight.' : 'You can drive until then.'}</p></div><div class="cau-do">${b('change', 'Change time')}${b('off', 'Cancel update')}</div>`),
+    skip: () => mid(`<div><h1>No update for now</h1><p>We ask again tomorrow. You can drive.</p></div><div class="cau-do">${b('ready', 'Show update')}</div>`),
+    run: () => { const left = Math.ceil(LONG * (1 - done)); return mid(`<div class="cau-ring" role="progressbar" aria-label="Update" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(done * 100)}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" style="stroke:var(--surface-2)"/><circle cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="${(done * 100).toFixed(0)} 100" style="stroke:var(--accent)"/></svg><b>${Math.round(done * 100)}%</b></div><div><h1>Do not drive</h1><p>Ready at ${at(NOW + LONG)}, in ${left} min. You can lock the car and go.</p></div>`); },
+    fine: () => mid(`${svg(TICK).replace('"ic"', '"ic cau-big"')}<div><h1>Ready to drive</h1><p>The car is up to date.</p></div><div class="cau-do">${b('news', 'What is new')}${b('end', 'Done', 'is-main')}</div>`),
+    news: () => `<section class="cau-page"><h1>What is new</h1><ul>${NEWS.map((n) => `<li>${svg(PLUS)}${n}</li>`).join('')}</ul><div class="cau-do">${b('end', 'Done', 'is-main')}</div></section>`,
+    end: () => mid(`${svg(TICK).replace('"ic"', '"ic cau-big"')}<div><h1>Up to date</h1><p>Updated today at ${at(NOW + LONG)}</p></div>`),
+    bad: () => mid(`${svg(WARN).replace('"ic"', '"ic cau-big is-bad"')}<div><h1>Update did not finish</h1><p>You can drive. The car works as it did before.</p></div><div class="cau-do">${b('night', `Try tonight at ${at(when)}`, 'is-main')}${b('now', 'Try now')}</div>`),
+    drive: () => mid(`${svg(LOCK).replace('"ic"', '"ic cau-big is-bad"')}<div><h1>Update waits</h1><p>You can install it when you park.</p></div>`),
+  };
+  function draw() { put(app, VIEWS[drives && !['run'].includes(view) ? 'drive' : view]()); }
+  function to(v) { view = v; draw(); if (knob) ring(app.querySelector('.is-main') || keys()[0]); if (!hf.preview) hf.announce(`${app.querySelector('h1').textContent}. ${app.querySelector('p')?.textContent || ''}`); }
+  function act(k) {
+    if (k === 'night' || k === 'change') to('set'); else if (k === 'now') to(low ? 'low' : 'sure'); else if (k === 'start') { done = 0; to('run'); } else if (k === 'later' || k === 'off') to('skip'); else if (k === 'ok') to('idle');
+    else if (k === 'less' || k === 'more') { when = Math.max(0, Math.min(330, when + (k === 'more' ? 30 : -30))); draw(); hf.announce(at(when)); } else if (VIEWS[k]) to(k);
+  }
+  function back() { if (['sure', 'low', 'set', 'news'].includes(view)) to(view === 'news' ? 'fine' : view === 'set' ? 'idle' : 'ready'); }
+  app.addEventListener('click', (e) => { const k = e.target.closest('[data-a]')?.dataset.a; if (k) act(k); });
+  hf.on('voice', (t) => { const w = t.toLowerCase(); if (view === 'run' || drives) return hf.announce(app.querySelector('p').textContent); if (/night|later today/.test(w)) act('night'); else if (/not now|later|cancel/.test(w)) act('later'); else if (/install|now|update/.test(w) && ['ready', 'bad'].includes(view)) act('now'); });
+  app.addEventListener('cau:show', (e) => { const k = e.detail; low = k === 'low'; fail = k === 'fail'; drives = k === 'drive'; when = 120; done = 0; to(k === 'fail' ? 'sure' : 'ready'); });
+  let t0 = performance.now(), told = 0;
+  /* 45 minutes pass in 12 seconds here. */
+  setInterval(() => { const t = performance.now(), dt = Math.min(400, t - t0); t0 = t; if (hf.paused || view !== 'run') { told = 0; return; } done += dt / 12000; if (fail && done > .6) return to('bad'); if (done >= 1) return to('fine'); draw(); if (done > told + .25) { told += .25; if (!hf.preview) hf.announce(`${Math.round(told * 100)} percent`); } }, 200);
+  draw();
+  if (hf.preview) { const loop = ['ready', 'ready', 'night', 'more', 'ok']; let i = 0; setInterval(() => { if (!hf.paused) { const k = loop[i++ % 5]; if (k === 'night') when = 120; act(k); } }, 2400); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="ways" aria-label="Show another case"><button type="button" data-k="ready" aria-pressed="true">Parked</button><button type="button" data-k="drive" aria-pressed="false">Driving</button><button type="button" data-k="low" aria-pressed="false">Battery low</button><button type="button" data-k="fail" aria-pressed="false">Update fails</button></nav>
+<script>document.querySelectorAll('.ways button').forEach((b, i, all) => { b.onclick = () => { all.forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('cau').dispatchEvent(new CustomEvent('cau:show', { detail: b.dataset.k })); }; });</script>
+</body>
+</html>

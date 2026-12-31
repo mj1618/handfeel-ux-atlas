@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket machine destination picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tmd { position: relative; height: 100%; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+  .tmd h1, .tmd p, .tmd ul { margin: 0; padding: 0; } .tmd h1:focus { outline: 0; } .tmd [hidden] { display: none !important; }
+  .tmd header { padding: 26px 36px 14px; } .tmd h1 { font-size: 60px; line-height: 66px; font-weight: 800; letter-spacing: -.03em; } .tmd header p { font-size: 25px; line-height: 32px; color: var(--text-muted); }
+  .tmd button { border: 0; border-radius: 16px; background: var(--surface); color: var(--text); font-size: 28px; line-height: 34px; font-weight: 700; cursor: pointer; touch-action: manipulation; } .tmd button:focus-visible, .tmd g:focus-visible .hit { outline: 6px solid var(--accent); outline-offset: 2px; }
+  .tmd-tabs { display: grid; grid-template-columns: 1fr 1fr; margin: 0 36px; padding: 6px; border-radius: 20px; background: var(--surface-2); } .tmd-tabs button { min-height: 72px; background: none; } .tmd-tabs [aria-selected=true] { background: var(--surface); box-shadow: 0 0 0 2px var(--border); }
+  .tmd-body { min-height: 0; display: flex; flex-direction: column; padding: 18px 36px 0; }
+  .tmd footer { display: flex; justify-content: space-between; gap: 14px; padding: 12px 36px 22px; } .tmd footer button { min-height: 74px; padding: 0 30px; background: var(--surface-2); font-size: 26px; }
+
+  /* By name: the keys only offer letters that some station really goes on with */
+  .tmd-word { display: flex; align-items: center; min-height: 84px; padding: 0 24px; border: 4px solid var(--accent); border-radius: 18px; background: var(--surface); font-size: 42px; font-weight: 750; } .tmd-word::after { content: ""; width: 4px; height: 48px; margin-left: 3px; background: var(--accent); animation: tmd-blink 1.1s steps(1) infinite; } @keyframes tmd-blink { 50% { opacity: 0; } } .tmd-word.is-empty { flex-direction: row-reverse; justify-content: flex-end; gap: 10px; color: var(--text-muted); font-size: 32px; font-weight: 500; }
+  .tmd h2 { margin: 12px 4px 8px; font-size: 25px; line-height: 32px; font-weight: 600; color: var(--text-muted); }
+  .tmd-list { flex: 1; min-height: 0; display: grid; align-content: start; gap: 8px; list-style: none; } .tmd-list button { display: flex; align-items: center; justify-content: space-between; gap: 18px; width: 100%; min-height: 72px; padding: 6px 26px; box-shadow: inset 0 0 0 2px var(--border); font-size: 31px; line-height: 36px; font-weight: 600; text-align: left; } .tmd-list mark { background: none; color: var(--accent); font-weight: 850; } .tmd-list span + span { flex: none; font-weight: 700; } .tmd-list button:active { background: var(--surface-2); } .tmd-list .is-only { background: var(--accent); color: var(--on-accent); box-shadow: none; } .tmd-list .is-only mark { color: inherit; } .tmd-list [aria-disabled=true] { background: transparent; color: var(--text-muted); cursor: default; } .tmd-list [aria-disabled=true] mark { color: inherit; }
+  .tmd-keys { margin: 8px -22px 0; } .tmd-keys div { display: flex; justify-content: center; } .tmd .tmd-keys button { flex: 0 0 10%; height: 76px; padding: 4px; background: none; border-radius: 12px; } .tmd-keys span { display: grid; place-items: center; height: 100%; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--text-muted); font-size: 34px; } .tmd .tmd-keys button.w3 { flex-basis: 30%; } .tmd-keys .w3 span { font-size: 26px; background: var(--surface-2); } .tmd-keys button:active span { background: var(--accent); color: var(--on-accent); } .tmd-keys [aria-disabled=true] { cursor: default; } .tmd-keys [aria-disabled=true] span { background: none !important; box-shadow: none; color: var(--text-muted) !important; font-weight: 400; opacity: .7; }
+
+  /* On the map: a whole station name is the button */
+  .tmd-map { flex: 1; min-height: 0; width: calc(100% + 40px); margin: 0 -20px; } .tmd-map g[role=button] { cursor: pointer; } .tmd-map g:focus { outline: 0; } .tmd-map text { font-size: 23px; font-weight: 650; fill: var(--text); } .tmd-map .hit { fill: transparent; } .tmd-map g:active .hit { fill: var(--surface-2); } .tmd-map .dot { fill: var(--bg); stroke: var(--text); stroke-width: 5; } .tmd-map .is-here .dot { fill: var(--text); } .tmd-map .is-shut text, .tmd-map .sub { fill: var(--text-muted); } .tmd-map .sub { font-size: 20px; font-weight: 500; } .tmd-map .is-shut, .tmd-map .is-here { cursor: default; } .tmd-map .is-shut .dot { stroke: var(--text-muted); stroke-dasharray: 4 5; }
+
+  .tmd-pick { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: 60px 40px 34px; background: var(--bg); } .tmd-pick h1 { margin-top: 10px; font-size: 78px; line-height: 82px; text-wrap: balance; overflow-wrap: anywhere; } .tmd-pick h1.is-long { font-size: 52px; line-height: 60px; } .tmd-pick > div > p { font-size: 30px; line-height: 40px; color: var(--text-muted); }
+  .tmd-fare { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin: 44px 0 34px; padding: 26px 0; border-block: 3px solid var(--text); font-size: 32px; font-weight: 600; } .tmd-fare b { font-size: 84px; line-height: 88px; font-weight: 850; letter-spacing: -.03em; }
+  .tmd-way { list-style: none; } .tmd-way li { position: relative; min-height: 104px; padding-left: 62px; font-size: 32px; line-height: 40px; font-weight: 700; } .tmd-way li::before { content: ""; position: absolute; left: 6px; top: 5px; width: 30px; height: 30px; border: 6px solid var(--text); border-radius: 50%; background: var(--bg); z-index: 1; } .tmd-way li:not(:last-child)::after { content: ""; position: absolute; left: 15px; top: 20px; bottom: -20px; width: 12px; background: var(--l); } .tmd-way small { display: block; font-size: 26px; line-height: 34px; font-weight: 500; color: var(--text-muted); }
+  .tmd-act { display: grid; gap: 14px; } .tmd-act button { min-height: 96px; background: var(--surface-2); } .tmd-act .is-main { min-height: 124px; background: var(--accent); color: var(--on-accent); font-size: 38px; } .tmd-pay { text-align: center; align-content: center; display: grid; justify-items: center; } .tmd-pay svg { width: 300px; margin-top: 40px; }
+  @media (prefers-reduced-motion: reduce) { .tmd * { animation: none !important; } }
+</style>
+<main class="tmd" id="tmd"><header><h1 id="tmd-h" tabindex="-1">Where to?</h1><p>You are at Riverside</p></header>
+  <div class="tmd-tabs" role="tablist" aria-label="Find the station"><button type="button" role="tab" id="tmd-t-name" data-t="name" aria-controls="tmd-body">By name</button><button type="button" role="tab" id="tmd-t-map" data-t="map" aria-controls="tmd-body">On the map</button></div>
+  <div class="tmd-body" id="tmd-body" role="tabpanel"></div><footer id="tmd-foot"></footer><section class="tmd-pick" id="tmd-pick" hidden></section></main>
+<script>
+(() => {
+  const root = document.getElementById('tmd'), $ = (i) => document.getElementById('tmd-' + i), usd = (n) => '$' + n.toFixed(2);
+  /* Three lines through one centre. d is the number of stops from the centre, col and end the place on the map. */
+  const LINE = { 1: ['Line 1', 'var(--c1)'], 2: ['Line 2', 'var(--c2)'], 3: ['Line 3', 'var(--c6)'] };
+  const ARM = [[1, 0, -1, ['Milton Park', 'Newtown', 'Airport']], [2, 1, -1, ['University', 'Hillside', 'North Hill']], [3, 2, -1, ['Eastfield', 'Lakeview', 'Oakwood']], [3, 0, 1, ['Riverside', 'Harbour', 'West Beach']], [2, 1, 1, ['Market Square', 'City Hospital', 'Southgate']], [1, 2, 1, ['Stadium', 'Bridge Street', 'Ashford Road']]];
+  const FULL = { University: 'University and Botanical Gardens' }, POP = ['Central Station', 'Airport', 'City Hospital', 'West Beach'], END = { '1-1': 'Airport', '11': 'Ashford Road', '2-1': 'North Hill', '21': 'Southgate', '3-1': 'Oakwood', '31': 'West Beach' };
+  const S = [{ name: 'Central Station', short: 'Central Station', line: 3, col: 1, end: 0, d: 0 }]; ARM.forEach(([line, col, end, l]) => l.forEach((s, i) => S.push({ name: FULL[s] || s, short: s, line, col, end, d: i + 1, here: s === 'Riverside', shut: s === 'Stadium' })));
+  S.forEach((s) => { const own = s.line === 3 && s.end === 1, hops = own ? s.d - 1 : 1 + s.d; s.min = own ? hops * 4 : hops * 4 + (s.line !== 3 ? 5 : 0); s.price = s.short === 'Airport' ? 12.5 : hops < 3 ? 3.2 : 5.4; });
+  const plain = (s) => s.toLowerCase().replace(/[^a-z ]/g, ''), starts = (s, q) => { const p = plain(s.name); return p.startsWith(q) ? 0 : p.indexOf(' ' + q) + 1; };
+  const hits = (q) => S.filter((s) => !s.here && (starts(s, q) || plain(s.name).startsWith(q))).sort((a, b) => starts(a, q) - starts(b, q) || a.name.localeCompare(b.name));
+  let tab = 'name', word = '', pick = null, swapped = -1e9, last = null, key = false;
+
+  const row = (s, q, only) => { const i = q ? starts(s, q) : 0; return `<li><button type="button" data-s="${s.short}" class="${only ? 'is-only' : ''}" ${s.shut ? 'aria-disabled="true"' : ''}><span>${s.name.slice(0, i)}<mark>${s.name.slice(i, i + q.length)}</mark>${s.name.slice(i + q.length)}</span><span>${s.shut ? 'Closed today' : usd(s.price)}</span></button></li>`; };
+  function list() {
+    const q = plain(word), l = q ? hits(q) : POP.map((p) => S.find((s) => s.short === p)), shown = l.slice(0, 4);
+    const next = new Set(S.filter((s) => !s.here).flatMap((s) => { const p = plain(s.name), out = q ? [] : [p[0]]; for (let i = 0; i <= p.length; i++) if ((!i || p[i - 1] === ' ') && p.startsWith(q, i)) out.push(p[i + q.length]); return out; }));
+    $('word').className = 'tmd-word' + (word ? '' : ' is-empty'); $('word').textContent = word || 'First letters of the station';
+    $('sub').textContent = !q ? 'Many people go to' : l.length > 4 ? `${l.length} stations. One more letter helps` : l.length > 1 ? `${l.length} stations` : 'This one?';
+    $('list').innerHTML = shown.map((s) => row(s, q, l.length === 1 && !s.shut)).join('');
+    $('keys').querySelectorAll('[data-k]').forEach((b) => { const k = b.dataset.k, on = k === 'del' ? !!word : next.has(k); b.setAttribute('aria-disabled', !on); });
+    return l;
+  }
+  function type(k) {
+    if (pick || tab !== 'name') return; const b = $('keys').querySelector(`[data-k="${k}"]`); if (!b || b.getAttribute('aria-disabled') === 'true') { if (k !== 'del') hf.announce(`No station goes on with ${k === ' ' ? 'a space' : k}`); return; }
+    word = k === 'del' ? word.slice(0, -1) : word + (word && word.at(-1) !== ' ' ? k : k.toUpperCase()); const l = list(); hf.announce(word ? `${l.length} ${l.length === 1 ? 'station' : 'stations'}: ${l.slice(0, 4).map((s) => s.name).join(', ')}` : 'Empty');
+  }
+  const keys = () => ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((r, i) => `<div>${[...r].map((c) => `<button type="button" data-k="${c}"><span>${c.toUpperCase()}</span></button>`).join('')}${i === 2 ? '<button type="button" class="w3" data-k="del"><span>Delete</span></button>' : ''}</div>`).join('');
+
+  /* The map is drawn from the same list, 700 by 680 */
+  const X = [30, 254, 490], at = (s) => [X[s.col], 340 + s.end * (62 + s.d * 76)];
+  const map = () => `<svg class="tmd-map" viewBox="0 0 700 680" role="group" aria-label="Map of the three lines">${ARM.map(([l, c, e]) => { const x = X[c], y = 340 + e * 290, o = l === 2 ? 0 : l === 1 ? -9 : 9; return `<path d="M${x} ${y}V${340 + e * 110}Q${x} ${340 + e * 62} ${x + (X[1] - x) * .3} ${340 + e * 50}L${X[1] + o} 340" fill="none" stroke="${LINE[l][1]}" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>`; }).join('')}${S.map((s) => { const [x, y] = at(s), dead = s.shut || s.here; return `<g ${dead ? 'role="img"' : `role="button" tabindex="0" data-s="${s.short}"`} class="${s.shut ? 'is-shut' : s.here ? 'is-here' : ''}" aria-label="${s.name}, ${s.shut ? 'closed today' : s.here ? 'you are here' : usd(s.price)}"><rect class="hit" x="${x - 36}" y="${y - 36}" width="${s.d ? 212 : 290}" height="72" rx="14"/><circle class="dot" cx="${x}" cy="${y}" r="${s.d ? 13 : 19}"/><text x="${x + (s.d ? 32 : 66)}" y="${y + (dead ? -2 : 8)}">${s.short}</text>${dead ? `<text class="sub" x="${x + 32}" y="${y + 22}">${s.shut ? 'Closed today' : 'You are here'}</text>` : ''}</g>`; }).join('')}</svg>`;
+
+  function draw() {
+    root.querySelectorAll('[role=tab]').forEach((t) => { const on = t.dataset.t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; }); $('body').setAttribute('aria-labelledby', 'tmd-t-' + tab);
+    if (tab === 'name') { $('body').innerHTML = `<div class="tmd-word" id="tmd-word"></div><h2 id="tmd-sub"></h2><ul class="tmd-list" id="tmd-list"></ul><div class="tmd-keys" id="tmd-keys">${keys()}</div>`; list(); } else $('body').innerHTML = map();
+    $('foot').innerHTML = `<button type="button" data-a="clear">Start again</button><button type="button" data-a="help">${help ? 'Somebody is coming' : 'Help'}</button>`;
+  }
+  let help = false;
+  /* Before the money: the full name, the price, and the way there. */
+  function choose(short) {
+    pick = S.find((s) => s.short === short); if (!pick || pick.shut || pick.here) return pick = null; last = short;
+    const own = pick.line === 3, dir = own ? (pick.end === 1 ? '31' : '3-1') : '3-1', change = !own;
+    const steps = [[`Line 3 to ${END[dir]}`, 'Riverside, platform ' + (dir === '31' ? 2 : 1), 'var(--c6)'], ...(change ? [[`Line ${pick.line} to ${END[pick.line + '' + pick.end]}`, 'Change at Central Station', LINE[pick.line][1]]] : [])];
+    over(`<div><p>Ticket to</p><h1 tabindex="-1" class="${pick.name.length > 20 ? 'is-long' : ''}">${pick.name}</h1><div class="tmd-fare"><span>Single, one adult</span><b>${usd(pick.price)}</b></div><ul class="tmd-way">${steps.map(([a, b, c]) => `<li style="--l:${c}">${a}<small>${b}</small></li>`).join('')}<li>${pick.short}<small>About ${pick.min} minutes${change ? '' : ', no change'}</small></li></ul></div><div class="tmd-act"><button type="button" class="is-main" data-a="buy">Buy this ticket</button><button type="button" data-a="back">Another station</button></div>`);
+  }
+  function over(html) { $('pick').innerHTML = html; $('pick').hidden = false; [...root.children].forEach((c) => { if (c.id !== 'tmd-pick') c.inert = true; }); swapped = performance.now(); const h = $('pick').querySelector('h1'); if (!hf.preview) h.focus({ preventScroll: true }); hf.announce(pick ? `${pick.name}, ${usd(pick.price)}, ${pick.min} minutes` : h.textContent); }
+  const buy = () => over(`<div class="tmd-pay"><h1 tabindex="-1">${usd(pick.price)}</h1><p>${pick.name}. Hold your card on the reader.</p><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="30" y="8" width="140" height="86" rx="12" fill="var(--accent)"/><rect x="46" y="30" width="28" height="22" rx="5" fill="var(--on-accent)"/><path d="M46 74h60" stroke="var(--on-accent)" stroke-width="7" stroke-linecap="round"/><rect x="14" y="108" width="172" height="36" rx="10" fill="var(--text)"/><rect x="74" y="118" width="52" height="6" rx="3" fill="var(--good)"/></svg></div><div class="tmd-act"><button type="button" data-a="again">Back</button></div>`);
+  function shut(clear) { pick = null; $('pick').hidden = true; [...root.children].forEach((c) => { c.inert = false; }); if (clear) word = ''; draw(); swapped = performance.now(); if (!hf.preview) (clear ? $('h') : root.querySelector(`#tmd-body [data-s="${last}"]`) || $('h')).focus({ preventScroll: true, focusVisible: key }); }
+  const ACT = { back: () => shut(), clear: () => { tab = 'name'; help = false; shut(true); hf.announce('Where to?'); }, help: () => { help = true; draw(); hf.announce('Somebody from the station is coming to this machine'); }, buy, again: () => choose(last) };
+  root.addEventListener('click', (e) => {
+    key = !e.detail; const b = e.target.closest('button, g[data-s]'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const d = b.dataset; if (d.k) return type(d.k);
+    if (e.detail && performance.now() - swapped < 450) return; /* the second half of a double press */
+    if (d.s) return choose(d.s); if (d.t) { tab = d.t; draw(); return; } ACT[d.a]?.();
+  });
+  addEventListener('keydown', (e) => {
+    const el = document.activeElement; key = true;
+    if (e.key === 'Escape') return pick ? shut() : ACT.clear(); if (pick || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (el?.role === 'tab' && ['ArrowLeft', 'ArrowRight'].includes(e.key)) { tab = tab === 'name' ? 'map' : 'name'; draw(); $('t-' + tab).focus(); return e.preventDefault(); }
+    if (el?.matches?.('g[data-s]') && ['Enter', ' '].includes(e.key)) { e.preventDefault(); return choose(el.dataset.s); }
+    if (/^[a-z]$/i.test(e.key)) type(e.key.toLowerCase()); else if (e.key === 'Backspace') type('del'); else if (e.key === 'Enter' && tab === 'name' && word && !el?.closest?.('button')) { const l = hits(plain(word)); if (!l[0]?.shut) choose(l[0].short); }
+  });
+  draw();
+
+  if (hf.preview) {
+    word = 'S'; list(); let t, i = 0; const plan = [() => { word = 'So'; list(); }, () => choose('Southgate'), () => {}, () => { tab = 'map'; shut(true); }, () => {}, () => choose('Airport'), () => { tab = 'name'; shut(true); word = 'S'; list(); }];
+    const run = () => { clearInterval(t); t = setInterval(() => plan[i++ % plan.length](), 2400); }; hf.on('pause', () => clearInterval(t)); hf.on('resume', run); if (!hf.reducedMotion && !hf.paused) run();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

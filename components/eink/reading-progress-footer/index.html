@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading progress footer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .rpf { position: relative; height: 100%; min-height: 380px; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .rpf-read { flex: 1; min-height: 0; margin-top: 24px; padding: 0 48px; cursor: pointer; } .rpf-flow { column-count: 1; column-gap: 60px; column-fill: auto; overflow: hidden; font: 26px/40px Georgia, "Iowan Old Style", "Noto Serif", serif; orphans: 1; widows: 1; }
+  .rpf-flow section { break-before: column; } .rpf-flow h2 { margin: 0 0 1lh; font: inherit; font-weight: 700; } .rpf-flow h2 small { display: block; font-family: var(--font-ui); font-size: 16px; font-weight: 400; }
+  .rpf-flow p { margin: 0; text-indent: 1.4em; overflow-wrap: anywhere; } .rpf-flow h2 + p { text-indent: 0; }
+  .rpf-flow section { break-before: auto !important; } .rpf-flow h2 { margin: 1lh 0 0 !important; break-after: avoid; } .rpf-flow h2 small { display: none !important; } .rpf-flow section:first-child h2 { margin-top: 0 !important; }
+  /* One line under the text. The four marks say that there are four readings, and which one this is. */
+  .rpf-foot { flex: none; padding: 6px 36px 14px; }
+  .rpf button { display: flex; align-items: center; justify-content: center; gap: 18px; width: 100%; min-height: 60px; margin: 0; padding: 6px 12px; border: 0; background: none; color: inherit; font: 600 22px/28px var(--font-ui); font-variant-numeric: tabular-nums; cursor: pointer; touch-action: manipulation; }
+  .rpf button:focus-visible { outline: 3px solid var(--text); outline-offset: -4px; } .rpf button svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rpf-dots { flex: none; display: flex; gap: 6px; } .rpf-dots i { width: 10px; height: 10px; border: 2px solid var(--text); border-radius: 50%; } .rpf-dots .on { background: var(--text); }
+  @media (max-width: 480px) { .rpf-read { padding-inline: 24px; } .rpf-foot { padding-inline: 12px; } .rpf button { font-size: 19px; gap: 12px; } }
+</style>
+<main class="rpf">
+  <div class="rpf-read" id="read"><div class="rpf-flow" id="flow"></div></div>
+  <footer class="rpf-foot"><button id="btn"><span class="rpf-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="say"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.500-3.500L4 9M4 4v5h5M4 13a8 8 0 0 0 14.500 3.500L20 15M20 20v-5h-5"/></svg></button></footer>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const CH = [
+    ["Four ingredients", [
+      "Bread needs flour, water, salt and yeast. Everything else is a choice. A loaf with four ingredients can taste of more than a cake with twelve, because time does most of the work.",
+      "Flour is the largest part, so spend your money there. Strong white flour is the easiest to begin with. Wholemeal tastes of more, but it drinks more water and rises less, so start with one part in four.",
+      "Weigh everything, even the water. A cup of flour can be a third heavier when it has been pressed down, and that is the difference between a soft dough and a stiff one.",
+      "For one loaf you need 500 grams of flour, 340 grams of water, 10 grams of salt and 5 grams of dried yeast. Write this on a card and keep it in the flour tin."]],
+    ["Mixing", [
+      "Put the flour in a wide bowl, with the salt on one side and the yeast on the other. Pour in the water and stir with one hand until no dry flour is left. It will look like a mistake. Leave it alone for twenty minutes.",
+      "This rest is worth more than ten minutes of kneading. The flour takes up the water by itself, and the dough turns from lumpy to smooth without any help from you.",
+      "Now fold. Wet your hand, take the edge of the dough, pull it up and press it into the middle. Turn the bowl a little and do it again, eight times in all. Cover the bowl. Fold three more times, with half an hour in between.",
+      "By the last time the dough is smooth, holds together and comes away from the bowl in one piece. That is all the strength it needs."]],
+    ["Waiting", [
+      "Dough does not read the clock. In a warm kitchen it can double in an hour and a half. In a cold one it may need four. Look at the dough, not at the time.",
+      "It is ready when it has grown to about twice its size and shakes a little when you push the bowl. Press it with a wet finger: if the mark fills slowly, go on. If it springs back at once, wait.",
+      "You can also let the fridge do the waiting. A dough that spends the night in the cold tastes better the next day, and you choose when to bake. Take it out one hour before you shape it.",
+      "Dough can also wait too long. Then it has fallen back a little and smells of beer. It is not lost: press the air out, shape it again and give it one more hour.",
+      "Use a bowl with straight sides if you have one, and mark the height of the dough with a rubber band. You will see at once when it has doubled, and you can stop guessing.",
+      "Most flat, heavy loaves have one cause: somebody was in a hurry. When in doubt, wait another half hour."]],
+    ["Shaping", [
+      "Tip the dough onto a lightly floured table. Be gentle, because the bubbles you see are the bubbles you will eat.",
+      "Fold the far edge to the middle, then the two sides, then roll the whole thing towards you. The outside should feel tight, like a well made bed. Put it in a tin with the fold underneath.",
+      "A round loaf without a tin is the same movement in a circle. Pull the edges to the middle, turn it over, and drag it across the table with both hands until the skin is smooth.",
+      "Cover it and let it rise once more, until it stands just above the edge of the tin."]],
+    ["The oven", [
+      "Heat the oven to 230 degrees for at least half an hour. The air is hot long before the walls are, and bread needs both.",
+      "Cut the top of the loaf once, along its length, with a sharp knife. The bread will open somewhere, and it is better if you decide where.",
+      "Put a small tray of hot water at the bottom of the oven. The steam keeps the crust soft for the first minutes, so that the loaf can grow. After fifteen minutes take the tray out and turn the heat down to 200.",
+      "Bake for another twenty minutes. Knock on the bottom of the loaf. If it sounds hollow, it is done. If it sounds dull, give it five minutes more without the tin."]],
+    ["Keeping bread", [
+      "Let the loaf cool on a rack for an hour before you cut it. The inside is still setting, and a warm loaf turns to glue under the knife.",
+      "Keep it in a cloth or a paper bag, cut side down on the board. The fridge is the worst place, because bread goes stale fastest when it is cold but not frozen.",
+      "The freezer is the best place. Slice the loaf first, freeze it on the day you bake it, and take out what you need. A slice goes straight from the freezer into the toaster.",
+      "Old bread is not waste. Toast it, fry it as crumbs, or put it in soup. A good loaf has three lives, and the last one is often the best."]]];
+  /* The text flows into columns as wide as the page; one column is one page. Every word is a span, so a place in the book is a word, not a page. */
+  const flow = $('flow'); let words = [], at = [], first = [], total = 1, stride = 1, page = 0, chapterPage = [];
+  flow.innerHTML = CH.map(([t, ps], i) => `<section><h2><small>Chapter ${i + 1}</small>${t}</h2>${ps.map((p) => `<p>${p.split(' ').map((w) => `<span>${w}</span>`).join(' ')}</p>`).join('')}</section>`).join('');
+  words = [...flow.querySelectorAll('p span')]; const heads = [...flow.querySelectorAll('h2')];
+  function layout(keep = first[page] ?? 0) {
+    const line = parseFloat(getComputedStyle(flow).lineHeight); flow.style.height = Math.floor(flow.parentElement.clientHeight / line) * line + 'px';
+    stride = flow.clientWidth + parseFloat(getComputedStyle(flow).columnGap); const left = flow.getBoundingClientRect().left - flow.scrollLeft, on = (el) => Math.floor((el.getClientRects()[0].left - left + 2) / stride);
+    at = words.map(on); total = at.at(-1) + 1; first = []; at.forEach((p, i) => { first[p] ??= i; });
+    chapterPage = heads.map(on); page = at[keep];
+  }
+  const chapterOf = (p) => chapterPage.findLastIndex((c) => c <= p);
+  /* This is chapter 7 of a longer book: what lies before and after it, in words. */
+  const BEFORE = 3800, AFTER = 5700, SPEED = 230; /* words a minute, measured from how fast this reader turns pages */
+  let mode = 0;
+  const time = (w) => { const m = Math.round(w / SPEED); return m < 1 ? 'Less than a minute' : m < 60 ? `About ${m} min` : `About ${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`; };
+  function say() {
+    const start = first[page], end = first[page + 1] ?? words.length, all = BEFORE + words.length + AFTER, pages = (w) => Math.round(w / words.length * total), last = page === total - 1;
+    return [`Page ${pages(BEFORE) + page + 1} of ${pages(all)}`, `${Math.floor((BEFORE + end) / all * 100)}% read`, last ? 'Last page of this chapter' : `${time(words.length - start)} left in chapter`, `${time(words.length - start + AFTER)} left in book`][mode];
+  }
+  function paint() { flow.scrollLeft = page * stride; $('say').textContent = say(); [...document.querySelectorAll('.rpf-dots i')].forEach((d, i) => { d.className = i === mode ? 'on' : ''; }); $('btn').setAttribute('aria-label', `${say()}. Show the next reading, ${mode + 1} of 4`); }
+  const cycle = (d) => { mode = (mode + d + 4) % 4; paint(); hf.announce(say()); }, turn = (d) => { page = Math.max(0, Math.min(total - 1, page + d)); paint(); };
+  $('btn').onclick = () => cycle(1);
+  $('read').addEventListener('click', (e) => turn(e.clientX < innerWidth * .35 ? -1 : 1));
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return; const d = { ArrowLeft: -1, ArrowRight: 1, PageUp: -1, PageDown: 1 }[e.key], v = { ArrowUp: -1, ArrowDown: 1 }[e.key];
+    if (d) turn(d); else if (v) cycle(v); else if (e.key === 'Enter' && document.activeElement !== $('btn')) cycle(1); else return; e.preventDefault();
+  });
+  layout(); page = 4; paint(); addEventListener('resize', () => { layout(); paint(); });
+  if (hf.preview) setInterval(() => { if (!hf.paused) cycle(1); }, 2000);
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

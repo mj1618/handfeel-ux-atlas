@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stopwatch with laps on a watch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .swl { position: relative; width: 100%; height: 100%; min-height: 248px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+  .swl [hidden] { display: none !important; }
+  .swl button { border: 0; margin: 0; padding: 0 4px; font: inherit; font-weight: 700; color: inherit; background: var(--surface-2); cursor: pointer; } .swl button:active { filter: brightness(.9); }
+  .swl :focus-visible { outline: 3px solid var(--text); outline-offset: -4px; }
+  .swl-foot { position: absolute; inset: auto 8px 7px; display: flex; gap: 6px; } .swl-foot button { flex: 1; height: 48px; border-radius: 24px; font-size: 18px; } .swl .swl-foot .main { background: var(--accent); color: var(--on-accent); } .swl .swl-foot .stop { color: var(--bad); }
+  .swl-pick { position: absolute; inset: 5px 12px auto; height: 38px; display: flex; } .swl .swl-pick button { flex: 1; background: none; border-radius: 19px; font-size: 15px; font-weight: 600; color: var(--text-muted); } .swl .swl-pick [aria-pressed=true] { background: var(--surface-2); color: var(--text); }
+  .swl-time { position: absolute; inset: 43px 0 auto; text-align: center; font-size: 50px; line-height: 50px; font-weight: 700; letter-spacing: -.045em; } .swl-time.long { font-size: 40px; }
+  .swl-mid { position: absolute; inset: 95px 12px 60px; }
+  .swl-laps { height: 100%; margin: 0; padding: 0; list-style: none; overflow: hidden auto; scrollbar-width: none; touch-action: pan-y; } .swl-laps::-webkit-scrollbar { display: none; }
+  .swl-laps li { display: flex; align-items: center; height: 31px; padding: 0 6px; font-size: 18px; border-top: 1px solid var(--border); } .swl-laps li:first-child { border: 0; } .swl-laps span { font-size: 16px; color: var(--text-muted); } .swl-laps b { margin-left: auto; font-weight: 650; } .swl-laps .best { color: var(--good); } .swl-laps .worst { color: var(--bad); } .swl-laps .best span, .swl-laps .worst span { color: inherit; font-weight: 600; }
+  .swl-none { display: grid; place-content: center; height: 100%; margin: 0; text-align: center; font-size: 17px; line-height: 22px; color: var(--text-muted); }
+  /* bars: one per lap, the taller the slower */
+  .swl-bars { height: 66px; display: flex; align-items: flex-end; justify-content: center; gap: 4px; } .swl-bars i { flex: 0 1 34px; min-width: 0; border-radius: 5px; background: var(--text-muted); opacity: .45; display: block; } .swl-bars i.best { background: var(--good); opacity: 1; } .swl-bars i.worst { background: var(--bad); opacity: 1; } .swl-bars i.now { background: var(--accent); opacity: 1; }
+  .swl-key { display: flex; justify-content: space-between; margin-top: 7px; font-size: 15px; line-height: 18px; font-weight: 650; } .swl-key .best { color: var(--good); } .swl-key .worst { color: var(--bad); }
+  /* dial */
+  .swl.v-dial .swl-mid { inset: 43px 0 58px; } .swl-dial { position: relative; width: 147px; height: 147px; margin: 0 auto; display: grid; place-content: center; text-align: center; } .swl-dial svg { position: absolute; inset: 0; } .swl-dial line { stroke: var(--text-muted); stroke-width: 1.6; } .swl-dial line.q { stroke: var(--text); stroke-width: 3.5; } .swl-dial .hand { stroke: var(--accent); stroke-width: 5; stroke-linecap: round; } .swl-dial b { font-size: 30px; line-height: 32px; letter-spacing: -.04em; } .swl-dial b.long { font-size: 24px; } .swl-dial span { font-size: 15px; line-height: 19px; color: var(--text-muted); }
+</style>
+<main class="swl" id="swl"><div class="swl-pick" role="group" aria-label="Look"><button data-v="list">List</button><button data-v="dial">Dial</button><button data-v="bars">Bars</button></div><div class="swl-time" role="timer"></div><div class="swl-mid"></div><div class="swl-foot"></div></main>
+<script>
+(() => {
+  const app = document.getElementById('swl'), $ = (s) => app.querySelector(s), mid = $('.swl-mid'), foot = $('.swl-foot'), timeEl = $('.swl-time');
+  let view = 'list', laps = [41200, 38700, 43900], base = 134200, from = performance.now(), on = true, kept = null, keptT, calm = 0;
+  const total = () => base + (on ? performance.now() - from : 0), sumLaps = () => laps.reduce((a, b) => a + b, 0), cur = () => total() - sumLaps();
+  const fmt = (ms, big) => { const t = Math.floor(ms / 100), s = Math.floor(t / 10), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, ss = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${ss}${big ? '' : '.' + t % 10}` : `${m}:${ss}.${t % 10}`; };
+  /* fastest and slowest only mean something from two laps on */
+  const mark = (n) => { if (laps.length < 2) return ''; const lo = Math.min(...laps), hi = Math.max(...laps); return lo === hi ? '' : n === laps.indexOf(lo) ? 'best' : n === laps.indexOf(hi) ? 'worst' : ''; };
+  function paint() {
+    app.className = 'swl v-' + view; timeEl.hidden = view === 'dial'; document.querySelectorAll('#swl .swl-pick button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === view));
+    const zero = !on && total() === 0;
+    if (view === 'dial') { const S = 73.5, ln = (deg, a, b, c) => { const r = deg * Math.PI / 180, x = Math.sin(r), y = -Math.cos(r); return `<line class="${c}" x1="${S + a * x}" y1="${S + a * y}" x2="${S + b * x}" y2="${S + b * y}"/>`; };
+      mid.innerHTML = `<div class="swl-dial"><svg viewBox="0 0 147 147" aria-hidden="true">${Array.from({ length: 60 }, (_, i) => i % 5 ? ln(i * 6, 68, 72, '') : ln(i * 6, 64, 72, 'q')).join('')}<line class="hand" x1="${S}" y1="${S - 56}" x2="${S}" y2="${S - 71}"/></svg><b></b><span></span></div>`; }
+    else if (zero) mid.innerHTML = '<p class="swl-none">Your laps will be here</p>';
+    else if (view === 'list') mid.innerHTML = `<ol class="swl-laps" reversed aria-label="Laps, newest first"><li><span>Lap ${laps.length + 1}</span><b data-cur></b></li>${laps.map((l, i) => { const k = mark(i); return `<li class="${k}"><span>${k ? `${i + 1} ${k === 'best' ? 'fastest' : 'slowest'}` : `Lap ${i + 1}`}</span><b>${fmt(l)}</b></li>`; }).reverse().join('')}</ol>`;
+    else { const show = laps.slice(-7), off = laps.length - show.length; mid.innerHTML = `<div class="swl-bars" role="img" aria-label="Laps as bars, taller is slower">${show.map((l, i) => `<i class="${mark(i + off)}" data-ms="${l}"></i>`).join('')}<i class="now"></i></div><div class="swl-key">${laps.length > 1 && Math.min(...laps) !== Math.max(...laps) ? `<span class="best">Fast ${fmt(Math.min(...laps))}</span><span class="worst">Slow ${fmt(Math.max(...laps))}</span>` : `<span>Lap ${laps.length + 1} is running</span>`}</div>`; }
+    const had = foot.contains(document.activeElement) && document.activeElement.matches(':focus-visible') ? [...foot.children].indexOf(document.activeElement) : -1;
+    foot.innerHTML = on ? '<button class="stop" data-do="stop">Stop</button><button class="main" data-do="lap">Lap</button>' : zero ? `${kept ? '<button data-do="undo">Undo</button>' : ''}<button class="main" data-do="start">Start</button>` : '<button data-do="reset">Reset</button><button class="main" data-do="start">Go on</button>';
+    if (had >= 0) foot.children[Math.min(had, foot.children.length - 1)].focus({ preventScroll: true, focusVisible: true });
+    tick();
+  }
+  function tick() {
+    const t = total(), c = cur();
+    if (view === 'dial') { const b = $('.swl-dial b'), s = (hf.reducedMotion ? Math.floor(t / 1000) : t / 1000) % 60; b.textContent = fmt(t, true); b.classList.toggle('long', t >= 3600000); $('.swl-dial span').textContent = laps.length || t ? `Lap ${laps.length + 1}  ${fmt(c, true)}` : 'Ready'; $('.hand').setAttribute('transform', `rotate(${s * 6} 73.5 73.5)`); return; }
+    timeEl.textContent = fmt(t, true); timeEl.classList.toggle('long', t >= 3600000);
+    if (view === 'list') { const e = $('[data-cur]'); if (e) e.textContent = fmt(c); }
+    else { const bars = [...mid.querySelectorAll('.swl-bars i')]; if (!bars.length) return; const max = Math.max(...laps, c, 1); bars.forEach((b) => { b.style.height = Math.max(4, (b.dataset.ms ? +b.dataset.ms : c) / max * 66) + 'px'; }); }
+  }
+  const act = {
+    start: () => { kept = null; from = performance.now(); on = true; hf.announce('Running'); }, stop: () => { base = total(); on = false; hf.announce(`Stopped at ${fmt(base)}`); },
+    lap: () => { const c = Math.round(cur()); if (c < 300) return; laps.push(c); hf.announce(`Lap ${laps.length}, ${fmt(c)}${{ best: ', fastest', worst: ', slowest', '': '' }[mark(laps.length - 1)]}`); },
+    reset: () => { kept = { laps, base }; laps = []; base = 0; clearTimeout(keptT); keptT = setTimeout(() => { kept = null; if (!on) paint(); }, 8000); hf.announce('Reset. Undo is there for a few seconds.'); },
+    undo: () => { ({ laps, base } = kept); kept = null; hf.announce('Brought back'); },
+  };
+  app.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.v) { view = b.dataset.v; paint(); return; } const k = b.dataset.do; if (k !== 'lap' && performance.now() < calm) return; calm = performance.now() + 300; act[k](); paint(); });
+  const turn = (y) => $('.swl-laps')?.scrollBy({ top: y });
+  addEventListener('wheel', (e) => { e.preventDefault(); turn(Math.sign(e.deltaY) * Math.min(62, Math.abs(e.deltaY))); }, { passive: false });
+  addEventListener('keydown', (e) => { const d = { ArrowDown: 31, ArrowUp: -31 }[e.key], s = { ArrowRight: 1, ArrowLeft: -1 }[e.key], V = ['list', 'dial', 'bars']; if (d) { e.preventDefault(); turn(d); } else if (s) { e.preventDefault(); view = V[(V.indexOf(view) + s + 3) % 3]; paint(); } else if (e.key === 'l' && on) { act.lap(); paint(); } else if (e.key === ' ' && !e.target.closest?.('button')) { e.preventDefault(); act[on ? 'stop' : 'start'](); paint(); } });
+  const loop = () => { if (on && !hf.paused) tick(); requestAnimationFrame(loop); };
+  paint(); requestAnimationFrame(loop);
+  if (hf.preview) { let n = 0, t; const V = ['list', 'dial', 'bars'], go = () => { clearInterval(t); t = setInterval(() => { n++; if (view === 'list' && laps.length < 4) act.lap(); view = V[n % 3]; paint(); }, 3200); }; hf.on('pause', () => clearInterval(t)); hf.on('resume', go); if (!hf.paused) go(); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

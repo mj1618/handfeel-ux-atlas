@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alarm ringing screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: flex; background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { flex: 1; min-width: 0; min-height: 52px; padding: 0 4px; border: 0; background: none; color: var(--text-muted); font: 600 14px/17px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); background: var(--surface); box-shadow: inset 0 3px var(--text); }
+  .ways button:focus-visible { outline-offset: -4px; }
+  html[data-preview] .ways { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .ars { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; padding: 64px 20px 26px; overflow: hidden; background: var(--bg); color: var(--text); text-align: center; font-variant-numeric: tabular-nums; }
+  .ars button { cursor: pointer; touch-action: manipulation; }
+  .ars-sun { position: absolute; left: 50%; top: 168px; width: 10px; height: 10px; pointer-events: none; }
+  .ars-sun i { position: absolute; left: -170px; top: -170px; width: 340px; height: 340px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 13%, transparent); opacity: 0; }
+  .is-ringing .ars-sun i { animation: ars-ring 2.400s var(--ease-out) infinite; } .is-ringing .ars-sun i + i { animation-delay: .8s; } .is-ringing .ars-sun i + i + i { animation-delay: 1.600s; }
+  @keyframes ars-ring { 0% { transform: scale(.45); opacity: 0; } 25% { opacity: 1; } 100% { transform: scale(1.500); opacity: 0; } }
+  .ars > :not(.ars-sun) { position: relative; }
+  .ars-name { margin: 0; font-size: 21px; line-height: 27px; font-weight: 600; max-width: 100%; overflow-wrap: anywhere; }
+  .ars-time { margin: 0; font-size: 112px; line-height: 116px; font-weight: 700; letter-spacing: -.05em; }
+  .ars-note { margin: 4px 0 0; min-height: 52px; font-size: 18px; line-height: 26px; color: var(--text-muted); }
+  .ars-mid { flex: 1; width: 100%; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 12px 0; }
+  .ars-snooze { width: 100%; min-height: 168px; border: 0; border-radius: 40px; background: var(--accent); color: var(--on-accent); font-size: 38px; line-height: 44px; font-weight: 700; letter-spacing: -.01em; }
+  .ars-snooze small { display: block; margin-top: 2px; font-size: 19px; line-height: 25px; font-weight: 500; letter-spacing: 0; } .ars-snooze:active { transform: scale(.98); }
+  .ars-more { display: flex; gap: 10px; margin-top: 12px; } .ars-more button { flex: 1; min-height: 54px; border: 0; border-radius: 27px; background: var(--surface-2); color: var(--text); font-size: 17px; font-weight: 600; } .ars-more [aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--accent); }
+  .ars-slide { position: relative; width: 100%; height: 76px; border-radius: 38px; background: var(--surface-2); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .ars-slide span { position: absolute; inset: 0 24px 0 84px; display: grid; place-items: center; font-size: 20px; font-weight: 600; opacity: calc(1 - var(--x, 0) * 1.800); }
+  .ars-slide b { position: absolute; left: 0; top: 0; bottom: 0; width: calc(76px + var(--x, 0) * (100% - 76px)); border-radius: 38px; background: color-mix(in srgb, var(--text) 14%, transparent); }
+  .ars-knob { position: absolute; left: calc(var(--x, 0) * (100% - 76px)); top: 0; width: 76px; height: 76px; padding: 7px; border: 0; background: none; cursor: grab !important; touch-action: none !important; } .ars-knob::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--text); }
+  .ars-knob svg { position: relative; display: block; margin: auto; color: var(--bg); } .ars-knob:focus-visible { border-radius: 38px; outline-offset: -4px; }
+  .is-back b, .is-back .ars-knob { transition: left var(--dur-2) var(--ease-out), width var(--dur-2) var(--ease-out); }
+  .ars-sum { width: 100%; } .ars-sum p { margin: 0 0 10px; font-size: 18px; } .ars-sum p b { font-size: 24px; } .ars-sum div { display: flex; gap: 10px; } .ars-sum button, .ars-plain { flex: 1; min-height: 64px; border: 0; border-radius: 32px; background: var(--surface-2); color: var(--text); font-size: 22px; font-weight: 650; }
+  .ars-plain { flex: none; width: 100%; font-size: 20px; }
+  .ars-big { margin: 0; font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -.02em; outline: 0; } .ars-big small { display: block; margin-top: 8px; font-size: 19px; line-height: 26px; font-weight: 400; letter-spacing: 0; color: var(--text-muted); }
+  @media (max-height: 700px) { .ars { padding-top: 24px; } .ars-time { font-size: 84px; line-height: 88px; } .ars-snooze { min-height: 120px; } }
+  @media (prefers-reduced-motion: reduce) { .is-ringing .ars-sun i { animation: none; opacity: .7; transform: none; } .is-ringing .ars-sun i + i { display: none; } .ars * { transition: none !important; } }
+</style>
+<main class="ars" id="ars"><div class="ars-sun" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="ars-name" id="ars-name"></p><p class="ars-time" id="ars-time"></p><p class="ars-note" id="ars-note"></p>
+  <div class="ars-mid" id="ars-mid"></div><div id="ars-end" style="width:100%"></div>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('ars'), $ = (i) => document.getElementById('ars-' + i);
+  const S = { on: 'ring', now: 420, until: 0, times: 0, stop: 'slide', sum: [7, 5], wrong: false }; let x = 0, drag = null;
+  const at = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  const arrow = '<svg width="34" height="62" viewBox="0 0 34 62" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 31h20m-8-8 8 8-8 8"/></svg>';
+  function endPart() {
+    if (S.stop === 'slide') return `<div class="ars-slide" id="ars-slide"><b></b><span aria-hidden="true">Slide to stop</span><button type="button" class="ars-knob" id="ars-knob" role="slider" aria-label="Slide to stop the alarm" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">${arrow}</button></div>`;
+    if (S.stop === 'tap') return '<button type="button" class="ars-plain" data-a="stop">Stop</button>';
+    const [a, b] = S.sum, r = a + b, o = [r - 2, r, r + 3]; if (a % 2) o.reverse();
+    return `<div class="ars-sum"><p>${S.wrong ? 'Not quite. ' : ''}To stop: <b>${a} + ${b} = ?</b></p><div>${o.map((n) => `<button type="button" data-n="${n}">${n}</button>`).join('')}</div></div>`;
+  }
+  function draw(focus) {
+    app.classList.toggle('is-ringing', S.on === 'ring'); $('time').textContent = at(S.now); $('name').textContent = S.on === 'ring' ? 'Work' : 'Monday 11 January';
+    $('note').textContent = S.on === 'ring' ? S.times ? `Snoozed ${S.times === 1 ? 'once' : `${S.times} times`}` : '' : '';
+    if (S.on === 'ring') { $('mid').innerHTML = '<button type="button" class="ars-snooze" data-a="snooze">Snooze<small>9 more minutes</small></button>'; $('end').innerHTML = endPart(); x = 0; }
+    else if (S.on === 'snooze') {
+      const n = S.until - S.now; $('mid').innerHTML = `<h1 class="ars-big" tabindex="-1">Rings again at ${at(S.until)}<small>In ${n} minute${n === 1 ? '' : 's'}</small></h1><div class="ars-more" style="margin-top:28px" role="group" aria-label="Snooze length">${[5, 9, 15].map((m) => `<button type="button" data-m="${m}" aria-pressed="${m === S.len}">${m} min</button>`).join('')}</div>`;
+      $('end').innerHTML = '<button type="button" class="ars-plain" data-a="stop">I am up, stop alarm</button>';
+    } else { $('mid').innerHTML = '<h1 class="ars-big" tabindex="-1">Alarm is off<small>Next alarm: tomorrow, 07:00</small></h1>'; $('end').innerHTML = '<button type="button" class="ars-plain" data-a="undo">Not up yet? Snooze 9 min</button>'; }
+    if (focus && !hf.preview) (app.querySelector('h1') || app.querySelector('.ars-snooze')).focus({ preventScroll: true });
+  }
+  function ring() { S.on = 'ring'; S.now = S.until || 420; draw(true); hf.announce(`Alarm, ${at(S.now)}, Work`); }
+  function snooze(m = 9) { if (S.on === 'ring') S.times++; S.len = m; S.on = 'snooze'; S.until = S.now + m; draw(true); hf.announce(`Snoozed. Rings again at ${at(S.until)}`); }
+  function stop() { S.on = 'off'; S.times = 0; draw(true); hf.announce('Alarm is off. Next alarm tomorrow at 7'); }
+  function set(v) { x = Math.max(0, Math.min(1, v)); const s = $('slide'); if (!s) return; s.style.setProperty('--x', x); $('knob').setAttribute('aria-valuenow', Math.round(x * 100)); }
+  app.addEventListener('pointerdown', (e) => { const k = e.target.closest('.ars-knob'); if (!k || e.button) return; k.setPointerCapture(e.pointerId); $('slide').classList.remove('is-back'); drag = { x: e.clientX, w: $('slide').clientWidth - 76 }; });
+  app.addEventListener('pointermove', (e) => { if (drag) set((e.clientX - drag.x) / drag.w); });
+  const drop = (e) => { if (!drag) return; drag = null; if (e.type === 'pointerup' && x > .85) return stop(); $('slide').classList.add('is-back'); set(0); };
+  app.addEventListener('pointerup', drop); app.addEventListener('pointercancel', drop);
+  app.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
+    if (a === 'snooze') snooze(); else if (a === 'stop') stop(); else if (a === 'undo') snooze();
+    else if (b.dataset.m) { S.now = Math.min(S.now, S.until - 1); snooze(+b.dataset.m); app.querySelector(`[data-m="${b.dataset.m}"]`).focus({ preventScroll: true }); }
+    else if (b.dataset.n) { if (+b.dataset.n === S.sum[0] + S.sum[1]) stop(); else { S.wrong = true; S.sum = [3 + Math.floor(Math.random() * 6), 4 + Math.floor(Math.random() * 5)]; draw(); hf.announce(`Not quite. ${S.sum[0]} plus ${S.sum[1]}?`); app.querySelector('[data-n]').focus({ preventScroll: true }); } }
+  });
+  addEventListener('keydown', (e) => {
+    if (e.target.id === 'ars-knob' && ['ArrowRight', 'ArrowUp', 'End'].includes(e.key)) { e.preventDefault(); set(e.key === 'End' ? 1 : x + .25); if (x >= 1) stop(); return; }
+    if (e.target.id === 'ars-knob' && ['ArrowLeft', 'ArrowDown', 'Home'].includes(e.key)) { e.preventDefault(); return set(e.key === 'Home' ? 0 : x - .25); }
+    if (S.on === 'ring' && /^(AudioVolume(Up|Down)|s|S)$/.test(e.key)) snooze();
+  });
+  /* A minute lasts two seconds while it snoozes. */
+  setInterval(() => { if (hf.paused || S.on !== 'snooze') return; S.now++; if (S.now >= S.until) return ring(); $('time').textContent = at(S.now); const n = S.until - S.now; app.querySelector('h1 small').textContent = `In ${n} minute${n === 1 ? '' : 's'}`; }, 2000);
+  document.addEventListener('click', (e) => { const b = e.target.closest('.ways button'); if (!b) return; S.stop = b.dataset.k; S.wrong = false; S.now = 420; S.until = 0; S.times = 0; S.on = 'ring'; draw(); document.querySelectorAll('.ways button').forEach((o) => o.setAttribute('aria-pressed', o === b)); });
+  draw();
+  if (hf.preview) { let t = 0; setInterval(() => { if (hf.paused) return; t = (t + 1) % 90; if (t === 0) { S.on = 'ring'; S.now = 420; S.times = 0; draw(); } if (S.on === 'ring' && t > 40 && t <= 60) { set((t - 40) / 20); if (t === 60) stop(); } }, hf.reducedMotion ? 200 : 60); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="ways" aria-label="How to stop"><button type="button" data-k="slide" aria-pressed="true">Slide to stop</button><button type="button" data-k="sum" aria-pressed="false">Sum to stop</button><button type="button" data-k="tap" aria-pressed="false">Two buttons</button></nav>
+</body>
+</html>

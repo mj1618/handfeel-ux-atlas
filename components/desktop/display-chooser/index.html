@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second screen chooser</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: flex; justify-content: center; gap: 8px; padding: 6px; background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { min-height: 36px; padding: 0 18px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); font: 600 14px/18px var(--font-ui); cursor: pointer; }
+  html[data-preview] .ways { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dcs { position: relative; flex: 1; min-height: 0; overflow: hidden; background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 34%, var(--bg)), color-mix(in srgb, var(--accent) 9%, var(--bg)) 70%); color: var(--text); }
+  .dcs button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .dcs-win { position: absolute; left: 7%; top: 8%; width: 58%; height: 66%; border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); padding: 16px 20px; opacity: .8; } .dcs-win i { display: block; height: 10px; margin: 14px 0; border-radius: 5px; background: var(--surface-2); }
+  .dcs-tray { position: absolute; left: 0; right: 0; bottom: 0; height: 48px; display: flex; align-items: center; justify-content: flex-end; gap: 14px; padding: 0 14px; background: color-mix(in srgb, var(--surface) 88%, transparent); font-size: 15px; font-variant-numeric: tabular-nums; }
+  .dcs-open { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: none; } .dcs-open:hover, .dcs-open[aria-expanded=true] { background: var(--surface-2); }
+  .dcs svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .dcs-panel { position: absolute; left: 50%; top: calc(50% - 26px); width: min(780px, calc(100% - 32px)); max-height: calc(100% - 68px); overflow: auto; padding: 22px 24px 18px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); transform: translate(-50%, -50%); transition: opacity var(--dur-2), transform var(--dur-2) var(--ease-out), visibility 0s; }
+  .dcs-panel[data-shut] { opacity: 0; visibility: hidden; transform: translate(-50%, -46%); transition: opacity var(--dur-2), transform var(--dur-2), visibility 0s var(--dur-2); }
+  .dcs h1 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 650; letter-spacing: -.01em; overflow-wrap: anywhere; outline: 0; }
+  .dcs-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+  .dcs-tile { position: relative; padding: 18px 8px 14px; border: 2px solid var(--border); border-radius: 14px; background: none; text-align: center; font-size: 17px !important; line-height: 22px; font-weight: 650 !important; } .dcs-tile:hover { background: var(--surface-2); }
+  .dcs-tile small { display: block; margin-top: 3px; font-size: 14px; line-height: 18px; font-weight: 400; color: var(--text-muted); } .dcs-tile svg { width: 100%; max-width: 132px; height: 70px; margin: 0 auto 12px; }
+  .dcs-tile[aria-checked=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--surface)); }
+  .dcs-on { fill: color-mix(in srgb, var(--accent) 28%, var(--surface)); stroke: var(--accent); } .dcs-off { fill: none; stroke: var(--text-muted); stroke-dasharray: 3 5; } .dcs-w { fill: var(--accent); stroke: none; }
+  .dcs-foot { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; min-height: 44px; margin-top: 14px; font-size: 15px; line-height: 20px; }
+  .dcs-link { min-height: 40px; padding: 0 6px; margin: 0 -6px; border: 0; border-radius: 8px; background: none; color: var(--accent) !important; font-weight: 600 !important; } .dcs-main { min-height: 42px; padding: 0 22px; border: 0; border-radius: 21px; background: var(--accent); color: var(--on-accent) !important; font-weight: 650 !important; }
+  .dcs-table { position: relative; height: 250px; margin-top: 16px; border-radius: 14px; background: var(--surface-2); overflow: hidden; touch-action: none; }
+  .dcs-scr { position: absolute; display: grid; place-content: center; text-align: center; border-radius: 8px; font-size: 15px; line-height: 19px; font-weight: 650; padding: 4px; } .dcs-lap { width: 128px; height: 80px; background: var(--surface); border: 2px solid var(--text-muted); } .dcs-ext { width: 160px; height: 92px; border: 0; background: var(--accent); color: var(--on-accent) !important; cursor: grab !important; touch-action: none !important; transition: left var(--dur-2) var(--ease-out), top var(--dur-2) var(--ease-out); } .dcs-ext.is-held { transition: none; cursor: grabbing !important; box-shadow: var(--shadow); }
+  .dcs-edge { position: absolute; background: var(--accent); opacity: 0; transition: opacity var(--dur-2); } .dcs-edge.on { opacity: 1; } .dcs-edge.right { right: 0; top: 0; bottom: 48px; width: 6px; } .dcs-edge.left { left: 0; top: 0; bottom: 48px; width: 6px; } .dcs-edge.above { left: 0; right: 0; top: 0; height: 6px; }
+  .dcs-dark { position: absolute; inset: 0; width: 100%; border: 0; background: #050607; color: #c3c9cd !important; font-size: 19px !important; line-height: 28px; } .dcs-dark[hidden] { display: none; }
+  .dcs-dark b { color: #fff; }
+  @media (max-width: 620px) { .dcs-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (prefers-reduced-motion: reduce) { .dcs * { transition: none !important; } }
+</style>
+<main class="dcs" id="dcs">
+  <div class="dcs-win" aria-hidden="true"><b>Plan for March</b><i style="width:82%"></i><i style="width:64%"></i><i style="width:74%"></i><i style="width:40%"></i></div>
+  <div class="dcs-edge" id="dcs-edge" aria-hidden="true"></div>
+  <div class="dcs-tray"><button type="button" class="dcs-open" id="dcs-open" aria-expanded="false" aria-controls="dcs-panel"><svg width="24" height="20" viewBox="0 0 24 20" aria-hidden="true"><rect x="1" y="7" width="11" height="8" rx="1.500"/><rect x="10" y="1" width="13" height="10" rx="1.500" fill="var(--surface)"/><path d="M16.500 11v4"/></svg>Screens</button><span>09:41</span></div>
+  <section class="dcs-panel" id="dcs-panel" role="dialog" aria-labelledby="dcs-h" data-shut></section>
+  <button type="button" class="dcs-dark" id="dcs-dark" hidden></button>
+</main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('dcs-' + i), panel = $('panel');
+  const S = { plug: false, name: 'Meeting room TV', mode: 'this', was: 'this', side: 'right', view: 'tiles', open: false };
+  /* Small pictures: a laptop and the second screen, with the windows where they would be. */
+  const pic = (a, b, wa, wb) => `<svg viewBox="0 0 132 70" aria-hidden="true"><rect class="${a}" x="4" y="22" width="50" height="33" rx="4"/><path class="${a}" d="M0 61h58"/><rect class="${b}" x="66" y="6" width="62" height="43" rx="4"/><path class="${b}" d="M97 49v12m-13 0h26"/>${wa ? `<rect class="dcs-w" x="${wa === 2 ? 12 : 12}" y="29" width="20" height="13" rx="2"/>` : ''}${wb === 1 ? '<rect class="dcs-w" x="76" y="15" width="25" height="17" rx="2"/>' : wb === 2 ? '<circle class="dcs-w" cx="106" cy="29" r="9"/>' : ''}</svg>`;
+  const M = [['mirror', 'Mirror', 'Both show the same', pic('dcs-on', 'dcs-on', 1, 1)], ['extend', 'Extend', 'More room for windows', pic('dcs-on', 'dcs-on', 1, 2)], ['second', 'Second only', 'This one goes dark', pic('dcs-off', 'dcs-on', 0, 1)], ['this', 'This one only', 'The second goes dark', pic('dcs-on', 'dcs-off', 1, 0)]];
+  const POS = (w) => ({ left: [w / 2 - 64 - 164, 79], right: [w / 2 + 68, 79], above: [w / 2 - 80, 14] }), LAPY = 110;
+  function draw() {
+    $('open').setAttribute('aria-expanded', S.open); panel.toggleAttribute('data-shut', !S.open);
+    const other = S.name === 'Meeting room TV' ? 'Maya’s tablet' : S.cable ? 'Meeting room TV' : '';
+    if (!S.plug) panel.innerHTML = '<h1 id="dcs-h" tabindex="-1">No second screen found</h1><p style="margin:8px 0 0;font-size:16px;line-height:23px;color:var(--text-muted)">Check that the cable is in at both ends and the screen is on.</p><div class="dcs-foot"><button type="button" class="dcs-link" data-a="swap">Use Maya’s tablet instead</button><button type="button" class="dcs-main" data-a="close">Close</button></div>';
+    else if (S.view === 'place') panel.innerHTML = `<h1 id="dcs-h" tabindex="-1">Where does ${S.name} stand?</h1><div class="dcs-table" id="dcs-table"><div class="dcs-scr dcs-lap" id="dcs-lap">This laptop</div><button type="button" class="dcs-scr dcs-ext" id="dcs-ext" aria-describedby="dcs-say">${S.name}</button></div><div class="dcs-foot"><span id="dcs-say">${say()}</span><button type="button" class="dcs-main" data-a="done">Done</button></div>`;
+    else panel.innerHTML = `<h1 id="dcs-h" tabindex="-1">${S.name}: what should it show?</h1><div class="dcs-tiles" role="radiogroup" aria-labelledby="dcs-h">${M.map((m) => `<button type="button" class="dcs-tile" role="radio" aria-checked="${S.mode === m[0]}" tabindex="${S.mode === m[0] ? 0 : -1}" data-m="${m[0]}">${m[3]}${m[1]}<small>${m[2]}</small></button>`).join('')}</div><div class="dcs-foot">${S.mode === 'extend' ? '<button type="button" class="dcs-link" data-a="place">Say where it stands</button>' : other ? `<button type="button" class="dcs-link" data-a="swap">Use ${other} instead</button>` : '<span></span>'}<button type="button" class="dcs-main" data-a="close">Done</button></div>`;
+    if (S.plug && S.view === 'place') put();
+    $('edge').className = `dcs-edge ${S.side}${S.plug && S.mode === 'extend' ? ' on' : ''}`;
+    $('dark').hidden = !(S.plug && S.mode === 'second'); $('dark').innerHTML = `The picture is now on ${S.name}.<br><b>Press any key to get it back here.</b>`;
+  }
+  const say = () => `The pointer goes over at the ${{ left: 'left edge', right: 'right edge', above: 'top edge' }[S.side]}.`;
+  function put() { const w = $('table').clientWidth, p = POS(w)[S.side]; $('lap').style.cssText = `left:${w / 2 - 64}px;top:${LAPY}px`; $('ext').style.left = p[0] + 'px'; $('ext').style.top = p[1] + (S.side === 'above' ? 0 : 25) + 'px'; $('say').textContent = say(); $('edge').className = `dcs-edge ${S.side} on`; }
+  const focus = (q) => { if (!hf.preview) panel.querySelector(q)?.focus({ preventScroll: true }); };
+  function show(on) { S.open = on; S.view = 'tiles'; draw(); if (on) focus(S.plug ? '[aria-checked=true]' : 'h1'); else if (!hf.preview) $('open').focus({ preventScroll: true }); }
+  function choose(m) {
+    if (S.mode !== m) S.was = S.mode; S.mode = m; draw(); const t = M.find((x) => x[0] === m); hf.announce(`${t[1]}. ${t[2]}`);
+    if (m === 'second') { if (!hf.preview) $('dark').focus({ preventScroll: true }); } else focus(`[data-m=${m}]`);
+  }
+  const wake = () => { S.mode = S.was === 'second' ? 'this' : S.was; S.open = true; draw(); focus('[aria-checked=true]'); hf.announce('The picture is back on this screen'); };
+  function swap() { S.name = S.name === 'Meeting room TV' || !S.cable ? 'Maya’s tablet' : 'Meeting room TV'; if (!S.plug) { S.plug = true; S.mode = 'extend'; } draw(); focus('[aria-checked=true]'); hf.announce(`Connected to ${S.name}`); }
+  function cable(on) { S.cable = on; S.plug = on; if (on) { S.name = 'Meeting room TV'; S.mode = 'mirror'; show(true); hf.announce('Meeting room TV connected. It shows the same picture.'); } else { S.mode = 'this'; S.open = false; draw(); hf.announce('Second screen disconnected'); } const w = document.querySelector('.ways button'); if (w) w.textContent = on ? 'Pull the cable out' : 'Plug a screen in'; }
+  document.getElementById('dcs').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) { if (S.open && !e.target.closest('.dcs-panel')) show(false); return; }
+    if (b === $('open')) return show(!S.open); if (b === $('dark')) return wake();
+    const a = b.dataset.a; if (b.dataset.m) choose(b.dataset.m); else if (a === 'close') show(false); else if (a === 'swap') swap();
+    else if (a === 'place') { S.view = 'place'; draw(); focus('#dcs-ext'); } else if (a === 'done') { S.view = 'tiles'; draw(); focus('[data-a=place]'); }
+  });
+  let d = null;
+  const side = () => { const w = $('table').clientWidth, x = $('ext').offsetLeft + 80 - w / 2, y = $('ext').offsetTop + 46 - (LAPY + 40); return -y > Math.abs(x) * .8 ? 'above' : x < 0 ? 'left' : 'right'; };
+  panel.addEventListener('pointerdown', (e) => { const b = e.target.closest('.dcs-ext'); if (!b || e.button) return; b.setPointerCapture(e.pointerId); b.classList.add('is-held'); d = { x: e.clientX - b.offsetLeft, y: e.clientY - b.offsetTop }; });
+  panel.addEventListener('pointermove', (e) => { if (!d) return; const t = $('table'), b = $('ext'); b.style.left = Math.max(0, Math.min(t.clientWidth - 160, e.clientX - d.x)) + 'px'; b.style.top = Math.max(0, Math.min(158, e.clientY - d.y)) + 'px'; });
+  const drop = (e) => { if (!d) return; d = null; $('ext').classList.remove('is-held'); if (e.type === 'pointerup') S.side = side(); put(); hf.announce(say()); };
+  panel.addEventListener('pointerup', drop); panel.addEventListener('pointercancel', drop);
+  addEventListener('keydown', (e) => {
+    if (S.plug && S.mode === 'second') { e.preventDefault(); return wake(); }
+    if (!S.open) return; if (e.key === 'Escape') { if (S.view === 'place') { S.view = 'tiles'; draw(); focus('[data-a=place]'); } else show(false); return; }
+    if (!S.plug) return;
+    if (S.view === 'place') { const k = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'above' }[e.key]; if (k) { e.preventDefault(); S.side = k; put(); hf.announce(say()); } return; }
+    const n = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: 3, ArrowUp: 3 }[e.key];
+    /* Arrows only move the frame: changing a screen while passing over it would flicker. */
+    if (n) { e.preventDefault(); const L = [...panel.querySelectorAll('.dcs-tile')], i = Math.max(0, L.indexOf(document.activeElement)); L[(i + n) % 4].focus(); }
+  });
+  addEventListener('resize', () => { if (S.open && S.view === 'place') put(); });
+  document.addEventListener('click', (e) => { if (e.target.closest('.ways button')) cable(!S.cable); });
+  if (hf.preview) { S.plug = S.cable = S.open = true; S.mode = 'mirror'; draw(); let i = 0; setInterval(() => { if (hf.paused) return; i = (i + 1) % 3; S.mode = ['mirror', 'extend', 'this'][i]; draw(); }, 2400); } else { draw(); setTimeout(() => { if (!S.cable) cable(true); }, 700); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="ways" aria-label="Cable"><button type="button">Plug a screen in</button></nav>
+</body>
+</html>

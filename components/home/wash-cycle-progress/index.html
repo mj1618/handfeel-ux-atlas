@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wash cycle progress</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .wcp { height: 100%; min-height: 480px; overflow: hidden; padding: 28px 36px; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .wcp [hidden] { display: none !important; }
+  .wcp svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .wcp-top { display: flex; justify-content: space-between; font-size: 20px; line-height: 28px; color: var(--text-muted); }
+  .wcp-top span { display: flex; align-items: center; gap: 8px; }
+  .wcp-main { display: flex; align-items: flex-end; gap: 28px; margin-top: 10px; height: 150px; }
+  .wcp-big { font-size: 128px; line-height: 116px; font-weight: 700; letter-spacing: -.05em; white-space: nowrap; }
+  .wcp-big small { font-size: 52px; letter-spacing: -.02em; margin-left: 12px; }
+  .wcp-big.is-word { font-size: 96px; line-height: 116px; }
+  .wcp-side { padding-bottom: 6px; font-size: 30px; line-height: 36px; font-weight: 600; }
+  .wcp-side small { display: block; margin-top: 4px; font-size: 20px; line-height: 26px; font-weight: 400; color: var(--text-muted); }
+  .wcp.is-bad .wcp-big { color: var(--bad); }
+  /* each stage is as wide as it is long */
+  .wcp-steps { list-style: none; margin: 26px 0 0; padding: 0; display: flex; gap: 8px; }
+  .wcp-steps li { min-width: 104px; font-size: 24px; line-height: 32px; color: var(--text-muted); }
+  .wcp-bar { height: 20px; margin-bottom: 12px; border-radius: 10px; overflow: hidden; background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--border); }
+  .wcp-bar i { display: block; width: 100%; height: 100%; border-radius: 10px; background: var(--accent); transform-origin: 0 50%; transition: transform .9s linear; }
+  .wcp-name { display: flex; align-items: center; gap: 6px; }
+  .wcp-steps li.is-now { color: var(--text); font-weight: 700; }
+  .wcp-steps li.is-now .wcp-bar { box-shadow: inset 0 0 0 2px var(--accent); }
+  .wcp-steps li.is-done svg { color: var(--accent); }
+  .wcp.is-still .wcp-bar i { background: var(--text-muted); }
+  .wcp-acts { display: flex; gap: 12px; margin-top: auto; }
+  .wcp-acts button { min-width: 200px; min-height: 72px; padding: 0 28px; border: 2px solid var(--border); border-radius: 18px; background: var(--surface); color: var(--text); font-size: 24px; font-weight: 650; cursor: pointer; touch-action: manipulation; }
+  .wcp-acts button.is-main { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+  .wcp-acts button:active { transform: scale(.98); }
+  @media (max-width: 640px) { .wcp { padding: 20px; } .wcp-main { height: 180px; align-content: flex-end; flex-wrap: wrap; gap: 0 20px; } .wcp-big { font-size: 88px; line-height: 96px; } .wcp-big.is-word { font-size: 60px; } .wcp-steps li { min-width: 72px; font-size: 19px; } .wcp-acts button { min-width: 0; flex: 1; font-size: 20px; padding: 0 10px; } }
+  @media (prefers-reduced-motion: reduce) { .wcp-bar i { transition: none; } .wcp-acts button:active { transform: none; } }
+</style>
+<main class="wcp" id="wcp" aria-label="Washing machine">
+  <div class="wcp-top"><span>Cotton 40°</span><span id="wcp-door"></span></div>
+  <div class="wcp-main"><div class="wcp-big" id="wcp-big"></div><div class="wcp-side" id="wcp-side"></div></div>
+  <ol class="wcp-steps" id="wcp-steps" aria-label="Stages of the wash"></ol>
+  <div class="wcp-acts" id="wcp-acts"></div>
+</main>
+<script>
+(() => {
+  const root = document.getElementById('wcp'), $ = (i) => document.getElementById('wcp-' + i);
+  const NAMES = ['Wash', 'Rinse', 'Spin'], DOING = ['Washing', 'Rinsing', 'Spinning'];
+  const TICK = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
+  const lock = (open) => `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="${open ? 'M8 11V7.500a4 4 0 0 1 7.700-1.500' : 'M8 11V8a4 4 0 0 1 8 0v3'}"/></svg>`;
+  let mins = [55, 35, 15], gone = 63, clock = 19 * 60 + 12, state = 'run', washes = 1, heavy = false, stageSaid = 1;
+  $('steps').innerHTML = NAMES.map(() => '<li><div class="wcp-bar"><i></i></div><span class="wcp-name"></span></li>').join('');
+  const items = [...$('steps').children];
+  const total = () => mins.reduce((a, b) => a + b), at = () => { let s = 0; for (let i = 0; i < 3; i++) { s += mins[i]; if (gone < s) return i; } return 3; };
+  const before = (i) => mins.slice(0, i).reduce((a, b) => a + b, 0);
+  const time = (m) => { m %= 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+  const span = (m) => m >= 60 ? `${Math.floor(m / 60)}<small>h</small> ${m % 60}<small>min</small>` : `${m}<small>min</small>`;
+  function draw() {
+    const i = at(), left = total() - gone, open = state === 'done' || state === 'stopped' || (state === 'pause' && i === 0);
+    root.classList.toggle('is-bad', state === 'water'); root.classList.toggle('is-still', state !== 'run' && state !== 'done');
+    $('door').innerHTML = lock(open) + (open ? 'Door open' : 'Door locked');
+    const say = {
+      run: [span(left), `Ready at ${time(clock + left)}`, heavy && i === 2 ? 'Balancing the load took 3 min more' : `${DOING[Math.min(i, 2)]} now`],
+      pause: ['Paused', `${left} min left`, open ? 'You can add clothes now' : 'Water inside, so the door stays locked'],
+      water: ['No water', 'Open the water tap', 'Then press Go on'],
+      done: ['Done', 'Take the washing out', `Finished at ${time(clock)}`],
+      stopped: ['Stopped', 'The water is out', 'The washing is still wet'],
+    }[state];
+    $('big').innerHTML = say[0]; $('big').classList.toggle('is-word', state !== 'run');
+    $('side').innerHTML = say[1] + `<small>${say[2]}</small>`;
+    items.forEach((li, n) => {
+      const part = Math.max(0, Math.min(1, (gone - before(n)) / mins[n])), done = n < i, now = n === i && state !== 'stopped';
+      li.style.flex = `${mins[n]} 1 0`; li.className = done ? 'is-done' : now ? 'is-now' : '';
+      if (now) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      li.querySelector('i').style.transform = `scaleX(${part})`;
+      li.querySelector('.wcp-name').innerHTML = done ? `${TICK}${NAMES[n]}` : now ? DOING[n] : NAMES[n];
+      li.setAttribute('aria-label', `${NAMES[n]}, ${done ? 'done' : now ? 'now' : 'still to come'}`);
+    });
+  }
+  const ACTS = { run: [['Pause', pause]], pause: [['Go on', go], ['Stop washing', stop]], water: [['Go on', go], ['Stop washing', stop]], done: [['Wash again', again]], stopped: [['Start again', again]] };
+  function acts() {
+    const had = $('acts').contains(document.activeElement); $('acts').innerHTML = '';
+    ACTS[state].forEach(([t, f], n) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; if (!n && state !== 'run') b.className = 'is-main'; b.onclick = f; $('acts').append(b); });
+    if (had) $('acts').firstChild.focus({ preventScroll: true });
+  }
+  function set(s, words) { state = s; draw(); acts(); if (words && !hf.preview) hf.announce(words); }
+  function pause() { set('pause', 'Paused'); }
+  function go() { set('run', 'Going on'); }
+  function stop() { set('stopped', 'Stopped'); }
+  function again() { mins = [55, 35, 15]; gone = 0; heavy = false; stageSaid = 0; washes++; set('run', 'Washing started'); }
+  /* one second here is one minute of washing */
+  setInterval(() => {
+    if (hf.paused) return;
+    if (state === 'done' || state === 'stopped') return;
+    clock++;
+    if (state !== 'run') return;
+    gone++;
+    const i = at();
+    if (i === 2 && !heavy) { heavy = true; mins[2] += 3; }
+    if (washes === 2 && gone === 58) { washes++; return set('water', 'No water. Open the water tap, then press Go on.'); }
+    if (gone >= total()) { if (hf.preview) { gone = 20; heavy = false; mins[2] = 15; } else return set('done', 'The washing is done'); }
+    if (i !== stageSaid && i < 3) { stageSaid = i; if (!hf.preview) hf.announce(`${DOING[i]}, ${total() - gone} minutes left`); }
+    draw();
+  }, 1000);
+  hf.on('voice', (t) => {
+    t = t.toLowerCase();
+    if (/how long|when|ready/.test(t)) hf.announce(state === 'run' ? `${total() - gone} minutes, ready at ${time(clock + total() - gone)}` : $('big').textContent);
+    else if (/pause|wait/.test(t) && state === 'run') pause(); else if (/go on|continue|resume/.test(t) && (state === 'pause' || state === 'water')) go();
+  });
+  draw(); acts();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

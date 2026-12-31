@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV guided step</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tgs { display: grid; grid-template-columns: 11fr 10fr; height: 100%; min-height: 720px; overflow: hidden; background: var(--bg); font-size: 28px; line-height: 36px; user-select: none; -webkit-user-select: none; }
+  .tgs [hidden] { display: none !important; }
+  .tgs button { border: 0; cursor: pointer; } .tgs button:focus { outline: none; }
+  .tgs-left { display: flex; flex-direction: column; padding: 56px 56px 44px 72px; min-width: 0; }
+  .tgs-step { color: var(--text-muted); font-size: 26px; font-weight: 600; min-height: 36px; }
+  .tgs h1 { margin: 10px 0 0; font-family: var(--font-display); font-size: 50px; line-height: 58px; text-wrap: balance; }
+  .tgs-why { margin: 16px 0 0; color: var(--text-muted); text-wrap: pretty; }
+  .tgs-pic { margin-top: auto; width: 400px; } .tgs-pic svg { display: block; width: 100%; height: auto; }
+  .tgs-back { align-self: flex-start; margin: 24px 0 0 -20px; min-height: 56px; padding: 0 20px; border-radius: 12px; background: none; color: var(--text-muted); font-size: 26px; }
+  .tgs-right { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 40px 72px 40px 48px; background: var(--surface-2); min-width: 0; min-height: 0; max-height: 720px; height: 100%; }
+  .tgs-list { display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow-y: auto; scrollbar-width: none; } .tgs-list::-webkit-scrollbar { display: none; }
+  .tgs-list.is-long { -webkit-mask: linear-gradient(transparent, #000 56px calc(100% - 56px), transparent); mask: linear-gradient(transparent, #000 56px calc(100% - 56px), transparent); }
+  .tgs-list.is-long::before, .tgs-list.is-long::after { content: ""; flex: none; height: 46px; }
+  .tgs-opt { flex: none; display: flex; align-items: center; gap: 18px; min-height: 74px; padding: 12px 24px; border-radius: 16px; background: none; text-align: left; font-size: 30px; line-height: 36px; }
+  .tgs-opt > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; } .tgs-opt small { display: block; font-size: 24px; line-height: 30px; color: var(--text-muted); }
+  .tgs-mark { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--text-muted); } .is-many .tgs-mark { border-radius: 9px; }
+  .tgs-mark svg { width: 24px; height: 24px; visibility: hidden; } [aria-checked=true] .tgs-mark { background: var(--text); border-color: var(--text); color: var(--surface-2); } [aria-checked=true] .tgs-mark svg { visibility: visible; }
+  .tgs-go { flex: none; min-height: 76px; padding: 0 28px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); font-size: 30px; font-weight: 650; }
+  .tgs .is-on { background: var(--accent); color: var(--on-accent); box-shadow: none; } .tgs .is-on small { color: inherit; } .tgs .is-on .tgs-mark { border-color: currentColor; } .tgs .is-on[aria-checked=true] .tgs-mark { background: var(--on-accent); color: var(--accent); }
+  .tgs-ans > span:nth-child(1) { flex: 1; } .tgs-ans > span:nth-child(2) { flex: 1.1; text-align: right; font-weight: 650; }
+  .tgs-in { animation: tgs-in 240ms var(--ease-out); } @keyframes tgs-in { from { opacity: 0; transform: translateX(var(--from, 40px)); } }
+  @media (prefers-reduced-motion: reduce) { .tgs-in { animation: none; } }
+</style>
+<main class="tgs" id="tgs">
+  <section class="tgs-left"><div id="say"><div class="tgs-step" id="step"></div><h1 id="q"></h1><p class="tgs-why" id="why"></p></div><div class="tgs-pic" id="pic" aria-hidden="true"></div><button type="button" class="tgs-back" id="back">‹ Back</button></section>
+  <section class="tgs-right" id="right"><div class="tgs-list" id="list" aria-labelledby="q" aria-describedby="why"></div><button type="button" class="tgs-go" id="go"></button></section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), TICK = '<svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5" fill="none" stroke="currentColor" stroke-width="4"/></svg>';
+  /* One question per step. A single choice moves on by itself; "many" waits for the button. */
+  const STEPS = [
+    { short: 'Who watches', q: 'Who watches on this TV?', why: 'We only suggest what suits everybody in the room.', opts: ['Just me', 'Adults', ['Adults and children', 'Films above age 12 ask for a PIN']] },
+    { short: 'Subtitles', q: 'Which subtitles do you want?', why: 'You can switch them off while you watch.', opts: ['No subtitles', 'English', 'Dansk', 'Deutsch', 'Español', 'Français', 'Italiano', 'Nederlands', 'Norsk', 'Polski', 'Português', 'Suomi', 'Svenska', 'Türkçe'] },
+    { short: 'You like', many: true, q: 'What do you like to watch?', why: 'Choose as many as you want. Your home screen starts with these.', opts: ['Comedy', 'Crime', 'Documentaries', 'Family films', 'Sport', 'Cooking'] },
+    { short: 'Next episode', q: 'Start the next episode by itself?', why: 'It starts 10 seconds after the end. You can stop it every time.', opts: ['Yes, start it', 'No, wait for me'] },
+  ];
+  const HELLO = ['Good evening', 'Godaften', 'Guten Abend', 'Buenas noches', 'Bonsoir', 'Buonasera', 'Goedenavond', 'God kveld', 'Dobry wieczór', 'Boa noite', 'Hyvää iltaa', 'God kväll', 'İyi akşamlar'];
+  const END = STEPS.length, name = (o) => Array.isArray(o) ? o[0] : o;
+  const ans = [null, null, [], null];
+  let at = 0, on = null, review = false, seen = 0; // at: -1 welcome, 0..3 questions, 4 check, 5 done
+
+  /* The picture answers with the choice in focus, before it is chosen. */
+  const mix = (n, p, to = 'var(--bg)') => `color-mix(in oklab,var(--c${n}) ${p}%,${to})`;
+  const tv = (inside) => `<svg viewBox="0 0 400 240"><rect x="2" y="2" width="396" height="224" rx="14" fill="var(--text)"/><svg x="12" y="12" width="376" height="204" viewBox="0 0 376 204">${inside}</svg><path d="M130 226h140v10H130z" fill="var(--text)"/></svg>`;
+  const film = `<rect width="376" height="204" fill="#23405a"/><circle cx="290" cy="54" r="24" fill="#f4e3b0"/><path d="M0 130l80-60 70 50 60-34 90 52 76-30v96H0z" fill="#16293b"/><path d="M0 160h376v44H0z" fill="#0e1b28"/>`;
+  function picture(i) {
+    if (at === 0) { const all = [[200, 1, 1]], two = [[150, 1, 1], [250, 1, 2]], four = [[112, 1, 1], [288, 1, 2], [174, .68, 4], [228, .6, 5]];
+      return `<svg viewBox="0 0 400 240">${[all, two, four][i].map(([x, s, c]) => `<g transform="translate(${x} 190) scale(${s})"><circle cy="-112" r="34" fill="${mix(c, 55, 'var(--text)')}"/><path d="M-52 0v-34a40 40 0 0 1 40-36h24a40 40 0 0 1 40 36V0z" fill="var(--c${c})"/></g>`).join('')}<path d="M34 150a20 20 0 0 1 40 0v20h252v-20a20 20 0 0 1 40 0v74H34z" fill="var(--text-muted)"/></svg>`; }
+    if (at === 1) return tv(film + (i ? `<text x="188" y="184" text-anchor="middle" font-size="30" font-weight="650" fill="#fff">${HELLO[i - 1]}</text>` : ''));
+    if (at === 2) return tv(`<rect width="376" height="204" fill="var(--surface)"/>` + [0, 1, 2, 3, 4, 5].map((n) => { const yes = ans[2].includes(n); return `<rect x="${20 + (n % 3) * 116}" y="${18 + (n > 2) * 88}" width="104" height="78" rx="8" fill="${yes ? `var(--c${n + 1})` : 'var(--surface-2)'}"/>${yes ? `<path d="M${58 + (n % 3) * 116} ${57 + (n > 2) * 88}l10 11 20-24" fill="none" stroke="var(--surface)" stroke-width="7"/>` : ''}`; }).join(''));
+    if (at === 3) return tv(film + (i ? '<circle cx="188" cy="102" r="40" fill="#fff"/><path d="M175 80l36 22-36 22z" fill="#0e1b28"/>' : '<rect x="186" y="132" width="176" height="58" rx="10" fill="#fff"/><path d="M202 146l24 15-24 15z" fill="#0e1b28"/><text x="240" y="170" font-size="26" font-weight="650" fill="#0e1b28">in 10 s</text>'));
+    if (at === 5) return tv(film + '<circle cx="188" cy="102" r="46" fill="#fff"/><path d="M167 103l15 16 30-34" fill="none" stroke="#0e1b28" stroke-width="10"/>');
+    return tv(film);
+  }
+
+  const said = (i) => STEPS[i].many ? (ans[i].length ? ans[i].map((n) => name(STEPS[i].opts[n])).join(', ') : 'Nothing chosen') : name(STEPS[i].opts[ans[i]]);
+  const things = () => [...$('list').children, $('go')].filter((b) => !b.hidden);
+  function ring(el) {
+    if (!el) return; if (on) on.classList.remove('is-on'); on = el; el.classList.add('is-on'); if (!hf.preview) el.focus({ preventScroll: true });
+    const l = $('list'), i = [...l.children].indexOf(el);
+    if (i >= 0) { l.scrollTo({ top: el.offsetTop - l.offsetTop - (l.clientHeight - el.offsetHeight) / 2, behavior: hf.reducedMotion || !seen ? 'auto' : 'smooth' }); seen = 1; if (at >= 0 && at < END) $('pic').innerHTML = picture(i); }
+  }
+  function show(to, dir = 1) {
+    at = to; seen = 0; const s = STEPS[at], l = $('list'), last = at === END; l.removeAttribute('role'); l.className = 'tgs-list'; $('go').hidden = true; $('back').hidden = at === -1 || at === 5;
+    $('step').textContent = s ? (review ? 'Change one answer' : `Question ${at + 1} of ${END}`) : last ? 'Almost done' : '';
+    $('q').textContent = s ? s.q : at < 0 ? 'Set up your TV' : last ? 'Is this right?' : 'Your TV is ready';
+    $('why').textContent = s ? s.why : at < 0 ? 'Four short questions. You can change every answer later.' : last ? 'Press OK on a line to change it.' : 'You can change this later under Settings.';
+    if (s) {
+      l.setAttribute('role', s.many ? 'group' : 'radiogroup'); l.classList.toggle('is-many', !!s.many); l.classList.toggle('is-long', s.opts.length > 7);
+      l.innerHTML = s.opts.map((o, i) => `<button type="button" class="tgs-opt" role="${s.many ? 'checkbox' : 'radio'}" aria-checked="${s.many ? ans[at].includes(i) : ans[at] === i}" data-i="${i}"><span class="tgs-mark">${TICK}</span><span>${name(o)}${Array.isArray(o) ? `<small>${o[1]}</small>` : ''}</span></button>`).join('');
+      if (s.many) { $('go').hidden = false; label(); }
+    } else if (last) { l.innerHTML = STEPS.map((q, i) => `<button type="button" class="tgs-opt tgs-ans" data-edit="${i}"><span>${q.short}</span><span>${said(i)}</span></button>`).join(''); $('go').hidden = false; $('go').textContent = 'Start watching'; }
+    else { l.innerHTML = ''; $('go').hidden = false; $('go').textContent = at < 0 ? 'Start' : 'Change an answer'; }
+    $('pic').innerHTML = picture(0);
+    for (const n of [$('say'), $('right').firstElementChild]) { n.classList.remove('tgs-in'); void n.offsetWidth; n.style.setProperty('--from', `${dir * 40}px`); n.classList.add('tgs-in'); }
+    ring(s ? l.children[s.many ? 0 : ans[at] ?? 0] : $('go')); hf.announce(`${$('step').textContent ? `${$('step').textContent}. ` : ''}${$('q').textContent} ${$('why').textContent}`);
+  }
+  const label = () => { const n = ans[2].length; $('go').textContent = n ? `Continue with ${n}` : 'Skip this question'; };
+  const forth = () => { if (review || at === END - 1) { review = false; show(END); } else show(at + 1); };
+  function back() { if (at === END) show(END - 1, -1); else if (review) { review = false; show(END, -1); } else if (at >= 0 && at < END) show(at - 1, -1); }
+  let busy = 0;
+  function pick(b) {
+    if (busy) return; const i = +b.dataset.i, s = STEPS[at];
+    if (s.many) { const a = ans[at], k = a.indexOf(i); k < 0 ? a.push(i) : a.splice(k, 1); a.sort(); b.setAttribute('aria-checked', k < 0); label(); return ring(b); }
+    ans[at] = i; [...$('list').children].forEach((o) => o.setAttribute('aria-checked', o === b)); ring(b);
+    busy = 1; setTimeout(() => { busy = 0; forth(); }, 260); // long enough to see the mark land
+  }
+  $('tgs').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || busy) return;
+    if (b.id === 'back') back(); else if (b.dataset.i) pick(b); else if (b.dataset.edit) { review = true; show(+b.dataset.edit); }
+    else if (at === END) show(5); else if (at === 5) show(END, -1); else forth();
+  });
+  $('tgs').addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (b && b !== on) ring(b); });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; const a = things(), i = a.indexOf(on);
+    if (/^Arrow/.test(e.key)) {
+      e.preventDefault(); if (busy) return;
+      if (e.key === 'ArrowLeft') { if (!$('back').hidden) { $('back').from = i < 0 ? $('back').from : on; ring($('back')); } }
+      else if (i < 0) ring(a.includes($('back').from) ? $('back').from : a[0]);
+      else if (e.key === 'ArrowRight') { if (!$('go').hidden) ring($('go')); }
+      else ring(a[i + (e.key === 'ArrowDown' ? 1 : -1)]);
+    } else if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); if (!busy) back(); }
+    else if (e.key === 'Enter') { if (e.repeat) e.preventDefault(); else if (document.activeElement === document.body && on) { e.preventDefault(); on.click(); } }
+  });
+  hf.on('voice', (t) => { const s = STEPS[at]; if (!s) return; const i = s.opts.findIndex((o) => t.toLowerCase().includes(name(o).toLowerCase())); if (i >= 0) pick($('list').children[i]); else hf.announce('Say one of the answers on the screen'); });
+
+  show(0);
+  if (hf.preview && !hf.reducedMotion) { let n = 0; const path = [1, 2, 1, 0]; setInterval(() => { if (!hf.paused) ring($('list').children[path[n++ % 4]]); }, 1600); }
+  if (hf.preview) ring($('list').children[2]);
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

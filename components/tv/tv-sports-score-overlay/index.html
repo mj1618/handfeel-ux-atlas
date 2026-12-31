@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV sports score overlay</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .sp { position: relative; width: 100%; height: 100%; min-height: 720px; overflow: hidden; background: var(--bg); font-size: 26px; line-height: 32px; user-select: none; -webkit-user-select: none; }
+  .sp [hidden] { display: none !important; } .sp button { border: 0; cursor: pointer; } :where(.sp) button:focus { outline: none; }
+  /* The match makes room. It is never covered by the panel. */
+  .is-line { background: #000; } .sp-film { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; transition: transform var(--dur-3) var(--ease-out); } .sp-film svg { display: block; width: 100%; height: 100%; }
+  .is-panel .sp-film { transform: translate(40px, 56px) scale(.6); } .is-line .sp-film { transform: translate(64px, 0) scale(.9); }
+  .sp-bug { position: absolute; left: 56px; top: 40px; display: flex; overflow: hidden; border-radius: 10px; background: #10151b; color: #fff; font-size: 30px; font-weight: 700; line-height: 56px; } .sp-bug span { padding: 0 16px; } .sp-bug span:nth-child(2) { background: #fff; color: #10151b; } .sp-bug span:nth-child(4) { font-weight: 500; } .is-panel .sp-bug { visibility: hidden; } 
+  .sp-again { position: absolute; right: 56px; top: 40px; padding: 0 22px; border-radius: 10px; background: #fff; color: #10151b; font-size: 42px; font-weight: 700; line-height: 72px; }
+  .sp-bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: flex-end; gap: 20px; padding: 90px 56px 44px; background: linear-gradient(transparent, rgb(0 0 0 / .8)); }
+  .sp-btn { min-height: 64px; padding: 0 30px; border-radius: 32px; background: #fff; color: #10151b; font-weight: 650; white-space: nowrap; } .is-panel .sp-btn { background: var(--surface-2); color: var(--text); }
+  .sp .is-on { background: var(--accent); color: var(--on-accent); outline: 5px solid var(--accent); outline-offset: 4px; }
+  .is-film .sp-btn.is-on { box-shadow: 0 0 0 4px #10151b; outline-color: #fff; }
+
+  .sp-under { position: absolute; left: 40px; top: 508px; width: 768px; display: none; } .is-panel .sp-under { display: block; }
+  .sp-big { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; font-size: 30px; line-height: 36px; font-weight: 650; } .sp-big span:first-child { text-align: right; } .sp-big b { font-size: 72px; line-height: 84px; font-variant-numeric: tabular-nums; }
+  .sp-when { text-align: center; color: var(--text-muted); } .sp-acts { display: flex; justify-content: center; gap: 24px; margin-top: 10px; }
+  .sp-side { position: absolute; right: 0; top: 0; bottom: 0; width: 432px; padding: 40px 36px 0 28px; background: var(--surface); transform: translateX(100%); visibility: hidden; transition: transform var(--dur-3) var(--ease-out), visibility 0s var(--dur-3); } .is-panel .sp-side { transform: none; visibility: visible; transition: transform var(--dur-3) var(--ease-out); }
+  .sp-tabs { display: flex; gap: 8px; margin-bottom: 18px; } .sp-tabs button { flex: 1 1 auto; min-height: 56px; padding: 0 12px; border-radius: 28px; background: none; font-size: 25px; font-weight: 650; white-space: nowrap; } .sp-tabs [aria-selected=true]:not(.is-on) { background: var(--text); color: var(--surface); }
+  .sp-body { display: grid; gap: 8px; }
+  .sp-play { display: grid; grid-template-columns: 62px 1fr 30px; align-items: center; gap: 6px; width: 100%; min-height: 86px; padding: 8px 14px; border-radius: 14px; background: none; text-align: left; } .sp-play > span:first-child { font-variant-numeric: tabular-nums; } .sp-play b, .sp-play small { display: block; } .sp-play small { font-size: 24px; line-height: 30px; color: var(--text-muted); } .sp-play.is-on small { color: inherit; } .sp-play svg { width: 28px; height: 28px; }
+  .sp-play.is-goal b { font-weight: 750; } .sp-play:not(.is-goal) b { font-weight: 500; }
+  .sp-teams { display: flex; justify-content: space-between; font-weight: 650; margin-bottom: 6px; } .sp-teams i { display: inline-block; width: 20px; height: 20px; margin-right: 10px; border-radius: 50%; background: var(--c1); vertical-align: -2px; } .sp-teams span + span i { background: var(--c2); }
+  .sp-stat { padding: 8px 0 6px; } .sp-stat div:first-child { display: flex; justify-content: space-between; } .sp-stat b { font-size: 30px; font-variant-numeric: tabular-nums; } .sp-stat div + div { display: flex; gap: 4px; margin-top: 8px; } .sp-stat i { height: 12px; border-radius: 6px; background: var(--c1); } .sp-stat i + i { background: var(--c2); }
+  .sp-other { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; padding: 12px 14px; border-top: 2px solid var(--border); } .sp-other b { font-variant-numeric: tabular-nums; } .sp-other small { grid-column: 1 / -1; font-size: 24px; color: var(--text-muted); }
+  .sp-hide { min-height: 64px; margin-bottom: 8px; border-radius: 14px; background: var(--surface-2); font-weight: 650; }
+  .sp-line { position: absolute; left: 0; right: 0; bottom: 0; height: 72px; display: none; align-items: center; gap: 26px; padding: 0 24px 0 32px; font-size: 25px; background: var(--surface); } .is-line .sp-line { display: flex; } .sp-line span { white-space: nowrap; } .sp-line b { margin: 0 8px; font-size: 28px; font-variant-numeric: tabular-nums; } .sp-line small { margin-left: 10px; font-size: 24px; color: var(--text-muted); } .sp-line button { margin-left: auto; min-height: 52px; padding: 0 22px; border-radius: 26px; background: var(--surface-2); font-weight: 650; outline-offset: 0 !important; }
+  @media (prefers-reduced-motion: reduce) { .sp * { transition: none !important; } }
+</style>
+<main class="sp is-film" id="sp">
+  <div class="sp-film" id="film"><svg id="pitch" viewBox="0 0 1280 720" role="img" aria-label="The match, live"></svg><div class="sp-bug" id="bug" aria-hidden="true"></div><div class="sp-again" id="again" hidden></div></div>
+  <div class="sp-bar" id="bar"><button type="button" class="sp-btn" data-do="line">Other scores</button><button type="button" class="sp-btn" data-do="panel">Key plays and stats</button></div>
+  <section class="sp-under" id="under" aria-label="Score"><div class="sp-big"><span>Harbour City</span><b>2 – 1</b><span>Northfield</span></div><div class="sp-when" id="when"></div><div class="sp-acts"><button type="button" class="sp-btn" data-do="live" id="live" hidden>Back to live</button><button type="button" class="sp-btn" data-do="film">Full screen</button></div></section>
+  <aside class="sp-side" id="side" aria-label="Key plays and stats"><div class="sp-tabs" id="tabs" role="tablist"></div><div class="sp-body" id="body" role="tabpanel"></div></aside>
+  <section class="sp-line" id="line" aria-label="Other matches"></section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), root = $('sp');
+  const TABS = [['plays', 'Key plays'], ['stats', 'Stats'], ['other', 'Others']];
+  const PLAYS = [[71, 'Goal, Brandt', 'Harbour City lead 2 – 1', 1], [58, 'Goal, Osei', 'Northfield make it 1 – 1', 1], [52, 'Off the post', 'Northfield, free kick'], [44, 'Yellow card', 'Harbour City, Lindqvist'], [31, 'Goal, Marchetti', 'Harbour City lead 1 – 0', 1], [12, 'Great save', 'Northfield, Dunne']];
+  const STATS = [['Ball possession', 56, 44, '%'], ['Shots', 11, 7], ['Shots on goal', 5, 3], ['Corners', 6, 2], ['Fouls', 8, 12]];
+  const OTHER = [['Eastbrook', 'Milltown', 0, 0, "68'"], ['Lakeside', 'Redhill', 3, 1, "70'"], ['Westport', 'Oakley', 1, 2, 'Ended']];
+  let mode = 'film', tab = 'plays', replay = null, hidden = false, cur = null, came = null, minute = 74;
+
+  /* The ring is real focus, except in a preview card. An arrow goes to the nearest button in that direction. */
+  const ring = (el) => { if (!el) return; if (cur) cur.classList.remove('is-on'); cur = el; el.classList.add('is-on'); if (!hf.preview) el.focus({ preventScroll: true }); };
+  function near(key) {
+    const side = /Left|Right/.test(key), plus = /Right|Down/.test(key), p = cur.getBoundingClientRect(); let best = null, low = 1e9;
+    for (const n of root.querySelectorAll('button')) {
+      const q = n.getBoundingClientRect(); if (n === cur || !q.width || getComputedStyle(n).visibility === 'hidden') continue;
+      const gap = side ? (plus ? q.left - p.right : p.left - q.right) : (plus ? q.top - p.bottom : p.top - q.bottom); if (gap < -10) continue;
+      const off = side ? Math.max(0, q.top - p.bottom, p.top - q.bottom) : Math.max(0, q.left - p.right, p.left - q.right);
+      if (!side && off > 200) continue; const s = Math.max(0, gap) + off * (side ? 1 : 4); if (s < low) { low = s; best = n; }
+    }
+    return best;
+  }
+
+  const score = (m) => hidden ? '<b>? – ?</b>' : `<b>${m[2]} – ${m[3]}</b>`;
+  $('tabs').innerHTML = TABS.map(([k, t]) => `<button type="button" role="tab" data-tab="${k}" id="tab-${k}">${t}</button>`).join('');
+  function body() {
+    $('body').setAttribute('aria-labelledby', 'tab-' + tab); TABS.forEach(([k]) => $('tab-' + k).setAttribute('aria-selected', k === tab));
+    $('body').innerHTML = tab === 'plays' ? PLAYS.map(([m, t, s, g], i) => `<button type="button" class="sp-play ${g ? 'is-goal' : ''}" data-play="${i}" aria-label="Minute ${m}: ${t}. ${s}. Watch it"><span>${m}'</span><span><b>${t}</b><small>${replay === i ? 'Playing now' : s}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></button>`).join('')
+      : tab === 'stats' ? `<div class="sp-teams"><span><i></i>Harbour City</span><span><i></i>Northfield</span></div>` + STATS.map(([n, a, b, u = '']) => `<div class="sp-stat"><div><b>${a}${u}</b><span>${n}</span><b>${b}${u}</b></div><div aria-hidden="true"><i style="flex:${a}"></i><i style="flex:${b}"></i></div></div>`).join('')
+      : `<button type="button" class="sp-hide" data-do="hide">${hidden ? 'Show the scores' : 'Hide these scores'}</button>` + OTHER.map((m) => `<div class="sp-other"><span>${m[0]}</span><b>${hidden ? '?' : m[2]}</b><span>${m[1]}</span><b>${hidden ? '?' : m[3]}</b><small>${m[4] === 'Ended' ? 'Ended' : `Minute ${m[4].slice(0, -1)}`}</small></div>`).join('');
+  }
+  function draw() {
+    root.className = 'sp is-' + mode; $('bar').hidden = mode !== 'film'; $('side').inert = mode !== 'panel';
+    $('bug').innerHTML = `<span>HAR</span><span>2 – 1</span><span>NOR</span><span>${minute}'</span>`;
+    const r = replay === null ? null : PLAYS[replay]; $('again').hidden = !r; $('live').hidden = !r; if (r) $('again').textContent = `Replay, minute ${r[0]}`;
+    $('when').textContent = r ? `Live score. You are watching minute ${r[0]}` : `Live, minute ${minute}`;
+    $('line').innerHTML = OTHER.map((m) => `<span>${m[0]}${score(m)}${m[1]}<small>${m[4]}</small></span>`).join('') + '<button type="button" data-do="film">Close</button>';
+  }
+  function set(m) {
+    const from = mode; mode = m; if (m !== 'panel') stop(true); if (m === 'panel') body(); draw();
+    if (m === 'panel') ring($('body').querySelector('button') || $('tab-' + tab)); else if (m === 'line') ring($('line').querySelector('button')); else ring($('bar').querySelector(`[data-do=${from === 'line' ? 'line' : 'panel'}]`));
+    hf.announce(m === 'panel' ? 'Key plays and stats beside the match' : m === 'line' ? 'Other scores at the bottom' : 'Full screen');
+  }
+  /* A replay is short and leads back to live by itself. */
+  let timer = 0;
+  function play(i) { replay = i; body(); draw(); ring($('body').children[i]); seed = i * 9 + 5; clearTimeout(timer); timer = setTimeout(() => stop(), 12000); hf.announce('Replay of minute ' + PLAYS[i][0]); }
+  function stop(quiet) { if (replay === null) return; const back = cur === $('live') || $('body').contains(cur), was = replay; replay = null; clearTimeout(timer); seed = 0; body(); draw(); if (!quiet) { if (back) ring($('body').children[tab === 'plays' ? was : 0] || $('tab-' + tab)); hf.announce('Back to live'); } }
+  function show(k) { tab = k; body(); ring($('tab-' + k)); }
+  function act(b) {
+    if (b.dataset.tab) return tab === b.dataset.tab && cur === b ? ring($('body').querySelector('button')) : show(b.dataset.tab);
+    if (b.dataset.play) return play(+b.dataset.play);
+    if (b.dataset.do === 'live') return stop();
+    if (b.dataset.do === 'hide') { hidden = !hidden; body(); draw(); ring($('body').querySelector('button')); return hf.announce(hidden ? 'Other scores are hidden' : 'Other scores are shown'); }
+    set(b.dataset.do);
+  }
+  root.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { if (!b.dataset.tab) ring(b); act(b); } });
+  root.addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (b && b !== cur) ring(b); });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^Arrow/.test(e.key)) {
+      e.preventDefault(); const inTabs = $('tabs').contains(cur), i = TABS.findIndex((t) => t[0] === tab);
+      if (inTabs && e.key === 'ArrowRight') { if (TABS[i + 1]) show(TABS[i + 1][0]); return; }
+      if (inTabs && e.key === 'ArrowLeft' && i) return show(TABS[i - 1][0]);
+      if (e.key === 'ArrowUp' && cur === $('body').querySelector('button')) return ring($('tab-' + tab));
+      if (e.key === 'ArrowRight' && $('under').contains(cur) && !(cur === $('live'))) return ring(came && came.isConnected ? came : $('tab-' + tab));
+      let n = near(e.key); if (n === root.querySelector('.sp-acts [data-do=film]') && replay !== null && !$('under').contains(cur)) n = $('live'); if (n && $('under').contains(n) && !$('under').contains(cur)) came = cur; ring(n);
+    } else if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); if (replay !== null) stop(); else if (mode !== 'film') set('film'); }
+    else if (e.key === 'Enter' && (e.repeat || document.activeElement === document.body)) { e.preventDefault(); if (!e.repeat && cur) cur.click(); }
+  });
+  hf.on('voice', (t) => { const q = t.toLowerCase(); if (/live/.test(q)) return stop(); if (/full|close/.test(q)) return set('film'); if (/other|scores/.test(q)) return set('line'); if (/stat/.test(q)) tab = 'stats'; else if (/goal|play/.test(q)) tab = 'plays'; else return hf.announce('Say: stats, key plays, other scores or full screen'); set('panel'); });
+
+  /* The match: a wide camera, twelve players and a ball. */
+  const stripes = Array.from({ length: 9 }, (_, i) => `<path d="M${640 + (i * 2 - 9) * 105} 190h105l${(i * 2 - 8) * 42} 530h-${105 + 84 * 1}z" fill="#3f8a4a"/>`).join('');
+  let seed = 0; const men = Array.from({ length: 13 }, (_, i) => ({ t: i % 2, x: 190 + (i * 337) % 900, y: 290 + (i * 173) % 330, p: i * 1.7 }));
+  $('pitch').innerHTML = `<path d="M0 0h1280v720H0z" fill="#2b3340"/>${Array.from({ length: 120 }, (_, i) => `<circle cx="${(i * 97) % 1290}" cy="${22 + (i * 41) % 118}" r="9" fill="${['#56627a', '#8a94a8', '#c9a27e', '#a8576a'][i % 4]}"/>`).join('')}<path d="M0 150h1280v40H0z" fill="#e8ecf0"/><path d="M0 190h1280v530H0z" fill="#357a40"/>${stripes}<g fill="none" stroke="#fff" stroke-width="5" opacity=".85"><path d="M-30 690L150 224h980l180 466M640 224v496M-20 560h210l70-250H118M1300 560h-210l-70-250h142"/><ellipse cx="640" cy="440" rx="150" ry="74"/></g>` + men.map((m) => `<g><ellipse cy="4" rx="20" ry="7" fill="#1d4a26"/><path d="M-9 0l3-26h12l3 26z" fill="#10151b"/><path d="M-13-24v-24q13-9 26 0v24z" fill="${m.t ? 'var(--c2)' : 'var(--c1)'}"/><circle cy="-62" r="9" fill="#a87350"/></g>`).join('') + '<circle r="8" fill="#fff" stroke="#10151b" stroke-width="2"/>';
+  const els = [...$('pitch').querySelectorAll('g')].slice(-13), ball = $('pitch').lastElementChild;
+  function frame(ms) {
+    const t = ms / 1000 + seed * 13; let hx = 0, hy = 0; const who = Math.floor(t / 2.2) % 13, k = Math.min(1, (t / 2.2 % 1) * 2.6);
+    const at = men.map((m) => [m.x + Math.sin(t * .5 + m.p) * 90 + Math.sin(t * .22) * 60, m.y + Math.cos(t * .42 + m.p * 2) * 40]);
+    at.forEach(([x, y], i) => els[i].setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(.65 + y / 900).toFixed(3)})`));
+    const a = at[(who + 12) % 13], b = at[who]; hx = a[0] + (b[0] - a[0]) * k + 16; hy = a[1] + (b[1] - a[1]) * k; ball.setAttribute('transform', `translate(${hx.toFixed(1)} ${hy.toFixed(1)})`);
+  }
+  (function loop(ms) { if (!hf.paused) frame(ms || 0); if (!hf.reducedMotion) requestAnimationFrame(loop); })(0);
+  setInterval(() => { if (!hf.paused && !hf.preview && minute < 90) { minute++; draw(); if (!cur.isConnected) { cur = null; ring($('line').querySelector('button')); } } }, 60000);
+
+  body(); draw();
+  if (hf.preview) { mode = 'panel'; body(); draw(); ring($('body').children[0]); if (!hf.reducedMotion) { let n = 0; setInterval(() => { if (hf.paused) return; n = (n + 1) % 6; if (n < 3) { tab = 'plays'; body(); ring($('body').children[n]); } else if (n === 3) show('stats'); else if (n === 5) show('other'); }, 1700); } }
+  else ring($('bar').lastElementChild);
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

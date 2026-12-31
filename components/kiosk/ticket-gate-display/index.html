@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket gate display</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tgd { --tone: var(--bg); --ink: var(--text); position: relative; flex: 1; min-height: 0; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; overflow: hidden; padding: 40px 36px 0; background: var(--tone); color: var(--ink); text-align: center; font-variant-numeric: tabular-nums; }
+  .tgd[data-is=go] { --tone: var(--good); --ink: var(--bg); } .tgd[data-is=stop], .tgd[data-is=shut] { --tone: var(--bad); --ink: var(--bg); }
+  .tgd-main { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: 100%; } .tgd svg { display: block; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+  .tgd-main svg { width: 250px; height: 250px; stroke-width: 3.6; } .tgd[data-is=ready] .tgd-main svg { color: var(--good); } .tgd[data-is=stop] .tgd-main svg { width: 170px; height: 170px; stroke-width: 4; }
+  .tgd h1 { margin: 0; font-size: 84px; line-height: 88px; font-weight: 800; letter-spacing: -.035em; text-wrap: balance; } .tgd[data-is=stop] h1 { font-size: 66px; line-height: 72px; } .tgd p { margin: 0; font-size: 34px; line-height: 44px; font-weight: 600; text-wrap: balance; } .tgd p:empty { display: none; }
+  .tgd-foot { display: grid; place-items: center; width: 100%; min-height: 104px; font-size: 26px; line-height: 34px; font-weight: 600; } .tgd-low { width: calc(100% + 72px); margin: 0 -36px; min-height: 104px; display: grid; place-items: center; background: var(--bg); color: var(--warn); font-size: 34px; font-weight: 750; } .tgd-foot svg { width: 60px; height: 60px; stroke-width: 2.400; }
+  .tgd[data-is=go] .tgd-main svg { animation: tgd-go .9s var(--ease-out) infinite alternate; } @keyframes tgd-go { from { transform: translateY(12px); } to { transform: translateY(-12px); } } @media (prefers-reduced-motion: reduce) { .tgd[data-is=go] .tgd-main svg { animation: none; } }
+</style>
+<section class="tgd" id="tgd" data-is="ready" aria-label="Gate 4"><div class="tgd-main" role="status" aria-atomic="true" id="tgd-main"></div><div class="tgd-foot" id="tgd-foot"></div></section>
+<script>
+(() => {
+  const root = document.getElementById('tgd'), $ = (i) => document.getElementById('tgd-' + i), svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const UP = 'M12 21V3.500M4.500 11 12 3.500 19.500 11', X = 'M4.500 4.500l15 15M19.500 4.500l-15 15', DOWN = 'M12 4v15M5.500 12.500 12 19l6.500-6.500';
+  /* What the reader answers. A stop says why, then what to do, then the code for the staff. */
+  const SAY = {
+    ready: ['ready', 'Hold your ticket here', ''], shut: ['shut', 'Closed', 'Use another gate'],
+    good: ['go', 'Go', '$12.40 left'], low: ['go', 'Go', '', 'Only $1.10 left. Top up soon.'],
+    empty: ['stop', 'Not enough money', 'Top up at the machine behind you', 13], used: ['stop', 'Ticket already used', 'Ask the staff at the wide gate', 21], two: ['stop', 'Hold one card only', 'Take the others away and try again', 7]
+  };
+  let shut = false, timer = 0;
+  function show(key) {
+    clearTimeout(timer); const [is, big, small, last] = SAY[key]; root.dataset.is = is;
+    $('main').innerHTML = `${svg(is === 'go' || is === 'ready' ? UP : X)}<h1>${big}<span style="font-size:0">. </span></h1><p>${small}</p>${is === 'go' && last ? `<p style="position:absolute;clip-path:inset(50%)">${last}</p>` : ''}`;
+    $('foot').innerHTML = is === 'go' && last ? `<div class="tgd-low" aria-hidden="true">${last}</div>` : is === 'stop' ? `Code ${String(last).padStart(2, '0')}` : is === 'ready' ? svg(DOWN) : '';
+    if (is === 'go' || is === 'stop') timer = setTimeout(() => show(shut ? 'shut' : 'ready'), is === 'go' ? 2600 : 6000); /* long enough to read a reason */
+  }
+  root.addEventListener('card', (e) => { if (e.detail === 'shut') { shut = !shut; show(shut ? 'shut' : 'ready'); } else if (!shut) show(e.detail); });
+  show('ready');
+  if (hf.preview) { show('empty'); clearTimeout(timer); if (!hf.reducedMotion) { let loop, i = 0; const S = ['ready', 'good', 'ready', 'empty'], run = () => { clearInterval(loop); loop = setInterval(() => { show(S[i++ % 4]); clearTimeout(timer); }, 2400); }; hf.on('pause', () => clearInterval(loop)); hf.on('resume', run); if (!hf.paused) run(); } }
+})();
+</script>
+<!-- handfeel:component:end -->
+<style>
+  /* Only for this demo: the tickets to hold on the reader. */
+  body { display: flex; flex-direction: column; } .hand { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 16px; background: var(--surface-2); } .hand p { grid-column: 1 / -1; margin: 0; font-size: 20px; line-height: 26px; text-align: center; } .hand button { min-height: 66px; padding: 6px 8px; border: 0; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); font-size: 20px; line-height: 24px; font-weight: 650; cursor: pointer; touch-action: manipulation; } .hand button:active { background: var(--border); } .hand button[aria-pressed=true] { box-shadow: inset 0 0 0 3px var(--text); }
+</style>
+<div class="hand" role="group" aria-label="Hold a ticket on the reader"><p>Hold a ticket on the reader</p><button type="button" data-card="good">Good card</button><button type="button" data-card="low">Little money left</button><button type="button" data-card="empty">Empty card</button><button type="button" data-card="used">Used ticket</button><button type="button" data-card="two">Two cards at once</button><button type="button" data-card="shut" aria-pressed="false">Gate closed</button></div>
+<script>
+  if (hf.preview) document.querySelector('.hand').remove();
+  else {
+    const hand = [...document.querySelectorAll('.hand button')], gate = document.getElementById('tgd');
+    const hold = (b) => { if (b.dataset.card === 'shut') b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); gate.dispatchEvent(new CustomEvent('card', { detail: b.dataset.card })); };
+    hand.forEach((b) => b.addEventListener('click', () => hold(b)));
+    addEventListener('keydown', (e) => { if (hand[e.key - 1] && !e.repeat) hold(hand[e.key - 1]); });
+  }
+</script>
+</body>
+</html>

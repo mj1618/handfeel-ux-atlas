@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driver profile switcher</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: flex; background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { flex: 1; min-width: 0; min-height: 60px; padding: 0 4px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 4px var(--text); background: var(--surface); }
+  .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dps { flex: 1; min-height: 0; position: relative; overflow: hidden; background: var(--bg); color: var(--text); font: 24px/30px var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .dps [hidden] { display: none !important; }
+  .dps button { border: 0; margin: 0; padding: 0; min-width: 0; font: inherit; color: inherit; background: none; cursor: pointer; touch-action: manipulation; border-radius: 18px; } .dps :is(button, [role=slider]):focus-visible { outline: 5px solid var(--text); outline-offset: 3px; } .dps button:active { filter: brightness(.93); }
+  .dps h1, .dps p { margin: 0; }
+  .dps button svg, .dps-turn svg, .dps-ic svg { width: 42px; height: 42px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+  .dps-view { position: absolute; inset: 0; padding: 24px; }
+  .dps h1 { font-size: 42px; line-height: 50px; letter-spacing: -.02em; overflow-wrap: anywhere; }
+  .dps-face { position: relative; flex: none; width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; font-size: 42px; font-weight: 700; background: color-mix(in oklab, var(--k) 34%, var(--surface)); } .dps .dps-face svg { width: 54px; height: 54px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; } .dps-face i { position: absolute; right: -8px; bottom: -4px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--text); color: var(--bg); box-shadow: 0 0 0 5px var(--surface); } .dps .dps-face i svg { width: 26px; height: 26px; }
+  .dps-pick { height: 100%; display: grid; grid-template-rows: 56px minmax(0, 1fr); gap: 16px; text-align: center; } .dps-pick > div { min-height: 0; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .dps .dps-pick button { display: grid; justify-items: center; align-content: center; gap: 8px; padding: 0 16px; border-radius: 26px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 27px; line-height: 32px; font-weight: 650; } .dps-pick button > span:last-child { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .dps .dps-pick .is-now { box-shadow: inset 0 0 0 5px var(--accent); } .dps .dps-pick .is-add { background: none; box-shadow: none; border: 3px dashed var(--border); color: var(--text-muted); } .dps .dps-pick [aria-disabled=true] { opacity: .6; cursor: default; }
+  .dps-set { height: 100%; display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 34px; align-items: center; } .dps-car { height: 100%; border-radius: 30px; background: linear-gradient(color-mix(in oklab, var(--k) 20%, var(--surface)), var(--surface)); } .dps-car svg { width: 100%; height: 100%; } .dps-car g { transition: transform 2.600s cubic-bezier(.4, 0, .3, 1); } .dps-car.is-stop g { transition: none; }
+  .dps-side { min-width: 0; display: grid; gap: 22px; } .dps-side p { font-size: 27px; line-height: 34px; color: var(--text-muted); margin-top: 4px; } .dps-side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 27px; line-height: 40px; } .dps-side li { display: flex; align-items: center; gap: 14px; } .dps-side li > i { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; border: 4px solid var(--border); } .dps-side li.is-ok > i { border: 0; background: var(--good); color: var(--bg); } .dps-side li.is-go > i { border-top-color: var(--accent); animation: dps-spin 1s linear infinite; } @keyframes dps-spin { to { transform: rotate(1turn); } } .dps-side li svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .dps-do { display: flex; gap: 14px; } .dps .dps-do button { flex: 1; min-height: 100px; padding: 0 20px; border-radius: 26px; background: var(--surface-2); font-size: 27px; line-height: 32px; font-weight: 700; } .dps .dps-do .is-main { background: var(--accent); color: var(--on-accent); } .dps .dps-do .is-no { background: var(--bad); color: var(--bg); font-size: 32px; }
+  .dps-look { height: 100%; display: grid; justify-items: center; align-content: center; gap: 24px; text-align: center; } .dps-look p { font-size: 28px; line-height: 36px; color: var(--text-muted); } .dps-look .dps-do { width: 620px; max-width: 100%; margin-top: 8px; } .dps-scan { position: relative; width: 190px; height: 190px; border-radius: 50%; display: grid; place-items: center; color: var(--accent); background: color-mix(in oklab, var(--accent) 12%, var(--surface)); } .dps-scan::before { content: ""; position: absolute; inset: -12px; border-radius: 50%; border: 8px solid var(--border); border-top-color: var(--accent); animation: dps-spin 1.200s linear infinite; } .dps .dps-scan svg { width: 104px; height: 104px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .dps-pin { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 430px; gap: 30px; } .dps-pin > div:first-child { display: grid; align-content: center; justify-items: center; gap: 14px; text-align: center; } .dps-pin .dps-do { width: 100%; margin-top: 16px; } .dps-dots { display: flex; gap: 20px; height: 34px; align-items: center; } .dps-dots i { width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 4px var(--text-muted); } .dps-dots i.is-on { background: var(--text); box-shadow: none; } .dps-msg { min-height: 34px; font-size: 26px; } .dps-msg.is-bad { color: var(--bad); font-weight: 650; } .dps-keys { display: grid; grid-template: repeat(4, 1fr) / repeat(3, 1fr); gap: 10px; } .dps .dps-keys button { background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 42px; font-weight: 600; } .dps .dps-keys .is-del { grid-column: 2 / 4; font-size: 26px; }
+  @media (prefers-reduced-motion: reduce) { .dps-car g { transition: none; } .dps-side li.is-go > i, .dps-scan::before { animation-duration: 6s; } }
+  @media (max-width: 760px) { .dps-view { padding: 12px; overflow: auto; } .dps h1 { font-size: 32px; line-height: 38px; } .dps-pick > div { grid-template: repeat(3, 1fr) / repeat(2, minmax(0, 1fr)); } .dps-set { grid-template: 220px auto / 1fr; align-content: start; gap: 16px; } .dps-pin { grid-template: auto 320px / 1fr; } }
+</style>
+<main class="dps" id="dps" aria-label="Drivers">
+<section class="dps-view" id="dps-view" aria-live="off"></section>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('dps'), $ = (i) => document.getElementById('dps-' + i), svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  /* Draw only what changed, and keep the marked button marked. */
+  const drawn = new WeakMap();
+  function put(el, h) { if (drawn.get(el) === h) return; drawn.set(el, h); const a = document.activeElement, f = el.contains(a) && a.dataset.a, seen = f && a.matches(':focus-visible'); el.innerHTML = h; if (f) el.querySelector(`[data-a="${f}"]`)?.focus({ preventScroll: true, focusVisible: seen }); }
+  /* The knob goes from button to button. Touching the screen puts it away. */
+  let knob = false, turned = 0;
+  const ring = (b) => b?.focus({ preventScroll: true, focusVisible: true }), all = () => [...app.querySelectorAll('button, [role=slider]')].filter((b) => b.getClientRects().length && (b.ariaDisabled !== 'true' || b === document.activeElement));
+  const first = () => app.querySelector('.is-first') || all()[0], mark = () => { if (knob && !app.contains(document.activeElement)) ring(first()); };
+  function move(d) { knob = true; const l = all(), k = l.indexOf(document.activeElement); ring(k < 0 ? first() : l[Math.max(0, Math.min(l.length - 1, k + d))]); }
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY; if (Math.abs(turned) >= 40) { const d = Math.sign(turned); turned = 0; if (!grab(d)) move(d); } }, { passive: false });
+  addEventListener('keydown', (e) => { if (e.defaultPrevented || e.target.closest?.('.ways')) return; const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') { knob = true; if (document.activeElement === document.body) { e.preventDefault(); move(0); } } else if (d) { e.preventDefault(); if (!grab(d, e.key)) move(d); } else if (e.key === 'Escape') back(); });
+  /* One thing at a time can be waiting to happen. It stands still while the page is hidden. */
+  let left = 0, then = null, t0 = performance.now(); const wait = (ms = 0, fn = null) => { left = ms; then = fn; };
+  setInterval(() => { const n = performance.now(), dt = hf.paused ? 0 : Math.min(500, n - t0); t0 = n; if (dt) tick(dt); if (!then) return; left -= dt; if (left <= 0) { const f = then; then = null; f(); } }, 100);
+  /* In a gallery card it plays by itself. */
+  function loop(ms, seq) { if (!hf.preview || hf.reducedMotion) return; let k = 0; setInterval(() => { if (!hf.paused) seq[k++ % seq.length](); }, ms); }
+  app.addEventListener('click', (e) => { const x = e.target.closest('[data-a]'); if (x && x.ariaDisabled !== 'true') { act(x.dataset.a); mark(); } });
+  const IC = { lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', man: '<circle cx="12" cy="8" r="4"/><path d="M4.500 20a7.500 7.500 0 0 1 15 0"/>', plus: '<path d="M12 5v14M5 12h14"/>', back: '<path d="m14 5-7 7 7 7"/>', ok: '<path d="m4.500 12.500 5 5 10-11"/>', key: '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M15 12v3"/>', shut: '<path d="m6 6 12 12M18 6 6 18"/>' };
+  const b = (a, ic, label, c = '', more = '') => `<button type="button" data-a="${a}" class="${c}" ${more}>${ic ? svg(IC[ic]) : ''}<span>${label}</span></button>`;
+  /* seat: forward and up in px, backrest in degrees; wheel and mirror move with it. */
+  const P = [{ n: 'Anna Berg', i: 'AB', k: 'c1', x: -34, y: -20, r: -4, w: -10, m: -12 }, { n: 'Daniel Weber', i: 'DW', k: 'c2', x: 34, y: 12, r: 10, w: 10, m: 10, pin: true }, { n: 'Maria-Magdalena Schwarzenberger-Oliveira', i: 'MO', k: 'c5', x: -6, y: -8, r: 2, w: 2, m: 0 }], GUEST = { n: 'Guest', i: '', k: 'text-muted', x: 0, y: 0, r: 4, w: 0, m: 0, guest: true };
+  const S = { s: 'pick', who: P[0], now: P[0], how: '', step: 0, stop: false, pin: '', bad: false, tries: 0 }; const grab = () => false;
+  const face = (p) => `<span class="dps-face" style="--k:var(--${p.k})" aria-hidden="true">${p.i || svg(IC.man)}${p.pin ? `<i>${svg(IC.lock)}</i>` : ''}</span>`, short = (p) => p.guest ? 'Guest' : /^Driver/.test(p.n) ? p.n : p.n.split(' ')[0];
+  const EYE = '<path d="M4 8V5.500A1.500 1.500 0 0 1 5.500 4H8M16 4h2.500A1.500 1.500 0 0 1 20 5.500V8M20 16v2.500a1.500 1.500 0 0 1-1.500 1.500H16M8 20H5.500A1.500 1.500 0 0 1 4 18.500V16M9 9.500v.5M15 9.500v.5M9 14.500a4 4 0 0 0 6 0"/>';
+  function draw() {
+    const { s, who } = S, v = $('view');
+    if (s === 'pick') put(v, `<div class="dps-pick"><h1>Who is driving?</h1><div>${[...P, GUEST].map((p, i) => `<button type="button" data-a="p${p.guest ? 'g' : i}" class="${p === S.now ? 'is-now is-first' : ''}" aria-label="${p.n}${p === S.now ? ', driving now' : ''}${p.pin ? ', with PIN' : ''}">${face(p)}<span>${p.n}</span></button>`).join('')}${b('add', 'plus', P.length > 4 ? 'All 5 places taken' : 'Add driver', 'is-add', `aria-disabled="${P.length > 4}"`)}</div></div>`);
+    else if (s === 'face') put(v, `<div class="dps-look"><span class="dps-scan">${svg(EYE)}</span><div><h1>Look at the screen</h1><p>The car is checking who you are</p></div><div class="dps-do">${b('list', '', 'Choose a name instead', 'is-first')}</div></div>`);
+    else if (s === 'lost') put(v, `<div class="dps-look">${face(GUEST)}<div><h1>We could not see who you are</h1><p>Sunglasses or a mask can be in the way</p></div><div class="dps-do">${b('face', '', 'Try again', 'is-main is-first')}${b('list', '', 'Choose a name')}</div></div>`);
+    else if (s === 'add') put(v, `<div class="dps-look"><span class="dps-face" style="--k:var(--c3)" aria-hidden="true">${svg(IC.plus)}</span><div><h1>Is your seat comfortable?</h1><p>Set seat, wheel and mirrors. Then save them as Driver ${P.length + 1}.</p></div><div class="dps-do">${b('save', '', 'Save', 'is-main is-first')}${b('list', '', 'Cancel')}</div></div>`);
+    else if (s === 'pin') put(v, `<div class="dps-pin"><div>${face(who)}<h1>Hello ${short(who)}</h1><p class="dps-msg ${S.bad ? 'is-bad' : ''}">${S.bad ? 'Wrong PIN. Try again' : 'Enter your PIN'}</p><div class="dps-dots" role="img" aria-label="${S.pin.length} of 4 digits">${[0, 1, 2, 3].map((i) => `<i class="${i < S.pin.length ? 'is-on' : ''}"></i>`).join('')}</div><div class="dps-do">${b('list', '', 'Back')}${b('pg', '', 'Drive as guest')}</div></div><div class="dps-keys" role="group" aria-label="Digits">${[...'1234567890'].map((k) => `<button type="button" data-a="k${k}" class="${k === '1' ? 'is-first' : ''}">${k}</button>`).join('')}${b('del', '', 'Delete', 'is-del')}</div></div>`);
+    else {
+      if (!v.querySelector('.dps-set')) put(v, `<div class="dps-set"><div class="dps-car" id="dps-car"><svg viewBox="0 0 420 490" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 440h380" stroke="var(--border)" stroke-width="10"/><path d="M60 40h150l110 150 70 30" stroke="var(--border)" stroke-width="12"/><g id="dps-m"><rect x="-32" y="-14" width="64" height="28" rx="10" fill="var(--text-muted)"/></g><g id="dps-w"><path d="m0 0 60 40" stroke="var(--text-muted)" stroke-width="12"/><path d="m16-44-32 88" stroke="var(--text)" stroke-width="16"/></g><g id="dps-s"><path d="M10 6v70M110 6v70" stroke="var(--border)" stroke-width="12"/><rect x="-12" y="-34" width="156" height="50" rx="24" fill="var(--k)"/><g id="dps-r"><rect x="-26" y="-176" width="50" height="176" rx="24" fill="var(--k)"/><rect x="-22" y="-236" width="46" height="50" rx="18" fill="var(--k)"/></g></g></svg></div><div class="dps-side" id="dps-side"></div></div>`);
+      $('car').style.setProperty('--k', `var(--${who.k})`); const ok = S.step > 2;
+      const done = ['Seat and wheel', 'Mirrors', who.guest ? 'Nothing is saved for guests' : 'Your music, places and contacts'].map((t, i) => `<li class="${i < S.step ? 'is-ok' : i === S.step && !S.stop ? 'is-go' : ''}"><i>${i < S.step ? svg(IC.ok) : ''}</i>${t}</li>`).join('');
+      put($('side'), `<div><h1>${ok ? `Ready, ${short(who)}` : S.stop ? 'Stopped' : `Hello ${short(who)}`}</h1><p>${S.stop ? 'The seat stays where it is' : ok ? 'Have a good trip' : S.how || 'Your seat is moving'}</p></div><ul>${done}</ul><div class="dps-do">${ok ? b('list', '', 'Change driver', 'is-first') : S.stop ? b('on', '', 'Go on', 'is-main is-first') + b('list', '', 'Change driver') : b('stop', '', 'Stop the seat', 'is-no is-first') + (S.how ? b('list', '', `Not ${short(who)}?`) : '')}</div>`);
+    }
+  }
+  /* The picture shows what the seat does. Stop freezes it where it is. */
+  function seat(p) { const t = (i, x) => { $(i).style.transform = x; }; t('s', `translate(${126 - p.x}px, ${354 + p.y}px)`); t('r', `rotate(${-6 - p.r}deg)`); t('w', `translate(${292 - p.w}px, ${250 + p.w}px)`); t('m', `translate(236px, 104px) rotate(${p.m}deg)`); }
+  function freeze() { const l = ['s', 'r', 'w', 'm'].map((i) => [$(i), getComputedStyle($(i)).transform]); $('car').classList.add('is-stop'); l.forEach(([e, x]) => { e.style.transform = x; }); }
+  function to(s) { S.s = s; wait(); draw(); }
+  function steps() { wait([2700, 1000, 800][S.step], () => { S.step++; draw(); mark(); if (S.step < 3) steps(); else hf.announce(`Ready, ${short(S.who)}`); }); }
+  function start(p, how = '') { const old = S.now; Object.assign(S, { who: p, now: p, how, step: 0, stop: false, pin: '', bad: false }); to('set'); $('car').classList.add('is-stop'); seat(old === p ? GUEST : old); void $('car').offsetWidth; $('car').classList.remove('is-stop'); seat(p); hf.announce(`Hello ${short(p)}. Your seat is moving`); steps(); }
+  function choose(p) { if (p.pin) { Object.assign(S, { who: p, pin: '', bad: false }); to('pin'); hf.announce(`Hello ${short(p)}. Enter your PIN`); } else start(p); }
+  function key(k) { if (S.pin.length > 3) return; S.bad = false; S.pin += k; draw(); if (S.pin.length === 4) wait(350, () => { if (S.pin === '0000') { S.pin = ''; S.bad = true; draw(); hf.announce('Wrong PIN. Try again'); } else { start(S.who); mark(); } }); }
+  function look() { to('face'); hf.announce('Look at the screen'); wait(2600, () => { if (S.tries++ % 2) { to('lost'); hf.announce('We could not see who you are'); } else start(P[0], 'We know your face'); mark(); }); }
+  function act(a) {
+    if (a === 'pg') start(GUEST); else if (/^p\d$/.test(a)) choose(P[+a[1]]); else if (a === 'list') to('pick'); else if (a === 'add') to('add'); else if (a === 'face') look(); else if (/^k\d$/.test(a)) key(a[1]); else if (a === 'del') { S.pin = S.pin.slice(0, -1); draw(); }
+    else if (a === 'save') { const n = P.length + 1; P.push({ n: `Driver ${n}`, i: String(n), k: n === 4 ? 'c3' : 'c6', x: 12 * (n - 4), y: -4, r: 6, w: 4, m: 4 }); start(P.at(-1)); }
+    else if (a === 'stop') { wait(); S.stop = true; freeze(); draw(); hf.announce('Stopped'); } else if (a === 'on') { S.stop = false; $('car').classList.remove('is-stop'); void $('car').offsetWidth; seat(S.who); draw(); steps(); }
+  }
+  function back() { if (S.s === 'set' && S.step < 3 && !S.stop) act('stop'); else if (S.s !== 'pick') to('pick'); mark(); }
+  function tick() {}
+  addEventListener('keydown', (e) => { if (S.s !== 'pin') return; if (/^\d$/.test(e.key)) key(e.key); else if (e.key === 'Backspace') act('del'); });
+  function show(w) { if (w === 'pick') to('pick'); else if (w === 'key') start(S.now === P[2] ? P[0] : P[2], 'We found your key'); else if (w === 'face') look(); else choose(P[1]); }
+  hf.on('voice', (x) => { const w = x.toLowerCase(), hit = P.find((p) => w.includes(short(p).toLowerCase())); if (/stop/.test(w) && S.s === 'set' && S.step < 3) act('stop'); else if (/guest/.test(w)) start(GUEST); else if (hit) choose(hit); else if (/change|driver|back/.test(w)) to('pick'); else if (/try again/.test(w) && S.s === 'lost') look(); else hf.announce('I did not get that. Nothing changed'); });
+  draw(); loop(5600, [() => start(P[0]), () => to('pick'), () => start(P[2]), () => to('pick')]);
+  document.addEventListener('click', (e) => { const x = e.target.closest('.ways button'); if (!x) return; document.querySelectorAll('.ways button').forEach((y) => y.setAttribute('aria-pressed', x === y)); show(x.dataset.way); });
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="ways" aria-label="How the car knows you"><button type="button" data-way="pick" aria-pressed="true">Pick a name</button><button type="button" data-way="key" aria-pressed="false">By key</button><button type="button" data-way="face" aria-pressed="false">By face</button><button type="button" data-way="pin" aria-pressed="false">With PIN</button></nav>
+</body>
+</html>

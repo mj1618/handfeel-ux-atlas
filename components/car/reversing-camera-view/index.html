@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reversing camera view</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: flex; background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { flex: 1; min-width: 0; min-height: 60px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 4px var(--text); background: var(--surface); }
+  .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+  .ways button.is-act { color: var(--text); background: var(--bg); touch-action: none; }
+  .ways button.is-act:active { background: var(--surface); }
+  @media (max-width: 600px) { .ways { flex-wrap: wrap; } .ways button { flex: 1 1 30%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .rcv { flex: 1; min-height: 0; position: relative; overflow: hidden; background: #000; color: var(--text); font: 600 24px/30px var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .rcv [hidden] { display: none !important; }
+  .rcv canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: ew-resize; }
+  .rcv-gap { position: absolute; left: 20px; top: 20px; min-width: 150px; padding: 8px 22px 10px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); font-size: 23px; line-height: 27px; } .rcv-gap b { display: block; font-size: 50px; line-height: 54px; font-weight: 750; white-space: nowrap; }
+  .rcv-gap.is-close { color: var(--warn); } .rcv-gap.is-stop { background: var(--bad); color: var(--bg); }
+  .rcv-views { position: absolute; right: 20px; top: 20px; display: flex; padding: 5px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
+  .rcv-views button { min-width: 104px; min-height: 64px; padding: 0 16px; border: 0; border-radius: 15px; background: none; color: var(--text); font: 600 23px/27px var(--font-ui); cursor: pointer; touch-action: manipulation; } .rcv-views button[aria-pressed=true] { background: var(--text); color: var(--bg); } .rcv-views button:focus-visible { outline: 5px solid var(--accent); outline-offset: 1px; }
+  .rcv-off { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; padding: 90px 24px 20px; text-align: center; background: var(--bg); } .rcv-off b { font-size: 46px; line-height: 52px; } .rcv-off span { font-size: 28px; line-height: 36px; }
+  @media (max-width: 700px) { .rcv-views { top: auto; bottom: 20px; } .rcv-views button { min-width: 84px; padding: 0 12px; } }
+</style>
+<main class="rcv" id="rcv" data-look="rear" aria-label="Reversing camera">
+  <canvas id="rcv-cv" role="slider" tabindex="0" aria-label="Steering wheel" aria-valuemin="-100" aria-valuemax="100"></canvas>
+  <div class="rcv-off" id="rcv-off" hidden><b>No camera picture</b><span>Look around you and over your shoulder. The distance still works.</span></div>
+  <div class="rcv-gap" id="rcv-gap"></div>
+  <div class="rcv-views" role="group" aria-label="View"><button type="button" data-v="rear" aria-pressed="true">Rear</button><button type="button" data-v="split" aria-pressed="false">Both</button><button type="button" data-v="top" aria-pressed="false">From above</button></div>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('rcv'), $ = (i) => document.getElementById('rcv-' + i), cv = $('cv'), g = cv.getContext('2d');
+  /* Metres. The car stands on its rear axle and points along +y; the picture looks along -y. Wheelbase, half width, bumpers behind and ahead of the axle. */
+  const BASE = 2.8, HALF = .92, TAIL = .9, NOSE = 3.6, FULL = .2, CAR = { x: 0, y: 0, a: 0 };
+  /* The place to park: a bay between two cars with a wall behind it. x, y, half width, half length, height, colour. */
+  const BLOCKS = [[0, -3.35, 14, .25, 1.1, '#a39a8c'], [-2.65, -.3, .9, 2.15, 1.45, '#3f6d92'], [2.65, -.15, .9, 2.15, 1.45, '#a5432f'], [5.3, -.3, .9, 2.15, 1.45, '#d8d8d2'], [-7.95, -.3, .9, 2.15, 1.45, '#556358']];
+  const LINES = [-9.27, -6.62, -3.97, -1.325, 1.325, 3.97, 6.62, 9.27];
+  let steer = 0, push = 0, turnBy = 0, off = false, told = '', t0 = performance.now(), loop = 0, dirty = true;
+  const bend = () => steer * FULL; /* one over the radius */
+  const spin = (p, a) => [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a)];
+  /* Where a point of the car ends up after s metres of reversing with the wheel held as it is. Positive steering is right. */
+  function swept(p, s) { const k = bend(); if (Math.abs(k) < 1e-4) return [p[0], p[1] - s]; const R = 1 / k, q = spin([p[0] - R, p[1]], s * k); return [q[0] + R, q[1]]; }
+  const world = (p) => { const q = spin(p, CAR.a); return [q[0] + CAR.x, q[1] + CAR.y]; }, local = (w) => spin([w[0] - CAR.x, w[1] - CAR.y], -CAR.a);
+  function drive(s) { const p = world(swept([0, 0], s)), a = CAR.a + s * bend(), old = { ...CAR }; Object.assign(CAR, { x: p[0], y: p[1], a }); if ((s > 0 ? gap() : hit(NOSE)) < .08 || side() < .02 || CAR.y > 9 || Math.abs(CAR.x) > 8) { Object.assign(CAR, old); return false; } return true; }
+  const away = (w, b) => Math.hypot(Math.max(0, Math.abs(w[0] - b[0]) - b[2]), Math.max(0, Math.abs(w[1] - b[1]) - b[3])), least = (pts) => Math.min(...pts.map((p) => { const w = world(p); return Math.min(...BLOCKS.map((b) => away(w, b))); }));
+  const across = [-1, -.5, 0, .5, 1].map((k) => k * HALF), gap = () => least(across.map((x) => [x, -TAIL])), hit = (y) => least(across.map((x) => [x, y])), side = () => least([-1, 1].flatMap((d) => [-.5, .6, 1.7, 2.8].map((y) => [d * HALF, y])));
+  /* Start: the way into the bay driven backwards, so the first press already fits. */
+  function start() { Object.assign(CAR, { x: 0, y: -1.45, a: 0 }); steer = 0; drive(-2.6); steer = .8; for (let i = 0; i < 8; i++) drive(-.5); dirty = true; }
+
+  function draw() {
+    const k = Math.min(devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight; if (!W) return; if (cv.width !== Math.round(W * k) || cv.height !== Math.round(H * k)) { cv.width = Math.round(W * k); cv.height = Math.round(H * k); } g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, W, H);
+    const look = app.dataset.look, cut = look === 'split' ? Math.round(W * .64) : W; if (look !== 'top') rear(0, 0, cut, H); if (look !== 'rear') above(look === 'top' ? 0 : cut + 4, 0, look === 'top' ? W : W - cut - 4, H);
+  }
+  const COL = { stop: '#ff4b3e', near: '#ffd23e', far: '#7be07b', width: '#ffffff' }, FAR = 3.2;
+  function rear(x0, y0, W, H) {
+    const P = .6, sp = Math.sin(P), cp = Math.cos(P), Fo = H * .62, cx = x0 + W / 2, cy = y0 + H * .47, HI = 1.05;
+    /* The picture is mirrored, like a mirror: what is on the right of the car is on the right of the screen. */
+    const cam = ([x, y], h = 0) => { const d = -(y + TAIL) + .05; return [x, d * sp + (h - HI) * cp, d * cp - (h - HI) * sp]; }, NEAR = .16, scr = (c) => [cx + c[0] * Fo / c[2], cy - c[1] * Fo / c[2]];
+    const poly = (pts, c) => { const o = []; pts.forEach((b, i) => { const a = pts[(i || pts.length) - 1], ia = a[2] > NEAR, ib = b[2] > NEAR; if (ia !== ib) { const t = (NEAR - a[2]) / (b[2] - a[2]); o.push(a.map((n, j) => n + (b[j] - n) * t)); } if (ib) o.push(b); }); if (o.length < 3) return; g.fillStyle = c; g.beginPath(); o.map(scr).forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); g.closePath(); g.fill(); };
+    const dim = (c, n) => `color-mix(in srgb, ${c} ${n}%, #000)`;
+    g.save(); g.beginPath(); g.rect(x0, y0, W, H); g.clip(); g.fillStyle = '#b9c6cf'; g.fillRect(x0, y0, W, H); const hz = scr([0, sp, cp])[1]; g.fillStyle = '#767b7e'; g.fillRect(x0, hz, W, H);
+    LINES.forEach((l) => poly([[l - .06, -2.9], [l + .06, -2.9], [l + .06, 2.3], [l - .06, 2.3]].map((w) => cam(local(w))), '#eceeee')); poly([[-9.3, -3], [9.3, -3], [9.3, -2.88], [-9.3, -2.88]].map((w) => cam(local(w))), '#eceeee');
+    /* Solid things, furthest first. A parked car is a body with a smaller cabin on it. */
+    const box = (b, h0, h1, ix, iy, c, glass) => { const X = [b[0] - b[2] + ix, b[0] + b[2] - ix], Y = [b[1] - b[3] + iy, b[1] + b[3] - iy], C = [[X[0], Y[0]], [X[1], Y[0]], [X[1], Y[1]], [X[0], Y[1]]], me = world([0, -TAIL]); [[0, 1, 0, -1, 72], [1, 2, 1, 0, 60], [2, 3, 0, 1, 82], [3, 0, -1, 0, 64]].forEach(([i, j, nx, ny, sh]) => { const m = [(C[i][0] + C[j][0]) / 2, (C[i][1] + C[j][1]) / 2]; if ((me[0] - m[0]) * nx + (me[1] - m[1]) * ny <= 0) return; const n = Math.max(1, Math.ceil(Math.hypot(C[i][0] - C[j][0], C[i][1] - C[j][1]) / 3)); for (let q = 0; q < n; q++) { const at = (t) => local([C[i][0] + (C[j][0] - C[i][0]) * t, C[i][1] + (C[j][1] - C[i][1]) * t]), a = at(q / n), e = at((q + 1.02) / n); poly([cam(a, h0), cam(e, h0), cam(e, h1), cam(a, h1)], dim(c, sh)); if (glass) { const u = at((q + .1) / n), v = at((q + .9) / n); poly([cam(u, h0 + .1), cam(v, h0 + .1), cam(v, h1 - .1), cam(u, h1 - .1)], '#26313a'); } } }); if (h1 < HI + .6) poly(C.map((w) => cam(local(w), h1)), c); };
+    [...BLOCKS].sort((a, b) => Math.hypot(...local(b)) - Math.hypot(...local(a))).sort((a, b) => (b[2] > 5) - (a[2] > 5)).forEach((b) => { if (b[2] > 5) return box(b, 0, b[4], 0, 0, b[5]); poly([[b[0] - b[2] - .08, b[1] - b[3] - .08], [b[0] + b[2] + .08, b[1] - b[3] - .08], [b[0] + b[2] + .08, b[1] + b[3] + .08], [b[0] - b[2] - .08, b[1] + b[3] + .08]].map((w) => cam(local(w))), '#4c5053'); box(b, .22, .85, 0, 0, b[5]); box(b, .85, b[4], .12, .75, b[5], true); });
+    lines((p) => { const c = cam(p); return c[2] > NEAR ? scr(c) : null; }, 1, W);
+    poly([[-1.1, .1], [1.1, .1], [1.1, -.02], [-1.1, -.02]].map(([x, y]) => cam([x, y - TAIL - .05], .5)), '#15181a'); g.restore();
+  }
+  /* The lines: two edges that bend with the wheel, bars at half a metre, one and two metres, and thin dashes for "straight back". */
+  function lines(to, size, W) {
+    const run = (pts, c, w, dash = []) => { g.setLineDash(dash); g.lineCap = dash.length ? 'butt' : 'round'; g.lineJoin = 'round'; for (const [col, ww] of [['rgb(0 0 0 / .55)', w + 4], [c, w]]) { g.strokeStyle = col; g.lineWidth = ww; g.beginPath(); let on = false; pts.map(to).forEach((q) => { if (!q) { on = false; return; } on ? g.lineTo(...q) : g.moveTo(...q); on = true; }); g.stroke(); } g.setLineDash([]); };
+    const step = (a, b, f) => Array.from({ length: 25 }, (_, i) => f(a + (b - a) * i / 24)), W2 = HALF + .08;
+    if (Math.abs(steer) > .06) for (const d of [-1, 1]) run(step(.1, 2.4, (s) => [d * W2, -TAIL - s]), COL.width, 2.5 * size, [9, 9]);
+    for (const [a, b, c] of [[1, FAR, COL.far], [.5, 1, COL.near], [.05, .5, COL.stop]]) for (const d of [-1, 1]) run(step(a, b, (s) => swept([d * W2, -TAIL], s)), c, 7 * size);
+    for (const [s, c, name] of [[2, COL.far, '2 m'], [1, COL.near, '1 m'], [.5, COL.stop, '0.5 m']]) { run(step(-1, 1, (x) => swept([x * W2, -TAIL], s)), c, 6 * size); if (size === 1) { const q = to(swept([W2, -TAIL], s)); if (q && q[0] < W - 80) { g.font = `700 22px ${getComputedStyle(app).fontFamily}`; g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineWidth = 6; g.strokeStyle = 'rgb(0 0 0 / .8)'; g.lineJoin = 'round'; g.strokeText(name, q[0] + 14, q[1]); g.fillStyle = '#fff'; g.fillText(name, q[0] + 14, q[1]); } } }
+  }
+  /* From above: the same metres, with the car always upright in the middle. */
+  function above(x0, y0, W, H) {
+    const z = Math.min(H / 9.6, W / 5.2), cx = x0 + W / 2, cy = y0 + H * .5 + (app.dataset.look === 'top' ? .4 : 1) * z * .6, to = ([x, y]) => [cx + x * z, cy - (y - .4) * z], fill = (pts, c) => { g.fillStyle = c; g.beginPath(); pts.map((w) => to(local(w))).forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); g.closePath(); g.fill(); };
+    const rect = (x, y, w, l) => [[x - w, y - l], [x + w, y - l], [x + w, y + l], [x - w, y + l]];
+    g.save(); g.beginPath(); g.rect(x0, y0, W, H); g.clip(); g.fillStyle = '#767b7e'; g.fillRect(x0, y0, W, H); LINES.forEach((l) => fill(rect(l, -.3, .06, 2.6), '#eceeee')); fill(rect(0, -2.94, 9.3, .06), '#eceeee');
+    BLOCKS.forEach((b) => { fill(rect(b[0], b[1], b[2], b[3]), b[5]); if (b[2] < 5) { fill(rect(b[0], b[1], b[2] - .14, b[3] - .7), '#26313a'); fill(rect(b[0], b[1], b[2] - .2, b[3] - 1.1), b[5]); } });
+    lines(to, .7, W);
+    const [a, b] = [to([-HALF, NOSE]), to([HALF, -TAIL])], w = b[0] - a[0], h = b[1] - a[1]; g.fillStyle = '#f4f5f5'; g.strokeStyle = '#111'; g.lineWidth = 3; g.beginPath(); g.roundRect(a[0], a[1], w, h, z * .32); g.fill(); g.stroke(); g.fillStyle = '#26313a'; g.beginPath(); g.roundRect(a[0] + w * .13, a[1] + h * .27, w * .74, h * .14, 6); g.roundRect(a[0] + w * .13, a[1] + h * .8, w * .74, h * .1, 6); g.fill();
+    g.restore();
+  }
+  function tell() {
+    const d = gap(), stop = d < .3, close = d < 1, txt = stop ? 'Stop' : `${(Math.floor(d * 10) / 10).toFixed(1)} m`, el = $('gap'), html = `<b>${txt}</b>${stop ? `${Math.round(d * 10) * 10} cm left` : 'behind you'}`;
+    if (el.dataset.h !== html) { el.dataset.h = html; el.innerHTML = html; el.className = `rcv-gap${stop ? ' is-stop' : close ? ' is-close' : ''}`; }
+    const st = stop ? 'Stop' : close ? 'Less than one metre' : ''; if (st !== told) { told = st; if (st && !hf.preview) hf.announce(st); }
+    const n = Math.round(steer * 100); cv.setAttribute('aria-valuenow', n); cv.setAttribute('aria-valuetext', Math.abs(n) < 4 ? 'Straight' : `${Math.abs(n)} percent ${n < 0 ? 'left' : 'right'}`);
+  }
+  const wheel = (s) => { steer = Math.max(-1, Math.min(1, Math.abs(s) < .03 ? 0 : s)); dirty = true; };
+  function view(v) { app.dataset.look = v; app.querySelectorAll('[data-v]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v)); $('off').hidden = !off; dirty = true; hf.announce({ rear: 'Rear view', split: 'Rear and from above', top: 'From above' }[v]); }
+  app.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) view(b.dataset.v); });
+  let from = null; cv.addEventListener('pointerdown', (e) => { from = [e.clientX, steer]; cv.setPointerCapture(e.pointerId); }); cv.addEventListener('pointermove', (e) => { if (from) wheel(from[1] + (e.clientX - from[0]) / 260); }); for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, () => { from = null; });
+  app.addEventListener('rcv:turn', (e) => { turnBy = e.detail; }); app.addEventListener('rcv:push', (e) => { push = e.detail; }); app.addEventListener('rcv:off', (e) => { off = e.detail; $('off').hidden = !off; if (off) hf.announce('No camera picture. Look around you'); dirty = true; });
+  addEventListener('wheel', (e) => { e.preventDefault(); wheel(steer + Math.sign(e.deltaY) * .1); }, { passive: false });
+  let lift = 0; addEventListener('keydown', (e) => { const t = { ArrowLeft: -1, ArrowRight: 1 }[e.key], p = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (t) { e.preventDefault(); wheel(steer + t * .1); } else if (p) { e.preventDefault(); clearTimeout(lift); push = p; } });
+  addEventListener('keyup', (e) => { if (/Arrow(Up|Down)/.test(e.key)) lift = setTimeout(() => { push = 0; }, 160); }); addEventListener('blur', () => { push = 0; turnBy = 0; });
+  hf.on('voice', (t) => { const w = t.toLowerCase(); if (/above|top/.test(w)) view('top'); else if (/both|split/.test(w)) view('split'); else if (/rear|back/.test(w)) view('rear'); else hf.announce(`${gap().toFixed(1)} metres behind you`); });
+  function frame(t) {
+    const dt = Math.min(100, t - t0) / 1000; t0 = t;
+    if (!hf.paused) {
+      if (hf.preview && !hf.reducedMotion) { loop += dt; if (loop > 13) { loop = 0; start(); } push = loop > 1.5 && gap() > .42 ? 1 : 0; if (push && Math.abs(CAR.a) < .02) wheel(0); else if (push) wheel(.8); }
+      if (turnBy) wheel(steer + turnBy * dt * 1.1); if (push) { drive(push * dt * Math.min(.9, .25 + gap() * .6)); dirty = true; }
+      if (dirty || cv.width !== Math.round(cv.clientWidth * Math.min(devicePixelRatio || 1, 2))) { dirty = false; draw(); tell(); }
+    }
+    requestAnimationFrame(frame);
+  }
+  addEventListener('resize', () => { dirty = true; }); start(); requestAnimationFrame(frame);
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="ways" aria-label="Drive"><button type="button" class="is-act" data-n="turn" data-d="-1">Steer left</button><button type="button" class="is-act" data-n="turn" data-d="1">Steer right</button><button type="button" class="is-act" data-n="push" data-d="1">Hold to reverse</button><button type="button" class="is-act" data-n="push" data-d="-1">Hold to go forward</button><button type="button" id="off" aria-pressed="false">Camera fails</button></nav>
+<script>
+  (() => { const app = document.getElementById('rcv'), send = (n, d) => app.dispatchEvent(new CustomEvent('rcv:' + n, { detail: d })), off = document.getElementById('off');
+    off.onclick = () => { const on = off.getAttribute('aria-pressed') !== 'true'; off.setAttribute('aria-pressed', on); send('off', on); };
+    document.querySelectorAll('.ways [data-n]').forEach((x) => { const { n, d } = x.dataset, stop = () => setTimeout(() => send(n, 0), 140); x.onpointerdown = (e) => { x.setPointerCapture(e.pointerId); send(n, +d); }; x.onpointerup = x.onpointercancel = x.onlostpointercapture = x.onkeyup = x.onblur = stop; x.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); send(n, +d); } }; }); })();
+</script>
+</body>
+</html>

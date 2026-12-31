@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel pump screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* What is not on the screen: the driver's card and the nozzle. */
+  .stand-in { padding: 12px 32px 20px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); }
+  .stand-in p { margin: 0 0 8px; font-size: 18px; line-height: 24px; }
+  .stand-in div { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; min-height: 64px; }
+  .stand-in button { min-height: 64px; padding: 4px 8px; border: 2px dashed var(--text-muted); border-radius: 10px; background: var(--surface); font-size: 19px; line-height: 24px; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+  .stand-in .is-next { border: 2px solid var(--text); background: var(--text); color: var(--bg); }
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .fps { min-height: 0; height: 100%; display: flex; flex-direction: column; padding: 32px 40px 28px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+  .fps h1, .fps p { margin: 0; } .fps h1 { font-size: 60px; line-height: 66px; font-weight: 800; letter-spacing: -.03em; text-wrap: balance; } .fps h1:focus { outline: 0; }
+  .fps p { margin-top: 14px; font-size: 28px; line-height: 38px; text-wrap: balance; } .fps p.is-quiet { color: var(--text-muted); }
+  .fps-top { flex: none; margin-bottom: 26px; font-size: 26px; line-height: 34px; font-weight: 700; color: var(--text-muted); }
+  .fps-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .fps-art { flex: 1; min-height: 0; width: 100%; margin: 24px 0; fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .fps button { min-height: 84px; padding: 0 26px; border: 2px solid transparent; border-radius: 20px; background: var(--surface-2); font-size: 30px; line-height: 36px; font-weight: 700; cursor: pointer; touch-action: manipulation; } .fps button:active { filter: brightness(.92); }
+  .fps-foot { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 14px; } .fps .is-main { background: var(--accent); color: var(--on-accent); }
+  .fps-grades { flex: 1; min-height: 0; max-height: 580px; display: grid; grid-auto-rows: 1fr; gap: 14px; margin: 28px 0 auto; }
+  .fps .fps-grades button { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 20px; padding: 12px 30px; border-color: var(--border); background: var(--surface); text-align: left; font-size: 46px; line-height: 52px; }
+  .fps-grades small { display: block; font-size: 24px; line-height: 32px; font-weight: 500; } .fps-grades b { font-size: 46px; text-align: right; } .fps .fps-grades .is-diesel { border: 5px solid var(--text); }
+  /* The two figures that climb. Same places from zero to the bill, so the eye never has to look for them. */
+  .fps-read { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+  .fps-read div { padding: 14px 0 12px; border-bottom: 3px solid var(--border); text-align: right; } .fps-read span { display: block; font-size: 30px; line-height: 38px; font-weight: 600; text-align: left; }
+  .fps-read .is-sum { font-size: 190px; line-height: 184px; font-weight: 800; letter-spacing: -.05em; } .fps-read .is-lit { font-size: 116px; line-height: 118px; font-weight: 700; letter-spacing: -.04em; }
+  .fps-kind { display: flex; justify-content: space-between; padding: 18px 0 22px; font-size: 32px; line-height: 40px; font-weight: 700; }
+  .fps-say { flex: none; min-height: 116px; padding: 20px 28px; border-radius: 20px; background: var(--surface-2); font-size: 30px; line-height: 38px; font-weight: 700; display: flex; align-items: center; } .fps-say.is-end { background: var(--text); color: var(--bg); }
+  .fps-nod { animation: fps-nod 2s var(--ease-out) infinite; } @keyframes fps-nod { 0%, 15% { transform: none; } 55%, 85% { transform: translateY(-34px); } }
+  @media (prefers-reduced-motion: reduce) { .fps-nod { animation: none; } }
+</style>
+<main class="fps" id="fps"><div class="fps-top">Pump 4</div><div class="fps-body" id="fps-body"></div></main>
+<script>
+(() => {
+  const root = document.getElementById('fps'), body = document.getElementById('fps-body'), HOLD = 150, SPEED = 2.6;
+  const FUEL = [{ n: 'Unleaded 91', d: 'Most petrol cars', p: 1.799 }, { n: 'Unleaded 95', d: 'Petrol cars that need 95', p: 1.949 }, { n: 'Unleaded 98', d: 'Petrol cars that need 98', p: 2.029 }, { n: 'Diesel', d: 'Diesel cars only', p: 1.899, diesel: true }];
+  let at = '', fuel = null, limit = HOLD, litres = 0, tank = 38, flowing = false, stopped = '', timer = 0, last = 0, told = 0, swapped = -1e9;
+  /* Only whole hundredths of a litre count, and the price comes from what is shown: litres times price always agrees. */
+  const L = () => Math.floor(litres * 100 + 1e-6) / 100, sum = () => Math.round(L() * fuel.p * 100) / 100, $m = (v) => '$' + v.toFixed(2), rate = (f) => `$${f.p.toFixed(3)}`;
+  function put(name, html, say) {
+    const held = document.activeElement === document.body || root.contains(document.activeElement); clearTimeout(timer); at = name; swapped = performance.now(); body.innerHTML = html;
+    if (held && !hf.preview) body.querySelector('h1')?.focus({ preventScroll: true }); hf.announce(say || [...body.querySelectorAll('h1, p')].map((x) => x.textContent).join('. ')); root.dispatchEvent(new Event('fps-change'));
+  }
+  const CARD = '<svg class="fps-art" viewBox="0 0 400 260" aria-hidden="true"><rect x="110" y="130" width="180" height="112" rx="14" fill="var(--surface)"/><path d="M150 178a26 26 0 0 0 0 26M170 168a44 44 0 0 1 0 46M192 158a62 62 0 0 1 0 66"/><g class="fps-nod"><rect x="150" y="70" width="150" height="92" rx="10" fill="var(--accent)" stroke="none"/><rect x="166" y="92" width="26" height="20" rx="4" fill="var(--on-accent)" stroke="none"/></g></svg>';
+  const NOZZLE = (down) => `<svg class="fps-art" viewBox="0 0 400 260" aria-hidden="true"><path d="M110 60v180h70V60z" fill="var(--surface-2)"/><path d="M180 200c60 40 110 20 110-30"/><g ${down ? '' : 'class="fps-nod"'}><path d="M196 110h70l30 24v40h-34v-24h-66z" fill="var(--accent)" stroke="var(--accent)"/><path d="M196 122h-32l-26 30" stroke-width="12"/></g></svg>`;
+  function card() { fuel = null; litres = 0; limit = HOLD; flowing = false; stopped = ''; put('card', `<h1 tabindex="-1">Tap or insert your card</h1><p>We hold $${HOLD} on your card. You only pay for the fuel you take.</p>${CARD}<p class="is-quiet">Or pay in the shop first.</p>`); }
+  function check(kind) {
+    put('check', '<h1 tabindex="-1">One moment</h1><p>Asking your bank</p>');
+    timer = setTimeout(() => { if (kind === 'no') return put('refused', '<h1 tabindex="-1">Your card was not accepted</h1><p>Nothing was charged. Try another card, or pay in the shop.</p><span style="flex:1"></span><div class="fps-foot"><button type="button" class="is-main" data-k="card">Try another card</button></div>'); limit = kind === 'low' ? 40 : HOLD; grades(); }, 1300);
+  }
+  const lim = () => limit < HOLD ? `<p>Your card allows up to $${limit}.</p>` : '';
+  function grades() { put('grade', `<h1 tabindex="-1">Choose your fuel</h1>${lim()}<div class="fps-grades">${FUEL.map((f, i) => `<button type="button" data-f="${i}" class="${f.diesel ? 'is-diesel' : ''}"><span>${f.n}<small>${f.d}</small></span><b>${rate(f)}<small>a litre</small></b></button>`).join('')}</div><div class="fps-foot"><button type="button" data-k="cancel">Cancel</button></div>`, 'Choose your fuel'); }
+  function lift() { put('lift', `<h1 tabindex="-1">${fuel.n}</h1><p>${rate(fuel)} a litre. ${fuel.diesel ? '<b>Only for diesel cars.</b>' : 'Not for diesel cars.'}</p>${NOZZLE()}<p style="margin:0 0 24px"><b>Lift the nozzle</b> and put it in your tank.</p><div class="fps-foot"><button type="button" data-k="change">Change fuel</button><button type="button" data-k="cancel">Cancel</button></div>`); }
+  function fill() { put('fill', `<div class="fps-read"><div><span>To pay</span><b class="is-sum" id="fps-sum"></b></div><div><span>Litres</span><b class="is-lit" id="fps-lit"></b></div><div class="fps-kind" style="border:0"><span style="font:inherit">${fuel.n}</span><span style="font:inherit">${rate(fuel)} a litre</span></div></div><div class="fps-say" id="fps-say"></div>`, 'Starts at zero. Squeeze the trigger.'); told = 0; figures(); }
+  function figures() {
+    const el = (i) => document.getElementById('fps-' + i); el('sum').textContent = $m(sum()); el('sum').style.fontSize = sum() >= 100 ? '158px' : ''; el('lit').textContent = L().toFixed(2);
+    const s = stopped === 'full' ? 'Your tank is full. Hang the nozzle back.' : stopped === 'limit' ? `You have reached $${limit}, the most your card allows. Hang the nozzle back.` : flowing ? 'Filling. Let go of the trigger to stop.' : litres ? 'Hang the nozzle back when you are done.' : 'Squeeze the trigger to start.';
+    const say = el('say'); if (say.textContent !== s) { say.textContent = s; say.classList.toggle('is-end', !!stopped); hf.announce(litres ? `${$m(sum())}, ${L().toFixed(2)} litres. ${s}` : s); }
+    else if (flowing && Math.floor(sum() / 20) > told) { told = Math.floor(sum() / 20); hf.announce($m(sum())); }
+  }
+  function flow() {
+    if (!flowing) return; const t = performance.now(), dt = Math.min(.25, (t - last) / 1000); last = t;
+    const cap = Math.floor(limit / fuel.p * 100) / 100, near = Math.min(tank, cap) - litres; litres += dt * (near < 1.5 ? SPEED * .35 : SPEED); /* slows down at the end, like a real one */
+    if (litres >= Math.min(tank, cap)) { litres = Math.min(tank, cap); stopped = cap < tank ? 'limit' : 'full'; flowing = false; root.dispatchEvent(new Event('fps-change')); }
+    figures(); if (flowing) timer = setTimeout(flow, 90);
+  }
+  function bill() {
+    flowing = false; if (!litres) return put('none', '<h1 tabindex="-1">No fuel taken</h1><p>Nothing was charged.</p><span style="flex:1"></span><div class="fps-foot"><button type="button" class="is-main" data-k="card">Done</button></div>');
+    put('bill', `<h1 tabindex="-1">You paid ${$m(sum())}</h1><p>${L().toFixed(2)} litres of ${fuel.n}, ${rate(fuel)} a litre.</p><p class="is-quiet">The rest of the $${limit} hold is released by your bank.</p><span style="flex:1"></span><p style="margin:0 0 24px;font-size:40px;line-height:48px;font-weight:700">Do you want a receipt?</p><div class="fps-foot"><button type="button" data-k="yes">Yes</button><button type="button" data-k="bye">No</button></div>`);
+    timer = setTimeout(bye, 45000);
+  }
+  const bye = (slip) => { put('bye', `<h1 tabindex="-1">${slip === true ? 'Take your receipt' : 'Thank you'}</h1><p>Have a safe drive. Please close your fuel cap.</p>`); timer = setTimeout(card, 5000); };
+  body.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || (e.detail && performance.now() - swapped < 400)) return;
+    if (b.dataset.f) { fuel = FUEL[b.dataset.f]; return lift(); } const k = b.dataset.k;
+    if (k === 'card') card(); else if (k === 'change') grades(); else if (k === 'cancel') { put('none', '<h1 tabindex="-1">Cancelled</h1><p>Nothing was charged.</p>'); timer = setTimeout(card, 3000); } else bye(k === 'yes');
+  });
+  addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key], all = [...body.querySelectorAll('button')]; if (e.key === 'Escape') return body.querySelector('[data-k=cancel]')?.click(); if (!d || !all.length) return; e.preventDefault(); const n = all.indexOf(document.activeElement); all[n < 0 ? 0 : (n + d + all.length) % all.length].focus({ preventScroll: true }); });
+  /* The card reader and the nozzle report here. */
+  root.addEventListener('fps-in', ({ detail: d }) => {
+    if (at === 'card' || at === 'refused') { if (['ok', 'no', 'low'].includes(d)) check(d); }
+    else if (at === 'lift' && d === 'lift') { stopped = ''; litres = 0; fill(); root.dispatchEvent(new Event('fps-change')); }
+    else if (at === 'fill') { if (d === 'hang') bill(); else if (d === 'squeeze' && !stopped) { flowing = !flowing; last = performance.now(); clearTimeout(timer); figures(); flow(); root.dispatchEvent(new Event('fps-change')); } }
+  });
+  Object.defineProperty(root, 'now', { get: () => at === 'fill' ? (stopped ? 'stopped' : flowing ? 'flowing' : 'waiting') : at });
+  if (!hf.preview) card();
+  else {
+    fuel = FUEL[1]; litres = 21.47; fill(); const say = document.getElementById('fps-say'); flowing = true; figures();
+    if (!hf.reducedMotion) { const go = () => { clearTimeout(timer); last = performance.now(); if (stopped || litres > 37) { litres = 0; stopped = ''; flowing = true; } flow(); }; let loop; const run = () => { go(); clearInterval(loop); loop = setInterval(() => { if (!flowing) go(); }, 3000); }; hf.on('pause', () => { clearTimeout(timer); clearInterval(loop); }); hf.on('resume', run); if (!hf.paused) run(); }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+<aside class="stand-in" aria-label="Stand-in for the card and the nozzle"><p>The driver, for trying it here</p><div></div></aside>
+<script>
+  { const fps = document.getElementById('fps'), box = document.querySelector('.stand-in div'), CARDS = [['ok', 'Tap card'], ['low', 'Card with only $40'], ['no', 'Refused card']];
+    const SET = { card: CARDS, refused: CARDS, lift: [['lift', 'Lift the nozzle']], waiting: [['squeeze', 'Squeeze the trigger'], ['hang', 'Hang the nozzle back']], flowing: [['squeeze', 'Let go of the trigger']], stopped: [['hang', 'Hang the nozzle back']] };
+    let shown = ''; const sync = () => { const s = fps.now; if (s === shown) return; shown = s; const had = box.contains(document.activeElement); box.innerHTML = (SET[s] || []).map(([d, t], i) => `<button type="button" data-d="${d}" class="${i ? '' : 'is-next'}">${t}</button>`).join('') || '<span style="font-size:18px;align-self:center">Use the screen above</span>'; if (had) box.querySelector('button')?.focus({ preventScroll: true }); };
+    fps.addEventListener('fps-change', sync); sync(); box.onclick = (e) => { const d = e.target.dataset?.d; if (d) { fps.dispatchEvent(new CustomEvent('fps-in', { detail: d })); sync(); } }; }
+</script>
+</body>
+</html>

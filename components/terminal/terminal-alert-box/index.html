@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alert box in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface-2); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .try button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; cursor: pointer; }
+  .try button:hover { border-color: var(--text-muted); } .try button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .try .gap { width: 14px; } [data-preview] .try { display: none; } @media (max-width: 600px) { .try { padding: 8px 12px; } .try button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tab { flex: 1; min-height: 0; overflow: auto; padding: 22px 24px; background: var(--bg); color: var(--text); font: 16px/26px var(--font-mono); font-variant-ligatures: none; }
+  .tab-box { --k: var(--info); position: relative; max-width: 78ch; margin: 0 0 24px; padding: 12px 2ch 8px; border: 2px solid var(--k); overflow-wrap: anywhere; } .tab-box:last-child { margin-bottom: 4px; }
+  .tab-box.is-good { --k: var(--good); } .tab-box.is-warn { --k: var(--warn); } .tab-box.is-bad { --k: var(--bad); }
+  .tab-kind { position: absolute; top: -14px; left: 1ch; padding: 0 1ch; background: var(--bg); color: var(--k); font-weight: 700; }
+  .tab-box p { margin: 0; } .tab-box strong { font-weight: 700; }
+  .tab-box button { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; text-align: left; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; } .tab-box small { font-size: inherit; color: var(--good); }
+  .tab[data-look=rail] .tab-box { padding: 0 0 0 2ch; border-width: 0 0 0 4px; } .tab[data-look=rail] .tab-kind, .tab[data-look=line] .tab-kind { position: static; display: inline; padding: 0; } .tab[data-look=rail] .tab-kind { display: block; }
+  .tab[data-look=line] .tab-box { margin-bottom: 14px; padding: 0; border: 0; } .tab[data-look=line] .tab-box p { display: inline; } .tab[data-look=line] .tab-kind::after { content: ':'; }
+  .tab.is-plain .tab-box { --k: var(--text); } .tab.is-plain .tab-box button { color: var(--text); } .tab.is-plain small { color: var(--text); }
+  @media (max-width: 600px) { .tab { padding: 20px 12px; font-size: 14px; } .tab-box button { min-height: 44px; } }
+</style>
+<main class="tab" id="tab" data-look="box"></main>
+<!-- handfeel:component:end -->
+<div class="try" role="group" aria-label="Look">Look <button data-look="box">Box</button><button data-look="rail">Side line</button><button data-look="line">One line</button><span class="gap"></span><button data-plain>Without colour</button><button data-long>Long text</button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), say = (t) => { if (!hf.preview) hf.announce(t); };
+  const KINDS = [
+    ['info', 'Note', 'Version 7.5 is out.', 'To get it, run', 'shop update', 'Version 7.5 of Shopkeeper is out. You have 7.2, which goes on working until the end of March.'],
+    ['good', 'Done', 'Invoice 1042 went to Harbour Cafe.', 'To look at it, run', 'invoice show 1042', 'Invoice 1042 went to Featherstonehaugh, Wojciechowska and Partners Architects at accounts-payable-department@featherstonehaugh-wojciechowska.example.'],
+    ['warn', 'Warning', 'Your sign-in ends on Friday.', 'To stay signed in, run', 'shop login', 'Your sign-in ends on Friday 8 January at 18:00. After that, invoices that are sent by themselves at night will wait until you have signed in again.'],
+    ['bad', 'Error', 'Invoice 1043 was not sent. Bennett Dental has no email address.', 'To add one, run', 'customer edit bennett-dental', 'Invoice 1043 was not sent. The address “reception@bennett dental.example” has a space in it. The invoice is kept as a draft, and nobody has been written to.']];
+  let look = 'box', plain = false, long = false, copied = -1;
+  function draw() {
+    const t = $('tab'); t.dataset.look = look; t.classList.toggle('is-plain', plain);
+    t.innerHTML = KINDS.map(([k, name, text, how, cmd, more], i) => `<section class="tab-box is-${k}" role="group" aria-label="${name}"><span class="tab-kind">${name}</span> <p><strong>${esc(long ? more : text)}</strong></p> <p>${how}: <button data-c="${i}" title="Copy this command">${cmd}</button>${copied === i ? ' <small>copied</small>' : ''}</p></section>`).join('');
+    document.querySelectorAll('[data-look]:not(main)').forEach((b) => b.setAttribute('aria-pressed', b.dataset.look === look)); document.querySelector('[data-plain]').setAttribute('aria-pressed', plain); document.querySelector('[data-long]').setAttribute('aria-pressed', long);
+  }
+  $('tab').addEventListener('click', async (e) => { const b = e.target.closest('[data-c]'); if (!b) return; const i = +b.dataset.c; let ok = true; try { await navigator.clipboard.writeText(KINDS[i][4]); } catch { ok = false; const r = document.createRange(); r.selectNodeContents(b); getSelection().removeAllRanges(); getSelection().addRange(r); } if (!ok) return say('Selected. Copy it with your keyboard.'); copied = i; draw(); document.querySelector(`[data-c="${i}"]`).focus({ preventScroll: true }); say('Copied'); });
+  document.querySelectorAll('.try button').forEach((b) => b.onclick = () => { if (b.dataset.look) look = b.dataset.look; else if ('plain' in b.dataset) plain = !plain; else long = !long; copied = -1; draw(); });
+  draw();
+  if (hf.preview) { let i = 0; setInterval(() => { if (hf.paused) return; look = ['box', 'rail', 'line'][++i % 3]; draw(); }, 2600); }
+})();
+</script>
+</body>
+</html>

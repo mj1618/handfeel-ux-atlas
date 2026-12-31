@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watchlist button on TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; } [hidden] { display: none !important; }
+  /* The switch at the top is for this demo. It is not part of the piece. */
+  .way { position: fixed; z-index: 9; top: 22px; right: 64px; display: flex; align-items: center; gap: 6px; font-size: 24px; color: var(--text-muted); } .way span { margin-right: 8px; }
+  .way button { font: inherit; height: 52px; padding: 0 18px; border: 0; border-radius: 10px; background: none; color: var(--text-muted); cursor: pointer; } .way [aria-checked=true] { background: var(--surface-2); color: var(--text); font-weight: 650; } .way button:focus { outline: 5px solid var(--accent); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .twb { position: fixed; inset: 0; overflow: hidden; background: var(--bg); font-size: 26px; line-height: 32px; user-select: none; -webkit-user-select: none; }
+  .twb button { font: inherit; color: inherit; border: 0; padding: 0; background: none; text-align: left; cursor: pointer; } .twb button:focus { outline: none; } .twb [hidden] { display: none !important; }
+  .twb-page { position: absolute; inset: 0; padding: 84px 0 0; transition: transform var(--dur-3) var(--ease-out); } .twb h2 { height: 38px; margin: 0 64px; font-size: 30px; line-height: 38px; }
+  .twb-row { height: 356px; } .twb-row ul { display: flex; gap: 26px; margin: 0; padding: 20px 64px; list-style: none; overflow: auto hidden; scrollbar-width: none; } .twb-row ul::-webkit-scrollbar { display: none; } .twb li { flex: none; width: 268px; }
+  .twb-card { position: relative; display: block; width: 100%; } .twb-pic { display: block; height: 164px; border-radius: 12px; overflow: hidden; } .twb-pic svg { display: block; width: 100%; height: 100%; }
+  .twb-card.is-cur .twb-pic { outline: 6px solid var(--accent); outline-offset: 4px; } .twb-card b { display: block; padding-top: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .twb-tick { position: absolute; right: 10px; top: 10px; width: 42px; height: 42px; border-radius: 50%; background: var(--bg); color: var(--good); } .twb-tick svg, .twb-save svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  /* The button waits right under the film the ring is on. One press down, and the row stays where it was. */
+  .twb .twb-save { display: none; align-items: center; gap: 12px; width: 100%; height: 60px; margin-top: 12px; padding: 0 18px; border-radius: 12px; background: var(--surface-2); font-weight: 650; white-space: nowrap; } .twb .is-here .twb-save { display: flex; } .twb-save svg { flex: none; width: 30px; height: 30px; } .twb-save[aria-pressed=true] svg { color: var(--good); }
+  .twb .is-cur.twb-save, .twb .twb-menu .is-cur { background: var(--accent); color: var(--on-accent); outline: 5px solid var(--accent); outline-offset: 3px; } .twb .is-cur.twb-save svg { color: inherit; }
+  .twb-hint { display: none; margin: 6px 0 0; font-size: 24px; color: var(--text-muted); white-space: nowrap; } .is-hold .is-here .twb-hint { display: block; } .twb.is-hold .is-here .twb-save { display: none; }
+  .is-gone .twb-pic { opacity: .35; } .twb li.twb-none { width: auto; margin: 24px 0; color: var(--text-muted); } .is-pop .twb-save svg { animation: twb-pop var(--dur-3) var(--ease-spring); } @keyframes twb-pop { from { transform: scale(.3); } }
+  .twb-shade { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; background: rgb(0 0 0 / .6); } .twb-menu { width: 520px; display: grid; gap: 14px; padding: 30px; border-radius: 18px; background: var(--surface); } .twb-menu h3 { margin: 0 0 6px; font-size: 30px; line-height: 38px; } .twb .twb-menu button { min-height: 64px; padding: 0 24px; border-radius: 12px; background: var(--surface-2); font-weight: 650; } .twb .twb-menu button.is-cur { background: var(--accent); }
+  .twb-play { position: absolute; inset: 0; z-index: 10; } .twb-play > svg { width: 100%; height: 100%; display: block; } .twb .twb-play button { position: absolute; left: 64px; bottom: 56px; height: 68px; padding: 0 30px; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-weight: 650; }
+  @media (prefers-reduced-motion: reduce) { .twb * { transition: none !important; animation: none !important; } }
+</style>
+<main class="twb" id="twb">
+  <div class="twb-page" id="page"><section class="twb-row" aria-label="New films"><h2>New films</h2><ul id="r0"></ul></section><section class="twb-row" aria-label="My watchlist"><h2>My watchlist</h2><ul id="r1"></ul></section></div>
+  <div class="twb-shade" id="shade" hidden><div class="twb-menu" id="menu" role="dialog" aria-modal="true" aria-label="Film"></div></div>
+  <div class="twb-play" id="play" hidden></div>
+</main>
+<!-- handfeel:component:end -->
+<div class="way" id="way" role="radiogroup" aria-label="How to save a film"><button type="button" role="radio" data-way="button" aria-checked="true" tabindex="0">Button</button><button type="button" role="radio" data-way="hold" aria-checked="false" tabindex="-1">Hold OK</button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  /* The remote: an arrow goes to the nearest thing in that direction. The ring is real focus, except in a preview card. */
+  let cur = null;
+  const ring = (el) => { if (!el) return; if (cur) cur.classList.remove('is-cur'); cur = el; el.classList.add('is-cur'); if (!hf.preview && document.activeElement !== el) el.focus({ preventScroll: true }); };
+  const near = (dir, list) => {
+    const side = dir === 'ArrowLeft' || dir === 'ArrowRight', plus = dir === 'ArrowRight' || dir === 'ArrowDown', p = cur.getBoundingClientRect();
+    let best = null, low = 1e9;
+    for (const n of list) {
+      const q = n.getBoundingClientRect(); if (n === cur || !q.width) continue;
+      const gap = side ? (plus ? q.left - p.right : p.left - q.right) : (plus ? q.top - p.bottom : p.top - q.bottom); if (gap < -12) continue;
+      const off = side ? Math.max(0, q.top - p.bottom, p.top - q.bottom) : Math.max(0, q.left - p.right, p.left - q.right);
+      const skew = side ? Math.abs(q.top + q.height / 2 - p.top - p.height / 2) : Math.abs(q.left + q.width / 2 - p.left - p.width / 2);
+      const s = Math.max(0, gap) + off * 4 + skew * .3; if (s < low) { low = s; best = n; }
+    }
+    return best;
+  };
+  const tone = (n, p, to) => `style="fill:color-mix(in oklab,var(--c${n}) ${p}%,${to})"`, rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  const SCENE = {
+    hills: (l, m, d) => `<circle cx="200" cy="110" r="34" ${l}/><path d="M0 190q80-60 160-20t140-30v160H0z" ${m}/><path d="M0 230q90-40 170-6t130-14v90H0z" ${d}/>`,
+    city: (l, m, d) => rep(7, (i) => `<path d="M${i * 44 - 4} ${120 + (i * 37) % 60}h38v190h-38z" ${i % 2 ? m : d}/>` + rep(3, (k) => `<path d="M${i * 44 + 8} ${140 + (i * 37) % 60 + k * 24}h12v10h-12z" ${l}/>`)),
+    boat: (l, m, d) => `<circle cx="96" cy="112" r="24" ${l}/><path d="M0 188h300v112H0z" ${m}/><path d="M96 184h118l-22 28h-74z" ${d}/><path d="M152 92v86h-48zM160 104v74h38z" ${l}/>`,
+    train: (l, m, d) => `<path d="M0 206h300v94H0z" ${m}/><path d="M50 126h176q26 26 30 70H50z" ${d}/>${rep(4, (i) => `<path d="M${64 + i * 40} 142h26v22h-26z" ${l}/>`)}${rep(3, (i) => `<circle cx="${84 + i * 62}" cy="200" r="12" ${l}/>`)}`,
+    house: (l, m, d) => `<path d="M0 204h300v96H0z" ${l}/><path d="M92 146l58-52 58 52v68H92z" ${d}/><path d="M134 160h32v32h-32z" ${l}/><path d="M34 208l24-70 24 70zM222 208l22-60 22 60z" ${m}/>`,
+    forest: (l, m, d) => `<circle cx="150" cy="126" r="46" ${l}/>` + rep(6, (i) => `<path d="M${i * 54 - 20} 300l34 -${150 + (i % 3) * 22} 34 ${150 + (i % 3) * 22}z" ${i % 2 ? d : m}/>`),
+    road: (l, m, d) => `<path d="M0 156l90-54 70 40 60-50 80 62v146H0z" ${m}/><path d="M0 168h300v132H0z" ${d}/><path d="M144 168h12l64 132H80z" ${l}/>`,
+    light: (l, m, d) => `<path d="M160 98L300 60v80z" ${l}/><path d="M0 214h300v86H0z" ${m}/><path d="M134 104h32l12 120h-56z" ${d}/><path d="M132 84h36v22h-36z" ${l}/>`,
+    two: (l, m, d) => `<circle cx="112" cy="136" r="34" ${l}/><path d="M56 300q0-116 56-116t56 116z" ${m}/><circle cx="188" cy="126" r="34" ${m}/><path d="M130 300q2-126 58-126t58 126z" ${d}/>`,
+  };
+  const pic = (name, n) => `<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h300v300H0z" ${tone(n, 62, '#fff')}/>${SCENE[name](tone(n, 16, '#fff'), tone(1 + n % 6, 78, '#333'), tone(n, 42, '#111'))}</svg>`;
+  const F = [['The Last Ferry', 'boat', 3], ['High Ground', 'hills', 4], ['Coast Road', 'road', 1], ['Snow in April', 'house', 5], ['Night Train', 'train', 2], ['City of Bridges', 'city', 6], ['Two Brothers', 'two', 3], ['Into the Forest', 'forest', 6], ['The Lighthouse Keeper’s Daughter', 'light', 2]];
+  const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>', TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5 9-11"/></svg>';
+  const root = $('twb'), saved = []; let gone = new Set(), r = 0, i = 2, hold = false, pop = -1; const at = [2, 0]; // gone: taken off, but still shown until the ring leaves the row
+  const has = (f) => saved.includes(f) && !gone.has(f), row = (n) => (n ? saved : F.map((_, k) => k));
+  function item(f, n, k) {
+    const on = has(f);
+    return `<li class="${n === r && k === i ? 'is-here' : ''}${n && !on ? ' is-gone' : ''}${pop === f && n === r ? ' is-pop' : ''}"><button type="button" class="twb-card" data-r="${n}" data-i="${k}" aria-label="${esc(F[f][0])}${on ? ', in your watchlist' : ''}"><span class="twb-pic">${pic(F[f][1], F[f][2])}</span>${on ? `<span class="twb-tick">${TICK}</span>` : ''}<b>${esc(F[f][0])}</b></button><p class="twb-hint">Hold OK for more</p><button type="button" class="twb-save" data-r="${n}" data-i="${k}" aria-pressed="${on}" aria-label="Watchlist, ${esc(F[f][0])}">${on ? TICK + 'In watchlist' : PLUS + 'Watchlist'}</button></li>`;
+  }
+  function draw() {
+    root.classList.toggle('is-hold', hold);
+    for (const n of [0, 1]) { const u = $('r' + n), x = u.scrollLeft; u.innerHTML = row(n).map((f, k) => item(f, n, k)).join('') || '<li class="twb-none">Films you save appear here.</li>'; u.scrollLeft = x; } pop = -1;
+  }
+  function go(n, k, save) {
+    if (n !== 1 && gone.size) { for (const f of gone) saved.splice(saved.indexOf(f), 1); gone = new Set(); }
+    if (n && !saved.length) n = 0; r = n; i = at[n] = clamp(k, 0, row(n).length - 1); draw();
+    const li = $('r' + n).children[i]; ring(li.querySelector(save && !hold ? '.twb-save' : '.twb-card')); $('page').style.transform = n ? 'translateY(-110px)' : ''; way.style.visibility = n ? 'hidden' : '';
+    const u = $('r' + n), a = li.offsetLeft - 64, b = li.offsetLeft + 268 + 64 - u.clientWidth; u.scrollTo({ left: clamp(u.scrollLeft, b, a), behavior: hf.reducedMotion ? 'auto' : 'smooth' });
+  }
+  function save(keep) {
+    const f = row(r)[i]; if (!has(f)) { if (!saved.includes(f)) saved.unshift(f); gone.delete(f); } else if (r) gone.add(f); else saved.splice(saved.indexOf(f), 1);
+    pop = f; go(r, i, keep); hf.announce(has(f) ? `${F[f][0]} is in your watchlist` : `${F[f][0]} is off your watchlist`);
+  }
+  const film = () => F[row(r)[i]], over = () => !$('shade').hidden || !$('play').hidden;
+  function menu() { $('menu').innerHTML = `<h3>${esc(film()[0])}</h3><button type="button" data-act="save">${has(row(r)[i]) ? 'Remove from watchlist' : 'Add to watchlist'}</button><button type="button" data-act="play">Play</button><button type="button" data-act="shut">Cancel</button>`; $('shade').hidden = false; ring($('menu').querySelector('button')); }
+  function play() { $('shade').hidden = true; $('play').innerHTML = pic(film()[1], film()[2]) + '<button type="button" data-act="shut">Stop and go back</button>'; $('play').hidden = false; ring($('play').querySelector('button')); }
+  const shut = () => { $('shade').hidden = $('play').hidden = true; go(r, i); };
+  const setWay = (w) => { hold = w === 'hold'; draw(); };
+  /* ---- the demo's switch ---- */
+  const way = $('way'), ways = [...way.querySelectorAll('button')]; if (hf.preview) way.hidden = true;
+  const pickWay = (b, quiet) => { for (const w of ways) { w.setAttribute('aria-checked', w === b); w.tabIndex = w === b ? 0 : -1; } setWay(b.dataset.way, quiet); if (!quiet) ring(b); }, inWay = () => way.contains(cur), toWay = () => { if (!hf.preview) ring(ways.find((w) => w.tabIndex === 0)); };
+  way.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pickWay(b); });
+  const wayKey = (k) => { const n = ways[ways.indexOf(cur) + (k === 'ArrowRight' ? 1 : -1)]; if (n) pickWay(n); };
+  let press = 0, long = false; const start = () => { long = false; clearTimeout(press); press = hold && cur.matches('.twb-card') ? setTimeout(() => { press = 0; long = true; menu(); }, 550) : 0; };
+  root.addEventListener('pointerdown', (e) => { const c = e.target.closest('.twb-card'); if (c && !over()) { go(+c.dataset.r, +c.dataset.i); start(); } }); for (const t of ['pointerup', 'pointercancel', 'pointerleave']) root.addEventListener(t, () => { clearTimeout(press); press = 0; });
+  root.addEventListener('contextmenu', (e) => e.preventDefault());
+  /* The press redraws the row, so the click is taken from the place on the screen. */
+  root.addEventListener('click', (e) => {
+    if (long) { long = false; return; } const b = e.target.closest('button') || document.elementFromPoint(e.clientX, e.clientY)?.closest('.twb button'); if (!b) return;
+    if (b.dataset.act) return b.dataset.act === 'save' ? ($('shade').hidden = true, save()) : b.dataset.act === 'play' ? play() : shut();
+    r = +b.dataset.r; i = +b.dataset.i; if (b.matches('.twb-save')) save(true); else play();
+  });
+  addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (!b || b === cur) return; if (b.dataset.i && (+b.dataset.r !== r || +b.dataset.i !== i)) go(+b.dataset.r, +b.dataset.i, b.matches('.twb-save')); else ring(b); });
+  addEventListener('keydown', (e) => {
+    const k = e.key;
+    if (/^Arrow/.test(k)) {
+      e.preventDefault(); if (over()) { const n = near(k, [...root.querySelectorAll('.twb-menu button')]); if (n) ring(n); return; }
+      if (inWay()) return k === 'ArrowDown' ? go(r, i) : k !== 'ArrowUp' && wayKey(k);
+      const s = cur.matches('.twb-save');
+      if (k === 'ArrowLeft') go(r, i - 1, s); else if (k === 'ArrowRight') go(r, i + 1, s); else if (k === 'ArrowDown') { if (!s && !hold) go(r, i, true); else if (!r && saved.length) go(1, at[1]); } else if (s) go(r, i); else if (r) go(0, at[0], true); else toWay();
+    } else if (k === 'Enter') { e.preventDefault(); if (e.repeat || press) return; start(); if (!press) { long = false; cur.click(); } }
+    else if (k === 'Escape') { e.preventDefault(); if (over()) shut(); else if (cur.matches('.twb-save')) go(r, i); else if (r) go(0, at[0]); }
+  });
+  addEventListener('keyup', (e) => { if (e.key !== 'Enter') return; if (press) { clearTimeout(press); press = 0; cur.click(); } long = false; });
+  hf.on('voice', (t) => { if (/watchlist|save|later/i.test(t)) save(true); else if (/play/i.test(t)) play(); });
+  saved.push(4); go(0, 2);
+  if (hf.preview) { go(0, 2, true); save(true); let n = 0; if (!hf.reducedMotion) setInterval(() => { if (hf.paused) return; n = (n + 1) % 7; if (n === 2) go(0, 3); else if (n === 3) go(0, 3, true); else if (n === 4) save(true); else if (n === 6) { saved.length = 0; saved.push(4); go(0, 2, true); } else if (n === 0) save(true); }, 1100); }
+})();
+</script>
+</body>
+</html>

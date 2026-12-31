@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV text size and zoom</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tz { --s: 1; position: relative; height: 100%; min-height: 720px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .tz [hidden] { display: none !important; } .tz button { border: 0; cursor: pointer; } .tz-row:focus { outline: none; }
+  /* The strongest contrast there is, whatever the theme: black, white and a yellow ring. */
+  .tz.is-strong { --bg: #000; --surface: #000; --surface-2: #000; --text: #fff; --text-muted: #fff; --border: #fff; --accent: #ffe600; --on-accent: #000; }
+  .tz-stage { position: absolute; inset: 0; display: grid; grid-template-columns: 640px 1fr; gap: 56px; padding: 44px 64px; transform-origin: 0 0; transition: transform var(--dur-3) var(--ease-out); }
+  .tz h1 { margin: 0 0 24px; font-family: var(--font-display); font-size: calc(24px + 20px * var(--s)); line-height: 1.15; }
+  .tz-rows { display: grid; gap: 10px; }
+  .tz-row { display: flex; align-items: center; gap: 16px; width: 100%; min-height: calc(44px + 40px * var(--s)); padding: 0 12px 0 26px; border-radius: 16px; background: var(--surface); text-align: left; font-size: calc(30px * var(--s)); line-height: 1.2; cursor: pointer; }
+  .is-strong .tz-row { box-shadow: inset 0 0 0 3px var(--border); }
+  .tz-row > b { flex: 1; font-weight: 600; white-space: nowrap; }
+  .tz-val { display: flex; align-items: center; } .tz-val > span:nth-child(2) { min-width: calc(112px * var(--s)); text-align: center; white-space: nowrap; }
+  .tz-ar { display: grid; place-items: center; width: 48px; height: 60px; } .tz-ar svg { width: 28px; height: 28px; } .tz-ar.is-end { opacity: .25; }
+  .tz-sw { position: relative; flex: none; width: 84px; height: 46px; margin: 0 12px 0 4px; border-radius: 23px; border: 4px solid currentColor; } .tz-sw::after { content: ""; position: absolute; left: 5px; top: 5px; width: 28px; height: 28px; border-radius: 50%; background: currentColor; transition: transform var(--dur-2) var(--ease-out); }
+  [aria-checked=true] .tz-sw { background: currentColor; } [aria-checked=true] .tz-sw::after { transform: translateX(38px); background: var(--surface); }
+  .tz .tz-row.is-on { background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 5px var(--bg), 0 0 0 10px var(--accent); } .is-on[aria-checked=true] .tz-sw { background: var(--on-accent); } .is-on[aria-checked=true] .tz-sw::after { background: var(--accent); }
+  .tz-reset { background: none; box-shadow: inset 0 0 0 3px var(--border); }
+  /* What the setting does to an ordinary screen */
+  .tz-show { align-self: start; margin-top: 78px; min-width: 0; border-radius: 20px; overflow: hidden; background: var(--surface); } .is-strong .tz-show { box-shadow: 0 0 0 3px #fff; }
+  .tz-show svg { display: block; width: 100%; height: 210px; } .tz-show div { padding: 20px 26px 26px; }
+  .tz-show h2 { margin: 0; font-size: calc(34px * var(--s)); line-height: 1.2; } .tz-show p { margin: 6px 0 0; font-size: calc(26px * var(--s)); line-height: 1.3; color: var(--text-muted); }
+  .tz-foot { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: grid; justify-items: center; gap: 12px; width: max-content; }
+  .tz-foot > * { display: flex; align-items: center; gap: 16px; padding: 12px 28px; border-radius: 14px; background: #000; color: #fff; box-shadow: 0 0 0 3px #fff; font-size: 30px; line-height: 38px; } .tz-foot svg { width: 34px; height: 34px; }
+  @media (prefers-reduced-motion: reduce) { .tz * { transition: none !important; } }
+</style>
+<main class="tz" id="tz">
+  <div class="tz-stage" id="stage">
+    <section><h1>Easier to see and hear</h1><div class="tz-rows" id="rows"></div></section>
+    <section class="tz-show" aria-label="Example of a screen">
+      <svg viewBox="0 0 440 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h440v210H0z" fill="#f2c38b"/><circle cx="320" cy="78" r="38" fill="#fff3d6"/><path d="M0 140l90-66 70 52 80-74 110 92 90-40v106H0z" fill="#8a5a6b"/><path d="M0 168q110-40 220 0t220 0v42H0z" fill="#3e3350"/><path d="M96 176v-44l28-22 28 22v44z" fill="#1f1a2b"/><path d="M116 140h16v18h-16z" fill="#ffd978"/></svg>
+      <div><h2>The Hill House</h2><p>Starts at 20:15 on Channel 12</p></div>
+    </section>
+  </div>
+  <div class="tz-foot"><div id="heard" aria-hidden="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span id="words"></span></div><button type="button" id="out" tabindex="-1" hidden>Zoom is on. Press Back to turn it off</button></div>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), root = $('tz');
+  /* Every change applies to this very screen, so nobody has to guess what a setting does. */
+  const SET = [
+    { k: 'text', name: 'Text size', of: ['Normal', 'Large', 'Larger', 'Largest'] },
+    { k: 'zoom', name: 'Zoom', of: ['Off', '1.5 times', '2 times'] },
+    { k: 'strong', name: 'Strong contrast' },
+    { k: 'read', name: 'Read menus aloud' },
+    { k: 'reset', name: 'Back to normal' },
+  ];
+  const now = { text: 0, zoom: 0, strong: 0, read: 0 }, SCALE = [1, 1.17, 1.34, 1.5], ZOOM = [1, 1.5, 2];
+  let on = 0, used = false;
+  const arrow = (d, way) => `<span class="tz-ar" data-d="${way}"><svg viewBox="0 0 24 24"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+  $('rows').innerHTML = SET.map((s, i) => s.of ? `<div class="tz-row" role="slider" tabindex="0" data-i="${i}" aria-label="${s.name}" aria-valuemin="0" aria-valuemax="${s.of.length - 1}"><b>${s.name}</b><span class="tz-val">${arrow('M15 5l-7 7 7 7', -1)}<span></span>${arrow('M9 5l7 7-7 7', 1)}</span></div>`
+    : s.k === 'reset' ? `<button type="button" class="tz-row tz-reset" data-i="${i}"><b>${s.name}</b></button>`
+    : `<button type="button" class="tz-row" role="switch" data-i="${i}"><b>${s.name}</b><span class="tz-sw"></span></button>`).join('');
+  const rows = [...$('rows').children];
+
+  function draw() {
+    root.style.setProperty('--s', SCALE[now.text]); root.classList.toggle('is-strong', !!now.strong);
+    SET.forEach((s, i) => {
+      if (s.of) { rows[i].querySelector('.tz-val > span:nth-child(2)').textContent = s.of[now[s.k]]; rows[i].setAttribute('aria-valuenow', now[s.k]); rows[i].setAttribute('aria-valuetext', s.of[now[s.k]]); const a = rows[i].querySelectorAll('.tz-ar'); a[0].classList.toggle('is-end', !now[s.k]); a[1].classList.toggle('is-end', now[s.k] === s.of.length - 1); }
+      else if (s.k !== 'reset') rows[i].setAttribute('aria-checked', !!now[s.k]);
+      rows[i].classList.toggle('is-on', i === on);
+    });
+    $('out').hidden = !now.zoom; follow();
+  }
+  /* The enlarged part keeps what has the focus in the middle, and never shows the edge of the screen. */
+  function follow() {
+    const z = ZOOM[now.zoom], W = root.clientWidth, H = root.clientHeight, r = rows[on];
+    const x = Math.min(0, Math.max(W - W * z, W / 2 - (64 + r.offsetWidth / 2) * z)), y = Math.min(0, Math.max(H - H * z, H * .42 - (r.offsetTop + r.offsetHeight / 2) * z));
+    $('stage').style.transform = z === 1 ? 'none' : `translate(${x}px,${y}px) scale(${z})`;
+  }
+  const say = (i) => { const s = SET[i]; return s.of ? `${s.name}, ${s.of[now[s.k]]}` : s.k === 'reset' ? s.name : `${s.name}, ${now[s.k] ? 'on' : 'off'}`; };
+  function speak(text) {
+    $('heard').hidden = !now.read; if (!now.read) { if (used && window.speechSynthesis) speechSynthesis.cancel(); return; }
+    $('words').textContent = text;
+    if (used && !hf.preview && window.speechSynthesis) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en'; speechSynthesis.speak(u); }
+  }
+  function go(i) { if (i < 0 || i >= SET.length) return; on = i; draw(); if (!hf.preview) rows[i].focus({ preventScroll: true }); speak(say(i)); }
+  function step(d, round) {
+    const s = SET[on]; let text;
+    if (s.of) { const n = s.of.length; now[s.k] = round ? (now[s.k] + 1) % n : Math.min(n - 1, Math.max(0, now[s.k] + d)); }
+    else if (s.k === 'reset') { if (!round) return; Object.keys(now).forEach((k) => { now[k] = 0; }); text = 'Everything is back to normal'; }
+    else now[s.k] = round ? +!now[s.k] : +(d > 0);
+    draw(); speak(say(on)); if (text) hf.announce(text);
+  }
+  function back() { if (!now.zoom) return; now.zoom = 0; draw(); hf.announce('Zoom is off'); if (now.read) speak('Zoom, Off'); }
+  $('rows').addEventListener('click', (e) => { const r = e.target.closest('.tz-row'); if (!r) return; used = true; const a = e.target.closest('.tz-ar'); if (+r.dataset.i !== on) go(+r.dataset.i); if (a) step(+a.dataset.d); else step(1, true); });
+  $('rows').addEventListener('focusin', (e) => { const i = rows.indexOf(e.target.closest('.tz-row')); if (i >= 0 && i !== on) go(i); });
+  $('out').addEventListener('click', () => { back(); go(on); });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; used = true;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); go(on + (e.key === 'ArrowDown' ? 1 : -1)); }
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) step(1, true); }
+    else if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); back(); }
+  });
+  hf.on('voice', (t) => {
+    const q = t.toLowerCase(), off = /\boff\b|normal/.test(q); used = true;
+    const i = /text|letter/.test(q) ? 0 : /zoom/.test(q) ? 1 : /contrast/.test(q) ? 2 : /read|aloud|speak/.test(q) ? 3 : off ? 4 : -1; if (i < 0) return hf.announce('Say: larger text, zoom, strong contrast or read aloud');
+    on = i; if (i === 4) step(1, true); else if (SET[i].of) step(off ? -9 : /small|less/.test(q) ? -1 : 1); else step(off ? -1 : 1); go(i);
+  });
+  hf.on('pause', () => { if (used && window.speechSynthesis) speechSynthesis.cancel(); });
+  addEventListener('resize', follow);
+  if (hf.preview) { now.text = 2; draw(); if (!hf.reducedMotion) { const path = [3, 0, 1, 2]; let n = 0; setInterval(() => { if (hf.paused) return; now.text = path[n++ % 4]; draw(); }, 1700); } }
+  else { draw(); rows[0].focus({ preventScroll: true }); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

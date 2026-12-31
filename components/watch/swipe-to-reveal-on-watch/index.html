@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swipe to reveal on a watch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .srw { position: relative; height: 100%; min-height: 248px; background: var(--bg); color: var(--text); overflow: hidden; user-select: none; -webkit-user-select: none; }
+  .srw button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .srw svg { display: block; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .srw :focus-visible { outline: 3px solid var(--text); outline-offset: -4px; }
+  .srw-list { position: absolute; inset: 0; padding: 10px 8px 26px; overflow: hidden auto; scrollbar-width: none; touch-action: pan-y; } .srw-list::-webkit-scrollbar { display: none; }
+  .srw h1 { margin: 0; padding: 0 10px 6px; font-size: 17px; line-height: 22px; }
+  .srw-row { position: relative; height: 64px; margin-bottom: 6px; overflow: hidden; border-radius: 20px; transition: height var(--dur-2) var(--ease-out), margin var(--dur-2) var(--ease-out); }
+  .srw-row.is-gone { height: 0; margin: 0; }
+  .srw .srw-face { position: absolute; inset: 0; width: 100%; padding: 9px 14px; border-radius: 20px; background: var(--surface-2); text-align: left; touch-action: pan-y; transform: translateX(var(--x, 0px)); transition: transform var(--dur-2) var(--ease-out); }
+  .srw-face b, .srw-face span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .srw-face b { font-size: 17px; line-height: 22px; } .srw-face span { font-size: 15px; line-height: 21px; }
+  .srw-face .srw-fail { color: var(--bad); font-weight: 600; }
+  .srw-acts { position: absolute; inset: 0 0 0 auto; width: max(0px, calc(var(--x, 0px) * -1 - 5px)); display: flex; gap: 5px; overflow: hidden; visibility: hidden; transition: width var(--dur-2) var(--ease-out), visibility 0s var(--dur-2); }
+  .srw-row.is-on .srw-acts { visibility: visible; transition-delay: 0s; }
+  .srw-row.is-held .srw-face, .srw-row.is-held .srw-acts { transition: none; }
+  .srw .srw-acts button { flex: 1 1 0; min-width: 0; overflow: hidden; display: grid; place-content: center; justify-items: center; gap: 1px; border-radius: 20px; font-size: 13px; line-height: 16px; font-weight: 650; transition: flex-grow var(--dur-2) var(--ease-out), margin var(--dur-2) var(--ease-out); }
+  .srw .srw-first { background: var(--accent); color: var(--on-accent); } .srw .srw-second { background: var(--accent-2); color: var(--on-accent-2); }
+  .srw .srw-acts :focus-visible, .srw .srw-first:focus-visible { outline-color: var(--on-accent); }
+  .srw-row.is-far .srw-second { flex-grow: 0; margin-right: -5px; } .srw-row.is-far .srw-first { font-size: 16px; }
+  .srw-row.is-one .srw-second { display: none; }
+  .srw-said { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 6px 0 14px; border-radius: 20px; box-shadow: inset 0 0 0 1px var(--border); font-size: 15px; line-height: 18px; }
+  .srw .srw-said button { flex: none; height: 46px; padding: 0 16px; border-radius: 23px; background: var(--surface-2); font-weight: 700; }
+  .srw-foot { padding: 8px 4px 0; font-size: 15px; line-height: 19px; } .srw-foot p { margin: 0; padding: 0 6px 6px; }
+  .srw-two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .srw .srw-two button, .srw .srw-wide { height: 44px; border-radius: 22px; background: var(--surface-2); font-weight: 600; }
+  .srw .srw-two [aria-pressed=true] { background: var(--text); color: var(--bg); } .srw .srw-wide { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 6px; padding: 0 8px 0 12px; text-align: left; line-height: 17px; }
+  .srw-wide i { flex: none; width: 42px; height: 26px; padding: 3px; border-radius: 13px; background: var(--text-muted); } .srw-wide i::before { content: ""; display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--bg); transition: transform var(--dur-1); }
+  .srw-wide[aria-checked=true] i { background: var(--accent); } .srw-wide[aria-checked=true] i::before { transform: translateX(16px); }
+  .srw-none { padding: 40px 10px 20px; text-align: center; font-size: 16px; } .srw-none b { display: block; font-size: 22px; line-height: 28px; } .srw .srw-none button { margin-top: 12px; height: 46px; padding: 0 20px; border-radius: 23px; background: var(--accent); color: var(--on-accent); font-weight: 650; }
+  .srw-read { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 6px; padding: 6px 10px 12px; background: var(--bg); } .srw-read[hidden] { display: none; }
+  .srw .srw-back { align-self: flex-start; min-height: 38px; padding: 0 8px; font-size: 16px; font-weight: 650; color: var(--accent); }
+  .srw-text { flex: 1; min-height: 0; overflow: auto; padding: 0 8px; font-size: 16px; line-height: 21px; overflow-wrap: anywhere; } .srw-text b { display: block; font-size: 18px; line-height: 22px; }
+  .srw .srw-read .srw-two button { height: 50px; border-radius: 25px; } .srw .srw-read .srw-first { background: var(--accent); } .srw .srw-read .srw-second { background: var(--accent-2); }
+  @media (prefers-reduced-motion: reduce) { .srw *, .srw *::before { transition: none !important; } }
+</style>
+<main class="srw" id="srw"><section class="srw-list" aria-label="Messages"></section><section class="srw-read" hidden></section></main>
+<script>
+(() => {
+  const app = document.getElementById('srw'), list = app.querySelector('.srw-list'), read = app.querySelector('.srw-read');
+  const all = () => [['Anna Keller', 'Can we move lunch to 1?'], ['Bank', 'Your card statement is ready.'], ['Tom', 'Thanks, see you there!'], ['Riverside Dental Practice, reception and appointments desk', 'Your check-up is on Tuesday at 9:30.'], ['Sam Ortiz', 'Sent you the photos.'], ['Post', 'Your parcel arrives today.'], ['Mum', 'Call me when you have a minute.'], ['Office', 'The front door code changes on Monday.']]
+    .map(([from, text], id) => ({ id, from, text, fails: from === 'Bank' }));
+  const BOX = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.5h17v4h-17zM5 8.5v11h14v-11M10 12.5h4"/></svg>', LATER = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+  /* scrolling away from an open row closes it */
+  list.addEventListener('scroll', () => { if (open && !g?.now && Math.abs(list.scrollTop - seen) > 24) show(null); });
+  let seen = 0, rows = all(), two = true, full = true, open = null, reading = null, g = null, dragged = false, calm = 0;
+  const say = (t) => { if (!hf.preview) hf.announce(t); }, el = (m) => list.querySelector(`[data-id="${m.id}"]`), wide = () => two ? 133 : 78;
+  const inside = (m) => m.said ? `<div class="srw-said"><span>${m.said}</span><button data-do="undo">Undo</button></div>`
+    : `<div class="srw-acts"><button class="srw-second" data-do="later" tabindex="-1">${LATER}Later</button><button class="srw-first" data-do="archive" tabindex="-1">${BOX}Archive</button></div>
+       <button class="srw-face" data-do="read" aria-description="Left arrow shows the actions"><b>${m.from}</b><span class="${m.error ? 'srw-fail' : ''}">${m.error || m.text}</span></button>`;
+  function draw() {
+    const y = list.scrollTop;
+    list.innerHTML = rows.length ? `<h1>Messages</h1>${rows.map((m) => `<div class="srw-row ${two ? '' : 'is-one'}" data-id="${m.id}">${inside(m)}</div>`).join('')}
+      <div class="srw-foot"><p>A swipe shows</p><div class="srw-two" role="group" aria-label="A swipe shows"><button data-n="1" aria-pressed="${!two}">1 button</button><button data-n="2" aria-pressed="${two}">2 buttons</button></div>
+      <button class="srw-wide" role="switch" aria-checked="${full}" data-do="full">Long swipe archives<i></i></button></div>`
+      : '<div class="srw-none"><b>All done</b>No messages left.<br><button data-do="refill">Bring them back</button></div>';
+    list.scrollTop = y;
+  }
+  function slide(m, x, held) {
+    const r = el(m); if (!r || m.said) return;
+    r.classList.toggle('is-held', !!held); r.classList.toggle('is-on', x < 0); r.classList.toggle('is-far', full && x < -list.clientWidth * .66);
+    r.style.setProperty('--x', `${x}px`); r.querySelectorAll('.srw-acts button').forEach((b) => { b.tabIndex = x < 0 && !held ? 0 : -1; });
+  }
+  function show(m) { if (open && open !== m) slide(open, 0); open = m; seen = list.scrollTop; if (m) slide(m, -wide()); }
+  function act(m, what, key) {
+    open = null;
+    if (what === 'archive' && m.fails) { m.fails = false; m.error = 'Not archived, no signal'; el(m).innerHTML = inside(m); el(m).className = `srw-row ${two ? '' : 'is-one'}`; el(m).style.removeProperty('--x'); say('Not archived, no signal. Try again.'); if (key) el(m).querySelector('.srw-face').focus(); return; }
+    m.error = null; m.said = what === 'archive' ? 'Archived' : 'Back at 8 tomorrow'; const r = el(m); r.innerHTML = inside(m); r.style.removeProperty('--x'); r.className = 'srw-row';
+    navigator.userActivation?.hasBeenActive && navigator.vibrate?.(20);
+    say(`${m.said}. Undo is there for 6 seconds.`); if (key) r.querySelector('button').focus(); calm = performance.now() + 400;
+    const end = () => { m.timer = setTimeout(() => {
+      if (hf.paused || r.contains(document.activeElement) && document.activeElement.matches(':focus-visible')) return end();
+      r.classList.add('is-gone'); calm = performance.now() + 450;
+      setTimeout(() => { rows = rows.filter((x) => x !== m); r.remove(); if (!rows.length) draw(); }, hf.reducedMotion ? 0 : 230); }, 6000); }; end();
+  }
+  function back(key) { const m = reading; reading = null; read.hidden = true; list.inert = false; if (key) el(m)?.querySelector('button').focus({ preventScroll: true }); }
+  app.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || dragged) return; const key = e.detail === 0; if (!key && performance.now() < calm) return;
+    if (b.dataset.n) { two = b.dataset.n === '2'; open = null; draw(); if (key) list.querySelector(`[data-n="${b.dataset.n}"]`).focus(); return; }
+    const what = b.dataset.do, m = reading || rows.find((x) => x.id == b.closest('[data-id]')?.dataset.id);
+    if (what === 'full') { full = !full; b.setAttribute('aria-checked', full); }
+    else if (what === 'refill') { rows = all(); draw(); show(rows[0]); }
+    else if (what === 'undo') { clearTimeout(m.timer); m.said = null; el(m).innerHTML = inside(m); el(m).className = `srw-row ${two ? '' : 'is-one'}`; say('It is back'); if (key) el(m).querySelector('.srw-face').focus(); }
+    else if (what === 'read') { if (open) { const was = open; show(null); if (was === m) return; } reading = m; read.hidden = false; list.inert = true; calm = performance.now() + 350;
+      read.innerHTML = `<button class="srw-back" data-do="back">&lsaquo; Messages</button><div class="srw-text"><b>${m.from}</b>${m.text}</div><div class="srw-two"><button class="srw-second" data-do="later">Later</button><button class="srw-first" data-do="archive">Archive</button></div>`; if (key) read.querySelector('button').focus(); }
+    else if (what === 'back') back(key);
+    else { if (reading) back(false); act(m, what, key); }
+  });
+  /* finger: sideways moves the row, up and down scrolls */
+  app.addEventListener('pointerdown', (e) => {
+    dragged = false; if (reading || e.button) return; const r = e.target.closest('.srw-row'), m = r && rows.find((x) => x.id == r.dataset.id);
+    g = { id: e.pointerId, x: e.clientX, y: e.clientY, s: list.scrollTop, m: m && !m.said ? m : null, r, from: m && m === open ? -wide() : 0, mouse: e.pointerType === 'mouse', t: e.timeStamp };
+  });
+  addEventListener('pointermove', (e) => {
+    if (!g || g.id !== e.pointerId) return; const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (!g.way && Math.hypot(dx, dy) > 7) { g.way = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; dragged = true; if (g.way === 'x' && g.m) { try { g.r.setPointerCapture(e.pointerId); } catch {} if (open && open !== g.m) show(null); } }
+    if (g.way === 'y' && g.mouse) list.scrollTop = g.s - dy;
+    if (g.way === 'x' && g.m) { let x = Math.min(0, g.from + dx); if (!full && x < -wide()) x = -wide() + (x + wide()) * .2; x = Math.max(x, -g.r.offsetWidth - 5); g.now = x; slide(g.m, x, true); }
+  });
+  const drop = (e) => {
+    if (!g || g.id !== e.pointerId) return; const h = g; g = null; setTimeout(() => { dragged = false; }, 0); if (h.way !== 'x' || !h.m) return;
+    const quick = (e.clientX - h.x) / Math.max(1, e.timeStamp - h.t) < -.35;
+    if (e.type === 'pointercancel') { open = null; slide(h.m, 0); } else if (full && h.now < -list.clientWidth * .66) { slide(h.m, -h.r.offsetWidth - 5); act(h.m, 'archive'); }
+    else if (h.now < -wide() / 2 || (quick && h.now < -14)) show(h.m); else { open = null; slide(h.m, 0); }
+  };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); (reading ? read.querySelector('.srw-text') : list).scrollTop += e.deltaY; }, { passive: false });
+  addEventListener('keydown', (e) => {
+    const now = document.activeElement, r = now.closest?.('.srw-row'), m = r && rows.find((x) => x.id == r.dataset.id);
+    if (e.key === 'Escape') { if (reading) back(true); else if (open) { const o = open; show(null); el(o).querySelector('.srw-face').focus(); } return; }
+    if (reading) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const f = [...list.querySelectorAll('.srw-face, .srw-said button, .srw-foot button, .srw-none button')], i = r ? f.indexOf(r.querySelector('.srw-face, .srw-said button')) : f.indexOf(now); (f[i < 0 ? 0 : i + (e.key === 'ArrowDown' ? 1 : -1)])?.focus(); }
+    else if (m && !m.said && e.key === 'ArrowLeft') { e.preventDefault(); if (open === m) r.querySelector('.srw-second:focus') || r.querySelector(two && now.matches('.srw-first') ? '.srw-second' : '.srw-first').focus(); else { show(m); r.querySelector('.srw-first').focus(); } }
+    else if (m && !m.said && e.key === 'ArrowRight') { e.preventDefault(); if (now.matches('.srw-second')) r.querySelector('.srw-first').focus(); else { show(null); r.querySelector('.srw-face').focus(); } }
+    else if (m && !m.said && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); act(m, 'archive', true); }
+  });
+  draw(); show(rows[0]); /* the first row starts open, so that it can be seen that there is something behind it */
+  if (hf.preview) setInterval(() => { if (!hf.paused) show(open ? null : rows[0]); }, 1900);
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

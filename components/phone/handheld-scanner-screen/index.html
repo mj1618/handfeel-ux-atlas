@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handheld scanner screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* What is not on the screen: the scan trigger, and what the beam hits. */
+  .stand-in { padding: 12px 16px 24px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); }
+  .stand-in p { margin: 0 0 8px; font-size: 14px; line-height: 20px; }
+  .stand-in div { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; }
+  .stand-in button { min-height: 56px; padding: 4px 6px; border: 2px dashed var(--text-muted); border-radius: 10px; background: var(--surface); font-size: 14px; line-height: 18px; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+  .stand-in .is-next { border: 2px solid var(--text); background: var(--text); color: var(--bg); } .stand-in button:disabled { border-color: var(--border); background: none; color: var(--text-muted); cursor: default; }
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .hhs { position: relative; min-height: 0; height: 100%; display: flex; flex-direction: column; padding: 40px 16px 16px; overflow: hidden; background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; }
+  .hhs h1, .hhs p { margin: 0; } .hhs [hidden] { display: none !important; }
+  .hhs-top { display: flex; justify-content: space-between; align-items: center; min-height: 44px; font-size: 17px; line-height: 24px; font-weight: 600; } .hhs-top button { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-right: -8px; padding: 0 8px; border: 0; background: none; font-size: 16px; font-weight: 600; cursor: pointer; } .hhs-top svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hhs-bar { height: 8px; margin: 6px 0 22px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .hhs-bar i { display: block; height: 100%; background: var(--text); }
+  .hhs h1 { font-size: 26px; line-height: 32px; font-weight: 600; } .hhs h1:focus { outline: 0; }
+  .hhs-big { margin-top: 4px; font-size: 68px; line-height: 74px; font-weight: 800; letter-spacing: -.04em; overflow-wrap: anywhere; } .hhs-big.is-name { font-size: 38px; line-height: 44px; letter-spacing: -.02em; }
+  .hhs-sub { font-size: 19px; line-height: 27px; color: var(--text-muted); } .hhs .hhs-sub { margin-top: 8px; }
+  .hhs-count { display: flex; align-items: baseline; gap: 12px; margin-top: 20px; font-size: 26px; line-height: 32px; font-weight: 600; } .hhs-count b { font-size: 76px; line-height: 80px; font-weight: 800; letter-spacing: -.04em; }
+  .hhs-in { margin-top: auto; } .hhs-in label { display: block; margin-bottom: 6px; font-size: 17px; line-height: 24px; font-weight: 600; }
+  .hhs-in input { width: 100%; height: 64px; padding: 0 16px; border: 3px solid var(--accent); border-radius: 12px; background: var(--surface); font: 600 24px/1 var(--font-mono); } .hhs-in input:focus-visible { outline-offset: 1px; } .hhs-in input::placeholder { color: var(--text-muted); font: 500 19px/1 var(--font-ui); }
+  .hhs-act { min-height: 52px; width: 100%; margin-top: 8px; border: 0; border-radius: 12px; background: transparent; font-size: 18px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; touch-action: manipulation; }
+  /* Right: a short flash, and the next step is already there. Wrong: it fills the screen and stays until the next scan. */
+  .hhs-flash { position: absolute; inset: 0; z-index: 3; padding: 56px 20px 16px; display: flex; flex-direction: column; } .hhs-flash svg { width: 120px; height: 120px; margin: 0 0 12px -10px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .hhs-flash strong { font-size: 46px; line-height: 52px; font-weight: 800; letter-spacing: -.03em; } .hhs-flash dl { margin: 22px 0 0; font-size: 22px; line-height: 30px; } .hhs-flash dt { margin-top: 12px; font-size: 18px; line-height: 24px; } .hhs-flash dd { margin: 0; font-size: 26px; line-height: 33px; font-weight: 700; overflow-wrap: anywhere; }
+  .hhs-flash.is-ok { background: var(--good); color: var(--bg); align-items: center; justify-content: center; text-align: center; pointer-events: none; animation: hhs-ok .75s both; } .is-ok svg { margin: 0 0 12px; } @keyframes hhs-ok { 0%, 65% { opacity: 1; } 100% { opacity: 0; } }
+  .hhs-flash.is-bad { background: var(--bad); color: var(--bg); } .hhs-flash button { margin-top: auto; min-height: 64px; border: 0; border-radius: 14px; background: var(--bg); color: var(--text); font-size: 21px; font-weight: 700; cursor: pointer; } .hhs-flash button:focus-visible { outline: 4px solid var(--bg); outline-offset: 3px; }
+  .hhs-main { min-height: 64px; width: 100%; border: 0; border-radius: 14px; background: var(--accent); color: var(--on-accent); font-size: 21px; font-weight: 700; cursor: pointer; }
+</style>
+<main class="hhs" id="hhs">
+  <div class="hhs-top"><span id="hhs-where"></span><button type="button" id="hhs-snd" aria-pressed="true"></button></div>
+  <div class="hhs-bar" aria-hidden="true"><i id="hhs-bar"></i></div>
+  <div id="hhs-step"></div>
+  <form class="hhs-in" id="hhs-form" autocomplete="off"><label for="hhs-code" id="hhs-lab"></label><input id="hhs-code" inputmode="none" placeholder="Pull the trigger, or type" spellcheck="false" autocapitalize="characters"><button type="button" class="hhs-act" id="hhs-short"></button></form>
+  <button type="button" class="hhs-main" id="hhs-new" style="margin-top:auto" hidden>Next order</button>
+  <div class="hhs-flash" id="hhs-flash" hidden></div>
+</main>
+<script>
+(() => {
+  const root = document.getElementById('hhs'), $ = (i) => document.getElementById('hhs-' + i);
+  const ORDER = [{ shelf: 'A-12-3', name: 'Coffee mug, white, 350 ml', code: '930101', n: 2 }, { shelf: 'A-14-1', name: 'Tea towel, blue stripe', code: '930118', n: 1 }, { shelf: 'C-03-2', name: 'Storage box with lid, clear plastic, 32 litres, stackable', code: '930206', n: 3 }];
+  const OTHER = { 930999: 'Coffee mug, white, 250 ml' };
+  let line = 0, step = 'shelf', got = 0, short = [], loud = true, audio, timer = 0;
+  /* Two sounds nobody can mix up: one high and short, one low, long and twice, with a shake. */
+  function sound(ok) {
+    navigator.vibrate?.(ok ? 40 : [220, 90, 220]); if (!loud || hf.preview) return; try { audio ||= new AudioContext(); audio.resume(); } catch { return; }
+    const t = audio.currentTime + .01; (ok ? [[0, 1760, .09, 'sine']] : [[0, 170, .26, 'square'], [.34, 170, .26, 'square']]).forEach(([d, f, len, w]) => { const o = audio.createOscillator(), g = audio.createGain(); o.type = w; o.frequency.value = f; o.connect(g).connect(audio.destination); g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(ok ? .2 : .1, t + d + .008); g.gain.setValueAtTime(ok ? .2 : .1, t + d + len - .02); g.gain.linearRampToValueAtTime(0, t + d + len); o.start(t + d); o.stop(t + d + len); });
+  }
+  const field = () => { if (!hf.preview && step !== 'end') $('code').focus({ preventScroll: true, focusVisible: false }); };
+  function draw(quiet) {
+    const p = ORDER[line], done = step === 'end'; $('where').textContent = done ? 'Order 1042' : `Order 1042, item ${line + 1} of ${ORDER.length}`; $('bar').style.width = (line + (step === 'item' ? got / p.n : 0)) / ORDER.length * 100 + '%';
+    $('form').hidden = done; $('new').hidden = !done; $('code').value = '';
+    if (done) $('step').innerHTML = `<h1 tabindex="-1">Order complete</h1><p class="hhs-big is-name">Bring it to packing table 4</p>${short.length ? `<p class="hhs-sub"><b>Missing:</b> ${short.join('; ')}. The office has been told.</p>` : ''}`;
+    else if (step === 'shelf') $('step').innerHTML = `<h1>Go to shelf</h1><p class="hhs-big">${p.shelf}</p><p class="hhs-sub">Next: ${p.name}</p>`;
+    else $('step').innerHTML = `<h1>Take from ${p.shelf}</h1><p class="hhs-big is-name">${p.name}</p><p class="hhs-count"><b>${got}</b> of ${p.n} scanned</p>`;
+    $('lab').textContent = step === 'shelf' ? 'Scan the shelf label' : p?.n > 1 ? 'Scan each one' : 'Scan the item'; $('short').textContent = step === 'shelf' ? 'I cannot find this shelf' : 'Not enough here'; 
+    $('snd').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h4l5 4v-13l-5 4z"/>${loud ? '<path d="M16.500 9a4.500 4.500 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>' : '<path d="m17 9.500 5 5m0-5-5 5"/>'}</svg>${loud ? 'Sound on' : 'Sound off'}`; $('snd').setAttribute('aria-pressed', loud);
+    root.dispatchEvent(new Event('hhs-change')); if (!quiet) hf.announce([...$('step').children].map((x) => x.textContent).join('. ')); if (done && !hf.preview) $('new').focus({ preventScroll: true, focusVisible: false });
+  }
+  const hide = () => { clearTimeout(timer); $('flash').hidden = true; };
+  function good(text) { hide(); const f = $('flash'); f.removeAttribute('role'); f.className = 'hhs-flash is-ok'; f.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.500 5.200 5.200L20 7"/></svg><strong>${text}</strong>`; void f.offsetWidth; f.hidden = false; timer = setTimeout(hide, 750); sound(true); }
+  function bad(title, rows) {
+    hide(); const f = $('flash'); f.className = 'hhs-flash is-bad'; f.setAttribute('role', 'alert'); f.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><strong>${title}</strong><dl></dl><button type="button">OK, scan again</button>`;
+    rows.forEach(([a, b]) => { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = a; dd.textContent = b; f.querySelector('dl').append(dt, dd); }); f.hidden = false; f.querySelector('button').onclick = () => { hide(); field(); }; sound(false); $('code').value = '';
+  }
+  function next() { got = 0; line++; step = line < ORDER.length ? 'shelf' : 'end'; }
+  /* A scanner types the code and presses Enter. The field always has the focus, so nobody touches the glass first. */
+  function scan(code) {
+    code = code.trim().toUpperCase(); if (!code || step === 'end') return; const p = ORDER[line];
+    if (step === 'shelf') { if (code !== p.shelf) return bad('Wrong shelf', [['You scanned', ORDER.some((o) => o.shelf === code) || /^[A-Z]-\d/.test(code) ? code : 'Not a shelf label: ' + code], ['Go to', p.shelf]]); step = 'item'; good('Right shelf'); return draw(); }
+    if (code !== p.code) return bad(/^[A-Z]-\d/.test(code) ? 'That is a shelf' : 'Wrong item', [['You scanned', OTHER[code] || ORDER.find((o) => o.code === code)?.name || code], ['You need', p.name]]);
+    got++; if (got < p.n) { good(`${got} of ${p.n}`); return draw(); } good(p.n > 1 ? `All ${p.n}` : 'Right item'); next(); draw();
+  }
+  $('form').onsubmit = (e) => { e.preventDefault(); const v = $('code').value; scan(v); };
+  $('short').onclick = () => { const p = ORDER[line]; short.push(`${p.n - got} × ${p.name}`); next(); draw(); field(); };
+  $('snd').onclick = () => { loud = !loud; draw(true); if (loud) sound(true); field(); };
+  $('new').onclick = () => { line = got = 0; step = 'shelf'; short = []; draw(); field(); };
+  /* On a computer, digits typed anywhere go into the field, and Escape closes the warning. */
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') { hide(); field(); return; } if (step !== 'end' && e.key.length === 1 && /[\w-]/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey && e.target !== $('code')) { hide(); field(); } });
+  root.addEventListener('hhs-scan', (e) => { scan(e.detail); field(); });
+  Object.defineProperty(root, 'want', { get: () => step === 'end' ? null : { step, right: step === 'shelf' ? ORDER[line].shelf : ORDER[line].code, wrong: step === 'shelf' ? 'A-13-3' : '930999' } });
+  draw(true); field();
+  if (hf.preview) {
+    step = 'item'; got = 1; draw(true);
+    if (!hf.reducedMotion) { let n = 0, loop; const acts = [() => bad('Wrong item', [['You scanned', OTHER[930999]], ['You need', ORDER[0].name]]), () => { hide(); draw(true); }, () => scan('930101'), () => { hide(); line = 0; step = 'item'; got = 1; draw(true); }], run = () => { clearInterval(loop); loop = setInterval(() => acts[n++ % 4](), 2600); }; hf.on('pause', () => clearInterval(loop)); hf.on('resume', run); if (!hf.paused) run(); }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+<aside class="stand-in" aria-label="Stand-in for the scan trigger">
+  <p>The trigger of the scanner, for trying it here</p>
+  <div><button type="button" class="is-next" data-w="right"></button><button type="button" data-w="wrong"></button><button type="button" data-w="none">Torn label, no beep</button></div>
+</aside>
+<script>
+  { const hhs = document.getElementById('hhs'), [r, w, n] = document.querySelectorAll('.stand-in button');
+    const sync = () => { const s = hhs.want; r.disabled = w.disabled = n.disabled = !s; r.textContent = s?.step === 'item' ? 'Scan the right item' : 'Scan the right shelf'; w.textContent = s?.step === 'item' ? 'Scan a wrong item' : 'Scan a wrong shelf'; };
+    hhs.addEventListener('hhs-change', sync); sync();
+    document.querySelector('.stand-in').onclick = (e) => { const k = e.target.dataset?.w, s = hhs.want; if (!k || !s) return; if (k === 'none') { document.getElementById('hhs-code').focus({ preventScroll: true }); return; } hhs.dispatchEvent(new CustomEvent('hhs-scan', { detail: s[k] })); }; }
+</script>
+</body>
+</html>
