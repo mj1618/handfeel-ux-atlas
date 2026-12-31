@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your run on your photo</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, p { margin: 0; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-12); max-width: 1000px; min-height: 100vh; margin: 0 auto; padding: var(--sp-6) var(--sp-8); align-items: center; }
+  .stage { position: relative; justify-self: center; height: min(740px, calc(100vh - 48px)); aspect-ratio: 9 / 16; max-width: 100%; overflow: hidden; border-radius: var(--r-lg); background: var(--surface-2); touch-action: none; container-type: size; }
+  .stage > canvas#bg { position: absolute; inset: 0; width: 100%; height: 100%; } .stage.is-clear { background: repeating-conic-gradient(var(--sq, var(--surface-2)) 0 25%, color-mix(in oklab, var(--text) 38%, var(--surface)) 0 50%) 0 0 / 28px 28px; --sq: color-mix(in oklab, var(--text) 46%, var(--surface)); } .stage.is-clear #bg { display: none; }
+  .st { position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); width: calc(var(--s) * 100cqw); translate: -50% -50%; cursor: grab; border-radius: 6px; touch-action: none; } .st:active { cursor: grabbing; } .st canvas { display: block; width: 100%; } .st::after { content: ""; position: absolute; inset: -6px; border: 1.5px dashed var(--day); border-radius: 8px; pointer-events: none; } .st:focus-visible { outline: 3px solid var(--accent); outline-offset: 8px; }
+  :root { --night: light-dark(var(--text), var(--bg)); --day: light-dark(var(--surface), var(--text)); }
+  .grip { position: absolute; right: -24px; bottom: -24px; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: nwse-resize; touch-action: none; display: grid; place-items: center; } .grip::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--day); border: 2px solid var(--accent); }
+  h1 { font-size: 24px; line-height: 1.3; font-weight: 600; } .set { display: grid; gap: var(--sp-5); min-width: 0; } fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } legend { padding: 0; margin-bottom: 8px; font-weight: 500; }
+  .kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .kinds label { position: relative; } .kinds input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; } .kinds span { display: grid; place-items: center; align-content: end; gap: 6px; height: 104px; padding: 8px 4px; border: 1px solid transparent; border-radius: var(--r-md); background: var(--night); color: var(--day); font-size: var(--fs-13); } .kinds canvas { max-width: 88%; max-height: 62px; } .kinds input:checked + span { outline: 3px solid var(--accent); outline-offset: 2px; } .kinds input:focus-visible + span { outline: 3px solid var(--text); outline-offset: 4px; }
+  .ui-help { margin: 6px 0 0; } .do { display: flex; flex-wrap: wrap; gap: 8px; } .do .ui-btn--primary { flex: 1 1 100%; } .do .ui-btn { flex: 1 1 auto; }
+  .file { position: relative; } .file input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; } .file:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); padding: 0 var(--sp-4) 0; align-items: start; min-height: 0; } .stage { height: 56vh; min-height: 380px; margin-top: var(--sp-3); } h1 { font-size: 20px; } .kinds span { height: 88px; } .kinds canvas { max-height: 46px; } .do { position: sticky; bottom: 0; margin: 0 calc(var(--sp-4) * -1); padding: 12px var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } .do .ui-btn--primary { flex: 1 1 auto; } }
+</style>
+</head>
+<body><main class="wrap"><div class="stage" id="stage"><canvas id="bg" role="img" aria-label="Your photo: a path along the water in the morning"></canvas><div class="st" id="st" tabindex="0" role="application" aria-label="Sticker" aria-describedby="how"><canvas id="cv"></canvas><button class="grip" id="grip" tabindex="-1" aria-label="Pull to make it bigger or smaller"></button></div></div>
+  <form class="set" id="set"><div><h1>Put your run on a photo</h1><p class="ui-help" id="how">Drag the figures where you like. Pull the corner for the size. Or use the arrow keys, plus and minus.</p></div>
+    <fieldset><legend>Sticker</legend><div class="kinds" id="kinds"></div><p class="ui-help" id="hid" hidden>The first and last 200 m are left out, so nobody sees where you live.</p></fieldset>
+    <fieldset><legend>Colour</legend><span class="ui-segment" role="group" aria-label="Colour" id="ink"><button type="button" data-value="light" aria-pressed="true">White</button><button type="button" data-value="dark" aria-pressed="false">Black</button><button type="button" data-value="pop" aria-pressed="false">Orange</button></span></fieldset>
+    <fieldset><legend>Behind it</legend><div class="ui-row ui-row--wrap"><span class="ui-btn file"><i data-ui-icon="image"></i>Choose photo<input type="file" id="file" accept="image/*" aria-label="Choose photo"></span><button class="ui-btn ui-btn--toggle" type="button" id="clear" aria-pressed="false">No photo</button></div><p class="ui-help" id="fe" aria-live="polite">Your photo stays on this device.</p></fieldset>
+    <div class="do" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="save"></button><button class="ui-btn ui-btn--lg" type="button" id="copy">Copy sticker only</button></div></form></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const RUNS = '1-4:8.9:55 1-6:7.7:45 1-18:8.8:51 1-27:6.8:40 1-29:5.8:34 2-1:8.8:52 2-3:5:30 2-7:5.8:33 2-12:5:29 2-15:10.6:63 2-19:6.8:38 3-1:7.5:44 3-7:6:35 3-8:10.8:61 3-10:4.9:29 3-19:7.1:42 3-26:5.9:34 3-29:8.8:52 4-12:10.2:60 4-13:5.7:32 4-15:6.1:35 4-19:9.5:55 4-22:7.5:44 4-26:8:47 5-1:8:47 5-4:7.6:44 5-10:10.6:63 5-14:6.5:38 5-17:9.2:54 5-24:7.7:44 5-28:5.6:31 5-31:7.8:44 6-17:7.4:42 6-21:8.4:47 6-23:5.5:33 6-28:7.7:45 7-5:7.7:45 7-13:5.4:32 7-15:4.9:29 8-1:5.9:34 8-2:8.3:46 8-16:8.6:51 8-18:6.5:38 8-25:5.5:32 8-30:9.2:53 9-1:4.6:27 9-3:6.4:36 9-6:9.3:55 9-9:5.3:30 9-10:4.5:25 9-13:21.1:124 9-20:9.2:54 9-27:6.8:39 9-30:4.8:28 10-4:7.7:46 10-6:6.7:39 10-10:7:40 10-13:7.1:41 10-17:5:26 10-18:8.7:51 10-25:10.3:60 10-30:5.5:32 11-3:5.8:33 11-8:7.6:43 11-15:9.1:52 11-17:5.1:30 11-21:5:29 11-23:6:35 11-29:10.4:58 12-1:7.6:43 12-10:7.4:42 12-15:7.8:46 12-27:8.2:48'.split(' ').map((r) => { const [d, km, min] = r.split(':'), [m, day] = d.split('-').map(Number); return { m: m - 1, day, km: +km, min: +min, wd: new Date(2026, m - 1, day).getDay() }; });
+const sum = (a, f) => a.reduce((n, x) => n + f(x), 0), one = (n) => (Math.round(n * 10) / 10).toString();
+const BY_MONTH = MONTHS.map((_, m) => Math.round(sum(RUNS.filter((r) => r.m === m), (r) => r.km))), LAST_YEAR = [20, 24, 30, 38, 41, 36, 33, 40, 44, 46, 38, 28];
+const BY_DAY = [1, 2, 3, 4, 5, 6, 0].map((d) => RUNS.filter((r) => r.wd === d).length);
+// a loop along the water, as points from 0 to 1
+const ROUTE = [[.12, .78], [.2, .7], [.24, .56], [.2, .42], [.28, .3], [.4, .26], [.5, .16], [.64, .14], [.76, .22], [.86, .34], [.84, .48], [.74, .54], [.7, .66], [.78, .78], [.68, .88], [.52, .84], [.42, .74], [.32, .82], [.2, .86], [.14, .8]];
+// colours for the picture come from the theme, worked out by the browser
+const probe = document.body.appendChild(document.createElement('i')); probe.hidden = true;
+const colour = (css) => { probe.style.color = css; return getComputedStyle(probe).color; };
+const FONT = getComputedStyle(document.body).fontFamily;
+function text(ctx, s, x, y, size, { weight = 400, fill, max = 1e9, align = 'left' } = {}) {
+  ctx.textAlign = align; ctx.textBaseline = 'alphabetic'; if (fill) ctx.fillStyle = fill;
+  do { ctx.font = `${weight} ${size}px ${FONT}`; } while (ctx.measureText(s).width > max && (size -= 2) > 10);
+  ctx.fillText(s, x, y); return size;
+}
+function route(ctx, x, y, w, h, line, stroke, cut = 0) {
+  const p = ROUTE.slice(cut, ROUTE.length - cut).map(([a, b]) => [x + a * w, y + b * h]);
+  ctx.beginPath(); ctx.moveTo(...p[0]);
+  for (let i = 1; i < p.length - 1; i++) ctx.quadraticCurveTo(...p[i], (p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2);
+  ctx.lineTo(...p.at(-1)); ctx.lineWidth = line; ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = stroke; ctx.stroke();
+}
+const where = () => innerWidth <= 860 ? { at: 'top' } : {}; // on a phone the controls are at the bottom
+const blob = (cv) => new Promise((ok, no) => cv.toBlob((b) => b ? ok(b) : no(new Error('no picture')), 'image/png'));
+async function savePicture(cv, name) {
+  const u = URL.createObjectURL(await blob(cv)), a = document.createElement('a'); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+  ui.toast(`Saved as ${name}`, { kind: 'good', ...where() });
+}
+async function copyPicture(cv) {
+  try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob(cv) })]); ui.toast('Picture copied', { kind: 'good', ...where() }); }
+  catch { ui.toast('This browser does not let us copy pictures. Save it instead.', { kind: 'bad', ...where() }); }
+}
+const st = $('#st'), stage = $('#stage'), W = 1080, H = 1920;
+const KINDS = [['figures', 'Figures', 760, 560], ['route', 'With route', 760, 940], ['line', 'One line', 1000, 170]];
+let kind = ui.state === 'route' ? 'route' : 'figures', ink = 'light', x = .5, y = kind === 'route' ? .4 : .3, s = kind === 'route' ? .56 : .6, clear = ui.state === 'no-photo', photo = null;
+const inkOf = (i) => colour({ light: 'var(--day)', dark: 'var(--night)', pop: 'light-dark(color-mix(in oklab, var(--c2) 80%, var(--surface)), var(--c2))' }[i]);
+function sticker(cv, k, i) {
+  const [, , w, h] = KINDS.find((z) => z[0] === k); cv.width = w; cv.height = h; const c = cv.getContext('2d'), f = inkOf(i);
+  c.shadowColor = i === 'dark' ? 'transparent' : colour('color-mix(in oklab, var(--night) 55%, transparent)'); c.shadowBlur = i === 'dark' ? 0 : 18;
+  if (k === 'line') return text(c, '8.2 km  ·  47:34  ·  5:48 /km', w / 2, 112, 72, { weight: 700, fill: f, max: w - 40, align: 'center' });
+  let o = 0; if (k === 'route') { route(c, 110, 10, 540, 420, 16, f, 2); o = 400; }
+  text(c, '8.2 km', w / 2, o + 210, 200, { weight: 700, fill: f, max: w - 40, align: 'center' });
+  text(c, 'Time', w * .27, o + 340, 40, { fill: f, align: 'center' }); text(c, '47:34', w * .27, o + 430, 90, { weight: 700, align: 'center' });
+  text(c, 'Per km', w * .73, o + 340, 40, { align: 'center' }); text(c, '5:48', w * .73, o + 430, 90, { weight: 700, align: 'center' });
+}
+function scene(c) { // stands in for a photo from the phone
+  const mix = (a, n, b) => colour(`color-mix(in oklab, var(--${a}) ${n}%, var(--${b}))`), sky = c.createLinearGradient(0, 0, 0, 980);
+  sky.addColorStop(0, mix('c1', 62, 'night')); sky.addColorStop(.6, mix('c5', 50, 'c1')); sky.addColorStop(1, mix('c2', 70, 'c4')); c.fillStyle = sky; c.fillRect(0, 0, W, H);
+  c.fillStyle = mix('c4', 60, 'day'); c.beginPath(); c.arc(730, 880, 74, 0, 7); c.fill();
+  const hill = (p, f) => { c.fillStyle = f; c.beginPath(); c.moveTo(0, 1010); p.forEach(([a, b, d, e]) => c.quadraticCurveTo(a, b, d, e)); c.lineTo(W, 1010); c.fill(); };
+  hill([[180, 800, 420, 930], [640, 1010, 1080, 860]], mix('c3', 55, 'night')); hill([[260, 930, 560, 985], [860, 960, 1080, 940]], mix('c3', 34, 'night'));
+  c.fillStyle = mix('c1', 58, 'night'); c.fillRect(0, 1000, W, 420); c.fillStyle = mix('c4', 60, 'c2'); for (let i = 0; i < 9; i++) c.fillRect(730 - 90 + i * 7, 1030 + i * 40, 180 - i * 14, 9);
+  c.fillStyle = mix('c6', 34, 'night'); c.beginPath(); c.moveTo(0, 1290); c.quadraticCurveTo(520, 1180, 1080, 1420); c.lineTo(W, H); c.lineTo(0, H); c.fill();
+  c.fillStyle = mix('c4', 36, 'night'); c.beginPath(); c.moveTo(500, 1262); c.quadraticCurveTo(700, 1500, 260, H); c.lineTo(900, H); c.quadraticCurveTo(900, 1500, 548, 1266); c.fill();
+  c.fillStyle = mix('night', 92, 'c1'); [[120, 1330, 1.2], [960, 1400, 1.5]].forEach(([a, b, k]) => { c.fillRect(a - 9 * k, b - 260 * k, 18 * k, 270 * k); [[0, -330, 110], [-70, -260, 80], [70, -250, 86]].forEach(([q, r, t]) => { c.beginPath(); c.arc(a + q * k, b + r * k, t * k, 0, 7); c.fill(); }); });
+}
+function behind(c) { if (!photo) return scene(c); const k = Math.max(W / photo.width, H / photo.height), w = photo.width * k, h = photo.height * k; c.drawImage(photo, (W - w) / 2, (H - h) / 2, w, h); }
+const size = () => { const [, , w, h] = KINDS.find((z) => z[0] === kind); return [s, s * h / w * 9 / 16]; };
+function place(say) { const [w, h] = size(); x = Math.min(1 - Math.min(w, .9) / 4, Math.max(Math.min(w, .9) / 4, x)); y = Math.min(1 - h / 4, Math.max(h / 4, y)); st.style.setProperty('--x', x); st.style.setProperty('--y', y); st.style.setProperty('--s', s); if (say) ui.say(`${Math.round(x * 100)} percent from the left, ${Math.round(y * 100)} from the top, ${Math.round(s * 100)} wide`); }
+function draw(all) {
+  if (all) { const b = $('#bg'); b.width = W; b.height = H; behind(b.getContext('2d')); $$('#kinds canvas').forEach((c) => sticker(c, c.dataset.k, 'light')); }
+  sticker($('#cv'), kind, ink); stage.classList.toggle('is-clear', clear); $('#clear').setAttribute('aria-pressed', clear); $('#hid').hidden = kind !== 'route'; $('#save').textContent = clear ? 'Save sticker' : 'Save photo'; $('#copy').hidden = false; place();
+}
+$('#kinds').innerHTML = KINDS.map(([k, l]) => `<label><input type="radio" name="kind" value="${k}" ${k === kind ? 'checked' : ''}><span><canvas data-k="${k}" aria-hidden="true"></canvas>${l}</span></label>`).join('');
+$('#kinds').addEventListener('change', (e) => { kind = e.target.value; s = { figures: .6, route: .56, line: .84 }[kind]; draw(); });
+$('#ink').addEventListener('ui:change', (e) => { ink = e.detail.value; draw(); });
+$('#clear').onclick = () => { clear = !clear; draw(); };
+$('#file').onchange = (e) => { const f = e.target.files[0]; if (!f) return; const i = new Image(), u = URL.createObjectURL(f); i.onload = () => { photo = i; clear = false; $('#bg').setAttribute('aria-label', 'Your photo'); $('#fe').textContent = `${f.name}. It stays on this device.`; draw(true); }; i.onerror = () => { $('#fe').textContent = `${f.name} cannot be opened. Try a JPG or PNG.`; }; i.src = u; };
+const fingers = new Map(); let drag = null;
+stage.addEventListener('pointerdown', (e) => { if (!e.target.closest('.st') && !fingers.size) return; e.preventDefault(); stage.setPointerCapture(e.pointerId); fingers.set(e.pointerId, [e.clientX, e.clientY]); st.focus({ preventScroll: true }); begin(e.target.closest('.grip')); });
+const gap = () => { const [a, b] = [...fingers.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+function begin(grip) { const [a] = [...fingers.values()]; drag = { a: [...a], x, y, s, grip, g: fingers.size > 1 ? gap() : 0 }; }
+stage.addEventListener('pointermove', (e) => { if (!fingers.has(e.pointerId) || !drag) return; fingers.set(e.pointerId, [e.clientX, e.clientY]); const r = stage.getBoundingClientRect(), [a] = [...fingers.values()], big = (v) => Math.min(1.1, Math.max(.25, v));
+  if (drag.g) s = big(drag.s * gap() / drag.g); else if (drag.grip) { const cx = r.left + x * r.width, cy = r.top + y * r.height; s = big(drag.s * Math.hypot(a[0] - cx, a[1] - cy) / Math.hypot(drag.a[0] - cx, drag.a[1] - cy)); } else { x = drag.x + (a[0] - drag.a[0]) / r.width; y = drag.y + (a[1] - drag.a[1]) / r.height; if (Math.abs(x - .5) < .015) x = .5; } place(); });
+const lift = (e) => { fingers.delete(e.pointerId); fingers.size ? begin() : drag = null; }; stage.addEventListener('pointerup', lift); stage.addEventListener('pointercancel', lift);
+st.addEventListener('keydown', (e) => { const q = e.shiftKey ? .08 : .02, m = { ArrowLeft: [-q, 0], ArrowRight: [q, 0], ArrowUp: [0, -q], ArrowDown: [0, q] }[e.key]; if (m) { x += m[0]; y += m[1]; } else if (e.key === '+' || e.key === '=') s = Math.min(1.1, s + .04); else if (e.key === '-') s = Math.max(.25, s - .04); else return; e.preventDefault(); place(true); });
+$('#save').onclick = () => { if (clear) return savePicture($('#cv'), 'run-sticker.png'); const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), k = $('#cv'), w = s * W, h = w * k.height / k.width; behind(g); g.drawImage(k, x * W - w / 2, y * H - h / 2, w, h); savePicture(c, 'run-on-photo.png'); };
+$('#copy').onclick = () => copyPicture($('#cv')); $('#set').onsubmit = (e) => e.preventDefault(); if (window.hf?.on) hf.on('theme', () => draw(true));
+draw(true);
+</script>
+</body>
+</html>

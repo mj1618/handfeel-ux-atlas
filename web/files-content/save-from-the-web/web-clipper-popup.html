@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web clipper: a button in the browser</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the other program: a window drawn with quiet parts, so what is ours stands out */
+  body { background: var(--bg); }
+  .stage { padding: var(--sp-6); }
+  .win { position: relative; display: flex; flex-direction: column; max-width: 1080px; height: 712px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .win__bar { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-4); background: var(--surface-2); border-bottom: 1px solid var(--line); min-width: 0; }
+  .win__bar .ui-icon { color: var(--text-muted); flex: none; }
+  .win__addr { flex: 1; min-width: 0; padding: 6px var(--sp-3); border-radius: 99px; background: var(--surface); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .win__page { flex: 1; min-height: 0; overflow: auto; }
+  @media (max-width: 640px) { .stage { padding: 0; } .win { height: 100dvh; min-height: 560px; border: 0; border-radius: 0; } .win__bar { padding-inline: var(--sp-3); } .win__bar > .only-wide { display: none; } }
+  #clipbtn[aria-pressed] .ui-icon { fill: currentColor; }
+  .shop { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 300px); gap: var(--sp-8); padding: var(--sp-8); color: var(--text-muted); }
+  .shop h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); color: var(--text); }
+  .shop__pic { background: var(--surface-2); border-radius: var(--r-md); aspect-ratio: 4 / 3; display: grid; place-items: center; }
+  .shop__pic svg { width: 70%; }
+  .clip { position: absolute; z-index: 5; top: 60px; right: var(--sp-4); width: 372px; max-width: calc(100% - 32px); box-sizing: border-box; background: var(--surface-float); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); }
+  .clip__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); padding: var(--sp-3) var(--sp-3) 0 var(--sp-5); }
+  .clip__head h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .clip__body { padding: var(--sp-3) var(--sp-5) var(--sp-5); }
+  .page { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--sp-3); align-items: center; }
+  .page .shop__pic { width: 64px; aspect-ratio: 1; }
+  .page p { margin: 0; overflow-wrap: anywhere; }
+  .kept { display: flex; gap: var(--sp-3); align-items: flex-start; }
+  .kept .ui-icon { color: var(--good); flex: none; margin-top: 2px; }
+  .kept p { margin: 0; }
+  @media (max-width: 640px) { .shop { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); gap: var(--sp-4); }
+    .clip { top: auto; bottom: 0; left: 0; right: 0; width: 100%; max-width: none; border-radius: var(--r-lg) var(--r-lg) 0 0; border-width: 1px 0 0; } }
+  :is(h1, h2, h3)[tabindex="-1"]:focus { outline: none; }  /* focus is only moved here so it is read out */
+</style>
+</head>
+<body>
+<main class="stage"><div class="win">
+  <div class="win__bar"><i class="only-wide" data-ui-icon="arrow-left"></i><i class="only-wide" data-ui-icon="refresh"></i><span class="win__addr ui-truncate">northlane.example/desks/sit-stand-160</span>
+    <button class="ui-btn" id="clipbtn" aria-expanded="false" aria-controls="clip" data-ui-key="alt+shift+s"><i data-ui-icon="bookmark"></i><span id="clipword">Save</span></button></div>
+  <div class="win__page"><article class="shop"><div class="shop__pic" data-desk></div><div><h1>Sit-stand desk, 160 cm</h1><p>$780.00, delivered in 5 days</p><p>Two motors, four heights to remember, oak or white top. Carries 120 kg.</p><p>Choose a top: oak, white, walnut.</p></div></article></div>
+  <section class="clip" id="clip" role="dialog" aria-labelledby="clip-t" hidden>
+    <div class="clip__head"><h2 id="clip-t" tabindex="-1">Save to Harrow Street</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="clip__body ui-stack" id="signin" hidden><p style="margin:0">Sign in once in this browser. This page is saved straight after.</p><button class="ui-btn ui-btn--primary ui-btn--block" id="dosign">Sign in and save</button></div>
+    <form class="clip__body ui-stack" id="form" autocomplete="off">
+      <p class="ui-small ui-muted" id="before" style="margin:0" hidden></p>
+      <div class="page"><div class="shop__pic" data-desk></div><p class="ui-small ui-muted">northlane.example<br>Address, picture and text are kept</p></div>
+      <div class="ui-field"><label class="ui-label" for="ttl">Title</label><input class="ui-input" id="ttl" value="Sit-stand desk, 160 cm"></div>
+      <div class="ui-field"><label class="ui-label" for="coll">Collection</label><div class="ui-combo" id="collbox" data-ui-combo data-ui-create="New collection “{}”"><div class="ui-control"><i data-ui-icon="folder"></i><input class="ui-input" id="coll"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show collections"><i data-ui-icon="up-down sm"></i></button></div>
+        <div class="ui-listbox" role="listbox" aria-label="Collections"><div class="ui-listbox__label">Used last</div><div class="ui-option" role="option" aria-selected="true"><span>Office move</span></div><div class="ui-option" role="option"><span>Suppliers</span></div><div class="ui-listbox__label">All</div><div class="ui-option" role="option"><span>Reading for the team</span></div><div class="ui-option" role="option"><span>Shop displays</span></div><div class="ui-option" role="option"><span>Travel and trade fairs 2027</span></div></div></div></div>
+      <div class="ui-field"><label class="ui-label" for="tags">Tags <span class="ui-label__hint">Optional</span></label><div class="ui-combo" id="tagbox" data-ui-combo data-ui-multi data-ui-create><div class="ui-control"><input class="ui-input" id="tags" placeholder="Add a tag"></div>
+        <div class="ui-listbox" role="listbox" aria-label="Tags"><div class="ui-option" role="option" aria-selected="true"><span>Desks</span></div><div class="ui-option" role="option"><span>To compare</span></div><div class="ui-option" role="option"><span>Lighting</span></div><div class="ui-option" role="option"><span>Ask for a quote</span></div></div></div></div>
+      <button class="ui-btn ui-btn--primary ui-btn--block" id="save">Save page</button>
+      <button class="ui-btn ui-btn--danger-quiet ui-btn--block" type="button" id="remove" hidden>Remove from Harrow Street</button>
+    </form>
+    <div class="clip__body ui-stack" id="done" hidden><div class="kept"><i data-ui-icon="check-circle"></i><p><b id="done-t"></b><br><span class="ui-small ui-muted" id="done-s"></span></p></div><div class="ui-row"><button class="ui-btn" id="edit">Change</button><button class="ui-btn ui-btn--ghost" id="undo">Undo</button></div></div>
+  </section>
+</div></main>
+<script>
+const $ = (id) => document.getElementById(id);
+document.querySelectorAll('[data-desk]').forEach((el) => { el.innerHTML = '<svg viewBox="0 0 160 110" fill="none" stroke="var(--text-muted)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 42h136v8H12zM34 50v48M126 50v48M22 100h24M114 100h24"/><path d="M58 42V14h44v28M80 42v-6" stroke-width="3"/></svg>'; });
+let kept = null, offline = false;                // kept = { title, coll, when }
+function view(name) { for (const id of ['form', 'done', 'signin']) $(id).hidden = id !== name; }
+function mark() { $('clipword').textContent = kept ? 'Saved' : 'Save'; $('clipbtn').classList.toggle('ui-btn--toggle', !!kept); if (kept) $('clipbtn').setAttribute('aria-pressed', 'true'); else $('clipbtn').removeAttribute('aria-pressed'); }
+function fields() {                               // the same form saves and, later, changes
+  $('before').hidden = $('remove').hidden = !kept;
+  $('save').textContent = kept ? 'Save changes' : 'Save page';
+  if (kept) $('before').textContent = 'You saved this page on ' + kept.when + '.';
+  $('clip-t').textContent = kept ? 'Already in Harrow Street' : 'Save to Harrow Street';
+}
+function open(on, focus = true) { $('clip').hidden = !on; $('clipbtn').setAttribute('aria-expanded', on); if (on && focus) (($('form').hidden) ? $('clip-t') : $('save')).focus(); if (!on && focus) $('clipbtn').focus(); }
+function finish() {
+  const first = !kept; kept = { title: $('ttl').value.trim() || 'northlane.example/desks/sit-stand-160', coll: $('collbox').uiValue || 'Office move', when: '28 December, 2:46 pm' };
+  $('done-t').textContent = (offline ? 'Kept on this computer' : first ? 'Saved to ' + kept.coll : 'Changes saved');
+  $('done-s').textContent = offline ? 'You are offline. It goes to ' + kept.coll + ' when you are back.' : kept.title;
+  $('clip-t').textContent = 'Harrow Street'; $('undo').hidden = !first; view('done'); mark(); ui.settle($('done')); $('edit').focus(); ui.say($('done-t').textContent);
+}
+$('form').onsubmit = (e) => { e.preventDefault(); $('save').setAttribute('aria-busy', 'true'); setTimeout(() => { $('save').removeAttribute('aria-busy'); finish(); }, offline ? 100 : 500); };
+$('clipbtn').onclick = () => { if ($('clip').hidden) { if ($('signin').hidden) { view('form'); fields(); } open(true); } else open(false); };
+$('shut').onclick = () => open(false);
+$('edit').onclick = () => { view('form'); fields(); $('ttl').focus(); };
+function drop(word) { const was = kept; kept = null; mark(); open(false); ui.toast(word, { action: 'Put back', onAction() { kept = was; mark(); } }); }
+$('undo').onclick = () => drop('Not saved'); $('remove').onclick = () => drop('Removed from ' + kept.coll);
+$('dosign').onclick = () => { $('dosign').setAttribute('aria-busy', 'true'); setTimeout(() => { $('dosign').removeAttribute('aria-busy'); finish(); }, 700); };
+$('tagbox').addEventListener('ui:change', () => setTimeout(() => ui.hide($('tagbox').querySelector('.ui-listbox'))));   // the list would cover Save
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented && !$('clip').hidden && !document.querySelector('.ui-listbox:popover-open')) open(false); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; kept = null; offline = s === 'offline'; view('form'); fields(); mark(); open(s !== 'closed', false);
+  if (s === 'signed-out') { view('signin'); }
+  if (s === 'already-saved') { kept = { title: 'Sit-stand desk, 160 cm', coll: 'Office move', when: '14 December' }; mark(); fields(); }
+  if (s === 'saved' || s === 'offline') queueMicrotask(() => { finish(); });
+});
+</script>
+</body>
+</html>

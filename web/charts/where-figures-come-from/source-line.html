@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source line under a chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { max-width: 1024px; margin-inline: auto; padding-block: var(--sp-8); }
+  .src { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-2); margin: 0; padding-top: var(--sp-3); border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+  .src a { padding-block: 3px; } .src b { font-weight: var(--fw-medium); color: var(--text); } .src .warn { display: flex; gap: 6px; flex: 1 0 100%; color: var(--text); font-weight: var(--fw-medium); } .src .warn .ui-icon { flex: none; color: var(--warn); margin-top: 1px; }
+  .main { border: 0; margin: 0; padding: 0; } .main .ui-heading { margin-bottom: var(--sp-3); } .main h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); }
+  .main .src { margin-top: var(--sp-3); font-size: var(--fs-14); line-height: var(--lh-14); }
+  .cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); margin: var(--sp-4) 0 0; padding: 0; list-style: none; } .cases h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-14); }
+  @media (max-width: 760px) { .cases { grid-template-columns: minmax(0, 1fr); } .wrap { padding-block: var(--sp-5); } }
+</style>
+</head>
+<body>
+<main class="ui-page wrap">
+  <section class="main" aria-labelledby="t">
+    <div class="ui-spread" style="margin-bottom: var(--sp-3)"><h1 id="t">Net sales by week, December</h1><button class="ui-btn ui-btn--sm" type="button" id="copy"><i data-ui-icon="copy sm"></i>Copy with source</button></div>
+    <figure class="ui-chart" id="chart"><figcaption class="ui-sr">Net sales by week</figcaption></figure>
+    <p class="src" id="src"></p>
+  </section>
+  <section aria-label="The same line in other cases"><ul class="cases">
+    <li><h2>A source is late</h2><p class="src" data-c="late"></p></li>
+    <li><h2>Partly estimated</h2><p class="src" data-c="estimated"></p></li>
+    <li><h2>From two sources</h2><p class="src" data-c="two-sources"></p></li></ul></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const LINE = {
+  default: { from: 'Shop orders', to: 'Complete to 27 December.', at: 'Updated today, 9:02 am.' },
+  late: { warn: 'Returns are 2 days behind, so the last week will still go down.', from: 'Shop orders', to: 'Returns only to 25 December.', at: 'Updated today, 9:02 am.' },
+  estimated: { warn: 'The last week is an estimate until the marketplace sends its figures.', from: 'Shop orders and our own estimate', to: 'Complete to 20 December.', at: 'Updated today, 9:02 am.' },
+  'two-sources': { from: 'Shop orders (online and store) and marketplace statements', to: 'Both complete to 27 December.', at: 'Updated today, 6:00 am.' },
+};
+const draw = (el, l) => { el.innerHTML = `${l.warn ? `<span class="warn">${ui.icon('alert', 'sm')}<span>${l.warn}</span></span>` : ''}<span><b>Source:</b> ${l.from}. ${l.to} ${l.at}</span><a class="ui-link" href="#how">How we count</a>`; };
+const line = LINE[ui.state] || LINE.default, W = [['1 to 6 Dec', 17420], ['7 to 13 Dec', 22310], ['14 to 20 Dec', 28940], ['21 to 27 Dec', 20490]];
+draw($('#src'), line); $$('[data-c]').forEach((p) => draw(p, LINE[p.dataset.c]));
+ui.chart($('#chart'), { type: 'bar', format: 'money', height: matchMedia('(max-width: 639px)').matches ? 220 : 270, labels: W.map((w) => w[0]), series: [{ name: 'Net sales', values: W.map((w) => w[1]) }] });
+$('#copy').onclick = async () => {
+  const text = ['Week\tNet sales', ...W.map((w) => `${w[0]}\t${w[1].toFixed(2)}`), '', `${line.warn ? `${line.warn} ` : ''}Source: ${line.from}. ${line.to} ${line.at}`].join('\n');
+  try { await navigator.clipboard.writeText(text); ui.toast('4 weeks copied. The source is the last line.', { kind: 'good' }); }
+  catch { ui.toast('Nothing was copied. Your browser does not allow it here.', { kind: 'bad' }); }
+};
+document.addEventListener('click', (e) => { if (e.target.closest('a[href="#how"]')) { e.preventDefault(); ui.toast('This opens the page “How we count”'); } });
+</script>
+</body>
+</html>

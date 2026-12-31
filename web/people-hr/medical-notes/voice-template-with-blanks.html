@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice template with blanks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 64px; display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 22px; text-wrap: pretty; overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-4); min-width: 0; align-content: start; }
+.btns { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.end { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-align: center; padding: 0 var(--sp-4) var(--sp-6); margin: 0; }
+textarea.ui-textarea { field-sizing: content; min-height: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 48px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 760px; padding-bottom: 172px; }
+.rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 112px minmax(0, 1fr) 96px; gap: var(--sp-3); align-items: center; padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--line); min-height: 56px; }
+.row label { font-weight: var(--fw-medium); }
+.row .ui-input { width: 100%; } .row:not(.is-seen):not(.is-now) .ui-input { border-style: dashed; color: var(--text-muted); } .row.is-seen:not(.is-now) .ui-input { border-color: transparent; background: none; }
+.row.is-now { background: var(--wash-accent); } .row.is-now .ui-input { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.row.is-other .ui-input { font-weight: var(--fw-strong); }
+.row .mark { font-size: var(--fs-13); display: flex; align-items: center; gap: 4px; color: var(--text-muted); } .row.is-other .mark { color: var(--warn); font-weight: var(--fw-strong); }
+.text { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-3); } .text .p { line-height: 25px; font-size: var(--fs-16); }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); padding: var(--sp-3) var(--sp-4); z-index: 5; }
+.bar > div { max-width: 696px; margin: 0 auto; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--sp-4); align-items: center; }
+.rec { width: 72px; height: 72px; border: 0; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; cursor: pointer; } .rec .ui-icon { width: 30px; height: 30px; } .rec.is-on { background: var(--bad); color: var(--surface); } .rec:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.say { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
+@media (max-width: 640px) { .wrap { padding-bottom: 196px; } .row { grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); padding: var(--sp-2) var(--sp-2) var(--sp-3); } .row .ui-input { grid-column: 1 / -1; grid-row: 2; } .bar > div { gap: var(--sp-3); } }
+</style>
+</head>
+<body>
+<main class="wrap"><header><h1 class="h1" id="h" tabindex="-1">Examination</h1><p class="quiet">Helen Marchetti, 68. The normal words are filled in. Say only what is different.</p></header>
+  <ol class="rows" id="rows"></ol>
+  <section class="text" id="text" hidden><h2 class="h2" id="th" tabindex="-1"></h2><p class="p" id="tx"></p><div class="btns"><button class="ui-btn ui-btn--primary" id="use">Put into the note</button><button class="ui-btn" id="back">Change something</button></div></section></main>
+<p class="end" style="padding-bottom:168px">Example data, not medical advice. The demo plays a recorded example, it does not use your microphone.</p>
+<div class="bar" id="bar" data-ui-foot><div><button class="rec" id="rec"></button><div><b id="st"></b><div class="say"><button class="ui-btn ui-btn--sm" id="next">“Next field”</button><button class="ui-btn ui-btn--sm" id="rest">“The rest is normal”</button></div></div></div></div>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+const T = [['General', 'comfortable'], ['Temperature', 'no fever'], ['Chest', 'clear on both sides'], ['Heart', 'regular, no murmur'], ['Belly', 'soft, not tender'], ['Wounds', 'three, clean and dry'], ['Legs', 'no swelling']];
+const SCRIPT = ['Next field', 'Next field', 'Next field', 'Next field', '=soft, tender around the top wound', 'Next field', 'The rest is normal'];
+let v = T.map((t) => t[1]), seen = T.map(() => false), now = 0, mode = 'idle', pos = 0, word = 0, tick = 0, hold = 0, live = '', done = S === 'finished';
+if (S === 'one-finding' || done) { v[4] = 'soft, tender around the top wound'; seen = T.map((_, i) => done || i < 5); now = done ? -1 : 5; pos = 5; }
+if (S === 'no-microphone') mode = 'off';
+$('rows').innerHTML = T.map((t, i) => `<li class="row" data-i="${i}"><label for="r${i}">${t[0]}</label><input class="ui-input" id="r${i}" autocomplete="off" value="${esc(v[i])}"><span class="mark" id="m${i}"></span></li>`).join('');
+const same = (i) => v[i].trim().toLowerCase() === T[i][1], inp = (i) => $(`r${i}`);
+function draw() {
+  T.forEach((t, i) => { const r = $('rows').children[i], o = !same(i); r.classList.toggle('is-seen', seen[i]); r.classList.toggle('is-now', i === now); r.classList.toggle('is-other', o && (seen[i] || i === now)); $(`m${i}`).innerHTML = o ? 'Different' : seen[i] ? `${ui.icon('check', 'sm')}Normal` : i === now ? 'Now' : 'Not yet'; });
+  const left = seen.filter((x) => !x).length, on = mode === 'on';
+  $('rec').className = `rec${on ? ' is-on' : ''}`; $('rec').innerHTML = ui.icon(on ? 'stop' : 'mic'); $('rec').setAttribute('aria-label', on ? 'Stop listening' : 'Start dictating');
+  $('st').textContent = live ? `“${live}”` : on ? `Listening: ${T[now]?.[0] ?? ''}` : mode === 'off' ? 'The microphone is switched off. Type, and press Enter for the next.' : `${left} still to confirm`;
+  $('rows').hidden = done; $('text').hidden = !done; $('bar').hidden = done;
+  if (done) { const d = T.filter((_, i) => !same(i)).length; $('th').textContent = d ? `${d} different, ${T.length - d} normal` : 'All normal'; $('tx').innerHTML = T.map((t, i) => `${t[0]}: ${same(i) ? esc(v[i]) : `<b>${esc(v[i])}</b>`}.`).join(' '); }
+}
+function finish() { clearInterval(tick); tick = 0; if (mode === 'on') mode = 'idle'; live = ''; now = -1; done = true; draw(); $('th').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('text')); }
+function next(focus) { if (now < 0) now = 0; if (!v[now].trim()) { ui.write(inp(now), T[now][1]); v[now] = T[now][1]; } seen[now] = true; const n = [...T.keys()].map((i) => (now + 1 + i) % T.length).find((i) => !seen[i]); if (n == null) return finish(); now = n; draw(); $('rows').children[now].scrollIntoView({ block: 'nearest' }); if (focus) { inp(now).focus(); inp(now).select(); } }
+function rest() { const n = seen.filter((x, i) => !x && same(i)).length; seen = seen.map(() => true); finish(); ui.toast(`${n} marked normal by you`, { action: 'Undo', onAction: undo }); }
+let before = null; function undo() { if (!before) return; seen = before.seen; now = before.now; done = false; draw(); inp(now).focus(); }
+function step() { if (window.hf?.paused || hold-- > 0) return; const s = SCRIPT[pos]; if (!s) return stop(); const w = s.replace('=', '').split(' '); word++; live = w.slice(0, word).join(' '); if (s[0] === '=') { v[now] = live; inp(now).value = live; live = ''; } draw(); if (word >= w.length) { word = 0; pos++; hold = 3; setTimeout(() => { if (mode !== 'on') return; live = ''; if (s === 'Next field') next(); else if (s[0] !== '=') { before = { seen: [...seen], now }; rest(); } else draw(); }, 280); } }
+function stop() { clearInterval(tick); tick = 0; mode = 'idle'; live = ''; word = 0; draw(); }
+$('rec').addEventListener('click', () => { if (mode === 'on') return stop(); if (mode === 'off') return ui.toast('Still switched off. Allow it beside the web address.'); const n = seen.findIndex((x) => !x); if (now < 0 || seen[now]) now = n; pos = now < 4 ? now : now === 4 ? 4 : now === 5 ? 6 : 6; mode = 'on'; word = 0; draw(); tick = setInterval(step, 260); });
+$('next').addEventListener('click', () => { word = 0; hold = 3; if (mode === 'on') pos = Math.min(pos + 1, SCRIPT.length - 1); next(mode !== 'on'); if (mode !== 'on' && !done) $('next').focus(); });
+$('rest').addEventListener('click', () => { before = { seen: [...seen], now }; rest(); });
+$('rows').addEventListener('focusin', (e) => { const r = e.target.closest('[data-i]'); if (r) { if (mode === 'on' && Number(r.dataset.i) !== now) stop(); now = Number(r.dataset.i); draw(); } });
+$('rows').addEventListener('click', (e) => { if (e.target.matches('input') && same(now)) e.target.select(); });
+$('rows').addEventListener('input', (e) => { const i = Number(e.target.closest('[data-i]').dataset.i); if (mode === 'on') stop(); v[i] = e.target.value; draw(); });
+$('rows').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); next(true); } if (e.key === 'Tab' && !e.shiftKey && e.target.matches('input') && !seen[now] && v[now].trim() && !same(now)) seen[now] = true; });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mode === 'on') { stop(); $('rec').focus(); } });
+$('back').addEventListener('click', () => { done = false; now = Math.max(0, T.findIndex((_, i) => !same(i))); draw(); inp(now).focus(); inp(now).select(); });
+$('use').addEventListener('click', () => { $('use').className = 'ui-btn ui-btn--done'; $('use').innerHTML = `${ui.icon('check')}In the note`; $('use').setAttribute('aria-disabled', 'true'); $('back').hidden = true; ui.toast('Added to today’s ward round note', { kind: 'good', action: 'Undo', onAction() { $('use').className = 'ui-btn ui-btn--primary'; $('use').textContent = 'Put into the note'; $('use').removeAttribute('aria-disabled'); $('back').hidden = false; $('use').focus(); } }); });
+window.hf?.on?.('voice', (t) => { t = String(t).trim(); if (/^next field/i.test(t)) next(); else if (/rest is normal|accept defaults/i.test(t)) { before = { seen: [...seen], now }; rest(); } else if (now >= 0) { v[now] = t; ui.write(inp(now), t); draw(); } });
+draw();
+if (S === 'listening') { $('rec').click(); }
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bed board: Eastbank Hospital</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; }
+  .pg { width: min(1240px, 100% - 64px); margin-inline: auto; padding: 28px 0 40px; } .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .muted { color: var(--text-muted); }
+  .top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; margin-bottom: 24px; } .top h1 { font-size: 28px; line-height: 34px; letter-spacing: -.018em; font-weight: var(--fw-strong); text-wrap: balance; } .top p { margin-top: 4px; color: var(--text-muted); }
+  .end { margin-top: 28px; font-size: var(--fs-13); color: var(--text-muted); } .red { color: var(--bad); font-weight: var(--fw-strong); } button { font: inherit; }
+  @media (max-width: 860px) { .pg { width: calc(100% - 32px); padding-top: 20px; } } @media (max-width: 640px) { .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 28px; } }
+  .cols { display: grid; grid-template-columns: 288px minmax(0, 1fr); gap: 40px; align-items: start; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .need { position: sticky; top: 16px; } .need ul { margin-top: 10px; border-top: 1px solid var(--line); } .need li { border-bottom: 1px solid var(--line); }
+  .pt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; width: 100%; padding: 12px 10px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; line-height: 20px; } .pt:hover { background: var(--wash-1); } .pt[aria-pressed="true"] { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); border-radius: var(--r-md); } .pt b { overflow-wrap: anywhere; } .pt small { grid-column: 1 / -1; font-size: var(--fs-13); color: var(--text-muted); }
+  .ward + .ward { margin-top: 24px; } .ward .h { display: flex; gap: 12px; align-items: baseline; margin-bottom: 8px; } .rows { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; } .row { display: contents; } .rows > p { grid-column: 1 / -1; } .ward .key { margin-left: auto; font-size: var(--fs-13); }
+  .bed { display: grid; align-content: start; gap: 1px; min-height: 72px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: inherit; text-align: left; cursor: pointer; line-height: 18px; font-size: var(--fs-13); min-width: 0; } .bed:hover { background: var(--wash-1); }
+  .bed .n { font-size: var(--fs-12); color: var(--text-muted); } .bed .w { font-weight: var(--fw-medium); font-size: var(--fs-14); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .bed .s { color: var(--text-muted); }
+  .bed.free { background: color-mix(in oklab, var(--good) 14%, var(--surface)); border-color: var(--good); } .bed.free .w { font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 20px; } .bed.free .n, .bed.free .s { color: var(--text); }
+  .bed.dirty, .bed.clean { background: var(--surface-2); } .bed.held { border: 1px dashed var(--line-field); } .bed.closed { background: none; border-style: dashed; }
+  .bed.off { color: var(--text-muted); border-color: transparent; background: none; } .bed.off .w { font-weight: 400; } .bed.fit { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--wash-accent); } .bed.fit .s { color: var(--text); }
+  .bar { display: none; } .facts dt { color: var(--text-muted); }
+  @media (max-width: 1000px) { .cols { grid-template-columns: 1fr; gap: 28px; } .need { position: static; } }
+  @media (max-width: 640px) { .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); } .top .ui-segment { width: 100%; } .bar:not([hidden]) { display: flex; position: fixed; inset: auto 0 0; z-index: 5; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 16px; background: var(--surface); border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<main class="pg"><div class="top"><div><h1 id="h" aria-live="polite"></h1><p id="sub"></p></div><span class="ui-segment" role="group" aria-label="Show beds" id="seg"><button aria-pressed="true" data-value="all">All beds</button><button aria-pressed="false" data-value="open">Free or cleaning</button><button aria-pressed="false" data-value="today">Leaving today</button></span></div>
+<div id="note"></div>
+<div class="cols"><section class="need" aria-labelledby="nh"><h2 id="nh">Need a bed</h2><ul id="need"></ul></section><section id="wards" aria-label="Beds by ward"></section></div>
+<p class="end">Example data, not medical advice.</p></main>
+<div class="bar" id="bar" data-ui-foot hidden><b id="bar-t"></b><button class="ui-btn" data-k="stop" data-stop>Cancel</button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-labelledby="dlg-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlg-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="dlg-b"></div><div class="ui-dialog__foot" id="dlg-f"></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, ic = (n, s) => ui.icon(n, s);
+const NOW = 640; /* minutes since midnight: 10:40 am */
+const clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`, span = (m) => m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`;
+/* draw again without losing the keyboard's place: every button has a data-k */
+const redraw = (fn) => { const k = document.activeElement?.dataset?.k; fn(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); };
+const W = (id, name, beds) => ({ id, name, beds: beds.map((b, i) => ({ id: `${id}-${i + 1}`, no: i + 1, ward: name, bay: i % 5 === 4 ? 'side' : i < 5 ? 'f' : 'm', mon: b.mon, st: b.st || 'in', who: b[0], out: b[1], ...b })) });
+const o = (st, x = {}) => ({ st, ...x }), p = (who, out, x) => ({ st: 'in', who, out, ...x });
+const wards = [
+  W('4E', '4 East, medical', [p('Ingrid Falkenrath', 'today, 2:00 pm'), p('Ruth Castellano', 'Wed 30 Dec'), o('free'), p('Margaret Wu', 'Thu 31 Dec'), p('Oluwaseun Adebayo-Smith', 'no date yet'), p('Walter Okonkwo-Hale', 'Tue 29 Dec', { mon: 1 }), p('Dmitri Sorokin', 'today, 4:00 pm', { mon: 1 }), o('clean', { ready: 670, mon: 1 }), p('Ioannis Papadimitriou', 'no date yet', { mon: 1 }), o('dirty', { since: 600 })]),
+  W('4W', '4 West, surgical', [p('Fatima El-Amin', 'today, noon'), p('Leilani Kealoha', 'Tue 29 Dec'), p('Susannah Birch', 'Tue 29 Dec'), o('clean', { ready: 660 }), p('Greta Lindqvist', 'Thu 31 Dec'), o('free'), p('Marcus Tran', 'today, 3:00 pm'), p('Christopher Vandenberg-Oyelowo', 'Wed 30 Dec'), p('Yusuf Karaca', 'Tue 29 Dec'), p('Piotr Zielinski', 'Fri 1 Jan')]),
+  W('5E', '5 East, heart and lungs', [p('Dorothy Achterberg', 'Wed 30 Dec', { mon: 1 }), p('Mei-Lin Zhao', 'today, 5:00 pm', { mon: 1 }), p('Agnes Whitlam', 'no date yet', { mon: 1 }), p('Rosa Delgado', 'Tue 29 Dec', { mon: 1 }), p('Hyacinth Boateng', 'Wed 30 Dec', { mon: 1 }), p('Tomasz Nowak', 'Tue 29 Dec', { mon: 1 }), o('free', { mon: 1 }), p('Alan Fairweather', 'Thu 31 Dec', { mon: 1 }), p('Bruno Castelli', 'Wed 30 Dec', { mon: 1 }), o('closed', { why: 'Repair until Tue' })])];
+let need = [{ id: 'hw', name: 'Harold Whitcombe', age: 81, sex: 'm', why: 'Pneumonia', from: 'Emergency', wait: 200 }, { id: 'bo', name: 'Beryl Oduya', age: 78, sex: 'f', why: 'Flu', from: 'Emergency', wait: 130, side: 1 }, { id: 'em', name: 'Etienne Marchetti-Dubois', age: 67, sex: 'm', why: 'Heart failure', from: 'Emergency', wait: 100, mon: 1 }, { id: 'nr', name: 'Nadia Rahimi', age: 34, sex: 'f', why: 'Appendix out', from: 'Theatre 3', wait: 50 }];
+const beds = () => wards.flatMap((w) => w.beds), bed = (id) => beds().find((b) => b.id === id); let sel = null, show = 'all', offline = false;
+const needs = (q) => q.side ? 'Side room' : `${q.sex === 'f' ? 'Women’s' : 'Men’s'} bay${q.mon ? ', heart monitor' : ''}`, open = (b) => ['free', 'clean', 'dirty'].includes(b.st), fits = (q, b) => open(b) && (q.side ? b.bay === 'side' : (b.bay === q.sex || b.bay === 'side')) && (!q.mon || b.mon);
+const label = (b) => ({ in: [b.who, /^no/.test(b.out) ? 'No date yet' : `Leaves ${b.out}`], free: ['Free', b.mon ? 'Heart monitor' : ''], clean: ['Cleaning', `Ready ${clock(b.ready || 670)}`], dirty: ['To clean', `Empty since ${clock(b.since || NOW)}`], held: ['Held', `for ${b.for?.name}${b.then === 'clean' ? `, ready ${clock(b.ready)}` : b.then === 'dirty' ? ', not clean yet' : ''}`], closed: ['Closed', b.why] })[b.st];
+const bn = (b) => `${b.ward.split(',')[0]}, bed ${b.no}`;
+function draw() {
+  const free = beds().filter((b) => b.st === 'free').length, q = need.find((n) => n.id === sel);
+  $('#h').textContent = q ? `Choose a bed for ${q.name}` : `${free || 'No'} ${free === 1 ? 'bed' : 'beds'} free, ${need.length ? `${need.length} ${need.length === 1 ? 'patient needs' : 'patients need'} one` : 'nobody waiting'}`;
+  const nx = beds().filter((b) => b.st === 'clean').sort((a, b) => a.ready - b.ready)[0];
+  $('#sub').textContent = q ? ((a) => `${needs(q)}. ${a.length || 'No'} ${a.length === 1 ? 'bed fits' : 'beds fit'}, ${a.filter((b) => b.st === 'free').length || 'none'} free now.`)(beds().filter((b) => fits(q, b))) : nx ? `The next one is ready at ${clock(nx.ready)}: ${bn(nx)}` : `Eastbank Hospital, ${clock(NOW)}`;
+  $('#need').innerHTML = need.map((n) => `<li><button class="pt" data-k="p${n.id}" data-pt="${n.id}" aria-pressed="${n.id === sel}"><b>${esc(n.name)}</b><span class="num ${n.wait >= 180 ? 'red' : 'muted'}">${span(n.wait)}</span><small>${n.age}, ${n.why}, from ${n.from}</small><small>${needs(n)}</small></button></li>`).join('') || '<li class="muted" style="padding:14px 10px">Nobody is waiting for a bed.</li>';
+  $('#wards').innerHTML = wards.map((w) => { const keep = (b) => q ? true : show === 'open' ? open(b) || b.st === 'held' : show === 'today' ? b.st === 'in' && /^today/.test(b.out) : true, f = w.beds.filter((b) => b.st === 'free').length;
+    const tile = (b) => { const [a, s] = label(b), ok = q && fits(q, b); return `<li style="display:grid"><button class="bed ${q ? ok ? 'fit' : 'off' : b.st}" data-k="${b.id}" data-bed="${b.id}" ${q && !ok ? 'aria-disabled="true"' : ''}><span class="n">${b.no}${b.bay === 'side' ? ', side room' : ''}</span><span class="w" title="${esc(a)}">${esc(a)}</span><span class="s">${esc(s)}</span></button></li>`; };
+    const rows = show === 'all' || q ? [['Women', w.beds.slice(0, 5)], ['Men', w.beds.slice(5)]] : [['Beds', w.beds.filter(keep)]];
+    return `<section class="ward"><div class="h"><h2>${w.name}</h2><span class="muted">${f ? `${f} free` : 'full'}</span>${rows.length > 1 ? '<span class="muted key">1 to 4 women, 6 to 9 men</span>' : ''}</div><div class="rows">${rows.map(([l, bs]) => bs.length ? `<ul class="row" aria-label="${l}">${bs.map(tile).join('')}</ul>` : '<p class="muted">None</p>').join('')}</div></section>`; }).join('');
+  $('#bar').hidden = !q; if (q) $('#bar-t').textContent = q.name; $('#note').innerHTML = offline ? `<div class="ui-alert ui-alert--warn" style="margin-bottom:20px">${ic('offline')}<div class="ui-alert__body"><p class="ui-alert__title">No connection since 10:21 am</p><p>Beds may have changed. Call the ward before you send somebody.</p></div></div>` : '';
+}
+const go = () => redraw(draw);
+function put(q, b) { const was = { ...b }, list = [...need]; Object.assign(b, { then: b.st, st: 'held', for: q }); need = need.filter((n) => n !== q); sel = null; go();
+  ui.toast(`${bn(b)} is held for ${q.name}. ${b.ward.split(',')[0]} knows.`, { action: 'Undo', onAction() { Object.assign(b, was); need = list; go(); } }); (($('[data-pt]') || $('#h'))).focus?.(); }
+const D = $('#dlg'); let cur = null;
+function sheet(b) { cur = b; const [a, s] = label(b); $('#dlg-t').textContent = bn(b);
+  const fit = need.filter((n) => fits(n, b)), act = { in: [['left', 'Has left', 1]], dirty: [['start', 'Start cleaning', 1]], clean: [['ready', 'Bed is clean', 1]], held: [['arrived', 'Has arrived', 1], ['release', 'Give the bed up']], free: [['close', 'Close bed']], closed: [['reopen', 'Open again', 1]] }[b.st];
+  $('#dlg-b').innerHTML = `<dl class="ui-dl ui-dl--rows"><div><dt>Now</dt><dd>${esc(a)}${b.st === 'held' ? ' ' + esc(s) : ''}</dd></div>${s && b.st !== 'held' ? `<div><dt>${b.st === 'in' ? 'Expected to leave' : 'More'}</dt><dd>${esc(b.st === 'in' ? b.out : s)}</dd></div>` : ''}<div><dt>Kind</dt><dd>${b.bay === 'side' ? 'Side room' : b.bay === 'f' ? 'Women’s bay' : 'Men’s bay'}${b.mon ? ', heart monitor' : ''}</dd></div></dl>${open(b) ? `<h3 style="margin:20px 0 8px;font-size:14px">Who could have it</h3><ul class="ui-list">${fit.map((n) => `<li><button class="ui-list__row" data-give="${n.id}" style="width:100%;text-align:left"><span class="ui-two"><span>${esc(n.name)}</span><small>${n.why}, waiting ${span(n.wait)}</small></span><span class="ui-list__end">Hold</span></button></li>`).join('') || '<li class="muted">Nobody waiting fits this bed.</li>'}</ul>` : ''}`;
+  $('#dlg-f').innerHTML = act.map(([k, t, m]) => `<button class="ui-btn ${m ? 'ui-btn--primary' : ''}" data-act="${k}">${t}</button>`).join(''); ui.enhance($('#dlg-b')); ui.open('dlg'); }
+document.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; const { pt, bed: bi, act, give } = t.dataset;
+  if (pt) { sel = sel === pt ? null : pt; go(); if (sel && innerWidth <= 1000) $('.bed.fit')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  if ('stop' in t.dataset) { sel = null; go(); }
+  if (bi) { const b = bed(bi), q = need.find((n) => n.id === sel); if (!q) return sheet(b); if (fits(q, b)) return put(q, b); ui.toast(b.st === 'in' ? `${b.who} is in this bed` : !open(b) ? 'This bed cannot be used' : `${q.name} needs: ${needs(q).toLowerCase()}`); }
+  if (give) { const n = need.find((x) => x.id === give); ui.close('dlg'); put(n, cur); }
+  if (act) { const b = cur, was = { ...b }, name = b.who || b.for?.name; let say = '', back = null;
+    if (act === 'left') { Object.assign(b, { st: 'dirty', since: NOW, who: '', out: '' }); say = `${name} has left. Cleaning is told.`; }
+    if (act === 'start') { Object.assign(b, { st: 'clean', ready: NOW + 30 }); say = `Cleaning ${bn(b)}, ready about ${clock(NOW + 30)}`; }
+    if (act === 'ready') { b.st = 'free'; say = `${bn(b)} is free`; }
+    if (act === 'arrived') { Object.assign(b, { st: 'in', who: name, out: 'no date yet' }); say = `${name} is in ${bn(b)}`; }
+    if (act === 'release') { back = b.for; b.st = b.then || 'free'; need = [...need, back].sort((x, y) => y.wait - x.wait); say = `${name} is waiting again`; }
+    if (act === 'close') { Object.assign(b, { st: 'closed', why: 'Closed today' }); say = `${bn(b)} is closed`; } if (act === 'reopen') { b.st = 'free'; say = `${bn(b)} is free`; }
+    ui.close('dlg'); go(); ui.toast(say, { action: 'Undo', onAction() { Object.assign(b, was); if (back) need = need.filter((n) => n !== back); go(); } }); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sel && !D.open) { const k = sel; sel = null; draw(); $(`[data-pt="${k}"]`)?.focus(); } });
+$('#seg').addEventListener('ui:change', (e) => { show = e.detail.value; draw(); });
+if (ui.state === 'choosing-a-bed') sel = 'hw'; if (ui.state === 'no-beds-free') for (const b of beds()) if (b.st === 'free') Object.assign(b, p(['Joan Pettifer', 'Karim Haddad', 'Leopold Brandt'][wards.findIndex((w) => w.beds.includes(b))], 'Wed 30 Dec')); if (ui.state === 'offline') offline = true;
+draw();
+</script>
+</body>
+</html>

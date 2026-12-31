@@ -78,3 +78,4 @@ The same order in one column. The two words that get mixed up stand below each o
 - [A to Z glossary](https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages/a-to-z-glossary.md): All terms on one page under their letter, with letters at the top to jump.
 - [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
 - [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
+- Alternative to [Metric definition page](https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from/metric-page.md) in Where the figures come from: One page per figure: its sum, what counts, who decides, and every change of the rule.

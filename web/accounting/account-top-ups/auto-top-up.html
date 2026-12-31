@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto top-up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 920px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) 72px; box-sizing: border-box; }
+main > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; margin-top: var(--sp-6); }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.big { font-size: 44px; line-height: 52px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.say { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.warn { color: var(--warn); } .bad { color: var(--bad); }
+.foot { margin-top: var(--sp-8); }
+.done { display: grid; gap: var(--sp-3); justify-items: start; max-width: 520px; } .done > .ui-icon { width: 32px; height: 32px; color: var(--good); }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) 72px; } .two { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); }
+.rule { display: grid; gap: var(--sp-5); } .chart { width: 100%; height: auto; display: block; overflow: visible; } .chart .l { fill: none; stroke: var(--primary); stroke-width: 2.5; stroke-linejoin: round; } .chart .t { stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 5 5; } .chart .d { fill: var(--surface); stroke: var(--primary); stroke-width: 2.5; } .chart text { fill: var(--text-muted); font: 13px var(--font-ui); } .chart .up { fill: var(--text); font-weight: 600; }
+.off .two { display: none; }
+</style>
+</head>
+<body>
+<main id="m"><div class="head"><div><h1 class="h1" id="t">Auto top-up</h1><p class="quiet" id="bal">Balance $12.40</p></div><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="on" aria-labelledby="t" checked></div>
+  <div class="ui-alert ui-alert--bad" id="paused" hidden style="margin-top:16px"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="p-t"></p><p id="p-b"></p></div><button class="ui-btn ui-btn--sm" id="fix"></button></div>
+  <p id="offtext" hidden style="margin-top:16px;max-width:520px">Nothing is added by itself. When the balance is used up, payments are declined.</p>
+  <div class="two"><form class="rule" id="f" novalidate>
+      <div class="ui-field"><label class="ui-label" for="low">When the balance falls below</label><div class="ui-control ui-control--xl"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="low" inputmode="decimal" value="10" aria-describedby="low-e"></div><p class="ui-error" id="low-e" hidden></p></div>
+      <div class="ui-field"><label class="ui-label" for="add">Add</label><div class="ui-control ui-control--xl"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="add" inputmode="decimal" value="50" aria-describedby="add-e"></div><p class="ui-error" id="add-e" hidden></p></div>
+      <div class="ui-field"><label class="ui-label" for="cap">Stop after, each month</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="cap" inputmode="decimal" value="200" aria-describedby="cap-e"></div><p class="ui-error" id="cap-e" hidden></p></div>
+      <div class="ui-field"><label class="ui-label" for="from">From</label><span class="ui-select"><select id="from"><option>Card ending 4471</option><option>Bank account ending 208</option></select></span></div>
+      <button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Save</button></form>
+    <section><p class="say" id="say" aria-live="polite"></p><p class="quiet" style="margin:4px 0 16px">If you spend as in December, about $6 a day</p><svg class="chart" id="ch" viewBox="0 0 400 230" role="img"></svg></section></div></main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), M = ui.money, D = ui.date, st = ui.state;
+const M0 = (n) => M(n).replace('.00', ''), cents = (n) => Math.round(n * 100) / 100;
+const amount = (t) => { const s = String(t).replace(/[$,\s]/g, ''); return /^\d+(\.\d{1,2})?$/.test(s) ? Number(s) : null; };
+const day = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+/* words change only when they are different: a button redrawn between press and release loses its click */
+const put = (id, t) => { const e = $(id); if (e.textContent !== t) e.textContent = t; };
+const fault = (id, t) => { $(`${id}-e`).hidden = !t; $(`${id}-e`).textContent = t || ''; if (t) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid'); return !t; };
+/* the two accounts */
+const BALANCE = 12.4, CARD = { owed: 1240, min: 37.2, rate: .199, due: D.fromIso('2027-01-14'), bank: 2418.6 };
+/* what is left grows by a twelfth of the yearly rate each month; the smallest payment is 3 percent, at least $25 */
+function payoff(pay, falling) { let left = CARD.owed, months = 0, cost = 0; while (left > .005 && months < 600) { if (months) { const i = left * CARD.rate / 12; left += i; cost += i; } left -= Math.min(left, falling ? Math.max(25, left * .03) : pay); months++; } return { months, cost: cents(cost) }; }
+const long = (m) => { if (m < 24) return `${m} month${m === 1 ? '' : 's'}`; const y = Math.round(m / 12); return `about ${y} years`; };
+const nextInterest = (pay) => cents(Math.max(0, CARD.owed - pay) * CARD.rate / 12);
+/* ---- this option ---- */
+const F = ['low', 'add', 'cap'], DAY = 6; let halt = st === 'paused', saved = { low: '10', add: '50', cap: '200', from: 'Card ending 4471', on: true };
+const rule = { low: (v) => v === null ? 'Write an amount, such as 10' : v < 5 || v > 200 ? 'Between $5 and $200' : '', add: (v) => v === null ? 'Write an amount, such as 50' : v < 10 || v > 500 ? 'Between $10 and $500' : '', cap: (v) => v === null ? 'Write an amount, such as 200' : v < (amount($('add').value) || 0) ? 'At least as much as one top-up' : '' };
+const val = () => Object.fromEntries(F.map((k) => [k, amount($(k).value)])), good = () => F.every((k) => !rule[k](val()[k]));
+function chart(v) { const pts = [[0, BALANCE]], ups = []; let b = BALANCE, used = 0, stop = null; for (let d = 0; d <= 30; d++) { if (d) { b = Math.max(0, b - DAY); pts.push([d, b]); } if (b < v.low) { while (b < v.low && used + v.add <= (halt ? 0 : v.cap)) { used += v.add; b += v.add; ups.push([d, b]); pts.push([d, b]); } if (b < v.low && stop === null) stop = d; } }
+  const top = Math.max(...pts.map((p) => p[1]), v.low) * 1.15, x = (d) => 4 + d / 30 * 392, y = (n) => 196 - n / top * 176;
+  $('ch').innerHTML = `<line class="t" x1="4" x2="396" y1="${y(v.low)}" y2="${y(v.low)}"/><path class="l" d="M${pts.map((p) => `${x(p[0]).toFixed(1)} ${y(p[1]).toFixed(1)}`).join('L')}"/>${ups.map((p) => `<circle class="d" cx="${x(p[0])}" cy="${y(p[1])}" r="4.5"/>`).join('')}<text class="up" x="${Math.min(330, x(ups[0] ? ups[0][0] : 0) + 10)}" y="${ups[0] ? y(ups[0][1]) - 6 : 14}">${ups[0] ? `+${M0(v.add)}` : ''}</text><text x="4" y="222">Today</text><text x="396" y="222" text-anchor="end">In 30 days</text>`;
+  $('ch').setAttribute('aria-label', `Balance over 30 days with ${ups.length} top-ups of ${M0(v.add)}`); return { n: ups.length, used, stop, zero: (pts.find((p) => p[1] <= 0) || [30])[0] }; }
+function draw() { const v = val(); if (good()) { const r = chart(v); put('say', halt ? `The balance is empty in ${r.zero} days` : r.stop !== null ? `${M0(r.used)} is used up after ${r.stop} days` : `About ${M0(r.used)} a month, ${r.n === 1 ? 'one top-up' : `in ${r.n} top-ups`}`); $('say').classList.toggle('warn', halt || r.stop !== null); }
+  const same = F.every((k) => amount($(k).value) === amount(saved[k])) && $('from').value === saved.from; $('save').disabled = same; put('save', same ? 'Saved' : 'Save'); }
+for (const k of F) { $(k).addEventListener('input', () => { if (!rule[k](val()[k])) fault(k, ''); draw(); }); $(k).addEventListener('blur', () => fault(k, rule[k](val()[k]))); }
+$('from').addEventListener('change', () => { if (st === 'paused') halt = $('from').value === saved.from && !$('paused').hidden; draw(); });
+$('f').addEventListener('submit', (e) => { e.preventDefault(); const bad = F.filter((k) => !fault(k, rule[k](val()[k]))); if (bad.length) return $(bad[0]).focus(); const old = saved; halt = false; saved = { ...Object.fromEntries(F.map((k) => [k, $(k).value])), from: $('from').value, on: true }; $('paused').hidden = true; draw(); ui.toast(`Below ${M0(val().low)}, we add ${M0(val().add)}`, { action: 'Undo', onAction() { saved = old; for (const k of F) { $(k).value = old[k]; fault(k, ''); } $('from').value = old.from; draw(); } }); });
+function power(on, say) { $('on').checked = on; $('m').classList.toggle('off', !on); $('offtext').hidden = on; if (!on) $('paused').hidden = true; if (say) ui.toast(on ? 'Auto top-up is on' : 'Auto top-up is off', { action: 'Undo', onAction() { power(!on); } }); }
+$('on').addEventListener('change', () => power($('on').checked, true));
+$('fix').addEventListener('click', () => { if (st === 'paused') { $('from').value = 'Bank account ending 208'; halt = false; draw(); $('save').focus(); } else { $('cap').focus(); $('cap').select(); } });
+if (st === 'off') power(false);
+if (st === 'paused') { $('paused').hidden = false; $('p-t').textContent = 'Your card was declined on 26 December'; $('p-b').textContent = 'Nothing is added until you choose another way to pay.'; $('fix').textContent = 'Use the bank account'; }
+if (st === 'limit-reached') { $('paused').hidden = false; $('p-t').textContent = 'This month’s $200 is used up'; $('p-b').textContent = 'It starts again on 1 January.'; $('fix').textContent = 'Raise the limit'; }
+draw();
+</script>
+</body>
+</html>

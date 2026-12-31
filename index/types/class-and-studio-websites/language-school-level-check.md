@@ -78,3 +78,4 @@ Question first, result directly below it. The switch takes the full width. Teach
 
 - [Course fit check](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-sales-pages/tick-what-you-can-do.md) in Course sales pages: Tick what you can already do and see which weeks are new to you, or a course that fits better.
 - [Courses that fit your week](https://mj1618.github.io/handfeel-ux-atlas/index/types/class-and-studio-websites/classes-that-fit-your-week.md): Mark when you are free. Only courses where every lesson fits are shown, then the near misses.
+- [Tutor website by subject and year](https://mj1618.github.io/handfeel-ux-atlas/index/types/coach-and-therapist-websites/tutor-website.md) in Coach, therapist and tutor websites: “I need help with maths in year 9”: one tutor, one result and three trial lesson times.

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Render on another computer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.pic { display: block; width: 100%; height: auto; }
+.pic text { font-family: var(--font-ui); font-weight: 700; letter-spacing: -.02em; }
+.end { padding-top: var(--sp-4); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 880px; }
+.film { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--sp-6); align-items: center; }
+.where { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); }
+.pick { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-4); align-items: center; padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; }
+.pick:has(:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--wash-accent); }
+.pick:has(:disabled) { cursor: default; background: var(--surface-2); border-color: var(--line); }
+.pick:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pick .t { text-align: right; } .pick .t b { display: block; font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; } .pick .t small { color: var(--text-muted); font-size: var(--fs-13); }
+.pick .miss { grid-column: 2 / -1; }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; margin: 0; }
+.stack { display: grid; gap: var(--sp-3); }
+@media (max-width: 640px) { .film { grid-template-columns: 112px minmax(0, 1fr); gap: var(--sp-4); } .film.is-run { grid-template-columns: minmax(0, 1fr); } .pick { grid-template-columns: 24px minmax(0, 1fr); padding: var(--sp-4); } .pick .t { grid-column: 2; text-align: left; display: flex; align-items: baseline; gap: var(--sp-2); flex-wrap: wrap; } .pick .miss { grid-column: 2; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="view"></main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const INK = { wall: 'oklch(0.93 0.028 85)', floor: 'oklch(0.84 0.045 72)', seat: 'oklch(0.57 0.115 45)', deep: 'oklch(0.48 0.105 42)', wood: 'oklch(0.4 0.05 55)', brass: 'oklch(0.66 0.09 82)', shade: 'oklch(0.98 0.03 95)', text: 'oklch(0.29 0.04 45)', leaf: 'oklch(0.5 0.08 150)', badge: 'oklch(0.36 0.065 160)', pale: 'oklch(0.98 0.01 90)' };
+/* each thing is drawn in its own box: chair 400 x 400, lamp 200 x 560, table 260 x 340, badge 260 x 260 */
+const THINGS = {
+  chair: `<path d="M98 290l-18 92M302 290l18 92" stroke="${INK.wood}" stroke-width="16" stroke-linecap="round"/><rect x="66" y="26" width="268" height="260" rx="84" fill="${INK.deep}"/><path d="M200 60v130M140 78v112M260 78v112" stroke="${INK.seat}" stroke-width="5" stroke-linecap="round"/><rect x="62" y="262" width="276" height="52" rx="20" fill="${INK.deep}"/><rect x="84" y="196" width="232" height="82" rx="32" fill="${INK.seat}"/><rect x="26" y="150" width="78" height="160" rx="36" fill="${INK.seat}"/><rect x="296" y="150" width="78" height="160" rx="36" fill="${INK.seat}"/>`,
+  lamp: `<path d="M100 130v410" stroke="${INK.brass}" stroke-width="10"/><ellipse cx="100" cy="544" rx="58" ry="12" fill="${INK.wood}"/><path d="M58 14h84l46 132H12z" fill="${INK.shade}" stroke="${INK.brass}" stroke-width="6" stroke-linejoin="round"/>`,
+  table: `<path d="M130 190v136M130 320l-62 12M130 320l62 12" stroke="${INK.wood}" stroke-width="12" stroke-linecap="round"/><rect x="18" y="176" width="224" height="20" rx="10" fill="${INK.wood}"/><path d="M96 126h68l-10 50h-48z" fill="${INK.pale}"/><path d="M130 128c-6-50-40-70-66-72 0 40 24 66 66 72zM130 128c2-60 30-92 62-104 8 50-16 90-62 104zM130 128c-14-44-12-86 4-116 18 34 18 80-4 116z" fill="${INK.leaf}"/>`,
+  badge: `<circle cx="130" cy="130" r="122" fill="${INK.badge}"/><text x="130" y="140" text-anchor="middle" font-size="84" fill="${INK.pale}">30%</text><text x="130" y="186" text-anchor="middle" font-size="42" fill="${INK.pale}">off</text>`
+};
+const put = (name, x, y, k) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(4)})">${THINGS[name]}</g>`;
+/* the January sale design at any size: headline and chair find their place by the shape. move = where a person dragged the chair, in parts of the width and height */
+function design(w, h, move = {}) {
+  const r = w / h, dx = (move.x || 0) * w, dy = (move.y || 0) * h, z = move.z || 1;
+  let fs, tx, ty, cs, cx, base;
+  if (r > 1.25) { fs = Math.min(w * .1, h * .25); tx = w * .07; ty = h * .5 - fs * .55; cs = h * .8; cx = w * (r > 2.6 ? .74 : .7); base = h * .92; }
+  else if (r > .9) { fs = w * .15; tx = w * .08; ty = h * .19; cs = w * .52; cx = w * .62; base = h * .94; }
+  else { fs = w * .185; tx = w * .09; ty = h * (r < .65 ? .25 : .19); cs = w * (r < .65 ? .7 : .6); cx = w * .54; base = h * (r < .65 ? .8 : .93); }
+  const k = cs / 400 * z, floor = base - cs * .16;
+  return `<rect width="${w}" height="${h}" fill="${INK.wall}"/><rect y="${floor.toFixed(1)}" width="${w}" height="${(h - floor).toFixed(1)}" fill="${INK.floor}"/>${put('lamp', cx + cs * .3 + dx, base - cs * 1.13 * z + dy - cs * .06, k * .82)}${put('chair', cx - 200 * k + dx, base - 390 * k + dy, k)}<g fill="${INK.text}" font-size="${fs.toFixed(1)}"><text x="${tx}" y="${ty.toFixed(1)}">January</text><text x="${tx}" y="${(ty + fs * .95).toFixed(1)}">sale</text><text x="${tx}" y="${(ty + fs * 1.5).toFixed(1)}" font-size="${(fs * (r < .9 ? .21 : .25)).toFixed(1)}" style="font-weight:600;letter-spacing:0">Up to 30% off chairs and lamps</text></g>`;
+}
+const picture = (w, h, move, label) => `<svg class="pic" viewBox="0 0 ${w} ${h}" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${design(w, h, move)}</svg>`;
+/* the first picture of each film, for the two render options */
+function film(name, w, h) {
+  if (name.startsWith('January')) return design(w, h);
+  const k = Math.min(w / 1000, h / 640), x = w / 2, y = h * .92, tour = name.startsWith('Showroom');
+  return `<rect width="${w}" height="${h}" fill="${tour ? INK.floor : INK.pale}"/><rect y="${h * .76}" width="${w}" height="${h * .24}" fill="${tour ? INK.wood : INK.wall}"/>` + (tour ? put('lamp', x - 330 * k, y - 550 * k, k) + put('table', x - 120 * k, y - 330 * k, k) + put('chair', x + 80 * k, y - 330 * k, k * .85) : put('chair', x - 220 * k, y - 480 * k, k * 1.2));
+}
+const weight = (kb) => kb >= 1000 ? (kb / 1000).toFixed(1) + ' MB' : Math.round(kb) + ' KB';
+const files = (n) => n === 1 ? '1 file' : n + ' files';
+
+/* ---- this option ---- */
+const FILM = { name: 'January sale film', spec: 'Wide, 4K, 920 MB' };
+const PLACES = [
+  { id: 'here', name: 'This computer', say: 'Slows your work down until it is done', min: 38, cost: 'Free' },
+  { id: 'studio', name: 'Studio computer', say: 'Finishes 1 film first. Your computer stays free', min: 14, cost: 'Free' },
+  { id: 'cloud', name: 'Render service online', say: 'Uploads 1.4 GB first. Your computer stays free', min: 9, cost: '$3.60' }
+];
+const S = ui.state; let on = 'studio', view = 'choose', pct = 0, copy = S === 'files-missing', off = S === 'computer-off', timer = 0;
+if (off) on = 'cloud'; if (S === 'rendering') { view = 'run'; pct = 34; } if (S === 'lost-connection') { view = 'lost'; pct = 34; } if (S === 'ready') view = 'done';
+const place = () => PLACES.find((p) => p.id === on), clock = (min) => { const t = 9 * 60 + 40 + min; return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')} am`; };
+const pic = () => picture(1600, 900, {}, 'First picture of the January sale film');
+function draw() {
+  const p = place(), V = $('#view');
+  if (view === 'choose') V.innerHTML = `<div class="film">${pic()}<div class="ui-two ui-two--wrap"><h1 class="h1" id="t" tabindex="-1">Where should we make the film?</h1><span class="quiet">${FILM.name}. ${FILM.spec}</span></div></div>
+    <div class="where" role="radiogroup" aria-label="Where to make the film">${PLACES.map((q) => { const dead = off && q.id === 'studio', miss = copy && q.id === 'studio'; return `<label class="pick"><input class="ui-radio" type="radio" name="p" value="${q.id}"${q.id === on ? ' checked' : ''}${dead ? ' disabled' : ''}><span class="ui-two ui-two--wrap"><b>${q.name}</b><small>${dead ? 'Switched off since Thursday 24 December' : q.say}</small></span>${dead ? '' : `<span class="t"><b>${clock(q.min)}</b><small>ready in ${q.min} min, ${q.cost === 'Free' ? 'free' : q.cost}</small></span>`}${miss ? '<span class="miss quiet">2 of 31 files are only on your computer. We copy them first, about 2 min.</span>' : ''}</label>`; }).join('')}</div>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div>`;
+  if (view === 'run') V.innerHTML = `<div class="film is-run">${pic()}<div class="stack"><p class="big" id="pct">${pct}%</p><div class="ui-two ui-two--wrap"><h1 class="h2" id="t" tabindex="-1">Being made on ${on === 'cloud' ? 'the render service' : on === 'here' ? 'this computer' : 'the studio computer'}</h1><small id="eta"></small></div><progress class="ui-progress ui-progress--thick" id="bar" max="100" value="${pct}" aria-label="Film being made"></progress><p class="quiet">${on === 'here' ? 'Keep this computer on.' : 'You can close this window or switch your computer off.'}</p><div><button class="ui-btn" id="stop">Cancel</button></div></div></div>`;
+  if (view === 'lost') V.innerHTML = `<div class="film is-run">${pic()}<div class="stack"><h1 class="h1" id="t" tabindex="-1">The studio computer does not answer</h1><p class="quiet">It was at ${pct}% at 9:51 am. It may still be working: we look again every minute.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="else">Make it somewhere else</button><button class="ui-btn" id="again">Look again now</button></div></div></div>`;
+  if (view === 'done') V.innerHTML = `<div class="film is-run">${pic()}<div class="stack"><h1 class="h1" id="t" tabindex="-1">Your film is ready</h1><p class="quiet">${FILM.name}. ${FILM.spec}. Made on ${on === 'cloud' ? 'the render service for $3.60' : on === 'here' ? 'this computer' : 'the studio computer'}.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="get"><i data-ui-icon="download"></i>Download</button><button class="ui-btn" id="new">Make another</button></div></div></div>`;
+  say();
+}
+function say() { const p = place(); if ($('#go')) $('#go').textContent = on === 'here' ? 'Make it here' : on === 'cloud' ? 'Send it and pay $3.60' : 'Send to the studio computer'; if ($('#eta')) $('#eta').textContent = `Ready about ${clock(p.min)}`; }
+function go(v) { view = v; draw(); $('#t').focus(); clearInterval(timer); if (v === 'run') timer = setInterval(() => { if (hf.paused) return; pct = Math.min(100, pct + 2); $('#pct').textContent = pct + '%'; $('#bar').value = pct; if (pct === 100) go('done'); }, 600); }
+$('#view').addEventListener('change', (e) => { if (e.target.name === 'p') { on = e.target.value; say(); } });
+$('#view').addEventListener('click', (e) => {
+  const id = e.target.closest('button')?.id;
+  if (id === 'go') { const b = $('#go'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { pct = 0; go('run'); }, 800); }
+  if (id === 'stop') { const was = pct; go('choose'); ui.toast('Cancelled', { action: 'Undo', onAction() { pct = was; go('run'); } }); }
+  if (id === 'else') { off = true; on = 'cloud'; go('choose'); }
+  if (id === 'again') { const b = $('#again'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { pct = 58; go('run'); ui.toast('It answers again, and is at 58%', { kind: 'good' }); }, 1000); }
+  if (id === 'get') ui.toast('Film saved to Downloads', { kind: 'good' });
+  if (id === 'new') { pct = 0; go('choose'); }
+});
+draw(); if (view === 'run') { clearInterval(timer); timer = setInterval(() => { if (hf.paused) return; pct = Math.min(100, pct + 1); $('#pct').textContent = pct + '%'; $('#bar').value = pct; if (pct === 100) go('done'); }, 1200); }
+</script>
+</body>
+</html>

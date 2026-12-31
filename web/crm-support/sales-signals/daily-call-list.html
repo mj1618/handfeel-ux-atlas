@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily call list with reasons</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.panes { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+.panes > * { min-width: 0; }
+.calls { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.calls button { display: grid; gap: 1px; width: 100%; padding: var(--sp-3); border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.calls button:hover { background: var(--wash-1); } .calls button[aria-current="true"] { background: var(--wash-accent); }
+.calls b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .calls small { color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; }
+.doneh { margin: var(--sp-6) 0 var(--sp-2); }
+.now { display: grid; gap: var(--sp-6); max-width: 560px; }
+.why { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+.who { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.facts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); } .facts li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-3); line-height: 21px; } .facts svg { color: var(--text-muted); }
+.how { border-top: 1px solid var(--line); padding-top: var(--sp-5); display: grid; gap: var(--sp-3); }
+@media (max-width: 859px) { .panes { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .now { order: -1; max-width: none; } .who .ui-btn { width: 100%; } .why { font-size: 22px; line-height: 29px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="head"><div><h1 class="h2" id="title" tabindex="-1"></h1></div></header><div id="view"></div></main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const cash = (n) => '$' + n.toLocaleString('en-AU'), TODAY = ui.date.today();
+const plus = (n) => ui.date.addDays(TODAY, n), short = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+
+/* ---- this option ---- */
+/* why: the reason as a sentence. facts: what is needed on the phone. rank: a customer who is acting now comes before one who is quiet */
+const ALL = [
+  { name: 'Daniel Brandt', firm: 'Castellan Freight', tel: '(03) 5550 0114', why: 'Looked at your quote again an hour ago', facts: [['receipt', 'Quote for $21,500: 24 desks. Runs out on Friday.'], ['clock', 'You last spoke 19 days ago.'], ['eye', 'He read the warranty page for 3 minutes.']] },
+  { name: 'Mei Tanaka', firm: 'Harbour Physio', tel: '(03) 5550 0110', why: 'The used desks she wanted have arrived', facts: [['box', '8 used sit-stand desks, white, $520 each. She needs 6.'], ['calendar', 'She needs them before February.']] },
+  { name: 'Dr Priya Shah', firm: 'Lumen Dental Group', tel: '(03) 5550 0115', why: 'Waits for your answer about oak', facts: [['mail', 'She asked 9 days ago: “Can we have oak instead of white?”'], ['receipt', 'Quote for $12,700.']] },
+  { name: 'Dr Amara Osei-Lindqvist', firm: 'Northgate Community Health Network', tel: '(03) 5550 0112', why: 'Has heard nothing since your visit 16 days ago', facts: [['box', 'You measured 11 rooms with her. No quote yet.'], ['cash', 'About $38,600.']] },
+  { name: 'Reception', firm: 'Bellbird Logistics', tel: '(03) 5550 0131', why: 'Somebody there read your prices three times this week', facts: [['globe', 'Sit-stand desks, prices, delivery. 3 visits.'], ['info', 'We do not know who it was. Ask who buys the furniture.']] }
+];
+const S = ui.state; let todo = S === 'all-done' || S === 'nothing-today' ? [] : [...ALL], done = S === 'all-done' ? ALL.map((c, i) => ({ c, how: ['Spoke', 'Spoke', 'No answer', 'Spoke', 'Not today'][i] })) : [], now = todo[0];
+if (S === 'half-way') { done = [{ c: ALL[0], how: 'Spoke' }, { c: ALL[1], how: 'No answer' }]; todo = ALL.slice(2); now = todo[0]; }
+function draw() {
+  const n = todo.length;
+  $('#title').textContent = n ? `${n === 1 ? '1 call' : n + ' calls'} left today` : 'Calls today';
+  $('#view').innerHTML = !n ? `<div class="ui-empty">${ui.art('done')}<h2>${done.length ? 'All calls are done' : 'Nobody needs a call today'}</h2><p>${done.length ? `You spoke to ${done.filter((d) => d.how === 'Spoke').length} of ${done.length} people. The next list is ready tomorrow at 8 am.` : 'No quiet deals, no open questions. New reasons appear here during the day.'}</p></div>` : '';
+  const list = (l, sub) => `<ul class="calls">${l.map(sub).join('')}</ul>`;
+  const left = `<nav aria-label="Calls">${n ? list(todo, (c) => `<li><button data-c="${esc(c.firm)}"${c === now ? ' aria-current="true"' : ''}><b>${esc(c.firm)}</b><small>${esc(c.why)}</small></button></li>`) : ''}${done.length ? `<h2 class="h2 doneh">Done</h2><ul class="ui-list ui-list--flush">${done.map((d) => `<li class="ui-list__row"><span class="ui-two"><span>${esc(d.c.firm)}</span><small>${d.how}</small></span></li>`).join('')}</ul>` : ''}</nav>`;
+  if (n) $('#view').innerHTML = `<div class="panes">${left}<section class="now" id="now" aria-label="Now"><h2 class="why" id="why" tabindex="-1">${esc(now.why)}</h2><div class="who"><span class="ui-person"><span class="ui-avatar ui-avatar--lg ui-avatar--3">${now.name === 'Reception' ? ui.icon('building') : esc(now.name.replace('Dr ', '').split(/[ -]/).slice(0, 2).map((x) => x[0]).join(''))}</span><span class="ui-two ui-two--wrap"><b>${esc(now.name)}</b><small>${esc(now.firm)}</small></span></span><button class="ui-btn ui-btn--primary ui-btn--lg" id="call"><i data-ui-icon="phone"></i>Call ${now.tel}</button></div><ul class="facts">${now.facts.map((f) => `<li>${ui.icon(f[0])}<span>${esc(f[1])}</span></li>`).join('')}</ul><div class="how"><div class="ui-row ui-row--wrap"><button class="ui-btn" data-how="Spoke">We spoke</button><button class="ui-btn" data-how="No answer">No answer</button><button class="ui-btn ui-btn--ghost" data-how="Not today">Not today</button></div></div></section></div>`;
+  else if (done.length) $('#view').insertAdjacentHTML('beforeend', `<div style="max-width:560px;margin:0 auto">${left}</div>`);
+}
+$('#view').addEventListener('click', (e) => {
+  const c = e.target.closest('[data-c]'), h = e.target.closest('[data-how]');
+  if (c) { now = todo.find((x) => x.firm === c.dataset.c); draw(); if (innerWidth > 859) $$('[data-c]').find((b) => b.dataset.c === now.firm).focus(); else { $('#why').focus(); $('#now').scrollIntoView({ block: 'start' }); } }
+  if (e.target.closest('#call')) ui.toast(`Calling ${now.name === 'Reception' ? now.firm : now.name}`);
+  if (h) {
+    const was = now, i = todo.indexOf(now), text = { Spoke: `Noted: you spoke to ${was.firm}`, 'No answer': `${was.firm}: on the list again tomorrow, 10 am`, 'Not today': `${was.firm}: on the list again tomorrow` }[h.dataset.how];
+    todo.splice(i, 1); done.unshift({ c: was, how: h.dataset.how }); now = todo[i] || todo[0]; draw(); (now ? $('#why') : $('#title')).focus(); if (now) ui.settle($('#now'));
+    ui.toast(text, { action: 'Undo', onAction() { done = done.filter((d) => d.c !== was); todo.splice(i, 0, was); now = was; draw(); } });
+  }
+});
+draw();
+</script>
+</body>
+</html>

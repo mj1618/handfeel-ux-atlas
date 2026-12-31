@@ -66,6 +66,7 @@ At the bottom edge, whole width, button under the line. The page keeps room for 
 - phone: At the bottom, with one line. See [Sticky bottom bar with the main button](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/sticky-bottom-bar.md) in Main action on a phone: A bar fixed at the bottom with one wide button, and room for the amount beside it.
 - tablet: At the top, as on a desktop.
 - voice: The answering message says the same: how long, and press 1 to be rung back.
+- Equivalent to [Taxi website with the phone number first](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-hire-and-taxi-websites/taxi-call-first.md) in Car hire and taxi websites: One huge phone number and how soon a taxi comes. Below it, a price list for usual trips.
 
 ## Also consider
 

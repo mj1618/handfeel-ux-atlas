@@ -73,3 +73,4 @@ Two lines per offer: seller and total, then condition and button. Condition filt
 - [All offers in a drawer](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-offers/all-offers-drawer.md): "See all 7 offers" opens them at the side; add one there and stay on the page.
 - [Best offer in the buy box](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-offers/best-offer-buy-box.md): One seller is chosen for you; others that are better at one thing stand below.
 - [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+- Alternative to [Price from recently sold items](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/recently-sold-items.md) in Price history and price advice: See what like things sold for, untick those that differ, and ask the middle price.

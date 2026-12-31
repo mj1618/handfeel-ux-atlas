@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price slider with time to sell</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ==== Shared by all options of this type ==== */
+[hidden] { display: none !important; }
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 824px; margin-inline: auto; padding: 32px; display: grid; gap: 28px; } .wrap > * { min-width: 0; }
+.item { display: flex; align-items: center; gap: 12px; } .item__pic { flex: none; width: 52px; height: 52px; padding: 7px; border-radius: var(--r-lg); background: var(--surface-2); color: var(--text); } .item__pic svg { display: block; width: 100%; height: 100%; }
+.item h1 { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-medium); } .item p { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.big { font-size: 40px; line-height: 46px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; text-wrap: balance; } .big + p { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.big + p b { color: var(--text); font-weight: var(--fw-strong); }
+.note { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 28px; gap: 24px; } .big { font-size: 32px; line-height: 38px; } .acts .ui-btn { flex: 1 1 auto; } }
+/* ==== This option ==== */
+.pair { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 40px; align-items: end; } .pair .big { font-size: 56px; line-height: 60px; } .pair .time { font-size: 24px; line-height: 32px; letter-spacing: -.015em; padding-bottom: 4px; } .pair .time b { font-weight: var(--fw-strong); }
+.slide { position: relative; padding-top: 34px; } .slide .tip { position: absolute; top: 0; translate: -50% 0; font-size: var(--fs-13); line-height: 20px; white-space: nowrap; padding: 2px 8px; min-height: 24px; border: 0; border-radius: var(--r-md); background: none; color: var(--accent); font-weight: var(--fw-medium); cursor: pointer; } .slide .tip:hover { background: var(--wash-1); } .slide .tip::after { content: ""; position: absolute; left: 50%; top: 100%; height: 8px; border-left: 2px solid currentColor; }
+.slide .ui-range { height: 44px; } .slide .ui-range::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; } .slide .ui-range::-webkit-slider-thumb { width: 32px; height: 32px; margin-top: -12px; } .slide .ui-range::-moz-range-track { height: 8px; border-radius: 4px; } .slide .ui-range::-moz-range-thumb { width: 30px; height: 30px; } .slide .ends { display: flex; justify-content: space-between; }
+.odds { display: grid; gap: 14px; } .odds h2 { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .odds li { display: grid; grid-template-columns: 80px minmax(0, 1fr) 48px; gap: 16px; align-items: center; } .odds li + li { margin-top: 12px; } .odds .bar { height: 20px; border-radius: 4px; background: var(--wash-2); overflow: hidden; } .odds .bar span { display: block; height: 100%; background: var(--c1); transition: width var(--dur-2) var(--ease-out); } .odds b { text-align: right; }
+.get { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; border-top: 1px solid var(--line); }
+@media (max-width: 640px) { .pair { grid-template-columns: minmax(0, 1fr); } .pair .time { font-size: 20px; line-height: 28px; } .odds li { grid-template-columns: 64px minmax(0, 1fr) 44px; gap: 12px; } .get .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="item"><span class="item__pic"></span><div><h1>Norda 4 wireless headphones</h1><p>Used, black. You are selling this</p></div></header>
+<div class="pair"><p class="big" id="show"></p><p class="time" id="time" aria-live="polite"></p></div>
+<div class="slide"><button class="tip" id="tip">Suggested $159</button><input class="ui-range" type="range" id="price" min="110" max="220" step="1" aria-label="Your price"><div class="ends note"><span>$110</span><span>$220</span></div></div>
+<section class="odds" id="odds"><h2>Chance that it is sold within</h2><ul id="bars"></ul></section>
+<div class="get"><p id="get"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div>
+<p class="note">Example shops and prices.</p>
+</main>
+<script>
+/* ==== Shared by all options of this type: one pair of headphones, new for a buyer and used for a seller ==== */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const D = ui.date, START = D.fromIso('2025-12-28'), LAST = 365;
+const dollars = (n) => '$' + n.toLocaleString('en-AU', Number.isInteger(n) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const dayOf = (iso) => Math.round((D.fromIso(iso) - START) / 864e5);
+const when = (n) => { const d = D.addDays(START, n); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()}`; };
+const span = (n) => n === 1 ? '1 day' : n < 14 ? `${n} days` : `${Math.round(n / 7)} weeks`;
+/* The lowest price of six shops, each from the day it began to apply. null: nobody sold it. */
+const CHANGES = [['2025-12-28', 369, 'Bexley Audio'], ['2026-01-19', 329, 'Town & Tone'], ['2026-02-16', 349, 'Bexley Audio'], ['2026-04-07', 319, 'Soundpost'], ['2026-04-20', 349, 'Bexley Audio'], ['2026-06-09', 299, 'Town & Tone'], ['2026-06-30', 349, 'Larkfield Home'], ['2026-08-17', 339, 'Soundpost'], ['2026-09-14', 329, 'Soundpost'], ['2026-10-12', 349, 'Bexley Audio'], ['2026-11-20', 279, 'Town & Tone'], ['2026-12-01', 329, 'Town & Tone'], ['2026-12-15', 309, 'Bexley Audio'], ['2026-12-26', 289, 'Soundpost']].map(([d, price, shop]) => ({ day: dayOf(d), price, shop }));
+const at = (list, n) => list.findLast((c) => c.day <= n);
+const daily = (list) => Array.from({ length: LAST - list[0].day + 1 }, (_, i) => at(list, list[0].day + i).price);
+/* Typical is the middle half of all days. */
+const facts = (list) => { const all = daily(list).filter(Boolean).sort((a, b) => a - b), q = (p) => all[Math.floor((all.length - 1) * p)]; return { low: all[0], high: all.at(-1), from: q(.25), to: q(.75), days: all.length }; };
+/* What the same headphones sold for, used. */
+const SOLD = [[159, 8, 2, 'Good, with case and cable'], [145, 4, 5, 'Good, small scratch on one side'], [172, 19, 9, 'Good, with case and box'], [150, 6, 12, 'Good, new ear pads'], [195, 38, 14, 'Very good, with everything'], [138, 3, 18, 'Good, no case'], [165, 14, 23, 'Good, with case'], [129, 2, 27, 'Good, no cable or case'], [160, 11, 33, 'Good, with case and cable'], [149, 5, 38, 'Good, with cable'], [179, 24, 45, 'Very good, with case'], [155, 9, 52, 'Good, with case']].map(([price, took, ago, text]) => ({ price, took, ago, text }));
+const middle = (list) => { const a = list.map((s) => s.price).sort((x, y) => x - y), h = a.length >> 1; return a.length % 2 ? a[h] : Math.round((a[h - 1] + a[h]) / 2); };
+/* Half of those that asked this price had sold after so many days. */
+const daysFor = (price) => Math.max(1, 2 * Math.exp((price - 129) * .0446));
+const about = (d) => d < 1.5 ? '1 day' : d < 11 ? `${Math.round(d)} days` : d < 60 ? `${Math.round(d / 7)} weeks` : 'more than 2 months';
+const HEADPHONES = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 25v-5a13 13 0 0 1 26 0v5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="4" y="22" width="9" height="14" rx="4.5" fill="currentColor"/><rect x="27" y="22" width="9" height="14" rx="4.5" fill="currentColor"/></svg>';
+$$('.item__pic').forEach((el) => { el.innerHTML = HEADPHONES; });
+const STATE = ui.state;
+
+/* ==== This option ==== */
+const input = $('#price'), few = STATE === 'few-sold', BEST = 159, FEE = .1;
+input.value = { 'sell-fast': 125, 'high-price': 205, 'few-sold': BEST }[STATE] ?? 172;
+/* Rounded to 5: the figures are estimates from 12 sales. */
+const odds = (p, days) => Math.max(5, Math.min(95, Math.round((1 - 2 ** (-days / daysFor(p))) * 20) * 5));
+$('#bars').innerHTML = [[7, '1 week'], [14, '2 weeks'], [28, '4 weeks']].map(([d, n]) => `<li data-d="${d}"><span>${n}</span><span class="bar"><span></span></span><b class="num"></b></li>`).join('');
+function draw() {
+  const p = +input.value, days = daysFor(p); $('#show').textContent = dollars(p);
+  $('#time').innerHTML = few ? 'Only 2 like it were sold, so we cannot say how long it takes' : `Sells in about <b>${about(days).replace('more than ', 'over ')}</b>`.replace('about <b>over', '<b>over');
+  input.setAttribute('aria-valuetext', `${dollars(p)}${few ? '' : ', sells in about ' + about(days)}`);
+  $$('#bars li').forEach((li) => { const o = odds(p, +li.dataset.d); $('.bar span', li).style.width = o + '%'; $('b', li).textContent = o + '%'; });
+  $('#get').innerHTML = `You receive <b class="num">${dollars(Math.round(p * (1 - FEE) * 100) / 100)}</b> <span class="ui-muted">after the 10% fee</span>`; $('#go').textContent = `Ask ${dollars(p)}`;
+  $('#tip').setAttribute('aria-pressed', p === BEST);
+}
+$('#odds').hidden = $('#tip').hidden = few;
+const at100 = (p) => { const W = input.clientWidth, t = 32; return (p - 110) / 110 * (W - t) + t / 2; };
+new ResizeObserver(() => { $('#tip').style.left = at100(BEST) + 'px'; }).observe(input);
+input.addEventListener('input', draw); $('#tip').onclick = () => { input.value = BEST; input.dispatchEvent(new Event('input', { bubbles: true })); input.focus(); };
+input.addEventListener('keydown', (e) => { const by = { PageUp: 10, PageDown: -10 }[e.key]; if (by) { e.preventDefault(); input.value = +input.value + by; input.dispatchEvent(new Event('input', { bubbles: true })); } });
+$('#go').onclick = () => ui.toast(`Price set to ${dollars(+input.value)}`, { kind: 'good' });
+draw();
+</script>
+</body>
+</html>

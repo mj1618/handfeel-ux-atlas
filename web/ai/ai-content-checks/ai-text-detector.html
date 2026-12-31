@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI text detector</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, figure { margin: 0; } .ui-page { margin-inline: auto; }
+  .ui-page { gap: 20px; max-width: 800px; } .verdict { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.02em; text-wrap: balance; } .sub { margin-top: 4px; }
+  .strip { display: flex; gap: 3px; height: 12px; } .strip span { min-width: 3px; border-radius: 3px; background: var(--surface-2); } .strip .hit { background: var(--warn); }
+  .text { display: grid; gap: 16px; font-size: var(--fs-16); line-height: 30px; } .hit-t { padding: 3px 1px; border-radius: 3px; background: color-mix(in oklab, var(--warn) 17%, var(--surface)); color: inherit; cursor: pointer; box-decoration-break: clone; -webkit-box-decoration-break: clone; text-decoration: underline; text-decoration-color: var(--warn); text-underline-offset: 6px; } .hit-t:hover, .hit-t.is-on { background: color-mix(in oklab, var(--warn) 30%, var(--surface)); } .hit-t:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .paste .ui-textarea { min-height: 260px; font-size: var(--fs-16); line-height: 26px; } #why ul { display: grid; gap: 6px; padding-left: 18px; } #why { width: 340px; }
+  @media (max-width: 640px) { .verdict { font-size: var(--fs-24); line-height: 32px; } #why { width: auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <h1 class="ui-small ui-muted" style="font-weight:var(--fw-medium)">AI text check</h1>
+  <form class="paste ui-stack" id="paste" hidden>
+    <div class="ui-field"><label class="ui-label" for="src">Text to check</label><textarea class="ui-textarea" id="src" placeholder="Paste a text of 50 words or more" aria-describedby="n"></textarea><p class="ui-help" id="n">0 words</p></div>
+    <div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Check text</button></div>
+  </form>
+  <section class="ui-stack" id="res" style="gap:20px">
+    <div class="ui-spread" style="align-items:flex-start"><div style="min-width:0;flex:1 1 300px"><h2 class="verdict" id="v" tabindex="-1" style="outline:none"></h2><p class="sub ui-muted" id="s"></p></div><div class="ui-row"><button class="ui-btn" id="again">Check another text</button></div></div>
+    <div class="strip" id="strip" aria-hidden="true"></div>
+    <div class="text" id="text"></div>
+  </section>
+  <p id="busy" class="ui-row" hidden><span class="ui-spinner" role="img" aria-label="Checking"></span>Reading 11 sentences</p>
+</main>
+<div class="ui-popover ui-popover--sheet" id="why" popover aria-label="Why this part is marked"><div class="ui-stack"><h3 style="font-size:var(--fs-16)" id="wt"></h3><ul id="wl"></ul><p class="ui-small ui-muted">People write like this too. Ask the writer before you decide.</p><button class="ui-btn" data-ui-close autofocus>Close</button></div></div>
+<script>
+  const TEXT = [
+    [0, 'We moved our own packing team to standing desks in March, and two of the eleven asked for their old ones back within a week.'], [0, 'The reason was the same both times: the desk was too high.'], [0, 'So measure before you buy.'],
+    [1, 'In today’s fast-paced work environment, choosing the right standing desk is more important than ever.'], [1, 'A standing desk not only improves the look of your office, but also boosts productivity and overall well-being.'], [1, 'Moreover, it offers a versatile solution that seamlessly adapts to the needs of modern professionals.'],
+    [2, 'Stand up straight, bend your elbows to a right angle and have somebody measure from the floor to your forearm.'], [2, 'That number, minus the keyboard, is your desk height.'], [2, 'For Malik, our tallest packer, it was 118 cm, and the cheapest frame we sell stops at 115.'],
+    [3, 'Ultimately, the best desk is the one that fits your unique needs and lifestyle.'], [3, 'If you are between two sizes, take the wider frame: ours wobbles less at full height.']];
+
+  const $ = (id) => document.getElementById(id), SAMPLE = [0, 1, 2, 3].map((p) => TEXT.filter((t) => t[0] === p).map((t) => t[1]).join(' ')).join('\n\n');
+  const MIN = 50, words = (t) => (t.match(/[\p{L}\p{N}’'-]+/gu) || []).length;
+  // a stand-in for the model: phrases that machine text uses far more often than people do
+  const SIGNS = [[/in today['’]s|fast-paced|ever-changing/i, 'Opens with a phrase that fits any subject'], [/more important than ever|now more than ever|plays a (?:vital|crucial) role/i, 'Says it matters, but not why'], [/not only\b.*\bbut also/i, '“Not only, but also” with nothing to back it up'], [/boosts? productivity|overall well-being|enhances?|elevate/i, 'Promises a benefit without a figure or a source'], [/^(moreover|furthermore|additionally)\b/i, 'Begins with a joining word such as “Moreover”'], [/seamless|versatile|robust|leverag|delve|game-chang/i, 'Uses words far more common in AI text'], [/^(ultimately|in conclusion|overall)\b/i, 'Ends with a summary that adds nothing'], [/unique needs|lifestyle|modern professionals/i, 'Speaks to everybody instead of one reader']];
+  const split = (t) => t.split(/\n+/).filter((p) => p.trim()).map((p) => (p.match(/[^.!?]+[.!?]+["”’)]*|[^.!?]+$/g) || [p]).map((x) => x.trim()).filter(Boolean).map((x) => ({ t: x, why: SIGNS.filter(([r]) => r.test(x)).map((s) => s[1]) })));
+  let parts = [], timer = 0;
+  const show = (el) => ['paste', 'res', 'busy'].forEach((id) => { $(id).hidden = id !== el; });
+  function result(text, quiet) {
+    const paras = split(text), all = paras.flat(), hits = all.filter((x) => x.why.length), share = hits.length / (all.length || 1), n = words(text); parts = [];
+    const short = n < MIN; $('v').textContent = short ? 'Too short to tell' : !hits.length ? 'Probably written by a person' : share > .75 ? 'Probably written by AI' : 'Probably part AI, part person';
+    $('s').textContent = short ? `The check needs ${MIN} words or more. This text has ${n}.` : `${hits.length || 'None'} of ${all.length} sentences read${hits.length === 1 ? 's' : ''} like AI. This is a guess, not proof.`;
+    $('strip').hidden = short; $('strip').innerHTML = all.map((x) => `<span class="${x.why.length ? 'hit' : ''}" style="flex:${x.t.length}"></span>`).join('');
+    $('text').innerHTML = paras.map((p) => { let out = '', run = null; const end = () => { if (run) { const i = parts.push(run) - 1; out += `<span class="hit-t" role="button" tabindex="0" aria-haspopup="dialog" data-i="${i}">${ui.escape(run.map((x) => x.t).join(' '))}</span> `; run = null; } };
+      for (const x of p) if (x.why.length && !short) (run ||= []).push(x); else { end(); out += ui.escape(x.t) + ' '; } end(); return `<p>${out}</p>`; }).join('');
+    show('res'); if (!quiet) { $('v').focus(); ui.say($('v').textContent + '. ' + $('s').textContent); }
+  }
+  function check(text) { clearTimeout(timer); const n = split(text).flat().length; $('busy').lastChild.textContent = `Reading ${n} sentence${n === 1 ? '' : 's'}`; show('busy'); timer = setTimeout(() => result(text), 900); }
+  function why(el) { const run = parts[+el.dataset.i]; $('wt').textContent = run.length > 1 ? `Why these ${run.length} sentences are marked` : 'Why this sentence is marked'; $('wl').innerHTML = [...new Set(run.flatMap((x) => x.why))].slice(0, 4).map((w) => `<li>${ui.escape(w)}</li>`).join('');
+    document.querySelectorAll('.is-on').forEach((x) => x.classList.remove('is-on')); el.classList.add('is-on'); ui.show($('why'), el, { side: 'bottom' }); }
+  $('why').addEventListener('toggle', (e) => { if (e.newState === 'closed') document.querySelectorAll('.is-on').forEach((x) => x.classList.remove('is-on')); });
+  $('text').onclick = (e) => { const h = e.target.closest('.hit-t'); if (h) why(h); }; $('text').onkeydown = (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.hit-t')) { e.preventDefault(); why(e.target); } };
+  const count = () => { const n = words($('src').value); $('n').textContent = n < MIN ? `${n} word${n === 1 ? '' : 's'}. ${MIN} or more give a result.` : `${n} words`; }; $('src').oninput = count;
+  $('paste').onsubmit = (e) => { e.preventDefault(); if ($('src').value.trim()) check($('src').value); else $('src').focus(); };
+  $('again').onclick = () => { show('paste'); count(); $('src').focus(); $('src').select(); };
+  const PERSON = [0, 2].map((p) => TEXT.filter((t) => t[0] === p).map((t) => t[1]).join(' ')).join('\n\n'), AI = TEXT.filter((t) => t[0] === 1).map((t) => t[1]).join(' ') + '\n\n' + TEXT[9][1];
+  document.addEventListener('ui:state', () => { const s = ui.state, t = s === 'written-by-a-person' ? PERSON : s === 'written-by-ai' ? AI : s === 'too-short' ? TEXT.slice(3, 5).map((x) => x[1]).join(' ') : SAMPLE; $('src').value = s === 'empty' ? '' : t; clearTimeout(timer);
+    if (s === 'empty') { show('paste'); count(); } else if (s === 'checking') show('busy'); else result(t, true); });
+</script>
+</body>
+</html>

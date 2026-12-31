@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paragraph dialog</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; }
+body { min-height: 100vh; }
+.ed { max-width: 1040px; margin-inline: auto; padding: 24px 32px 40px; }
+.bar { position: relative; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 16px; }
+.bar .gap { width: 1px; height: 20px; margin-inline: 8px; background: var(--line); }
+.main { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: 32px; align-items: start; min-height: 440px; }
+.sheet.ui-paper { position: relative; display: block; width: 100%; max-width: none; margin: 0; padding: 40px 48px; }
+.doc { outline: 0; color: var(--text); font-size: 16px; line-height: 1.2; overflow-wrap: break-word; caret-color: var(--accent); }
+.doc :is(h2, h3, p, ol, li) { margin: 0; padding: 0; font-size: inherit; line-height: 1.38; }
+.doc h2 { font-size: 24px; line-height: 30px; font-weight: var(--fw-strong); padding-bottom: 14px; letter-spacing: -.01em; }
+.doc h3 { font-size: 18px; line-height: 24px; font-weight: var(--fw-strong); padding: 8px 0 6px; }
+.doc p { padding-bottom: 13.33px; }
+.doc ol { list-style: none; }
+.doc > ol { padding-bottom: 10px; }
+.doc li { position: relative; line-height: 1.38em; padding: 0 0 4px calc(var(--w, 1) * 1ch + 1.1em); }
+.doc li > ol { padding-top: 4px; }
+.doc li::before { font-family: var(--font-ui); content: attr(data-m); position: absolute; left: 0; white-space: pre; font-variant-numeric: tabular-nums; }
+.doc li[data-s]::before { font-size: .56em; padding-left: .2em; }
+.mark { position: absolute; left: 24px; width: 3px; border-radius: 2px; background: var(--accent); pointer-events: none; }
+.panel { padding: 8px; border-radius: var(--r-lg); background: var(--surface-float); color: var(--text); box-shadow: 0 0 0 1px var(--edge, var(--line)), var(--shadow); }
+.hang { position: relative; }
+.push { margin-left: auto; }
+.hang > .panel { position: absolute; right: 0; top: calc(100% + 6px); z-index: 5; width: 304px; }
+.it { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 4px 10px 4px 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: var(--fs-14); text-align: left; cursor: pointer; }
+.it:hover, .it:focus-visible { background: var(--wash-1); }
+.it .tick { flex: none; width: 16px; height: 16px; color: var(--accent); visibility: hidden; } .it[aria-checked=true] .tick { visibility: visible; } .it[aria-checked=true] { font-weight: var(--fw-medium); }
+.it .end { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); font-weight: 400; white-space: nowrap; }
+.sep { height: 1px; margin: 8px; background: var(--line); }
+.cap { padding: 6px 8px 4px; font-size: var(--fs-13); color: var(--text-muted); margin: 0; }
+@media (max-width: 860px) { .main { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+@media (max-width: 640px) {
+  .ed { padding: 8px 12px 32px; } .bar { margin-bottom: 8px; } .bar .gap { margin-inline: 2px; }
+  .sheet.ui-paper { padding: 20px 20px 24px; } .mark { left: 8px; } .hang { position: static; } .doc h2 { font-size: 22px; line-height: 28px; }
+  .hang > .panel, .side { position: fixed !important; inset: auto 0 0 !important; width: auto; z-index: 8; border-radius: 16px 16px 0 0; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); }
+  .it { min-height: 44px; font-size: 16px; } .sep { margin: 4px 8px; }
+  body.is-open { padding-bottom: var(--room, 380px); }
+}
+.side { padding: 0; } .side .top { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 4px 20px; } .side h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+.side .body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; padding: 8px 20px 20px; } .side .wide { grid-column: 1 / -1; } .side .foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--line); }
+.side .ui-help:empty { display: none; }
+@media (max-width: 860px) { .main:has(.side:not([hidden])) { grid-template-columns: minmax(0, 1fr); } } @media (min-width: 641px) and (max-width: 860px) { .side { order: -1; } }
+@media (max-width: 640px) { .side { padding: 0 0 env(safe-area-inset-bottom) !important; } .side .body { gap: 10px 12px; padding: 4px 16px 12px; } .side .top { padding: 6px 8px 0 16px; } .side .foot { padding: 8px 16px; } .side .foot .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <div class="bar" role="group" aria-label="Formatting">
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z" aria-label="Undo" aria-disabled="true"><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z" aria-label="Redo" aria-disabled="true"><i data-ui-icon="redo"></i></button>
+    <span class="gap"></span>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="bold" data-ui-tip="Bold" data-ui-tip-key="mod+b" aria-label="Bold"><i data-ui-icon="bold"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="italic" data-ui-tip="Italic" data-ui-tip-key="mod+i" aria-label="Italic"><i data-ui-icon="italic"></i></button>
+    <button class="ui-btn push" id="btn" aria-haspopup="dialog" aria-controls="dlg"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 5h8M9 10h8M9 15h8M4 4v12M2 6l2-2 2 2M2 14l2 2 2-2"/></svg>Paragraph</button>
+  </div>
+  <div class="main">
+    <div class="sheet ui-paper" id="sheet"><span class="mark" id="mark" hidden></span><div class="doc" id="doc" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Notice" spellcheck="false"><h2>Moving to the new office</h2><p>We move to 14 Station Street on Friday 22 January. The old office closes at noon, and the new one opens on Monday 25 January at 8:30 am.</p><p>Please pack your own desk by Thursday evening. The movers take everything that has a label and leave everything that has none. Large plants and pictures go in a separate van.</p><h3>Before Friday</h3><ol data-f="%1.|%a.|%i."><li>Pack your desk<ol><li>Put your name on every box</li><li>Leave the screen and the keyboard</li></ol></li><li>Take your laptop home</li><li>Hand in the old key at the front desk</li></ol><h3>On Monday</h3><ol data-f="●|○|■"><li>Collect your new key from Priya Raghunathan</li><li>Plug in and check the network</li><li>Report anything missing by noon</li></ol></div></div>
+    <form class="panel side" id="dlg" role="dialog" aria-labelledby="dt" novalidate hidden><div class="top"><h2 id="dt">Paragraph</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="x" aria-label="Close without changes"><i data-ui-icon="x"></i></button></div>
+      <div class="body"><div class="ui-field"><label class="ui-label" for="before">Space before</label><div class="ui-control"><input class="ui-input ui-input--num" id="before" inputmode="decimal" aria-describedby="err"><span class="ui-control__affix">pt</span></div></div><div class="ui-field"><label class="ui-label" for="after">Space after</label><div class="ui-control"><input class="ui-input ui-input--num" id="after" inputmode="decimal" aria-describedby="err"><span class="ui-control__affix">pt</span></div></div>
+      <label class="ui-choice wide"><input class="ui-check" type="checkbox" id="same"><span>No space between paragraphs of the same style</span></label>
+      <div class="ui-field"><label class="ui-label" for="rule">Line spacing</label><span class="ui-select"><select id="rule"><option value="mixed" hidden>Mixed</option><option value="1">Single</option><option value="1.5">1.5 lines</option><option value="2">Double</option><option value="x">Multiple</option><option value="least">At least</option><option value="exact">Exactly</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="at">At</label><div class="ui-control"><input class="ui-input ui-input--num" id="at" inputmode="decimal" aria-describedby="err"><span class="ui-control__affix" id="unit">lines</span></div></div>
+      <p class="ui-error wide" id="err" role="status" hidden></p></div>
+      <div class="foot"><button type="button" class="ui-btn" id="cancel">Cancel</button><button class="ui-btn ui-btn--primary" id="ok">Apply</button></div></form>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), doc = $('doc'), esc = ui.escape;
+const TICK = '<svg class="ui-icon tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>';
+/* what is chosen: every paragraph, heading or list item the cursor or the marked text touches */
+let range = null, changed = () => {};
+const own = (b) => { const r = document.createRange(), sub = b.querySelector(':scope > ol'); r.setStart(b, 0); if (sub) r.setEndBefore(sub); else r.setEnd(b, b.childNodes.length); return r; };
+const sync = () => { const s = getSelection(); if (s.rangeCount && doc.contains(s.anchorNode) && doc.contains(s.focusNode)) range = s.getRangeAt(0).cloneRange(); };
+const chosen = () => (sync(), range) ? [...doc.querySelectorAll('h2, h3, p, li')].filter((b) => { const o = own(b), end = range.compareBoundaryPoints(Range.START_TO_END, o); return range.compareBoundaryPoints(Range.END_TO_START, o) <= 0 && (range.collapsed ? end >= 0 : end > 0); }) : [];
+document.addEventListener('selectionchange', () => { const s = getSelection(); if (s.rangeCount && doc.contains(s.anchorNode) && doc.contains(s.focusNode)) { range = s.getRangeAt(0).cloneRange(); mark(); changed(); } });
+const select = (r) => { const s = getSelection(); s.removeAllRanges(); s.addRange(r); range = r.cloneRange(); };
+const putCursor = (from, to) => { const r = document.createRange(); if (to) { r.setStart(from.firstChild, 0); const o = own(to); r.setEnd(o.endContainer, o.endOffset); } else { r.setStart(from.firstChild, 0); r.collapse(true); } select(r); };
+/* one Undo for typing and for formatting: pictures of the text, with the place of the cursor */
+const past = [], next = []; let typed = 0;
+const path = (n) => { const p = []; while (n !== doc) { p.unshift([...n.parentNode.childNodes].indexOf(n)); n = n.parentNode; } return p; };
+const node = (p) => p.reduce((n, i) => n?.childNodes[i], doc);
+const shot = () => ({ h: doc.innerHTML, s: range && doc.contains(range.startContainer) ? [path(range.startContainer), range.startOffset, path(range.endContainer), range.endOffset] : null });
+const keep = () => { past.push(shot()); next.length = 0; typed = 0; tools(); };
+const go = (from, to, word) => { if (!from.length) return; to.push(shot()); const x = from.pop(); doc.innerHTML = x.h; if (x.s) { const r = document.createRange(); try { r.setStart(node(x.s[0]), x.s[1]); r.setEnd(node(x.s[2]), x.s[3]); select(r); } catch { /* the place is gone */ } } typed = 0; draw(); ui.say(word); };
+const undo = () => go(past, next, 'Undone'), redo = () => go(next, past, 'Done again');
+const tools = () => { $('undo').setAttribute('aria-disabled', !past.length); $('redo').setAttribute('aria-disabled', !next.length); };
+$('undo').onclick = undo; $('redo').onclick = redo;
+document.addEventListener('keydown', (e) => { if (e.target.matches('input')) return; if (ui.isKey(e, 'mod+shift+z') || ui.isKey(e, 'mod+y')) { e.preventDefault(); redo(); } else if (ui.isKey(e, 'mod+z')) { e.preventDefault(); undo(); } });
+doc.addEventListener('beforeinput', (e) => { if (/^history/.test(e.inputType)) { e.preventDefault(); (e.inputType === 'historyUndo' ? undo : redo)(); return; } const li = getSelection().isCollapsed && chosen()[0]; if (li && li.tagName === 'LI') { const o = own(li), empty = !o.toString().trim(), c = getSelection().getRangeAt(0).cloneRange(); c.setStart(li, 0); if ((e.inputType === 'insertParagraph' && empty) || (e.inputType === 'deleteContentBackward' && !c.toString())) { e.preventDefault(); if (level(li)) shift(-1); else noList(); return; } } if (e.inputType !== 'insertText' || Date.now() - typed > 900) keep(); typed = Date.now(); });
+doc.addEventListener('paste', (e) => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); });
+document.execCommand('defaultParagraphSeparator', false, 'p');
+['bold', 'italic'].forEach((k) => { $(k).onclick = () => { back(); document.execCommand(k); tools(); }; });
+document.querySelector('.bar').addEventListener('pointerdown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
+const back = () => { doc.focus({ preventScroll: true }); if (range) select(range); };
+/* the line in the margin says which paragraphs change */
+let mark = () => { const m = $('mark'), b = chosen(); m.hidden = !b.length || !document.body.classList.contains('is-open'); if (m.hidden) return; const t = $('sheet').getBoundingClientRect().top, a = own(b[0]).getBoundingClientRect(), z = own(b.at(-1)).getBoundingClientRect(); m.style.top = `${a.top - t}px`; m.style.height = `${z.bottom - a.top}px`; };
+/* in the list options the whole list changes, so the line in the margin runs along all of it */
+const markList = () => { const m = $('mark'), li = chosen().find((x) => x.tagName === 'LI'), r = li && root(li), b = r ? [r] : chosen(); m.hidden = !b.length || !document.body.classList.contains('is-open'); if (m.hidden) return; const t = $('sheet').getBoundingClientRect().top, a = b[0].getBoundingClientRect(), z = b.at(-1).getBoundingClientRect(); m.style.top = `${a.top - t}px`; m.style.height = `${z.bottom - a.top - 10}px`; };
+addEventListener('resize', () => mark());
+/* lists: each has a pattern per level. %1 %a %A %i %I %0 are numbers, %L is 1.1.1, anything else is a bullet */
+const ROM = [['m', 1000], ['cm', 900], ['d', 500], ['cd', 400], ['c', 100], ['xc', 90], ['l', 50], ['xl', 40], ['x', 10], ['ix', 9], ['v', 5], ['iv', 4], ['i', 1]];
+const roman = (n) => ROM.reduce((s, [r, v]) => { while (n >= v) { s += r; n -= v; } return s; }, '');
+const letters = (n) => { let s = ''; while (n > 0) { n--; s = String.fromCharCode(97 + n % 26) + s; n = Math.floor(n / 26); } return s; };
+const sign = (f, nums) => { const n = nums.at(-1); return f.replace(/%([1aAiI0L])/, (_, k) => ({ 1: n, a: letters(n), A: letters(n).toUpperCase(), i: roman(n), I: roman(n).toUpperCase(), 0: String(n).padStart(2, '0'), L: nums.join('.') })[k]); };
+const before = new Map(); // the number a list could go on from
+function renumber() {
+  let last = 0; before.clear();
+  for (const root of doc.querySelectorAll(':scope > ol')) {
+    const f = (root.dataset.f || '●|○|■').split('|'); before.set(root, last);
+    const walk = (ol, lvl, nums) => { ol.setAttribute('role', 'list'); let n = lvl === 0 && root.dataset.go ? last : 0, w = 1; for (const li of ol.children) { if (li.dataset.from && li.previousElementSibling?.dataset.from === li.dataset.from) delete li.dataset.from; n = li.dataset.from ? +li.dataset.from : n + 1; li.dataset.m = sign(f[Math.min(lvl, f.length - 1)], [...nums, n]); w = Math.max(w, li.dataset.m.length); li.toggleAttribute('data-s', /^[●○■]$/.test(li.dataset.m)); li.querySelectorAll(':scope > ol').forEach((s) => walk(s, lvl + 1, [...nums, n])); } ol.style.setProperty('--w', w); return n; };
+    const n = walk(root, 0, []); if (/%/.test(f[0])) last = n;
+  }
+}
+const root = (b) => { while (b && b.parentNode !== doc) b = b.parentNode; return b?.tagName === 'OL' ? b : null; };
+const level = (li) => { let n = -1; for (let p = li; p !== doc; p = p.parentNode) if (p.tagName === 'OL') n++; return n; };
+const flat = (ol) => [...ol.querySelectorAll('li')].map((li) => ({ li, lvl: level(li) }));
+const newList = (f) => { const o = document.createElement('ol'); if (f) o.dataset.f = f; return o; };
+function build(items, f) { items.forEach((x) => x.li.querySelectorAll(':scope > ol').forEach((o) => o.remove())); const r = newList(f), st = [r]; for (const { li, lvl } of items) { while (st.length > lvl + 1) st.pop(); while (st.length < lvl + 1 && st.at(-1).lastElementChild) { const o = newList(); st.at(-1).lastElementChild.append(o); st.push(o); } st.at(-1).append(li); } return r; }
+const moved = new Map();
+const steady = (fn) => { sync(); moved.clear(); const r = range && [range.startContainer, range.startOffset, range.endContainer, range.endOffset]; fn(); draw(); if (r) { r[0] = moved.get(r[0]) || r[0]; r[2] = moved.get(r[2]) || r[2]; } if (r && doc.contains(r[0]) && doc.contains(r[2])) { const n = document.createRange(); n.setStart(r[0], r[1]); n.setEnd(r[2], r[3]); select(n); } mark(); changed(); };
+const swap = (el, tag) => { const n = document.createElement(tag); n.append(...el.childNodes); el.replaceWith(n); moved.set(el, n); return n; };
+/* Tab and Shift Tab move an item a level in or out */
+function shift(d) { const b = chosen().filter((x) => x.tagName === 'LI'); if (!b.length) return false; keep(); steady(() => new Set(b.map(root)).forEach((r) => { const it = flat(r); it.forEach((x, i) => { if (b.includes(x.li)) x.lvl = Math.max(0, Math.min(2, i ? it[i - 1].lvl + 1 : 0, x.lvl + d)); }); it.forEach((x, i) => { x.lvl = Math.min(x.lvl, i ? it[i - 1].lvl + 1 : 0); }); const n = build(it, r.dataset.f); if (r.dataset.go) n.dataset.go = 1; r.replaceWith(n); })); return true; }
+doc.addEventListener('keydown', (e) => { if (e.key === 'Tab' && chosen().some((x) => x.tagName === 'LI')) { e.preventDefault(); shift(e.shiftKey ? -1 : 1); } });
+const isList = () => { const b = chosen(); return b.length > 0 && b.every((x) => x.tagName === 'LI'); };
+function toList(f) { keep(); steady(() => { let ol = null; for (const b of chosen()) { if (b.tagName === 'LI') { ol = null; continue; } if (!ol || b.previousElementSibling !== ol) { ol = newList(f); b.before(ol); } b.removeAttribute('style'); ol.append(b); swap(b, 'li'); } }); }
+function noList() { keep(); steady(() => { const b = chosen(); new Set(b.map(root).filter(Boolean)).forEach((r) => { let run = [], on = r.dataset.go; const f = r.dataset.f, end = () => { if (run.length) { let d = run[0].lvl; run.forEach((x) => { d = Math.min(d, x.lvl); x.lvl -= d; }); const n = build(run, f); if (on) n.dataset.go = 1; on = ''; r.before(n); } run = []; }; for (const x of flat(r)) { if (b.includes(x.li)) { end(); x.li.querySelectorAll(':scope > ol').forEach((o) => o.remove()); r.before(x.li); const p = swap(x.li, 'p'); if (!p.childNodes.length) p.append(document.createElement('br')); } else run.push(x); } end(); r.remove(); }); }); }
+const draw = () => { renumber(); layout(); tools(); mark(); changed(); };
+let layout = () => {};
+doc.addEventListener('input', () => { const b = chosen()[0], m = b?.tagName === 'P' && b.textContent.match(/^(-|\*|1\.|1\))[\s\u00a0]$/); if (m) { keep(); b.textContent = ''; const br = document.createElement('br'); b.append(br); const r = document.createRange(); r.setStart(b, 0); select(r); toList(m[1][0] === '1' ? `%1${m[1][1]}|%a${m[1][1]}|%i${m[1][1]}` : '●|○|■'); return; } draw(); });
+/* a menu or panel that hangs from its button. The arrows move, Escape closes, a press outside closes */
+const hung = [];
+function hang(btn, box, o = {}) {
+  const items = () => [...box.querySelectorAll('.it:not(:disabled), .tile')];
+  const h = { btn, box, open(on, focus) { if (box.hidden === !on) return; if (on) hung.forEach((x) => x !== h && x.open(false)); box.hidden = !on; btn.setAttribute('aria-expanded', on); document.body.classList.toggle('is-open', hung.some((x) => !x.box.hidden)); if (on) { o.fill?.(); if (innerWidth <= 640) { document.body.style.setProperty('--room', `${box.offsetHeight}px`); requestAnimationFrame(() => { const m = (o.aim?.() || $('mark')).getBoundingClientRect(), low = innerHeight - box.offsetHeight - 16; if (m.bottom > low || m.top < 8) scrollBy(0, Math.min(m.bottom - low, m.top - 8)); }); } } else o.shut?.(); mark(); if (focus) { if (on) (items().find((x) => x.getAttribute('aria-checked') === 'true') || items()[0] || box.querySelector('input, button')).focus({ preventScroll: true }); else back(); } } };
+  hung.push(h); btn.setAttribute('aria-expanded', !box.hidden);
+  btn.addEventListener('click', (e) => h.open(box.hidden, true));
+  box.addEventListener('keydown', (e) => { const cols = o.cols || 1, d = { ArrowUp: -cols, ArrowDown: cols, ArrowLeft: cols > 1 ? -1 : 0, ArrowRight: cols > 1 ? 1 : 0, Home: -999, End: 999 }[e.key]; if (!d || !e.target.matches('.it, .tile')) return; e.preventDefault(); const b = items(), i = b.indexOf(e.target) + d; b[Math.max(0, Math.min(b.length - 1, i))].focus(); });
+  return h;
+}
+document.addEventListener('keydown', (e) => { const h = hung.find((x) => !x.box.hidden); if (e.key === 'Escape' && h && !document.querySelector('dialog[open]')) { e.preventDefault(); h.open(false, true); } });
+document.addEventListener('pointerdown', (e) => { hung.forEach((h) => { if (!h.box.hidden && !h.stay && !h.box.contains(e.target) && !h.btn.contains(e.target)) h.open(false); }); });
+
+/* spacing of a block: lines (a number of lines, or pt with a rule), before and after in pt. Text is 12 pt */
+const NAT = 1.2, PT = 4 / 3;
+const get = (b) => ({ rule: b.dataset.rule || 'x', line: +(b.dataset.line || 1.15), before: +(b.dataset.before || 0), after: +(b.dataset.after ?? (b.tagName === 'LI' ? 3 : 10)), same: b.dataset.same === '1' });
+const text = () => chosen().filter((b) => /^(P|LI)$/.test(b.tagName));
+const set = (list, o) => { list.forEach((b) => { for (const k in o) if (o[k] !== undefined) b.dataset[k] = k === 'same' ? (o[k] ? '1' : '0') : o[k]; }); layout(); mark(); changed(); };
+const common = (list, k) => { const v = list.map((b) => get(b)[k]); return v.length && v.every((x) => x === v[0]) ? v[0] : undefined; };
+layout = () => doc.querySelectorAll('p, li').forEach((b) => { const g = get(b), P = (x) => x?.tagName === 'P'; const lh = g.rule === 'x' ? g.line * NAT * 12 : g.rule === 'exact' ? g.line : Math.max(g.line, NAT * 12); b.style.lineHeight = `${(lh * PT).toFixed(2)}px`; if (b.tagName === 'P') { b.style.paddingTop = `${g.same && P(b.previousElementSibling) ? 0 : g.before * PT}px`; b.style.paddingBottom = `${g.same && P(b.nextElementSibling) ? 0 : g.after * PT}px`; } else { b.style.paddingTop = `${g.before * PT}px`; b.style.paddingBottom = `${g.after * PT}px`; } });
+const P2 = () => doc.querySelectorAll('p')[1], P1 = () => doc.querySelectorAll('p')[0];
+const lines = (g) => ({ 1: 'Single', 2: 'Double' })[g] || String(g);
+
+/* the text changes while the values are typed. Apply keeps it as one step, Cancel puts the old spacing back */
+let start = null, list = [];
+const m = hang($('btn'), $('dlg'), { fill, shut() { if (start) { doc.querySelectorAll('p, li').forEach((b, i) => { Object.keys(b.dataset).forEach((k) => { if (k !== 'm') delete b.dataset[k]; }); Object.assign(b.dataset, start[i]); }); start = null; layout(); } } }); m.stay = true;
+function fill() { start = [...doc.querySelectorAll('p, li')].map((b) => ({ ...b.dataset })); read(); }
+function read() { list = text(); const c = (k) => common(list, k), v = (id, x) => { $(id).value = x ?? ''; $(id).placeholder = x === undefined && list.length ? 'Mixed' : ''; $(id).removeAttribute('aria-invalid'); }; v('before', c('before')); v('after', c('after')); const r = c('rule'), l = c('line'); $('rule').value = r === undefined || l === undefined ? 'mixed' : r === 'x' && [1, 1.5, 2].includes(l) ? String(l) : r; v('at', l); $('same').checked = c('same') === true; $('same').indeterminate = c('same') === undefined && list.length > 0; unit(); check(); $('dlg').querySelectorAll('input, select, #ok').forEach((x) => { x.disabled = !list.length; }); if (!list.length) { $('err').hidden = false; $('err').textContent = 'Put the cursor in a paragraph. Headings keep their own spacing.'; } }
+const unit = () => { const r = $('rule').value; $('unit').textContent = /least|exact/.test(r) ? 'pt' : 'lines'; };
+const num = (id) => { const s = $(id).value.trim().replace(',', '.'); return s === '' ? null : Number(s); };
+function check() { let msg = ''; const pt = $('unit').textContent === 'pt'; for (const [id, lo, hi, n] of [['before', 0, 200, 'Space before'], ['after', 0, 200, 'Space after'], ['at', pt ? 4 : .5, pt ? 200 : 10, 'Line spacing']]) { const v = num(id), bad = v === null ? !$(id).placeholder : !(v >= lo && v <= hi); $(id).toggleAttribute('aria-invalid', bad); if (bad) { $(id).setAttribute('aria-invalid', 'true'); msg ||= `${n}: write a number from ${lo} to ${hi}.`; } } const bad = !!msg; if (!bad && $('rule').value === 'exact' && num('at') < 14) msg = 'Lines this close cut into 12 pt letters. Try 14 pt or more.'; $('err').hidden = !msg; $('err').textContent = msg; return !bad; }
+function live() { if (!check()) return; const r = $('rule').value, o = {}; if (num('before') !== null) o.before = num('before'); if (num('after') !== null) o.after = num('after'); if (r !== 'mixed') { o.rule = /least|exact/.test(r) ? r : 'x'; if (num('at') !== null) o.line = num('at'); } if (!$('same').indeterminate) o.same = $('same').checked; set(list, o); }
+$('rule').onchange = () => { const r = $('rule').value, pt = $('unit').textContent === 'pt'; unit(); const now = num('at') ?? 1.15; $('at').value = /^[\d.]+$/.test(r) ? r : $('unit').textContent === 'pt' ? (pt ? now : Math.round(now * 14.4)) : (pt ? Math.round(now / 14.4 * 100) / 100 : now); live(); };
+$('at').addEventListener('input', () => { if ($('unit').textContent === 'lines') { const n = num('at'); $('rule').value = [1, 1.5, 2].includes(n) ? String(n) : 'x'; } live(); });
+['before', 'after'].forEach((i) => $(i).addEventListener('input', live)); $('same').onchange = live;
+$('dlg').addEventListener('keydown', (e) => { const d = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (!d || !e.target.matches('.ui-input')) return; e.preventDefault(); const st = e.target.id === 'at' ? ($('unit').textContent === 'pt' ? 1 : .05) : 2, v = Math.max(0, Math.round((num(e.target.id) || 0) * 100 + d * st * 100) / 100); ui.write(e.target, String(v)); e.target.dispatchEvent(new Event('input')); });
+$('dlg').onsubmit = (e) => { e.preventDefault(); if (!check()) { $('dlg').querySelector('[aria-invalid=true]').focus(); return; } const now = [...doc.querySelectorAll('p, li')].map((b) => ({ ...b.dataset })); const s = start; start = null; const put = (a) => doc.querySelectorAll('p, li').forEach((b, i) => { ['rule', 'line', 'before', 'after', 'same'].forEach((k) => { if (a[i][k] === undefined) delete b.dataset[k]; else b.dataset[k] = a[i][k]; }); }); put(s); layout(); keep(); put(now); layout(); m.open(false, true); ui.say('Paragraph spacing applied'); };
+$('cancel').onclick = $('x').onclick = () => m.open(false, true);
+changed = () => { if ($('dlg').hidden) return; const t = text(); if (t.length === list.length && t.every((b, i) => b === list[i])) return; read(); };
+if (ui.state === 'exactly' ) set([P2()], { rule: 'exact', line: 12 }); if (ui.state === 'mixed') { set([P2()], { line: 2, after: 18 }); }
+putCursor(P2()); if (ui.state === 'mixed') putCursor(P1(), P2()); if (ui.state === 'default') set([P2()], { before: 6, after: 18, line: 1.3 });
+draw(); if (ui.state !== 'closed') m.open(true); if (ui.state === 'not-a-number') { $('after').value = 'ten'; check(); }
+</script>
+</body>
+</html>

@@ -79,3 +79,4 @@ The picture on top, the three ways below. A finished file goes to the share shee
 - [Inline progress bar with count](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/count-in-place.md) in Progress and long jobs: A bar where you pressed the button, with "340 of 1,250" and the time left.
 - [Notify when ready](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
 - [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
+- Alternative to [Render queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/render-queue.md) in Export in many sizes and formats: Exports waiting, being made, ready or failed, in one list that you can reorder.

@@ -294,7 +294,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Collection desk list `click-collect-desk` | screen | 31 | reviewed | `order-handling` | 1 of 3 | Orders waiting to be picked up, found fast |
 | Today's menu `daily-specials` | section | 31 | mapped |  | 0 of 3 | What is on only today or this week |
 | In-app purchase sheet `in-app-purchase` | component | 31 | mapped |  | 0 of 3 | The system sheet that confirms a purchase in an app |
-| Look inside preview `look-inside` | component | 31 | mapped |  | 0 of 3 | Read or hear a part before buying |
+| Look inside preview `look-inside` | component | 31 | built | `book-pages` | 3 of 3 | Read or hear a part before buying |
 | Loyalty programme setup `loyalty-setup` | screen | 31 | built | `rewards-referrals` | 1 of 2 | Rules for points and rewards, with what it costs |
 | Meal planner `meal-planner` | screen | 31 | built | `meal-planners` | 4 of 8 | Dishes on the days of a week, then one shopping list |
 | Online orders on the till `online-orders-on-till` | screen | 31 | mapped |  | 0 of 3 | Accept orders from delivery apps and set the time |
@@ -317,9 +317,9 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | House rules and arrival guide `house-guide` | page | 30 | built | `holiday-rental-websites` | 1 of 4 | How to get in, wifi, rules and leaving |
 | Missed delivery notice `missed-delivery-notice` | component | 30 | built | `parcel-tracking` | 2 of 2 | Nobody was at home: where the parcel is now, until when, and how to get it another way |
 | Points earning calculator `points-earning-calculator` | section | 30 | mapped |  | 0 of 3 | Work out how many points a trip or purchase will earn |
-| Price history chart `price-history` | component | 30 | mapped |  | 0 of 4 | See what it cost before and whether now is a good time |
+| Price history chart `price-history` | component | 30 | built | `price-history-and-advice` | 4 of 5 | See what it cost before and whether now is a good time |
 | Ticket with code `ticket-with-code` | screen | 30 | built | `mobile-tickets` | 1 of 1 | Code bright, seat, gate |
-| Virtual try-on `virtual-try-on` | component | 30 | mapped, brief ready |  | 0 of 6 | See clothes, glasses, make-up or a watch on yourself before buying |
+| Virtual try-on `virtual-try-on` | component | 30 | built | `virtual-try-on` | 5 of 6 | See clothes, glasses, make-up or a watch on yourself before buying |
 | Waiter order screen `waiter-order` | screen | 30 | reviewed | `point-of-sale` | 1 of 4 | Take an order at the table, by seat and course |
 | Product registration and warranty `warranty-registration` | flow | 30 | mapped |  | 0 of 5 | Register what you bought and see how long it is covered |
 | Waiting orders for missing stock `backorder-list` | screen | 29 | mapped |  | 0 of 2 | Who waits for what and when it can go out |
@@ -328,7 +328,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Line-up section `event-lineup` | section | 29 | built | `event-page-designs` | 1 of 3 | Who plays or speaks, by size or time |
 | Get or install button `get-button` | element | 29 | built | `app-listings` | 1 of 3 | Buy, get, fill up and open in one button |
 | Cost, price and margin fields `margin-field` | component | 29 | built | `dependent-fields` | 1 of 2 | Set a price and see what is earned |
-| My sizes profile `my-sizes-profile` | screen | 29 | mapped |  | 0 of 3 | Keeps brands and items that fit you, your measures and how loose you like it, for every later size tip |
+| My sizes profile `my-sizes-profile` | screen | 29 | built | `virtual-try-on` | 2 of 3 | Keeps brands and items that fit you, your measures and how loose you like it, for every later size tip |
 | Name on each ticket `name-per-ticket` | flow | 29 | built | `ticket-pickers` | 2 of 3 | Collect who uses each ticket |
 | Insurance offer at checkout `order-protection` | component | 29 | mapped |  | 0 of 3 | Cover for a parcel, trip or device, offered with a fair no |
 | Recipe to shopping list `recipe-to-list` | flow | 29 | reviewed | `storefront-screen` | 1 of 3 | Puts what a recipe needs on a list or in the cart |
@@ -341,7 +341,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Trade account application `trade-account-application` | flow | 29 | built | `wholesale-accounts` | 4 of 4 | A firm asks for trade prices and terms |
 | Feedback for buyer and seller `two-way-feedback` | flow | 29 | built | `review-management` | 1 of 2 | Both sides rate each other after a deal |
 | Parcel marked delivered but not here `delivered-but-not-here` | flow | 28 | built | `parcel-tracking` | 2 of 2 | Look in the likely places, ask at home, then report it; ends found, resent or paid back |
-| Price advice for sellers `price-suggestion` | component | 28 | mapped |  | 0 of 4 | What to ask, from what like things sold for |
+| Price advice for sellers `price-suggestion` | component | 28 | built | `price-history-and-advice` | 4 of 4 | What to ask, from what like things sold for |
 | Line and service status `service-status` | page | 28 | reviewed | `status-pages` | 2 of 4 | Which lines run well and which do not |
 | App store home `app-store-home` | page | 27 | mapped |  | 0 of 3 | Editors' picks, charts and categories of apps |
 | List many items at once `bulk-listing` | flow | 27 | reviewed | `imports-exports` | 1 of 2 | Put up tens of items from photos or a sheet |

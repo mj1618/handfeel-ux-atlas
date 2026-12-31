@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Render queue</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.pic { display: block; width: 100%; height: auto; }
+.pic text { font-family: var(--font-ui); font-weight: 700; letter-spacing: -.02em; }
+.end { padding-top: var(--sp-4); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 880px; }
+.thumb { width: 72px; flex: none; }
+.thumb svg { display: block; width: 100%; height: 48px; background: var(--surface-2); }
+.jobs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.jobs li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); background: var(--surface); }
+.jobs .acts { display: flex; gap: var(--sp-1); align-items: center; }
+.jobs li.is-drag { position: relative; z-index: 2; box-shadow: var(--shadow); }
+.jobs .why { color: var(--bad); }
+.jobs .grip { cursor: grab; touch-action: none; }
+.now { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--sp-6); align-items: center; }
+.now .thumb { width: 200px; } .now .thumb svg { height: 113px; }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; margin: 0; }
+.now__t { display: grid; gap: var(--sp-2); min-width: 0; }
+section > .h2 { margin-bottom: var(--sp-3); }
+@media (max-width: 640px) { .now { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .now .thumb { width: 100%; } .now .thumb svg { height: 150px; } .jobs li { grid-template-columns: 56px minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-3); } .jobs .thumb { width: 56px; } .jobs .thumb svg { height: 40px; } .jobs li.has-btn { grid-template-columns: 56px minmax(0, 1fr); } .jobs li.has-btn .acts { grid-column: 2; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="title" tabindex="-1"></h1><p class="quiet" id="sub"></p></div><div class="ui-row"><button class="ui-btn" id="pause"></button><button class="ui-btn ui-btn--primary" data-ui-dialog="new">Add an export</button></div></header>
+  <div id="view" class="ui-stack ui-stack--lg" style="gap:32px"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="new"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add an export</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg"><div class="ui-field"><label class="ui-label" for="film">Film</label><span class="ui-select"><select id="film"><option>January sale film</option><option>Showroom tour</option><option>How to put the armchair together</option></select></span></div>
+  <fieldset class="ui-choices" id="kinds"><legend>Make it as</legend></fieldset></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="addgo">Add to the queue</button></div></dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const INK = { wall: 'oklch(0.93 0.028 85)', floor: 'oklch(0.84 0.045 72)', seat: 'oklch(0.57 0.115 45)', deep: 'oklch(0.48 0.105 42)', wood: 'oklch(0.4 0.05 55)', brass: 'oklch(0.66 0.09 82)', shade: 'oklch(0.98 0.03 95)', text: 'oklch(0.29 0.04 45)', leaf: 'oklch(0.5 0.08 150)', badge: 'oklch(0.36 0.065 160)', pale: 'oklch(0.98 0.01 90)' };
+/* each thing is drawn in its own box: chair 400 x 400, lamp 200 x 560, table 260 x 340, badge 260 x 260 */
+const THINGS = {
+  chair: `<path d="M98 290l-18 92M302 290l18 92" stroke="${INK.wood}" stroke-width="16" stroke-linecap="round"/><rect x="66" y="26" width="268" height="260" rx="84" fill="${INK.deep}"/><path d="M200 60v130M140 78v112M260 78v112" stroke="${INK.seat}" stroke-width="5" stroke-linecap="round"/><rect x="62" y="262" width="276" height="52" rx="20" fill="${INK.deep}"/><rect x="84" y="196" width="232" height="82" rx="32" fill="${INK.seat}"/><rect x="26" y="150" width="78" height="160" rx="36" fill="${INK.seat}"/><rect x="296" y="150" width="78" height="160" rx="36" fill="${INK.seat}"/>`,
+  lamp: `<path d="M100 130v410" stroke="${INK.brass}" stroke-width="10"/><ellipse cx="100" cy="544" rx="58" ry="12" fill="${INK.wood}"/><path d="M58 14h84l46 132H12z" fill="${INK.shade}" stroke="${INK.brass}" stroke-width="6" stroke-linejoin="round"/>`,
+  table: `<path d="M130 190v136M130 320l-62 12M130 320l62 12" stroke="${INK.wood}" stroke-width="12" stroke-linecap="round"/><rect x="18" y="176" width="224" height="20" rx="10" fill="${INK.wood}"/><path d="M96 126h68l-10 50h-48z" fill="${INK.pale}"/><path d="M130 128c-6-50-40-70-66-72 0 40 24 66 66 72zM130 128c2-60 30-92 62-104 8 50-16 90-62 104zM130 128c-14-44-12-86 4-116 18 34 18 80-4 116z" fill="${INK.leaf}"/>`,
+  badge: `<circle cx="130" cy="130" r="122" fill="${INK.badge}"/><text x="130" y="140" text-anchor="middle" font-size="84" fill="${INK.pale}">30%</text><text x="130" y="186" text-anchor="middle" font-size="42" fill="${INK.pale}">off</text>`
+};
+const put = (name, x, y, k) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(4)})">${THINGS[name]}</g>`;
+/* the January sale design at any size: headline and chair find their place by the shape. move = where a person dragged the chair, in parts of the width and height */
+function design(w, h, move = {}) {
+  const r = w / h, dx = (move.x || 0) * w, dy = (move.y || 0) * h, z = move.z || 1;
+  let fs, tx, ty, cs, cx, base;
+  if (r > 1.25) { fs = Math.min(w * .1, h * .25); tx = w * .07; ty = h * .5 - fs * .55; cs = h * .8; cx = w * (r > 2.6 ? .74 : .7); base = h * .92; }
+  else if (r > .9) { fs = w * .15; tx = w * .08; ty = h * .19; cs = w * .52; cx = w * .62; base = h * .94; }
+  else { fs = w * .185; tx = w * .09; ty = h * (r < .65 ? .25 : .19); cs = w * (r < .65 ? .7 : .6); cx = w * .54; base = h * (r < .65 ? .8 : .93); }
+  const k = cs / 400 * z, floor = base - cs * .16;
+  return `<rect width="${w}" height="${h}" fill="${INK.wall}"/><rect y="${floor.toFixed(1)}" width="${w}" height="${(h - floor).toFixed(1)}" fill="${INK.floor}"/>${put('lamp', cx + cs * .3 + dx, base - cs * 1.13 * z + dy - cs * .06, k * .82)}${put('chair', cx - 200 * k + dx, base - 390 * k + dy, k)}<g fill="${INK.text}" font-size="${fs.toFixed(1)}"><text x="${tx}" y="${ty.toFixed(1)}">January</text><text x="${tx}" y="${(ty + fs * .95).toFixed(1)}">sale</text><text x="${tx}" y="${(ty + fs * 1.5).toFixed(1)}" font-size="${(fs * (r < .9 ? .21 : .25)).toFixed(1)}" style="font-weight:600;letter-spacing:0">Up to 30% off chairs and lamps</text></g>`;
+}
+const picture = (w, h, move, label) => `<svg class="pic" viewBox="0 0 ${w} ${h}" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${design(w, h, move)}</svg>`;
+/* the first picture of each film, for the two render options */
+function film(name, w, h) {
+  if (name.startsWith('January')) return design(w, h);
+  const k = Math.min(w / 1000, h / 640), x = w / 2, y = h * .92, tour = name.startsWith('Showroom');
+  return `<rect width="${w}" height="${h}" fill="${tour ? INK.floor : INK.pale}"/><rect y="${h * .76}" width="${w}" height="${h * .24}" fill="${tour ? INK.wood : INK.wall}"/>` + (tour ? put('lamp', x - 330 * k, y - 550 * k, k) + put('table', x - 120 * k, y - 330 * k, k) + put('chair', x + 80 * k, y - 330 * k, k * .85) : put('chair', x - 220 * k, y - 480 * k, k * 1.2));
+}
+const weight = (kb) => kb >= 1000 ? (kb / 1000).toFixed(1) + ' MB' : Math.round(kb) + ' KB';
+const files = (n) => n === 1 ? '1 file' : n + ' files';
+
+/* ---- this option ---- */
+const KINDS = { wide: ['Wide, full HD', 1920, 1080, 6, 180], square: ['Square', 1080, 1080, 4, 110], tall: ['Upright for phones', 1080, 1920, 5, 150], k4: ['Wide, 4K', 3840, 2160, 14, 920], small: ['Small, to send by email', 854, 480, 2, 18] };
+let n = 0; const job = (film, kind, st, more = {}) => ({ id: ++n, film, kind, st, pct: 0, ...more }), S = ui.state;
+let jobs = S === 'empty' ? [] : [
+  job('January sale film', 'wide', 'run', { pct: 62 }), job('January sale film', 'square', 'wait'), job('January sale film', 'tall', 'wait'), job('How to put the armchair together, all four versions with subtitles', 'small', 'wait'),
+  job('Showroom tour', 'k4', 'fail', { why: 'The disk is full. It needs 920 MB and 310 MB are free.' }), job('Showroom tour', 'wide', 'done', { at: '9:12 am' }), job('January sale film', 'small', 'done', { at: '8:55 am' })];
+if (S === 'all-done') jobs = jobs.filter((j) => j.st !== 'fail').map((j) => ({ ...j, st: 'done', pct: 100, at: j.at || '9:41 am' }));
+let paused = S === 'paused';
+const of = (st) => jobs.filter((j) => j.st === st), left = (j) => Math.max(1, Math.round(KINDS[j.kind][3] * (1 - j.pct / 100))), spec = (j) => { const k = KINDS[j.kind]; return `${k[0]}, ${k[4]} MB`; };
+const thumb = (j) => { const [, w, h] = KINDS[j.kind]; return `<div class="thumb"><svg viewBox="0 0 ${w} ${h}" class="pic" aria-hidden="true">${film(j.film, w, h)}</svg></div>`; };
+const row = (j, acts, sub, cls = '') => `<li data-id="${j.id}" class="${cls}">${thumb(j)}<div class="ui-two ui-two--wrap"><span>${esc(j.film)}</span><small>${sub}</small></div><div class="acts">${acts}</div></li>`;
+const icon = (act, name, label, dis) => `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-act="${act}" aria-label="${esc(label)}"${dis ? ' disabled' : ''}>${ui.icon(name, 'sm')}</button>`;
+function draw() {
+  const run = of('run')[0], wait = of('wait'), fail = of('fail'), done = of('done'), min = (run ? left(run) : 0) + wait.reduce((a, j) => a + KINDS[j.kind][3], 0);
+  $('#title').textContent = !jobs.length ? 'Exports' : paused ? 'Exports are paused' : run ? `${min} min left` : 'All exports are finished';
+  $('#sub').textContent = run || wait.length ? 'You can keep working. We tell you when they are done.' : ''; $('#sub').hidden = !$('#sub').textContent;
+  $('#pause').hidden = !run && !wait.length; $('#pause').textContent = paused ? 'Go on' : 'Pause';
+  $('#view').innerHTML = !jobs.length ? `<div class="ui-empty">${ui.art('files')}<h2>No exports yet</h2><p>Add one film in several sizes. They are made one after the other.</p></div>` :
+    (fail.length ? `<section><h2 class="h2">Did not work</h2><ul class="jobs">${fail.map((j) => row(j, `<button class="ui-btn ui-btn--sm" data-act="retry">Try again</button>${icon('drop', 'x', `Remove ${j.film}`)}`, `${spec(j)}<br><span class="why">${j.why}</span>`, 'has-btn')).join('')}</ul></section>` : '') +
+    (run ? `<section aria-label="Being made now"><div class="now">${thumb(run)}<div class="now__t"><p class="big" id="pct">${Math.floor(run.pct)}%</p><div class="ui-two ui-two--wrap"><b>${esc(run.film)}</b><small id="runsub">${spec(run)}</small></div><progress class="ui-progress ui-progress--thick" id="bar" max="100" value="${run.pct}" aria-label="Export of ${esc(run.film)}"></progress><div><button class="ui-btn ui-btn--ghost ui-btn--sm" data-act="stop" data-id="${run.id}" style="margin-left:-10px">Cancel this one</button></div></div></div></section>` : '') +
+    (wait.length ? `<section><h2 class="h2">Next</h2><ul class="jobs" id="wait">${wait.map((j, i) => row(j, `${icon('up', 'arrow-up', `Move ${j.film}, ${KINDS[j.kind][0]} up`, !i)}${icon('down', 'arrow-down', `Move ${j.film}, ${KINDS[j.kind][0]} down`, i === wait.length - 1)}${icon('drop', 'x', `Remove ${j.film}, ${KINDS[j.kind][0]}`)}`, spec(j))).join('')}</ul></section>` : '') +
+    (done.length ? `<section><h2 class="h2">Ready</h2><ul class="jobs">${done.map((j) => row(j, `<button class="ui-btn ui-btn--sm" data-act="get"><i data-ui-icon="download sm"></i>Download</button>`, `${spec(j)}, ${j.at}`, 'has-btn')).join('')}</ul></section>` : '');
+}
+/* the bar moves without drawing the list again, so nobody loses a button they are about to press */
+function tick() {
+  const r = of('run')[0]; if (paused || !r || hf.paused) return; r.pct += 9 / KINDS[r.kind][3];
+  if (r.pct >= 100) { r.st = 'done'; r.pct = 100; r.at = 'just now'; jobs = [r, ...jobs.filter((j) => j !== r)]; next(); keep(draw); ui.toast(`Ready: ${r.film}. ${KINDS[r.kind][0]}`, { kind: 'good', replace: 'saved' }); return; }
+  if ($('#pct')) { $('#pct').textContent = Math.floor(r.pct) + '%'; $('#bar').value = r.pct; $('#title').textContent = `${left(r) + of('wait').reduce((a, j) => a + KINDS[j.kind][3], 0)} min left`; }
+}
+function next() { if (!of('run').length) { const w = of('wait')[0]; if (w) w.st = 'run'; } }
+function keep(fn) { const a = document.activeElement, id = a?.closest('[data-id]')?.dataset.id, act = a?.dataset?.act; fn(); if (act) ($(`[data-id="${id}"] [data-act="${act}"]:not(:disabled)`) || $(`[data-id="${id}"] [data-act]:not(:disabled)`) || $('#title')).focus(); }
+$('#view').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]'); if (!b) return; const j = jobs.find((x) => x.id === +b.closest('[data-id]').dataset.id), was = [...jobs], wasSt = j.st, act = b.dataset.act;
+  if (act === 'up' || act === 'down') { const w = of('wait'), k = w[w.indexOf(j) + (act === 'up' ? -1 : 1)], a = jobs.indexOf(j), c = jobs.indexOf(k); [jobs[a], jobs[c]] = [jobs[c], jobs[a]]; keep(draw); ui.say(`Now number ${of('wait').indexOf(j) + 1}`); }
+  if (act === 'drop' || act === 'stop') { const wasPct = j.pct; jobs = jobs.filter((x) => x !== j); next(); draw(); $('#title').focus(); ui.toast(act === 'stop' ? 'Export cancelled' : 'Removed from the queue', { action: 'Undo', onAction() { if (wasSt === 'run') { const r = of('run')[0]; if (r) { r.st = 'wait'; r.pct = 0; } } j.st = wasSt; j.pct = wasPct; jobs = was; draw(); } }); }
+  if (act === 'retry') { j.st = 'wait'; j.pct = 0; next(); draw(); $('#title').focus(); ui.toast('Back in the queue, at the end'); jobs = [...jobs.filter((x) => x !== j), j]; draw(); }
+  if (act === 'get') ui.toast(`${j.film} saved to Downloads`, { kind: 'good' });
+});
+$('#pause').addEventListener('click', () => { paused = !paused; draw(); });
+$('#kinds').innerHTML += Object.entries(KINDS).map(([k, v]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${k}"${k === 'wide' || k === 'tall' ? ' checked' : ''}><span class="ui-choice__text"><span>${v[0]}</span><span class="ui-small ui-muted ui-num">${v[1]} × ${v[2]}, about ${v[3]} min</span></span></label>`).join('');
+$('#kinds').addEventListener('change', () => { $('#addgo').disabled = !$$('#kinds input:checked').length; });
+$('#addgo').addEventListener('click', () => { const k = $$('#kinds input:checked').map((i) => i.value); jobs.push(...k.map((x) => job($('#film').value, x, 'wait'))); next(); ui.close('new'); draw(); ui.toast(`${k.length === 1 ? '1 export' : k.length + ' exports'} added`); });
+draw(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

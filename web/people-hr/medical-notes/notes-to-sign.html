@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes waiting for your signature</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 64px; display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 22px; text-wrap: pretty; overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-4); min-width: 0; align-content: start; }
+.btns { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.end { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-align: center; padding: 0 var(--sp-4) var(--sp-6); margin: 0; }
+textarea.ui-textarea { field-sizing: content; min-height: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 48px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+body { overflow-y: auto; }
+.wrap { max-width: 1120px; }
+.two { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: var(--sp-8); align-items: start; }
+.q { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.q button { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); text-align: left; font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--line); padding: var(--sp-3); cursor: pointer; line-height: 21px; }
+.q button:hover { background: var(--wash-1); } .q button[aria-current] { background: var(--wash-accent); } .q small { grid-column: 1; color: var(--text-muted); font-size: var(--fs-13); } .q .age { font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; } .q .late { color: var(--bad); font-weight: var(--fw-medium); }
+.doc { display: grid; gap: var(--sp-5); } .part { display: grid; gap: var(--sp-1); }
+.part .tag { font-size: var(--fs-13); color: var(--warn); font-weight: var(--fw-medium); margin-left: var(--sp-2); }
+.foot { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); padding: var(--sp-3) 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.foot .quiet { margin-left: auto; }
+.back { display: none; justify-self: start; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .two.is-open .list { display: none; } .two:not(.is-open) .doc { display: none; } .back { display: inline-flex; margin-left: -8px; } .foot { flex-wrap: nowrap; } .foot .ui-btn { flex: 1 1 0; min-width: 0; } .foot .quiet { display: none; } .q button { min-height: 60px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header><h1 class="h1" id="h" tabindex="-1" aria-live="polite"></h1><p class="quiet">Written by your team. Nothing counts before you sign it.</p></header>
+  <div class="two" id="two"><nav class="list" aria-label="Notes to sign"><ul class="q" id="q"></ul></nav><article class="doc" id="doc" aria-live="off"></article></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3>All notes are signed</h3><p>New ones come here when your team finishes them.</p></div></main>
+<p class="end">Example data, not medical advice.</p>
+<dialog class="ui-dialog ui-dialog--sheet" id="ret" data-ui-strict><form method="dialog" id="rf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="why">What has to change?</label><textarea class="ui-textarea" id="why" rows="3" autofocus></textarea><p class="ui-error" id="we" hidden><i data-ui-icon="alert sm"></i><span>Say what to change, so it comes back right</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send back</button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+const N = (p, age, kind, by, when, days, parts) => ({ p, age, kind, by, when, days, parts });
+let list = [
+  N('Grace Abara', 74, 'Admission note', 'Dr Tomás Lindqvist', '25 December, 4:30 pm', 3, [['Why she came', 'Fell at home and could not stand up. Pain in the left hip.'], ['Examination', 'Left leg shorter and turned outwards. Foot warm, feeling normal.'], ['Assessment', 'Broken left hip, seen on the X-ray.'], ['Plan', 'Operation tomorrow morning. Nothing to eat from midnight.']]),
+  N('Peter Vance', 52, 'Ward round note', 'Dr Tomás Lindqvist', '26 December, 9:40 am', 2, [['How he feels', 'Slept badly. Wound hurts when he coughs.', 1], ['Examination', 'No fever. Wound clean and dry.', 1], ['Assessment', 'Day one after hernia repair.', 1], ['Plan', 'Walk today. Home tomorrow.']]),
+  N('Helen Marchetti', 68, 'Ward round note', 'Dr Sofia Brandt', 'Today, 9:10 am', 0, [['How she feels', 'Slept well. Mild pain when she moves. Ate breakfast.'], ['Examination', 'No fever. Belly soft. The three wounds are dry.'], ['Assessment', 'Day two after gallbladder removal, recovering as expected.'], ['Plan', 'Home today. Phone call in one week.']]),
+  N('Aleksander Bartholomew-Nowakowski', 41, 'Operation note', 'Dr Sofia Brandt', 'Today, 11:50 am', 0, [['Operation', 'Keyhole removal of the appendix.'], ['Found', 'Inflamed appendix, not burst. No fluid.'], ['Plan', 'Eat and drink tonight. Home tomorrow if no fever.']]),
+  N('Ruth Okafor', 80, 'Phone call', 'Nurse Amara Osei', 'Today, 1:15 pm', 0, [['Call', 'Daughter asks if her mother may shower. Told her yes, and to pat the wound dry.']]),
+];
+if (S === 'one-left') list = [list[2]]; if (S === 'all-signed') list = [];
+let cur = 0, open = S === 'note-open' || S === 'one-left' || S === 'copied-text'; if (S === 'copied-text') cur = 1;
+function draw() {
+  $('h').textContent = list.length ? `${list.length} note${list.length > 1 ? 's' : ''} to sign` : 'Nothing to sign'; $('two').hidden = !list.length; $('none').hidden = !!list.length; if (!list.length) return;
+  cur = Math.min(cur, list.length - 1); $('two').classList.toggle('is-open', open);
+  $('q').innerHTML = list.map((n, i) => `<li><button data-i="${i}"${i === cur ? ' aria-current="true"' : ''}><b class="ui-truncate">${esc(n.p)}</b><span class="age${n.days > 1 ? ' late' : ''}">${n.days ? `${n.days} days` : 'Today'}</span><small>${n.kind}, ${esc(n.by)}</small></button></li>`).join('');
+  const n = list[cur], c = n.parts.filter((p) => p[2]).length;
+  $('doc').innerHTML = `<button class="ui-btn ui-btn--ghost back" id="bk">${ui.icon('arrow-left', 'sm')}All notes</button><div><h2 class="ui-title" id="dh" tabindex="-1" style="margin:0">${esc(n.p)}, ${n.age}</h2><p class="quiet">${n.kind} by ${esc(n.by)}. ${n.when}</p></div>${c ? `<div class="ui-alert ui-alert--warn">${ui.icon('copy')}<div class="ui-alert__body"><p>${c} of ${n.parts.length} parts are copied from the day before.</p></div></div>` : ''}${n.parts.map(([h, t, k]) => `<section class="part"><h3 class="h2">${h}${k ? '<span class="tag">Copied</span>' : ''}</h3><p class="p">${esc(t)}</p></section>`).join('')}<div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="sign">${list.length > 1 ? 'Sign and next' : 'Sign'}</button><button class="ui-btn ui-btn--lg" id="send">Send back</button><span class="quiet">Signs as Dr Priya Nair</span></div>`;
+}
+function take(word, act) { const i = cur, n = list[i]; list.splice(i, 1); if (cur >= list.length) cur = 0; draw(); scrollTo(0, 0); if (list.length) { $('dh').focus({ preventScroll: true }); ui.settle($('doc')); } else $('h').focus(); ui.toast(`${word} ${n.p}`, { kind: 'good', ms: 10000, action: 'Undo', onAction() { list.splice(i, 0, n); cur = i; open = true; draw(); $('sign').focus(); ui.say('Not signed'); }, ...act }); }
+$('q').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; cur = Number(b.dataset.i); open = true; draw(); if (matchMedia('(max-width: 860px)').matches) { scrollTo(0, 0); $('dh').focus({ preventScroll: true }); } else $('q').querySelectorAll('button')[cur].focus(); });
+$('q').addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); cur = Math.max(0, Math.min(list.length - 1, cur + d)); draw(); $('q').querySelectorAll('button')[cur].focus(); });
+$('doc').addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (id === 'bk') { open = false; draw(); $('q').querySelectorAll('button')[cur].focus(); } if (id === 'sign') take('Signed:'); if (id === 'send') { $('rt').textContent = `Send back to ${list[cur].by}`; $('why').value = ''; $('we').hidden = true; $('why').removeAttribute('aria-invalid'); ui.open('ret', $('send')); } });
+$('rf').addEventListener('submit', (e) => { e.preventDefault(); if (!$('why').value.trim()) { $('we').hidden = false; $('why').setAttribute('aria-invalid', 'true'); return $('why').focus(); } ui.close('ret', 'sent'); });
+$('ret').addEventListener('close', () => { if ($('ret').returnValue === 'sent') take('Sent back:'); $('ret').returnValue = ''; });
+draw(); if (S === 'sending-back') { open = true; draw(); queueMicrotask(() => $('send').click()); }
+</script>
+</body>
+</html>

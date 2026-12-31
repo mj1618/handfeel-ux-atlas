@@ -83,3 +83,4 @@ Video on top, under it the question being answered, the tabs and the list. The f
 - [Live audience poll](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/live-on-a-big-screen.md) in Polls and date polls: People enter a code on their phone and vote. The bars grow on the big screen.
 - [Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md): Read what was said, find the answer that counts, and add mine.
 - Alternative to [Live audio room with stage and audience](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms/stage-and-audience.md) in Voice rooms: Speakers are large on top, listeners small below. You listen, and raise a hand to speak.
+- Alternative to [Talk page with questions and slides](https://mj1618.github.io/handfeel-ux-atlas/index/types/online-events/session-page.md) in Online event pages: Video and speaker on the left; questions to vote on and the slides so far on the right.

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metric glossary</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { max-width: 1184px; margin-inline: auto; padding-block: var(--sp-8); }
+  .find { max-width: 520px; } .find .ui-control { width: 100%; }
+  .name { display: inline-flex; align-items: center; gap: var(--sp-2); padding: 0; margin: 0; border: 0; background: none; font: inherit; font-weight: var(--fw-strong); color: inherit; text-align: left; cursor: pointer; border-radius: var(--r-sm); }
+  .name .ui-icon { flex: none; color: var(--text-muted); transition: rotate var(--dur-2); } .name[aria-expanded="true"] .ui-icon { rotate: 90deg; }
+  .name { min-height: 24px; } .name:hover { text-decoration: underline; text-underline-offset: 3px; }
+  #list td { vertical-align: top; padding-block: var(--sp-3); white-space: normal; line-height: var(--lh-14); height: auto; } #list tr.row { cursor: pointer; } #list .ui-table__group td { padding-block: var(--sp-5) var(--sp-2); }
+  #list th:nth-child(1) { width: 24%; } #list th:nth-child(2) { width: 36%; } #list th:nth-child(3) { width: 26%; }
+  .aka { display: block; margin-top: 2px; padding-left: 24px; color: var(--text-muted); font-size: var(--fs-13); }
+  .more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); padding: var(--sp-1) 0 var(--sp-3) 24px; }
+  .more h3 { margin: 0 0 2px; font-size: var(--fs-13); } .more p { margin: 0; } .more .only { display: none; }
+  @media (prefers-reduced-motion: reduce) { .name .ui-icon { transition: none; } }
+  @media (max-width: 760px) { .more { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); padding-left: 0; } .more .only { display: block; } .aka { padding-left: 0; } #list td, #list .ui-table__group td { padding-block: 0; } #list .row { padding-block: var(--sp-3); } #list .ui-table__group td { padding-top: var(--sp-4); } .name { min-height: 44px; } .wrap { padding-block: var(--sp-5); } .find { max-width: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page wrap">
+  <div><h1 class="ui-title" style="margin-bottom: var(--sp-4)">What our figures mean</h1>
+  <div class="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Find a figure, such as revenue" aria-label="Find a figure" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div></div>
+  <div class="ui-tablewrap" id="box"><table class="ui-table ui-table--reflow" id="list">
+    <thead><tr><th>Figure</th><th>What it means</th><th>How it is worked out</th><th>Looked after by</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="ui-empty" id="none" hidden><h3 id="none-t"></h3><p>It may have another name here. Ask, and the answer is added to this list.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" id="ask">Ask for a definition</button><button class="ui-btn" type="button" id="all">Show all figures</button></div></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], mk = ui.mark;
+const PR = 'Priya Raghunathan', MO = 'Malik Osei', IK = 'Imogen Kerr';
+/* name, group, also called, meaning, formula, owner, leaves out, mix-up, source, checked */
+const D = [
+  ['Gross sales', 'Sales', '', 'The full price of everything ordered, before anything is taken off.', 'Price × quantity', PR, 'Tax and shipping', 'Net sales, which is lower', 'Shop orders', 1],
+  ['Net sales', 'Sales', 'revenue, turnover', 'What customers paid for goods, after discounts and returns.', 'Gross sales − discounts − returns', PR, 'Tax and shipping', 'Total sales, which adds tax and shipping', 'Shop orders', 1],
+  ['Total sales', 'Sales', 'takings', 'All the money customers paid us.', 'Net sales + shipping + tax', PR, 'Card fees, which the bank takes off later', 'Money in the bank, which arrives days later', 'Shop orders', 1],
+  ['Average order', 'Sales', 'AOV, basket value', 'What one order brings in.', 'Net sales ÷ orders', PR, 'Tax and shipping', '', 'Shop orders', 1],
+  ['Return rate', 'Sales', 'refund rate', 'Out of 100 items sent, how many come back.', 'Items returned ÷ items sent', MO, 'Items exchanged for another size', '', 'Returns desk', 1],
+  ['Orders', 'Customers', '', 'Orders that were paid for.', 'Orders placed − never paid − cancelled', PR, 'Drafts and test orders by our staff', 'Orders placed, which counts unpaid ones too', 'Shop orders', 1],
+  ['Customers', 'Customers', 'buyers', 'People who bought at least once in the period.', 'Different email addresses with an order', MO, 'Guests who only filled a basket', 'Contacts, which counts everybody with an email address', 'Shop orders', 1],
+  ['Returning customers', 'Customers', 'repeat rate', 'Customers who had bought from us before.', 'Bought before ÷ all customers', MO, 'People who come back with a new email address', '', 'Shop orders', 1],
+  ['Lifetime value', 'Customers', 'LTV, CLV', 'What a customer brings in over three years.', 'Net sales per customer in 36 months', MO, 'Customers of the last 12 months', '', 'Shop orders', 0],
+  ['Visits', 'Website', 'sessions, traffic', 'Times somebody came to the shop. One person can visit often.', 'Ends after 30 minutes without a press', IK, 'People who refuse cookies, about 1 in 4', 'Visitors, which counts each person once', 'Website visits', 1],
+  ['Conversion rate', 'Website', 'CVR', 'Out of 100 visits, how many end with an order.', 'Orders ÷ visits', IK, 'Orders in the store', '', 'Shop orders and website visits', 1],
+  ['Basket left behind', 'Website', 'abandoned cart', 'Out of 100 baskets, how many are never paid.', 'Baskets not paid in 24 hours ÷ all baskets', IK, 'Baskets under 1 minute old', '', 'Website visits', 1],
+  ['Days of stock', 'Stock', 'cover', 'How long the stock lasts if we go on selling as now.', 'Stock now ÷ sales a day in the last 28 days', MO, 'Goods ordered but not here yet', '', 'Warehouse', 1],
+  ['Sold out rate', 'Stock', 'stockout', 'Out of 100 products, how many cannot be bought today.', 'Products with 0 in stock ÷ products on sale', MO, 'Products we have stopped selling', '', 'Warehouse', 0],
+];
+const open = new Set(['Net sales']);
+const row = (d, q) => { const [n, , aka, is, how, by, out, mix, src, ok] = d, id = n.toLowerCase().replace(/\W+/g, '-'), y = open.has(n);
+  return `<tr class="row" data-n="${n}"><td data-m="title"><button type="button" class="name" aria-expanded="${y}" aria-controls="x-${id}">${ui.icon('chevron-right', 'sm')}<span>${mk(n, q)}</span></button>${aka ? `<span class="aka">Also: ${mk(aka, q)}</span>` : ''}</td><td data-m="meta">${mk(is, q)}</td><td>${how}</td><td>${by}${ok ? '' : ' <br><span class="ui-badge ui-badge--warn">Not checked yet</span>'}</td></tr>
+  <tr class="ui-table__expand" id="x-${id}" ${y ? '' : 'hidden'}><td colspan="4" data-m="title"><div class="more"><div class="only"><h3>How it is worked out</h3><p>${how}</p></div><div><h3>Leaves out</h3><p>${out}</p></div>${mix ? `<div><h3>Not the same as</h3><p>${mix}</p></div>` : ''}<div><h3>Comes from</h3><p>${src}</p></div><div class="only"><h3>Looked after by</h3><p>${by}${ok ? '' : ', not checked yet'}</p></div></div></td></tr>`; };
+function draw() {
+  const q = $('#q').value.trim(), hit = D.filter((d) => !q || ui.matches(`${d[0]} ${d[2]} ${d[3]}`, q));
+  if (q) hit.sort((a, b) => ui.matches(`${b[0]} ${b[2]}`, q) - ui.matches(`${a[0]} ${a[2]}`, q));
+  let g = ''; $('#rows').innerHTML = hit.map((d) => { const h = !q && d[1] !== g ? `<tr class="ui-table__group"><td colspan="4"><b>${d[1]}</b></td></tr>` : ''; g = d[1]; return h + row(d, q); }).join('');
+  $('#box').hidden = !hit.length; $('#none').hidden = !!hit.length; $('#none-t').textContent = `No figure called “${q}”`;
+}
+$('#q').addEventListener('input', () => { draw(); const n = $$('.row').length; ui.say(n === 1 ? '1 figure' : `${n} figures`); });
+$('#rows').addEventListener('click', (e) => { const r = e.target.closest('.row'); if (!r || getSelection().toString()) return; const n = r.dataset.n, y = !open.has(n); y ? open.add(n) : open.delete(n); $('.name', r).setAttribute('aria-expanded', y); r.nextElementSibling.hidden = !y; });
+$('#all').onclick = () => { ui.write($('#q'), ''); draw(); $('#q').focus(); }; $('#ask').onclick = () => { const q = $('#q').value.trim(); $('#all').click(); ui.toast(`Priya has been asked what “${q}” means`); };
+if (ui.state === 'search') $('#q').value = 'revenue'; if (ui.state === 'nothing-found') $('#q').value = 'footfall'; draw();
+</script>
+</body>
+</html>

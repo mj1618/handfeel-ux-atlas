@@ -6,7 +6,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Shop: products, orders, stock, checkout
 
 - Screens: product-listings, product-pages, baskets, order-detail-pages, shop-home-pages, shop-category-pages, buying-choices, campaign-pages
-- Parts: price-displays, product-option-pickers, promotion-sections, basket-extras, selling-forms, pickup-dropoff, product-personalisers, beauty-furniture-and-flower-shops
+- Parts: product-option-pickers, promotion-sections, basket-extras, selling-forms, pickup-dropoff, product-personalisers, virtual-try-on, beauty-furniture-and-flower-shops
 
 ## Accounting: invoices, bills, bank, reports
 
@@ -36,12 +36,12 @@ For somebody starting a product. These types have options made for that kind of 
 ## Banking: accounts, payments, cards
 
 - Screens: faq-pages, help-centres, contact-pages, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, rewards-referrals
-- Parts: company-cards, send-money, savings-goals, expense-logs, scheduled-payments, insurance-and-loans, virtual-cards, bank-card-help
+- Parts: company-cards, send-money, savings-goals, expense-logs, scheduled-payments, virtual-cards, account-top-ups, bank-card-help
 
 ## HR: staff, leave, rosters, pay
 
 - Screens: team-wiki-pages, hr-screen, job-board-pages, education-screen, course-home-pages, lesson-pages, candidate-pages, attendance
-- Parts: change-history, leave, pay-runs, hiring, performance-reviews, staff-news, quizzes, course-builders
+- Parts: change-history, leave, pay-runs, hiring, performance-reviews, staff-news, course-builders, staff-recognition
 
 ## Analytics: reports, charts, metrics
 
@@ -50,25 +50,25 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Content: articles, pages, media
 
-- Screens: social-feeds, content-screen, page-builders, site-settings, draft-previews, streaming-homes, quiz-and-campaign-pages, music-libraries
+- Screens: content-screen, page-builders, site-settings, draft-previews, streaming-homes, quiz-and-campaign-pages, music-libraries, book-pages
 - Parts: text-editors, share-dialogs, gantt, video-galleries, design-editors, music-podcast-players, rulers-and-guides, meal-planners
 
 ## Health: patients, records, appointments
 
-- Screens: slot-pickers, booking-screen, local-business-pages, patient-forms, health-topic-pages, health-screen, medicines-and-interactions, health-record-pages
+- Screens: slot-pickers, booking-screen, patient-forms, health-topic-pages, health-screen, medicines-and-interactions, health-record-pages, hospital-boards
 - Parts: patient-records, health-diaries, prescriptions, vaccinations-allergies, patient-lists, habit-and-fitness-trackers, vital-signs, medical-calculators
 
 ## Education: courses, lessons, students
 
 - Screens: slot-pickers, directory-pages, social-feeds, page-builders, education-screen, course-home-pages, forum-home-pages, lesson-pages
-- Parts: text-editors, campaigns, content-moderation, hiring, media-players, quizzes, course-builders, door-check-in
+- Parts: text-editors, campaigns, content-moderation, hiring, media-players, course-builders, door-check-in, student-records
 
 ## Property: listings, tenants, viewings
 
 - Screens: approvals, quotes, saved-items-pages, client-portal-pages, map-search-pages, listing-detail-pages, review-management, property-screen
-- Parts: getting-paid, bills-expenses, gantt, map-parts, inspections, job-sheets, model-and-plan-viewers, place-facts-and-photos
+- Parts: getting-paid, bills-expenses, map-parts, inspections, job-sheets, model-and-plan-viewers, place-facts-and-photos, price-history-and-advice
 
 ## Logistics: shipments, routes, warehouse
 
 - Screens: product-pages, order-handling, shop-orders-screen, my-bookings-pages, availability-results-pages, hr-screen, stock-dashboards, logistics-screen
-- Parts: address-fields, stock-control, purchase-requests, order-entry, inspections, parcel-tracking, sending-parcels, freight-shipping
+- Parts: address-fields, stock-control, purchase-requests, inspections, parcel-tracking, sending-parcels, freight-shipping, production-orders

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open a file from a web address</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .doc { max-width: 1000px; margin: 0 auto; padding: var(--sp-5) var(--sp-6) var(--sp-10); } .doc__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin-bottom: var(--sp-4); } .doc__bar h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .doc__bar .ui-two { flex: 1; min-width: 180px; }
+  .doc .ui-tablewrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .addr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); } .addr .ui-error, .addr .ui-help { grid-column: 1 / -1; margin: 0; }
+  .old { margin: 0 calc(-1 * var(--sp-3)); padding: 0; list-style: none; } .old li { display: flex; align-items: center; } .old__go { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--sp-3); text-align: left; padding: var(--sp-2) var(--sp-3); min-height: 52px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; cursor: pointer; } .old__go:hover { background: var(--wash-1); } .old__go:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .old__go .ui-icon { color: var(--text-muted); flex: none; } .old__go .ui-two { flex: 1; min-width: 0; } .old__go time { flex: none; }
+  .old-t { margin: 0 0 var(--sp-1); font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); }
+  .getting p { margin: 0; overflow-wrap: anywhere; }
+  @media (max-width: 640px) { .doc { padding: var(--sp-4); } .old__go time { display: none; } }
+</style>
+</head>
+<body>
+<main class="doc"><div class="doc__bar"><span class="ui-two ui-two--wrap"><h1 id="dname">Stock count December.csv</h1><small id="dfrom">On this computer</small></span><button class="ui-btn" id="again" hidden><i data-ui-icon="refresh"></i>Load again</button><button class="ui-btn" id="openb" data-ui-key="mod+shift+o"><i data-ui-icon="globe"></i>Open from web address</button></div>
+  <div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="The open file"><table class="ui-table ui-table--compact"><thead id="th"></thead><tbody id="tb"></tbody></table></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-labelledby="dlg-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlg-t">Open from web address</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg" id="ask">
+    <form class="addr" id="form" novalidate autocomplete="off"><div class="ui-control"><i data-ui-icon="link"></i><input class="ui-input" id="url" type="text" inputmode="url" aria-label="Web address of the file" placeholder="https://" autofocus aria-describedby="url-h url-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><button class="ui-btn ui-btn--primary ui-btn--lg">Open</button>
+      <p class="ui-help" id="url-h">A CSV or Excel file. You get a copy, the file on the web stays as it is.</p><p class="ui-error" id="url-e" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p></form>
+    <section id="earlier"><h3 class="old-t">Opened before</h3><ul class="old" id="old"></ul></section></div>
+  <div class="ui-dialog__body ui-stack getting" id="getting" hidden><p><b id="gname"></b><br><span class="ui-small ui-muted" id="ghost"></span></p><progress class="ui-progress" id="bar" max="100" value="0" aria-label="Loading the file"></progress><div class="ui-spread"><span class="ui-small ui-muted ui-num" id="gsize"></span><button class="ui-btn" id="stop">Stop</button></div></div>
+</dialog>
+<script>
+const $ = (id) => document.getElementById(id), { escape: esc } = ui;
+const price = [['Article', 'Name', 'Unit', 'Price'], ['ND-160', 'Sit-stand desk, 160 cm', 'piece', '780.00'], ['ND-140', 'Sit-stand desk, 140 cm', 'piece', '720.00'], ['NC-2', 'Task chair with arms', 'piece', '349.00'], ['NL-7', 'Arc floor lamp, black', 'piece', '164.00'], ['NS-3', 'Cable tray for desks 140 to 180 cm, with screws', 'piece', '38.50'], ['ND-P', 'Desk panel, grey felt', 'piece', '112.00'], ['NM-1', 'Monitor arm', 'piece', '96.00'], ['NF-9', 'Footrest', 'piece', '54.00']];
+const stock = [['Shelf', 'Name', 'Counted', 'Expected'], ['A1', 'Oak bowl, large', '41', '42'], ['A2', 'Linen cloth, natural', '118', '118'], ['A3', 'Candle, 3 pieces', '64', '60'], ['B1', 'Glass jar, 1 litre', '207', '210']];
+const rates = [['Zone', 'Up to', 'Days', 'Rate'], ['Metro', '20 kg', '2', '11.90'], ['Country', '20 kg', '4', '18.40'], ['Remote', '20 kg', '8', '36.00']];
+const H = 'https://files.northlane.example/', web = { [H + 'price-list-2027.csv']: [price, 1240], ['https://pellrowe.example/export/shelves.csv']: [price.slice(0, 5), 88], ['https://parcels.example/rates/rates-2027.xlsx']: [rates, 46], [H + 'archive/all-orders.csv']: 'large', [H + 'dealers/net-prices.csv']: 'signin', ['https://northlane.example/desks']: 'page' };
+const OLD = [[H + 'price-list-2027.csv', 'Yesterday'], ['https://parcels.example/rates/rates-2027.xlsx', '18 December'], ['https://pellrowe.example/export/shelves.csv', '2 December'], [H + 'price-list-2026.csv', '11 March']];
+let old = [], timer = 0, now = '';
+const file = (u) => { try { const p = new URL(u); return decodeURIComponent(p.pathname.split('/').pop()) || p.hostname; } catch { return u; } }, host = (u) => u.replace(/^https?:\/\//, '').replace(/\/[^/]*$/, '');
+function table(rows) { const num = (i) => i === rows[0].length - 1 || /^\d+$/.test(rows[1][i]); $('th').innerHTML = '<tr>' + rows[0].map((c, i) => '<th' + (num(i) ? ' class="is-num"' : '') + '>' + c + '</th>').join('') + '</tr>'; $('tb').innerHTML = rows.slice(1).map((r) => '<tr>' + r.map((c, i) => '<td' + (num(i) ? ' class="is-num"' : '') + '>' + esc(c) + '</td>').join('') + '</tr>').join(''); }
+function list() { const q = $('url').value.trim().replace(/^https?:\/\/$/, ''), hit = old.filter(([u]) => !q || ui.matches(u, q)); $('earlier').hidden = !hit.length; $('old').innerHTML = hit.map(([u, d]) => '<li><button class="old__go" type="button" data-u="' + esc(u) + '">' + ui.icon('file') + '<span class="ui-two"><span>' + ui.mark(file(u), q) + '</span><small>' + ui.mark(host(u), q) + '</small></span><time class="ui-small ui-muted">' + d + '</time></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-forget="' + esc(u) + '" aria-label="Forget ' + esc(file(u)) + '">' + ui.icon('x', 'sm') + '</button></li>').join(''); }
+function bad(t) { $('url-e').hidden = !t; $('url-h').hidden = !!t; $('url-e').lastElementChild.textContent = t; if (t) $('url').setAttribute('aria-invalid', 'true'); else $('url').removeAttribute('aria-invalid'); }
+function back(t) { clearInterval(timer); $('getting').hidden = true; $('ask').hidden = false; $('dlg-t').textContent = 'Open from web address'; bad(t); list(); $('url').focus(); }
+const WHY = { gone: 'There is no file at this address. Check the end of it, or ask for a new link.', page: 'This is a web page, not a file. On the page, copy the address of its download button.', signin: 'This file needs a sign-in. Download it in your browser, then open it from your computer.', large: 'The file has 2.4 GB. The most is 100 MB.' };
+function load(raw) {
+  let u = raw.trim(); if (!u || u === 'https://') return bad('Paste the address of a file'); if (!/^https?:\/\//i.test(u)) u = 'https://' + u; if (!/^https?:\/\/[^\s/]+\.[^\s/]+/i.test(u)) return bad('That is not a web address. It looks like files.northlane.example/prices.csv');
+  now = u; $('url').value = u; bad(''); const f = web[u]; $('ask').hidden = true; $('getting').hidden = false; $('dlg-t').textContent = 'Opening'; $('gname').textContent = file(u); $('ghost').textContent = 'from ' + host(u); let n = 0; const kb = Array.isArray(f) ? f[1] : 0; $('bar').value = 0; $('gsize').textContent = 'Asking for the file'; $('stop').focus();
+  clearInterval(timer); timer = setInterval(() => { n += 7; if (!Array.isArray(f)) { if (n > 40) back(WHY[f || 'gone']); return; } $('bar').value = n; $('gsize').textContent = Math.min(kb, Math.round(kb * n / 100)).toLocaleString('en-AU') + ' of ' + kb.toLocaleString('en-AU') + ' KB'; if (n >= 100) { clearInterval(timer); opened(u); } }, 90);
+}
+function opened(u, quiet) { table(web[u][0]); $('dname').textContent = file(u); $('dfrom').textContent = 'Copy from ' + host(u) + ', loaded today at 2:46 pm'; $('again').hidden = false; now = u; old = [[u, 'Today'], ...old.filter(([x]) => x !== u)].slice(0, 10); if (!quiet) { ui.close('dlg'); ui.say(file(u) + ' is open'); } }
+$('form').onsubmit = (e) => { e.preventDefault(); load($('url').value); }; $('url').oninput = () => { bad(''); list(); };
+$('url').onkeydown = (e) => { if (e.key === 'ArrowDown') { const b = $('old').querySelector('.old__go'); if (b) { e.preventDefault(); b.focus(); } } };
+$('old').onkeydown = (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const all = [...$('old').querySelectorAll('.old__go')], i = all.indexOf(e.target.closest('li').querySelector('.old__go')) + d; (all[i] || (i < 0 ? $('url') : all.at(-1))).focus(); };
+$('old').onclick = (e) => { const go = e.target.closest('[data-u]'), no = e.target.closest('[data-forget]'); if (go) load(go.dataset.u); if (no) { const was = [...old]; old = old.filter(([u]) => u !== no.dataset.forget); list(); $('url').focus(); ui.toast('Address forgotten', { action: 'Undo', onAction() { old = was; list(); } }); } };
+$('stop').onclick = () => back(''); $('openb').onclick = () => { $('url').value = ''; $('getting').hidden = true; $('ask').hidden = false; $('dlg-t').textContent = 'Open from web address'; bad(''); list(); ui.open('dlg', $('openb')); }; $('dlg').addEventListener('close', () => clearInterval(timer));
+$('again').onclick = () => { $('again').setAttribute('aria-busy', 'true'); setTimeout(() => { $('again').removeAttribute('aria-busy'); ui.toast('Loaded again. Nothing has changed'); }, 900); };
+document.addEventListener('ui:state', () => {
+  const s = ui.state; clearInterval(timer); old = s === 'first-time' ? [] : OLD.map((x) => [...x]); table(stock); $('dname').textContent = 'Stock count December.csv'; $('dfrom').textContent = 'On this computer'; $('again').hidden = true; $('url').value = ''; $('getting').hidden = true; $('ask').hidden = false; bad(''); list();
+  if (s === 'opened') { opened(OLD[0][0], true); if ($('dlg').open) ui.close('dlg'); return; }
+  setTimeout(() => { if (!$('dlg').open) ui.open('dlg', $('openb')); const u = { 'not-found': H + 'price-list-2028.csv', 'web-page': 'https://northlane.example/desks', 'needs-sign-in': H + 'dealers/net-prices.csv', 'too-large': H + 'archive/all-orders.csv' }[s]; if (u) { $('url').value = u; bad(WHY[web[u] || 'gone']); list(); }
+    if (s === 'loading') { load(OLD[0][0]); clearInterval(timer); $('bar').value = 34; $('gsize').textContent = '422 of 1,240 KB'; } });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export settings list for one design</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.pic { display: block; width: 100%; height: auto; }
+.pic text { font-family: var(--font-ui); font-weight: 700; letter-spacing: -.02em; }
+.end { padding-top: var(--sp-4); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 400px; min-height: 100vh; }
+.app > * { min-width: 0; }
+.stage { background: var(--surface-2); display: grid; align-content: center; padding: var(--sp-10) var(--sp-8); border-right: 1px solid var(--line); }
+.sheet { position: relative; width: 100%; max-width: 760px; margin: 0 auto; }
+.pickme { position: absolute; padding: 0; border: 0; background: none; border-radius: 0; cursor: pointer; }
+.pickme:hover { box-shadow: 0 0 0 1px var(--accent); }
+.pickme[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); }
+.tagname { position: absolute; left: -2px; bottom: 100%; padding: 2px 6px; margin-bottom: 4px; background: var(--primary); color: var(--on-primary); font-size: var(--fs-12); line-height: 16px; white-space: nowrap; border-radius: var(--r-sm); }
+.side { padding: var(--sp-6); display: grid; gap: var(--sp-5); align-content: start; }
+.side > * { min-width: 0; }
+.rows input::-webkit-calendar-picker-indicator { display: none !important; }
+.rows { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+.rowhead, .rows li { display: grid; grid-template-columns: 76px minmax(0, 1fr) 92px 32px; gap: var(--sp-2); align-items: center; }
+.rowhead { color: var(--text-muted); font-size: var(--fs-13); margin-bottom: calc(var(--sp-1) * -2); }
+.rows .ui-error { grid-column: 1 / -1; margin: 0 0 var(--sp-2); }
+.out { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.out li { display: flex; gap: var(--sp-3); align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.out b { flex: 1; min-width: 0; font-weight: var(--fw-regular); overflow-wrap: anywhere; } .out span { color: var(--text-muted); font-size: var(--fs-13); } .out .ui-icon { align-self: center; color: var(--good); }
+.go { display: grid; gap: var(--sp-2); }
+@media (max-width: 859px) { .app { grid-template-columns: minmax(0, 1fr); } .stage { padding: var(--sp-10) var(--sp-4) var(--sp-5); border: 0; } .side { padding: var(--sp-5) var(--sp-4) 40px; } .rowhead, .rows li { grid-template-columns: 78px minmax(0, 1fr) 96px 40px; } .go { position: sticky; bottom: 0; background: var(--surface); padding: var(--sp-3) 0; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="stage" aria-label="Design"><div class="sheet" id="sheet"></div></section>
+  <section class="side" aria-label="Export">
+    <div class="ui-spread"><h1 class="h1" id="what" tabindex="-1"></h1><button class="ui-btn ui-btn--sm" data-ui-menu="presets" data-ui-align="end">Presets<i data-ui-icon="chevron-down sm"></i></button></div>
+    <div class="ui-menu" id="presets" popover></div>
+    <div class="rowhead" id="rowhead" aria-hidden="true"><span>Size</span><span>Added to name</span><span>Format</span></div>
+    <ul class="rows" id="rows" aria-label="Sizes to export"></ul>
+    <div id="none" hidden><p class="quiet">Nothing is set to export here yet.</p></div>
+    <div><button class="ui-btn" id="add"><i data-ui-icon="plus sm"></i>Add a size</button></div>
+    <ul class="out" id="out" aria-label="Files you get"></ul>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"></button><button class="ui-btn ui-btn--ghost ui-btn--block" id="all"></button></div>
+  </section>
+</main>
+<datalist id="sizes"><option value="0.5x"><option value="1x"><option value="2x"><option value="3x"><option value="512w"><option value="256h"></datalist>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const INK = { wall: 'oklch(0.93 0.028 85)', floor: 'oklch(0.84 0.045 72)', seat: 'oklch(0.57 0.115 45)', deep: 'oklch(0.48 0.105 42)', wood: 'oklch(0.4 0.05 55)', brass: 'oklch(0.66 0.09 82)', shade: 'oklch(0.98 0.03 95)', text: 'oklch(0.29 0.04 45)', leaf: 'oklch(0.5 0.08 150)', badge: 'oklch(0.36 0.065 160)', pale: 'oklch(0.98 0.01 90)' };
+/* each thing is drawn in its own box: chair 400 x 400, lamp 200 x 560, table 260 x 340, badge 260 x 260 */
+const THINGS = {
+  chair: `<path d="M98 290l-18 92M302 290l18 92" stroke="${INK.wood}" stroke-width="16" stroke-linecap="round"/><rect x="66" y="26" width="268" height="260" rx="84" fill="${INK.deep}"/><path d="M200 60v130M140 78v112M260 78v112" stroke="${INK.seat}" stroke-width="5" stroke-linecap="round"/><rect x="62" y="262" width="276" height="52" rx="20" fill="${INK.deep}"/><rect x="84" y="196" width="232" height="82" rx="32" fill="${INK.seat}"/><rect x="26" y="150" width="78" height="160" rx="36" fill="${INK.seat}"/><rect x="296" y="150" width="78" height="160" rx="36" fill="${INK.seat}"/>`,
+  lamp: `<path d="M100 130v410" stroke="${INK.brass}" stroke-width="10"/><ellipse cx="100" cy="544" rx="58" ry="12" fill="${INK.wood}"/><path d="M58 14h84l46 132H12z" fill="${INK.shade}" stroke="${INK.brass}" stroke-width="6" stroke-linejoin="round"/>`,
+  table: `<path d="M130 190v136M130 320l-62 12M130 320l62 12" stroke="${INK.wood}" stroke-width="12" stroke-linecap="round"/><rect x="18" y="176" width="224" height="20" rx="10" fill="${INK.wood}"/><path d="M96 126h68l-10 50h-48z" fill="${INK.pale}"/><path d="M130 128c-6-50-40-70-66-72 0 40 24 66 66 72zM130 128c2-60 30-92 62-104 8 50-16 90-62 104zM130 128c-14-44-12-86 4-116 18 34 18 80-4 116z" fill="${INK.leaf}"/>`,
+  badge: `<circle cx="130" cy="130" r="122" fill="${INK.badge}"/><text x="130" y="140" text-anchor="middle" font-size="84" fill="${INK.pale}">30%</text><text x="130" y="186" text-anchor="middle" font-size="42" fill="${INK.pale}">off</text>`
+};
+const put = (name, x, y, k) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(4)})">${THINGS[name]}</g>`;
+/* the January sale design at any size: headline and chair find their place by the shape. move = where a person dragged the chair, in parts of the width and height */
+function design(w, h, move = {}) {
+  const r = w / h, dx = (move.x || 0) * w, dy = (move.y || 0) * h, z = move.z || 1;
+  let fs, tx, ty, cs, cx, base;
+  if (r > 1.25) { fs = Math.min(w * .1, h * .25); tx = w * .07; ty = h * .5 - fs * .55; cs = h * .8; cx = w * (r > 2.6 ? .74 : .7); base = h * .92; }
+  else if (r > .9) { fs = w * .15; tx = w * .08; ty = h * .19; cs = w * .52; cx = w * .62; base = h * .94; }
+  else { fs = w * .185; tx = w * .09; ty = h * (r < .65 ? .25 : .19); cs = w * (r < .65 ? .7 : .6); cx = w * .54; base = h * (r < .65 ? .8 : .93); }
+  const k = cs / 400 * z, floor = base - cs * .16;
+  return `<rect width="${w}" height="${h}" fill="${INK.wall}"/><rect y="${floor.toFixed(1)}" width="${w}" height="${(h - floor).toFixed(1)}" fill="${INK.floor}"/>${put('lamp', cx + cs * .3 + dx, base - cs * 1.13 * z + dy - cs * .06, k * .82)}${put('chair', cx - 200 * k + dx, base - 390 * k + dy, k)}<g fill="${INK.text}" font-size="${fs.toFixed(1)}"><text x="${tx}" y="${ty.toFixed(1)}">January</text><text x="${tx}" y="${(ty + fs * .95).toFixed(1)}">sale</text><text x="${tx}" y="${(ty + fs * 1.5).toFixed(1)}" font-size="${(fs * (r < .9 ? .21 : .25)).toFixed(1)}" style="font-weight:600;letter-spacing:0">Up to 30% off chairs and lamps</text></g>`;
+}
+const picture = (w, h, move, label) => `<svg class="pic" viewBox="0 0 ${w} ${h}" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${design(w, h, move)}</svg>`;
+/* the first picture of each film, for the two render options */
+function film(name, w, h) {
+  if (name.startsWith('January')) return design(w, h);
+  const k = Math.min(w / 1000, h / 640), x = w / 2, y = h * .92, tour = name.startsWith('Showroom');
+  return `<rect width="${w}" height="${h}" fill="${tour ? INK.floor : INK.pale}"/><rect y="${h * .76}" width="${w}" height="${h * .24}" fill="${tour ? INK.wood : INK.wall}"/>` + (tour ? put('lamp', x - 330 * k, y - 550 * k, k) + put('table', x - 120 * k, y - 330 * k, k) + put('chair', x + 80 * k, y - 330 * k, k * .85) : put('chair', x - 220 * k, y - 480 * k, k * 1.2));
+}
+const weight = (kb) => kb >= 1000 ? (kb / 1000).toFixed(1) + ' MB' : Math.round(kb) + ' KB';
+const files = (n) => n === 1 ? '1 file' : n + ' files';
+
+/* ---- this option ---- */
+const ITEMS = {
+  banner: { name: 'Banner', file: 'january-banner', w: 1600, h: 900, at: [0, 0, 100, 100], rows: [['1x', '', 'PNG'], ['2x', '@2x', 'PNG'], ['800w', '-small', 'WebP']] },
+  chair: { name: 'Armchair', file: 'armchair', w: 640, h: 640, at: [47.5, 14.5, 45, 77], rows: [['1x', '', 'SVG'], ['2x', '@2x', 'PNG']] },
+  words: { name: 'Headline', file: 'headline', w: 720, h: 340, at: [5.5, 21, 41.5, 38], rows: [] }
+};
+let presets = { 'Website, sharp on every screen': [['1x', '', 'WebP'], ['2x', '@2x', 'WebP']], 'Phone app': [['1x', '', 'PNG'], ['2x', '@2x', 'PNG'], ['3x', '@3x', 'PNG']], 'Printer': [['1x', '-print', 'PDF']] };
+const FORMATS = ['PNG', 'JPG', 'WebP', 'SVG', 'PDF'], FACTOR = { PNG: .00042, JPG: .00016, WebP: .00011 };
+let now = 'banner', saved = false;
+if (ui.state === 'nothing-set') now = 'words';
+if (ui.state === 'same-name') ITEMS.banner.rows = [['1x', '', 'PNG'], ['2x', '', 'PNG']];
+const item = () => ITEMS[now];
+/* "2x", "512w" and "128h" all mean a size. Anything else is not guessed at */
+function size(text, it) {
+  const m = /^\s*([\d.]+)\s*(x|w|h|px)?\s*$/i.exec(text); if (!m || !+m[1]) return null;
+  const n = +m[1], u = (m[2] || (n > 8 ? 'w' : 'x')).toLowerCase(), k = u === 'x' ? n : u === 'h' ? n / it.h : n / it.w;
+  return k * it.w > 16000 ? null : { k, w: Math.round(it.w * k), h: Math.round(it.h * k) };
+}
+const plan = (it) => it.rows.map(([s, add, f]) => { const vector = f === 'SVG' || f === 'PDF', z = vector ? { w: it.w, h: it.h } : size(s, it); return { name: `${it.file}${add}.${f.toLowerCase()}`, z, vector, kb: vector ? 24 : z ? Math.max(3, z.w * z.h * FACTOR[f]) : 0 }; });
+const bad = (list) => list.some((f, i) => !f.z || list.some((g, j) => i !== j && g.name === f.name));
+function drawStage() {
+  $('#sheet').innerHTML = picture(1600, 900, {}, 'January sale banner with an orange armchair') + Object.entries(ITEMS).map(([id, it]) => `<button class="pickme" data-pick="${id}" aria-pressed="${id === now}" aria-label="${it.name}" style="left:${it.at[0]}%;top:${it.at[1]}%;width:${it.at[2]}%;height:${it.at[3]}%">${id === now ? `<span class="tagname">${it.name} ${it.w} × ${it.h}</span>` : ''}</button>`).join('');
+}
+function drawRows() {
+  const it = item(); $('#what').textContent = `Export ${it.name.toLowerCase()}`;
+  $('#rows').innerHTML = it.rows.map(([s, add, f], i) => `<li data-i="${i}"><input class="ui-input" data-k="0" list="sizes" autocomplete="off" aria-label="Size ${i + 1}" value="${esc(s)}"><input class="ui-input" data-k="1" autocomplete="off" aria-label="Added to the name ${i + 1}" placeholder="nothing" value="${esc(add)}"><span class="ui-select"><select data-k="2" aria-label="Format ${i + 1}">${FORMATS.map((x) => `<option${x === f ? ' selected' : ''}>${x}</option>`).join('')}</select></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-del="${i}" aria-label="Remove size ${i + 1}"><i data-ui-icon="x sm"></i></button><p class="ui-error" hidden></p></li>`).join('');
+  $('#rowhead').hidden = !it.rows.length; $('#none').hidden = !!it.rows.length; check();
+}
+/* only the results are drawn while somebody types: the fields stay as they are */
+function check() {
+  const it = item(), list = plan(it), wrong = bad(list), every = Object.values(ITEMS).flatMap(plan);
+  $$('#rows li').forEach((li, i) => {
+    const f = list[i], twin = list.findIndex((g, j) => j !== i && g.name === f.name), err = $('.ui-error', li), s = $('[data-k="0"]', li);
+    s.disabled = f.vector; s.toggleAttribute('aria-invalid', false); if (!f.z) s.setAttribute('aria-invalid', 'true');
+    const say = !f.z ? 'Write 2x, 512w or 128h' : twin >= 0 && twin < i ? `Another file is called ${f.name}. Add something to this name.` : '';
+    err.hidden = !say; err.textContent = say;
+    const a = $('[data-k="1"]', li); if (twin >= 0 && twin < i) a.setAttribute('aria-invalid', 'true'); else a.removeAttribute('aria-invalid');
+  });
+  $('#out').innerHTML = list.map((f) => `<li>${saved ? ui.icon('check', 'sm') : ''}<b>${esc(f.name)}</b><span class="ui-num">${!f.z ? 'No size' : f.vector ? 'Any size' : `${f.z.w.toLocaleString('en-AU')} × ${f.z.h.toLocaleString('en-AU')}`}</span><span class="ui-num">${f.z ? weight(f.kb) : ''}</span></li>`).join('');
+  $('#out').hidden = !list.length; $('#go').hidden = !list.length;
+  $('#go').textContent = `Export ${files(list.length)}`; $('#go').disabled = wrong;
+  $('#all').textContent = `Export the whole design, ${files(every.length)}`; $('#all').disabled = Object.values(ITEMS).some((x) => bad(plan(x)));
+}
+function drawPresets() {
+  $('#presets').innerHTML = Object.entries(presets).map(([n, rows]) => `<button class="ui-menu__item" data-preset="${esc(n)}"><span>${esc(n)}</span><span class="ui-menu__end">${rows.map((r) => r[2] === 'PDF' ? 'PDF' : r[0]).join(', ')}</span></button>`).join('') + '<div class="ui-menu__sep"></div><button class="ui-menu__item" data-keep><span>Save this list as a preset</span></button>';
+}
+const all = () => { drawStage(); drawRows(); };
+$('#sheet').addEventListener('click', (e) => { const b = e.target.closest('[data-pick]'); if (!b) return; now = b.dataset.pick; saved = false; all(); $(`[data-pick="${now}"]`).focus(); ui.say(`${item().name} chosen`); });
+$('#rows').addEventListener('input', (e) => {
+  const li = e.target.closest('li'), k = +e.target.dataset.k, row = item().rows[li.dataset.i], before = row[0]; saved = false;
+  const auto = (s) => /^\s*1x?\s*$/.test(s) ? '' : /^[\d.]+x$/i.test(s.trim()) ? '@' + s.trim() : /^\d+[wh]$/i.test(s.trim()) ? '-' + s.trim() : null;
+  row[k] = e.target.value;
+  if (k === 0 && row[1] === (auto(before) ?? row[1]) && auto(row[0]) !== null) { row[1] = auto(row[0]); $('[data-k="1"]', li).value = row[1]; }
+  check();
+});
+$('#rows').addEventListener('click', (e) => {
+  const d = e.target.closest('[data-del]'); if (!d) return; const it = item(), i = +d.dataset.del, gone = it.rows.splice(i, 1)[0]; saved = false; drawRows(); ($$('[data-del]')[Math.min(i, it.rows.length - 1)] || $('#add')).focus();
+  ui.toast(`${gone[0]} ${gone[2]} removed`, { action: 'Undo', onAction() { it.rows.splice(i, 0, gone); all(); } });
+});
+$('#add').addEventListener('click', () => { const it = item(), have = it.rows.map((r) => r[0]), s = ['1x', '2x', '3x', '4x', '0.5x'].find((x) => !have.includes(x)) || '512w'; it.rows.push([s, s === '1x' ? '' : s.endsWith('x') ? '@' + s : '-' + s, it.rows.at(-1)?.[2] || 'PNG']); saved = false; drawRows(); const f = $$('[data-k="0"]').at(-1); (f.disabled ? $$('[data-k="1"]').at(-1) : f).focus(); });
+$('#presets').addEventListener('click', (e) => {
+  const p = e.target.closest('[data-preset]'), it = item(), old = it.rows; if (!p && !e.target.closest('[data-keep]')) return; ui.hide($('#presets'));
+  if (p) { it.rows = presets[p.dataset.preset].map((r) => [...r]); saved = false; drawRows(); ui.toast(`${p.dataset.preset}: ${files(it.rows.length)}`, { action: 'Undo', onAction() { it.rows = old; all(); } }); }
+  else if (it.rows.length) { const n = `${it.name} sizes`; presets = { ...presets, [n]: it.rows.map((r) => [...r]) }; drawPresets(); ui.toast(`Saved as “${n}”`); } else ui.toast('Add a size first');
+});
+function send(btn, n) { btn.setAttribute('aria-busy', 'true'); setTimeout(() => { btn.removeAttribute('aria-busy'); saved = true; check(); ui.toast(`${files(n)} saved to Downloads${n > 1 ? ' as one zip' : ''}`, { kind: 'good' }); }, 900); }
+$('#go').addEventListener('click', () => send($('#go'), item().rows.length));
+$('#all').addEventListener('click', () => send($('#all'), Object.values(ITEMS).flatMap((x) => x.rows).length));
+if (ui.state === 'exported') saved = true;
+drawPresets(); all();
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit history of a picture</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, figure { margin: 0; } .ui-page { margin-inline: auto; }
+  .pic { display: block; width: 100%; height: auto; max-width: none; padding: 0; box-shadow: none; border-radius: var(--r-md); --sky: color-mix(in oklab, var(--c1) 26%, var(--surface)); --wall: color-mix(in oklab, var(--c4) 9%, var(--surface-2)); --floor: color-mix(in oklab, var(--accent-2) 24%, var(--surface-2)); --wood: color-mix(in oklab, var(--accent-2) 52%, var(--text)); --dark: color-mix(in oklab, var(--text) 82%, var(--surface)); --mid: color-mix(in oklab, var(--text) 38%, var(--surface)); --leaf: color-mix(in oklab, var(--good) 72%, var(--surface)); --glow: color-mix(in oklab, var(--warn) 34%, var(--surface)); --pot: color-mix(in oklab, var(--accent-2) 60%, var(--surface)); --cloth: color-mix(in oklab, var(--c1) 58%, var(--text)); }
+  .ui-page { gap: 20px; max-width: 1120px; } h1 { font-size: var(--fs-24); line-height: 32px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; align-items: start; } .left { display: grid; gap: 12px; } .ring { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 7 5; }
+  .steps { display: grid; margin: 0; padding: 0; list-style: none; } .steps li { position: relative; } .steps li + li::before { content: ""; position: absolute; left: 25px; top: -12px; height: 24px; width: 2px; background: var(--line-press); z-index: 1; } .steps button { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; min-height: 60px; padding: 8px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .steps button:hover { background: var(--wash-1); } .steps [aria-current] { background: var(--wash-accent) !important; }
+  .dot { position: relative; z-index: 2; display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--line-press); border-radius: 50%; background: var(--surface); } .ai .dot { border-color: var(--accent); background: var(--accent); color: var(--on-accent); } .gap .dot { border: 2px dashed var(--warn); color: var(--warn); } .gap b { color: var(--warn); } .steps b { font-weight: var(--fw-medium); } .bar { min-height: 36px; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 16px; } .left { position: sticky; top: 0; z-index: 4; margin-inline: -16px; padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line); } h1 { font-size: var(--fs-20); line-height: 28px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header><h1 id="h"></h1><p class="ui-muted" id="sub"></p></header>
+  <div class="two" id="two"><div class="left"><div id="stage"></div><div class="ui-spread bar"><p id="what" aria-live="polite" style="min-width:0;flex:1 1 180px"></p><span class="ui-segment" role="group" aria-label="Compare" id="ba"><button aria-pressed="false" data-value="before">Before</button><button aria-pressed="true" data-value="after">After</button></span></div></div><ol class="steps" id="steps" aria-label="Steps, oldest first"></ol></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="search"></i><h3>No history came with this file</h3><p>It says nothing about whether the picture is real. Ask whoever sent it for the original.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="ask">Ask Malik for the original</button></div></div>
+</main>
+<script>
+  const f = (c) => `style="fill:var(--${c})"`, line = (c, w) => `style="fill:none;stroke:var(--${c});stroke-width:${w};stroke-linecap:round"`;
+  const chair = `<path d="M150 176q0-10 10-10h34q10 0 10 10v44h-54z" ${f('cloth')}/><rect x="142" y="222" width="72" height="13" rx="6" ${f('cloth')}/><path d="M178 235v32M152 276l26-10 26 10" ${line('dark', 6)}/>`;
+  const plant = `<path d="M416 178q-26-18-22-48 22 12 24 40 0-38 22-52 10 32-14 58z" ${f('leaf')}/><path d="M400 178h40l-6 30h-28z" ${f('pot')}/>`;
+  const PICS = {
+    desk: (o) => `<rect x="-60" y="-40" width="600" height="400" ${f('wall')}/><rect x="-60" y="262" width="600" height="110" ${f('floor')}/><rect x="34" y="34" width="128" height="128" rx="3" ${f('surface')}/><rect x="42" y="42" width="112" height="112" ${f(o.night ? 'cloth' : 'sky')}/>${o.night ? `<circle cx="122" cy="72" r="13" ${f('glow')}/>` : `<path d="M42 154v-26q28-24 56-6 26-22 56-2v34z" ${f('leaf')}/>`}<path d="M98 42v112M42 98h112" ${line('surface', 6)}/><rect x="196" y="206" width="252" height="11" rx="3" ${f('wood')}/><path d="M222 217v62M422 217v62M208 281h30M408 281h30" ${line('dark', 8)}/><rect x="256" y="112" width="118" height="72" rx="5" ${f('dark')}/><rect x="262" y="118" width="106" height="60" rx="2" ${f('sky')}/><path d="M315 184v20M294 205h42" ${line('dark', 7)}/><path d="M276 136h44M276 148h64M276 160h30" ${line('surface', 5)}/>${chair}<g transform="translate(6 -1)">${plant}</g>${o.cable ? `<path d="M352 217q4 40-22 38t-8-28q30-6 26 40-6 26-52 20" ${line('dark', 4)}/>` : ''}${o.lamp ? `<path d="M226 206l-8-54 26-30" ${line('dark', 5)}/><path d="M232 106l34 20-10 14-34-18z" ${f('pot')}/><path d="M228 126l26 15-6 60h-36z" style="fill:var(--glow);opacity:.55"/><rect x="212" y="201" width="30" height="6" rx="3" ${f('dark')}/>` : ''}${o.raw ? `<rect x="-60" y="-40" width="600" height="420" style="fill:var(--text);opacity:.26"/>` : ''}`,
+    boxes: () => `<rect width="480" height="320" ${f('wall')}/><rect y="270" width="480" height="50" ${f('mid')}/><path d="M50 40v236M430 40v236M50 112h380M50 192h380M50 270h380" ${line('cloth', 9)}/>${[[74, 62, 70, 45], [156, 74, 56, 33], [250, 56, 84, 51], [350, 70, 58, 37], [82, 134, 92, 53], [196, 146, 60, 41], [280, 138, 48, 49], [340, 130, 74, 57], [70, 218, 64, 47], [150, 208, 88, 57], [262, 222, 58, 43], [336, 212, 80, 53]].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" ${f('floor')}/><path d="M${x + w / 2} ${y + 3}v${h - 6}" ${line('wood', 5)}/>`).join('')}`,
+    chair: () => `<rect width="480" height="320" ${f('surface-2')}/><ellipse cx="240" cy="282" rx="120" ry="14" ${f('mid')}/><g transform="translate(-146 -186) scale(2.16 1.68)">${chair}</g>`,
+    lunch: () => `<rect width="480" height="320" ${f('wood')}/>${[[110, 100], [370, 104], [120, 232], [360, 226]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="58" ${f('surface')}/><circle cx="${x}" cy="${y}" r="42" ${f('surface-2')}/><circle cx="${x - 10}" cy="${y + 4}" r="20" ${f(i % 2 ? 'leaf' : 'pot')}/><circle cx="${x + 14}" cy="${y - 8}" r="13" ${f('glow')}/>`).join('')}<circle cx="240" cy="160" r="34" ${f('pot')}/><circle cx="240" cy="160" r="26" ${f('dark')}/>` };
+  const pic = (kind, o = {}, alt = '', over = '') => `<svg class="ui-paper pic" viewBox="${o.wide ? '-40 -24 560 373' : '0 0 480 320'}" role="img" aria-label="${alt}">${PICS[kind](o)}${over}</svg>`;
+
+  const $ = (id) => document.getElementById(id), RAW = { cable: 1, raw: 1, wide: 1 };
+  const REAL = [{ t: 'Taken with a phone camera', d: 'Rosa Lindqvist, 12 Nov, 9:41 am', o: RAW, i: 'image' }, { t: 'Cropped and brightened', d: 'Lumen Photo, 14 Nov, 2:05 pm', o: { cable: 1 }, i: 'edit' }, { t: 'Cable removed with AI', d: 'Lumen Photo, 14 Nov, 2:11 pm', o: {}, i: 'sparkle', ai: 1, ring: [318, 212, 60, 70] }, { t: 'Lamp added with AI', d: 'Lumen Photo, 14 Nov, 2:16 pm', o: { lamp: 1 }, i: 'sparkle', ai: 1, ring: [190, 88, 84, 124] }, { t: 'Saved for the shop blog', d: 'Harrow Office, 14 Nov, 2:20 pm', o: { lamp: 1 }, i: 'check' }];
+  const GAP = [REAL[0], { t: 'Changed, but not recorded', d: 'Between 12 and 14 Nov, unknown app', o: { cable: 1 }, i: 'help', gap: 1 }, ...REAL.slice(2)];
+  const MADE = [{ t: 'Created with AI', d: 'Lumen Image, 9 Dec, 4:30 pm', o: { night: 1, lamp: 1 }, i: 'sparkle', ai: 1 }, { t: 'Saved for the shop blog', d: 'Harrow Office, 9 Dec, 4:41 pm', o: { night: 1, lamp: 1 }, i: 'check' }];
+  let S = REAL, cur = 3, side = 'after'; const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  function stage() { const x = S[cur], prev = S[cur - 1], can = prev && !same(prev.o, x.o), o = side === 'before' && can ? prev.o : x.o; $('stage').innerHTML = pic('desk', o, `The picture ${side === 'before' && can ? 'before' : 'after'}: ${x.t}`, x.ring ? `<rect class="ring" x="${x.ring[0]}" y="${x.ring[1]}" width="${x.ring[2]}" height="${x.ring[3]}" rx="8"/>` : '');
+    $('ba').hidden = !can; $('what').textContent = can ? (side === 'before' ? 'Before: ' : 'After: ') + x.t.toLowerCase().replace(/\bai\b/, 'AI') : cur ? 'Nothing in the picture changed here' : S[0].ai ? 'It began as an AI picture' : 'The photo as it was taken'; }
+  function pick(k, focus) { cur = k; side = 'after'; $('ba').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'after')); [...$('steps').querySelectorAll('button')].forEach((b, i) => { b.toggleAttribute('aria-current', false); if (i === k) { b.setAttribute('aria-current', 'step'); if (focus) b.focus(); } }); stage(); }
+  function draw(h, sub) { $('h').textContent = h; $('sub').textContent = sub; $('steps').innerHTML = S.map((x, i) => `<li><button data-i="${i}" class="${x.ai ? 'ai' : x.gap ? 'gap' : ''}"><span class="dot">${ui.icon(x.i, 'sm')}</span><span class="ui-two ui-two--wrap"><b>${x.t}</b><small>${x.d}</small></span></button></li>`).join(''); }
+  $('steps').onclick = (e) => { const b = e.target.closest('button'); if (b) pick(+b.dataset.i); };
+  $('steps').onkeydown = (e) => { const k = { ArrowDown: cur + 1, ArrowUp: cur - 1, Home: 0, End: S.length - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); if (S[k]) pick(k, true); };
+  $('ba').addEventListener('ui:change', (e) => { side = e.detail.value; stage(); });
+  $('ask').onclick = (e) => { e.target.className = 'ui-btn ui-btn--done'; e.target.setAttribute('aria-disabled', 'true'); e.target.innerHTML = ui.icon('check') + 'Malik was asked'; };
+  document.addEventListener('ui:state', () => { const s = ui.state, none = s === 'no-history'; $('two').hidden = none; $('none').hidden = !none; S = s === 'step-missing' ? GAP : s === 'made-with-ai' ? MADE : REAL;
+    if (none) { $('h').textContent = 'supplier-chair.jpg'; $('sub').textContent = ''; return; }
+    if (s === 'step-missing') draw('A real photo, but one step is missing', 'Signed by Harrow Office. Something was changed before 14 November without a record.'); else if (s === 'made-with-ai') draw('Made with AI from the start', 'Signed by Lumen, 9 December 2026'); else draw('A real photo, changed twice with AI', 'home-office.jpg, signed by Harrow Office'); pick(s === 'step-missing' ? 1 : s === 'made-with-ai' ? 0 : s === 'the-original' ? 0 : 3); });
+</script>
+</body>
+</html>

@@ -82,3 +82,4 @@ Each row is a card: document and button on top, then where it is and the end dat
 - [Bulk send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/bulk-send-for-signature.md): Upload a list. Each person gets their own copy, and one page shows who has signed.
 - [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
 - [Signers and signing order](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/signing-order.md): List who approves, signs or gets a copy, in steps. Fields come afterwards.
+- Alternative to [Discharge summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes/discharge-summary.md) in Medical notes and discharge letters: A letter filled from the stay. It lists what is missing, and goes out only when nothing is.

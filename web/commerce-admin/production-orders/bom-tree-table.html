@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bill of materials tree table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } dd { margin: 0; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: 32px 32px 48px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 4px; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 40px; gap: 20px; } .head h1 { font-size: 22px; } }
+/* The lamp. Its colours are mixed from the theme. */
+.lamp { --ink: light-dark(var(--text), var(--bg)); --paper: light-dark(var(--surface), var(--text)); --kk: color-mix(in oklab, var(--ink) 84%, var(--paper)); --ss: color-mix(in oklab, var(--ink) 34%, var(--paper)); --bb: color-mix(in oklab, var(--c4) 80%, var(--paper)); --ff: color-mix(in oklab, var(--good) 62%, var(--ink)); display: block; overflow: visible; }
+.lamp .k { fill: var(--kk); } .lamp .s { fill: var(--ss); } .lamp .b { fill: var(--bb); } .lamp .f { fill: var(--ff); } .lamp .k.top { fill: color-mix(in oklab, var(--kk) 76%, var(--paper)); } .lamp .s.top { fill: color-mix(in oklab, var(--ss) 58%, var(--paper)); } .lamp .b.top { fill: color-mix(in oklab, var(--bb) 66%, var(--paper)); } .lamp .f.top { fill: color-mix(in oklab, var(--ff) 80%, var(--paper)); }
+.lamp .hi { fill: var(--paper); fill-opacity: .2; } .lamp .glass path { fill: color-mix(in oklab, var(--c4) 22%, var(--paper)); stroke: var(--ss); stroke-width: 1.6; } .lamp .glass .fil { fill: none; stroke: var(--bb); } .lamp .cord { fill: none; stroke: var(--kk); stroke-width: 6; stroke-linecap: round; }
+.sum { display: flex; flex-wrap: wrap; gap: 12px 40px; align-items: end; } .sum .big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .sum .ui-stepper { width: 132px; } .sum .ui-toolbar__end { margin-left: auto; }
+.t { width: 100%; border-collapse: collapse; } .t th { text-align: left; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); padding: 0 12px 8px; border-bottom: 1px solid var(--line-press); white-space: nowrap; } .t td { border-bottom: 1px solid var(--line); padding: 4px 12px; height: 44px; } .t .r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .t th:first-child, .t td:first-child { padding-left: 0; } .t th:last-child, .t td:last-child { padding-right: 0; width: 40px; }
+.t tr.g td { font-weight: var(--fw-strong); } .nm { display: flex; align-items: center; gap: 4px; padding-left: calc((var(--lv) - 1) * 28px); min-width: 0; } .nm .sp { flex: none; width: 32px; } .nm .ui-btn { flex: none; } .nm .ui-btn .ui-icon { transition: rotate var(--dur-2) var(--ease-out); } tr[aria-expanded="true"] .nm .ui-btn .ui-icon { rotate: 90deg; }
+.nm small { color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); margin-left: 8px; } .q:not(:hover, :focus) { border-color: var(--line); } .q { width: 72px; text-align: right; margin-left: auto; display: block; } .t tbody tr:hover { background: var(--wash-1); } .ch .q { box-shadow: inset 0 0 0 2px var(--accent); } .short { color: var(--bad); font-weight: var(--fw-medium); } .m { display: none; }
+@media (max-width: 700px) { .t .d { display: none; } .t th, .t td { padding-inline: 6px; } .t th:last-child, .t td:last-child { width: 44px; } .nm { padding-left: calc((var(--lv) - 1) * 14px); } .nm .sp { width: 8px; } .nm small { display: block; margin: 0; } .m { display: block; font-size: var(--fs-13); } .q { width: 56px; } .t td { padding-block: 6px; } .sum { gap: 12px 24px; } .sum .ui-toolbar__end { margin: 0; width: 100%; } .sum .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><div><h1>Desk lamp, black</h1><p id="ver">Bill of materials, version 3</p></div><div class="ui-row" id="acts"><button class="ui-btn" id="fold">Close all groups</button><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>Add part</button></div></header>
+<div class="ui-alert ui-alert--info" id="lock" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p>You can look at this list. Changing it needs the role Product editor: ask Malik Osei.</p></div></div>
+<section class="sum" id="sum"><dl><dt class="ui-small ui-muted">Parts for one lamp cost</dt><dd class="big" id="cost" aria-live="polite"></dd></dl><div class="ui-field"><label class="ui-label" for="n">Show amounts for</label><div class="ui-row"><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One lamp fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="n" type="number" min="1" max="9999" value="40"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One lamp more"><i data-ui-icon="plus sm"></i></button></div><span>lamps</span></div></div></section>
+<table class="t" role="treegrid" aria-label="Parts of the desk lamp" id="t"><thead><tr><th>Part</th><th class="r">Quantity</th><th class="r" id="forn"></th><th class="r d">In stock</th><th class="r d">Cost</th><th><span class="ui-sr">Actions</span></th></tr></thead><tbody id="b"></tbody></table>
+<div class="ui-empty" id="none" hidden><i data-ui-art="box"></i><h3>No parts yet</h3><p>List what one lamp is made of. Cost and what to order follow from it.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="add0">Add the first part</button></div></div>
+<div class="ui-savebar" id="bar" hidden><p id="barp"></p><button class="ui-btn" id="undoall">Discard</button><button class="ui-btn ui-btn--primary" id="save">Save as version 4</button></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="rowm" popover><button class="ui-menu__item" id="rep"><i data-ui-icon="refresh"></i><span>Replace with another part</span></button><button class="ui-menu__item" id="mv"><i data-ui-icon="folder"></i><span id="mvt"></span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" id="rm"><i data-ui-icon="trash"></i><span>Remove from this product</span></button></div>
+<dialog class="ui-dialog ui-dialog--sm" id="dlg"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt">Add part</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+<div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="pi">Part</label><div class="ui-combo" data-ui-combo id="pc"><div class="ui-control"><input class="ui-input" id="pi" placeholder="Name or part number" autofocus><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show parts"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Parts" id="pl"></div></div><p class="ui-error" id="pe" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+<div class="ui-field" id="gf"><label class="ui-label" for="pg">Goes into</label><span class="ui-select"><select id="pg"></select></span></div><div class="ui-field" id="qf"><label class="ui-label" for="pq">Quantity</label><input class="ui-input" id="pq" type="number" min="0.1" step="any" value="1"></div></div>
+<div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="dok">Add part</button></div></dialog>
+<script>
+/* ==== One lamp and its parts, the same in every option. ==== */
+const PARTS = {
+  shade: ['Shade, black', 'SH-210-B', 62, 6.4, 'Norrland Metal'], bulb: ['LED bulb, 8 W', 'EL-308', 95, 2.9, 'Voltis Electric'], socket: ['Lamp socket, E27', 'EL-027', 140, 1.85, 'Voltis Electric'],
+  tube: ['Steel tube, 300 mm', 'TB-300', 96, 2.2, 'Norrland Metal'], joint: ['Joint with wing nut', 'JT-018', 104, 3.1, 'Norrland Metal'],
+  plate: ['Base plate, black', 'BP-180-B', 51, 4.75, 'Norrland Metal'], weight: ['Weight, 1.2 kg', 'WT-120', 28, 3.3, 'Norrland Metal'], felt: ['Felt pad, 180 mm', 'FP-180', 220, .35, 'Brandt Fixings'],
+  screw: ['Screw, M4 × 10', 'FX-410', 310, .04, 'Brandt Fixings'], cable: ['Power cable with switch, 2 m', 'EL-200', 57, 3.6, 'Voltis Electric'], box: ['Box with inserts', 'PK-450', 64, 1.45, 'Karton & Co'],
+};
+const part = (id) => ({ id, name: PARTS[id][0], sku: PARTS[id][1], stock: PARTS[id][2], cost: PARTS[id][3], from: PARTS[id][4] });
+const GROUPS = [
+  { id: 'head', name: 'Lamp head', qty: 1, kids: [['shade', 1], ['bulb', 1], ['socket', 1], ['screw', 2]] },
+  { id: 'arm', name: 'Arm section', qty: 2, kids: [['tube', 1], ['joint', 1], ['screw', 2]] },
+  { id: 'base', name: 'Base', qty: 1, kids: [['plate', 1], ['weight', 1], ['felt', 1], ['screw', 3]] },
+];
+const LOOSE = [['cable', 1], ['box', 1]];
+const PER = {}; GROUPS.forEach((g) => g.kids.forEach(([id, q]) => { PER[id] = (PER[id] || 0) + q * g.qty; })); LOOSE.forEach(([id, q]) => { PER[id] = (PER[id] || 0) + q; });
+const $ = (id) => document.getElementById(id), num = (n) => n.toLocaleString('en-AU'), day = (iso) => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`; };
+const MORE = { ring: ['Shade ring, brass', 'SR-040', 80, 1.1], wbulb: ['LED bulb, 5 W warm', 'EL-305', 210, 2.4], nut: ['Lock nut, M4', 'FX-404', 1200, .02], lamp: ['Desk lamp, black', 'LA-100', 6, 0] };
+const info = (id) => { const p = PARTS[id] || MORE[id]; return { name: p[0], sku: p[1], stock: p[2], cost: p[3] }; };
+let k = 0, tree, open, old, menuFor, mode, locked = false;
+const start = () => [...GROUPS.map((g) => ({ k: ++k, group: g.id, name: g.name, qty: g.qty, kids: g.kids.map(([id, q]) => ({ k: ++k, id, qty: q })) })), ...LOOSE.map(([id, q]) => ({ k: ++k, id, qty: q }))];
+const copy = (t) => t.map((x) => ({ ...x, kids: x.kids && copy(x.kids) }));
+const costOf = (x) => x.kids ? x.kids.reduce((s, c) => s + costOf(c) * c.qty, 0) : info(x.id).cost;
+const total = () => tree.reduce((s, x) => s + costOf(x) * x.qty, 0), lamps = () => Math.max(1, Math.round(+$('n').value) || 1);
+const flat = (list = tree, up = null) => list.flatMap((x) => [{ x, up, list }, ...(x.kids ? flat(x.kids, x) : [])]);
+const needAll = (id) => flat().filter((r) => r.x.id === id).reduce((s, r) => s + r.x.qty * (r.up ? r.up.qty : 1), 0) * lamps();
+const q2 = (n) => num(Math.round(n * 100) / 100);
+function row({ x, up }) {
+  const lv = up ? 2 : 1, of = up ? up.qty : 1, was = old.get(x.k), ch = was === undefined || was.qty !== x.qty || was.id !== x.id, g = !!x.kids, i = g ? x : info(x.id), need = x.qty * of * lamps(), miss = g ? 0 : needAll(x.id) - i.stock;
+  return `<tr class="${g ? 'g' : ''} ${ch ? 'ch' : ''}" data-k="${x.k}" aria-level="${lv}" ${g ? `aria-expanded="${open.has(x.k)}"` : ''} ${up && !open.has(up.k) ? 'hidden' : ''}><td><div class="nm" style="--lv:${lv}">${g ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-a="fold" aria-label="${ui.escape(i.name)}: ${open.has(x.k) ? 'close' : 'open'}">${ui.icon('chevron-right', 'sm')}</button>` : '<span class="sp"></span>'}<span>${ui.escape(i.name)}<small>${g ? '' : i.sku}</small>${miss > 0 ? `<span class="m short">${q2(miss)} short</span>` : ''}</span></div></td>
+<td class="r"><input class="ui-input ui-input--sm q" data-a="qty" inputmode="decimal" value="${x.qty}" aria-label="Quantity of ${ui.escape(i.name)}${up ? ` in one ${ui.escape(up.name.toLowerCase())}` : ''}" ${locked ? 'readonly' : ''}></td><td class="r" data-c="need">${q2(need)}</td><td class="r d" data-c="stock">${g ? '' : miss > 0 ? `${num(i.stock)}, <span class="short">${q2(miss)} short</span>` : num(i.stock)}</td><td class="r d" data-c="cost">${ui.money(costOf(x) * x.qty * of)}</td>
+<td>${g || locked ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-a="more" aria-label="More for ${ui.escape(i.name)}">${ui.icon('more')}</button>`}</td></tr>`;
+}
+function changes() { const now = flat(), keys = new Set(now.map((r) => r.x.k)); return now.filter(({ x }) => { const w = old.get(x.k); return !w || w.qty !== x.qty || w.id !== x.id; }).length + [...old.keys()].filter((key) => !keys.has(key)).length; }
+function draw(focus) {
+  $('b').innerHTML = flat().map(row).join(''); figures(); $('none').hidden = tree.length > 0; $('t').hidden = $('sum').hidden = !tree.length; $('fold').hidden = !tree.some((x) => x.kids); $('fold').textContent = open.size ? 'Close all groups' : 'Open all groups';
+  if (focus) $('b').querySelector(focus)?.focus();
+}
+function figures() {
+  $('cost').textContent = ui.money(total()); $('forn').textContent = `For ${num(lamps())}`;
+  const fresh = document.createElement('tbody'); fresh.innerHTML = flat().map(row).join('');
+  [...$('b').rows].forEach((r, i) => { const f = fresh.rows[i]; if (!f) return; r.className = f.className; r.querySelectorAll('[data-c]').forEach((c) => { c.innerHTML = f.querySelector(`[data-c="${c.dataset.c}"]`).innerHTML; }); const a = r.querySelector('.m'), b = f.querySelector('.m'); if (a && !b) a.remove(); else if (b && !a) r.querySelector('.nm > span:last-child').append(b); else if (a) a.textContent = b.textContent; });
+  const n = changes(); $('bar').hidden = !n; $('barp').textContent = `${n} ${n === 1 ? 'change' : 'changes'}. Orders already in production keep version 3.`;
+}
+function reset(list) { tree = list; old = new Map(flat().map(({ x }) => [x.k, { ...x }])); open = new Set(tree.filter((x) => x.kids).map((x) => x.k)); draw(); }
+const at = (key) => flat().find((r) => r.x.k === +key);
+$('b').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const key = +b.closest('tr').dataset.k; if (b.dataset.a === 'fold') { open.has(key) ? open.delete(key) : open.add(key); draw(`[data-k="${key}"] [data-a=fold]`); } else { menuFor = key; const r = at(key); $('mvt').textContent = r.up ? `Take out of ${r.up.name}` : `Move into ${tree.find((x) => x.kids)?.name}`; $('mv').hidden = !r.up && !tree.some((x) => x.kids); ui.show($('rowm'), b, { align: 'end' }); } });
+$('b').addEventListener('change', (e) => { const r = at(e.target.closest('tr').dataset.k), v = parseFloat(e.target.value.replace(',', '.')); if (!(v > 0)) { ui.write(e.target, String(r.x.qty)); return ui.toast('A quantity has to be more than 0. To take a part out, use its menu.', { kind: 'warn' }); } r.x.qty = v; if (String(v) !== e.target.value) ui.write(e.target, String(v)); figures(); ui.say(`Parts for one lamp now cost ${ui.money(total())}`); });
+$('b').addEventListener('keydown', (e) => {
+  const tr = e.target.closest('tr'), a = e.target.dataset.a; if (!tr) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || (e.key === 'Enter' && a === 'qty')) { e.preventDefault(); let n = tr; do { n = e.key === 'ArrowUp' ? n.previousElementSibling : n.nextElementSibling; } while (n && (n.hidden || !n.querySelector(`[data-a=${a}]`))); const f = n?.querySelector(`[data-a=${a}]`); if (f) { f.focus(); f.select?.(); } else if (a === 'qty') { e.target.blur(); e.target.focus(); } }
+  else if (a === 'fold' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && (e.key === 'ArrowRight') !== open.has(+tr.dataset.k)) e.target.click();
+  else if (e.key === 'Escape' && a === 'qty') { e.target.value = at(tr.dataset.k).x.qty; }
+});
+['input', 'change'].forEach((t) => $('n').addEventListener(t, figures));
+$('fold').onclick = () => { open = open.size ? new Set() : new Set(tree.filter((x) => x.kids).map((x) => x.k)); draw(); };
+const undoable = (text, fn) => { const t = copy(tree); fn(); draw(); ui.toast(text, { action: 'Undo', onAction() { tree = t; draw(); } }); };
+$('rm').onclick = () => { const r = at(menuFor); ui.hide($('rowm')); undoable(`${info(r.x.id).name} removed`, () => r.list.splice(r.list.indexOf(r.x), 1)); };
+$('mv').onclick = () => { const r = at(menuFor), to = r.up ? tree : tree.find((x) => x.kids).kids, name = r.up ? 'the top level' : tree.find((x) => x.kids).name; ui.hide($('rowm')); undoable(`${info(r.x.id).name} moved to ${name}`, () => { r.list.splice(r.list.indexOf(r.x), 1); to.push(r.x); }); };
+const OPTS = [...Object.keys(PARTS), ...Object.keys(MORE)];
+function ask(m) { mode = m; const rep = m === 'rep'; $('dt').textContent = rep ? `Replace ${info(at(menuFor).x.id).name}` : 'Add part'; $('dok').textContent = rep ? 'Replace part' : 'Add part'; $('gf').hidden = $('qf').hidden = rep; $('pe').hidden = true; $('pi').removeAttribute('aria-invalid');
+  $('pl').innerHTML = OPTS.map((id) => `<div class="ui-option" role="option" data-value="${id}" data-label="${ui.escape(info(id).name)}"><span class="ui-two"><span>${ui.escape(info(id).name)}</span><small>${info(id).sku}</small></span><span class="ui-option__end">${num(info(id).stock)} in stock</span></div>`).join(''); $('pc').uiRefresh?.(); $('pc').uiSet?.('');
+  $('pg').innerHTML = tree.filter((x) => x.kids).map((x) => `<option value="${x.k}">${ui.escape(x.name)}</option>`).join('') + '<option value="">The lamp itself</option>'; $('pq').value = 1; ui.open('dlg'); }
+$('add').onclick = $('add0').onclick = () => ask('add'); $('rep').onclick = () => { ui.hide($('rowm')); ask('rep'); };
+const bad = (text) => { $('pe').hidden = false; $('pe').lastElementChild.textContent = text; $('pi').setAttribute('aria-invalid', 'true'); $('pi').setAttribute('aria-describedby', 'pe'); $('pi').focus(); };
+$('dok').onclick = () => { const id = $('pc').uiValue; if (!id) return bad('Choose a part from the list'); if (id === 'lamp') return bad('A lamp cannot be a part of itself');
+  if (mode === 'rep') { const r = at(menuFor), a = info(r.x.id).name; ui.close('dlg'); return undoable(`${a} replaced with ${info(id).name}`, () => { r.x.id = id; }); }
+  const g = tree.find((x) => x.k === +$('pg').value), list = g ? g.kids : tree, twin = list.find((x) => x.id === id), q = +$('pq').value || 1; ui.close('dlg'); if (g) open.add(g.k);
+  undoable(twin ? `${info(id).name} was already there: now ${twin.qty + q}` : `${info(id).name} added`, () => { const l = g ? tree.find((x) => x.k === g.k).kids : tree, t = l.find((x) => x.id === id); t ? t.qty += q : l.push({ k: ++k, id, qty: q }); }); };
+$('undoall').onclick = () => { reset(start()); ui.toast('Back to version 3'); };
+$('save').onclick = () => { $('ver').textContent = 'Bill of materials, version 4, saved just now'; old = new Map(flat().map(({ x }) => [x.k, { ...x }])); draw(); ui.toast('Version 4 saved. New orders use it.', { kind: 'good' }); };
+locked = ui.state === 'locked'; reset(ui.state === 'empty' ? [] : start());
+if (locked) { $('add').hidden = true; $('lock').hidden = false; } if (ui.state === 'empty') { $('ver').textContent = 'Bill of materials, not started'; $('add').hidden = true; }
+if (ui.state === 'closed') { open.clear(); draw(); } if (ui.state === 'changed') { tree[2].kids[1].qty = 2; tree[0].kids[1].id = 'wbulb'; draw(); }
+</script>
+</body>
+</html>

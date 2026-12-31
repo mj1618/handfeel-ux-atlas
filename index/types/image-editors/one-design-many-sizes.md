@@ -82,3 +82,4 @@ The versions two in a row, wide ones over the whole width. In one size the pictu
 
 - [Focal point with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/focal-point.md): Put one point on what matters. Every shape of the photo is shown beside it.
 - [Batch edit photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/batch-edit.md): Set shape, background and light once for all photos, and check only the doubtful ones.
+- [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md): Get one design, picture or film out in every size and format you need.

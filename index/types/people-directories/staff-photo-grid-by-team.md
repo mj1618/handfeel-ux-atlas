@@ -85,6 +85,7 @@ Three faces side by side with name and job below. The teams at the left become a
 - [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
 - [Avatar with name and detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/person-line.md) in People and avatars: A picture or initials, the name beside it, and one detail under it.
 - Alternative to [Attendance on a seating plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/seating-plan-register.md) in Checking people in at the door: Faces sit where the people sit; press a face to mark it away or late.
+- Alternative to [Class photo list](https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records/class-photo-list.md) in Student lists and records: The faces of one class with first names. Hide the names to learn them.
 
 ## Tested by agents, not by people
 

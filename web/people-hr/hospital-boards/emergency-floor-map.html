@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency department floor map: Eastbank Hospital</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; }
+  .pg { width: min(1240px, 100% - 64px); margin-inline: auto; padding: 28px 0 40px; } .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .muted { color: var(--text-muted); }
+  .top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; margin-bottom: 24px; } .top h1 { font-size: 28px; line-height: 34px; letter-spacing: -.018em; font-weight: var(--fw-strong); text-wrap: balance; } .top p { margin-top: 4px; color: var(--text-muted); }
+  .end { margin-top: 28px; font-size: var(--fs-13); color: var(--text-muted); } .red { color: var(--bad); font-weight: var(--fw-strong); } button { font: inherit; }
+  @media (max-width: 860px) { .pg { width: calc(100% - 32px); padding-top: 20px; } } @media (max-width: 640px) { .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 28px; } }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .plan { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-areas: "R1 R1 R2 R2 C1 C2 C3 C4" "am dk dk dk dk dk dk xr" "W W W W C5 C6 C7 C8"; grid-template-rows: auto 108px auto; border: 3px solid var(--line-field); border-radius: 4px; background: var(--surface-2); }
+  .rm { position: relative; display: grid; align-content: start; gap: 2px; min-height: 172px; min-width: 0; padding: 12px 10px; background: var(--surface); border: 0; color: inherit; text-align: left; line-height: 18px; box-shadow: 0 0 0 1.5px var(--line-field); font-size: var(--fs-13); } button.rm { cursor: pointer; } button.rm:hover { background: color-mix(in oklab, var(--text) 4%, var(--surface)); }
+  .rm::after { content: ""; position: absolute; left: calc(50% - 16px); width: 32px; height: 5px; background: var(--surface-2); } .up::after { bottom: -3px; } .dn::after { top: -3px; }
+  .rm .n { font-size: var(--fs-12); color: var(--text-muted); } .rm .w { font-size: var(--fs-14); font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rm .s { color: var(--text-muted); overflow-wrap: anywhere; } .rm .s.red { color: inherit; }
+  .rm.now, .pp.now { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); } .rm.now { box-shadow: 0 0 0 2px var(--bad); z-index: 1; } .rm.now .s, .rm.now .n { color: var(--text); } .rm.free .w { color: var(--good); font-weight: var(--fw-strong); } .rm.drop { background: var(--wash-accent); box-shadow: 0 0 0 2px var(--accent); z-index: 2; } .rm.drop.over { background: color-mix(in oklab, var(--accent) 26%, var(--surface)); } .rm[aria-pressed="true"], .pp[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: -3px; z-index: 2; }
+  .wt { grid-area: W; } .wt .h { display: flex; justify-content: space-between; } .pps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 4px; } .pp { display: grid; padding: 6px 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; text-align: left; line-height: 18px; min-width: 0; cursor: grab; touch-action: pan-y; font-size: var(--fs-13); } .pp.now { border-color: var(--bad); } .pp .w { font-size: var(--fs-13); } .pp .s { color: var(--text-muted); } .pp.now .s { color: var(--text); }
+  .hall { display: grid; place-items: center; font-size: var(--fs-12); color: var(--text-muted); text-align: center; padding: 6px; } .dk { grid-area: dk; } .dk span { padding: 10px 40px; border: 1.5px solid var(--line-field); border-radius: 24px; background: var(--surface); }
+  .side { min-height: 320px; } .side .ui-list { margin: 8px 0 0; } .side .btns { display: grid; gap: 8px; margin-top: 16px; } .ghost { position: fixed; z-index: 50; pointer-events: none; padding: 6px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); transform: translate(10px, 10px); }
+  .bar { display: none; }
+  @media (max-width: 1000px) { .cols { grid-template-columns: 1fr; gap: 24px; } .side { min-height: 0; } }
+  @media (max-width: 640px) { .plan { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: "R1 R1 R2 R2" "C1 C2 C3 C4" "am dk dk xr" "C5 C6 C7 C8" "W W W W"; grid-template-rows: auto auto 64px auto auto; } .rm { min-height: 88px; padding: 8px 6px; } .dk span { padding: 6px 12px; } .rm .w { font-size: var(--fs-13); } .wt .pps { grid-template-columns: 1fr 1fr; } .pp { min-height: 48px; } .bar:not([hidden]) { display: flex; position: fixed; inset: auto 0 0; z-index: 5; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 16px; background: var(--surface); border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<main class="pg"><div class="top"><div><h1 id="h" aria-live="polite"></h1><p id="sub"></p></div><span class="ui-segment" role="group" aria-label="Rooms show" id="seg"><button aria-pressed="true" data-value="next">Next step</button><button aria-pressed="false" data-value="time">Time here</button></span></div>
+<div class="cols"><div><div class="plan" id="plan"></div></div><aside class="side" id="side" aria-live="polite"></aside></div>
+<p class="end">Time limits for the first doctor follow the Australasian Triage Scale. Example patients, not medical advice.</p></main>
+<div class="bar" id="bar" data-ui-foot hidden><b id="bar-t"></b><button class="ui-btn" data-k="stop" data-stop>Cancel</button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-labelledby="dlg-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlg-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="dlg-b"></div><div class="ui-dialog__foot" id="dlg-f"></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, ic = (n, s) => ui.icon(n, s);
+const NOW = 640; /* minutes since midnight: 10:40 am */
+const clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`, span = (m) => m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`;
+/* draw again without losing the keyboard's place: every button has a data-k */
+const redraw = (fn) => { const k = document.activeElement?.dataset?.k; fn(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); };
+const LIMIT = [0, 0, 10, 30, 60, 120], ME = 'You';
+const E = (id, name, age, tri, why, at, inn, seen, tests, next, by, x = {}) => ({ id, name, age, tri, why, at, inn, seen, tests, next, by, ...x });
+let pts = [
+  E('gh', 'Gustavo Herrera', 58, 2, 'Chest pain', 'R1', 48, 1, [['Blood', 'back'], ['Heart trace', 'seen']], 'Read the blood result', ME),
+  E('lf', 'Lucia Fontana', 23, 2, 'Asthma attack', 'C8', 6, 0, [], '', ''),
+  E('am', 'Aisha Mbeki', 41, 3, 'Strong belly pain', 'W', 44, 0, [['Blood', 'wait', 20]], '', ''),
+  E('og', 'Owen Gallagher', 9, 3, 'Arm hurt in a fall', 'C4', 22, 0, [['X-ray', 'wait', 12]], '', ''),
+  E('tv', 'Teodor Varga', 66, 3, 'Dizzy, numb left hand', 'C6', 95, 1, [['Head scan', 'wait', 35], ['Blood', 'seen']], 'Head scan', 'X-ray team'),
+  E('hw', 'Harold Whitcombe', 81, 2, 'Pneumonia', 'C1', 310, 1, [['Blood', 'seen'], ['X-ray', 'seen']], 'Bed on a ward', 'Bed desk', { since: 200 }),
+  E('bo', 'Beryl Oduya', 78, 3, 'Flu, needs a side room', 'C3', 225, 1, [['Swab', 'seen']], 'Bed on a ward', 'Bed desk', { since: 130 }),
+  E('em', 'Etienne Marchetti-Dubois', 67, 2, 'Heart failure', 'C5', 190, 1, [['Blood', 'seen'], ['Heart trace', 'seen']], 'Bed on a ward', 'Bed desk', { since: 100 }),
+  E('ri', 'Ren Ishikawa', 47, 3, 'Kidney stone', 'C7', 160, 1, [['Blood', 'seen'], ['Scan', 'seen']], 'Letter, then home', 'Dr Osei'),
+  E('pn', 'Priscilla Nakamura', 29, 4, 'Deep cut on the hand', 'W', 74, 0, [], '', ''),
+  E('cs', 'Carol Stubbs', 52, 4, 'Twisted ankle', 'W', 31, 0, [['X-ray', 'wait', 8]], '', ''),
+  E('ba', 'Ben Achebe', 35, 5, 'Sore throat', 'W', 65, 0, [], '', '')];
+const ROOM = { R1: 'Resus 1', R2: 'Resus 2', C1: 'Cubicle 1', C2: 'Cubicle 2', C3: 'Cubicle 3', C4: 'Cubicle 4', C5: 'Cubicle 5', C6: 'Cubicle 6', C7: 'Cubicle 7', C8: 'Cubicle 8', W: 'Waiting room' }, get = (id) => pts.find((p) => p.id === id);
+const over = (p) => p.seen ? 0 : p.inn - LIMIT[p.tri], back = (p) => p.tests.some((t) => t[1] === 'back'), now = (p) => back(p) || (!p.seen && over(p) > 0), step = (p) => p.seen ? p.next : 'See a doctor';
+const wait = (p) => p.seen ? (p.since ? `asked ${span(p.since)} ago` : '') : over(p) > 0 ? `${span(over(p))} over` : `within ${span(-over(p))}`;
+const order = (a, b) => now(b) - now(a) || (now(a) ? a.tri - b.tri : 0) || a.seen - b.seen || a.tri - b.tri || b.inn - a.inn;
+const freeRooms = () => Object.keys(ROOM).filter((r) => r !== 'W' && !pts.some((p) => p.at === r) && !dirty.has(r)), dirty = new Set();
+/* every change can be taken back */
+const change = (p, fn, say) => { const was = pts.map((x) => ({ ...x, tests: x.tests.map((t) => [...t]) })), d = [...dirty]; fn(p); go(); ui.toast(say, { action: 'Undo', onAction() { pts = was; dirty.clear(); d.forEach((x) => dirty.add(x)); go(); } }); };
+const see = (p) => change(p, () => { p.seen = 1; p.by = ME; p.next = 'Doctor is there'; }, `You are seeing ${p.name}`);
+const read = (p) => change(p, () => { p.tests.forEach((t) => { if (t[1] === 'back') t[1] = 'seen'; }); p.next = 'Decide: stay or go home'; }, 'Blood result read. All values are in the normal range.');
+const move = (p, r) => change(p, () => { if (p.at !== 'W') dirty.add(p.at); p.at = r; }, `${p.name} goes to ${ROOM[r].replace(/^[CW]/, (c) => c.toLowerCase())}`);
+const leave = (p) => change(p, () => { if (p.at !== 'W') dirty.add(p.at); pts = pts.filter((x) => x.id !== p.id); }, `${p.name} has left`);
+const testLine = (t) => `${t[0]}: ${t[1] === 'wait' ? `waiting ${span(t[2])}` : t[1] === 'back' ? 'back, not read' : 'done'}`;
+const details = (p) => `<dl class="ui-dl ui-dl--rows"><div><dt>Triage</dt><dd>${p.tri}, ${LIMIT[p.tri] ? `a doctor within ${span(LIMIT[p.tri])}` : 'a doctor at once'}</dd></div><div><dt>Here for</dt><dd>${span(p.inn)}</dd></div><div><dt>Next step</dt><dd>${esc(step(p))}${p.by && p.seen ? `, ${esc(p.by)}` : ''}</dd></div>${p.tests.map((t) => `<div><dt>${t[0]}</dt><dd>${testLine(t).split(': ')[1]}</dd></div>`).join('')}</dl>`;
+let sel = null, moving = null, view = 'next'; const small = () => innerWidth <= 1000;
+if (ui.state === 'full') { for (const [r, n, a, w] of [['R2', 'Shirin Kazemi', 60, 'Fast heartbeat'], ['C2', 'Jonas Weidmann', 33, 'High fever']]) pts.push(E(r, n, a, 3, w, r, 40, 1, [], 'Doctor is there', 'Dr Osei')); } if (ui.state === 'moving') moving = 'am'; if (ui.state === 'patient-open') sel = 'gh';
+const last = (n) => n.split(' ').at(-1), line = (p) => view === 'time' ? span(p.inn) : back(p) ? 'Blood is back' : p.seen ? p.next : over(p) > 0 ? `Doctor, ${span(over(p))} over` : `Doctor within ${span(-over(p))}`;
+function draw() {
+  const need = pts.filter(now), fr = freeRooms(), mv = get(moving);
+  $('#h').textContent = mv ? `Where does ${mv.name} go?` : need.length ? `${need.length} ${need.length === 1 ? 'patient needs' : 'patients need'} somebody now` : 'Nobody is over the limit'; $('#sub').textContent = mv ? 'Press a free room.' : fr.length ? `Free: ${fr.map((r) => ROOM[r]).join(', ')}` : 'No room is free';
+  const room = (r) => { const p = pts.find((x) => x.at === r), up = 'R1R2C1C2C3C4'.includes(r), st = p ? now(p) ? 'now' : '' : dirty.has(r) ? 'dirty' : 'free'; const [w, s] = p ? [last(p.name), line(p)] : dirty.has(r) ? ['Cleaning', 'Ready 10:55 am'] : ['Free', ''];
+    return `<button class="rm ${up ? 'up' : 'dn'} ${mv ? st === 'free' ? 'drop' : '' : st}" style="grid-area:${r}" data-k="r${r}" data-room="${r}" ${p ? `data-p="${p.id}" aria-pressed="${sel === p.id}"` : ''} ${mv && st !== 'free' ? 'aria-disabled="true"' : ''}><span class="n">${ROOM[r]}</span><span class="w">${esc(w)}</span><span class="s">${s}</span></button>`; };
+  const ws = pts.filter((p) => p.at === 'W').sort(order);
+  $('#plan').innerHTML = `${['R1', 'R2', 'C1', 'C2', 'C3', 'C4'].map(room).join('')}<div class="hall" style="grid-area:am">Ambulance entrance</div><div class="hall dk"><span>Nurses’ desk</span></div><div class="hall" style="grid-area:xr">X-ray</div><div class="rm dn wt"><div class="h"><span class="n">Waiting room, main entrance</span><span class="n">${ws.length}</span></div><div class="pps">${ws.map((p) => `<button class="pp ${now(p) && !mv ? 'now' : ''}" data-k="p${p.id}" data-p="${p.id}" aria-pressed="${sel === p.id || moving === p.id}"><span class="w">${esc(last(p.name))}</span><span class="s">${line(p)}</span></button>`).join('') || '<span class="muted">Nobody</span>'}</div></div>${['C5', 'C6', 'C7', 'C8'].map(room).join('')}`;
+  const p = get(sel); $('#side').innerHTML = p && !small() ? panel(p) : `<h2>Need somebody now</h2><ul class="ui-list">${need.sort(order).map((p) => `<li><button class="ui-list__row" style="width:100%;text-align:left" data-k="s${p.id}" data-p="${p.id}"><span class="ui-two"><span>${esc(p.name)}</span><small>${ROOM[p.at]}, ${line(p).replace('Doctor, ', '')}</small></span><span class="ui-list__end">${ic('chevron-right', 'sm')}</span></button></li>`).join('') || '<li class="muted">All within the limit.</li>'}</ul>`;
+  $('#bar').hidden = !mv; if (mv) $('#bar-t').textContent = mv.name;
+}
+const btns = (p) => `${back(p) ? `<button class="ui-btn ui-btn--primary" data-act="read" data-k="act">Read blood result</button>` : !p.seen ? `<button class="ui-btn ui-btn--primary" data-act="see" data-k="act">See patient</button>` : ''}<button class="ui-btn" data-act="move" data-k="mv">Move to another room</button>`;
+const panel = (p) => `<div style="display:flex;justify-content:space-between;gap:12px"><h2>${esc(p.name)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-un data-k="un" aria-label="Close">${ic('x', 'sm')}</button></div><p class="muted" style="margin-bottom:12px">${p.age}, ${p.why}. ${ROOM[p.at]}.</p>${details(p)}<div class="btns">${btns(p)}</div>`;
+const go = () => redraw(draw);
+function pick(p) { sel = sel === p.id && !small() ? null : p.id; go(); if (small()) { $('#dlg-t').textContent = p.name; $('#dlg-b').innerHTML = `<p class="muted" style="margin-bottom:12px">${p.age}, ${p.why}. ${ROOM[p.at]}.</p>${details(p)}`; $('#dlg-f').innerHTML = btns(p); ui.open('dlg'); } }
+$('#dlg').addEventListener('close', () => { sel = null; go(); });
+let dragged = false;
+document.addEventListener('click', (e) => { if (dragged) { dragged = false; return; } const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+  if ('stop' in d) { moving = null; return go(); } if ('un' in d) { const k = sel; sel = null; draw(); return $(`[data-p="${k}"]`)?.focus(); }
+  if (moving) { const m = get(moving); if (d.room && freeRooms().includes(d.room)) { moving = null; sel = null; return move(m, d.room); } if (d.room) return ui.toast(d.p ? `${get(d.p).name} is in ${ROOM[d.room]}` : 'This room is being cleaned'); if (d.p) { moving = null; } }
+  if (d.act) { const p = get(sel); if (d.act === 'move') { if (!freeRooms().length) return ui.toast('No room is free'); const id = sel; ui.close('dlg'); moving = id; sel = null; draw(); $('.drop')?.focus(); if (small()) { $('#plan').scrollIntoView({ block: 'start' }); $('#dlg').addEventListener('close', () => setTimeout(() => $('.drop')?.focus()), { once: true }); } return; } ui.close('dlg'); return ({ see, read })[d.act](p); }
+  if (d.p) return pick(get(d.p)); if (d.room) ui.toast(dirty.has(d.room) ? `${ROOM[d.room]} is ready at 10:55 am` : `${ROOM[d.room]} is free. Drag a patient here, or press a patient, then Move.`); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#dlg').open && (moving || sel)) { const k = moving || sel; moving = sel = null; draw(); $(`[data-p="${k}"]`)?.focus(); } });
+/* drag a patient with the mouse to a free room */
+document.addEventListener('pointerdown', (e) => { const t = e.target.closest('#plan [data-p]'); if (!t || e.pointerType === 'touch' || e.button) return; const p = get(t.dataset.p), x = e.clientX, y = e.clientY; let g = null, hit = null; dragged = false;
+  const mv = (ev) => { if (!g && Math.hypot(ev.clientX - x, ev.clientY - y) < 6) return; if (!g) { g = document.createElement('div'); g.className = 'ghost'; g.textContent = p.name; document.body.append(g); for (const r of freeRooms()) $(`[data-room="${r}"]`).classList.add('drop'); } g.style.left = `${ev.clientX}px`; g.style.top = `${ev.clientY}px`; const r = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.drop'); hit?.classList.remove('over'); hit = r; hit?.classList.add('over'); };
+  const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); if (!g) return; g.remove(); dragged = true; setTimeout(() => { dragged = false; }, 50); if (hit) { sel = null; move(p, hit.dataset.room); } else go(); };
+  addEventListener('pointermove', mv); addEventListener('pointerup', up); });
+$('#seg').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
+let wide = small(); addEventListener('resize', () => { if (small() !== wide) { wide = small(); draw(); } }); draw();
+</script>
+</body>
+</html>

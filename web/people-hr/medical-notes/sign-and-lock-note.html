@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign and lock note</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 64px; display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 22px; text-wrap: pretty; overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-4); min-width: 0; align-content: start; }
+.btns { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.end { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-align: center; padding: 0 var(--sp-4) var(--sp-6); margin: 0; }
+textarea.ui-textarea { field-sizing: content; min-height: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 48px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 760px; padding-bottom: 120px; }
+.part { display: grid; gap: var(--sp-2); }
+.note { display: grid; gap: var(--sp-5); }
+.locked { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.locked section { padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 160px minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-4); align-items: start; }
+.locked .p { grid-column: 2; } .locked section > button { grid-column: 3; grid-row: 1; margin-top: -4px; } .locked .ref { grid-column: 2; font-size: var(--fs-13); line-height: 20px; }
+.seal { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--sp-3); align-items: start; padding: var(--sp-4); background: var(--surface-2); border-radius: var(--r-lg); } .seal .ui-icon { margin-top: 2px; }
+.add { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-3); }
+.add .p { white-space: pre-line; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); padding: var(--sp-3) var(--sp-4); z-index: 5; }
+.bar > div { max-width: 696px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; }
+.bar p { flex: 1 1 200px; }
+@media (max-width: 640px) { .locked section { grid-template-columns: minmax(0, 1fr) auto; } .locked .p, .locked .ref { grid-column: 1 / -1; } .locked section > button { grid-column: 2; margin-top: -10px; } .add { padding: var(--sp-4); } .bar .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><div class="ui-row ui-row--wrap"><h1 class="h1" id="h" tabindex="-1">Ward round note</h1><span id="badge"></span></div><p class="quiet">Helen Marchetti, 68. Monday 28 December 2026, 9:10 am</p></header>
+  <div class="seal" id="seal" hidden></div>
+  <div id="note"></div>
+  <section class="stack" id="adds" aria-label="Added later" hidden></section>
+  <form class="add" id="form" hidden novalidate><h2 class="h2" id="fh">Add to this note</h2>
+    <div class="ui-field"><label class="ui-label" for="about">About</label><span class="ui-select"><select id="about"><option value="">The whole note</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="txt">What is new, or what is right?</label><textarea class="ui-textarea" id="txt" rows="3"></textarea><p class="ui-error" id="err" hidden><i data-ui-icon="alert sm"></i><span>Write what you want to add</span></p></div>
+    <p class="quiet">The first text stays as it is. This is signed too, and cannot be changed.</p>
+    <div class="btns"><button class="ui-btn ui-btn--primary">Sign addendum</button><button class="ui-btn" type="button" id="cancel">Cancel</button></div></form>
+</main>
+<p class="end" style="padding-bottom:104px">Example data, not medical advice.</p>
+<div class="bar" id="bar" data-ui-foot><div><p class="quiet" id="hint"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Sign and lock this note?</h2></div><div class="ui-dialog__body"><p class="p">Nobody can change it afterwards, not even you. Later changes go below it as an addendum.</p><p class="p" style="margin-top:var(--sp-3)"><b>Dr Priya Nair</b>, surgeon</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep writing</button><button class="ui-btn ui-btn--primary" data-ui-close="sign">Sign and lock</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+const NOTE = [['How she feels', 'Slept well. Mild pain when she moves. Ate breakfast.'], ['Examination', 'No fever. Belly soft. The three wounds are dry. Walked fifteen metres.'], ['Assessment', 'Day two after gallbladder removal, recovering as expected.'], ['Plan', S === 'part-missing' ? '' : 'Home today. Phone call in one week.']];
+let locked = ['signed', 'with-addendum', 'writing-addendum'].includes(S), other = S === 'not-your-note', asked = false, adds = S === 'with-addendum' ? [{ a: 1, t: 'She walked fifty metres, not fifteen.', at: '1:05 pm' }] : [], fresh = -1;
+$('about').insertAdjacentHTML('beforeend', NOTE.map((n, i) => `<option value="${i}">${n[0]}</option>`).join(''));
+function draw() {
+  $('badge').innerHTML = locked ? '' : '<span class="ui-badge">Draft</span>';
+  $('seal').hidden = !locked; $('seal').innerHTML = `${ui.icon('lock')}<div><b>Signed and locked</b><p class="quiet">Dr Priya Nair, surgeon. 28 December 2026, 10:42 am</p></div>`;
+  if (locked) $('note').innerHTML = `<div class="locked">${NOTE.map(([h, t], i) => { const n = adds.filter((a) => a.a === i); return `<section><h2 class="h2">${h}</h2><p class="p">${esc(t)}</p><button class="ui-btn ui-btn--ghost ui-btn--sm" data-c="${i}" aria-label="Correct ${h}">Correct</button>${n.length ? `<a class="ref ui-link" href="#a${adds.indexOf(n.at(-1))}">Corrected at ${n.at(-1).at}, see below</a>` : ''}</section>`; }).join('')}</div>`;
+  else if (other) $('note').innerHTML = `<div class="locked">${NOTE.map(([h, t]) => `<section><h2 class="h2">${h}</h2><p class="p">${esc(t)}</p></section>`).join('')}</div>`;
+  else $('note').innerHTML = `<div class="note">${NOTE.map(([h, t], i) => `<div class="part"><label class="h2" for="n${i}">${h}</label><textarea class="ui-textarea" id="n${i}" data-n="${i}" rows="1">${esc(t)}</textarea><p class="ui-error" id="e${i}" hidden>${ui.icon('alert', 'sm')}<span>Write something here, or “None”</span></p></div>`).join('')}</div>`;
+  $('adds').hidden = !adds.length; $('adds').innerHTML = adds.map((a, i) => `<article class="add" id="a${i}" tabindex="-1"><h2 class="h2">Addendum${a.a === '' ? '' : ` to ${NOTE[a.a][0]}`}</h2><p class="p">${esc(a.t)}</p><p class="quiet">Signed by Dr Priya Nair, 28 December 2026, ${a.at}</p></article>`).join('');
+  $('bar').hidden = !$('form').hidden; bar();
+}
+function bar() { $('go').textContent = locked ? 'Add an addendum' : other ? 'Ask Dr Nair to sign' : 'Sign and lock'; $('go').className = `ui-btn ui-btn--lg${locked ? '' : ' ui-btn--primary'}`; $('hint').textContent = locked ? 'The note can no longer be changed.' : other ? asked ? 'Asked just now. You will hear when it is signed.' : 'Only Dr Priya Nair can sign this note.' : 'Saved. Not signed yet.'; $('go').hidden = asked; }
+function form(on, a = '') { $('form').hidden = !on; $('err').hidden = true; $('txt').removeAttribute('aria-invalid'); $('bar').hidden = on; if (on) { $('about').value = String(a); $('fh').textContent = a === '' ? 'Add to this note' : `Correct ${NOTE[a][0].toLowerCase()}`; $('txt').focus(); $('form').scrollIntoView({ block: 'nearest' }); } }
+$('note').addEventListener('input', (e) => { const i = e.target.dataset.n; if (i == null) return; NOTE[i][1] = e.target.value; if (e.target.value.trim()) { $(`e${i}`).hidden = true; e.target.removeAttribute('aria-invalid'); } $('hint').textContent = 'Saving'; clearTimeout(draw.t); draw.t = setTimeout(bar, 700); });
+$('note').addEventListener('click', (e) => { const c = e.target.closest('[data-c]'); if (c) form(true, Number(c.dataset.c)); const l = e.target.closest('a.ref'); if (l) { e.preventDefault(); const t = $(l.hash.slice(1)); t.scrollIntoView({ block: 'center' }); t.focus(); } });
+$('go').addEventListener('click', () => {
+  if (locked) return form(true); if (other) { asked = true; bar(); return ui.say('Dr Nair has been asked'); }
+  const m = NOTE.findIndex((n) => !n[1].trim()); if (m >= 0) { $(`e${m}`).hidden = false; $(`n${m}`).setAttribute('aria-invalid', 'true'); $(`n${m}`).setAttribute('aria-describedby', `e${m}`); return $(`n${m}`).focus(); }
+  ui.open('ask', $('go'));
+});
+$('ask').addEventListener('close', () => { if ($('ask').returnValue !== 'sign') return; locked = true; draw(); scrollTo(0, 0); setTimeout(() => $('h').focus()); ui.settle($('bar')); ui.say('Signed and locked'); });
+$('about').addEventListener('change', () => { const a = $('about').value; $('fh').textContent = a === '' ? 'Add to this note' : `Correct ${NOTE[a][0].toLowerCase()}`; });
+$('txt').addEventListener('input', () => { if ($('txt').value.trim()) { $('err').hidden = true; $('txt').removeAttribute('aria-invalid'); } });
+$('cancel').addEventListener('click', () => { form(false); $('go').focus(); });
+$('form').addEventListener('submit', (e) => { e.preventDefault(); const t = $('txt').value.trim(); if (!t) { $('err').hidden = false; $('txt').setAttribute('aria-invalid', 'true'); return $('txt').focus(); } const a = $('about').value; adds.push({ a: a === '' ? '' : Number(a), t, at: '1:20 pm' }); $('txt').value = ''; form(false); draw(); const el = $(`a${adds.length - 1}`); el.scrollIntoView({ block: 'center' }); el.focus(); ui.settle($('bar')); ui.toast('Addendum signed', { kind: 'good' }); });
+draw(); if (S === 'writing-addendum') { form(true, 1); $('txt').value = 'She walked fifty metres, not fifteen.'; }
+if (S === 'part-missing') queueMicrotask(() => $('go').click());
+</script>
+</body>
+</html>

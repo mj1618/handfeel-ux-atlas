@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your 2026 in runs, on one page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-16); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { margin-top: var(--sp-10); font-size: clamp(36px, 6.4vw, 64px); line-height: 1.05; font-weight: 700; letter-spacing: -.03em; text-wrap: balance; } .lead { margin-top: var(--sp-4); font-size: 20px; line-height: 1.45; color: var(--text-muted); max-width: 40ch; }
+  section { margin-top: var(--sp-16); } h2 { font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; } h2 + p { margin: 6px 0 var(--sp-5); color: var(--text-muted); font-size: var(--fs-16); }
+  .days { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px 14px; align-items: center; margin: 0; } .days div { display: contents; } .days dt { color: var(--text-muted); } .days dd { margin: 0; } .days i { display: block; height: 22px; width: calc(var(--v) * 1%); border-radius: 3px; background: color-mix(in oklab, var(--c1) 34%, var(--surface)); } .days .is-top i { background: var(--c1); } .days .is-top :is(dt, dd) { color: var(--text); font-weight: 600; }
+  .best { margin: 0; padding: 0; list-style: none; } .best li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: baseline; padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .best b { font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; } .best span { font-size: var(--fs-16); font-weight: 600; } .best small { grid-column: 1 / -1; font-size: var(--fs-14); color: var(--text-muted); }
+  .dots { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; min-height: 236px; border-bottom: 1px solid var(--line-press); } .dots > div { display: flex; flex-direction: column-reverse; align-items: center; } .dot { display: grid; place-items: center; width: 100%; height: 25px; padding: 0; border: 0; background: none; cursor: pointer; } .dot::before { content: ""; width: calc(6px + var(--k) * .85px); aspect-ratio: 1; border-radius: 50%; background: color-mix(in oklab, var(--c1) 55%, var(--surface)); } .dot:hover::before, .dot[aria-pressed="true"]::before { background: var(--c2); }
+  .names { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); margin-top: 6px; text-align: center; font-size: var(--fs-13); color: var(--text-muted); }
+  .picked { min-height: 24px; margin-top: var(--sp-4); font-size: var(--fs-16); }
+  .end { display: flex; flex-wrap: wrap; gap: 8px; } .foot { margin-top: var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-12); } h1 { margin-top: var(--sp-8); } .lead { font-size: 18px; } section { margin-top: var(--sp-12); } .short { display: none; } }
+  @media print { .bar, .end { display: none !important; } section { break-inside: avoid; margin-top: 32px; } }
+</style>
+</head>
+<body><main class="wrap" id="main"></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const RUNS = '1-4:8.9:55 1-6:7.7:45 1-18:8.8:51 1-27:6.8:40 1-29:5.8:34 2-1:8.8:52 2-3:5:30 2-7:5.8:33 2-12:5:29 2-15:10.6:63 2-19:6.8:38 3-1:7.5:44 3-7:6:35 3-8:10.8:61 3-10:4.9:29 3-19:7.1:42 3-26:5.9:34 3-29:8.8:52 4-12:10.2:60 4-13:5.7:32 4-15:6.1:35 4-19:9.5:55 4-22:7.5:44 4-26:8:47 5-1:8:47 5-4:7.6:44 5-10:10.6:63 5-14:6.5:38 5-17:9.2:54 5-24:7.7:44 5-28:5.6:31 5-31:7.8:44 6-17:7.4:42 6-21:8.4:47 6-23:5.5:33 6-28:7.7:45 7-5:7.7:45 7-13:5.4:32 7-15:4.9:29 8-1:5.9:34 8-2:8.3:46 8-16:8.6:51 8-18:6.5:38 8-25:5.5:32 8-30:9.2:53 9-1:4.6:27 9-3:6.4:36 9-6:9.3:55 9-9:5.3:30 9-10:4.5:25 9-13:21.1:124 9-20:9.2:54 9-27:6.8:39 9-30:4.8:28 10-4:7.7:46 10-6:6.7:39 10-10:7:40 10-13:7.1:41 10-17:5:26 10-18:8.7:51 10-25:10.3:60 10-30:5.5:32 11-3:5.8:33 11-8:7.6:43 11-15:9.1:52 11-17:5.1:30 11-21:5:29 11-23:6:35 11-29:10.4:58 12-1:7.6:43 12-10:7.4:42 12-15:7.8:46 12-27:8.2:48'.split(' ').map((r) => { const [d, km, min] = r.split(':'), [m, day] = d.split('-').map(Number); return { m: m - 1, day, km: +km, min: +min, wd: new Date(2026, m - 1, day).getDay() }; });
+const sum = (a, f) => a.reduce((n, x) => n + f(x), 0), one = (n) => (Math.round(n * 10) / 10).toString();
+const BY_MONTH = MONTHS.map((_, m) => Math.round(sum(RUNS.filter((r) => r.m === m), (r) => r.km))), LAST_YEAR = [20, 24, 30, 38, 41, 36, 33, 40, 44, 46, 38, 28];
+const BY_DAY = [1, 2, 3, 4, 5, 6, 0].map((d) => RUNS.filter((r) => r.wd === d).length);
+// a loop along the water, as points from 0 to 1
+const ROUTE = [[.12, .78], [.2, .7], [.24, .56], [.2, .42], [.28, .3], [.4, .26], [.5, .16], [.64, .14], [.76, .22], [.86, .34], [.84, .48], [.74, .54], [.7, .66], [.78, .78], [.68, .88], [.52, .84], [.42, .74], [.32, .82], [.2, .86], [.14, .8]];
+const y25 = ui.state === 'year-before', few = ui.state === 'few-runs', total = (a) => a.reduce((n, x) => n + x, 0);
+const bar = `<div class="bar"><b class="ui-strong">Your year in runs</b><span class="ui-select"><select id="year" aria-label="Year"><option ${y25 ? '' : 'selected'}>2026</option><option ${y25 ? 'selected' : ''}>2025</option></select></span></div>`;
+function draw(year) {
+  const main = $('#main');
+  if (few) { main.innerHTML = `${bar}<h1>You ran twice in 2026</h1><p class="lead">9.4 km, both in December. There is not much to compare yet. From ten runs on, this page shows your months, days and best runs.</p>`; return; }
+  if (year === 2025) {
+    main.innerHTML = `${bar}<h1>You ran 418&nbsp;km in 2025</h1><p class="lead">61 runs in 40 hours and 10 minutes. It was your first year here.</p><section><h2>October was your biggest month</h2><p>46 km. January was the quietest, with 20.</p><figure class="ui-chart" id="ch"></figure></section><p class="foot">Runs from 1 January to 31 December 2025.</p>`;
+    ui.chart($('#ch'), { type: 'bar', labels: MONTHS, series: [{ name: 'Km', values: LAST_YEAR }] });
+  } else {
+    main.innerHTML = `${bar}<h1>You ran 542&nbsp;km in 2026</h1><p class="lead">73 runs in 52 hours and 24 minutes. That is 124 km more than the year before.</p>
+    <section><h2>September was your biggest month</h2><p>72 km. Only June and July were quieter than the year before.</p><figure class="ui-chart" id="ch"></figure></section>
+    <section><h2>You are a Sunday runner</h2><p>31 of your 73 runs were on a Sunday.</p><dl class="days">${BY_DAY.map((v, i) => `<div class="${v === 31 ? 'is-top' : ''}"><dt>${DAYS[(i + 1) % 7]}</dt><dd><i style="--v:${v / 31 * 100}"></i></dd><dd class="ui-num">${v}</dd></div>`).join('')}</dl></section>
+    <section><h2>Your best runs</h2><p>Three of the four are new records.</p><ul class="best"><li><span>Longest run</span><b>21.1 km</b><small>Sunday 13 September. Your first half marathon, in 2 h 4 min.</small></li><li><span>Fastest 5 km</span><b>25:40</b><small>Saturday 17 October. 1 min 12 s faster than in 2025.</small></li><li><span>Weeks in a row</span><b>20</b><small>Since 10 August. The longest before that was 9.</small></li><li><span>Earliest start</span><b>5:52 am</b><small>Tuesday 3 February. In 2025 you once started at 5:40.</small></li></ul></section>
+    <section><h2>Every run of the year</h2><p>One dot is one run. The bigger, the longer. Press one to see it.</p><div class="dots" id="dots" role="group" aria-label="Runs by month, arrow keys move">${MONTHS.map((_, m) => `<div>${RUNS.map((r, i) => r.m === m ? `<button class="dot" style="--k:${r.km}" data-i="${i}" tabindex="${i ? -1 : 0}" aria-pressed="false" aria-label="${label(r)}"></button>` : '').join('')}</div>`).join('')}</div><div class="names" aria-hidden="true">${MONTHS.map((m) => `<span>${m[0]}<span class="short">${m.slice(1)}</span></span>`).join('')}</div><p class="picked" id="picked" aria-live="polite"></p></section>
+    <section><div class="end"><button class="ui-btn" id="print">${ui.icon('printer')}Print or save as PDF</button><button class="ui-btn" id="link">${ui.icon('link')}<span>Make a link to share</span></button></div><p class="foot" id="foot">Only you see this page. Runs up to 27 December. New ones are added until the year is over.</p></section>`;
+    ui.chart($('#ch'), { type: 'bar', labels: MONTHS, series: [{ name: '2026', values: BY_MONTH }, { name: '2025', values: LAST_YEAR, colour: 4 }] });
+  }
+}
+const label = (r) => `${DAYS[r.wd]} ${r.day} ${LONG[r.m]}: ${one(r.km)} km in ${r.min >= 60 ? `${Math.floor(r.min / 60)} h ${r.min % 60} min` : `${r.min} min`}`;
+function pick(b) { $$('.dot').forEach((x) => { x.setAttribute('aria-pressed', x === b); x.tabIndex = x === b ? 0 : -1; }); $('#picked').textContent = b.getAttribute('aria-label'); }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.classList.contains('dot')) pick(b); if (b.id === 'print') print();
+  if (b.id === 'link') { const on = b.dataset.on !== '1'; b.dataset.on = on ? '1' : ''; $('span', b).textContent = on ? 'Turn the link off' : 'Make a link to share'; $('#foot').innerHTML = on ? 'Anybody with <a class="ui-link" href="#x">runs.example/2026/k7f2</a> sees this page, without your name or places.' : 'The link no longer works. Only you see this page.'; ui.say($('#foot').textContent); }
+});
+document.addEventListener('keydown', (e) => {
+  const d = e.target.closest?.('.dot'); if (!d) return; const all = $$('.dot'), i = +d.dataset.i, m = RUNS[i].m, inM = (k) => all.filter((x) => RUNS[x.dataset.i].m === k); let to;
+  if (e.key === 'ArrowUp') to = all[i + 1]; if (e.key === 'ArrowDown') to = all[i - 1]; if (e.key === 'ArrowRight') to = inM(m + 1)[0]; if (e.key === 'ArrowLeft') to = inM(m - 1)[0]; if (e.key === 'Home') to = all[0]; if (e.key === 'End') to = all.at(-1);
+  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) e.preventDefault(); if (to) { to.focus(); pick(to); }
+});
+document.addEventListener('change', (e) => { if (e.target.id === 'year') { draw(+e.target.value); $('#year').value = e.target.value; $('#year').focus(); scrollTo(0, 0); } });
+draw(y25 ? 2025 : 2026);
+</script>
+</body>
+</html>

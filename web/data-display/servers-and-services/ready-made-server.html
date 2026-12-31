@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New server from ready-made sizes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { max-width: 960px; } .ready { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); }
+  .ready .ui-choice--card { display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-3); padding: var(--sp-5) var(--sp-4); } .ready .ui-choice__text { flex: 1; gap: var(--sp-1); } .ready b { font-size: var(--fs-16); line-height: 24px; } .ready .cost { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .ready .top { display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); }
+  .get { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4) var(--sp-8); align-items: center; padding-top: var(--sp-5); border-top: 1px solid var(--line); } .get p { margin: 0; } .where { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-2) !important; }
+  @media (max-width: 760px) { .ready { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } .ready .ui-choice--card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; padding: var(--sp-3) var(--sp-4); } .ready .top { display: contents; } .ready .top .ui-icon { display: none; } .ready .cost { font-size: var(--fs-16); text-align: right; } .get { grid-template-columns: minmax(0, 1fr); } .get .ui-btn { width: 100%; } }
+  :is(h1, h2, h3)[tabindex="-1"]:focus { outline: none; }  /* focus is only moved here so it is read out */
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="wrap ui-stack ui-stack--lg">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">What will the server run?</h1></div></header>
+  <form id="form" class="ui-stack ui-stack--lg"><div class="ready" role="radiogroup" aria-labelledby="h" id="ready"></div>
+    <div class="get"><div aria-live="polite"><p class="ui-strong" id="spec"></p><p class="ui-small ui-muted" id="more"></p><p class="where ui-small"><label for="reg">Region</label><span class="ui-select ui-select--sm"><select id="reg"><option>Sydney</option><option>Singapore</option><option>Frankfurt</option></select></span><span class="ui-muted" id="near"></span></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div>
+    <p class="ui-small ui-muted" style="margin:0"><a class="ui-btn ui-btn--link" href="#x" data-go="the page with every choice">Choose each part yourself</a></p></form>
+  <section class="ui-stack" id="wait" hidden><p class="ui-muted" style="margin:0" id="w-p"></p><progress class="ui-progress" id="bar" max="100" value="0" aria-label="Creating the server"></progress></section>
+  <section class="ui-stack" id="done" hidden><dl class="ui-dl ui-dl--rows" style="max-width:520px"><div><dt>Address</dt><dd class="ui-num">203.0.113.57</dd><button class="ui-btn ui-btn--sm" data-ui-copy="203.0.113.57">Copy</button></div><div><dt>Next</dt><dd id="next"></dd></div></dl><div class="ui-row"><a class="ui-btn ui-btn--primary" href="#x" data-go="the server page">Open the server page</a><button class="ui-btn" id="undo">Delete it again</button></div></section>
+  <section id="failed" hidden class="ui-stack"><div class="ui-alert ui-alert--bad" role="alert"><div class="ui-alert__body"><p class="ui-alert__title">Sydney has no room for this size right now</p><p>Nothing was created and nothing is charged. Singapore has room, 95 ms further from your customers.</p></div></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="sing">Create it in Singapore</button><button class="ui-btn" id="back">Back</button></div></section>
+  <p class="ui-small ui-muted" style="margin:0">Example data, prices are invented.</p>
+</div></main>
+<script>
+const $ = (id) => document.getElementById(id);
+const SET = [
+  { id: 'site', i: 'globe', n: 'Website', s: 'Pages and a blog, up to about 50,000 visits a month', p: 9, spec: '1 processor, 2 GB memory, 50 GB disk', x: 'web server and certificate', next: 'Point your domain to this address' },
+  { id: 'shop', i: 'cart', n: 'Online shop', s: 'Up to about 2,000 orders a month', p: 36, spec: '4 processors, 8 GB memory, 160 GB disk', x: 'web server, database and certificate', next: 'Point your domain to this address' },
+  { id: 'db', i: 'layers', n: 'Database', s: 'For several apps, up to about 100 GB of data', p: 52, spec: '4 processors, 16 GB memory, 320 GB disk', x: 'database, closed to the internet', next: 'Allow web-1 and web-2 to connect' },
+  { id: 'try', i: 'bolt', n: 'Trying something out', s: 'Deletes itself after 7 days', p: 0.2, day: true, spec: '1 processor, 1 GB memory, 25 GB disk', x: 'nothing but the system', next: 'It is deleted on 4 January, unless you keep it' }];
+$('ready').innerHTML = SET.map((s) => '<label class="ui-choice ui-choice--card"><span class="top"><input class="ui-radio" type="radio" name="set" value="' + s.id + '"' + (s.id === 'shop' ? ' checked' : '') + '>' + ui.icon(s.i) + '</span><span class="ui-choice__text"><b>' + s.n + '</b><span class="ui-small ui-muted">' + s.s + '</span></span><span><span class="cost">' + (s.day ? ui.money(s.p) : '$' + s.p) + '</span> <span class="ui-small ui-muted">' + (s.day ? 'a day' : 'a month') + '</span></span></label>').join('');
+let timer = 0; const now = () => SET.find((s) => s.id === document.querySelector('[name=set]:checked').value), NEAR = { Sydney: 'Closest to your customers', Singapore: '95 ms further from your customers', Frankfurt: '280 ms further from your customers' };
+function tell() { const s = now(); $('spec').textContent = s.spec; $('more').textContent = 'With Ubuntu, ' + s.x + (s.day ? '. No backup.' : '. Backed up every night.'); $('near').textContent = NEAR[$('reg').value]; $('go').textContent = 'Create for ' + (s.day ? ui.money(s.p) + ' a day' : '$' + s.p + ' a month'); }
+$('form').addEventListener('change', tell);
+function view(v) { for (const id of ['form', 'wait', 'done', 'failed']) $(id).hidden = id !== v; $('h').textContent = { form: 'What will the server run?', wait: 'Creating your server', done: now().n === 'Trying something out' ? 'Your test server is running' : now().n + ' server is running', failed: 'Not created' }[v]; if (v === 'wait') $('w-p').textContent = 'About a minute. You can leave this page, we send you an email.'; $('next').textContent = now().next; ui.settle($(v)); }
+function create() { view('wait'); $('h').focus(); let n = 0; clearInterval(timer); timer = setInterval(() => { n += 4; $('bar').value = n; if (n >= 100) { clearInterval(timer); view('done'); $('h').focus(); } }, 110); }
+let noRoom = false;
+$('form').onsubmit = (e) => { e.preventDefault(); if (noRoom && $('reg').value === 'Sydney') { view('failed'); $('h').focus(); } else create(); };
+$('sing').onclick = () => { $('reg').value = 'Singapore'; tell(); create(); }; $('back').onclick = () => { view('form'); $('h').focus(); };
+$('undo').onclick = () => { view('form'); $('h').focus(); ui.toast('Server deleted, nothing is charged'); };
+document.addEventListener('ui:state', () => { const s = ui.state; clearInterval(timer); noRoom = s === 'no-room'; document.querySelector('[value=' + (s === 'test-server' ? 'try' : 'shop') + ']').checked = true; $('reg').value = 'Sydney'; tell(); view({ creating: 'wait', ready: 'done', 'no-room': 'failed' }[s] || 'form'); if (s === 'creating') $('bar').value = 40; });
+
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); ui.toast('This opens ' + a.dataset.go); } });   // the other pages are not part of this demo
+</script>
+</body>
+</html>

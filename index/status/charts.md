@@ -166,7 +166,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Slope chart `slope-chart` | component | 32 | built | `slope-and-dumbbell-charts` | 1 of 2 | How each item moved between two moments |
 | Stacked or grouped switch `stacked-or-grouped-switch` | element | 32 | built | `chart-tools` | 1 of 3 | Change how bars of several series stand |
 | Step line chart `step-line-chart` | component | 32 | built | `trend-charts` | 1 of 4 | A value that holds, then jumps, such as price or stock |
-| About the data note `about-the-data-note` | section | 30 | mapped |  | 0 of 3 | Where the numbers come from, how they were counted and when |
+| About the data note `about-the-data-note` | section | 30 | built | `where-figures-come-from` | 3 of 4 | Where the numbers come from, how they were counted and when |
 | Content dashboard `content-dashboard` | page | 30 | mapped |  | 0 of 3 | Posts, readers and comments, and what does well |
 | Notebook `data-notebook` | screen | 30 | reviewed | `analytics-report-pages` | 1 of 4 | Text, code and results in one page, to follow and repeat |
 | Metrics explorer `metrics-explorer` | screen | 30 | reviewed | `analytics-report-pages` `analytics-screen` | 2 of 3 | Try measures and groups before saving anything |
@@ -175,7 +175,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Recruitment dashboard `recruitment-dashboard` | page | 30 | mapped |  | 0 of 2 | Openings, candidates, stages and time to hire |
 | Sales forecast board `sales-forecast-board` | screen | 30 | mapped |  | 0 of 2 | Expected sales by person: sure, likely, possible |
 | Search ranking dashboard `search-ranking-dashboard` | page | 30 | built | `seo-tools` | 1 of 3 | Where pages rank in search and what changed |
-| Security dashboard `security-dashboard` | page | 30 | mapped |  | 0 of 3 | Risks, alerts and open problems |
+| Security dashboard `security-dashboard` | page | 30 | built | `security-vulnerabilities` | 3 of 3 | Risks, alerts and open problems |
 | Set a goal for a figure `set-a-goal-for-a-figure` | flow | 30 | mapped |  | 0 of 3 | Say what number to reach, by when, and who owns it |
 | AI usage and cost page `ai-usage-and-cost-page` | page | 29 | built | `usage-cost-reports` | 2 of 3 | Requests, tokens and cost by model and person |
 | Alert contact points `alert-contact-points` | section | 29 | mapped |  | 0 of 3 | Where alerts are sent, with a test button |
@@ -187,7 +187,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Dot plot `dot-plot` | component | 29 | mapped |  | 0 of 2 | Compare values by place of a dot on a shared line |
 | Infographic `infographic` | page | 29 | mapped |  | 0 of 3 | Facts told in pictures and few words |
 | Metric alert on a figure `metric-alert-on-a-figure` | component | 29 | built | `alert-watch` | 0 of 2 | Watch one figure and get told when it passes a point |
-| Metric definitions `metric-definitions` | screen | 29 | mapped |  | 0 of 4 | What a number means and how it is made |
+| Metric definitions `metric-definitions` | screen | 29 | built | `where-figures-come-from` | 4 of 5 | What a number means and how it is made |
 | Pareto chart `pareto-chart` | component | 29 | mapped |  | 0 of 2 | Ranked bars with a running share, to find the few that matter |
 | Payroll dashboard `payroll-dashboard` | page | 29 | mapped |  | 0 of 2 | Pay runs, totals and dates due |
 | Places by country list `places-by-country-list` | component | 29 | reviewed | `maps` | 1 of 3 | Countries or cities ranked beside a map |

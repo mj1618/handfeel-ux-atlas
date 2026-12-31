@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove duplicate rows</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) 344px; overflow: hidden; }
+  .hold { overflow: auto; background: var(--bg); } table { border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; width: max-content; min-width: 100%; }
+  th { position: sticky; top: 0; z-index: 2; height: 40px; padding: 0 12px; text-align: left; background: var(--bg); border-bottom: 1px solid var(--line-press); font-weight: var(--fw-strong); white-space: nowrap; } th.is-key { box-shadow: inset 0 -3px 0 var(--accent); } th.is-not { color: var(--text-muted); font-weight: 400; }
+  td { height: 40px; padding: 0 12px; background: var(--surface); border-bottom: 1px solid var(--line); white-space: nowrap; } td:first-child, th:first-child { width: 44px; text-align: center; color: var(--text-muted); font-weight: 400; font-size: var(--fs-13); position: sticky; left: 0; } th:first-child { z-index: 3; } .n { text-align: right; } td:last-child { width: 100px; text-align: right; }
+  .is-go td { background: color-mix(in oklab, var(--bad) 9%, var(--surface)); color: var(--text-muted); } .is-go td:not(:first-child):not(:last-child) { text-decoration: line-through; } .is-kept td { background: color-mix(in oklab, var(--good) 9%, var(--surface)); }
+  .gap td { height: 14px; background: var(--bg); padding: 0; }
+  aside { display: flex; flex-direction: column; border-left: 1px solid var(--line-press); min-height: 0; } .in { padding: 24px 24px 16px; overflow: auto; flex: 1; } aside h1 { margin: 0 0 20px; } .ui-choices { margin-bottom: 20px; } .in hr { margin: 0 0 16px; }
+  .go { padding: 16px 24px 20px; border-top: 1px solid var(--line); } .go p { margin: 0 0 12px; } .go p:focus { outline: 0; } .go p b { font-size: var(--fs-20); } .go .ui-btn { width: 100%; }
+  @media (max-width: 860px) { body { height: auto; min-height: 100dvh; overflow: auto; display: flex; flex-direction: column; } html { --bar-bottom: 128px; } aside { border: 0; order: -1; display: contents; } .in { padding: 20px 16px 8px; flex: none; order: -1; } .hold { padding-bottom: 150px; border-top: 1px solid var(--line-press); flex: 1; } .go { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); z-index: 4; } .go p { margin-bottom: 8px; } .ui-choices.is-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; } .in .ui-choice { min-height: 40px; align-items: center; } .is-cols legend { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<div class="hold" id="hold" tabindex="0" role="region" aria-label="The rows of the sheet"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+<aside aria-label="Remove duplicate rows"><div class="in"><h1 class="ui-title">Remove duplicate rows</h1>
+  <fieldset class="ui-choices is-cols" id="cols"><legend>Rows are the same when these match</legend></fieldset>
+  <label class="ui-choice" style="margin-bottom:20px"><input class="ui-check" type="checkbox" id="loose" checked><span class="ui-choice__text"><span>Ignore capitals and extra spaces</span></span></label>
+  <fieldset class="ui-choices" id="stay"><legend>Keep</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="k" value="first" checked><span>The first of them</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="k" value="last"><span>The last of them</span></label></fieldset>
+  <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="only"><span>Show only the duplicates</span></label></div>
+  <div class="go" data-ui-foot><p id="sum" role="status" tabindex="-1"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="run"></button></div></aside>
+<script>
+{
+  const $ = (id) => document.getElementById(id), COLS = ['Name', 'Email', 'Phone', 'City', 'Added'];
+  const RAW = [['Imogen Kerr', 'imogen@kerr.example', '555 0142', 'Harwick', '3 Feb'], ['Harbour Bakery', 'orders@harbourbakery.example', '555 0117', 'Port Ellery', '11 Feb'], ['Malik Osei', 'malik@osei.example', '555 0163', 'Glenroy', '2 Mar'], ['imogen kerr ', 'Imogen@kerr.example', '555 0142', 'Harwick', '9 Mar'], ['Priya Raghunathan', 'priya@pellrowe.example', '555 0128', 'Harwick', '14 Mar'], ['Okafor and Daughters', 'hello@okafor.example', '555 0190', 'Glenroy', '2 Apr'], ['Harbour Bakery', 'orders@harbourbakery.example', '555 0117', 'Port Ellery', '18 Apr'], ['Rosa Lindqvist', 'rosa@lindqvist.example', '555 0104', 'Port Ellery', '30 Apr'], ['Harbour Bakery', 'orders@harbourbakery.example', '555 0171', 'Harwick', '6 May'], ['Tomas Weller', 'tomas@weller.example', '555 0155', 'Glenroy', '21 May'], ['Malik Osei', 'malik.osei@bellbird.example', '555 0163', 'Glenroy', '8 Jun'], ['Annika Sorensen', 'annika@sorensen.example', '555 0136', 'Harwick', '19 Jun'], ['Corner Street Café', 'team@cornerstreet.example', '555 0181', 'Glenroy', '1 Jul'], ['Priya Raghunathan', 'priya@pellrowe.example', '555 0128', 'Harwick', '22 Jul'], ['Bellbird Primary School', 'office@bellbird.example', '555 0199', 'Harwick', '4 Aug']];
+  let rows = RAW.map((v, i) => ({ id: i + 1, v })), keys = new Set({ none: [0, 1, 2, 3, 4], nothing: [] }[ui.state] || [1]), spare = new Set(), done = null;
+  $('cols').insertAdjacentHTML('beforeend', COLS.map((c, i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${i}" ${keys.has(i) ? 'checked' : ''}><span>${c}</span></label>`).join(''));
+  const n = (k) => `${k} ${k === 1 ? 'row' : 'rows'}`;
+  function groups() { const m = new Map(); if (keys.size) for (const r of rows) { const k = [...keys].sort().map((i) => ($('loose').checked ? r.v[i].trim().replace(/\s+/g, ' ').toLowerCase() : r.v[i])).join('\u0000'); m.has(k) ? m.get(k).push(r) : m.set(k, [r]); } return [...m.values()].filter((g) => g.length > 1); }
+  function plan() { const last = document.querySelector('[name="k"]:checked').value === 'last', go = new Set(), kept = new Set(), gs = groups(); for (const g of gs) { const stay = last ? g.at(-1) : g[0]; kept.add(stay.id); g.forEach((r) => { if (r !== stay) spare.has(r.id) ? kept.add(r.id) : go.add(r.id); }); } return { go, kept, gs }; }
+  function draw(focus) {
+    const { go, kept, gs } = plan(), only = $('only').checked;
+    $('th').innerHTML = `<tr><th></th>${COLS.map((c, i) => `<th class="${keys.has(i) ? 'is-key' : 'is-not'}">${c}</th>`).join('')}<th><span class="ui-sr">What happens</span></th></tr>`;
+    const line = (r) => { const g = go.has(r.id), dup = g || kept.has(r.id); return `<tr class="${g ? 'is-go' : dup ? 'is-kept' : ''}" data-id="${r.id}"><td>${r.id + 1}</td>${r.v.map((v) => `<td>${ui.escape(v)}</td>`).join('')}<td>${g ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-id="${r.id}" data-spare="1" aria-label="Keep row ${r.id + 1}, ${ui.escape(r.v[0])}">Keep</button>` : dup ? (spare.has(r.id) ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-id="${r.id}" data-spare="0" aria-label="Remove row ${r.id + 1} after all">Remove</button>` : '<span class="ui-small">Stays</span>') : ''}</td></tr>`; };
+    $('tb').innerHTML = only ? gs.map((g) => g.map(line).join('')).join(`<tr class="gap"><td colspan="${COLS.length + 2}"></td></tr>`) || `<tr><td></td><td colspan="${COLS.length + 1}" class="ui-muted" style="text-align:left">No duplicates to show</td></tr>` : rows.map(line).join('');
+    $('sum').innerHTML = done != null && !go.size ? `<b>${n(done)} removed</b><br><span class="ui-muted">${rows.length} are left.</span>` : !keys.size ? '<b>Choose a column</b><br><span class="ui-muted">Email is usually the safest.</span>' : go.size ? `<b>${n(go.size)} will go</b><br><span class="ui-muted">${rows.length - go.size} stay.</span>` : `<b>No duplicates</b><br><span class="ui-muted">${gs.length ? 'You keep all of them.' : `All ${rows.length} rows are different${keys.size > 1 ? '. Try fewer columns' : ''}.`}</span>`;
+    $('run').textContent = go.size ? `Remove ${n(go.size)}` : 'Nothing to remove'; $('run').disabled = !go.size; if (focus) $('tb').querySelector(`button[data-id="${focus}"]`)?.focus();
+  }
+  $('cols').onchange = (e) => { e.target.checked ? keys.add(+e.target.value) : keys.delete(+e.target.value); spare.clear(); draw(); }; $('loose').onchange = $('stay').onchange = () => { spare.clear(); draw(); }; $('only').onchange = () => draw();
+  $('tb').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const id = +b.dataset.id; b.dataset.spare === '1' ? spare.add(id) : spare.delete(id); draw(id); };
+  $('run').onclick = () => { const { go } = plan(), was = rows, k = go.size; rows = rows.filter((r) => !go.has(r.id)); done = k; draw(); $('sum').focus(); ui.toast(`${n(k)} removed`, { action: 'Undo', ms: 10000, onAction() { rows = was; done = null; draw(); $('run').focus(); } }); };
+  if (ui.state === 'only') $('only').checked = true; draw(); if (ui.state === 'removed') { const { go } = plan(); rows = rows.filter((r) => !go.has(r.id)); done = go.size; draw(); }
+}
+</script>
+</body>
+</html>

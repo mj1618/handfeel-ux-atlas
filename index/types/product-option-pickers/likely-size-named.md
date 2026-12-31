@@ -83,3 +83,4 @@ Same order below the picture. The orders open as a sheet.
 
 - [Size picker with fit advice](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/size-picker-with-fit-help.md): Give your height and usual size; one size is marked "For you", with the reason.
 - [Size guide](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/size-guide.md): A table in a drawer, in cm or inches; type your measures and your row is marked.
+- Alternative to [My sizes profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-try-on/my-sizes-profile.md) in Virtual try-on and saved sizes: Say which brands and sizes fit you, and the shop shows your size everywhere.

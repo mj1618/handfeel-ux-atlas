@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New server on one page, with the price</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .make { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-10); align-items: start; } .make h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; }
+  .pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: var(--sp-2); }
+  .size { display: grid; grid-template-columns: 24px minmax(90px, 1.2fr) repeat(3, minmax(0, 1fr)) minmax(100px, 1fr); gap: var(--sp-3); align-items: center; padding: var(--sp-2) var(--sp-3); min-height: 48px; box-sizing: border-box; border-bottom: 1px solid var(--line); cursor: pointer; } .size:hover { background: var(--wash-1); } .size:has(:checked) { background: var(--wash-accent); } .size.is-out { color: var(--text-muted); cursor: default; } .size > :last-child { text-align: right; }
+  .sizes { border-top: 1px solid var(--line); }
+  .sum { position: sticky; top: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: var(--sp-5); display: grid; gap: var(--sp-4); } .sum p { margin: 0; } .sum__big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .sum ul { margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .prog { max-width: 520px; }
+  @media (max-width: 860px) { html { --bar-bottom: 96px; } .make { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); padding-bottom: 96px; } .sum { position: fixed; z-index: 3; inset: auto 0 0; border-width: 1px 0 0; border-radius: 0; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: var(--sp-3) var(--sp-4); box-shadow: var(--shadow); } .sum ul, .sum .only-wide { display: none; } .sum__big { font-size: var(--fs-20); line-height: 28px; }
+    .size { grid-template-columns: 24px minmax(0, 1fr) auto; } .size > .spec { display: none; } .size .spec-one { display: block !important; } }
+  .size .spec-one { display: none; }
+  :is(h1, h2, h3)[tabindex="-1"]:focus { outline: none; }  /* focus is only moved here so it is read out */
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide"><header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" data-go="the list of servers and services">Servers</a></li></ol></nav><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">New server</h1></div></header>
+  <div class="ui-alert ui-alert--warn" id="full" hidden><div class="ui-alert__body"><p class="ui-alert__title">You have 10 of 10 servers</p><p>Delete one, or ask for a higher limit. Your choices below stay.</p></div><button class="ui-btn ui-btn--sm" id="more">Ask for 20</button></div>
+  <form class="make" id="form" autocomplete="off">
+    <div class="ui-stack ui-stack--lg">
+      <section><h2 id="r-t">Region</h2><div class="pick" role="radiogroup" aria-labelledby="r-t" id="regions"></div></section>
+      <section><h2 id="s-t">Size</h2><div class="sizes" role="radiogroup" aria-labelledby="s-t" id="sizes"></div></section>
+      <section><h2 id="o-t">System</h2><div class="pick" role="radiogroup" aria-labelledby="o-t" id="systems"></div></section>
+      <section class="ui-stack"><label class="ui-choice"><input class="ui-check" type="checkbox" id="back" checked><span class="ui-choice__text"><span>Backup every night</span><span class="ui-small ui-muted" id="back-p"></span></span></label>
+        <div class="ui-field" style="max-width:320px"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" value="web-3" maxlength="40" autocapitalize="off" aria-describedby="nm-e"><p class="ui-error" id="nm-e" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></section>
+      <p class="ui-small ui-muted" style="margin:0">Example data, prices are invented.</p>
+    </div>
+    <aside class="sum" aria-label="Your server"><div aria-live="polite"><p class="sum__big" id="total"></p><p class="ui-small ui-muted" id="hour"></p></div><ul id="what"></ul><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Create server</button><p class="ui-small ui-muted only-wide">You pay from now until you delete it, also while it is stopped.</p></aside>
+  </form>
+  <section class="prog ui-stack" id="prog" hidden><h2 class="ui-title" id="p-t" tabindex="-1"></h2><ol class="ui-timeline" id="steps"></ol><div id="ready" class="ui-stack" hidden><dl class="ui-dl ui-dl--rows"><div><dt>Address</dt><dd class="ui-num">203.0.113.57</dd><button class="ui-btn ui-btn--sm" data-ui-copy="203.0.113.57">Copy</button></div><div><dt>Sign in with</dt><dd class="ui-mono">ssh admin@203.0.113.57</dd><button class="ui-btn ui-btn--sm" data-ui-copy="ssh admin@203.0.113.57">Copy</button></div></dl><div class="ui-row"><a class="ui-btn ui-btn--primary" href="#x" data-go="the server page">Open the server page</a><button class="ui-btn" id="again">Create another</button></div></div></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), val = (n) => document.querySelector('[name=' + n + ']:checked')?.value;
+const REG = [['Sydney', 'Closest to your customers', 1.1], ['Singapore', '95 ms further', 1], ['Frankfurt', '280 ms further', 1], ['Oregon', '150 ms further', 1]];
+const SIZE = [['Small', '1 processor', '2 GB', '50 GB', 9], ['Medium', '2 processors', '4 GB', '80 GB', 18], ['Large', '4 processors', '8 GB', '160 GB', 36], ['Extra large', '8 processors', '16 GB', '320 GB', 72], ['Double', '16 processors', '32 GB', '640 GB', 144]];
+const SYS = [['Ubuntu 24.04', 'The usual choice'], ['Debian 12', 'Small and steady'], ['Copy of web-1', 'Backup from last night']], USED = ['web-1', 'web-2', 'database-1', 'export-nightly'];
+const radio = (n, v, sub, on) => '<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="' + n + '" value="' + v + '"' + (on ? ' checked' : '') + '><span class="ui-choice__text"><b>' + v + '</b><span class="ui-small ui-muted">' + sub + '</span></span></label>';
+$('regions').innerHTML = REG.map((r, i) => radio('reg', r[0], r[1], !i)).join(''); $('systems').innerHTML = SYS.map((r, i) => radio('sys', r[0], r[1], !i)).join('');
+$('sizes').innerHTML = SIZE.map((s, i) => '<label class="size"><input class="ui-radio" type="radio" name="size" value="' + i + '"' + (i === 1 ? ' checked' : '') + '><span><b>' + s[0] + '</b><span class="spec-one ui-small ui-muted">' + s.slice(1, 4).join(', ') + '</span></span><span class="spec">' + s[1] + '</span><span class="spec">' + s[2] + ' memory</span><span class="spec">' + s[3] + ' disk</span><span class="ui-num" data-p></span></label>').join('');
+let out = [], full = false, timer = [];
+function tell() {
+  const r = REG.find((x) => x[0] === val('reg')); out = r[0] === 'Sydney' ? [4] : [];
+  [...$('sizes').children].forEach((el, i) => { const no = out.includes(i), box = el.querySelector('input'); el.classList.toggle('is-out', no); box.disabled = no; if (no && box.checked) { $('sizes').children[i - 1].querySelector('input').checked = true; ui.toast('Double is sold out in Sydney, Extra large is chosen instead'); } el.querySelector('[data-p]').textContent = no ? 'Sold out here' : ui.money(SIZE[i][4] * r[2]); });
+  const s = SIZE[+val('size')], base = s[4] * r[2], b = base * 0.2, sum = base + ($('back').checked ? b : 0); $('back-p').textContent = ui.money(b) + ' a month, kept for 30 days';
+  $('total').textContent = ui.money(sum); $('hour').textContent = 'a month, or ' + '$' + (sum / 730).toFixed(3) + ' an hour'; $('what').innerHTML = [s[0] + ': ' + s[1] + ', ' + s[2] + ' memory, ' + s[3] + ' disk', r[0], val('sys'), $('back').checked ? 'Backup every night' : 'No backup'].map((x) => '<li>' + x + '</li>').join('');
+}
+$('form').addEventListener('change', tell);
+function name() { const n = $('nm').value.trim(), t = !n ? 'Give the server a name' : !/^[a-z0-9-]+$/.test(n) ? 'Small letters, numbers and - only, such as web-3' : USED.includes(n) ? n + ' exists already. web-3 is free' : ''; $('nm-e').hidden = !t; $('nm-e').lastElementChild.textContent = t; if (t) $('nm').setAttribute('aria-invalid', 'true'); else $('nm').removeAttribute('aria-invalid'); return !t; }
+$('nm').onchange = name;
+const STEP = ['Paid for and reserved', 'Installing the system', 'Starting and checking'];
+function stage(k) { $('steps').innerHTML = STEP.map((s, i) => '<li class="' + (i < k ? 'is-done' : i === k ? 'is-now' : 'is-next') + '"><span>' + s + '</span></li>').join(''); $('ready').hidden = k < 3; $('p-t').textContent = k < 3 ? 'Creating ' + ($('nm').value || 'web-3') + ', about a minute' : $('nm').value + ' is running'; }
+function create(k = 0) { $('form').hidden = true; $('prog').hidden = false; $('h').textContent = $('nm').value; stage(k); $('p-t').focus({ preventScroll: true }); if (k === 0) timer = [1, 2, 3].map((n) => setTimeout(() => { stage(n); if (n === 3) ui.say($('p-t').textContent); }, n * 1300)); }
+$('form').onsubmit = (e) => { e.preventDefault(); if (full) { $('full').scrollIntoView({ block: 'center' }); $('more').focus(); return; } if (!name()) { $('nm').focus(); return; } scrollTo(0, 0); create(); };
+$('again').onclick = () => { USED.push($('nm').value); let n = $('nm').value; do n = /\d$/.test(n) ? n.replace(/\d+$/, (d) => +d + 1) : n + '-2'; while (USED.includes(n)); $('nm').value = n; $('form').hidden = false; $('prog').hidden = true; $('h').textContent = 'New server'; $('h').focus(); };
+$('more').onclick = () => { $('more').textContent = 'Asked, answer within a day'; $('more').setAttribute('aria-disabled', 'true'); };
+document.addEventListener('ui:state', () => { const s = ui.state; timer.forEach(clearTimeout); full = s === 'limit-reached'; $('full').hidden = !full; $('form').hidden = false; $('prog').hidden = true; $('h').textContent = 'New server'; $('nm').value = s === 'name-taken' ? 'web-2' : 'web-3';
+  document.querySelectorAll('[name=reg]')[s === 'other-region' ? 2 : 0].checked = true; document.querySelectorAll('[name=size]')[s === 'other-region' ? 4 : 1].checked = true; tell(); name(); if (s === 'creating') { create(1); } if (s === 'ready') create(3); });
+
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); ui.toast('This opens ' + a.dataset.go); } });   // the other pages are not part of this demo
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two sizes on a figure with your measures</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: 32px 32px 48px; display: grid; gap: 24px; } .wrap > * { min-width: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } h2 { font-size: var(--fs-16); } .price { font-size: var(--fs-20); font-variant-numeric: tabular-nums; } .note { font-size: var(--fs-13); color: var(--text-muted); }
+.ph { display: block; width: 100%; height: 100%; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 40px; gap: 20px; } h1 { font-size: 22px; } }
+.go { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px 48px; align-items: start; } .me { display: grid; gap: 16px; } .top { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: end; justify-content: space-between; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) 236px minmax(0, 1fr); background: var(--surface-2); border-radius: var(--r-lg); padding: 16px; align-items: stretch; } .fig { display: grid; gap: 12px; justify-items: center; align-content: start; } .fig > svg { width: 100%; height: 470px; } .fig .ui-segment { max-width: 100%; } .fig .ui-segment button { padding-inline: 10px; } .rec { min-height: 24px; font-weight: var(--fw-strong); display: flex; gap: 6px; align-items: center; } .fig .ui-btn { width: 100%; max-width: 220px; }
+.zones { align-self: center; display: grid; gap: 0; } .zones div { display: grid; grid-template-columns: 1fr 44px 1fr; gap: 8px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line-press); } .zones div:first-child { border: 0; } .zones dt { color: var(--text-muted); font-size: var(--fs-13); text-align: center; grid-column: 2; grid-row: 1; } .zones dd { font-size: var(--fs-13); display: grid; gap: 4px; justify-items: end; text-align: right; grid-row: 1; } .zones dd:last-child { justify-items: start; text-align: left; } .zones i { width: 26px; height: 8px; border-radius: 4px; background: var(--k); }
+.ui-tablewrap { overflow: visible; } @media (max-width: 960px) { .go { grid-template-columns: minmax(0, 1fr); gap: 20px; } .me { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } .me > .ui-btn, .me > p { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .pair { grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 8px; } .fig > svg { height: 290px; } .zones { grid-column: 1 / -1; grid-row: 2; padding-inline: 8px; } .me { grid-template-columns: 1fr 1fr; } .fig .ui-segment button { padding-inline: 7px; } .go > :nth-child(2) { order: -1; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="top"><div><h1>Linen shirt, green</h1><p class="ui-muted" id="lead" aria-live="polite"></p></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="heat" checked><span>Show tight and loose</span></label></header>
+<div class="go"><form class="me" id="me" onsubmit="return false"><p class="ui-strong">Your measures</p></form><div class="pair" id="pair"></div></div><p class="note">Worked out from your measures and the size table of this shirt. Cloth and taste can still surprise you.</p></main>
+<script>
+/* ==== People, drawn. Skin, hair and product colours are data, like in a catalogue: the same in every theme. ==== */
+const ok = ([l, c, h]) => `oklch(${l} ${c} ${h})`;
+const SKIN = { light: [.88, .042, 62], warm: [.8, .066, 64], tan: [.7, .08, 60], brown: [.54, .075, 52], deep: [.41, .055, 48] };
+const HAIR = { black: [.25, .015, 50], brown: [.36, .05, 50], chestnut: [.43, .09, 42], blonde: [.79, .09, 85], copper: [.57, .13, 46], silver: [.76, .006, 80], plum: [.38, .1, 352] };
+const DARK = ok([.22, .02, 40]), CHALK = ok([.98, .004, 90]);
+const mix = (a, b, p) => `color-mix(in oklab, ${a} ${p}%, ${b})`;
+const n1 = (v) => Math.round(v * 10) / 10;
+const HAIRCUTS = {
+  bob: { back: 'M0-158C-78-160-112-104-110-30C-109 30-124 72-106 106C-80 126-40 114 0 114C40 114 80 126 106 106C124 72 109 30 110-30C112-104 78-160 0-158Z', front: 'M-95 6C-110-80-86-159 0-159C86-159 110-80 95 6C92-28 84-52 66-72C30-78-8-92-34-120C-44-92-76-72-84-42C-89-26-93-10-95 6Z' },
+  long: { back: 'M0-158C-78-160-112-104-110-30C-109 40-136 110-124 190C-90 214-40 200 0 200C40 200 90 214 124 190C136 110 109 40 110-30C112-104 78-160 0-158Z', front: 'M-95 10C-110-80-86-159 0-159C86-159 110-80 95 10C94-30 74-84 4-122C-66-84-94-30-95 10Z' },
+  short: { back: 'M0-160C-70-160-100-110-96-40L96-40C100-110 70-160 0-160Z', front: 'M-92-14C-108-92-78-162-4-164C78-166 108-92 92-14C89-40 84-62 74-80C34-74-24-80-56-100C-74-84-86-50-92-14Z' },
+  bun: { back: 'M0-158C-70-158-98-110-96-40L96-40C98-110 70-158 0-158Z M-34-172A34 32 0 1 1 34-172A34 32 0 1 1-34-172Z', front: 'M-93-4C-106-84-82-156 0-156C82-156 106-84 93-4C88-44 66-100 0-108C-66-100-88-44-93-4Z' },
+  curls: { back: 'M-60-140a38 38 0 0 1 60-24a38 38 0 0 1 62 22a38 38 0 0 1 42 50a36 36 0 0 1 8 58a36 36 0 0 1-6 58a34 34 0 0 1-40 38L-66 62a34 34 0 0 1-40-38a36 36 0 0 1-6-58a36 36 0 0 1 8-58a38 38 0 0 1 44-48Z', front: 'M-94-2C-112-60-100-120-58-140a40 40 0 0 1 58-20a40 40 0 0 1 60 22C100-118 112-60 94-2C92-34 86-50 76-60a26 26 0 0 1-38-24a28 28 0 0 1-44-6a28 28 0 0 1-42 10a26 26 0 0 1-30 24C-88-44-92-30-94-2Z' },
+};
+const FRAMES = {
+  round: (x) => `<circle cx="${x * 37}" cy="-14" r="29"/>`, square: (x) => `<rect x="${x * 38 - 32}" y="-40" width="64" height="48" rx="11"/>`,
+  cat: (x) => `<path d="M${x * 7}-28C${x * 22}-40 ${x * 52}-44 ${x * 78}-47C${x * 74}-14 ${x * 62} 12 ${x * 38} 12C${x * 16} 12 ${x * 7}-6 ${x * 7}-28Z"/>`,
+  aviator: (x) => `<path d="M${x * 8}-34C${x * 26}-42 ${x * 56}-42 ${x * 71}-32C${x * 74}-2 ${x * 58} 20 ${x * 36} 18C${x * 16} 14 ${x * 7}-10 ${x * 8}-34Z"/>`,
+};
+/** Glasses for face(): style, colour, scale (frame width against face width). */
+const glasses = (style, colour, k = 1) => style ? `<g class="gl" fill="none" stroke="${colour}" stroke-width="${style === 'aviator' ? 4 : 6.5}" stroke-linejoin="round" transform="scale(${k} 1)"><g fill="${mix(CHALK, 'transparent', 16)}">${FRAMES[style](-1)}${FRAMES[style](1)}</g><path d="M-9-20Q0-28 9-20" stroke-width="5"/>${style === 'aviator' ? '<path d="M-14-35H14" stroke-width="3"/>' : ''}<path d="M-68-27L-88-20M68-27L88-20" stroke-width="6" class="temple"/></g>` : '';
+/** One face around 0,0: eyes at y -14, chin at 98. Groups f-back, f-feat and f-nose can be moved to turn the head. */
+function face(o = {}) {
+  const c = HAIRCUTS[o.cut || 'bob'], sk = ok(SKIN[o.skin || 'warm']), hr = Array.isArray(o.hair) ? ok(o.hair) : ok(HAIR[o.hair || 'brown']), lip = o.lips ? (Array.isArray(o.lips) ? ok(o.lips) : o.lips) : mix(sk, ok([.5, .16, 22]), 62);
+  const sh = mix(sk, ok([.42, .1, 40]), 82), eye = (x) => `<g transform="translate(${x * 36}-14)"><path d="M-17 2C-9-11 9-11 17 1C8 9-8 9-17 2Z" fill="${CHALK}"/><circle cx="0" cy="-1" r="7.6" fill="${ok([.4, .06, 60])}"/><circle cx="0" cy="-1" r="3.6" fill="${DARK}"/><circle cx="2.6" cy="-3.6" r="1.8" fill="${CHALK}"/><path d="M-18 2C-9-12 9-12 18 1" fill="none" stroke="${DARK}" stroke-width="3" stroke-linecap="round"/><path d="M-15-25C-6-31 8-31 17-24" fill="none" stroke="${mix(hr, DARK, 70)}" stroke-width="5" stroke-linecap="round"/></g>`;
+  return `<g class="face"><g class="f-back"><path d="${c.back}" fill="${mix(hr, DARK, 78)}"/></g>
+<path d="M-30 70V128C-30 146-14 156 0 156C14 156 30 146 30 128V70Z" fill="${sh}"/><g class="f-ears"><ellipse cx="-90" cy="-4" rx="12" ry="20" fill="${sh}"/><ellipse cx="90" cy="-4" rx="12" ry="20" fill="${sh}"/></g>
+<path d="M-88-40C-90-118-50-146 0-146C50-146 90-118 88-40C86 20 70 62 36 90C18 102-18 102-36 90C-70 62-86 20-88-40Z" fill="${sk}"/>${o.half ? `<path d="M0-146C50-146 90-118 88-40C86 20 70 62 36 90C24 100 12 102 0 102Z" fill="${ok(o.half)}"/>` : ''}
+<g class="f-feat"><ellipse cx="-52" cy="28" rx="18" ry="11" fill="${ok([.68, .15, 25])}" fill-opacity=".16"/><ellipse cx="52" cy="28" rx="18" ry="11" fill="${ok([.68, .15, 25])}" fill-opacity=".16"/>${eye(-1)}${eye(1)}
+<g class="lips"><path d="M-28 54C-16 48-7 45 0 49C7 45 16 48 28 54C14 62-14 62-28 54Z" fill="${mix(lip, DARK, 88)}"/><path d="M-28 54C-14 62 14 62 28 54C19 75-19 75-28 54Z" fill="${lip}"/><path d="M-28 54C-14 62 14 62 28 54" fill="none" stroke="${mix(lip, DARK, 58)}" stroke-width="1.8" stroke-linecap="round"/><path d="M-9 66Q0 69 9 66" fill="none" stroke="${CHALK}" stroke-opacity="${o.gloss ? .75 : .22}" stroke-width="${o.gloss ? 3.4 : 2}" stroke-linecap="round"/></g></g>
+<g class="f-nose"><path d="M-3-8C-5 10-13 20-11 26C-7 32 7 32 11 26" fill="none" stroke="${mix(sk, ok([.42, .1, 40]), 62)}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="f-hair"><path d="${c.front}" fill="${hr}"/></g><g class="f-gl">${o.glasses || ''}</g></g>`;
+}
+/** A smooth line through points. */
+function smooth(p, t = .5) { let d = ''; for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c; d += `C${n1(b[0] + (c[0] - a[0]) * t / 3)} ${n1(b[1] + (c[1] - a[1]) * t / 3)} ${n1(c[0] - (e[0] - b[0]) * t / 3)} ${n1(c[1] - (e[1] - b[1]) * t / 3)} ${n1(c[0])} ${n1(c[1])}`; } return d; }
+const mirror = (p) => p.map(([x, y]) => [-x, y]).reverse();
+const shape = (right) => { const l = mirror(right); return `M${right[0][0]} ${right[0][1]}${smooth(right, 1)}L${l[0][0]} ${l[0][1]}${smooth(l, 1)}Z`; };
+const K = .6; // half the width on the drawing for one centimetre around
+/** A standing person around x 0, crown at y 0, soles at 620. Measures in cm. wear: { kind: shirt|dress|tee|jacket, colour, chest, waist, hip, len } */
+function person(o = {}) {
+  const m = { chest: 92, waist: 74, hip: 100, ...o.m }, sk = ok(SKIN[o.skin || 'warm']), sh = mix(sk, ok([.42, .1, 40]), 84), c = m.chest * K, w = m.waist * K, h = m.hip * K, s = 34 + c * .52;
+  const legs = o.legs || ok([.36, .03, 255]), arm = 15 + m.chest * .1;
+  const leg = (x) => { const out = [[h * .97, 300], [h * .99, 330], [h * .86, 400], [h * .68, 462], [h * .66, 505], [h * .5, 588]], inn = [[h * .5 - 21, 588], [h * .36 - 8, 505], [h * .3 - 6, 462], [7, 390], [2, 328], [0, 300]]; const f = (p) => p.map(([a, b]) => [a * x, b]); return `<path d="M${n1(out[0][0] * x)} 300${smooth(f(out), 1)}L${n1(inn[0][0] * x)} 588${smooth(f(inn), 1)}Z" fill="${legs}"/><path d="M${n1((h * .5 - 23) * x)} 586H${n1((h * .5 + 2) * x)}C${n1((h * .5 + 8) * x)} 604 ${n1((h * .5 + 16) * x)} 612 ${n1((h * .5 + 14) * x)} 620H${n1((h * .5 - 24) * x)}Z" fill="${o.shoes || ok([.93, .005, 90])}"/>`; };
+  const armP = (x, up) => { const p = [[(s - 9) * x, 130], [(s + 9) * x, 178], [(s + 17) * x, 228], [(s + 20) * x, 270], [(s + 20) * x, 312]], q = up ? p.slice(0, up) : p; return `M${n1(q[0][0])} ${q[0][1]}${smooth(q, 1)}`; };
+  const arms = [-1, 1].map((x) => `<path d="${armP(x)}" fill="none" stroke="${sk}" stroke-width="${n1(arm * .82)}" stroke-linecap="round"/><ellipse cx="${n1((s + 20) * x)}" cy="322" rx="9.5" ry="15" fill="${sk}"/>`).join('');
+  const torso = shape([[13, 84], [15, 102], [s - 6, 119], [s, 134], [c * .98, 172], [w, 238], [h * .97, 300], [h * .97, 316]]);
+  let g = '', lines = '';
+  const v = o.wear;
+  if (v) {
+    const C = Math.max(c - 1, (v.chest ?? m.chest + 8) * K), W = Math.max(w - 1, (v.waist ?? m.waist + 14) * K), H = Math.max(h - 1, (v.hip ?? m.hip + 6) * K), len = v.len ?? 330, S = Math.max(s, s + (C - c) * .35), col = Array.isArray(v.colour) ? ok(v.colour) : v.colour, dk = mix(col, DARK, 76), sl = arm + 4 + (C - c) * .5;
+    const pts = [[v.kind === 'dress' ? 24 : 19, 100], [S - 5, 118], [S + 2, 133], [C, 174], [W, 240], [H, 304]];
+    if (len > 316) pts.push(v.kind === 'dress' ? [H + (len - 304) * .16, len] : [H + 1, len]);
+    const d = shape(pts), id = 'c' + Math.random().toString(36).slice(2, 8);
+    const up = { shirt: 4, jacket: 4, tee: 2, dress: 2 }[v.kind] || 3;
+    const sleeves = [-1, 1].map((x) => { const p = armP(x, up); return `<path d="${p}" fill="none" stroke="${dk}" stroke-width="${n1(sl + 2.4)}" stroke-linecap="round" stroke-linejoin="round"/><path d="${p}" fill="none" stroke="${col}" stroke-width="${n1(sl)}" stroke-linecap="round" stroke-linejoin="round"/>`; }).join('');
+    const loose = W - w, folds = loose > 9 ? `<path d="M${n1(-W * .62)} 196Q${n1(-W * .7)} 250 ${n1(-W * .6)} ${len - 14}M${n1(W * .6)} 206Q${n1(W * .72)} 256 ${n1(W * .56)} ${len - 12}M${n1(-W * .2)} 262L${n1(-W * .24)} ${len - 10}"/>` : '', pull = C - c < 1.2 ? `<path d="M${n1(-C * .8)} 176Q0 186 ${n1(C * .8)} 176M${n1(-C * .7)} 190Q0 196 ${n1(C * .7)} 190"/>` : '';
+    const front = { shirt: `<path d="M0 118V${len}"/><path d="M-19 99L-1 119L-14 131L-27 107ZM19 99L1 119L14 131L27 107Z" fill="${mix(col, CHALK, 86)}"/>${[140, 170, 200, 230, 260, 290, 318].filter((y) => y < len - 6).map((y) => `<circle cx="4.5" cy="${y}" r="1.6" fill="${dk}" stroke="none"/>`).join('')}`, dress: `<path d="M${n1(-W)} 240Q0 247 ${n1(W)} 240"/>`, tee: '', jacket: `<path d="M0 126V${len}M-20 99Q-22 130-1 150M20 99Q22 130 1 150M${n1(-W * .75)} 282H${n1(-W * .3)}M${n1(W * .3)} 282H${n1(W * .75)}"/>` }[v.kind];
+    const neck = v.kind === 'dress' || v.kind === 'tee' ? `<path d="M-24 99Q0 ${v.kind === 'dress' ? 142 : 124} 24 99L15 94H-15Z" fill="${sk}"/><path d="M-24 99Q0 ${v.kind === 'dress' ? 142 : 124} 24 99" fill="none" stroke="${dk}" stroke-width="2"/>` : v.kind === 'jacket' ? `<path d="M-19 98Q0 122 19 98L1 150L-1 150Z" fill="${CHALK}"/>` : `<path d="M-15 96L0 118L15 96Z" fill="${sk}"/>`;
+    g = `<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs><g class="wear">${sleeves}<path d="${d}" fill="${col}"/>${v.heat ? `<g clip-path="url(#${id})">${v.heat}</g>` : ''}${neck}<g fill="none" stroke="${dk}" stroke-width="1.8" stroke-linecap="round">${front}${folds}${pull}</g></g>`;
+  }
+  return `<g class="person">${arms}<path d="${torso}" fill="${v ? sk : (o.under || ok([.62, .03, 255]))}"/>${v ? '' : `<path d="M-19 99Q0 122 19 99L13 84H-13Z" fill="${sk}"/>`}${v?.kind === 'dress' ? '' : ''}${leg(-1)}${leg(1)}${g}<g transform="translate(0 50) scale(.335)">${face({ cut: o.cut, skin: o.skin, hair: o.hair })}</g></g>`;
+}
+/** A plain room behind somebody: a wall, a floor and a door. */
+const room = (x, y, w, h, floor) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${ok([.9, .012, 80])}"/><rect x="${x + w * .66}" y="${y + h * .1}" width="${w * .26}" height="${floor - y - h * .1}" fill="${ok([.86, .014, 80])}"/><rect x="${x}" y="${floor}" width="${w}" height="${Math.max(0, y + h - floor)}" fill="${ok([.74, .045, 68])}"/><rect x="${x}" y="${floor - 7}" width="${w}" height="7" fill="${ok([.96, .006, 80])}"/>`;
+const CAMERA = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2.5 6.5h3L7 4h6l1.5 2.5h3v9.5h-15z"/><circle cx="10" cy="11" r="3"/></svg>';
+const $ = (id) => document.getElementById(id), num = (n) => n.toLocaleString('en-AU');
+const Z = ['S', 'M', 'L', 'XL'], G = { chest: [96, 102, 110, 120], waist: [92, 98, 106, 116], hip: [97, 104, 112, 122] }, F = [['height', 'Height', 130, 210], ['chest', 'Chest', 60, 160], ['waist', 'Waist', 50, 160], ['hip', 'Hips', 60, 170]];
+let b = { height: 168, chest: 92, waist: 76, hip: 99 }, pick = [1, 2], hot = true;
+if (ui.state === 'between-sizes') b = { height: 172, chest: 95, waist: 86, hip: 102 }; if (ui.state === 'nothing-fits') b = { height: 170, chest: 124, waist: 112, hip: 126 }; if (ui.state === 'no-measures') b = { height: null, chest: null, waist: null, hip: null };
+const LEVEL = [['Too tight', 'bad'], ['Close', 'warn'], ['Comfortable', 'good'], ['Loose', 'info']];
+const lv = (zone, i) => { const e = G[zone][i] - b[zone], t = { chest: [3, 7, 16], waist: [3, 8, 26], hip: [1, 4, 14] }[zone]; return e < t[0] ? 0 : e < t[1] ? 1 : e < t[2] ? 2 : 3; }, full = () => F.every(([k]) => b[k]);
+const best = () => Z.findIndex((_, i) => ['chest', 'waist', 'hip'].every((z) => lv(z, i) > 0) && lv('chest', i) > 0 && ['chest', 'hip'].filter((z) => lv(z, i) === 1).length < 2);
+const end = (i) => Math.round(330 + i * 6 - 6 + (168 - b.height) * 1.3), endWord = (i) => { const y = end(i); return y > 340 ? 'Below the hip' : y > 322 ? 'At the hip' : 'Above the hip'; };
+$('me').insertAdjacentHTML('beforeend', F.map(([k, n]) => `<div class="ui-field"><label class="ui-label" for="f-${k}">${n}</label><div class="ui-control"><input class="ui-input ui-input--num" id="f-${k}" data-k="${k}" inputmode="decimal" value="${b[k] ?? ''}"><span class="ui-control__affix">cm</span></div></div>`).join('') + '<p class="ui-error" id="err" hidden><i data-ui-icon="alert sm"></i><span></span></p>');
+function fig(n) { const i = pick[n], known = full(), m = known ? b : { height: 168, chest: 92, waist: 76, hip: 99 }, id = `h${n}`, stop = (z, o) => `<stop offset="${o}" stop-color="var(--${LEVEL[lv(z, i)][1]})"/>`;
+  const heat = known && hot ? `<defs><linearGradient id="${id}" x1="0" x2="0" y1="100" y2="340" gradientUnits="userSpaceOnUse">${stop('chest', .22)}${stop('chest', .4)}${stop('waist', .56)}${stop('waist', .64)}${stop('hip', .8)}${stop('hip', 1)}</linearGradient></defs><rect x="-200" y="90" width="400" height="290" fill="url(#${id})" fill-opacity=".62"/>` : '';
+  const svg = `<svg viewBox="-125 -14 250 640" role="img" aria-label="Figure with your measures in size ${Z[i]}">${person({ skin: 'warm', cut: 'bob', hair: 'brown', m, legs: ok([.5, .02, 258]), wear: { kind: 'shirt', colour: hot && known ? [.86, .01, 90] : [.56, .08, 155], chest: G.chest[i], waist: G.waist[i], hip: G.hip[i], len: known ? end(i) : 330 + i * 6, heat } })}</svg>`;
+  return `<div class="fig"><span class="ui-segment" role="group" aria-label="Size on the ${n ? 'right' : 'left'}">${Z.map((z, x) => `<button data-n="${n}" data-i="${x}" aria-pressed="${x === i}">${z}</button>`).join('')}</span>${svg}<span class="rec">${known && best() === i ? `${ui.icon('check', 'sm')}Our tip for you` : ''}</span><button class="ui-btn ${known && best() === i ? 'ui-btn--primary' : ''}" data-add="${i}">Add ${Z[i]} to basket</button></div>`; }
+function draw() { const known = full(), r = known ? best() : -1; const z = (n) => (k) => k === 'len' ? `<dd><span>${endWord(pick[n])}</span></dd>` : `<dd><i style="--k:var(--${LEVEL[lv(k, pick[n])][1]})"></i><span>${LEVEL[lv(k, pick[n])][0]}</span></dd>`;
+  $('pair').innerHTML = `${fig(0)}<dl class="zones">${known ? [['chest', 'Chest'], ['waist', 'Waist'], ['hip', 'Hips'], ['len', 'Ends']].map(([k, n]) => `<div>${z(0)(k).replace('<dd>', '<dd style="grid-column:1">')}<dt>${n}</dt>${z(1)(k).replace('<dd>', '<dd style="grid-column:3">')}</div>`).join('') : '<div style="display:block;text-align:center"><p>Type your measures to see how each size sits on you.</p></div>'}</dl>${fig(1)}`;
+  $('lead').textContent = !known ? 'See two sizes side by side' : r < 0 ? `This shirt is too small for you, even in ${Z.at(-1)}` : `${Z[r]} fits you ${r < 3 && ['chest', 'hip'].some((k) => lv(k, r) === 1) ? `closely. Take ${Z[r + 1]} if you like it loose` : 'comfortably'}`; }
+$('pair').addEventListener('click', (e) => { const s = e.target.closest('[data-n]'), a = e.target.closest('[data-add]'); if (s) { const n = +s.dataset.n, i = +s.dataset.i; if (pick[1 - n] === i) pick[1 - n] = pick[n]; pick[n] = i; draw(); $('pair').querySelector(`[data-n="${n}"][data-i="${i}"]`).focus(); ui.say(full() ? `${Z[i]}: chest ${LEVEL[lv('chest', i)][0]}, waist ${LEVEL[lv('waist', i)][0]}, hips ${LEVEL[lv('hip', i)][0]}` : Z[i]); } if (a) ui.toast(`Size ${Z[a.dataset.add]} is in your basket`, { kind: 'good' }); });
+const show = () => { if (!full()) return; const r = best(); pick = r < 0 ? [2, 3] : r === 3 ? [2, 3] : [r, r + 1]; };
+const typed = (e) => { const k = e.target.dataset.k, f = F.find((x) => x[0] === k), v = parseFloat(e.target.value.replace(',', '.')), okay = v >= f[2] && v <= f[3]; if (!okay && e.type === 'input') return; e.target.setAttribute('aria-invalid', !okay); $('err').hidden = okay; if (!okay) { $('err').lastElementChild.textContent = `${f[1]}: type a number from ${f[2]} to ${f[3]} cm`; e.target.setAttribute('aria-describedby', 'err'); return; } if (b[k] === v) return; b[k] = v; show(); draw(); }; $('me').addEventListener('input', typed); $('me').addEventListener('change', typed);
+$('heat').onchange = () => { hot = $('heat').checked; draw(); }; show(); draw();
+</script>
+</body>
+</html>

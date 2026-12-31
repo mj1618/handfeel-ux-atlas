@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praise wall for the office screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 64px; display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 22px; text-wrap: pretty; overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-4); min-width: 0; align-content: start; }
+.btns { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.end { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-align: center; padding: 0 var(--sp-4) var(--sp-6); margin: 0; }
+textarea.ui-textarea { field-sizing: content; min-height: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 48px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+body { min-height: 100vh; }
+.wall { min-height: 100vh; box-sizing: border-box; padding: clamp(16px, 2.6vw, 48px); display: grid; grid-template-rows: auto 1fr; gap: clamp(16px, 2vw, 32px); }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); } .head h1 { margin: 0; font-size: clamp(22px, 2vw, 32px); line-height: 1.3; letter-spacing: -.018em; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: clamp(12px, 1.4vw, 24px); min-height: 0; }
+.main { background: var(--wash-accent); border-radius: var(--r-lg); padding: clamp(20px, 3vw, 56px); display: grid; align-content: space-between; gap: var(--sp-8); }
+.main blockquote { margin: 0; font-size: clamp(26px, 3.3vw, 56px); line-height: 1.25; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; } .main .to { display: flex; align-items: center; gap: clamp(12px, 1.4vw, 24px); } .main .ui-avatar { width: clamp(56px, 5vw, 88px); height: clamp(56px, 5vw, 88px); font-size: clamp(19px, 1.8vw, 30px); } .main .to b { display: block; font-size: clamp(20px, 1.9vw, 32px); line-height: 1.25; overflow-wrap: anywhere; } .main .to span span { font-size: clamp(15px, 1.3vw, 22px); line-height: 1.4; }
+.main.is-new { animation: fade .5s var(--ease-out); } @keyframes fade { from { opacity: 0; } }
+.rest { display: grid; grid-auto-rows: 1fr; gap: clamp(12px, 1.4vw, 24px); margin: 0; padding: 0; list-style: none; } .rest button { width: 100%; height: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: clamp(12px, 1.3vw, 24px); display: grid; gap: var(--sp-2); align-content: space-between; cursor: pointer; } .rest button:hover { background: var(--wash-1); } .rest .t { font-size: clamp(15px, 1.2vw, 20px); line-height: 1.4; overflow-wrap: anywhere; } .rest .f { display: flex; align-items: center; gap: var(--sp-2); font-weight: var(--fw-medium); min-width: 0; }
+.none { display: grid; place-content: center; }
+@media (max-width: 860px) { .wall { min-height: 0; } .grid { grid-template-columns: minmax(0, 1fr); } .main { min-height: 340px; } }
+</style>
+</head>
+<body>
+<main class="wall"><header class="head"><h1 id="h">Thank you, this week</h1><div class="btns" id="ctl"><button class="ui-btn ui-btn--icon" id="prev" aria-label="The one before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn" id="pause"></button><button class="ui-btn ui-btn--icon" id="next" aria-label="The next one"><i data-ui-icon="chevron-right"></i></button><button class="ui-btn ui-btn--icon" id="fs" data-ui-tip="Full screen" data-ui-tip-side="bottom"><i data-ui-icon="maximize"></i></button></div></header>
+  <div class="grid" id="grid"><article class="main" id="main"></article><ul class="rest" id="rest" aria-label="More thanks"></ul></div>
+  <div class="ui-empty none" id="none" hidden><i data-ui-art="chat"></i><h3>No thanks this week yet</h3><p>Yours will stand here, in large letters.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="write">Thank a colleague</button></div></div></main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+/* ---- shared by the options of this type ---- */
+const TEAM = { imogen: ['Imogen Kerr', 'Operations'], priya: ['Priya Raghunathan', 'Customer support'], malik: ['Malik Osei', 'Warehouse'], tomasz: ['Tomasz Lis', 'Finance'], sofia: ['Sofia Brandt', 'Design'], amara: ['Amara Diallo', 'Sales'], daniel: ['Daniel Whitcombe-Harrington', 'Operations'], ruth: ['Ruth Okafor', 'Finance'], ben: ['Ben Castellano', 'Warehouse'], yuki: ['Yuki Tanabe', 'Product'] };
+const full = (k) => TEAM[k][0], first = (k) => full(k).split(' ')[0], team = (k) => TEAM[k][1];
+const face = (k, size = '') => `<span class="ui-avatar ui-avatar--${Object.keys(TEAM).indexOf(k) % 6 + 1} ${size}" aria-hidden="true">${full(k).split(' ').map((w) => w[0]).join('')}</span>`;
+
+/* ---- this option ---- */
+const all = [['priya', 'Malik Osei', 'You called every customer with a late parcel before they called us.'], ['tomasz', 'Ruth Okafor', 'The new invoice sheet saves me an hour every Friday.'], ['daniel', 'Amara Diallo', 'You took over the trade fair when I was ill, stand and all.'], ['imogen', 'Sofia Brandt', 'Thank you for finding me a desk and a screen on my first day.'], ['ben', 'Imogen Kerr', 'You stayed until seven so that the last pallet went out before the holidays.']];
+const list = S === 'nothing-this-week' ? [] : S === 'only-one' ? all.slice(0, 1) : S === 'long-text' ? [['yuki', 'Daniel Whitcombe-Harrington', 'You sat with three customers for a whole afternoon, wrote down everything that annoyed them, and by Friday two of the five worst things were gone.'], ...all] : all;
+let at = 0, stop = S === 'paused' || matchMedia('(prefers-reduced-motion: reduce)').matches, tick = 0;
+function draw(move) {
+  const none = !list.length; $('grid').hidden = $('ctl').hidden = none; $('none').hidden = !none; if (none) return;
+  const [k, by, t] = list[at]; $('main').innerHTML = `<blockquote>${esc(t)}</blockquote><div class="to">${face(k)}<span><b>${full(k)}</b><span>from ${esc(by)}</span></span></div>`;
+  if (move) { $('main').classList.remove('is-new'); void $('main').offsetWidth; $('main').classList.add('is-new'); }
+  const more = [1, 2, 3].map((d) => (at + d) % list.length).filter((i, n, a) => i !== at && a.indexOf(i) === n);
+  $('rest').innerHTML = more.map((i) => `<li><button data-i="${i}"><span class="t">${esc(list[i][2])}</span><span class="f">${face(list[i][0], 'ui-avatar--sm')}<span class="ui-truncate">${full(list[i][0])}</span></span></button></li>`).join(''); $('rest').hidden = !more.length; $('grid').style.gridTemplateColumns = more.length ? '' : 'minmax(0, 1fr)';
+  ['prev', 'next', 'pause'].forEach((b) => { $(b).hidden = list.length < 2; }); $('pause').innerHTML = `${ui.icon(stop ? 'play' : 'pause')}${stop ? 'Play' : 'Pause'}`;
+}
+function go(d, hand) { at = (at + d + list.length) % list.length; draw(true); run(); if (hand) ui.say(`${full(list[at][0])}: ${list[at][2]}`); }
+function run() { clearInterval(tick); if (!stop && list.length > 1) tick = setInterval(() => { if (!window.hf?.paused && !document.hidden && !$('rest').contains(document.activeElement)) go(1); }, list[at][2].length > 120 ? 16000 : 12000); }
+$('prev').addEventListener('click', () => go(-1, true)); $('next').addEventListener('click', () => go(1, true)); $('pause').addEventListener('click', () => { stop = !stop; draw(); run(); ui.say(stop ? 'Paused' : 'Playing'); });
+$('rest').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { const n = Number(b.dataset.i) - at; go(n, true); $('next').focus({ preventScroll: true }); } });
+$('fs').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => ui.toast('This browser does not allow full screen here')); });
+$('write').addEventListener('click', () => ui.toast('Opens the form to thank a colleague'));
+document.addEventListener('keydown', (e) => { if (e.altKey || e.metaKey || e.ctrlKey || !list.length) return; if (e.key === 'ArrowRight') go(1, true); if (e.key === 'ArrowLeft') go(-1, true); if (e.key === ' ' && !e.target.closest?.('button')) { e.preventDefault(); $('pause').click(); } });
+let x0 = null; $('main').addEventListener('pointerdown', (e) => { x0 = e.clientX; }); $('main').addEventListener('pointerup', (e) => { if (x0 != null && Math.abs(e.clientX - x0) > 50) go(e.clientX < x0 ? 1 : -1, true); x0 = null; }); $('main').style.touchAction = 'pan-y'; $('main').addEventListener('pointercancel', () => { x0 = null; });
+draw(); run();
+</script>
+</body>
+</html>

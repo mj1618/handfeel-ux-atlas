@@ -299,10 +299,10 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Sustainability section `sustainability-section` | section | 32 | reviewed | `about-pages` | 1 of 4 | What is done for nature, with figures |
 | Wedding website `wedding-website` | page | 32 | built | `event-pages` | 1 of 3 | Day, place, reply, gifts and travel for guests |
 | Where to buy page `where-to-buy-page` | page | 32 | built | `store-finders` | 2 of 2 | Shops and sites that sell a maker's goods |
-| Annual report page `annual-report-site` | page | 31 | mapped |  | 1 of 6 | A year in words and figures |
+| Annual report page `annual-report-site` | page | 31 | built | `investor-pages` | 3 of 6 | A year in words and figures |
 | Open for work badge `availability-status-badge` | element | 31 | mapped |  | 0 of 2 | Says if a person or studio takes new work, and from when |
 | Bank website `bank-website` | page | 31 | built | `bank-and-insurance-websites` | 2 of 3 | Products, rates, sign-in and help |
-| Car rental website `car-rental-website` | page | 31 | mapped |  | 1 of 2 | Whole site: place, dates, cars, extras |
+| Car rental website `car-rental-website` | page | 31 | built | `car-hire-and-taxi-websites` | 3 of 3 | Whole site: place, dates, cars, extras |
 | Cleaning service website `cleaning-website` | page | 31 | mapped |  | 1 of 2 | Whole site: home or office, price, booking |
 | Works with your device page `compatibility-page` | page | 31 | mapped |  | 1 of 2 | Checks if a product fits your device, car or system |
 | Emergency information page `emergency-hub` | page | 31 | built | `emergency-and-public-works-pages` | 4 of 4 | All help for one emergency: what to do now, updates, numbers |
@@ -326,52 +326,52 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Investors section `investors-section` | section | 30 | reviewed | `proof-sections` | 1 of 3 | Who has put money into a young firm |
 | IT services website `it-services-website` | page | 30 | built | `manufacturer-and-it-firm-websites` | 2 of 2 | Whole site: support, projects, cases, contact |
 | Manufacturer website `manufacturer-website` | page | 30 | built | `manufacturer-and-it-firm-websites` | 3 of 3 | Whole site: products, plants, quality, quote |
-| Band and musician website `musician-website` | page | 30 | mapped |  | 0 of 4 | Whole site: listen, dates, merch, press kit |
-| Nursery and childcare website `nursery-website` | page | 30 | mapped |  | 1 of 3 | Whole site: groups, day plan, fees, visit |
+| Band and musician website `musician-website` | page | 30 | built | `music-and-game-websites` | 4 of 4 | Whole site: listen, dates, merch, press kit |
+| Nursery and childcare website `nursery-website` | page | 30 | built | `care-home-and-nursery-websites` | 3 of 3 | Whole site: groups, day plan, fees, visit |
 | Questions about a place `place-questions` | component | 30 | mapped |  | 0 of 2 | Public questions with answers from owner and visitors |
 | Plumber website `plumber-website` | page | 30 | built | `trades-websites` | 2 of 3 | Urgent help, prices, call |
 | Product video page `product-video-page` | page | 30 | reviewed | `video-pages` | 1 of 2 | One film of the product with the next step |
 | Public works project page `public-works-project-page` | page | 30 | built | `emergency-and-public-works-pages` | 3 of 3 | What is being built in a place, why, the stage, and what it disrupts |
 | Spa and massage website `spa-website` | page | 30 | mapped |  | 0 of 3 | Whole site: treatments, packages, vouchers, booking |
 | Sports club website `sports-club-website` | page | 30 | mapped |  | 0 of 3 | Whole site: teams, matches, results, join |
-| Theatre and concert hall website `theatre-website` | page | 30 | mapped |  | 1 of 2 | Whole site: programme, seats, tickets, visit |
-| Therapist website `therapist-website` | page | 30 | mapped |  | 0 of 3 | Whole site: approach, topics, fees, first talk |
+| Theatre and concert hall website `theatre-website` | page | 30 | built | `cinema-and-theatre-websites` | 2 of 2 | Whole site: programme, seats, tickets, visit |
+| Therapist website `therapist-website` | page | 30 | built | `coach-and-therapist-websites` | 3 of 3 | Whole site: approach, topics, fees, first talk |
 | Yoga and Pilates studio website `yoga-studio-website` | page | 30 | built | `class-and-studio-websites` | 2 of 2 | Whole site: timetable, passes, teachers, first class |
 | Architect website `architect-website` | page | 29 | reviewed | `portfolio-pages` | 3 of 3 | Whole site: buildings, drawings, people, contact; portfolio designs come close |
 | Cosmetics shop website `beauty-shop-website` | page | 29 | built | `beauty-furniture-and-flower-shops` | 2 of 2 | Whole site: skin questions, shades, routine |
-| Book page `book-page` | page | 29 | mapped |  | 0 of 2 | Cover, blurb, sample, editions and shops |
-| Cinema website `cinema-website` | page | 29 | mapped |  | 0 of 3 | Whole site: films, times, seats, snacks |
-| Coach website `coach-website` | page | 29 | mapped |  | 1 of 2 | Whole site: method, offers, free first talk |
+| Book page `book-page` | page | 29 | built | `book-pages` | 2 of 2 | Cover, blurb, sample, editions and shops |
+| Cinema website `cinema-website` | page | 29 | built | `cinema-and-theatre-websites` | 3 of 3 | Whole site: films, times, seats, snacks |
+| Coach website `coach-website` | page | 29 | built | `coach-and-therapist-websites` | 2 of 2 | Whole site: method, offers, free first talk |
 | Electrician website `electrician-website` | page | 29 | mapped |  | 1 of 2 | Services, emergency, certificates, call |
 | Electronics shop website `electronics-shop-website` | page | 29 | built | `shop-home-designs` | 1 of 2 | Whole site: specs, compare, deals |
 | Entry requirements by qualification `entry-requirements-by-qualification` | section | 29 | mapped |  | 0 of 3 | Shows which grades or papers a course asks for, for your country |
 | Food blog `food-blog` | page | 29 | built | `meal-planners` | 2 of 3 | Whole site: recipes by course, season and time |
 | Furniture shop website `furniture-website` | page | 29 | built | `beauty-furniture-and-flower-shops` | 2 of 2 | Whole site: rooms, materials, delivery |
 | Hospital website `hospital-website` | page | 29 | mapped |  | 0 of 3 | Whole site: departments, find a doctor, visitors, emergency |
-| Personal trainer website `personal-trainer-website` | page | 29 | mapped |  | 1 of 2 | Whole site: plans, results, booking |
+| Personal trainer website `personal-trainer-website` | page | 29 | built | `coach-and-therapist-websites` | 2 of 2 | Whole site: plans, results, booking |
 | Physiotherapist website `physiotherapist-website` | page | 29 | mapped |  | 1 of 2 | Whole site: complaints, treatments, team, booking |
 | Recruitment agency website `recruitment-agency-website` | page | 29 | reviewed | `landing-pages` | 2 of 2 | Whole site: jobs, employers, send a CV |
-| Tutor website `tutor-website` | page | 29 | mapped |  | 1 of 2 | Whole site: subjects, results, trial lesson |
+| Tutor website `tutor-website` | page | 29 | built | `coach-and-therapist-websites` | 2 of 2 | Whole site: subjects, results, trial lesson |
 | Vet website `vet-website` | page | 29 | mapped |  | 1 of 3 | Whole site: animals, services, emergency, booking |
-| Author and speaker website `author-website` | page | 28 | mapped |  | 0 of 2 | Whole site: books, talks, mailing list |
+| Author and speaker website `author-website` | page | 28 | built | `book-pages` | 2 of 2 | Whole site: books, talks, mailing list |
 | Background decoration `background-decoration` | component | 28 | mapped |  | 0 of 0 | Shape that only dresses a corner or background |
 | Bed and breakfast website `bed-and-breakfast-website` | page | 28 | mapped |  | 1 of 2 | Whole site: few rooms, breakfast, hosts, booking |
-| Book section `book-promo-section` | section | 28 | mapped |  | 0 of 2 | A book with cover, blurb and where to buy |
+| Book section `book-promo-section` | section | 28 | built | `book-pages` | 1 of 2 | A book with cover, blurb and where to buy |
 | Business update post `business-update-post` | component | 28 | mapped |  | 0 of 3 | News, offer or event a firm puts on its profile |
-| Care home and home care website `care-home-website` | page | 28 | mapped |  | 0 of 3 | Whole site: care kinds, rooms, costs, visit |
+| Care home and home care website `care-home-website` | page | 28 | built | `care-home-and-nursery-websites` | 3 of 3 | Whole site: care kinds, rooms, costs, visit |
 | Catering website `catering-website` | page | 28 | built | `wedding-and-catering-websites` | 2 of 2 | Whole site: menus, number of people, events, quote |
 | Gift and craft shop website `craft-shop-website` | page | 28 | built | `shop-home-designs` | 1 of 2 | Whole site: makers, made to order, gift wrap |
 | Destination and tourist board website `destination-website` | page | 28 | mapped |  | 1 of 3 | Whole site: sights, events, stays, planning a trip |
 | Event recap page `event-recap-page` | page | 28 | mapped |  | 0 of 2 | Pictures, talks and results after an event |
-| Film page `film-page` | page | 28 | mapped |  | 0 of 2 | Trailer, cast, times and where to watch |
+| Film page `film-page` | page | 28 | built | `cinema-and-theatre-websites` | 2 of 2 | Trailer, cast, times and where to watch |
 | Film maker website `filmmaker-website` | page | 28 | built | `portfolio-designs` | 1 of 2 | Whole site: showreel, projects, services |
 | Florist website `florist-website` | page | 28 | built | `beauty-furniture-and-flower-shops` | 2 of 2 | Bunches, delivery date, occasions |
-| Video game website `game-website` | page | 28 | mapped |  | 0 of 3 | Whole site: trailer, features, news, buy |
+| Video game website `game-website` | page | 28 | built | `music-and-game-websites` | 3 of 3 | Whole site: trailer, features, news, buy |
 | Gardener and landscaper website `gardener-website` | page | 28 | mapped |  | 0 of 2 | Whole site: services, projects, seasons, quote |
 | Heating and air conditioning website `heating-cooling-website` | page | 28 | mapped |  | 0 of 2 | Whole site: repair, new system, plans, quote |
 | Industrial supplier website `industrial-supplier-website` | page | 28 | built | `shop-home-designs` | 2 of 2 | Whole site: catalogue, data sheets, reorder, quote |
 | Interior designer website `interior-designer-website` | page | 28 | mapped |  | 1 of 3 | Whole site: rooms, ways of working, first talk |
-| Investor relations page `investor-page` | page | 28 | mapped |  | 0 of 3 | Results, reports, share price and dates for owners |
+| Investor relations page `investor-page` | page | 28 | built | `investor-pages` | 3 of 3 | Results, reports, share price and dates for owners |
 | Jewellery website `jewellery-website` | page | 28 | built | `beauty-furniture-and-flower-shops` | 2 of 2 | Whole site: pieces, ring size, made to measure |
 | Language, music or dance school website `language-music-school-website` | page | 28 | built | `class-and-studio-websites` | 4 of 5 | Whole site: courses, levels, teachers, trial lesson |
 | Library website `library-website` | page | 28 | mapped |  | 0 of 2 | Whole site: catalogue, opening hours, events, my loans |
@@ -381,8 +381,8 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Popular times `popular-times` | component | 28 | mapped |  | 1 of 8 | How busy a place is by hour, and now |
 | Department page `public-body-page` | page | 28 | built | `council-websites` | 1 of 3 | What a public body does, news, people, contacts |
 | Rates page `rate-comparison-page` | page | 28 | built | `bank-and-insurance-websites` | 2 of 2 | Interest or exchange rates with terms and date |
-| Stock page `stock-quote-page` | page | 28 | mapped |  | 0 of 3 | Price, chart, key numbers, news and filings of one share |
-| Taxi and chauffeur website `taxi-website` | page | 28 | mapped |  | 1 of 2 | Whole site: price, booking, cars, airport trips |
+| Stock page `stock-quote-page` | page | 28 | built | `investor-pages` | 2 of 3 | Price, chart, key numbers, news and filings of one share |
+| Taxi and chauffeur website `taxi-website` | page | 28 | built | `car-hire-and-taxi-websites` | 4 of 4 | Whole site: price, booking, cars, airport trips |
 | Phone and internet provider website `telecom-website` | page | 28 | mapped |  | 1 of 2 | Plans, coverage, devices, help |
 | Wedding venue and planner website `wedding-venue-website` | page | 28 | built | `wedding-and-catering-websites` | 4 of 4 | Whole site: rooms, packages, free dates, visit |
 | Wholesale and trade page `wholesale-page` | page | 28 | built | `wholesale-accounts` | 2 of 2 | Terms for shops that want to resell, and asking for an account |

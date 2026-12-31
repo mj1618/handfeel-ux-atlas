@@ -80,3 +80,4 @@ The gallery is one strip to swipe that starts at the look in use, with the next 
 
 - [Table options panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-borders-and-styles/table-options-panel.md): A side panel with switches for heading row, total row, shading and lines. No styles to pick.
 - [Table style list with a sample](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-borders-and-styles/autoformat-list.md): A dialog lists styles by name, with one large sample. Tick which parts to take over.
+- Alternative to [List style gallery](https://mj1618.github.io/handfeel-ux-atlas/index/types/paragraph-formatting/list-style-gallery.md) in Paragraph and list formatting: Small pictures of whole lists with three levels. Point to try one on, press to keep it.

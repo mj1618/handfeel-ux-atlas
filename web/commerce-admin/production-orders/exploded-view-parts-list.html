@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploded view with parts list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } dd { margin: 0; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: 32px 32px 48px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 4px; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 40px; gap: 20px; } .head h1 { font-size: 22px; } }
+/* The lamp. Its colours are mixed from the theme. */
+.lamp { --ink: light-dark(var(--text), var(--bg)); --paper: light-dark(var(--surface), var(--text)); --kk: color-mix(in oklab, var(--ink) 84%, var(--paper)); --ss: color-mix(in oklab, var(--ink) 34%, var(--paper)); --bb: color-mix(in oklab, var(--c4) 80%, var(--paper)); --ff: color-mix(in oklab, var(--good) 62%, var(--ink)); display: block; overflow: visible; }
+.lamp .k { fill: var(--kk); } .lamp .s { fill: var(--ss); } .lamp .b { fill: var(--bb); } .lamp .f { fill: var(--ff); } .lamp .k.top { fill: color-mix(in oklab, var(--kk) 76%, var(--paper)); } .lamp .s.top { fill: color-mix(in oklab, var(--ss) 58%, var(--paper)); } .lamp .b.top { fill: color-mix(in oklab, var(--bb) 66%, var(--paper)); } .lamp .f.top { fill: color-mix(in oklab, var(--ff) 80%, var(--paper)); }
+.lamp .hi { fill: var(--paper); fill-opacity: .2; } .lamp .glass path { fill: color-mix(in oklab, var(--c4) 22%, var(--paper)); stroke: var(--ss); stroke-width: 1.6; } .lamp .glass .fil { fill: none; stroke: var(--bb); } .lamp .cord { fill: none; stroke: var(--kk); stroke-width: 6; stroke-linecap: round; }
+.wrap { max-width: 1160px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 56px; align-items: start; } .pic { position: sticky; top: 16px; display: grid; gap: 8px; } .stage { position: relative; height: 640px; background: var(--surface-2); border-radius: var(--r-lg); overflow: hidden; } .stage svg { width: 100%; height: 100%; }
+.stage .p { transition: opacity var(--dur-2); cursor: pointer; } .stage.has .p:not(.on) { opacity: .28; } .stage .on path { stroke: var(--accent); stroke-width: 2.4; } .stage .on .cord { stroke-width: 7; } .stage .on .k, .stage .on .s, .stage .on .f, .stage .on .b { fill: color-mix(in oklab, var(--accent) 45%, var(--paper)); }
+.ld { stroke: var(--text-muted); stroke-width: 1.2; } .bal { position: absolute; translate: -50% -50%; width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--surface); color: var(--text); box-shadow: 0 0 0 1.5px var(--line-press); font: inherit; font-weight: var(--fw-strong); font-size: var(--fs-13); cursor: pointer; font-variant-numeric: tabular-nums; } .bal:hover { box-shadow: 0 0 0 2px var(--text); } .bal[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); box-shadow: none; }
+.mv { display: flex; align-items: center; gap: 12px; } .mv .ui-range { flex: 1; min-width: 0; } .li { border-top: 1px solid var(--line); } .li:last-child { border-bottom: 1px solid var(--line); } .li > button { width: 100%; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 48px; padding: 6px 12px 6px 6px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); } .li > button:hover { background: var(--wash-1); } .li i.no { font-style: normal; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-press); font-size: var(--fs-13); font-weight: var(--fw-strong); } .li.on { background: var(--wash-accent); border-radius: var(--r-md); } .li.on .no { background: var(--primary); color: var(--on-primary); box-shadow: none; }
+.more { padding: 0 12px 14px 50px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; } .li > button b { font-weight: var(--fw-medium); } .grp { padding: 20px 0 8px; color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .pic { top: 0; z-index: 2; background: var(--surface); padding-block: 8px; } .stage { height: 440px; } .bal { width: 32px; height: 32px; } .bal::after { content: ""; position: absolute; inset: -6px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><div><h1>Desk lamp, black: parts</h1></div><div class="ui-control" style="width:min(300px,100%)"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a part" placeholder="Part name or number"></div></header>
+<div class="two"><section class="pic" aria-label="Picture"><div class="stage" id="stage"></div><div class="mv"><label for="ex">Together</label><input class="ui-range" type="range" id="ex" min="0" max="100" value="100" aria-label="Pull the parts apart"><span aria-hidden="true">Apart</span></div></section>
+<section><ul id="list"></ul><div class="ui-empty" id="none" hidden><h3 id="nt"></h3><div class="ui-empty__actions"><button class="ui-btn" id="clr">Show all parts</button></div></div></section></div>
+</main>
+<script>
+/* ==== One lamp and its parts, the same in every option. ==== */
+const PARTS = {
+  shade: ['Shade, black', 'SH-210-B', 62, 6.4, 'Norrland Metal'], bulb: ['LED bulb, 8 W', 'EL-308', 95, 2.9, 'Voltis Electric'], socket: ['Lamp socket, E27', 'EL-027', 140, 1.85, 'Voltis Electric'],
+  tube: ['Steel tube, 300 mm', 'TB-300', 96, 2.2, 'Norrland Metal'], joint: ['Joint with wing nut', 'JT-018', 104, 3.1, 'Norrland Metal'],
+  plate: ['Base plate, black', 'BP-180-B', 51, 4.75, 'Norrland Metal'], weight: ['Weight, 1.2 kg', 'WT-120', 28, 3.3, 'Norrland Metal'], felt: ['Felt pad, 180 mm', 'FP-180', 220, .35, 'Brandt Fixings'],
+  screw: ['Screw, M4 × 10', 'FX-410', 310, .04, 'Brandt Fixings'], cable: ['Power cable with switch, 2 m', 'EL-200', 57, 3.6, 'Voltis Electric'], box: ['Box with inserts', 'PK-450', 64, 1.45, 'Karton & Co'],
+};
+const part = (id) => ({ id, name: PARTS[id][0], sku: PARTS[id][1], stock: PARTS[id][2], cost: PARTS[id][3], from: PARTS[id][4] });
+const GROUPS = [
+  { id: 'head', name: 'Lamp head', qty: 1, kids: [['shade', 1], ['bulb', 1], ['socket', 1], ['screw', 2]] },
+  { id: 'arm', name: 'Arm section', qty: 2, kids: [['tube', 1], ['joint', 1], ['screw', 2]] },
+  { id: 'base', name: 'Base', qty: 1, kids: [['plate', 1], ['weight', 1], ['felt', 1], ['screw', 3]] },
+];
+const LOOSE = [['cable', 1], ['box', 1]];
+const PER = {}; GROUPS.forEach((g) => g.kids.forEach(([id, q]) => { PER[id] = (PER[id] || 0) + q * g.qty; })); LOOSE.forEach(([id, q]) => { PER[id] = (PER[id] || 0) + q; });
+const $ = (id) => document.getElementById(id), num = (n) => n.toLocaleString('en-AU'), day = (iso) => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`; };
+/* ==== The lamp, drawn part by part around one axis. top(): where each part sits, put together (t 0) and pulled apart (t 1). ==== */
+const cyl = (r1, r2, h, k, e = .26) => `<path class="${k}" d="M${-r1} 0L${-r2} ${h}A${r2} ${r2 * e} 0 0 0 ${r2} ${h}L${r1} 0Z"/><path class="hi" d="M${-r1 * .62} ${r1 * e * .72}L${-r2 * .62} ${h + r2 * e * .72}L${-r2 * .36} ${h + r2 * e * .9}L${-r1 * .36} ${r1 * e * .9}Z"/><ellipse class="${k} top" rx="${r1}" ry="${r1 * e}"/>`;
+const LAMP = [
+  { id: 'shade', y: 0, h: 92, art: cyl(44, 104, 86, 'k') },
+  { id: 'bulb', y: 44, h: 62, art: '<g class="glass"><path d="M-10 58C-10 44-27 38-27 20A27 27 0 0 1 27 20C27 38 10 44 10 58Z"/><path class="fil" d="M-8 44L-7 26L0 32L7 26L8 44"/></g>' + `<g transform="translate(0 56)">${cyl(11, 11, 12, 's')}</g>` },
+  { id: 'socket', y: 104, h: 36, art: cyl(17, 20, 32, 'k') },
+  { id: 'joint', y: 138, h: 26, art: `${cyl(11, 11, 22, 'b')}<g transform="translate(13 11)"><path class="b" d="M0-4L16-11C22-6 22 6 16 11L0 4Z"/></g>` },
+  { id: 'tube', y: 160, h: 74, art: cyl(7, 7, 70, 's') },
+  { id: 'joint2', y: 230, h: 26, art: `${cyl(11, 11, 22, 'b')}<g transform="translate(13 11)"><path class="b" d="M0-4L16-11C22-6 22 6 16 11L0 4Z"/></g>` },
+  { id: 'tube2', y: 252, h: 74, art: cyl(7, 7, 70, 's') },
+  { id: 'plate', y: 324, h: 34, art: `${cyl(78, 84, 14, 'k')}<ellipse class="s" rx="13" ry="3.6"/>` },
+  { id: 'weight', y: 330, h: 40, art: cyl(66, 66, 18, 's') },
+  { id: 'felt', y: 342, h: 26, art: cyl(80, 80, 4, 'f') },
+];
+const NO = ['shade', 'bulb', 'socket', 'joint', 'tube', 'plate', 'weight', 'felt', 'screw', 'cable'], INBOX = ['box'], base = (id) => id.replace('2', ''), H = 716, W = 520;
+const screw = '<path class="s" d="M0-3H22V3H0Z"/><path class="s top" d="M-7-7H0V7H-7Z"/>';
+const DRAW = [...LAMP, { id: 'screw', on: 'socket', x: -96, dy: 14, art: screw }, { id: 'screw2', on: 'joint2', x: -96, dy: 10, art: screw }, { id: 'screw3', on: 'plate', x: -112, dy: -26, art: screw }, { id: 'cable', on: 'weight', x: 0, dy: 0, art: '' }];
+const EDGE = { shade: 78, bulb: 28, socket: 21, joint: 34, tube: 8, joint2: 34, tube2: 8, plate: 84, weight: 67, felt: 81 };
+let sel = null, t = 1, cart = 0;
+function tops() { const o = {}, gap = 19; let y = 0; const all = LAMP.reduce((s, p) => s + p.h + gap, -gap); LAMP.forEach((p) => { o[p.id] = (p.y + (H - 380) / 2) * (1 - t) + (y + (H - all) / 2) * t; y += p.h + gap; }); return o; }
+function draw() {
+  const y = tops(), svg = [], lead = [], bals = [];
+  const cab = y.plate + 12, cx = -78 - 0;
+  svg.push(`<g class="p ${sel === 'cable' ? 'on' : ''}" data-p="cable"><path class="cord" d="M${cx} ${cab}C-130 ${cab + 4}-150 ${cab + 60}-196 ${cab + 44}S-232 ${cab - 30}-206 ${cab - 40}"/><rect class="k" x="-216" y="${cab - 66}" width="20" height="28" rx="4"/><path class="s" d="M-212 ${cab - 66}v-12h4v12zM-204 ${cab - 66}v-12h4v12z"/></g>`);
+  [...DRAW].reverse().forEach((p) => { if (p.id === 'cable') return; const isS = p.on; const yy = isS ? y[p.on] + p.dy : y[p.id], x = isS ? p.x * (t * .7 + .3) : 0; if (isS && t < .35) return; svg.push(`<g class="p ${sel === base(p.id).replace('3', '') ? 'on' : ''}" data-p="${base(p.id).replace('3', '')}" transform="translate(${x} ${yy})">${p.art}</g>`); });
+  const spots = [...LAMP.map((p) => [p.id, EDGE[p.id], y[p.id] + (p.id === 'shade' ? 46 : p.h * .42), 1]), ...(t < .35 ? [] : DRAW.filter((p) => p.on && p.id !== 'cable').map((p) => [p.id, p.x * (t * .7 + .3) - 8, y[p.on] + p.dy, -1])), ['cable', -216, cab - 50, -1]];
+  const box = $('stage').getBoundingClientRect(), k = Math.min(box.width / W, box.height / (H + 16)), ox = (box.width - W * k) / 2, oy = (box.height - (H + 16) * k) / 2, room = 35 / k;
+  let last = -99; spots.forEach(([id, x, yy, side], i) => { let by = yy; if (side > 0) { by = Math.max(yy, last + room); last = by; } else if (id === 'cable') by = cab - 84; const bx = side > 0 ? 176 : id === 'cable' ? -236 : x - 34; const key = id.replace(/[23]$/, ''); if (side > 0 && spots.length) by = Math.min(by, H + 6 - 20 / k - room * (LAMP.length - 1 - i)); lead.push(`<path class="ld" d="M${x + side * 3} ${yy}L${bx - side * 14} ${by}"/>`); bals.push([key, (bx + W / 2) / W, by, i]); });
+  $('stage').classList.toggle('has', !!sel); $('stage').querySelector('svg')?.remove(); $('stage').insertAdjacentHTML('afterbegin', `<svg class="lamp" viewBox="${-W / 2} -8 ${W} ${H + 16}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${lead.join('')}${svg.join('')}</svg>`);
+  bals.forEach(([key, fx, yy, i]) => { let b = $('stage').querySelector(`[data-b="${i}"]`); if (!b) { b = document.createElement('button'); b.className = 'bal'; b.dataset.b = i; $('stage').append(b); } b.dataset.p = key; b.textContent = NO.indexOf(key) + 1; b.setAttribute('aria-label', `${NO.indexOf(key) + 1}, ${part(key).name}`); b.setAttribute('aria-pressed', sel === key); b.style.left = `${ox + fx * W * k}px`; b.style.top = `${oy + (yy + 8) * k}px`; b.hidden = false; });
+  $('stage').querySelectorAll('.bal').forEach((b) => { if (+b.dataset.b >= bals.length) b.hidden = true; });
+}
+function list() {
+  const q = $('find').value, show = [...NO, ...INBOX].filter((id) => ui.matches(`${part(id).name} ${part(id).sku}`, q));
+  $('list').innerHTML = show.map((id) => { const p = part(id), i = NO.indexOf(id), on = sel === id; return `${i < 0 ? '<li class="grp">Not in the picture</li>' : ''}<li class="li ${on ? 'on' : ''}"><button data-p="${id}" aria-expanded="${on}"><i class="no">${i < 0 ? '' : i + 1}</i><b>${ui.mark(p.name, q)}</b><span class="ui-num">${PER[id]} ×</span></button>${on ? `<div class="more"><span class="ui-small">${ui.mark(p.sku, q)}<br><span class="ui-muted">${num(p.stock)} in stock, ${ui.money(p.cost)} each</span></span><button class="ui-btn ui-btn--sm" data-add="${id}">Add to order</button></div>` : ''}</li>`; }).join('');
+  $('none').hidden = show.length > 0; $('nt').textContent = `No part matches “${q}”`; return show;
+}
+function pick(id, from) { sel = sel === id && from !== 'find' ? null : id; if (sel && t < .35 && sel !== 'shade') { t = 1; $('ex').value = 100; $('ex').dispatchEvent(new Event('input')); } list(); draw(); const row = $('list').querySelector(`button[data-p="${id}"]`); if (from === 'list') row?.focus(); else if (sel && innerWidth > 860) row?.scrollIntoView({ block: 'nearest' }); if (sel) ui.say(`${part(id).name}, ${part(id).sku}, ${PER[id]} per lamp`); }
+$('stage').addEventListener('click', (e) => { const p = e.target.closest('[data-p]'); if (p) pick(p.dataset.p, 'pic'); else if (sel) pick(sel, 'pic'); });
+$('list').addEventListener('click', (e) => { const a = e.target.closest('[data-add]'); if (a) { cart++; return ui.toast(`${part(a.dataset.add).name} added to the order, ${cart} ${cart === 1 ? 'line' : 'lines'}`, { action: 'Undo', onAction() { cart--; } }); } const p = e.target.closest('[data-p]'); if (p) pick(p.dataset.p, 'list'); });
+$('list').addEventListener('keydown', (e) => { if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; const all = [...$('list').querySelectorAll('button[data-p]')], i = all.indexOf(e.target.closest('button[data-p]')); if (i < 0) return; e.preventDefault(); all[i + (e.key === 'ArrowDown' ? 1 : -1)]?.focus(); });
+$('ex').addEventListener('input', () => { t = $('ex').value / 100; draw(); });
+$('find').addEventListener('input', () => { const s = list(); if (s.length === 1 && sel !== s[0]) pick(s[0], 'find'); }); $('clr').onclick = () => { $('find').value = ''; list(); $('find').focus(); };
+new ResizeObserver(draw).observe($('stage'));
+if (ui.state === 'together') { t = 0; addEventListener('load', () => { $('ex').value = 0; $('ex').dispatchEvent(new Event('input')); }); } if (ui.state === 'chosen') sel = 'weight'; if (ui.state === 'nothing-found') $('find').value = 'hinge'; list(); draw();
+</script>
+</body>
+</html>

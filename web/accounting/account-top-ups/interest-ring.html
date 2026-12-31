@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment ring that shows the interest</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 920px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) 72px; box-sizing: border-box; }
+main > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; margin-top: var(--sp-6); }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.big { font-size: 44px; line-height: 52px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.say { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.warn { color: var(--warn); } .bad { color: var(--bad); }
+.foot { margin-top: var(--sp-8); }
+.done { display: grid; gap: var(--sp-3); justify-items: start; max-width: 520px; } .done > .ui-icon { width: 32px; height: 32px; color: var(--good); }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) 72px; } .two { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.two { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; margin-top: var(--sp-4); }
+.ring { position: relative; max-width: 440px; margin: 0 auto; width: 100%; } .ring svg { display: block; width: 100%; touch-action: none; cursor: pointer; user-select: none; -webkit-user-select: none; } .ring:has(.knob:focus-visible) .k { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 50%; } .knob:focus { outline: 0; }
+.ring .t { fill: none; stroke: var(--surface-2); stroke-width: 36; } .ring .v { fill: none; stroke-width: 36; stroke-linecap: round; stroke: var(--c); } .ring .k { fill: var(--surface); stroke: var(--c); stroke-width: 4; } .ring .m { stroke: var(--text-muted); stroke-width: 2; } .ring text { fill: var(--text-muted); font: 13px var(--font-ui); }
+.mid { position: absolute; inset: 24%; display: grid; place-content: center; justify-items: center; text-align: center; pointer-events: none; } .mid > * { pointer-events: auto; }
+.num { display: flex; align-items: baseline; justify-content: center; font-size: 34px; line-height: 44px; font-weight: var(--fw-strong); letter-spacing: -.02em; border-bottom: 1px dashed var(--line-field); } .num input { field-sizing: content; min-width: 2ch; max-width: 7ch; border: 0; padding: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; font-variant-numeric: tabular-nums; text-align: left; } .num input:focus { outline: 0; } .num:focus-within { border-bottom: 2px solid var(--accent); margin-bottom: -1px; }
+.jump { margin: var(--sp-5) 0; } @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } .ring { max-width: 320px; } .num { font-size: 28px; line-height: 40px; } }
+</style>
+</head>
+<body>
+<main id="m"><h1 class="h1">Pay your credit card</h1><p class="quiet">You owe $1,240.00. Due Thursday 14 January</p>
+  <div class="two"><div class="ring" id="ring"><svg viewBox="0 0 400 400" id="svg"><circle class="t" cx="200" cy="200" r="160"/><path class="v" id="arc"/><g id="marks"></g><circle class="k knob" id="knob" r="24" tabindex="0" role="slider" aria-label="Amount to pay" aria-valuemin="0" aria-valuemax="1240"/></svg>
+      <div class="mid"><label class="quiet" for="am">Pay</label><div class="num"><span aria-hidden="true">$</span><input id="am" inputmode="decimal" autocomplete="off" aria-describedby="am-e"></div></div></div>
+    <section><p class="say" id="say" aria-live="polite"></p><p id="sub" style="margin-top:4px"></p><p class="ui-error" id="am-e" hidden></p><div class="ui-row ui-row--wrap jump"><button class="ui-btn" data-a="37.2">Minimum $37.20</button><button class="ui-btn" data-a="1240">Full bill</button></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go"></button><p class="quiet" style="margin-top:12px">From Everyday, $2,418.60</p></section></div>
+  <p class="quiet foot">Example rate of 19.9% a year. Interest is estimated, if you buy nothing more with this card.</p></main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), M = ui.money, D = ui.date, st = ui.state;
+const M0 = (n) => M(n).replace('.00', ''), cents = (n) => Math.round(n * 100) / 100;
+const amount = (t) => { const s = String(t).replace(/[$,\s]/g, ''); return /^\d+(\.\d{1,2})?$/.test(s) ? Number(s) : null; };
+const day = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+/* words change only when they are different: a button redrawn between press and release loses its click */
+const put = (id, t) => { const e = $(id); if (e.textContent !== t) e.textContent = t; };
+const fault = (id, t) => { $(`${id}-e`).hidden = !t; $(`${id}-e`).textContent = t || ''; if (t) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid'); return !t; };
+/* the two accounts */
+const BALANCE = 12.4, CARD = { owed: 1240, min: 37.2, rate: .199, due: D.fromIso('2027-01-14'), bank: 2418.6 };
+/* what is left grows by a twelfth of the yearly rate each month; the smallest payment is 3 percent, at least $25 */
+function payoff(pay, falling) { let left = CARD.owed, months = 0, cost = 0; while (left > .005 && months < 600) { if (months) { const i = left * CARD.rate / 12; left += i; cost += i; } left -= Math.min(left, falling ? Math.max(25, left * .03) : pay); months++; } return { months, cost: cents(cost) }; }
+const long = (m) => { if (m < 24) return `${m} month${m === 1 ? '' : 's'}`; const y = Math.round(m / 12); return `about ${y} years`; };
+const nextInterest = (pay) => cents(Math.max(0, CARD.owed - pay) * CARD.rate / 12);
+/* ---- this option ---- */
+const FULL = CARD.owed, MIN = CARD.min; let pay = st === 'full' ? FULL : st === 'minimum' ? MIN : st === 'too-little' ? 20 : 400, drag = false, busy = false;
+const at = (v, r = 160) => { const a = v / FULL * 2 * Math.PI * .97; return [200 + r * Math.sin(a), 200 - r * Math.cos(a)]; };
+$('marks').innerHTML = [MIN].map((v) => { const [a, b] = at(v, 138), [c, d] = at(v, 128); return `<line class="m" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`; }).join('');
+function draw(typed) { const low = pay < MIN, full = pay >= FULL, [x, y] = at(pay), big = pay / FULL * .97 > .5 ? 1 : 0; const col = low ? 'var(--bad)' : full ? 'var(--good)' : 'var(--primary)';
+  $('ring').style.setProperty('--c', col); $('arc').setAttribute('d', pay > 0 ? `M200 40A160 160 0 ${big} 1 ${x.toFixed(2)} ${y.toFixed(2)}` : 'M200 40'); $('knob').setAttribute('cx', x); $('knob').setAttribute('cy', y);
+  if (!typed) $('am').value = M(pay, ''); $('knob').setAttribute('aria-valuenow', pay); const i = nextInterest(pay), r = low ? null : payoff(pay);
+  const say = low ? 'Below the minimum' : full ? 'No interest' : `About ${M(i)} interest next month`; put('say', say); $('say').className = `say${low ? ' bad' : ''}`; put('sub', low ? 'The bank charges a late fee. Pay $37.20 or more.' : full ? 'The bill is paid in full.' : `Paid off in ${long(r.months)} if you pay this every month.`);
+  $('knob').setAttribute('aria-valuetext', `${M(pay)}. ${say}`); put('go', low ? 'Pay' : `Pay ${M(pay)}`); $('go').disabled = low; fault('am', ''); }
+function snap(v) { v = Math.max(0, Math.min(FULL, v)); if (v > FULL * .985) return FULL; if (Math.abs(v - MIN) < 12) return MIN; return Math.round(v / 10) * 10; }
+function from(e) { const b = $('svg').getBoundingClientRect(), X = e.clientX - b.left - b.width / 2, Y = e.clientY - b.top - b.height / 2; let a = Math.atan2(X, -Y); if (a < 0) a += 2 * Math.PI; let f = a / (2 * Math.PI * .97); return Math.min(1, f) * FULL; }
+$('svg').addEventListener('pointerdown', (e) => { const b = $('svg').getBoundingClientRect(), r = Math.hypot(e.clientX - b.left - b.width / 2, e.clientY - b.top - b.height / 2) / b.width * 400; if (r < 128 || r > 196) return; e.preventDefault(); drag = true; $('svg').setPointerCapture(e.pointerId); pay = snap(from(e)); draw(); $('knob').focus({ focusVisible: false }); });
+$('svg').addEventListener('pointermove', (e) => { if (!drag) return; const v = from(e); if (Math.abs(v - pay) > FULL * .5) pay = pay > FULL / 2 ? FULL : 0; else pay = snap(v); draw(); });
+for (const t of ['pointerup', 'pointercancel']) $('svg').addEventListener(t, () => { drag = false; });
+$('knob').addEventListener('keydown', (e) => { const d = { ArrowUp: 10, ArrowRight: 10, ArrowDown: -10, ArrowLeft: -10, PageUp: 100, PageDown: -100 }[e.key]; if (e.key === 'Home') pay = MIN; else if (e.key === 'End') pay = FULL; else if (d) { const v = pay + d; pay = v > FULL ? FULL : d < 0 && pay > MIN && v < MIN ? MIN : d > 0 && pay < MIN ? MIN : pay === MIN && d > 0 ? Math.ceil(v / 10) * 10 : Math.max(0, v); } else return; e.preventDefault(); draw(); });
+$('am').addEventListener('focus', () => $('am').select()); $('am').addEventListener('input', () => { const a = amount($('am').value); if (a !== null && a <= FULL) { pay = a; draw(true); } });
+$('am').addEventListener('change', () => { const a = amount($('am').value); if (a === null || a > FULL) { fault('am', a === null ? 'Write an amount, such as 400' : 'You owe $1,240.00. Pay that or less'); $('go').disabled = true; } else ui.write($('am'), M(pay, '')); });
+$('m').addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) { pay = Number(b.dataset.a); draw(); } });
+$('go').addEventListener('click', () => { if (busy) return; busy = true; $('go').setAttribute('aria-busy', 'true'); const a = pay; setTimeout(() => finish(a), 800); });
+function finish(a) { const rest = cents(FULL - a); $('m').innerHTML = `<div class="done" id="ok">${ui.icon('check-circle')}<h1 class="h1" tabindex="-1" id="ok-t">${M(a)} paid</h1><p>${rest ? `${M(rest)} is left on the card. The next interest is about ${M(nextInterest(a))}.` : 'The bill is paid in full. No interest.'}</p><button class="ui-btn" id="back">Done</button></div>`; $('ok-t').focus(); ui.settle($('ok')); $('back').addEventListener('click', () => location.reload()); }
+draw(); if (st === 'paid') finish(400);
+</script>
+</body>
+</html>

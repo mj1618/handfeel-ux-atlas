@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why two figures differ</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { max-width: 1000px; margin-inline: auto; padding-block: var(--sp-8); }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--sp-6); align-items: end; }
+  .side { display: grid; gap: var(--sp-2); } .side output { font-size: 28px; line-height: 1.2; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .side small { font-size: var(--fs-13); color: var(--text-muted); }
+  .gap { text-align: center; padding-bottom: 22px; } .gap b { display: block; font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .gap span { font-size: var(--fs-13); color: var(--text-muted); }
+  .why { margin: 0; font-size: var(--fs-20); line-height: 1.4; font-weight: var(--fw-strong); max-width: 44ch; }
+  .steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); }
+  .step { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) 120px; gap: var(--sp-5); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+  .step p { margin: 0; } .step small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); margin-top: 1px; } .step .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .step.is-end { font-weight: var(--fw-strong); } .step.is-end small { font-weight: var(--fw-regular); }
+  .bar { position: relative; height: 22px; } .bar i { position: absolute; inset-block: 0; left: calc(var(--a) * 1%); width: max(3px, calc(var(--w) * 1%)); border-radius: 2px; background: var(--c1); } .is-end .bar i { background: color-mix(in oklab, var(--text) 38%, var(--surface)); } .is-un .bar i { background: repeating-linear-gradient(135deg, var(--warn) 0 3px, transparent 3px 6px); box-shadow: inset 0 0 0 1px var(--warn); }
+  .un { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; margin-top: var(--sp-2) !important; }
+  .cut { margin: var(--sp-2) 0 0; }
+  @media (max-width: 700px) { .wrap { padding-block: var(--sp-5); } .pair { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .side { grid-template-columns: minmax(0, 1fr) minmax(112px, auto); align-items: center; gap: 2px var(--sp-3); } .side output { text-align: right; } .side small { grid-column: 1 / -1; } .gap { grid-row: 3; padding: var(--sp-2) 0 0; text-align: left; } .gap b, .gap span { display: inline; } .side output { font-size: var(--fs-20); } .step { grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-3); align-items: start; } .step .bar { grid-column: 1 / -1; grid-row: 2; height: 12px; margin-top: 4px; } .why { font-size: var(--fs-16); } }
+</style>
+</head>
+<body>
+<main class="ui-page wrap">
+  <h1 class="ui-title">Why do these two figures differ?</h1>
+  <div class="pair">
+    <div class="side"><span class="ui-select"><select id="a" aria-label="First figure"></select></span><output id="av"></output><small id="as"></small></div>
+    <div class="gap" id="gap" role="status"></div>
+    <div class="side"><span class="ui-select"><select id="b" aria-label="Second figure"></select></span><output id="bv"></output><small id="bs"></small></div>
+  </div>
+  <p class="why" id="why"></p>
+  <div><ol class="steps" id="steps"></ol><p class="cut ui-small ui-muted" id="cut"></p></div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), st = ui.state;
+const F = { net: ['Net sales', 'Sales report, 1 to 27 December', 89160, 'm'], total: ['Total sales', 'Sales report, 1 to 27 December', 103840, 'm'], bank: ['Paid into the bank', 'Bank account, 1 to 27 December', 94617, 'm'], shop: ['Orders in the shop', 'Sales report, 1 to 27 December', 1040, 'n'], web: ['Orders in website analytics', 'Website analytics, 1 to 27 December', 962, 'n'] };
+/* each step goes from the first to the second; read backwards when the figures are swapped */
+const P = {
+  'net total': [['Tax', 'Net sales leaves it out', 9440], ['Shipping', 'Net sales leaves it out', 5240]],
+  'total bank': [['Not paid out yet', 'Orders of 25 to 27 December. This money arrives on 30 December.', -9386], ['From late November', 'Orders of November that were paid out in December', 4120], ['Paid by bank transfer', 'Goes to the savings account, not to this one', -2140], ['Card fees', 'Taken off before the money reaches us', -1817]],
+  'shop web': [['Visitors who refuse cookies', 'Website analytics does not see them', -51], ['Orders by phone', 'Typed in by our staff, so without a visit', -19], ['Around midnight', 'Website analytics uses London time', -5], ['Not explained', 'We do not know where these 3 orders are', -3, 1]],
+};
+P['net bank'] = [...P['net total'], ...P['total bank']].sort((a, b) => Math.abs(b[2]) - Math.abs(a[2]));
+const SAY = { 'net total': 'Both are right. Total sales adds the tax and shipping that customers paid.', 'total bank': 'Both are right. Most of the gap is money still on its way: $9,386.00 arrives on 30 December.', 'net bank': 'Both are right. The bank also gets tax and shipping, and some money is still on its way.', 'shop web': 'Trust the shop for orders. Website analytics misses people who refuse cookies.' };
+const show = (n, k, sign) => { const s = k === 'm' ? ui.money(Math.abs(n)) : Math.abs(n).toLocaleString('en-AU'); return sign ? `${n < 0 ? '−' : '+'}${s}` : s; };
+let asked = false;
+function draw() {
+  const a = $('#a').value, b = $('#b').value, A = F[a], B = F[b], k = A[3]; [['a', A], ['b', B]].forEach(([i, f]) => { $(`#${i}v`).textContent = show(f[2], f[3]); $(`#${i}s`).textContent = f[1]; });
+  const d = B[2] - A[2], fwd = P[`${a} ${b}`], back = P[`${b} ${a}`], steps = fwd || back?.toReversed().map((s) => [s[0], s[1], -s[2], s[3]]);
+  $('#gap').innerHTML = !steps ? '' : `<b>${show(d, k)} ${d < 0 ? 'less' : 'more'}</b> <span>${steps.length} reasons</span>`;
+  $('#steps').hidden = !steps; $('#cut').textContent = '';
+  if (!steps) { $('#why').textContent = a === b ? 'This is the same figure twice. Choose another one.' : 'These two cannot be compared. One is money, the other is a number of orders.'; return; }
+  $('#why').textContent = SAY[`${a} ${b}`] || SAY[`${b} ${a}`];
+  let at = A[2]; const runs = steps.map((s) => { const from = at; at += s[2]; return [Math.min(from, at), Math.max(from, at)]; }), hi = Math.max(A[2], B[2], ...runs.map((r) => r[1])), low = Math.min(A[2], B[2], ...runs.map((r) => r[0])), lo = Math.max(0, low - (hi - low) * .35), p = (n) => (n - lo) / (hi - lo) * 100;
+  const li = (cls, t, s, n, x, y, more = '') => `<li class="step ${cls}"><div><p>${t}</p><small>${s}</small>${more}</div><div class="bar" aria-hidden="true"><i style="--a:${x};--w:${y - x}"></i></div><span class="n">${n}</span></li>`;
+  $('#steps').innerHTML = li('is-end', A[0], A[1], show(A[2], k), 0, p(A[2])) + steps.map((s, i) => li(s[3] ? 'is-un' : '', s[0], s[1], show(s[2], k, true), p(runs[i][0]), p(runs[i][1]), s[3] ? `<p class="un">${asked ? '<span class="ui-badge">With Imogen Kerr</span>' : '<button class="ui-btn ui-btn--sm" type="button" id="look">Ask somebody to look</button>'}</p>` : '')).join('') + li('is-end', B[0], B[1], show(B[2], k), 0, p(B[2]));
+  if (lo > 0) $('#cut').textContent = `The bars start at ${k === 'm' ? `$${Math.round(lo).toLocaleString('en-AU')}` : Math.round(lo).toLocaleString('en-AU')}, not at zero, so that the steps can be seen.`;
+}
+const opts = Object.entries(F).map(([k, f]) => `<option value="${k}">${f[0]}</option>`).join(''); $('#a').innerHTML = opts; $('#b').innerHTML = opts;
+const [x, y] = { default: ['total', 'bank'], unexplained: ['shop', 'web'], 'not-comparable': ['total', 'shop'], 'same-source': ['net', 'total'] }[st] || ['total', 'bank']; $('#a').value = x; $('#b').value = y;
+$('#a').onchange = draw; $('#b').onchange = draw;
+$('#steps').addEventListener('click', (e) => { if (e.target.id !== 'look') return; asked = true; draw(); ui.toast('Imogen Kerr has been asked to find the 3 orders', { action: 'Undo', onAction() { asked = false; draw(); } }); });
+draw();
+</script>
+</body>
+</html>

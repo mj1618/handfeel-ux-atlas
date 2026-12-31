@@ -3,7 +3,7 @@
 
 For somebody building a whole page. Find the screen, then its parts, in the order you would build them: frame, content, messages. Each id has a page: https://mj1618.github.io/handfeel-ux-atlas/index/types/<id>.md
 
-Left out below, because nearly every screen needs them: app-shells (for a signed-in product), empty-states, loading, toasts, notification-centres, banners.
+Left out below, because nearly every screen needs them: app-shells (for a signed-in product), empty-states, loading, toasts, notification-centres, banners, countdowns.
 
 ## Sign-in and accounts
 
@@ -85,8 +85,9 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - partner-pages (Partner, sponsor and referral; reseller page): proof-sections, calls-to-action, enquiry-forms
 - visit-pages (Plan your visit; visitor information): timetables, maps, quick-contact-marks, footers
 - school-pages (Course and school websites; online course website): checkers-calculators, footers
-- quiz-and-campaign-pages (find your type; assessment page): quizzes, calls-to-action, proof-sections, countdowns
+- quiz-and-campaign-pages (find your type; assessment page): quizzes, calls-to-action, proof-sections
 - emergency-and-public-works-pages (crisis page; disaster page): council-websites, timelines, address-fields, ways-to-give
+- investor-pages (Investor and annual report; stock page): trend-charts, footers
 
 ## Messaging
 
@@ -119,7 +120,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - uploads (file upload; dropzone): imports-exports, form-validation, editable-grids, media-players, long-jobs
 - article-pages (Article and blog post; reading page): wayfinding, navbars, comments, footers, share-dialogs
 - docs-pages (Documentation pages; API reference): launchers, wayfinding, sidebars, accordions, tabs
-- content-freshness (last updated; out of date): date-time-text, change-history, versions-suggestions, status-labels
+- content-freshness (last updated; out of date): date-time-text, change-history, versions-suggestions, status-labels, where-figures-come-from
 - blog-index-pages (Blog and news front; post list): card-grids, search-boxes, tabs, pagination, table-filters, calls-to-action, timelines, footers
 - file-viewers (lightbox; image viewer): comments, card-grids, search-boxes, imports-exports, comparisons, reading-settings, share-dialogs
 - file-managers (documents page; files page): wayfinding, bulk-actions, table-filters, card-grids, selects, share-dialogs, menus, confirmations
@@ -132,8 +133,8 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - video-pages (watch page; player page): comments, search-boxes
 - site-settings (Website settings and menus; menu management): trees-reordering, connect-and-verify, editable-grids
 - draft-previews (preview page; secret link): text-editors, versions-suggestions, segmented-controls, share-dialogs
-- live-stream-pages (livestream; webinar page): media-players, message-threads, polls, countdowns
-- presentation-editors (slide editor; slides viewer): versions-suggestions, share-dialogs, countdowns
+- live-stream-pages (livestream; webinar page): media-players, message-threads, polls
+- presentation-editors (slide editor; slides viewer): versions-suggestions, share-dialogs
 - code-reviews (pull request; change review): versions-suggestions, code-editors, comments, change-history
 - lesson-pages (course player; learning page): quizzes, tabs, comments, status-trackers, drawers
 - author-pages (writer page; contributor page): avatars, social-posts
@@ -144,8 +145,9 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - translations (Translated pages and texts; translate this): language-region-pickers, message-kinds
 - pull-requests (pull request list; merge box): table-filters, comments, status-trackers
 - music-libraries (album grid; song library): music-podcast-players, trees-reordering, bulk-actions, menus
+- save-from-the-web (bookmarklet; browser extension): saved-reading, comboboxes, share-dialogs
 - screenshot-tools (Screenshots and drawing on the; snipping tool): toolbars, image-editors
-- code-package-pages (npm page; library page): code-blocks, tabs
+- code-package-pages (npm page; library page): code-blocks, security-vulnerabilities, tabs
 
 ## Forms
 
@@ -172,16 +174,17 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - saved-items-pages (wishlist; wish list): comparisons, card-grids, share-dialogs
 - listing-detail-pages (Property and rental listings: search and; real estate listing): date-ranges, maps, description-lists, tabs, ratings, comparisons, table-filters, share-dialogs
 - rewards-referrals (Loyalty points, referrals and delivery pass; refer a friend): discounts, usage-limits, plan-pickers, share-dialogs
-- buying-choices (Subscribe, offer, bid and ask on a product; repeat delivery): price-displays, related-products, countdowns
+- buying-choices (Subscribe, offer, bid and ask on a product; repeat delivery): price-displays, related-products
 - seller-shop-pages (vendor storefront; merchant page): ratings, tabs, card-grids, message-threads
 - gift-vouchers (buy a gift card; print at home voucher): discounts, loyalty-cards, payment-fields, booking-forms
 - digital-downloads (asset store; stock media licence): product-galleries, licence-keys, file-lists, text-links, long-jobs, sync-presence
 - fundraising-pages (crowdfunding page; campaign page): ways-to-give, meters-gauges, payment-fields, proof-sections, share-dialogs
 - app-listings (App pages and install prompts; plugin detail): app-download-designs, quick-contact-marks, plugin-managers, connected-app-access, device-permission-prompts
-- campaign-pages (sale landing; seasonal page): promotion-sections, discounts, price-displays, countdowns
+- campaign-pages (sale landing; seasonal page): promotion-sections, discounts, price-displays
 - recipe-pages (cooking page; cook mode): number-fields, tabs
 - vehicle-listings (car listing; used cars): table-filters, comparisons, product-galleries, maps
 - trade-in-and-rental (part exchange; buyback): price-displays, date-ranges, selling-forms, pickup-dropoff
+- book-pages (look inside; read sample): product-galleries, calls-to-action, related-products
 
 ## CRM and support
 
@@ -211,6 +214,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - health-screen (clinic software; EHR): health-record-pages, booking-screen, record-pages, timelines, form-layouts, multi-step-forms, slot-pickers, message-threads
 - calendar-sharing (Sharing calendars and booking links; free/busy sharing): booking-forms, working-hours, calendars, share-dialogs
 - venue-hire (Venue hire, linked bookings and event tickets; hall booking): repeat-rules, ticket-pickers, seat-maps, discounts, food-menus, comparisons
+- online-events (virtual event platform; virtual stage lobby): polls, message-threads
 
 ## Shop admin
 
@@ -240,3 +244,4 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - candidate-pages (Candidates and job offers; applicant profile): hiring, signature-requests, signature-fields, event-editors, comments
 - attendance (Attendance and staff activity; who's in today): leave, rosters, time-tracking, pay-runs, table-filters, sales-targets
 - medicines-and-interactions (Medicines and interaction warnings; medicine leaflet): prescriptions, vaccinations-allergies, comboboxes, dialogs
+- hospital-boards (Ward, bed and theatre boards; nurse dashboard): patient-lists, patient-records, vital-signs, rosters, status-labels

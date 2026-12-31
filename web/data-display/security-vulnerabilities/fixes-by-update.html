@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixes grouped by update</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, figure { margin: 0; } .ui-page { margin-inline: auto; }
+  .ui-page { gap: 20px; max-width: 900px; padding-bottom: 32px; } h1 { font-size: var(--fs-24); line-height: 32px; } .dots { display: flex; gap: 4px; } .dots i { flex: 1; height: 20px; border-radius: 3px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-press); } .dots i.on { background: var(--primary); box-shadow: none; } .dots i.done { background: var(--good); box-shadow: none; }
+  .ups { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .ups > li { border-bottom: 1px solid var(--line); } .up { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 14px; align-items: center; padding: 12px 4px; } .up label { min-width: 0; cursor: pointer; } .up .fix { font-weight: var(--fw-strong); white-space: nowrap; } .up small .big { color: var(--warn); font-weight: var(--fw-medium); } .in { margin: 0; padding: 0 0 14px 38px; list-style: none; display: grid; gap: 8px; } .in li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; align-items: start; } .up [aria-expanded] .ui-icon { transition: transform var(--dur-1); } .up [aria-expanded="true"] .ui-icon { transform: rotate(90deg); }
+  .foot { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 0; border-top: 1px solid var(--line); background: var(--surface); } .bad { color: var(--bad); font-weight: var(--fw-medium); } .good { color: var(--good); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .up { gap: 10px; } .up .fix { font-size: var(--fs-13); } .in { padding-left: 0; } .foot .ui-btn { width: 100%; } .dots i { height: 14px; } .dots { gap: 3px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-stack ui-stack--sm"><h1 id="h" aria-live="polite"></h1><div class="dots" id="dots" aria-hidden="true"></div></header>
+  <ul class="ups" id="ups" aria-label="Updates, those that fix most first"></ul>
+  <div class="foot" id="foot" data-ui-foot><p id="sum"></p><button class="ui-btn ui-btn--primary" id="go"></button></div>
+  <p class="ui-small ui-muted">Example data. Packages, weak spots and scores are invented.</p>
+</main>
+<script>
+  // [id, score, title, package, installed, fixed in, system, days open, attacked now, what can happen, file, reached]
+  const V = [
+    ['HV-1184', 9.8, 'A crafted request can run commands on the server', 'httpline', '4.2.1', '4.2.9', 'Checkout', 2, 1, 'Somebody without an account could take over the server that handles payments.', 'pay/request.ts', 1],
+    ['HV-1171', 9.1, 'An old sign-in token still works', 'tokenward', '3.1.0', '3.1.2', 'Staff admin', 9, 0, 'A token copied before sign-out keeps its access for good.', 'auth/session.ts', 1],
+    ['HV-1160', 8.6, 'A crafted picture can read files on the server', 'imgcast', '2.0.3', '2.1.0', 'Online shop', 16, 0, 'A customer who uploads a photo could read other files.', 'reviews/upload.ts', 1],
+    ['HV-1152', 8.1, 'Search words can reach the database', 'queryloom', '7.4.0', '7.4.6', 'Staff admin', 21, 0, 'Somebody signed in could read orders of other shops.', 'orders/search.ts', 1],
+    ['HV-1149', 7.8, 'Unpacking a file can overwrite others', 'zipfold', '1.2.7', '1.2.8', 'Reports', 24, 0, 'A prepared import file could replace files of the app.', 'imports/unpack.ts', 1],
+    ['HV-1140', 7.5, 'A very long header makes the site hang', 'httpline', '4.2.1', '4.2.9', 'Online shop', 31, 0, 'The shop could be made to stop answering.', 'server/start.ts', 1],
+    ['HV-1133', 7.2, 'Emails can be sent in our name', 'postbound', '5.5.0', '', 'Online shop', 38, 0, 'The contact form could send mail to anybody.', 'contact/send.ts', 1],
+    ['HV-1127', 6.5, 'Redirects can lead to another site', 'httpline', '4.2.1', '4.2.9', 'Online shop', 40, 0, 'A link that looks like ours could open a false page.', 'server/redirect.ts', 1],
+    ['HV-1121', 6.3, 'Big pictures use up all memory', 'imgcast', '2.0.3', '2.1.0', 'Mobile API', 44, 0, 'Uploads could slow the app down for everybody.', 'api/photo.ts', 1],
+    ['HV-1118', 5.9, 'Settings files can hide extra commands', 'ymlkeep', '0.9.2', '1.0.0', 'Reports', 52, 0, 'Only somebody who can already change our settings could use it.', 'config/load.ts', 0],
+    ['HV-1112', 5.4, 'Answers are kept too long in the cache', 'httpline', '4.2.1', '4.2.9', 'Mobile API', 58, 0, 'A shared phone could show the last person’s basket.', 'api/cache.ts', 1],
+    ['HV-1109', 5.3, 'Error messages show table names', 'queryloom', '7.4.0', '7.4.6', 'Reports', 61, 0, 'It helps somebody who is looking for a way in.', 'reports/run.ts', 1],
+    ['HV-1101', 4.8, 'Picture details are not removed', 'imgcast', '2.0.3', '2.1.0', 'Online shop', 70, 0, 'Where a customer photo was taken could be read from it.', 'reviews/upload.ts', 1],
+    ['HV-1096', 4.3, 'Settings can be read twice', 'ymlkeep', '0.9.2', '1.0.0', 'Checkout', 77, 0, 'The wrong value could win when a setting is there twice.', 'config/load.ts', 0],
+    ['HV-1090', 3.7, 'Version number is sent with each answer', 'httpline', '4.2.1', '4.2.9', 'Mobile API', 80, 0, 'It tells others which version runs.', 'server/start.ts', 1],
+    ['HV-1084', 3.1, 'Slow with very long style names', 'stylefold', '2.8.1', '2.8.3', 'Online shop', 96, 0, 'It can only slow down our own build.', 'build only', 0],
+    ['HV-1077', 2.6, 'Thumbnails keep their file name', 'imgcast', '2.0.3', '2.1.0', 'Staff admin', 104, 0, 'A file name could say more than it should.', 'media/thumb.ts', 1],
+    ['HV-1071', 2.2, 'Temporary files stay after a failed build', 'stylefold', '2.8.1', '2.8.3', 'Online shop', 118, 0, 'It can only be seen on our own build server.', 'build only', 0]
+  ].map(([id, score, title, pkg, have, fix, sys, days, live, harm, file, used]) => ({ id, score, title, pkg, have, fix, sys, days, live, harm, file, used, sev: score >= 9 ? 'Critical' : score >= 7 ? 'High' : score >= 4 ? 'Medium' : 'Low' }));
+  const SEV = ['Critical', 'High', 'Medium', 'Low'], $ = (id) => document.getElementById(id);
+  const badge = (s) => `<span class="ui-badge${s === 'Critical' ? ' ui-badge--bad' : s === 'High' ? ' ui-badge--warn' : ''}">${s}</span>`;
+  const ago = (d) => d === 1 ? '1 day' : d < 60 ? `${d} days` : `${Math.round(d / 30)} months`;
+
+  const names = [...new Set(V.map((x) => x.pkg))]; let U, run = '';
+  const weight = (l) => l.reduce((s, x) => s + { Critical: 100, High: 10, Medium: 3, Low: 1 }[x.sev], 0) + l.length / 10;
+  function reset(s) { U = names.map((n) => { const l = V.filter((x) => x.pkg === n).sort((a, b) => b.score - a.score), big = l[0].fix && l[0].fix.split('.')[0] !== l[0].have.split('.')[0]; return { n, l, have: l[0].have, fix: l[0].fix, big, on: !!l[0].fix && !big, open: false, res: '' }; }).sort((a, b) => !!b.fix - !!a.fix || weight(b.l) - weight(a.l)); run = s; if (s === 'one-failed') U.forEach((u) => { if (u.on) u.res = u.n === 'queryloom' ? 'bad' : 'ok'; }); if (s === 'none-ticked') U.forEach((u) => { u.on = false; }); if (s === 'all-merged') U.forEach((u) => { if (u.on) u.res = 'ok'; }); }
+  const parts = (l) => SEV.map((s) => [l.filter((x) => x.sev === s).length, s]).filter(([n]) => n).slice(0, 2).map(([n, s]) => `${n} ${s.toLowerCase()}`).join(', ');
+  function head() { const on = U.filter((u) => u.on), l = on.flatMap((u) => u.l), crit = V.filter((x) => x.sev === 'Critical').length, c = l.filter((x) => x.sev === 'Critical').length, ok = U.filter((u) => u.res === 'ok'), okl = ok.flatMap((u) => u.l).length, fail = U.filter((u) => u.res === 'bad');
+    $('h').textContent = run === 'running' ? `Testing ${on.length} updates` : ok.length ? `${ok.length} updates passed and fix ${okl} of ${V.length}` : on.length ? `${on.length} update${on.length > 1 ? 's' : ''} fix${on.length > 1 ? '' : 'es'} ${l.length} of ${V.length} weak spots` : `${V.length} weak spots, ${U.filter((u) => u.fix).length} updates to choose from`;
+    const n = ok.length ? okl : l.length; $('dots').innerHTML = V.map((_, i) => `<i class="${i < n ? (ok.length ? 'done' : 'on') : ''}"></i>`).join('');
+    $('sum').innerHTML = run === 'running' ? '412 tests run on a copy, not on the live shop' : fail.length ? `<span class="bad">${fail.map((u) => u.n).join(', ')} failed and is left out</span>` : ok.length ? '<span class="good">All tests passed</span>' : !on.length ? 'Tick an update to begin' : c === crit ? `${crit === 2 ? 'Both' : `All ${crit}`} critical ones are included` : `<span class="bad">${crit - c} critical left out</span>`;
+    $('go').disabled = !on.length && !ok.length; if (run === 'running') $('go').setAttribute('aria-busy', 'true'); else $('go').removeAttribute('aria-busy'); $('go').textContent = ok.length ? `Ask for review of ${ok.length} updates` : on.length ? `Test ${on.length} update${on.length > 1 ? 's' : ''}` : 'Test updates'; }
+  function draw() { $('ups').innerHTML = U.map((u, i) => `<li><div class="up"><input class="ui-check" type="checkbox" id="c${i}" data-i="${i}" ${u.on ? 'checked' : ''} ${!u.fix || run === 'running' || u.res ? 'disabled' : ''}><label for="c${i}" class="ui-two ui-two--wrap"><span><b>${u.n}</b> <span class="ui-num">${u.fix ? `${u.have} to ${u.fix}` : u.have}</span></span><small>${u.res === 'ok' ? '<span class="good">Tests passed</span>' : u.res === 'bad' ? '<span class="bad">3 of 412 tests failed: order search</span>' : !u.fix ? 'No update yet. Switch off mail to typed addresses until then' : u.big ? '<span class="big">Big update, may break something</span>' : 'Small update'}</small></label><span class="ui-two" style="text-align:right"><span class="fix">${u.fix ? 'Fixes' : 'Leaves'} ${u.l.length}</span><small>${parts(u.l)}</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-o="${i}" aria-expanded="${u.open}" aria-controls="in${i}" aria-label="What ${u.n} fixes">${ui.icon('chevron-right', 'sm')}</button></div><ul class="in" id="in${i}"${u.open ? '' : ' hidden'}>${u.l.map((x) => `<li>${badge(x.sev)}<span>${x.title} <span class="ui-muted">in ${x.sys}</span></span></li>`).join('')}</ul></li>`).join(''); head(); }
+  $('ups').onchange = (e) => { const u = U[e.target.dataset.i]; if (u) { u.on = e.target.checked; head(); } };
+  $('ups').onclick = (e) => { const b = e.target.closest('[data-o]'); if (!b) return; const u = U[b.dataset.o]; u.open = !u.open; b.setAttribute('aria-expanded', u.open); $('in' + b.dataset.o).hidden = !u.open; };
+  $('go').onclick = () => { if (U.some((u) => u.res === 'ok')) { ui.toast('Malik Osei was asked to review the updates'); $('go').className = 'ui-btn ui-btn--done'; $('go').setAttribute('aria-disabled', 'true'); $('go').textContent = 'Review asked for'; return; } run = 'running'; draw(); setTimeout(() => { if (run !== 'running') return; run = ''; U.forEach((u) => { if (u.on) u.res = u.n === 'queryloom' ? 'bad' : 'ok'; }); draw(); $('go').focus(); ui.settle($('foot')); }, 2200); };
+  document.addEventListener('ui:state', () => { reset(ui.state === 'testing' ? 'running' : ui.state); $('go').className = 'ui-btn ui-btn--primary'; draw(); });
+</script>
+</body>
+</html>

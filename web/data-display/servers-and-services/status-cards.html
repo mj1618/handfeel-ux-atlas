@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status cards for services and servers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .kind { display: flex; align-items: baseline; gap: var(--sp-3); margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: 24px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 256px), 1fr)); gap: var(--sp-4); margin: 0; padding: 0; list-style: none; }
+  .st { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; box-sizing: border-box; min-height: 178px; padding: var(--sp-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .st.is-bad { border-color: var(--bad); } .st h3 a { display: inline-block; padding-block: 2px; min-height: 24px; box-sizing: border-box; margin-block: -2px; } .st h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .st p { margin: 0; } .st__top { display: flex; justify-content: space-between; align-items: start; gap: var(--sp-2); }
+  .st__fig { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; margin-top: var(--sp-2) !important; } .st.is-bad .st__fig { color: var(--bad); }
+  .st__foot { margin-top: auto; padding-top: var(--sp-3); display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); min-height: 28px; }
+  @media (max-width: 640px) { .st { min-height: 0; } }
+  :is(h1, h2, h3)[tabindex="-1"]:focus { outline: none; }  /* focus is only moved here so it is read out */
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1"></h1></div><div class="ui-pagehead__actions"><a class="ui-btn" href="#x" data-go="the page with every choice"><i data-ui-icon="plus"></i>New server</a></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-alert ui-alert--warn" id="old" role="status" hidden><div class="ui-alert__body"><p class="ui-alert__title">These figures are 12 minutes old</p><p>The monitoring does not answer. The servers may be fine.</p></div><button class="ui-btn ui-btn--sm" id="retry">Try again</button></div>
+  <section id="svc-s"><h2 class="kind">Services</h2><ul class="cards" id="svc"></ul></section>
+  <section id="srv-s"><h2 class="kind">Servers</h2><ul class="cards" id="srv"></ul></section>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="box"></i><h3>No servers yet</h3><p>The first one is ready about a minute after you press the button.</p><div class="ui-empty__actions"><a class="ui-btn ui-btn--primary" href="#x" data-go="the form for a new server">New server</a></div></div>
+  <p class="ui-small ui-muted" style="margin:0">Example data.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-labelledby="ask-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2></div><div class="ui-dialog__body"><p id="ask-p" style="margin:0"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ask-go" data-ui-close="yes"></button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id);
+// lvl: 2 failing, 1 soon, 0 well, -1 off on purpose
+const DATA = () => [
+  { k: 'svc', n: 'Checkout', by: 'Shop team', lvl: 2, st: 'Failing', f: '4.2% errors', s: 'Since release 241 at 2:05 pm', a: 'Roll back', ask: ['Roll back Checkout to release 240?', 'It takes about 2 minutes. The new address check goes away. Orders stay.'], busy: 'Rolling back', ok: { lvl: 0, st: 'Well', f: '0.3% errors', s: 'Back on release 240', a: '' } },
+  { k: 'svc', n: 'Orders API', by: 'Shop team', lvl: 0, st: 'Well', f: '0.1% errors', s: '180 ms, 640 requests a minute' },
+  { k: 'svc', n: 'Product search', by: 'Shop team', lvl: 0, st: 'Well', f: '0.0% errors', s: '95 ms, 210 requests a minute', life: 'Trial' },
+  { k: 'svc', n: 'Order emails', by: 'Customer service', lvl: 0, st: 'Well', f: '0.2% errors', s: '38 emails a minute', life: 'Ends 31 March' },
+  { k: 'srv', n: 'web-2', by: 'Sydney', lvl: 1, st: 'Memory low', f: '94% memory', s: 'Climbing since 2:05 pm', a: 'Restart', ask: ['Restart web-2?', 'It is off for about 40 seconds. web-1 serves the shop meanwhile.'], busy: 'Restarting', ok: { lvl: 0, st: 'Running', f: '31% memory', s: 'Restarted just now', a: '' } },
+  { k: 'srv', n: 'database-1', by: 'Sydney', lvl: 0, st: 'Running', f: '58% memory', s: '71% of the disk used' },
+  { k: 'srv', n: 'web-1', by: 'Sydney', lvl: 0, st: 'Running', f: '47% memory', s: '61% of the disk used' },
+  { k: 'srv', n: 'export-nightly', by: 'Frankfurt', lvl: -1, st: 'Asleep', f: 'Off', s: 'Wakes at 1:00 am', a: 'Start now', busy: 'Starting', ok: { lvl: 0, st: 'Running', f: '12% memory', s: 'Started just now', a: 'Stop' }, back: { lvl: -1, st: 'Asleep', f: 'Off', s: 'Wakes at 1:00 am', a: 'Start now' } }];
+let all = [], loading = false;
+const badge = (x) => '<span class="ui-badge' + (x.wait ? '' : x.lvl === 2 ? ' ui-badge--bad' : x.lvl === 1 ? ' ui-badge--warn' : '') + '">' + (x.wait ? x.busy : x.st) + '</span>';
+const card = (x) => '<li class="st' + (x.lvl === 2 && !x.wait ? ' is-bad' : '') + '" data-n="' + x.n + '"><div class="st__top"><h3>' + '<a class="ui-link ui-link--quiet" href="#x" data-go="the page of ' + x.n + '">' + x.n + '</a>' + '</h3>' + badge(x) + '</div><p class="ui-small ui-muted">' + x.by + (x.life ? ', <b>' + x.life + '</b>' : '') + '</p><p class="st__fig">' + x.f + '</p><p class="ui-small ui-muted">' + x.s + '</p>' + (x.a ? '<div class="st__foot"><button class="ui-btn ui-btn--sm" data-act="' + x.n + '"' + (x.wait ? ' aria-busy="true"' : '') + '>' + x.a + '</button></div>' : '') + '</li>';
+const skel = '<li class="st" aria-hidden="true"><span class="ui-skel" style="width:50%"></span><span class="ui-skel" style="width:30%"></span><span class="ui-skel" style="width:70%;margin-top:16px"></span></li>';
+function head() {
+  const bad = all.filter((x) => x.lvl === 2), low = all.filter((x) => x.lvl === 1); $('none').hidden = all.length > 0 || loading; $('svc-s').hidden = $('srv-s').hidden = !all.length && !loading;
+  const old = !$('old').hidden; $('h').textContent = old ? bad[0].n + ' was failing 12 minutes ago' : loading ? 'Services and servers' : !all.length ? 'Servers' : bad.length ? bad[0].n + ' is failing' : low.length ? low[0].n + ' needs a look' : 'Everything is running';
+  $('lead').textContent = loading ? 'Checking' : !all.length ? '' : bad.length && low.length ? low[0].n + ' needs a look. The other ' + (all.length - 2) + ' are fine.' : bad.length || low.length ? 'The other ' + (all.length - 1) + ' are fine.' : 'Checked 20 seconds ago.';
+}
+function paint() { for (const k of ['svc', 'srv']) $(k).innerHTML = loading ? skel.repeat(4) : all.filter((x) => x.k === k).sort((a, b) => b.lvl - a.lvl).map(card).join(''); head(); }
+const el = (x) => document.querySelector('[data-n="' + x.n + '"]');
+function swap(x, focus) { el(x).outerHTML = card(x); if (focus) (el(x).querySelector('button') || el(x).querySelector('a') || $('h')).focus(); }   // a card keeps its place until the page is opened again
+function run(x) { if (x.a === 'Stop') { Object.assign(x, x.back); swap(x, true); head(); return; } x.wait = true; swap(x, true); setTimeout(() => { const had = document.activeElement?.dataset?.act === x.n; x.wait = false; Object.assign(x, x.ok); swap(x, had); head(); ui.say(x.n + ': ' + x.st); }, 2600); }
+let cur = null;
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b || b.getAttribute('aria-busy')) return; cur = all.find((x) => x.n === b.dataset.act); if (!cur.ask) return run(cur); $('ask-t').textContent = cur.ask[0]; $('ask-p').textContent = cur.ask[1]; $('ask-go').textContent = cur.a; ui.open('ask', b); });
+$('ask').addEventListener('close', () => { if ($('ask').returnValue === 'yes') run(cur); $('ask').returnValue = ''; });
+$('retry').onclick = () => { $('retry').setAttribute('aria-busy', 'true'); setTimeout(() => { $('retry').removeAttribute('aria-busy'); $('old').hidden = true; head(); $('h').focus(); ui.toast('Figures are fresh again'); }, 900); };
+document.addEventListener('ui:state', () => { const s = ui.state; loading = s === 'loading'; $('old').hidden = s !== 'old-figures'; all = s === 'empty' || loading ? [] : DATA(); if (s === 'all-well') all.forEach((x) => x.lvl > 0 && Object.assign(x, x.ok, { s: x.k === 'svc' ? '240 ms, 410 requests a minute' : '61% of the disk used' })); paint(); });
+
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); ui.toast('This opens ' + a.dataset.go); } });   // the other pages are not part of this demo
+</script>
+</body>
+</html>

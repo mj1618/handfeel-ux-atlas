@@ -67,10 +67,11 @@ Eight shades still fit in a row; the name of the undertone moves above it. The f
 
 ## The same job elsewhere
 
-- phone: The camera shows two shades on your own face.
+- phone: The camera shows two shades on your own face. See [Shade compare](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-try-on/shade-compare.md) in Virtual try-on and saved sizes: The same face up to four times, each in another lipstick, foundation or hair colour.
 - kiosk: In the shop the wall lies on the counter, next to real testers.
 
 ## Also consider
 
+- [Shade compare](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-try-on/shade-compare.md) in Virtual try-on and saved sizes: The same face up to four times, each in another lipstick, foundation or hair colour.
 - [Size buttons and colour swatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/size-buttons-and-swatches.md) in Size, colour and option pickers: One button per size and one dot per colour, all in view; sold-out ones are crossed out.
 - [Skincare shop with routine builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/beauty-furniture-and-flower-shops/skincare-routine-builder.md): Three words in one sentence set your skin. Morning and evening steps change at once.

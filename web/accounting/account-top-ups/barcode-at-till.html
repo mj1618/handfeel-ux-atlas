@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barcode at the till</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 920px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) 72px; box-sizing: border-box; }
+main > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; margin-top: var(--sp-6); }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.big { font-size: 44px; line-height: 52px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.say { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.warn { color: var(--warn); } .bad { color: var(--bad); }
+.foot { margin-top: var(--sp-8); }
+.done { display: grid; gap: var(--sp-3); justify-items: start; max-width: 520px; } .done > .ui-icon { width: 32px; height: 32px; color: var(--good); }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) 72px; } .two { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.code { max-width: 460px; margin: var(--sp-5) auto 0; padding: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); display: grid; gap: var(--sp-4); text-align: center; }
+.bars { display: block; width: 100%; height: 132px; } .paper { padding: 16px; border-radius: var(--r-md); background: oklch(1 0 0); color: oklch(0 0 0); } .paper p { margin-top: 8px; font: 500 16px/22px var(--font-mono); letter-spacing: .04em; overflow-wrap: anywhere; }
+.top { text-align: center; } .pick { max-width: 460px; margin: var(--sp-5) auto 0; } .quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); }
+.shops { max-width: 460px; margin: var(--sp-6) auto 0; } .try { text-align: center; margin-top: var(--sp-5); }
+</style>
+</head>
+<body>
+<main><header class="top"><h1 class="h1">Add cash at a shop</h1><p class="quiet" id="bal">Balance $12.40</p></header>
+  <div class="pick"><div class="quick ui-segment" role="group" aria-label="Amount" id="quick" style="display:grid"><button data-value="20" aria-pressed="false">$20</button><button data-value="50" aria-pressed="true">$50</button><button data-value="100" aria-pressed="false">$100</button><button data-value="200" aria-pressed="false">$200</button></div></div>
+  <section class="code" id="code" aria-live="polite"></section>
+  <section class="shops" id="shops"><h2 class="h2">Close to you</h2><ul class="ui-list ui-list--flush"><li><div class="ui-list__row"><span class="ui-two ui-two--wrap"><span>Cornerstone Supermarket</span><small>12 Marlow Road, open until 9 pm</small></span><span class="ui-list__end">240 m</span></div></li><li><div class="ui-list__row"><span class="ui-two ui-two--wrap"><span>Day and Night Pharmacy</span><small>3 Station Street, always open</small></span><span class="ui-list__end">600 m</span></div></li></ul></section>
+  <p class="try" id="try"><button class="ui-btn ui-btn--link" id="scan">Try it: the cashier scans the code</button></p></main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), M = ui.money, D = ui.date, st = ui.state;
+const M0 = (n) => M(n).replace('.00', ''), cents = (n) => Math.round(n * 100) / 100;
+const amount = (t) => { const s = String(t).replace(/[$,\s]/g, ''); return /^\d+(\.\d{1,2})?$/.test(s) ? Number(s) : null; };
+const day = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+/* words change only when they are different: a button redrawn between press and release loses its click */
+const put = (id, t) => { const e = $(id); if (e.textContent !== t) e.textContent = t; };
+const fault = (id, t) => { $(`${id}-e`).hidden = !t; $(`${id}-e`).textContent = t || ''; if (t) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid'); return !t; };
+/* the two accounts */
+const BALANCE = 12.4, CARD = { owed: 1240, min: 37.2, rate: .199, due: D.fromIso('2027-01-14'), bank: 2418.6 };
+/* what is left grows by a twelfth of the yearly rate each month; the smallest payment is 3 percent, at least $25 */
+function payoff(pay, falling) { let left = CARD.owed, months = 0, cost = 0; while (left > .005 && months < 600) { if (months) { const i = left * CARD.rate / 12; left += i; cost += i; } left -= Math.min(left, falling ? Math.max(25, left * .03) : pay); months++; } return { months, cost: cents(cost) }; }
+const long = (m) => { if (m < 24) return `${m} month${m === 1 ? '' : 's'}`; const y = Math.round(m / 12); return `about ${y} years`; };
+const nextInterest = (pay) => cents(Math.max(0, CARD.owed - pay) * CARD.rate / 12);
+/* ---- this option ---- */
+/* interleaved 2 of 5: pairs of digits, one drawn in the bars, the other in the gaps */
+const T = ['nnwwn', 'wnnnw', 'nwnnw', 'wwnnn', 'nnwnw', 'wnwnn', 'nwwnn', 'nnnww', 'wnnwn', 'nwnwn'];
+function bars(n) { let x = 0, out = ''; const w = (c) => c === 'w' ? 3 : 1, bar = (s) => { out += `<rect x="${x}" width="${s}" height="60"/>`; x += s; }; bar(1); x++; bar(1); x++; for (let i = 0; i < n.length; i += 2) { const a = T[n[i]], b = T[n[i + 1]]; for (let k = 0; k < 5; k++) { bar(w(a[k])); x += w(b[k]); } } bar(3); x++; bar(1); return `<svg class="bars" viewBox="0 0 ${x} 60" preserveAspectRatio="none" fill="currentColor" shape-rendering="crispEdges" role="img" aria-label="Barcode ${n}">${out}</svg>`; }
+let sum = 50, serial = 0, left = 900, mode = st === 'expired' ? 'old' : st === 'added' ? 'done' : 'on', timer;
+const number = () => String(604417720000 + serial * 7919 + sum * 13).padEnd(16, '3308');
+const mmss = () => `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+function draw(focus) { clearInterval(timer); $('bal').textContent = `Balance ${M(mode === 'done' ? BALANCE + sum : BALANCE)}`; $('try').hidden = mode !== 'on'; $('shops').hidden = mode === 'done'; $('quick').hidden = mode === 'done'; $('quick').style.display = mode === 'done' ? 'none' : 'grid';
+  $('code').innerHTML = mode === 'done' ? `<div style="color:var(--good);display:grid;justify-items:center">${ui.icon('check-circle')}</div><h2 class="say" tabindex="-1">${M(sum)} added</h2><p>Your balance is ${M(BALANCE + sum)}. Keep the shop’s receipt until you have checked it.</p><button class="ui-btn" id="again">Add more cash</button>` : mode === 'old' ? `<h2 class="say" tabindex="-1">This barcode has run out</h2><p>If you have paid already, the money still arrives. If not, take a new code.</p><button class="ui-btn ui-btn--primary ui-btn--lg" id="fresh">New barcode for ${M0(sum)}</button>` : `<h2 class="say" tabindex="-1">Hand over ${M(sum + 1)}</h2><div class="paper">${bars(number())}<p>${number().match(/.{4}/g).join(' ')}</p></div><p class="quiet">${M(sum)} for you and $1.00 for the shop.<br>Works for <span class="ui-num" id="left" role="timer" aria-live="off">${mmss()}</span> more</p>`;
+  if (focus) { $('code').querySelector('h2').focus(); ui.settle($('code')); }
+  if (mode === 'on') timer = setInterval(() => { left--; if (left <= 0) { mode = 'old'; draw(true); } else { $('left').textContent = mmss(); $('left').classList.toggle('warn', left < 60); } }, 1000); }
+$('quick').addEventListener('ui:change', (e) => { sum = Number(e.detail.value); serial++; left = 900; mode = 'on'; draw(); });
+document.addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (id === 'fresh' || id === 'again') { serial++; left = 900; mode = 'on'; draw(true); } if (id === 'scan') { mode = 'done'; draw(true); } });
+if (st === 'last-minute') left = 48; draw();
+</script>
+</body>
+</html>

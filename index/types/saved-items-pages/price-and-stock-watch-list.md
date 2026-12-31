@@ -91,6 +91,7 @@ Each row becomes a block: picture, name and stock, price now and the difference,
 - [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
 - Alternative to [Back in stock alert](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/tell-me-when-back.md) in Stock and delivery date messages: Sold out turns the buy button into a request for one email about this version.
 - Alternative to [Save for later in the cart](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/save-for-later.md) in Gifts, tips and other basket choices: Put a line below the cart. It stays there, out of the total, until you want it.
+- Alternative to [Price history chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/price-history-chart.md) in Price history and price advice: A line shows what it cost over a year, with the lowest price marked and an alert below.
 
 ## Tested by agents, not by people
 

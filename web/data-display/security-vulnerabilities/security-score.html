@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security score</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, figure { margin: 0; } .ui-page { margin-inline: auto; }
+  .ui-page { gap: 28px; max-width: 900px; } .top { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; align-items: center; } .dial { position: relative; } .dial svg { display: block; width: 100%; } .dial .bg { stroke: var(--surface-2); } .dial .fg { stroke: var(--text); transition: stroke-dasharray var(--dur-3) var(--ease-out); } .dial.is-low .fg { stroke: var(--bad); } .dial.is-full .fg { stroke: var(--good); } .dial p { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; } .dial b { font-size: 52px; line-height: 56px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } h1 { font-size: var(--fs-24); line-height: 32px; text-wrap: balance; }
+  .acts { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .acts > li { border-bottom: 1px solid var(--line); } .a { display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 0; } .pts { font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .t { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .t:hover b { text-decoration: underline; } .t b { font-weight: var(--fw-medium); } .done .pts, .skip .pts { color: var(--text-muted); font-weight: var(--fw-regular); } .in { padding: 0 0 16px 76px; display: grid; gap: 10px; } .in .ui-btn { justify-self: start; } h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: 8px; }
+  @media (max-width: 640px) { .top { grid-template-columns: 128px minmax(0, 1fr); gap: 16px; } .dial b { font-size: 36px; line-height: 40px; } h1 { font-size: var(--fs-20); line-height: 28px; } .a { grid-template-columns: 44px minmax(0, 1fr); gap: 6px 12px; } .a > .ui-btn, .a > .st { grid-column: 2; justify-self: start; } .in { padding-left: 56px; } .t { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><div class="dial" id="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52" fill="none" stroke-width="9"/><circle class="fg" id="arc" cx="60" cy="60" r="52" fill="none" stroke-width="9" stroke-linecap="round" pathLength="100" transform="rotate(-90 60 60)"/></svg><p><b id="n"></b><span class="ui-small ui-muted">of 100</span></p></div><div class="ui-stack ui-stack--sm"><h1 id="h" aria-live="polite"></h1><p class="ui-muted" id="sub"></p></div></header>
+  <section><h2 id="lh">What raises it most</h2><ul class="acts" id="list"></ul></section>
+  <p class="ui-small ui-muted">Example data. The score and its points are invented.</p>
+</main>
+<div class="ui-menu" id="skip" popover><div class="ui-menu__label">Leave it out, because</div><button class="ui-menu__item"><span>Another product does this</span></button><button class="ui-menu__item"><span>We accept the risk</span></button></div>
+<script>
+  const $ = (id) => document.getElementById(id); let A, open = '', state = 'default', cur = '';
+  const LIST = () => [
+    { id: 'two', p: 11, t: 'Turn on the second sign-in step for 6 people', w: 'They can open Staff admin with a password alone. Malik Osei and 5 others are asked to set it up at their next sign-in.', b: 'Ask all 6' },
+    { id: 'http', p: 8, t: 'Update httpline in 3 systems', w: 'It fixes 5 weak spots. One of them is used in attacks now.', b: 'Update' },
+    { id: 'keys', p: 4, t: 'Remove 3 access keys nobody uses', w: 'Last used in March, June and July. If one is needed again, a new one takes a minute.', b: 'Remove 3 keys' },
+    { id: 'leave', p: 3, t: 'Close the account of somebody who left', w: 'Rosa Lindqvist left on 30 November. Her account still opens Reports.', b: 'Close account' },
+    { id: 'copy', p: 2, t: 'Test that a backup can be restored', w: 'The last test was 7 months ago. It takes about 20 minutes on a copy and touches nothing live.', b: 'Start test' }];
+  const DONE = [['Every page is sent encrypted', 20], ['Backups are made every night', 16], ['Sign-ins are recorded', 14], ['The database cannot be reached from outside', 22]];
+  const score = () => 72 + A.filter((x) => x.st === 'done').reduce((s, x) => s + x.p, 0);
+  function summary() { const s = score(), left = A.filter((x) => !x.st), l = left.reduce((q, x) => q + x.p, 0); $('n').textContent = s; $('arc').style.strokeDasharray = `${s} 100`; $('dial').className = `dial${state === 'score-dropped' ? ' is-low' : s === 100 ? ' is-full' : ''}`; const doneN = A.filter((x) => x.st === 'done').length;
+    $('h').textContent = state === 'score-dropped' ? '11 points lost since Friday' : s === 100 ? 'Everything we check is in place' : !left.length ? 'Nothing left to do' : `${left.length} step${left.length > 1 ? 's' : ''} to ${s + l}`; $('sub').textContent = state === 'score-dropped' ? '6 new people joined without the second sign-in step.' : doneN ? `Up from 72 this morning` : left.length ? 'It was 66 a month ago. The first step alone gives 11 points.' : 'Steps you left out give no points.'; }
+  function draw() { const rows = [...A].sort((a, b) => !!a.st - !!b.st || b.p - a.p); $('list').innerHTML = rows.map((x) => `<li class="${x.st === 'done' ? 'done' : x.st ? 'skip' : ''}"><div class="a"><span class="pts">${x.st === 'done' ? '' : '+'}${x.p}</span><button class="t" data-t="${x.id}" aria-expanded="${open === x.id}" aria-controls="i${x.id}"><b>${x.t}</b></button>${x.st === 'done' ? `<span class="ui-status ui-status--done st">Done</span>` : x.st ? `<button class="ui-btn ui-btn--sm" data-back="${x.id}">Bring back</button>` : `<button class="ui-btn${x === rows[0] ? ' ui-btn--primary' : ''}" data-b="${x.id}">${x.b}</button>`}</div><div class="in" id="i${x.id}"${open === x.id ? '' : ' hidden'}><p>${x.w}</p>${x.st ? (x.st === 'done' ? '' : `<p class="ui-muted">Left out: ${x.st.toLowerCase()}</p>`) : `<button class="ui-btn ui-btn--sm" data-ui-menu="skip" data-s="${x.id}">Leave this out</button>`}</div></li>`).join('') + (state === 'all-done' ? DONE.map(([t, p]) => `<li class="done"><div class="a"><span class="pts">${p}</span><span>${t}</span><span class="ui-status ui-status--done st">Done</span></div></li>`).join('') : ''); $('lh').textContent = A.some((x) => !x.st) ? 'What raises it most' : 'What it is made of'; summary(); }
+  $('list').onclick = (e) => { const t = e.target.closest('[data-t]'), b = e.target.closest('[data-b]'), k = e.target.closest('[data-back]'), s = e.target.closest('[data-s]'); if (s) cur = s.dataset.s; if (t) { open = open === t.dataset.t ? '' : t.dataset.t; draw(); $('list').querySelector(`[data-t="${t.dataset.t}"]`).focus(); }
+    if (k) { A.find((x) => x.id === k.dataset.back).st = ''; draw(); $('list').querySelector(`[data-t="${k.dataset.back}"]`).focus(); }
+    if (b) { const x = A.find((y) => y.id === b.dataset.b); b.setAttribute('aria-busy', 'true'); setTimeout(() => { x.st = 'done'; const was = state; if (state === 'score-dropped' && x.id === 'two') state = 'default'; draw(); ui.settle($('list')); $('list').querySelector(`[data-t="${x.id}"]`).focus({ preventScroll: true }); ui.toast(`${x.p} points added`, { action: 'Undo', onAction() { x.st = ''; state = was; draw(); } }); }, 900); } };
+  $('skip').onclick = (e) => { const b = e.target.closest('.ui-menu__item'); if (!b) return; ui.hide($('skip')); const x = A.find((y) => y.id === cur); x.st = b.textContent.trim(); draw(); $('list').querySelector(`[data-t="${x.id}"]`).focus(); ui.toast('Left out. It gives no points.', { action: 'Undo', onAction() { x.st = ''; draw(); } }); };
+  document.addEventListener('ui:state', () => { state = ui.state; A = LIST(); open = state === 'why-open' ? 'http' : ''; if (state === 'all-done') A.forEach((x) => { x.st = 'done'; }); draw(); });
+</script>
+</body>
+</html>

@@ -78,4 +78,5 @@ Same table with 44 px fields. The rest bar keeps time and buttons and drops the 
 
 - [Workout with one exercise at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/one-exercise-at-a-time.md): The current set fills the screen; one big button, then the rest counts down.
 - [Food diary](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/food-diary.md) in Food, mood and health diaries: Calories left stand at the top; each meal lists its foods and has its own Add food.
+- Alternative to [Summary after each session](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review/session-summary.md) in Year in review: Right after you finish: the main figure, one thing worth knowing, how it felt, and Save.
 - Alternative to [Exercise plan builder for home](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/exercise-prescription.md): Press pictures to add exercises, set the amounts, and send the plan to the patient.

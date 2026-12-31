@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metric definition popover</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { padding-block: var(--sp-8); }
+  .what { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 0; margin: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: var(--r-sm); }
+  .what .ui-icon { flex: none; color: var(--text-muted); }
+  .what:hover, .what[aria-expanded="true"] { color: var(--accent); } .what:is(:hover, [aria-expanded="true"]) .ui-icon { color: var(--accent); }
+  .is-num .what { padding-right: 0; }
+  .what.is-new .ui-icon { color: var(--warn); }
+  #note { width: min(380px, calc(100vw - 32px)); padding: var(--sp-5); }
+  #note h2 { margin: 0 0 var(--sp-1); font-size: var(--fs-16); line-height: var(--lh-16); }
+  #note p { margin: 0; } #note .ui-totals { margin: var(--sp-4) 0; } #note .out { margin-bottom: var(--sp-4); }
+  #note .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-1) var(--sp-4); padding-top: var(--sp-3); border-top: 1px solid var(--line); }
+  #note .foot { align-items: center; } #note .foot a { padding-block: 4px; }
+  #note .ui-alert { margin-top: var(--sp-3); }
+  #note:focus { outline: none; } #note:focus-visible { outline: none; }
+  .by { margin-top: var(--sp-4); }
+  @media (max-width: 639px) { .what { min-height: 44px; } #note { width: 100%; } .wrap { padding-block: var(--sp-5); } }
+</style>
+</head>
+<body>
+<main class="ui-page wrap" style="max-width: 1120px; margin-inline: auto">
+  <div class="ui-spread"><h1 class="ui-title">Sales</h1><span class="ui-muted">1 to 27 December 2026</span></div>
+  <dl class="ui-stats" id="figs"></dl>
+  <div class="ui-tablewrap ui-tablewrap--scroll by" tabindex="0" role="region" aria-label="Sales by channel">
+    <table class="ui-table">
+      <thead><tr><th class="is-pin">Channel</th><th class="is-num"><button type="button" class="what" data-m="net">Net sales</button></th><th class="is-num"><button type="button" class="what" data-m="orders">Orders</button></th><th class="is-num"><button type="button" class="what" data-m="average">Average order</button></th></tr></thead>
+      <tbody>
+        <tr><td class="is-pin">Online shop</td><td class="is-num">61,940.00</td><td class="is-num">742</td><td class="is-num">83.48</td></tr>
+        <tr><td class="is-pin">Marketplace</td><td class="is-num">17,806.00</td><td class="is-num">214</td><td class="is-num">83.21</td></tr>
+        <tr><td class="is-pin">Store pick-up</td><td class="is-num">9,414.00</td><td class="is-num">84</td><td class="is-num">112.07</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="note" popover aria-labelledby="note-t" autofocus tabindex="-1"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], e = ui.escape;
+const M = {
+  net: { name: 'Net sales', value: '$89,160.00', vs: '$81,430.00 last year', is: 'What customers paid for goods, after discounts and returns.', sum: [['Gross sales', '96,480.00'], ['Discounts', '−4,212.00'], ['Returns', '−3,108.00']], end: '$89,160.00', out: 'Leaves out tax and shipping.', from: 'Shop orders, 9:02 am today', more: 1 },
+  orders: { name: 'Orders', value: '1,040', vs: '968 last year', is: 'Orders that were paid for in this period.', sum: [['Orders placed', '1,071'], ['Never paid', '−22'], ['Cancelled before sending', '−9']], end: '1,040', out: 'An order sent back later still counts.', from: 'Shop orders, 9:02 am today', more: 1 },
+  conv: { name: 'Conversion rate', value: '2.72%', vs: '2.61% last year', is: 'Out of 100 visits to the shop, how many end with an order.', sum: [['Orders', '1,040'], ['Visits', '÷ 38,200']], end: '2.72%', out: 'Leaves out people who refuse cookies, so the real rate is a little lower.', from: 'Website visits, 5:30 am today', more: 1 },
+  back: { name: 'Returning customers', value: '31.0%', vs: '28.4% last year', is: 'Customers of this period who had bought from us before.', sum: [['Bought before', '288'], ['All customers', '÷ 930']], end: '31.0%', out: 'Somebody who uses a new email address counts as new.', from: 'Shop orders, 9:02 am today', more: 1 },
+  average: { name: 'Average order', is: 'What one order brings in, after discounts and returns.', sum: [['Net sales', '89,160.00'], ['Orders', '÷ 1,040']], end: '$85.73', out: 'Leaves out tax and shipping.', from: 'Shop orders, 9:02 am today', more: 1 },
+  score: { name: 'Shop score', value: '74', vs: '71 last month', none: 1 },
+};
+const st = ui.state, note = document.getElementById('note');
+const shown = st === 'no-definition' ? ['net', 'orders', 'conv', 'score'] : ['net', 'orders', 'conv', 'back'];
+$('#figs').innerHTML = shown.map((k) => `<div class="ui-stat" id="s-${k}"><dt><button type="button" class="what" data-m="${k}">${M[k].name}</button></dt><dd>${M[k].value} <span class="ui-delta">${M[k].vs}</span></dd></div>`).join('');
+$$('.what').forEach((b) => { b.dataset.uiPopover = 'note'; if (b.closest('.ui-stat')) b.dataset.uiAnchor = `s-${b.dataset.m}`; b.insertAdjacentHTML('beforeend', `${ui.icon('info', 'sm')}<span class="ui-sr">, what it means${st === 'changed' && b.dataset.m === 'net' ? ', changed on 1 November' : ''}</span>`); if (st === 'changed' && b.dataset.m === 'net') b.classList.add('is-new'); });
+function fill(k) {
+  const m = M[k];
+  note.innerHTML = m.none
+    ? `<h2 id="note-t">${m.name}</h2><p>Nobody has written down how this is worked out yet. Be careful with it.</p><p style="margin-top: var(--sp-4)"><button type="button" class="ui-btn" id="ask">Ask Priya Raghunathan</button></p>`
+    : `<h2 id="note-t">${m.name}</h2><p>${m.is}</p>${st === 'changed' && k === 'net' ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Counted differently since 1 November</p><p>Returns now come off on the day they arrive. Older months were worked out again.</p></div></div>` : ''}<dl class="ui-totals">${m.sum.map((r) => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}<div class="ui-totals__sum"><dt>${m.name}</dt><dd>${m.end}</dd></div></dl><p class="out">${m.out}</p><div class="foot ui-small"><span class="ui-muted">${m.from}</span><a class="ui-link" href="#${k}">Full definition</a></div>`;
+}
+document.addEventListener('click', (ev) => { const b = ev.target.closest('.what'); if (b) fill(b.dataset.m); }, true);
+note.addEventListener('click', (ev) => { if (ev.target.id === 'ask') { ui.hide(note); ui.toast('Priya has been asked what Shop score counts'); } const a = ev.target.closest('a'); if (a) { ev.preventDefault(); ui.hide(note); ui.toast('This opens the page of the measure'); } });
+const first = { default: 'net', changed: 'net', 'no-definition': 'score' }[st];
+if (first) requestAnimationFrame(() => setTimeout(() => { fill(first); ui.show(note, $(`#figs [data-m="${first}"]`), { from: $(`#s-${first}`) }); }, 60));
+</script>
+</body>
+</html>

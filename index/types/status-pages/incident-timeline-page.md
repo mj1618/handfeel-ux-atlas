@@ -93,6 +93,7 @@ One column in this order: title, steps (only the current one keeps its words), l
 - [Maintenance page with return time](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
 - Alternative to [Alerts grouped by cause](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/grouped-by-cause.md) in Alerts and monitoring: Fourteen alerts become one problem, with its signs listed by time and the first marked.
 - Alternative to [Write a status update (editor)](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/write-an-update.md): For the team: choose the stage, adapt the ready text, and see the page as readers will.
+- Alternative to [Service overview (golden signals)](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/service-overview.md) in Servers and services: Load, errors and speed on one time line, with a mark for each change. Press a change to find it.
 
 ## Tested by agents, not by people
 

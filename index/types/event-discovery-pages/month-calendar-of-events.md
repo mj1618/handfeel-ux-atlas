@@ -93,6 +93,8 @@ The month keeps seven columns but a cell holds only the date and the number of e
 - [Month with day agenda](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/month-with-day-agenda.md) in Calendars: A small month with dots; choose a day and its events are listed beside it.
 - [Month view](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/month-at-a-glance.md) in Calendars: Four to six weeks as a grid of days, with the names of events in each day.
 - [Preferred time calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/nearest-time-calendar.md) in Booking pages and time slots: Set the time that suits you; every day shows its free time closest to it.
+- Alternative to [Theatre programme by date](https://mj1618.github.io/handfeel-ux-atlas/index/types/cinema-and-theatre-websites/theatre-programme-by-date.md) in Cinema and theatre websites: Every performance by day, with a calendar beside it that marks the days with shows; or by show.
+- Alternative to [Financial calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages/financial-calendar.md) in Investor and annual report pages: The next date is the headline, with what happens that day and one press to put it in your calendar.
 
 ## Tested by agents, not by people
 

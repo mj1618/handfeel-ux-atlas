@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk by system</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, figure { margin: 0; } .ui-page { margin-inline: auto; }
+  .ui-page { gap: 24px; max-width: 1120px; } h1 { font-size: var(--fs-24); line-height: 32px; text-wrap: balance; } .grid { width: 100%; border-collapse: separate; border-spacing: 4px; margin-inline: -4px; } .grid th { padding: 6px 10px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); text-align: center; } .grid th:first-child { text-align: left; width: 30%; } .grid tbody th { color: var(--text); font-size: var(--fs-14); } .grid td { padding: 0; width: 13%; text-align: center; } .grid td:last-child { width: 18%; padding-left: 12px; text-align: left; }
+  .c { display: grid; place-items: center; width: 100%; height: 52px; border: 0; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); font: inherit; font-size: var(--fs-16); font-variant-numeric: tabular-nums; } button.c { cursor: pointer; color: var(--text); font-weight: var(--fw-strong); } .c.Critical { background: color-mix(in oklab, var(--bad) 30%, var(--surface)); } .c.High { background: color-mix(in oklab, var(--warn) 28%, var(--surface)); } .c.Medium { background: color-mix(in oklab, var(--warn) 11%, var(--surface)); } button.c:hover { box-shadow: inset 0 0 0 1px var(--line-field); } .c[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--accent); } .c.no { background: none; box-shadow: inset 0 0 0 1px var(--line-press); font-size: var(--fs-13); }
+  .out h2 { font-size: var(--fs-16); line-height: 24px; } .lbl { display: none; }
+  @media (max-width: 640px) { .grid, .grid tbody { display: block; margin: 0; } .grid thead { display: none; } .grid tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--line); } .grid tbody th { grid-column: 1 / 4; padding: 0; } .grid tbody th:first-child { width: auto; } .grid td { width: auto; } .grid td:last-child { grid-area: 1 / 4; width: auto; padding: 0; justify-self: end; } .grid td[colspan] { grid-column: 1 / -1; } .own small { display: none; } .c { height: 56px; align-content: center; line-height: 20px; } .lbl { display: block; font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header><h1 id="h"></h1><p class="ui-muted" id="sub"></p></header>
+  <table class="grid"><thead><tr><th scope="col">System</th><th scope="col">Critical</th><th scope="col">High</th><th scope="col">Medium</th><th scope="col">Low</th><th scope="col" style="text-align:left;padding-left:12px">Looked after by</th></tr></thead><tbody id="rows"></tbody></table>
+  <section class="out ui-stack ui-stack--sm" id="out"><div class="ui-spread"><h2 id="oh" tabindex="-1" style="outline:none"></h2><button class="ui-btn" id="ask"></button></div><ul class="ui-list ui-list--flush" id="list"></ul></section>
+  <p class="ui-small ui-muted">Example data. Packages, weak spots and scores are invented.</p>
+</main>
+<script>
+  // [id, score, title, package, installed, fixed in, system, days open, attacked now, what can happen, file, reached]
+  const V = [
+    ['HV-1184', 9.8, 'A crafted request can run commands on the server', 'httpline', '4.2.1', '4.2.9', 'Checkout', 2, 1, 'Somebody without an account could take over the server that handles payments.', 'pay/request.ts', 1],
+    ['HV-1171', 9.1, 'An old sign-in token still works', 'tokenward', '3.1.0', '3.1.2', 'Staff admin', 9, 0, 'A token copied before sign-out keeps its access for good.', 'auth/session.ts', 1],
+    ['HV-1160', 8.6, 'A crafted picture can read files on the server', 'imgcast', '2.0.3', '2.1.0', 'Online shop', 16, 0, 'A customer who uploads a photo could read other files.', 'reviews/upload.ts', 1],
+    ['HV-1152', 8.1, 'Search words can reach the database', 'queryloom', '7.4.0', '7.4.6', 'Staff admin', 21, 0, 'Somebody signed in could read orders of other shops.', 'orders/search.ts', 1],
+    ['HV-1149', 7.8, 'Unpacking a file can overwrite others', 'zipfold', '1.2.7', '1.2.8', 'Reports', 24, 0, 'A prepared import file could replace files of the app.', 'imports/unpack.ts', 1],
+    ['HV-1140', 7.5, 'A very long header makes the site hang', 'httpline', '4.2.1', '4.2.9', 'Online shop', 31, 0, 'The shop could be made to stop answering.', 'server/start.ts', 1],
+    ['HV-1133', 7.2, 'Emails can be sent in our name', 'postbound', '5.5.0', '', 'Online shop', 38, 0, 'The contact form could send mail to anybody.', 'contact/send.ts', 1],
+    ['HV-1127', 6.5, 'Redirects can lead to another site', 'httpline', '4.2.1', '4.2.9', 'Online shop', 40, 0, 'A link that looks like ours could open a false page.', 'server/redirect.ts', 1],
+    ['HV-1121', 6.3, 'Big pictures use up all memory', 'imgcast', '2.0.3', '2.1.0', 'Mobile API', 44, 0, 'Uploads could slow the app down for everybody.', 'api/photo.ts', 1],
+    ['HV-1118', 5.9, 'Settings files can hide extra commands', 'ymlkeep', '0.9.2', '1.0.0', 'Reports', 52, 0, 'Only somebody who can already change our settings could use it.', 'config/load.ts', 0],
+    ['HV-1112', 5.4, 'Answers are kept too long in the cache', 'httpline', '4.2.1', '4.2.9', 'Mobile API', 58, 0, 'A shared phone could show the last person’s basket.', 'api/cache.ts', 1],
+    ['HV-1109', 5.3, 'Error messages show table names', 'queryloom', '7.4.0', '7.4.6', 'Reports', 61, 0, 'It helps somebody who is looking for a way in.', 'reports/run.ts', 1],
+    ['HV-1101', 4.8, 'Picture details are not removed', 'imgcast', '2.0.3', '2.1.0', 'Online shop', 70, 0, 'Where a customer photo was taken could be read from it.', 'reviews/upload.ts', 1],
+    ['HV-1096', 4.3, 'Settings can be read twice', 'ymlkeep', '0.9.2', '1.0.0', 'Checkout', 77, 0, 'The wrong value could win when a setting is there twice.', 'config/load.ts', 0],
+    ['HV-1090', 3.7, 'Version number is sent with each answer', 'httpline', '4.2.1', '4.2.9', 'Mobile API', 80, 0, 'It tells others which version runs.', 'server/start.ts', 1],
+    ['HV-1084', 3.1, 'Slow with very long style names', 'stylefold', '2.8.1', '2.8.3', 'Online shop', 96, 0, 'It can only slow down our own build.', 'build only', 0],
+    ['HV-1077', 2.6, 'Thumbnails keep their file name', 'imgcast', '2.0.3', '2.1.0', 'Staff admin', 104, 0, 'A file name could say more than it should.', 'media/thumb.ts', 1],
+    ['HV-1071', 2.2, 'Temporary files stay after a failed build', 'stylefold', '2.8.1', '2.8.3', 'Online shop', 118, 0, 'It can only be seen on our own build server.', 'build only', 0]
+  ].map(([id, score, title, pkg, have, fix, sys, days, live, harm, file, used]) => ({ id, score, title, pkg, have, fix, sys, days, live, harm, file, used, sev: score >= 9 ? 'Critical' : score >= 7 ? 'High' : score >= 4 ? 'Medium' : 'Low' }));
+  const SEV = ['Critical', 'High', 'Medium', 'Low'], $ = (id) => document.getElementById(id);
+  const badge = (s) => `<span class="ui-badge${s === 'Critical' ? ' ui-badge--bad' : s === 'High' ? ' ui-badge--warn' : ''}">${s}</span>`;
+  const ago = (d) => d === 1 ? '1 day' : d < 60 ? `${d} days` : `${Math.round(d / 30)} months`;
+
+  const OWN = { Checkout: ['Malik Osei', 'MO', 2], 'Staff admin': ['Imogen Kerr', 'IK', 1], 'Online shop': ['Theo Marchetti', 'TM', 4], Reports: ['', '', 0], 'Mobile API': ['Theo Marchetti', 'TM', 4], Warehouse: ['Malik Osei', 'MO', 2] };
+  let sys, sev, data, blind = false; const asked = new Set();
+  const at = (s, v) => data.filter((x) => x.sys === s && (!v || x.sev === v)), sum = (s) => at(s).reduce((q, x) => q + { Critical: 1000, High: 100, Medium: 10, Low: 1 }[x.sev] + (x.live ? 5000 : 0), 0);
+  const order = () => ['Checkout', 'Staff admin', 'Online shop', 'Reports', 'Mobile API'].sort((a, b) => sum(b) - sum(a));
+  function draw() { const o = order(), worst = o[0]; $('h').textContent = !data.length ? 'No open weak spots in 5 systems' : `${worst} needs work first`; $('sub').textContent = !data.length ? 'All scanned today at 6:10 am.' : at(worst).some((x) => x.live) ? 'One of its weak spots is used in attacks now.' : `${at(worst).length} open, the worst is ${at(worst)[0].sev.toLowerCase()}.`;
+    $('rows').innerHTML = o.map((s) => { const w = OWN[s]; return `<tr><th scope="row">${s}</th>${SEV.map((v) => { const n = at(s, v).length; return `<td>${n ? `<button class="c ${v}" aria-pressed="${s === sys && v === sev}" data-s="${s}" data-v="${v}" aria-label="${n} ${v.toLowerCase()} in ${s}">${n}<span class="lbl">${v}</span></button>` : `<span class="c">0<span class="lbl">${v}</span></span>`}</td>`; }).join('')}<td>${w[0] ? `<span class="ui-person own"><span class="ui-avatar ui-avatar--sm ui-avatar--${w[2]}">${w[1]}</span><small style="font-size:var(--fs-14)">${w[0]}</small></span>` : `<span class="ui-badge ui-badge--warn">Nobody</span>`}</td></tr>`; }).join('') + (blind ? `<tr><th scope="row">Warehouse</th><td colspan="4"><span class="c no">Not scanned, so nothing is known</span></td><td><button class="ui-btn ui-btn--sm" id="add">Scan it</button></td></tr>` : ''); list(); }
+  function list() { const l = sys ? at(sys, sev).sort((a, b) => b.live - a.live || b.score - a.score) : []; $('out').hidden = !l.length; if (!l.length) return; const w = OWN[sys], key = sys; $('oh').textContent = `${l.length} ${sev.toLowerCase()} in ${sys}`; const b = $('ask'); b.className = 'ui-btn' + (asked.has(key) ? ' ui-btn--done' : ''); b.toggleAttribute('aria-disabled', false); if (asked.has(key)) b.setAttribute('aria-disabled', 'true'); b.innerHTML = asked.has(key) ? ui.icon('check') + (w[0] && w[0] !== 'You' ? `${w[0].split(' ')[0]} was asked` : 'Taken by you') : w[0] ? `Ask ${w[0].split(' ')[0]} to fix it` : 'Take it on yourself';
+    $('list').innerHTML = l.map((x) => `<li><div class="ui-list__row"><span class="ui-two ui-two--wrap ui-list__main"><span>${x.title}</span><small>${x.harm}</small></span><span class="ui-list__end ui-small ui-num">${x.fix ? `Fixed in ${x.pkg} ${x.fix}` : 'No update yet'}</span></div></li>`).join(''); }
+  $('rows').onclick = (e) => { const b = e.target.closest('button.c'); if (e.target.closest('#add')) { const a = e.target.closest('#add'); a.setAttribute('aria-busy', 'true'); setTimeout(() => { blind = false; $('rows').lastElementChild.outerHTML = `<tr><th scope="row">Warehouse</th>${SEV.map((v) => `<td><span class="c">0<span class="lbl">${v}</span></span></td>`).join('')}<td><span class="ui-small ui-muted">Scanned just now</span></td></tr>`; ui.toast('Warehouse scanned. Nothing found.'); }, 1400); return; }
+    if (!b) return; sys = b.dataset.s; sev = b.dataset.v; $('rows').querySelectorAll('button.c').forEach((x) => x.setAttribute('aria-pressed', x === b)); list(); ui.say($('oh').textContent); if (innerWidth <= 640) $('out').scrollIntoView({ block: 'nearest' }); };
+  $('rows').onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], v = { ArrowDown: 1, ArrowUp: -1 }[e.key], b = e.target.closest('button.c'); if (!b || (!d && !v)) return; e.preventDefault(); const all = [...$('rows').querySelectorAll('button.c')]; if (d) all[all.indexOf(b) + d]?.focus(); else { const same = all.filter((x) => x.dataset.v === b.dataset.v); same[same.indexOf(b) + v]?.focus(); } };
+  $('ask').onclick = () => { if (asked.has(sys)) return; asked.add(sys); if (!OWN[sys][0]) { OWN[sys] = ['You', 'ME', 5]; draw(); $('ask').focus(); } else { list(); } ui.say($('ask').textContent); };
+  document.addEventListener('ui:state', () => { const s = ui.state; asked.clear(); OWN.Reports = ['', '', 0]; data = s === 'all-clear' ? [] : V; blind = s === 'not-scanned'; [sys, sev] = s === 'nobody-in-charge' ? ['Reports', 'High'] : ['Checkout', 'Critical']; if (!data.length) sys = ''; draw(); });
+</script>
+</body>
+</html>

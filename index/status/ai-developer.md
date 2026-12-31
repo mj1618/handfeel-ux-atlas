@@ -183,7 +183,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | AI use by person or team `usage-by-person-ai` | screen | 32 | built | `assistant-reports` | 2 of 2 | Who uses AI, for what, and what it costs |
 | Terminal in a page `web-terminal` | component | 32 | built | `browser-ide` | 3 of 3 | Type commands in the browser and read the replies |
 | Code run in an answer `code-in-answer` | component | 31 | mapped |  | 0 of 3 | See the code an AI wrote, its output and its chart in one reply |
-| Content origin details `content-origin-details` | component | 31 | mapped |  | 0 of 3 | Where a picture came from and what was changed |
+| Content origin details `content-origin-details` | component | 31 | built | `ai-content-checks` | 3 of 3 | Where a picture came from and what was changed |
 | Diagram from text `diagram-from-text` | component | 31 | built | `diagram-editors` | 1 of 4 | Write lines, get a drawing |
 | Extension marketplace `extension-marketplace` | page | 31 | reviewed | `integrations` | 1 of 5 | Find, check and add a plug-in |
 | File access permissions editor `file-access-permissions-editor` | component | 31 | mapped |  | 0 of 1 | Owner, groups and rights to a file |
@@ -206,14 +206,14 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Code problems panel `problems-panel` | component | 30 | built | `code-hints-and-errors` | 1 of 2 | All faults in one list; press one to go there |
 | Pull request list `pull-request-list` | screen | 30 | built | `pull-requests` | 2 of 2 | Which changes wait, for whom, and since when |
 | Fields and types view `schema-display` | component | 30 | built | `database-schema` | 2 of 3 | Which fields data has, of what kind, and which are needed |
-| Server page `server-details` | page | 30 | mapped |  | 0 of 2 | Load, state and actions of one machine |
-| Service overview `service-overview` | screen | 30 | mapped |  | 0 of 2 | Is one service well: load, errors, speed |
+| Server page `server-details` | page | 30 | built | `servers-and-services` | 2 of 2 | Load, state and actions of one machine |
+| Service overview `service-overview` | screen | 30 | built | `servers-and-services` | 2 of 2 | Is one service well: load, errors, speed |
 | Test question set `test-question-set` | screen | 30 | mapped |  | 0 of 3 | Keep questions with wanted answers to test against |
 | Version number label `version-label` | element | 29 | built | `about-and-version` | 1 of 1 | Say which release is running |
-| Vulnerabilities list `vulnerability-list` | screen | 29 | mapped |  | 0 of 3 | Known weak spots by danger, with the version that fixes them |
+| Vulnerabilities list `vulnerability-list` | screen | 29 | built | `security-vulnerabilities` | 4 of 4 | Known weak spots by danger, with the version that fixes them |
 | Rights picker for a key or app `access-scopes-picker` | component | 28 | reviewed | `integrations` | 1 of 4 | Give a key only what it needs |
 | Agent run replay `agent-run-replay` | component | 28 | reviewed | `agent-filmstrip-scrubber` | 0 of 2 | Watch again what an agent did, step by step |
-| AI text check `ai-content-detector` | screen | 28 | mapped |  | 0 of 3 | Estimate whether a text or picture was made by a machine |
+| AI text check `ai-content-detector` | screen | 28 | built | `ai-content-checks` | 4 of 4 | Estimate whether a text or picture was made by a machine |
 | AI interviewer `ai-interviewer` | screen | 28 | mapped |  | 0 of 3 | An AI asks, follows up and records the answers |
 | Skills for an AI `ai-skill-library` | screen | 28 | mapped |  | 0 of 3 | Reusable know-how an assistant can load when needed |
 | Assistant orb `assistant-orb` | element | 28 | reviewed | `voice-attention-ring` | 0 of 7 | Moving ball: an assistant listens, thinks or speaks. We only have it inside voice-barge-in-live |
@@ -244,7 +244,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Repository card `repository-card` | component | 28 | built | `code-package-pages` | 3 of 3 | A code project in short: language, stars, last change |
 | Database table designer `schema-designer` | screen | 28 | built | `database-schema` | 3 of 3 | Plan tables, columns and links |
 | Database diagram `schema-diagram` | screen | 28 | built | `database-schema` | 2 of 4 | How tables hang together |
-| New server `server-create` | flow | 28 | mapped |  | 0 of 3 | Region, size and system, with the price as you go |
+| New server `server-create` | flow | 28 | built | `servers-and-services` | 3 of 3 | Region, size and system, with the price as you go |
 | Bucket browser `storage-browser` | screen | 28 | built | `file-managers` | 0 of 2 | Folders of files in cloud storage, with links |
 | Sync runs `sync-run-history` | screen | 28 | reviewed | `integrations` | 1 of 2 | What came over, what failed and when it runs again |
 | Teach a task by doing it once `teach-by-showing` | flow | 28 | mapped |  | 1 of 3 | Record the steps, then let the machine repeat them |

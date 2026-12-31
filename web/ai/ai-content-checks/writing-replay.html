@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing history replay</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, figure { margin: 0; } .ui-page { margin-inline: auto; }
+  .ui-page { gap: 20px; max-width: 800px; } h1 { font-size: var(--fs-24); line-height: 32px; text-wrap: balance; } .text { display: grid; gap: 16px; align-content: start; min-height: 390px; font-size: var(--fs-16); line-height: 28px; } .text p:empty { display: none; } .paste { padding: 3px 1px; border-radius: 3px; background: color-mix(in oklab, var(--warn) 17%, var(--surface)); box-decoration-break: clone; -webkit-box-decoration-break: clone; } .caret { display: inline-block; width: 2px; height: 20px; margin: 0 -1px; background: var(--accent); vertical-align: -4px; }
+  .player { position: sticky; bottom: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; padding: 12px 0 16px; background: var(--surface); border-top: 1px solid var(--line); } .track { position: relative; display: grid; align-items: center; } .track .ui-range { width: 100%; } .marks { position: relative; height: 22px; margin-inline: 8px; } .marks button { position: absolute; bottom: 0; transform: translateX(-50%); display: inline-flex; align-items: center; min-height: 24px; padding: 0 6px; border: 0; border-radius: var(--r-sm); background: color-mix(in oklab, var(--warn) 17%, var(--surface)); color: var(--text); font: inherit; font-size: var(--fs-12); white-space: nowrap; cursor: pointer; } .marks button:hover { background: color-mix(in oklab, var(--warn) 30%, var(--surface)); } #now { min-width: 13ch; text-align: right; } .facts { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  @media (max-width: 640px) { .player { grid-template-columns: auto minmax(0, 1fr); } #now { grid-column: 1 / -1; text-align: left; } .marks { height: 44px; } .marks button { min-height: 44px; } h1 { font-size: var(--fs-20); line-height: 28px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-stack ui-stack--sm"><h1 id="h"></h1><p class="facts ui-muted" id="facts"></p></header>
+  <div class="text" id="text"></div>
+  <div class="player" id="player"><button class="ui-btn ui-btn--primary ui-btn--icon ui-btn--lg" id="play" aria-label="Play"><i data-ui-icon="play"></i></button><div class="track"><div class="marks" id="marks"></div><input class="ui-range" type="range" id="at" min="0" max="1000" value="1000" aria-label="Moment in the writing"></div><span class="ui-small ui-num" id="now"></span></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="files"></i><h3>No writing history</h3><p id="nw"></p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="ask">Ask Priya to share it</button></div></div>
+</main>
+<script>
+  const TEXT = [
+    [0, 'We moved our own packing team to standing desks in March, and two of the eleven asked for their old ones back within a week.'], [0, 'The reason was the same both times: the desk was too high.'], [0, 'So measure before you buy.'],
+    [1, 'In today’s fast-paced work environment, choosing the right standing desk is more important than ever.'], [1, 'A standing desk not only improves the look of your office, but also boosts productivity and overall well-being.'], [1, 'Moreover, it offers a versatile solution that seamlessly adapts to the needs of modern professionals.'],
+    [2, 'Stand up straight, bend your elbows to a right angle and have somebody measure from the floor to your forearm.'], [2, 'That number, minus the keyboard, is your desk height.'], [2, 'For Malik, our tallest packer, it was 118 cm, and the cheapest frame we sell stops at 115.'],
+    [3, 'Ultimately, the best desk is the one that fits your unique needs and lifestyle.'], [3, 'If you are between two sizes, take the wider frame: ours wobbles less at full height.']];
+
+  const $ = (id) => document.getElementById(id), words = (t) => t.split(/\s+/).filter(Boolean).length;
+  // one entry per piece of work: paragraph, words, minutes it took; pause = minutes away before it
+  const para = (p) => TEXT.filter((t) => t[0] === p).map((t) => t[1]).join(' '), Q = para(3).split('. If ');
+  const PART = [{ p: 0, t: para(0), m: 14 }, { p: 1, t: para(1), paste: 1 }, { p: 2, t: para(2), m: 21, pause: 1 }, { p: 3, t: Q[0] + '.', paste: 1 }, { p: 3, t: ' If ' + Q[1], m: 6 }], TYPED = [{ p: 0, t: para(0), m: 14 }, { p: 2, t: para(2), m: 21, pause: 1 }, { p: 3, t: 'If ' + Q[1], m: 6 }];
+  let ops = PART, total = 1, pos = 1, raf = 0, last = 0;
+  function load(o) { ops = o; let x = 0; ops.forEach((q) => { q.a = x; x += q.paste ? .6 : q.m; q.b = x; }); total = x; const paste = ops.filter((q) => q.paste), pw = paste.reduce((s, q) => s + words(q.t), 0), all = ops.reduce((s, q) => s + words(q.t), 0), min = ops.reduce((s, q) => s + (q.m || 0), 0);
+    $('h').textContent = paste.length ? `${pw} of ${all} words were pasted, the rest was typed` : `All ${all} words were typed`; $('facts').innerHTML = `<span>By Priya Raghunathan</span><span>${min} minutes of writing on 2 days</span>`;
+    $('marks').hidden = !paste.length; $('marks').innerHTML = paste.map((q) => `<button data-at="${q.b / total}" style="left:${q.b / total * 100}%">${words(q.t)} words pasted</button>`).join(''); }
+  function draw() { const t = pos * total, out = ['', '', '', '']; let lastP = 0, mins = 0, on = null; for (const q of ops) { if (t < q.a || (t === q.a && t < total && q.a > 0)) break; const done = Math.min(1, (t - q.a) / (q.b - q.a)); on = q; lastP = q.p; mins += (q.m || 0) * done; out[q.p] += q.paste ? `<span class="paste">${q.t}</span>` : q.t.slice(0, Math.round(q.t.length * done)); }
+    if (pos < 1) out[lastP] += '<span class="caret"></span>'; $('text').innerHTML = out.map((x) => `<p>${x}</p>`).join(''); const day = ops.indexOf(on) >= ops.findIndex((q) => q.pause) ? '4 Dec' : '3 Dec'; const start = day === '3 Dec' ? 9 * 60 + 12 : 14 * 60 + 5 - 14, m = Math.round(start + mins), h = Math.floor(m / 60); $('now').textContent = `${day}, ${h > 12 ? h - 12 : h}:${String(m % 60).padStart(2, '0')} ${h > 11 ? 'pm' : 'am'}`; $('at').setAttribute('aria-valuetext', $('now').textContent); }
+  const set = (p, from) => { pos = Math.max(0, Math.min(1, p)); if (from !== 'range') { $('at').value = pos * 1000; $('at').dispatchEvent(new Event('input', { bubbles: true })); } draw(); };
+  function stop() { cancelAnimationFrame(raf); raf = 0; $('play').innerHTML = ui.icon('play'); $('play').setAttribute('aria-label', 'Play'); }
+  function tick(t) { const d = last ? t - last : 0; last = t; set(pos + d / 14000); if (pos >= 1) stop(); else raf = requestAnimationFrame(tick); }
+  $('play').onclick = () => { if (raf) return stop(); if (pos >= 1) set(0); last = 0; $('play').innerHTML = ui.icon('pause'); $('play').setAttribute('aria-label', 'Pause'); raf = requestAnimationFrame(tick); };
+  $('at').addEventListener('input', (e) => { if (!e.isTrusted) return; if (raf) stop(); set($('at').value / 1000, 'range'); });
+  $('marks').onclick = (e) => { const b = e.target.closest('button'); if (b) { stop(); set(+b.dataset.at); } };
+  $('ask').onclick = (e) => { e.target.className = 'ui-btn ui-btn--done'; e.target.setAttribute('aria-disabled', 'true'); e.target.innerHTML = ui.icon('check') + 'Priya was asked'; };
+  document.addEventListener('ui:state', () => { const s = ui.state, none = s === 'came-as-a-file' || s === 'not-shared'; stop(); load(s === 'all-typed' ? TYPED : PART); set(s === 'in-the-middle' ? .5 : 1); ['text', 'player', 'facts'].forEach((i) => { $(i).hidden = none; }); $('none').hidden = !none; if (none) { $('h').textContent = 'How to choose a standing desk'; $('nw').textContent = s === 'not-shared' ? 'Priya has a history of this text but has not shared it. Only she can.' : 'The text came as a finished file, so nobody recorded how it was written.'; $('ask').textContent = s === 'not-shared' ? 'Ask Priya to share it' : 'Ask Priya how she wrote it'; $('ask').className = 'ui-btn ui-btn--primary'; } });
+</script>
+</body>
+</html>

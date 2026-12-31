@@ -84,3 +84,5 @@ Same corner, same order, 44 px. Plus and minus may go when space is short, but k
 
 - [Location card with directions](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/one-place.md) in Maps and locations: Address, opening hours and the way in as text, with one place on a map beside it.
 - [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md): Let people see what they can do with something, and do it.
+- Alternative to [Map style picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/map-style-picker.md) in Map layers and map styles: A button opens small pictures of this place: streets, satellite, terrain or plain.
+- Alternative to [Map layers panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/map-layers-panel.md) in Map layers and map styles: A list with a tick for each kind of thing. Its sign in the list is its sign on the map.

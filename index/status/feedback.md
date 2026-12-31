@@ -132,7 +132,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Streak `streak` | component | 32 | built | `badges-and-streaks` | 2 of 6 | Days in a row, and how to keep it going |
 | Mute an alert `mute-alert` | component | 31 | reviewed | `alert-watch` `notification-centres-on-panel` | 1 of 7 | Quiets one alert for a time, with a reason |
 | Used elsewhere warning `where-used` | component | 31 | mapped |  | 1 of 2 | What else depends on this before you change it |
-| Year in review `year-in-review` | flow | 31 | mapped, brief ready |  | 0 of 7 | A playful look back at your own numbers |
+| Year in review `year-in-review` | flow | 31 | built | `year-in-review` | 4 of 7 | A playful look back at your own numbers |
 | Crash report prompt `crash-report` | component | 30 | mapped |  | 0 of 3 | Asks to send details after a crash |
 | First sync `first-sync` | screen | 30 | reviewed | `empty-states` | 1 of 3 | Gets everything from a connected account for the first time |
 | Shimmering loading words `loading-text` | element | 30 | built | `ai-answers` | 1 of 3 | Words with moving light say what is going on |

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared from another app: choose where it goes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the other program: a window drawn with quiet parts, so what is ours stands out */
+  body { background: var(--bg); }
+  .stage { padding: var(--sp-6); }
+  .win { position: relative; display: flex; flex-direction: column; max-width: 1080px; height: 712px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .win__bar { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-4); background: var(--surface-2); border-bottom: 1px solid var(--line); min-width: 0; }
+  .win__bar .ui-icon { color: var(--text-muted); flex: none; }
+  .win__addr { flex: 1; min-width: 0; padding: 6px var(--sp-3); border-radius: 99px; background: var(--surface); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .win__page { flex: 1; min-height: 0; overflow: auto; }
+  @media (max-width: 640px) { .stage { padding: 0; } .win { height: 100dvh; min-height: 560px; border: 0; border-radius: 0; } .win__bar { padding-inline: var(--sp-3); } .win__bar > .only-wide { display: none; } }
+  .roll { padding: var(--sp-5); display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--sp-2); }
+  .photo { position: relative; aspect-ratio: 1; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); display: grid; place-items: center; overflow: hidden; } .photo svg:not(.ui-icon) { width: 100%; height: 100%; } .photo .ui-icon { position: absolute; right: 8px; bottom: 8px; padding: 3px; border-radius: 50%; background: var(--text); color: var(--surface); width: 14px; height: 14px; }
+  .veil { position: absolute; inset: 0; background: var(--scrim); display: grid; place-items: center; }
+  .sheet { display: flex; flex-direction: column; width: 440px; max-width: calc(100% - 32px); height: 620px; max-height: calc(100% - 48px); box-sizing: border-box; background: var(--surface-float); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); overflow: hidden; }
+  #sent { height: auto; }
+  .sheet__head { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-4) var(--sp-3) var(--sp-3) var(--sp-5); } .sheet__head h2 { margin: 0; flex: 1; font-size: var(--fs-20); line-height: 28px; }
+  .stack { display: flex; } .stack .photo { width: 32px; height: 32px; border-radius: 6px; border: 2px solid var(--surface-float); margin-left: -12px; }
+  .find { padding: 0 var(--sp-5) var(--sp-3); } .places { flex: 1; min-height: 0; overflow: auto; padding: 0 var(--sp-3) var(--sp-3); }
+  .places h3 { margin: var(--sp-3) var(--sp-2) var(--sp-1); font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); }
+  .place { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2); min-height: 52px; box-sizing: border-box; border-radius: var(--r-md); cursor: pointer; } .place:hover { background: var(--wash-1); } .place:has(:checked) { background: var(--wash-accent); } .place .ui-two { flex: 1; min-width: 0; } .place.is-off { cursor: default; background: none; color: var(--text-muted); }
+  .foot { border-top: 1px solid var(--line); padding: var(--sp-3) var(--sp-5) var(--sp-4); display: grid; gap: var(--sp-3); }
+  .res { list-style: none; margin: 0; padding: 0 var(--sp-5); flex: 1; overflow: auto; } .res li { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } .res .ui-two { flex: 1; min-width: 0; }
+  @media (max-width: 640px) { .roll { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: var(--sp-2); } .veil { place-items: end stretch; } .sheet { width: 100%; max-width: none; height: calc(100% - 56px); max-height: none; border-width: 1px 0 0; border-radius: var(--r-lg) var(--r-lg) 0 0; } }
+  :is(h1, h2, h3)[tabindex="-1"]:focus { outline: none; }  /* focus is only moved here so it is read out */
+</style>
+</head>
+<body>
+<main class="stage"><div class="win">
+  <div class="win__bar"><i data-ui-icon="image"></i><span class="ui-strong" style="flex:1">Photos</span><button class="ui-btn" id="share"><i data-ui-icon="upload"></i>Share 3</button></div>
+  <div class="win__page"><div class="roll" id="roll"></div></div>
+  <div class="veil" id="veil">
+    <form class="sheet" id="pick" role="dialog" aria-modal="true" aria-labelledby="pick-t" autocomplete="off">
+      <div class="sheet__head"><h2 id="pick-t">Send 3 photos to</h2><span class="stack" aria-hidden="true" id="stack"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-off aria-label="Close"><i data-ui-icon="x"></i></button></div>
+      <div class="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a project, chat or person" placeholder="Project, chat or person"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+      <div class="places" id="places" role="group" aria-label="Places"></div>
+      <div class="foot"><input class="ui-input" id="msg" aria-label="Message" placeholder="Add a message"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="send">Choose a place</button></div>
+    </form>
+    <section class="sheet" id="sent" role="dialog" aria-modal="true" aria-labelledby="sent-t" hidden><div class="sheet__head"><h2 id="sent-t" tabindex="-1"></h2></div><ul class="res" id="res"></ul><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-off>Back to Photos</button></div></section>
+  </div>
+</div></main>
+<script>
+const $ = (id) => document.getElementById(id), { escape: esc } = ui;
+const room = (i) => ['<path d="M10 74h100M20 74V30h80v44M60 30v44"/>', '<path d="M18 86V34h84v52M18 60h84M40 34v26"/>', '<path d="M14 90l34-46 22 28 12-14 26 32zM86 30h.1"/>', '<path d="M30 90V26h60v64M30 48h60M30 70h60"/>', '<path d="M16 64h88v8H16zM30 72v20M90 72v20M46 64V40h28v24"/>'][i % 5];
+const photo = (i, tick) => '<span class="photo"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + room(i) + '</svg>' + (tick ? ui.icon('check', 'sm') : '') + '</span>';
+$('roll').innerHTML = Array.from({ length: 14 }, (_, i) => photo(i, i < 3)).join(''); $('stack').innerHTML = [0, 1, 2].map((i) => photo(i)).join('');
+const all = [
+  { n: 'Office move', s: 'Project, 6 people', g: 'Used last', i: 'folder' }, { n: 'Fit-out team', s: 'Chat, 4 people', g: 'Used last', i: 'chat' }, { n: 'Malik Osei', s: 'Shop manager', g: 'Used last', a: 'MO', c: 2 },
+  { n: 'Northlane', s: 'Supplier, outside your company', g: 'Projects and chats', i: 'truck' }, { n: 'Price list 2027', s: 'Only Hana Sato can add photos here', g: 'Projects and chats', i: 'lock', off: true }, { n: 'Shop displays', s: 'Project, 3 people', g: 'Projects and chats', i: 'folder' }, { n: 'Year end', s: 'Project, 2 people', g: 'Projects and chats', i: 'folder' },
+  { n: 'Hana Sato', s: 'Bookkeeper', g: 'People', a: 'HS', c: 4 }, { n: 'Imran Kaya', s: 'Purchasing', g: 'People', a: 'IK', c: 1 }, { n: 'Priya Raghunathan-Whitfield', s: 'Store design', g: 'People', a: 'PR', c: 5 }];
+let to = [], fail = false; const MAX = 5;
+const face = (p) => p.a ? '<span class="ui-avatar ui-avatar--' + p.c + '">' + p.a + '</span>' : '<span class="ui-avatar ui-avatar--square">' + ui.icon(p.i, 'sm') + '</span>';
+$('places').innerHTML = [...new Set(all.map((p) => p.g))].map((g) => '<section><h3>' + g + '</h3>' + all.filter((p) => p.g === g).map((p) => '<label class="place' + (p.off ? ' is-off' : '') + '" data-n="' + esc(p.n) + '">' + face(p) + '<span class="ui-two"><span>' + esc(p.n) + '</span><small>' + esc(p.s) + '</small></span><input class="ui-check ui-check--lg" type="checkbox" value="' + esc(p.n) + '"' + (p.off ? ' disabled' : '') + '></label>').join('') + '</section>').join('') + '<p class="ui-muted" id="nobody" hidden style="padding:var(--sp-3) var(--sp-2)"></p>';
+const boxes = [...$('places').querySelectorAll('input')];
+function tell() { to = boxes.filter((b) => b.checked).map((b) => b.value); boxes.forEach((b) => { const p = all.find((x) => x.n === b.value); if (!p.off) b.disabled = to.length >= MAX && !b.checked; });
+  const out = to.includes('Northlane'); $('send').textContent = !to.length ? 'Choose a place' : 'Send to ' + (to.length === 1 ? to[0] : to.length + ' places') + (out && to.length > 1 ? ', one outside' : ''); $('send').setAttribute('aria-disabled', !to.length); $('send').classList.toggle('ui-btn--primary', !!to.length); }
+$('places').onchange = () => { tell(); if (to.length === MAX) ui.say('Five places is the most at once'); };
+$('q').oninput = () => { const q = $('q').value; let n = 0; document.querySelectorAll('.place').forEach((r) => { const p = all.find((x) => x.n === r.dataset.n), ok = ui.matches(p.n + ' ' + p.s, q); r.hidden = !ok; r.style.display = ok ? '' : 'none'; n += ok; }); $('places').querySelectorAll('section').forEach((s) => { s.hidden = ![...s.querySelectorAll('.place')].some((r) => !r.hidden); }); $('nobody').hidden = n > 0; $('nobody').textContent = 'Nothing called “' + q + '”'; };
+$('q').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); const r = [...document.querySelectorAll('.place')].find((x) => !x.hidden && !x.classList.contains('is-off')); if ($('q').value && r) { r.querySelector('input').click(); $('q').select(); } } };
+function off() { $('veil').hidden = true; $('share').focus(); }
+function open() { boxes.forEach((b) => { b.checked = false; }); $('msg').value = $('q').value = ''; $('q').oninput(); tell(); $('sent').hidden = true; $('pick').hidden = false; $('veil').hidden = false; $('q').focus({ preventScroll: true }); }
+$('share').onclick = open; document.querySelectorAll('[data-off]').forEach((b) => { b.onclick = off; });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('veil').hidden && !$('q').value) off(); });
+function row(n, bad) { const p = all.find((x) => x.n === n); return '<li>' + face(p) + '<span class="ui-two"><span>' + esc(n) + '</span><small>' + (bad ? 'Not sent: the connection dropped' : 'Sent') + '</small></span>' + (bad ? '<button class="ui-btn ui-btn--sm" data-again="' + esc(n) + '">Try again</button>' : ui.icon('check')) + '</li>'; }
+function send() { const bad = fail && to.length > 1 ? to.at(-1) : ''; $('res').innerHTML = to.map((n) => row(n, n === bad)).join(''); $('sent-t').textContent = bad ? 'Sent to ' + (to.length - 1) + ' of ' + to.length : '3 photos sent'; $('pick').hidden = true; $('sent').hidden = false; ui.settle($('sent')); $('sent-t').focus({ preventScroll: true }); }
+$('pick').onsubmit = (e) => { e.preventDefault(); if (!to.length) { $('q').focus(); return; } $('send').setAttribute('aria-busy', 'true'); setTimeout(() => { $('send').removeAttribute('aria-busy'); send(); }, 600); };
+$('res').onclick = (e) => { const b = e.target.closest('[data-again]'); if (!b) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.closest('li').outerHTML = row(b.dataset.again); $('sent-t').textContent = '3 photos sent'; $('sent-t').focus(); }, 700); };
+document.addEventListener('ui:state', () => { const s = ui.state; fail = s === 'one-failed'; $('veil').hidden = false; $('pick').hidden = false; $('sent').hidden = true; $('q').value = ''; const pre = s === 'nothing-chosen' || s === 'no-match' ? [] : ['Office move', 'Malik Osei']; boxes.forEach((b) => { b.checked = pre.includes(b.value); }); tell(); if (s === 'no-match') $('q').value = 'warehouse'; $('q').oninput(); if (s === 'sent' || fail) send(); });
+</script>
+</body>
+</html>

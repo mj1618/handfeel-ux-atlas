@@ -81,3 +81,4 @@ The same. Two circles never stand closer than a finger, because the grouping dis
 - [Choropleth map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/areas-by-value.md) in Maps and locations: Districts are shaded by a figure, and a ranking beside the map says the same.
 - [Split list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
 - Alternative to [Map pin](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/map-pins.md): A pin marks each place, with a dot, number, icon, picture or name.
+- Alternative to [Heat map layer](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/heat-map-layer.md) in Map layers and map styles: The map glows where many points are close together, and shows single dots close up.

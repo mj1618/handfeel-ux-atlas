@@ -79,4 +79,5 @@ Heading, then the box. The picture goes away. Everything needed is on the first 
 
 - [Yoga studio website with timetable](https://mj1618.github.io/handfeel-ux-atlas/index/types/class-and-studio-websites/yoga-studio-website.md): Today’s classes with a Book button right under the hero, then passes, teachers and a word for new people.
 - [First visit, minute by minute](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/first-visit-explained.md) in Small business website pages: What happens in the first hour, who meets you, what to bring, and a free time to book.
+- [What the first session is like](https://mj1618.github.io/handfeel-ux-atlas/index/types/coach-and-therapist-websites/first-session-step-by-step.md) in Coach, therapist and tutor websites: The first 50 minutes in six steps: the door, what is asked, what you may leave out.
 - [Free first lesson](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-sales-pages/free-first-lesson.md) in Course sales pages: The first lesson runs on the page, without an account. Joining is offered when you finish it.

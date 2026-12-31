@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawn lobby, Online Shop Day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  :root { --night: light-dark(var(--text), var(--bg)); --day: light-dark(var(--surface), var(--text)); --day-2: color-mix(in oklab, var(--day) 84%, var(--night)); }
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 6px var(--sp-8); border-bottom: 1px solid var(--line); }
+  .top b { font-weight: 600; } .top time { margin-left: auto; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .film { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--r-lg); background: var(--night); color: var(--day); container-type: inline-size; }
+  .film__slide { position: absolute; left: 4%; top: 7%; width: 68%; height: 78%; display: flex; flex-direction: column; gap: 4cqw; padding: 4cqw; border-radius: 1cqw; background: var(--surface); color: var(--text); text-align: left; }
+  .film__slide b { font-size: 4cqw; line-height: 1.2; font-weight: 600; text-wrap: balance; }
+  .film__bars { display: grid; gap: 1.6cqw; margin-top: auto; } .film__bars i { display: block; height: 3cqw; border-radius: .6cqw; background: var(--c1); } .film__bars i + i { background: var(--c6); } .film__bars i + i + i { background: var(--c4); }
+  .film__who { position: absolute; right: 3%; bottom: 8%; width: 22%; aspect-ratio: 1; overflow: hidden; border-radius: 1.4cqw; background: color-mix(in oklab, var(--c, var(--c1)) 45%, var(--night)); } .film__who svg { display: block; width: 100%; height: 100%; }
+  .film__cap { position: absolute; left: 4%; bottom: 3.4%; max-width: 68%; font-size: max(12px, 1.7cqw); }
+  .live { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-13); font-weight: 600; color: var(--bad); white-space: nowrap; } .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); } .top { padding-inline: var(--sp-4); } }
+  .wrap { max-width: none; padding: 0; }
+  .hall { position: relative; overflow: hidden; height: calc(100vh - 57px); min-height: 560px; max-height: 860px; display: grid; grid-template-rows: auto 1fr; background: color-mix(in oklab, var(--c4) 16%, var(--surface)); transition: scale .38s var(--ease-out), opacity .3s; } .hall.is-going { scale: 2.4; opacity: 0; }
+  .wall { display: flex; justify-content: center; align-items: end; gap: clamp(20px, 6vw, 110px); padding: 32px 24px 0; background: color-mix(in oklab, var(--c1) 14%, var(--surface)); border-bottom: 6px solid color-mix(in oklab, var(--c1) 34%, var(--surface)); }
+  .floor { position: relative; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; justify-items: center; gap: 12px; max-width: 1240px; width: 100%; margin: 0 auto; padding: 0 24px 12px; }
+  .spot { display: grid; justify-items: center; min-width: 0; padding: 0; border: 0; border-radius: var(--r-lg); background: none; color: var(--text); text-align: center; cursor: pointer; } .spot svg { display: block; width: 100%; height: auto; }
+  .door { width: clamp(150px, 24vw, 300px); }
+  .sign { display: block; max-width: 100%; padding: 6px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); } .sign b { display: block; font-size: var(--fs-16); font-weight: 600; } .sign small { display: block; font-size: var(--fs-13); line-height: 1.35; color: var(--text-muted); }
+  .door .sign { margin-bottom: 10px; width: 100%; } .spot:hover .sign { border-color: var(--text); } .spot:hover b { text-decoration: underline; text-underline-offset: 3px; } .spot:focus-visible { outline-offset: 5px; }
+  .floor .spot { width: min(100%, 290px); } .floor .sign { margin-top: 8px; }
+  .leaf { transition: transform var(--dur-2) var(--ease-out); transform-origin: 20px 0; } .leaf--r { transform-origin: 180px 0; } .spot:is(:hover, :focus-visible) .leaf { transform: scaleX(.72); } .is-shut .leaf { transform: none !important; }
+  .in { max-width: 1120px; margin: 0 auto; padding: var(--sp-5) var(--sp-8) var(--sp-12); } .in > .ui-btn { margin-bottom: var(--sp-4); }
+  .top .ui-btn { margin-left: auto; } .top time { margin-left: 0; }
+  .room h1 { font-size: 22px; line-height: 1.3; font-weight: 600; } .room h1:focus { outline: none; } .room > p { color: var(--text-muted); }
+  .room .film, .room .ui-list, .room .stands { margin-top: var(--sp-4); } .room .seen { max-width: 860px; } .room h2 { margin-top: var(--sp-4); font-size: 18px; font-weight: 600; }
+  .stands { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 var(--sp-8); padding: 0; list-style: none; }
+  .stand { display: grid; align-content: start; gap: 4px; padding: var(--sp-4) 0 var(--sp-5); border-top: 1px solid var(--line); } .stand h3 { font-size: var(--fs-16); font-weight: 600; } .stand p { color: var(--text-muted); }
+  .stand .ui-person { margin: 8px 0; } .stand .ui-btn { justify-self: start; } .stand form { display: flex; gap: 8px; align-items: end; margin-top: 4px; } .stand .ui-field { flex: 1; min-width: 0; }
+  .chat { max-width: 560px; margin-top: var(--sp-4); } .chat form { display: flex; gap: 8px; align-items: end; margin-top: var(--sp-4); } .chat .ui-field { flex: 1; min-width: 0; }
+  .call { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-top: var(--sp-4); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); } .call > .ui-two { flex: 1 1 180px; }
+  @media (max-width: 760px) {
+    .in { padding-inline: var(--sp-4); } .hall { min-height: 620px; height: calc(100vh - 57px); }
+    .wall { gap: 10px; padding: 28px 10px 0; } .door { width: auto; flex: 1 1 0; } .door .sign { padding: 4px 2px; margin-bottom: 6px; } .door .sign b { font-size: var(--fs-14); } .door .sign small { font-size: 12px; }
+    .floor { grid-template-columns: 1fr 1fr; padding: 10px 12px; gap: 6px 12px; } .floor .spot { width: min(100%, 165px); } .floor .spot.desk { grid-column: 1 / -1; order: 3; width: 170px; } .floor .sign b { font-size: var(--fs-14); }
+  }
+  @media (prefers-reduced-motion: reduce) { .hall, .leaf { transition: none; } .hall.is-going { scale: 1; } }
+  .in > [data-lobby] { margin-left: -12px; }
+</style>
+</head>
+<body>
+<header class="top"><b>Online Shop Day</b><button class="ui-btn" data-ui-menu="goto">Go to<i data-ui-icon="chevron-down sm"></i></button><time id="clock"></time></header>
+<div class="ui-menu ui-menu--sheet" id="goto" popover></div>
+<main class="wrap" id="main"></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const T = (h, m = 0) => h * 60 + m;
+const clock = (t) => `${(Math.floor(t / 60) + 11) % 12 + 1}:${String(t % 60).padStart(2, '0')} ${t < 720 ? 'am' : 'pm'}`;
+const mins = (n) => n === 1 ? '1 minute' : `${n} minutes`;
+const initials = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const tint = (n) => 1 + [...n].reduce((a, c) => a + c.charCodeAt(0), 0) % 6;
+const face = (n, size = '') => `<span class="ui-avatar ${size} ui-avatar--${tint(n)}" aria-hidden="true">${initials(n)}</span>`;
+const SESSIONS = [
+  { id: 'welcome', from: T(10), to: T(10, 30), room: 'Main stage', title: 'Welcome, and what changed for shops this year', who: 'Imogen Kerr', role: 'Host', here: 0 },
+  { id: 'checkout', from: T(11), to: T(11, 40), room: 'Main stage', title: 'Why customers leave at the checkout', who: 'Priya Raghunathan', role: 'Head of research, Pellrowe', here: 412, bars: [88, 56, 36] },
+  { id: 'returns', from: T(11), to: T(11, 30), room: 'Small stage', title: 'Returns without losing money', who: 'Malik Osei', role: 'Owner, Bellbird Shoes', here: 96, bars: [40, 70, 52] },
+  { id: 'photos', from: T(11), to: T(11, 45), room: 'Workshop room', title: 'Product photos with your phone', who: 'Tomasz Wieczorek', role: 'Photographer', here: 40, seats: 40, bars: [62, 34, 80] },
+  { id: 'pages', from: T(11, 50), to: T(12, 20), room: 'Main stage', title: 'Product pages people read to the end', who: 'Adaeze Okafor', role: 'Copywriter', here: 380 },
+  { id: 'letter', from: T(11, 50), to: T(12, 30), room: 'Workshop room', title: 'Set up your first email newsletter', who: 'Rosa Lindqvist', role: 'Marketing lead, Fern Kitchenware', here: 38, seats: 40 },
+  { id: 'shipping', from: T(13), to: T(13, 40), room: 'Main stage', title: 'Shipping prices customers accept', who: 'Theo Marchetti', role: 'Founder, Harbour Couriers', here: 350 },
+  { id: 'accountant', from: T(13), to: T(13, 45), room: 'Small stage', title: 'Ask an accountant anything', who: 'Ailsa McKinnon', role: 'Partner, Countwell Accounting', here: 120 },
+  { id: 'closing', from: T(14), to: T(14, 30), room: 'Main stage', title: 'Closing talk and your questions', who: 'Imogen Kerr', role: 'Host', here: 300 }];
+const film = (s, slide) => `<span class="film"><span class="film__slide"><b>${esc(slide?.title ?? s.title)}</b><span class="film__bars">${(slide?.bars ?? s.bars ?? [70, 44]).map((v) => `<i style="width:${v}%"></i>`).join('')}</span></span>
+  <span class="film__who" style="--c:var(--c${tint(s.who)})"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M6 64c0-17 10-24 24-24s24 7 24 24z" fill="var(--day)"/><circle cx="30" cy="25" r="12" fill="var(--day)"/></svg></span></span>`;
+const STANDS = [
+  { name: 'Harbour Couriers', what: 'Same-day parcels inside the city', who: 'Dana Whitlock' },
+  { name: 'Brightfold Packaging', what: 'Boxes and mailers with your logo, from 50', who: 'Hugo Brandt' },
+  { name: 'Countwell Accounting', what: 'Bookkeeping for shops with 1 to 20 staff', who: 'Ailsa McKinnon' },
+  { name: 'Pellrowe', what: 'We watch people use your shop and report', back: '11:45 am' },
+  { name: 'Fern Kitchenware Wholesale', what: 'Plates, bowls and pans at trade prices', who: 'Rosa Lindqvist' },
+  { name: 'Tallow Print', what: 'Labels, flyers and thank-you cards', back: '1:00 pm' }];
+const TABLES = [{ topic: 'Selling food online', who: ['Beatrix Vandermolen', 'Owen Castellanos', 'Dana Whitlock'] }, { topic: 'First year in business', who: ['Hugo Brandt', 'Ines Farrow'] }, { topic: 'Couriers and shipping', who: ['Theo Marchetti', 'Leo Santangelo', 'Rosa Lindqvist', 'Malik Osei'] }];
+const ROOMS = { main: 'Main stage', small: 'Small stage', workshop: 'Workshop room', stands: 'Stands', tables: 'Tables', help: 'Help desk' };
+const pause = ui.state === 'break', nowAt = pause ? T(12, 35) : T(11, 10);
+const liveIn = (id) => SESSIONS.find((s) => s.room === ROOMS[id] && s.from <= nowAt && nowAt < s.to), nextIn = (id) => SESSIONS.find((s) => s.room === ROOMS[id] && s.from > nowAt);
+const isFull = (s) => s?.seats && s.here >= s.seats, free = STANDS.filter((s) => s.who).length, seated = TABLES.reduce((n, t) => n + t.who.length, 0);
+const callBar = (names, what) => `<div class="call"><span class="ui-avatars">${names.map((n) => face(n)).join('')}</span><span class="ui-two ui-two--wrap"><span>${what}</span><small>They cannot see or hear you yet</small></span><button class="ui-btn" aria-pressed="false" data-on="mic">${ui.icon('mic')}<span>Turn on mic</span></button><button class="ui-btn" aria-pressed="false" data-on="cam">${ui.icon('video')}<span>Turn on camera</span></button><button class="ui-btn ui-btn--danger-quiet" data-hang>Leave</button></div>`;
+const inside = {
+  stage(id) {
+    const s = liveIn(id), n = nextIn(id);
+    if (!s) return `<h1 tabindex="-1">${ROOMS[id]}</h1><p>${n ? `Nothing on now. Next at ${clock(n.from)}: ${esc(n.title)}` : 'Nothing more today.'}</p>`;
+    return `<h1 tabindex="-1">${ROOMS[id]}</h1><p>${s.here} people here</p><div class="seen"><div role="img" aria-label="Video of ${esc(s.who)} with slides">${film(s)}</div><h2>${esc(s.title)}</h2><p class="ui-muted">${esc(s.who)}, ${esc(s.role)}. ${mins(s.to - nowAt)} left.</p></div>`;
+  },
+  stands: () => `<h1 tabindex="-1">Stands</h1><p>Somebody is free to talk at ${free} of ${STANDS.length}</p><div id="talk"></div><ul class="stands">${STANDS.map((s, i) => `<li class="stand"><h3>${s.name}</h3><p>${s.what}</p>${s.who
+    ? `<span class="ui-person">${face(s.who)}<span class="ui-two"><span>${s.who}</span><small>Free now</small></span></span><button class="ui-btn" data-talk="${i}">Talk to ${s.who.split(' ')[0]}</button>`
+    : `<span class="ui-person"><span class="ui-avatar ui-avatar--none">${ui.icon('user', 'sm')}</span><span class="ui-two"><span>Nobody here</span><small>Back at ${s.back}</small></span></span><button class="ui-btn" data-leave="${i}">Leave your email</button>`}</li>`).join('')}</ul>`,
+  tables: () => `<h1 tabindex="-1">Tables</h1><p>Sit down and talk with a few people. Mic and camera start off.</p><div id="talk"></div><ul class="ui-list ui-list--flush">${TABLES.map((t, i) => `<li><div class="ui-list__row"><span class="ui-two ui-two--wrap ui-list__main"><span>${t.topic}</span><small>${t.who.map((w) => w.split(' ')[0]).join(', ')}</small></span><button class="ui-btn" data-sit="${i}">Sit down</button></div></li>`).join('')}</ul>`,
+  help: () => `<h1 tabindex="-1">Help desk</h1><p>Imogen answers, usually within 2 minutes</p><div class="chat"><div class="ui-chat" id="thread" aria-live="polite"><div class="ui-bubble">Hello, I am here all day. What can I help with?</div><span class="ui-chat__meta">Imogen, 11:08 am</span></div><form id="helpf"><div class="ui-field"><label class="ui-label" for="hq">Your question</label><input class="ui-input" id="hq" autocomplete="off"></div><button class="ui-btn ui-btn--lg">Send</button></form></div>` };
+const roomView = (id) => `<section class="room">${inside[id === 'stands' || id === 'tables' || id === 'help' ? id : 'stage'](id)}</section>`;
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, talk = $('#talk');
+  if (d.talk || d.sit) {
+    const s = d.talk ? STANDS[d.talk] : TABLES[d.sit]; talk.innerHTML = callBar(d.talk ? [s.who] : s.who.slice(0, 4), d.talk ? `With ${s.who.split(' ')[0]} from ${s.name}` : `At the table “${s.topic}”`);
+    talk.back = b; ui.settle(talk); talk.scrollIntoView({ block: 'nearest' }); $('[data-on]', talk).focus();
+  }
+  if (d.on) { const yes = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', yes); $('span', b).textContent = `Turn ${yes ? 'off' : 'on'} ${d.on === 'mic' ? 'mic' : 'camera'}`; { const [m, c] = $$('[data-on]', talk).map((x) => x.getAttribute('aria-pressed') === 'true'); $('small', talk).textContent = m && c ? 'They see and hear you' : m ? 'They hear you' : c ? 'They see you, but cannot hear you' : 'They cannot see or hear you'; } }
+  if ('hang' in d) { const t = talk.back; talk.innerHTML = ''; t?.focus(); }
+  if (d.leave) { const i = d.leave; b.outerHTML = `<form data-card="${i}"><div class="ui-field"><label class="ui-label" for="em${i}">Your email</label><input class="ui-input" id="em${i}" type="email" value="sam@okafor-daughters.example"></div><button class="ui-btn ui-btn--lg">Send</button></form>`; $(`#em${i}`).focus(); }
+});
+document.addEventListener('submit', (e) => {
+  e.preventDefault(); const f = e.target;
+  if (f.dataset.card) { const m = $('input', f); if (!/^\S+@\S+\.\S+$/.test(m.value)) { m.setAttribute('aria-invalid', 'true'); return m.focus(); } const p = document.createElement('p'); p.tabIndex = -1; p.textContent = `Sent. ${STANDS[f.dataset.card].name} will write to ${m.value}.`; f.replaceWith(p); p.focus(); }
+  if (f.id === 'helpf') { const q = $('#hq'), text = q.value.trim(); if (!text) return q.focus(); const th = $('#thread'); th.insertAdjacentHTML('beforeend', `<div class="ui-bubble ui-bubble--me">${esc(text)}</div>`); ui.write(q, ''); q.focus(); setTimeout(() => th.insertAdjacentHTML('beforeend', '<div class="ui-bubble">Thanks, I am looking into it. I answer right here.</div><span class="ui-chat__meta">Imogen, 11:11 am</span>'), 1400); }
+});
+const main = $('#main'); $('#clock').textContent = clock(nowAt);
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const man = (x, y, c, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><circle r="9" cy="-52" fill="var(--c${c})"/><path d="M-13 -8c0-24 3-32 13-32s13 8 13 32z" fill="var(--c${c})"/><path d="M-8 -8h6v24h-6zM2 -8h6v24h-6z" fill="var(--text-muted)"/></g>`;
+const door = (id, c) => {
+  const s = liveIn(id), n = nextIn(id), shut = !s || isFull(s);
+  return `<button class="spot door ${shut ? 'is-shut' : ''}" data-room="${id}"><span class="sign"><b>${ROOMS[id]}</b><small>${s ? isFull(s) ? `Full, ${s.here} of ${s.seats}` : `Live, ${s.here} inside` : n ? `Opens ${clock(n.from)}` : 'Closed'}</small></span>
+  <svg viewBox="0 0 200 170" aria-hidden="true"><path d="M12 0h176v170h-176z" fill="var(--text-muted)"/><path d="M20 8h160v162h-160z" fill="${s ? `color-mix(in oklab, var(--c4) 34%, var(--surface))` : 'var(--surface-2)'}"/>${s ? `<path d="M62 34h76v46h-76z" fill="var(--surface)"/><path d="M70 44h40v6h-40zM70 58h56v6h-56z" fill="var(--c${c})"/>${man(100, 150, c, .8)}` : ''}
+  <g class="leaf"><path d="M20 8h${shut ? 80 : 34}v162h-${shut ? 80 : 34}z" fill="var(--c${c})"/></g><g class="leaf leaf--r"><path d="M${shut ? 100 : 146} 8h${shut ? 80 : 34}v162h-${shut ? 80 : 34}z" fill="var(--c${c})"/></g></svg></button>`;
+};
+const spot = (id, cls, sub, svg) => `<button class="spot ${cls}" data-room="${id}"><svg viewBox="0 0 240 130" aria-hidden="true">${svg}</svg><span class="sign"><b>${ROOMS[id]}</b><small>${sub}</small></span></button>`;
+function hall() {
+  main.innerHTML = `<h1 class="ui-sr">Lobby</h1><div class="hall"><div class="wall">${door('small', 6)}${door('main', 1)}${door('workshop', 5)}</div>
+    <div class="floor">${spot('stands', '', `${free} of ${STANDS.length} free to talk`, `${[[6, 2], [84, 3], [162, 6]].map(([x, c]) => `<path d="M${x + 4} 26h64v96h-64z" fill="var(--surface)"/><path d="M${x} 10h72v20h-72z" fill="var(--c${c})"/>`).join('')}${man(42, 92, 4, .9)}${man(198, 92, 1, .9)}${[[6, 2], [84, 3], [162, 6]].map(([x, c]) => `<path d="M${x + 2} 86h68v38h-68z" fill="color-mix(in oklab, var(--c${c}) 45%, var(--surface))"/>`).join('')}`)}
+      ${spot('help', 'desk', 'Imogen is here', `${man(120, 98, 3, 1.35)}<path d="M40 72h160v52h-160z" fill="var(--surface)"/><path d="M32 64h176v12h-176z" fill="var(--c3)"/>`)}
+      ${spot('tables', '', `${seated} people talking`, `${man(48, 96, 1)}${man(96, 92, 5)}<ellipse cx="70" cy="80" rx="52" ry="15" fill="var(--surface)"/><path d="M66 94h8v32h-8z" fill="var(--text-muted)"/>${man(160, 84, 2, .9)}${man(210, 88, 6, .9)}<ellipse cx="184" cy="74" rx="44" ry="13" fill="var(--surface)"/><path d="M180 86h8v30h-8z" fill="var(--text-muted)"/>`)}</div></div>`;
+}
+let going = false;
+function enter(id, by) {
+  const s = liveIn(id);
+  if (isFull(s)) return ui.toast(`${ROOMS[id]} is full until ${clock(s.to)}`, { kind: 'info' });
+  if (going) return;
+  const go = () => { going = false; main.last = id; main.innerHTML = `<div class="in"><button class="ui-btn ui-btn--ghost" data-lobby>${ui.icon('arrow-left')}Back to the lobby</button>${roomView(id)}</div>`; scrollTo(0, 0); $('.room h1').focus(); ui.settle(main); };
+  const h = $('.hall'); if (!h || !by || calm.matches) return go();
+  const a = h.getBoundingClientRect(), b = by.getBoundingClientRect(); h.style.transformOrigin = `${b.left + b.width / 2 - a.left}px ${b.top + b.height / 2 - a.top}px`; going = true; h.classList.add('is-going'); setTimeout(go, 320);
+}
+$('#goto').innerHTML = `<button class="ui-menu__item" data-go="lobby"><span>Lobby</span></button><div class="ui-menu__sep"></div>${Object.entries(ROOMS).map(([k, n]) => `<button class="ui-menu__item" data-go="${k}"><span>${n}</span><span class="ui-menu__end">${liveIn(k) ? isFull(liveIn(k)) ? 'Full' : 'Live' : ''}</span></button>`).join('')}`;
+$('#goto').addEventListener('click', (e) => { const g = e.target.closest('[data-go]')?.dataset.go; if (g === 'lobby') hall(); else if (g) enter(g); });
+main.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.room) enter(b.dataset.room, b); if ('lobby' in b.dataset) { hall(); $(`[data-room="${main.last}"]`).focus(); } });
+hall(); if (ui.state === 'stands') enter('stands');
+</script>
+</body>
+</html>

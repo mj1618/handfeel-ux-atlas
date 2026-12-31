@@ -81,3 +81,4 @@ Clock on top, the button right below it at the thumb, the limit under it.
 - [Auction page](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/auction-page.md): Write the most you would pay. The page bids for you in small steps until time runs out.
 - [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md): Show how long is left, and what happens then.
 - [Promotion and sale sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections.md): Tell shoppers what is on offer, what it applies to and when it ends.
+- Alternative to [Two prices: sell fast or earn more](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/sell-fast-or-earn-more.md) in Price history and price advice: Choose between a lower price that sells in days and a higher one that takes weeks.

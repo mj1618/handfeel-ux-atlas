@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer want list with ticks and a price range</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.panes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-12); align-items: start; }
+.panes > * { min-width: 0; }
+.found { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.found label { display: grid; grid-template-columns: 20px 40px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.found .ui-num { font-weight: var(--fw-strong); }
+.ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--surface-2); } .ico svg { width: 24px; height: 24px; }
+.miss { margin: 0; padding: 0; list-style: none; display: grid; justify-items: start; gap: var(--sp-2); }
+.big { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+.res { display: grid; gap: var(--sp-4); }
+.form { display: grid; gap: var(--sp-6); }
+.ticks { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); }
+.saved { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+@media (max-width: 859px) { .panes { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1">What is Harbour Physio looking for?</h1><p class="quiet">Mei Tanaka, (03) 5550 0110</p></div></header>
+  <div class="panes">
+    <form class="form" id="form" autocomplete="off">
+      <div class="ui-field"><label class="ui-label" for="kind">Kind</label><span class="ui-select"><select id="kind"><option>Sit-stand desk</option><option>Meeting table</option><option>Office chair</option><option>Lockers</option></select></span></div>
+      <div class="ui-field"><div class="ui-label" id="pl">Price for one <span class="ui-label__hint" id="price"></span></div><div class="ui-range2" data-ui-range2 role="group" aria-labelledby="pl"><input class="ui-range" type="range" id="lo" aria-label="Lowest price" min="0" max="1000" step="20" value="0"><input class="ui-range" type="range" id="hi" aria-label="Highest price" min="0" max="1000" step="20" value="600"></div></div>
+      <fieldset class="ui-choices"><legend>Condition</legend><div class="ticks" id="state"><label class="ui-choice"><input class="ui-check" type="checkbox" value="Used" checked><span>Used</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" value="New"><span>New</span></label></div></fieldset>
+      <fieldset class="ui-choices"><legend>Must have</legend><div class="ticks" id="has"></div></fieldset>
+      <div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="n">How many</label><input class="ui-input" id="n" type="number" min="1" max="500" value="6"></div><div class="ui-field is-half is-keep"><label class="ui-label" for="by">Needed by</label><div class="ui-control" data-ui-date><input class="ui-input" id="by" data-value="2027-01-31" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>
+      <div><button class="ui-btn ui-btn--lg" id="save">Save to the want list</button></div>
+      <section id="wants" hidden><h2 class="h2" style="margin-bottom:8px">On the want list</h2><div class="saved" id="saved"></div></section>
+    </form>
+    <section class="res" id="res" aria-label="In stock now"></section>
+  </div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const cash = (n) => '$' + n.toLocaleString('en-AU'), TODAY = ui.date.today();
+const plus = (n) => ui.date.addDays(TODAY, n), short = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+
+/* ---- this option ---- */
+/* the stock both want lists look through */
+const STOCK = [
+  { id: 1, name: 'Sit-stand desk, 160 cm', kind: 'Sit-stand desk', state: 'Used', price: 520, colour: 'White', has: ['Height adjustable', 'Cable tray'], n: 8 },
+  { id: 2, name: 'Sit-stand desk, 140 cm', kind: 'Sit-stand desk', state: 'Used', price: 460, colour: 'Oak', has: ['Height adjustable'], n: 3 },
+  { id: 3, name: 'Sit-stand desk with drawers, 160 cm', kind: 'Sit-stand desk', state: 'New', price: 890, colour: 'White', has: ['Height adjustable', 'Cable tray', 'Drawers'], n: 40 },
+  { id: 4, name: 'Sit-stand desk with drawers, 180 cm', kind: 'Sit-stand desk', state: 'Used', price: 640, colour: 'Oak', has: ['Height adjustable', 'Cable tray', 'Drawers'], n: 6 },
+  { id: 5, name: 'Meeting table for 8', kind: 'Meeting table', state: 'Used', price: 750, colour: 'Oak', has: ['Cable tray'], n: 2 },
+  { id: 6, name: 'Folding meeting table', kind: 'Meeting table', state: 'New', price: 480, colour: 'White', has: ['On wheels'], n: 12 },
+  { id: 7, name: 'Office chair with armrests', kind: 'Office chair', state: 'Used', price: 180, colour: 'Black', has: ['Height adjustable', 'Armrests', 'On wheels'], n: 26 },
+  { id: 8, name: 'Office chair, mesh back', kind: 'Office chair', state: 'New', price: 390, colour: 'Black', has: ['Height adjustable', 'Armrests', 'On wheels'], n: 60 },
+  { id: 9, name: 'Lockers, 6 doors', kind: 'Lockers', state: 'Used', price: 310, colour: 'White', has: ['With locks'], n: 5 }
+];
+const thing = (kind) => ({ 'Sit-stand desk': '<path d="M3 5h14M6 5v11M14 5v11M4 16h4M12 16h4"/>', 'Meeting table': '<path d="M2 7h16M5 7l-1 9M15 7l1 9"/>', 'Office chair': '<path d="M6 3h8v7H6zM5 12h10M10 12v4M6 17l4-1.5L14 17"/>', Lockers: '<path d="M4 3h12v14H4zM10 3v14M8 9v2M12 9v2"/>' })[kind];
+const pic = (kind) => `<span class="ico"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">${thing(kind)}</svg></span>`;
+const FEATURES = { 'Sit-stand desk': ['Height adjustable', 'Cable tray', 'Drawers'], 'Meeting table': ['Cable tray', 'On wheels'], 'Office chair': ['Height adjustable', 'Armrests', 'On wheels'], Lockers: ['With locks'] };
+const S = ui.state; let wants = S === 'several-wants' ? [['6 sit-stand desks', 'up to $600, used'], ['1 meeting table', 'up to $800, oak']] : [], offer = new Set();
+if (S === 'nothing-fits') { $('#hi').value = 300; }
+const ticked = (id) => $$(`#${id} input:checked`).map((i) => i.value);
+function features() { $('#has').innerHTML = FEATURES[$('#kind').value].map((f, i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${f}"${!i && f === 'Height adjustable' ? ' checked' : ''}><span>${f}</span></label>`).join(''); }
+/* everything must fit. What misses by one thing only is offered as a way out */
+function find() {
+  const lo = +$('#lo').value, hi = +$('#hi').value, st = ticked('state'), has = ticked('has'), near = [], fit = [];
+  for (const s of STOCK.filter((x) => x.kind === $('#kind').value)) {
+    const miss = []; if (s.price > hi) miss.push(['hi', `Up to ${cash(s.price)}`, Math.ceil(s.price / 20) * 20]); if (s.price < lo) miss.push(['lo', `From ${cash(s.price)}`, Math.floor(s.price / 20) * 20]); if (st.length && !st.includes(s.state)) miss.push(['state', `${s.state} as well`, s.state]); has.filter((h) => !s.has.includes(h)).forEach((h) => miss.push(['has', `Without ${h.toLowerCase()}`, h]));
+    if (!miss.length) fit.push(s); else if (miss.length === 1) near.push([s, miss[0]]);
+  }
+  return { fit, near, lo, hi };
+}
+function draw() {
+  const { fit, near, lo, hi } = find(), need = Math.max(1, +$('#n').value || 1); offer = new Set([...offer].filter((id) => fit.some((s) => s.id === id)));
+  $('#price').textContent = lo ? `${cash(lo)} to ${cash(hi)}` : `up to ${cash(hi)}`;
+  const picks = {}, cheapest = Math.min(...near.filter(([, m]) => m[0] === 'hi').map(([s]) => s.price)); /* only the smallest rise in price is worth asking about */
+  near.filter(([s, m]) => m[0] !== 'hi' || s.price === cheapest).forEach(([s, m]) => { const k = m[0] + m[2]; (picks[k] ||= { m, list: [] }).list.push(s); });
+  $('#res').innerHTML = `<h2 class="big" role="status">${fit.length ? `${fit.length === 1 ? '1 thing fits' : fit.length + ' things fit'}, in stock now` : 'Nothing in stock fits'}</h2>${fit.length ? `<ul class="found">${fit.map((s) => `<li><label><input class="ui-check" type="checkbox" value="${s.id}"${offer.has(s.id) ? ' checked' : ''}>${pic(s.kind)}<span class="ui-two ui-two--wrap"><span>${s.name}</span><small>${s.state}, ${s.colour.toLowerCase()}, ${s.n < need ? `only ${s.n} of ${need} here` : `${s.n} here`}</small></span><span class="ui-num">${cash(s.price)}</span></label></li>`).join('')}</ul><div><button class="ui-btn ui-btn--primary ui-btn--lg" id="offer"></button></div>` : '<p class="p">Save the wish. We tell you when something arrives that fits.</p>'}${Object.keys(picks).length ? `<div><p class="quiet" style="margin-bottom:8px">One thing less strict gives more</p><ul class="miss">${Object.values(picks).map(({ m, list }) => `<li><button class="ui-btn ui-btn--sm" type="button" data-loose="${m[0]}" data-to="${m[2]}">${m[1]}: ${list.length} more</button></li>`).join('')}</ul></div>` : ''}`;
+  label();
+}
+function label() { const b = $('#offer'); if (b) { b.textContent = offer.size ? `Offer ${offer.size} to Mei` : 'Tick what to offer'; b.disabled = !offer.size; } }
+function drawWants() { $('#wants').hidden = !wants.length; $('#saved').innerHTML = wants.map((w, i) => `<span class="ui-token" title="${esc(w[1])}">${esc(w[0])}, ${esc(w[1])}<button type="button" data-w="${i}" aria-label="Remove ${esc(w[0])}"><i data-ui-icon="x sm"></i></button></span>`).join(''); }
+$('#form').addEventListener('input', (e) => { if (e.target.id === 'kind') { features(); $('#lo').value = 0; $('#hi').value = 600; $('#lo').dispatchEvent(new Event('change', { bubbles: true })); } if (+$('#lo').value > +$('#hi').value) e.target.value = e.target.id === 'lo' ? $('#hi').value : $('#lo').value; draw(); });
+$('#res').addEventListener('change', (e) => { const id = +e.target.value; e.target.checked ? offer.add(id) : offer.delete(id); label(); });
+$('#res').addEventListener('click', (e) => {
+  const l = e.target.closest('[data-loose]');
+  if (l) { const { loose, to } = l.dataset; if (loose === 'hi' || loose === 'lo') $(`#${loose}`).value = to; else $(`#${loose} [value="${to}"]`).checked = loose === 'state'; $('#lo').dispatchEvent(new Event('input', { bubbles: true })); ($('#res [data-loose]') || $('#res input') || $('#save')).focus(); }
+  if (e.target.closest('#offer')) { const n = offer.size; offer.clear(); draw(); $('#res input').focus(); ui.toast(`Email with ${n === 1 ? '1 thing' : n + ' things'} is ready to send to Mei`, { kind: 'good' }); }
+});
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); const n = +$('#n').value, k = $('#kind').value.toLowerCase(), extra = ticked('has').filter((h) => h !== 'Height adjustable'), w = [`${n} ${k}${n === 1 || k.endsWith('s') ? '' : 's'}`, [`up to ${cash(+$('#hi').value)}`, ticked('state').join(' or ').toLowerCase(), ...extra.map((x) => x.toLowerCase())].filter(Boolean).join(', ')]; wants.push(w); drawWants(); ui.toast('Saved. We tell you when one arrives that fits', { action: 'Undo', onAction() { wants = wants.filter((x) => x !== w); drawWants(); } }); });
+$('#saved').addEventListener('click', (e) => { const b = e.target.closest('[data-w]'); if (!b) return; const i = +b.dataset.w, w = wants.splice(i, 1)[0]; drawWants(); $('#save').focus(); ui.toast(`${w[0]} removed`, { action: 'Undo', onAction() { wants.splice(i, 0, w); drawWants(); } }); });
+features(); drawWants(); draw(); addEventListener('load', draw);
+</script>
+</body>
+</html>

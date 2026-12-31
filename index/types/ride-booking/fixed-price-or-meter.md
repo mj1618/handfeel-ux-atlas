@@ -77,3 +77,4 @@ No map until the ride is booked. The three choices lie under From and To, the bu
 
 - [Where to first, then choose a car](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/where-to-first.md): "Where to?" with your usual places, then cars with price, wait and arrival.
 - [Name your price](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/name-your-price.md): Offer an amount. Drivers accept or ask for more, and you choose one.
+- Alternative to [Taxi website with the price for my trip](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-hire-and-taxi-websites/taxi-price-for-my-trip.md) in Car hire and taxi websites: Write from and to, and see the fixed price for a taxi, a large taxi or a van. Then book.

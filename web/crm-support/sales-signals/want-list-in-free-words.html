@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Want list in free words</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.panes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-12); align-items: start; }
+.panes > * { min-width: 0; }
+.found { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.found label { display: grid; grid-template-columns: 20px 40px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.found .ui-num { font-weight: var(--fw-strong); }
+.ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--surface-2); } .ico svg { width: 24px; height: 24px; }
+.miss { margin: 0; padding: 0; list-style: none; display: grid; justify-items: start; gap: var(--sp-2); }
+.big { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+.res { display: grid; gap: var(--sp-4); }
+.wrap { max-width: 1000px; }
+.note { font-size: var(--fs-20); line-height: 30px; min-height: 128px; }
+.got { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.got li { display: grid; grid-template-columns: 96px minmax(0, 1fr) 32px; gap: var(--sp-3); align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); } .got span:first-child { color: var(--text-muted); } .got b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .got del { color: var(--text-muted); }
+@media (max-width: 859px) { .panes { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .note { font-size: 18px; line-height: 27px; min-height: 120px; } .got li { grid-template-columns: 88px minmax(0, 1fr) 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1"><label for="note">What is Harbour Physio looking for?</label></h1><p class="quiet">Mei Tanaka, (03) 5550 0110. Write it as she says it.</p></div></header>
+  <textarea class="ui-textarea note" id="note" placeholder="Such as: 6 used sit-stand desks, under $600 each, white or oak, before February"></textarea>
+  <div class="panes" id="below"><section class="res" aria-label="Understood"><h2 class="big">We look for</h2><ul class="got" id="got"></ul><div><button class="ui-btn ui-btn--primary ui-btn--lg" data-save>Save to the want list</button></div></section><section class="res" id="res" aria-label="In stock now"></section></div>
+  <div id="hint" class="ui-stack" hidden><p class="p">We cannot look in stock yet. Name the thing: desk, table, chair or lockers.</p><div><button class="ui-btn" data-save>Save as a plain note</button></div></div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const cash = (n) => '$' + n.toLocaleString('en-AU'), TODAY = ui.date.today();
+const plus = (n) => ui.date.addDays(TODAY, n), short = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+
+/* ---- this option ---- */
+/* the stock both want lists look through */
+const STOCK = [
+  { id: 1, name: 'Sit-stand desk, 160 cm', kind: 'Sit-stand desk', state: 'Used', price: 520, colour: 'White', has: ['Height adjustable', 'Cable tray'], n: 8 },
+  { id: 2, name: 'Sit-stand desk, 140 cm', kind: 'Sit-stand desk', state: 'Used', price: 460, colour: 'Oak', has: ['Height adjustable'], n: 3 },
+  { id: 3, name: 'Sit-stand desk with drawers, 160 cm', kind: 'Sit-stand desk', state: 'New', price: 890, colour: 'White', has: ['Height adjustable', 'Cable tray', 'Drawers'], n: 40 },
+  { id: 4, name: 'Sit-stand desk with drawers, 180 cm', kind: 'Sit-stand desk', state: 'Used', price: 640, colour: 'Oak', has: ['Height adjustable', 'Cable tray', 'Drawers'], n: 6 },
+  { id: 5, name: 'Meeting table for 8', kind: 'Meeting table', state: 'Used', price: 750, colour: 'Oak', has: ['Cable tray'], n: 2 },
+  { id: 6, name: 'Folding meeting table', kind: 'Meeting table', state: 'New', price: 480, colour: 'White', has: ['On wheels'], n: 12 },
+  { id: 7, name: 'Office chair with armrests', kind: 'Office chair', state: 'Used', price: 180, colour: 'Black', has: ['Height adjustable', 'Armrests', 'On wheels'], n: 26 },
+  { id: 8, name: 'Office chair, mesh back', kind: 'Office chair', state: 'New', price: 390, colour: 'Black', has: ['Height adjustable', 'Armrests', 'On wheels'], n: 60 },
+  { id: 9, name: 'Lockers, 6 doors', kind: 'Lockers', state: 'Used', price: 310, colour: 'White', has: ['With locks'], n: 5 }
+];
+const thing = (kind) => ({ 'Sit-stand desk': '<path d="M3 5h14M6 5v11M14 5v11M4 16h4M12 16h4"/>', 'Meeting table': '<path d="M2 7h16M5 7l-1 9M15 7l1 9"/>', 'Office chair': '<path d="M6 3h8v7H6zM5 12h10M10 12v4M6 17l4-1.5L14 17"/>', Lockers: '<path d="M4 3h12v14H4zM10 3v14M8 9v2M12 9v2"/>' })[kind];
+const pic = (kind) => `<span class="ico"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">${thing(kind)}</svg></span>`;
+const S = ui.state, note = $('#note'); let ignore = new Set();
+note.value = S === 'empty' ? '' : S === 'not-understood' ? 'Something nice for the waiting room, she will send a photo' : S === 'nothing-fits' ? '4 used meeting tables on wheels, max $300' : 'Needs 6 used sit-stand desks, under $600 each, white or oak, before February. Second floor, no lift.';
+/* each rule: which line it fills, what it looks for, how it reads back. What no rule knows stays in the note as it is */
+const KINDS = [[/sit[- ]?stand( desk)?s?|standing desks?|height[- ]adjustable desks?|desks?/i, 'Sit-stand desk'], [/(meeting|conference|folding)? ?tables?/i, 'Meeting table'], [/(office |desk )?chairs?/i, 'Office chair'], [/lockers?/i, 'Lockers']];
+const FEATURES = [[/drawers?/i, 'Drawers'], [/on wheels|castors|with wheels/i, 'On wheels'], [/arm ?rests?/i, 'Armrests'], [/cable/i, 'Cable tray'], [/\blocks?\b|lockable/i, 'With locks']];
+const num = (s) => +s.replace(/[, ]/g, '');
+function read(t) {
+  const out = {}, kind = KINDS.map(([r, k]) => { const m = r.exec(t); return m && [m.index, k]; }).filter(Boolean).sort((a, b) => a[0] - b[0])[0]; let m;
+  if (kind) out.Kind = kind[1];
+  if ((m = /\b(?:between|from)\s*\$?\s?([\d,]+)\s*(?:and|to|-)\s*\$?\s?([\d,]+)/i.exec(t))) { out.lo = num(m[1]); out.hi = num(m[2]); }
+  else if ((m = /\b(?:under|below|max(?:imum)?|up to|less than|at most|not over)\s*\$?\s?([\d,]+)/i.exec(t)) || (m = /\$\s?([\d,]+)/.exec(t))) out.hi = num(m[1]);
+  if (out.hi) out.Price = out.lo ? `${cash(out.lo)} to ${cash(out.hi)}` : `Up to ${cash(out.hi)}`;
+  const rest = t.replace(/\$\s?[\d,]+/g, '').replace(/\b(?:under|below|max(?:imum)?|up to|less than|at most|not over)\s*[\d,]+/gi, '');
+  if ((m = /\b(\d{1,3})\b(?!\s*(?:cm|mm|m\b|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|people|seats|weeks|days|doors))/i.exec(rest))) out['How many'] = m[1];
+  const st = [/\bused\b|second[- ]?hand|refurbished/i.test(t) && 'Used', /\bnew\b/i.test(t) && 'New'].filter(Boolean); if (st.length) out.Condition = st.join(' or ');
+  const col = ['white', 'oak', 'black'].filter((c) => new RegExp(`\\b${c}\\b`, 'i').test(t)); if (col.length) out.Colour = col.map((c, i) => i ? c : c[0].toUpperCase() + c.slice(1)).join(' or ');
+  const f = FEATURES.filter(([r]) => { const x = r.exec(t); return x && !/\b(no|without|not)\s+(\w+\s+)?$/i.test(t.slice(0, x.index)); }).map((x) => x[1]); if (f.length) out['Must have'] = f.join(', ');
+  if ((m = /\b(?:before|by|until)\s+((?:the )?(?:end of )?(?:\d{1,2} )?(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|easter|friday|monday))/i.exec(t))) out['Needed by'] = m[0][0].toUpperCase() + m[0].slice(1);
+  return out;
+}
+const LINES = ['Kind', 'How many', 'Price', 'Condition', 'Colour', 'Must have', 'Needed by'];
+function draw() {
+  const g = read(note.value), use = (k) => g[k] && !ignore.has(k + g[k]);
+  $('#below').hidden = !g.Kind; $('#hint').hidden = !!g.Kind || !note.value.trim();
+  if (!g.Kind) return;
+  $('#got').innerHTML = LINES.filter((k) => g[k]).map((k) => { const off = !use(k); return `<li><span>${k}</span>${off ? `<del>${g[k]}</del>` : `<b>${g[k]}</b>`}${k === 'Kind' ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-k="${k}" aria-label="${off ? 'Use' : 'Ignore'} ${k.toLowerCase()} ${g[k]}">${ui.icon(off ? 'undo' : 'x', 'sm')}</button>`}</li>`; }).join('');
+  const need = use('How many') ? +g['How many'] : 1, fit = STOCK.filter((s) => s.kind === g.Kind && (!use('Price') || (s.price <= g.hi && s.price >= (g.lo || 0))) && (!use('Condition') || g.Condition.includes(s.state)) && (!use('Colour') || g.Colour.toLowerCase().includes(s.colour.toLowerCase())) && (!use('Must have') || g['Must have'].split(', ').every((f) => s.has.includes(f))));
+  $('#res').innerHTML = `<h2 class="big" role="status">${fit.length ? `${fit.length === 1 ? '1 thing fits' : fit.length + ' things fit'}, in stock now` : 'Nothing in stock fits'}</h2>${fit.length ? `<ul class="found">${fit.map((s) => `<li><label style="grid-template-columns:40px minmax(0,1fr) auto;cursor:default">${pic(s.kind)}<span class="ui-two ui-two--wrap"><span>${s.name}</span><small>${s.state}, ${s.colour.toLowerCase()}, ${s.n < need ? `only ${s.n} of ${need} here` : `${s.n} here`}</small></span><span class="ui-num">${cash(s.price)}</span></label></li>`).join('')}</ul>` : '<p class="p">Save it. We tell you when something arrives that fits.</p>'}`;
+}
+note.addEventListener('input', draw);
+$('#got').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k, v = k + read(note.value)[k]; ignore.has(v) ? ignore.delete(v) : ignore.add(v); draw(); $(`[data-k="${k}"]`).focus(); });
+$$('[data-save]').forEach((b) => b.addEventListener('click', () => { const was = note.value, plain = !read(was).Kind; ui.write(note, ''); draw(); note.focus(); ui.toast(plain ? 'Saved as a note. Nothing is looked for' : 'Saved with your own words. We tell you when something fits', { action: 'Undo', onAction() { ui.write(note, was); draw(); } }); }));
+draw();
+</script>
+</body>
+</html>

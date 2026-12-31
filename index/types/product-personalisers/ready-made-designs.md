@@ -72,3 +72,5 @@ Product, fields, then designs two in a row. The chosen design shows on the produ
 
 - [Picture swatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/picture-per-version.md) in Size, colour and option pickers: Every design is a small picture with its name; choosing it changes the large picture.
 - [Custom text with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers/custom-text-preview.md): Type a name and see it on the product, in your letters and colour.
+- Alternative to [Logo maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers/logo-maker.md) in Logo, card, flyer and invitation makers: Type your business name and get a page of finished logos. Pick one and change it.
+- Alternative to [Business card and flyer designer](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers/card-and-flyer-designer.md) in Logo, card, flyer and invitation makers: Fill in a short form and see your card or flyer, checked for print, in four designs.

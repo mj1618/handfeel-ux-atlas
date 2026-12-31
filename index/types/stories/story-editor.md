@@ -79,3 +79,4 @@ Preview on top at about half the height, the form below, Post story fixed at the
 
 - [Full-screen photo post](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/photo-post-in-steps.md) in Post and broadcast composers: Pictures first: choose, crop, then write the caption, one step per screen.
 - [Image annotation](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/annotate.md) in Image editors: Draw arrows, boxes and text on the photo, and cover what is private.
+- Alternative to [Share sticker on your photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review/photo-sticker.md) in Year in review: Drag cut-out figures over your own photo, then save the photo or only the sticker.

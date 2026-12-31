@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paste a link to save it</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .add { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-2); max-width: 640px; } .add .ui-help, .add .ui-error { grid-column: 1 / -1; margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: var(--sp-6) var(--sp-5); margin: 0; padding: 0; list-style: none; }
+  .item { position: relative; min-width: 0; border-radius: var(--r-md); }
+  .item.is-found { outline: 2px solid var(--accent); outline-offset: 6px; }
+  .item__pic { background: var(--surface-2); border-radius: var(--r-md); aspect-ratio: 3 / 2; display: grid; place-items: center; color: var(--text-muted); margin-bottom: var(--sp-3); } .item__pic svg:not(.ui-icon) { width: 56%; }
+  .item__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--sp-1); } .item .ui-btn--icon { margin-top: -6px; }
+  .item p { margin: 0; overflow-wrap: anywhere; }
+  .try { margin: 0; }
+  main.ui-page { padding-bottom: 112px; }  /* a toast never covers the last line */
+  @media (max-width: 640px) { .keys { display: none; } }
+  :is(h1, h2, h3)[tabindex="-1"]:focus { outline: none; }  /* focus is only moved here so it is read out */
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Office move</h1></div></header>
+  <form class="add" id="add" autocomplete="off" novalidate>
+    <div class="ui-control"><i data-ui-icon="link"></i><input class="ui-input" id="link" type="text" inputmode="url" aria-label="Paste a link" placeholder="Paste a link" aria-describedby="link-h"></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Save</button>
+    <p class="ui-help" id="link-h"><span class="keys">Or press <kbd class="ui-kbd" data-ui-kbd="mod+v"></kbd> anywhere on this page. </span>Several links at once are fine.</p><p class="ui-error" id="bad" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p></form>
+  <ul class="grid" id="grid" aria-label="Saved in Office move"></ul>
+  <div class="ui-empty" id="empty" hidden><i data-ui-art="box"></i><h3>Nothing saved yet</h3><p>Copy the address of a page you want to keep and paste it above.</p></div>
+  <p class="try ui-small ui-muted" id="try">To try it: <button class="ui-btn ui-btn--link" data-ui-copy="https://quietroom.example/panels">copy one link</button> or <button class="ui-btn ui-btn--link" id="three">save three at once</button></p>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="ren" aria-labelledby="ren-t"><form id="renf"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ren-t">Change the title</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="newt">Title</label><input class="ui-input" id="newt" autofocus></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save title</button></div></form></dialog>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" id="m-ren"><i data-ui-icon="edit"></i><span>Change title</span></button><button class="ui-menu__item" id="m-copy"><i data-ui-icon="copy"></i><span>Copy link</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" id="m-del"><i data-ui-icon="trash"></i><span>Remove</span></button></div>
+<script>
+const $ = (id) => document.getElementById(id), { escape: esc } = ui;
+const draw = { desk: 'M12 42h136v8H12zM34 50v48M126 50v48M22 100h24M114 100h24', chair: 'M58 12h44v44H58zM50 66h60v10H50zM80 76v18M54 102l26-10 26 10', lamp: 'M40 102h40M60 102V30c0-18 40-24 56-4M100 34l30-14 8 20-34 8z', shelf: 'M34 10h92v92H34zM34 40h92M34 70h92M50 40V22M60 40V18M96 70V50', wall: 'M22 18h54v84H22zM84 18h54v84H84z', phone: 'M40 30h80v62H40zM52 30V16h56v14M56 48h48' };
+const pic = (k) => '<svg viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + draw[k] + '"/></svg>';
+const web = { 'northlane.example/lamps/arc-floor': ['Arc floor lamp, black', 'lamp', '$164.00'], 'pellrowe.example/shelves/oak-high': ['Oak shelf, high', 'shelf', '$420.00'], 'quietroom.example/panels': ['Sound panels for walls, set of six in recycled felt', 'wall', '$312.00'], 'landlord.example/plans/level-2': null };
+const START = [{ u: 'northlane.example/desks/sit-stand-160', t: 'Sit-stand desk, 160 cm', k: 'desk', p: '$780.00', d: '14 December' }, { u: 'northlane.example/chairs/task-2', t: 'Task chair with arms', k: 'chair', p: '$349.00', d: '14 December' }, { u: 'fernmovers.example/office-moves', t: 'Office moves up to 30 people: what it costs and how long it takes', k: 'phone', p: '', d: '9 December' }];
+let items = [], offline = false, at = null;
+const key = (u) => u.replace(/^https?:\/\/(www\.)?/i, '').replace(/[?&](utm_[^=]+|ref|gclid)=[^&#]*/g, '').replace(/[/?#]+$/, '').toLowerCase();
+const card = (x) => '<li class="item" data-u="' + esc(x.u) + '" tabindex="-1"' + (x.wait ? ' aria-busy="true"' : '') + '><div class="item__pic">' + (x.wait ? '<span class="ui-spinner" role="img" aria-label="Reading the page"></span>' : x.k ? pic(x.k) : ui.icon('link')) + '</div><div class="item__row"><div><p class="ui-strong">' + esc(x.t || x.u) + '</p><p class="ui-small ui-muted">' + (x.wait ? 'Saved. Reading the page' : x.note ? esc(x.note) : esc(x.u.split('/')[0]) + (x.p ? ', ' + x.p : '')) + '</p>' + (x.note && !x.wait && !x.t ? '<button class="ui-btn ui-btn--sm" data-title style="margin-top:8px">Add a title</button>' : '') + '</div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More for ' + esc(x.t || x.u) + '"><i data-ui-icon="more"></i></button></div></li>';
+function paint() { $('grid').innerHTML = items.map(card).join(''); $('empty').hidden = items.length > 0; }
+const one = (u) => $('grid').querySelector('[data-u="' + CSS.escape(u) + '"]');
+function redraw(x) { const el = one(x.u); if (el) el.outerHTML = card(x); }
+function read(x) { setTimeout(() => { const f = web[x.u]; x.wait = false; if (offline) x.note = 'Offline. Picture and title come later'; else if (f) [x.t, x.k, x.p] = f; else x.note = 'No title or picture: the page asks for a sign-in'; redraw(x); if (f && !offline) ui.say(x.t + ' saved'); }, 1100); }
+function say(t) { $('bad').hidden = !t; $('bad').lastElementChild.textContent = t; $('link').toggleAttribute('aria-invalid', !!t); if (t) $('link').setAttribute('aria-invalid', 'true'); }
+function add(text) {
+  const words = text.trim().split(/[\s,]+/).filter(Boolean), good = [...new Set(words.filter((w) => /^(https?:\/\/)?[\w-]+(\.[\w-]+)+([/?#].*)?$/i.test(w)).map(key))];
+  if (!good.length) { say(words.length ? 'That is text, not a link. A link looks like northlane.example/desks' : 'Paste a link first'); return false; }
+  say(''); const fresh = good.filter((u) => !items.some((x) => x.u === u)), old = good.find((u) => items.some((x) => x.u === u));
+  const made = fresh.map((u) => ({ u, wait: true, d: 'today' })); items = [...made, ...items]; made.reverse().forEach((x) => { $('grid').insertAdjacentHTML('afterbegin', card(x)); read(x); }); $('empty').hidden = true;
+  if (made.length) ui.toast((made.length === 1 ? 'Link saved' : made.length + ' links saved') + (old ? ', 1 was here already' : ''), { action: 'Undo', onAction() { items = items.filter((x) => !made.includes(x)); made.forEach((x) => one(x.u)?.remove()); $('empty').hidden = items.length > 0; } });
+  else found(old); return true;
+}
+function found(u) { const x = items.find((i) => i.u === u), el = one(u); document.querySelectorAll('.is-found').forEach((e) => e.classList.remove('is-found')); el.classList.add('is-found'); el.scrollIntoView({ block: 'nearest' }); ui.toast('Already here, saved ' + (x.d === 'today' ? 'today' : 'on ' + x.d)); setTimeout(() => el.classList.remove('is-found'), 4000); }
+$('add').onsubmit = (e) => { e.preventDefault(); if (add($('link').value)) $('link').value = ''; $('link').focus(); };
+$('link').oninput = () => { if (!$('bad').hidden) say(''); };
+$('link').addEventListener('paste', (e) => { const t = e.clipboardData?.getData('text') || ''; if (/\s/.test(t.trim()) && /\.\w/.test(t)) { e.preventDefault(); add(t); } });
+document.addEventListener('paste', (e) => { if (e.target.closest?.('input, textarea')) return; e.preventDefault(); add(e.clipboardData?.getData('text') || ''); });
+$('three').onclick = () => add('https://northlane.example/lamps/arc-floor https://pellrowe.example/shelves/oak-high?utm_source=mail https://landlord.example/plans/level-2');
+document.addEventListener('click', (e) => { const el = e.target.closest('.item'); if (el) { at = items.find((x) => x.u === el.dataset.u); if (e.target.closest('[data-title]')) rename(); } }, true);
+function rename() { $('newt').value = at.t || ''; ui.open('ren', one(at.u).querySelector('[data-ui-menu]')); }
+$('m-ren').onclick = () => { ui.hide($('more')); rename(); };
+$('renf').onsubmit = (e) => { e.preventDefault(); at.t = $('newt').value.trim(); if (at.t && at.note) at.note = at.u.split('/')[0]; redraw(at); ui.close('ren'); one(at.u).querySelector('[data-ui-menu]').focus(); };
+$('m-copy').onclick = () => { navigator.clipboard?.writeText('https://' + at.u).catch(() => {}); ui.toast('Link copied'); };
+$('m-del').onclick = () => { const x = at, i = items.indexOf(x); items.splice(i, 1); one(x.u).remove(); $('empty').hidden = items.length > 0; $('link').focus(); ui.toast('Removed', { action: 'Undo', onAction() { items.splice(i, 0, x); paint(); } }); };
+document.addEventListener('ui:state', () => {
+  const s = ui.state; offline = s === 'offline'; items = s === 'empty' ? [] : START.map((x) => ({ ...x })); say('');
+  if (s === 'default' || s === 'many') items.unshift({ u: 'northlane.example/lamps/arc-floor', t: 'Arc floor lamp, black', k: 'lamp', p: '$164.00', d: 'today' });
+  if (s === 'reading') items.unshift({ u: 'pellrowe.example/shelves/oak-high', wait: true, d: 'today' });
+  if (s === 'no-preview') items.unshift({ u: 'landlord.example/plans/level-2', note: 'No title or picture: the page asks for a sign-in', d: 'today' });
+  if (s === 'offline') items.unshift({ u: 'pellrowe.example/shelves/oak-high', note: 'Offline. Picture and title come later', d: 'today' });
+  paint(); if (s === 'already-here') setTimeout(() => found('northlane.example/chairs/task-2'), 50); if (s === 'not-a-link') { $('link').value = 'desk for Hana'; add('desk for Hana'); }
+});
+</script>
+</body>
+</html>

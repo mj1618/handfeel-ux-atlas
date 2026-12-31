@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group card that everybody signs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 64px; display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 22px; text-wrap: pretty; overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-4); min-width: 0; align-content: start; }
+.btns { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.end { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-align: center; padding: 0 var(--sp-4) var(--sp-6); margin: 0; }
+textarea.ui-textarea { field-sizing: content; min-height: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 48px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 960px; }
+.card { border-radius: var(--r-lg); background: var(--wash-accent); padding: var(--sp-8); display: grid; gap: var(--sp-6); }
+.card h2 { margin: 0; font-size: 32px; line-height: 40px; letter-spacing: -.02em; text-align: center; text-wrap: balance; overflow-wrap: anywhere; }
+.notes { columns: 3 240px; column-gap: var(--sp-4); } .n { break-inside: avoid; margin: 0 0 var(--sp-4); background: var(--surface); border-radius: var(--r-md); padding: var(--sp-4); display: grid; gap: var(--sp-3); } .n p { margin: 0; font-size: var(--fs-16); line-height: 25px; overflow-wrap: anywhere; } .n .by { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-13); line-height: 20px; }
+.n.is-me { border: 2px solid var(--accent); } .n.is-me .ui-btn { margin-left: auto; }
+.sign { display: grid; gap: var(--sp-2); } .sign .ui-textarea { font-size: var(--fs-16); }
+.who { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .who li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); min-height: 52px; } .who .ui-status--done { white-space: nowrap; }
+@media (max-width: 640px) { .card { padding: var(--sp-5) var(--sp-4); } .card h2 { font-size: 26px; line-height: 33px; } .sign .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="ui-spread"><div><h1 class="h1" id="h" tabindex="-1"></h1><p class="quiet" id="sub"></p></div><span class="ui-segment" role="group" aria-label="View" id="view"><button aria-pressed="true" data-value="card">Card</button><button aria-pressed="false" data-value="who">Who has signed</button></span></header>
+  <form class="sign" id="form" novalidate><label class="h2" for="msg">Your lines for Ruth</label><textarea class="ui-textarea" id="msg" rows="2" maxlength="400" placeholder="A thing you remember, or a simple thank you"></textarea><p class="ui-error" id="err" hidden><i data-ui-icon="alert sm"></i><span>Write a few words first</span></p><div class="ui-spread"><span class="quiet" id="cnt"></span><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Sign the card</button></div></form>
+  <article class="card" id="card"><h2>10 years, Ruth!</h2><div class="notes" id="notes"></div><p class="p" id="nobody" style="text-align:center" hidden>Nobody has signed yet. Be the first.</p></article>
+  <section class="stack" id="people" hidden><div class="ui-spread"><h2 class="h2" id="ph"></h2><button class="ui-btn" id="remind"><i data-ui-icon="bell"></i><span></span></button></div><ul class="who" id="list"></ul></section></main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+/* ---- shared by the options of this type ---- */
+const TEAM = { imogen: ['Imogen Kerr', 'Operations'], priya: ['Priya Raghunathan', 'Customer support'], malik: ['Malik Osei', 'Warehouse'], tomasz: ['Tomasz Lis', 'Finance'], sofia: ['Sofia Brandt', 'Design'], amara: ['Amara Diallo', 'Sales'], daniel: ['Daniel Whitcombe-Harrington', 'Operations'], ruth: ['Ruth Okafor', 'Finance'], ben: ['Ben Castellano', 'Warehouse'], yuki: ['Yuki Tanabe', 'Product'] };
+const full = (k) => TEAM[k][0], first = (k) => full(k).split(' ')[0], team = (k) => TEAM[k][1];
+const face = (k, size = '') => `<span class="ui-avatar ui-avatar--${Object.keys(TEAM).indexOf(k) % 6 + 1} ${size}" aria-hidden="true">${full(k).split(' ').map((w) => w[0]).join('')}</span>`;
+
+/* ---- this option ---- */
+const NOTES = [['tomasz', 'You taught me that a balance sheet can be kind. Ten more years, please.'], ['priya', 'Whenever a customer cried about an invoice, you had it fixed before lunch.'], ['malik', 'The only person in Finance who has driven the forklift. Congratulations!'], ['daniel', 'Ten years of closing the month on time, and never once in a bad mood. I still do not know how you do it, and I have asked everybody.'], ['yuki', 'Thank you, Ruth.'], ['amara', 'For the coffee, and for saying no to me so nicely.']];
+let notes = S === 'nobody-signed' ? [] : [...NOTES], mine = ['signed', 'delivered'].includes(S) ? 'You were the first to show me where everything is. Thank you.' : '', editing = false, view = S === 'who-has-signed' ? 'who' : 'card', reminded = false;
+const got = S === 'delivered', ASK = ['tomasz', 'priya', 'malik', 'daniel', 'yuki', 'amara', 'sofia', 'ben', 'imogen'];
+function draw() {
+  const signed = notes.map((n) => n[0]).concat(mine ? 'imogen' : []), miss = ASK.filter((k) => !signed.includes(k));
+  $('h').textContent = got ? 'A card for you, Ruth' : 'Card for Ruth Okafor'; $('sub').textContent = got ? 'From 7 colleagues, 6 January 2027' : 'Goes to her on Wednesday 6 January, 9 am. She cannot see it before.';
+  $('view').hidden = got; $('form').hidden = got || view !== 'card' || (!!mine && !editing); $('card').hidden = view !== 'card'; $('people').hidden = view !== 'who'; $('go').textContent = editing ? 'Save' : 'Sign the card';
+  const all = mine && !editing ? [['imogen', mine], ...notes] : notes;
+  $('notes').innerHTML = all.map(([k, t]) => `<div class="n${k === 'imogen' && !got ? ' is-me' : ''}"><p>${esc(t)}</p><div class="by">${face(k, 'ui-avatar--sm')}<span>${k === 'imogen' && !got ? 'You' : full(k)}</span>${k === 'imogen' && !got ? '<button class="ui-btn ui-btn--sm" id="edit">Change</button>' : ''}</div></div>`).join(''); $('nobody').hidden = !!all.length;
+  $('ph').textContent = miss.length ? `${signed.length} of ${ASK.length} have signed` : 'Everybody has signed'; const others = miss.filter((k) => k !== 'imogen'); $('remind').hidden = !others.length; $('remind').lastElementChild.textContent = reminded ? 'Reminded just now' : `Remind ${others.length}`; $('remind').setAttribute('aria-disabled', reminded);
+  $('list').innerHTML = [...miss, ...signed].map((k) => `<li>${face(k, 'ui-avatar--sm')}<span class="ui-two"><span>${k === 'imogen' ? 'You' : full(k)}</span><small>${team(k)}</small></span><span class="ui-status${signed.includes(k) ? ' ui-status--done' : ''}">${signed.includes(k) ? 'Signed' : 'Not yet'}</span></li>`).join(''); count();
+}
+const count = () => { const n = 400 - $('msg').value.length; $('cnt').textContent = n < 60 ? `${n} letters left` : ''; };
+$('msg').addEventListener('input', () => { count(); if ($('msg').value.trim()) { $('err').hidden = true; $('msg').removeAttribute('aria-invalid'); } });
+$('form').addEventListener('submit', (e) => { e.preventDefault(); const t = $('msg').value.trim(); if (!t) { $('err').hidden = false; $('msg').setAttribute('aria-invalid', 'true'); $('msg').setAttribute('aria-describedby', 'err'); return $('msg').focus(); } const was = editing; mine = t; editing = false; draw(); $('edit').focus({ preventScroll: true }); ui.settle($('card')); ui.toast(was ? 'Changed' : 'Signed. You can change it until 6 January.', { kind: 'good', replace: true }); });
+$('notes').addEventListener('click', (e) => { if (e.target.closest('#edit')) { editing = true; $('msg').value = mine; draw(); $('msg').focus(); } });
+$('view').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
+$('remind').addEventListener('click', () => { if (reminded) return; reminded = true; draw(); ui.toast('Sofia and Ben get one message with a link to the card', { kind: 'good' }); });
+if (view === 'who') $('view').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'who'));
+draw(); if (S === 'missing-text') queueMicrotask(() => $('go').click());
+</script>
+</body>
+</html>

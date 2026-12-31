@@ -78,3 +78,4 @@ The four cards stand two by two. During the rental the page starts with the retu
 
 - [Rental calendar on the product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/rental-calendar.md): Press the first and the last day; taken days are crossed out and the total appears.
 - [Rent or buy](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/rent-or-buy.md): Two cards, rent by the month or buy, and from which month buying is cheaper.
+- Alternative to [Van hire website by what you move](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-hire-and-taxi-websites/van-hire-by-what-you-move.md) in Car hire and taxi websites: Say what you are moving. The page shows your things in the van that fits, with its price.

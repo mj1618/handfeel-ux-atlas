@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student record on one page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); box-sizing: border-box; }
+.wrap > * { min-width: 0; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); }
+.shot { display: grid; place-items: center; overflow: hidden; border-radius: var(--r-lg); background: var(--surface-2); color: var(--text-muted); font-weight: var(--fw-medium); }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 920px; gap: 0; }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: flex-start; justify-content: space-between; padding-bottom: var(--sp-6); } .top > div:first-child { flex: 1 1 260px; min-width: 0; }
+.part { display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; gap: 0 var(--sp-6); padding: var(--sp-5) 0; border-top: 1px solid var(--line); } .part h2 { color: var(--text-muted); font-size: var(--fs-14); line-height: 28px; font-weight: var(--fw-regular); }
+.say { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .part .sub { line-height: 21px; margin-top: 4px; text-wrap: pretty; }
+.all { margin-top: var(--sp-4); } .all .ui-dl { width: 100%; }
+@media (max-width: 640px) { .part { grid-template-columns: minmax(0, 1fr) auto; } .part h2 { line-height: 22px; } .part .txt { grid-column: 1 / -1; } .part .ui-btn { grid-row: 1; grid-column: 2; margin: -8px 0 0; } }
+@media print { .ui-btn { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="top"><div><h1 class="h1" id="nm"></h1><p class="quiet" id="sub"></p></div><div class="ui-row"><button class="ui-btn" id="every" aria-pressed="false">Open everything</button><button class="ui-btn" id="print"><i data-ui-icon="printer"></i>Print</button></div></header><div id="parts"></div><p class="quiet" style="border-top:1px solid var(--line);padding-top:16px">Example data, not medical advice.</p></main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+const day = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+const age = (iso) => { const b = D.fromIso(iso), t = D.today(); return t.getFullYear() - b.getFullYear() - (t < new Date(t.getFullYear(), b.getMonth(), b.getDate()) ? 1 : 0); };
+/* first name | last name | class | born | first contact | who that is | phone | what to know | 1 = can be urgent | state | how the portrait looks */
+let ALL = `Leo|Marchetti|8B|2013-05-14|Giulia Marchetti|Mother|0491 570 156|Peanut allergy|1|Enrolled|2 3 side crew navy
+Amira|Haddad|8B|2013-02-03|Samir Haddad|Father|0491 570 157|||Enrolled|3 1 scarf crew teal
+Tobias|Nakagawa-Whitfield|8B|2012-11-21|Emi Nakagawa|Mother|0491 570 158|||Enrolled|2 1 short hoodie green glasses
+Ruby|Okonjo|8B|2013-07-09|Ngozi Okonjo|Mother|0491 570 159|||Enrolled|5 1 curls crew mustard
+Finn|Gallagher|8B|2013-01-30|Declan Gallagher|Father|0491 570 160|||Enrolled|1 4 crop collar grey
+Priya|Raman|8B|2013-04-17|Lakshmi Raman|Grandmother|0491 570 161|Asthma||Enrolled|4 1 long crew plum
+Isaac|Boateng|8B|2012-12-29|Abena Boateng|Mother|0491 570 162|Epilepsy|1|Enrolled|6 1 curly hoodie rust
+Chloe|Nguyen|8B|2013-08-02|Minh Nguyen|Father|0491 570 163|||Enrolled|2 1 bob collar navy
+Mateo|Rivas|8B|2013-03-25|Elena Rivas|Mother|0491 570 164|||Enrolled|3 2 short crew sky
+Hannah|Lindqvist|8B|2013-06-11|Karin Lindqvist|Mother|0491 570 165|Type 1 diabetes|1|Enrolled|1 5 pony crew rust
+Jasper|Wu|8B|2013-02-19|Helen Wu|Mother|0491 570 166|||Enrolled|
+Zara|Siddiqui|8B|2012-10-08|Omar Siddiqui|Father|0491 570 167|Hearing aids||Enrolled|3 1 long collar green glasses
+Oliver|Pennington|8B|2013-09-01|Ruth Pennington|Foster carer|0491 570 168|||Enrolled|1 3 curly crew teal
+Grace|Tupou|8B|2013-05-28|Sione Tupou|Father|0491 570 169|||Enrolled|4 1 bun hoodie navy
+Ethan|Kowalczyk|8B|2012-12-12|Marta Kowalczyk|Mother|0491 570 170|||Enrolled|1 5 side crew plum
+Samuel|Adeyemi|8B|2013-04-04|Folake Adeyemi|Mother|0491 570 171|||Enrolled|5 1 crop collar sky
+Chloe|Nguyen|8A|2013-01-16|Lan Nguyen|Mother|0491 570 172|||Enrolled|2 1 long crew rust
+Benjamin|Achterberg|8A|2013-06-30|Joost Achterberg|Father|0491 570 173|||Enrolled|1 5 short crew green
+Sofia|Delgado|8A|2012-11-05|Carmen Delgado|Mother|0491 570 174|||On exchange until 26 March|3 2 pony crew sky
+Harriet|Osei|8A|2013-03-08|Kwame Osei|Father|0491 570 175|||Enrolled|5 1 bun collar plum
+Liam|O’Rourke|8C|2013-02-27|Siobhan O’Rourke|Mother|0491 570 176|||Left 4 December|1 4 side hoodie navy
+Mei|Tanaka|8C|2013-07-22|Yuki Tanaka|Father|0491 570 177|||Starts 1 February|2 1 bob crew mustard
+Dylan|Farrow|8C|2013-05-02|Jo Farrow|Mother|0491 570 178|Bee sting allergy|1|Enrolled|1 3 crop hoodie grey
+Aaliyah|Brooks|8C|2012-12-19|Denise Brooks|Aunt|0491 570 179|||Enrolled|5 1 curls collar teal`.split('\n').map((l, id) => { const [first, last, room, born, contact, who, phone, know, urgent, state, look] = l.split('|'); return { id, ext: id, first, last, name: `${first} ${last}`, room, born, contact, who, phone, know, urgent: urgent === '1', state, look: look ? look.split(' ') : null }; });
+/* one student in full */
+const LEO = {
+  family: [
+    { name: 'Giulia Marchetti', who: 'Mother', phone: '0491 570 156', collect: true, note: 'Leo lives here' },
+    { name: 'Paolo Marchetti', who: 'Father', phone: '0491 570 180', collect: true, note: 'At work until 5 pm, answers messages' },
+    { name: 'Rosa Bianchi', who: 'Grandmother', phone: '0491 570 181', collect: true, note: 'Lives five minutes from school' }],
+  barred: { name: 'Daniel Price', who: 'Mother’s former partner', why: 'Court order of 12 August 2026' },
+  marks: [['English', 'B+', 'A', 'Ms Adler'], ['Mathematics', 'B', 'B', 'Mr Osei'], ['Science', 'B', 'B+', 'Ms Farouk'], ['History', 'B', 'C', 'Mr Vance'], ['Music', 'A', 'A', 'Ms Tupou'], ['Physical education', 'B+', 'B+', 'Mr Doyle']],
+  fees: [{ what: 'Museum trip', due: '2026-12-18', sum: 85 }, { what: 'School fees, term 1', due: '2027-02-01', sum: 240 }, { what: 'School fees, term 4', due: '2026-10-12', sum: 240, paid: '2026-10-09' }, { what: 'Music lessons', due: '2026-10-12', sum: 160, paid: '2026-10-09' }],
+  health: [
+    { what: 'Peanut allergy', urgent: true, where: 'Adrenaline pen: front office, cabinet 4. A second one is in his bag.', plan: 'Plan signed by the family on 2 February 2026' },
+    { what: 'Mild asthma', where: 'Inhaler: in his bag.', plan: 'Uses it by himself' }],
+  doctor: 'Dr Helen Sorokin, 0491 570 182', checked: 'Vaccination record seen 30 January 2026'
+};
+/* ---- this option ---- */
+const st = ui.state, fresh = st === 'new-student', P = fresh ? ALL.find((p) => p.first === 'Mei') : ALL[0], hide = st === 'no-access', M = ui.money;
+const rows = (list) => `<dl class="ui-dl ui-dl--rows ui-dl--start">${list.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`, tel = (n) => `<a class="ui-link ui-num" href="tel:${n.replace(/ /g, '')}">${n}</a>`;
+const L = LEO, PARTS = fresh ? [
+  ['health', 'Health', 'Not known yet', 'The family has not returned the form sent on 14 December.', ''],
+  ['family', 'Family', 'Call Yuki, her father', `${tel('0491 570 177')}. A second contact is missing.`, ''],
+  ['fees', 'Fees', 'Nothing to pay', 'The first bill is made on 1 February.', ''],
+  ['marks', 'Marks', 'No marks yet', 'The first report comes at the end of term 1.', '']] : [
+  hide ? ['health', 'Health', 'Has a health plan', 'Only the school nurse can open it. In an emergency, call Mina Alvarez on extension 12.', ''] : ['health', 'Health', '<span class="bad">Peanut allergy</span>', L.health[0].where, rows([['Plan', L.health[0].plan], ['Also', `${L.health[1].what}. ${L.health[1].where}`], ['Doctor', L.doctor], ['Vaccinations', L.checked]])],
+  ['family', 'Family', 'Call Giulia, his mother', `${tel(L.family[0].phone)}. <b>${L.barred.name} may not collect Leo.</b>`, rows([...L.family.map((c, i) => [`${i + 1}. ${c.name}`, `${c.who}, ${tel(c.phone)}<br><span class="quiet">May collect. ${c.note}</span>`]), [L.barred.name, `<b>May not collect.</b> ${L.barred.who}<br><span class="quiet">${L.barred.why}</span>`]])],
+  ['fees', 'Fees', '$85.00 is 10 days late', 'Museum trip. Next: $240.00 on 1 February.', rows(L.fees.map((f) => [f.what, `<span class="ui-num">${M(f.sum)}</span>, ${f.paid ? `paid ${day(f.paid)}` : `due ${day(f.due)}`}`]))],
+  ['marks', 'Marks', 'History fell from B to C', 'The other five are the same or better.', rows(L.marks.map(([s, a, b, t]) => [s, `<b>${b}</b>, ${a} last term<br><span class="quiet">${t}</span>`]))]];
+$('nm').textContent = P.name; $('sub').textContent = `Class ${P.room}. Born ${day(P.born)}, ${age(P.born)} years${P.state === 'Enrolled' ? '' : `. ${P.state}`}`;
+const open = new Set(st === 'all-open' ? PARTS.map((p) => p[0]) : []);
+$('parts').innerHTML = PARTS.map(([id, h, say, sub, all]) => `<section class="part" aria-labelledby="h-${id}"><h2 id="h-${id}">${h}</h2><div class="txt"><p class="say">${say}</p><p class="sub">${sub}</p>${all ? `<div class="all" id="a-${id}" hidden>${all}</div>` : ''}</div>${all ? `<button class="ui-btn ui-btn--ghost ui-btn--fold" data-part="${id}" aria-controls="a-${id}"></button>` : ''}</section>`).join('');
+function draw() { const can = PARTS.filter((p) => p[4]); for (const [id, h] of can) { const on = open.has(id), b = document.querySelector(`[data-part="${id}"]`); $(`a-${id}`).hidden = !on; b.setAttribute('aria-expanded', on); b.textContent = on ? 'Less' : 'More'; b.setAttribute('aria-label', `${on ? 'Less' : 'More'} about ${h.toLowerCase()}`); }
+  const full = can.length > 0 && can.every((p) => open.has(p[0])); $('every').textContent = full ? 'Close everything' : 'Open everything'; $('every').setAttribute('aria-pressed', full); $('every').hidden = !can.length; }
+$('parts').addEventListener('click', (e) => { const b = e.target.closest('[data-part]'); if (!b) return; const id = b.dataset.part; if (!open.delete(id)) open.add(id); draw(); });
+$('every').addEventListener('click', () => { const can = PARTS.filter((p) => p[4]); if (can.every((p) => open.has(p[0]))) open.clear(); else can.forEach((p) => open.add(p[0])); draw(); });
+let before = null; addEventListener('beforeprint', () => { before = [...open]; PARTS.forEach((p) => p[4] && open.add(p[0])); draw(); }); addEventListener('afterprint', () => { if (before) { open.clear(); before.forEach((x) => open.add(x)); draw(); } });
+$('print').addEventListener('click', () => print()); draw();
+</script>
+</body>
+</html>

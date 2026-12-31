@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beds by discharge: Eastbank Hospital</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; }
+  .pg { width: min(1240px, 100% - 64px); margin-inline: auto; padding: 28px 0 40px; } .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .muted { color: var(--text-muted); }
+  .top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; margin-bottom: 24px; } .top h1 { font-size: 28px; line-height: 34px; letter-spacing: -.018em; font-weight: var(--fw-strong); text-wrap: balance; } .top p { margin-top: 4px; color: var(--text-muted); }
+  .end { margin-top: 28px; font-size: var(--fs-13); color: var(--text-muted); } .red { color: var(--bad); font-weight: var(--fw-strong); } button { font: inherit; }
+  @media (max-width: 860px) { .pg { width: calc(100% - 32px); padding-top: 20px; } } @media (max-width: 640px) { .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 28px; } }
+  .pg { width: min(980px, 100% - 64px); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .g { margin-top: 28px; } .gh { display: flex; gap: 10px; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .r { border-bottom: 1px solid var(--line); } .rb { display: grid; grid-template-columns: 96px minmax(0, 1.1fr) minmax(0, 1.3fr) 128px; gap: 4px 20px; align-items: center; min-height: 60px; padding: 8px 0; } .r .t { font-weight: var(--fw-strong); } .two { display: grid; line-height: 20px; min-width: 0; } .two small { font-size: var(--fs-13); color: var(--text-muted); } .two span, .two small { overflow-wrap: anywhere; } .two small.red { color: var(--bad); }
+  .rb > .ui-btn { justify-self: end; } .open { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px 40px; padding: 4px 0 20px 116px; } .open .ui-choice { min-height: 40px; align-items: center; } .ready .t { color: var(--good); }
+  .f { margin-bottom: 4px; }
+  @media (max-width: 760px) { .rb { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 0; } .rb .t { grid-column: 1; } .rb .two { grid-column: 1 / -1; } .rb > .ui-btn { grid-column: 2; grid-row: 1; } .open { grid-template-columns: 1fr; padding: 0 0 20px; } }
+  @media (max-width: 860px) { .pg { width: calc(100% - 32px); } }
+</style>
+</head>
+<body>
+<main class="pg"><div class="top"><div><h1 id="h" aria-live="polite"></h1><p id="sub"></p></div></div>
+<div class="ui-figs f" role="tablist" aria-label="What patients wait for" id="figs"></div><div id="list"></div><p class="end">Example data, not medical advice.</p></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, ic = (n, s) => ui.icon(n, s);
+const NOW = 640; /* minutes since midnight: 10:40 am */
+const clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`, span = (m) => m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`;
+/* draw again without losing the keyboard's place: every button has a data-k */
+const redraw = (fn) => { const k = document.activeElement?.dataset?.k; fn(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); };
+const STEP = { ok: 'Doctor says yes', med: 'Medicines', let: 'Letter', ride: 'Ride home' }, WHO = { ok: 'Dr Nair, ward round', med: 'Pharmacy', let: 'Dr Osei', ride: 'Patient transport' };
+const P = (bed, name, why, day, at, left, asked) => ({ id: bed.replace(/\W/g, ''), bed, name, why, day, at, left: left.split(' ').filter(Boolean), asked });
+let pts = [P('4E 1', 'Ingrid Falkenrath', 'Hip, day 5', 0, 840, 'med', 560), P('4W 1', 'Fatima El-Amin', 'Migraine', 0, 720, '', 0), P('4W 7', 'Marcus Tran', 'Hernia, day 2', 0, 900, 'let', 610), P('4E 7', 'Dmitri Sorokin', 'Asthma', 0, 960, 'med ride', 525), P('5E 2', 'Mei-Lin Zhao', 'Heart rhythm', 0, 1020, 'ok med let', 540),
+  P('4E 6', 'Walter Okonkwo-Hale', 'Pneumonia, day 3', 1, 660, 'ok let', 0), P('4W 2', 'Leilani Kealoha', 'Kidney infection', 1, 660, 'ok med', 0), P('4W 3', 'Susannah Birch', 'Gall bladder out', 1, 720, 'ok let ride', 0), P('5E 6', 'Tomasz Nowak', 'Chest infection', 1, 840, 'ok ride', 0),
+  P('4E 5', 'Oluwaseun Adebayo-Smith', 'Stroke, day 9', 9, 0, 'ok', 0), P('4E 9', 'Ioannis Papadimitriou', 'Heart failure', 9, 0, 'ok', 0)];
+let needN = 4, flt = 'all', open = null, gone = 0;
+if (ui.state === 'one-open') open = '4E7'; if (ui.state === 'only-medicines') flt = 'med'; if (ui.state === 'not-enough') { pts = pts.map((p) => p.day === 0 && p.at > 720 ? { ...p, day: 1, at: 660 } : p); }
+const today = () => pts.filter((p) => p.day === 0).sort((a, b) => !!a.left.length - !!b.left.length || a.at - b.at), FREE = 3;
+function draw() {
+  const td = today(), short = needN - FREE - gone, by = short <= 0 ? 'now' : td[short - 1] && [...td].sort((a, b) => a.at - b.at)[short - 1].at;
+  $('#h').textContent = by === 'now' ? 'Enough beds now' : by ? `Enough beds by ${clock(by).replace('12:00 pm', 'noon')}` : `${short - td.length} ${short - td.length === 1 ? 'bed' : 'beds'} short today`;
+  $('#sub').textContent = `${needN} patients need a bed. ${FREE + gone} are free, ${td.length} more ${td.length === 1 ? 'comes' : 'come'} free today.`;
+  const n = (k) => pts.filter((p) => p.day === 0 && p.left.includes(k)).length;
+  if (!$('#figs').children.length) { $('#figs').innerHTML = ['all', 'med', 'let', 'ride', 'ok'].map((k) => `<button class="ui-fig" role="tab" data-value="${k}" aria-selected="${k === flt}"><b></b><span>${{ all: 'Leave today', med: 'Wait for medicines', let: 'Wait for a letter', ride: 'Wait for a ride', ok: 'Wait for a doctor' }[k]}</span></button>`).join(''); }
+  for (const b of $$('#figs .ui-fig')) $('b', b).textContent = b.dataset.value === 'all' ? td.length : n(b.dataset.value);
+  const row = (p) => { const nx = p.left[0], o = open === p.id, late = p.day === 0 && nx && p.asked && NOW - p.asked >= 90;
+    return `<li class="r ${p.left.length ? '' : 'ready'}"><div class="rb"><span class="t num">${p.day === 9 ? 'No date' : clock(p.at).replace('12:00 pm', 'Noon')}</span><span class="two"><span><b>${esc(p.name)}</b></span><small>Bed ${p.bed}, ${p.why}</small></span><span class="two">${nx ? `<span>${{ ok: 'Waits for a doctor', med: 'Waits for medicines', let: 'Waits for the letter', ride: 'Waits for a ride' }[nx]}</span><small class="${late ? 'red' : ''}">${p.day === 0 && p.asked ? `Asked ${span(NOW - p.asked)} ago` : WHO[nx]}</small>` : '<span>Ready to leave</span><small>Nothing left to do</small>'}</span>${nx ? `<button class="ui-btn" data-k="o${p.id}" data-open="${p.id}" aria-expanded="${o}" aria-label="${o ? 'Close' : `${p.left.length} left`}, ${esc(p.name)}">${o ? 'Close' : `${p.left.length} left`}${ic(o ? 'chevron-up' : 'chevron-down', 'sm')}</button>` : `<button class="ui-btn ${p === td[0] ? 'ui-btn--primary' : ''}" data-k="o${p.id}" data-gone="${p.id}">Has left</button>`}</div>
+    ${o ? `<div class="open"><fieldset class="ui-choices"><legend>Before ${esc(p.name.split(' ')[0])} can leave</legend>${Object.keys(STEP).map((k) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-k="${p.id}${k}" data-step="${k}" ${p.left.includes(k) ? '' : 'checked'}><span class="ui-choice__text"><span>${STEP[k]}</span><span class="ui-small ui-muted">${WHO[k]}</span></span></label>`).join('')}</fieldset>
+      <div class="ui-stack"><div class="ui-field"><label class="ui-label" for="when">Leaves</label><span class="ui-select"><select id="when" data-k="${p.id}w">${[[0, 720, 'Today, noon'], [0, 840, 'Today, 2:00 pm'], [0, 900, 'Today, 3:00 pm'], [0, 960, 'Today, 4:00 pm'], [0, 1020, 'Today, 5:00 pm'], [1, 660, 'Tomorrow, 11:00 am'], [1, 720, 'Tomorrow, noon'], [1, 840, 'Tomorrow, 2:00 pm'], [9, 0, 'No date yet']].map(([d, a, t]) => `<option value="${d},${a}" ${p.day === d && p.at === a ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>${p.day === 0 && nx ? `<button class="ui-btn" data-k="${p.id}n" data-nudge="${p.id}">${p.nudged ? 'Reminded just now' : `Remind ${WHO[nx].split(',')[0].replace('Pharmacy', 'the pharmacy').replace('Patient', 'patient')}`}</button>` : ''}</div></div>` : ''}</li>`; };
+  const grp = (t, ps, note = '') => ps.length ? `<section class="g"><div class="gh"><h2>${t}</h2><span class="muted">${note || `${ps.length} ${ps.length === 1 ? 'bed' : 'beds'}`}</span></div><ul>${ps.map(row).join('')}</ul></section>` : '';
+  const f = (ps) => ps.filter((p) => flt === 'all' || p.left.includes(flt)), day = (d) => pts.filter((p) => p.day === d).sort((a, b) => a.at - b.at);
+  $('#list').innerHTML = (grp('Today', f(td)) || `<p class="muted" style="padding:28px 0">${flt === 'all' ? 'Nobody is expected to leave today.' : 'Nobody leaving today waits for this.'}</p>`) + (flt === 'all' ? grp('Tomorrow', day(1)) + grp('No date yet', day(9), 'Ask on the ward round') : '');
+}
+const go = () => redraw(draw), get = (id) => pts.find((p) => p.id === id);
+document.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+  if (d.open) { open = open === d.open ? null : d.open; go(); }
+  if (d.nudge) { get(d.nudge).nudged = true; go(); ui.toast(`${WHO[get(d.nudge).left[0]].split(',')[0]} has your reminder for ${get(d.nudge).name}`); }
+  if (d.gone) { const p = get(d.gone), was = pts; pts = pts.filter((x) => x !== p); gone++; go(); ($('[data-gone], [data-open]') || $('#h')).focus?.(); ui.settle($('#list')); ui.toast(`Bed ${p.bed} is empty. Cleaning is told.`, { action: 'Undo', onAction() { pts = was; gone--; go(); } }); } });
+document.addEventListener('change', (e) => { const p = get(open); if (!p) return; const k = e.target.dataset.step;
+  if (k) { p.left = Object.keys(STEP).filter((s) => s === k ? !e.target.checked : p.left.includes(s)); p.nudged = false; if (!p.left.length && p.day === 0) { open = null; draw(); $(`[data-gone="${p.id}"]`)?.focus(); ui.toast(`${p.name} is ready to leave`, { action: 'Undo', onAction() { p.left = [k]; open = p.id; go(); } }); } else go(); }
+  if (e.target.id === 'when') { const was = [p.day, p.at]; [p.day, p.at] = e.target.value.split(',').map(Number); go(); ui.toast(`${p.name}: ${e.target.selectedOptions?.[0]?.text.toLowerCase() || 'date changed'}`, { action: 'Undo', onAction() { [p.day, p.at] = was; go(); } }); } });
+$('#figs').addEventListener('ui:change', (e) => { flt = e.detail.value; draw(); });
+draw();
+</script>
+</body>
+</html>

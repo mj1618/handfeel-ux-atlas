@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small data sheet beside the chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(600px, 46%); overflow: hidden; }
+  .slide { display: grid; align-content: center; padding: 32px; min-width: 0; } .slide figure { margin: 0; padding: 24px 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); } .slide .ui-btn { justify-self: center; margin-top: 16px; }
+  .data { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--surface); border-left: 1px solid var(--line-press); } .data header { display: flex; align-items: center; gap: 8px; padding: 16px 16px 12px 20px; } .data header h2 { margin: 0 auto 0 0; }
+  .hold { overflow: auto; flex: 1; min-height: 0; padding: 0 20px 20px; } table { border-collapse: separate; border-spacing: 0; border-top: 1px solid var(--line-press); } .c0 { border-left: 1px solid var(--line-press); }
+  th, td { position: relative; padding: 0; border-right: 1px solid var(--line-press); border-bottom: 1px solid var(--line-press); font-weight: 400; } td input, th input { display: block; width: 100%; height: 40px; padding: 0 9px; border: 0; background: none; color: inherit; font: inherit; font-size: 15px; font-variant-numeric: tabular-nums; outline: 0; } input:focus { box-shadow: inset 0 0 0 2px var(--accent); }
+  th input { font-weight: var(--fw-strong); } thead th { border-bottom: 3px solid var(--k, var(--line-press)); } .n input { text-align: right; } td input[aria-invalid="true"] { color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); } .is-new input::placeholder { color: var(--text-muted); }
+  .c0 { min-width: 92px; } .cx { min-width: 106px; } .x { width: 40px; min-width: 40px; border: 0; } td.x, th.x { border: 0 !important; } .x button { width: 40px; height: 40px; }
+  .kill td { border: 0; text-align: center; } .kill button { width: 40px; }
+  .k1 { --k: var(--c1); } .k2 { --k: var(--c2); } .k3 { --k: var(--c3); } .k4 { --k: var(--c4); } .k5 { --k: var(--c5); } .k6 { --k: var(--c6); }
+  .msg { margin: 0; padding: 12px 20px; border-top: 1px solid var(--line); color: var(--bad); display: flex; gap: 8px; } .is-shut { grid-template-columns: 1fr; } .is-shut .data { display: none; } .is-shut .slide { max-width: 900px; width: 100%; margin: 0 auto; }
+  @media (max-width: 480px) { .wide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+  @media (max-width: 1000px) { body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); } .is-shut { grid-template-rows: 1fr; } .slide { padding: 12px; } .slide figure { padding: 14px 14px 8px; } .data { border: 0; border-top: 1px solid var(--line-press); } .hold { padding: 0 16px 20px; } .data header { padding: 8px 8px 8px 16px; flex-wrap: wrap; gap: 4px; } .c0 { min-width: 96px; } .cx { min-width: 108px; } input { font-size: 16px !important; } }
+</style>
+</head>
+<body>
+<main class="slide"><figure class="ui-chart" id="chart"></figure><button class="ui-btn" id="open" hidden><i data-ui-icon="grid"></i>Edit data</button></main>
+<section class="data" id="data" aria-label="Data of the chart"><header><h2 class="ui-title">Data</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z" disabled><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost" id="flip">Swap<span class="wide"> rows and columns</span></button><button class="ui-btn ui-btn--primary" id="done">Done</button></header><div class="hold"><table id="t"></table></div><p class="msg" id="msg" role="status" hidden></p></section>
+<script>
+{
+  const $ = (id) => document.getElementById(id), t = $('t');
+  const START = [['', 'Online', 'Shop', 'Wholesale'], ['Jul', '5110', '2980', '7480'], ['Aug', '5480', '2860', '8300'], ['Sep', '5730', '3040', '8150'], ['Oct', '6020', '3120', '8640'], ['Nov', '7240', '3910', '8890'], ['Dec', '8160', '4680', '7320']];
+  let last = [1, 1], d = ui.state === 'empty' ? [['', 'Sales'], ['', '']] : START.map((r) => [...r]), past = [], base = null; if (ui.state === 'not-a-number') d[4][2] = 'n/a';
+  const num = (s) => { const v = String(s).trim().replace(/[$,\s]/g, ''); return v === '' ? null : Number.isNaN(+v) ? undefined : +v; };
+  const keep = () => { past.push(JSON.stringify(d)); if (past.length > 60) past.shift(); $('undo').disabled = false; };
+  /* One empty row and one empty column always wait at the end. Typing in them makes them real. */
+  function sheet(fr, fc) {
+    const R = d.length, C = d[0].length, inp = (r, c, more = '') => `<input data-r="${r}" data-c="${c}" value="${ui.escape(d[r]?.[c] ?? '')}" autocomplete="off" ${more}>`;
+    t.innerHTML = `<thead><tr><th class="c0"></th>${Array.from({ length: C }, (_, i) => i + 1).map((c) => `<th class="cx n ${c < C ? `k${((c - 1) % 6) + 1}` : 'is-new'}">${inp(0, c, `aria-label="Name of column ${c}" ${c < C ? '' : 'placeholder="New column"'}`)}</th>`).join('')}<th class="x"></th></tr></thead><tbody>${Array.from({ length: R }, (_, i) => i + 1).map((r) => `<tr class="${r === R ? 'is-new' : ''}"><th class="c0">${inp(r, 0, `aria-label="Name of row ${r}" ${r < R ? '' : 'placeholder="New row"'}`)}</th>${Array.from({ length: C }, (_, i) => i + 1).map((c) => `<td class="cx n">${inp(r, c, `inputmode="decimal" aria-label="${ui.escape(d[0][c] || 'New column')}, ${ui.escape(d[r]?.[0] || 'new row')}"`)}</td>`).join('')}<td class="x">${r < R && R > 2 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-row="${r}" aria-label="Take out row ${ui.escape(d[r][0] || r)}">${ui.icon('x', 'sm')}</button>` : ''}</td></tr>`).join('')}</tbody>${C > 2 ? `<tfoot class="kill"><tr><td></td>${Array.from({ length: C - 1 }, (_, i) => i + 1).map((c) => `<td><button class="ui-btn ui-btn--ghost ui-btn--icon" data-col="${c}" aria-label="Take out ${ui.escape(d[0][c] || 'column ' + c)}">${ui.icon('x', 'sm')}</button></td>`).join('')}</tr></tfoot>` : ''}`;
+    if (fr != null) cell(fr, fc)?.focus(); chart();
+  }
+  const cell = (r, c) => t.querySelector(`input[data-r="${r}"][data-c="${c}"]`);
+  function chart() {
+    const rows = d.slice(1), bad = []; const series = d[0].slice(1).map((name, i) => ({ name: name || `Column ${i + 1}`, colour: (i % 6) + 1, values: rows.map((r, j) => { const v = num(r[i + 1] ?? ''); if (v === undefined) bad.push([j + 1, i + 1]); return v ?? 0; }) })), any = rows.some((r) => r.slice(1).some((v) => num(v) != null));
+    if (any) ui.chart($('chart'), { type: 'bar', format: 'money', height: innerWidth < 1001 ? 190 : 340, labels: rows.map((r, i) => r[0] || String(i + 1)), series }); else $('chart').innerHTML = '<div class="ui-empty"><i data-ui-art="money"></i><h3>Type a number to start the chart</h3><p>Or paste cells copied from a spreadsheet.</p></div>';
+    if (!$('chart').querySelector('figcaption')) $('chart').insertAdjacentHTML('afterbegin', '<figcaption>Sales by month</figcaption>');
+    t.querySelectorAll('td [aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid')); bad.forEach(([r, c]) => cell(r, c)?.setAttribute('aria-invalid', true)); $('msg').hidden = !bad.length; if (bad.length) $('msg').innerHTML = `${ui.icon('alert', 'sm')}<span>“${ui.escape(d[bad[0][0]][bad[0][1]])}” for ${ui.escape(d[0][bad[0][1]])} in ${ui.escape(d[bad[0][0]][0])} is not a number, so its bar is missing.</span>`;
+  }
+  t.addEventListener('focusin', (e) => { if (e.target.matches('input')) { last = [+e.target.dataset.r, +e.target.dataset.c]; base = JSON.stringify(d); e.target.select(); } });
+  t.addEventListener('input', (e) => { const r = +e.target.dataset.r, c = +e.target.dataset.c; if (base && past.at(-1) !== base) { past.push(base); $('undo').disabled = false; } const grew = r === d.length || c === d[0].length; if (r === d.length) d.push(d[0].map(() => '')); if (c === d[0].length) d.forEach((x, i) => x.push(i || !r ? '' : `Column ${c}`)); d[r][c] = e.target.value; if (grew) { const p = e.target.selectionStart; sheet(r, c); cell(r, c).setSelectionRange(p, p); } else chart(); });
+  t.addEventListener('keydown', (e) => { if (!e.target.matches('input')) return; const r = +e.target.dataset.r, c = +e.target.dataset.c, i = e.target, edge = (x) => i.selectionStart === i.selectionEnd ? i.selectionStart === x : i.selectionEnd - i.selectionStart === i.value.length; let to = null; if (e.key === 'Enter' || e.key === 'ArrowDown') to = cell(r + (e.shiftKey ? -1 : 1), c); if (e.key === 'ArrowUp') to = cell(r - 1, c); if (e.key === 'ArrowRight' && edge(i.value.length)) to = cell(r, c + 1); if (e.key === 'ArrowLeft' && edge(0)) to = cell(r, c - 1); if (to) { e.preventDefault(); to.focus(); } if (e.key === 'Escape') { d = JSON.parse(base); sheet(Math.min(r, d.length), Math.min(c, d[0].length)); } });
+  t.addEventListener('paste', (e) => { const text = e.clipboardData.getData('text/plain'); if (!/[\t\n]/.test(text.trim()) || !e.target.matches('input')) return; e.preventDefault(); keep(); const rows = text.replace(/\r/g, '').replace(/\n$/, '').split('\n').map((l) => l.split('\t')), r0 = +e.target.dataset.r, c0 = +e.target.dataset.c, w = Math.min(12, c0 + Math.max(...rows.map((x) => x.length))), h = Math.min(60, r0 + rows.length); while (d.length < h) d.push(d[0].map(() => '')); d.forEach((x, i) => { while (x.length < w) x.push(i ? '' : `Column ${x.length}`); }); rows.forEach((l, i) => l.forEach((v, j) => { if (r0 + i < h && c0 + j < w) d[r0 + i][c0 + j] = v.trim(); })); sheet(r0, c0); ui.toast(`${rows.length} ${rows.length === 1 ? 'row' : 'rows'} pasted`); });
+  t.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; keep(); if (b.dataset.row) { const r = +b.dataset.row; d.splice(r, 1); sheet(Math.min(r, d.length - 1), 0); } else { const c = +b.dataset.col; d.forEach((x) => x.splice(c, 1)); sheet(0, Math.min(c, d[0].length - 1)); } });
+  const back = () => { if (!past.length) return; d = JSON.parse(past.pop()); base = null; $('undo').disabled = !past.length; sheet(Math.min(last[0], d.length), Math.min(last[1], d[0].length)); ui.say('Undone'); }; $('undo').onclick = back;
+  addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z') && past.length) { e.preventDefault(); back(); } });
+  $('flip').onclick = () => { keep(); d = d[0].map((_, c) => d.map((r) => r[c])); d[0][0] = ''; sheet(); };
+  const shut = (on) => { document.body.classList.toggle('is-shut', on); $('open').hidden = !on; chart(); (on ? $('open') : cell(1, 1)).focus(); }; $('done').onclick = () => shut(true); $('open').onclick = () => shut(false);
+  sheet(); ui.enhance($('chart')); if (ui.state === 'closed') shut(true); addEventListener('resize', chart);
+}
+</script>
+</body>
+</html>

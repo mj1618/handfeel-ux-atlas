@@ -76,6 +76,7 @@ Fills the screen. Press or swipe; no arrow buttons.
 - kiosk: Starts again by itself after a minute without a press.
 - email: First picture with the title, linked to the story.
 - voice: Reads one step, waits for "next".
+- Equivalent to [Full-screen cards to tap through](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review/story-cards.md) in Year in review: One figure fills the screen; tap for the next card, and share any of them.
 
 ## Also consider
 

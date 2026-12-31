@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security dashboard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, figure { margin: 0; } .ui-page { margin-inline: auto; }
+  .ui-page { gap: 28px; } h1 { font-size: var(--fs-24); line-height: 32px; } .ui-figs { border-bottom: 1px solid var(--line); } .ui-fig { flex: 1 1 0; min-width: 130px; } .ui-fig > b { font-size: var(--fs-32); line-height: 40px; } .ui-list__row[aria-expanded] { width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .ui-list__row[aria-expanded]:hover { background: var(--wash-1); } .ui-list__row[aria-expanded="true"] .ui-list__end .ui-icon { transform: rotate(90deg); } .in { display: grid; gap: 12px; padding: 0 0 16px; } .ui-fig[aria-pressed="true"] { background: var(--wash-2); } .two { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 40px; align-items: start; } .late { color: var(--bad); } h2 { font-size: var(--fs-16); line-height: 24px; } .side { display: grid; gap: 28px; }
+  .speed { display: grid; } .speed > div { display: grid; grid-template-columns: 70px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); } .speed dd { margin: 0; } .bar { position: relative; height: 8px; border-radius: 4px; background: var(--surface-2); } .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--mid, var(--text-muted)); } .bar.over i { background: var(--bad); } .bar b { position: absolute; top: -4px; width: 2px; height: 16px; background: var(--text); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } } @media (max-width: 640px) { .ui-figs { display: grid; grid-template-columns: 1fr 1fr; } .ui-fig { min-width: 0; } .ui-fig:nth-child(3) { box-shadow: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-spread"><div><h1 id="h"></h1><p class="ui-muted" id="sub"></p></div><button class="ui-btn" id="scan">Scan now</button></header>
+  <div class="ui-figs" role="group" aria-label="Show only one danger" id="figs"></div>
+  <div class="two"><section class="ui-stack ui-stack--sm" id="panel"><div class="ui-heading"><h2 id="lh"></h2></div><ul class="ui-list ui-list--flush" id="list"></ul><div><button class="ui-btn ui-btn--ghost" id="more" style="margin-left:-12px"></button></div></section>
+    <div class="side"><section class="ui-stack ui-stack--sm"><h2>Critical and high, last 12 weeks</h2><figure class="ui-chart" id="chart"></figure></section>
+    <section class="ui-stack ui-stack--sm"><h2>Days to fix, against our goal</h2><dl class="speed" id="speed"></dl></section></div></div>
+  <p class="ui-small ui-muted">Example data. Packages, weak spots and scores are invented.</p>
+</main>
+<script>
+  // [id, score, title, package, installed, fixed in, system, days open, attacked now, what can happen, file, reached]
+  const V = [
+    ['HV-1184', 9.8, 'A crafted request can run commands on the server', 'httpline', '4.2.1', '4.2.9', 'Checkout', 2, 1, 'Somebody without an account could take over the server that handles payments.', 'pay/request.ts', 1],
+    ['HV-1171', 9.1, 'An old sign-in token still works', 'tokenward', '3.1.0', '3.1.2', 'Staff admin', 9, 0, 'A token copied before sign-out keeps its access for good.', 'auth/session.ts', 1],
+    ['HV-1160', 8.6, 'A crafted picture can read files on the server', 'imgcast', '2.0.3', '2.1.0', 'Online shop', 16, 0, 'A customer who uploads a photo could read other files.', 'reviews/upload.ts', 1],
+    ['HV-1152', 8.1, 'Search words can reach the database', 'queryloom', '7.4.0', '7.4.6', 'Staff admin', 21, 0, 'Somebody signed in could read orders of other shops.', 'orders/search.ts', 1],
+    ['HV-1149', 7.8, 'Unpacking a file can overwrite others', 'zipfold', '1.2.7', '1.2.8', 'Reports', 24, 0, 'A prepared import file could replace files of the app.', 'imports/unpack.ts', 1],
+    ['HV-1140', 7.5, 'A very long header makes the site hang', 'httpline', '4.2.1', '4.2.9', 'Online shop', 31, 0, 'The shop could be made to stop answering.', 'server/start.ts', 1],
+    ['HV-1133', 7.2, 'Emails can be sent in our name', 'postbound', '5.5.0', '', 'Online shop', 38, 0, 'The contact form could send mail to anybody.', 'contact/send.ts', 1],
+    ['HV-1127', 6.5, 'Redirects can lead to another site', 'httpline', '4.2.1', '4.2.9', 'Online shop', 40, 0, 'A link that looks like ours could open a false page.', 'server/redirect.ts', 1],
+    ['HV-1121', 6.3, 'Big pictures use up all memory', 'imgcast', '2.0.3', '2.1.0', 'Mobile API', 44, 0, 'Uploads could slow the app down for everybody.', 'api/photo.ts', 1],
+    ['HV-1118', 5.9, 'Settings files can hide extra commands', 'ymlkeep', '0.9.2', '1.0.0', 'Reports', 52, 0, 'Only somebody who can already change our settings could use it.', 'config/load.ts', 0],
+    ['HV-1112', 5.4, 'Answers are kept too long in the cache', 'httpline', '4.2.1', '4.2.9', 'Mobile API', 58, 0, 'A shared phone could show the last person’s basket.', 'api/cache.ts', 1],
+    ['HV-1109', 5.3, 'Error messages show table names', 'queryloom', '7.4.0', '7.4.6', 'Reports', 61, 0, 'It helps somebody who is looking for a way in.', 'reports/run.ts', 1],
+    ['HV-1101', 4.8, 'Picture details are not removed', 'imgcast', '2.0.3', '2.1.0', 'Online shop', 70, 0, 'Where a customer photo was taken could be read from it.', 'reviews/upload.ts', 1],
+    ['HV-1096', 4.3, 'Settings can be read twice', 'ymlkeep', '0.9.2', '1.0.0', 'Checkout', 77, 0, 'The wrong value could win when a setting is there twice.', 'config/load.ts', 0],
+    ['HV-1090', 3.7, 'Version number is sent with each answer', 'httpline', '4.2.1', '4.2.9', 'Mobile API', 80, 0, 'It tells others which version runs.', 'server/start.ts', 1],
+    ['HV-1084', 3.1, 'Slow with very long style names', 'stylefold', '2.8.1', '2.8.3', 'Online shop', 96, 0, 'It can only slow down our own build.', 'build only', 0],
+    ['HV-1077', 2.6, 'Thumbnails keep their file name', 'imgcast', '2.0.3', '2.1.0', 'Staff admin', 104, 0, 'A file name could say more than it should.', 'media/thumb.ts', 1],
+    ['HV-1071', 2.2, 'Temporary files stay after a failed build', 'stylefold', '2.8.1', '2.8.3', 'Online shop', 118, 0, 'It can only be seen on our own build server.', 'build only', 0]
+  ].map(([id, score, title, pkg, have, fix, sys, days, live, harm, file, used]) => ({ id, score, title, pkg, have, fix, sys, days, live, harm, file, used, sev: score >= 9 ? 'Critical' : score >= 7 ? 'High' : score >= 4 ? 'Medium' : 'Low' }));
+  const SEV = ['Critical', 'High', 'Medium', 'Low'], $ = (id) => document.getElementById(id);
+  const badge = (s) => `<span class="ui-badge${s === 'Critical' ? ' ui-badge--bad' : s === 'High' ? ' ui-badge--warn' : ''}">${s}</span>`;
+  const ago = (d) => d === 1 ? '1 day' : d < 60 ? `${d} days` : `${Math.round(d / 30)} months`;
+
+  const GOAL = { Critical: 7, High: 30, Medium: 90, Low: 180 }; let pick = 'All', all = false, open = V, opened = ''; const sent = new Set();
+  const late = (x) => x.days > GOAL[x.sev];
+  const WEEKS = ['12 Oct', '19 Oct', '26 Oct', '2 Nov', '9 Nov', '16 Nov', '23 Nov', '30 Nov', '7 Dec', '14 Dec', '21 Dec', '28 Dec'];
+  function figs() { $('figs').innerHTML = SEV.map((s) => { const l = open.filter((x) => x.sev === s), n = l.filter(late).length; return `<button class="ui-fig${s === 'Critical' && l.length ? ' ui-fig--bad' : ''}" data-value="${s}" aria-pressed="${s === pick}"${s === pick ? ' aria-current="true"' : ''}><b>${l.length}</b><span>${s}${n ? `, <span class="late">${n} late</span>` : ''}</span></button>`; }).join(''); }
+  function list() { const l = open.filter((x) => pick === 'All' || x.sev === pick).sort((a, b) => b.live - a.live || b.score - a.score), cut = all ? l : l.slice(0, 5); $('lh').textContent = pick === 'All' ? 'Fix first' : `${pick}, worst first`;
+    $('list').innerHTML = cut.map((x) => { const over = x.days - GOAL[x.sev]; return `<li><button class="ui-list__row" aria-expanded="${opened === x.id}" aria-controls="i${x.id}" data-id="${x.id}"><span class="ui-two ui-two--wrap ui-list__main"><span>${x.title}</span><small>${x.live ? '<span class="late">Used in attacks now</span>, ' : ''}${x.sys}</small></span><span class="ui-list__end">${pick === 'All' ? badge(x.sev) : ''}<span class="ui-num ui-small ${over > 0 ? 'late' : 'ui-muted'}">${over > 0 ? `${over} day${over > 1 ? 's' : ''} late` : `${-over} days left`}</span>${ui.icon('chevron-right', 'sm')}</span></button><div class="in" id="i${x.id}"${opened === x.id ? '' : ' hidden'}><p>${x.harm}</p>${sent.has(x.pkg) ? `<p class="ui-status ui-status--part">Update of ${x.pkg} in review</p>` : x.fix ? `<div><button class="ui-btn" data-fix="${x.pkg}">Update ${x.pkg} to ${x.fix}</button></div>` : '<p class="ui-muted">No update yet. Switch off mail to addresses that customers type in.</p>'}</div></li>`; }).join('') || `<li class="ui-muted" style="padding:16px 0">Nothing ${pick === 'All' ? 'open' : pick.toLowerCase()} right now.</li>`;
+    $('more').hidden = l.length <= 5; $('more').textContent = all ? 'Show the first 5' : `Show all ${l.length}`; }
+  function draw() { const lates = open.filter(late).length, live = open.filter((x) => x.live).length; $('h').textContent = !open.length ? 'Nothing open' : live ? `${live} weak spot is used in attacks now` : `${open.length} open, none used in attacks`; $('sub').textContent = `${open.length} open, ${lates} past their date. 5 systems scanned today, 6:10 am.`; figs(); list();
+    const n = (s) => open.filter((x) => x.sev === s).length, h = [[1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1], [4, 4, 5, 6, 6, 5, 5, 4, 6, 7, 6]]; ui.chart($('chart'), { type: 'bar', stacked: true, height: 150, labels: WEEKS, series: [{ name: 'Critical', values: [...h[0], n('Critical')], colour: 2 }, { name: 'High', values: [...h[1], n('High')], colour: 3 }] });
+    $('speed').innerHTML = [['Critical', 9], ['High', 22], ['Medium', 61], ['Low', 120]].map(([s, d]) => { const g = GOAL[s], m = Math.max(d, g) * 1.15; return `<div><dt>${s}</dt><dd><div class="bar${d > g ? ' over' : ''}" aria-hidden="true"><i style="width:${d / m * 100}%"></i><b style="left:${g / m * 100}%"></b></div></dd><dd class="ui-num ui-small"><span class="${d > g ? 'late' : ''}">${d}</span> of ${g}</dd></div>`; }).join(''); }
+  $('figs').addEventListener('click', (e) => { const b = e.target.closest('.ui-fig'); if (!b) return; const v = b.dataset.value; pick = pick === v ? 'All' : v; all = false; figs(); list(); $('figs').querySelector(`[data-value="${v}"]`).focus(); });
+  $('more').onclick = () => { all = !all; list(); }; $('list').onclick = (e) => { const b = e.target.closest('[data-id]'), f = e.target.closest('[data-fix]'); if (b) { const was = opened; opened = was === b.dataset.id ? '' : b.dataset.id; list(); $('list').querySelector(`[data-id="${b.dataset.id}"]`).focus(); } if (f) { sent.add(f.dataset.fix); const id = opened; list(); $('list').querySelector(`[data-id="${id}"]`).focus(); ui.toast(`Malik Osei was asked to review the update of ${f.dataset.fix}`, { action: 'Undo', onAction() { sent.delete(f.dataset.fix); list(); } }); } };
+  $('scan').onclick = () => { $('scan').setAttribute('aria-busy', 'true'); setTimeout(() => { $('scan').removeAttribute('aria-busy'); $('scan').textContent = 'Scan now'; draw(); $('sub').textContent = $('sub').textContent.replace(/today, .*/, 'just now.'); ui.toast('Scanned 5 systems. Nothing new.'); }, 1300); };
+  document.addEventListener('ui:state', () => { const s = ui.state; pick = s === 'high-only' ? 'High' : 'All'; all = false; opened = ''; sent.clear(); open = s === 'all-clear' ? [] : s === 'no-attacks' ? V.filter((x) => !x.live) : V; draw(); if (s === 'scan-failed') { $('h').textContent = 'These figures are 3 days old'; $('sub').textContent = 'The scan stopped on 25 December: Mobile API did not answer.'; $('scan').textContent = 'Scan again'; } });
+</script>
+</body>
+</html>

@@ -74,3 +74,5 @@ Two buttons side by side under the heading, four pieces to a row. The panel of a
 
 - [Digital product page with licence choice](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/digital-product-page.md): Preview on the left; on the right say who will use it, pay, and download on the spot.
 - [Bundle you can take apart](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/bundle.md): Several files at one lower price; untick what you do not need and the price follows.
+- Alternative to [Look inside page turner](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-pages/look-inside-page-turner.md) in Book and author pages: Open the book on screen and turn its real pages, with contents, search and a Buy button.
+- Alternative to [Book page that opens with the first chapter](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-pages/sample-first-book-page.md) in Book and author pages: The page is the first chapter. Start reading at once, with a buy bar at the bottom.

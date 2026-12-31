@@ -80,6 +80,6 @@ Up to three packages in columns, with a warning where one falls short. Best for:
 
 ## Often used with it
 
-[Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Download pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md), [App pages and install prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md)
+[Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Download pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md), [App pages and install prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Security weak spots](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=code-package-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages.json

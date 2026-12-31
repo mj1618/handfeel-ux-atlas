@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discharge summary</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 64px; display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 22px; text-wrap: pretty; overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-4); min-width: 0; align-content: start; }
+.btns { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.end { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-align: center; padding: 0 var(--sp-4) var(--sp-6); margin: 0; }
+textarea.ui-textarea { field-sizing: content; min-height: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 48px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 1120px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 272px; gap: var(--sp-10); align-items: start; }
+.gp { border: 2px solid var(--text); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-3); }
+.act { display: grid; grid-template-columns: minmax(0, 1fr) 176px 36px; gap: var(--sp-2); align-items: start; }
+.act .ui-input { width: 100%; }
+.sec { display: grid; gap: var(--sp-2); }
+.meds { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.med { display: grid; grid-template-columns: 84px minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--sp-3); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); align-items: start; }
+.med .ui-badge { justify-self: start; margin-top: 2px; }
+.med .why { line-height: 22px; }
+.med.is-off b { text-decoration: line-through; }
+.side { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); }
+.miss { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-1); }
+.miss button { width: 100%; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-2); text-align: left; font: inherit; color: inherit; background: none; border: 0; border-radius: var(--r-md); padding: 8px; min-height: 40px; cursor: pointer; line-height: 21px; }
+.miss button:hover { background: var(--wash-1); } .miss .ui-icon { color: var(--warn); } .miss .ok .ui-icon { color: var(--good); }
+.ui-paper { padding: var(--sp-10); max-width: 760px; margin: 0 auto; display: grid; gap: var(--sp-5); }
+.ui-paper h2, .ui-paper h3, .ui-paper p { margin: 0; } .ui-paper h3 { font-size: var(--fs-16); line-height: 24px; }
+.ui-paper .to { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-13); line-height: 20px; }
+.ui-paper ol, .ui-paper ul { margin: 4px 0 0; padding-left: 20px; line-height: 23px; } .ui-paper .box { border: 2px solid currentColor; border-radius: var(--r-md); padding: var(--sp-4); }
+.ui-paper p { line-height: 22px; }
+@media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .side { position: static; order: -1; } .side .send { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); padding: var(--sp-3) var(--sp-4); } .wrap { padding-bottom: 120px; } }
+@media (max-width: 640px) { .med { grid-template-columns: minmax(0, 1fr); gap: var(--sp-1); } .act { grid-template-columns: minmax(0, 1fr) 44px; } .act > :first-child { grid-column: 1 / -1; } .act + .act { margin-top: var(--sp-2); } .gp { padding: var(--sp-4); } .ui-paper { padding: var(--sp-5); } .miss button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="ui-spread"><div><h1 class="h1" id="h" tabindex="-1">Discharge summary</h1><p class="quiet">Helen Marchetti, 68. In hospital 26 to 28 December 2026</p></div>
+    <span class="ui-segment" role="group" aria-label="View" id="view"><button aria-pressed="true" data-value="write">Write</button><button aria-pressed="false" data-value="letter">Letter</button></span></header>
+  <div class="two" id="write">
+    <div class="stack" style="gap:var(--sp-8)">
+      <section class="gp" aria-labelledby="gph"><h2 class="h2" id="gph">For the GP to do</h2><div class="stack" id="acts" style="gap:var(--sp-2)"></div>
+        <div class="btns"><button class="ui-btn ui-btn--sm" id="addact"><i data-ui-icon="plus sm"></i>Add a task</button><label class="ui-choice"><input class="ui-check" type="checkbox" id="none"><span>Nothing for the GP to do</span></label></div></section>
+      <section class="sec"><label class="h2" for="plain">In plain words, for Helen</label><textarea class="ui-textarea" id="plain" rows="3"></textarea></section>
+      <section class="sec"><label class="h2" for="stay">What happened</label><textarea class="ui-textarea" id="stay" rows="3"></textarea><p class="quiet">Started from your ward notes. Change what you like.</p></section>
+      <section class="sec"><h2 class="h2">Medicines</h2><ul class="meds" id="meds"></ul></section>
+      <section class="sec"><h2 class="h2">Result still to come</h2><p class="p">Tissue report on the gallbladder, expected by 8 January.</p>
+        <div class="ui-field" style="max-width:320px"><label class="ui-label" for="who">Who reads it and tells Helen?</label><span class="ui-select"><select id="who"><option value="">Choose</option><option>Dr Priya Nair, surgery</option><option>Dr Alan Whitford, GP</option></select></span></div></section>
+    </div>
+    <aside class="side" aria-label="Before you send"><div class="stack" style="gap:var(--sp-2)"><h2 class="h2" id="mh" aria-live="polite"></h2><ul class="miss" id="miss"></ul></div>
+      <div class="send stack" style="gap:var(--sp-2)"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="send"></button><p class="quiet" id="to">To Dr Alan Whitford and Helen</p></div></aside>
+  </div>
+  <div id="letter" hidden><div class="ui-alert ui-alert--good" id="sent" hidden style="max-width:760px;margin:0 auto var(--sp-4)"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Sent to Dr Alan Whitford and Helen</p><p id="sentat">Signed by Dr Priya Nair, today 2:15 pm. Not opened yet.</p></div><button class="ui-btn ui-btn--sm" id="fix">Send a correction</button></div><article class="ui-paper" id="paper"></article></div>
+</main>
+<p class="end">Example data, not medical advice.</p>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+const full = ['ready', 'letter', 'sent'].includes(S);
+let version = 1, sent = S === 'sent', shown = ['letter', 'sent'].includes(S) ? 'letter' : 'write';
+let acts = full ? [{ t: 'Check blood pressure on the lower ramipril dose', by: '2027-01-11' }] : [];
+const MEDS = [
+  { s: 'Stopped', n: 'Ibuprofen', d: '', why: full ? 'It can harm the kidneys together with ramipril' : '', ask: true },
+  { s: 'Changed', n: 'Ramipril', d: '2.5 mg once a day, was 5 mg', why: 'Low blood pressure after the operation' },
+  { s: 'New', n: 'Paracetamol', d: '1 g up to 4 times a day, for 5 days', why: 'Pain after the operation' },
+  { s: 'Same', n: 'Amlodipine', d: '5 mg once a day', why: '' },
+];
+$('plain').value = 'We took out your gallbladder through three small cuts, because stones in it caused your pain. You can eat as usual. Call us if you get a fever, yellow skin or worse pain.';
+$('stay').value = 'Came in on 26 December with pain under the right ribs. Scan showed gallstones with an inflamed gallbladder. Keyhole removal the same day, no complications. Home on day two, eating and walking.';
+if (full) $('who').selectedIndex = 1;
+if (S === 'nothing-for-gp') $('none').checked = true;
+const day = (iso) => iso ? ui.date.text(ui.date.fromIso(iso)) : '';
+function drawActs(focus) {
+  $('acts').innerHTML = acts.map((a, i) => `<div class="act"><input class="ui-input" data-a="${i}" aria-label="Task ${i + 1}" placeholder="Such as: check blood pressure" value="${esc(a.t)}"><div class="ui-control" data-ui-date data-d="${i}"><input class="ui-input" aria-label="Task ${i + 1}, by" placeholder="By" data-min="2026-12-28"${a.by ? ` data-value="${a.by}"` : ''}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-x="${i}" aria-label="Remove task ${i + 1}">${ui.icon('x', 'sm')}</button></div>`).join('');
+  $('addact').hidden = $('none').checked; $('acts').hidden = !acts.length;
+  if (focus != null) $('acts').querySelector(`[data-a="${focus}"]`)?.focus();
+}
+const COL = { Stopped: 'ui-badge--bad', Changed: 'ui-badge--warn', New: 'ui-badge--accent', Same: '' };
+$('meds').innerHTML = MEDS.map((m, i) => `<li class="med${m.s === 'Stopped' ? ' is-off' : ''}"><span class="ui-badge ${COL[m.s]}">${m.s}</span><div><b>${m.n}</b>${m.d ? `<div class="quiet">${m.d}</div>` : ''}</div>${m.s === 'Same' ? '<span class="quiet">As before the stay</span>' : `<input class="ui-input" data-w="${i}" aria-label="Why ${m.n} was ${m.s === 'New' ? 'started' : m.s.toLowerCase()}" placeholder="Why ${m.s === 'New' ? 'started' : m.s.toLowerCase()}?" value="${esc(m.why)}">`}</li>`).join('');
+const todo = () => [
+  !$('none').checked && !acts.some((a) => a.t.trim()) && ['What the GP has to do', () => { if (!acts.length) { acts.push({ t: '', by: '' }); drawActs(0); } else $('acts').querySelector('input').focus(); }],
+  !$('plain').value.trim() && ['Words for Helen', () => $('plain').focus()],
+  !$('stay').value.trim() && ['What happened', () => $('stay').focus()],
+  ...MEDS.map((m, i) => m.s !== 'Same' && !m.why.trim() && [`Why ${m.n.toLowerCase()} was ${m.s === 'New' ? 'started' : m.s.toLowerCase()}`, () => $('meds').querySelector(`[data-w="${i}"]`).focus()]),
+  !$('who').value && ['Who reads the tissue report', () => $('who').focus()],
+].filter(Boolean);
+function check() {
+  const t = todo(); $('mh').textContent = t.length ? `${t.length} thing${t.length > 1 ? 's' : ''} missing` : 'Ready to send';
+  $('miss').innerHTML = t.length ? t.map((x, i) => `<li><button data-i="${i}">${ui.icon('alert')}<span>${x[0]}</span></button></li>`).join('') : '';
+  $('send').textContent = version > 1 ? 'Sign and send correction' : 'Sign and send';
+}
+function letter() {
+  const names = { Stopped: 'Stopped', Changed: 'Changed', New: 'New', Same: 'Same as before' };
+  $('paper').innerHTML = `<div class="to"><div>Dr Alan Whitford<br>Millbrook Family Practice</div><div>Eastgate Hospital, surgery<br>28 December 2026${version > 1 ? `<br><b>Correction, version ${version}</b>` : ''}</div></div><h2 class="ui-title">Helen Marchetti, born 14 March 1958</h2>
+  <div class="box"><h3>For the GP to do</h3>${$('none').checked ? '<p>Nothing.</p>' : `<ol>${acts.filter((a) => a.t.trim()).map((a) => `<li>${esc(a.t)}${a.by ? `, by ${day(a.by)}` : ''}</li>`).join('') || '<li>Not written yet</li>'}</ol>`}</div>
+  <div><h3>In plain words</h3><p>${esc($('plain').value) || 'Not written yet'}</p></div><div><h3>What happened</h3><p>${esc($('stay').value) || 'Not written yet'}</p></div>
+  <div><h3>Medicines</h3><ul>${MEDS.map((m) => `<li><b>${names[m.s]}: ${m.n}</b>${m.d ? `, ${m.d}` : ''}${m.s === 'Same' ? '' : `. ${esc(m.why) || 'Reason not written yet'}`}</li>`).join('')}</ul></div>
+  <div><h3>Result still to come</h3><p>Tissue report, by 8 January. ${$('who').value ? `${esc($('who').value)} reads it and tells Helen.` : 'Nobody chosen yet.'}</p></div>
+  <p>Dr Priya Nair, surgeon. Questions: ward 4, 5550 0142, any time.</p>`;
+}
+function show(v, focus) {
+  shown = v; $('write').hidden = v !== 'write'; $('letter').hidden = v === 'write'; $('sent').hidden = !sent; $('view').hidden = sent; document.documentElement.style.setProperty('--bar-bottom', v === 'write' && innerWidth <= 900 ? '110px' : '0px');
+  $('view').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); $('h').textContent = sent ? 'Discharge summary sent' : version > 1 ? 'Correct the discharge summary' : 'Discharge summary';
+  if (v === 'letter') letter(); else check(); if (focus) $('h').focus();
+}
+$('view').addEventListener('ui:change', (e) => show(e.detail.value));
+$('acts').addEventListener('input', (e) => { if (e.target.dataset.a) { acts[e.target.dataset.a].t = e.target.value; check(); } });
+$('acts').addEventListener('ui:change', (e) => { const d = e.target.closest('[data-d]'); if (d) acts[d.dataset.d].by = e.detail.value || ''; });
+$('acts').addEventListener('click', (e) => { const x = e.target.closest('[data-x]'); if (!x) return; const i = Number(x.dataset.x), old = acts[i]; acts.splice(i, 1); drawActs(); check(); $('addact').focus(); if (old.t.trim()) ui.toast('Task removed', { action: 'Undo', onAction() { acts.splice(i, 0, old); drawActs(i); check(); } }); });
+$('addact').addEventListener('click', () => { acts.push({ t: '', by: '' }); drawActs(acts.length - 1); check(); });
+let kept = []; $('none').addEventListener('change', () => { if ($('none').checked) { kept = acts; acts = []; } else acts = kept; drawActs(); check(); });
+$('meds').addEventListener('input', (e) => { if (e.target.dataset.w) { MEDS[e.target.dataset.w].why = e.target.value; check(); } });
+['plain', 'stay'].forEach((k) => $(k).addEventListener('input', check)); $('who').addEventListener('change', check);
+$('miss').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) todo()[b.dataset.i][1](); });
+$('send').addEventListener('click', () => { const t = todo(); if (t.length) { t[0][1](); return ui.toast(`Not sent yet. ${t[0][0]} is missing.`, { kind: 'warn', replace: true }); } sent = true; ui.toast.clear(); show('letter', true); ui.settle($('letter')); scrollTo(0, 0); });
+$('fix').addEventListener('click', () => { sent = false; version++; show('write', true); ui.toast('The first letter stays in the record. Yours replaces it when you send.'); });
+drawActs(); show(shown);
+</script>
+</body>
+</html>

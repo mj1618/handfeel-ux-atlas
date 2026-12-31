@@ -75,3 +75,4 @@ The photo on top, the three small ones in a row, then the settings. Grid buttons
 - [Batch watermark with free placement](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-on-photos/batch-watermark.md): One name for all photos. Drag it on a single photo to move only that one.
 - [Tiled watermark](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-on-photos/tiled-watermark.md): The text repeats across the whole photo, so no clean piece can be cut out.
 - [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md): Let someone find the right logo, colour and font, and use them correctly.
+- [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md): Get one design, picture or film out in every size and format you need.

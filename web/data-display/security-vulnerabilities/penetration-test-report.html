@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penetration test report</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, figure { margin: 0; } .ui-page { margin-inline: auto; }
+  .ui-page { gap: 24px; max-width: 1120px; } h1 { font-size: var(--fs-24); line-height: 32px; } .two { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 40px; align-items: start; } .nav { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; } .nav button { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 8px; align-items: start; width: 100%; min-height: 44px; padding: 10px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .nav button:hover { background: var(--wash-1); } .nav [aria-current] { background: var(--wash-accent) !important; } .nav .ok { color: var(--text-muted); }
+  .f { display: grid; gap: 24px; max-width: 680px; } .f h2 { font-size: var(--fs-20); line-height: 28px; text-wrap: balance; } .f h3 { font-size: var(--fs-16); line-height: 24px; margin-bottom: 6px; } .f ol { padding-left: 20px; display: grid; gap: 6px; } .f .ui-code { margin-top: 12px; } .end { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding-top: 16px; border-top: 1px solid var(--line); } #back { display: none; } .end p { flex: 1 1 220px; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .two:not(.is-open) .f { display: none; } .two.is-open .nav { display: none; } .two.is-open #back { display: inline-flex; justify-self: start; margin-left: -12px; } .ui-page:has(.is-open) > header { display: none; } .nav button { border-bottom: 1px solid var(--line); border-radius: 0; padding-inline: 0; min-height: 56px; } .nav [aria-current] { background: none !important; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-spread"><div><h1 id="h"></h1><p class="ui-muted">Penetration test of the online shop, 7 to 11 December 2026, by Fenwick Security</p></div><button class="ui-btn ui-noprint" onclick="print()"><i data-ui-icon="printer"></i>Print report</button></header>
+  <div class="two" id="two"><ol class="nav" id="nav" aria-label="Findings, worst first"></ol><article class="f" id="f"></article></div>
+  <p class="ui-small ui-muted">Example data. The shop, the tester and the findings are invented.</p>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), badge = (s) => `<span class="ui-badge${s === 'Critical' ? ' ui-badge--bad' : s === 'High' ? ' ui-badge--warn' : ''}">${s}</span>`;
+  const DATA = () => [
+    { t: 'A customer can open the orders of others', s: 'Critical', w: 'Order page', harm: 'Name, address and basket of all 18,400 customers can be read by anybody with an account.', did: ['Signed in as a test customer and opened order 4182.', 'Changed the number in the address to 4183.', 'The order of another test customer came up.'], proof: ['GET /orders/4183', '200 OK', '"customer": "Test customer B"'], fix: 'Check on the server that the order belongs to the person who is signed in. Hiding the link is not enough.', who: 'Malik' },
+    { t: 'No limit on wrong passwords', s: 'High', w: 'Sign-in', harm: 'Weak passwords can be found by trying many.', did: ['Sent 5,000 wrong passwords for one test account in 4 minutes.', 'The right one still worked afterwards, and nobody was warned.'], proof: ['5,000 tries in 4 min', 'blocked: 0', 'warnings sent: 0'], fix: 'Slow down after 5 wrong tries and tell the owner of the account.', who: 'Imogen', st: 'fixed' },
+    { t: 'Reset links work more than once', s: 'High', w: 'Forgotten password', harm: 'Somebody who finds an old email can set a new password.', did: ['Asked for a reset link and used it.', 'Used the same link again a day later. It still worked.'], proof: ['first use:  password changed', 'second use: password changed'], fix: 'End each link after one use, and after 1 hour in any case.', who: 'Imogen' },
+    { t: 'Uploaded files keep their type', s: 'Medium', w: 'Reviews', harm: 'A page dressed up as a picture could be served from our address.', did: ['Uploaded a small web page as a review photo.', 'It opened as a page in the browser.'], proof: ['POST /reviews/photo  note.html', '201 Created'], fix: 'Accept pictures only, and save each one again as a new picture.', who: 'Theo' },
+    { t: 'Error pages show the server version', s: 'Low', w: 'Whole shop', harm: 'It helps somebody who is looking for a way in.', did: ['Opened an address that does not exist.'], proof: ['404 Not Found', 'server: shopserver 3.2.1'], fix: 'Leave the version out of all answers.', who: 'Theo', st: 'passed' }];
+  let F, cur = 0; const ST = { '': 'Open', fixed: 'Fixed, not tested', asked: 'Being tested', passed: 'Test passed', failed: 'Still open' };
+  function nav() { const open = F.filter((x) => !['passed', 'asked', 'fixed'].includes(x.st || '')).length, passed = F.filter((x) => x.st === 'passed').length; $('h').textContent = passed === F.length ? `All ${F.length} findings are fixed and tested` : `${F.length} findings, ${open} still open`; $('nav').innerHTML = F.map((x, i) => `<li><button data-i="${i}"${i === cur ? ' aria-current="true"' : ''}><span class="ui-num ui-muted">${i + 1}</span><span class="ui-two ui-two--wrap"><span class="${x.st === 'passed' ? 'ok' : ''}">${x.t}</span><small>${ST[x.st || '']}</small></span>${x.st === 'passed' ? `<span class="ui-muted">${ui.icon('check-circle', 'sm')}</span>` : badge(x.s)}</button></li>`).join(''); }
+  function art() { const x = F[cur], st = x.st || ''; const end = { '': [`${x.who} fixes this.`, `<button class="ui-btn ui-btn--primary" data-do="fixed">Mark as fixed</button>`], failed: ['Fenwick tested again on 18 December: order 4183 still opens on the phone page.', `<button class="ui-btn ui-btn--primary" data-do="fixed">Mark as fixed</button>`], fixed: ['Marked as fixed. Only the tester can say whether it worked.', `<button class="ui-btn" data-do="">Open again</button><button class="ui-btn ui-btn--primary" data-do="asked">Ask for a new test</button>`], asked: ['Fenwick Security was asked to test again. They answer within 5 working days.', `<button class="ui-btn" data-do="fixed">Take back</button>`], passed: ['Tested again on 18 December. The way in is closed.', `<span class="ui-status ui-status--done">Test passed</span>`] }[st];
+    $('f').innerHTML = `<button class="ui-btn ui-btn--ghost" id="back">${ui.icon('arrow-left')}All findings</button><header class="ui-stack ui-stack--sm"><div class="ui-row">${badge(x.s)}<span class="ui-small ui-muted">Finding ${cur + 1}, ${x.w}</span></div><h2 tabindex="-1" style="outline:none">${x.t}</h2><p>${x.harm}</p></header><section><h3>How we got in</h3><ol>${x.did.map((d) => `<li>${d}</li>`).join('')}</ol><div class="ui-code"><div class="ui-code__head">What we saw</div><pre tabindex="0"><code>${x.proof.map(ui.escape).join('\n')}</code></pre></div></section><section><h3>How to fix it</h3><p>${x.fix}</p></section><div class="end ui-noprint" data-ui-foot><p class="${st === 'failed' ? '' : 'ui-muted'}"${st === 'failed' ? ' style="color:var(--bad)"' : ''}>${end[0]}</p>${end[1]}</div>`; }
+  function go(i, open) { cur = i; nav(); art(); if (open) { $('two').classList.add('is-open'); $('f').querySelector('h2').focus({ preventScroll: true }); if (innerWidth <= 860) scrollTo(0, 0); } }
+  $('nav').onclick = (e) => { const b = e.target.closest('button'); if (b) go(+b.dataset.i, true); };
+  $('nav').onkeydown = (e) => { const b = e.target.closest('button'), k = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (b && k) { e.preventDefault(); $('nav').querySelectorAll('button')[+b.dataset.i + k]?.focus(); } };
+  $('f').onclick = (e) => { if (e.target.closest('#back')) { $('two').classList.remove('is-open'); $('nav').querySelectorAll('button')[cur].focus(); return; } const b = e.target.closest('[data-do]'); if (!b) return; F[cur].st = b.dataset.do; nav(); art(); ui.settle($('f')); const n = $('f').querySelector('.end .ui-btn--primary, .end .ui-btn'); n?.focus({ preventScroll: true }); ui.say($('f').querySelector('.end p').textContent); };
+  document.addEventListener('ui:state', () => { const s = ui.state; F = DATA(); $('two').classList.toggle('is-open', s !== 'default'); if (s === 'all-passed') F.forEach((x) => { x.st = 'passed'; }); if (s === 'test-failed') F[0].st = 'failed'; if (s === 'waiting-for-test') F[1].st = 'asked'; go(s === 'fixed' || s === 'waiting-for-test' ? 1 : 0); });
+</script>
+</body>
+</html>

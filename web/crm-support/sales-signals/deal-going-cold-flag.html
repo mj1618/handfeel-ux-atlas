@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal going cold flag on a pipeline</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 1280px; }
+.board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); align-items: start; }
+.col { min-width: 0; background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-3); }
+.col__h { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); padding: 0 var(--sp-1) var(--sp-2); }
+.col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.deal { display: grid; gap: 2px; width: 100%; padding: var(--sp-3); text-align: left; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); cursor: pointer; }
+.deal:hover { border-color: var(--line-press); }
+.deal b { font-weight: var(--fw-medium); overflow-wrap: anywhere; line-height: 20px; }
+.deal small { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.deal.is-cold { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 6%, var(--surface)); }
+.deal .flag { display: flex; gap: 6px; align-items: center; margin-top: var(--sp-1); color: var(--bad); font-weight: var(--fw-strong); font-size: var(--fs-14); line-height: 20px; }
+.deal .flag svg { flex: none; }
+.none { padding: var(--sp-3) var(--sp-1); }
+@media (max-width: 960px) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .board { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="title" tabindex="-1"></h1><p class="quiet" id="sub"></p></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="only"><span>Only quiet deals</span></label></header>
+  <div class="board" id="board"></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="limit" popover aria-label="When is a deal quiet?"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="deal"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-name"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack" id="d-body"></div><div class="ui-dialog__foot"><button class="ui-btn is-start" id="d-wait">They asked me to wait</button><button class="ui-btn ui-btn--primary" id="d-log" autofocus>I spoke to them</button></div></dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const cash = (n) => '$' + n.toLocaleString('en-AU'), TODAY = ui.date.today();
+const plus = (n) => ui.date.addDays(TODAY, n), short = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+
+/* ---- this option ---- */
+const STAGES = [{ id: 'new', name: 'New enquiry', limit: 4 }, { id: 'visit', name: 'Visit done', limit: 10 }, { id: 'quote', name: 'Quote sent', limit: 7 }, { id: 'talk', name: 'Contract', limit: 14 }];
+/* name, worth, stage, days since somebody last spoke, what that was, person, waiting until (days from today) */
+let deals = [
+  ['Harbour Physio', 8400, 'new', 1, 'They wrote through the website', 'Mei Tanaka'], ['Wattle Early Learning', 5200, 'new', 3, 'You called, no answer', 'Jo Pereira'],
+  ['Northgate Community Health Network', 38600, 'visit', 16, 'You measured the rooms with them', 'Dr Amara Osei-Lindqvist'], ['Tanager Architects', 14900, 'visit', 4, 'They sent a floor plan', 'Ravi Nair'],
+  ['Castellan Freight', 21500, 'quote', 19, 'You emailed the quote', 'Daniel Brandt'], ['Lumen Dental Group', 12700, 'quote', 9, 'They asked for oak instead of white', 'Dr Priya Shah'], ['Quayside Hotels', 46000, 'quote', 34, 'They asked to talk again after 12 January', 'Ellen Marsh', 15], ['Marlow Accounting', 6900, 'quote', 2, 'You called about delivery', 'Tom Marlow'],
+  ['Riverbend Council', 88000, 'talk', 6, 'They sent the contract to their lawyer', 'Aisha Rahman']
+].map(([name, worth, stage, quiet, last, who, wait]) => ({ name, worth, stage, quiet, last, who, wait: wait || 0 }));
+const S = ui.state; let only = S === 'only-quiet', now = null;
+if (S === 'none-quiet') deals.forEach((d) => { d.quiet = Math.min(d.quiet, 3); });
+const stage = (d) => STAGES.find((s) => s.id === d.stage), cold = (d) => !d.wait && stage(d).limit && d.quiet > stage(d).limit;
+const days = (n) => n === 1 ? '1 day' : `${n} days`, since = (n) => n === 0 ? 'Spoke today' : n === 1 ? 'Spoke yesterday' : `Spoke ${days(n)} ago`;
+function draw() {
+  const c = deals.filter(cold); $('#only').checked = only;
+  $('#title').textContent = c.length ? `${c.length === 1 ? '1 deal has' : c.length + ' deals have'} gone quiet` : 'No deal has gone quiet';
+  $('#sub').textContent = c.length ? `${cash(c.reduce((a, d) => a + d.worth, 0))} together` : 'Somebody has spoken to every customer in time.';
+  $('#board').innerHTML = STAGES.map((s) => { const l = deals.filter((d) => d.stage === s.id && (!only || cold(d))).sort((a, b) => cold(b) - cold(a) || (cold(a) ? b.quiet - a.quiet : a.quiet - b.quiet)); return `<section class="col" aria-label="${s.name}"><div class="col__h"><h2 class="h2">${s.name}</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" data-limit="${s.id}" aria-label="${s.name}: quiet after ${s.limit ? days(s.limit) : 'never'}. Change">${s.limit ? `Quiet after ${days(s.limit)}` : 'Never quiet'}</button></div><ul>${l.map((d) => `<li><button class="deal ${cold(d) ? 'is-cold' : ''}" data-deal="${esc(d.name)}"><b>${esc(d.name)}</b><small class="ui-num">${cash(d.worth)}</small>${cold(d) ? `<span class="flag">${ui.icon('clock', 'sm')}Quiet for ${days(d.quiet)}</span>` : `<small>${d.wait ? `Waiting until ${short(plus(d.wait))}` : since(d.quiet)}</small>`}</button></li>`).join('')}</ul>${l.length ? '' : `<p class="quiet none">${only ? 'None quiet' : 'No deals'}</p>`}</section>`; }).join('');
+}
+const back = () => ([...$$('[data-deal]')].find((b) => b.dataset.deal === now?.name) || $('#title')).focus();
+function open(d, by) {
+  now = d; $('#d-name').textContent = d.name;
+  $('#d-body').innerHTML = `<p class="p" style="font-size:var(--fs-16);line-height:24px">${esc(d.last)}, <b>${d.quiet ? `${days(d.quiet)} ago` : 'today'}</b>.</p><dl class="ui-dl"><dt>Talk to</dt><dd>${esc(d.who)}</dd><dt>Phone</dt><dd class="ui-num">(03) 5550 01${10 + deals.indexOf(d)}</dd><dt>Worth</dt><dd class="ui-num">${cash(d.worth)}</dd></dl><div id="until" class="ui-field" hidden><label class="ui-label" for="u-in">Do not flag it until</label><div class="ui-row"><div class="ui-control" data-ui-date style="flex:1"><input class="ui-input" id="u-in" data-value="${ui.date.iso(plus(d.wait || 14))}" data-min="${ui.date.iso(plus(1))}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><button class="ui-btn ui-btn--lg" id="u-go">Wait</button></div></div>`;
+  $('#d-wait').hidden = false; ui.open('deal', by);
+}
+$('#only').addEventListener('change', () => { only = $('#only').checked; draw(); });
+$('#board').addEventListener('click', (e) => {
+  const d = e.target.closest('[data-deal]'), l = e.target.closest('[data-limit]');
+  if (d) open(deals.find((x) => x.name === d.dataset.deal), d);
+  if (l) { const s = STAGES.find((x) => x.id === l.dataset.limit), p = $('#limit');
+    p.innerHTML = `<div class="ui-stack"><div class="ui-field"><label class="ui-label" for="lim">${s.name}: flag a deal after</label><div class="ui-row"><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One day fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="lim" type="number" min="1" max="90" value="${s.limit || 7}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One day more"><i data-ui-icon="plus sm"></i></button></div><span>days without contact</span></div></div><div class="ui-row"><button class="ui-btn ui-btn--primary" data-save="${s.id}">Save</button><button class="ui-btn ui-btn--ghost" data-never="${s.id}">Never flag here</button></div></div>`; ui.show(p, l, { align: 'end' }); }
+});
+$('#limit').addEventListener('click', (e) => { const id = e.target.dataset.save || e.target.dataset.never; if (!id) return; const s = STAGES.find((x) => x.id === id), was = s.limit, v = e.target.dataset.never ? 0 : Math.round(+$('#lim').value); if (!e.target.dataset.never && !(v >= 1 && v <= 90)) { $('#lim').focus(); return; } s.limit = v; ui.hide($('#limit')); draw(); $(`[data-limit="${id}"]`).focus(); ui.toast(s.limit ? `${s.name}: flagged after ${days(s.limit)}` : `${s.name}: never flagged`, { action: 'Undo', onAction() { s.limit = was; draw(); } }); });
+function change(d, set, text) { const was = { ...d }; Object.assign(d, set); ui.close('deal'); draw(); back(); ui.toast(text, { action: 'Undo', onAction() { Object.assign(d, was); draw(); } }); }
+$('#d-log').addEventListener('click', () => change(now, { quiet: 0, wait: 0, last: 'You spoke to them' }, `Noted: you spoke to ${now.name} today`));
+$('#d-wait').addEventListener('click', () => { $('#until').hidden = false; $('#d-wait').hidden = true; $('#u-in').focus(); });
+$('#d-body').addEventListener('click', (e) => { if (e.target.id !== 'u-go') return; const box = $('#d-body [data-ui-date]'), v = box.uiValue; if (!v || $('#u-in').getAttribute('aria-invalid') === 'true') { $('#u-in').focus(); return; } const n = Math.round((ui.date.fromIso(v) - TODAY) / 864e5); change(now, { wait: n }, `${now.name} is not flagged before ${short(plus(n))}`); });
+draw(); if (S === 'deal-open') addEventListener('load', () => open(deals[4]));
+</script>
+</body>
+</html>

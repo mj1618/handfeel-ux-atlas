@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slices on the canvas</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.pic { display: block; width: 100%; height: auto; }
+.pic text { font-family: var(--font-ui); font-weight: 700; letter-spacing: -.02em; }
+.end { padding-top: var(--sp-4); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: 100vh; }
+.app > * { min-width: 0; }
+.stage { background: var(--surface-2); display: grid; align-content: center; gap: var(--sp-3); padding: var(--sp-8); border-right: 1px solid var(--line); }
+.board { position: relative; width: 100%; max-width: 820px; margin: 0 auto; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.cut { position: absolute; border: 2px solid var(--accent); background: color-mix(in oklab, var(--accent) 7%, transparent); cursor: move; touch-action: none; }
+.cut[aria-current="true"] { background: color-mix(in oklab, var(--accent) 16%, transparent); }
+.cut b { position: absolute; left: -2px; top: -2px; max-width: calc(100% + 4px); padding: 1px 6px; background: var(--primary); color: var(--on-primary); font-size: var(--fs-12); line-height: 18px; font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cut i { position: absolute; width: 14px; height: 14px; margin: -7px; background: var(--surface); border: 2px solid var(--accent); display: none; } .cut i::after { content: ''; position: absolute; inset: -10px; }
+.cut[aria-current="true"] i { display: block; }
+.cut.is-new { pointer-events: none; }
+.side { padding: var(--sp-6); display: grid; gap: var(--sp-5); align-content: start; }
+.side > * { min-width: 0; }
+.cuts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.cuts li { display: grid; grid-template-columns: 48px minmax(0, 1fr) 32px; gap: var(--sp-3); align-items: center; padding: var(--sp-2); border-bottom: 1px solid var(--line); }
+.cuts li.is-on { background: var(--wash-accent); }
+.cuts svg.mini { width: 48px; height: 48px; display: block; background: var(--surface-2); border-radius: var(--r-sm); }
+.cuts small { color: var(--text-muted); font-size: var(--fs-13); } .cuts .ui-input { width: 100%; }
+@media (max-width: 859px) { .app { grid-template-columns: minmax(0, 1fr); } .stage { padding: var(--sp-4); border: 0; } .side { padding: var(--sp-5) var(--sp-4) 40px; } .cuts li { grid-template-columns: 48px minmax(0, 1fr) 40px; } .go { position: sticky; bottom: 0; background: var(--surface); padding: var(--sp-3) 0; } .cut b { font-size: var(--fs-12); } }
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="stage" aria-label="Picture"><div class="board" id="board"></div><p class="quiet" style="text-align:center">Drag over the picture to cut out a new part</p></section>
+  <section class="side" aria-label="Slices">
+    <div class="ui-spread"><h1 class="h1" id="count"></h1><button class="ui-btn ui-btn--sm" id="find">Find parts</button></div>
+    <div class="ui-empty" id="none" hidden><h2>No slices yet</h2><p>Drag over the picture, or let us find the separate parts.</p></div>
+    <ul class="cuts" id="cuts" aria-label="Slices"></ul>
+    <fieldset class="ui-choices" id="sizes"><legend>Each one as</legend>
+      <div class="ui-row ui-row--wrap" style="gap:16px"><label class="ui-choice"><input class="ui-check" type="checkbox" value="1" checked><span>1x</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" value="2" checked><span>2x</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" value="3"><span>3x</span></label><span class="ui-select" style="flex:1 1 90px"><select id="fmt" aria-label="Format"><option>PNG</option><option>WebP</option><option>JPG</option></select></span></div></fieldset>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"></button></div>
+  </section>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const INK = { wall: 'oklch(0.93 0.028 85)', floor: 'oklch(0.84 0.045 72)', seat: 'oklch(0.57 0.115 45)', deep: 'oklch(0.48 0.105 42)', wood: 'oklch(0.4 0.05 55)', brass: 'oklch(0.66 0.09 82)', shade: 'oklch(0.98 0.03 95)', text: 'oklch(0.29 0.04 45)', leaf: 'oklch(0.5 0.08 150)', badge: 'oklch(0.36 0.065 160)', pale: 'oklch(0.98 0.01 90)' };
+/* each thing is drawn in its own box: chair 400 x 400, lamp 200 x 560, table 260 x 340, badge 260 x 260 */
+const THINGS = {
+  chair: `<path d="M98 290l-18 92M302 290l18 92" stroke="${INK.wood}" stroke-width="16" stroke-linecap="round"/><rect x="66" y="26" width="268" height="260" rx="84" fill="${INK.deep}"/><path d="M200 60v130M140 78v112M260 78v112" stroke="${INK.seat}" stroke-width="5" stroke-linecap="round"/><rect x="62" y="262" width="276" height="52" rx="20" fill="${INK.deep}"/><rect x="84" y="196" width="232" height="82" rx="32" fill="${INK.seat}"/><rect x="26" y="150" width="78" height="160" rx="36" fill="${INK.seat}"/><rect x="296" y="150" width="78" height="160" rx="36" fill="${INK.seat}"/>`,
+  lamp: `<path d="M100 130v410" stroke="${INK.brass}" stroke-width="10"/><ellipse cx="100" cy="544" rx="58" ry="12" fill="${INK.wood}"/><path d="M58 14h84l46 132H12z" fill="${INK.shade}" stroke="${INK.brass}" stroke-width="6" stroke-linejoin="round"/>`,
+  table: `<path d="M130 190v136M130 320l-62 12M130 320l62 12" stroke="${INK.wood}" stroke-width="12" stroke-linecap="round"/><rect x="18" y="176" width="224" height="20" rx="10" fill="${INK.wood}"/><path d="M96 126h68l-10 50h-48z" fill="${INK.pale}"/><path d="M130 128c-6-50-40-70-66-72 0 40 24 66 66 72zM130 128c2-60 30-92 62-104 8 50-16 90-62 104zM130 128c-14-44-12-86 4-116 18 34 18 80-4 116z" fill="${INK.leaf}"/>`,
+  badge: `<circle cx="130" cy="130" r="122" fill="${INK.badge}"/><text x="130" y="140" text-anchor="middle" font-size="84" fill="${INK.pale}">30%</text><text x="130" y="186" text-anchor="middle" font-size="42" fill="${INK.pale}">off</text>`
+};
+const put = (name, x, y, k) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(4)})">${THINGS[name]}</g>`;
+/* the January sale design at any size: headline and chair find their place by the shape. move = where a person dragged the chair, in parts of the width and height */
+function design(w, h, move = {}) {
+  const r = w / h, dx = (move.x || 0) * w, dy = (move.y || 0) * h, z = move.z || 1;
+  let fs, tx, ty, cs, cx, base;
+  if (r > 1.25) { fs = Math.min(w * .1, h * .25); tx = w * .07; ty = h * .5 - fs * .55; cs = h * .8; cx = w * (r > 2.6 ? .74 : .7); base = h * .92; }
+  else if (r > .9) { fs = w * .15; tx = w * .08; ty = h * .19; cs = w * .52; cx = w * .62; base = h * .94; }
+  else { fs = w * .185; tx = w * .09; ty = h * (r < .65 ? .25 : .19); cs = w * (r < .65 ? .7 : .6); cx = w * .54; base = h * (r < .65 ? .8 : .93); }
+  const k = cs / 400 * z, floor = base - cs * .16;
+  return `<rect width="${w}" height="${h}" fill="${INK.wall}"/><rect y="${floor.toFixed(1)}" width="${w}" height="${(h - floor).toFixed(1)}" fill="${INK.floor}"/>${put('lamp', cx + cs * .3 + dx, base - cs * 1.13 * z + dy - cs * .06, k * .82)}${put('chair', cx - 200 * k + dx, base - 390 * k + dy, k)}<g fill="${INK.text}" font-size="${fs.toFixed(1)}"><text x="${tx}" y="${ty.toFixed(1)}">January</text><text x="${tx}" y="${(ty + fs * .95).toFixed(1)}">sale</text><text x="${tx}" y="${(ty + fs * 1.5).toFixed(1)}" font-size="${(fs * (r < .9 ? .21 : .25)).toFixed(1)}" style="font-weight:600;letter-spacing:0">Up to 30% off chairs and lamps</text></g>`;
+}
+const picture = (w, h, move, label) => `<svg class="pic" viewBox="0 0 ${w} ${h}" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${design(w, h, move)}</svg>`;
+/* the first picture of each film, for the two render options */
+function film(name, w, h) {
+  if (name.startsWith('January')) return design(w, h);
+  const k = Math.min(w / 1000, h / 640), x = w / 2, y = h * .92, tour = name.startsWith('Showroom');
+  return `<rect width="${w}" height="${h}" fill="${tour ? INK.floor : INK.pale}"/><rect y="${h * .76}" width="${w}" height="${h * .24}" fill="${tour ? INK.wood : INK.wall}"/>` + (tour ? put('lamp', x - 330 * k, y - 550 * k, k) + put('table', x - 120 * k, y - 330 * k, k) + put('chair', x + 80 * k, y - 330 * k, k * .85) : put('chair', x - 220 * k, y - 480 * k, k * 1.2));
+}
+const weight = (kb) => kb >= 1000 ? (kb / 1000).toFixed(1) + ' MB' : Math.round(kb) + ' KB';
+const files = (n) => n === 1 ? '1 file' : n + ' files';
+
+/* ---- this option ---- */
+const W = 1200, H = 800;
+const SHEET = `<rect width="${W}" height="${H}" fill="${INK.wall}"/>${put('chair', 60, 60, 1)}${put('lamp', 530, 66, .72)}${put('table', 820, 60, 1.05)}${put('badge', 880, 480, 1)}<text x="70" y="620" font-size="120" fill="${INK.text}">January sale</text><text x="74" y="690" font-size="38" fill="${INK.text}" style="font-weight:600;letter-spacing:0">Up to 30% off chairs and lamps</text>`;
+const PARTS = [['armchair', 70, 72, 380, 390], ['floor-lamp', 530, 66, 146, 402], ['side-table', 826, 60, 262, 354], ['sale-badge', 876, 476, 268, 268], ['headline', 60, 516, 700, 196]];
+let n = 0; const mk = ([name, x, y, w, h]) => ({ id: ++n, name, x, y, w, h });
+let cuts = ui.state === 'no-slices' ? [] : PARTS.slice(0, 3).map(mk), on = cuts[0]?.id || 0, press = null;
+const board = $('#board'), get = (id) => cuts.find((c) => c.id === id), pct = (v, a) => (v / a * 100).toFixed(3) + '%';
+const place = (el, c) => { el.style.cssText = `left:${pct(c.x, W)};top:${pct(c.y, H)};width:${pct(c.w, W)};height:${pct(c.h, H)}`; };
+const CORNERS = [['nw', 0, 0], ['ne', 100, 0], ['sw', 0, 100], ['se', 100, 100]];
+function drawBoard() {
+  board.innerHTML = `<svg class="pic" viewBox="0 0 ${W} ${H}" role="img" aria-label="Sheet with an armchair, a lamp, a table, a badge and a headline">${SHEET}</svg>`;
+  for (const c of cuts) { const d = document.createElement('div'); d.className = 'cut'; d.tabIndex = 0; d.dataset.id = c.id; d.setAttribute('role', 'group'); d.setAttribute('aria-label', `Slice ${c.name}. Arrow keys move it, Shift and arrow keys change its size`); if (c.id === on) d.setAttribute('aria-current', 'true'); d.innerHTML = `<b></b>${CORNERS.map(([k, x, y]) => `<i data-h="${k}" style="left:${x}%;top:${y}%;cursor:${k === 'nw' || k === 'se' ? 'nwse' : 'nesw'}-resize"></i>`).join('')}`; $('b', d).textContent = c.name; place(d, c); board.append(d); }
+}
+const dims = (c) => `${Math.round(c.w)} × ${Math.round(c.h)}`;
+function drawList() {
+  $('#cuts').innerHTML = cuts.map((c) => `<li data-id="${c.id}" class="${c.id === on ? 'is-on' : ''}"><svg class="mini" viewBox="${c.x} ${c.y} ${c.w} ${c.h}" aria-hidden="true">${SHEET}</svg><div class="ui-stack" style="gap:2px"><input class="ui-input ui-input--sm" aria-label="File name" value="${esc(c.name)}" autocomplete="off"><small class="ui-num">${dims(c)}</small></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-del aria-label="Delete slice ${esc(c.name)}"><i data-ui-icon="trash sm"></i></button></li>`).join('');
+  total();
+}
+function total() {
+  const s = $$('#sizes input:checked').length, k = cuts.length * s, names = cuts.map((c) => c.name.trim()), twin = names.find((x, i) => !x || names.indexOf(x) !== i);
+  $('#count').textContent = cuts.length === 1 ? '1 slice' : `${cuts.length} slices`; $('#none').hidden = !!cuts.length; $('#cuts').hidden = !cuts.length; $('#sizes').hidden = !cuts.length;
+  $('#go').hidden = !cuts.length; $('#go').disabled = !s || twin !== undefined; $('#go').textContent = !s ? 'Choose a size' : twin === '' ? 'A slice has no name' : twin ? `Two are called ${twin}` : `Export ${files(k)}`;
+}
+/* while a slice moves, only that slice and its line change */
+function live(c) { const el = $(`.cut[data-id="${c.id}"]`), li = $(`#cuts li[data-id="${c.id}"]`); if (el) place(el, c); if (li) { $('small', li).textContent = dims(c); $('.mini', li).setAttribute('viewBox', `${c.x} ${c.y} ${c.w} ${c.h}`); } }
+function choose(id) { on = id; $$('.cut', board).forEach((d) => d.toggleAttribute('aria-current', false)); const el = $(`.cut[data-id="${id}"]`); if (el) el.setAttribute('aria-current', 'true'); $$('#cuts li').forEach((l) => l.classList.toggle('is-on', +l.dataset.id === id)); }
+const at = (e) => { const r = board.getBoundingClientRect(); return [clamp((e.clientX - r.left) / r.width * W, 0, W), clamp((e.clientY - r.top) / r.height * H, 0, H)]; };
+board.addEventListener('pointerdown', (e) => {
+  if (e.button) return; const [x, y] = at(e), el = e.target.closest('.cut'), h = e.target.closest('[data-h]')?.dataset.h;
+  if (el) { choose(+el.dataset.id); const c = get(on); press = { c, h, x, y, was: { ...c } }; }
+  else { const c = { id: ++n, name: freeName(), x, y, w: 0, h: 0 }; press = { c, fresh: true, x, y }; }
+  board.setPointerCapture(e.pointerId);
+});
+const freeName = () => { let i = 1; while (cuts.some((c) => c.name === `slice-${i}`)) i++; return `slice-${i}`; };
+board.addEventListener('pointermove', (e) => {
+  if (!press) return; const [x, y] = at(e), { c, h, was, fresh } = press;
+  if (fresh) { Object.assign(c, { x: Math.min(x, press.x), y: Math.min(y, press.y), w: Math.abs(x - press.x), h: Math.abs(y - press.y) }); let g = $('.is-new'); if (!g) { g = document.createElement('div'); g.className = 'cut is-new'; board.append(g); } place(g, c); return; }
+  const dx = x - press.x, dy = y - press.y;
+  if (!h) { c.x = clamp(was.x + dx, 0, W - c.w); c.y = clamp(was.y + dy, 0, H - c.h); }
+  else { if (h.includes('w')) { c.x = clamp(was.x + dx, 0, was.x + was.w - 20); c.w = was.x + was.w - c.x; } else c.w = clamp(was.w + dx, 20, W - was.x); if (h.includes('n')) { c.y = clamp(was.y + dy, 0, was.y + was.h - 20); c.h = was.y + was.h - c.y; } else c.h = clamp(was.h + dy, 20, H - was.y); }
+  live(c);
+});
+function up(e) {
+  if (!press) return; const { c, fresh } = press; press = null; $('.is-new')?.remove(); if (!fresh || e.type === 'pointercancel') return;
+  if (c.w < 20 || c.h < 20) return; cuts.push(c); on = c.id; drawBoard(); drawList(); const f = $(`#cuts li[data-id="${c.id}"] input`); f.focus(); f.select();
+}
+board.addEventListener('pointerup', up); board.addEventListener('pointercancel', up);
+board.addEventListener('focusin', (e) => { const d = e.target.closest('.cut'); if (d) choose(+d.dataset.id); });
+board.addEventListener('keydown', (e) => {
+  const c = get(+e.target.dataset?.id); if (!c) return; const s = e.altKey ? 1 : 10, d = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key];
+  if (d) { e.preventDefault(); if (e.shiftKey) { c.w = clamp(c.w + d[0], 20, W - c.x); c.h = clamp(c.h + d[1], 20, H - c.y); } else { c.x = clamp(c.x + d[0], 0, W - c.w); c.y = clamp(c.y + d[1], 0, H - c.h); } live(c); }
+  if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); drop(c.id); }
+});
+function drop(id) { const i = cuts.findIndex((c) => c.id === id), c = cuts.splice(i, 1)[0]; on = (cuts[i] || cuts[i - 1])?.id || 0; drawBoard(); drawList(); ($(`#cuts li[data-id="${on}"] [data-del]`) || $('#find')).focus(); ui.toast(`${c.name || 'Slice'} deleted`, { action: 'Undo', onAction() { cuts.splice(i, 0, c); on = c.id; drawBoard(); drawList(); } }); }
+$('#cuts').addEventListener('focusin', (e) => choose(+e.target.closest('li').dataset.id));
+$('#cuts').addEventListener('click', (e) => { const li = e.target.closest('li'); if (!li) return; if (e.target.closest('[data-del]')) drop(+li.dataset.id); else choose(+li.dataset.id); });
+$('#cuts').addEventListener('input', (e) => { const c = get(+e.target.closest('li').dataset.id); c.name = e.target.value.replace(/[\\/:*?"<>|]/g, ''); $(`.cut[data-id="${c.id}"] b`).textContent = c.name; total(); });
+$('#find').addEventListener('click', () => { const old = cuts, add = PARTS.filter(([name, x, y, w, h]) => !cuts.some((c) => x + w / 2 > c.x && x + w / 2 < c.x + c.w && y + h / 2 > c.y && y + h / 2 < c.y + c.h)); if (!add.length) { ui.toast('Every part has a slice already'); return; } cuts = [...cuts, ...add.map(mk)]; on = cuts.at(-1).id; drawBoard(); drawList(); ui.toast(`${add.length} more parts found`, { action: 'Undo', onAction() { cuts = old; on = cuts[0]?.id || 0; drawBoard(); drawList(); } }); });
+$('#sizes').addEventListener('change', total);
+$('#go').addEventListener('click', () => { const b = $('#go'), t = b.textContent.replace('Export ', ''); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast(`${t} saved to Downloads`, { kind: 'good' }); }, 900); });
+if (ui.state === 'all-parts') { cuts = PARTS.map(mk); on = cuts[3].id; }
+drawBoard(); drawList();
+</script>
+</body>
+</html>

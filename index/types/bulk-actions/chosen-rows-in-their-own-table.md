@@ -85,3 +85,4 @@ The bar stands at the bottom with the one button. Each order becomes a card with
 - [Batch edits with review](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/change-now-apply-later.md) in Editable tables: Changes are collected and marked, reviewed as old and new, then applied together.
 - [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
 - [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/bar-over-the-list.md): Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- Alternative to [Selection tray](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries/selection-tray.md) in Personal photo libraries: Chosen photos wait in a strip at the bottom, in order, while you look further.

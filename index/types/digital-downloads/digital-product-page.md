@@ -80,3 +80,4 @@ One column: preview, name, licences. The buy button stays at the bottom edge wit
 - [Free sample first](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/free-sample-first.md): Take a small part free, with no account, and buy the rest once it works for you.
 - [Bundle you can take apart](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/bundle.md): Several files at one lower price; untick what you do not need and the price follows.
 - [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
+- Alternative to [Book page with buy box](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-pages/book-page-with-buy-box.md) in Book and author pages: Cover at the left, what it is about in the middle, formats with prices and Add to basket at the right.

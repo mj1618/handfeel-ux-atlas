@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentence-by-sentence AI review</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, figure { margin: 0; } .ui-page { margin-inline: auto; }
+  .ui-page { gap: 20px; max-width: 1120px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: start; }
+  .text { display: grid; gap: 16px; font-size: var(--fs-16); line-height: 30px; } .sen { padding: 3px 1px; border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; } .sen[role] { cursor: pointer; } .lv1 { background: color-mix(in oklab, var(--warn) 9%, var(--surface)); } .lv2 { background: color-mix(in oklab, var(--warn) 24%, var(--surface)); } .sen.done { background: none; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 6px; } .sen.is-on { outline: 2px solid var(--accent); outline-offset: 1px; } .sen:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; } .no { font-size: var(--fs-12); font-weight: var(--fw-strong); vertical-align: 3px; color: var(--text-muted); }
+  .panel { position: sticky; top: 24px; display: grid; gap: 16px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .panel h2 { font-size: var(--fs-20); line-height: 28px; } .panel ul { display: grid; gap: 4px; padding-left: 18px; } .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .panel .ui-textarea { min-height: 72px; } #msg { min-height: 240px; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 0; } .text { padding-bottom: 380px; } .text.fin { padding-bottom: 24px; } .panel { position: fixed; inset: auto 0 0; top: auto; z-index: 5; gap: 10px; padding: 14px 16px 16px; border-width: 1px 0 0; border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow); } .panel.fin { position: static; border-width: 1px; border-radius: var(--r-lg); box-shadow: none; } .two:has(.fin) .panel { order: -1; margin-bottom: 24px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header><h1 class="ui-title">How to choose a standing desk</h1><p class="ui-small ui-muted">Blog post by Priya Raghunathan, <span id="wc"></span> words</p></header>
+  <div class="two"><div class="text" id="text"></div><section class="panel" id="panel" aria-label="Sentence to look at"></section></div>
+</main>
+<script>
+  const TEXT = [
+    [0, 'We moved our own packing team to standing desks in March, and two of the eleven asked for their old ones back within a week.'], [0, 'The reason was the same both times: the desk was too high.'], [0, 'So measure before you buy.'],
+    [1, 'In today’s fast-paced work environment, choosing the right standing desk is more important than ever.'], [1, 'A standing desk not only improves the look of your office, but also boosts productivity and overall well-being.'], [1, 'Moreover, it offers a versatile solution that seamlessly adapts to the needs of modern professionals.'],
+    [2, 'Stand up straight, bend your elbows to a right angle and have somebody measure from the floor to your forearm.'], [2, 'That number, minus the keyboard, is your desk height.'], [2, 'For Malik, our tallest packer, it was 118 cm, and the cheapest frame we sell stops at 115.'],
+    [3, 'Ultimately, the best desk is the one that fits your unique needs and lifestyle.'], [3, 'If you are between two sizes, take the wider frame: ours wobbles less at full height.']];
+
+  const $ = (id) => document.getElementById(id);
+  const FLAG = { 3: [93, ['Opens with a phrase that fits any subject', 'Says it matters, but not why'], 'What made you write this now? Did a customer ask?'], 4: [91, ['“Not only, but also” with nothing to back it up', 'Promises a benefit without a source'], 'Where does the claim about productivity come from?'], 5: [88, ['Begins with “Moreover”', 'Words far more common in AI text: versatile, seamlessly'], 'What can our desk do that others cannot?'], 9: [84, ['A closing line that would fit any product'], 'Which desk would you pick for a small flat?'], 2: [46, ['Very short, with no detail'], 'Can you say in one line how to measure?'] };
+  $('wc').textContent = TEXT.map((t) => t[1]).join(' ').split(/\s+/).length;
+  let order, done, cur, flagged;
+  const start = (n) => { flagged = Object.entries(FLAG).slice(0).map(([i, [score, why, ask]]) => ({ i: +i, score, why, ask })).filter(() => n !== 0).sort((a, b) => b.score - a.score); order = flagged; done = {}; cur = 0; };
+  const byI = (i) => order.findIndex((x) => x.i === i);
+  function text() { const fin = cur < 0; $('text').className = 'text' + (fin ? ' fin' : ''); $('text').innerHTML = [0, 1, 2, 3].map((p) => `<p>${TEXT.map(([q, t], i) => { if (q !== p) return ''; const k = byI(i), x = order[k]; if (!x) return ui.escape(t) + ' '; const d = done[i];
+    return `<span class="sen ${d ? 'done' : x.score > 70 ? 'lv2' : 'lv1'}${k === cur ? ' is-on' : ''}" role="button" tabindex="0" data-k="${k}"${k === cur ? ' aria-current="true"' : ''}>${ui.escape(t)}</span>${d ? ` <span class="no">${d.kind === 'ask' ? 'Asked' : 'Fine'}</span>` : ''} `; }).join('')}</p>`).join(''); }
+  const letter = () => { const q = order.filter((x) => done[x.i]?.kind === 'ask').sort((a, b) => a.i - b.i); return `Hi Priya,\n\nthank you for the desk post. A few questions before we publish:\n\n${q.map((x, n) => `${n + 1}. “${TEXT[x.i][1].split(' ').slice(0, 7).join(' ')} ...”\n${done[x.i].q}`).join('\n\n')}\n\nThank you!`; };
+  function panel(focus) { const el = $('panel'); el.classList.toggle('fin', cur < 0);
+    if (!order.length) el.innerHTML = `<h2 tabindex="-1">Nothing stands out</h2><p class="ui-muted">No sentence reads more like AI than like a person. That is a guess, not proof.</p>`;
+    else if (cur < 0) { const n = order.filter((x) => done[x.i].kind === 'ask').length; el.innerHTML = n ? `<h2 tabindex="-1">${n} question${n > 1 ? 's' : ''} for Priya</h2><div class="ui-field"><label class="ui-label" for="msg">Message</label><textarea class="ui-textarea" id="msg">${ui.escape(letter())}</textarea></div><div class="acts"><button class="ui-btn ui-btn--primary" data-ui-copy="#msg">Copy message</button><button class="ui-btn" data-do="again">Look again</button></div>` : `<h2 tabindex="-1">All 5 look fine</h2><p class="ui-muted">Nothing to ask Priya.</p><div><button class="ui-btn" data-do="again">Look again</button></div>`; }
+    else { const x = order[cur], left = order.filter((y) => !done[y.i]).length; el.innerHTML = `<div class="ui-spread"><span class="ui-small ui-muted">${left} of ${order.length} left, strongest first</span><span class="ui-row" style="gap:0"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="prev" aria-label="Sentence before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="next" aria-label="Next sentence"><i data-ui-icon="chevron-right"></i></button></span></div><h2 tabindex="-1">${x.score > 70 ? 'Reads a lot like AI' : 'Reads a little like AI'}</h2><ul>${x.why.map((w) => `<li>${w}</li>`).join('')}</ul><div class="ui-field"><label class="ui-label" for="q">Question for Priya</label><textarea class="ui-textarea" id="q" rows="2">${ui.escape(done[x.i]?.q ?? x.ask)}</textarea></div><div class="acts"><button class="ui-btn ui-btn--primary" data-do="ask" data-ui-tip="Ask" data-ui-tip-key="a">Add question</button><button class="ui-btn" data-do="fine" data-ui-tip="Fine" data-ui-tip-key="f">Looks fine</button></div>`; }
+    const h = el.querySelector('h2'); h.style.outline = 'none'; if (focus) { h.focus({ preventScroll: true }); ui.settle(el); } }
+  function go(k, focus = true) { cur = k; text(); panel(focus); const on = document.querySelector('.is-on'); if (focus && on) { const r = on.getBoundingClientRect(), floor = innerWidth <= 860 ? $('panel').getBoundingClientRect().top : innerHeight; if (r.top < 16 || r.bottom > floor - 16) scrollBy({ top: r.top - 60, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } if (focus && cur < 0) scrollTo({ top: 0 }); }
+  function decide(kind) { if (cur < 0 || !order.length) return; done[order[cur].i] = { kind, q: $('q').value.trim() || order[cur].ask }; const n = order.length; let k = -1; for (let j = 1; j <= n; j++) if (!done[order[(cur + j) % n].i]) { k = (cur + j) % n; break; } go(k); }
+  const act = { ask: () => decide('ask'), fine: () => decide('fine'), prev: () => go((cur - 1 + order.length) % order.length), next: () => go((cur + 1) % order.length), again: () => { start(5); go(0); } };
+  $('panel').onclick = (e) => { const b = e.target.closest('[data-do]'); if (b) act[b.dataset.do](); };
+  $('text').onclick = (e) => { const s = e.target.closest('.sen'); if (s) go(+s.dataset.k); }; $('text').onkeydown = (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.sen')) { e.preventDefault(); go(+e.target.dataset.k); } };
+  document.addEventListener('keydown', (e) => { if (e.target.matches('input, textarea') || e.metaKey || e.ctrlKey || e.altKey || cur < 0 || !order.length) return; const k = { a: 'ask', f: 'fine', ArrowRight: 'next', ArrowLeft: 'prev' }[e.key]; if (k) { e.preventDefault(); act[k](); } });
+  document.addEventListener('ui:state', () => { start(ui.state === 'nothing-found' ? 0 : 5); if (ui.state === 'half-way') { done[3] = { kind: 'ask', q: FLAG[3][2] }; done[4] = { kind: 'ask', q: FLAG[4][2] }; go(2, false); } else if (ui.state === 'questions-ready') { order.forEach((x, n) => { done[x.i] = { kind: n < 3 ? 'ask' : 'fine', q: x.ask }; }); go(-1, false); } else go(order.length ? 0 : -1, false); });
+</script>
+</body>
+</html>

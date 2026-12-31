@@ -1,0 +1,934 @@
+{
+  "id": "production-orders",
+  "name": "Parts lists and production orders",
+  "section": "commerce-admin",
+  "job": "Know which parts go into a product, and get the right number of it made.",
+  "summary": "Bill of materials as tree, flat list, picture or grid, and work orders from planning to the workbench.",
+  "usefulness": 30,
+  "aka": [
+    "bill of materials",
+    "BOM",
+    "BOM tree",
+    "parts tree",
+    "parts list",
+    "recipe",
+    "recipe tree",
+    "sub-assembly",
+    "multilevel BOM",
+    "exploded view",
+    "production order",
+    "manufacturing order",
+    "work order",
+    "build order",
+    "MRP",
+    "shop floor control",
+    "spare parts catalogue"
+  ],
+  "tags": [
+    "manufacturing",
+    "parts",
+    "inventory",
+    "assembly",
+    "workshop",
+    "purchasing"
+  ],
+  "decide": [
+    {
+      "if": "You need one place that says what a product is made of",
+      "use": "bom-tree-table",
+      "because": "Groups inside groups match how things are built, and cost adds up by itself. Build this first."
+    },
+    {
+      "if": "Somebody buys parts, or asks how many can be made today",
+      "use": "flat-parts-list",
+      "because": "Each part stands there once with its full amount, and what is short comes first."
+    },
+    {
+      "if": "People know what a part looks like but not its name",
+      "use": "exploded-view-parts-list",
+      "because": "They press it in the picture. It suits repair, spare parts and new staff."
+    },
+    {
+      "if": "One product comes in colours or models with mostly the same parts",
+      "use": "bom-variant-matrix",
+      "because": "One column per version shows the few differences and saves a list for each."
+    },
+    {
+      "if": "An office person starts, follows and closes one batch",
+      "use": "production-order-page",
+      "because": "How many are made, what is missing and the next action are on one page."
+    },
+    {
+      "if": "Several orders need the same scarce parts",
+      "use": "production-order-queue",
+      "because": "The order of the list decides who gets the parts, and shows who will be late."
+    },
+    {
+      "if": "The person building it stands at a workbench",
+      "use": "shop-floor-work-order",
+      "because": "One step, one picture and one large button, for busy or gloved hands."
+    }
+  ],
+  "compare": {
+    "criteria": [
+      "Answers",
+      "Used by",
+      "Amounts are",
+      "On a phone",
+      "Work to build"
+    ],
+    "rows": {
+      "bom-tree-table": [
+        "What is it made of?",
+        "Product and planning people",
+        "Per group, and for a batch",
+        "Good, fewer columns",
+        "Medium"
+      ],
+      "flat-parts-list": [
+        "What do we have to buy?",
+        "Buyers",
+        "Added up for the batch",
+        "Very good",
+        "Low"
+      ],
+      "exploded-view-parts-list": [
+        "Which part is this?",
+        "Repair, service, new staff",
+        "Per product",
+        "Good, picture stays on top",
+        "High: a drawing per product"
+      ],
+      "bom-variant-matrix": [
+        "How do the versions differ?",
+        "Product people",
+        "Per version",
+        "Fair, scrolls sideways",
+        "Medium"
+      ],
+      "production-order-page": [
+        "How is this batch going?",
+        "Office and team leads",
+        "Still needed for the batch",
+        "Very good",
+        "Medium"
+      ],
+      "production-order-queue": [
+        "What do we make next?",
+        "Planner",
+        "Missing per order",
+        "Good, drag by the handle",
+        "High: sharing out parts"
+      ],
+      "shop-floor-work-order": [
+        "What do I do now?",
+        "The person at the bench",
+        "Per piece",
+        "Good, made for tablets",
+        "Medium"
+      ]
+    }
+  },
+  "smallVariations": [
+    "Columns: supplier, waste percentage, lead time, place on the shelf",
+    "A small picture before each part name",
+    "Cost shown per product or for the batch",
+    "Order numbers with a prefix, a barcode or a QR code",
+    "Steps with or without planned minutes",
+    "Recipes: the same tree with grams and litres and a batch size",
+    "A coloured dot beside the words for part status"
+  ],
+  "pitfalls": [
+    "The same part in three groups, and nobody adds it up. The buyer orders for one of them.",
+    "Not saying whether a quantity is per group or per product. \"2 screws\" in a group that is used twice means 4.",
+    "Changing the parts list under orders that are already being made. Save a new version and leave running orders alone.",
+    "A part that contains itself, directly or through a group. Refuse it and say why.",
+    "Red on every row that is not complete. Show what is missing and when it arrives, and leave the rest plain.",
+    "Only \"done\" or \"not done\". Fewer pieces than planned is the normal case: record good and spoiled ones and ask about the rest.",
+    "Two orders that both count the same parts in stock as theirs.",
+    "A workshop screen with the office table on it. At the bench people need the step, the picture and a counter.",
+    "Starting an order that cannot be finished without saying for how many the parts are enough."
+  ],
+  "usedIn": [
+    "logistics-screen",
+    "shop-orders-screen",
+    "admin-panels"
+  ],
+  "goesWith": [
+    "stock-control",
+    "product-editors",
+    "tree-tables",
+    "editable-grids",
+    "order-handling",
+    "job-sheets",
+    "change-history"
+  ],
+  "sources": [
+    {
+      "title": "Manufacturing orders",
+      "url": "https://www.mrpeasy.com/resources/user-manual/production-planning/manufacturing-orders/",
+      "product": "MRPeasy",
+      "publisher": "MRPeasy",
+      "howUsed": "A list of orders with states that change by themselves, and part status from not booked to received. Basis for the states in production-order-page.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Multilevel BoMs",
+      "url": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/manufacturing/advanced_configuration/sub_assemblies.html",
+      "product": "Odoo",
+      "publisher": "Odoo",
+      "howUsed": "A sub-assembly has its own parts list and is a component of a larger one. Basis for groups in bom-tree-table.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Manufacturing backorders",
+      "url": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/manufacturing/workflows/manufacturing_backorders.html",
+      "product": "Odoo",
+      "publisher": "Odoo",
+      "howUsed": "When fewer units are made than ordered, the finished ones are booked and the rest goes on as an own order. Basis for recording a part in production-order-page.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Bill of materials configuration",
+      "url": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/manufacturing/basic_setup/bill_configuration.html",
+      "product": "Odoo",
+      "publisher": "Odoo",
+      "howUsed": "One parts list can apply lines to certain product variants only. Informed bom-variant-matrix.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Default BOM views: structured and flattened",
+      "url": "https://www.onshape.com/en/resource-center/tech-tips/default-bom-views-structured-flattened",
+      "product": "Onshape",
+      "publisher": "Onshape",
+      "howUsed": "Why the same parts need two views: with groups for design and assembly, one flat list for purchasing. Basis for flat-parts-list beside bom-tree-table.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "About BOM balloons",
+      "url": "https://support.ptc.com/help/creo/creo_pma/r13/usascii/detail/About_BOM_Balloons.html",
+      "product": "Creo",
+      "publisher": "PTC",
+      "howUsed": "Numbered balloons in a drawing belong to rows of the table; choosing one marks the other. Basis for exploded-view-parts-list.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Using the Shop Floor App",
+      "url": "https://support.katanamrp.com/en/articles/5967424-using-the-shop-floor-control-app",
+      "product": "Katana",
+      "publisher": "Katana",
+      "howUsed": "Operators start, pause and finish their tasks and see whether each part is there. Basis for shop-floor-work-order.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Assembly reports",
+      "url": "https://learn.microsoft.com/en-au/dynamics365/business-central/assembly-reports",
+      "product": "Business Central",
+      "publisher": "Microsoft",
+      "howUsed": "A report on how many can be made when, and one on where a part is used. Informed the headline of flat-parts-list.",
+      "accessed": "2026-12-31",
+      "verified": true
+    }
+  ],
+  "variants": [
+    {
+      "id": "bom-tree-table",
+      "name": "Bill of materials tree table",
+      "usefulness": 34,
+      "idea": "Parts sit inside groups you can open; change a quantity and the cost adds up.",
+      "bestFor": "Any product with more than about ten parts, or with groups that are built separately.",
+      "avoidWhen": "A product of five loose parts: a plain list does it.",
+      "tradeoffs": {
+        "gains": [
+          "Matches how the product is put together",
+          "Cost of a group and of the whole is always right",
+          "Every change is made in the row"
+        ],
+        "costs": [
+          "A part used in several groups is not added up for the buyer",
+          "Deep trees need a search"
+        ]
+      },
+      "seenIn": [
+        "Odoo",
+        "Onshape",
+        "MRPeasy"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title with the product, below it \"Bill of materials, version 3\"",
+          "Close all groups, Add part (main button)",
+          "Parts for one lamp cost: the largest figure on the page",
+          "Show amounts for: a stepper, 40 at first",
+          "Table: Part (name, part number in grey), Quantity (a field), For 40, In stock, Cost, row menu",
+          "Groups are bold with an arrow; their parts are indented by 28 px"
+        ],
+        "flow": [
+          "The tree opens with all groups open",
+          "Change a quantity: cost, amount for the batch and shortage follow when you leave the field",
+          "Add part: choose the part by name or number, the group it goes into and the quantity",
+          "Row menu: Replace with another part, Take out of the group (or Move into the first group), Remove",
+          "A bar at the bottom counts the changes: Discard, or Save as version 4"
+        ],
+        "behaviour": [
+          "Quantity is for one piece of the group above. For 40 = quantity × quantity of the group × 40",
+          "A shortage counts the part in all groups together, and stands in red in each of its rows: \"310, 50 short\"",
+          "Group cost is the sum of its parts times its own quantity",
+          "A quantity must be more than 0; otherwise the old one comes back with a message",
+          "Adding a part that is already in that group raises its quantity instead of making a second row",
+          "The product cannot be added to itself",
+          "Remove, move, replace and add can be undone from the message",
+          "Orders in production keep the version they started with"
+        ],
+        "states": [
+          "Changed: changed quantities have a stronger outline, and the bar shows the count",
+          "All groups closed: three groups and the loose parts",
+          "Empty: \"No parts yet\" and Add the first part",
+          "Locked: no menus, fields are read-only, and one line says who can allow changes"
+        ],
+        "keyboard": [
+          "Up, Down: the same field one row away",
+          "Enter in a quantity: keep it and go down",
+          "Escape in a quantity: old value",
+          "Right, Left on an arrow: open, close the group"
+        ],
+        "phone": "Part, Quantity and For 40 stay. A shortage moves under the part name, stock and cost go. Row menus come up as a sheet.",
+        "a11y": [
+          "treegrid with aria-level and aria-expanded on the rows",
+          "Each field is named with its part and group: \"Quantity of Screw in one arm section\"",
+          "The new cost is announced after a change"
+        ],
+        "copy": [
+          "\"50 short\", not only a colour",
+          "\"Orders already in production keep version 3.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same tree with three columns; look up and small corrections"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Beside the bench: open one group and tick off its parts"
+        }
+      ],
+      "alternatives": [
+        "tree-tables/rows-inside-rows",
+        "production-orders/flat-parts-list",
+        "trees-reordering"
+      ],
+      "states": [
+        "default",
+        "changed",
+        "closed",
+        "empty",
+        "locked"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "logistics"
+      ]
+    },
+    {
+      "id": "flat-parts-list",
+      "name": "Flat parts list with shortages",
+      "usefulness": 33,
+      "idea": "Type how many to make: each part stands once with its total, missing ones first.",
+      "bestFor": "Buying, and the question \"how many can we make today?\"",
+      "avoidWhen": "You want to see where a part belongs or change the structure.",
+      "tradeoffs": {
+        "gains": [
+          "Answers \"how many now\" in one line",
+          "Orders the missing parts in two presses",
+          "Works on any phone"
+        ],
+        "costs": [
+          "Says little about how it is built",
+          "Needs correct stock counts"
+        ]
+      },
+      "seenIn": [
+        "Onshape",
+        "Business Central"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "To make [40] desk lamps: a stepper in a sentence",
+          "Headline \"You can make 28 now\", below it what is short and which part runs out first",
+          "Main button \"Order 2 missing parts\"",
+          "Table: Part with number, Needed, In stock, Short",
+          "Two blocks: Short, then Enough in stock",
+          "Copy the list for a spreadsheet"
+        ],
+        "flow": [
+          "Change the number: headline, amounts and blocks follow at every press",
+          "Order missing parts opens a drawer, one block per supplier with arrival date",
+          "Amounts are filled in, rounded up to full packs, and can be changed; the button shows the total",
+          "Send: the button goes, and the headline says when all can be made"
+        ],
+        "behaviour": [
+          "Needed = pieces per product in all groups × number to make",
+          "Can make = the smallest of stock ÷ pieces per product, over all parts",
+          "Short parts: the one that runs out first on top. The rest by name",
+          "A part used more than once or in several groups says so: \"9 per lamp: Lamp head 2, Arm section 4, Base 3\"",
+          "Ordered parts stay under Short, with amount and arrival date instead of red",
+          "When nothing is short the last column shows what is left over"
+        ],
+        "states": [
+          "Enough: \"Everything is here for 25 lamps\", no button",
+          "Many: a number where most parts are short",
+          "Ordering: the drawer is open",
+          "Ordered: \"All 40 can be made from Tue 5 January\""
+        ],
+        "keyboard": [
+          "Up, Down in the number: one more, one less",
+          "Escape closes the drawer"
+        ],
+        "phone": "Same four columns, the button over the full width under the headline. The drawer fills the screen.",
+        "a11y": [
+          "The headline is a live region",
+          "Short is a column with numbers, colour only repeats it"
+        ],
+        "copy": [
+          "Say the good news as a number: \"You can make 28 now\"",
+          "\"sold in packs of 100\" beside the amount"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page; the headline is the answer"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"How many desk lamps can we make?\" is answered with the number and the part that runs out first"
+        }
+      ],
+      "alternatives": [
+        "stock-control/order-before-it-runs-out",
+        "production-orders/bom-tree-table"
+      ],
+      "states": [
+        "default",
+        "enough",
+        "many",
+        "ordering",
+        "ordered"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "logistics"
+      ]
+    },
+    {
+      "id": "production-order-page",
+      "name": "Production order",
+      "usefulness": 32,
+      "idea": "One batch on a page: how many are made, which parts are missing, what to do next.",
+      "bestFor": "Every business that makes goods in batches; the page the office opens all day.",
+      "avoidWhen": "The worker at the bench: give them one step at a time.",
+      "tradeoffs": {
+        "gains": [
+          "Progress, shortage and next action at a glance",
+          "Finishing only a part is normal, not an error",
+          "Parts that are here stay out of the way"
+        ],
+        "costs": [
+          "One order at a time",
+          "Someone has to record what was made"
+        ]
+      },
+      "seenIn": [
+        "MRPeasy",
+        "Odoo",
+        "Katana"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Path and number MO-1042, title \"Make 40 desk lamps, black\", due date, customer order",
+          "\"0 of 40 made, not started\" with a bar, and one line on the parts",
+          "One main button that changes: Start with 28, then Record finished lamps",
+          "Menu: Change number or date, Print for the workshop, Cancel this order",
+          "Parts: needed, set aside, or how many are missing and when they arrive",
+          "Steps: name, person, planned time or Now or Done"
+        ],
+        "flow": [
+          "Start: the parts are set aside for this order",
+          "Record finished lamps: Good is filled with what the parts allow, Spoiled is 0",
+          "If fewer than planned: keep the order open, or finish it now",
+          "Record: bar and figures move, the goods are in stock",
+          "When all are made the order is finished and the button goes"
+        ],
+        "behaviour": [
+          "Only missing parts are listed at first; \"Show the 9 parts that are here\" opens the rest",
+          "Needed counts what is still to be made, so it falls with each record",
+          "Spoiled pieces use up parts but do not count as made",
+          "More than the parts allow is refused, naming the part",
+          "The number to make cannot be lower than what is made already",
+          "Start, record and cancel can be undone"
+        ],
+        "states": [
+          "Not started with missing parts: \"Start with 28\"",
+          "Ready: all parts are here, all are listed",
+          "Started",
+          "Part made: 27 of 40, 1 spoiled",
+          "Recording: the sheet is open",
+          "Finished: parts show as used",
+          "Cancelled: \"All parts went back to stock\""
+        ],
+        "keyboard": [
+          "Tab order: link, main button, menu, parts, steps",
+          "Up, Down in Good and Spoiled",
+          "Escape closes the sheet"
+        ],
+        "phone": "One column. The main button fills the width under the progress; recording is a bottom sheet with two large steppers.",
+        "a11y": [
+          "The bar is a progressbar with its numbers",
+          "The status text is a live region",
+          "The current step has aria-current"
+        ],
+        "copy": [
+          "Title is the task: \"Make 40 desk lamps, black\"",
+          "\"Parts for 28 are here. The rest arrives by Tue 5 January.\"",
+          "Good and Spoiled, not yield and scrap"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page for the team lead walking round"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "One line: 28 of 40 made, 2 parts missing"
+        }
+      ],
+      "alternatives": [
+        "job-sheets",
+        "order-handling",
+        "production-orders/shop-floor-work-order"
+      ],
+      "states": [
+        "default",
+        "ready",
+        "started",
+        "part-made",
+        "recording",
+        "done",
+        "cancelled"
+      ],
+      "height": 780,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "logistics"
+      ]
+    },
+    {
+      "id": "production-order-queue",
+      "name": "Production order queue",
+      "usefulness": 29,
+      "idea": "Drag orders up or down: parts go to the top first, and you see who will be late.",
+      "bestFor": "Several orders at once that share parts and people.",
+      "avoidWhen": "One order at a time, or exact hours per machine: use a time plan.",
+      "tradeoffs": {
+        "gains": [
+          "Shows at once what can start",
+          "The effect of a move is said in words",
+          "No separate booking of parts"
+        ],
+        "costs": [
+          "Hides exact hours and machines",
+          "Hard to follow above about 30 orders"
+        ]
+      },
+      "seenIn": [
+        "Katana",
+        "MRPeasy"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Headline: \"2 of 5 orders can start\", with the number that will be late",
+          "One line that explains the rule",
+          "Row: handle, number and product, order number, parts, finished by with due date, Start"
+        ],
+        "flow": [
+          "Drag an order by its handle, or focus the handle and press an arrow key",
+          "Parts are shared out again from top to bottom",
+          "A message says who can start now, who waits and who will be late, with Undo",
+          "Press Start on an order whose parts are all here: it shows Started"
+        ],
+        "behaviour": [
+          "Each order takes what it needs from stock in the order of the list; the next one gets what is left",
+          "Missing parts are listed with amounts and the latest arrival date",
+          "Finish = the later of \"order before is done\" and \"parts arrive\", plus working days. Weekends and holidays do not count",
+          "An order that waits for parts does not hold up a ready one below it",
+          "Finished after due: the date is red and says late",
+          "Start only shows when all parts are here"
+        ],
+        "states": [
+          "Started: the first order runs",
+          "Empty: \"Nothing to make\""
+        ],
+        "keyboard": [
+          "Up, Down on the handle: one place",
+          "Home, End on the handle: first, last place",
+          "The focus stays with the moved order"
+        ],
+        "phone": "Each order is a block: name and Start, parts, then \"Finished by\" and due date. The handle stays at the left and works with a finger.",
+        "a11y": [
+          "The handle is a button named with product, position and how to use it",
+          "The result of a move is announced",
+          "Ready and waiting differ by icon and words"
+        ],
+        "copy": [
+          "\"5 weights and 26 joints missing, arrive Thu 7 January\"",
+          "\"Desk lamps, white can start now.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same list, moved by the handle"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "A board in the workshop: the next five orders and what they wait for"
+        }
+      ],
+      "alternatives": [
+        "gantt",
+        "kanban",
+        "trees-reordering"
+      ],
+      "states": [
+        "default",
+        "started",
+        "empty"
+      ],
+      "height": 700,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "logistics"
+      ]
+    },
+    {
+      "id": "exploded-view-parts-list",
+      "name": "Exploded view with parts list",
+      "usefulness": 28,
+      "idea": "Press a part in the drawing or in the list; both mark it together.",
+      "bestFor": "Repair, spare parts shops, assembly guides and new staff.",
+      "avoidWhen": "You have no drawings, or parts all look alike.",
+      "tradeoffs": {
+        "gains": [
+          "Finds a part without its name",
+          "Shows where it sits",
+          "Ordering is one press away"
+        ],
+        "costs": [
+          "A drawing for every product",
+          "Small parts are hard to hit: use numbers"
+        ]
+      },
+      "seenIn": [
+        "Creo",
+        "SOLIDWORKS"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title and search for name or part number",
+          "Left: the drawing with numbered balloons and lines",
+          "Slider under it: Together to Apart",
+          "Right: list with number, name and pieces per product",
+          "Opened row: part number, stock, price, Add to order",
+          "\"Not in the picture\" for parts that are not drawn"
+        ],
+        "flow": [
+          "Press a balloon, a part in the drawing or a row: it is marked in both places and the others fade",
+          "The row opens with number, stock and Add to order",
+          "Press it again to close",
+          "Move the slider to see how the parts sit in each other",
+          "Type in the search: one hit is marked in the drawing at once"
+        ],
+        "behaviour": [
+          "The same part drawn twice has the same number twice, and all are marked together",
+          "Numbers follow the drawing from top to bottom, small parts last",
+          "Choosing a part while the product is together pulls it apart again",
+          "Screws are hidden when the product is almost together",
+          "Balloons keep a fixed size and never cover each other"
+        ],
+        "states": [
+          "Together: the whole product",
+          "Chosen: one part marked, its row open",
+          "Nothing found: what was searched, Show all parts"
+        ],
+        "keyboard": [
+          "Tab to the balloons and rows, Enter chooses",
+          "Up, Down between rows",
+          "Left, Right on the slider"
+        ],
+        "phone": "The drawing stays at the top while the list scrolls under it. Balloons keep a 44 px target.",
+        "a11y": [
+          "Balloons are buttons: \"7, Weight, 1.2 kg\", with aria-pressed",
+          "The list holds everything the drawing shows",
+          "The chosen part is announced with number and pieces"
+        ],
+        "copy": [
+          "Plain part names first, the number second"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Drawing on top, list below; press a number"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Full-size drawing at the repair bench"
+        }
+      ],
+      "alternatives": [
+        "production-orders/bom-tree-table",
+        "product-zoom"
+      ],
+      "states": [
+        "default",
+        "chosen",
+        "together",
+        "nothing-found"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "logistics"
+      ]
+    },
+    {
+      "id": "shop-floor-work-order",
+      "name": "Step-by-step work order",
+      "usefulness": 27,
+      "idea": "One step fills the screen: picture, three lines, and a large button for each piece done.",
+      "bestFor": "A tablet at the workbench, new staff and work with many steps.",
+      "avoidWhen": "Planning and buying: nothing here shows the whole order.",
+      "tradeoffs": {
+        "gains": [
+          "Can be read from a metre away",
+          "Counting is one large press",
+          "A problem reaches the lead in two presses"
+        ],
+        "costs": [
+          "Pictures and texts for every step",
+          "Experts may find it slow: let them type the count"
+        ]
+      },
+      "seenIn": [
+        "Katana (Shop Floor App)",
+        "Odoo (Shop Floor)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Top line: order and the four steps",
+          "Left: drawing of only the parts of this step",
+          "Right: step as a title, up to three numbered lines",
+          "Count: minus, \"12 of 40 done\", large button \"1 arm done\"",
+          "Pause, Something is wrong"
+        ],
+        "flow": [
+          "Build one piece, press the large button; the count goes up",
+          "\"of 40 done\" opens a field to type the count",
+          "At 40 the button becomes Next step, after the last step Finish order",
+          "Something is wrong: choose from short reasons; the lead is told and the count is kept",
+          "Pause shows the time paused and Carry on"
+        ],
+        "behaviour": [
+          "The count never goes above the order or below 0",
+          "When the button changes to Next step it takes no press for half a second",
+          "Reasons start with the parts of this step: \"No more joint with wing nuts\"",
+          "Count and step are kept through pause and problems",
+          "Finished: goods go into stock and the next order is offered"
+        ],
+        "states": [
+          "Step finished: 40 of 40, Next step",
+          "Paused with a running clock",
+          "Problem: what is wrong, who has been told and when",
+          "Last step",
+          "All done"
+        ],
+        "keyboard": [
+          "Enter or Space on the large button counts, also from a foot pedal or a scanner that sends Enter"
+        ],
+        "phone": "Small drawing on top, lines below, count and large button near the thumb. Only the current step keeps its name.",
+        "a11y": [
+          "The count is a live region",
+          "Targets are 56 to 88 px high",
+          "Text is 20 px on a tablet"
+        ],
+        "copy": [
+          "The button says what was made: \"1 arm done\"",
+          "Short lines that start with a verb"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Made for it: fixed at the bench in landscape"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same steps, drawing on top"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "One more done with a press, and the count"
+        }
+      ],
+      "alternatives": [
+        "job-sheets",
+        "inspections",
+        "production-orders/production-order-page"
+      ],
+      "states": [
+        "default",
+        "step-finished",
+        "last-step",
+        "paused",
+        "problem",
+        "all-done"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "logistics",
+        "commerce"
+      ]
+    },
+    {
+      "id": "bom-variant-matrix",
+      "name": "Parts by version (BOM matrix)",
+      "usefulness": 26,
+      "idea": "Parts down, product versions across: every difference stands out in one grid.",
+      "bestFor": "A product in colours, sizes or models that share most parts.",
+      "avoidWhen": "Versions that have little in common, or more than about ten of them.",
+      "tradeoffs": {
+        "gains": [
+          "One list instead of one per version",
+          "Differences show at once",
+          "A new version starts as a copy"
+        ],
+        "costs": [
+          "Wide: needs a desk for many versions",
+          "No groups inside groups"
+        ]
+      },
+      "seenIn": [
+        "Odoo (lines per variant)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title and \"4 versions share 6 of 15 parts\"",
+          "Add a version",
+          "All parts, or Only differences",
+          "Grid: part and number at the left, one column per version, quantity or a dash",
+          "Last row: cost of the parts, and the difference to the first version"
+        ],
+        "flow": [
+          "Read along a row: tinted rows are not the same in every version",
+          "Only differences leaves just those",
+          "Type a quantity in any cell; empty means not used",
+          "Add a version: name it and choose which one to start from; then change what is different",
+          "Save changes or Discard in the bar at the bottom"
+        ],
+        "behaviour": [
+          "A row counts as different when any version has another quantity",
+          "Changed cells have a line below until they are saved",
+          "A row that becomes equal while Only differences is on stays until the view changes",
+          "A name can be used once",
+          "Cost difference is against the first column"
+        ],
+        "states": [
+          "Changed: the bar counts the changes",
+          "Differences only",
+          "New version: a copy at the right, not saved yet"
+        ],
+        "keyboard": [
+          "Arrow keys move between cells, Left and Right only from the end of the text",
+          "Enter: down, Shift+Enter: up",
+          "Escape: old value"
+        ],
+        "phone": "The part column stays in place and the versions scroll sideways; the third column is cut off so that this shows.",
+        "a11y": [
+          "A real table with row and column headings",
+          "Each cell is named: \"Table clamp in Brass\"",
+          "Differences are bold as well as tinted"
+        ],
+        "copy": [
+          "A dash for \"not used\", never 0",
+          "\"the same\", \"+$3.40\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Pinned part column; better: choose two versions to compare"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same grid in landscape"
+        }
+      ],
+      "alternatives": [
+        "comparisons",
+        "product-editors/options-make-a-grid",
+        "editable-grids"
+      ],
+      "states": [
+        "default",
+        "differences",
+        "changed",
+        "new-version"
+      ],
+      "height": 840,
+      "width": "full",
+      "apps": [
+        "commerce"
+      ]
+    }
+  ],
+  "created": "2026-12-31"
+}

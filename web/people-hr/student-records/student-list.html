@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); box-sizing: border-box; }
+.wrap > * { min-width: 0; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); }
+.shot { display: grid; place-items: center; overflow: hidden; border-radius: var(--r-lg); background: var(--surface-2); color: var(--text-muted); font-weight: var(--fw-medium); }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { gap: var(--sp-5); }
+.nm { min-height: 24px; background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; overflow-wrap: anywhere; } .nm b { font-weight: var(--fw-strong); } .nm:hover { text-decoration: underline; }
+.more { display: flex; justify-content: center; }
+.ui-toolbar .ui-control { flex: 1 1 260px; max-width: 360px; }
+@media (max-width: 640px) { .nm { min-height: 28px; } .ui-toolbar .ui-control { flex-basis: 100%; max-width: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="ui-spread"><h1 class="h1">Students</h1><button class="ui-btn" data-ui-dialog="new" id="add"><i data-ui-icon="plus"></i>Add student</button></header>
+  <div class="ui-toolbar" id="bar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" placeholder="Student, parent or phone" aria-label="Find a student" data-ui-key="/"></div>
+    <button class="ui-btn" data-ui-menu="m-room"><span data-ui-label>All classes</span><i data-ui-icon="chevron-down sm"></i></button>
+    <button class="ui-btn" data-ui-menu="m-state"><span data-ui-label>At school now</span><i data-ui-icon="chevron-down sm"></i></button></div>
+  <div class="ui-tablewrap" id="tab"><table class="ui-table ui-table--reflow"><thead><tr id="hd"></tr></thead><tbody id="rows"></tbody></table></div>
+  <div id="none" hidden></div><div class="more" id="more"></div>
+</main>
+<div class="ui-menu" id="m-room" popover></div>
+<div class="ui-menu" id="m-state" popover></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="card" aria-labelledby="card-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="card-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--lg" id="card-b"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="new" aria-labelledby="new-t"><form id="nf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="new-t">Add student</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-fields">
+    <div class="ui-field is-half"><label class="ui-label" for="n1">First name</label><input class="ui-input" id="n1" aria-describedby="n1-e"><p class="ui-error" id="n1-e" hidden>Write the first name</p></div>
+    <div class="ui-field is-half"><label class="ui-label" for="n2">Last name</label><input class="ui-input" id="n2" aria-describedby="n2-e"><p class="ui-error" id="n2-e" hidden>Write the last name</p></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="n3">Class</label><span class="ui-select"><select id="n3"><option>8A</option><option>8B</option><option selected>8C</option></select></span></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="n4">State</label><span class="ui-select"><select id="n4"><option>Starts 1 February</option><option>Enrolled</option></select></span></div>
+  </div></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add student</button></div></form></dialog>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+const day = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+const age = (iso) => { const b = D.fromIso(iso), t = D.today(); return t.getFullYear() - b.getFullYear() - (t < new Date(t.getFullYear(), b.getMonth(), b.getDate()) ? 1 : 0); };
+/* first name | last name | class | born | first contact | who that is | phone | what to know | 1 = can be urgent | state | how the portrait looks */
+let ALL = `Leo|Marchetti|8B|2013-05-14|Giulia Marchetti|Mother|0491 570 156|Peanut allergy|1|Enrolled|2 3 side crew navy
+Amira|Haddad|8B|2013-02-03|Samir Haddad|Father|0491 570 157|||Enrolled|3 1 scarf crew teal
+Tobias|Nakagawa-Whitfield|8B|2012-11-21|Emi Nakagawa|Mother|0491 570 158|||Enrolled|2 1 short hoodie green glasses
+Ruby|Okonjo|8B|2013-07-09|Ngozi Okonjo|Mother|0491 570 159|||Enrolled|5 1 curls crew mustard
+Finn|Gallagher|8B|2013-01-30|Declan Gallagher|Father|0491 570 160|||Enrolled|1 4 crop collar grey
+Priya|Raman|8B|2013-04-17|Lakshmi Raman|Grandmother|0491 570 161|Asthma||Enrolled|4 1 long crew plum
+Isaac|Boateng|8B|2012-12-29|Abena Boateng|Mother|0491 570 162|Epilepsy|1|Enrolled|6 1 curly hoodie rust
+Chloe|Nguyen|8B|2013-08-02|Minh Nguyen|Father|0491 570 163|||Enrolled|2 1 bob collar navy
+Mateo|Rivas|8B|2013-03-25|Elena Rivas|Mother|0491 570 164|||Enrolled|3 2 short crew sky
+Hannah|Lindqvist|8B|2013-06-11|Karin Lindqvist|Mother|0491 570 165|Type 1 diabetes|1|Enrolled|1 5 pony crew rust
+Jasper|Wu|8B|2013-02-19|Helen Wu|Mother|0491 570 166|||Enrolled|
+Zara|Siddiqui|8B|2012-10-08|Omar Siddiqui|Father|0491 570 167|Hearing aids||Enrolled|3 1 long collar green glasses
+Oliver|Pennington|8B|2013-09-01|Ruth Pennington|Foster carer|0491 570 168|||Enrolled|1 3 curly crew teal
+Grace|Tupou|8B|2013-05-28|Sione Tupou|Father|0491 570 169|||Enrolled|4 1 bun hoodie navy
+Ethan|Kowalczyk|8B|2012-12-12|Marta Kowalczyk|Mother|0491 570 170|||Enrolled|1 5 side crew plum
+Samuel|Adeyemi|8B|2013-04-04|Folake Adeyemi|Mother|0491 570 171|||Enrolled|5 1 crop collar sky
+Chloe|Nguyen|8A|2013-01-16|Lan Nguyen|Mother|0491 570 172|||Enrolled|2 1 long crew rust
+Benjamin|Achterberg|8A|2013-06-30|Joost Achterberg|Father|0491 570 173|||Enrolled|1 5 short crew green
+Sofia|Delgado|8A|2012-11-05|Carmen Delgado|Mother|0491 570 174|||On exchange until 26 March|3 2 pony crew sky
+Harriet|Osei|8A|2013-03-08|Kwame Osei|Father|0491 570 175|||Enrolled|5 1 bun collar plum
+Liam|O’Rourke|8C|2013-02-27|Siobhan O’Rourke|Mother|0491 570 176|||Left 4 December|1 4 side hoodie navy
+Mei|Tanaka|8C|2013-07-22|Yuki Tanaka|Father|0491 570 177|||Starts 1 February|2 1 bob crew mustard
+Dylan|Farrow|8C|2013-05-02|Jo Farrow|Mother|0491 570 178|Bee sting allergy|1|Enrolled|1 3 crop hoodie grey
+Aaliyah|Brooks|8C|2012-12-19|Denise Brooks|Aunt|0491 570 179|||Enrolled|5 1 curls collar teal`.split('\n').map((l, id) => { const [first, last, room, born, contact, who, phone, know, urgent, state, look] = l.split('|'); return { id, ext: id, first, last, name: `${first} ${last}`, room, born, contact, who, phone, know, urgent: urgent === '1', state, look: look ? look.split(' ') : null }; });
+/* one student in full */
+const LEO = {
+  family: [
+    { name: 'Giulia Marchetti', who: 'Mother', phone: '0491 570 156', collect: true, note: 'Leo lives here' },
+    { name: 'Paolo Marchetti', who: 'Father', phone: '0491 570 180', collect: true, note: 'At work until 5 pm, answers messages' },
+    { name: 'Rosa Bianchi', who: 'Grandmother', phone: '0491 570 181', collect: true, note: 'Lives five minutes from school' }],
+  barred: { name: 'Daniel Price', who: 'Mother’s former partner', why: 'Court order of 12 August 2026' },
+  marks: [['English', 'B+', 'A', 'Ms Adler'], ['Mathematics', 'B', 'B', 'Mr Osei'], ['Science', 'B', 'B+', 'Ms Farouk'], ['History', 'B', 'C', 'Mr Vance'], ['Music', 'A', 'A', 'Ms Tupou'], ['Physical education', 'B+', 'B+', 'Mr Doyle']],
+  fees: [{ what: 'Museum trip', due: '2026-12-18', sum: 85 }, { what: 'School fees, term 1', due: '2027-02-01', sum: 240 }, { what: 'School fees, term 4', due: '2026-10-12', sum: 240, paid: '2026-10-09' }, { what: 'Music lessons', due: '2026-10-12', sum: 160, paid: '2026-10-09' }],
+  health: [
+    { what: 'Peanut allergy', urgent: true, where: 'Adrenaline pen: front office, cabinet 4. A second one is in his bag.', plan: 'Plan signed by the family on 2 February 2026' },
+    { what: 'Mild asthma', where: 'Inhaler: in his bag.', plan: 'Uses it by himself' }],
+  doctor: 'Dr Helen Sorokin, 0491 570 182', checked: 'Vaccination record seen 30 January 2026'
+};
+/* ---- this option ---- */
+if (ui.state === 'many') { const F = 'Anna Omar Grace Liam Mei Jonas Priya Samuel Talia Hugo'.split(' '), L = 'Adler Bishop Carrick Dunmore Eastwood Fenwick Garrity Holloway Ibarra Jurgens Keane Lowe'.split(' '); for (let i = 0; i < 616; i++) { const first = F[i % 10], last = L[(i * 5 + (i / 10 | 0)) % 12]; ALL.push({ id: 24 + i, first, last, name: `${first} ${last}`, room: `${7 + i % 6}${'ABCD'[(i / 6 | 0) % 4]}`, born: `${2014 - i % 6}-0${1 + i % 9}-1${i % 9}`, contact: `${F[(i + 3) % 10]} ${last}`, who: i % 2 ? 'Mother' : 'Father', phone: `0491 57${1 + i % 8} ${100 + i}`, know: i % 23 ? '' : 'Asthma', state: 'Enrolled' }); } }
+if (ui.state === 'no-students') ALL = [];
+const kind = (p) => /^Left/.test(p.state) ? 'left' : /^Starts/.test(p.state) ? 'starting' : 'now';
+const STATES = [['now', 'At school now'], ['starting', 'Starting soon'], ['left', 'Left'], ['', 'Everyone']];
+let q = ui.state === 'nobody-found' ? 'Marketti' : '', room = ui.state === 'one-class' ? '8C' : '', show = room ? '' : 'now', by = 'name', down = false, shown = 50, NEXT = 5000;
+const val = { name: (p) => `${p.last} ${p.first} ${p.room}`, room: (p) => `${p.room.padStart(3, '0')} ${p.last}`, state: (p) => `${p.state === 'Enrolled' ? 1 : 0} ${p.state} ${p.last}` };
+const hay = (p) => `${p.name} ${p.last}, ${p.first} ${p.contact} ${p.phone} ${p.phone.replace(/ /g, '')} ${p.know} ${p.room}`;
+const badge = (p) => p.know ? `<span class="ui-badge ${p.urgent ? 'ui-badge--bad' : ''}">${esc(p.know)}</span>` : '';
+const item = (v, w, on) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${on}" data-value="${v}">${ui.icon('check')}<span>${w}</span></button>`;
+function menus() {
+  const rooms = [...new Set(ALL.map((p) => p.room))].sort((a, b) => parseInt(a) - parseInt(b) || (a < b ? -1 : 1));
+  $('m-room').innerHTML = item('', 'All classes', !room) + rooms.map((r) => item(r, r, r === room)).join('');
+  $('m-state').innerHTML = STATES.map(([v, w]) => item(v, w, v === show)).join('');
+  document.querySelector('[data-ui-menu="m-room"] [data-ui-label]').textContent = room ? `Class ${room}` : 'All classes';
+  document.querySelector('[data-ui-menu="m-state"] [data-ui-label]').textContent = STATES.find((s) => s[0] === show)[1];
+}
+function draw() {
+  $('hd').innerHTML = [['name', 'Student'], ['room', 'Class'], ['', 'Know this'], ['', 'First contact'], ['state', 'State']].map(([k, w]) => k ? `<th aria-sort="${by === k ? down ? 'descending' : 'ascending' : 'none'}"><button class="ui-sort" data-by="${k}">${w}${ui.icon('arrow-down')}</button></th>` : `<th>${w}</th>`).join('');
+  const hits = ALL.filter((p) => (!room || p.room === room) && (!show || kind(p) === show) && ui.matches(hay(p), q)).sort((a, b) => val[by](a).localeCompare(val[by](b)) * (down ? -1 : 1));
+  const twin = (p) => ALL.some((o) => o !== p && o.name === p.name) && ALL.length < 100;
+  $('rows').innerHTML = hits.slice(0, shown).map((p) => `<tr><td data-m="title"><span class="ui-two ui-two--wrap"><button class="nm" data-open="${p.id}"><b>${ui.mark(p.last, q)}</b>, ${ui.mark(p.first, q)}</button>${twin(p) ? `<small>Born ${day(p.born)}. Two students have this name</small>` : ''}</span></td><td data-m="end">${p.room}</td><td data-m="status">${badge(p)}</td><td data-m="meta">${p.contact ? `<span class="ui-two ui-two--wrap"><span>${ui.mark(p.contact, q)}, ${p.who.toLowerCase()}</span><small class="ui-num">${ui.mark(p.phone, q)}</small></span>` : '<span class="ui-muted">Nobody yet</span>'}</td><td ${p.state === 'Enrolled' ? '' : 'data-m="status"'}>${p.state === 'Enrolled' ? '<span class="ui-muted">Enrolled</span>' : esc(p.state)}</td></tr>`).join('');
+  $('tab').hidden = !hits.length; $('none').hidden = !!hits.length; $('bar').hidden = !ALL.length;
+  $('more').innerHTML = hits.length > shown ? `<button class="ui-btn" id="next">Show 50 more of ${hits.length}</button>` : '';
+  if (!hits.length) { const other = q && ALL.some((p) => ui.matches(hay(p), q));
+    $('none').innerHTML = !ALL.length ? `<div class="ui-empty">${ui.art('people')}<h2 class="h2">No students yet</h2><p>Add the first one, or bring in the list from your old system.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="new">Add student</button></div></div>` : `<div class="ui-empty"><h2 class="h2">${q ? `Nobody found for “${esc(q)}”` : 'Nobody here'}</h2><p>${other ? 'There is somebody in another class or state.' : q ? 'Try the first name, or a parent’s phone number.' : 'No student in this class has this state.'}</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">${other ? 'Search everyone' : 'Show all students'}</button></div></div>`; }
+  $('add').hidden = !ALL.length; menus(); ui.say(`${hits.length} students`);
+}
+function card(p) { $('card-t').textContent = p.name; const pick = (id, w, opts, v) => `<div class="ui-field is-half is-keep"><label class="ui-label" for="${id}">${w}</label><span class="ui-select"><select id="${id}" data-of="${p.id}">${[...new Set([v, ...opts])].map((o) => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></span></div>`;
+  $('card-b').innerHTML = `<div class="ui-fields">${pick('c-room', 'Class', ['8A', '8B', '8C'], p.room)}${pick('c-state', 'State', ['Enrolled', 'Starts 1 February', 'Left 18 December'], p.state)}</div><dl class="ui-dl ui-dl--rows">${p.know ? `<div><dt>Know this</dt><dd>${badge(p)}</dd></div>` : ''}<div><dt>Born</dt><dd>${p.born ? `${day(p.born)}, ${age(p.born)} years` : 'Not written down'}</dd></div><div><dt>${p.who || 'First contact'}</dt><dd>${esc(p.contact || 'Nobody yet')}</dd></div>${p.phone ? `<div><dt>Phone</dt><dd><a class="ui-link ui-num" href="tel:${p.phone.replace(/ /g, '')}">${p.phone}</a></dd></div>` : ''}</dl>`; }
+$('find').addEventListener('input', () => { q = $('find').value.trim(); shown = 50; draw(); });
+document.addEventListener('click', (e) => {
+  const s = e.target.closest('[data-by]'), o = e.target.closest('[data-open]'), i = e.target.closest('#m-room [data-value], #m-state [data-value]');
+  if (i) { const m = i.closest('.ui-menu'), v = i.dataset.value; ui.hide(m); if (m.id === 'm-room') room = v; else show = v; shown = 50; draw(); }
+  if (s) { if (by === s.dataset.by) down = !down; else { by = s.dataset.by; down = false; } draw(); document.querySelector(`[data-by="${by}"]`).focus(); }
+  if (e.target.closest('#next')) { const at = shown; shown += 50; draw(); document.querySelectorAll('.nm')[at].focus(); }
+  if (e.target.closest('#clear')) { if (!ALL.some((p) => ui.matches(hay(p), q))) $('find').value = q = ''; room = show = ''; draw(); $('find').focus(); }
+  if (o) { card(ALL.find((x) => x.id === Number(o.dataset.open))); ui.open('card', o); }
+});
+$('card-b').addEventListener('change', (e) => { const p = ALL.find((x) => x.id === Number(e.target.dataset.of)), k = e.target.id === 'c-room' ? 'room' : 'state', old = p[k]; p[k] = e.target.value; draw(); ui.toast(`${p.name}: ${k === 'room' ? `now in class ${p.room}` : p.state}`, { action: 'Undo', onAction() { p[k] = old; draw(); if ($('card').open) card(p); } }); });
+$('nf').addEventListener('submit', (e) => { e.preventDefault(); const bad = ['n1', 'n2'].filter((id) => { const no = !$(id).value.trim(); $(`${id}-e`).hidden = !no; $(id).toggleAttribute('aria-invalid', false); if (no) $(id).setAttribute('aria-invalid', 'true'); return no; }); if (bad.length) return $(bad[0]).focus();
+  const first = $('n1').value.trim(), last = $('n2').value.trim(), p = { id: NEXT++, first, last, name: `${first} ${last}`, room: $('n3').value, born: '', contact: '', who: '', phone: '', know: '', state: $('n4').value }; ALL.push(p); room = q = $('find').value = ''; show = kind(p); $('nf').reset(); ui.close('new'); draw();
+  ui.toast(`${p.name} added to class ${p.room}`, { action: 'Undo', onAction() { ALL = ALL.filter((x) => x !== p); draw(); } }); });
+$('find').value = q; draw();
+</script>
+</body>
+</html>

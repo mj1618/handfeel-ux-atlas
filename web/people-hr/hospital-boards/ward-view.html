@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ward view, a card per bed: Eastbank Hospital</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; }
+  .pg { width: min(1240px, 100% - 64px); margin-inline: auto; padding: 28px 0 40px; } .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .muted { color: var(--text-muted); }
+  .top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; margin-bottom: 24px; } .top h1 { font-size: 28px; line-height: 34px; letter-spacing: -.018em; font-weight: var(--fw-strong); text-wrap: balance; } .top p { margin-top: 4px; color: var(--text-muted); }
+  .end { margin-top: 28px; font-size: var(--fs-13); color: var(--text-muted); } .red { color: var(--bad); font-weight: var(--fw-strong); } button { font: inherit; }
+  @media (max-width: 860px) { .pg { width: calc(100% - 32px); padding-top: 20px; } } @media (max-width: 640px) { .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 28px; } }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+  .cd { display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--line); border-radius: var(--r-lg); min-width: 0; } .hd { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 16px 12px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; line-height: 20px; border-radius: var(--r-lg) var(--r-lg) 0 0; } .hd:hover { background: var(--wash-1); }
+  .no { font-size: 22px; line-height: 28px; font-weight: var(--fw-strong); min-width: 28px; } .hd .p { display: grid; min-width: 0; } .hd b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .hd small { font-size: var(--fs-13); color: var(--text-muted); }
+  .nx { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; margin: 0 8px 8px; padding: 10px 8px 10px 12px; border-radius: var(--r-md); background: var(--surface-2); line-height: 20px; min-height: 64px; } .nx > span { display: grid; } .nx small { font-size: var(--fs-13); color: var(--text-muted); } .nx.late { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); } .nx.late small { color: var(--text); font-weight: var(--fw-strong); } .nx.none { background: none; }
+  .flag { grid-column: 2 / -1; font-size: var(--fs-13); font-weight: var(--fw-medium); } .cd.empty { border-style: dashed; } .cd.empty .hd { cursor: default; } .cd.empty .hd:hover { background: none; }
+  .tl li { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); } .tl .is-done { color: var(--text-muted); } .dt h3 { margin: 20px 0 4px; font-size: var(--fs-14); }
+</style>
+</head>
+<body>
+<main class="pg"><div class="top"><div><h1 id="h" aria-live="polite"></h1><p id="sub"></p></div><div class="ui-row ui-row--wrap"><span class="ui-segment" role="group" aria-label="Patients" id="seg"><button aria-pressed="true" data-value="mine">My patients</button><button aria-pressed="false" data-value="ward">Whole ward</button></span><button class="ui-btn" id="round">Start round</button></div></div>
+<div class="grid" id="grid"></div><p class="end">Example data, not medical advice.</p></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-labelledby="dlg-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlg-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="dlg-b"></div><div class="ui-dialog__foot" id="dlg-f"></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, ic = (n, s) => ui.icon(n, s);
+const NOW = 640; /* minutes since midnight: 10:40 am */
+const clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`, span = (m) => m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`;
+/* draw again without losing the keyboard's place: every button has a data-k */
+const redraw = (fn) => { const k = document.activeElement?.dataset?.k; fn(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); };
+const B = (no, name, age, why, mine, out, flag, ...tasks) => ({ no, name, age, why, mine, out, flag, tasks: tasks.map(([at, t]) => ({ at, t })), done: [] });
+const beds = [B(1, 'Ingrid Falkenrath', 74, 'New hip, day 5', 1, 'Today, 2:00 pm', '', [660, 'Walk with the physio'], [780, 'Medicines to take home'], [840, 'Goes home']), B(2, 'Ruth Castellano', 68, 'Blood sugar too high', 1, 'Wed 30 Dec', '', [630, 'Blood sugar check'], [720, 'Insulin before lunch'], [960, 'Blood sugar check']), { no: 3, free: 1 },
+  B(4, 'Margaret Wu', 75, 'Pneumonia, day 2', 0, 'Thu 31 Dec', '', [690, 'Antibiotic into the vein'], [840, 'Vital signs']), B(5, 'Oluwaseun Adebayo-Smith', 71, 'Stroke, day 9', 1, 'No date yet', 'Falls easily', [600, 'Turn in bed, check skin'], [720, 'Help with lunch'], [780, 'Speech therapy']), B(6, 'Walter Okonkwo-Hale', 78, 'Pneumonia, day 3', 0, 'Tue 29 Dec', '', [720, 'Antibiotic tablet']),
+  B(7, 'Dmitri Sorokin', 59, 'Asthma', 0, 'Today, 4:00 pm', '', [670, 'Inhaler'], [900, 'Goodbye talk with the doctor']), { no: 8, cleaning: 1 }, B(9, 'Ioannis Papadimitriou', 87, 'Heart failure', 1, 'No date yet', 'No food until his scan', [720, 'Heart scan, level 1'], [780, 'Weigh him'], [840, 'Water tablet']), B(10, 'Anneliese Vogt', 63, 'Allergic reaction', 1, 'Tue 29 Dec', 'Allergic to penicillin')];
+let who = 'mine', cur = null, round = false; const all = () => beds.filter((b) => b.name && (who === 'ward' || b.mine)), shown = () => who === 'ward' ? beds : all(), late = (b) => b.tasks?.[0] && b.tasks[0].at < NOW, get = (n) => beds.find((b) => b.no === +n);
+if (ui.state === 'whole-ward') who = 'ward'; if (ui.state === 'all-done') beds.forEach((b) => { if (late(b)) b.done.push(b.tasks.shift()); });
+const when = (t) => t.at < NOW ? `${clock(t.at)}, ${span(NOW - t.at)} late` : t.at - NOW <= 30 ? `${clock(t.at)}, in ${span(t.at - NOW)}` : clock(t.at);
+function draw() {
+  const l = all().filter(late), soon = all().flatMap((b) => b.tasks.map((t) => ({ ...t, b }))).filter((t) => t.at >= NOW).sort((a, b) => a.at - b.at)[0];
+  $('#h').textContent = l.length ? `${l.length} ${l.length === 1 ? 'patient is' : 'patients are'} waiting for you` : 'Nothing is late'; $('#sub').textContent = `4 East, ${clock(NOW)}.${soon ? ` Next: bed ${soon.b.no} at ${clock(soon.at)}` : ''}`;
+  if (who === 'ward' && l.length) $('#h').textContent = `${l.length} ${l.length === 1 ? 'task is' : 'tasks are'} late on 4 East`;
+  let first = true; $('#grid').innerHTML = shown().map((b) => { if (!b.name) return `<section class="cd empty"><div class="hd"><span class="no num">${b.no}</span><span class="p"><b>${b.free ? 'Free' : 'Cleaning'}</b><small>${b.free ? 'Nadia Rahimi is on her way' : 'Ready 11:10 am'}</small></span></div></section>`;
+    const t = b.tasks[0], lt = late(b), pr = lt && first; if (pr) first = false;
+    return `<section class="cd" aria-label="Bed ${b.no}"><button class="hd" data-k="o${b.no}" data-open="${b.no}"><span class="no num">${b.no}</span><span class="p"><b>${esc(b.name)}</b><small>${b.age}, ${b.why}</small></span>${ic('chevron-right', 'sm')}${b.flag ? `<span class="flag">${b.flag}</span>` : ''}</button>${t ? `<div class="nx ${lt ? 'late' : ''}"><span><b>${t.t}</b><small>${when(t)}</small></span><button class="ui-btn ${pr ? 'ui-btn--primary' : ''}" data-k="d${b.no}" data-done="${b.no}" aria-label="Done: ${t.t}, bed ${b.no}">Done</button></div>` : '<div class="nx none"><span class="muted">Nothing more this shift</span></div>'}</section>`; }).join('');
+}
+const go = () => redraw(() => { draw(); if ($('#dlg').open && cur) fill(); });
+function tick(b, i = 0) { const t = b.tasks[i]; b.tasks.splice(i, 1); b.done.push(t); go(); ui.toast(`Bed ${b.no}: ${t.t}, done ${clock(NOW)}`, { action: 'Undo', onAction() { b.done = b.done.filter((x) => x !== t); b.tasks.splice(i, 0, t); go(); } }); }
+function fill() { const b = cur, list = all(), i = list.indexOf(b); $('#dlg-t').textContent = `Bed ${b.no}, ${b.name}`;
+  $('#dlg-b').innerHTML = `<div class="dt"><p class="muted">${b.age}, ${b.why}</p>${b.flag ? `<p style="margin-top:8px"><b>${b.flag}</b></p>` : ''}<h3>This shift</h3><ul class="tl">${[...b.done.map((t) => `<li class="is-done"><span class="num">${clock(t.at)}</span><span>${t.t}</span><span class="ui-row">${ic('check', 'sm')}Done</span></li>`), ...b.tasks.map((t, j) => `<li><span class="num ${t.at < NOW ? 'red' : ''}">${clock(t.at)}</span><span>${t.t}</span><button class="ui-btn ui-btn--sm" data-k="t${t.at}" data-tick="${j}" aria-label="Done: ${t.t}">Done</button></li>`)].join('') || '<li><span></span><span class="muted">Nothing planned</span></li>'}</ul><div class="ui-field" style="margin-top:20px"><label class="ui-label" for="out">Expected to leave</label><span class="ui-select"><select id="out" data-k="out">${['Today, 2:00 pm', 'Today, 4:00 pm', 'Tue 29 Dec', 'Wed 30 Dec', 'Thu 31 Dec', 'No date yet'].map((o) => `<option ${o === b.out ? 'selected' : ''}>${o}</option>`).join('')}</select></span></div></div>`;
+  $('#dlg-f').innerHTML = `<span class="is-start muted num" style="margin-right:auto">${i + 1} of ${list.length}</span><button class="ui-btn" data-step="-1" data-k="prev" ${i ? '' : 'disabled'}>Bed before</button>${i < list.length - 1 ? '<button class="ui-btn ui-btn--primary" data-step="1" data-k="next">Next bed</button>' : `<button class="ui-btn ui-btn--primary" data-ui-close data-k="next">${round ? 'End round' : 'Close'}</button>`}`; }
+const show = (b) => { cur = b; fill(); ui.open('dlg'); };
+document.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+  if (d.open) { round = false; show(get(d.open)); } if (d.done) tick(get(d.done)); if (d.tick) tick(cur, +d.tick); if (t.id === 'round') { round = true; show(all()[0]); $('[data-k="next"]').focus(); }
+  if (d.step) { const l = all(); cur = l[l.indexOf(cur) + +d.step]; redraw(fill); $('#dlg-b').scrollTop = 0; ui.say($('#dlg-t').textContent); if (!document.activeElement?.dataset?.k || document.activeElement.disabled) $('[data-k="next"]').focus(); } });
+$('#dlg').addEventListener('change', (e) => { if (e.target.id !== 'out') return; const b = cur, was = b.out; b.out = e.target.value; ui.toast(`${b.name} leaves: ${b.out.toLowerCase()}`, { action: 'Undo', onAction() { b.out = was; go(); } }); });
+$('#seg').addEventListener('ui:change', (e) => { who = e.detail.value; draw(); });
+queueMicrotask(() => { for (const b of $$('#seg button')) b.setAttribute('aria-pressed', b.dataset.value === who); }); draw(); if (ui.state === 'round') queueMicrotask(() => { round = true; show(all()[0]); });
+</script>
+</body>
+</html>

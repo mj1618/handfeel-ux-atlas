@@ -72,6 +72,7 @@ The camera picture fills the screen. One finger moves, two fingers turn. The ans
 - phone: The real place for it: the camera view with the thing on the floor.
 - tablet: The same, held with two hands, buttons at the edges.
 - spatial: The thing stands in the room, and you walk round it.
+- Equivalent to [Live camera preview (AR)](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/live-camera-preview.md) in Room planners and paint previews: Point your phone at the room: the sofa stands there at real size, or the wall takes a colour.
 
 ## Also consider
 

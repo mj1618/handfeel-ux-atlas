@@ -90,6 +90,7 @@ One column: photo and name, two buttons, the planned change, tabs that scroll si
 - [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md): See who somebody is, decide whether to trust them, and follow or contact them.
 - [Member page with access by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/member-page.md) in Team members and invitations: Open one person, set what they may do in each location, then save.
 - Alternative to [Profile card with state](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/profile-card.md) in Status and availability: One person’s facts and present state, with the button that makes sense right now.
+- Alternative to [Student record with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records/student-record-tabs.md) in Student lists and records: Name, photo and warnings stay on top; family, marks, fees and health are tabs below.
 
 ## Tested by agents, not by people
 

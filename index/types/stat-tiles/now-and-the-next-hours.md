@@ -84,3 +84,5 @@ Figure, then the sentence, then the hours, one under the other. The row of hours
 - [Stat with sparkline](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-with-its-shape.md): A number with a small line chart of how it changed. Point at it to read a day.
 - [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
 - [Written daily summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
+- Alternative to [Rain radar with a time slider](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/rain-radar-loop.md) in Map layers and map styles: Press play and the rain moves over the map. One sentence says when it reaches you.
+- Alternative to [Weather map layers](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/weather-layers.md) in Map layers and map styles: Choose rain, wind or temperature and an hour. Places on the map show the number.

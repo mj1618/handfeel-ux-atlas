@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rent a machine by the hour</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .make { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-10); align-items: start; } .make h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; }
+  .kind { width: 100%; } .kind .ui-choice__text { flex: 1; } .kind .free { margin-left: auto; text-align: right; white-space: nowrap; }
+  .time { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-4) var(--sp-6); } .time .ui-stepper { width: 150px; } .quick { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .sum { position: sticky; top: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: var(--sp-5); display: grid; gap: var(--sp-4); } .sum p { margin: 0; } .sum__big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .live { max-width: 620px; } .live__left { margin: 0; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .live p { margin: 0; }
+  @media (max-width: 860px) { html { --bar-bottom: 112px; } .make { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); padding-bottom: 112px; } .sum { position: fixed; z-index: 3; inset: auto 0 0; border-width: 1px 0 0; border-radius: 0; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: var(--sp-3) var(--sp-4); box-shadow: var(--shadow); } .sum .only-wide { display: none; } .sum__big { font-size: var(--fs-20); line-height: 28px; } }
+  :is(h1, h2, h3)[tabindex="-1"]:focus { outline: none; }  /* focus is only moved here so it is read out */
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">Rent a machine by the hour</h1></div></header>
+  <form class="make" id="form" autocomplete="off"><div class="ui-stack ui-stack--lg">
+      <section><h2 id="k-t">Machine</h2><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="k-t" id="kinds"></div></section>
+      <section><h2>For how long</h2><div class="time"><div class="ui-field"><label class="ui-label" for="hrs">Hours</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One hour less"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="hrs" type="number" min="1" max="168" value="8"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One hour more"><i data-ui-icon="plus sm"></i></button></div></div>
+        <div class="ui-field"><label class="ui-label" for="cnt">Machines</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One machine fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="cnt" type="number" min="1" max="8" value="1"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One machine more"><i data-ui-icon="plus sm"></i></button></div></div></div></section>
+      <section><h2 id="w-t">Start</h2><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="w-t"><label class="ui-choice"><input class="ui-radio" type="radio" name="at" value="now" checked><span class="ui-choice__text"><span id="now-t">Now</span><span class="ui-small ui-muted" id="now-s">Ready in about 2 minutes</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="at" value="night"><span class="ui-choice__text"><span>Tonight at 8:00 pm</span><span class="ui-small ui-muted">30% less, because few people work then</span></span></label></div></section>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="keep" checked><span class="ui-choice__text"><span>Copy the folder “results” to our storage at the end</span><span class="ui-small ui-muted">Everything else on the machine is deleted when the time is up</span></span></label>
+      <p class="ui-small ui-muted" style="margin:0">Example data, prices are invented.</p></div>
+    <aside class="sum" aria-label="Cost and end"><div aria-live="polite"><p class="sum__big" id="total"></p><p class="ui-small ui-muted" id="each"></p><p id="end" style="margin-top:8px"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Rent it</button><p class="ui-small ui-muted only-wide">Stop earlier and you pay only for the time used.</p></aside></form>
+  <section class="live ui-stack" id="live" hidden><div><p class="live__left" id="left" role="timer"></p><p class="ui-muted" id="till"></p></div><progress class="ui-progress ui-progress--thick" id="bar" max="100" aria-label="Time used"></progress><dl class="ui-dl ui-dl--rows"><div><dt>Cost so far</dt><dd class="ui-num" id="sofar"></dd></div><div><dt>Address</dt><dd class="ui-num">203.0.113.88</dd><button class="ui-btn ui-btn--sm" data-ui-copy="203.0.113.88">Copy</button></div><div><dt>At the end</dt><dd id="fate"></dd></div></dl><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="add">Add 2 hours</button><button class="ui-btn" id="stop">Stop now</button></div></section>
+  <section class="live ui-stack" id="over" hidden><dl class="ui-dl ui-dl--rows"><div><dt>Used</dt><dd class="ui-num" id="o-h"></dd></div><div><dt>Paid</dt><dd class="ui-num" id="o-c"></dd></div><div><dt>Results</dt><dd id="o-r"></dd></div></dl><div><button class="ui-btn ui-btn--primary" id="again">Rent the same again</button></div></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-labelledby="ask-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t">Stop the machine now?</h2></div><div class="ui-dialog__body"><p style="margin:0" id="ask-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it running</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Stop now</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), NOW = 14 * 60 + 46;
+const KIND = [['One graphics card, 24 GB', 'Trying out models, pictures, video', 0.8, 12], ['One graphics card, 80 GB', 'Training on your own data', 2.9, 3], ['Eight graphics cards, 640 GB', 'Large models', 22.4, 0], ['64 processors, 256 GB memory', 'Exports, statistics, no graphics card', 1.9, 40]];
+const clock = (m) => { const h = Math.floor(m / 60) % 24; return (h % 12 || 12) + ':' + String(m % 60).padStart(2, '0') + (h < 12 ? ' am' : ' pm'); }, day = (m) => { const d = Math.floor(m / 1440); return d === 0 ? 'today' : d === 1 ? 'tomorrow' : 'on ' + ui.date.text(ui.date.addDays(ui.date.today(), d)).replace(/ \d{4}$/, ''); };
+const dur = (min) => (min >= 60 ? Math.floor(min / 60) + ' h ' : '') + (min % 60) + ' min';
+$('kinds').innerHTML = KIND.map((k, i) => '<label class="ui-choice kind"><input class="ui-radio" type="radio" name="kind" value="' + i + '"' + (i === 0 ? ' checked' : '') + '><span class="ui-choice__text"><span>' + k[0] + '</span><span class="ui-small ui-muted">' + k[1] + '</span></span><span class="free"><span class="ui-num">' + ui.money(k[2]) + ' an hour</span><br><span class="ui-small ui-muted">' + (k[3] ? k[3] + ' free' : 'Free from 6:00 pm') + '</span></span></label>').join('');
+let run = null;                                    // { start, hours, used, rate, n, keep }
+const pick = (n) => document.querySelector('[name=' + n + ']:checked').value, num = (id, a, b) => Math.max(a, Math.min(b, Math.round(+$(id).value) || a));
+const cost = (r, h) => ui.money(r * h);
+function sum() {
+  const k = KIND[+pick('kind')], none = k[3] === 0, most = none ? 1 : Math.min(8, k[3]); $('cnt').max = most; if (+$('cnt').value > most) $('cnt').value = most;
+  $('now-t').textContent = none ? 'At 6:00 pm, when one is free' : 'Now'; $('now-s').textContent = none ? 'It is reserved for you. Nothing is charged before' : 'Ready in about 2 minutes';
+  const h = num('hrs', 1, 168), n = num('cnt', 1, most), night = pick('at') === 'night', rate = k[2] * n * (night ? 0.7 : 1), start = night ? 1200 : none ? 1080 : NOW; const end = start + h * 60;
+  $('total').textContent = cost(rate, h) + ' at most'; $('each').textContent = ui.money(rate) + ' an hour for ' + h + (h === 1 ? ' hour' : ' hours'); $('end').textContent = 'Stops by itself ' + day(end) + ' at ' + clock(end); $('go').textContent = start === NOW ? 'Start now' : 'Reserve it';
+  return { start, hours: h, used: 0, rate, n, kind: k[0], keep: $('keep').checked };
+}
+$('form').addEventListener('input', sum); $('form').addEventListener('change', () => { $('hrs').value = num('hrs', 1, 168); $('cnt').value = num('cnt', 1, +$('cnt').max); sum(); });
+function view(v) { $('form').hidden = v !== 'form'; $('live').hidden = v !== 'live'; $('over').hidden = v !== 'over'; if (v === 'form') $('h').textContent = 'Rent a machine by the hour'; }
+function live() {
+  view('live'); const left = run.hours * 60 - run.used, waiting = run.start > NOW, end = run.start + run.hours * 60, soon = left <= 15; $('h').textContent = run.kind;
+  $('left').textContent = waiting ? 'Reserved for ' + clock(run.start) : dur(left) + ' left'; $('left').style.color = soon ? 'var(--bad)' : ''; $('till').textContent = (waiting ? 'Runs until ' : soon ? 'Copy what you need. It stops ' : 'Stops by itself ') + day(end) + (waiting ? ', ' : ' at ') + clock(end);
+  $('bar').value = run.used / run.hours / 60 * 100; $('bar').classList.toggle('ui-progress--bad', soon); $('sofar').textContent = cost(run.rate, run.used / 60) + ' of ' + cost(run.rate, run.hours); $('fate').textContent = run.keep ? 'Folder “results” goes to storage, the rest is deleted' : 'Everything on it is deleted'; $('stop').textContent = waiting ? 'Cancel' : 'Stop now';
+}
+$('form').onsubmit = (e) => { e.preventDefault(); const r = sum(); $('go').setAttribute('aria-busy', 'true'); setTimeout(() => { $('go').removeAttribute('aria-busy'); run = r; live(); ui.settle($('live')); scrollTo(0, 0); $('h').focus(); }, 700); };
+$('add').onclick = () => { run.hours += 2; live(); ui.toast('2 hours added, ' + cost(run.rate, 2) + ' more at most', { action: 'Undo', onAction() { run.hours -= 2; live(); } }); };
+$('stop').onclick = () => { if (run.start > NOW) { view('form'); $('h').focus(); ui.toast('Reservation cancelled, nothing is charged'); return; } $('ask-p').textContent = (run.keep ? 'The folder “results” is copied to storage first. Everything else is deleted.' : 'Everything on it is deleted.') + ' You pay ' + cost(run.rate, run.used / 60) + '.'; ui.open('ask', $('stop')); };
+function over() { view('over'); $('h').textContent = 'The machine is off'; $('o-h').textContent = dur(run.used); $('o-c').textContent = cost(run.rate, run.used / 60); $('o-r').textContent = run.keep ? '14 files in storage, folder “results”' : 'Not kept'; }
+$('ask').addEventListener('close', () => { if ($('ask').returnValue === 'yes') { over(); $('h').focus(); } $('ask').returnValue = ''; });
+$('again').onclick = () => { view('form'); sum(); $('h').focus(); };
+document.addEventListener('ui:state', () => { const s = ui.state; document.querySelectorAll('[name=kind]')[s === 'none-free' ? 2 : 0].checked = true; document.querySelector('[value=now]').checked = true; $('hrs').value = 8; $('cnt').value = 1; $('keep').checked = true; view('form'); const r = sum(); if (s === 'running' || s === 'ending-soon' || s === 'finished') { run = { ...r, start: s === 'running' ? NOW - 133 : NOW - 468, used: s === 'running' ? 133 : s === 'finished' ? 480 : 468 }; s === 'finished' ? over() : live(); } });
+</script>
+</body>
+</html>

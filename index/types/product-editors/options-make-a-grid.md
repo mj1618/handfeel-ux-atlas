@@ -89,6 +89,7 @@ No table. Colours are folded groups with one row per size, and a switch turns th
 - [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
 - [Variant order table](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.
 - Alternative to [Duplicate and edit the differences](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/copy-and-change.md): Copy a similar product, then see what must differ and what still fits the old one.
+- Alternative to [Parts by version (BOM matrix)](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/bom-variant-matrix.md) in Parts lists and production orders: Parts down, product versions across: every difference stands out in one grid.
 
 ## Tested by agents, not by people
 

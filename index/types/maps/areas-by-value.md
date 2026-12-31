@@ -89,6 +89,7 @@ Map at full width with figures and no names, legend under it, then the ranking w
 - [Service area editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/service-area.md): Set where you deliver by distance, by district or by drawing, and test an address.
 - Alternative to [Colour scale legend that filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/colour-scale-key.md) in Chart legends, tooltips and goal lines: A band from pale to dark shows what each shade means; drag its ends to keep only that range.
 - Alternative to [Marker clusters](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/marker-clusters.md) in Markers, pop-ups and map controls: Pins close together become one circle with their number; press it to zoom in.
+- Alternative to [Heat map layer](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/heat-map-layer.md) in Map layers and map styles: The map glows where many points are close together, and shows single dots close up.
 
 ## Tested by agents, not by people
 

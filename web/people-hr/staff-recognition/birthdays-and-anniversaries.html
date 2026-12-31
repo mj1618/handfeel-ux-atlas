@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birthdays and work anniversaries</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 64px; display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 22px; text-wrap: pretty; overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-4); min-width: 0; align-content: start; }
+.btns { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.end { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-align: center; padding: 0 var(--sp-4) var(--sp-6); margin: 0; }
+textarea.ui-textarea { field-sizing: content; min-height: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 48px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 760px; gap: var(--sp-8); }
+.today { display: grid; gap: var(--sp-5); }
+.big { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--sp-1) var(--sp-5); align-items: center; padding: var(--sp-5); border-radius: var(--r-lg); background: var(--wash-accent); }
+.big .ui-avatar { width: 72px; height: 72px; font-size: 24px; } .big .n { font-size: 20px; line-height: 27px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .big form { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); margin-top: var(--sp-3); }
+.big .ideas { margin-top: var(--sp-2); grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--sp-2); } .big .said { grid-column: 1 / -1; display: flex; gap: var(--sp-2); align-items: center; margin-top: var(--sp-3); line-height: 21px; } .said .ui-icon { color: var(--good); flex: none; }
+.days { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .day { display: grid; grid-template-columns: 52px 40px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); min-height: 64px; }
+.date { text-align: center; line-height: 18px; font-size: var(--fs-13); color: var(--text-muted); } .date b { display: block; font-size: 20px; line-height: 24px; color: var(--text); font-variant-numeric: tabular-nums; }
+.day .ui-avatar { width: 40px; height: 40px; } .day .w { line-height: 21px; overflow-wrap: anywhere; } .day .w small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.round { font-weight: var(--fw-strong); color: var(--text); }
+@media (max-width: 640px) { .big { padding: var(--sp-4); grid-template-columns: 56px minmax(0, 1fr); gap: var(--sp-1) var(--sp-3); } .big .ui-avatar { width: 56px; height: 56px; font-size: 19px; } .big form { grid-template-columns: minmax(0, 1fr); } .day { grid-template-columns: 44px 40px minmax(0, 1fr); gap: var(--sp-2) var(--sp-3); } .day .ui-btn { grid-column: 3; justify-self: start; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="ui-spread"><h1 class="h1" id="h" tabindex="-1">Birthdays and work anniversaries</h1><button class="ui-btn" data-ui-dialog="mine"><i data-ui-icon="eye"></i>What others see</button></header>
+  <section class="today" id="today"></section>
+  <section class="stack" id="lateBox" style="gap:var(--sp-3)"><h2 class="h2">Just missed</h2><ul class="days" id="late"></ul></section>
+  <section class="stack"><div class="ui-spread"><h2 class="h2" id="nh">Next 30 days</h2><span class="ui-segment" role="group" aria-label="Show" id="kind"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="b">Birthdays</button><button aria-pressed="false" data-value="w">Work</button></span></div>
+    <ul class="days" id="days"></ul><div class="ui-empty" id="none" hidden><h3>Nobody in the next 30 days</h3><p>People choose themselves whether their day is shown here.</p></div></section></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="mine"><div class="ui-dialog__head"><h2 class="ui-dialog__title">What others see about you</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-choices"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="sb"><span class="ui-choice__text"><span>My birthday, 9 January</span><span class="ui-small ui-muted">Day and month. Nobody sees the year.</span></span></label><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="sw" checked><span class="ui-choice__text"><span>My years here</span><span class="ui-small ui-muted">Since 18 January 2024</span></span></label></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+/* ---- shared by the options of this type ---- */
+const TEAM = { imogen: ['Imogen Kerr', 'Operations'], priya: ['Priya Raghunathan', 'Customer support'], malik: ['Malik Osei', 'Warehouse'], tomasz: ['Tomasz Lis', 'Finance'], sofia: ['Sofia Brandt', 'Design'], amara: ['Amara Diallo', 'Sales'], daniel: ['Daniel Whitcombe-Harrington', 'Operations'], ruth: ['Ruth Okafor', 'Finance'], ben: ['Ben Castellano', 'Warehouse'], yuki: ['Yuki Tanabe', 'Product'] };
+const full = (k) => TEAM[k][0], first = (k) => full(k).split(' ')[0], team = (k) => TEAM[k][1];
+const face = (k, size = '') => `<span class="ui-avatar ui-avatar--${Object.keys(TEAM).indexOf(k) % 6 + 1} ${size}" aria-hidden="true">${full(k).split(' ').map((w) => w[0]).join('')}</span>`;
+
+/* ---- this option ---- */
+const D = ui.date, day = (n) => D.addDays(D.today(), n);
+const ALL = [
+  ['priya', 0, 5], ['malik', -2, 0, 'missed'], ['ben', 1, 0], ['tomasz', 3, 3], ['daniel', 5, 0], ['ruth', 9, 10], ['imogen', 12, 0], ['yuki', 16, 0], ['imogen', 21, 3], ['amara', 24, 1],
+];
+const show = { b: S === 'your-birthday-shown', w: true }; let kind = 'all', sent = S === 'congratulated' ? { priya: 'Five years! Thank you for every calm phone call.' } : {}, cards = new Set(['ruth']);
+const today = S === 'nobody-today' || S === 'empty' ? [] : S === 'three-today' ? [['priya', 5], ['ben', 0], ['ruth', 10]] : [['priya', 5]];
+const what = (y) => y ? `${y} year${y > 1 ? 's' : ''} with us` : 'Birthday';
+const ideas = (k, y) => y ? [`Congratulations on ${y} years, ${first(k)}!`, `${y} years! Thank you for all your help.`] : [`Happy birthday, ${first(k)}!`, `Happy birthday, ${first(k)}. Have a good day off.`];
+function drawToday() {
+  $('today').innerHTML = today.length ? `<h2 class="ui-sr">Today</h2>${today.map(([k, y], i) => `<article class="big" data-k="${k}" data-y="${y}">${face(k)}<div><div class="n">${full(k)}</div><p class="p">${y ? `${y} years with us today` : 'Birthday today'}, ${team(k)}</p></div>${sent[k] ? `<div class="said" tabindex="-1">${ui.icon('check-circle')}<span>You wrote: “${esc(sent[k])}”</span></div>` : `<form><input class="ui-input" aria-label="Message to ${full(k)}" placeholder="Write to ${first(k)}" maxlength="300"><button class="ui-btn ui-btn--lg${i ? '' : ' ui-btn--primary'}">Congratulate</button></form><div class="ideas">${ideas(k, y).slice(0, 2).map((t) => `<button class="ui-btn ui-btn--sm ui-btn--wrap" data-idea="${esc(t)}">${esc(t)}</button>`).join('')}</div>`}</article>`).join('')}` : `<p class="p ui-muted">Nobody has a day to mark today.</p>`;
+}
+const row = ([k, n, y]) => { const d = day(n), me = k === 'imogen', name = me ? 'You' : full(k), sat = [0, 6].includes(d.getDay()); return `<li class="day"><span class="date"><b>${d.getDate()}</b>${D.MONTHS[d.getMonth()].slice(0, 3)}</span>${face(k)}<div class="w"><b>${name}</b><small>${y >= 5 && y % 5 === 0 ? `<span class="round">${what(y)}</span>` : what(y)}${n < 0 ? ', two days ago' : n === 1 ? ', tomorrow' : sat ? `, on a ${d.getDay() ? 'Saturday' : 'Sunday'}` : ''}${cards.has(k) && !me && n > 1 ? '. Card is going round' : ''}</small></div>${me ? '' : n < 0 ? `<button class="ui-btn ui-btn--sm" data-late="${k}">Send late wishes</button>` : `<button class="ui-btn ui-btn--sm${cards.has(k) ? '' : ' ui-btn--ghost'}" data-card="${k}">${cards.has(k) ? 'Sign the card' : 'Start a card'}<span class="ui-sr"> for ${name}</span></button>`}</li>`; };
+function drawDays() {
+  const list = S === 'empty' ? [] : ALL.filter(([k, n, y, note]) => n !== 0 && note !== 'missed' && (kind === 'all' || (kind === 'w') === !!y) && (k !== 'imogen' || (y ? show.w : show.b)) && !(S === 'three-today' && ['ben', 'ruth'].includes(k)));
+  $('lateBox').hidden = S !== 'default' || !!sent.malik; $('late').innerHTML = row(ALL[1]);
+  $('none').hidden = !!list.length; $('kind').hidden = S === 'empty'; $('days').hidden = !list.length;
+  $('days').innerHTML = list.map(row).join('');
+}
+function say(k, t) { sent[k] = t; drawToday(); drawDays(); ui.toast(`Sent to ${first(k)}`, { kind: 'good', ms: 10000, action: 'Undo', onAction() { delete sent[k]; drawToday(); drawDays(); const i = $('today').querySelector(`[data-k="${k}"] input`); if (i) { i.value = t; i.focus(); } } }); $('today').querySelector(`[data-k="${k}"] .said`)?.focus(); }
+$('today').addEventListener('submit', (e) => { e.preventDefault(); const c = e.target.closest('.big'), i = c.querySelector('input'); say(c.dataset.k, i.value.trim() || ideas(c.dataset.k, Number(c.dataset.y))[0]); });
+$('today').addEventListener('click', (e) => { const b = e.target.closest('[data-idea]'); if (!b) return; const i = b.closest('.big').querySelector('input'); ui.write(i, b.dataset.idea); i.focus(); });
+document.querySelector('main').addEventListener('click', (e) => { const l = e.target.closest('[data-late]'), c = e.target.closest('[data-card]'); if (l) { say(l.dataset.late, `Late, but from the heart: happy birthday, ${first(l.dataset.late)}!`); $('kind').querySelector('button').focus(); } if (c) { const k = c.dataset.card; if (cards.has(k)) return ui.toast(`Opens the card for ${first(k)}`); cards.add(k); drawDays(); $('days').querySelector(`[data-card="${k}"]`).focus(); ui.toast(`Card for ${first(k)} started. The team can sign it.`, { kind: 'good', action: 'Undo', onAction() { cards.delete(k); drawDays(); $('days').querySelector(`[data-card="${k}"]`).focus(); } }); } });
+$('kind').addEventListener('ui:change', (e) => { kind = e.detail.value; drawDays(); });
+$('sb').checked = show.b; $('sb').addEventListener('change', () => { show.b = $('sb').checked; drawDays(); }); $('sw').addEventListener('change', () => { show.w = $('sw').checked; drawDays(); });
+drawToday(); drawDays(); if (S === 'what-others-see') queueMicrotask(() => ui.open('mine'));
+</script>
+</body>
+</html>

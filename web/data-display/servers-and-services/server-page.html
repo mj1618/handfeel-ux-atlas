@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .plots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-8); }
+  .fig h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); }
+  .fig p { margin: 0; } .fig__now { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .fig.is-bad .fig__now { color: var(--bad); }
+  .plot { position: relative; height: 132px; margin: var(--sp-3) 0 var(--sp-1); border-bottom: 1px solid var(--line-field); touch-action: pan-y; cursor: crosshair; border-radius: 2px; } .plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .plot svg { display: block; width: 100%; height: 100%; overflow: visible; } .plot path { fill: none; stroke: var(--c1); stroke-width: 2; stroke-linejoin: round; } .plot path.is-area { stroke: none; fill: color-mix(in oklab, var(--c1) 10%, transparent); } .is-bad .plot path { stroke: var(--bad); } .is-bad .plot path.is-area { stroke: none; fill: color-mix(in oklab, var(--bad) 9%, transparent); }
+  .plot i { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1.5px dashed var(--line-field); } .plot i.is-lit { border-left: 2px solid var(--text); } .plot i.is-cur { border-left: 1px solid var(--text); }
+  .plot u { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed var(--line-field); }
+  .axis { display: flex; justify-content: space-between; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  @media (max-width: 760px) { .plots { grid-template-columns: minmax(0, 1fr); } .plot { height: 96px; } }
+  .fig.is-bad .fig__now { color: var(--warn); } .is-bad .plot path { stroke: var(--warn); } .is-bad .plot path.is-area { stroke: none; fill: color-mix(in oklab, var(--warn) 10%, transparent); }  /* soon, not yet broken */
+  .say { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .say h2 { margin: 0; font-size: var(--fs-24); line-height: 32px; } .say p { margin: 0; color: var(--text-muted); max-width: 60ch; }
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-8); } .facts h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; }
+  .facts .ui-dl--rows { margin: 0; }
+  @media (max-width: 760px) { .facts { grid-template-columns: minmax(0, 1fr); } .say .ui-btn { width: 100%; } }
+  :is(h1, h2, h3)[tabindex="-1"]:focus { outline: none; }  /* focus is only moved here so it is read out */
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" id="page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" data-go="the list of servers and services">Servers</a></li><li aria-current="page">web-2</li></ol></nav><div class="ui-pagehead__title"><h1 id="h">web-2</h1><span id="state"></span></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" data-ui-menu="more" data-ui-align="end" id="moreb">More<i data-ui-icon="chevron-down sm"></i></button></div></header>
+  <section class="say" aria-live="polite"><div><h2 id="t" tabindex="-1"></h2><p id="why"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="act"></button></section>
+  <section class="plots" id="plots" aria-label="Load in the last 3 hours"></section>
+  <section class="facts"><div><h2>What happened</h2><dl class="ui-dl ui-dl--rows" id="log"></dl></div><div><h2>This machine</h2><dl class="ui-dl ui-dl--rows">
+    <div><dt>Address</dt><dd class="ui-num">203.0.113.42</dd><button class="ui-btn ui-btn--sm" data-ui-copy="203.0.113.42">Copy</button></div><div><dt>Size</dt><dd id="size">2 processors, 4 GB, 80 GB disk</dd></div><div><dt>Region</dt><dd>Sydney</dd></div><div><dt>System</dt><dd>Ubuntu 24.04</dd></div><div><dt>Price</dt><dd id="price">$19.80 a month</dd></div></dl></div></section>
+  <p class="ui-small ui-muted" style="margin:0">Example data, prices are invented.</p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" id="m-re"><i data-ui-icon="refresh"></i><span>Restart</span></button><button class="ui-menu__item" data-ui-dialog="sizes"><i data-ui-icon="layers"></i><span>Change size</span></button><button class="ui-menu__item" id="m-stop"><i data-ui-icon="stop"></i><span>Stop</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-ui-dialog="del"><i data-ui-icon="trash"></i><span>Delete</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-labelledby="ask-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2></div><div class="ui-dialog__body"><p id="ask-p" style="margin:0"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ask-go" data-ui-close="yes"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="sizes" aria-labelledby="sizes-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sizes-t">Change size</h2></div><div class="ui-dialog__body ui-stack"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Size" id="sizelist"></div><p class="ui-small ui-muted" style="margin:0">web-2 is off for about 2 minutes. web-1 serves the shop meanwhile.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="size-go" data-ui-close="yes">Change size</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="del" aria-labelledby="del-t"><form id="delf"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="del-t">Delete web-2?</h2></div><div class="ui-dialog__body ui-stack"><p style="margin:0">The machine and its disk are gone for good. The last backup, from last night at 3:00 am, stays for 30 days.</p><div class="ui-field"><label class="ui-label" for="dn">Type web-2 to confirm</label><input class="ui-input" id="dn" autocomplete="off" autocapitalize="off" autofocus></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Keep it</button><button class="ui-btn ui-btn--danger" id="del-go" disabled>Delete server</button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id);
+// One small chart: values, a top value, marks for changes (index) and the point somebody looks at. null = nothing measured
+function plot(el, { v, max, marks = [], cap, lit, cur }) {
+  const X = (i) => +(i / (v.length - 1) * 100).toFixed(2), Y = (q) => +(100 - q / max * 100).toFixed(2), runs = []; let run = null;
+  v.forEach((q, i) => { if (q === null) run = null; else { if (!run) runs.push(run = []); run.push([X(i), Y(q)]); } });
+  const line = runs.map((r) => 'M' + r.map((p) => p.join(' ')).join('L')).join(''), area = runs.map((r) => 'M' + r[0][0] + ' 100L' + r.map((p) => p.join(' ')).join('L') + 'L' + r.at(-1)[0] + ' 100Z').join('');
+  el.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="is-area" d="' + area + '"/><path d="' + line + '" vector-effect="non-scaling-stroke"/></svg>' + (cap ? '<u style="top:' + Y(cap) + '%"></u>' : '') + marks.map((i) => '<i class="' + (i === lit ? 'is-lit' : '') + '" style="left:' + X(i) + '%"></i>').join('') + (cur >= 0 ? '<i class="is-cur" style="left:' + X(cur) + '%"></i>' : '');
+}
+const N = 37, clock = (i) => { const m = 11 * 60 + 46 + i * 5, h = Math.floor(m / 60) % 24; return (h % 12 || 12) + ':' + String(m % 60).padStart(2, '0') + (h < 12 ? ' am' : ' pm'); };
+const wave = (i, a, b) => a + b * (Math.sin(i * 1.7) + Math.sin(i * 0.6 + 2)) / 2, REL = 28;
+const make = { cpu: (i) => Math.round(wave(i, 38, 8)), mem: (i) => i < REL ? Math.round(wave(i, 44, 2)) : Math.min(94, Math.round(46 + (i - REL) * 6)), disk: () => 61 };
+const well = { ...make, mem: (i) => Math.round(wave(i, 44, 2)) };
+const NAMES = { cpu: ['Processor', 'of 2 processors'], mem: ['Memory', 'of 4 GB'], disk: ['Disk', 'of 80 GB'] };
+const SIZES = [['2 processors, 4 GB, 80 GB disk', 19.8], ['4 processors, 8 GB, 160 GB disk', 39.6], ['8 processors, 16 GB, 320 GB disk', 79.2]];
+let mode = 'default', cur = -1, data = {}, size = 0, timers = [];
+const WHAT = {
+  default: { s: '<span class="ui-badge ui-badge--warn">Running, memory low</span>', t: 'Memory is 94% full', p: 'It has been climbing since release 241 at 2:05 pm. When it is full, the shop slows down or stops.', a: 'Restart', log: [['2:05 pm', 'Release 241 installed'], ['3:00 am', 'Backup made'], ['14 December', 'Restarted by Malik Osei']] },
+  healthy: { s: '<span class="ui-badge">Running</span>', t: 'web-2 is running well', p: 'On for 14 days. Nothing needs you.', log: [['3:00 am', 'Backup made'], ['14 December', 'Restarted by Malik Osei']] },
+  restarting: { s: '<span class="ui-badge">Restarting</span>', t: 'Restarting, about 40 seconds', p: 'web-1 serves the shop meanwhile.', busy: 'Restart' },
+  stopped: { s: '<span class="ui-badge">Stopped</span>', t: 'web-2 is stopped', p: 'You stopped it at 2:46 pm. The disk is kept, and you still pay for the machine until you delete it.', a: 'Start', log: [['2:46 pm', 'Stopped by you'], ['2:05 pm', 'Release 241 installed'], ['3:00 am', 'Backup made']] },
+  'no-answer': { s: '<span class="ui-badge ui-badge--bad">No answer</span>', t: 'No answer since 2:26 pm', p: 'It may be off, or only cut off from the network. web-1 serves the shop alone.', a: 'Restart', log: [['2:26 pm', 'Last sign of life'], ['2:05 pm', 'Release 241 installed'], ['3:00 am', 'Backup made']] },
+};
+function draw() {                                 // the three figures and charts, also while somebody looks at an earlier time
+  for (const k of Object.keys(NAMES)) {
+    const f = $('f-' + k), v = data[k], at = cur >= 0 ? cur : N - 1, q = v[at], bad = k === 'mem' && q > 90;
+    f.classList.toggle('is-bad', bad); f.querySelector('.fig__now').textContent = q === null ? (mode === 'stopped' ? 'Off' : 'No data') : q + '%';
+    f.querySelector('.fig__sub').textContent = cur >= 0 ? 'at ' + clock(at) : NAMES[k][1]; plot(f.querySelector('.plot'), { v, max: 100, marks: mode === 'default' || mode === 'no-answer' ? [REL] : [], cap: 100, cur });
+    f.querySelector('.plot').setAttribute('aria-valuenow', at); f.querySelector('.plot').setAttribute('aria-valuetext', clock(at) + ', ' + (q === null ? 'no data' : q + '%'));
+  }
+}
+function show(m, extra) {
+  mode = m; const w = WHAT[m]; cur = -1; const src = m === 'healthy' || extra?.fresh ? well : make, end = m === 'no-answer' ? 32 : m === 'stopped' || m === 'restarting' ? 36 : N;
+  data = Object.fromEntries(Object.keys(NAMES).map((k) => [k, Array.from({ length: N }, (_, i) => i >= end ? null : src[k](i))])); if (extra?.fresh) { data = Object.fromEntries(Object.keys(NAMES).map((k) => [k, Array.from({ length: N }, (_, i) => i === 35 && k !== 'disk' ? null : i > 35 ? (k === 'mem' ? 31 : k === 'cpu' ? 42 : 61) : make[k](i))])); }
+  $('state').innerHTML = w.s; $('t').textContent = extra?.t || w.t; $('why').textContent = extra?.p || w.p; const had = document.activeElement === $('act'); $('act').hidden = !w.a && !w.busy; $('act').textContent = w.a || w.busy || ''; if (had && $('act').hidden) $('t').focus(); if (w.busy) $('act').setAttribute('aria-busy', 'true'); else $('act').removeAttribute('aria-busy');
+  $('m-stop').hidden = m === 'stopped'; $('m-re').hidden = m === 'stopped'; $('moreb').disabled = !!w.busy;
+  if (w.log) $('log').innerHTML = [...(extra?.log || []), ...w.log].slice(0, 4).map(([a, b]) => '<div><dt class="ui-num">' + a + '</dt><dd>' + b + '</dd></div>').join(''); draw();
+}
+$('plots').innerHTML = Object.entries(NAMES).map(([k, [n]]) => '<div class="fig" id="f-' + k + '"><h2>' + n + '</h2><p><span class="fig__now"></span> <span class="fig__sub ui-small ui-muted"></span></p><div class="plot" tabindex="0" role="slider" aria-label="' + n + ' over time" aria-valuemin="0" aria-valuemax="36"></div><div class="axis"><span>11:46 am</span><span>Now</span></div></div>').join('');
+document.querySelectorAll('.plot').forEach((p) => {
+  const look = (e) => { const r = p.getBoundingClientRect(); cur = Math.max(0, Math.min(N - 1, Math.round((e.clientX - r.left) / r.width * (N - 1)))); draw(); };
+  p.onpointermove = look; p.onpointerdown = look; p.onpointerleave = () => { cur = -1; draw(); }; p.onblur = () => { cur = -1; draw(); };
+  p.onkeydown = (e) => { const d = { ArrowLeft: -1, ArrowRight: 1, Home: -99, End: 99 }[e.key]; if (d) { e.preventDefault(); cur = Math.max(0, Math.min(N - 1, (cur < 0 ? N - 1 : cur) + d)); draw(); } };
+});
+let then = null;
+function ask(t, p, go, fn) { $('ask-t').textContent = t; $('ask-p').textContent = p; $('ask-go').textContent = go; then = fn; ui.open('ask', $('act').hidden ? $('moreb') : $('act')); }
+$('ask').addEventListener('close', () => { if ($('ask').returnValue === 'yes') then?.(); $('ask').returnValue = ''; });
+function cycle(words, done) { timers.forEach(clearTimeout); show('restarting', words); timers = [setTimeout(done, 3500)]; }
+const fresh = (t, line) => () => { show('healthy', { fresh: true, t, p: 'Memory is at 31%. It climbed after release 241, so look again in half an hour.', log: [['2:47 pm', line], ['2:05 pm', 'Release 241 installed']] }); ui.say(t); };
+const restart = () => ask('Restart web-2?', 'It is off for about 40 seconds. web-1 serves the shop meanwhile. Files on the disk stay.', 'Restart', () => cycle(null, fresh('web-2 is running again', 'Restarted by you')));
+$('act').onclick = () => { if ($('act').getAttribute('aria-busy')) return; mode === 'stopped' ? cycle({ t: 'Starting, about 40 seconds', p: 'It joins web-1 as soon as it answers.' }, fresh('web-2 is running again', 'Started by you')) : restart(); };
+$('m-re').onclick = () => { ui.hide($('more')); restart(); };
+$('m-stop').onclick = () => { ui.hide($('more')); ask('Stop web-2?', 'web-1 then serves the shop alone. The disk is kept. You still pay ' + ui.money(SIZES[size][1]) + ' a month until you delete the machine.', 'Stop', () => { show('stopped'); $('act').focus(); }); };
+$('sizes').addEventListener('ui:open', () => { $('sizelist').innerHTML = SIZES.map(([n, p], i) => '<label class="ui-choice"><input class="ui-radio" type="radio" name="sz" value="' + i + '"' + (i === size ? ' checked' : '') + '><span class="ui-choice__text"><span>' + n + '</span><span class="ui-small ui-muted">' + ui.money(p) + ' a month' + (i === size ? ', now' : '') + '</span></span></label>').join(''); });
+$('sizes').addEventListener('close', () => { if ($('sizes').returnValue !== 'yes') return; $('sizes').returnValue = ''; const i = +document.querySelector('[name=sz]:checked').value; if (i === size) { ui.toast('Same size as before'); return; } size = i; cycle({ t: 'Changing size, about 2 minutes', p: 'web-1 serves the shop meanwhile.' }, () => { $('size').textContent = SIZES[size][0]; $('price').textContent = ui.money(SIZES[size][1]) + ' a month'; fresh('web-2 has its new size', 'Size changed by you')(); }); });
+$('dn').oninput = () => { $('del-go').disabled = $('dn').value.trim() !== 'web-2'; }; $('del').addEventListener('ui:open', () => { $('dn').value = ''; $('del-go').disabled = true; });
+$('delf').onsubmit = (e) => { e.preventDefault(); if ($('del-go').disabled) return; ui.close('del'); $('page').innerHTML = '<div class="ui-empty"><h3 tabindex="-1" id="gone">web-2 is deleted</h3><p>Its last backup stays until 27 January 2027.</p><div class="ui-empty__actions"><a class="ui-btn ui-btn--primary" href="#x" data-go="the list of servers and services">Back to servers</a></div></div>'; $('gone').focus(); };
+document.addEventListener('ui:state', () => { timers.forEach(clearTimeout); show(WHAT[ui.state] ? ui.state : 'default'); });
+
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); ui.toast('This opens ' + a.dataset.go); } });   // the other pages are not part of this demo
+</script>
+</body>
+</html>

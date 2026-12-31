@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dunmore Home: financial calendar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { background: var(--surface); }
+  [hidden] { display: none !important; }
+  [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  p { text-wrap: pretty; }
+  h1, h2, h3 { text-wrap: balance; }
+  h1, .h2 { font-family: var(--font-display); font-weight: var(--fw-strong); }
+  h1 { font-size: 40px; line-height: 46px; letter-spacing: -.026em; }
+  .h2 { font-size: 26px; line-height: 32px; letter-spacing: -.018em; }
+  .h3 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; }
+  .muted { color: var(--text-muted); }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .big { font-size: var(--fs-16); line-height: 26px; }
+  .site { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .site .wrap { display: flex; align-items: center; gap: var(--sp-6); min-height: 64px; }
+  .brand { font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; margin-right: auto; padding-block: 6px; }
+  .site nav { display: flex; gap: var(--sp-6); }
+  .site nav a { color: var(--text); text-decoration: none; padding: 6px 4px; margin-inline: -4px; }
+  .site nav a:hover { text-decoration: underline; }
+  .site nav a[aria-current] { font-weight: var(--fw-strong); }
+  .sec { margin-top: 64px; }
+  .sec > .h2 { margin-bottom: 20px; }
+  .foot { margin-top: 72px; border-top: 1px solid var(--line); padding-block: 28px 40px; color: var(--text-muted); }
+  .foot .wrap { display: flex; flex-wrap: wrap; gap: 12px 40px; justify-content: space-between; }
+  .foot a { color: inherit; padding-block: 4px; }
+  .foot p { flex-basis: 100%; font-size: var(--fs-13); }
+  @media (max-width: 860px) {
+    .wrap { width: calc(100% - 32px); }
+    h1 { font-size: 30px; line-height: 36px; }
+    .h2 { font-size: 22px; line-height: 28px; }
+    .site nav { display: none; }
+    .site .wrap { gap: var(--sp-3); min-height: 56px; }
+    .sec { margin-top: 48px; }
+    .foot { margin-top: 48px; }
+  }
+  .wrap { width: min(920px, 100% - 64px); }
+  .nxt { margin-top: 56px; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
+  .nxt .when { font-size: 20px; line-height: 28px; margin-top: 10px; }
+  .nxt .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .nxt ol { display: flex; flex-wrap: wrap; gap: 8px 40px; margin-top: 20px; } .nxt ol b { margin-right: 8px; }
+  .hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin: 40px 0 8px; }
+  .ev { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 4px 24px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .ev time { display: block; } .ev time b { display: block; font-size: 28px; line-height: 32px; letter-spacing: -.02em; font-weight: var(--fw-strong); }
+  .ev h3 { padding-top: 4px; } .ev p { margin-top: 4px; }
+  .docs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .yr { padding: 28px 0 8px; border-bottom: 1px solid var(--line); }
+  .moved { margin-top: 20px; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } .nxt { margin-top: 28px; padding-bottom: 28px; } }
+  @media (max-width: 640px) { .ev { grid-template-columns: 60px minmax(0, 1fr); gap: 4px 12px; } .ev > .ui-btn { grid-column: 2; justify-self: start; margin-top: 8px; } .nxt ol { display: grid; } .nxt .ui-btn--primary { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="#top">Dunmore Home</a><nav aria-label="Investors"><a href="#top">Results</a><a href="#top">Reports</a><a href="#top" aria-current="page">Calendar</a><a href="#top">Contact</a></nav></div></header>
+<main id="top"><div class="wrap">
+  <section class="nxt" id="nxt"></section>
+  <div class="hd"><span class="ui-segment" role="group" aria-label="Dates" id="seg"><button aria-pressed="true" data-value="next">Coming up</button><button aria-pressed="false" data-value="past">Past</button></span>
+    <button class="ui-btn" id="sub" aria-pressed="false"><i data-ui-icon="calendar"></i><span>Follow all dates</span></button></div>
+  <div id="list" aria-live="polite"></div>
+</div></main>
+<footer class="foot"><div class="wrap"><span>All times are Sydney time.</span><a href="mailto:investors@dunmore.example">investors@dunmore.example</a><p>Invented company and dates, not investment advice.</p></div></footer>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, D = ui.date, TODAY = D.today();
+const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const at = (s) => D.fromIso(s), daysTo = (d) => Math.round((d - TODAY) / 864e5);
+const long = (d) => `${WD[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()]} ${d.getFullYear()}`, mid = (d) => `${d.getDate()} ${MO[d.getMonth()]} ${d.getFullYear()}`, short = (d) => `${WD[d.getDay()].slice(0, 3)} ${d.getDate()} ${MO[d.getMonth()].slice(0, 3)}`;
+const ic = (n, s = 'sm') => ui.icon(n, s);
+function save(name, type, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+function ics(name, title, start, mins, note) { // start: 2027-02-17T08:30
+  const z = (d) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, 0)}${String(d.getDate()).padStart(2, 0)}T${String(d.getHours()).padStart(2, 0)}${String(d.getMinutes()).padStart(2, 0)}00`, a = new Date(start), b = new Date(+a + mins * 6e4);
+  save(name, 'text/calendar', ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//demo//EN', 'BEGIN:VEVENT', `UID:${name}@demo.example`, `DTSTART:${z(a)}`, `DTEND:${z(b)}`, `SUMMARY:${title}`, `DESCRIPTION:${note || ''}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n'));
+}
+/* one invented company for all options of this type */
+const YR = [2022, 2023, 2024, 2025, 2026];
+const FIN = { revenue: [612, 648, 701, 742, 816], operating: [56.3, 53.1, 65.9, 71.9, 84.9], profit: [38.2, 35.6, 44.9, 48.7, 57.3], eps: [20.5, 19.1, 24.1, 26.2, 30.8], dividend: [12, 12, 14, 16, 18], cash: [61, 58, 74, 80, 91], debt: [121, 126, 104, 88, 64] };
+function pdf(title, sub) { // a small real file, so a download is a download
+  const t = (s) => s.replace(/[()\\]/g, '\\$&'), body = `BT /F1 24 Tf 60 760 Td (${t(title)}) Tj /F1 12 Tf 0 -28 Td (${t(sub)}) Tj ET`;
+  const o = ['<</Type/Catalog/Pages 2 0 R>>', '<</Type/Pages/Kids[3 0 R]/Count 1>>', '<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>', `<</Length ${body.length}>>stream\n${body}\nendstream`, '<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>'];
+  let s = '%PDF-1.4\n'; const at = o.map((x, i) => { const p = s.length; s += `${i + 1} 0 obj${x}endobj\n`; return p; }), x = s.length;
+  return s + `xref\n0 6\n0000000000 65535 f \n${at.map((p) => String(p).padStart(10, 0) + ' 00000 n \n').join('')}trailer<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`;
+}
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+function get(name, size) { save(`dunmore-${slug(name)}.pdf`, 'application/pdf', pdf('Dunmore Home', name)); ui.toast(`Downloading ${name}${size ? `, ${size}` : ''}`, { kind: 'good' }); }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-get]'); if (b) get(b.dataset.get, b.dataset.size); });
+/* five years of closing prices, up to Thursday 24 December 2026 */
+const PRICE = (() => {
+  let a = 77031; const r = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const jump = { '2022-08-17': .05, '2023-02-15': -.09, '2023-08-16': -.04, '2024-02-14': .06, '2024-08-14': .08, '2025-02-19': .03, '2025-08-20': -.05, '2026-02-18': .04, '2026-08-19': .09 }, out = []; let p = 4.1;
+  for (let d = at('2021-12-24'); d <= at('2026-12-24'); d = D.addDays(d, 1)) { if (d.getDay() % 6 === 0) continue; const s = D.iso(d); p *= 1 + (r() - .4925) * .026 + (jump[s] || 0); out.push([s, p]); }
+  const k = 6.84 / p, n = out.length; return out.map(([s, v], i) => ({ d: s, p: Math.round(v * (1 + (k - 1) * i / (n - 1)) * 100) / 100 }));
+})();
+const LAST = PRICE[PRICE.length - 1], PREV = PRICE[PRICE.length - 2];
+const spark = (pts, w = 240, h = 56) => { const v = pts.map((x) => x.p), lo = Math.min(...v), hi = Math.max(...v); return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="M${v.map((y, i) => `${(i / (v.length - 1) * w).toFixed(1)} ${(h - 3 - (y - lo) / (hi - lo) * (h - 6)).toFixed(1)}`).join('L')}" fill="none" stroke="var(--accent)" stroke-width="1.75" vector-effect="non-scaling-stroke"/></svg>`; };
+const signed = (n, d = 1) => `${n < 0 ? '−' : '+'}${Math.abs(n).toFixed(d)}%`;
+const EV = [
+  { d: '2027-02-17', t: '08:30', n: 'Half-year results', p: 'Sales, profit and the next dividend, for July to December 2026.' },
+  { d: '2027-03-04', n: 'Ex-dividend day', p: 'Buy before this day, by 3 March, to get the interim dividend. Buy on it or later and you do not.' },
+  { d: '2027-03-25', n: 'Interim dividend paid', p: 'The money reaches your bank account. The amount is announced on 17 February.' },
+  { d: '2027-08-18', t: '08:30', n: 'Full-year results', p: 'The year to 30 June 2027, with the annual report.' },
+  { d: '2027-11-10', t: '11:00', n: 'Annual general meeting', p: 'In Sydney and online. Shareholders can ask questions and vote.' }];
+const PAST = [
+  { d: '2026-11-11', n: 'Annual general meeting', p: 'All five motions passed.', docs: ['Speech by the chair', 'Votes'] },
+  { d: '2026-09-24', n: 'Final dividend paid', p: '10 cents a share.' },
+  { d: '2026-08-19', n: 'Full-year results', p: 'Sales up 10% to $816 m.', docs: ['Annual report', 'Slides', 'Call in writing'] },
+  { d: '2026-03-26', n: 'Interim dividend paid', p: '8 cents a share.' },
+  { d: '2026-02-18', n: 'Half-year results', p: 'Sales up 9% to $399 m.', docs: ['Half-year report', 'Slides'] },
+  { d: '2025-11-12', n: 'Annual general meeting', p: 'All six motions passed.', docs: ['Speech by the chair', 'Votes'] },
+  { d: '2025-08-20', n: 'Full-year results', p: 'Sales up 6% to $742 m.', docs: ['Annual report', 'Slides'] }];
+let tab = 'next', st = ui.state, follow = false;
+const clock = (t) => { let [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, 0)} ${h < 12 ? 'am' : 'pm'}`; };
+const add = (i) => { const e = EV[i]; ics(`dunmore-${slug(e.n)}.ics`, `Dunmore Home: ${e.n}`, `${e.d}T${e.t || '09:00'}`, 60, e.p); ui.toast(`${e.n} saved as a calendar file. Open it to add the date.`); };
+function head() {
+  const e = EV[0], n = daysTo(at(e.d)), today = st === 'today', moved = st === 'date-moved';
+  $('#nxt').innerHTML = `<p class="muted">${today ? 'Today' : `Next, in ${moved ? n + 7 : n} days`}</p><h1>${e.n}</h1><p class="when">${moved ? 'Wednesday 24 February 2027' : long(at(e.d))}</p>
+    ${moved ? `<p class="ui-alert ui-alert--warn moved">${ui.icon('alert')}<span class="ui-alert__body"><b>Moved from 17 February.</b> The auditor needs one more week. The dividend dates stay the same.</span></p>` : ''}
+    <ol><li><b class="num">8:30 am</b>${today ? 'Results are out' : 'Results are published here'}</li><li><b class="num">10:30 am</b>Call with questions, about 45 minutes</li></ol>
+    <div class="acts">${today ? `<button class="ui-btn ui-btn--primary ui-btn--lg" data-get="Half-year report 2027" data-size="2.1 MB">${ui.icon('download')}Half-year report</button><button class="ui-btn ui-btn--lg" id="join">Join the call</button>` : `<button class="ui-btn ui-btn--primary ui-btn--lg" id="a0">${ui.icon('calendar')}Add to calendar</button>`}</div>`;
+  if ($('#a0')) $('#a0').onclick = () => { if (moved) { ics('dunmore-half-year-results.ics', 'Dunmore Home: Half-year results', '2027-02-24T08:30', 60); ui.toast('Half-year results saved as a calendar file. Open it to add the date.'); } else add(0); };
+  if ($('#join')) $('#join').onclick = (x) => { x.currentTarget.textContent = 'Opens at 10:20 am'; x.currentTarget.setAttribute('aria-disabled', 'true'); };
+}
+const row = (e, i) => { const d = at(e.d); return `<li class="ev"><time datetime="${e.d}"><b class="num">${d.getDate()}</b>${MO[d.getMonth()].slice(0, 3)}<span class="muted">, ${WD[d.getDay()].slice(0, 3)}</span></time><div><h3 class="h3">${e.n}${e.t ? `<span class="muted" style="font-weight:400">, ${clock(e.t)}</span>` : ''}</h3><p>${e.p}</p>${e.docs ? `<div class="docs">${e.docs.map((x) => `<button class="ui-btn ui-btn--sm" data-get="${x} ${e.n} ${d.getFullYear()}" aria-label="${x}, ${e.n} ${d.getFullYear()}, PDF">${ic('download')}${x}</button>`).join('')}</div>` : ''}</div>${i > 0 ? `<button class="ui-btn ui-btn--sm" data-add="${i}" aria-label="Add ${e.n} to calendar">${ic('calendar')}Add</button>` : ''}</li>`; };
+function list() {
+  const rows = tab === 'next' ? EV.slice(1).map((e, i) => [e, i + 1]) : PAST.map((e) => [e, 0]); let y = '', h = '';
+  if (st === 'nothing-announced' && tab === 'next') { $('#list').innerHTML = '<div class="ui-empty"><h3>No later dates yet</h3><p>The dates for 2028 are announced with the full-year results in August.</p></div>'; return; }
+  for (const [e, i] of rows) { const k = e.d.slice(0, 4); if (k !== y) { h += `${y ? '</ul>' : ''}<h2 class="yr h3">${k}</h2><ul>`; y = k; } h += row(e, i); }
+  $('#list').innerHTML = h + '</ul>';
+}
+$('#list').onclick = (e) => { const b = e.target.closest('[data-add]'); if (b) add(+b.dataset.add); };
+$('#seg').addEventListener('ui:change', (e) => { tab = e.detail.value; list(); });
+$('#sub').onclick = () => { follow = !follow; $('#sub').setAttribute('aria-pressed', follow); $('#sub').classList.add('ui-btn--toggle'); $('#sub span').textContent = follow ? 'Following all dates' : 'Follow all dates'; ui.toast(follow ? 'Your calendar app now gets new and moved dates by itself' : 'Stopped following'); };
+const go = () => { st = ui.state; tab = st === 'past' ? 'past' : 'next'; $$('#seg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === tab)); head(); list(); };
+go(); document.addEventListener('ui:state', go);
+</script>
+</body>
+</html>

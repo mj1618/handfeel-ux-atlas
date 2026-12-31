@@ -84,3 +84,5 @@ Each copy is a small block: tick, folder, date, verdict. The main button stays a
 - [Similar photos, keep the best](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-files/similar-photos.md): One set at a time: the photo large, the others below, the best one suggested.
 - [Storage cleanup](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/storage-cleanup.md) in File managers: What fills your storage, largest first. Tick files and see how much space you win.
 - [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- Alternative to [Import from phone, camera or service](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries/import-from-device.md) in Personal photo libraries: Choose the source: what is new is already ticked, and one press brings it in.
+- Alternative to [Remove duplicate rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts/remove-duplicate-rows.md) in Parts of a spreadsheet: Tick what must match: the doubles are crossed out in the sheet, and the button says how many go.

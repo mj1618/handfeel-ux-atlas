@@ -93,3 +93,4 @@ One column. Call, Message and Email share a row, Make customer is as wide as the
 - [Log a call, visit or note](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/log-a-call.md): After a call, press how it went, write a line, and set the next step in one form.
 - [Pipeline board](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/board-by-stage.md) in Sales pipelines: One column per stage with its total. Drag a deal to the next column.
 - [Required fields per stage](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/asks-at-the-door.md) in Sales pipelines: Pick the next stage and fill in only what it needs. Losing a deal asks why.
+- Alternative to [Customer want list](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals/customer-want-list.md) in Sales signals: whom to contact now: Tick kind, features and a price range. What fits in stock shows beside it, and can be offered.

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A picture of your year</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, p { margin: 0; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-12); max-width: 1080px; min-height: 100vh; margin: 0 auto; padding: var(--sp-8); align-items: center; }
+  .show { display: grid; place-items: center; min-width: 0; min-height: 0; } .show canvas { display: block; max-width: 100%; max-height: min(720px, calc(100vh - 64px)); width: auto; height: auto; border-radius: var(--r-lg); box-shadow: var(--shadow); }
+  h1 { font-size: 24px; line-height: 1.3; font-weight: 600; } .set { display: grid; gap: var(--sp-5); } .set fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } .set legend { padding: 0; margin-bottom: 8px; font-weight: 500; } .set legend span { font-weight: 400; color: var(--text-muted); }
+  .sw { display: flex; gap: 12px; } .sw label { position: relative; width: 44px; height: 44px; } .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .sw span { display: block; width: 100%; height: 100%; border-radius: 50%; border: 1px solid var(--line-press); background: color-mix(in oklab, var(--c) 45%, var(--surface)); } .sw input:checked + span { outline: 3px solid var(--text); outline-offset: 2px; } .sw input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .picks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; } .do { display: flex; flex-wrap: wrap; gap: 8px; } .do .ui-btn--primary { flex: 1 1 160px; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); padding: var(--sp-4); align-items: start; align-content: start; } .show canvas { max-height: 46vh; } .do { position: sticky; bottom: 0; margin: 0 calc(var(--sp-4) * -1); padding: 12px var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } h1 { font-size: 20px; } .picks { gap: 0 12px; } .picks .ui-choice { min-height: 44px; align-items: center; } }
+</style>
+</head>
+<body><main class="wrap"><div class="show"><canvas id="pic" role="img"></canvas></div>
+  <form class="set" id="set"><h1>Share your 2026</h1>
+    <fieldset><legend>Shape</legend><span class="ui-segment" role="group" aria-label="Shape" id="shape"><button type="button" aria-pressed="true" data-value="tall">Story</button><button type="button" aria-pressed="false" data-value="post">Post</button><button type="button" aria-pressed="false" data-value="square">Square</button></span></fieldset>
+    <fieldset><legend>Figures <span id="cnt"></span></legend><div class="picks" id="picks"></div></fieldset>
+    <fieldset><legend>Colour</legend><div class="sw" id="sw"></div></fieldset>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="nm"><span>Show my name</span></label>
+    <div class="do" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="save">Save picture</button><button class="ui-btn ui-btn--lg" type="button" id="copy">Copy</button></div></form></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const RUNS = '1-4:8.9:55 1-6:7.7:45 1-18:8.8:51 1-27:6.8:40 1-29:5.8:34 2-1:8.8:52 2-3:5:30 2-7:5.8:33 2-12:5:29 2-15:10.6:63 2-19:6.8:38 3-1:7.5:44 3-7:6:35 3-8:10.8:61 3-10:4.9:29 3-19:7.1:42 3-26:5.9:34 3-29:8.8:52 4-12:10.2:60 4-13:5.7:32 4-15:6.1:35 4-19:9.5:55 4-22:7.5:44 4-26:8:47 5-1:8:47 5-4:7.6:44 5-10:10.6:63 5-14:6.5:38 5-17:9.2:54 5-24:7.7:44 5-28:5.6:31 5-31:7.8:44 6-17:7.4:42 6-21:8.4:47 6-23:5.5:33 6-28:7.7:45 7-5:7.7:45 7-13:5.4:32 7-15:4.9:29 8-1:5.9:34 8-2:8.3:46 8-16:8.6:51 8-18:6.5:38 8-25:5.5:32 8-30:9.2:53 9-1:4.6:27 9-3:6.4:36 9-6:9.3:55 9-9:5.3:30 9-10:4.5:25 9-13:21.1:124 9-20:9.2:54 9-27:6.8:39 9-30:4.8:28 10-4:7.7:46 10-6:6.7:39 10-10:7:40 10-13:7.1:41 10-17:5:26 10-18:8.7:51 10-25:10.3:60 10-30:5.5:32 11-3:5.8:33 11-8:7.6:43 11-15:9.1:52 11-17:5.1:30 11-21:5:29 11-23:6:35 11-29:10.4:58 12-1:7.6:43 12-10:7.4:42 12-15:7.8:46 12-27:8.2:48'.split(' ').map((r) => { const [d, km, min] = r.split(':'), [m, day] = d.split('-').map(Number); return { m: m - 1, day, km: +km, min: +min, wd: new Date(2026, m - 1, day).getDay() }; });
+const sum = (a, f) => a.reduce((n, x) => n + f(x), 0), one = (n) => (Math.round(n * 10) / 10).toString();
+const BY_MONTH = MONTHS.map((_, m) => Math.round(sum(RUNS.filter((r) => r.m === m), (r) => r.km))), LAST_YEAR = [20, 24, 30, 38, 41, 36, 33, 40, 44, 46, 38, 28];
+const BY_DAY = [1, 2, 3, 4, 5, 6, 0].map((d) => RUNS.filter((r) => r.wd === d).length);
+// a loop along the water, as points from 0 to 1
+const ROUTE = [[.12, .78], [.2, .7], [.24, .56], [.2, .42], [.28, .3], [.4, .26], [.5, .16], [.64, .14], [.76, .22], [.86, .34], [.84, .48], [.74, .54], [.7, .66], [.78, .78], [.68, .88], [.52, .84], [.42, .74], [.32, .82], [.2, .86], [.14, .8]];
+// colours for the picture come from the theme, worked out by the browser
+const probe = document.body.appendChild(document.createElement('i')); probe.hidden = true;
+const colour = (css) => { probe.style.color = css; return getComputedStyle(probe).color; };
+const FONT = getComputedStyle(document.body).fontFamily;
+function text(ctx, s, x, y, size, { weight = 400, fill, max = 1e9, align = 'left' } = {}) {
+  ctx.textAlign = align; ctx.textBaseline = 'alphabetic'; if (fill) ctx.fillStyle = fill;
+  do { ctx.font = `${weight} ${size}px ${FONT}`; } while (ctx.measureText(s).width > max && (size -= 2) > 10);
+  ctx.fillText(s, x, y); return size;
+}
+function route(ctx, x, y, w, h, line, stroke, cut = 0) {
+  const p = ROUTE.slice(cut, ROUTE.length - cut).map(([a, b]) => [x + a * w, y + b * h]);
+  ctx.beginPath(); ctx.moveTo(...p[0]);
+  for (let i = 1; i < p.length - 1; i++) ctx.quadraticCurveTo(...p[i], (p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2);
+  ctx.lineTo(...p.at(-1)); ctx.lineWidth = line; ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = stroke; ctx.stroke();
+}
+const where = () => innerWidth <= 860 ? { at: 'top' } : {}; // on a phone the controls are at the bottom
+const blob = (cv) => new Promise((ok, no) => cv.toBlob((b) => b ? ok(b) : no(new Error('no picture')), 'image/png'));
+async function savePicture(cv, name) {
+  const u = URL.createObjectURL(await blob(cv)), a = document.createElement('a'); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+  ui.toast(`Saved as ${name}`, { kind: 'good', ...where() });
+}
+async function copyPicture(cv) {
+  try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob(cv) })]); ui.toast('Picture copied', { kind: 'good', ...where() }); }
+  catch { ui.toast('This browser does not let us copy pictures. Save it instead.', { kind: 'bad', ...where() }); }
+}
+const FIGS = [['km', '542 km', 'Distance'], ['runs', '73', 'Runs'], ['time', '52 h 24 min', 'Time'], ['long', '21.1 km', 'Longest run'], ['fast', '25:40', 'Fastest 5 km'], ['weeks', '20', 'Weeks in a row'], ['month', 'September', 'Best month'], ['day', 'Sunday', 'Best day']], MAX = 5;
+const SIZE = { tall: [1080, 1920], post: [1080, 1350], square: [1080, 1080] }, SW = [['Blue', 1], ['Orange', 2], ['Violet', 3], ['Green', 6]];
+let shape = ui.state === 'square' ? 'square' : 'tall', on = new Set(ui.state === 'one-figure' ? ['km'] : ['km', 'runs', 'time', 'long', 'fast']), c = 1;
+$('#picks').innerHTML = FIGS.map(([id, , l]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${id}" ${on.has(id) ? 'checked' : ''}><span>${l}</span></label>`).join('');
+$('#sw').innerHTML = SW.map(([n, i]) => `<label style="--c:var(--c${i})"><input type="radio" name="sw" value="${i}" aria-label="${n}" ${i === c ? 'checked' : ''}><span></span></label>`).join('');
+$$('#shape button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === shape));
+function paint() {
+  const cv = $('#pic'), [w, h] = SIZE[shape], x = cv.getContext('2d'); if (cv.width !== w) cv.width = w; cv.height = h;
+  const ink = colour('var(--text)'), soft = colour('color-mix(in oklab, var(--text) 26%, transparent)'), L = 90, W = w - 180, list = FIGS.filter(([id]) => on.has(id)), [hero, ...rest] = list;
+  x.fillStyle = colour(`color-mix(in oklab, var(--c${c}) 34%, var(--surface))`); x.fillRect(0, 0, w, h);
+  const name = $('#nm').checked; text(x, 'My 2026 in runs', L, 140, 46, { weight: 600, fill: ink }); if (name) text(x, 'Imogen Kerr', w - L, 140, 40, { align: 'right', max: 420 });
+  const rows = Math.ceil(rest.length / 2), rowH = shape === 'tall' ? 210 : 165, tall = shape === 'tall', heroY = tall ? 620 : shape === 'post' ? 400 : rows > 1 ? 440 : 380;
+  text(x, hero[1], L - 8, heroY, tall ? 250 : 210, { weight: 700, max: W }); text(x, hero[2], L, heroY + 72, 44);
+  const bottom = h - 90 - rows * rowH + (rows ? 0 : 10), top = heroY + 150, room = Math.min(bottom - top - 90, tall ? 460 : 300);
+  if (room > 110) { const m = Math.max(...BY_MONTH), bw = W / 12, base = bottom - 90; BY_MONTH.forEach((v, i) => { const bh = v / m * room; x.fillStyle = v === m ? ink : soft; x.fillRect(L + i * bw, base - bh, bw - 14, bh); text(x, MONTHS[i][0], L + i * bw + (bw - 14) / 2, base + 46, 32, { align: 'center', fill: ink, weight: v === m ? 700 : 400 }); }); }
+  rest.forEach(([, v, l], i) => { const px = L + (i % 2) * (W / 2), py = bottom + Math.floor(i / 2) * rowH + rowH * .55; text(x, v, px, py, tall ? 84 : 72, { weight: 700, max: W / 2 - 30, fill: ink }); text(x, l, px, py + 52, 36, { max: W / 2 - 30 }); });
+  cv.setAttribute('aria-label', `Picture, ${w} by ${h}: my 2026 in runs. ${list.map(([, v, l]) => `${l} ${v}`).join(', ')}${name ? '. Imogen Kerr' : ''}`);
+  $('#cnt').textContent = on.size === 1 ? 'at least one' : on.size === MAX ? 'five at most' : ''; $$('#picks input').forEach((i) => { i.disabled = i.checked ? on.size === 1 : on.size >= MAX; });
+}
+$('#picks').addEventListener('change', (e) => { e.target.checked ? on.add(e.target.value) : on.delete(e.target.value); paint(); });
+$('#sw').addEventListener('change', (e) => { c = +e.target.value; paint(); }); $('#nm').addEventListener('change', paint);
+$('#shape').addEventListener('ui:change', (e) => { shape = e.detail.value; paint(); });
+$('#save').onclick = () => savePicture($('#pic'), `my-2026-${shape}.png`); $('#copy').onclick = () => copyPicture($('#pic')); $('#set').onsubmit = (e) => e.preventDefault();
+if (window.hf?.on) hf.on('theme', paint);
+paint();
+</script>
+</body>
+</html>

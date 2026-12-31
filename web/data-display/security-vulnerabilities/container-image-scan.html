@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Container image scan by layer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, figure { margin: 0; } .ui-page { margin-inline: auto; }
+  .ui-page { gap: 24px; max-width: 1120px; } h1 { font-size: var(--fs-24); line-height: 32px; text-wrap: balance; } .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; } .grp { display: flex; justify-content: space-between; gap: 12px; padding: 0 2px 6px; font-size: var(--fs-13); font-weight: var(--fw-medium); } .grp + .stack + .grp { margin-top: 20px; } .stack { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .ly { display: grid; grid-template-columns: minmax(0, 1fr) 116px 28px; gap: 12px; align-items: center; width: 100%; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .ly:hover { background: var(--wash-1); } .ly[aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); } .ly code { padding: 0; background: none; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: var(--fs-13); } .ly > b { text-align: right; font-variant-numeric: tabular-nums; } .ly.z > b { font-weight: var(--fw-regular); color: var(--text-muted); } .bar { display: flex; justify-content: flex-end; gap: 2px; height: 10px; } .bar i { border-radius: 2px; background: var(--line-field); } .bar .cr { background: var(--bad); } .bar .hi { background: var(--warn); }
+  .right h2 { font-size: var(--fs-16); line-height: 24px; } .right { position: sticky; top: 24px; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } .right { position: static; } .ly { grid-template-columns: minmax(0, 1fr) 72px 24px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-spread" style="gap:16px"><div style="flex:1 1 380px;min-width:0"><p class="ui-small ui-muted">checkout:4.18, scanned today at 6:10 am</p><h1 id="h" aria-live="polite"></h1><p class="ui-muted" id="sub"></p></div><button class="ui-btn ui-btn--primary" id="go"></button></header>
+  <div class="two"><div id="left"></div><section class="right ui-stack ui-stack--sm" id="right" aria-live="polite"></section></div>
+  <p class="ui-small ui-muted">Example data. Packages, weak spots and scores are invented.</p>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), SEV = ['Critical', 'High', 'Medium', 'Low'], badge = (s) => `<span class="ui-badge${s === 'Critical' ? ' ui-badge--bad' : s === 'High' ? ' ui-badge--warn' : ''}">${s}</span>`;
+  // name, group, [package, installed, fixed in, critical, high, medium, low]
+  const OLD = [['FROM harbor-linux:12.4', 'base', [['corelib', '2.36', '2.36-9', 1, 2, 3, 1], ['tlskit', '3.0.11', '3.0.15', 1, 3, 1, 0], ['packr', '1.34', '1.35', 0, 1, 2, 2]]], ['Certificates and time zones', 'base', []], ['Node runtime 20.9', 'base', [['node', '20.9.0', '20.18.1', 0, 2, 3, 1]]], ['RUN install imgtools', 'ours', [['imgtools', '6.9', '7.1', 0, 1, 1, 0]]], ['COPY package.json', 'ours', []], ['RUN npm ci', 'ours', [['httpline', '4.2.1', '4.2.9', 1, 0, 0, 0], ['ymlkeep', '0.9.2', '1.0.0', 0, 0, 1, 0]]], ['COPY . /app', 'ours', []]];
+  const NEW = OLD.map((l) => l[1] === 'base' ? [l[0].replace('12.4', '12.6').replace('20.9', '20.18'), 'base', l[0].startsWith('FROM') ? [['packr', '1.35', '', 0, 0, 1, 1]] : []] : l);
+  let L = OLD, cur = 0, state = 'default'; const n = (l) => l[2].reduce((s, p) => s + p[3] + p[4] + p[5] + p[6], 0), total = (x) => x.reduce((s, l) => s + n(l), 0), by = (l, i) => l[2].reduce((s, p) => s + p[i], 0);
+  function left() { const max = Math.max(...OLD.map(n)); $('left').innerHTML = [['base', 'Base image, made by others'], ['ours', 'Added by us']].map(([g, t]) => { const ls = L.filter((l) => l[1] === g); return `<p class="grp"><span>${t}</span><span class="ui-num">${ls.reduce((s, l) => s + n(l), 0)}</span></p><ol class="stack">${ls.map((l) => { const i = L.indexOf(l), k = n(l); return `<li><button class="ly${k ? '' : ' z'}" data-i="${i}" aria-pressed="${i === cur}" aria-label="${l[0]}, ${k} weak spots"><code>${l[0]}</code><span class="bar" aria-hidden="true">${[['cr', 3], ['hi', 4], ['', 5], ['', 6]].map(([c, q]) => by(l, q) ? `<i class="${c}" style="width:${by(l, q) / max * 100}%"></i>` : '').join('')}</span><b>${k}</b></button></li>`; }).join('')}</ol>`; }).join(''); }
+  function right() { const l = L[cur], k = n(l); $('right').innerHTML = `<h2>${k ? `${k} in this layer` : 'Nothing found in this layer'}</h2>${k ? `<ul class="ui-list ui-list--flush">${l[2].map((p) => `<li><div class="ui-list__row"><span class="ui-two ui-two--wrap ui-list__main"><span>${p[0]} <span class="ui-num ui-muted">${p[1]}</span></span><small>${p[2] ? `Fixed in ${p[2]}` : 'No update yet'}</small></span><span class="ui-list__end" style="flex-wrap:wrap;justify-content:flex-end">${SEV.map((s, i) => p[3 + i] ? badge(s).replace(s, `${p[3 + i]} ${s.toLowerCase()}`) : '').slice(0, 4).filter(Boolean).slice(0, 2).join('')}</span></div></li>`).join('')}</ul><p class="ui-small ui-muted">${l[1] === 'base' && L === NEW ? 'Nobody has a fix for these yet.' : l[1] === 'base' ? 'You cannot fix these yourself. A newer base image does.' : 'Fix these in your own build file.'}</p>` : '<p class="ui-muted">It adds files, but no package with a known weak spot.</p>'}`; }
+  function summary() { const t = total(L), b = total(L.filter((l) => l[1] === 'base')), save = total(OLD) - total(NEW), go = $('go'); go.hidden = state === 'clean'; go.removeAttribute('aria-busy');
+    if (L === OLD) { $('h').textContent = `${b} of ${t} weak spots come from the base image`; $('sub').textContent = `harbor-linux 12.6 has ${save} fewer. Your own layers stay as they are.`; go.textContent = 'Try base image 12.6'; go.className = 'ui-btn ui-btn--primary'; }
+    else if (state === 'clean') { $('h').textContent = 'No known weak spots in 7 layers'; $('sub').textContent = 'The next scan is tonight, because new ones are found every day.'; } else { $('h').textContent = `${t} left with base image 12.6, ${save} fewer`; $('sub').textContent = 'This is a trial. Nothing was built yet.'; go.textContent = 'Open pull request'; go.className = 'ui-btn ui-btn--primary'; } }
+  const draw = () => { left(); right(); summary(); };
+  $('left').onclick = (e) => { const b = e.target.closest('.ly'); if (!b) return; cur = +b.dataset.i; $('left').querySelectorAll('.ly').forEach((x) => x.setAttribute('aria-pressed', x === b)); right(); if (innerWidth <= 860) $('right').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  $('left').onkeydown = (e) => { const b = e.target.closest('.ly'), k = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (b && k) { e.preventDefault(); $('left').querySelectorAll('.ly')[+b.dataset.i + k]?.focus(); } };
+  $('go').onclick = () => { const g = $('go'); if (g.getAttribute('aria-disabled')) return; g.setAttribute('aria-busy', 'true'); setTimeout(() => { if (L === OLD) { L = NEW; draw(); ui.settle(g); ui.toast('Trying base image 12.6', { action: 'Undo', onAction() { L = OLD; draw(); } }); } else { ui.toast.clear(); g.removeAttribute('aria-busy'); g.className = 'ui-btn ui-btn--done'; g.setAttribute('aria-disabled', 'true'); g.innerHTML = ui.icon('check') + 'Pull request 618 is open'; $('sub').textContent = 'Malik Osei was asked to review it.'; } }, 1100); };
+  document.addEventListener('ui:state', () => { state = ui.state; $('go').removeAttribute('aria-disabled'); L = state === 'newer-base-image' ? NEW : state === 'clean' ? OLD.map((l) => [l[0].replace('12.4', '12.6'), l[1], []]) : OLD; cur = state === 'own-layer' ? 5 : 0; draw(); });
+</script>
+</body>
+</html>

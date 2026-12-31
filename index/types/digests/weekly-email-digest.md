@@ -73,6 +73,8 @@ The same mail in one column. Figure 34 px, bars stay seven across, the button is
 - phone: The same mail, or one notification with the figure and the first change.
 - watch: One line: Sales $18,460, down 16% after Christmas.
 - chat: A post in a channel each Monday with the same three changes.
+- Equivalent to [Full-screen cards to tap through](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review/story-cards.md) in Year in review: One figure fills the screen; tap for the next card, and share any of them.
+- Equivalent to [One long page](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review/one-long-page.md) in Year in review: The year as an article: headings that say the answer, each with its chart, down to every run.
 
 ## Also consider
 

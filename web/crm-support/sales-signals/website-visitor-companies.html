@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Companies on your website</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.panes { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: var(--sp-8); align-items: start; }
+.panes > * { min-width: 0; }
+.co { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.co button.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-4); width: 100%; padding: var(--sp-3); margin: 0; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.co button.row:hover { background: var(--wash-1); } .co button.row[aria-current="true"] { background: var(--wash-accent); }
+.co b { font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .co small { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.co .looked { grid-column: 1 / -1; line-height: 21px; }
+.side { border-left: 1px solid var(--line); padding-left: var(--sp-8); display: grid; gap: var(--sp-5); }
+.visit h3 { margin: 0 0 var(--sp-1); font-size: var(--fs-14); line-height: 21px; }
+.visit + .visit { margin-top: var(--sp-5); }
+.visit ul { list-style: none; margin: 0; padding: 0; } .visit li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 5px 0; } .visit li span:last-child { color: var(--text-muted); white-space: nowrap; }
+.backbtn { display: none; }
+@media (max-width: 859px) { .panes { grid-template-columns: minmax(0, 1fr); } .side { border: 0; padding: 0; } .panes.is-open .list, .panes:not(.is-open) .side { display: none; } .backbtn { display: inline-flex; justify-self: start; margin-left: -10px; } .wrap.is-open .head, .wrap.is-open .ui-tabs { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="wrap">
+  <header class="head"><div><h1 class="h1" id="title" tabindex="-1"></h1><p class="quiet">Last 7 days. We know the company, not the person.</p></div></header>
+  <div class="ui-tabs" role="tablist" aria-label="Companies" id="tabs"><button class="ui-tab" role="tab" data-value="new" aria-controls="panes">Not customers yet <span class="ui-tab__n"></span></button><button class="ui-tab" role="tab" data-value="known" aria-controls="panes">Customers and deals <span class="ui-tab__n"></span></button><button class="ui-tab" role="tab" data-value="hidden" aria-controls="panes">Hidden <span class="ui-tab__n"></span></button></div>
+  <div class="panes" id="panes"><section class="list" id="list" aria-label="Companies"></section><section class="side" id="side" aria-label="Visits"></section></div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const cash = (n) => '$' + n.toLocaleString('en-AU'), TODAY = ui.date.today();
+const plus = (n) => ui.date.addDays(TODAY, n), short = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+
+/* ---- this option ---- */
+/* visits: days ago, hour, how they came, pages with minutes */
+let all = [
+  { name: 'Bellbird Logistics', about: 'Transport, Dandenong, about 220 people', tab: 'new', people: 3, visits: [[0, '9:12 am', 'Typed the address', [['Prices for sit-stand desks', 6], ['Delivery and assembly', 3], ['Contact', 1]]], [1, '4:40 pm', 'Search: used office desks', [['Sit-stand desks', 5], ['Prices for sit-stand desks', 4]]], [4, '11:05 am', 'Search: office fit-out Melbourne', [['Home page', 1], ['Office fit-outs', 4]]]] },
+  { name: 'Kestrel Print', about: 'Printing, Geelong, about 40 people', tab: 'new', people: 1, visits: [[0, '8:31 am', 'Link in your newsletter', [['January sale', 4], ['Used meeting tables', 5]]], [3, '2:20 pm', 'Search: meeting table 8 people', [['Used meeting tables', 3]]]] },
+  { name: 'Fernhill Veterinary Hospital and Specialist Centre', about: 'Health, Bendigo, about 65 people', tab: 'new', people: 2, visits: [[2, '1:15 pm', 'Search: reception desk', [['Reception desks', 7], ['Delivery and assembly', 1]]]] },
+  { name: 'Saltbush Travel', about: 'Travel, Melbourne, about 12 people', tab: 'new', people: 1, visits: [[5, '10:02 am', 'Search: office chairs', [['Chairs', 1]]]] },
+  { name: 'Castellan Freight', about: 'Transport, Laverton, about 130 people', tab: 'known', tie: 'Quote for $21,500 sent 9 Dec', people: 2, visits: [[0, '9:12 am', 'Link in your quote', [['Your quote online', 4], ['Warranty', 3], ['Delivery and assembly', 2]]]] },
+  { name: 'Marlow Accounting', about: 'Accounting, Carlton, about 25 people', tab: 'known', tie: 'Customer since 2022', people: 1, visits: [[1, '3:30 pm', 'Typed the address', [['Spare parts for chairs', 2]]]] },
+  { name: 'A school network in Victoria', about: 'Many schools share this connection, so we cannot say which', tab: 'hidden', people: 9, visits: [[1, '12:10 pm', 'Search: classroom tables', [['Tables', 2]]]] }
+];
+const S = ui.state; if (S === 'nobody' || S === 'not-connected') all = [];
+let tab = S === 'known' ? 'known' : 'new', now = null, follow = new Set();
+const day = (n) => n === 0 ? 'Today' : n === 1 ? 'Yesterday' : short(plus(-n)), mins = (c) => c.visits.reduce((a, v) => a + v[3].reduce((x, p) => x + p[1], 0), 0);
+/* prices and contact pages say more than the home page; coming back says more than a long stay */
+const HOT = /price|quote|sale|contact|delivery/i, heat = (c) => c.visits.length * 4 + c.visits.flatMap((v) => v[3]).filter((p) => HOT.test(p[0])).length * 3 + Math.min(mins(c), 20) / 2 - c.visits[0][0];
+const best = (c) => { const m = {}; c.visits.forEach((v) => v[3].forEach(([p, t]) => { m[p] = (m[p] || 0) + t + (HOT.test(p) ? 4 : 0); })); return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 2).map((x) => x[0]); };
+function draw() {
+  const l = all.filter((c) => c.tab === tab).sort((a, b) => heat(b) - heat(a)), wide = innerWidth > 859;
+  $('#title').textContent = `${all.filter((c) => c.tab === 'new').length} new companies looked at your website`; if (!all.length) $('#title').textContent = 'Companies on your website';
+  $$('#tabs .ui-tab').forEach((t) => { $('.ui-tab__n', t).textContent = all.filter((c) => c.tab === t.dataset.value).length || ''; }); $('#tabs').hidden = !all.length;
+  if (!l.includes(now)) now = null; const shown = now || (wide ? l[0] : null);
+  $('#list').innerHTML = l.length ? `<ul class="co">${l.map((c) => `<li><button class="row" data-co="${esc(c.name)}" ${c === shown ? 'aria-current="true"' : ''}><b>${esc(c.name)}</b><small>${day(c.visits[0][0])}</small><span class="looked">${esc(best(c).join(', '))}</span><small>${c.visits.length === 1 ? '1 visit' : c.visits.length + ' visits'}, ${mins(c)} min${c.tie ? `. ${c.tie}` : ''}${follow.has(c.name) ? '. You follow it' : ''}</small></button></li>`).join('')}</ul>`
+    : all.length ? `<div class="ui-empty"><h2>${tab === 'hidden' ? 'Nothing hidden' : 'Nobody here now'}</h2></div>` : S === 'not-connected' ? `<div class="ui-empty">${ui.art('search')}<h2>Put one line of code on your website</h2><p>Then you see which companies look at what. People who refuse cookies are not counted.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-ui-copy="visitor-line-4182">Copy the line</button></div></div>` : `<div class="ui-empty"><h2>No company in the last 7 days</h2><p>The counter works: 14 visits came from home connections, which we do not name.</p></div>`;
+  $('#side').hidden = !shown; $('#side').innerHTML = shown ? `<button class="ui-btn ui-btn--ghost backbtn" id="back">${ui.icon('arrow-left', 'sm')}Companies</button><div><h2 class="h1" id="co" tabindex="-1">${esc(shown.name)}</h2><p class="quiet">${esc(shown.about)}</p></div><div class="ui-row ui-row--wrap">${shown.tab === 'hidden' ? '<button class="ui-btn" data-do="unhide">Show it again</button>' : `<button class="ui-btn ui-btn--primary" data-do="lead">${shown.tab === 'known' ? 'Plan a call' : 'Add as a lead'}</button><button class="ui-btn ui-btn--toggle" data-do="follow" aria-pressed="${follow.has(shown.name)}">${follow.has(shown.name) ? 'Following' : 'Follow'}</button><button class="ui-btn ui-btn--ghost" data-do="hide">Hide</button>`}</div><div>${shown.visits.map((v) => `<section class="visit"><h3>${day(v[0])}, ${v[1]}</h3><p class="quiet">${esc(v[2])}</p><ul>${v[3].map((p) => `<li><span>${esc(p[0])}</span><span class="ui-num">${p[1]} min</span></li>`).join('')}</ul></section>`).join('')}</div>` : '';
+  $('#panes').classList.toggle('is-open', !!now); $('#wrap').classList.toggle('is-open', !!now); $('#panes').style.gridTemplateColumns = shown ? '' : 'minmax(0, 1fr)';
+}
+$('#tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; now = null; draw(); });
+const row = (n) => $$('[data-co]').find((b) => b.dataset.co === n);
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-co]'); if (!b) return; now = all.find((c) => c.name === b.dataset.co); draw(); if (innerWidth > 859) row(now.name).focus(); else $('#co').focus(); });
+$('#side').addEventListener('click', (e) => {
+  if (e.target.closest('#back')) { const n = now.name; now = null; draw(); row(n).focus(); return; }
+  const b = e.target.closest('[data-do]'); if (!b) return; const c = now || all.filter((x) => x.tab === tab).sort((x, y) => heat(y) - heat(x))[0], was = c.tab, act = b.dataset.do;
+  const undo = (text) => { now = null; draw(); $('#title').focus(); ui.toast(text, { action: 'Undo', onAction() { c.tab = was; if (was === 'new') c.tie = ''; draw(); } }); };
+  if (act === 'follow') { follow.has(c.name) ? follow.delete(c.name) : follow.add(c.name); draw(); $('[data-do="follow"]').focus(); if (follow.has(c.name)) ui.toast(`We tell you when ${c.name} comes back`); }
+  if (act === 'hide') { c.tab = 'hidden'; undo(`${c.name} is hidden`); }
+  if (act === 'unhide') { c.tab = 'new'; undo(`${c.name} is back in the list`); }
+  if (act === 'lead') { if (was === 'known') ui.toast(`Call with ${c.name} planned for tomorrow, 10 am`, { kind: 'good' }); else { c.tab = 'known'; c.tie = 'Lead, added today'; undo(`${c.name} is a lead now, with its visits`); } }
+});
+addEventListener('load', () => { if (tab !== 'new') $(`[data-value="${tab}"]`).click(); if (S === 'following') { follow.add('Bellbird Logistics'); draw(); } });
+draw(); let last = innerWidth > 859; addEventListener('resize', () => { if (last !== innerWidth > 859) { last = !last; draw(); } });
+</script>
+</body>
+</html>

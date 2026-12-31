@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flat parts list with shortages</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } dd { margin: 0; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: 32px 32px 48px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 4px; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 40px; gap: 20px; } .head h1 { font-size: 22px; } }
+/* The lamp. Its colours are mixed from the theme. */
+.lamp { --ink: light-dark(var(--text), var(--bg)); --paper: light-dark(var(--surface), var(--text)); --kk: color-mix(in oklab, var(--ink) 84%, var(--paper)); --ss: color-mix(in oklab, var(--ink) 34%, var(--paper)); --bb: color-mix(in oklab, var(--c4) 80%, var(--paper)); --ff: color-mix(in oklab, var(--good) 62%, var(--ink)); display: block; overflow: visible; }
+.lamp .k { fill: var(--kk); } .lamp .s { fill: var(--ss); } .lamp .b { fill: var(--bb); } .lamp .f { fill: var(--ff); } .lamp .k.top { fill: color-mix(in oklab, var(--kk) 76%, var(--paper)); } .lamp .s.top { fill: color-mix(in oklab, var(--ss) 58%, var(--paper)); } .lamp .b.top { fill: color-mix(in oklab, var(--bb) 66%, var(--paper)); } .lamp .f.top { fill: color-mix(in oklab, var(--ff) 80%, var(--paper)); }
+.lamp .hi { fill: var(--paper); fill-opacity: .2; } .lamp .glass path { fill: color-mix(in oklab, var(--c4) 22%, var(--paper)); stroke: var(--ss); stroke-width: 1.6; } .lamp .glass .fil { fill: none; stroke: var(--bb); } .lamp .cord { fill: none; stroke: var(--kk); stroke-width: 6; stroke-linecap: round; }
+.ask { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: var(--fs-20); } .ask .ui-stepper { width: 148px; } .ans { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; padding-bottom: 24px; border-bottom: 1px solid var(--line-press); } .ans h1 { font-size: 32px; line-height: 40px; letter-spacing: -.02em; } .ans p { margin-top: 4px; color: var(--text-muted); }
+.t { width: 100%; border-collapse: collapse; } .t th { text-align: left; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); padding: 0 12px 8px; white-space: nowrap; } .t td { border-top: 1px solid var(--line); padding: 8px 12px; height: 52px; } .t .r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .t th:first-child, .t td:first-child { padding-left: 0; } .t th:last-child, .t td:last-child { padding-right: 0; }
+.t td small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .t tr.lbl td { border: 0; height: auto; padding-top: 28px; font-weight: var(--fw-strong); font-size: var(--fs-16); } .t tbody:first-of-type tr.lbl td { padding-top: 0; } .miss { color: var(--bad); font-weight: var(--fw-strong); } .sup { display: grid; gap: 4px; padding-block: 16px; border-top: 1px solid var(--line); } .sup:first-child { border: 0; padding-top: 0; } .sup h3 { font-size: var(--fs-16); } .sup .ln { display: grid; grid-template-columns: minmax(0,1fr) 76px 88px; gap: 12px; align-items: center; padding-block: 6px; } .sup .ln .ui-num { text-align: right; } .sup small { color: var(--text-muted); display: block; font-size: var(--fs-13); }
+@media (max-width: 640px) { .ans h1 { font-size: 24px; line-height: 32px; } .ans .ui-btn { width: 100%; } .ask { font-size: var(--fs-16); } .t .d { display: none; } .t td, .t th { padding-inline: 8px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="ask"><label for="n">To make</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="n" type="number" min="1" max="9999" value="40"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div><span>desk lamps, black</span></div>
+<header class="ans"><div aria-live="polite"><h1 id="h"></h1><p id="p"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></header>
+<table class="t"><thead><tr><th>Part</th><th class="r">Needed</th><th class="r">In stock</th><th class="r" id="lh">Short</th></tr></thead><tbody id="short"></tbody><tbody id="rest"></tbody></table>
+<p><button class="ui-btn ui-btn--ghost" data-ui-copy="" id="cp"><i data-ui-icon="copy"></i>Copy the list for a spreadsheet</button></p>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="buy"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Order missing parts</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="lines"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send"></button></div></dialog>
+<script>
+/* ==== One lamp and its parts, the same in every option. ==== */
+const PARTS = {
+  shade: ['Shade, black', 'SH-210-B', 62, 6.4, 'Norrland Metal'], bulb: ['LED bulb, 8 W', 'EL-308', 95, 2.9, 'Voltis Electric'], socket: ['Lamp socket, E27', 'EL-027', 140, 1.85, 'Voltis Electric'],
+  tube: ['Steel tube, 300 mm', 'TB-300', 96, 2.2, 'Norrland Metal'], joint: ['Joint with wing nut', 'JT-018', 104, 3.1, 'Norrland Metal'],
+  plate: ['Base plate, black', 'BP-180-B', 51, 4.75, 'Norrland Metal'], weight: ['Weight, 1.2 kg', 'WT-120', 28, 3.3, 'Norrland Metal'], felt: ['Felt pad, 180 mm', 'FP-180', 220, .35, 'Brandt Fixings'],
+  screw: ['Screw, M4 × 10', 'FX-410', 310, .04, 'Brandt Fixings'], cable: ['Power cable with switch, 2 m', 'EL-200', 57, 3.6, 'Voltis Electric'], box: ['Box with inserts', 'PK-450', 64, 1.45, 'Karton & Co'],
+};
+const part = (id) => ({ id, name: PARTS[id][0], sku: PARTS[id][1], stock: PARTS[id][2], cost: PARTS[id][3], from: PARTS[id][4] });
+const GROUPS = [
+  { id: 'head', name: 'Lamp head', qty: 1, kids: [['shade', 1], ['bulb', 1], ['socket', 1], ['screw', 2]] },
+  { id: 'arm', name: 'Arm section', qty: 2, kids: [['tube', 1], ['joint', 1], ['screw', 2]] },
+  { id: 'base', name: 'Base', qty: 1, kids: [['plate', 1], ['weight', 1], ['felt', 1], ['screw', 3]] },
+];
+const LOOSE = [['cable', 1], ['box', 1]];
+const PER = {}; GROUPS.forEach((g) => g.kids.forEach(([id, q]) => { PER[id] = (PER[id] || 0) + q * g.qty; })); LOOSE.forEach(([id, q]) => { PER[id] = (PER[id] || 0) + q; });
+const $ = (id) => document.getElementById(id), num = (n) => n.toLocaleString('en-AU'), day = (iso) => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`; };
+const PACK = { screw: 100, weight: 10, bulb: 10, tube: 20, shade: 10 }, DAYS = { 'Norrland Metal': '2027-01-05', 'Voltis Electric': '2027-01-04', 'Brandt Fixings': '2027-01-04', 'Karton & Co': '2027-01-06' }, coming = {};
+const ids = Object.keys(PER), made = () => Math.max(1, Math.round(+$('n').value) || 1);
+const where = (id) => { const w = [...GROUPS.flatMap((g) => g.kids.filter((x) => x[0] === id).map((x) => `${g.name} ${x[1] * g.qty}`)), ...LOOSE.filter((x) => x[0] === id).map(() => '')].filter(Boolean); return w.length > 1 ? `${PER[id]} per lamp: ${w.join(', ')}` : PER[id] > 1 ? `${PER[id]} per lamp` : ''; };
+const line = (id) => { const p = part(id), need = PER[id] * made(); return { ...p, need, short: Math.max(0, need - p.stock), left: Math.max(0, need - p.stock - (coming[id] || 0)) }; };
+function draw() {
+  const n = made(), all = ids.map(line), short = all.filter((l) => l.short).sort((a, b) => a.stock / PER[a.id] - b.stock / PER[b.id]), rest = all.filter((l) => !l.short).sort((a, b) => a.name.localeCompare(b.name)), can = Math.min(n, ...all.map((l) => Math.floor(l.stock / PER[l.id]))), open = short.filter((l) => l.left);
+  $('h').textContent = !short.length ? `Everything is here for ${num(n)} ${n === 1 ? 'lamp' : 'lamps'}` : can ? `You can make ${num(can)} now` : 'None can be made yet';
+  $('p').textContent = !short.length ? 'No part has to be ordered.' : !open.length ? `The missing parts are ordered. All ${num(n)} can be made from ${day(short.map((l) => DAYS[l.from]).sort().pop())}.` : `${open.length} ${open.length === 1 ? 'part is' : 'parts are'} short for ${n === 1 ? 'one lamp' : `all ${num(n)}`}. ${short[0].name.split(',')[0]} runs out first.`;
+  $('go').hidden = !open.length; $('go').textContent = `Order ${open.length} missing ${open.length === 1 ? 'part' : 'parts'}`; $('lh').textContent = short.length ? 'Short' : 'Left over';
+  const tr = (l) => `<tr><td>${ui.escape(l.name)}<small>${[l.sku, where(l.id)].filter(Boolean).join(' · ')}</small></td><td class="r">${num(l.need)}</td><td class="r">${num(l.stock)}</td><td class="r">${l.short ? (l.left ? `<span class="miss">${num(l.short)}</span>` : `${num(l.short)}<small>${num(coming[l.id])} arrive ${day(DAYS[l.from])}</small>`) : short.length ? '' : num(l.stock - l.need)}</td></tr>`;
+  $('short').innerHTML = short.length ? `<tr class="lbl"><td colspan="4">Short</td></tr>${short.map(tr).join('')}` : ''; $('rest').innerHTML = `${short.length ? '<tr class="lbl"><td colspan="4">Enough in stock</td></tr>' : ''}${rest.map(tr).join('')}`; $('short').hidden = !short.length;
+  $('cp').dataset.uiCopy = ['Part\tNumber\tNeeded\tIn stock\tShort', ...[...short, ...rest].map((l) => [l.name, l.sku, l.need, l.stock, l.short].join('\t'))].join('\n'); return open;
+}
+const packs = (l) => Math.ceil(l.left / (PACK[l.id] || 1)) * (PACK[l.id] || 1);
+$('go').onclick = () => { const open = draw(), by = Object.groupBy ? Object.groupBy(open, (l) => l.from) : open.reduce((o, l) => ((o[l.from] ||= []).push(l), o), {});
+  $('lines').innerHTML = Object.entries(by).map(([s, ls]) => `<section class="sup"><h3>${ui.escape(s)}</h3><small>Arrives ${day(DAYS[s])}</small>${ls.map((l) => `<div class="ln"><label for="o-${l.id}">${ui.escape(l.name)}<small>${num(l.left)} short${PACK[l.id] ? `, sold in packs of ${PACK[l.id]}` : ''}</small></label><input class="ui-input ui-input--num" id="o-${l.id}" data-id="${l.id}" inputmode="numeric" value="${packs(l)}"><span class="ui-num" data-p></span></div>`).join('')}</section>`).join(''); sums(); ui.open('buy'); };
+function sums() { let t = 0; $('lines').querySelectorAll('input').forEach((i) => { const v = Math.max(0, parseInt(i.value, 10) || 0) * part(i.dataset.id).cost; t += v; i.closest('.ln').querySelector('[data-p]').textContent = ui.money(v); }); const n = $('lines').querySelectorAll('.sup').length; $('send').textContent = `Send ${n} ${n === 1 ? 'order' : 'orders'}, ${ui.money(t)}`; }
+$('lines').addEventListener('input', sums);
+$('send').onclick = () => { $('lines').querySelectorAll('input').forEach((i) => { coming[i.dataset.id] = (coming[i.dataset.id] || 0) + (parseInt(i.value, 10) || 0); }); const n = $('lines').querySelectorAll('.sup').length; ui.close('buy'); draw(); ui.toast(`${n} ${n === 1 ? 'order' : 'orders'} sent`, { kind: 'good' }); };
+let shown = 0; ['input', 'change'].forEach((t) => $('n').addEventListener(t, () => { if (made() !== shown) { shown = made(); draw(); } }));
+if (ui.state === 'enough') $('n').value = 25; if (ui.state === 'many') $('n').value = 200; if (ui.state === 'ordered') { coming.screw = 100; coming.weight = 20; } draw(); if (ui.state === 'ordering') addEventListener('load', () => $('go').click());
+</script>
+</body>
+</html>

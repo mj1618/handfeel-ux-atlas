@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your 2026 in runs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: color-mix(in oklab, var(--c) 12%, var(--surface)); transition: background var(--dur-3); overflow-x: hidden; }
+  h1, h2, p { margin: 0; }
+  .play { min-height: 100vh; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--sp-5); padding: 16px; }
+  .card { position: relative; display: flex; flex-direction: column; width: min(420px, 100vw - 180px); height: min(748px, 100vh - 32px); min-height: 520px; padding: 20px 28px 24px; border-radius: 20px; background: color-mix(in oklab, var(--c) 26%, var(--surface)); color: var(--text); overflow: hidden; touch-action: pan-y; }
+  .bars { display: flex; gap: 4px; margin: 0 -12px; } .bars button { flex: 1; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; border-radius: 4px; } .bars button::after { content: ""; position: absolute; inset: 12px 0; border-radius: 2px; background: color-mix(in oklab, var(--text) 28%, transparent); } .bars button.is-seen::after { background: var(--text); }
+  .topline { display: flex; align-items: center; justify-content: space-between; margin: 2px -10px 0 0; font-weight: 600; } .topline .ui-btn { color: var(--text); }
+  .body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px; } .body:focus { outline: none; }
+  .body h2 { font-size: 22px; line-height: 1.3; font-weight: 600; text-wrap: balance; } .big { font-size: clamp(60px, 11vh, 92px); line-height: 1; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .big small { font-size: .42em; letter-spacing: 0; margin-left: .12em; } .body p { font-size: 18px; line-height: 1.4; }
+  .is-new > * { animation: up .42s var(--ease-out) both; } .is-new > :nth-child(2) { animation-delay: .07s; } .is-new > :nth-child(3) { animation-delay: .14s; } .is-new > :nth-child(4) { animation-delay: .21s; } @keyframes up { from { opacity: 0; translate: 0 18px; } }
+  .col { display: flex; align-items: end; gap: 6px; height: 21vh; max-height: 180px; margin-top: 16px; } .col i { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: end; align-items: center; gap: 6px; height: 100%; font-style: normal; font-size: 13px; } .col i::before { content: ""; width: 100%; height: calc(var(--v) * 1%); border-radius: 4px 4px 0 0; background: color-mix(in oklab, var(--text) 30%, transparent); } .col .is-top { font-weight: 700; } .col .is-top::before { background: var(--text); }
+  .weeks { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; margin-top: 16px; } .weeks i { aspect-ratio: 1; border-radius: 50%; background: var(--text); }
+  .way { width: 100%; height: 24vh; max-height: 210px; margin-top: 8px; } .way path { fill: none; stroke: var(--text); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .all { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; margin: 12px 0 0; } .all dt { font-size: 14px; } .all dd { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .foot { display: flex; gap: 8px; } .foot .ui-btn { --_bg: transparent; --_line: color-mix(in oklab, var(--text) 55%, transparent); } .foot .is-main { --_bg: var(--text); --_fg: var(--surface); --_line: var(--text); --_mix: var(--surface); flex: 1; }
+  .step { width: 56px; height: 56px; border-radius: 50%; background: var(--surface); } .step:first-of-type { justify-self: end; } .step[disabled] { visibility: hidden; }
+  .tap { position: absolute; inset: 96px 0 90px; display: none; } .tap i { flex: 1; } .tap i:last-child { flex: 2; }
+  .shut { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 8px; padding: 24px; text-align: center; } .shut h1 { font-size: 28px; line-height: 1.25; } .shut p { color: var(--text-muted); margin-bottom: 12px; }
+  #pic { display: block; width: auto; max-width: 100%; height: min(420px, 50vh); margin: 0 auto; border-radius: 12px; }
+  @media (max-width: 760px) { .play { display: block; padding: 0; } .card { width: 100%; height: 100vh; height: 100dvh; border-radius: 0; padding: 10px 24px 20px; } .step { display: none; } .tap { display: flex; } .foot, .bars, .topline { position: relative; z-index: 2; } }
+  @media (prefers-reduced-motion: reduce) { .is-new > * { animation: none; } body { transition: none; } }
+</style>
+</head>
+<body>
+<main id="main"></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="share" aria-label="Share this card"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Share this card</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><canvas id="pic" role="img"></canvas><p class="ui-small ui-muted" style="text-align:center;margin-top:8px" id="safe"></p></div><div class="ui-dialog__foot"><button class="ui-btn" id="copy">Copy picture</button><button class="ui-btn ui-btn--primary" id="save">Save picture</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const RUNS = '1-4:8.9:55 1-6:7.7:45 1-18:8.8:51 1-27:6.8:40 1-29:5.8:34 2-1:8.8:52 2-3:5:30 2-7:5.8:33 2-12:5:29 2-15:10.6:63 2-19:6.8:38 3-1:7.5:44 3-7:6:35 3-8:10.8:61 3-10:4.9:29 3-19:7.1:42 3-26:5.9:34 3-29:8.8:52 4-12:10.2:60 4-13:5.7:32 4-15:6.1:35 4-19:9.5:55 4-22:7.5:44 4-26:8:47 5-1:8:47 5-4:7.6:44 5-10:10.6:63 5-14:6.5:38 5-17:9.2:54 5-24:7.7:44 5-28:5.6:31 5-31:7.8:44 6-17:7.4:42 6-21:8.4:47 6-23:5.5:33 6-28:7.7:45 7-5:7.7:45 7-13:5.4:32 7-15:4.9:29 8-1:5.9:34 8-2:8.3:46 8-16:8.6:51 8-18:6.5:38 8-25:5.5:32 8-30:9.2:53 9-1:4.6:27 9-3:6.4:36 9-6:9.3:55 9-9:5.3:30 9-10:4.5:25 9-13:21.1:124 9-20:9.2:54 9-27:6.8:39 9-30:4.8:28 10-4:7.7:46 10-6:6.7:39 10-10:7:40 10-13:7.1:41 10-17:5:26 10-18:8.7:51 10-25:10.3:60 10-30:5.5:32 11-3:5.8:33 11-8:7.6:43 11-15:9.1:52 11-17:5.1:30 11-21:5:29 11-23:6:35 11-29:10.4:58 12-1:7.6:43 12-10:7.4:42 12-15:7.8:46 12-27:8.2:48'.split(' ').map((r) => { const [d, km, min] = r.split(':'), [m, day] = d.split('-').map(Number); return { m: m - 1, day, km: +km, min: +min, wd: new Date(2026, m - 1, day).getDay() }; });
+const sum = (a, f) => a.reduce((n, x) => n + f(x), 0), one = (n) => (Math.round(n * 10) / 10).toString();
+const BY_MONTH = MONTHS.map((_, m) => Math.round(sum(RUNS.filter((r) => r.m === m), (r) => r.km))), LAST_YEAR = [20, 24, 30, 38, 41, 36, 33, 40, 44, 46, 38, 28];
+const BY_DAY = [1, 2, 3, 4, 5, 6, 0].map((d) => RUNS.filter((r) => r.wd === d).length);
+// a loop along the water, as points from 0 to 1
+const ROUTE = [[.12, .78], [.2, .7], [.24, .56], [.2, .42], [.28, .3], [.4, .26], [.5, .16], [.64, .14], [.76, .22], [.86, .34], [.84, .48], [.74, .54], [.7, .66], [.78, .78], [.68, .88], [.52, .84], [.42, .74], [.32, .82], [.2, .86], [.14, .8]];
+// colours for the picture come from the theme, worked out by the browser
+const probe = document.body.appendChild(document.createElement('i')); probe.hidden = true;
+const colour = (css) => { probe.style.color = css; return getComputedStyle(probe).color; };
+const FONT = getComputedStyle(document.body).fontFamily;
+function text(ctx, s, x, y, size, { weight = 400, fill, max = 1e9, align = 'left' } = {}) {
+  ctx.textAlign = align; ctx.textBaseline = 'alphabetic'; if (fill) ctx.fillStyle = fill;
+  do { ctx.font = `${weight} ${size}px ${FONT}`; } while (ctx.measureText(s).width > max && (size -= 2) > 10);
+  ctx.fillText(s, x, y); return size;
+}
+function route(ctx, x, y, w, h, line, stroke, cut = 0) {
+  const p = ROUTE.slice(cut, ROUTE.length - cut).map(([a, b]) => [x + a * w, y + b * h]);
+  ctx.beginPath(); ctx.moveTo(...p[0]);
+  for (let i = 1; i < p.length - 1; i++) ctx.quadraticCurveTo(...p[i], (p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2);
+  ctx.lineTo(...p.at(-1)); ctx.lineWidth = line; ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = stroke; ctx.stroke();
+}
+const where = () => innerWidth <= 860 ? { at: 'top' } : {}; // on a phone the controls are at the bottom
+const blob = (cv) => new Promise((ok, no) => cv.toBlob((b) => b ? ok(b) : no(new Error('no picture')), 'image/png'));
+async function savePicture(cv, name) {
+  const u = URL.createObjectURL(await blob(cv)), a = document.createElement('a'); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+  ui.toast(`Saved as ${name}`, { kind: 'good', ...where() });
+}
+async function copyPicture(cv) {
+  try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob(cv) })]); ui.toast('Picture copied', { kind: 'good', ...where() }); }
+  catch { ui.toast('This browser does not let us copy pictures. Save it instead.', { kind: 'bad', ...where() }); }
+}
+const few = ui.state === 'few-runs';
+const cols = (v, l) => { const top = Math.max(...v); return `<div class="col" aria-hidden="true">${v.map((n, i) => `<i class="${n === top ? 'is-top' : ''}" style="--v:${Math.round(n / top * 84)}">${l[i][0]}</i>`).join('')}</div>`; };
+const way = () => { const p = ROUTE.slice(2, -2).map((q) => q.map((v) => v * 100)); return `M${p[0]}` + p.slice(1, -1).map((q, i) => `Q${q} ${(q[0] + p[i + 2][0]) / 2} ${(q[1] + p[i + 2][1]) / 2}`).join('') + `L${p.at(-1)}`; };
+const CARDS = few ? [
+  { c: 1, title: 'You started running in 2026', big: '9.4', unit: 'km', note: 'Two runs, both in December. Next year has the rest.', name: 'first-runs' }] : [
+  { c: 1, title: 'In 2026 you ran', big: '542', unit: 'km', note: '73 runs. That is 25 half marathons.', name: 'distance' },
+  { c: 2, title: 'September was your month', big: '72', unit: 'km', note: 'Your quietest was July, with 18 km.', bars: [BY_MONTH, MONTHS], name: 'months' },
+  { c: 4, title: 'You are a Sunday runner', big: '31', unit: 'Sundays', note: 'The other 42 runs were spread over the week.', bars: [BY_DAY, ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']], name: 'days' },
+  { c: 5, title: 'Your longest run', big: '21.1', unit: 'km', note: 'Sunday 13 September, in 2 h 4 min. Your first half marathon.', way: true, name: 'longest' },
+  { c: 6, title: 'Your fastest 5 km', big: '25:40', unit: '', note: 'Saturday 17 October. 1 min 12 s faster than last year.', name: 'fastest' },
+  { c: 3, title: 'Every week since 10 August', big: '20', unit: 'weeks', note: 'Longer than ever before.', weeks: 20, name: 'streak' },
+  { c: 1, title: 'Your 2026 in runs', all: [['Distance', '542 km'], ['Runs', '73'], ['Time', '52 h 24 min'], ['Longest', '21.1 km'], ['Fastest 5 km', '25:40'], ['Weeks in a row', '20']], name: 'all' }];
+const n = CARDS.length, start = { default: 0, 'best-month': 1, summary: n - 1 }[ui.state] ?? 0; let at = hf.preview && !few ? 1 : start;
+const inner = (k) => k.all ? `<h2>${k.title}</h2><dl class="all">${k.all.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p style="font-size:14px;margin-top:12px">Runs up to 27 December. New ones are added until the year is over.</p>`
+  : `<h2>${k.title}</h2><div class="big">${k.big}${k.unit ? `<small>${k.unit}</small>` : ''}</div><p>${k.note}</p>${k.bars ? cols(...k.bars) : ''}${k.weeks ? `<div class="weeks" aria-hidden="true">${'<i></i>'.repeat(k.weeks)}</div>` : ''}${k.way ? `<svg class="way" viewBox="0 0 100 100" aria-hidden="true"><path d="${way()}"/></svg>` : ''}`;
+function frame() {
+  $('#main').innerHTML = `<h1 class="ui-sr">Your 2026 in runs</h1><div class="play" role="group" aria-label="Cards"><button class="ui-btn ui-btn--icon step" data-go="-1" aria-label="Card before">${ui.icon('arrow-left')}</button>
+    <section class="card" id="card"><div class="bars">${CARDS.map((k, i) => `<button data-to="${i}" aria-label="Card ${i + 1} of ${n}: ${k.title}"></button>`).join('')}</div>
+      <div class="topline"><span>2026 in runs</span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="close" aria-label="Close">${ui.icon('x')}</button></div>
+      <div class="body" id="body" tabindex="-1"></div><div class="tap" aria-hidden="true"><i data-tap="-1"></i><i data-tap="1"></i></div>
+      <div class="foot"><button class="ui-btn ui-btn--xl" id="again" hidden>Again</button><button class="ui-btn ui-btn--xl is-main" id="toshare">${ui.icon('upload')}Share</button></div></section>
+    <button class="ui-btn ui-btn--icon step" data-go="1" aria-label="Next card">${ui.icon('arrow-right')}</button></div>`;
+  show(at);
+}
+function show(i, say) {
+  at = i; const k = CARDS[i], b = $('#body'); document.body.style.setProperty('--c', `var(--c${k.c})`);
+  b.classList.remove('is-new'); b.innerHTML = inner(k); if (say && !hf.preview) { void b.offsetWidth; b.classList.add('is-new'); }
+  $$('.bars button').forEach((x, j) => { x.classList.toggle('is-seen', j <= i); if (j === i) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+  const [p, q] = $$('.step'), f = document.activeElement; p.disabled = i === 0; q.disabled = i === n - 1; $('#again').hidden = i !== n - 1 || n === 1;
+  if (f === q && q.disabled) p.focus(); if (f === p && p.disabled) q.focus();
+  if (say) ui.say(b.innerText.replace(/\s+/g, ' '));
+}
+const go = (d) => { const to = at + d; if (to >= 0 && to < n) show(to, true); };
+function shut() { $('#main').innerHTML = `<div class="shut"><h1>Your 2026 in runs is ready</h1><p>${n} cards, about a minute. Only you see them.</p><button class="ui-btn ui-btn--primary ui-btn--xl" id="open">Look back</button></div>`; document.body.style.setProperty('--c', 'var(--c1)'); }
+function paint() {
+  const k = CARDS[at], cv = $('#pic'), w = cv.width = 1080, h = cv.height = 1920, x = cv.getContext('2d'), ink = colour('var(--text)'), soft = colour('color-mix(in oklab, var(--text) 30%, transparent)');
+  x.fillStyle = colour(`color-mix(in oklab, var(--c${k.c}) 26%, var(--surface))`); x.fillRect(0, 0, w, h);
+  text(x, '2026 in runs', 96, 170, 40, { weight: 600, fill: ink });
+  if (k.all) { text(x, k.title, 96, 440, 76, { weight: 700, max: 888 }); k.all.forEach(([a, b], i) => { const px = 96 + (i % 2) * 460, py = 720 + Math.floor(i / 2) * 300; text(x, a, px, py, 40); text(x, b, px, py + 96, 84, { weight: 700, max: 420 }); }); }
+  else {
+    text(x, k.title, 96, 560, 60, { weight: 600, max: 888 }); const s = text(x, k.big, 88, 800, 260, { weight: 700, max: k.unit ? 620 : 888 }); if (k.unit) { x.font = `700 ${s}px ${FONT}`; const bw = x.measureText(k.big).width; text(x, k.unit, 110 + bw, 800, 100, { weight: 700, max: 880 - bw }); }
+    k.note.split('. ').forEach((l, i, a) => text(x, l + (i < a.length - 1 ? '.' : ''), 96, 910 + i * 62, 44, { max: 888 }));
+    if (k.bars) { const [v, l] = k.bars, top = Math.max(...v), bw = 888 / v.length; v.forEach((q, i) => { const bh = q / top * 460; x.fillStyle = q === top ? ink : soft; x.fillRect(96 + i * bw, 1620 - bh, bw - 14, bh); text(x, l[i][0], 96 + i * bw + (bw - 14) / 2, 1680, 36, { fill: ink, align: 'center', weight: q === top ? 700 : 400 }); }); }
+    if (k.weeks) for (let i = 0; i < k.weeks; i++) { x.beginPath(); x.arc(136 + (i % 10) * 90, 1240 + Math.floor(i / 10) * 96, 34, 0, 7); x.fill(); }
+    if (k.way) route(x, 190, 1080, 700, 640, 14, ink, 2);
+  }
+  $('#safe').textContent = k.way ? 'Your name, and the start and end of the route, are left out' : 'Your name is not on it';
+  cv.setAttribute('aria-label', `Picture: ${$('#body').innerText.replace(/\s+/g, ' ')}`);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button, [data-tap]'); if (!b) return; const d = b.dataset;
+  if (d.go) go(+d.go); if (d.tap && !moved) go(+d.tap); if (d.to) show(+d.to, true);
+  if (b.id === 'close') { shut(); $('#open').focus(); } if (b.id === 'open') { at = 0; frame(); $('#body').focus(); ui.settle($('#card')); } if (b.id === 'again') { show(0, true); $('#body').focus(); }
+  if (b.id === 'toshare') { paint(); ui.open('share', b); } if (b.id === 'save') savePicture($('#pic'), `2026-${CARDS[at].name}.png`); if (b.id === 'copy') copyPicture($('#pic'));
+});
+document.addEventListener('keydown', (e) => {
+  if ($('#share').open || !$('#card')) return;
+  if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'Home') show(0, true); else if (e.key === 'End') show(n - 1, true); else if (e.key === 'Escape') { shut(); $('#open').focus(); } else if (e.key === ' ' && !e.target.closest('button')) go(1); else return;
+  e.preventDefault();
+});
+let x0 = null, moved = false;
+document.addEventListener('pointerdown', (e) => { moved = false; x0 = e.target.closest('.card') && !e.target.closest('button') ? e.clientX : null; });
+document.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) { moved = true; go(dx < 0 ? 1 : -1); } });
+if (ui.state === 'closed') shut(); else frame();
+</script>
+</body>
+</html>

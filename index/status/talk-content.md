@@ -396,14 +396,14 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Export or archive a conversation `chat-export` | flow | 31 | mapped |  | 0 of 3 | Take a chat out as a file, for records or proof |
 | Contact card in a message `contact-message` | component | 31 | mapped |  | 0 of 0 | Pass on a person's details in the chat |
 | Draft or paid stamp `document-stamp` | element | 31 | built | `page-setup` | 2 of 2 | Say the state across the page |
-| Talk or session page `event-session-page` | page | 31 | mapped |  | 0 of 0 | Speaker, room, slides and questions of one talk |
+| Talk or session page `event-session-page` | page | 31 | built | `online-events` | 1 of 1 | Speaker, room, slides and questions of one talk |
 | Media controls outside the app `media-notification` | component | 31 | mapped |  | 0 of 3 | Play and pause from the lock screen or keys |
 | Skip intro, next and back `playback-skip` | component | 31 | mapped |  | 0 of 3 | Jump over what you do not need |
 | Make or edit a playlist `playlist-editor` | flow | 31 | built | `music-libraries` | 3 of 3 | Add, sort and share songs |
 | Figures of one post `post-insights` | component | 31 | mapped |  | 0 of 2 | How many saw, liked and passed it on |
 | Running header, page numbers and repeats `printed-page-parts` | component | 31 | built | `page-setup` | 2 of 3 | Keep long printed papers readable |
 | Reading or watching history `reading-history` | page | 31 | built | `back-and-history` | 1 of 4 | Go back to something seen before, or clear it |
-| Receive something shared from another app `receive-shared-item` | flow | 31 | mapped |  | 0 of 2 | Catch a link or picture sent into your app |
+| Receive something shared from another app `receive-shared-item` | flow | 31 | built | `save-from-the-web` | 2 of 2 | Catch a link or picture sent into your app |
 | Nobody answered yet `reply-reminder` | component | 31 | built | `reminders` | 1 of 3 | Bring back a message that got no answer |
 | Review with score box `review-article` | component | 31 | built | `comparisons` | 1 of 3 | The verdict of a tester in one box |
 | Read and sign a procedure `sop-read-sign` | flow | 31 | built | `staff-news` | 1 of 3 | Prove that a person read the current version |
@@ -416,7 +416,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Breakpoint bar of a builder `breakpoint-bar-of-a-builder` | component | 30 | mapped |  | 0 of 0 | Edit the look at each width |
 | Cut and share a clip `clip-maker` | flow | 30 | mapped |  | 0 of 2 | Take a short part out of a recording |
 | Password on a file `file-password` | component | 30 | mapped |  | 0 of 0 | Lock a document before sending it |
-| List style menu `list-style-menu` | component | 30 | mapped |  | 0 of 2 | Choose the bullet or numbering style of a list in a document |
+| List style menu `list-style-menu` | component | 30 | built | `paragraph-formatting` | 3 of 3 | Choose the bullet or numbering style of a list in a document |
 | Movable paywall line in the editor `paywall-break` | component | 30 | mapped |  | 0 of 3 | The writer drags a line in the text: free above it, paid below it |
 | Pictures step by step `pictures-step-by-step` | component | 30 | reviewed | `help-centres` | 1 of 1 | How to do something, picture by picture |
 | Posting rules check `posting-rules-check` | component | 30 | built | `support-and-safety-pages` | 1 of 5 | Warns while someone writes that a post breaks the rules of the place, before it is sent |
@@ -439,7 +439,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Fill the gap `gap-fill` | component | 29 | mapped |  | 0 of 3 | Complete a sentence |
 | Questions under a lesson `lesson-discussion` | component | 29 | built | `lesson-notes-and-questions` | 2 of 2 | Ask where you got stuck, see what others asked |
 | My notes beside a lesson `lesson-notes` | component | 29 | built | `lesson-notes-and-questions` | 4 of 4 | Write while you learn and find it by lesson |
-| Line and paragraph spacing menu `line-spacing-menu` | component | 29 | mapped |  | 0 of 2 | Sets the space between lines and around paragraphs of a document |
+| Line and paragraph spacing menu `line-spacing-menu` | component | 29 | built | `paragraph-formatting` | 3 of 3 | Sets the space between lines and around paragraphs of a document |
 | Music library `music-library` | screen | 29 | built | `music-libraries` | 3 of 3 | Albums, artists and songs you own or follow |
 | Share with somebody nearby `nearby-share` | flow | 29 | mapped |  | 0 of 3 | Hand a file or card to the person next to you |
 | Notice board `notice-board` | page | 29 | built | `site-sections` | 1 of 1 | Notices for a group |
@@ -447,7 +447,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Referral message `referral-invite-email` | page | 29 | mapped |  | 0 of 0 | Ask a friend to join with a gift for both |
 | Translator `translator` | screen | 29 | built | `translators` | 3 of 3 | Translate words, a talk or what the camera sees |
 | Picture quality menu `video-quality-menu` | component | 29 | built | `data-saver` | 1 of 2 | Choose sharper or saving data |
-| Save from the web `web-clipper` | component | 29 | mapped |  | 0 of 2 | Keep a page or part of it in your collection |
+| Save from the web `web-clipper` | component | 29 | built | `save-from-the-web` | 3 of 4 | Keep a page or part of it in your collection |
 | Accepted answer mark `accepted-answer-mark` | element | 28 | reviewed | `discussion-pages` | 1 of 3 | The asker marks the reply that solved it, and it moves to the top |
 | Licence picker for own work `content-licence-picker` | component | 28 | mapped |  | 0 of 3 | Says how others may use a photo, text or file that you publish |
 | External sender banner `external-sender-banner` | component | 28 | mapped |  | 0 of 0 | Warning on top of a mail from outside |
@@ -456,10 +456,10 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Live translation in a talk `live-translation-call` | component | 28 | built | `translators` | 4 of 4 | Two people speak, each in their own language |
 | Meeting recording with transcript and slides `meeting-recording-with-transcript-and-slides` | screen | 28 | built | `transcription` | 1 of 1 | Records screen, voice and pen, then writes it out |
 | Money sent in chat `money-in-chat` | component | 28 | mapped |  | 0 of 3 | Send or ask for a sum inside the talk |
-| Open a file from a web address `open-from-web-address` | component | 28 | mapped |  | 0 of 2 | Type an address and the program loads that file, without saving it by hand first |
-| Shareable result sticker `result-sticker` | element | 28 | mapped |  | 0 of 0 | Cut-out figures to lay over your own photo |
+| Open a file from a web address `open-from-web-address` | component | 28 | built | `save-from-the-web` | 1 of 2 | Type an address and the program loads that file, without saving it by hand first |
+| Shareable result sticker `result-sticker` | element | 28 | built | `year-in-review` | 1 of 1 | Cut-out figures to lay over your own photo |
 | Transcription settings and speaker names `transcription-settings-and-speaker-names` | component | 28 | built | `transcription` | 3 of 3 | Language spoken, and who said what, to correct |
-| Online event venue `virtual-event-lobby` | screen | 28 | mapped |  | 0 of 5 | Find sessions, stands and people of an online event |
+| Online event venue `virtual-event-lobby` | screen | 28 | built | `online-events` | 5 of 6 | Find sessions, stands and people of an online event |
 | Apology message `apology-email` | page | 27 | mapped |  | 0 of 0 | Own a mistake and say what happens now |
 | Look and contents of a book `book-reader-controls` | component | 27 | reviewed | `settings-pages-on-eink` | 0 of 2 | Letters, colours, chapters and time left |
 | Bookshelf `bookshelf` | screen | 27 | mapped |  | 0 of 6 | Your books by cover or list |

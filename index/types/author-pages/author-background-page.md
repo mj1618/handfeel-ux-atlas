@@ -76,3 +76,4 @@ One column: the four parts, contact, then the latest articles. The form is a she
 
 - [Author box](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/author-box.md) in Parts of an article: Picture, name, two sentences on why they know, and more from them, after the text.
 - [One-page profile with sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/one-page-profile-with-sections.md) in Public profile pages: Everything on one long page: about, work, services and reviews under each other.
+- Alternative to [Author website, new book first](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-pages/author-website.md) in Book and author pages: One page: the new book large, a monthly letter, all books, events, about and contact.

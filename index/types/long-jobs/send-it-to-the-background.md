@@ -90,3 +90,4 @@ The window is a dialog with two large buttons. The strip starts folded to one li
 - [Inline progress bar with count](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/count-in-place.md): A bar where you pressed the button, with "340 of 1,250" and the time left.
 - [Background upload queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/background-upload-queue.md) in File uploads: Uploads run in a small corner panel while you keep working on other pages.
 - [Progress toast](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/progress-toast.md) in Toasts and undo messages: One toast counts up while the job runs, then shows the result.
+- Alternative to [Render on another computer](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/render-on-another-computer.md) in Export in many sizes and formats: Choose who makes the film: this computer, the studio one, or a service, with time and price.

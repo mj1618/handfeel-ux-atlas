@@ -77,3 +77,4 @@ Microphone on top, parts below. Listening works with the screen locked.
 - [SBAR handover form](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs/sbar-handover-form.md): Four fixed parts: situation, background, assessment, recommendation. The next nurse says it back.
 - [Voice to form](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/speak-then-check.md) in Speaking instead of typing: Tell it once in your own words. The fields fill in, and you check them before saving.
 - [Voice input](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/talk-to-it.md) in Prompt boxes: Press Speak, see your words appear, fix the doubtful one, then send.
+- Alternative to [Clinical dictation by field name](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes/dictate-by-field.md) in Medical notes and discharge letters: Say “Examination” and it goes to that field; what you say next is written there.

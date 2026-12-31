@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price history chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ==== Shared by all options of this type ==== */
+[hidden] { display: none !important; }
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 824px; margin-inline: auto; padding: 32px; display: grid; gap: 28px; } .wrap > * { min-width: 0; }
+.item { display: flex; align-items: center; gap: 12px; } .item__pic { flex: none; width: 52px; height: 52px; padding: 7px; border-radius: var(--r-lg); background: var(--surface-2); color: var(--text); } .item__pic svg { display: block; width: 100%; height: 100%; }
+.item h1 { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-medium); } .item p { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.big { font-size: 40px; line-height: 46px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; text-wrap: balance; } .big + p { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.big + p b { color: var(--text); font-weight: var(--fw-strong); }
+.note { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 28px; gap: 24px; } .big { font-size: 32px; line-height: 38px; } .acts .ui-btn { flex: 1 1 auto; } }
+/* ==== This option ==== */
+.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; }
+.chart { position: relative; outline-offset: 6px; border-radius: var(--r-md); touch-action: pan-y; cursor: crosshair; } .chart svg { display: block; width: 100%; overflow: visible; }
+.chart .line { fill: none; stroke: var(--c1); stroke-width: 2.5; stroke-linejoin: round; } .chart .drop { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; } .chart .low { fill: var(--good); } .chart .now { fill: var(--c1); stroke: var(--surface); stroke-width: 2.5; }
+.chart text { font: 13px var(--font-ui); font-variant-numeric: tabular-nums; } .chart .lab { font-weight: 600; fill: var(--good); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; } .chart .tick, .chart .none { fill: var(--text-muted); } .chart .none { text-anchor: middle; } .chart .guide { stroke: var(--text); stroke-width: 1; } .chart .dot { fill: var(--text); stroke: var(--surface); stroke-width: 2; }
+.chart .ui-chart__tip { top: -14px; translate: -50% 0; white-space: nowrap; pointer-events: none; }
+.alert { padding-top: 24px; border-top: 1px solid var(--line); } .alert form { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; } .alert .ui-field { width: 200px; } .alert .ui-label { white-space: nowrap; } .alert .ui-help, .alert .ui-error { margin-top: 8px; } .set { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .set > .ui-icon { color: var(--good); } .set p { flex: 1 1 200px; }
+@media (max-width: 640px) { .top .ui-segment { width: 100%; } .top .ui-segment button { flex: 1; } .alert .ui-field { flex: 1 1 100%; width: 100%; } .alert form > .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="item"><span class="item__pic"></span><div><h1>Norda 4 wireless headphones</h1><p>New, black. Lowest price of 6 shops</p></div></header>
+<div class="top"><div><p class="big">$289</p><p id="versus"></p></div>
+<span class="ui-segment" role="group" aria-label="Show" id="range"><button aria-pressed="false" data-value="91">3 months</button><button aria-pressed="false" data-value="182">6 months</button><button aria-pressed="true" data-value="365">1 year</button></span></div>
+<div class="chart" id="chart" role="slider" tabindex="0" aria-label="Price history. Arrow keys go from change to change" aria-valuemin="0" aria-valuemax="365" aria-valuenow="365"><svg></svg><div class="ui-chart__tip" hidden></div></div>
+<section class="alert" aria-label="Price alert">
+<form id="form" novalidate><div class="ui-field"><label class="ui-label" for="goal">Email me at this price or less</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="goal" inputmode="decimal" value="279" aria-describedby="hint"></div></div><button class="ui-btn ui-btn--primary ui-btn--lg">Set price alert</button></form>
+<p class="ui-help" id="hint" aria-live="polite"></p>
+<div class="set" id="set" hidden><i data-ui-icon="check-circle"></i><p tabindex="-1" id="set-text"></p><button class="ui-btn ui-btn--sm" id="change">Change</button><button class="ui-btn ui-btn--sm ui-btn--ghost" id="off">Turn off</button></div>
+</section>
+<p class="note">Example shops and prices.</p>
+</main>
+<script>
+/* ==== Shared by all options of this type: one pair of headphones, new for a buyer and used for a seller ==== */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const D = ui.date, START = D.fromIso('2025-12-28'), LAST = 365;
+const dollars = (n) => '$' + n.toLocaleString('en-AU', Number.isInteger(n) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const dayOf = (iso) => Math.round((D.fromIso(iso) - START) / 864e5);
+const when = (n) => { const d = D.addDays(START, n); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()}`; };
+const span = (n) => n === 1 ? '1 day' : n < 14 ? `${n} days` : `${Math.round(n / 7)} weeks`;
+/* The lowest price of six shops, each from the day it began to apply. null: nobody sold it. */
+const CHANGES = [['2025-12-28', 369, 'Bexley Audio'], ['2026-01-19', 329, 'Town & Tone'], ['2026-02-16', 349, 'Bexley Audio'], ['2026-04-07', 319, 'Soundpost'], ['2026-04-20', 349, 'Bexley Audio'], ['2026-06-09', 299, 'Town & Tone'], ['2026-06-30', 349, 'Larkfield Home'], ['2026-08-17', 339, 'Soundpost'], ['2026-09-14', 329, 'Soundpost'], ['2026-10-12', 349, 'Bexley Audio'], ['2026-11-20', 279, 'Town & Tone'], ['2026-12-01', 329, 'Town & Tone'], ['2026-12-15', 309, 'Bexley Audio'], ['2026-12-26', 289, 'Soundpost']].map(([d, price, shop]) => ({ day: dayOf(d), price, shop }));
+const at = (list, n) => list.findLast((c) => c.day <= n);
+const daily = (list) => Array.from({ length: LAST - list[0].day + 1 }, (_, i) => at(list, list[0].day + i).price);
+/* Typical is the middle half of all days. */
+const facts = (list) => { const all = daily(list).filter(Boolean).sort((a, b) => a - b), q = (p) => all[Math.floor((all.length - 1) * p)]; return { low: all[0], high: all.at(-1), from: q(.25), to: q(.75), days: all.length }; };
+/* What the same headphones sold for, used. */
+const SOLD = [[159, 8, 2, 'Good, with case and cable'], [145, 4, 5, 'Good, small scratch on one side'], [172, 19, 9, 'Good, with case and box'], [150, 6, 12, 'Good, new ear pads'], [195, 38, 14, 'Very good, with everything'], [138, 3, 18, 'Good, no case'], [165, 14, 23, 'Good, with case'], [129, 2, 27, 'Good, no cable or case'], [160, 11, 33, 'Good, with case and cable'], [149, 5, 38, 'Good, with cable'], [179, 24, 45, 'Very good, with case'], [155, 9, 52, 'Good, with case']].map(([price, took, ago, text]) => ({ price, took, ago, text }));
+const middle = (list) => { const a = list.map((s) => s.price).sort((x, y) => x - y), h = a.length >> 1; return a.length % 2 ? a[h] : Math.round((a[h - 1] + a[h]) / 2); };
+/* Half of those that asked this price had sold after so many days. */
+const daysFor = (price) => Math.max(1, 2 * Math.exp((price - 129) * .0446));
+const about = (d) => d < 1.5 ? '1 day' : d < 11 ? `${Math.round(d)} days` : d < 60 ? `${Math.round(d / 7)} weeks` : 'more than 2 months';
+const HEADPHONES = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 25v-5a13 13 0 0 1 26 0v5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="4" y="22" width="9" height="14" rx="4.5" fill="currentColor"/><rect x="27" y="22" width="9" height="14" rx="4.5" fill="currentColor"/></svg>';
+$$('.item__pic').forEach((el) => { el.innerHTML = HEADPHONES; });
+const STATE = ui.state;
+
+/* ==== This option ==== */
+let list = CHANGES, range = 365, pick = null;
+if (STATE === 'new-product') list = CHANGES.slice(-2);
+if (STATE === 'not-sold-for-a-while') list = CHANGES.map((c) => c.day === dayOf('2026-08-17') ? { ...c, price: null } : c);
+const chart = $('#chart'), svg = $('svg', chart), tip = $('.ui-chart__tip', chart);
+let X = () => 0, first = 0;
+function draw() {
+  first = Math.max(list[0].day, LAST - range);
+  const W = chart.clientWidth, H = W < 560 ? 240 : 300, L = 44, R = 10, T = 34, B = 28;
+  const seen = [{ ...at(list, first), day: first }, ...list.filter((c) => c.day > first)], prices = seen.map((c) => c.price).filter(Boolean);
+  const lo = Math.floor((Math.min(...prices) - 15) / 25) * 25, hi = Math.ceil((Math.max(...prices) + 5) / 25) * 25, step = hi - lo > 100 ? 50 : 25;
+  X = (n) => L + (n - first) / (LAST - first) * (W - L - R); const Y = (p) => T + (hi - p) / (hi - lo) * (H - T - B);
+  let out = ''; for (let p = Math.ceil(lo / step) * step; p <= hi; p += step) out += `<line class="ui-chart__grid" x1="${L}" x2="${W - R}" y1="${Y(p)}" y2="${Y(p)}"/><text class="tick" x="${L - 8}" y="${Y(p) + 4}" text-anchor="end">${dollars(p)}</text>`;
+  const days = LAST - first, marks = [];
+  if (days < 40) marks.push(first, LAST); else for (let i = 0; i < 13; i++) { const d = new Date(2026, i, 1), n = Math.round((d - START) / 864e5); if (n >= first && n <= LAST) marks.push(n); }
+  const every = Math.ceil(marks.length / (W < 560 ? 4 : 12));
+  marks.forEach((n, i) => { if (i % every) return; const d = D.addDays(START, n); out += `<text class="tick" x="${X(n)}" y="${H - 6}" text-anchor="${days < 40 ? (i ? 'end' : 'start') : 'middle'}">${days < 40 ? when(n) : D.MONTHS[d.getMonth()].slice(0, 3)}</text>`; });
+  let path = ''; seen.forEach((c, i) => { const end = seen[i + 1]?.day ?? LAST; if (c.price == null) { out += `<text class="none" x="${(X(c.day) + X(end)) / 2}" y="${Y((lo + hi) / 2)}">Not sold</text>`; return; } path += `${i && seen[i - 1].price != null ? 'L' : 'M'}${X(c.day)} ${Y(c.price)}H${X(end)}`; });
+  const min = Math.min(...prices), low = seen.findLast((c) => c.price === min), lx = X(low.day), text = `Lowest ${dollars(min)}, ${when(low.day)}`, right = lx > W * .6;
+  out += `<path class="line" d="${path}"/>`;
+  const now = list.at(-1).price; if (min < now) out += `<circle class="low" cx="${lx}" cy="${Y(min)}" r="6"/><text class="lab" x="${right ? lx - 14 : lx + 14}" y="${Y(min) + 5}" text-anchor="${right ? 'end' : 'start'}">${text}</text>`;
+  out += `<circle class="now" cx="${X(LAST)}" cy="${Y(now)}" r="6"/>`;
+  if (pick != null) { const c = at(list, pick), x = X(pick); out += `<line class="guide" x1="${x}" x2="${x}" y1="${T}" y2="${H - B}"/>${c.price ? `<circle class="dot" cx="${x}" cy="${Y(c.price)}" r="5"/>` : ''}`; }
+  svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = out;
+  const name = { 91: '3 months', 182: '6 months', 365: '12 months' }[range];
+  $('#versus').innerHTML = STATE === 'new-product' ? `First seen on ${when(list[0].day)}. Too new to compare.` : now === min ? `The lowest price in ${name}` : `<b>${dollars(now - min)} above</b> the lowest price in ${name}`;
+}
+function show(n, viaKey) {
+  pick = n == null ? null : Math.max(first, Math.min(LAST, n)); draw(); tip.hidden = pick == null; if (pick == null) return;
+  const c = at(list, pick); tip.innerHTML = `<b>${c.price ? dollars(c.price) : 'Not sold'}</b><span>${pick === LAST ? 'Today' : when(pick)}${c.price ? ', ' + ui.escape(c.shop) : ''}</span>`;
+  const half = tip.offsetWidth / 2; tip.style.left = Math.max(half, Math.min(chart.clientWidth - half, X(pick))) + 'px';
+  chart.setAttribute('aria-valuenow', pick); chart.setAttribute('aria-valuetext', `${when(pick)}: ${c.price ? dollars(c.price) + ' at ' + c.shop : 'not sold'}`);
+}
+const point = (e) => { const x = e.clientX - chart.getBoundingClientRect().left; show(Math.round(first + (x - 44) / (chart.clientWidth - 54) * (LAST - first))); };
+chart.addEventListener('pointermove', point); chart.addEventListener('pointerdown', point); chart.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') show(null); });
+chart.addEventListener('blur', () => show(null));
+chart.addEventListener('keydown', (e) => {
+  const stops = [first, ...list.map((c) => c.day).filter((d) => d > first), LAST], n = pick ?? LAST + 1;
+  const to = { ArrowLeft: stops.findLast((d) => d < n) ?? first, ArrowRight: stops.find((d) => d > n) ?? LAST, Home: first, End: LAST }[e.key];
+  if (to != null) { e.preventDefault(); show(to, true); } if (e.key === 'Escape') show(null);
+});
+$('#range').addEventListener('ui:change', (e) => { range = +e.detail.value; show(null); });
+new ResizeObserver(draw).observe(chart);
+/* Price alert */
+const goal = $('#goal'), hint = $('#hint'), now = list.at(-1).price, read = () => parseFloat(goal.value.replace(/[^\d.]/g, ''));
+function help(bad) {
+  const v = read(), n = daily(list).filter((p) => p && p <= v).length; hint.className = bad ? 'ui-error' : 'ui-help'; goal.toggleAttribute('aria-invalid', false); if (bad) goal.setAttribute('aria-invalid', 'true');
+  hint.textContent = !(v > 0) ? (bad ? 'Enter an amount, such as 279' : '') : v >= now ? `It costs ${dollars(now)} today. Enter less than that.` : n ? `It cost ${dollars(v)} or less on ${n} of the last ${daily(list).length} days.` : `It has not been that low in the last ${daily(list).length} days.`;
+}
+goal.addEventListener('input', () => help()); help();
+function setAlert(focus) { $('#form').hidden = hint.hidden = true; $('#set').hidden = false; $('#set-text').innerHTML = `<b>Alert set for ${dollars(read())} or less.</b> We email you once, when it gets there.`; if (focus) $('#set-text').focus(); }
+const back = () => { $('#form').hidden = hint.hidden = false; $('#set').hidden = true; goal.focus(); };
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); const v = read(); if (!(v > 0) || v >= now) { help(true); goal.focus(); return; } setAlert(true); });
+$('#change').onclick = back; $('#off').onclick = () => { back(); ui.toast('Price alert turned off'); };
+if (STATE === 'new-product') $('#range').hidden = true;
+if (STATE === 'alert-set') setAlert();
+</script>
+</body>
+</html>

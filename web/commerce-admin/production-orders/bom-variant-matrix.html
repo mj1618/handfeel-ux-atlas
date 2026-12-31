@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parts by version (BOM matrix)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } dd { margin: 0; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: 32px 32px 48px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 4px; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 40px; gap: 20px; } .head h1 { font-size: 22px; } }
+/* The lamp. Its colours are mixed from the theme. */
+.lamp { --ink: light-dark(var(--text), var(--bg)); --paper: light-dark(var(--surface), var(--text)); --kk: color-mix(in oklab, var(--ink) 84%, var(--paper)); --ss: color-mix(in oklab, var(--ink) 34%, var(--paper)); --bb: color-mix(in oklab, var(--c4) 80%, var(--paper)); --ff: color-mix(in oklab, var(--good) 62%, var(--ink)); display: block; overflow: visible; }
+.lamp .k { fill: var(--kk); } .lamp .s { fill: var(--ss); } .lamp .b { fill: var(--bb); } .lamp .f { fill: var(--ff); } .lamp .k.top { fill: color-mix(in oklab, var(--kk) 76%, var(--paper)); } .lamp .s.top { fill: color-mix(in oklab, var(--ss) 58%, var(--paper)); } .lamp .b.top { fill: color-mix(in oklab, var(--bb) 66%, var(--paper)); } .lamp .f.top { fill: color-mix(in oklab, var(--ff) 80%, var(--paper)); }
+.lamp .hi { fill: var(--paper); fill-opacity: .2; } .lamp .glass path { fill: color-mix(in oklab, var(--c4) 22%, var(--paper)); stroke: var(--ss); stroke-width: 1.6; } .lamp .glass .fil { fill: none; stroke: var(--bb); } .lamp .cord { fill: none; stroke: var(--kk); stroke-width: 6; stroke-linecap: round; }
+.scr { overflow-x: auto; margin-inline: -8px; padding-inline: 8px; } .t { border-collapse: separate; border-spacing: 0; width: 100%; } .t th, .t td { border-bottom: 1px solid var(--line); padding: 0; text-align: left; height: 40px; } .t thead th { vertical-align: bottom; padding: 0 8px 10px; border-bottom-color: var(--line-press); font-weight: var(--fw-strong); min-width: 108px; } .t thead th:not(:first-child) { text-align: right; } .t .pn { position: sticky; left: 0; z-index: 1; background: var(--surface); width: 40%; min-width: 260px; padding: 6px 12px 6px 0; font-weight: var(--fw-regular); } .t .pn small { color: var(--text-muted); margin-left: 8px; font-size: var(--fs-13); }
+.t input { width: 100%; height: 40px; border: 0; background: none; color: inherit; font: inherit; font-variant-numeric: tabular-nums; text-align: right; padding: 0 8px; border-radius: 0; } .t input::placeholder { color: var(--text-muted); } .t input:hover { box-shadow: inset 0 0 0 1px var(--line-press); } .t input:focus { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--surface); }
+.t tr.df td input:not(:placeholder-shown) { font-weight: var(--fw-strong); background: var(--wash-accent); } .t tr.df .pn { font-weight: var(--fw-strong); } .t td.ed input { box-shadow: inset 0 -2px 0 var(--accent); } .t tfoot th, .t tfoot td { border: 0; padding: 12px 8px 0; font-weight: var(--fw-strong); text-align: right; font-variant-numeric: tabular-nums; } .t tfoot .pn { padding-left: 0; text-align: left; } .t tfoot small { display: block; font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); }
+.key { display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--line-press); vertical-align: -2px; margin-right: 6px; } .bar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+@media (max-width: 640px) { .t .pn { min-width: 138px; width: 138px; font-size: var(--fs-13); } .t .pn small { display: block; margin: 0; } .t thead th { min-width: 78px; font-size: var(--fs-13); } .t input { height: 48px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><div><h1>Desk lamp: parts by version</h1><p id="lead"></p></div><button class="ui-btn ui-btn--primary" data-ui-dialog="nv"><i data-ui-icon="plus"></i>Add a version</button></header>
+<div class="bar"><span class="ui-segment" role="group" aria-label="Show" id="seg"><button data-value="all" aria-pressed="true">All parts</button><button data-value="diff" aria-pressed="false">Only differences</button></span><span class="ui-small ui-muted"><span class="key"></span>Not the same in every version</span></div>
+<div class="scr" tabindex="-1"><table class="t" id="t"><thead id="h"></thead><tbody id="b"></tbody><tfoot id="f"></tfoot></table></div>
+<div class="ui-savebar" id="bar" hidden><p id="bp"></p><button class="ui-btn" id="no">Discard</button><button class="ui-btn ui-btn--primary" id="yes">Save changes</button></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="nv"><form method="dialog" id="nf"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add a version</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="nn">Name</label><input class="ui-input" id="nn" placeholder="Green" autofocus autocomplete="off"><p class="ui-error" id="ne" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="nc">Start with the parts of</label><span class="ui-select"><select id="nc"></select></span><p class="ui-help">Then change only what is different.</p></div></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add version</button></div></form></dialog>
+<script>
+/* ==== One lamp and its parts, the same in every option. ==== */
+const PARTS = {
+  shade: ['Shade, black', 'SH-210-B', 62, 6.4, 'Norrland Metal'], bulb: ['LED bulb, 8 W', 'EL-308', 95, 2.9, 'Voltis Electric'], socket: ['Lamp socket, E27', 'EL-027', 140, 1.85, 'Voltis Electric'],
+  tube: ['Steel tube, 300 mm', 'TB-300', 96, 2.2, 'Norrland Metal'], joint: ['Joint with wing nut', 'JT-018', 104, 3.1, 'Norrland Metal'],
+  plate: ['Base plate, black', 'BP-180-B', 51, 4.75, 'Norrland Metal'], weight: ['Weight, 1.2 kg', 'WT-120', 28, 3.3, 'Norrland Metal'], felt: ['Felt pad, 180 mm', 'FP-180', 220, .35, 'Brandt Fixings'],
+  screw: ['Screw, M4 × 10', 'FX-410', 310, .04, 'Brandt Fixings'], cable: ['Power cable with switch, 2 m', 'EL-200', 57, 3.6, 'Voltis Electric'], box: ['Box with inserts', 'PK-450', 64, 1.45, 'Karton & Co'],
+};
+const part = (id) => ({ id, name: PARTS[id][0], sku: PARTS[id][1], stock: PARTS[id][2], cost: PARTS[id][3], from: PARTS[id][4] });
+const GROUPS = [
+  { id: 'head', name: 'Lamp head', qty: 1, kids: [['shade', 1], ['bulb', 1], ['socket', 1], ['screw', 2]] },
+  { id: 'arm', name: 'Arm section', qty: 2, kids: [['tube', 1], ['joint', 1], ['screw', 2]] },
+  { id: 'base', name: 'Base', qty: 1, kids: [['plate', 1], ['weight', 1], ['felt', 1], ['screw', 3]] },
+];
+const LOOSE = [['cable', 1], ['box', 1]];
+const PER = {}; GROUPS.forEach((g) => g.kids.forEach(([id, q]) => { PER[id] = (PER[id] || 0) + q * g.qty; })); LOOSE.forEach(([id, q]) => { PER[id] = (PER[id] || 0) + q; });
+const $ = (id) => document.getElementById(id), num = (n) => n.toLocaleString('en-AU'), day = (iso) => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`; };
+const X = { shadew: ['Shade, white', 'SH-210-W', 6.4], shadeb: ['Shade, brass', 'SH-210-M', 9.8], platew: ['Base plate, white', 'BP-180-W', 4.75], clamp: ['Table clamp', 'CL-060', 5.9] };
+const inf = (id) => X[id] ? { name: X[id][0], sku: X[id][1], cost: X[id][2] } : part(id);
+const ROWS = ['shade', 'shadew', 'shadeb', 'bulb', 'socket', 'tube', 'joint', 'plate', 'platew', 'clamp', 'weight', 'felt', 'screw', 'cable', 'box'];
+const same = { bulb: 1, socket: 1, tube: 2, joint: 2, cable: 1, box: 1 }, foot = { weight: 1, felt: 1, screw: 9 };
+const first = () => [{ name: 'Black', q: { ...same, ...foot, shade: 1, plate: 1 } }, { name: 'White', q: { ...same, ...foot, shadew: 1, platew: 1 } }, { name: 'Brass', q: { ...same, ...foot, shadeb: 1, plate: 1 } }, { name: 'Black with clamp', q: { ...same, shade: 1, clamp: 1, screw: 8 } }];
+let ver = first(), was = first(), only = false;
+const differs = (id) => new Set(ver.map((v) => v.q[id] || 0)).size > 1, edited = (id, i) => !was[i] || (was[i].q[id] || 0) !== (ver[i].q[id] || 0);
+function draw() {
+  $('h').innerHTML = `<tr><th class="pn" scope="col">Part</th>${ver.map((v) => `<th scope="col">${ui.escape(v.name)}</th>`).join('')}</tr>`;
+  $('b').innerHTML = ROWS.map((id) => { const p = inf(id); return `<tr data-id="${id}"><th class="pn" scope="row">${ui.escape(p.name)}<small>${p.sku}</small></th>${ver.map((v, i) => `<td data-i="${i}"><input inputmode="decimal" placeholder="–" value="${v.q[id] || ''}" aria-label="${ui.escape(p.name)} in ${ui.escape(v.name)}"></td>`).join('')}</tr>`; }).join(''); marks(); }
+function marks() {
+  let hid = 0; [...$('b').rows].forEach((r) => { const id = r.dataset.id, d = differs(id); r.classList.toggle('df', d); r.hidden = only && !d; if (!d) hid++; [...r.querySelectorAll('td')].forEach((c) => c.classList.toggle('ed', edited(id, +c.dataset.i))); });
+  const cost = (v) => ROWS.reduce((s, id) => s + (v.q[id] || 0) * inf(id).cost, 0), base = cost(ver[0]);
+  $('f').innerHTML = `<tr><th class="pn" scope="row">Parts for one lamp</th>${ver.map((v, i) => { const d = cost(v) - base; return `<td>${ui.money(cost(v))}<small>${i ? Math.abs(d) < .005 ? 'the same' : `${d > 0 ? '+' : '−'}${ui.money(Math.abs(d), '')}` : '&nbsp;'}</small></td>`; }).join('')}</tr>`;
+  $('lead').textContent = `${ver.length} versions share ${hid} of ${ROWS.length} parts`;
+  const n = ver.reduce((s, v, i) => s + ROWS.filter((id) => edited(id, i)).length, 0), nw = ver.length - was.length; $('bar').hidden = !n; $('bp').textContent = nw ? `${ver.at(-1).name} is new and not saved yet` : `${n} ${n === 1 ? 'quantity' : 'quantities'} changed`;
+}
+$('b').addEventListener('change', (e) => { const id = e.target.closest('tr').dataset.id, i = +e.target.parentElement.dataset.i, raw = e.target.value.trim().replace(',', '.'), v = raw === '' ? 0 : Number(raw); if (!(v >= 0)) { ui.write(e.target, String(ver[i].q[id] || '')); return ui.toast('Type a number, or leave it empty when the part is not used', { kind: 'warn' }); } ver[i].q[id] = v; if (String(v || '') !== e.target.value) ui.write(e.target, String(v || '')); const keep = only; if (keep && !differs(id)) { marks(); e.target.closest('tr').hidden = false; } else marks(); });
+$('b').addEventListener('focusin', (e) => e.target.select?.());
+$('b').addEventListener('keydown', (e) => { const i = e.target, td = i.parentElement, tr = td.parentElement, step = (r, d) => { do r = d > 0 ? r.nextElementSibling : r.previousElementSibling; while (r?.hidden); return r; }; let to; const all = i.selectionStart === 0 && i.selectionEnd === i.value.length;
+  if (e.key === 'ArrowDown' || e.key === 'Enter' && !e.shiftKey) to = step(tr, 1)?.cells[td.cellIndex]; else if (e.key === 'ArrowUp' || e.key === 'Enter') to = step(tr, -1)?.cells[td.cellIndex]; else if (e.key === 'ArrowRight' && (all || i.selectionStart === i.value.length)) to = td.nextElementSibling; else if (e.key === 'ArrowLeft' && (all || i.selectionEnd === 0)) to = td.previousElementSibling; else if (e.key === 'Escape') { i.value = ver[+td.dataset.i].q[tr.dataset.id] || ''; i.select(); return; } else return;
+  e.preventDefault(); const f = to?.querySelector('input'); if (f) f.focus(); else if (e.key === 'Enter') { i.blur(); i.focus(); } });
+$('seg').addEventListener('ui:change', (e) => { only = e.detail.value === 'diff'; marks(); });
+$('nv').addEventListener('ui:open', () => { $('nc').innerHTML = ver.map((v, i) => `<option value="${i}">${ui.escape(v.name)}</option>`).join(''); $('nn').value = ''; $('ne').hidden = true; $('nn').removeAttribute('aria-invalid'); });
+$('nf').addEventListener('submit', (e) => { const n = $('nn').value.trim(), twin = ver.some((v) => v.name.toLowerCase() === n.toLowerCase()); if (!n || twin) { e.preventDefault(); $('ne').hidden = false; $('ne').lastElementChild.textContent = n ? `There is already a version called ${n}` : 'Give the version a name'; $('nn').setAttribute('aria-invalid', 'true'); $('nn').focus(); return; } ver.push({ name: n, q: { ...ver[+$('nc').value].q } }); draw(); setTimeout(() => { const c = $('b').rows[0].cells[ver.length].querySelector('input'); c.focus(); c.scrollIntoView({ inline: 'end', block: 'nearest' }); }, 60); });
+$('no').onclick = () => { ver = was.map((v) => ({ name: v.name, q: { ...v.q } })); draw(); }; $('yes').onclick = () => { was = ver.map((v) => ({ name: v.name, q: { ...v.q } })); marks(); ui.toast('Saved. New production orders use it.', { kind: 'good' }); };
+if (ui.state === 'changed') ver[2].q.weight = 2; if (ui.state === 'new-version') ver.push({ name: 'Green', q: { ...ver[0].q } }); if (ui.state === 'differences') { only = true; $('seg').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'diff')); } draw();
+</script>
+</body>
+</html>

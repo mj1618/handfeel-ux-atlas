@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clip part of a page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the other program: a window drawn with quiet parts, so what is ours stands out */
+  body { background: var(--bg); }
+  .stage { padding: var(--sp-6); }
+  .win { position: relative; display: flex; flex-direction: column; max-width: 1080px; height: 712px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .win__bar { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-4); background: var(--surface-2); border-bottom: 1px solid var(--line); min-width: 0; }
+  .win__bar .ui-icon { color: var(--text-muted); flex: none; }
+  .win__addr { flex: 1; min-width: 0; padding: 6px var(--sp-3); border-radius: 99px; background: var(--surface); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .win__page { flex: 1; min-height: 0; overflow: auto; }
+  @media (max-width: 640px) { .stage { padding: 0; } .win { height: 100dvh; min-height: 560px; border: 0; border-radius: 0; } .win__bar { padding-inline: var(--sp-3); } .win__bar > .only-wide { display: none; } }
+  .split { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 320px; }
+  .shop { padding: var(--sp-5) var(--sp-6) var(--sp-8); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); align-content: start; }
+  .part { position: relative; border-radius: var(--r-md); padding: var(--sp-3); min-width: 0; }
+  .part.is-wide { grid-column: 1 / -1; }
+  .part > h1, .part > h2, .part > p, .part > ul { margin: 0; } .part h1 { font-size: var(--fs-20); line-height: 28px; } .part h2 { font-size: var(--fs-14); line-height: 20px; margin-bottom: var(--sp-2); }
+  .part--menu { color: var(--text-muted); font-size: var(--fs-13); } .part--ad { background: var(--surface-2); }
+  .part--pic > div { background: var(--surface-2); border-radius: var(--r-md); aspect-ratio: 5 / 3; display: grid; place-items: center; } .part--pic svg { width: 60%; }
+  .pick { position: absolute; inset: 0; width: 100%; border: 1.5px dashed transparent; border-radius: inherit; background: none; padding: 0; cursor: pointer; }
+  .pick:hover { border-color: var(--line-field); background: color-mix(in oklab, var(--accent) 6%, transparent); }
+  .pick[aria-pressed="true"] { border: 2px solid var(--accent); background: color-mix(in oklab, var(--accent) 7%, transparent); }
+  .pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pick .ui-icon { position: absolute; top: -10px; right: -10px; width: 16px; height: 16px; padding: 3px; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: none; }
+  .pick[aria-pressed="true"] .ui-icon { display: block; }
+  .side { border-left: 1px solid var(--line); padding: var(--sp-5); overflow: auto; display: flex; flex-direction: column; gap: var(--sp-5); }
+  .side h2 { margin: 0; } .side .ui-choice { padding-block: 6px; }
+  .got { margin: 0; } .got b { font-size: var(--fs-16); }
+  .note > * + * { margin-top: var(--sp-4); } .note .pick { display: none; } .note .part { padding: 0; }
+  @media (max-width: 760px) { .split { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; } .split > .win__page { padding-bottom: var(--sp-2); }
+    .shop { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .side { border-left: 0; border-top: 1px solid var(--line); gap: var(--sp-3); padding: var(--sp-3) var(--sp-4) var(--sp-4); overflow: visible; box-shadow: var(--shadow); }
+    .side h2 { display: none; } #modes { display: grid; grid-template-columns: 1fr 1fr; } #modes legend { display: none; } #modes .ui-choice { padding-block: 0; } }
+  :is(h1, h2, h3)[tabindex="-1"]:focus { outline: none; }  /* focus is only moved here so it is read out */
+</style>
+</head>
+<body>
+<main class="stage"><div class="win">
+  <div class="win__bar"><i class="only-wide" data-ui-icon="arrow-left"></i><i class="only-wide" data-ui-icon="refresh"></i><span class="win__addr ui-truncate">northlane.example/desks/sit-stand-160</span><button class="ui-btn" id="clipbtn" aria-pressed="true"><i data-ui-icon="scissors"></i>Clip</button></div>
+  <div class="split" id="split">
+    <div class="win__page" tabindex="0" role="region" aria-label="The page">
+      <div class="shop" id="shop">
+        <div class="part part--menu is-wide" data-name="Menu of the shop">Northlane &nbsp; Desks &nbsp; Chairs &nbsp; Storage &nbsp; Basket (0)</div>
+        <div class="part part--pic" data-name="Picture of the desk" data-main><div><svg viewBox="0 0 160 110" role="img" aria-label="Sit-stand desk" fill="none" stroke="var(--text-muted)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 42h136v8H12zM34 50v48M126 50v48M22 100h24M114 100h24"/><path d="M58 42V14h44v28M80 42v-6" stroke-width="3"/></svg></div></div>
+        <div class="part" data-name="Name and price" data-main><h1>Sit-stand desk, 160 cm</h1><p>$780.00, delivered in 5 days</p></div>
+        <div class="part" data-name="Measurements" data-main><h2>Measurements</h2><dl class="ui-dl"><dt>Width</dt><dd>160 cm</dd><dt>Depth</dt><dd>80 cm</dd><dt>Height</dt><dd>62 to 127 cm</dd><dt>Carries</dt><dd>120 kg</dd></dl></div>
+        <div class="part" data-name="Description" data-main><h2>Description</h2><p>Two motors lift the desk in twelve seconds. It remembers four heights. The top comes in oak, white or walnut, and the legs in black or white.</p></div>
+        <div class="part part--ad is-wide" data-name="Newsletter box"><h2>10% off your first order</h2><p>Leave your email and get our newsletter.</p></div>
+      </div></div>
+    <aside class="side" aria-label="Clip this page">
+      <h2 class="ui-title" id="side-t" tabindex="-1">Clip this page</h2>
+      <div class="ui-alert ui-alert--warn" id="blocked" hidden><div class="ui-alert__body"><p class="ui-alert__title">This page cannot be read</p><p>It is a protected document. You can save the link.</p></div></div>
+      <fieldset class="ui-choices" id="modes"><legend>Keep</legend>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="m" value="parts" checked><span>Parts I choose</span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="m" value="article"><span>Article only</span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="m" value="whole"><span>Whole page</span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="m" value="link"><span>Only the link</span></label></fieldset>
+      <p class="got" aria-live="polite"><b id="n"></b><br><span class="ui-small ui-muted" id="which"></span></p>
+      <div class="ui-field"><label class="ui-label" for="coll">Collection</label><span class="ui-select"><select id="coll"><option>Office move</option><option>Suppliers</option><option>Reading for the team</option></select></span></div>
+      <div><button class="ui-btn ui-btn--primary ui-btn--block" id="save">Save clip</button><p class="ui-error" id="none" role="alert" hidden><i data-ui-icon="alert sm"></i><span>Press a part of the page first</span></p></div>
+    </aside></div>
+</div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="saved" aria-labelledby="saved-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="saved-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body note"><p class="ui-small ui-muted" style="margin:0">From northlane.example/desks/sit-stand-160, 28 December 2026</p><div id="note" class="ui-stack"></div></div><div class="ui-dialog__foot"><button class="ui-btn" id="undo">Undo</button><button class="ui-btn ui-btn--primary" data-ui-close autofocus>Done</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), parts = [...document.querySelectorAll('.part')], modes = [...document.querySelectorAll('[name=m]')];
+const FIRST = ['Picture of the desk', 'Name and price', 'Measurements'];
+parts.forEach((p) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pick'; b.setAttribute('aria-label', p.dataset.name); b.setAttribute('aria-pressed', 'false'); b.innerHTML = ui.icon('check', 'sm'); p.append(b);
+  b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; const m = modes.find((x) => x.checked).value; if (m === 'link') parts.forEach((q) => set(q, false)); set(p, on); choose('parts'); tell(); }; });
+const set = (p, on) => p.querySelector('.pick').setAttribute('aria-pressed', on), isOn = (p) => p.querySelector('.pick').getAttribute('aria-pressed') === 'true';
+const choose = (m) => { modes.find((x) => x.value === m).checked = true; };
+let chosen = FIRST;                               // what was picked by hand survives a look at the other ways
+function mode(m) { choose(m); parts.forEach((p) => set(p, m === 'whole' || (m === 'article' && 'main' in p.dataset) || (m === 'parts' && chosen.includes(p.dataset.name)))); tell(); }
+function tell() {
+  const on = parts.filter(isOn), m = modes.find((x) => x.checked).value; if (m === 'parts') chosen = on.map((p) => p.dataset.name);
+  $('n').textContent = m === 'link' ? 'The link' : m === 'whole' ? 'The page as it looks' : on.length === 1 ? '1 part' : on.length ? on.length + ' parts' : 'Nothing chosen yet';
+  $('which').textContent = m === 'link' ? 'Title and address, no text' : m === 'article' ? 'Without the menu and the newsletter box' : m === 'whole' ? 'With menu and newsletter box' : on.length ? on.map((p) => p.dataset.name).join(', ') : 'Press a part of the page';
+  if (on.length || m === 'link') $('none').hidden = true;
+}
+modes.forEach((r) => { r.onchange = () => mode(r.value); });
+function save() {
+  const on = parts.filter(isOn), link = modes.find((x) => x.checked).value === 'link'; if (!on.length && !link) { $('none').hidden = false; return; }
+  $('saved-t').textContent = 'Saved to ' + $('coll').value; $('note').innerHTML = link ? '<p class="ui-strong">Sit-stand desk, 160 cm</p>' : ''; on.forEach((p) => $('note').append(p.cloneNode(true)));
+  ui.open('saved', $('save'));
+}
+$('save').onclick = save;
+$('undo').onclick = () => { ui.close('saved'); ui.toast('Clip taken back'); };
+$('clipbtn').onclick = () => { const off = $('clipbtn').getAttribute('aria-pressed') === 'true'; $('clipbtn').setAttribute('aria-pressed', !off); document.querySelector('.side').hidden = off; $('split').style.gridTemplateColumns = off ? 'minmax(0, 1fr)' : ''; document.querySelectorAll('.pick').forEach((b) => { b.hidden = off; }); };
+document.addEventListener('ui:state', () => {
+  const s = ui.state, no = s === 'blocked'; if ($('saved').open) ui.close('saved'); $('blocked').hidden = !no; modes.forEach((r) => { r.disabled = no && r.value !== 'link'; }); document.querySelectorAll('.pick').forEach((b) => { b.disabled = no; });
+  chosen = s === 'nothing-chosen' ? [] : FIRST; mode(no ? 'link' : s === 'article' ? 'article' : 'parts'); if (s === 'saved') setTimeout(save);
+});
+</script>
+</body>
+</html>

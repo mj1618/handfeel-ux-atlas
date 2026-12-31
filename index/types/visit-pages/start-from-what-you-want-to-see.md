@@ -83,3 +83,4 @@ Pictures in two columns, your visit below them. A bar at the bottom counts what 
 - [Visitor route by time available](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/visitor-route.md): Say how much time you have and get a numbered route on the floor plan.
 - [Open today, with a day picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/today-first-visit-page.md): The headline says "Open today until 5:00 pm". Press another day and the whole page changes.
 - [Visitor information page](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/visitor-information-page.md): Hours, price and address on top, then every question people ask, each with a short answer.
+- Alternative to [Game world map first](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites/game-world-map-first.md) in Band and video game websites: A map of the game fills the screen. Press a place to see it and what you do there.

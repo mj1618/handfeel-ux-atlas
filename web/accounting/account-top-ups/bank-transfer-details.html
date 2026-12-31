@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top up by bank transfer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 920px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) 72px; box-sizing: border-box; }
+main > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; margin-top: var(--sp-6); }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.big { font-size: 44px; line-height: 52px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.say { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.warn { color: var(--warn); } .bad { color: var(--bad); }
+.foot { margin-top: var(--sp-8); }
+.done { display: grid; gap: var(--sp-3); justify-items: start; max-width: 520px; } .done > .ui-icon { width: 32px; height: 32px; color: var(--good); }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) 72px; } .two { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.rows { border-top: 1px solid var(--line); } .rows > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } .rows dt { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .rows dd { grid-column: 1; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .rows .ui-btn { grid-column: 2; grid-row: 1 / 3; }
+.two { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main><div class="ui-spread"><div><h1 class="h1">Add money by bank transfer</h1><p class="quiet" id="bal"></p></div></div>
+  <div class="two"><section><dl class="rows">
+      <div><dt>Account name</dt><dd id="v1">Imogen Kessler</dd><button class="ui-btn" data-ui-copy="#v1" aria-label="Copy account name">Copy</button></div>
+      <div><dt>BSB</dt><dd id="v2">999-117</dd><button class="ui-btn" data-ui-copy="#v2" aria-label="Copy BSB">Copy</button></div>
+      <div><dt>Account number</dt><dd id="v3">4082 7719</dd><button class="ui-btn" data-ui-copy="#v3" aria-label="Copy account number">Copy</button></div>
+      <div><dt>Reference</dt><dd id="v4">KESSLER 208</dd><button class="ui-btn" data-ui-copy="#v4" aria-label="Copy reference">Copy</button></div></dl>
+    <p style="margin-top:16px"><button class="ui-btn ui-btn--primary" id="all"><i data-ui-icon="copy"></i>Copy all four</button></p></section>
+  <section id="side" aria-live="polite"></section></div></main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), M = ui.money, D = ui.date, st = ui.state;
+const M0 = (n) => M(n).replace('.00', ''), cents = (n) => Math.round(n * 100) / 100;
+const amount = (t) => { const s = String(t).replace(/[$,\s]/g, ''); return /^\d+(\.\d{1,2})?$/.test(s) ? Number(s) : null; };
+const day = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+/* words change only when they are different: a button redrawn between press and release loses its click */
+const put = (id, t) => { const e = $(id); if (e.textContent !== t) e.textContent = t; };
+const fault = (id, t) => { $(`${id}-e`).hidden = !t; $(`${id}-e`).textContent = t || ''; if (t) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid'); return !t; };
+/* the two accounts */
+const BALANCE = 12.4, CARD = { owed: 1240, min: 37.2, rate: .199, due: D.fromIso('2027-01-14'), bank: 2418.6 };
+/* what is left grows by a twelfth of the yearly rate each month; the smallest payment is 3 percent, at least $25 */
+function payoff(pay, falling) { let left = CARD.owed, months = 0, cost = 0; while (left > .005 && months < 600) { if (months) { const i = left * CARD.rate / 12; left += i; cost += i; } left -= Math.min(left, falling ? Math.max(25, left * .03) : pay); months++; } return { months, cost: cents(cost) }; }
+const long = (m) => { if (m < 24) return `${m} month${m === 1 ? '' : 's'}`; const y = Math.round(m / 12); return `about ${y} years`; };
+const nextInterest = (pay) => cents(Math.max(0, CARD.owed - pay) * CARD.rate / 12);
+/* ---- this option ---- */
+const ALLTEXT = 'Account name: Imogen Kessler\nBSB: 999-117\nAccount number: 4082 7719\nReference: KESSLER 208';
+let mode = { waiting: 'waiting', received: 'received', 'no-reference': 'lost', late: 'late' }[st] || 'start';
+const V = {
+  start: () => `<h2 class="say">Send any amount from your own bank</h2><p style="margin-top:8px">Free. It arrives the same day, or the next working day.</p><button class="ui-btn" id="sent" style="margin-top:20px">I have sent it</button>`,
+  waiting: () => `<h2 class="say">Waiting for your transfer</h2><p style="margin-top:8px">Usually here by Tuesday 29 December, 6 pm. We send you a message. You can close this page.</p><button class="ui-btn" id="unsent" style="margin-top:20px">I have not sent it</button>`,
+  late: () => `<h2 class="say">Not here yet</h2><p style="margin-top:8px">You said you sent it on Wednesday 23 December. Check the account number in your bank first: a wrong digit sends it to somebody else.</p><button class="ui-btn" id="help" style="margin-top:20px">Ask us to look for it</button>`,
+  received: () => `<h2 class="say">$80.00 has arrived</h2><p style="margin-top:8px">Today at 9:14 am, from Imogen Kessler.</p>`,
+  lost: () => `<h2 class="say">Is this $80.00 yours?</h2><p style="margin-top:8px">It came today at 9:14 am from “I Kessler”, without a reference.</p><div class="ui-row ui-row--wrap" style="margin-top:20px"><button class="ui-btn" id="mine">Yes, add it</button><button class="ui-btn ui-btn--ghost" id="notmine">Not mine</button></div>` };
+function draw(focus) { $('side').innerHTML = V[mode](); $('bal').textContent = `Balance ${M(mode === 'received' ? BALANCE + 80 : BALANCE)}`; if (focus) { const h = $('side').querySelector('h2'); h.tabIndex = -1; h.focus(); ui.settle($('side')); } }
+$('all').setAttribute('data-ui-copy', ALLTEXT);
+$('side').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'help') { b.innerHTML = `${ui.icon('check')}We are looking. Answer by Tue 29 Dec`; b.classList.add('ui-btn--done', 'ui-btn--wrap'); b.setAttribute('aria-disabled', 'true'); b.id = ''; return; } mode = { sent: 'waiting', unsent: 'start', mine: 'received', notmine: 'start' }[b.id] || mode; draw(true); });
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service overview with load, errors and speed</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .plots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-8); }
+  .fig h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); }
+  .fig p { margin: 0; } .fig__now { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .fig.is-bad .fig__now { color: var(--bad); }
+  .plot { position: relative; height: 132px; margin: var(--sp-3) 0 var(--sp-1); border-bottom: 1px solid var(--line-field); touch-action: pan-y; cursor: crosshair; border-radius: 2px; } .plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .plot svg { display: block; width: 100%; height: 100%; overflow: visible; } .plot path { fill: none; stroke: var(--c1); stroke-width: 2; stroke-linejoin: round; } .plot path.is-area { stroke: none; fill: color-mix(in oklab, var(--c1) 10%, transparent); } .is-bad .plot path { stroke: var(--bad); } .is-bad .plot path.is-area { stroke: none; fill: color-mix(in oklab, var(--bad) 9%, transparent); }
+  .plot i { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1.5px dashed var(--line-field); } .plot i.is-lit { border-left: 2px solid var(--text); } .plot i.is-cur { border-left: 1px solid var(--text); }
+  .plot u { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed var(--line-field); }
+  .axis { display: flex; justify-content: space-between; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  @media (max-width: 760px) { .plots { grid-template-columns: minmax(0, 1fr); } .plot { height: 96px; } }
+  .say { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .say h2 { margin: 0; font-size: var(--fs-24); line-height: 32px; } .say p { margin: 0; color: var(--text-muted); max-width: 60ch; }
+  .range { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+  .changes { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .changes button { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-4); align-items: baseline; width: 100%; text-align: left; padding: var(--sp-3) var(--sp-2); border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; cursor: pointer; } .changes button:hover { background: var(--wash-1); } .changes button[aria-pressed="true"] { background: var(--wash-accent); } .changes button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  @media (max-width: 760px) { .say .ui-btn { width: 100%; } .changes button { grid-template-columns: 76px minmax(0, 1fr); } .changes button > :last-child { grid-column: 2; } }
+  :is(h1, h2, h3)[tabindex="-1"]:focus { outline: none; }  /* focus is only moved here so it is read out */
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" data-go="the list of servers and services">Services</a></li><li aria-current="page">Checkout</li></ol></nav><div class="ui-pagehead__title"><h1>Checkout</h1><span id="state"></span></div><p class="ui-pagehead__lead">On <a class="ui-link" href="#x" data-go="the list of servers and services">web-1</a> and <a class="ui-link" href="#x" data-go="the server page">web-2</a>. On duty until 6 pm: Malik Osei.</p></header>
+  <section class="say" aria-live="polite"><div><h2 id="t" tabindex="-1"></h2><p id="why"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="act"></button></section>
+  <section aria-label="Load, errors and speed" class="ui-stack"><div class="range"><span class="ui-segment" role="group" aria-label="Period" id="period"><button aria-pressed="true" data-value="3">3 hours</button><button aria-pressed="false" data-value="24">24 hours</button><button aria-pressed="false" data-value="168">7 days</button></span></div><div class="plots" id="plots"></div></section>
+  <section><h2 class="ui-heading">What changed</h2><ul class="changes" id="changes"></ul></section>
+  <p class="ui-small ui-muted" style="margin:0">Example data.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-labelledby="ask-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t">Roll back to release 240?</h2></div><div class="ui-dialog__body"><p style="margin:0">It takes about 2 minutes, one server after the other, so the shop stays open. The new address check goes away. Orders already placed stay.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Roll back</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id);
+// One small chart: values, a top value, marks for changes (index) and the point somebody looks at. null = nothing measured
+function plot(el, { v, max, marks = [], cap, lit, cur }) {
+  const X = (i) => +(i / (v.length - 1) * 100).toFixed(2), Y = (q) => +(100 - q / max * 100).toFixed(2), runs = []; let run = null;
+  v.forEach((q, i) => { if (q === null) run = null; else { if (!run) runs.push(run = []); run.push([X(i), Y(q)]); } });
+  const line = runs.map((r) => 'M' + r.map((p) => p.join(' ')).join('L')).join(''), area = runs.map((r) => 'M' + r[0][0] + ' 100L' + r.map((p) => p.join(' ')).join('L') + 'L' + r.at(-1)[0] + ' 100Z').join('');
+  el.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="is-area" d="' + area + '"/><path d="' + line + '" vector-effect="non-scaling-stroke"/></svg>' + (cap ? '<u style="top:' + Y(cap) + '%"></u>' : '') + marks.map((i) => '<i class="' + (i === lit ? 'is-lit' : '') + '" style="left:' + X(i) + '%"></i>').join('') + (cur >= 0 ? '<i class="is-cur" style="left:' + X(cur) + '%"></i>' : '');
+}
+const N = 37, FIG = { load: ['Load', 'requests a minute', 600], err: ['Errors', 'of requests fail', 6], ms: ['Speed', 'the slowest 1 in 20', 2400] };
+const say = { load: (q) => Math.round(q).toLocaleString('en-AU'), err: (q) => q.toFixed(1) + '%', ms: (q) => Math.round(q).toLocaleString('en-AU') + ' ms' };
+const USUAL = { load: 'usually 420', err: 'usually 0.3%', ms: 'usually 620 ms' };
+// minutes before now, what, who, day
+const CH = [{ m: 41, w: '2:05 pm', t: 'Release 241: new address check', by: 'Malik Osei' }, { m: 116, w: '12:50 pm', t: 'Setting changed: free delivery from $80', by: 'Hana Sato' }, { m: 1180, w: 'Yesterday', t: 'Release 240: gift cards', by: 'Priya Raghunathan' }, { m: 5900, w: '24 December', t: 'web-2 moved to a larger size', by: 'Malik Osei' }];
+let mode = 'default', span = 3, cur = -1, lit = null, data = {}, changes = CH, timer = 0;
+const wob = (i, k) => (Math.sin(i * 1.9 + k) + Math.sin(i * 0.7 + k * 2)) / 2;
+const step = () => span * 60 / (N - 1), idx = (m) => Math.round(N - 1 - m / step());
+const when = (i) => { const back = (N - 1 - i) * step(), t = 14 * 60 + 46 - back, day = Math.floor(t / 1440), m = ((t % 1440) + 1440) % 1440, h = Math.floor(m / 60), c = (h % 12 || 12) + ':' + String(Math.round(m % 60)).padStart(2, '0') + (h < 12 ? ' am' : ' pm'); return day === 0 ? c : ui.date.text(ui.date.addDays(ui.date.today(), day)).replace(/ \d{4}$/, '') + ', ' + c; };
+function series() {
+  const from = idx(41), broken = mode === 'default' || mode === 'rolling-back' || mode === 'rolled-back', low = mode === 'little-traffic';
+  const on = (i) => broken && i >= Math.min(from, N - 1) && !(mode === 'rolled-back' && i >= N - 1);
+  data = { load: Array.from({ length: N }, (_, i) => low ? 2 + wob(i, 1) : 420 + 60 * wob(i, 1) + (on(i) ? -40 : 0)), err: Array.from({ length: N }, (_, i) => low ? 0 : on(i) ? 4.2 + 0.4 * wob(i, 2) * (i < N - 1) : 0.3 + 0.12 * wob(i, 3)), ms: Array.from({ length: N }, (_, i) => low ? 610 : on(i) ? 1900 + 160 * wob(i, 4) : 620 + 70 * wob(i, 5)) };
+  if (mode === 'no-data') for (const k in data) data[k] = data[k].map((q, i) => i > N - 6 ? null : k === 'err' ? 0.3 : q);
+}
+const WHAT = { default: ['<span class="ui-badge ui-badge--bad">Failing</span>', '1 in 24 requests fails', 'Since release 241 at 2:05 pm, 41 minutes ago. Usually it is 1 in 330.', 'Roll back to 240'], well: ['<span class="ui-badge">Well</span>', 'Checkout is running well', 'Load, errors and speed are as usual for a Monday afternoon.'], 'rolling-back': ['<span class="ui-badge">Rolling back</span>', 'Rolling back to 240', '1 of 2 servers done. About one minute to go.', 'Roll back to 240'], 'rolled-back': ['<span class="ui-badge ui-badge--good">Well again</span>', 'Errors are back to 0.3%', 'Release 240 is running since 2:48 pm. Release 241 stays out until somebody installs it again.'], 'little-traffic': ['<span class="ui-badge">Too little to judge</span>', 'Only 2 requests a minute', 'That is too few to say whether Checkout is well. None has failed in the last 3 hours.'], 'no-data': ['<span class="ui-badge ui-badge--warn">Not measured</span>', 'No figures since 2:21 pm', 'The monitoring stopped, not necessarily Checkout. Orders are still coming in.', 'Try again'] };
+function draw() {
+  for (const k in FIG) {
+    const f = $('f-' + k), at = cur >= 0 ? cur : N - 1, q = data[k][at], bad = q !== null && ((k === 'err' && q > 1) || (k === 'ms' && q > 1200)), low = mode === 'little-traffic';
+    f.classList.toggle('is-bad', bad); f.querySelector('.fig__now').textContent = q === null ? 'No data' : say[k](q); f.querySelector('.fig__sub').textContent = cur >= 0 ? 'at ' + when(at) : FIG[k][1] + ', ' + USUAL[k];
+    const p = f.querySelector('.plot'); plot(p, { v: data[k], max: FIG[k][2], marks: changes.map((c) => idx(c.m)).filter((i) => i >= 0), lit: lit && idx(lit.m), cur }); p.setAttribute('aria-valuenow', at); p.setAttribute('aria-valuetext', when(at) + ', ' + (q === null ? 'no data' : say[k](q))); f.querySelector('.axis span').textContent = when(0);
+  }
+}
+function list() { $('changes').innerHTML = changes.map((c, i) => '<li><button type="button" data-i="' + i + '" aria-pressed="' + (c === lit) + '"><span class="ui-num ui-muted">' + c.w + '</span><span>' + c.t + '</span><span class="ui-small ui-muted">' + c.by + '</span></button></li>').join(''); }
+function show(m) { mode = m; cur = -1; const had = document.activeElement === $('act'); const [s, t, p, a] = WHAT[m]; $('state').innerHTML = s; $('t').textContent = t; $('why').textContent = p; $('act').hidden = !a; $('act').textContent = a || ''; if (had && !a) $('t').focus(); if (m === 'rolling-back') $('act').setAttribute('aria-busy', 'true'); else $('act').removeAttribute('aria-busy');
+  changes = m === 'rolled-back' ? [{ m: 0, w: '2:48 pm', t: 'Back to release 240', by: 'You' }, ...CH] : m === 'well' || m === 'little-traffic' ? CH.slice(1) : CH; lit = m === 'default' ? CH[0] : m === 'rolled-back' ? changes[0] : null; series(); list(); draw(); }
+$('plots').innerHTML = Object.entries(FIG).map(([k, [n]]) => '<div class="fig" id="f-' + k + '"><h2>' + n + '</h2><p><span class="fig__now"></span><br><span class="fig__sub ui-small ui-muted"></span></p><div class="plot" tabindex="0" role="slider" aria-label="' + n + ' over time" aria-valuemin="0" aria-valuemax="36"></div><div class="axis"><span></span><span>Now</span></div></div>').join('');
+document.querySelectorAll('.plot').forEach((p) => {
+  const look = (e) => { const r = p.getBoundingClientRect(); cur = Math.max(0, Math.min(N - 1, Math.round((e.clientX - r.left) / r.width * (N - 1)))); draw(); };
+  p.onpointermove = look; p.onpointerdown = look; p.onpointerleave = p.onblur = () => { cur = -1; draw(); };
+  p.onkeydown = (e) => { const d = { ArrowLeft: -1, ArrowRight: 1, Home: -99, End: 99 }[e.key]; if (d) { e.preventDefault(); cur = Math.max(0, Math.min(N - 1, (cur < 0 ? N - 1 : cur) + d)); draw(); } };
+});
+const setSpan = (h) => { span = h; document.querySelectorAll('#period button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === h)); series(); draw(); };
+$('period').addEventListener('ui:change', (e) => setSpan(+e.detail.value));
+$('changes').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const c = changes[b.dataset.i]; lit = lit === c ? null : c; $('changes').querySelectorAll('button').forEach((x, i) => x.setAttribute('aria-pressed', changes[i] === lit)); if (lit && idx(c.m) < 0) setSpan(c.m <= 1440 ? 24 : 168); else draw(); };
+$('act').onclick = () => { if ($('act').getAttribute('aria-busy')) return; if (mode === 'no-data') { $('act').setAttribute('aria-busy', 'true'); timer = setTimeout(() => show('well'), 1000); } else ui.open('ask', $('act')); };
+$('ask').addEventListener('close', () => { if ($('ask').returnValue !== 'yes') return; $('ask').returnValue = ''; show('rolling-back'); clearTimeout(timer); timer = setTimeout(() => show('rolled-back'), 3500); });
+document.addEventListener('ui:state', () => { clearTimeout(timer); show(WHAT[ui.state] ? ui.state : 'default'); });
+
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); ui.toast('This opens ' + a.dataset.go); } });   // the other pages are not part of this demo
+</script>
+</body>
+</html>

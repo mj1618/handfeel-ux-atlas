@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peer award: nominate and vote</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 64px; display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 22px; text-wrap: pretty; overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-4); min-width: 0; align-content: start; }
+.btns { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.end { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-align: center; padding: 0 var(--sp-4) var(--sp-6); margin: 0; }
+textarea.ui-textarea { field-sizing: content; min-height: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 48px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 860px; }
+.noms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: var(--sp-4); border: 0; margin: 0; padding: 0; }
+.nom { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--sp-2); padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; } .nom:hover { background: var(--wash-1); }
+.nom .ui-avatar { width: 56px; height: 56px; font-size: 19px; } .nom .top { display: flex; justify-content: space-between; align-items: flex-start; } .nom .name { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .nom .p { font-size: var(--fs-14); }
+.nom:has(:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--wash-accent); } .nom:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .nom.is-me { cursor: default; border-style: dashed; }
+.foot { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.win { display: grid; justify-items: center; gap: var(--sp-3); text-align: center; padding: var(--sp-8) var(--sp-5); background: var(--wash-accent); border-radius: var(--r-lg); } .win .ui-avatar { width: 96px; height: 96px; font-size: 32px; } .win b { font-size: 28px; line-height: 35px; letter-spacing: -.018em; overflow-wrap: anywhere; } .win .p { max-width: 52ch; font-size: var(--fs-16); line-height: 25px; }
+@media (max-width: 640px) { .nom { grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: none; padding: var(--sp-4); gap: var(--sp-1) var(--sp-3); } .nom .top { display: contents; } .nom .ui-radio { position: absolute; right: var(--sp-4); top: var(--sp-4); } .nom .ui-avatar { grid-row: 1 / 3; } .nom .name { padding-right: 32px; } .nom .p, .nom .quiet:last-child { grid-column: 1 / -1; } .foot .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="ui-spread"><div><h1 class="h1" id="h" tabindex="-1">Colleague of the month: December</h1><p class="quiet" id="sub"></p></div><button class="ui-btn" id="nom" data-ui-dialog="dlg"><i data-ui-icon="user-plus"></i>Nominate somebody</button></header>
+  <div id="vote" class="stack" style="gap:var(--sp-5)"><fieldset class="noms" id="noms"></fieldset><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Vote</button><p class="quiet" id="note" role="status"></p></div></div>
+  <div class="ui-empty" id="empty" hidden><i data-ui-art="people"></i><h3>Nobody is nominated yet</h3><p>Name a colleague and say why. The vote opens with the second name.</p></div>
+  <section class="win" id="win" hidden></section></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" data-ui-strict><form id="nf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Nominate somebody</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="who">Who?</label><span class="ui-select"><select id="who" autofocus></select></span><p class="ui-error" id="e1" hidden><i data-ui-icon="alert sm"></i><span>Choose a colleague</span></p></div><div class="ui-field"><label class="ui-label" for="why">What did they do in December?</label><textarea class="ui-textarea" id="why" rows="3" maxlength="200"></textarea><p class="ui-error" id="e2" hidden><i data-ui-icon="alert sm"></i><span>Give one example, so others can judge</span></p></div><p class="quiet">Your name stands under it.</p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Nominate</button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+/* ---- shared by the options of this type ---- */
+const TEAM = { imogen: ['Imogen Kerr', 'Operations'], priya: ['Priya Raghunathan', 'Customer support'], malik: ['Malik Osei', 'Warehouse'], tomasz: ['Tomasz Lis', 'Finance'], sofia: ['Sofia Brandt', 'Design'], amara: ['Amara Diallo', 'Sales'], daniel: ['Daniel Whitcombe-Harrington', 'Operations'], ruth: ['Ruth Okafor', 'Finance'], ben: ['Ben Castellano', 'Warehouse'], yuki: ['Yuki Tanabe', 'Product'] };
+const full = (k) => TEAM[k][0], first = (k) => full(k).split(' ')[0], team = (k) => TEAM[k][1];
+const face = (k, size = '') => `<span class="ui-avatar ui-avatar--${Object.keys(TEAM).indexOf(k) % 6 + 1} ${size}" aria-hidden="true">${full(k).split(' ').map((w) => w[0]).join('')}</span>`;
+
+/* ---- this option ---- */
+let noms = ['nobody-yet'].includes(S) ? [] : [['ben', 'Stayed until seven so that the last pallet went out before the holidays.', 'malik'], ['priya', 'Called every customer with a late parcel before they called us.', 'ruth'], ['daniel', 'Took over the trade fair within a day when Amara fell ill, and brought home eleven orders.', 'amara'], ['imogen', 'Found every new colleague a desk, a screen and somebody to have lunch with.', 'sofia']];
+let mark = S === 'voted' ? 'priya' : '', vote = mark, won = S === 'winner';
+const names = () => Object.keys(TEAM).filter((k) => k !== 'imogen' && !noms.some((n) => n[0] === k));
+function draw() {
+  $('sub').textContent = won ? 'The vote closed on Thursday 31 December' : 'One vote each. Closes Thursday 31 December, 5 pm.'; $('nom').hidden = won; $('empty').hidden = !!noms.length || won; $('vote').hidden = !noms.length || won; $('win').hidden = !won;
+  $('nom').className = `ui-btn${noms.length ? '' : ' ui-btn--primary'}`;
+  if (won) $('win').innerHTML = `${face('priya')}<b>${full('priya')}</b><p class="p">“${noms.find((n) => n[0] === 'priya')[1]}”</p><p class="quiet">6 of 10 votes. Also nominated: Ben, Daniel and you.</p><button class="ui-btn ui-btn--primary" id="cong">Congratulate Priya</button>`;
+  $('noms').innerHTML = `<legend class="ui-sr">Nominated</legend>${noms.map(([k, t, by]) => { const me = k === 'imogen'; return `<label class="nom${me ? ' is-me' : ''}"><span class="top">${face(k)}${me ? '' : `<input class="ui-radio ui-radio--lg" type="radio" name="n" value="${k}"${mark === k ? ' checked' : ''}>`}</span><span class="name">${me ? 'You' : full(k)}</span><span class="p">${esc(t)}</span><span class="quiet">${me ? 'You cannot vote for yourself' : `Nominated by ${by === 'imogen' ? 'you' : full(by)}`}</span></label>`; }).join('')}`; foot();
+}
+function foot() { const same = vote && mark === vote, few = noms.length < 2; $('go').textContent = few ? 'Vote' : !mark ? 'Vote' : same ? `You voted for ${first(vote)}` : vote ? `Change my vote to ${first(mark)}` : `Vote for ${first(mark)}`; $('go').className = `ui-btn ui-btn--lg ${same ? 'ui-btn--done' : 'ui-btn--primary'}`; $('go').setAttribute('aria-disabled', !!same); $('note').textContent = few ? 'The vote opens with the second name.' : same ? 'Nobody sees whom you chose. You can change it until Thursday.' : vote ? `Your vote is still with ${first(vote)}.` : 'Nobody sees whom you chose, and nobody sees the count before the end.'; }
+$('noms').addEventListener('change', (e) => { mark = e.target.value; foot(); });
+$('go').addEventListener('click', () => { if (vote && mark === vote) return; if (noms.length < 2) return ui.toast('The vote opens with the second name'); if (!mark) { $('noms').querySelector('input').focus(); $('note').textContent = 'Choose one person first.'; return; } vote = mark; foot(); ui.say(`Voted for ${full(vote)}`); });
+$('dlg').addEventListener('ui:open', () => { $('who').innerHTML = `<option value="">Choose</option>${names().map((k) => `<option value="${k}">${full(k)}, ${team(k)}</option>`).join('')}`; $('why').value = ''; ['e1', 'e2'].forEach((e) => { $(e).hidden = true; }); [$('who'), $('why')].forEach((f) => f.removeAttribute('aria-invalid')); });
+$('who').addEventListener('change', () => { $('e1').hidden = true; $('who').removeAttribute('aria-invalid'); }); $('why').addEventListener('input', () => { $('e2').hidden = true; $('why').removeAttribute('aria-invalid'); });
+$('nf').addEventListener('submit', (e) => { e.preventDefault(); const k = $('who').value, t = $('why').value.trim(); $('e1').hidden = !!k; $('e2').hidden = t.length > 9; if (!k) { $('who').setAttribute('aria-invalid', 'true'); return $('who').focus(); } if (t.length < 10) { $('why').setAttribute('aria-invalid', 'true'); return $('why').focus(); } ui.close('dlg', 'ok'); noms.push([k, t, 'imogen']); draw(); ui.toast(`${first(k)} is nominated`, { kind: 'good', ms: 10000, action: 'Undo', onAction() { noms = noms.filter((n) => n[0] !== k); if (mark === k) mark = vote === k ? (vote = '') : vote; draw(); } }); });
+$('win').addEventListener('click', (e) => { if (e.target.closest('#cong')) { const b = $('cong'); if (b.getAttribute('aria-disabled')) return; b.className = 'ui-btn ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${ui.icon('check')}Congratulated`; ui.say('Congratulated'); } });
+draw(); if (S === 'nominating') queueMicrotask(() => ui.open('dlg'));
+</script>
+</body>
+</html>

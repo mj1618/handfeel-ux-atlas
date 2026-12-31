@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy now or wait advice</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ==== Shared by all options of this type ==== */
+[hidden] { display: none !important; }
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 824px; margin-inline: auto; padding: 32px; display: grid; gap: 28px; } .wrap > * { min-width: 0; }
+.item { display: flex; align-items: center; gap: 12px; } .item__pic { flex: none; width: 52px; height: 52px; padding: 7px; border-radius: var(--r-lg); background: var(--surface-2); color: var(--text); } .item__pic svg { display: block; width: 100%; height: 100%; }
+.item h1 { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-medium); } .item p { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.big { font-size: 40px; line-height: 46px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; text-wrap: balance; } .big + p { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.big + p b { color: var(--text); font-weight: var(--fw-strong); }
+.note { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 28px; gap: 24px; } .big { font-size: 32px; line-height: 38px; } .acts .ui-btn { flex: 1 1 auto; } }
+/* ==== This option ==== */
+.verdict { display: grid; gap: 4px; } .verdict .big { display: flex; align-items: center; gap: 12px; font-size: 48px; line-height: 56px; } .verdict .big .ui-icon { width: 40px; height: 40px; flex: none; } .is-buy .ui-icon { color: var(--good); } .is-wait .ui-icon { color: var(--warn); }
+.need { display: grid; gap: 8px; } .need .ui-segment { width: fit-content; }
+.strip { display: grid; gap: 8px; } .strip .track { position: relative; height: 28px; border-radius: var(--r-md); background: var(--wash-2); overflow: hidden; } .strip .track span { position: absolute; inset-block: 0; background: var(--c1); } .strip .months { display: flex; justify-content: space-between; } .strip h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+@media (max-width: 640px) { .verdict .big { font-size: 40px; line-height: 46px; } .need .ui-segment { width: 100%; } .need .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="item"><span class="item__pic"></span><div><h1>Norda 4 wireless headphones</h1><p>New, black. Lowest price of 6 shops</p></div></header>
+<section class="verdict" id="verdict" aria-live="polite"><p class="big" id="word"></p><p id="why" style="font-size:var(--fs-16);line-height:24px"></p></section>
+<div class="acts" id="acts"></div>
+<div class="need" id="need"><span class="ui-label" id="need-l">When do you need it?</span><span class="ui-segment" role="group" aria-labelledby="need-l" id="by"><button aria-pressed="false" data-value="7">This week</button><button aria-pressed="true" data-value="30">In a month</button><button aria-pressed="false" data-value="90">No hurry</button></span></div>
+<section class="strip" id="strip"><h2 id="strip-h"></h2><div class="track" id="track" role="img"></div><div class="months note"><span>Dec 2025</span><span>Jun 2026</span><span>Today</span></div></section>
+<p class="note">Example shops and prices.</p>
+</main>
+<script>
+/* ==== Shared by all options of this type: one pair of headphones, new for a buyer and used for a seller ==== */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const D = ui.date, START = D.fromIso('2025-12-28'), LAST = 365;
+const dollars = (n) => '$' + n.toLocaleString('en-AU', Number.isInteger(n) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const dayOf = (iso) => Math.round((D.fromIso(iso) - START) / 864e5);
+const when = (n) => { const d = D.addDays(START, n); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()}`; };
+const span = (n) => n === 1 ? '1 day' : n < 14 ? `${n} days` : `${Math.round(n / 7)} weeks`;
+/* The lowest price of six shops, each from the day it began to apply. null: nobody sold it. */
+const CHANGES = [['2025-12-28', 369, 'Bexley Audio'], ['2026-01-19', 329, 'Town & Tone'], ['2026-02-16', 349, 'Bexley Audio'], ['2026-04-07', 319, 'Soundpost'], ['2026-04-20', 349, 'Bexley Audio'], ['2026-06-09', 299, 'Town & Tone'], ['2026-06-30', 349, 'Larkfield Home'], ['2026-08-17', 339, 'Soundpost'], ['2026-09-14', 329, 'Soundpost'], ['2026-10-12', 349, 'Bexley Audio'], ['2026-11-20', 279, 'Town & Tone'], ['2026-12-01', 329, 'Town & Tone'], ['2026-12-15', 309, 'Bexley Audio'], ['2026-12-26', 289, 'Soundpost']].map(([d, price, shop]) => ({ day: dayOf(d), price, shop }));
+const at = (list, n) => list.findLast((c) => c.day <= n);
+const daily = (list) => Array.from({ length: LAST - list[0].day + 1 }, (_, i) => at(list, list[0].day + i).price);
+/* Typical is the middle half of all days. */
+const facts = (list) => { const all = daily(list).filter(Boolean).sort((a, b) => a - b), q = (p) => all[Math.floor((all.length - 1) * p)]; return { low: all[0], high: all.at(-1), from: q(.25), to: q(.75), days: all.length }; };
+/* What the same headphones sold for, used. */
+const SOLD = [[159, 8, 2, 'Good, with case and cable'], [145, 4, 5, 'Good, small scratch on one side'], [172, 19, 9, 'Good, with case and box'], [150, 6, 12, 'Good, new ear pads'], [195, 38, 14, 'Very good, with everything'], [138, 3, 18, 'Good, no case'], [165, 14, 23, 'Good, with case'], [129, 2, 27, 'Good, no cable or case'], [160, 11, 33, 'Good, with case and cable'], [149, 5, 38, 'Good, with cable'], [179, 24, 45, 'Very good, with case'], [155, 9, 52, 'Good, with case']].map(([price, took, ago, text]) => ({ price, took, ago, text }));
+const middle = (list) => { const a = list.map((s) => s.price).sort((x, y) => x - y), h = a.length >> 1; return a.length % 2 ? a[h] : Math.round((a[h - 1] + a[h]) / 2); };
+/* Half of those that asked this price had sold after so many days. */
+const daysFor = (price) => Math.max(1, 2 * Math.exp((price - 129) * .0446));
+const about = (d) => d < 1.5 ? '1 day' : d < 11 ? `${Math.round(d)} days` : d < 60 ? `${Math.round(d / 7)} weeks` : 'more than 2 months';
+const HEADPHONES = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 25v-5a13 13 0 0 1 26 0v5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="4" y="22" width="9" height="14" rx="4.5" fill="currentColor"/><rect x="27" y="22" width="9" height="14" rx="4.5" fill="currentColor"/></svg>';
+$$('.item__pic').forEach((el) => { el.innerHTML = HEADPHONES; });
+const STATE = ui.state;
+
+/* ==== This option ==== */
+let list = CHANGES; if (STATE === 'wait') list = CHANGES.map((c) => c.day === dayOf('2026-12-15') ? { ...c, price: 349 } : c).filter((c) => c.day < dayOf('2026-12-26'));
+const early = STATE === 'too-early', now = list.at(-1).price, all = daily(list), cheaper = all.filter((p) => p < now).length;
+let by = 30, watching = STATE === 'watching';
+/* Of all days last year on which it cost as much as today or more: how often did a lower price come within so many days? */
+const chance = (n) => { let hit = 0, of = 0; for (let t = 0; t + n < all.length; t++) { if (all[t] < now) continue; of++; if (all.slice(t, t + n + 1).some((p) => p < now)) hit++; } return hit / of; };
+const within = { 7: 'within a week', 30: 'within a month', 90: 'within 3 months' };
+function draw() {
+  const c = chance(by), of10 = Math.round(c * 10), v = early ? 'early' : c > .5 ? 'wait' : 'buy', often = of10 === 0 ? 'almost never' : of10 === 10 ? 'almost every time' : `about ${of10} ${of10 === 1 ? 'time' : 'times'} in 10`;
+  $('#verdict').className = 'verdict is-' + v;
+  $('#word').innerHTML = { buy: ui.icon('check-circle') + '<span>Buy now</span>', wait: ui.icon('clock') + '<span>Wait</span>', early: '<span>Too early to say</span>' }[v];
+  $('#why').textContent = v === 'early' ? `It costs ${dollars(now)}. We have known the price for 12 days and need 6 months to advise you.` : v === 'buy' ? cheaper < 60 ? `${dollars(now)} is close to the lowest price of the year. A lower one came ${within[by]} ${often}.` : `${dollars(now)} is not low, but a lower price came ${within[by]} only ${often}.` : `${dollars(now)} will probably drop. A lower price came ${within[by]} ${often}.`;
+  const buy = (p) => `<button class="ui-btn ${p ? 'ui-btn--primary' : ''} ui-btn--lg" data-a="buy">${v === 'wait' ? 'Buy anyway for' : 'Buy for'} ${dollars(now)}</button>`, tell = (p) => watching ? `<button class="ui-btn ui-btn--lg" data-a="stop">${ui.icon('check')}Watching. Stop</button>` : `<button class="ui-btn ${p ? 'ui-btn--primary' : ''} ui-btn--lg" data-a="tell">${v === 'buy' ? 'Tell me if it drops' : 'Tell me when to buy'}</button>`;
+  $('#acts').innerHTML = v === 'buy' ? buy(true) + tell(false) : tell(true) + buy(false);
+}
+$('#by').addEventListener('ui:change', (e) => { by = +e.detail.value; draw(); });
+$('#acts').addEventListener('click', (e) => { const a = e.target.closest('button')?.dataset.a; if (!a) return; if (a === 'buy') return ui.toast(`Opens ${list.at(-1).shop} with this price`); watching = a === 'tell'; draw(); $(`[data-a="${watching ? 'stop' : 'tell'}"]`).focus(); if (watching) ui.toast(chance(by) > .5 ? 'We email you when it is time to buy' : `We email you if it drops below ${dollars(now)}`); else ui.say('No longer watching'); });
+$('#need').hidden = $('#strip').hidden = early;
+$('#strip-h').textContent = `Cheaper than today on ${cheaper} of the last ${all.length} days`;
+$('#track').innerHTML = list.map((c, i) => c.price < now ? `<span style="left:${c.day / LAST * 100}%;width:${((list[i + 1]?.day ?? LAST) - c.day) / LAST * 100}%"></span>` : '').join(''); $('#track').setAttribute('aria-label', 'Cheaper from ' + list.map((c, i) => c.price < now ? `${when(c.day)} to ${when((list[i + 1]?.day ?? LAST) - 1)}` : '').filter(Boolean).join(', '));
+draw();
+</script>
+</body>
+</html>

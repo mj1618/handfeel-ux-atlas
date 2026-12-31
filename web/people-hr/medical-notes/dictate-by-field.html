@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinical dictation, field by field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 64px; display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 22px; text-wrap: pretty; overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-4); min-width: 0; align-content: start; }
+.btns { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.end { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-align: center; padding: 0 var(--sp-4) var(--sp-6); margin: 0; }
+textarea.ui-textarea { field-sizing: content; min-height: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 48px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 760px; padding-bottom: 172px; }
+.f { display: grid; gap: var(--sp-1); }
+.f .top { display: flex; justify-content: space-between; align-items: center; min-height: 28px; gap: var(--sp-3); }
+.f .here { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-size: var(--fs-13); font-weight: var(--fw-medium); }
+.f.is-on .ui-textarea { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.f .ui-textarea { min-height: 40px; }
+.live { margin: 0; min-height: 22px; line-height: 22px; color: var(--text-muted); font-style: italic; padding-left: 12px; overflow-wrap: anywhere; }
+.ask { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); border: 1px solid var(--warn); border-radius: var(--r-md); }
+.ask span { flex: 1 1 200px; line-height: 21px; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); padding: var(--sp-3) var(--sp-4); z-index: 5; }
+.bar > div { max-width: 696px; margin: 0 auto; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--sp-4); align-items: center; }
+.rec { width: 72px; height: 72px; border: 0; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; cursor: pointer; } .rec .ui-icon { width: 30px; height: 30px; } .rec.is-on { background: var(--bad); color: var(--surface); } .rec:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.say { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin-top: var(--sp-2); }
+@media (max-width: 640px) { .wrap { padding-bottom: 196px; } .bar > div { gap: var(--sp-3); } .bar .say > .quiet { display: none; } .ask .ui-btn { min-height: 44px; min-width: 64px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header><h1 class="h1" id="h" tabindex="-1">Ward round note</h1><p class="quiet">Helen Marchetti, 68. Monday 28 December 2026</p></header>
+  <div class="stack" id="fields" style="gap:var(--sp-3)"></div></main>
+<p class="end" style="padding-bottom:168px">Example data, not medical advice. The demo plays a recorded example, it does not use your microphone.</p>
+<div class="bar" data-ui-foot><div><button class="rec" id="rec"></button><div><b id="st"></b><div class="say" id="say"><span class="quiet">You can say</span><button class="ui-btn ui-btn--sm" data-c="next">“Next field”</button><button class="ui-btn ui-btn--sm" data-c="scratch">“Scratch that”</button></div><div class="say" id="off" hidden><button class="ui-btn ui-btn--sm" id="retry">Try again</button></div></div></div></div>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+const F = ['How she feels', 'Examination', 'Assessment', 'Plan'];
+const SCRIPT = [['go', 0], ['t', 'Slept well.'], ['t', 'Mild pain when she moves.'], ['t', 'Ate breakfast.'], ['go', 1], ['t', 'No fever.'], ['t', 'Belly soft.'], ['t', 'The three wounds are dry.'], ['t', 'Walked fifteen metres.', 'fifteen', 'fifty'], ['go', 2], ['t', 'Day two after gallbladder removal, recovering as expected.'], ['go', 3], ['t', 'Home today.'], ['t', 'Phone call in two weeks.'], ['scratch'], ['t', 'Phone call in one week.'], ['stop']];
+const UPTO = { 'unsure-word': 9, filled: 17, listening: 5 }[S] || 0;
+let mode = S === 'no-microphone' ? 'off' : 'idle', at = -1, pos = 0, word = 0, tick = 0, said = [[], [], [], []], unsure = null, hold = 0;
+$('fields').innerHTML = F.map((f, i) => `<section class="f" data-f="${i}"><div class="top"><label class="h2" for="f${i}">${f}</label><span class="here" hidden>${ui.icon('mic', 'sm')}Listening here</span></div><textarea class="ui-textarea" id="f${i}" rows="1" placeholder="Say “${f}”"></textarea><p class="live"></p><div class="ask" hidden></div></section>`).join('');
+const write = (a, t) => { step.own = true; ui.write(a, t); step.own = false; };
+const box = (i) => $('fields').children[i], area = (i) => $(`f${i}`);
+function live(t) { [...$('fields').children].forEach((b, i) => { b.querySelector('.live').textContent = i === at ? t : ''; }); }
+function draw() {
+  [...$('fields').children].forEach((b, i) => { const on = mode === 'on' && i === at; b.classList.toggle('is-on', on); b.querySelector('.here').hidden = !on; });
+  $('rec').className = `rec${mode === 'on' ? ' is-on' : ''}`; $('rec').innerHTML = ui.icon(mode === 'on' ? 'stop' : 'mic'); $('rec').setAttribute('aria-label', mode === 'on' ? 'Stop listening' : 'Start dictating');
+  const full = F.every((_, i) => area(i).value.trim());
+  $('st').textContent = mode === 'on' ? at < 0 ? 'Say a field name, such as “Examination”' : `Listening: ${F[at]}` : mode === 'off' ? 'The microphone is switched off. You can still type.' : full ? 'All four parts are written. Read them once.' : pos ? 'Stopped. Press to go on' : 'Press and say a field name, then your findings';
+  $('say').hidden = mode !== 'on'; $('off').hidden = mode !== 'off';
+}
+function go(i, by) { at = i; live(''); draw(); if (mode === 'on') { box(i).scrollIntoView({ block: 'nearest' }); if (!by) ui.say(F[i]); } }
+function put(t) { if (at < 0) go(0); const a = area(at), v = a.value.replace(/\s+$/, ''); write(a, v ? `${v} ${t}` : t); said[at].push(t); live(''); }
+function ask() { const b = box(unsure.f).querySelector('.ask'); b.hidden = false; b.innerHTML = `<span>Heard “${unsure.a}”. Is that right?</span><button class="ui-btn ui-btn--sm" data-w="${unsure.a}">${unsure.a}</button><button class="ui-btn ui-btn--sm" data-w="${unsure.b}">${unsure.b}</button>`; }
+function scratch() { if (at < 0 || !said[at].length) return ui.toast('Nothing to take back here'); const t = said[at].pop(), a = area(at), i = a.value.lastIndexOf(t); if (i >= 0) write(a, (a.value.slice(0, i) + a.value.slice(i + t.length)).replace(/\s+/g, ' ').trim()); if (unsure && unsure.f === at && t.includes(unsure.a)) { box(at).querySelector('.ask').hidden = true; unsure = null; } live(''); ui.say(`Taken back: ${t}`); draw(); }
+function run(s) { if (s[0] === 'go') go(s[1]); if (s[0] === 't') { put(s[1]); if (s[2]) { unsure = { f: at, a: s[2], b: s[3] }; ask(); } } if (s[0] === 'scratch') scratch(); if (s[0] === 'stop') stop(); }
+function step() {
+  if (window.hf?.paused || hold-- > 0) return; const s = SCRIPT[pos]; if (!s) return stop();
+  const words = (s[0] === 't' ? s[1] : s[0] === 'go' ? F[s[1]] : s[0] === 'scratch' ? 'Scratch that' : 'Stop').split(' ');
+  word++; const now = words.slice(0, word).join(' '); if (at < 0) $('st').textContent = `“${now}”`; else live(s[0] === 't' ? now : `“${now}”`);
+  if (word >= words.length) { word = 0; hold = 2; pos++; setTimeout(() => { if (mode === 'on') run(s); }, 140); }
+}
+function start() { if (!SCRIPT[pos]) { pos = 0; if (F.some((_, i) => area(i).value)) { const old = F.map((_, i) => area(i).value); F.forEach((_, i) => { area(i).value = ''; }); said = [[], [], [], []]; at = -1; ui.toast('The example starts again', { action: 'Undo', onAction() { stop(); old.forEach((v, i) => { area(i).value = v; }); pos = SCRIPT.length; draw(); } }); } } mode = 'on'; word = 0; draw(); clearInterval(tick); tick = setInterval(step, 210); }
+function stop() { clearInterval(tick); tick = 0; mode = 'idle'; live(''); draw(); ui.say('Stopped'); }
+$('rec').addEventListener('click', () => { if (mode === 'on') stop(); else if (mode === 'off') ui.toast('Still switched off. Allow it beside the web address.'); else start(); });
+$('retry').addEventListener('click', () => { mode = 'idle'; draw(); $('rec').focus(); });
+$('say').addEventListener('click', (e) => { const c = e.target.closest('[data-c]')?.dataset.c; word = 0; hold = 3; if (c === 'next') go((at + 1) % F.length); if (c === 'scratch') scratch(); });
+$('fields').addEventListener('focusin', (e) => { const f = e.target.closest('.f'); if (f && e.target.matches('textarea') && mode === 'on') { at = Number(f.dataset.f); draw(); } });
+$('fields').addEventListener('beforeinput', (e) => { if (e.target.matches('textarea') && mode === 'on' && e.isTrusted && /^insertText|^delete/.test(e.inputType) && !step.own) { stop(); } });
+$('fields').addEventListener('input', () => draw());
+$('fields').addEventListener('click', (e) => { const w = e.target.closest('[data-w]'); if (!w) return; const a = area(unsure.f), f = unsure.f; if (w.dataset.w !== unsure.a) { write(a, a.value.replace(unsure.a, unsure.b)); said[f] = said[f].map((t) => t.replace(unsure.a, unsure.b)); } box(f).querySelector('.ask').hidden = true; unsure = null; ui.say('Thank you'); (mode === 'on' ? $('rec') : a).focus({ preventScroll: true }); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mode === 'on') { stop(); $('rec').focus(); } });
+window.hf?.on?.('voice', (t) => { t = String(t).trim(); const i = F.findIndex((f) => f.toLowerCase() === t.toLowerCase().replace(/[.]/g, '')); if (mode !== 'on') { mode = 'on'; } if (i >= 0) go(i); else if (/^next field/i.test(t)) go((at + 1) % F.length); else if (/^scratch that/i.test(t)) scratch(); else put(t[0].toUpperCase() + t.slice(1) + (/[.?]$/.test(t) ? '' : '.')); draw(); });
+if (UPTO) { mode = 'on'; while (pos < UPTO) { const s = SCRIPT[pos++]; if (s[0] === 'go') at = s[1]; else if (s[0] === 't') { area(at).value += (area(at).value ? ' ' : '') + s[1]; said[at].push(s[1]); if (s[2] && S === 'unsure-word') { unsure = { f: at, a: s[2], b: s[3] }; ask(); } if (s[2] && S === 'filled') area(at).value = area(at).value.replace('fifteen', 'fifty'); } else if (s[0] === 'scratch') { area(at).value = area(at).value.replace(said[at].pop(), '').trim(); } } if (S !== 'listening') { mode = 'idle'; } }
+draw(); if (S === 'listening') { live('No fever'); tick = setInterval(step, 210); hold = 4; }
+</script>
+</body>
+</html>

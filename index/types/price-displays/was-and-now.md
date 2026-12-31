@@ -79,3 +79,4 @@ The same block. The price keeps 32 px, the saving may go under it.
 
 - [Promotion and sale sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections.md): Tell shoppers what is on offer, what it applies to and when it ends.
 - [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
+- Alternative to [Low, typical or high scale](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/low-typical-high-scale.md) in Price history and price advice: A three-part scale says whether today's price is low, typical or high for this thing.

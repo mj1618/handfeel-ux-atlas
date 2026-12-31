@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add money: amount and payment method</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 920px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) 72px; box-sizing: border-box; }
+main > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; margin-top: var(--sp-6); }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.big { font-size: 44px; line-height: 52px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.say { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.warn { color: var(--warn); } .bad { color: var(--bad); }
+.foot { margin-top: var(--sp-8); }
+.done { display: grid; gap: var(--sp-3); justify-items: start; max-width: 520px; } .done > .ui-icon { width: 32px; height: 32px; color: var(--good); }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) 72px; } .two { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.amt { display: flex; align-items: baseline; gap: 4px; border-bottom: 2px solid var(--line-field); } .amt:focus-within { border-color: var(--accent); } .amt.is-bad { border-color: var(--bad); }
+.amt span { font-size: 44px; line-height: 60px; font-weight: var(--fw-strong); } .amt input { width: 100%; min-width: 0; border: 0; padding: 0; background: none; color: inherit; font: var(--fw-strong) 44px/60px var(--font-ui); letter-spacing: -.02em; font-variant-numeric: tabular-nums; outline: 0; }
+.quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); margin-top: var(--sp-4); } .quick .ui-btn { padding-inline: 4px; } .quick [aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); }
+.sum { margin: var(--sp-5) 0; }
+</style>
+</head>
+<body>
+<main id="m"><h1 class="h1">Add money</h1><p class="quiet">Balance $12.40</p>
+  <div class="ui-alert ui-alert--bad" id="no" hidden style="margin-top:16px"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Your bank declined the card</p><p>Nothing was taken. Try the bank account, or ask your bank.</p></div></div>
+  <div class="two"><section><label class="ui-label" for="am">Amount</label><div class="amt" id="box"><span aria-hidden="true">$</span><input id="am" inputmode="decimal" autocomplete="off" aria-describedby="am-e" value="50"></div><p class="ui-error" id="am-e" hidden></p>
+    <div class="quick" id="quick" role="group" aria-label="Usual amounts"><button class="ui-btn ui-btn--lg" data-a="20">$20</button><button class="ui-btn ui-btn--lg" data-a="50">$50</button><button class="ui-btn ui-btn--lg" data-a="100">$100</button><button class="ui-btn ui-btn--lg" data-a="200">$200</button></div></section>
+  <section><div class="ui-label" id="how" style="margin-bottom:8px">Pay with</div><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="how" id="ways">
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="card" checked><span class="ui-choice__text"><span>Card ending 4471</span><span class="ui-small ui-muted">Now, 1% fee</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="bank"><span class="ui-choice__text"><span>Bank account ending 208</span><span class="ui-small ui-muted">Tomorrow, free</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="shop"><span class="ui-choice__text"><span>Cash at a shop</span><span class="ui-small ui-muted">Within 15 minutes, $1 fee</span></span></label></div>
+    <dl class="ui-dl sum"><dt id="l-pay">You pay</dt><dd class="ui-num" id="pay"></dd><dt>New balance</dt><dd class="ui-num"><b id="new"></b></dd></dl>
+    <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go"></button></section></div></main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), M = ui.money, D = ui.date, st = ui.state;
+const M0 = (n) => M(n).replace('.00', ''), cents = (n) => Math.round(n * 100) / 100;
+const amount = (t) => { const s = String(t).replace(/[$,\s]/g, ''); return /^\d+(\.\d{1,2})?$/.test(s) ? Number(s) : null; };
+const day = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+/* words change only when they are different: a button redrawn between press and release loses its click */
+const put = (id, t) => { const e = $(id); if (e.textContent !== t) e.textContent = t; };
+const fault = (id, t) => { $(`${id}-e`).hidden = !t; $(`${id}-e`).textContent = t || ''; if (t) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid'); return !t; };
+/* the two accounts */
+const BALANCE = 12.4, CARD = { owed: 1240, min: 37.2, rate: .199, due: D.fromIso('2027-01-14'), bank: 2418.6 };
+/* what is left grows by a twelfth of the yearly rate each month; the smallest payment is 3 percent, at least $25 */
+function payoff(pay, falling) { let left = CARD.owed, months = 0, cost = 0; while (left > .005 && months < 600) { if (months) { const i = left * CARD.rate / 12; left += i; cost += i; } left -= Math.min(left, falling ? Math.max(25, left * .03) : pay); months++; } return { months, cost: cents(cost) }; }
+const long = (m) => { if (m < 24) return `${m} month${m === 1 ? '' : 's'}`; const y = Math.round(m / 12); return `about ${y} years`; };
+const nextInterest = (pay) => cents(Math.max(0, CARD.owed - pay) * CARD.rate / 12);
+/* ---- this option ---- */
+const WAY = { card: { fee: (a) => cents(a * .01), when: 'now' }, bank: { fee: () => 0, when: 'on Tue 29 Dec' }, shop: { fee: () => 1, when: 'within 15 minutes of paying' } };
+let way = 'card', busy = false, declined = st === 'declined';
+const wrong = (a) => a === null ? 'Write an amount, such as 50' : a < 5 ? 'Add $5 or more' : a > 1000 ? 'Add $1,000 or less at a time' : '';
+function draw(check) { const a = amount($('am').value), ok = !wrong(a), fee = ok ? WAY[way].fee(a) : 0;
+  $('quick').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.a) === a));
+  put('pay', ok ? M(a + fee) : '–'); put('l-pay', fee && ok ? `You pay, with ${M(fee)} fee` : 'You pay'); put('new', ok ? M(BALANCE + a) : '–'); put('go', !ok ? 'Add money' : way === 'shop' ? `Get a barcode for ${M(a)}` : `Add ${M(a)}`);
+  if (check || ok) { fault('am', wrong(a)); $('box').classList.toggle('is-bad', !ok); } return ok; }
+$('am').addEventListener('input', () => draw()); $('am').addEventListener('blur', () => draw(true)); $('am').addEventListener('focus', () => $('am').select());
+$('am').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('go').click(); });
+$('quick').addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) { ui.write($('am'), b.dataset.a); draw(true); } });
+$('ways').addEventListener('change', (e) => { way = e.target.value; $('no').hidden = true; draw(); });
+function finish(a) { const T = { card: [`${M(a)} added`, `Your balance is ${M(BALANCE + a)}.`], bank: [`${M(a)} is on its way`, `It arrives on Tuesday 29 December. Until then your balance is ${M(BALANCE)}.`], shop: ['Your barcode is ready', `Show it at the till and hand over ${M(a + 1)}. It works for 15 minutes.`] }[way];
+  $('m').innerHTML = `<div class="done" id="ok">${ui.icon(way === 'card' ? 'check-circle' : way === 'bank' ? 'clock' : 'barcode')}<h1 class="h1" tabindex="-1" id="ok-t">${T[0]}</h1><p>${T[1]}</p><button class="ui-btn" id="more">Add more money</button></div>`; $('ok-t').focus(); ui.settle($('ok')); $('more').addEventListener('click', () => location.reload()); }
+$('go').addEventListener('click', () => { if (busy) return; if (!draw(true)) return $('am').focus(); const a = amount($('am').value); busy = true; $('go').setAttribute('aria-busy', 'true'); setTimeout(() => { busy = false; $('go').removeAttribute('aria-busy'); if (declined && way === 'card') { $('no').hidden = false; return; } finish(a); }, 900); });
+if (declined) $('no').hidden = false; if (st === 'bank') { way = 'bank'; $('ways').querySelector('[value="bank"]').checked = true; } if (st === 'too-much') $('am').value = '2500';
+draw(st === 'too-much'); if (st === 'added') finish(50);
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dunmore Home (DMH): share price</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { background: var(--surface); }
+  [hidden] { display: none !important; }
+  [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  p { text-wrap: pretty; }
+  h1, h2, h3 { text-wrap: balance; }
+  h1, .h2 { font-family: var(--font-display); font-weight: var(--fw-strong); }
+  h1 { font-size: 40px; line-height: 46px; letter-spacing: -.026em; }
+  .h2 { font-size: 26px; line-height: 32px; letter-spacing: -.018em; }
+  .h3 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; }
+  .muted { color: var(--text-muted); }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .big { font-size: var(--fs-16); line-height: 26px; }
+  .site { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .site .wrap { display: flex; align-items: center; gap: var(--sp-6); min-height: 64px; }
+  .brand { font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; margin-right: auto; padding-block: 6px; }
+  .site nav { display: flex; gap: var(--sp-6); }
+  .site nav a { color: var(--text); text-decoration: none; padding: 6px 4px; margin-inline: -4px; }
+  .site nav a:hover { text-decoration: underline; }
+  .site nav a[aria-current] { font-weight: var(--fw-strong); }
+  .sec { margin-top: 64px; }
+  .sec > .h2 { margin-bottom: 20px; }
+  .foot { margin-top: 72px; border-top: 1px solid var(--line); padding-block: 28px 40px; color: var(--text-muted); }
+  .foot .wrap { display: flex; flex-wrap: wrap; gap: 12px 40px; justify-content: space-between; }
+  .foot a { color: inherit; padding-block: 4px; }
+  .foot p { flex-basis: 100%; font-size: var(--fs-13); }
+  @media (max-width: 860px) {
+    .wrap { width: calc(100% - 32px); }
+    h1 { font-size: 30px; line-height: 36px; }
+    .h2 { font-size: 22px; line-height: 28px; }
+    .site nav { display: none; }
+    .site .wrap { gap: var(--sp-3); min-height: 56px; }
+    .sec { margin-top: 48px; }
+    .foot { margin-top: 48px; }
+  }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 12px 24px; margin-top: 40px; }
+  .head h1 { font-size: 20px; line-height: 28px; letter-spacing: -.01em; } .head h1 span { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .px { display: block; font-family: var(--font-display); font-size: 56px; line-height: 64px; letter-spacing: -.04em; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .chg { font-size: var(--fs-16); line-height: 24px; min-height: 24px; } .chg b { font-weight: var(--fw-strong); } .up { color: var(--good); } .dn { color: var(--bad); }
+  .plot { position: relative; margin-top: 20px; } .plot svg.c { display: block; width: 100%; height: 380px; touch-action: pan-y; cursor: crosshair; border-radius: var(--r-md); } .plot svg.c:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .plot text { font: 12px var(--font-ui); fill: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .ctl { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; margin-top: 12px; }
+  .hint { min-height: 20px; }
+  .ev { position: absolute; transform: translate(-50%, -100%); min-width: 26px; height: 26px; padding: 0; border-radius: 13px; border: 1px solid var(--line-press); background: var(--surface); color: var(--text); font: 600 12px/1 var(--font-ui); cursor: pointer; } .ev::after { content: ""; position: absolute; inset: -9px; } .ev:hover, .ev[aria-expanded="true"] { background: var(--strong); color: var(--on-strong); }
+  .keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 40px; } .keys div { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); } .keys dt { color: var(--text-muted); } .keys dd { font-weight: var(--fw-medium); }
+  .two { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 64px; }
+  .nl li { padding: 14px 0; border-top: 1px solid var(--line); } .nl a, .nl button.go { all: unset; cursor: pointer; font-weight: var(--fw-medium); } .nl button.go:hover { text-decoration: underline; } .nl button.go:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .nl p { margin-top: 2px; }
+  @media (max-width: 860px) { .head { margin-top: 20px; } .plot svg.c { height: 300px; } .px { font-size: 44px; line-height: 50px; } .two { grid-template-columns: minmax(0, 1fr); gap: 0; } .keys { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; } }
+  @media (max-width: 640px) { .keys div { display: block; } .ctl .ui-segment { width: 100%; } .ctl .ui-segment button { flex: 1; padding-inline: 0; } .nl button.go { padding-block: 6px; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="#top">Marketview</a><nav aria-label="Main"><a href="#top">Watchlist</a><a href="#top" aria-current="page">Shares</a><a href="#top">News</a></nav></div></header>
+<main id="top"><div class="wrap">
+  <div class="head"><div><h1>Dunmore Home <span>DMH</span></h1><b class="px" id="px"></b><p class="chg" id="chg" aria-live="polite"></p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--toggle" id="fol" aria-pressed="false"><i data-ui-icon="star"></i><span>Watch</span></button><button class="ui-btn" data-ui-dialog="al" id="alb"><i data-ui-icon="bell"></i><span>Price alert</span></button></div></div>
+  <div class="plot" id="plot"></div>
+  <div class="ctl"><span class="ui-segment" role="group" aria-label="Period" id="per"><button data-value="1M" aria-pressed="false">1M</button><button data-value="6M" aria-pressed="false">6M</button><button data-value="1Y" aria-pressed="true">1Y</button><button data-value="3Y" aria-pressed="false">3Y</button><button data-value="5Y" aria-pressed="false">5Y</button></span><p class="hint muted ui-small" id="hint"></p></div>
+  <section class="sec" aria-label="Key numbers"><h2 class="h2">Key numbers</h2><dl class="keys" id="keys"></dl></section>
+  <div class="two"><section class="sec"><h2 class="h2">News</h2><ul class="nl" id="news"></ul></section><section class="sec"><h2 class="h2">Filings</h2><ul class="nl" id="fil"></ul></section></div>
+</div></main>
+<div class="ui-popover" id="pop" popover style="max-width:300px"></div>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="al" aria-labelledby="al-t"><button class="ui-sheet__grip" type="button"></button><form id="alf" novalidate style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="al-t">Price alert for DMH</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="lim">Tell me when the price reaches</label><div class="ui-control"><span>$</span><input class="ui-input" id="lim" inputmode="decimal" autofocus aria-describedby="lim-h lim-e"></div><p class="ui-help" id="lim-h"></p><p class="ui-error" id="lim-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary">Set alert</button></div></form></dialog>
+<footer class="foot"><div class="wrap"><span>Prices are delayed by 20 minutes on trading days.</span><p>Invented company and figures, not investment advice.</p></div></footer>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, D = ui.date, TODAY = D.today();
+const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const at = (s) => D.fromIso(s), daysTo = (d) => Math.round((d - TODAY) / 864e5);
+const long = (d) => `${WD[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()]} ${d.getFullYear()}`, mid = (d) => `${d.getDate()} ${MO[d.getMonth()]} ${d.getFullYear()}`, short = (d) => `${WD[d.getDay()].slice(0, 3)} ${d.getDate()} ${MO[d.getMonth()].slice(0, 3)}`;
+const ic = (n, s = 'sm') => ui.icon(n, s);
+function save(name, type, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+function ics(name, title, start, mins, note) { // start: 2027-02-17T08:30
+  const z = (d) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, 0)}${String(d.getDate()).padStart(2, 0)}T${String(d.getHours()).padStart(2, 0)}${String(d.getMinutes()).padStart(2, 0)}00`, a = new Date(start), b = new Date(+a + mins * 6e4);
+  save(name, 'text/calendar', ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//demo//EN', 'BEGIN:VEVENT', `UID:${name}@demo.example`, `DTSTART:${z(a)}`, `DTEND:${z(b)}`, `SUMMARY:${title}`, `DESCRIPTION:${note || ''}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n'));
+}
+/* one invented company for all options of this type */
+const YR = [2022, 2023, 2024, 2025, 2026];
+const FIN = { revenue: [612, 648, 701, 742, 816], operating: [56.3, 53.1, 65.9, 71.9, 84.9], profit: [38.2, 35.6, 44.9, 48.7, 57.3], eps: [20.5, 19.1, 24.1, 26.2, 30.8], dividend: [12, 12, 14, 16, 18], cash: [61, 58, 74, 80, 91], debt: [121, 126, 104, 88, 64] };
+function pdf(title, sub) { // a small real file, so a download is a download
+  const t = (s) => s.replace(/[()\\]/g, '\\$&'), body = `BT /F1 24 Tf 60 760 Td (${t(title)}) Tj /F1 12 Tf 0 -28 Td (${t(sub)}) Tj ET`;
+  const o = ['<</Type/Catalog/Pages 2 0 R>>', '<</Type/Pages/Kids[3 0 R]/Count 1>>', '<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>', `<</Length ${body.length}>>stream\n${body}\nendstream`, '<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>'];
+  let s = '%PDF-1.4\n'; const at = o.map((x, i) => { const p = s.length; s += `${i + 1} 0 obj${x}endobj\n`; return p; }), x = s.length;
+  return s + `xref\n0 6\n0000000000 65535 f \n${at.map((p) => String(p).padStart(10, 0) + ' 00000 n \n').join('')}trailer<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`;
+}
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+function get(name, size) { save(`dunmore-${slug(name)}.pdf`, 'application/pdf', pdf('Dunmore Home', name)); ui.toast(`Downloading ${name}${size ? `, ${size}` : ''}`, { kind: 'good' }); }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-get]'); if (b) get(b.dataset.get, b.dataset.size); });
+/* five years of closing prices, up to Thursday 24 December 2026 */
+const PRICE = (() => {
+  let a = 77031; const r = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const jump = { '2022-08-17': .05, '2023-02-15': -.09, '2023-08-16': -.04, '2024-02-14': .06, '2024-08-14': .08, '2025-02-19': .03, '2025-08-20': -.05, '2026-02-18': .04, '2026-08-19': .09 }, out = []; let p = 4.1;
+  for (let d = at('2021-12-24'); d <= at('2026-12-24'); d = D.addDays(d, 1)) { if (d.getDay() % 6 === 0) continue; const s = D.iso(d); p *= 1 + (r() - .4925) * .026 + (jump[s] || 0); out.push([s, p]); }
+  const k = 6.84 / p, n = out.length; return out.map(([s, v], i) => ({ d: s, p: Math.round(v * (1 + (k - 1) * i / (n - 1)) * 100) / 100 }));
+})();
+const LAST = PRICE[PRICE.length - 1], PREV = PRICE[PRICE.length - 2];
+const spark = (pts, w = 240, h = 56) => { const v = pts.map((x) => x.p), lo = Math.min(...v), hi = Math.max(...v); return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="M${v.map((y, i) => `${(i / (v.length - 1) * w).toFixed(1)} ${(h - 3 - (y - lo) / (hi - lo) * (h - 6)).toFixed(1)}`).join('L')}" fill="none" stroke="var(--accent)" stroke-width="1.75" vector-effect="non-scaling-stroke"/></svg>`; };
+const signed = (n, d = 1) => `${n < 0 ? '−' : '+'}${Math.abs(n).toFixed(d)}%`;
+const EVT = [['2026-11-11', 'M', 'Annual general meeting', 'The board expects sales to grow 6 to 8% this year.'], ['2026-09-03', 'D', 'Dividend, 10 cents', 'Shares bought from this day on no longer got the final dividend.'], ['2026-08-19', 'R', 'Full-year results', 'Sales up 10%, profit up 18%. The price rose about 9% that day.'], ['2026-02-18', 'R', 'Half-year results', 'Sales up 9%. The price rose about 4% that day.'], ['2025-08-20', 'R', 'Full-year results', 'Profit up 8%, less than expected. The price fell about 5% that day.'], ['2024-08-14', 'R', 'Full-year results', 'Profit up 26%. The price rose about 8% that day.'], ['2023-02-15', 'R', 'Half-year results', 'Profit down 14% on freight costs. The price fell about 9% that day.']];
+const N = { '1M': 22, '6M': 131, '1Y': 262, '3Y': 783, '5Y': PRICE.length }, SAY = { '1M': 'in 1 month', '6M': 'in 6 months', '1Y': 'in 12 months', '3Y': 'in 3 years', '5Y': 'in 5 years' };
+let per = '1Y', pts = [], i0 = null, i1 = null, drag = false, W = 1000, H = 380, sx, sy;
+const d2 = (n) => `$${n.toFixed(2)}`;
+const delta = (a, b) => `<b class="${b >= a ? 'up' : 'dn'} num">${b >= a ? '+' : '−'}$${Math.abs(b - a).toFixed(2)} (${signed((b / a - 1) * 100)})</b>`;
+function draw() {
+  if (ui.state === 'no-prices') { $('#px').textContent = 'No price yet'; $('#chg').textContent = 'Trading starts on 12 January 2027 at 10 am'; $('#plot').innerHTML = '<div class="ui-empty"><h3>The chart starts with the first trade</h3><p>Dunmore Home will sell its shares at $4.10 each.</p></div>'; $('.ctl').hidden = true; keys(true); return; }
+  $('.ctl').hidden = false; keys(); pts = PRICE.slice(-N[per]); W = $('#plot').clientWidth || 1000; H = innerWidth < 860 ? 300 : 380;
+  const v = pts.map((x) => x.p), lo = Math.min(...v), hi = Math.max(...v), pad = (hi - lo) * .12, a = lo - pad, b = hi + pad; const R = 46, B = 26;
+  sx = (i) => i / (pts.length - 1) * (W - R); sy = (p) => 34 + (1 - (p - a) / (b - a)) * (H - B - 34);
+  const step = [.05, .1, .2, .25, .5, 1].find((s) => (b - a) / s < 6) || 2, ticks = []; for (let t = Math.ceil(a / step) * step; t < b; t += step) ticks.push(t);
+  const line = pts.map((x, i) => `${sx(i).toFixed(1)} ${sy(x.p).toFixed(1)}`).join('L'), n = W < 500 ? 3 : 6, lab = Array.from({ length: n }, (_, k) => Math.round((k + .5) * (pts.length - 1) / n));
+  $('#plot').innerHTML = `<svg class="c" viewBox="0 0 ${W} ${H}" tabindex="0" role="slider" aria-label="Price of DMH, ${SAY[per]}. Arrow keys read a day, Shift with an arrow measures" aria-valuemin="0" aria-valuemax="${pts.length - 1}" aria-valuenow="${pts.length - 1}">
+    ${ticks.map((t) => `<path d="M0 ${sy(t)}H${W - R}" stroke="var(--line)"/><text x="${W}" y="${sy(t) + 4}" text-anchor="end">${t.toFixed(2)}</text>`).join('')}
+    <path d="M${line}L${W - R} ${H - B}L0 ${H - B}Z" fill="color-mix(in oklab, var(--accent) 9%, transparent)"/><path d="M${line}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+    ${lab.map((i) => { const d = at(pts[i].d); return `<text x="${sx(i)}" y="${H - 6}" text-anchor="middle">${per === '1M' ? `${d.getDate()} ${MO[d.getMonth()].slice(0, 3)}` : `${MO[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`}</text>`; }).join('')}<g id="cur"></g></svg>`
+    + EVT.map((e, k) => { const i = pts.findIndex((x) => x.d === e[0]); return i < 1 || ((per !== '1Y' || W < 500) && per !== '6M' && per !== '1M' && e[1] !== 'R') ? '' : `<button class="ev" data-k="${k}" style="left:${sx(i) / W * 100}%;top:${sy(pts[i].p) - 14}px" aria-expanded="false" aria-label="${e[2]}, ${mid(at(e[0]))}">${e[1]}</button>`; }).join('');
+  i0 = i1 = null; read(); bind();
+}
+function read() {
+  const n = pts.length - 1, g = $('#cur'), s = $('svg.c'); if (!g) return;
+  if (i1 === null) { $('#px').textContent = d2(LAST.p); $('#chg').innerHTML = `${delta(pts[0].p, LAST.p)} ${SAY[per]}`; g.innerHTML = `<circle cx="${sx(n)}" cy="${sy(LAST.p)}" r="4.500" fill="var(--accent)"/>`; $('#hint').textContent = 'Closed today. Last price on Thursday 24 December. Drag across the chart to measure.'; return; }
+  const p = pts[i1]; s.setAttribute('aria-valuenow', i1); s.setAttribute('aria-valuetext', `${mid(at(p.d))}, ${d2(p.p)}`);
+  const dot = (i) => `<path d="M${sx(i)} 0V${H - 26}" stroke="var(--line-press)"/><circle cx="${sx(i)}" cy="${sy(pts[i].p)}" r="4.500" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>`;
+  $('#px').textContent = d2(p.p);
+  if (i0 !== null && i0 !== i1) { const [a, b] = [Math.min(i0, i1), Math.max(i0, i1)]; $('#px').textContent = d2(pts[b].p); g.innerHTML = `<rect x="${sx(a)}" y="0" width="${sx(b) - sx(a)}" height="${H - 26}" fill="color-mix(in oklab, var(--accent) 12%, transparent)"/>${dot(a)}${dot(b)}`; $('#chg').innerHTML = `${delta(pts[a].p, pts[b].p)} from ${mid(at(pts[a].d))} to ${mid(at(pts[b].d))}`; $('#hint').textContent = 'Press the chart once to clear.'; }
+  else { g.innerHTML = dot(i1); $('#chg').textContent = long(at(p.d)); }
+}
+function bind() {
+  const s = $('svg.c'), idx = (e) => { const r = s.getBoundingClientRect(); return Math.max(0, Math.min(pts.length - 1, Math.round((e.clientX - r.left) / r.width * W / (W - 46) * (pts.length - 1)))); }; let had = false;
+  s.onpointerdown = (e) => { had = i0 !== null && i0 !== i1; drag = true; i0 = i1 = idx(e); if (e.isTrusted) s.setPointerCapture(e.pointerId); read(); };
+  s.onpointermove = (e) => { if (!drag && i0 !== null && i0 !== i1) return; if (!drag) i0 = null; i1 = idx(e); read(); };
+  s.onpointerup = () => { drag = false; if (i0 === i1) { i0 = null; if (had) i1 = null; read(); } };
+  s.onpointercancel = () => { drag = false; };
+  s.onpointerleave = () => { if (drag || (i0 !== null && i0 !== i1)) return; i0 = i1 = null; read(); };
+  s.onkeydown = (e) => { const k = { ArrowLeft: -1, ArrowRight: 1, PageUp: -20, PageDown: 20, Home: -1e4, End: 1e4 }[e.key]; if (e.key === 'Escape') { i0 = i1 = null; return read(); } if (!k) return; e.preventDefault(); const from = i1 ?? pts.length - 1; if (e.shiftKey) { i0 ??= from; } else i0 = null; i1 = Math.max(0, Math.min(pts.length - 1, from + k * (per === '5Y' || per === '3Y' ? 5 : 1))); read(); };
+}
+$('#plot').addEventListener('click', (e) => { const b = e.target.closest('.ev'); if (!b) return; const v = EVT[b.dataset.k]; $('#pop').innerHTML = `<p class="muted ui-small">${mid(at(v[0]))}</p><p class="h3">${v[2]}</p><p style="margin-top:4px">${v[3]}</p>`; ui.show($('#pop'), b, { align: 'center', width: 280 }); });
+function keys(no) { const y = PRICE.slice(-262).map((x) => x.p); $('#keys').innerHTML = [['Company value', '$1.27 bn'], ['Price to earnings', '22.2'], ['Dividend yield', '2.6%'], ['Next results', '17 Feb 2027'], ['Highest, 12 months', d2(Math.max(...y))], ['Lowest, 12 months', d2(Math.min(...y))], ['Earnings a share', '30.8 cents'], ['Traded a day', '412,000']].map(([a, b], i) => `<div><dt>${a}</dt><dd class="num">${no && i !== 6 ? 'Not yet' : b}</dd></div>`).join(''); }
+const story = (a) => a.map(([d, t, s, f]) => `<li><button class="go" ${f ? `data-get="${t}"` : `data-story="${t}"`}>${t}</button><p class="muted ui-small">${s}, ${mid(at(d))}</p></li>`).join('');
+$('#news').innerHTML = story([['2026-12-21', 'Dunmore Home sells its last Geelong building for $11 million', 'Harbour Business'], ['2026-12-09', 'Copper price falls to its lowest in a year', 'Metals Daily'], ['2026-11-11', 'Dunmore Home expects sales to grow 6 to 8%', 'Company news']]);
+$('#fil').innerHTML = story([['2026-12-21', 'Sale of property', 'PDF', 1], ['2026-11-11', 'Votes at the annual meeting', 'PDF', 1], ['2026-08-19', 'Annual report 2026', 'PDF', 1]]);
+$('#news').onclick = (e) => { const b = e.target.closest('[data-story]'); if (b) ui.toast('The article opens on the newspaper’s own site'); };
+$('#per').addEventListener('ui:change', (e) => { per = e.detail.value; draw(); });
+$('#fol').onclick = () => { const on = $('#fol').getAttribute('aria-pressed') !== 'true'; $('#fol').setAttribute('aria-pressed', on); $('#fol span').textContent = on ? 'Watching' : 'Watch'; };
+const hint = () => { const n = parseFloat($('#lim').value.replace(/[$,]/g, '')); $('#lim-h').textContent = n > 0 ? `${signed((n / LAST.p - 1) * 100)} from $${LAST.p.toFixed(2)} now` : `Now $${LAST.p.toFixed(2)}`; return n; };
+$('#al').addEventListener('ui:open', () => { $('#lim-e').hidden = true; $('#lim').removeAttribute('aria-invalid'); hint(); }); $('#lim').oninput = () => { $('#lim-e').hidden = true; $('#lim').removeAttribute('aria-invalid'); hint(); };
+$('#alf').onsubmit = (e) => { e.preventDefault(); const n = hint(), bad = !(n > 0) ? 'Write a price, such as 7.50' : n === LAST.p ? 'That is the price now. Choose a higher or lower one' : ''; if (bad) { $('#lim-e').hidden = false; $('#lim-e span').textContent = bad; $('#lim').setAttribute('aria-invalid', 'true'); return $('#lim').focus(); } ui.close('al'); $('#alb span').textContent = `Alert at $${n.toFixed(2)}`; ui.toast(`We email you when DMH reaches $${n.toFixed(2)}`, { kind: 'good' }); };
+let rw = innerWidth; addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; draw(); } });
+function go() { const s = ui.state; per = { 'five-years': '5Y' }[s] || '1Y'; $$('#per button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === per)); draw(); if (s === 'two-days-measured') { i0 = 60; i1 = 190; read(); } if (s === 'event-open') setTimeout(() => $('.ev[data-k="2"]').click(), 60); }
+go(); document.addEventListener('ui:state', go);
+</script>
+</body>
+</html>

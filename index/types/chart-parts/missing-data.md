@@ -80,3 +80,4 @@ Rebuild it with the product's own components. Not tested yet.
 
 - [Unfinished period marker](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/unfinished-period.md): The bar of the week that is still running is hatched, with a dashed outline of its likely end.
 - [Empty, loading and failed charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards/nothing-to-draw.md) in Chart cards: Where the chart would be, the card says why there is none and what to do.
+- Alternative to [About the data note (fold-out)](https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from/about-the-data-note.md) in Where the figures come from: “About this data” at the end of the page opens to sources, rules and known gaps.

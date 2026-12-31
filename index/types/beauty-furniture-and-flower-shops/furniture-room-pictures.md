@@ -68,11 +68,12 @@ The room switch fills the width, the picture runs edge to edge, and the list sta
 
 ## The same job elsewhere
 
-- phone: See the same piece in your own room through the camera.
+- phone: See the same piece in your own room through the camera. See [Live camera preview (AR)](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/live-camera-preview.md) in Room planners and paint previews: Point your phone at the room: the sofa stands there at real size, or the wall takes a colour.
 - tablet: The same page; in the shop, staff change colours together with the customer.
 - tv: One room per screen: left and right move between the pieces, a code sends the list to the phone.
 
 ## Also consider
 
 - [Furniture shop with will it fit](https://mj1618.github.io/handfeel-ux-atlas/index/types/beauty-furniture-and-flower-shops/furniture-fits-my-room.md): Type wall and door in cm. Sofas that fit are drawn to scale; the others say what is too big.
+- [Sample room visualiser](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/sample-room-visualiser.md) in Room planners and paint previews: Pick a ready room and press a paint, floor or fabric to see it there at once.
 - [Quiet luxury shop](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-designs/luxury-minimal-shop.md) in Shop home page designs: A few objects on one long table, in soft daylight, with very little text and no boxes.

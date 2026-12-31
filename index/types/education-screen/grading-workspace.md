@@ -95,3 +95,4 @@ Student with arrows on top, below it two tabs: Letter and Marks. Below the lette
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 - [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
 - Alternative to [Gradebook table](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen/gradebook-table.md): Students down the side, assignments across the top. Type a mark, press Enter, go down.
+- Alternative to [Writing history replay](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-content-checks/writing-replay.md) in Checks for AI-made text and pictures: Play back how a text was written, with everything that was pasted marked.

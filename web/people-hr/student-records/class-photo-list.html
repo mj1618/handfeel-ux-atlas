@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class photo list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); box-sizing: border-box; }
+.wrap > * { min-width: 0; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); }
+.shot { display: grid; place-items: center; overflow: hidden; border-radius: var(--r-lg); background: var(--surface-2); color: var(--text-muted); font-weight: var(--fw-medium); }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.pic { display: block; width: 100%; height: 100%; }
+.pic .sd { fill: oklch(from var(--text) calc(var(--sl) - .085) var(--sc) calc(var(--sg) - 6)); } .pic .sk { fill: oklch(from var(--text) var(--sl) var(--sc) var(--sg)); } .pic .hr { fill: oklch(from var(--text) var(--hl) var(--hc) var(--hg)); } .pic .cl { fill: oklch(from var(--text) var(--cl) var(--cc) var(--cg)); } .pic .cd { fill: oklch(from var(--text) calc(var(--cl) - .1) var(--cc) var(--cg)); } .pic .bg { fill: oklch(from var(--text) var(--bl) var(--bc) var(--bh)); }
+.pic .wh { fill: oklch(from var(--text) .96 .006 90); } .pic .dk { fill: oklch(from var(--text) .26 .02 260); } .pic .li { fill: none; stroke-linecap: round; stroke-linejoin: round; } .pic .li.dk { stroke: oklch(from var(--text) .26 .02 260); } .pic .li.sd { stroke: oklch(from var(--text) calc(var(--sl) - .13) var(--sc) calc(var(--sg) - 8)); } .pic .li.mo { stroke: oklch(from var(--text) calc(var(--sl) * .5) .07 28); } .pic .li.br { stroke: oklch(from var(--text) calc(var(--hl) * .8) var(--hc) var(--hg)); }
+/* ---- this option ---- */
+.wrap { gap: var(--sp-5); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: var(--sp-5) var(--sp-4); }
+.one { display: grid; align-content: start; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: 20px; text-align: left; cursor: pointer; overflow-wrap: anywhere; } .one:focus-visible { outline-offset: 4px; border-radius: var(--r-md); }
+.one .shot { aspect-ratio: 1; margin-bottom: 8px; font-size: var(--fs-32); position: relative; } .one:hover .shot { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); } .one b { font-weight: var(--fw-strong); } .one small { font-size: var(--fs-13); } .one .last { color: var(--text-muted); }
+.flag { position: absolute; right: 6px; top: 6px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--bad); color: var(--surface); }
+.card { display: grid; gap: var(--sp-3); width: 272px; max-width: 100%; }
+@media (max-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-3); } .card { width: auto; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="ui-spread"><div class="ui-row"><h1 class="h1">Class</h1><span class="ui-segment" role="group" aria-label="Class" id="room"><button data-value="8A" aria-pressed="false">8A</button><button data-value="8B" aria-pressed="true">8B</button><button data-value="8C" aria-pressed="false">8C</button></span></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="hide"><span>Hide names</span></label></header>
+  <ul class="grid" id="grid"></ul><p class="quiet" id="tip" aria-live="polite" hidden></p></main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-labelledby="pop-t" autofocus tabindex="-1"><div class="card" id="pop-b"></div></div>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+const day = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+const age = (iso) => { const b = D.fromIso(iso), t = D.today(); return t.getFullYear() - b.getFullYear() - (t < new Date(t.getFullYear(), b.getMonth(), b.getDate()) ? 1 : 0); };
+/* first name | last name | class | born | first contact | who that is | phone | what to know | 1 = can be urgent | state | how the portrait looks */
+let ALL = `Leo|Marchetti|8B|2013-05-14|Giulia Marchetti|Mother|0491 570 156|Peanut allergy|1|Enrolled|2 3 side crew navy
+Amira|Haddad|8B|2013-02-03|Samir Haddad|Father|0491 570 157|||Enrolled|3 1 scarf crew teal
+Tobias|Nakagawa-Whitfield|8B|2012-11-21|Emi Nakagawa|Mother|0491 570 158|||Enrolled|2 1 short hoodie green glasses
+Ruby|Okonjo|8B|2013-07-09|Ngozi Okonjo|Mother|0491 570 159|||Enrolled|5 1 curls crew mustard
+Finn|Gallagher|8B|2013-01-30|Declan Gallagher|Father|0491 570 160|||Enrolled|1 4 crop collar grey
+Priya|Raman|8B|2013-04-17|Lakshmi Raman|Grandmother|0491 570 161|Asthma||Enrolled|4 1 long crew plum
+Isaac|Boateng|8B|2012-12-29|Abena Boateng|Mother|0491 570 162|Epilepsy|1|Enrolled|6 1 curly hoodie rust
+Chloe|Nguyen|8B|2013-08-02|Minh Nguyen|Father|0491 570 163|||Enrolled|2 1 bob collar navy
+Mateo|Rivas|8B|2013-03-25|Elena Rivas|Mother|0491 570 164|||Enrolled|3 2 short crew sky
+Hannah|Lindqvist|8B|2013-06-11|Karin Lindqvist|Mother|0491 570 165|Type 1 diabetes|1|Enrolled|1 5 pony crew rust
+Jasper|Wu|8B|2013-02-19|Helen Wu|Mother|0491 570 166|||Enrolled|
+Zara|Siddiqui|8B|2012-10-08|Omar Siddiqui|Father|0491 570 167|Hearing aids||Enrolled|3 1 long collar green glasses
+Oliver|Pennington|8B|2013-09-01|Ruth Pennington|Foster carer|0491 570 168|||Enrolled|1 3 curly crew teal
+Grace|Tupou|8B|2013-05-28|Sione Tupou|Father|0491 570 169|||Enrolled|4 1 bun hoodie navy
+Ethan|Kowalczyk|8B|2012-12-12|Marta Kowalczyk|Mother|0491 570 170|||Enrolled|1 5 side crew plum
+Samuel|Adeyemi|8B|2013-04-04|Folake Adeyemi|Mother|0491 570 171|||Enrolled|5 1 crop collar sky
+Chloe|Nguyen|8A|2013-01-16|Lan Nguyen|Mother|0491 570 172|||Enrolled|2 1 long crew rust
+Benjamin|Achterberg|8A|2013-06-30|Joost Achterberg|Father|0491 570 173|||Enrolled|1 5 short crew green
+Sofia|Delgado|8A|2012-11-05|Carmen Delgado|Mother|0491 570 174|||On exchange until 26 March|3 2 pony crew sky
+Harriet|Osei|8A|2013-03-08|Kwame Osei|Father|0491 570 175|||Enrolled|5 1 bun collar plum
+Liam|O’Rourke|8C|2013-02-27|Siobhan O’Rourke|Mother|0491 570 176|||Left 4 December|1 4 side hoodie navy
+Mei|Tanaka|8C|2013-07-22|Yuki Tanaka|Father|0491 570 177|||Starts 1 February|2 1 bob crew mustard
+Dylan|Farrow|8C|2013-05-02|Jo Farrow|Mother|0491 570 178|Bee sting allergy|1|Enrolled|1 3 crop hoodie grey
+Aaliyah|Brooks|8C|2012-12-19|Denise Brooks|Aunt|0491 570 179|||Enrolled|5 1 curls collar teal`.split('\n').map((l, id) => { const [first, last, room, born, contact, who, phone, know, urgent, state, look] = l.split('|'); return { id, ext: id, first, last, name: `${first} ${last}`, room, born, contact, who, phone, know, urgent: urgent === '1', state, look: look ? look.split(' ') : null }; });
+/* one student in full */
+const LEO = {
+  family: [
+    { name: 'Giulia Marchetti', who: 'Mother', phone: '0491 570 156', collect: true, note: 'Leo lives here' },
+    { name: 'Paolo Marchetti', who: 'Father', phone: '0491 570 180', collect: true, note: 'At work until 5 pm, answers messages' },
+    { name: 'Rosa Bianchi', who: 'Grandmother', phone: '0491 570 181', collect: true, note: 'Lives five minutes from school' }],
+  barred: { name: 'Daniel Price', who: 'Mother’s former partner', why: 'Court order of 12 August 2026' },
+  marks: [['English', 'B+', 'A', 'Ms Adler'], ['Mathematics', 'B', 'B', 'Mr Osei'], ['Science', 'B', 'B+', 'Ms Farouk'], ['History', 'B', 'C', 'Mr Vance'], ['Music', 'A', 'A', 'Ms Tupou'], ['Physical education', 'B+', 'B+', 'Mr Doyle']],
+  fees: [{ what: 'Museum trip', due: '2026-12-18', sum: 85 }, { what: 'School fees, term 1', due: '2027-02-01', sum: 240 }, { what: 'School fees, term 4', due: '2026-10-12', sum: 240, paid: '2026-10-09' }, { what: 'Music lessons', due: '2026-10-12', sum: 160, paid: '2026-10-09' }],
+  health: [
+    { what: 'Peanut allergy', urgent: true, where: 'Adrenaline pen: front office, cabinet 4. A second one is in his bag.', plan: 'Plan signed by the family on 2 February 2026' },
+    { what: 'Mild asthma', where: 'Inhaler: in his bag.', plan: 'Uses it by himself' }],
+  doctor: 'Dr Helen Sorokin, 0491 570 182', checked: 'Vaccination record seen 30 January 2026'
+};
+/* portraits drawn from a few parts, so the demo needs no picture files */
+const TONE = { s: ['', '.88 .04 62', '.82 .06 62', '.74 .072 60', '.64 .078 56', '.52 .07 50', '.42 .055 46'], h: ['', '.25 .015 270', '.34 .035 50', '.46 .06 55', '.52 .1 44', '.78 .08 82', '.74 .008 250', '.9 .006 90'], c: { navy: '.36 .05 255', teal: '.5 .055 205', mustard: '.74 .1 82', rust: '.56 .1 38', green: '.47 .05 155', grey: '.62 .012 250', plum: '.42 .065 345', sky: '.8 .045 235' }, b: ['.9 .014 235', '.89 .02 85', '.87 .02 165', '.86 .016 290'] };
+const CUT = { bob: ['<path d="M30 64C27 32 44 22 60 22s33 10 30 42l1 24c-8 5-54 5-62 0Z"/>', '<path d="M37 58c0-20 10-29 25-29s22 10 21 30c-4-7-9-12-16-15-8 6-22 6-30 14Z"/>'], long: ['<path d="M30 64C27 32 44 22 60 22s33 10 30 42c0 18 4 32 6 46-14 10-58 10-72 0 2-14 6-28 6-46Z"/>', '<path d="M37 60c-1-20 9-31 23-31s24 11 23 31c-3-9-9-16-23-19-14 3-20 10-23 19Z"/>'], bun: ['<circle cx="60" cy="20" r="12"/><path d="M36 62C33 38 44 28 60 28s27 10 24 34Z"/>', '<path d="M37 57c0-18 9-28 23-28s23 10 23 28c-5-9-12-13-23-13s-18 4-23 13Z"/>'], pony: ['<path d="M76 34c18 0 22 20 17 44-2 9-9 12-13 6 4-14 4-30-4-50Z"/><path d="M36 62C33 38 44 27 60 27s27 11 24 35Z"/>', '<path d="M37 58c0-19 9-29 23-29s23 10 23 29c-4-9-8-13-14-15-9 3-24 3-32 15Z"/>'], curls: ['<circle cx="60" cy="36" r="24"/><circle cx="38" cy="46" r="15"/><circle cx="82" cy="46" r="15"/><circle cx="33" cy="66" r="13"/><circle cx="87" cy="66" r="13"/>', '<path d="M37 59c-1-20 9-30 23-30s24 10 23 30c-4-7-8-12-14-15-9 4-24 2-32 15Z"/>'], scarf: ['', ''],
+  short: ['<path d="M36 62c-4-26 8-36 24-36s28 10 24 36Z"/>', '<path d="M37 57c-2-20 8-29 23-29s25 9 23 29c-3-6-4-9-8-13-12 2-22 1-29-1-4 4-7 8-9 14Z"/>'], side: ['<path d="M36 62c-4-26 8-37 26-37s26 11 22 37Z"/>', '<path d="M37 58c-3-22 9-32 25-32s24 12 21 32c-2-7-4-11-7-14-10 2-24-1-31-7-4 6-6 13-8 21Z"/>'], crop: ['', '<path d="M38 54c-1-17 8-25 22-25s23 8 22 25c-2-6-5-9-9-11-8-1-18-1-26 0-4 2-7 5-9 11Z"/>'], curly: ['', '<path d="M36 58c-4-10-1-18 5-21 1-9 11-13 18-10 8-5 18 0 20 8 7 4 8 14 5 23-2-6-4-10-8-12-6 3-11 1-14-2-5 4-11 4-15 0-5 3-9 8-11 14Z"/>'], bald: ['', ''] };
+const TOP = { crew: '<path class="cd" d="M46 106c6 10 22 10 28 0l4 3c-6 14-30 14-36 0Z"/>', collar: '<path class="wh" d="M47 105c6 9 20 9 26 0l7 4-13 18-7-10-7 10-13-18Z"/>', blazer: '<path class="wh" d="M47 106c6 8 20 8 26 0l4 3-17 32-17-32Z"/><path class="cd" d="m43 108-9 4 9 17-4 5 19 16h4l19-16-4-5 9-17-9-4-17 32Z"/>', hoodie: '<path class="cd" d="M40 108c4-6 8-4 8-1 6 10 18 10 24 0 0-3 4-5 8 1 2 14-10 20-20 20s-22-6-20-20Z"/><path class="li wh" style="stroke:currentColor" stroke-width="0" d="M0 0"/>' };
+function portrait(p, box = '18 14 84 84') {
+  const [s, hr, cut, top, col, ...x] = p.look, v = (k, t) => { const [l, c, g] = t.split(' '); return `--${k}l:${l};--${k === 'c' ? 'cc' : `${k}c`}:${c};--${k}g:${g};`; }, scarf = cut === 'scarf', [back, front] = CUT[cut], has = (w) => x.includes(w), B = TONE.b[p.ext % 4].split(' ');
+  return `<svg class="pic" viewBox="${box}" preserveAspectRatio="xMidYMin slice" aria-hidden="true" style="${v('s', TONE.s[s])}${v('h', TONE.h[hr])}${v('c', TONE.c[col])}--bl:${B[0]};--bc:${B[1]};--bh:${B[2]}"><path class="bg" d="M-40-20h200v200H-40z"/>${scarf ? '<path class="cd" d="M60 18c-24 0-34 18-33 44 0 22-3 38-9 50h84c-6-12-9-28-9-50 1-26-9-44-33-44Z"/>' : `<g class="hr">${back}</g>`}<path class="sd" d="M48 78h24v30c0 9-24 9-24 0Z"/><path class="cl" d="M4 156c1-30 22-38 43-50 6 9 20 9 26 0 21 12 42 20 43 50Z"/>${scarf ? '<path class="cd" d="M36 88c10 14 38 14 48 0 6 12 8 20 10 28-20 14-48 14-68 0 2-8 4-16 10-28Z"/>' : TOP[top]}${scarf ? '' : '<ellipse class="sd" cx="37" cy="65" rx="4" ry="6"/><ellipse class="sd" cx="83" cy="65" rx="4" ry="6"/>'}<path class="sk" d="M38 56c0-17 9-25 22-25s22 8 22 25c0 21-8 37-22 37S38 77 38 56Z"/>${has('beard') ? '<path class="hr" d="M38 62c1 22 9 34 22 34s21-12 22-34c-3 9-6 12-12 11-6-2-14-2-20 0-6 1-9-2-12-11Z"/><path class="li mo" stroke-width="2" d="M54 81q6 3 12 0" style="stroke:oklch(from var(--text) .8 .05 40)"/>' : '<path class="li mo" stroke-width="1.8" d="M53 78q7 5 14 0"/>'}<path class="li sd" stroke-width="1.7" d="M60 63v8q0 1.500-3 1.500"/><circle class="dk" cx="51" cy="61" r="1.9"/><circle class="dk" cx="69" cy="61" r="1.9"/><path class="li ${scarf ? 'dk' : 'br'}" stroke-width="1.900" d="M46.500 55q4-2.500 8-.500M65.500 54.500q4-2 8 .5"/>${scarf ? '<path class="cl" d="M60 24c-18 0-26 14-25 36 1 14 4 24 9 32-3-9-6-20-6-32 0-14 9-22 22-22s22 8 22 22c0 12-3 23-6 32 5-8 8-18 9-32 1-22-7-36-25-36Z"/>' : `<g class="hr">${front}</g>`}${has('glasses') ? '<path class="li dk" stroke-width="1.700" d="M43.500 61a7.500 7 0 1 0 15 0a7.500 7 0 1 0-15 0ZM61.500 61a7.500 7 0 1 0 15 0a7.500 7 0 1 0-15 0ZM58.500 60q1.500-1 3 0M43.500 60l-5-1.500M76.500 60l5-1.500"/>' : ''}</svg>`;
+}
+const face = (p) => p.look ? portrait(p) : `<span>${p.name[0]}${p.last[0]}</span>`;
+/* ---- this option ---- */
+const st = ui.state; let room = '8B', hidden = st === 'names-hidden', seen = new Set(), list = [];
+if (st === 'no-photos') ALL.forEach((p) => { p.look = null; });
+if (st === 'empty-class') { ALL = ALL.filter((p) => p.room !== '8C'); room = '8C'; }
+$('hide').checked = hidden; for (const b of $('room').children) b.setAttribute('aria-pressed', b.dataset.value === room);
+function tile(p) { const veil = hidden && !seen.has(p.id); return `<span class="shot">${hidden && !p.look ? ui.icon('user') : face(p)}${p.urgent ? `<span class="flag">${ui.icon('alert', 'sm')}</span>` : ''}</span>${veil ? '<span class="ui-muted">Who is this?</span>' : `<b>${p.first}</b><small class="last">${p.last}</small>${p.know ? `<small class="${p.urgent ? 'bad' : ''}">${p.know}</small>` : ''}`}`; }
+function draw() { list = ALL.filter((p) => p.room === room && !/^(Left|Starts)/.test(p.state)).sort((a, b) => a.first.localeCompare(b.first));
+  $('grid').innerHTML = list.length ? list.map((p) => `<li><button class="one" data-id="${p.id}" data-ui-popover="pop">${tile(p)}</button></li>`).join('') : `<li style="grid-column:1/-1"><div class="ui-empty"><h2 class="h2">Nobody in class ${room} yet</h2><p>Students appear here when the office puts them in the class.</p></div></li>`;
+  if (hidden) $('grid').querySelectorAll('.one').forEach((b) => b.removeAttribute('data-ui-popover')); tip(); }
+function tip() { $('tip').hidden = !hidden || !list.length; $('tip').textContent = seen.size ? `${seen.size} of ${list.length} shown` : 'Say the name, then press the face to check.'; }
+$('grid').addEventListener('click', (e) => { const b = e.target.closest('.one'); if (!b) return; const p = ALL.find((x) => x.id === Number(b.dataset.id));
+  if (hidden) { if (!seen.delete(p.id)) seen.add(p.id); b.innerHTML = tile(p); tip(); if (seen.has(p.id)) ui.say(p.name); return; }
+  $('pop-b').innerHTML = `<div><h2 class="h2" id="pop-t">${p.name}</h2><p class="quiet">Born ${day(p.born)}, ${age(p.born)} years</p></div>${p.know ? `<p>${p.urgent ? `<span class="ui-badge ui-badge--bad">${p.know}</span> The plan is in the front office.` : p.know}</p>` : ''}<div><p>${p.contact}, ${p.who.toLowerCase()}</p><a class="ui-btn" style="margin-top:8px" href="tel:${p.phone.replace(/ /g, '')}">${ui.icon('phone')}${p.phone}</a></div>`; }, true);
+$('hide').addEventListener('change', () => { hidden = $('hide').checked; seen.clear(); draw(); });
+$('room').addEventListener('ui:change', (e) => { room = e.detail.value; seen.clear(); draw(); });
+draw();
+</script>
+</body>
+</html>

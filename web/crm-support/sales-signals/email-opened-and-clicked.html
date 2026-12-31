@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email opened and clicked signs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 800px; }
+.lead { display: flex; gap: var(--sp-4); align-items: flex-start; padding: var(--sp-5); border-radius: var(--r-lg); background: var(--wash-accent); }
+.lead > .ui-icon { flex: none; margin-top: 4px; color: var(--accent); }
+.lead div { flex: 1; min-width: 0; } .lead b { font-size: var(--fs-20); line-height: 28px; display: block; text-wrap: balance; }
+.mails { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.mails > li { border-bottom: 1px solid var(--line); }
+.mail { display: grid; grid-template-columns: minmax(0, 1fr) 210px 20px; gap: var(--sp-4); align-items: center; width: 100%; padding: var(--sp-4) var(--sp-2); border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.mail:hover { background: var(--wash-1); }
+.mail > .ui-icon { color: var(--text-muted); transition: rotate var(--dur-2); } .mail[aria-expanded="true"] > .ui-icon { rotate: 180deg; }
+.sign { display: flex; gap: var(--sp-2); align-items: flex-start; line-height: 20px; color: var(--text-muted); min-width: 0; } .sign .ui-icon { flex: none; }
+.sign.is-click { color: var(--accent); font-weight: var(--fw-strong); } .sign.is-bad { color: var(--bad); font-weight: var(--fw-strong); }
+.more { padding: 0 var(--sp-2) var(--sp-5); display: grid; gap: var(--sp-3); }
+.log { list-style: none; margin: 0; padding: 0; } .log li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: var(--sp-3); padding: 4px 0; } .log time { color: var(--text-muted); }
+@media (max-width: 640px) { .mail { grid-template-columns: minmax(0, 1fr) 20px; gap: var(--sp-1) var(--sp-3); } .mail .sign { grid-column: 1; grid-row: 2; } .mail > .ui-two { grid-column: 1; grid-row: 1; } .mail > .ui-icon { grid-column: 2; grid-row: 1; } .lead { flex-wrap: wrap; padding: var(--sp-4); } .lead .ui-btn { width: 100%; } .log li { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 6px 0; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><span class="ui-person"><span class="ui-avatar ui-avatar--lg ui-avatar--3">DB</span><span class="ui-two ui-two--wrap"><h1 class="h1" id="title" tabindex="-1">Daniel Brandt</h1><small>Castellan Freight, (03) 5550 0114</small></span></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More about tracking"><i data-ui-icon="more"></i></button></header>
+  <div class="ui-menu" id="more" popover><button class="ui-menu__item" id="track"></button></div>
+  <div id="view" class="ui-stack ui-stack--lg"></div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const cash = (n) => '$' + n.toLocaleString('en-AU'), TODAY = ui.date.today();
+const plus = (n) => ui.date.addDays(TODAY, n), short = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+
+/* ---- this option ---- */
+/* a click is sure. An opened mark can come from the mail program itself, so it is never called "read" */
+const MAILS = [
+  { id: 'quote', title: 'Your quote for 24 desks', sent: 'Wed 9 Dec', log: [['Today, 9:12 am', 'click', 'Opened the quote, 4 min'], ['Today, 9:11 am', 'open', 'Email opened'], ['Fri 11 Dec, 4:02 pm', 'click', 'Opened the quote, 1 min'], ['Wed 9 Dec, 2:15 pm', 'click', 'Opened the quote, 6 min'], ['Wed 9 Dec, 2:14 pm', 'auto', 'Loaded by the mail program, 3 seconds after sending']] },
+  { id: 'colours', title: 'Oak and white samples', sent: 'Mon 14 Dec', log: [['Mon 14 Dec, 10:20 am', 'open', 'Email opened']] },
+  { id: 'dates', title: 'Two dates for delivery in January', sent: 'Thu 17 Dec', log: [['Thu 17 Dec, 3:30 pm', 'auto', 'Loaded by the mail program, 2 seconds after sending']] },
+  { id: 'wishes', title: 'We are closed from 24 to 27 December', sent: 'Wed 23 Dec', log: [] }
+];
+const S = ui.state; let tracked = S !== 'not-tracked', why = 'He asked for it on 14 December.', open = S === 'details-open' ? 'quote' : '';
+if (S === 'no-signs') MAILS.forEach((m) => { m.log = []; }); if (S === 'bounced') { MAILS[3].bad = 'Not delivered'; MAILS[3].log = [['Wed 23 Dec, 9:00 am', 'bad', 'The mailbox is full. Nothing reached him.']]; }
+const ORDER = [...MAILS].reverse();
+function sign(m) {
+  const c = m.log.filter((l) => l[1] === 'click'), o = m.log.find((l) => l[1] === 'open');
+  if (m.bad) return ['is-bad', 'x-circle', m.bad]; if (c.length) return ['is-click', 'link', `Clicked ${c.length === 1 ? 'once' : c.length + ' times'}, last ${c[0][0].split(',')[0].toLowerCase().replace(/^(mon|tue|wed|thu|fri|sat|sun)/, (x) => x[0].toUpperCase() + x.slice(1)).replace(/ dec/, ' Dec')}`];
+  if (o) return ['', 'eye', 'Probably opened']; return ['', 'mail', 'No sign yet'];
+}
+function draw() {
+  const hot = tracked && MAILS[0].log.length;
+  $('#track').innerHTML = `<span>${tracked ? 'Stop tracking emails to Daniel' : 'Track emails to Daniel'}</span>`;
+  $('#view').innerHTML = (hot ? `<section class="lead" aria-label="Newest sign">${ui.icon('link')}<div><b>Daniel looked at your quote again today</b><span class="quiet">9:12 am, for 4 minutes. The third time.</span></div><button class="ui-btn ui-btn--primary" id="call"><i data-ui-icon="phone"></i>Call Daniel</button></section>` : '') +
+    (tracked ? '' : `<div class="ui-alert"><i data-ui-icon="eye-off"></i><div class="ui-alert__body"><p class="ui-alert__title">Emails to Daniel are not tracked</p><p>${why} You see only his replies.</p></div></div>`) +
+    `<section aria-label="Emails"><ul class="mails">${ORDER.map((m) => { const [cls, ic, text] = sign(m), is = open === m.id && tracked; return `<li><button class="mail" data-m="${m.id}" aria-expanded="${is}"${tracked ? '' : ' disabled style="cursor:default"'}><span class="ui-two ui-two--wrap"><b style="font-weight:var(--fw-medium)">${esc(m.title)}</b><small>Sent ${m.sent}</small></span>${tracked ? `<span class="sign ${cls}">${ui.icon(ic, 'sm')}<span>${text}</span></span>${ui.icon('chevron-down', 'sm')}` : ''}</button>${is ? `<div class="more">${m.log.length ? `<ul class="log">${m.log.map((l) => `<li><time>${l[0]}</time><span>${l[2]}</span></li>`).join('')}</ul>` : ''}<p class="quiet">${m.bad ? 'Call him, or use another address.' : m.log.some((l) => l[1] === 'click') ? 'A click is certain. “Opened” can also come from the mail program.' : m.log.length ? 'Some mail programs load every email by themselves. Only a click or a reply is certain.' : 'He may have read it all the same: many mail programs block the sign.'}</p></div>` : ''}</li>`; }).join('')}</ul></section>`;
+}
+$('#view').addEventListener('click', (e) => {
+  const m = e.target.closest('[data-m]'); if (m) { const id = m.dataset.m; open = open === id ? '' : id; draw(); $(`[data-m="${id}"]`).focus(); }
+  if (e.target.closest('#call')) { ui.toast('Calling Daniel Brandt'); }
+});
+$('#track').addEventListener('click', () => { ui.hide($('#more')); tracked = !tracked; why = 'You turned it off today.'; draw(); ui.toast(tracked ? 'Emails to Daniel are tracked from now on' : 'Emails to Daniel are no longer tracked', { action: 'Undo', onAction() { tracked = !tracked; draw(); } }); });
+draw();
+</script>
+</body>
+</html>

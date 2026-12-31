@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic credit card payment</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 920px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) 72px; box-sizing: border-box; }
+main > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; margin-top: var(--sp-6); }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.big { font-size: 44px; line-height: 52px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.say { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.warn { color: var(--warn); } .bad { color: var(--bad); }
+.foot { margin-top: var(--sp-8); }
+.done { display: grid; gap: var(--sp-3); justify-items: start; max-width: 520px; } .done > .ui-icon { width: 32px; height: 32px; color: var(--good); }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) 72px; } .two { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.fix { margin-top: var(--sp-3); } .next { border-top: 1px solid var(--line); margin-top: var(--sp-4); } .next li { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: var(--sp-3); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; } .next b { font-size: var(--fs-16); }
+.save { margin-top: var(--sp-5); display: grid; gap: var(--sp-4); }
+</style>
+</head>
+<body>
+<main id="m"><h1 class="h1">Automatic payment</h1><p class="quiet">Credit card ending 9026. We pay on the due date, every month</p>
+  <div class="ui-alert ui-alert--bad" id="failed" hidden style="margin-top:16px"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The payment on 14 December did not go through</p><p>There was too little in Everyday. Pay it today to stop the late fee.</p></div><button class="ui-btn ui-btn--sm" id="paynow">Pay $36.40 from Savings</button></div>
+  <div class="two"><section><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="How much each month" id="ways">
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="full" checked><span class="ui-choice__text"><span>Full bill</span><span class="ui-small ui-muted">Whatever the statement says</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="min"><span class="ui-choice__text"><span>Minimum</span><span class="ui-small ui-muted">3% of the bill, at least $25</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="fixed"><span class="ui-choice__text"><span>The same amount each month</span><span class="ui-small ui-muted">Never less than the minimum</span></span></label></div>
+    <div class="fix" id="fix" hidden><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="am" inputmode="decimal" value="200.00" aria-label="Amount each month" aria-describedby="am-e"></div><p class="ui-error" id="am-e" hidden></p></div>
+    <div class="save"><div class="ui-field"><label class="ui-label" for="from">From</label><span class="ui-select"><select id="from"><option>Everyday, ending 208</option><option>Savings, ending 551</option></select></span></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button><button class="ui-btn ui-btn--danger-quiet" id="stop" hidden>Stop automatic payment</button></div></section>
+  <section><p class="say" id="say" aria-live="polite"></p><p id="sub" style="margin-top:4px"></p><ol class="next" id="next"></ol></section></div>
+  <p class="quiet foot">Example rate of 19.9% a year. Estimated for the bill of $1,240.00, if you buy nothing more.</p></main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), M = ui.money, D = ui.date, st = ui.state;
+const M0 = (n) => M(n).replace('.00', ''), cents = (n) => Math.round(n * 100) / 100;
+const amount = (t) => { const s = String(t).replace(/[$,\s]/g, ''); return /^\d+(\.\d{1,2})?$/.test(s) ? Number(s) : null; };
+const day = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+/* words change only when they are different: a button redrawn between press and release loses its click */
+const put = (id, t) => { const e = $(id); if (e.textContent !== t) e.textContent = t; };
+const fault = (id, t) => { $(`${id}-e`).hidden = !t; $(`${id}-e`).textContent = t || ''; if (t) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid'); return !t; };
+/* the two accounts */
+const BALANCE = 12.4, CARD = { owed: 1240, min: 37.2, rate: .199, due: D.fromIso('2027-01-14'), bank: 2418.6 };
+/* what is left grows by a twelfth of the yearly rate each month; the smallest payment is 3 percent, at least $25 */
+function payoff(pay, falling) { let left = CARD.owed, months = 0, cost = 0; while (left > .005 && months < 600) { if (months) { const i = left * CARD.rate / 12; left += i; cost += i; } left -= Math.min(left, falling ? Math.max(25, left * .03) : pay); months++; } return { months, cost: cents(cost) }; }
+const long = (m) => { if (m < 24) return `${m} month${m === 1 ? '' : 's'}`; const y = Math.round(m / 12); return `about ${y} years`; };
+const nextInterest = (pay) => cents(Math.max(0, CARD.owed - pay) * CARD.rate / 12);
+/* ---- this option ---- */
+const DATES = ['2027-01-14', '2027-02-15', '2027-03-15'].map((d) => D.fromIso(d)); let way = { minimum: 'min', fixed: 'fixed' }[st] || 'full', on = null;
+if (st === 'on' || st === 'failed') { on = st === 'on' ? { way: 'full', am: 200, from: 'Everyday, ending 208' } : { way: 'min', am: 200, from: 'Everyday, ending 208' }; way = on.way; }
+const wrong = (a) => a === null ? 'Write an amount, such as 200' : a < CARD.min ? 'At least the minimum, $37.20' : a > 5000 ? 'At most $5,000' : '';
+function draw(check) { const a = amount($('am').value), w = way === 'fixed' ? wrong(a) : ''; $('fix').hidden = way !== 'fixed'; if (check || !w) fault('am', w);
+  if (!w) { let left = CARD.owed; const rows = DATES.map((d, i) => { if (i) left = cents(left * (1 + CARD.rate / 12)); const p = cents(way === 'full' ? left : Math.min(left, way === 'min' ? Math.max(25, left * .03) : a)); left = cents(left - p); return [d, p, left]; }), r = payoff(a, way === 'min'), clear = way === 'full' || a >= CARD.owed && way === 'fixed';
+    put('say', clear ? 'No interest' : `${M0(Math.round(r.cost))} interest in all`); $('say').classList.toggle('warn', way === 'min'); put('sub', clear ? 'Each bill is paid in full.' : `Paid off in ${long(r.months)}.`);
+    $('next').innerHTML = rows.map(([d, p, l], i) => way === 'full' && i ? `<li><span>${day(d)}</span><span>New bill</span><span class="ui-muted">In full</span></li>` : p ? `<li><span>${day(d)}</span><b>${M(p)}</b><span class="ui-muted">${l ? `${M(l)} left` : 'Paid off'}</span></li>` : '').join(''); }
+  const same = on && on.way === way && (way !== 'fixed' || on.am === a) && on.from === $('from').value; put('go', same ? 'Automatic payment is on' : on ? 'Save change' : 'Turn on automatic payment'); $('go').disabled = !!same; $('stop').hidden = !on; return !w; }
+$('ways').addEventListener('change', (e) => { way = e.target.value; draw(); }); $('from').addEventListener('change', () => draw()); $('am').addEventListener('input', () => draw()); $('am').addEventListener('change', () => { const a = amount($('am').value); if (a !== null) ui.write($('am'), M(a, '')); draw(true); });
+function restore(o) { on = o; if (o) { way = o.way; $('am').value = M(o.am, ''); $('from').value = o.from; $('ways').querySelector(`[value="${way}"]`).checked = true; } draw(); }
+$('go').addEventListener('click', () => { if (!draw(true)) return $('am').focus(); const old = on; on = { way, am: amount($('am').value) || 200, from: $('from').value }; draw(); $('stop').focus(); ui.settle($('stop')); ui.toast(`First payment on Thu 14 Jan: ${way === 'full' ? '$1,240.00' : way === 'min' ? '$37.20' : M(Math.min(on.am, CARD.owed))}`, { action: 'Undo', onAction() { restore(old); } }); });
+$('stop').addEventListener('click', () => { const old = on; on = null; draw(); $('go').focus(); ui.settle($('go')); ui.toast('Stopped. Pay $37.20 or more yourself by 14 January', { kind: 'warn', action: 'Undo', ms: 10000, onAction() { restore(old); } }); });
+$('paynow').addEventListener('click', () => { const b = $('paynow'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { $('failed').className = 'ui-alert'; $('failed').innerHTML = `${ui.icon('check')}<div class="ui-alert__body" tabindex="-1"><p class="ui-alert__title">$36.40 paid from Savings</p><p>The next automatic payment is on 14 January.</p></div>`; $('failed').querySelector('div').focus(); }, 700); });
+$('failed').hidden = st !== 'failed'; $('ways').querySelector(`[value="${way}"]`).checked = true; draw();
+</script>
+</body>
+</html>

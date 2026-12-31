@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kudos feed with points</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 64px; display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 22px; text-wrap: pretty; overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-4); min-width: 0; align-content: start; }
+.btns { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.end { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-align: center; padding: 0 var(--sp-4) var(--sp-6); margin: 0; }
+textarea.ui-textarea { field-sizing: content; min-height: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 48px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 720px; gap: var(--sp-8); }
+.form { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); }
+.lab { font-weight: var(--fw-medium); line-height: 20px; margin-bottom: var(--sp-2); display: block; }
+.pick { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.pick label { position: relative; display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--sp-3); border: 1px solid var(--line-press); border-radius: 999px; cursor: pointer; }
+.pick input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; width: 100%; height: 100%; } .pick label:hover { background: var(--wash-1); }
+.pick label:has(:checked) { background: var(--wash-accent); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); font-weight: var(--fw-medium); } .pick label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .pick label:has(:disabled) { border-style: dashed; color: var(--text-muted); cursor: not-allowed; }
+.row2 { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4) var(--sp-8); }
+.feed { margin: 0; padding: 0; list-style: none; } .post { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-3); padding: var(--sp-5) 0; border-top: 1px solid var(--line); }
+.post .ui-avatar { width: 40px; height: 40px; grid-row: 1 / 3; } .post .who { line-height: 22px; overflow-wrap: anywhere; } .post .pt { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: var(--fs-16); line-height: 22px; }
+.post .msg { grid-column: 2 / -1; font-size: var(--fs-16); line-height: 25px; margin: 0; overflow-wrap: anywhere; } .post .under { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); margin-top: var(--sp-2); } .post .under .ui-btn { margin-left: auto; }
+.post.is-new { animation: in var(--dur-3) var(--ease-out); } @keyframes in { from { opacity: 0; translate: 0 -8px; } }
+@media (max-width: 640px) { .form { padding: var(--sp-4); } .row2 { grid-template-columns: minmax(0, 1fr); } .pick label { min-height: 44px; } #post { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap"><h1 class="h1" id="h" tabindex="-1">Thank a colleague</h1>
+  <form class="form" id="form" novalidate>
+    <div class="ui-field"><label class="ui-label" for="who">Who?</label><div class="ui-combo" data-ui-combo id="combo"><div class="ui-control"><input class="ui-input" id="who" placeholder="Find a colleague"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show colleagues"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Colleagues" id="opts"></div></div><p class="ui-error" id="e1" hidden><i data-ui-icon="alert sm"></i><span>Choose who you thank</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="msg">What for?</label><textarea class="ui-textarea" id="msg" rows="2" placeholder="What they did, and how it helped"></textarea><p class="ui-error" id="e2" hidden><i data-ui-icon="alert sm"></i><span>Say what they did, in a few words</span></p></div>
+    <div class="row2"><div role="radiogroup" aria-labelledby="vl"><span class="lab" id="vl">It shows <span class="ui-label__hint">Optional</span></span><div class="pick" id="vals"></div></div>
+      <div role="radiogroup" aria-labelledby="pl"><span class="lab" id="pl">Points</span><div class="pick" id="pts"></div></div></div>
+    <div class="ui-spread"><p class="quiet" id="left" aria-live="polite"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="post">Post thanks</button></div>
+  </form>
+  <section><h2 class="h2" style="margin-bottom:var(--sp-3)">Latest thanks</h2><ul class="feed" id="feed"></ul><div class="ui-empty" id="empty" hidden><h3>No thanks yet</h3><p>Yours is the first one everybody sees.</p></div></section>
+</main>
+<p class="end">The points in this demo are examples.</p>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+/* ---- shared by the options of this type ---- */
+const TEAM = { imogen: ['Imogen Kerr', 'Operations'], priya: ['Priya Raghunathan', 'Customer support'], malik: ['Malik Osei', 'Warehouse'], tomasz: ['Tomasz Lis', 'Finance'], sofia: ['Sofia Brandt', 'Design'], amara: ['Amara Diallo', 'Sales'], daniel: ['Daniel Whitcombe-Harrington', 'Operations'], ruth: ['Ruth Okafor', 'Finance'], ben: ['Ben Castellano', 'Warehouse'], yuki: ['Yuki Tanabe', 'Product'] };
+const full = (k) => TEAM[k][0], first = (k) => full(k).split(' ')[0], team = (k) => TEAM[k][1];
+const face = (k, size = '') => `<span class="ui-avatar ui-avatar--${Object.keys(TEAM).indexOf(k) % 6 + 1} ${size}" aria-hidden="true">${full(k).split(' ').map((w) => w[0]).join('')}</span>`;
+
+/* ---- this option ---- */
+const VALUES = ['Helps others', 'Takes charge', 'Makes it simpler'];
+let left = S === 'no-points-left' ? 0 : 60, seq = 9;
+let posts = S === 'empty' ? [] : [
+  { id: 1, from: 'malik', to: 'priya', t: 'You called every customer with a late parcel before they called us. Not one complaint on Christmas Eve.', v: 0, p: 30, at: 'Today, 11:20 am', plus: ['ben'] },
+  { id: 2, from: 'ruth', to: 'tomasz', t: 'The new invoice sheet saves me an hour every Friday.', v: 2, p: 20, at: 'Today, 9:05 am', plus: [] },
+  { id: 3, from: 'sofia', to: 'imogen', t: 'Thank you for finding me a desk and a screen on my first day.', v: 0, p: 10, at: 'Thursday, 4:40 pm', plus: ['amara', 'yuki', 'daniel'] },
+  { id: 4, from: 'amara', to: 'daniel', t: 'You took over the trade fair when I was ill, stand and all.', v: 1, p: 20, at: 'Wednesday, 2:15 pm', plus: ['ruth'] },
+];
+$('opts').innerHTML = Object.keys(TEAM).filter((k) => k !== 'imogen').map((k) => `<div class="ui-option" role="option" data-value="${k}" data-label="${full(k)}">${face(k, 'ui-avatar--sm')}<span class="ui-two"><span>${full(k)}</span><small>${team(k)}</small></span></div>`).join('');
+$('vals').innerHTML = VALUES.map((v, i) => `<label><input type="radio" name="v" value="${i}">${v}</label>`).join('');
+const pts = () => { const on = Number(document.querySelector('[name=p]:checked')?.value ?? 10), use = on <= left ? on : 0; $('pts').innerHTML = [0, 10, 20, 30].map((n) => `<label><input type="radio" name="p" value="${n}"${n === use ? ' checked' : ''}${n > left ? ' disabled' : ''}>${n || 'None'}</label>`).join(''); $('left').textContent = left ? `You can give ${left} more points this month.` : 'All your points are given. New ones on 1 January. Thanks work without points.'; };
+function draw(fresh) {
+  $('empty').hidden = !!posts.length;
+  $('feed').innerHTML = posts.map((p) => { const sum = p.p + p.plus.length * 5, mine = p.plus.includes('imogen'), about = p.to === 'imogen' || p.from === 'imogen'; return `<li class="post${p.id === fresh ? ' is-new' : ''}">${face(p.to)}<div class="who"><b>${p.to === 'imogen' ? 'You' : full(p.to)}</b> <span class="ui-muted">from ${p.from === 'imogen' ? 'you' : full(p.from)}</span></div>${sum ? `<span class="pt" aria-label="${sum} points">+${sum}</span>` : '<span></span>'}<p class="msg">${esc(p.t)}</p><div class="under"><span class="quiet">${p.at}${p.v != null ? `. ${VALUES[p.v]}` : ''}${p.plus.length ? `. ${p.plus.length === 1 ? (mine ? 'You' : first(p.plus[0])) : p.plus.length} added 5${p.plus.length > 1 ? ' each' : ''}` : ''}</span>${about ? '' : `<button class="ui-btn ui-btn--sm${mine ? ' ui-btn--toggle' : ''}" data-plus="${p.id}" ${mine ? 'aria-pressed="true"' : ''}${!mine && left < 5 ? ' disabled' : ''}>${mine ? `${ui.icon('check', 'sm')}Added 5` : 'Add 5 points'}<span class="ui-sr"> for ${full(p.to)}</span></button>`}</div></li>`; }).join('');
+}
+const err = (e, f, on) => { $(e).hidden = !on; on ? (f.setAttribute('aria-invalid', 'true'), f.setAttribute('aria-describedby', e)) : f.removeAttribute('aria-invalid'); };
+$('combo').addEventListener('ui:change', (e) => { if (e.detail.value) err('e1', $('who'), false); }); $('msg').addEventListener('input', () => err('e2', $('msg'), false));
+$('form').addEventListener('submit', (e) => {
+  e.preventDefault(); const to = $('combo').uiValue, t = $('msg').value.trim(); err('e1', $('who'), !TEAM[to]); err('e2', $('msg'), t.length < 5);
+  if (!TEAM[to]) return $('who').focus(); if (t.length < 5) return $('msg').focus();
+  const p = Number(document.querySelector('[name=p]:checked').value), v = document.querySelector('[name=v]:checked'), id = ++seq, keep = { to, t, v: v?.value };
+  posts.unshift({ id, from: 'imogen', to, t, v: v ? Number(v.value) : null, p, at: 'Just now', plus: [] }); left -= p; $('form').reset(); $('combo').uiSet(''); pts(); draw(id); $('who').focus({ preventScroll: true }); ui.settle($('form'));
+  ui.toast(`Posted. ${first(to)} has been told.`, { kind: 'good', ms: 10000, action: 'Undo', onAction() { posts = posts.filter((x) => x.id !== id); left += p; pts(); draw(); $('combo').uiSet(keep.to); $('msg').value = keep.t; if (keep.v != null) document.querySelector(`[name=v][value="${keep.v}"]`).checked = true; document.querySelector(`[name=p][value="${p}"]`).checked = true; $('msg').focus(); } });
+});
+$('vals').addEventListener('click', (e) => { const i = e.target.closest('input'); if (!i) return; if (i.dataset.on) { i.checked = false; delete i.dataset.on; } else { $('vals').querySelectorAll('input').forEach((x) => delete x.dataset.on); i.dataset.on = 1; } });
+$('form').addEventListener('reset', () => $('vals').querySelectorAll('input').forEach((x) => delete x.dataset.on));
+$('feed').addEventListener('click', (e) => { const b = e.target.closest('[data-plus]'); if (!b) return; const p = posts.find((x) => x.id === Number(b.dataset.plus)), on = p.plus.includes('imogen'); p.plus = on ? p.plus.filter((k) => k !== 'imogen') : [...p.plus, 'imogen']; left += on ? 5 : -5; pts(); draw(); $('feed').querySelector(`[data-plus="${p.id}"]`).focus(); ui.say(on ? 'Taken back' : 'Added 5 points'); });
+pts(); draw();
+if (S === 'filled-in') addEventListener('load', () => { $('combo').uiSet('ben'); $('msg').value = 'You stayed until seven so that the last pallet went out before the holidays.'; document.querySelector('[name=v][value="1"]').checked = true; document.querySelector('[name=p][value="20"]').checked = true; });
+if (S === 'missing') addEventListener('load', () => $('post').click());
+</script>
+</body>
+</html>

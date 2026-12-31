@@ -78,3 +78,4 @@ The calendar fills the width with days 44 px high. Total and button stand right 
 - [Rent or buy](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/rent-or-buy.md): Two cards, rent by the month or buy, and from which month buying is cheaper.
 - [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
 - [Court and equipment booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md): Reserve a court, machine or tool that many people share, for some hours or days.
+- Alternative to [Car hire website with cars and prices first](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-hire-and-taxi-websites/cars-with-prices-first.md) in Car hire and taxi websites: All cars with their price a day, week or month. Press one, choose free days, reserve.

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two prices: sell fast or earn more</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ==== Shared by all options of this type ==== */
+[hidden] { display: none !important; }
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 824px; margin-inline: auto; padding: 32px; display: grid; gap: 28px; } .wrap > * { min-width: 0; }
+.item { display: flex; align-items: center; gap: 12px; } .item__pic { flex: none; width: 52px; height: 52px; padding: 7px; border-radius: var(--r-lg); background: var(--surface-2); color: var(--text); } .item__pic svg { display: block; width: 100%; height: 100%; }
+.item h1 { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-medium); } .item p { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.big { font-size: 40px; line-height: 46px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; text-wrap: balance; } .big + p { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.big + p b { color: var(--text); font-weight: var(--fw-strong); }
+.note { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 28px; gap: 24px; } .big { font-size: 32px; line-height: 38px; } .acts .ui-btn { flex: 1 1 auto; } }
+/* ==== This option ==== */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .two .ui-choice--card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; padding: 20px 24px 24px; min-height: 212px; } .two .ui-radio { grid-column: 2; grid-row: 1; margin-top: 4px; } .two .t { grid-column: 1; grid-row: 1; font-size: 18px; line-height: 26px; font-weight: var(--fw-strong); } .two .p { grid-column: 1 / -1; margin-top: 14px; font-size: 48px; line-height: 54px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .two .d { grid-column: 1 / -1; margin-top: 10px; font-size: var(--fs-16); line-height: 24px; } .two .g { grid-column: 1 / -1; color: var(--text-muted); }
+.lower { max-width: 520px; } .own { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; } .own .ui-control { width: 140px; }
+@media (max-width: 640px) { .two { gap: 12px; grid-template-columns: minmax(0, 1fr); } .two .ui-choice--card { min-height: 0; padding: 14px 16px 16px; } .two .p { font-size: 36px; line-height: 42px; margin-top: 4px; } .two .d { margin-top: 4px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="item"><span class="item__pic"></span><div><h1>Norda 4 wireless headphones</h1><p>Used, black. You are selling this</p></div></header>
+<div id="ask" style="display:grid;gap:inherit">
+<fieldset><legend class="ui-title" style="padding:0;margin-bottom:16px" id="q">What matters more to you?</legend><div class="two" id="two"></div></fieldset>
+<label class="ui-choice lower" style="display:flex" id="lower"><input class="ui-switch" type="checkbox" role="switch" id="step"><span class="ui-choice__text"><span>Lower it by $10 a week until it sells</span><span class="ui-small ui-muted" id="step-text"></span></span></label>
+<div class="own" id="own" hidden><div class="ui-field"><label class="ui-label" for="mine">My price</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="mine" inputmode="decimal"></div></div><p class="note" id="mine-text" style="padding-bottom:10px" aria-live="polite"></p></div>
+<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button><button class="ui-btn ui-btn--ghost ui-btn--lg" id="own-open" aria-expanded="false" aria-controls="own">Set my own price</button></div>
+</div>
+<section id="done" hidden><p class="big" id="done-h" tabindex="-1"></p><p id="done-p"></p><div class="acts" style="margin-top:20px"><button class="ui-btn" id="change">Change the price</button></div></section>
+<p class="note" id="basis">From 12 like it that were sold in 60 days. You receive the price less a 10% fee.</p>
+<p class="note">Example shops and prices.</p>
+</main>
+<script>
+/* ==== Shared by all options of this type: one pair of headphones, new for a buyer and used for a seller ==== */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const D = ui.date, START = D.fromIso('2025-12-28'), LAST = 365;
+const dollars = (n) => '$' + n.toLocaleString('en-AU', Number.isInteger(n) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const dayOf = (iso) => Math.round((D.fromIso(iso) - START) / 864e5);
+const when = (n) => { const d = D.addDays(START, n); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()}`; };
+const span = (n) => n === 1 ? '1 day' : n < 14 ? `${n} days` : `${Math.round(n / 7)} weeks`;
+/* The lowest price of six shops, each from the day it began to apply. null: nobody sold it. */
+const CHANGES = [['2025-12-28', 369, 'Bexley Audio'], ['2026-01-19', 329, 'Town & Tone'], ['2026-02-16', 349, 'Bexley Audio'], ['2026-04-07', 319, 'Soundpost'], ['2026-04-20', 349, 'Bexley Audio'], ['2026-06-09', 299, 'Town & Tone'], ['2026-06-30', 349, 'Larkfield Home'], ['2026-08-17', 339, 'Soundpost'], ['2026-09-14', 329, 'Soundpost'], ['2026-10-12', 349, 'Bexley Audio'], ['2026-11-20', 279, 'Town & Tone'], ['2026-12-01', 329, 'Town & Tone'], ['2026-12-15', 309, 'Bexley Audio'], ['2026-12-26', 289, 'Soundpost']].map(([d, price, shop]) => ({ day: dayOf(d), price, shop }));
+const at = (list, n) => list.findLast((c) => c.day <= n);
+const daily = (list) => Array.from({ length: LAST - list[0].day + 1 }, (_, i) => at(list, list[0].day + i).price);
+/* Typical is the middle half of all days. */
+const facts = (list) => { const all = daily(list).filter(Boolean).sort((a, b) => a - b), q = (p) => all[Math.floor((all.length - 1) * p)]; return { low: all[0], high: all.at(-1), from: q(.25), to: q(.75), days: all.length }; };
+/* What the same headphones sold for, used. */
+const SOLD = [[159, 8, 2, 'Good, with case and cable'], [145, 4, 5, 'Good, small scratch on one side'], [172, 19, 9, 'Good, with case and box'], [150, 6, 12, 'Good, new ear pads'], [195, 38, 14, 'Very good, with everything'], [138, 3, 18, 'Good, no case'], [165, 14, 23, 'Good, with case'], [129, 2, 27, 'Good, no cable or case'], [160, 11, 33, 'Good, with case and cable'], [149, 5, 38, 'Good, with cable'], [179, 24, 45, 'Very good, with case'], [155, 9, 52, 'Good, with case']].map(([price, took, ago, text]) => ({ price, took, ago, text }));
+const middle = (list) => { const a = list.map((s) => s.price).sort((x, y) => x - y), h = a.length >> 1; return a.length % 2 ? a[h] : Math.round((a[h - 1] + a[h]) / 2); };
+/* Half of those that asked this price had sold after so many days. */
+const daysFor = (price) => Math.max(1, 2 * Math.exp((price - 129) * .0446));
+const about = (d) => d < 1.5 ? '1 day' : d < 11 ? `${Math.round(d)} days` : d < 60 ? `${Math.round(d / 7)} weeks` : 'more than 2 months';
+const HEADPHONES = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 25v-5a13 13 0 0 1 26 0v5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="4" y="22" width="9" height="14" rx="4.5" fill="currentColor"/><rect x="27" y="22" width="9" height="14" rx="4.5" fill="currentColor"/></svg>';
+$$('.item__pic').forEach((el) => { el.innerHTML = HEADPHONES; });
+const STATE = ui.state;
+
+/* ==== This option ==== */
+const one = STATE === 'one-price', get = (p) => dollars(Math.round(p * 90) / 100);
+const WAYS = one ? [{ id: 'fast', t: 'Best price', p: 159 }] : [{ id: 'fast', t: 'Sell fast', p: 139 }, { id: 'more', t: 'Earn more', p: 179 }];
+let way = STATE === 'sell-fast' || one ? 'fast' : 'more';
+$('#two').innerHTML = WAYS.map((w) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="way" value="${w.id}"${w.id === way ? ' checked' : ''}><span class="t">${w.t}</span><span class="p">${dollars(w.p)}</span><span class="d">Sells in about <b>${about(daysFor(w.p))}</b></span><span class="g">You receive ${get(w.p)}</span></label>`).join('');
+if (one) { $('#q').textContent = 'One price does both here'; $('#two').style.gridTemplateColumns = 'minmax(0, 400px)'; }
+const mine = $('#mine'), step = $('#step'), own = $('#own'), read = () => parseFloat(mine.value.replace(/[^\d.]/g, '')) || 0;
+step.checked = STATE === 'lower-by-itself';
+const price = () => own.hidden ? WAYS.find((w) => w.id === way).p : read();
+function draw() {
+  const p = price(); $('#go').textContent = p ? `Put up for ${dollars(p)}` : 'Put up for sale'; $('#lower').hidden = one || way !== 'more' || !own.hidden;
+  $('#step-text').textContent = `From $179 down to $139, never lower. It gets there on ${when(LAST + 28)}.`;
+  $('#mine-text').textContent = read() ? `Sells in about ${about(daysFor(read()))}. You receive ${get(read())}.` : '';
+}
+$('#two').addEventListener('change', (e) => { way = e.target.value; if (!own.hidden) toggle(false); draw(); });
+function toggle(on) { own.hidden = !on; $('#own-open').setAttribute('aria-expanded', on); $('#own-open').textContent = on ? 'Use a suggested price' : 'Set my own price'; $$('#two input').forEach((r) => { r.checked = !on && r.value === way; }); draw(); if (on) mine.focus(); }
+$('#own-open').onclick = () => toggle(own.hidden); mine.addEventListener('input', draw); step.addEventListener('change', draw);
+function done(on, quiet) { $('#ask').hidden = $('#basis').hidden = on; $('#done').hidden = !on; if (!on) { $('#go').focus(); return; } const p = price(), low = !$('#lower').hidden && step.checked; $('#done-h').textContent = `For sale at ${dollars(p)}`; $('#done-p').textContent = low ? `Next Monday it goes down to ${dollars(p - 10)}, unless it is sold. We tell you each time.` : `We tell you if it has not sold after ${about(Math.max(7, daysFor(p) * 2))}.`; if (!quiet) $('#done-h').focus(); }
+$('#go').onclick = () => { if (!price()) { mine.focus(); return; } done(true); ui.settle($('#done')); }; $('#change').onclick = () => done(false);
+draw(); if (STATE === 'for-sale') done(true, true);
+</script>
+</body>
+</html>

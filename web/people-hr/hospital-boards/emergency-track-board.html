@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency department track board: Eastbank Hospital</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; }
+  .pg { width: min(1240px, 100% - 64px); margin-inline: auto; padding: 28px 0 40px; } .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .muted { color: var(--text-muted); }
+  .top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; margin-bottom: 24px; } .top h1 { font-size: 28px; line-height: 34px; letter-spacing: -.018em; font-weight: var(--fw-strong); text-wrap: balance; } .top p { margin-top: 4px; color: var(--text-muted); }
+  .end { margin-top: 28px; font-size: var(--fs-13); color: var(--text-muted); } .red { color: var(--bad); font-weight: var(--fw-strong); } button { font: inherit; }
+  @media (max-width: 860px) { .pg { width: calc(100% - 32px); padding-top: 20px; } } @media (max-width: 640px) { .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 28px; } }
+  .f { margin-bottom: 8px; } td { vertical-align: middle; } tbody tr { cursor: pointer; } .tri { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-md); border: 1px solid var(--line-field); font-weight: var(--fw-strong); } .tri[data-t="1"], .tri[data-t="2"] { background: var(--strong); color: var(--on-strong); border-color: var(--strong); }
+  .ui-table .ui-btn { min-width: 104px; } .nm { border: 0; background: none; padding: 0; color: inherit; text-align: left; cursor: pointer; display: grid; line-height: 20px; } .nm small { font-size: var(--fs-13); color: var(--text-muted); } .nm:hover b { text-decoration: underline; } .nx { display: grid; line-height: 20px; } .nx small { font-size: var(--fs-13); color: var(--text-muted); } .nx small.red { color: var(--bad); }
+  #dlg-f { flex-wrap: wrap; } .mv { margin-top: 20px; }
+</style>
+</head>
+<body>
+<main class="pg"><div class="top"><div><h1 id="h" aria-live="polite"></h1><p id="sub"></p></div></div>
+<div class="ui-figs f" role="tablist" aria-label="Show" id="figs"></div>
+<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Triage</th><th>Patient</th><th>Place</th><th class="is-num">Here for</th><th>Tests</th><th>Next step</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="end">Triage 1 is the most urgent. Time limits for the first doctor follow the Australasian Triage Scale. Example patients, not medical advice.</p></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-labelledby="dlg-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlg-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="dlg-b"></div><div class="ui-dialog__foot" id="dlg-f"></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, ic = (n, s) => ui.icon(n, s);
+const NOW = 640; /* minutes since midnight: 10:40 am */
+const clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`, span = (m) => m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`;
+/* draw again without losing the keyboard's place: every button has a data-k */
+const redraw = (fn) => { const k = document.activeElement?.dataset?.k; fn(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); };
+const LIMIT = [0, 0, 10, 30, 60, 120], ME = 'You';
+const E = (id, name, age, tri, why, at, inn, seen, tests, next, by, x = {}) => ({ id, name, age, tri, why, at, inn, seen, tests, next, by, ...x });
+let pts = [
+  E('gh', 'Gustavo Herrera', 58, 2, 'Chest pain', 'R1', 48, 1, [['Blood', 'back'], ['Heart trace', 'seen']], 'Read the blood result', ME),
+  E('lf', 'Lucia Fontana', 23, 2, 'Asthma attack', 'C8', 6, 0, [], '', ''),
+  E('am', 'Aisha Mbeki', 41, 3, 'Strong belly pain', 'W', 44, 0, [['Blood', 'wait', 20]], '', ''),
+  E('og', 'Owen Gallagher', 9, 3, 'Arm hurt in a fall', 'C4', 22, 0, [['X-ray', 'wait', 12]], '', ''),
+  E('tv', 'Teodor Varga', 66, 3, 'Dizzy, numb left hand', 'C6', 95, 1, [['Head scan', 'wait', 35], ['Blood', 'seen']], 'Head scan', 'X-ray team'),
+  E('hw', 'Harold Whitcombe', 81, 2, 'Pneumonia', 'C1', 310, 1, [['Blood', 'seen'], ['X-ray', 'seen']], 'Bed on a ward', 'Bed desk', { since: 200 }),
+  E('bo', 'Beryl Oduya', 78, 3, 'Flu, needs a side room', 'C3', 225, 1, [['Swab', 'seen']], 'Bed on a ward', 'Bed desk', { since: 130 }),
+  E('em', 'Etienne Marchetti-Dubois', 67, 2, 'Heart failure', 'C5', 190, 1, [['Blood', 'seen'], ['Heart trace', 'seen']], 'Bed on a ward', 'Bed desk', { since: 100 }),
+  E('ri', 'Ren Ishikawa', 47, 3, 'Kidney stone', 'C7', 160, 1, [['Blood', 'seen'], ['Scan', 'seen']], 'Letter, then home', 'Dr Osei'),
+  E('pn', 'Priscilla Nakamura', 29, 4, 'Deep cut on the hand', 'W', 74, 0, [], '', ''),
+  E('cs', 'Carol Stubbs', 52, 4, 'Twisted ankle', 'W', 31, 0, [['X-ray', 'wait', 8]], '', ''),
+  E('ba', 'Ben Achebe', 35, 5, 'Sore throat', 'W', 65, 0, [], '', '')];
+const ROOM = { R1: 'Resus 1', R2: 'Resus 2', C1: 'Cubicle 1', C2: 'Cubicle 2', C3: 'Cubicle 3', C4: 'Cubicle 4', C5: 'Cubicle 5', C6: 'Cubicle 6', C7: 'Cubicle 7', C8: 'Cubicle 8', W: 'Waiting room' }, get = (id) => pts.find((p) => p.id === id);
+const over = (p) => p.seen ? 0 : p.inn - LIMIT[p.tri], back = (p) => p.tests.some((t) => t[1] === 'back'), now = (p) => back(p) || (!p.seen && over(p) > 0), step = (p) => p.seen ? p.next : 'See a doctor';
+const wait = (p) => p.seen ? (p.since ? `asked ${span(p.since)} ago` : '') : over(p) > 0 ? `${span(over(p))} over` : `within ${span(-over(p))}`;
+const order = (a, b) => now(b) - now(a) || (now(a) ? a.tri - b.tri : 0) || a.seen - b.seen || a.tri - b.tri || b.inn - a.inn;
+const freeRooms = () => Object.keys(ROOM).filter((r) => r !== 'W' && !pts.some((p) => p.at === r) && !dirty.has(r)), dirty = new Set();
+/* every change can be taken back */
+const change = (p, fn, say) => { const was = pts.map((x) => ({ ...x, tests: x.tests.map((t) => [...t]) })), d = [...dirty]; fn(p); go(); ui.toast(say, { action: 'Undo', onAction() { pts = was; dirty.clear(); d.forEach((x) => dirty.add(x)); go(); } }); };
+const see = (p) => change(p, () => { p.seen = 1; p.by = ME; p.next = 'Doctor is there'; }, `You are seeing ${p.name}`);
+const read = (p) => change(p, () => { p.tests.forEach((t) => { if (t[1] === 'back') t[1] = 'seen'; }); p.next = 'Decide: stay or go home'; }, 'Blood result read. All values are in the normal range.');
+const move = (p, r) => change(p, () => { if (p.at !== 'W') dirty.add(p.at); p.at = r; }, `${p.name} goes to ${ROOM[r].replace(/^[CW]/, (c) => c.toLowerCase())}`);
+const leave = (p) => change(p, () => { if (p.at !== 'W') dirty.add(p.at); pts = pts.filter((x) => x.id !== p.id); }, `${p.name} has left`);
+const testLine = (t) => `${t[0]}: ${t[1] === 'wait' ? `waiting ${span(t[2])}` : t[1] === 'back' ? 'back, not read' : 'done'}`;
+const details = (p) => `<dl class="ui-dl ui-dl--rows"><div><dt>Triage</dt><dd>${p.tri}, ${LIMIT[p.tri] ? `a doctor within ${span(LIMIT[p.tri])}` : 'a doctor at once'}</dd></div><div><dt>Here for</dt><dd>${span(p.inn)}</dd></div><div><dt>Next step</dt><dd>${esc(step(p))}${p.by && p.seen ? `, ${esc(p.by)}` : ''}</dd></div>${p.tests.map((t) => `<div><dt>${t[0]}</dt><dd>${testLine(t).split(': ')[1]}</dd></div>`).join('')}</dl>`;
+const F = { all: ['Everybody', () => true], now: ['Need somebody now', now], wait: ['Not seen yet', (p) => !p.seen], tests: ['Wait for a test', (p) => p.tests.some((t) => t[1] === 'wait')], bed: ['Wait for a bed', (p) => p.next === 'Bed on a ward'] }; let flt = 'all', cur = null;
+if (ui.state === 'not-seen-yet') flt = 'wait'; if (ui.state === 'all-calm') for (const p of pts) { p.tests.forEach((t) => { if (t[1] === 'back') t[1] = 'seen'; }); if (now(p) || p.id === 'gh') Object.assign(p, { seen: 1, next: 'Doctor is there', by: 'Dr Osei' }); } if (ui.state === 'nobody-here') pts = [];
+function draw() {
+  const need = pts.filter(now), nx = pts.filter((p) => !p.seen && over(p) <= 0).sort((a, b) => over(b) - over(a))[0];
+  $('#h').textContent = !pts.length ? 'Nobody in the department' : need.length ? `${need.length} ${need.length === 1 ? 'patient needs' : 'patients need'} somebody now` : 'Nobody is over the limit'; $('#sub').textContent = nx ? `Next: ${nx.name}, within ${span(-over(nx))}` : `Emergency department, ${clock(NOW)}`;
+  if (!$('#figs').children.length) $('#figs').innerHTML = Object.entries(F).map(([k, [t]]) => `<button class="ui-fig" role="tab" data-value="${k}" aria-selected="${k === flt}"><b></b><span>${t}</span></button>`).join('');
+  for (const b of $$('.ui-fig')) { const n = pts.filter(F[b.dataset.value][1]).length; $('b', b).textContent = n; b.classList.toggle('ui-fig--bad', b.dataset.value === 'now' && n > 0); }
+  let first = true; $('#tb').innerHTML = pts.filter(F[flt][1]).sort(order).map((p) => { const w = p.tests.filter((t) => t[1] !== 'seen'), o = over(p) > 0, act = back(p) ? ['read', 'Read result'] : !p.seen ? ['see', 'See patient'] : p.next.startsWith('Letter') ? ['leave', 'Has left'] : null, pr = act && now(p) && first; if (pr) first = false;
+    return `<tr data-row="${p.id}"><td data-m="check"><span class="tri" data-t="${p.tri}"><span class="ui-sr">Triage </span>${p.tri}</span></td><td data-m="title"><button class="nm" data-k="n${p.id}" data-open="${p.id}"><b>${esc(p.name)}</b><small>${p.age}, ${p.why}</small></button></td><td data-m="meta">${ROOM[p.at]}</td><td class="is-num" data-m="end">${span(p.inn)}</td><td data-m="meta-end">${w.length ? w.map((t) => t[1] === 'back' ? `<b>${t[0]} is back</b>` : `<span class="muted">${testLine(t)}</span>`).join('<br>') : `<span class="muted">${p.tests.length ? 'All done' : 'None'}</span>`}</td><td data-m="status"><span class="nx"><span>${esc(step(p))}</span>${wait(p) || p.by ? `<small class="${o ? 'red' : ''}">${wait(p) || p.by}</small>` : ''}</span></td><td class="is-num" data-m="status-end">${act ? `<button class="ui-btn ${pr ? 'ui-btn--primary' : ''}" data-k="a${p.id}" data-act="${act[0]}" data-id="${p.id}" aria-label="${act[1]}, ${esc(p.name)}">${act[1]}</button>` : ''}</td></tr>`; }).join('')
+    || `<tr><td colspan="7" data-m="title" class="muted" style="cursor:default">${pts.length ? 'Nobody at the moment.' : 'New patients appear here after triage.'}</td></tr>`;
+}
+const go = () => redraw(draw);
+function sheet(p) { cur = p; $('#dlg-t').textContent = p.name; const fr = freeRooms(); $('#dlg-b').innerHTML = `<p class="muted" style="margin-bottom:12px">${p.age}, ${p.why}. ${ROOM[p.at]}.</p>${details(p)}<div class="ui-field mv"><label class="ui-label" for="mv">Move to</label><span class="ui-select"><select id="mv"><option value="">Stay in ${ROOM[p.at]}</option>${fr.map((r) => `<option value="${r}">${ROOM[r]}, free</option>`).join('')}</select></span></div>`;
+  const act = back(p) ? ['read', 'Read blood result'] : !p.seen ? ['see', 'See patient'] : null; $('#dlg-f').innerHTML = `<button class="ui-btn is-start" data-act="leave" data-id="${p.id}">Has left</button>${act ? `<button class="ui-btn ui-btn--primary" data-act="${act[0]}" data-id="${p.id}">${act[1]}</button>` : '<button class="ui-btn ui-btn--primary" data-ui-close>Done</button>'}`; ui.open('dlg'); }
+document.addEventListener('click', (e) => { const t = e.target.closest('button'), tr = e.target.closest('tr[data-row]'); if (t?.dataset.act) { ui.close('dlg'); ({ see, read, leave })[t.dataset.act](get(t.dataset.id)); } else if (t?.dataset.open || (tr && !t)) sheet(get(t?.dataset.open || tr.dataset.row)); });
+document.addEventListener('change', (e) => { if (e.target.id === 'mv' && e.target.value) { ui.close('dlg'); move(cur, e.target.value); } });
+$('#figs').addEventListener('ui:change', (e) => { flt = e.detail.value; draw(); });
+draw(); if (ui.state === 'patient-open') queueMicrotask(() => sheet(get('am')));
+</script>
+</body>
+</html>

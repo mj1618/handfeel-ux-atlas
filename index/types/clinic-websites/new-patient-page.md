@@ -78,3 +78,4 @@ Heading, then the frame with the times, then the three steps, the list and the r
 - [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md): Tell people when to come, what it costs, how to get there and whether they can get in.
 - [Clinic website with online booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/clinic-website-with-online-booking.md): The next free times stand beside the heading; doctors, fees and the map follow below.
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- Alternative to [What the first session is like](https://mj1618.github.io/handfeel-ux-atlas/index/types/coach-and-therapist-websites/first-session-step-by-step.md) in Coach, therapist and tutor websites: The first 50 minutes in six steps: the door, what is asked, what you may leave out.

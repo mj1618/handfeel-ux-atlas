@@ -83,4 +83,5 @@ The map fills the screen, card on top, time bar at the bottom under the thumb. T
 ## Also consider
 
 - [Weather page (now, hours, days)](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/weather-page.md): Large temperature and one sentence on top, then the next 24 hours, then ten days.
+- [Map layers and map styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers.md): Choose what a map shows: streets or satellite, which kinds of things, and where there is much or little of something.
 - [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.

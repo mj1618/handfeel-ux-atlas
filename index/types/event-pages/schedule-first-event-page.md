@@ -104,6 +104,7 @@ No grid. A list by start time, with the time staying on top: title, speaker, roo
 - [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md): See what is on which day, find a gap, and move things.
 - [Trip itinerary by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/trip-itinerary-by-day.md) in My bookings and trips pages: One trip, day by day and hour by hour, with the ways between and the free time.
 - Alternative to [Speakers section](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/people-on-stage.md) in Text and content sections on marketing pages: Everybody who speaks, with face, name and subject. Press one for their sessions.
+- Alternative to [What is on now and next](https://mj1618.github.io/handfeel-ux-atlas/index/types/online-events/now-and-next.md) in Online event pages: The talks on now with time left and a Watch button, then what comes next.
 
 ## Tested by agents, not by people
 

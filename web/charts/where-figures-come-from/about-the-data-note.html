@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About the data note (fold-out)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { max-width: 1064px; margin-inline: auto; padding-block: var(--sp-6); }
+  .days { display: flex; align-items: flex-end; gap: 3px; height: 104px; margin: var(--sp-4) 0 var(--sp-1); border-bottom: 1px solid var(--line-field); }
+  .days span { flex: 1; min-width: 0; height: calc(var(--v) * 1%); border-radius: 2px 2px 0 0; background: color-mix(in oklab, var(--c1) 45%, var(--surface)); }
+  .days .gap { background: repeating-linear-gradient(135deg, var(--c1) 0 3px, transparent 3px 6px); box-shadow: inset 0 0 0 1px var(--c1); }
+  .days .gone { height: 64%; background: none; border: 1px dashed var(--line-field); border-bottom: 0; }
+  .days.is-lit span:not(.gap, .gone) { background: color-mix(in oklab, var(--c1) 30%, var(--surface)); }
+  .ax { display: flex; justify-content: space-between; font-size: var(--fs-12); color: var(--text-muted); }
+  .lit { margin: var(--sp-2) 0 0; font-size: var(--fs-13); min-height: 20px; }
+  .fold { border-block: 1px solid var(--line-press); }
+  .fold > h2 { margin: 0; font-size: inherit; }
+  .fold__btn { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 56px; padding: var(--sp-3) 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; font-weight: var(--fw-regular); cursor: pointer; }
+  .fold__btn:hover b { text-decoration: underline; text-underline-offset: 3px; }
+  .fold__btn > .ui-icon { flex: none; transition: rotate var(--dur-2); } .fold__btn[aria-expanded="true"] > .ui-icon { rotate: 90deg; }
+  .fold__btn b { font-size: var(--fs-16); font-weight: var(--fw-strong); } .fold__btn .say { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-3); flex: 1; min-width: 0; }
+  .fold__body { padding: var(--sp-2) 0 var(--sp-6); } .fold__body h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-14); }
+  .fold__body ul { margin: 0; padding-left: 18px; } .fold__body li + li { margin-top: var(--sp-1); }
+  .two { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); margin-top: var(--sp-6); }
+  .two p { margin: 0 0 var(--sp-2); }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } .days { gap: 2px; height: 96px; } .wrap { padding-block: var(--sp-5); } }
+  @media (prefers-reduced-motion: reduce) { .fold__btn > .ui-icon { transition: none; } }
+  @media print { .fold__body[hidden] { display: block !important; } }
+</style>
+</head>
+<body>
+<main class="ui-page wrap">
+  <section aria-labelledby="t">
+    <div class="ui-spread"><h1 class="ui-title" id="t">Orders for every 100 visits</h1><span class="ui-muted">1 to 27 December</span></div>
+    <div class="days" id="days" role="img" aria-label="Orders for every 100 visits by day, between 2.1 and 3.4. 3 December is marked because visits are missing."></div>
+    <div class="ax" aria-hidden="true"><span>1 Dec</span><span>14 Dec</span><span>27 Dec</span></div>
+    <p class="lit" id="lit" role="status"></p>
+  </section>
+  <section class="fold" id="about">
+    <h2><button class="fold__btn" type="button" id="btn" aria-expanded="true" aria-controls="body"><i data-ui-icon="chevron-right"></i><span class="say"><b>About this data</b><span class="ui-muted" id="sum">Shop orders and website visits, to 27 December</span></span><span class="ui-badge ui-badge--warn" id="flag">1 gap</span></button></h2>
+    <div class="fold__body" id="body">
+      <div class="ui-tablewrap"><table class="ui-table ui-table--compact ui-table--reflow">
+        <thead><tr><th>Where it comes from</th><th>What we use</th><th>Complete to</th><th>Updated</th></tr></thead>
+        <tbody id="src"></tbody></table></div>
+      <div class="two">
+        <div><h3>How we count</h3><ul><li>An order counts on the day it is paid.</li><li>A visit ends after 30 minutes without a press.</li><li>Days run from midnight to midnight, Sydney time.</li></ul></div>
+        <div><h3>What is left out</h3><ul><li>Orders that were never paid</li><li>Test orders by our own staff</li><li>Visitors who refuse cookies, about 1 in 4</li></ul></div>
+        <div><h3>What to watch out for</h3><p>On 3 December no visits were recorded from 2 to 4 pm. That day looks better than it was.</p><button class="ui-btn ui-btn--sm" type="button" id="show" aria-pressed="false">Show it in the chart</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), down = ui.state === 'source-down';
+const V = [2.3, 2.4, 3.4, 2.5, 2.8, 2.9, 2.4, 2.5, 2.6, 2.6, 2.9, 3.1, 3, 2.6, 2.7, 2.8, 2.9, 3.1, 3.2, 3.1, 2.9, 3, 2.9, 2.4, 2.1, 2.3, 2.4];
+$('#days').innerHTML = V.map((v, i) => `<span ${i === 2 ? 'class="gap"' : down && i > 24 ? 'class="gone"' : ''} style="--v:${v / 3.6 * 100}"></span>`).join('');
+const S = [['Shop orders', 'Paid orders', '27 December', 'Today, 9:02 am'], ['Website visits', 'Visits by people who accept cookies', down ? '25 December' : '27 December', down ? 'No answer since 25 December' : 'Today, 5:30 am']];
+$('#src').innerHTML = S.map((r, i) => `<tr><td data-m="title">${r[0]}</td><td data-m="meta">${r[1]}</td><td data-m="end">${r[2]}</td><td data-m="${down && i ? 'status' : 'meta-end'}">${down && i ? `<span class="ui-badge ui-badge--bad">${r[3]}</span>` : r[3]}</td></tr>`).join('');
+if (down) { $('#sum').textContent = 'Website visits stopped on 25 December. The last 2 days are missing.'; $('#flag').textContent = '1 source is down'; $('#flag').className = 'ui-badge ui-badge--bad'; }
+const open = (y) => { $('#btn').setAttribute('aria-expanded', y); $('#body').hidden = !y; };
+$('#btn').onclick = () => open($('#body').hidden);
+$('#show').onclick = () => { const y = $('#show').getAttribute('aria-pressed') !== 'true'; $('#show').setAttribute('aria-pressed', y); $('#show').textContent = y ? 'Hide it in the chart' : 'Show it in the chart'; $('#days').classList.toggle('is-lit', y); $('#lit').textContent = y ? '3 December: visits are missing from 2 to 4 pm' : ''; if (y) $('#days').scrollIntoView({ block: 'nearest', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); };
+if (ui.state === 'closed') open(false);
+</script>
+</body>
+</html>

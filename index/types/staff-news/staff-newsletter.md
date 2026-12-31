@@ -76,3 +76,4 @@ The same single column. In the figures each bar stands under its story at full w
 - [Company news feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-news/company-news-feed.md): Posts to all staff, newest first, with likes and comments. Must-reads wait on top.
 - [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
 - [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
+- Alternative to [Praise wall for the office screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-recognition/praise-wall.md) in Praise, birthdays and work anniversaries: The thanks of the week in large letters on a screen, changing every twelve seconds.

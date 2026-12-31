@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price history list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ==== Shared by all options of this type ==== */
+[hidden] { display: none !important; }
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 824px; margin-inline: auto; padding: 32px; display: grid; gap: 28px; } .wrap > * { min-width: 0; }
+.item { display: flex; align-items: center; gap: 12px; } .item__pic { flex: none; width: 52px; height: 52px; padding: 7px; border-radius: var(--r-lg); background: var(--surface-2); color: var(--text); } .item__pic svg { display: block; width: 100%; height: 100%; }
+.item h1 { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-medium); } .item p { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.big { font-size: 40px; line-height: 46px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; text-wrap: balance; } .big + p { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.big + p b { color: var(--text); font-weight: var(--fw-strong); }
+.note { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 28px; gap: 24px; } .big { font-size: 32px; line-height: 38px; } .acts .ui-btn { flex: 1 1 auto; } }
+/* ==== This option ==== */
+.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; } .ui-table .amount { font-size: var(--fs-16); font-weight: var(--fw-strong); } .ui-table tr.is-now td { background: var(--wash-1); } .down { color: var(--good); } .ui-badge { margin-left: 8px; }
+.shop { display: none; } @media (max-width: 703px) { .shop { display: inline; } .ui-table tr.is-now td { background: none; } .ui-table td[data-m$="end"] { justify-self: end; text-align: right; } } .ui-table .with { display: inline-flex; align-items: center; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="item"><span class="item__pic"></span><div><h1>Norda 4 wireless headphones</h1><p>New, black. Lowest price of 6 shops</p></div></header>
+<div class="top"><div><p class="big">$289 now</p><p id="lead"></p></div><span class="ui-segment" role="group" aria-label="Order" id="order"><button aria-pressed="true" data-value="new">Newest first</button><button aria-pressed="false" data-value="cheap">Cheapest first</button></span></div>
+<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>From</th><th>Price</th><th>Change</th><th>Lasted</th><th>Shop</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="acts" id="more" hidden><button class="ui-btn">Show 2025</button></div>
+<p class="note">Example shops and prices.</p>
+</main>
+<script>
+/* ==== Shared by all options of this type: one pair of headphones, new for a buyer and used for a seller ==== */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const D = ui.date, START = D.fromIso('2025-12-28'), LAST = 365;
+const dollars = (n) => '$' + n.toLocaleString('en-AU', Number.isInteger(n) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const dayOf = (iso) => Math.round((D.fromIso(iso) - START) / 864e5);
+const when = (n) => { const d = D.addDays(START, n); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()}`; };
+const span = (n) => n === 1 ? '1 day' : n < 14 ? `${n} days` : `${Math.round(n / 7)} weeks`;
+/* The lowest price of six shops, each from the day it began to apply. null: nobody sold it. */
+const CHANGES = [['2025-12-28', 369, 'Bexley Audio'], ['2026-01-19', 329, 'Town & Tone'], ['2026-02-16', 349, 'Bexley Audio'], ['2026-04-07', 319, 'Soundpost'], ['2026-04-20', 349, 'Bexley Audio'], ['2026-06-09', 299, 'Town & Tone'], ['2026-06-30', 349, 'Larkfield Home'], ['2026-08-17', 339, 'Soundpost'], ['2026-09-14', 329, 'Soundpost'], ['2026-10-12', 349, 'Bexley Audio'], ['2026-11-20', 279, 'Town & Tone'], ['2026-12-01', 329, 'Town & Tone'], ['2026-12-15', 309, 'Bexley Audio'], ['2026-12-26', 289, 'Soundpost']].map(([d, price, shop]) => ({ day: dayOf(d), price, shop }));
+const at = (list, n) => list.findLast((c) => c.day <= n);
+const daily = (list) => Array.from({ length: LAST - list[0].day + 1 }, (_, i) => at(list, list[0].day + i).price);
+/* Typical is the middle half of all days. */
+const facts = (list) => { const all = daily(list).filter(Boolean).sort((a, b) => a - b), q = (p) => all[Math.floor((all.length - 1) * p)]; return { low: all[0], high: all.at(-1), from: q(.25), to: q(.75), days: all.length }; };
+/* What the same headphones sold for, used. */
+const SOLD = [[159, 8, 2, 'Good, with case and cable'], [145, 4, 5, 'Good, small scratch on one side'], [172, 19, 9, 'Good, with case and box'], [150, 6, 12, 'Good, new ear pads'], [195, 38, 14, 'Very good, with everything'], [138, 3, 18, 'Good, no case'], [165, 14, 23, 'Good, with case'], [129, 2, 27, 'Good, no cable or case'], [160, 11, 33, 'Good, with case and cable'], [149, 5, 38, 'Good, with cable'], [179, 24, 45, 'Very good, with case'], [155, 9, 52, 'Good, with case']].map(([price, took, ago, text]) => ({ price, took, ago, text }));
+const middle = (list) => { const a = list.map((s) => s.price).sort((x, y) => x - y), h = a.length >> 1; return a.length % 2 ? a[h] : Math.round((a[h - 1] + a[h]) / 2); };
+/* Half of those that asked this price had sold after so many days. */
+const daysFor = (price) => Math.max(1, 2 * Math.exp((price - 129) * .0446));
+const about = (d) => d < 1.5 ? '1 day' : d < 11 ? `${Math.round(d)} days` : d < 60 ? `${Math.round(d / 7)} weeks` : 'more than 2 months';
+const HEADPHONES = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 25v-5a13 13 0 0 1 26 0v5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="4" y="22" width="9" height="14" rx="4.5" fill="currentColor"/><rect x="27" y="22" width="9" height="14" rx="4.5" fill="currentColor"/></svg>';
+$$('.item__pic').forEach((el) => { el.innerHTML = HEADPHONES; });
+const STATE = ui.state;
+
+/* ==== This option ==== */
+/* The year before, for the long list */
+const BEFORE = [['2025-02-03', 399, 'Bexley Audio'], ['2025-04-14', 379, 'Town & Tone'], ['2025-06-10', 349, 'Town & Tone'], ['2025-06-30', 389, 'Bexley Audio'], ['2025-09-01', 379, 'Soundpost'], ['2025-11-21', 319, 'Town & Tone'], ['2025-12-01', 369, 'Bexley Audio']].map(([d, price, shop]) => ({ day: dayOf(d), price, shop }));
+let older = STATE === 'two-years', order = STATE === 'cheapest-first' ? 'cheap' : 'new';
+const once = STATE === 'never-changed', PAID = dayOf('2026-04-07');
+function draw() {
+  const base = once ? [{ day: 0, price: 289, shop: 'Soundpost' }] : older ? [...BEFORE, ...CHANGES.slice(1)] : CHANGES, rows = base.map((c, i) => ({ ...c, by: i ? c.price - base[i - 1].price : null, lasts: (base[i + 1]?.day ?? LAST) - c.day, now: i === base.length - 1 })), min = Math.min(...rows.map((r) => r.price));
+  const lowest = rows.findLast((r) => r.price === min);
+  $('#lead').innerHTML = once ? 'The price has not changed in 12 months.' : `Lowest in ${older ? '2 years' : '12 months'}: <b>${dollars(min)}</b> on ${when(lowest.day)}`;
+  rows.reverse(); if (order === 'cheap') rows.sort((a, b) => a.price - b.price);
+  $('#rows').innerHTML = rows.map((r) => `<tr${r.now ? ' class="is-now"' : ''}><td data-m="meta">${r.day <= 0 && !older ? 'Before ' + when(0) : when(r.day)}<span class="shop">, ${ui.escape(r.shop)}</span></td><td data-m="title"><span class="with"><span class="amount num">${dollars(r.price)}</span>${r === lowest && !once ? '<span class="ui-badge ui-badge--good">Lowest</span>' : ''}${r.day === PAID && !once ? '<span class="ui-badge">You paid this</span>' : ''}</span></td><td data-m="end" class="num">${r.by == null ? '<span class="ui-muted">First known</span>' : r.by < 0 ? `<span class="down">${dollars(-r.by)} less</span>` : `${dollars(r.by)} more`}</td><td data-m="meta-end" class="num">${r.now ? (once ? '12 months so far' : span(r.lasts) + ' so far') : span(r.lasts)}</td><td>${ui.escape(r.shop)}</td></tr>`).join('');
+  $('#more').hidden = once || older; $('#order').hidden = once;
+}
+$('#order').addEventListener('ui:change', (e) => { order = e.detail.value; draw(); ui.say(order === 'cheap' ? 'Cheapest first' : 'Newest first'); });
+$('#more button').onclick = () => { older = true; draw(); const r = $$('#rows tr')[order === 'new' ? CHANGES.length - 1 : 0]; r.tabIndex = -1; r.focus(); };
+if (order === 'cheap') $$('#order button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'cheap'));
+draw();
+</script>
+</body>
+</html>
