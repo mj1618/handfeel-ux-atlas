@@ -3,7 +3,7 @@
 
 Your text cut into coloured pieces, one per token, with the count on top.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Prompt editors, developer consoles and lessons about how models read

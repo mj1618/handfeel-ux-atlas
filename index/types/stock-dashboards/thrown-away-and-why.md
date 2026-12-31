@@ -3,7 +3,7 @@
 
 What was broken, returned, missing or stolen, in money, by reason or product, against the 4 weeks before.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, warehouses, kitchens and pharmacies that book every loss with a reason.
@@ -78,5 +78,6 @@ Bars go under their names. The list shows product, units and sum; the entry show
 ## Also consider
 
 - [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md): Know what is in stock and where, keep the counts right, and order in time.
-- [Expiring and blocked stock](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock.md): Find goods that run out of date or must not be used yet, and decide what happens to them.
+- [Expiring, blocked and wasted stock](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock.md): Find goods that run out of date or must not be used, decide what happens to them, and note what is thrown away.
 - [Slow stock and stock ageing](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards/slow-stock-ageing.md): Stock by how long it has been there, with a decision to take for each old product.
+- Alternative to [Waste log: item, amount, why](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock/log-what-is-thrown-away.md) in Expiring, blocked and wasted stock: At the bin: press the product, weigh or count it, press the reason. Today’s cost stands beside it.

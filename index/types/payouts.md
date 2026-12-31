@@ -4,7 +4,7 @@
 See what I earned, what is held back and why, and when it reaches my bank.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 54 of 100, which is how likely a normal product needs this. Also called: payout page, earnings page, balance page, seller balance, cash out, withdrawal, instant payout, payout schedule, settlement report, deposits, disbursements, reserve, failed payout, transfer to bank.
+8 options, most useful first. Usefulness 54 of 100, which is how likely a normal product needs this. Also called: payout page, earnings page, balance page, seller balance, cash out, withdrawal, instant payout, payout schedule, settlement report, deposits, disbursements, reserve, failed payout, transfer to bank, royalty statement, author royalties, unearned advance, earn-out, unrecouped, advance recoupment, royalty report, music royalties, reserve against returns.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people sell few things and ask about one sale: **Earnings by order** (`earnings-by-order`). Each sale says which day its money arrives.
 - If people may choose how often they are paid: **Payout schedule settings** (`payout-schedule-settings`). The next three dates show what a choice means.
 - If a bank sent a payout back: **Failed payout repair page** (`failed-payout-fix`). It asks only for the wrong detail and names the new day.
+- If people earn a share of sales, and got an advance first: **Royalty statement with the advance** (`royalties-against-the-advance`). It shows what each form earned, at which share, and how much of the advance is open.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Earnings by order | Where is this sale | A sale | Yes, on the sale | No | Good | High: payout per sale |
 | Payout schedule settings | When am I paid | A rhythm | No | Changes the dates | Good | Medium: bank holidays |
 | Failed payout repair page | What went wrong | A field to fix | Says it is safe | Sends it again | Very good | Medium: reasons, fraud checks |
+| Royalty statement with the advance | Have I earned my advance | A form in a country | Held for returns, next date | No | Good, table becomes cards | High: rates, steps, returns |
 
 ## Options
 
@@ -66,6 +68,11 @@ Choose daily, weekly, monthly or by hand, and see your next three payout dates c
 Says why the bank sent the money back, where it is now, and asks only for what is wrong. Best for: The link in the email after a payout came back: closed account, wrong number, other name. Avoid when: The bank only delays and the payment service tries again by itself. Then tell, but ask nothing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts/failed-payout-fix.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/payouts/previews/failed-payout-fix.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/payouts/previews/failed-payout-fix-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/payouts/failed-payout-fix.html)
 
+### 8. Royalty statement with the advance (`royalties-against-the-advance`)
+
+What each form of a book earned, at which share, and a bar with what is left of the advance. Best for: Authors, musicians and makers who get a share of sales twice a year after an advance. Avoid when: Money comes from sales minus fees, with no share and no advance: use the payout breakdown.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts/royalties-against-the-advance.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/payouts/previews/royalties-against-the-advance.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/payouts/previews/royalties-against-the-advance-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/payouts/royalties-against-the-advance.html)
+
 ## Pitfalls
 
 - "Pending" and "available" without saying what ends the wait. Name the cause and the day.
@@ -78,9 +85,10 @@ Says why the bank sent the money back, where it is now, and asks only for what i
 - Instant chosen beforehand, or its fee shown only after the press.
 - Changing bank details without a check and without telling the owner. That is how payouts are stolen.
 - A negative balance shown as an error. Say what caused it and how it is paid off.
+- A royalty statement of $0.00 that does not say how far the advance is earned
 
 ## Often used with it
 
-[Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Payment disputes and chargebacks](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Selling something](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md), [Hosting a holiday rental](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting.md), [Checkout and return rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules.md)
+[Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Payment disputes and chargebacks](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Selling something](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md), [Hosting a holiday rental](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting.md), [Checkout, payment and return rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=payouts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.json

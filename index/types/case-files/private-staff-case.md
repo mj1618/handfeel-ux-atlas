@@ -3,7 +3,7 @@
 
 Only named people can open it; both sides, evidence, outcome and every look are kept apart.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: HR teams with complaints, misconduct and grievances, and any case about a colleague
@@ -86,3 +86,4 @@ The band stays on top, the tabs scroll sideways, the two sides stand under each 
 - [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md): Decide who may see and do what, and check that it is right.
 - [Complaint case with reply letter](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty/complaint-case.md) in Complaints, disputes and warranty cases: Decide each point of the complaint and the remedy; the reply writes itself beside it.
 - [Evidence from both sides](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty/evidence-from-both-sides.md) in Complaints, disputes and warranty cases: One question at a time, with the buyer’s proof left and the seller’s right.
+- Alternative to [Written warning with an end date](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/warning-with-an-end-date.md): What happened, what has to change, and the day the warning stops counting.

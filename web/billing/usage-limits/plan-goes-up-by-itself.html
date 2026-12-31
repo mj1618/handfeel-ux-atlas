@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan that goes up by itself</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); } [hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); } .brand svg { width: 28px; height: 28px; color: var(--primary); }
+.ui-page { max-width: 944px; margin-inline: auto; width: 100%; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } :is(h1, h2, div)[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 860px) { .top { padding: 0 var(--sp-4); } } @media (max-width: 480px) { .top__who { display: none; } }
+/* ---- this option ---- */
+.move { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); gap: 16px 20px; align-items: center; } .move > div { min-width: 0; } .move p:first-child { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .plan { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .plan.is-warn { color: var(--warn); } .move .p { font-size: var(--fs-16); line-height: 24px; font-variant-numeric: tabular-nums; }
+.bar { position: relative; display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--surface-2); margin: 24px 0 10px; } .bar i { background: color-mix(in oklab, var(--text) 62%, var(--surface)); } .bar i.is-full { background: var(--warn); } .cnt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; font-variant-numeric: tabular-nums; }
+.sets { display: grid; border-top: 1px solid var(--line-press); } .sets > div { padding: 16px 0; border-bottom: 1px solid var(--line); } .cap { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 8px 24px; align-items: center; }
+.ui-table .is-no td { color: var(--text-muted); } .two { display: grid; gap: 8px; }
+@media (max-width: 640px) { .move { grid-template-columns: minmax(0, 1fr); gap: 10px; } .move > .ui-icon { rotate: 90deg; } .plan { font-size: 24px; line-height: 32px; } .cap { grid-template-columns: minmax(0, 1fr); } .bar { margin-top: 20px; } }
+@media (forced-colors: active) { .bar { border: 1px solid; } .bar i { background: Highlight; } }
+</style>
+</head>
+<body>
+<header class="top"><span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M8.5 10.5l2 2 3.5-4M17 10.5h3M8.5 18.5l2 2 3.5-4M17 18.5h3" stroke-linecap="round" stroke-linejoin="round"/></svg>Worklist</span><span class="ui-row"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" id="me" role="img"></span></span></header>
+<main class="ui-page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#s">Settings</a></li><li aria-current="page">Plan</li></ol></nav><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">Your plan</h1></div></header>
+  <div id="note" hidden></div>
+  <section aria-label="Now and next"><div class="move" id="move" aria-live="polite"></div><div class="bar" id="bar" role="meter" aria-label="Automation runs this month" aria-valuemin="0"></div><p class="cnt" id="cnt"></p></section>
+  <section class="sets" aria-label="What happens at the limit">
+    <div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="up"><span class="ui-choice__text"><span class="ui-strong">Go up by itself</span><span class="ui-small ui-muted" id="up-s"></span></span></label></div>
+    <div class="cap" id="cap-r"><label for="cap"><span>Never higher than</span><br><span class="ui-small ui-muted" id="cap-s"></span></label><span class="ui-select"><select id="cap"></select></span></div>
+    <div id="down-r"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="down" checked><span class="ui-choice__text"><span>Go down again by itself</span><span class="ui-small ui-muted">After a whole month that would have fitted the smaller plan</span></span></label></div>
+  </section>
+  <section class="two" aria-labelledby="t-h"><h2 id="t-h">All steps</h2><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Plan</th><th class="is-num">Runs a month</th><th class="is-num">Price a month</th><th>For you</th></tr></thead><tbody id="t"></tbody></table></div></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), D = ui.date, M = ui.money, N = (n) => n.toLocaleString('en-AU'), day = (n) => { const d = D.addDays(D.today(), n); return `${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const PLANS = [['Starter', 1000, 19], ['Pro', 5000, 45], ['Business', 20000, 78], ['Scale', 60000, 190]], RESET = 12, MONTH = 31; // the month goes from 9 December to 8 January
+let now, used, rate, up, cap, member, asked, waits, went;
+const some = (n) => `${N(n)} ${n === 1 ? 'run' : 'runs'}`;
+function draw() {
+  const [name, lim, price] = PLANS[now], nx = PLANS[now + 1], left = lim - used, d = Math.floor(left / rate), soon = d < RESET, full = left <= 0, may = up && nx && now + 1 <= cap, rest = nx ? Math.round((nx[2] - price) * (RESET - d) / MONTH * 100) / 100 : 0;
+  const next = full && !may ? ['Until 9 January', 'Automations wait', `${some(waits)} so far`, 'is-warn'] : !soon ? ['On 9 January', `Still ${name}`, `${M(price)} a month`, ''] : may ? [`From about ${day(d)}`, nx[0], `${M(nx[2])} a month, ${M(nx[2] - price)} more`, ''] : [`From about ${day(d)}`, 'Automations stop', 'until 9 January, no extra cost', 'is-warn'];
+  $('move').innerHTML = `<div><p>Now</p><p class="plan">${name}</p><p class="p">${M(price)} a month</p></div>${ui.icon('arrow-right')}<div><p>${next[0]}</p><p class="plan ${next[3]}">${next[1]}</p><p class="p">${next[2]}</p></div>`;
+  $('bar').innerHTML = `<i class="${full || soon && !may ? 'is-full' : ''}" style="width:${Math.min(100, used / lim * 100)}%"></i>`; $('bar').setAttribute('aria-valuemax', lim); $('bar').setAttribute('aria-valuenow', used);
+  $('cnt').innerHTML = `<span><b>${N(used)}</b> of ${N(lim)} runs used</span><span class="ui-muted">${full ? 'The count starts again on 9 January' : soon ? (may ? `Run ${N(lim + 1)} moves you up. For the days until 8 January you pay ${M(rest)}.` : `${N(left)} left, enough for ${d} days`) : 'At this pace you stay below the limit'}</span>`;
+  $('up').checked = up; $('up-s').textContent = up ? (may ? `At ${N(lim)} runs you move to ${nx[0]} and nothing stops. We write to Imogen at 75% and 90%, and on the day.` : `You are at the highest plan you allow. At ${N(lim)} runs automations wait.`) : `Off: at ${N(lim)} runs you stay on ${name}, and automations wait until the 9th.`;
+  $('cap-r').hidden = $('down-r').hidden = !up; $('cap').innerHTML = PLANS.map((p, i) => i < now ? '' : `<option value="${i}"${i === cap ? ' selected' : ''}>${p[0]}, ${M(p[2])} a month</option>`).join(''); $('cap-s').textContent = `So the plan costs at most ${M(PLANS[cap][2])} a month`;
+  $('t').innerHTML = PLANS.map((p, i) => { const s = i === now ? '<span class="ui-badge ui-badge--accent">Now</span>' : i < now ? '' : !up ? 'Only if you choose it' : i > cap ? 'Not by itself' : i === now + 1 && soon ? `About ${day(d)}` : 'By itself'; return `<tr class="${i > now && (!up || i > cap) ? 'is-no' : ''}"><td data-m="title"><b>${p[0]}</b></td><td class="is-num" data-m="meta">up to ${N(p[1])}</td><td class="is-num" data-m="end">${M(p[2])}</td><td data-m="status">${s}</td></tr>`; }).join('');
+  const box = (k, i, t, p, b) => `<div class="ui-alert ui-alert--${k}">${ui.icon(i)}<div class="ui-alert__body"><p class="ui-alert__title">${t}</p><p>${p}</p></div>${b}</div>`, nt = $('note');
+  nt.innerHTML = went ? box('info', 'trend-up', 'You moved to Business today at 7:40 am', 'Run 5,001 came in. $12.77 until 8 January, then $78.00 a month. You can go back until 4 January and pay nothing.', '<button class="ui-btn ui-btn--sm" id="undo">Go back to Pro</button>') : member ? box('info', 'lock', 'Imogen Kaur decides about the plan', 'You can see it here, but not change it.', asked ? '<button class="ui-btn ui-btn--sm ui-btn--done" aria-disabled="true"><i data-ui-icon="check sm"></i>Imogen was asked</button>' : '<button class="ui-btn ui-btn--sm" id="ask">Ask her to change it</button>') : full && !may && nx ? box('warn', 'pause', `${some(waits)} are waiting`, `They start on 9 January, or at once if you move to ${nx[0]}.`, `<button class="ui-btn ui-btn--sm ui-btn--primary" id="go">Move to ${nx[0]} now</button>`) : ''; nt.hidden = !nt.innerHTML;
+  ['up', 'cap', 'down'].forEach((i) => { $(i).disabled = member; });
+}
+$('up').onchange = () => { up = $('up').checked; if (up && cap === now && now < 3) cap = now + 1; draw(); }; $('cap').onchange = () => { cap = +$('cap').value; draw(); };
+$('note').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'ask') { asked = true; draw(); ui.say('Imogen was asked'); } if (b.id === 'go') { now += 1; waits = 0; used += 63; cap = Math.max(cap, now); draw(); $('h').focus(); ui.toast('You are on Business. 63 waiting runs have started.', { kind: 'good' }); } if (b.id === 'undo') { const was = [now, up, used, cap]; went = false; now = 1; up = false; used = 5000; waits = 14; draw(); $('h').focus(); ui.toast('Back on Pro. Nothing was charged.', { action: 'Undo', onAction() { went = true; [now, up, used, cap] = was; draw(); } }); } });
+document.addEventListener('click', (e) => { if (e.target.closest('a[href="#s"]')) { e.preventDefault(); ui.toast('This goes back to all settings'); } });
+document.addEventListener('ui:state', () => { const s = ui.state; now = 1; used = 4180; rate = 220; up = true; cap = 2; asked = went = false; member = s === 'member'; waits = 0; if (s === 'enough') { used = 1290; rate = 68; } if (s === 'switched-off') up = false; if (s === 'stopped') { up = false; used = 5000; waits = 63; } if (s === 'went-up') { now = 2; used = 5014; went = true; } $('me').textContent = member ? 'MO' : 'IK'; $('me').setAttribute('aria-label', `Signed in as ${member ? 'Malik Osei' : 'Imogen Kaur'}`); draw(); });
+</script>
+</body>
+</html>

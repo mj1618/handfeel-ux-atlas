@@ -3,7 +3,7 @@
 
 The program stops at a line you marked; look at its values and go on step by step.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A wrong value or path that you can cause again, in code you can read.
@@ -81,3 +81,4 @@ Status on top, the four buttons under it, code in the upper half and values in t
 - [Time-travel debugger](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools/time-travel-debugger.md): The run is recorded; drag through time and see when a value went wrong.
 - [Browser console](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools/browser-console.md): Messages of the page with errors in red, and a line at the end to try code.
 - [Code editor window](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-ide/code-editor-window.md) in Coding in the browser: Files at the left, code in the middle, terminal below. Each pane folds away.
+- Alternative to [Component tree with values](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools/tree-of-the-app-parts.md): The parts the app is built from as a tree, with the values each one holds, to change and try.

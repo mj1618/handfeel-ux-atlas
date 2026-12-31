@@ -79,6 +79,6 @@ Map on top, then the number field with the number keys of the phone, then the pl
 
 ## Also consider
 
-- [Indoor and illustrated maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps.md): Find a shop, a room or a sight inside a building or a park, and the way to it.
-- [Hiking and cycling trails](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps.md): Find a trail that suits you, and see how long and how steep it is.
+- [Indoor and illustrated maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps.md): Find a shop, a room, a sight or a product on its shelf, and the way to it.
+- [Hiking and cycling trails](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps.md): Find a trail that suits you, see how long and steep it is, and find the way back.
 - [Podcast player with chapters](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players/podcast-player.md): For talk: chapters to jump to, 15 seconds back, 30 on, speed, a sleep timer and what comes next.

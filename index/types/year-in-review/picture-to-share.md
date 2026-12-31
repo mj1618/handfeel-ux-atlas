@@ -3,7 +3,7 @@
 
 See the finished picture while you choose its shape, figures and colour, then save it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The end of a recap, and anything people like to post: results, milestones, reading lists.
@@ -80,3 +80,4 @@ The picture takes the upper half, the choices scroll below it, Save picture stay
 - [Text, captions and watermarks on photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-on-photos.md): Put words or your name on a photo so that they can be read and sit in the right place.
 - [Logo, card, flyer and invitation makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers.md): Get a finished logo, card, flyer, invitation, calendar or photo book from ready parts, without being a designer.
 - Alternative to [Full-screen cards to tap through](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review/story-cards.md): One figure fills the screen; tap for the next card, and share any of them.
+- Alternative to [Top lists for any period (listening stats)](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review/top-lists-any-time.md): Open it any day: choose 4 weeks, 6 months or all time and see your top artists, songs or shows anew.

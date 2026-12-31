@@ -3,7 +3,7 @@
 
 A needle points into a named zone such as fast, on target or slow.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Values that are judged: reply time, stock on hand, satisfaction, temperature, credit score.
@@ -80,5 +80,5 @@ The large gauge fills the width. Several gauges stand under each other. From thr
 - [Stat with comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
 - [Meter bar with a limit](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/bar-with-limit.md): A bar fills towards a limit, words say how much is left, and it changes before it is full.
 - Alternative to [Ring with a percentage](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/ring-with-figure.md): A circle fills up around its percentage; small ones stand in front of a name.
+- Alternative to [Tank level with room left and days left](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/tank-with-levels.md): A tank with its level, a safe fill and an order mark, how much still fits and the day it is empty.
 - Alternative to [Grade or score label](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks/grade-label.md) in Marks on text and rows: A letter or a number with its word sums up quality or risk; press it to see why.
-- Alternative to [Reference range bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/reference-range-bar.md) in Patient lists: A dot on a bar shows where the value falls: low, normal in green, or high.

@@ -3,7 +3,7 @@
 
 Say how long, how warm and how much wind; it names the best slot and shades all that fit.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Work and outings with limits: painting, moving, drone flights, lunch outside, deliveries, sport.
@@ -80,3 +80,4 @@ The limits fold into one line, "Lunch outside: 2 h, 18° to 28°, dry". Answer a
 - [Day columns (morning, afternoon, evening, night)](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/day-columns.md): Ten days as columns, four parts of the day as rows; read down for a day, across for mornings.
 - [Hourly graph (meteogram)](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/hourly-graph.md): Temperature line, rain bars and wind arrows on one time line; point at an hour to read it.
 - Alternative to [Go or no-go hours for one activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/snow-surf-and-sun-forecasts/go-or-no-go-hours.md) in Snow, surf, tide and sun forecasts: One row says Go or not for each hour. The rows below show which limit was broken.
+- Alternative to [Tide chart with high and low water](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/high-and-low-water.md): A curve of the water over the day. Say how deep you need it, and the hours that fit are shaded.

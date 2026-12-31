@@ -79,8 +79,9 @@ Three steps instead of five; the number can be changed. Names wrap to two lines.
 
 ## Also consider
 
-- [Sankey diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/sankey-diagram.md) in Radar, Sankey, Venn, diverging and state charts: Bands as wide as their amounts run from start to end; press a name to follow it.
+- [Sankey diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/sankey-diagram.md) in Radar, Sankey, Venn, diverging, state and process charts: Bands as wide as their amounts run from start to end; press a name to follow it.
 - [Funnel chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/funnel-chart.md) in Funnels and retention: One bar per step, shorter each time, with the number lost written between them.
 - [Path explorer tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-paths/path-explorer-tree.md): Open a page to see where people went next, then open one of those, as deep as you like.
 - Alternative to [Customer journey map](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-paths/customer-journey-map.md): Stages run across; what a person does, feels and thinks runs down, with a line for the feelings.
 - Alternative to [List of top paths](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-paths/top-paths-list.md): Every full route is one row of pages, most used first; open it to see where people drop off.
+- Alternative to [Process map from real cases](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/real-paths-of-cases.md) in Radar, Sankey, Venn, diverging, state and process charts: A map of the steps orders really took, drawn from records; a slider adds the rare paths.

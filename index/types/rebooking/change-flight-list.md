@@ -82,5 +82,5 @@ The strip scrolls sideways. The bar at the bottom puts the text above a button o
 
 - [Already rebooked: keep it, change it or money back](https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking/rebooked-for-you.md): The new flight is already booked for you. Keep it, choose another, or take the money.
 - [Price calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages/flexible-dates-price-calendar.md) in Travel and availability results pages: A month with the lowest price on each day; press a day to see its flights beside it.
-- [Fare comparison columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/fare-comparison-columns.md) in Flight fares and baggage: Light, Standard and Flex side by side, with the same rows in each. Choose a column.
+- [Fare comparison columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/fare-comparison-columns.md) in Fares, tickets and baggage: Light, Standard and Flex side by side, with the same rows in each. Choose a column.
 - Alternative to [Change the name on a booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking/change-the-name.md): Fix the spelling for free at once, or give the seat to somebody else with fee and last day shown first.

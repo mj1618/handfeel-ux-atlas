@@ -3,7 +3,7 @@
   "name": "Route makers and recorded tracks",
   "section": "data-display",
   "job": "Draw your own walk, run or ride on a map, take it along without internet, and follow or replay it.",
-  "summary": "Route builder, freehand drawing, round trips, offline maps, following by map or by sound, and replay.",
+  "summary": "Route builder, freehand drawing, round trips, named points, offline maps, following, sound and replay.",
   "usefulness": 23,
   "aka": [
     "route builder",
@@ -27,7 +27,13 @@
     "sound navigation",
     "sonar ping",
     "walk by sound",
-    "spatial audio navigation"
+    "spatial audio navigation",
+    "waypoints",
+    "waypoint editor",
+    "waypoint marker",
+    "course points",
+    "cue sheet",
+    "route notes"
   ],
   "tags": [
     "map",
@@ -37,7 +43,9 @@
     "walking",
     "cycling",
     "offline",
-    "sound"
+    "sound",
+    "waypoints",
+    "alert"
   ],
   "decide": [
     {
@@ -79,6 +87,11 @@
       "if": "The walk is over and people want to see it again or show it",
       "use": "activity-replay",
       "because": "It plays the way with pace and height, and jumps to the best parts."
+    },
+    {
+      "if": "Water, a danger or a hidden turn on the way must not be missed",
+      "use": "named-points-on-the-way",
+      "because": "Each point has a name and a distance, and calls before one gets there. Not tested yet."
     }
   ],
   "compare": {
@@ -154,6 +167,14 @@
         "Yes, and without sight",
         "Noise, no headphones",
         "High: position and compass"
+      ],
+      "named-points-on-the-way": [
+        "Before, and on the way",
+        "Press the route, name it",
+        "A list that calls you",
+        "Yes, with a cross",
+        "Too many calls",
+        "Medium"
       ]
     }
   },
@@ -163,7 +184,7 @@
     "Colour of the line by slope or pace",
     "Popular ways as a heat map under the route",
     "Send to a watch, or export as a GPX file",
-    "Names and photos at points on the way",
+    "Photos at the named points on the way",
     "Buildings and hills in the flyover"
   ],
   "pitfalls": [
@@ -270,6 +291,22 @@
       "url": "https://gameaccessibilityguidelines.com/full-list/",
       "publisher": "Game accessibility guidelines",
       "howUsed": "Sonar-style sound map, voiced directions and surround sound as ways to find a place without seeing it.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Points on the map",
+      "url": "https://docs.osmand.net/docs/user/map/point-layers-on-map",
+      "publisher": "OsmAnd",
+      "howUsed": "Points that belong to a track, with name and sign.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Map markers",
+      "url": "https://osmand.net/docs/user/personal/markers",
+      "publisher": "OsmAnd",
+      "howUsed": "A list of points in order, with the distance and those already passed.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1102,6 +1139,110 @@
         "off-the-path",
         "near",
         "arrived"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "named-points-on-the-way",
+      "name": "Named points along the route (waypoints)",
+      "usefulness": 23,
+      "idea": "Mark water, a danger or a turn on the route. Each has a sign, a name and its distance, and calls you.",
+      "bestFor": "Hikes, bike tours and runs with things one must not miss, and routes made for others.",
+      "avoidWhen": "Short walks in a town, or turns that the directions already tell.",
+      "tradeoffs": {
+        "gains": [
+          "What matters stands in order, with the distance from the start",
+          "The call comes before the place, not at it",
+          "Others who get the route get the points too"
+        ],
+        "costs": [
+          "Somebody has to enter them",
+          "Too many calls and nobody listens"
+        ]
+      },
+      "seenIn": [
+        "OsmAnd",
+        "Garmin"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The route on the map with a sign for each point",
+          "Beside it the route with length, climb and height",
+          "“Add a point”",
+          "The points in walking order: sign, name, when it calls, distance from the start",
+          "For one point: what is there, name, when to call, a note",
+          "“Try the walk” with a slider, and the call as a band over the map"
+        ],
+        "flow": [
+          "Press on the route",
+          "Choose what is there and give it a name",
+          "Choose how far before you want the call",
+          "Try the walk and see each call come"
+        ],
+        "behaviour": [
+          "Close to the route a point sits on it; farther away it keeps its place and tells how far off the route it is",
+          "The order comes from the distance and is never set by hand",
+          "Where the route passes twice, a moved point stays with the nearer passing",
+          "More than 1 km from the route no point is made, and a message says why",
+          "A danger is red on the map and in the call; all others have one colour",
+          "Taking a point away can be undone"
+        ],
+        "states": [
+          "Default: five points",
+          "A point is open",
+          "Water ahead: the call",
+          "A danger is about to come",
+          "No points yet"
+        ],
+        "keyboard": [
+          "On the map the arrow keys move it under a cross, Enter puts a point there",
+          "On a sign the arrow keys move it along the route, Enter opens it",
+          "Enter in a field is Done, Escape closes"
+        ],
+        "phone": "The map lies on top with a cross in the middle; “Add a point” takes the place under it. The form comes from below.",
+        "a11y": [
+          "Every point is a button that reads kind, name and distance",
+          "The call is a status message that the screen reader reads by itself; a real product adds a sound",
+          "The kind has a sign and a word, not only a colour"
+        ],
+        "copy": [
+          "Kind and distance first: “Water in 150 m”, then the name",
+          "“Calls 200 m before”",
+          "“140 m off the route”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A cross in the middle of the map and “Add a point”"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Only the call: sign, distance and a tap on the wrist"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“In 200 metres: water, behind the boat house”"
+        }
+      ],
+      "alternatives": [
+        "click-to-add-points",
+        "follow-and-track-back"
+      ],
+      "states": [
+        "default",
+        "point-open",
+        "water-ahead",
+        "about-to-reach",
+        "empty"
       ],
       "height": 760,
       "width": "full",

@@ -75,5 +75,5 @@ The plan is drawn two rooms wide. The details stand below it and come into view 
 ## Also consider
 
 - [Student housing website with free rooms first](https://mj1618.github.io/handfeel-ux-atlas/index/types/hostel-and-student-housing-websites/student-housing-free-rooms-first.md): Only rooms that are free on your date, cheapest first, each with its rent per week.
-- [Indoor and illustrated maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps.md): Find a shop, a room or a sight inside a building or a park, and the way to it.
+- [Indoor and illustrated maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps.md): Find a shop, a room, a sight or a product on its shelf, and the way to it.
 - [Guest house website with hosts first](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites/meet-your-hosts.md) in Hotel websites: You meet the hosts, then breakfast, then each room by its name, and send them a question.

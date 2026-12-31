@@ -3,7 +3,7 @@
 
 Three plans in columns. Your own doctors and medicine are the first lines.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-plan-choice.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-plan-choice.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Employers and insurers with two to four plans, and people who want to see it all

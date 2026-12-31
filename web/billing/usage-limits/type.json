@@ -3,7 +3,7 @@
   "name": "Usage and limits",
   "section": "billing",
   "job": "See how much of a plan is used, and act before a limit or a high bill hits.",
-  "summary": "Usage meters, warnings, locked features, ceilings, limits for yourself, job budgets, prepaid credit, what waits first.",
+  "summary": "Usage meters, warnings, locked features, ceilings, plans that go up, job budgets, prepaid credit, what waits first.",
   "usefulness": 57,
   "aka": [
     "usage meter",
@@ -45,7 +45,13 @@
     "responsible gambling tools",
     "responsible play",
     "reality check",
-    "screen time limit"
+    "screen time limit",
+    "automatic upgrade",
+    "auto-upgrade",
+    "auto-scaling plan",
+    "plan grows with use",
+    "tier by number of contacts",
+    "automatic downgrade"
   ],
   "tags": [
     "quota",
@@ -55,7 +61,8 @@
     "storage",
     "credits",
     "limits",
-    "estimate"
+    "estimate",
+    "tiers"
   ],
   "decide": [
     {
@@ -107,6 +114,11 @@
       "if": "People want to protect themselves: spending on games, betting, time in an app",
       "use": "limit-you-cannot-lift-at-once",
       "because": "A higher limit waits a day, so it is never decided in the heat of the moment."
+    },
+    {
+      "if": "Work must never stop, and the price goes up in steps with a count: contacts, units, runs",
+      "use": "plan-goes-up-by-itself",
+      "because": "The next plan, its price and the day are told before, with a switch and a highest plan."
     }
   ],
   "compare": {
@@ -198,6 +210,14 @@
         "Nothing is charged",
         "Only the person, for themselves",
         "Medium: waits, blocks, second yes"
+      ],
+      "plan-goes-up-by-itself": [
+        "Which plan am I on next?",
+        "On the plan page, before it",
+        "Let it go up, or not",
+        "The next plan starts",
+        "Whoever pays the bill",
+        "High: part months, way back"
       ]
     }
   },
@@ -230,7 +250,8 @@
     "Checking the limit only in the browser. Somebody else may use the rest in the meantime, so check again on the server when the action starts",
     "An estimate that is too low. Round up, name the most it can cost, and stop there",
     "A price on every tiny action. Below a small amount say nothing, or people stop trying things",
-    "A limit meant to protect somebody that the same person can lift with one press"
+    "A limit meant to protect somebody that the same person can lift with one press",
+    "A plan that goes up by itself and never down again, or that says so only on the invoice"
   ],
   "usedIn": [
     "settings-pages",
@@ -250,7 +271,8 @@
     "ai-permissions",
     "automation-builders",
     "agent-work",
-    "subscription-changes"
+    "subscription-changes",
+    "price-setup"
   ],
   "sources": [
     {
@@ -442,6 +464,30 @@
       "url": "https://www.gamblingcommission.gov.uk/standards/remote-gambling-and-software-technical-standards/rts-12-financial-limits",
       "publisher": "Gambling Commission",
       "howUsed": "Lower limits work at once. Higher ones only after at least 24 hours and a second confirmation. Limits for 24 hours, 7 days and a month.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Automatic unit count plan upgrade",
+      "url": "https://support.doorloop.com/en/articles/6202988-automatic-unit-count-plan-upgrade",
+      "publisher": "DoorLoop",
+      "howUsed": "The plan goes up when the count passes it, with a notice before and the choice to do nothing, change it or make units inactive.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to choose your upgrade preference",
+      "url": "https://help.klaviyo.com/hc/en-us/articles/4405883690651",
+      "publisher": "Klaviyo",
+      "howUsed": "Go up by itself, pay once for more, or none, where sending stops at the limit. The owner is told at 75% and 90%.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Understand marketing contacts billing",
+      "url": "https://knowledge.hubspot.com/account/understand-marketing-contacts-billing",
+      "publisher": "HubSpot",
+      "howUsed": "The tier goes up by itself, a maximum number holds it, and it comes down only at renewal: why the way down needs its own switch.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1650,6 +1696,116 @@
         "projects",
         "any",
         "analytics"
+      ]
+    },
+    {
+      "id": "plan-goes-up-by-itself",
+      "name": "Plan that goes up by itself",
+      "usefulness": 40,
+      "idea": "At the limit the next plan starts and work goes on. You see the price and the day before.",
+      "bestFor": "Products priced in steps by a count that grows: contacts, homes, runs, places",
+      "avoidWhen": "The count jumps for one month only: sell extra use once, or let people set a spending limit",
+      "tradeoffs": {
+        "gains": [
+          "Nothing stops, and nobody has to be awake",
+          "The next price is known days before",
+          "A highest plan keeps the bill in bounds"
+        ],
+        "costs": [
+          "A bad month can cost a whole step",
+          "Trust is gone if it never goes down again"
+        ]
+      },
+      "seenIn": [
+        "DoorLoop: the plan follows the number of units",
+        "Klaviyo: go up by itself, pay once for more, or stop",
+        "HubSpot: contact tiers go up by themselves unless a maximum is set"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Now and next side by side: plan and price today, plan, price and day after it",
+          "A bar with the count against the limit, and what the days until the renewal cost",
+          "Go up by itself: a switch with what happens at the limit in one line",
+          "Never higher than: the highest plan it may reach",
+          "Go down again by itself: a second switch",
+          "All steps: plan, count, price and what it means for you"
+        ],
+        "flow": [
+          "Read which plan comes next and about when",
+          "Leave it on, choose a highest plan, or switch it off",
+          "Told at 75%, at 90% and on the day",
+          "The limit is passed: the next plan starts, work goes on, and the page says what it costs",
+          "Go back within 7 days and pay nothing"
+        ],
+        "behaviour": [
+          "The day comes from the pace of the last days: what is left divided by use per day",
+          "Until the renewal only the difference is paid, for the days that are left",
+          "Switched off, or at the highest plan: at the limit new work waits for the renewal. The next box says so in amber",
+          "It never goes higher than the plan you chose. Dearer steps say “Not by itself”",
+          "It goes down after a whole month that would have fitted the smaller plan",
+          "Going back in the first 7 days switches it off, and new work waits",
+          "If work already waits, Move to Business now starts it at once",
+          "Only who pays the bill can change it. Others see it and can ask"
+        ],
+        "states": [
+          "Near: next plan, price and day",
+          "Enough: the plan stays",
+          "Switched off: the day everything waits",
+          "Stopped: how many wait, with a way on",
+          "Went up: when, what it costs, go back until",
+          "Member: read only, ask"
+        ],
+        "keyboard": [
+          "Space turns the switches",
+          "Arrows choose the highest plan"
+        ],
+        "phone": "Now and next stand below each other with an arrow down. Each step of the table is a block.",
+        "a11y": [
+          "Now and next are read out when a switch changes them",
+          "The bar is a meter with count and limit",
+          "Amber always comes with words"
+        ],
+        "copy": [
+          "“From about 31 December: Business, $33.00 more”",
+          "“Run 5,001 moves you up.”",
+          "“Never higher than”, not “Max tier”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Same page; the notice on the day comes as a message"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "At 75%, at 90% and on the day: plan, price, link to the switch"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "A note to the team channel when the plan went up"
+        }
+      ],
+      "alternatives": [
+        "your-own-ceiling",
+        "meters-with-a-date",
+        "prepaid-credits"
+      ],
+      "states": [
+        "near",
+        "enough",
+        "switched-off",
+        "stopped",
+        "went-up",
+        "member"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     }
   ],

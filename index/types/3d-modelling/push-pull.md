@@ -3,7 +3,7 @@
 
 Click a face and drag its arrow. Out adds material, in cuts it away.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Quick solid shapes: furniture, packaging, housings, parts for a 3D printer.
@@ -84,3 +84,4 @@ The model takes three quarters of the screen. The arrow is caught within 26 px, 
 
 - [Feature tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling/feature-tree.md): Every step of the model in a list. Change an early one and the rest follows.
 - [3D scene editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/3d-scene-editor.md) in 3D scene editors: Add things, move them with arrows, set light and camera, and see the final picture in the corner.
+- Alternative to [Points, edges or faces](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling/points-edges-or-faces.md): Choose whether you take points, edges or faces, then pull only those.

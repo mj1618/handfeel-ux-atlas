@@ -3,7 +3,7 @@
 
 Pick the result you want to see, such as a declined card, and run the request that causes it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Payments, identity checks, deliveries: services where most of the work is handling what goes wrong.

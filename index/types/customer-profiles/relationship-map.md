@@ -3,7 +3,7 @@
 
 A small chart of the customer’s people: who approves, who orders and who pays.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
 Rebuild it with the product's own components. 
 
 - Best for: Large sales, key accounts, families and care, with three to twenty people involved
@@ -80,6 +80,7 @@ Always the indented list with roles as labels, no map. A press opens the person 
 - [Org chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/tree-of-teams.md) in Staff directories and org charts: Boxes joined by lines from the top down; press a number to open one team at a time.
 - Alternative to [Household record](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/household.md): People who share a home are one record: who they are to each other, one total, one letter.
 - Alternative to [Linked orders and accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/fraud-reviews/linked-orders.md) in Fraud reviews: Orders that share a device, card, address or phone, side by side as a table or a map.
+- Alternative to [Who is who in a case](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/who-is-who-in-the-case.md) in Case files and case intake: Our side, their side and neither, as a list or a map, with a lock on whom you may not call.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Buy or sell, then Market, Limit or Stop in one row. The sum to pay stands beside it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Share apps and brokers for ordinary investors, company share plans, any product with two to four order types
@@ -92,4 +92,4 @@ One column: head, side, type, fields, then the panel with the sum and a full-wid
 - [Sending and asking for money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md): Move money to the right person and know what is really available.
 - Alternative to [Gains and losses for tax](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/gains-and-losses-on-sales.md) in Tax returns: What you sold in a tax year with cost and gain, and beside it what one more sale would change.
 - Alternative to [Recurring investment form](https://mj1618.github.io/handfeel-ux-atlas/index/types/regular-investing/recurring-investment-form.md) in Regular investing and pension saving: Choose a fund, an amount and a day; the first buy date stands beside the form.
-- Alternative to [Token swap with from and to](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders/token-swap.md): Two linked amounts: type what you pay or what you want, and the other one follows.
+- Alternative to [Order confirmation with price check](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders/last-look-before-sending.md): The price you saw beside the price now, the worst price you accept, and hold to send.

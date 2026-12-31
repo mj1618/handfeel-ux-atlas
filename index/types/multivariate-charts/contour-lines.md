@@ -73,4 +73,4 @@ Same chart, 400 px high. Menus above it. Press a place to read it.
 ## Also consider
 
 - [Filled contour plot with coloured bands](https://mj1618.github.io/handfeel-ux-atlas/index/types/multivariate-charts/filled-contour.md): Light to dark bands show how high the result is; press a step to keep only what is above it.
-- [Scatter plot with four groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/scatter-plot.md) in Heat maps, scatter plots, histograms and risk matrix: One dot per product, two numbers as its place, and a name for each corner.
+- [Scatter plot with four groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/scatter-plot.md) in Heat maps, scatter plots, histograms and radial bars: One dot per product, two numbers as its place, and a name for each corner.

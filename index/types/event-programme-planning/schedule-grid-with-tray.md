@@ -3,7 +3,7 @@
 
 Rooms across, time down. Drag sessions from the list into a free place and see clashes at once.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Building the programme of a conference day with two to six rooms, from talks that are already accepted.

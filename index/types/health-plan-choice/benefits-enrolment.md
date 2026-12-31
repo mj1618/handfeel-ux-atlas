@@ -3,7 +3,7 @@
 
 All benefits on one page. The cost for each pay changes with every choice.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-plan-choice.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-plan-choice.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Employees who choose medical, dental and more once a year or when they start
@@ -79,3 +79,4 @@ One column. The total and Submit choices stay at the bottom; the lines behind th
 - [Compare health plans side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-plan-choice/compare-health-plans.md): Three plans in columns. Your own doctors and medicine are the first lines.
 - [Guided questions with a recommendation](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-plan-choice/guided-plan-questions.md): Four plain questions, then one plan with the reasons and the next best.
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- Alternative to [Dependants and proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-plan-choice/who-is-covered.md): The people on your plan with what each one costs, and the paper still to send by a last day.

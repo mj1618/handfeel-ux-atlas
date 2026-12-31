@@ -74,6 +74,6 @@ The map keeps its shape at 380px height. In the crowded part names show only for
 
 ## Also consider
 
-- [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md): See when it is busy, how values are spread, and which things do not fit the rest.
+- [Heat maps, scatter plots, histograms and radial bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md): See when it is busy, how values are spread, and which things do not fit the rest.
 - [Putting ideas and tasks in order of importance](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas.md): Take a long list of ideas or tasks and agree which ones come first.
 - [Feature adoption table](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-usage-reports/feature-adoption-table.md): One row per feature: share of people who use it, how often, and how many keep using it.

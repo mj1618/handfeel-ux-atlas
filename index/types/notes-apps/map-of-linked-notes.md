@@ -3,7 +3,7 @@
 
 Notes are points, links are lines. Press a point to read it, and open its neighbours beside it.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Research, projects and a team’s knowledge, where notes mention each other all the time

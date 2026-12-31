@@ -3,7 +3,7 @@
 
 See the page at any screen size and on a slow line; drag the edge or pick a device.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Checking a page on phone and tablet widths while building it.

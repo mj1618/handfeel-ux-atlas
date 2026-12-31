@@ -3,7 +3,7 @@
 
 Ask for the next picture while the last is being made. Waiting and finished ones stay in a strip.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who make many pictures, films or sounds in a row, and each takes 10 seconds or more

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pause billing for all members</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+body { background: var(--surface); } [hidden] { display: none !important; }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); }
+.page { max-width: 1120px; margin: 0 auto; padding: 28px 32px 56px; display: grid; gap: 24px; } .page > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .head h1 { min-width: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-ui); overflow-wrap: anywhere; } .head h1:focus { outline: none; } .head p { flex-basis: 100%; margin-top: -4px; color: var(--text-muted); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; } .split > * { min-width: 0; }
+.side { position: sticky; top: 24px; padding: 20px; border-radius: var(--r-lg); background: var(--surface-2); }
+h2 { font: var(--fw-strong) var(--fs-16)/24px var(--font-ui); }
+@media (max-width: 860px) { .page { padding: 20px 16px 40px; gap: 20px; } .split { grid-template-columns: minmax(0, 1fr); gap: 28px; } .side { position: static; } }
+@media (max-width: 640px) { .head h1 { font-size: 22px; } }
+/* ---- this option ---- */
+.how { display: grid; gap: 0; } .how .ui-choice { padding: 12px 0; border-top: 1px solid var(--line); } .how .ui-choice:last-of-type { border-bottom: 1px solid var(--line); } .till { padding: 0 0 14px 30px; max-width: 240px; }
+.parts { display: grid; gap: 32px; } .parts > section { display: grid; gap: 10px; } .big { margin-top: 4px; font: var(--fw-strong) var(--fs-32)/40px var(--font-ui); font-variant-numeric: tabular-nums; } .side .ui-timeline { margin: 18px 0; padding-top: 18px; border-top: 1px solid var(--line-press); } .side.ui-stack { gap: 0; } .fix { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .fix p { flex: 1 1 220px; }
+#msg { field-sizing: content; min-height: 200px; } .keeps { display: grid; gap: 6px; } .keeps li { display: flex; gap: 10px; } .keeps .ui-icon { flex: none; margin-top: 0; }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="head"><h1 id="h" tabindex="-1">Pause billing</h1><p id="lead">Rosa’s Kitchen has 275 members who pay each month, always on the 1st.</p></header>
+  <div class="ui-alert ui-alert--info" id="on" hidden><i data-ui-icon="pause"></i><div class="ui-alert__body"><p class="ui-alert__title" id="on-t"></p><p id="on-p"></p></div><button class="ui-btn ui-btn--sm" type="button" id="back"></button></div>
+  <div class="split">
+    <div class="parts">
+      <section aria-labelledby="how-h"><h2 id="how-h">How long?</h2><div class="how" role="radiogroup" aria-labelledby="how-h" id="how">
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="next"><span class="ui-choice__text"><span id="next-t"></span><span class="ui-small ui-muted" id="next-s"></span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="date"><span class="ui-choice__text"><span>Until a date</span><span class="ui-small ui-muted">Billing starts again by itself</span></span></label>
+        <div class="till ui-field" id="till" hidden><label class="ui-label" for="d">Charge again from</label><div class="ui-control" data-ui-date id="dbox"><input class="ui-input" id="d" data-value="2027-04-01" data-min="2027-02-01" aria-describedby="d-h" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help" id="d-h"></p></div>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="open"><span class="ui-choice__text"><span>Until I switch it on again</span><span class="ui-small ui-muted">We remind you on the 20th of each month</span></span></label></div></section>
+      <section aria-labelledby="msg-h"><h2 id="msg-h">What all members read</h2><div class="ui-field"><label class="ui-label" for="msg">Message by email and in the app</label><textarea class="ui-textarea" id="msg" rows="9"></textarea></div>
+        <div class="ui-alert ui-alert--warn fix" id="fix" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p id="fix-t"></p></div><button class="ui-btn ui-btn--sm" type="button" id="fix-b">Write it again for me</button></div></section>
+      <section aria-labelledby="k-h"><h2 id="k-h">During the pause</h2><ul class="keeps"><li><i data-ui-icon="check sm"></i><span>Members keep everything they can open now</span></li><li><i data-ui-icon="check sm"></i><span>22 members who paid for a year get the time added at the end</span></li></ul>
+        <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="join" checked><span class="ui-choice__text"><span>New members can join</span><span class="ui-small ui-muted" id="join-s"></span></span></label></section>
+    </div>
+    <aside class="side" aria-labelledby="sh"><h2 class="small mute" id="sh" style="font-weight:400;font-size:var(--fs-13)">You will not get</h2><div aria-live="polite"><p class="big" id="big"></p><p class="small mute" id="big-s"></p></div><ol class="ui-timeline" id="tl"></ol><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" id="go">Pause billing for everybody</button></aside>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), D = ui.date, M = ui.money, day = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()]}`;
+/* 186 friends at $4, 73 home cooks at $12, 16 at the table at $45 */
+const MONTH = 186 * 4 + 73 * 12 + 16 * 45, PEOPLE = 275, ALL = 297;
+let how, first, own, paused, late;
+const firstOf = (d) => d.getDate() === 1 ? d : new Date(d.getFullYear(), d.getMonth() + 1, 1);
+const end = () => { if (how === 'open') return null; if (how === 'next') return D.addMonths(first, 1); const v = $('dbox').uiValue ?? $('d').dataset.value; return v ? firstOf(D.fromIso(v)) : undefined; };
+const months = (e) => e ? (e.getFullYear() - first.getFullYear()) * 12 + e.getMonth() - first.getMonth() : 0;
+const text = (e) => `Hello,\n\nI am taking a break. You pay nothing ${e ? (months(e) === 1 ? `on ${day(first)}` : `from ${day(first)}`) : `from ${day(first)}`}, and you keep everything you have now.\n\n${e ? `Billing starts again on ${day(e)}. You do not have to do anything.` : 'I write to you a week before billing starts again.'}\n\nRosa`;
+function draw(write) {
+  const e = end(), n = months(e), bad = e === undefined; $('d-h').textContent = bad ? 'You always charge on the 1st' : `You charge on the 1st, so first on ${e ? day(e) : ''}`; $('till').hidden = how !== 'date'; $('next-t').textContent = `Only the next payment, ${day(first)}`; $('next-s').textContent = `Everybody pays again on ${day(D.addMonths(first, 1))}`;
+  $('big').textContent = how === 'open' ? `${M(MONTH)} a month` : M(MONTH * n); $('big-s').textContent = bad ? 'Choose the day billing starts again.' : how === 'open' ? `from ${PEOPLE} members, before fees` : `${n === 1 ? 'one payment' : `${n} payments`} from ${PEOPLE} members, before fees`;
+  $('join-s').textContent = $('join').checked ? `They pay the first month when they join${e ? `, then nothing until ${day(e)}` : ', then nothing until you switch billing on'}` : 'The join button is hidden until billing starts again';
+  $('tl').innerHTML = `<li class="${paused ? 'is-now' : 'is-next'}"><${paused ? 'b' : 'span'}>Message to all ${ALL} members</${paused ? 'b' : 'span'}><time>${paused ? 'Today at 10:20 am' : '15 minutes after you press'}</time></li><li class="is-next"><span>Nobody is charged</span><time>${bad ? day(first) : n > 1 ? `${day(first)} to ${day(D.addMonths(e, -1))}, ${n} times` : e ? day(first) : `Each month from ${day(first)}`}</time></li><li class="is-next"><span>${e ? `${PEOPLE} members pay again, about ${M(MONTH)}` : 'You switch billing on'}</span><time>${e ? day(e) : bad ? 'No day chosen' : 'Members hear it 7 days before'}</time></li>`;
+  if (write && !own && !bad) $('msg').value = text(e); const m = $('msg').value, miss = own && !bad && e && !m.includes(day(e)), wrong = own && !e && !bad && /starts again on \d/.test(m); $('fix').hidden = !(miss || wrong) || paused; $('fix-t').textContent = miss ? `Your message does not say that billing starts again on ${day(e)}.` : 'Your message names a day, but the pause has no end.';
+  $('go').hidden = paused; document.querySelectorAll('#how input, #join, #d, #dbox button').forEach((x) => { x.disabled = paused; }); $('msg').readOnly = paused; $('on').hidden = !paused && !late; $('back').hidden = !paused;
+  if (paused) { $('h').textContent = 'Billing is paused'; $('on-t').textContent = e ? `Nobody pays until ${day(e)}` : 'Nobody pays until you switch it on'; $('on-p').textContent = 'The message goes out at 10:20 am. Until then nobody notices if you take it back.'; $('back').textContent = 'Take it back'; } else { $('h').textContent = 'Pause billing'; if (late) { $('on-t').textContent = 'The payments for 1 January are already at the bank'; $('on-p').textContent = `They cannot be stopped any more. The pause begins with ${day(first)}.`; } }
+}
+$('how').addEventListener('change', (e) => { if (e.target.name === 'how') { how = e.target.value; draw(1); } }); $('dbox').addEventListener('ui:change', () => draw(1)); $('join').onchange = () => draw();
+$('msg').addEventListener('input', () => { own = $('msg').value.trim() !== text(end()).trim(); draw(); });
+$('fix-b').onclick = () => { own = false; ui.write($('msg'), text(end())); own = false; draw(); $('msg').focus(); };
+$('go').onclick = () => { if (end() === undefined) return $('d').focus(); if (!$('msg').value.trim()) { own = false; draw(1); $('msg').focus(); ui.toast('Members need a message, so we wrote one'); return; } paused = true; draw(); $('h').focus(); scrollTo(0, 0); };
+$('back').onclick = () => { paused = false; draw(); $('h').focus(); ui.toast('Billing goes on as before. No message was sent.'); };
+document.addEventListener('ui:state', () => { const s = ui.state; late = s === 'payments-already-sent'; first = D.fromIso(late ? '2027-02-01' : '2027-01-01'); if (late) $('d').dataset.min = '2027-03-01'; own = false; paused = s === 'paused'; how = ['until-a-date', 'message-names-no-day'].includes(s) ? 'date' : s === 'no-end' ? 'open' : 'next'; document.querySelector(`[name=how][value=${how}]`).checked = true; draw(1); if (s === 'message-names-no-day') { $('msg').value = text(D.fromIso('2027-02-01')); own = true; draw(); } });
+</script>
+</body>
+</html>

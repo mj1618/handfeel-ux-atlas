@@ -4,7 +4,7 @@
 See what runs out, what lies too long and what to order.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: inventory dashboard, inventory report, warehouse dashboard, stock report, stock level dashboard, low stock report, stock valuation, inventory ageing, inventory aging report, dead stock report, slow-moving stock, days of inventory, fulfilment dashboard, waste report, shrinkage report, stock loss report, inventory shrinkage, write-off report, wastage report, goods and waste report, stock adjustments by reason.
+7 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: inventory dashboard, inventory report, warehouse dashboard, stock report, stock level dashboard, low stock report, stock valuation, inventory ageing, inventory aging report, dead stock report, slow-moving stock, days of inventory, fulfilment dashboard, waste report, shrinkage report, stock loss report, inventory shrinkage, write-off report, wastage report, goods and waste report, stock adjustments by reason, vehicle inventory, car stock, lot inventory, days on lot, days in stock, dealer inventory, price to market.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a team picks and packs against a pick-up time: **Picking and packing today** (`warehouse-day`). It says how many orders will miss the van while there is still time to add a person.
 - If the shelves are full but sales are not, or the year is closing: **Slow stock and stock ageing** (`slow-stock-ageing`). It finds the money that has not moved for months and asks for one decision per product.
 - If goods break, go off or disappear, and you want to know what to tackle first: **Waste and loss report by reason** (`thrown-away-and-why`). It adds up what is gone by reason and by product, beside the weeks before. Not tested yet.
+- If every item is a single one, such as a used car: **Car stock by days on the lot** (`each-car-by-days-on-the-lot`). Each has its own age, cost and price among like ones nearby. Not tested yet.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Waste and loss report by reason | What did we lose, and why? | Money lost, against before | The last 4 and 12 weeks | Find the cause, read the notes | Every week or month |
 | Slow stock and stock ageing | What does not sell? | Money older than 6 months | The last year and more | Mark down, move, send back | Once a month |
 | Stock value by place | Where does the money lie? | Total and darkest cell | Now | Compare places and groups | Every week or month |
+| Car stock by days on the lot | Which car needs a new price? | Cars over 60 days | Since the day each was bought | Change the price | Every day |
 
 ## Options
 
@@ -59,6 +61,11 @@ Stock by how long it has been there, with a decision to take for each old produc
 A grid of product groups and places, shaded by value; press a cell to see its products. Best for: Businesses with two or more places, and anybody who has to explain the stock figure in the accounts. Avoid when: There is one place and a handful of groups: a ranked bar chart says it faster.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards/stock-value-by-place.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/stock-dashboards/previews/stock-value-by-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/stock-dashboards/previews/stock-value-by-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/stock-dashboards/stock-value-by-place.html)
 
+### 7. Car stock by days on the lot (`each-car-by-days-on-the-lot`)
+
+Every car with its days here, cost so far and price rank nearby. Move the price; rank and profit follow. Best for: Used-car dealers, and anybody who sells single things that lose value: boats, machines, watches. Avoid when: You sell many of the same product. Then age and price belong to the product.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards/each-car-by-days-on-the-lot.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/stock-dashboards/previews/each-car-by-days-on-the-lot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/stock-dashboards/previews/each-car-by-days-on-the-lot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/stock-dashboards/each-car-by-days-on-the-lot.html)
+
 ## Pitfalls
 
 - One low-stock limit for every product: 10 left is plenty of a rug and nothing of a mug
@@ -70,9 +77,10 @@ A grid of product groups and places, shaded by value; press a cell to see its pr
 - Slow stock without a decision, so the same list comes back every month
 - Counts that are hours old and do not say so
 - “Other” as the largest reason. Offer five or six reasons and ask for a note.
+- Average age for a lot of cars. Ten new ones hide the one that has stood there for 118 days.
 
 ## Often used with it
 
-[Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Collection editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors.md), [Expiring and blocked stock](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock.md), [Chart tools and marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools.md), [Shipments and transfers](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md), [Dashboard filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-filters.md)
+[Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Collection editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors.md), [Expiring, blocked and wasted stock](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock.md), [Chart tools and marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools.md), [Shipments and transfers](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md), [Dashboard filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-filters.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=stock-dashboards. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards.json

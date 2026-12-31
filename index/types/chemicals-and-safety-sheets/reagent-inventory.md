@@ -83,5 +83,5 @@ Each row becomes a card: name, size and number, place, date, and what is left at
 ## Also consider
 
 - [Chemicals by cabinet](https://mj1618.github.io/handfeel-ux-atlas/index/types/chemicals-and-safety-sheets/chemicals-by-cabinet.md): The cabinets are drawn with their bottles; a search lights one up, a wrong place turns red.
-- [Expiring stock list](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock/expiring-stock-list.md) in Expiring and blocked stock: All batches by date, past ones first. Each row has the one thing to do next.
+- [Expiring stock list](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock/expiring-stock-list.md) in Expiring, blocked and wasted stock: All batches by date, past ones first. Each row has the one thing to do next.
 - [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md): Know what is in stock and where, keep the counts right, and order in time.

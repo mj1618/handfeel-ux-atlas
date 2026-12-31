@@ -3,7 +3,7 @@
 
 A locked list of papers by kind, each with its end date and where the original lies.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One person who keeps passports, policies, deeds and notes for the household.
@@ -79,3 +79,4 @@ One column: paper, below it end date and place. Face or fingerprint opens it, th
 
 - [Shared family vault with trusted contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/family-vault-with-trusted-contact.md): Collections of papers that each show who sees them, and one person who can ask for all of them.
 - [Password list with details](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults/password-list-and-detail.md) in Password managers and vaults: Search the list on the left, copy the user name or password on the right.
+- Alternative to [Who gets what, and where the papers are](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/who-gets-what.md): House, accounts, things and debts with a value, each with the person who is to get it.

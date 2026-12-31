@@ -3,7 +3,7 @@
 
 Write a prompt, fill its blanks, set the model and run it; every run is kept.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Whoever writes the prompt behind a feature, and wants to see what each change does.

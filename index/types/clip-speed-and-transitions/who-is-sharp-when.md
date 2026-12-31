@@ -3,7 +3,7 @@
 
 Press a person in the picture to make them sharp from here on. Points below keep the moments.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Films from phones that save the depth: talks between two people, weddings, short stories.

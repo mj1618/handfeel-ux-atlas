@@ -3,7 +3,7 @@
 
 Put something in on the left, press Run, read the answer on the right. Samples to try below.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Showing a model to colleagues, customers or reviewers before it is built into a product.

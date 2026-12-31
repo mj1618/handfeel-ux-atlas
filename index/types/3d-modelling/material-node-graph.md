@@ -3,7 +3,7 @@
 
 Boxes joined by wires: patterns go in at the left, a finished surface comes out at the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Game and film artists, and teams that build a material library for others.

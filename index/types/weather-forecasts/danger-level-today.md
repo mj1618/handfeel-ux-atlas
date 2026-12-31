@@ -3,7 +3,7 @@
 
 A half-round sign points to today's level, with what is banned and the days ahead.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Fire and snow services, councils, parks, farms, ski areas and anybody who works outdoors
@@ -77,3 +77,4 @@ One column: sign, what is allowed, days, map. The sign fills the width.
 - [Weather warnings by level and time](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/warnings-by-level-and-time.md): One row per warning, worst first: its level, a bar from start to end, and what to do.
 - [Air quality, pollen and UV with advice](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/air-pollen-and-uv.md): Each level is a word on a coloured scale, with advice for your group and the better hours today.
 - [Required action banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
+- Alternative to [Avalanche danger by height and direction (avalanche rose)](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/avalanche-by-height-and-direction.md): A rose shows on which slopes the danger holds. Put your slope on it: inside or outside?

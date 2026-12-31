@@ -3,7 +3,7 @@
 
 Draw boxes on the floor and pull them up. Green shows where the player can get.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: First version of a 3D level: sizes, ways and heights before any art

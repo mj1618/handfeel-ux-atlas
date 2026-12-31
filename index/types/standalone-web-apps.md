@@ -4,7 +4,7 @@
 Show the same web app in its own window, inside another site or on a wall screen, without losing the way back.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: PWA window, installed web app, standalone mode, standalone display mode, web app window, add to dock, desktop web app, minimal-ui, tabbed application mode, full screen web app, app without browser bars, embed mode, embedded view, chromeless view, bare page, kiosk mode, TV mode, wallboard, public view, read-only link page.
+8 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: PWA window, installed web app, standalone mode, standalone display mode, web app window, add to dock, desktop web app, minimal-ui, tabbed application mode, full screen web app, app without browser bars, embed mode, embedded view, chromeless view, bare page, kiosk mode, TV mode, wallboard, public view, read-only link page, PWA widget, desktop widget, widget board, widgets panel, home screen widget, web app widget, live tile.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody without an account should see one page: **Public link view** (`public-link-view`). It says whose page it is, and leaves out what is not theirs.
 - If a team looks at it from across the room and nobody touches it: **Wall screen view** (`wall-screen-view`). Few, very large figures that update and turn by themselves.
 - If one person does one job on a fixed tablet or screen: **Full screen app** (`full-screen-app`). Large targets, nothing else on the screen, and a clear way out.
+- If people only want to know one number of your app, many times a day: **Web app card on the widget board** (`card-on-the-widget-board`). A small card on the board of the system shows it without opening anything, and one press leads in.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Public link view | Menu, names, prices, actions | None needed | People without an account | Read, filter, print | End date, ended page |
 | Wall screen view | All controls, names | Escape, or move the mouse | A whole room | Only look | Stale warning, page turning |
 | Full screen app | Everything around one task | Exit button, Escape | One person at a station | One job, step by step | Clock, connection, exit |
+| Web app card on the widget board | Everything but one answer | Press it, the app opens | Daily users, in passing | See it, one small act | Three sizes, old data, sign-in |
 
 ## Options
 
@@ -66,6 +68,11 @@ The same page for a TV on the wall: huge figures, no buttons, pages that turn by
 One order fills the whole screen, with big things to tick and Exit in the corner. Best for: Packing tables, tills, check-in desks and other fixed screens with one job. Avoid when: People go between apps: hiding the clock and the dock only annoys them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps/full-screen-app.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/standalone-web-apps/previews/full-screen-app.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/standalone-web-apps/previews/full-screen-app-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/standalone-web-apps/full-screen-app.html)
 
+### 8. Web app card on the widget board (`card-on-the-widget-board`)
+
+A small card of your app on the system’s widget board. Three sizes, one question, one press into the app. Best for: Apps with one number or a short list that people look up all day: orders to pack, next meeting. Avoid when: The app has no such number, or people do not install it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps/card-on-the-widget-board.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/standalone-web-apps/previews/card-on-the-widget-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/standalone-web-apps/previews/card-on-the-widget-board-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/standalone-web-apps/card-on-the-widget-board.html)
+
 ## Pitfalls
 
 - An app window without a back button. After a link from an email, people are stuck on a page with no way to the list.
@@ -78,6 +85,7 @@ One order fills the whole screen, with big things to tick and Exit in the corner
 - A public page that still carries names, prices or a menu that ends at the sign-in.
 - A wall screen that froze an hour ago and looks fine.
 - Full screen that hides the clock and the battery, and gives no visible way out.
+- A widget that shows an old number as if it were new. Write the time, and say when it is offline.
 
 ## Often used with it
 

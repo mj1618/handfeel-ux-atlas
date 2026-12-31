@@ -2,8 +2,8 @@
  "id": "trail-maps",
  "name": "Hiking and cycling trails",
  "section": "data-display",
- "job": "Find a trail that suits you, and see how long and how steep it is.",
- "summary": "Trail finder, trail page with conditions, collections, comparing trails, and elevation profiles.",
+ "job": "Find a trail that suits you, see how long and steep it is, and find the way back.",
+ "summary": "Trail finder, trail page with conditions, collections, comparing trails, elevation profiles, way back.",
  "usefulness": 25,
  "aka": [
   "trail finder",
@@ -27,7 +27,14 @@
   "trail status",
   "trail closed",
   "trail details",
-  "hike with height"
+  "hike with height",
+  "backtrack",
+  "backtrack compass",
+  "waypoint compass",
+  "retrace your steps",
+  "breadcrumb trail",
+  "back to start",
+  "way back"
  ],
  "tags": [
   "map",
@@ -72,6 +79,11 @@
    "if": "People have chosen a trail and ask whether to go today",
    "use": "trail-page-with-conditions",
    "because": "It says open or closed, where the mud is, what others met this week and how to get there."
+  },
+  {
+   "if": "Somebody is lost, or it gets dark, and they want to go back the way they came",
+   "use": "back-the-way-you-came",
+   "because": "One arrow and one distance. No map to read, and it works without a signal. Not tested yet."
   }
  ],
  "compare": {
@@ -131,6 +143,13 @@
     "Read, press a section",
     "One",
     "Medium, and somebody who looks"
+   ],
+   "back-the-way-you-came": [
+    "How do I get back?",
+    "One arrow, “Turn left”",
+    "Turn until it points up",
+    "One, your own",
+    "High: position and compass"
    ]
   }
  },
@@ -154,7 +173,8 @@
   "Trails shown as open that are closed. Say it in the row, with the date.",
   "Slope colours that only differ in hue. Go from pale to dark, so that everybody can read them.",
   "There-and-back trails with the length of one way.",
-  "Conditions without a date and a name. Mud from three weeks ago says nothing about today."
+  "Conditions without a date and a name. Mud from three weeks ago says nothing about today.",
+  "A way back in a straight line. It leads over the cliff that the path went around. Point along the path."
  ],
  "usedIn": [
   "maps",
@@ -261,6 +281,14 @@
    "url": "https://www.nps.gov/yose/planyourvisit/conditions.htm",
    "publisher": "US National Park Service",
    "howUsed": "Open or closed for each road with the reason and the date.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Use Backtrack to retrace your steps on Apple Watch",
+   "url": "https://support.apple.com/guide/watch/use-backtrack-to-retrace-your-steps-apd25bfcec3f/27/watchos/27",
+   "publisher": "Apple",
+   "howUsed": "Recording a path and following it back to where it began, and what it does not know: height and obstacles.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1100,6 +1128,10 @@
     {
      "ref": "trail-maps/trail-page-with-conditions",
      "as": "equivalent"
+    },
+    {
+     "ref": "trail-maps/back-the-way-you-came",
+     "as": "alternative"
     }
    ],
    "path": "web/data-display/trail-maps/elevation-ahead.html",
@@ -1109,6 +1141,127 @@
     780
    ],
    "previewPhone": "web/data-display/trail-maps/previews/elevation-ahead-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "id": "back-the-way-you-came",
+   "name": "Backtrack compass (back the way you came)",
+   "usefulness": 19,
+   "idea": "One arrow turns with you and points back along the path you walked, with the distance.",
+   "bestFor": "Fog, dusk, forest or an unmarked place, when somebody only wants to get back to where they started.",
+   "avoidWhen": "The way back is closed or dangerous, or people want a different way home. Then they need a map.",
+   "tradeoffs": {
+    "gains": [
+     "One thing to follow: turn until the arrow points up",
+     "Needs no map and no signal, only the position",
+     "Leads around cliffs and water, because the path did"
+    ],
+    "costs": [
+     "Works only if the path was being written down before",
+     "The compass goes wrong near metal",
+     "Uses battery all day"
+    ]
+   },
+   "seenIn": [
+    "Apple Watch: Backtrack in the Compass app, “Retrace Path”"
+   ],
+   "spec": {
+    "anatomy": [
+     "Large words: “Turn left”",
+     "Under them the distance along your own path and the name of the start",
+     "Dial: a black mark at the top is the way the phone points, N E S W turn with the ground, one large arrow in the middle",
+     "One line about what comes next: a bend, a gate, a bridge, with the distance",
+     "Your path drawn with north at the top, without a map: what is left as a thick line, what is behind you dashed, you as a dot with a nose, the start as a ring, a scale",
+     "Three figures: along your path, time on foot, straight line"
+    ],
+    "flow": [
+     "Before: the path is written down from the first step. “Take me back” starts the way back",
+     "Turn until the arrow points up. The words become “Straight on”, arrow and rim turn green, the phone taps once",
+     "Walk. The distance goes down and the line behind you becomes dashed",
+     "Leave the path: the arrow points to the nearest place on it and the distance to it is shown",
+     "At the start: a tick and “You are back”. Finish keeps the path in My walks"
+    ],
+    "behaviour": [
+     "A point is written every 20 m",
+     "The arrow points to the place 60 m ahead on the path, so that it does not jump with every step",
+     "Words by angle: up to 15 degrees “Straight on”, up to 50 “A little to the left”, up to 130 “Turn left”, more “Turn around”",
+     "A bend is announced when the direction changes by more than 32 degrees",
+     "Off the path from about 40 m. The arrow then leads to the nearest point of the path, never straight to the start",
+     "The straight line is shown as a figure and called “not a way”",
+     "Under 1 km in steps of 10 m, above that in km with one decimal. Time at 17 minutes for a km, in steps of 5",
+     "“Stop going back” can be undone and goes on writing the path"
+    ],
+    "states": [
+     "Facing the wrong way: “Turn left”",
+     "On course: green",
+     "Off the path: a warning, and the distance to the path",
+     "Compass disturbed: the arrow is only an outline, and the path below still counts",
+     "Still walking out: distance so far, “Take me back”, “Mark this place”",
+     "Back at the start"
+    ],
+    "keyboard": [
+     "Right and Left on the dial: turn by 5 degrees (demo only, a real phone turns itself)",
+     "Page Up and Page Down: 45 degrees"
+    ],
+    "phone": "Made for it. Words, distance, dial and button fill the first screen, the drawn path follows below.",
+    "a11y": [
+     "The words say everything the arrow shows, and are read out only when they change",
+     "A tap in the hand when you are on course, another when you leave the path",
+     "Green always comes with “Straight on”"
+    ],
+    "copy": [
+     "“Turn left”, not “Bearing 284°”",
+     "“4.1 km back to Hallbrook station”: the name of the place, not “Start point”",
+     "“Straight line, not a way”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "The arrow fills the face, the distance stands below, and a tap says “on course”."
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same screen, readable with one hand in the rain."
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Turn left. 4.1 km to go”, once at every bend."
+    },
+    {
+     "formFactor": "headphones",
+     "ref": "",
+     "how": "A sound that comes from the direction of the path."
+    }
+   ],
+   "alternatives": [
+    "elevation-ahead",
+    "elevation-profile"
+   ],
+   "states": [
+    "default",
+    "on-course",
+    "off-the-path",
+    "compass-disturbed",
+    "recording",
+    "back-at-the-start"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/trail-maps/back-the-way-you-came.html",
+   "preview": "web/data-display/trail-maps/previews/back-the-way-you-came.jpg",
+   "previewSize": [
+    1200,
+    860
+   ],
+   "previewPhone": "web/data-display/trail-maps/previews/back-the-way-you-came-phone.jpg"
   }
  ],
  "created": "2026-12-31",

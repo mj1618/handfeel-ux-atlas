@@ -3,7 +3,7 @@
 
 Every rule is a row: when this happens, then do that. Rows light up while you play.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Beginners, schools and small games made without code
@@ -81,3 +81,4 @@ The game stands on top, the rows scroll below it. When and Then stand under each
 
 - [Game engine editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors/game-engine-editor.md): Scene list, files, settings and messages stand round one view that you can play in.
 - [Level editor with instant play](https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors/level-editor-instant-play.md): Paint a side-view level, press Play in the same picture, and see the path of your last run.
+- Alternative to [Component inspector: a thing built from parts](https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors/build-a-thing-from-parts.md): A thing gets its abilities by adding parts such as Body, Sound or Health, each with its settings.

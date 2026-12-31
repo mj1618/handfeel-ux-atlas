@@ -3,7 +3,7 @@
 
 Find the customer by phone, name or card: points, own prices and account join the sale.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with points, member prices or customers who pay by the month.

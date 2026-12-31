@@ -3,7 +3,7 @@
  "name": "3D modelling tools",
  "section": "files-content",
  "job": "Give a solid thing its shape and its surface, and change any step later.",
- "summary": "Push and pull a face, feature tree, history timeline, material sliders, material library, node graph.",
+ "summary": "Push a face, pull points and edges, steps in a tree or timeline, a stack of changes, and three ways to a surface.",
  "usefulness": 20,
  "aka": [
   "extrude",
@@ -21,13 +21,29 @@
   "preview sphere",
   "shader graph",
   "shader editor",
-  "PBR materials"
+  "PBR materials",
+  "mesh editing",
+  "edit mode",
+  "vertex, edge and face",
+  "vertices",
+  "polygon modelling",
+  "loop cut",
+  "knife preview",
+  "edge loop",
+  "modifier stack",
+  "modifiers",
+  "effects stack",
+  "procedural stack",
+  "constraint list on an object",
+  "array modifier",
+  "mirror modifier"
  ],
  "tags": [
   "3d",
   "cad",
   "modelling",
-  "materials"
+  "materials",
+  "mesh"
  ],
  "decide": [
   {
@@ -59,6 +75,16 @@
    "if": "Artists build surfaces that no slider offers",
    "use": "material-node-graph",
    "because": "Patterns, colours and ranges can be joined in any way."
+  },
+  {
+   "if": "The shape is free, and no measure tells how it must be",
+   "use": "points-edges-or-faces",
+   "because": "Any point can be pulled anywhere, one by one or a whole ring at once. Not tested yet."
+  },
+  {
+   "if": "One plain shape is repeated, twisted or mirrored, and people want to try orders",
+   "use": "stack-of-changes-on-one-object",
+   "because": "Every change stays loose: move it, set it, or switch it off. Not tested yet."
   }
  ],
  "compare": {
@@ -118,6 +144,22 @@
     "Yes, in each box",
     "Poor",
     "High"
+   ],
+   "points-edges-or-faces": [
+    "The shape, point by point",
+    "Much",
+    "Undo, or pull again",
+    "Height and width",
+    "Fair, for small changes",
+    "High"
+   ],
+   "stack-of-changes-on-one-object": [
+    "What happens, in which order",
+    "Little",
+    "Any change, and its place",
+    "Yes, sliders",
+    "Good",
+    "Medium to high"
    ]
   }
  },
@@ -130,7 +172,8 @@
   "A cube or cloth instead of the preview ball",
   "A glass or glow slider for products that need it",
   "Own materials as the first group of the library",
-  "A minimap for large graphs"
+  "A minimap for large graphs",
+  "Cut in several places at once"
  ],
  "pitfalls": [
   "An arrow that points straight at the viewer. It cannot be dragged, so let the drag follow up and down then, or turn the model a little.",
@@ -142,7 +185,9 @@
   "A mark for the step people went back to that is easy to miss. Everything after it must look unfinished.",
   "A material preview only on a ball. Shine looks different on a flat face.",
   "Grey balls until the real ones have loaded. Keep small ready pictures.",
-  "Wires that can run in a circle. Refuse, and say why."
+  "Wires that can run in a circle. Refuse, and say why.",
+  "Points at the back taken by accident. Take only what is seen, and offer See through as a switch.",
+  "A list where order matters and nothing shows it. Give every row a small picture of the shape so far."
  ],
  "usedIn": [
   "3d-editors",
@@ -243,6 +288,38 @@
    "product": "SketchUp",
    "publisher": "SketchUp",
    "howUsed": "Ready materials in a panel, put on faces with a paint bucket, and exchanged or edited later. Basis for material-library.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Selecting: Introduction",
+   "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/selecting/introduction.html",
+   "publisher": "Blender",
+   "howUsed": "Points, edges or faces on the keys 1, 2 and 3, and the switch to see through, used in points-edges-or-faces.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Select Loops",
+   "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/selecting/loops.html",
+   "publisher": "Blender",
+   "howUsed": "A whole ring chosen from one edge, used in points-edges-or-faces.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Loop Cut and Slide",
+   "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/edge/loopcut_slide.html",
+   "publisher": "Blender",
+   "howUsed": "The new line is shown before it is made, and the number of cuts, used in points-edges-or-faces.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Modifiers: Introduction",
+   "url": "https://docs.blender.org/manual/en/latest/modeling/modifiers/introduction.html",
+   "publisher": "Blender",
+   "howUsed": "A list that works from top to bottom, with order, switch and Apply, used in stack-of-changes-on-one-object.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -354,7 +431,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "3d-modelling/points-edges-or-faces",
+     "as": "alternative"
+    }
+   ],
    "path": "web/files-content/3d-modelling/push-pull.html",
    "preview": "web/files-content/3d-modelling/previews/push-pull.jpg",
    "previewSize": [
@@ -475,6 +557,10 @@
    "linkedFrom": [
     {
      "ref": "exact-drawing/geometric-constraints",
+     "as": "alternative"
+    },
+    {
+     "ref": "3d-modelling/stack-of-changes-on-one-object",
      "as": "alternative"
     }
    ],
@@ -812,6 +898,114 @@
    "previewPhone": "web/files-content/3d-modelling/previews/design-history-timeline-phone.jpg"
   },
   {
+   "id": "points-edges-or-faces",
+   "name": "Points, edges or faces",
+   "usefulness": 16,
+   "idea": "Choose whether you take points, edges or faces, then pull only those.",
+   "bestFor": "Free shapes: figures, furniture, things for games.",
+   "avoidWhen": "Parts with exact measures that change later. A list of steps fits better.",
+   "tradeoffs": {
+    "gains": [
+     "Any shape can be made",
+     "Three modes with the same tools",
+     "A whole ring at once, by double click"
+    ],
+    "costs": [
+     "Much to learn",
+     "Old steps cannot be changed, only undone"
+    ]
+   },
+   "seenIn": [
+    "Blender"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The model with its points, edges or faces",
+     "Points, Edges, Faces",
+     "Whole ring, Cut, Pull out, See through",
+     "Three arrows and a size handle at the chosen part",
+     "Number, height and width of what is chosen"
+    ],
+    "flow": [
+     "Choose Points, Edges or Faces",
+     "Press one, or double click for the whole ring",
+     "Pull an arrow, or the size handle",
+     "Cut a new ring where more shape is needed",
+     "Pull a face out to add to the shape"
+    ],
+    "behaviour": [
+     "Changing the mode keeps the choice: an edge becomes its two points",
+     "What lies behind is not taken, unless See through is on",
+     "Cut shows the new line before you press",
+     "The cut goes to the middle when you are near it",
+     "One undo for each pull"
+    ],
+    "states": [
+     "A ring of edges chosen",
+     "Points",
+     "Faces",
+     "Cut, with the line shown",
+     "Nothing chosen: a hint"
+    ],
+    "keyboard": [
+     "1, 2, 3: points, edges, faces",
+     "N and Shift + N: next and last one",
+     "L: whole ring",
+     "C: cut, Enter: do it, Esc: leave",
+     "E: pull out",
+     "Alt + arrow keys: move what is chosen"
+    ],
+    "phone": "The tools wrap above the model. A tap has a larger reach, one finger turns the model.",
+    "a11y": [
+     "The mode is written, not only drawn",
+     "What is chosen is said in words: “12 edges”",
+     "Width and height are fields, so nobody has to drag"
+    ],
+    "copy": [
+     "“Whole ring”",
+     "“Cut”",
+     "“See through”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Tools above, larger reach for the finger"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Pen picks, finger turns"
+    }
+   ],
+   "alternatives": [
+    "3d-modelling/push-pull",
+    "shape-editing"
+   ],
+   "states": [
+    "default",
+    "points",
+    "faces",
+    "cut",
+    "nothing-chosen"
+   ],
+   "height": 660,
+   "width": "full",
+   "apps": [
+    "content"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/3d-modelling/points-edges-or-faces.html",
+   "preview": "web/files-content/3d-modelling/previews/points-edges-or-faces.jpg",
+   "previewSize": [
+    1200,
+    660
+   ],
+   "previewPhone": "web/files-content/3d-modelling/previews/points-edges-or-faces-phone.jpg"
+  },
+  {
    "id": "material-node-graph",
    "name": "Material node graph",
    "usefulness": 15,
@@ -921,6 +1115,108 @@
     760
    ],
    "previewPhone": "web/files-content/3d-modelling/previews/material-node-graph-phone.jpg"
+  },
+  {
+   "id": "stack-of-changes-on-one-object",
+   "name": "Stack of changes on one object",
+   "usefulness": 14,
+   "idea": "A plain shape goes through a list of changes. Each can be moved, set or switched off.",
+   "bestFor": "Repeated, twisted or mirrored shapes that people want to play with.",
+   "avoidWhen": "Every change belongs to its own face or edge. Use the list of steps.",
+   "tradeoffs": {
+    "gains": [
+     "The plain shape is never lost",
+     "Order is a tool: twist then repeat is another thing than repeat then twist",
+     "Try without a change by one switch"
+    ],
+    "costs": [
+     "The order surprises people at first",
+     "A long list gets slow"
+    ]
+   },
+   "seenIn": [
+    "Blender"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The model",
+     "The plain shape at the top of the list",
+     "One row for each change: small picture, name, value, switch",
+     "Sliders in the open row",
+     "Add change",
+     "Number of pieces"
+    ],
+    "flow": [
+     "Add a change: it goes to the end",
+     "Set its one or two values",
+     "Drag it up or down to see what the order does",
+     "Switch it off to compare",
+     "Build it into the shape when it is final"
+    ],
+    "behaviour": [
+     "Changes work from top to bottom",
+     "The small picture shows the shape after this change",
+     "Off keeps the values",
+     "Only the first change can be built in",
+     "Delete and build in can be undone"
+    ],
+    "states": [
+     "Repeat, then twist",
+     "Twist, then repeat: six twisted pieces",
+     "One change off",
+     "With a mirror",
+     "Only the plain shape"
+    ],
+    "keyboard": [
+     "Arrow keys on the grip: move the change up or down",
+     "Space on the switch: on or off",
+     "Enter: open the sliders",
+     "Ctrl or Cmd + Z: undo"
+    ],
+    "phone": "The model stays on top. The list scrolls below, and moving also is in the menu.",
+    "a11y": [
+     "Moving says the new place: “Twist, 2 of 4”",
+     "Off is crossed out, not only grey",
+     "Move up and Move down in the menu"
+    ],
+    "copy": [
+     "“Add change”",
+     "“Build into the shape”",
+     "“6 times, 7 mm apart”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Model on top, list below"
+    }
+   ],
+   "alternatives": [
+    "3d-modelling/feature-tree",
+    "layer-effects"
+   ],
+   "states": [
+    "default",
+    "twist-first",
+    "one-off",
+    "mirrored",
+    "plain-shape"
+   ],
+   "height": 660,
+   "width": "full",
+   "apps": [
+    "content"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/3d-modelling/stack-of-changes-on-one-object.html",
+   "preview": "web/files-content/3d-modelling/previews/stack-of-changes-on-one-object.jpg",
+   "previewSize": [
+    1200,
+    660
+   ],
+   "previewPhone": "web/files-content/3d-modelling/previews/stack-of-changes-on-one-object-phone.jpg"
   }
  ],
  "created": "2026-12-31",

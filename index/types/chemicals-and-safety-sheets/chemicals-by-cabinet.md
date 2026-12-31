@@ -74,4 +74,4 @@ Cabinets below each other, three bottles in a row. The menu comes up from the bo
 ## Also consider
 
 - [Reagent inventory list](https://mj1618.github.io/handfeel-ux-atlas/index/types/chemicals-and-safety-sheets/reagent-inventory.md): One line per bottle, past dates first, with place, lot, opening date and what is left.
-- [Quarantine area with bays](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock/quarantine-area.md) in Expiring and blocked stock: A locked place with numbered bays. Drag goods in to stop their sale, move them out to end it.
+- [Quarantine area with bays](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock/quarantine-area.md) in Expiring, blocked and wasted stock: A locked place with numbered bays. Drag goods in to stop their sale, move them out to end it.

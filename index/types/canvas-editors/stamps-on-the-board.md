@@ -3,7 +3,7 @@
 
 Put a small mark such as Agree or Question on any note, and see at once what got the most.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Boards that others look at later: quick answers without a comment, and loose votes.

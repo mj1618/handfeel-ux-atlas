@@ -3,7 +3,7 @@
   "name": "Meters and gauges",
   "section": "data-display",
   "job": "Show how full, how far or how healthy something is against a limit or a goal.",
-  "summary": "Meter bar, ring, gauge with zones, segmented bar, bullet chart, counted segments and account health.",
+  "summary": "Meter bar, ring, gauge with zones, segmented bar, bullet chart, counted segments, account health and tank level.",
   "usefulness": 61,
   "aka": [
     "meter",
@@ -27,7 +27,16 @@
     "seller metrics",
     "compliance meter",
     "service level limits",
-    "penalty threshold"
+    "penalty threshold",
+    "tank level",
+    "tank gauge",
+    "silo level",
+    "vessel",
+    "cylindrical tank",
+    "cylinder tank",
+    "tank level symbol",
+    "ullage",
+    "days of supply"
   ],
   "tags": [
     "limit",
@@ -35,7 +44,10 @@
     "capacity",
     "threshold",
     "status",
-    "percentage"
+    "percentage",
+    "tank",
+    "level",
+    "refill"
   ],
   "decide": [
     {
@@ -72,6 +84,11 @@
       "if": "Several limits count at once, and going over one has a consequence",
       "use": "rules-to-stay-within",
       "because": "All bars share one limit line, and the rule that hurts first stands on top with what to do."
+    },
+    {
+      "if": "Something real is used up and filled again, such as fuel, water or feed",
+      "use": "tank-with-levels",
+      "because": "It answers how long it lasts and how much fits in. Not tested yet."
     }
   ],
   "compare": {
@@ -131,12 +148,19 @@
         "A page part, 600 px or more",
         "Very good, made for it",
         "Yes, the one to fix first"
+      ],
+      "tank-with-levels": [
+        "Safe fill and order mark",
+        "Good, with litres inside",
+        "300 px wide and high",
+        "As bars in rows",
+        "Yes, order by a date"
       ]
     }
   },
   "smallVariations": [
     "Thickness of the bar: 4 to 6 px in a table, 8 px in a card, 14 px as the main thing",
-    "Upright instead of lying down, like a tank or a thermometer, when the real thing stands upright",
+    "Upright instead of lying down, like a thermometer, when the real thing stands upright (a tank: see tank-with-levels)",
     "The figure as used, as left, or as a percentage. Choose one and keep it in the whole product",
     "Several rings inside each other for two or three goals of one person",
     "A battery, signal or fuel symbol with the figure beside it",
@@ -175,7 +199,8 @@
     "bar-share-charts",
     "numbers-as-text",
     "countdowns",
-    "seller-onboarding"
+    "seller-onboarding",
+    "stock-control"
   ],
   "sources": [
     {
@@ -269,6 +294,22 @@
       "url": "https://marketplacelearn.walmart.com/guides/Policies%20&%20standards/Performance/Seller-performance-standards",
       "publisher": "Walmart Marketplace Learn",
       "howUsed": "Several rates, each with a limit, the period, the reasons that count and what follows. The limits in the demo are invented",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Perspective: Cylindrical Tank",
+      "url": "https://www.docs.inductiveautomation.com/docs/8.1/appendix/components/perspective-components/perspective-display-palette/perspective-cylindrical-tank",
+      "publisher": "Inductive Automation",
+      "howUsed": "A tank drawn in 3D with value, capacity and a warning level.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Delivery Planning",
+      "url": "https://titancloud.helpjuice.com/delivery-planning/delivery-planning-",
+      "publisher": "Titan Cloud",
+      "howUsed": "Days until a tank runs out, safe capacity and the room left for a delivery.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1102,6 +1143,118 @@
         "all-inside",
         "consequence",
         "too-few-orders"
+      ]
+    },
+    {
+      "id": "tank-with-levels",
+      "name": "Tank level with room left and days left",
+      "usefulness": 41,
+      "idea": "A tank with its level, a safe fill and an order mark, how much still fits and the day it is empty.",
+      "bestFor": "Fuel, water, gas, feed and anything else that is delivered into a tank or a silo.",
+      "avoidWhen": "Limits that nobody refills, such as storage or a budget: a plain bar is enough.",
+      "tradeoffs": {
+        "gains": [
+          "Says what to do and by when, not only how full",
+          "The room for a delivery is there before the truck is ordered",
+          "People recognise the thing itself"
+        ],
+        "costs": [
+          "Takes much room: use the bar when there are many tanks",
+          "The day it runs out is a guess from the use so far"
+        ]
+      },
+      "seenIn": [
+        "Ignition",
+        "ThingsBoard",
+        "Titan Cloud"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The tank, filled to its level, with the litres inside",
+          "A dashed mark for the safe fill and a line where to order",
+          "Between level and safe fill: “Room for 4,860 L”",
+          "Beside it in large type the days left, then the date and the use in a day",
+          "One sentence with the next step",
+          "Room and content in figures, with when a full truck fits and when the level was read"
+        ],
+        "flow": [
+          "See the days left",
+          "Read whether to order now or on which day",
+          "Check that the delivery fits"
+        ],
+        "behaviour": [
+          "Days left is content divided by the use in a day, rounded down",
+          "Room is counted up to the safe fill, never up to the rim",
+          "The order warning looks at the days a delivery takes, not only at the mark",
+          "In a tank that lies on its side the height does not follow the litres: a quarter of the height is about a fifth of the content",
+          "Many tanks stand as rows with the first to run out on top",
+          "Without a reading the tank is hatched, never empty, and the last known level is told"
+        ],
+        "states": [
+          "Default: plenty left",
+          "Time to order",
+          "Runs out before a delivery can come",
+          "Above the safe fill",
+          "Not known: the sensor is silent",
+          "Drawn in 3D",
+          "Drawn as a bar"
+        ],
+        "keyboard": [
+          "The tank itself takes no focus",
+          "Tab to the way of drawing and to the two sliders of the demo, arrow keys change them"
+        ],
+        "phone": "The tank on top, the words under it. In a list of tanks only name, bar and days left stay.",
+        "a11y": [
+          "role meter with litres, room and days in words",
+          "The two marks have names, not only lines",
+          "Too full and too low have an icon and a sentence beside the colour"
+        ],
+        "copy": [
+          "“9 days left”, then “Empty on Wed 6 Jan, at 460 L a day”",
+          "“Order now. A delivery takes 3 days.”",
+          "“340 L above the safe fill. Nothing more goes in.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Tank on top, words under it"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Only the days left, with a small upright bar"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "Text such as [####------] 4,140/10,000 L, 9 days"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“The diesel lasts nine days. Order on Friday.”"
+        }
+      ],
+      "alternatives": [
+        "bar-with-limit",
+        "gauge-with-zones"
+      ],
+      "states": [
+        "default",
+        "time-to-order",
+        "too-late",
+        "too-full",
+        "not-known",
+        "solid-3d",
+        "as-a-bar"
+      ],
+      "height": 700,
+      "width": "container",
+      "apps": [
+        "any"
       ]
     }
   ],

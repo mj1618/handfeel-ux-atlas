@@ -3,7 +3,7 @@
 
 The whole song on a line of bars. Move, stretch, copy and split parts on their tracks.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Songs, podcasts with music and film music: anything with a start, a middle and an end.
@@ -83,4 +83,4 @@ Track names stand above their parts to save width. Press a part and its buttons 
 - [Waveform editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing/waveform-editor.md) in Sound editing: Drag over the sound wave to select a part, then delete it, keep it or record over it.
 - Alternative to [Timeline ruler](https://mj1618.github.io/handfeel-ux-atlas/index/types/timeline-zoom-and-markers/timeline-ruler.md) in Timeline zoom, ruler and markers: Marks of time above the tracks: clock, frames, or bars and beats. Press one to go there.
 - Alternative to [Stem separation mixer](https://mj1618.github.io/handfeel-ux-atlas/index/types/noise-removal/stem-separation-mixer.md) in Noise removal and splitting a song: A song becomes four tracks: voice, drums, bass, the rest. Mute, solo or set each one.
-- Alternative to [Layered recording (overdub)](https://mj1618.github.io/handfeel-ux-atlas/index/types/multitrack-recording/layered-recording.md) in Recording a song in layers: Finished layers above, an empty one below. Press Record, hear the others, and play along.
+- Alternative to [Verse and chorus blocks](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers/verse-and-chorus-blocks.md): A lane above the tracks names the parts of the song. Drag the chorus and every track goes with it.

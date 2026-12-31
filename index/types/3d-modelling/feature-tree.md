@@ -3,7 +3,7 @@
 
 Every step of the model in a list. Change an early one and the rest follows.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Parts that are made, measured and changed: machines, furniture, products in several sizes.
@@ -89,3 +89,4 @@ The model stays at the top while the list scrolls below it. The numbers of the c
 - [Scene tree with eye and lock](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/scene-tree.md) in 3D scene editors: Everything in the scene as a tree. Hide, lock, rename, group, and find by name.
 - [Push and pull a face (extrude)](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling/push-pull.md): Click a face and drag its arrow. Out adds material, in cuts it away.
 - Alternative to [Geometric constraints](https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing/geometric-constraints.md) in Exact drawing and geometry: Choose two lines and press Parallel, Perpendicular or Equal. They keep that rule for good.
+- Alternative to [Stack of changes on one object](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling/stack-of-changes-on-one-object.md): A plain shape goes through a list of changes. Each can be moved, set or switched off.

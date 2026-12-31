@@ -3,7 +3,7 @@
 
 All shops in a list from A to Z, the plan beside it. Choose in one, see it in the other.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The website of a shopping centre, and looking up a room before going there.
@@ -72,4 +72,5 @@ The list fills the screen. Pressing a line opens the map with the name on top an
 
 - [Indoor map with floor buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps/floor-buttons.md): One floor fills the screen. Change floor at the edge, press a room to see what it is.
 - [Split list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
+- Alternative to [Where it stands in the shop (aisle finder)](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps/where-it-stands-in-the-shop.md): Search a product or paste your list, see aisle and bay on the plan, and walk it in the shortest order.
 - Alternative to [Exhibitor floor plan with a visit list](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps/exhibitor-floor-plan.md): Save the stands you want to see. They get numbers and one short round through the hall.

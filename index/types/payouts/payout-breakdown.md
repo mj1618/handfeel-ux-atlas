@@ -3,7 +3,7 @@
 
 One payout opened as a sum: sales, minus refunds and fees, equals what the bank gets.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Explaining why the bank got less than was sold, and handing the numbers to a bookkeeper.
@@ -80,3 +80,4 @@ The same ladder in one column. The order table turns into cards: number and amou
 - [Payout history list](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts/payout-history-list.md): All payouts in one table with status and bank reference; search by the amount you see.
 - [Earnings by order](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts/earnings-by-order.md): Every sale as a row, grouped by the day its money reaches your bank.
 - [Expandable financial statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/expandable-financial-statement.md) in Financial reports and ledgers: A profit and loss where every line opens in place, down to its entries and the document.
+- Alternative to [Royalty statement with the advance](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts/royalties-against-the-advance.md): What each form of a book earned, at which share, and a bar with what is left of the advance.

@@ -3,7 +3,7 @@
 
 Write the words in verses and choruses, pick a style and a voice, and hear two takes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: You have the words, or every word counts: a brand line, a name, a school song

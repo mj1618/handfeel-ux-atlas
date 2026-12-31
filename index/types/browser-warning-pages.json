@@ -2,8 +2,8 @@
  "id": "browser-warning-pages",
  "name": "Connection error, unsafe site and unsafe program warnings",
  "section": "feedback",
- "job": "Tell people that a page cannot be reached, or that a site or program is not safe to open, and what they can do now.",
- "summary": "No connection, crashed tab, form sent twice, dangerous or look-alike site, broken certificate, unknown program.",
+ "job": "Tell people that a page, file or program cannot be reached or is not safe, and what they can do now.",
+ "summary": "No connection, crashed tab, form sent twice, dangerous site, broken certificate, risky download, unknown program.",
  "usefulness": 23,
  "aka": [
   "browser error page",
@@ -31,7 +31,15 @@
   "unidentified developer",
   "open anyway",
   "unknown sources",
-  "sideload warning"
+  "sideload warning",
+  "risky download",
+  "dangerous download blocked",
+  "keep or discard download",
+  "insecure download blocked",
+  "suspicious file",
+  "attachment virus warning",
+  "virus scan",
+  "quarantine"
  ],
  "tags": [
   "browser",
@@ -79,6 +87,11 @@
    "if": "Somebody opens a downloaded program that nobody has checked",
    "use": "program-from-an-unknown-maker",
    "because": "It stops before the first start. Going on takes a deliberate trip to Settings."
+  },
+  {
+   "if": "A file arrives that may do harm, as a download or an attachment",
+   "use": "risky-file-held-back",
+   "because": "It is stopped before it is saved, and a scan can settle the question. Not tested yet."
   }
  ],
  "compare": {
@@ -138,6 +151,13 @@
     "Do not open",
     "In Settings, for this one",
     "Not known, so careful"
+   ],
+   "risky-file-held-back": [
+    "The file may do harm",
+    "“Held back” above the downloads",
+    "Delete",
+    "Yes, one step further",
+    "Unsure, a scan helps"
    ]
   }
  },
@@ -166,7 +186,8 @@
   "blocked-by-the-browser",
   "sync-presence",
   "saving-changes",
-  "in-between-pages"
+  "in-between-pages",
+  "uploads"
  ],
  "sources": [
   {
@@ -230,6 +251,14 @@
    "url": "https://support.apple.com/en-us/102445",
    "publisher": "Apple",
    "howUsed": "Different words for a known maker, an unknown one, and known malware, which cannot be opened.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Google Chrome blocks some downloads",
+   "url": "https://support.google.com/chrome/answer/6261569?hl=en",
+   "publisher": "Google",
+   "howUsed": "Why downloads are blocked, scanning a suspicious file, archives with a password, and that a warning goes after an hour.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -455,6 +484,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "browser-warning-pages/risky-file-held-back",
+     "as": "alternative"
+    },
+    {
      "ref": "browser-warning-pages/program-from-an-unknown-maker",
      "as": "alternative"
     }
@@ -466,6 +499,128 @@
     668
    ],
    "previewPhone": "web/feedback/browser-warning-pages/previews/dangerous-site-warning-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "id": "risky-file-held-back",
+   "name": "Risky download warning (file held back)",
+   "usefulness": 25,
+   "idea": "The file is stopped while it arrives. Delete it, scan it, or keep it after one more step.",
+   "bestFor": "Browsers, mail and any app where people get files from others: tickets, forms, shared folders.",
+   "avoidWhen": "The file was made in your own product. A warning on every file teaches people to press past it.",
+   "tradeoffs": {
+    "gains": [
+     "Nothing harmful is on the computer yet",
+     "Three clear ways, the safe one first",
+     "A scan often settles it without a decision"
+    ],
+    "costs": [
+     "Honest but rare files are stopped too",
+     "A scan sends the file to somebody",
+     "People in a hurry keep it anyway"
+    ]
+   },
+   "seenIn": [
+    "Chrome: dangerous, suspicious, unverified and insecure downloads, and scanning a suspicious file"
+   ],
+   "spec": {
+    "anatomy": [
+     "In the list of downloads, on top: a box with a shield, the verdict, the name, size and origin of the file",
+     "One sentence: why, and that it has not been saved",
+     "Delete as the main button, Scan it, and More",
+     "The other files below, unchanged"
+    ],
+    "flow": [
+     "The file arrives and is checked against known files. A risky one goes into the box, not into the folder",
+     "Delete: gone, with Undo while nothing harmful is proven",
+     "Scan it: progress, then “Nothing harmful found” with Save, or “The scan found harmful code” with only Delete",
+     "More: “Keep it without a scan?” says what can happen. Delete is still the main button, “Keep the risky file” the second"
+    ],
+    "behaviour": [
+     "Four reasons with their own words: rarely downloaded, known harmful, came unprotected, locked with a password",
+     "Known harmful: only Delete. No way to keep it in the box",
+     "A locked archive asks for its password and is then scanned",
+     "A kept file says so in the list: “Kept by you, not scanned”",
+     "Nothing pressed: the file is thrown away after an hour",
+     "A second scan or a stopped scan changes nothing about the file",
+     "In a mail the same box stands in place of the attachment, with “Remove the file”",
+     "The same double press cannot keep a file: the second step takes no press for half a second"
+    ],
+    "states": [
+     "Held back",
+     "Scanning",
+     "Nothing found",
+     "Harm found",
+     "One more step before keeping",
+     "Known harmful",
+     "Sent unprotected",
+     "Locked with a password",
+     "On an attachment",
+     "Kept"
+    ],
+    "keyboard": [
+     "Tab: Delete, Scan it, More",
+     "Escape in the second step: back to the first",
+     "Enter in the password field: scan"
+    ],
+    "phone": "The buttons stand under each other, Delete on top.",
+    "a11y": [
+     "The box is a region named by its verdict and takes the focus when the verdict changes",
+     "The end of a scan is read out",
+     "Shield, words and colour say the same"
+    ],
+    "copy": [
+     "“Held back: this file may be harmful” and “Stopped: this file is harmful” are two different things",
+     "“It has not been saved to your Downloads”",
+     "“Keep the risky file”, not “Continue”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A sheet from the bottom when the file arrives, with the same three ways."
+    },
+    {
+     "formFactor": "laptop",
+     "ref": "",
+     "how": "The box in the download bubble of the browser, with a mark on its button."
+    },
+    {
+     "formFactor": "server",
+     "ref": "",
+     "how": "The file waits in quarantine, and an administrator decides."
+    }
+   ],
+   "alternatives": [
+    "program-from-an-unknown-maker",
+    "dangerous-site-warning"
+   ],
+   "states": [
+    "default",
+    "scanning",
+    "nothing-found",
+    "harm-found",
+    "keep-it-anyway",
+    "kept",
+    "known-harmful",
+    "sent-unprotected",
+    "locked-with-a-password",
+    "on-an-attachment"
+   ],
+   "height": 660,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/feedback/browser-warning-pages/risky-file-held-back.html",
+   "preview": "web/feedback/browser-warning-pages/previews/risky-file-held-back.jpg",
+   "previewSize": [
+    1088,
+    608
+   ],
+   "previewPhone": "web/feedback/browser-warning-pages/previews/risky-file-held-back-phone.jpg"
   },
   {
    "id": "connection-not-private",
@@ -800,7 +955,12 @@
     "outside-the-store"
    ],
    "height": 680,
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "browser-warning-pages/risky-file-held-back",
+     "as": "alternative"
+    }
+   ],
    "path": "web/feedback/browser-warning-pages/program-from-an-unknown-maker.html",
    "preview": "web/feedback/browser-warning-pages/previews/program-from-an-unknown-maker.jpg",
    "previewSize": [

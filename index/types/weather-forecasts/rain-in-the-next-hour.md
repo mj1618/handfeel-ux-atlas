@@ -3,7 +3,7 @@
 
 A sentence says in how many minutes rain starts or stops, above one bar for each minute.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Weather, cycling, delivery and event apps, where people decide now whether to leave or wait

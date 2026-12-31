@@ -4,7 +4,7 @@
 Decide whether an order or a sign-up is real before it goes on.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: fraud review, fraud detection, fraud prevention, fraud review queue, risk review, order risk, risk score, suspicious orders, high risk orders, fraud rules, block rules, link analysis, fake accounts, suspicious sign-ups, suspicious signature review, manual review.
+7 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: fraud review, fraud detection, fraud prevention, fraud review queue, risk review, order risk, risk score, suspicious orders, high risk orders, fraud rules, block rules, link analysis, fake accounts, suspicious sign-ups, suspicious signature review, manual review, money laundering alert, AML alert, suspicious activity case, transaction monitoring alert, money flow, suspicious activity report.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the same kind of fraud keeps coming back: **Rules that block or hold orders** (`fraud-rules`). A rule stops it without anybody looking, and the test shows how many real customers it would hit.
 - If you suspect that one person is behind several orders: **Linked orders and accounts** (`linked-orders`). Shared device, card, address and phone stand side by side, and one press cancels all of them.
 - If fake accounts arrive in bursts, to collect vouchers or votes: **Suspicious sign-ups in groups** (`suspicious-sign-ups`). Forty accounts are one decision, because the pattern shows only in the group.
+- If you run accounts or payouts, and money passes through one of them too fast: **Money laundering alert with money flow** (`follow-the-money`). Who paid in and who was paid stand on two sides, and only what nobody can explain stays marked.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Rules that block or hold orders | All orders to come | What each rule caught | No work per order | High: tested on past orders | High when too broad | Any number |
 | Linked orders and accounts | A group of orders | What they share | Slow, but for many | High: shared things marked | Low: weak links stay out | A few cases a week |
 | Suspicious sign-ups in groups | Groups of accounts | The burst in a day | Very fast per account | Medium: signs of real people | Medium: shared Wi-Fi | Hundreds of accounts |
+| Money laundering alert with money flow | One account over some days | Money in and money out | Slow, a case with notes | High: what is explained turns grey | Low: closing with a reason is equal | A few cases a week |
 
 ## Options
 
@@ -59,6 +61,11 @@ Orders that share a device, card, address or phone, side by side as a table or a
 Bursts of new accounts from one connection, removed or kept as a group. Best for: Products with vouchers, free trials, votes or petitions. Avoid when: Few sign-ups a day, or accounts that cost nothing when they are fake.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/fraud-reviews/suspicious-sign-ups.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/fraud-reviews/previews/suspicious-sign-ups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/fraud-reviews/previews/suspicious-sign-ups-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/fraud-reviews/suspicious-sign-ups.html)
 
+### 7. Money laundering alert with money flow (`follow-the-money`)
+
+Who paid in on the left, who was paid on the right; mark what is explained, then report or close. Best for: Banks, payment services, marketplaces with payouts and gift card sellers, where one account shows a pattern. Avoid when: You judge single orders. Then nobody needs a flow, and a list or a score is faster.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/fraud-reviews/follow-the-money.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/fraud-reviews/previews/follow-the-money.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/fraud-reviews/previews/follow-the-money-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/fraud-reviews/follow-the-money.html)
+
 ## Pitfalls
 
 - Calling somebody a fraudster. Say what is unusual, and leave the word out of every message to the customer.
@@ -72,9 +79,10 @@ Bursts of new accounts from one connection, removed or kept as a group. Best for
 - Linking people by one address. A block of flats, an office or a family shares it.
 - A rule that blocks a whole country. Combine it with another sign, or hold instead of blocking.
 - A second press that decides on the next order as well. Ignore presses for half a second.
+- A payment pattern shown as a plain list. Money that only passes through shows when in and out stand on two sides of the account.
 
 ## Often used with it
 
-[Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Payment disputes and chargebacks](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Bot checks (CAPTCHA)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks.md), [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md)
+[Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Payment disputes and chargebacks](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Bot checks (CAPTCHA)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks.md), [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Radar, Sankey, Venn, diverging, state and process charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md), [Checkout, payment and return rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=fraud-reviews. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/fraud-reviews.json

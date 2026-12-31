@@ -3,7 +3,7 @@
 
 Save the stands you want to see. They get numbers and one short round through the hall.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trade fairs, markets, conferences and book fairs with dozens of stands.

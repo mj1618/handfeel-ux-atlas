@@ -3,7 +3,7 @@
  "name": "Canvas, whiteboard and drawing editors",
  "section": "files-content",
  "job": "Let people place, draw and arrange things freely on a surface, alone or together, and find their way around it.",
- "summary": "Whiteboard, page, layers, saved versions, guides, grid, drawing, workshop, stamps, pinboard, tracing, authors.",
+ "summary": "Whiteboard, page, layers, versions, guides, grid, making room, drawing, workshop, stamps, pinboard, tracing, authors.",
  "usefulness": 45,
  "aka": [
   "whiteboard",
@@ -67,7 +67,14 @@
   "reactions on canvas",
   "dot voting",
   "dot votes",
-  "stickers"
+  "stickers",
+  "space tool",
+  "insert space",
+  "make space",
+  "spread objects",
+  "push objects apart",
+  "insert space on canvas",
+  "close gaps"
  ],
  "tags": [
   "canvas",
@@ -87,7 +94,8 @@
   "versions",
   "export",
   "reactions",
-  "votes"
+  "votes",
+  "spacing"
  ],
  "decide": [
   {
@@ -159,6 +167,11 @@
    "if": "Others should answer quickly on the parts of a board, now or later",
    "use": "stamps-on-the-board",
    "because": "A mark says agree or question in two presses, and the list shows what got the most. Not tested yet."
+  },
+  {
+   "if": "Something has to go between things that are already in place",
+   "use": "make-room-between-things",
+   "because": "One drag moves all that lies beyond, with its lines. Not tested yet."
   }
  ],
  "compare": {
@@ -282,6 +295,14 @@
     "Good, keys 1 to 5",
     "Good, marks at the foot",
     "Medium"
+   ],
+   "make-room-between-things": [
+    "On any canvas",
+    "Nothing: it moves",
+    "Not its job",
+    "Everything, amount as a number",
+    "Good",
+    "Medium"
    ]
   }
  },
@@ -295,7 +316,8 @@
   "Rulers with guides that people pull out",
   "Drawing in layers, for pictures and not for notes",
   "Pointers of the others with a name, or only their faces in the bar",
-  "The overview map always, or only while moving"
+  "The overview map always, or only while moving",
+  "Room to the right and down only, or to all four sides"
  ],
  "pitfalls": [
   "A canvas that only a mouse can use. Tab must go from thing to thing, arrow keys must move it, and arrows need a menu.",
@@ -309,7 +331,8 @@
   "A tool that stays on after use, so that the next click makes another box.",
   "Things that hang over the edge of a page and are cut off without a word.",
   "A hidden or locked layer that nobody can find again.",
-  "Pictures of the canvas for screen readers with no text. Give the content as a list in reading order."
+  "Pictures of the canvas for screen readers with no text. Give the content as a list in reading order.",
+  "Moving a whole half of the board and saying nothing about the parts that are out of sight."
  ],
  "usedIn": [
   "automation-builders",
@@ -584,6 +607,22 @@
    "url": "https://tldraw.dev/examples",
    "publisher": "tldraw",
    "howUsed": "A stamp tool as an example on an open canvas.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Space tool",
+   "url": "https://raw.githubusercontent.com/bpmn-io/diagram-js/main/lib/features/space-tool/SpaceTool.js",
+   "publisher": "bpmn.io",
+   "howUsed": "Moves what lies beyond the pointer and stretches what the line crosses. Basis for make-room-between-things.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Spreading circuitry",
+   "url": "https://www.staticfreesoft.com/jmanual/mchap06-05.html",
+   "publisher": "Static Free Software",
+   "howUsed": "A line through the board, an amount and a direction, negative amounts pull together. Basis for the typed amount.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1857,7 +1896,7 @@
      "as": "alternative"
     },
     {
-     "ref": "rulers-and-guides/column-guides",
+     "ref": "canvas-editors/make-room-between-things",
      "as": "alternative"
     }
    ],
@@ -2195,6 +2234,114 @@
     612
    ],
    "previewPhone": "web/files-content/canvas-editors/previews/who-drew-what-phone.jpg"
+  },
+  {
+   "id": "make-room-between-things",
+   "name": "Make room between things",
+   "usefulness": 29,
+   "idea": "Press between two things and drag: all that lies beyond the line moves away, and its lines go with it.",
+   "bestFor": "Flow charts, plans and boards where a step has to go in between",
+   "avoidWhen": "Loose sketches where nothing stands in rows",
+   "tradeoffs": {
+    "gains": [
+     "Nothing to select, nothing forgotten",
+     "Gaps and lines beyond the line stay as they were"
+    ],
+    "costs": [
+     "Moves things you cannot see at the moment",
+     "One more tool to discover"
+    ]
+   },
+   "seenIn": [
+    "bpmn.io (space tool in the diagram editor)",
+    "Electric VLSI Design System (Spread, by amount and direction)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The board",
+     "Tools at the foot: Move, Make room, Show everything",
+     "With the tool on: a line across the whole board at the pointer",
+     "While dragging: a tinted band as wide as the new room, with the number in it",
+     "After it: a handle on the edge, and a small bar “5 moved right”, amount in px, across or down, Done"
+    ],
+    "flow": [
+     "Choose Make room. The line follows the pointer, a hint says what to do",
+     "Press where the room is needed and drag right: everything right of the line goes along",
+     "Drag down instead: everything below moves",
+     "Drag back over the line: the things come closer until 16 px are left",
+     "Correct the number, or press once without dragging and type it",
+     "Done, or press elsewhere"
+    ],
+    "behaviour": [
+     "The first 6 px decide the direction: across or down",
+     "A thing belongs to the side its middle is on. An area (frame) that the line crosses gets longer instead of moving",
+     "Things beyond the line keep their distances. Connecting lines stay attached and only get longer",
+     "The room goes in steps of 8 px. Alt switches that off",
+     "Closing stops at 16 px before the first two would touch, and says “Cannot go closer”. Nothing ever overlaps",
+     "Closed-up room is shown as a hatched strip at the edge with a minus",
+     "The drag and all corrections until Done are one step to undo. Escape brings everything back",
+     "Things outside the view move too: the bar says how many"
+    ],
+    "states": [
+     "default: 160 px made between two steps",
+     "ready: tool on, line at the pointer",
+     "downwards: 96 px between boxes and notes",
+     "closer: pulled together until it stops"
+    ],
+    "keyboard": [
+     "R: Make room. V: Move",
+     "Arrow keys: move the line, Shift in larger steps. Enter: place it, then type the amount",
+     "Arrow keys with the line placed: 8 px more or less",
+     "Enter: done. Escape: everything back"
+    ],
+    "phone": "The same with a finger: press, drag, correct in the bar at the foot. The handle is 44 px.",
+    "a11y": [
+     "The amount is a field: “How much room, in pixels”",
+     "“160 more room. 5 things moved” is read out",
+     "Everything works without a drag"
+    ],
+    "copy": [
+     "“Make room”, not “Space tool”",
+     "“Press where you need room, and drag”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same, with the amount in a bar at the foot"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Works well with a pen or a finger"
+    }
+   ],
+   "alternatives": [
+    "smart-guides",
+    "visible-grid",
+    "whiteboard"
+   ],
+   "states": [
+    "default",
+    "ready",
+    "downwards",
+    "closer"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/canvas-editors/make-room-between-things.html",
+   "preview": "web/files-content/canvas-editors/previews/make-room-between-things.jpg",
+   "previewSize": [
+    1200,
+    720
+   ],
+   "previewPhone": "web/files-content/canvas-editors/previews/make-room-between-things-phone.jpg"
   }
  ],
  "created": "2026-12-29",

@@ -3,7 +3,7 @@
  "name": "Controls for AI agents",
  "section": "ai",
  "job": "Watch AI agents while they work, stop or steer them, and take back what went wrong.",
- "summary": "Pause, stop and steer, live browser view, taking over, several agents at once, and undo per action.",
+ "summary": "Pause, stop and steer, live browser view, several agents at once, undo per action, and a still there check.",
  "usefulness": 36,
  "aka": [
   "pause agent",
@@ -27,7 +27,15 @@
   "best of n",
   "agent audit trail",
   "reverse action",
-  "undo log of AI"
+  "undo log of AI",
+  "still there check",
+  "are you still there",
+  "presence check",
+  "dead man’s switch",
+  "vigilance control",
+  "watch mode",
+  "inactivity pause",
+  "auto-pause"
  ],
  "tags": [
   "ai",
@@ -79,6 +87,11 @@
    "if": "There is no single right answer, such as a text, a picture or a layout",
    "use": "pick-best-result",
    "because": "Choosing from three finished results is easier than describing the right one."
+  },
+  {
+   "if": "Somebody has to stay near while it works, and may walk away",
+   "use": "stops-unless-you-answer",
+   "because": "It pauses by itself when nobody answers, so no one has to remember to stop it."
   }
  ],
  "compare": {
@@ -154,6 +167,14 @@
     "Take another, or make more",
     "One below the other",
     "Low, but costs several runs"
+   ],
+   "stops-unless-you-answer": [
+    "One",
+    "A question with a countdown",
+    "Answer, here or by phone",
+    "It pauses, the rest waits",
+    "A message with two buttons",
+    "Low, medium with phone messages"
    ]
   }
  },
@@ -166,7 +187,8 @@
   "A picture-in-picture window for the live browser",
   "The agent’s name and colour on its pointer",
   "Two, three or four tries",
-  "Undo log for one run, one day, or one record"
+  "Undo log for one run, one day, or one record",
+  "Asking after a time, after a number of changes, or after an amount spent"
  ],
  "pitfalls": [
   "A stop button that only stops the picture while the work goes on somewhere else.",
@@ -178,7 +200,9 @@
   "Undo that silently overwrites what a colleague changed since.",
   "Offering undo for a sent email or a payment. Say that it cannot come back, and offer the next best thing.",
   "A wall of moving logs with nothing on top. Say first how many work and who waits for you.",
-  "Moving the page under the hands of somebody who has just taken over."
+  "Moving the page under the hands of somebody who has just taken over.",
+  "Asking so often that people press yes without looking.",
+  "A run that goes on when the message to the phone did not arrive. No answer always means pause."
  ],
  "usedIn": [
   "ai-screen",
@@ -191,7 +215,8 @@
   "ai-run-traces",
   "ai-notices",
   "long-jobs",
-  "change-history"
+  "change-history",
+  "account-recovery"
  ],
  "sources": [
   {
@@ -244,6 +269,30 @@
    "url": "https://dev.to/agentrein/why-your-ai-agent-needs-an-undo-button-and-how-to-build-one-234b",
    "publisher": "DEV Community",
    "howUsed": "Record every action before it runs with what is needed to reverse it. Actions that cannot be reversed get a corrective step. Basis for agent-undo-log.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Operator system card",
+   "url": "https://openai.com/index/operator-system-card/",
+   "publisher": "OpenAI",
+   "howUsed": "Watch mode: on some sites the agent pauses when the person is inactive or leaves the page, and goes on when they return. Basis for the option.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Why Netflix asks “Are you still watching?”",
+   "url": "https://help.netflix.com/en/node/114059",
+   "publisher": "Netflix",
+   "howUsed": "A question after a long time without a sign of life, so that nobody loses their place. Basis for the wording and for keeping what is done.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Detect inactive users with the Idle Detection API",
+   "url": "https://developer.chrome.com/docs/capabilities/web-apis/idle-detection",
+   "publisher": "Chrome for Developers",
+   "howUsed": "How a page can learn that nobody uses the computer. Basis for counting use of the page as an answer.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -365,7 +414,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "agent-controls/stops-unless-you-answer",
+     "as": "alternative"
+    }
+   ],
    "path": "web/ai/agent-controls/pause-stop-steer-bar.html",
    "preview": "web/ai/agent-controls/previews/pause-stop-steer-bar.jpg",
    "previewSize": [
@@ -1171,6 +1225,123 @@
     760
    ],
    "previewPhone": "web/ai/agent-controls/previews/agent-pointer-in-your-page-phone.jpg"
+  },
+  {
+   "id": "stops-unless-you-answer",
+   "name": "Still there check",
+   "usefulness": 30,
+   "idea": "A countdown asks if you still follow. Without an answer the work pauses by itself.",
+   "bestFor": "Long runs that cost money or change records while a person is supposed to watch",
+   "avoidWhen": "The job is meant to run overnight, or can be put back completely. Then a report at the end is enough.",
+   "tradeoffs": {
+    "gains": [
+     "Nothing goes on for hours without a person",
+     "The answer can come from the phone",
+     "Pausing keeps all that is done"
+    ],
+    "costs": [
+     "Interrupts people who are there",
+     "A run can stand still because of a missed message"
+    ]
+   },
+   "seenIn": [
+    "OpenAI Operator, which pauses on some websites when the person is away",
+    "Netflix, for films"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Last things the agent did",
+     "Ring with the seconds left, and the question “Are you still there?”",
+     "What happens without an answer",
+     "I am here, go on. Pause now",
+     "Progress, which goes on during the question",
+     "How often it asks: 10 minutes, 30 minutes, an hour",
+     "On the phone: the same question as a message with the same two buttons"
+    ],
+    "flow": [
+     "The agent works. The bar names the time of the next question",
+     "The question appears here and on the phone, with 60 seconds to answer",
+     "Answer in either place: both go away, and the time starts again",
+     "No answer: it finishes the item it is on, pauses, and says when and how far it got",
+     "Go on from here starts with the next item"
+    ],
+    "behaviour": [
+     "A press or a key on the page counts as being there and moves the question back",
+     "It never takes the focus away from what somebody is typing",
+     "Below 15 seconds the ring and the number turn to the warning colour",
+     "The tab title counts down, so it is seen from another tab",
+     "The message on the phone says how far it got once it is paused",
+     "No question in the last minute of a job",
+     "The demo asks after 20 seconds of quiet instead of 30 minutes"
+    ],
+    "states": [
+     "Default: the question, 42 seconds left",
+     "Last seconds",
+     "Nobody answered: paused, with time and count",
+     "Working: next question at",
+     "Answered on the phone",
+     "Paused by you"
+    ],
+    "keyboard": [
+     "Tab: I am here, Pause now, how often",
+     "Enter or Space: answer"
+    ],
+    "phone": "Same bar, two buttons share the row. The message on the lock screen has both buttons, so the app need not open.",
+    "a11y": [
+     "The question is read out once, then again at 15 seconds",
+     "The ring is hidden from screen readers, the seconds are in the text that is read out",
+     "After an answer the focus goes to the first button of the new state"
+    ],
+    "copy": [
+     "“Without an answer the work pauses”, not “Session timeout”",
+     "“Paused, because nobody answered”",
+     "“nothing is lost”, with the numbers done and left"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A message on the lock screen with I am here and Pause"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "A tap on the wrist and one large button"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Are you still there?” and any word counts as yes"
+    }
+   ],
+   "alternatives": [
+    "agent-controls/pause-stop-steer-bar",
+    "account-recovery/about-to-sign-out",
+    "confirmations/goes-back-unless-you-keep-it"
+   ],
+   "states": [
+    "default",
+    "last-seconds",
+    "nobody-answered",
+    "working",
+    "answered-on-the-phone",
+    "paused-by-you"
+   ],
+   "height": 560,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/ai/agent-controls/stops-unless-you-answer.html",
+   "preview": "web/ai/agent-controls/previews/stops-unless-you-answer.jpg",
+   "previewSize": [
+    984,
+    435
+   ],
+   "previewPhone": "web/ai/agent-controls/previews/stops-unless-you-answer-phone.jpg"
   }
  ],
  "linkedFrom": [],

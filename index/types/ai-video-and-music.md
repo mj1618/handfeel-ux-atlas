@@ -4,7 +4,7 @@
 Make a short video or a song from words or a picture, and change only the part that is not right yet.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: AI video maker, AI video generator, video generator, video maker, text to video, image to video, video generation screen, AI video prompt editor, AI music maker, AI music, music generator, music generation screen, song generator, song maker, song maker from words, text to song, lyrics writer, sound effects generator, music and sound maker.
+8 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: AI video maker, AI video generator, video generator, video maker, text to video, image to video, video generation screen, AI video prompt editor, AI music maker, AI music, music generator, music generation screen, song generator, song maker, song maker from words, text to song, lyrics writer, sound effects generator, music and sound maker, avatar video maker, talking head, talking avatar, AI presenter, script to video, AI spokesperson, voice-over video.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people want a song and have no words: **Text to song** (`text-to-song`). One line gives two takes to choose from.
 - If the words are given or have to be right: **Custom lyrics and style** (`song-from-lyrics`). They write the words themselves, in verses and choruses.
 - If the song is nearly right: **Replace a section of a song** (`replace-song-section`). One part is made again and heard in its place. Offer it beside every finished song.
+- If somebody should explain a thing in words, and nobody wants to stand in front of a camera: **Talking avatar reads your script** (`speaker-reads-your-script`). They write what is said. A changed sentence means one new scene, not a new recording.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|
 | Text to video | One sentence | Low | Say it, get a new version | High | 4 to 12 seconds |
 | AI video templates | A sample you like | High, within the sample | Change the field, see it | Hardly any | 4 to 8 seconds |
+| Talking avatar reads your script | A script | Every word | Change the words, make that scene | Low | 20 seconds to 5 minutes |
 | Text to song | One line | Low | More like this | High | 20 seconds to a minute |
 | Storyboard to video | A plan of scenes | Medium, scene by scene | Only that scene is remade | Medium | 10 seconds to a minute |
 | First and last frame | Two pictures | High at both ends | Swap one picture | Medium | 4 to 8 seconds |
@@ -41,27 +43,32 @@ Describe a clip in one box. Then say what to change, and each change is a new ve
 Pick a moving sample, put in your product and two lines, and see it before you pay. Best for: Shops and small teams that need a sale or product clip today, and many of them that look alike. Avoid when: The idea does not fit any sample, or the clip should look like nobody else’s.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/video-templates.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-video-and-music/previews/video-templates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-video-and-music/previews/video-templates-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-video-and-music/video-templates.html)
 
-### 3. Text to song (`text-to-song`)
+### 3. Talking avatar reads your script (`speaker-reads-your-script`)
+
+Write what is said, choose who says it. Each scene shows the speaker, and only changed scenes are made again. Best for: How-to films, training, product news and the same film in several languages. Avoid when: Trust hangs on a real person: an apology, a promise, a personal message. Film the person.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/speaker-reads-your-script.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-video-and-music/previews/speaker-reads-your-script.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-video-and-music/previews/speaker-reads-your-script-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-video-and-music/speaker-reads-your-script.html)
+
+### 4. Text to song (`text-to-song`)
 
 One line about the song gives two takes with words and tune. Play them and keep one. Best for: People who want a song and do not write music or lyrics: a jingle, a birthday, music under a clip. Avoid when: The exact words matter.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/text-to-song.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-video-and-music/previews/text-to-song.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-video-and-music/previews/text-to-song-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-video-and-music/text-to-song.html)
 
-### 4. Storyboard to video (`storyboard`)
+### 5. Storyboard to video (`storyboard`)
 
 Plan a film as a row of scenes. Change one, and only that scene is made again. Best for: Clips over about ten seconds, with a beginning and an end, or words on the picture. Avoid when: One single shot is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/storyboard.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-video-and-music/previews/storyboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-video-and-music/previews/storyboard-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-video-and-music/storyboard.html)
 
-### 5. First and last frame (`first-and-last-frame`)
+### 6. First and last frame (`first-and-last-frame`)
 
 Choose the first and the last picture. The clip in between is made for you. Best for: You have good pictures and need an exact start and end: before and after, a product turn, a loop. Avoid when: There are no pictures yet, or it does not matter how it ends.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/first-and-last-frame.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-video-and-music/previews/first-and-last-frame.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-video-and-music/previews/first-and-last-frame-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-video-and-music/first-and-last-frame.html)
 
-### 6. Custom lyrics and style (`song-from-lyrics`)
+### 7. Custom lyrics and style (`song-from-lyrics`)
 
 Write the words in verses and choruses, pick a style and a voice, and hear two takes. Best for: You have the words, or every word counts: a brand line, a name, a school song. Avoid when: People have no words and do not want to write any.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/song-from-lyrics.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-video-and-music/previews/song-from-lyrics.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-video-and-music/previews/song-from-lyrics-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-video-and-music/song-from-lyrics.html)
 
-### 7. Replace a section of a song (`replace-song-section`)
+### 8. Replace a section of a song (`replace-song-section`)
 
 Press the part that is wrong, change its words or sound, and choose between old and new. Best for: A song that is nearly right: one weak line, a chorus that is too loud. Avoid when: There is no song yet, or everything about it is wrong.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/replace-song-section.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-video-and-music/previews/replace-song-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-video-and-music/previews/replace-song-section-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-video-and-music/replace-song-section.html)
@@ -77,6 +84,7 @@ Press the part that is wrong, change its words or sound, and choose between old 
 - An empty box without an example. Most people do not know what can be said.
 - Letting people name artists or real persons and refusing only after they have paid.
 - Using a clip as finished without saying that it was made by AI, where your country or platform asks for it.
+- A made-up speaker who passes for a real person. Say in the picture and in the file that it is made with AI.
 
 ## Often used with it
 

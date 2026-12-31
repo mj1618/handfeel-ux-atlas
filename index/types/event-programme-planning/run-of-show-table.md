@@ -3,7 +3,7 @@
 
 Every cue in a table. The live row counts down, and the top says how far over time you are.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The person who calls a show, a ceremony or a broadcast and leads several crews.
@@ -80,3 +80,5 @@ Time left and over stay on top, Next cue is a wide button at the bottom. Rows ar
 - [Run of show on a timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning/run-of-show-timeline.md): Stage, sound, light and screens as lanes over time. A red line for now runs through all of them.
 - [Each crew sees its own cues](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning/own-cues-for-each-crew.md): Sound sees only sound: the next task in large letters, a countdown, stand by, now, done.
 - [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md): Show how long is left, and what happens then.
+- Alternative to [Crew call sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning/call-sheet.md): “Chloe, be there at 7:15 am.” One page each: where, what to bring, whom to ring, and a button to say yes.
+- Alternative to [Cue list with a Go button](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning/one-button-for-the-next-cue.md): The next cue stands large. One big Go starts its light, sound or film, and a double press is caught.

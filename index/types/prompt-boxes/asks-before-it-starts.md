@@ -98,6 +98,7 @@ Card and box become one sheet at the bottom edge, one question at a time, and yo
 - voice: Asks one thing and names two answers: “Only the ones over 14 days late, or everyone?” “Just start” works at any time.
 - car: At most one spoken question; the rest waits until the car is parked.
 - desktop: For long jobs: it starts on its guess and keeps the question open, with what a change would cost. See [Ripening Question Tray](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/ripening-question-tray/component.json): See which of an agent's guesses has the most work resting on it, and answer that one before it gets expensive to change. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/ripening-question-tray/)
+- Equivalent to [Prompt check with underlines](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks/unclear-parts-underlined.md) in Checks before a prompt is sent: Words the AI would have to guess are underlined while you type. Press one: the reason, and a fix to choose.
 
 ## Also consider
 

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risky download held back</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface-2); } h1, h2, p, ul { margin: 0; }
+  .win { max-width: 1040px; min-height: 560px; margin: 40px auto; border: 1px solid var(--line-press); border-radius: 12px; overflow: clip; background: var(--surface); } .win * { min-width: 0; }
+  .bar { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); } .body { padding: 20px 32px 32px; }
+  .files { padding: 0; list-style: none; } .f { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; min-height: 56px; padding: 8px; border-bottom: 1px solid var(--line); } .f small { color: var(--text-muted); font-size: var(--fs-13); }
+  .held { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 6px 16px; padding: 20px; margin-bottom: 12px; border: 1px solid var(--tone); border-radius: var(--r-lg); background: color-mix(in oklab, var(--tone) 7%, var(--surface)); outline: 0; } .held.is-warn { --tone: var(--warn); } .held.is-bad { --tone: var(--bad); } .held.is-good { --tone: var(--good); } .held.is-busy { --tone: var(--line-press); background: var(--surface); } .held:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+  .held > .sig { width: 44px; height: 44px; color: var(--tone); } .is-busy > .sig { color: var(--text-muted); } .held h2 { font-size: var(--fs-20); line-height: 27px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .held .nm { color: var(--text-muted); overflow-wrap: anywhere; } .held .why { font-size: var(--fs-16); line-height: 24px; max-width: 62ch; margin-top: 4px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; } .held .ui-progress { margin-top: 12px; } .held form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-top: 14px; } .held form .ui-field { flex: 1 1 200px; max-width: 300px; } .sure { margin-top: 14px; padding-top: 14px; border-top: 1px solid color-mix(in oklab, var(--tone) 40%, var(--line)); }
+  .mail { max-width: 720px; display: grid; gap: 16px; } .mail h1 { font-size: var(--fs-20); line-height: var(--lh-20); } .mail .held { margin: 0; }
+  @media (max-width: 640px) { body { background: var(--surface); } .win { margin: 0; border: 0; border-radius: 0; } .body { padding: 16px; } .held { grid-template-columns: 32px minmax(0, 1fr); padding: 16px; gap: 6px 12px; } .held > .sig { width: 32px; height: 32px; } .acts { grid-column: 1 / -1; } .acts .ui-btn { flex: 1 1 100%; } .f .when { display: none; } }
+</style>
+</head>
+<body>
+<main class="win"><div class="bar" id="bar"></div><div class="body" id="body"></div></main>
+<script>
+const $ = (id) => document.getElementById(id), SITE = 'receiptscanner.example';
+const SHIELD = '<svg class="sig" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.750" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 4l15 5v12c0 9.500-6 15.500-15 19-9-3.500-15-9.500-15-19V9z"/>', SIG = { ask: SHIELD + '<path d="M22 14v10M22 30v.1"/></svg>', stop: SHIELD + '<path d="M16.500 16.500l11 11M27.500 16.500l-11 11"/></svg>', ok: SHIELD + '<path d="M15 22l5 5 9-10"/></svg>' };
+let kind = 'odd', step = 'held', name = '', pct = 0, timer = 0, mail = false, gone = false, kept = '', wrong = false;
+/* what is known about the file, and what may be done with it */
+const K = {
+  odd: { f: 'Receipt Scanner Setup.zip', tone: 'warn', h: 'Held back: this file may be harmful', why: 'It contains a program that hardly anybody downloads. It has not been saved to your Downloads.', scan: 1, keep: 1 },
+  bad: { f: 'Receipt Scanner Setup.zip', tone: 'bad', h: 'Stopped: this file is harmful', why: 'It is known to steal passwords. It has not been saved to your Downloads.' },
+  http: { f: 'Supplier prices 2027.xlsx', tone: 'warn', h: 'Held back: the file came unprotected', why: `Somebody on the way could have changed it. ${SITE} did not use a secure connection.`, scan: 1, keep: 1 },
+  lock: { f: 'Invoices December.zip', tone: 'warn', h: 'Held back: nobody can look inside', why: 'The file is locked with a password. Type it here, and the file is scanned before you open it.', keep: 1, pass: 1 } };
+function held() { const k = K[kind], n = `<p class="nm">${k.f}, 14.2 MB, from ${mail ? 'accounts@tallyroad.example' : SITE}</p>`, box = (tone, sig, h, inner) => `<section class="held is-${tone}" id="held" tabindex="-1" aria-labelledby="hh">${sig}<div>${`<h2 id="hh">${h}</h2>`}${n}${inner}</div></section>`, del = `<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-do="delete">${mail ? 'Remove the file' : 'Delete'}</button>`;
+  if (step === 'scan') return box('busy', '<span class="ui-spinner sig" aria-hidden="true" style="width:28px;height:28px"></span>', 'Scanning the file', `<p class="why">A copy is checked for harmful code. It is deleted afterwards.</p><progress class="ui-progress" max="100" value="${pct}" aria-label="Scanning" id="pg"></progress><div class="acts"><button class="ui-btn ui-btn--lg" type="button" data-do="stop">Stop scanning</button></div>`);
+  if (step === 'clean') return box('good', SIG.ok, 'Nothing harmful found', `<p class="why">Scanned today at 9:49 am. Open it only if you expected it.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-do="save">${mail ? 'Download' : 'Save to Downloads'}</button><button class="ui-btn ui-btn--lg" type="button" data-do="delete">${mail ? 'Remove the file' : 'Delete'}</button></div>`);
+  if (step === 'found') return box('bad', SIG.stop, 'The scan found harmful code', `<p class="why">A program inside reads what you type. The file cannot be kept.</p><div class="acts">${del}</div>`);
+  const sure = step === 'sure';
+  return box(k.tone, k.tone === 'bad' ? SIG.stop : SIG.ask, k.h, `<p class="why">${k.why}</p>${k.pass && !sure ? `<form id="pf"><div class="ui-field"><label class="ui-label" for="pw">Password of the file</label><input class="ui-input" id="pw" autocomplete="off" ${wrong ? 'aria-invalid="true" aria-describedby="pe"' : ''}>${wrong ? `<p class="ui-error" id="pe">${ui.icon('alert', 'sm')}<span>Type the password the sender gave you.</span></p>` : ''}</div><button class="ui-btn ui-btn--lg">Scan it</button></form>` : ''}
+  ${sure ? `<div class="sure" id="sure"><p><b>Keep it without a scan?</b> If the file is harmful, it can read and delete what is on this computer.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-do="delete">Delete</button><button class="ui-btn ui-btn--lg" type="button" data-do="keep">Keep the risky file</button></div></div>` : `<div class="acts">${del}${k.scan ? '<button class="ui-btn ui-btn--lg" type="button" data-do="scan">Scan it</button>' : ''}${k.keep ? `<button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-do="more">More${ui.icon('chevron-right', 'sm')}</button>` : ''}</div>`}`); }
+const row = (i, n, s, w) => `<li class="f">${ui.icon(i)}<span class="ui-two ui-two--wrap"><span>${n}</span>${s ? `<small>${s}</small>` : ''}</span><small class="when">${w}</small></li>`;
+function draw(focus) { $('bar').innerHTML = mail ? `${ui.icon('mail')}<b>Inbox</b>` : `${ui.icon('download')}<b>Downloads</b>`; const f = K[kind].f, main = gone || kept ? '' : held();
+  $('body').innerHTML = mail ? `<article class="mail"><div><h1>Your receipts tool is ready</h1><p class="ui-muted">Tally Road Accounts, today at 9:46 am</p></div><p>Hello Sam, here is the tool for the receipts. Please install it before Thursday.</p>${main}<ul class="files" id="files" tabindex="-1">${kept ? row('file', f, kept, '14.2 MB') : ''}${row('file', 'How to start.pdf', '', '180 KB')}</ul>${gone ? '<p class="ui-muted">The risky file was removed from this message.</p>' : ''}</article>` : `${main}<ul class="files" id="files" tabindex="-1">${kept ? row('file', f, kept, 'Today, 9:48 am') : ''}${row('file', 'Invoice INV-2046.pdf', '', 'Today, 9:12 am')}${kind === 'http' ? '' : row('file', 'Supplier prices 2027.xlsx', '', 'Yesterday')}${row('folder', 'Shop photos', '', '21 December')}</ul>`;
+  if (focus) { const e = $(focus) || $('files'); e.focus({ preventScroll: true, focusVisible: false }); } }
+function scan(end) { step = 'scan'; pct = 0; draw('held'); ui.say('Scanning the file'); clearInterval(timer); timer = setInterval(() => { if (window.hf?.paused) return; pct += 4; if ($('pg')) $('pg').value = pct; if (pct >= 100) { clearInterval(timer); step = end; draw('held'); ui.settle($('held')); ui.say($('hh').textContent); } }, 90); }
+$('body').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return;
+  if (d === 'scan') scan('clean'); else if (d === 'stop') { clearInterval(timer); step = 'held'; draw('held'); } else if (d === 'more') { step = 'sure'; draw(); ui.settle($('sure')); $('sure').querySelector('button').focus({ preventScroll: true }); }
+  else if (d === 'delete') { const was = step; gone = true; draw('files'); const safe = !['found'].includes(was) && kind !== 'bad'; ui.toast(`${K[kind].f} was deleted`, safe ? { action: 'Undo', onAction() { gone = false; step = was === 'sure' ? 'held' : was; draw('held'); } } : {}); }
+  else { kept = d === 'save' ? 'Scanned, nothing harmful found' : 'Kept by you, not scanned'; draw('files'); ui.toast('Saved to Downloads'); } });
+$('body').addEventListener('submit', (e) => { e.preventDefault(); wrong = !$('pw').value.trim(); if (wrong) { draw('pw'); return; } scan('clean'); });
+$('body').addEventListener('keydown', (e) => { if (e.key === 'Escape' && step === 'sure') { step = 'held'; draw(); document.querySelector('[data-do="more"]').focus({ preventScroll: true }); } });
+document.addEventListener('ui:state', () => { const s = ui.state; clearInterval(timer); gone = wrong = false; kept = ''; mail = s === 'on-an-attachment'; kind = { 'known-harmful': 'bad', 'sent-unprotected': 'http', 'locked-with-a-password': 'lock' }[s] || 'odd'; step = { scanning: 'scan', 'nothing-found': 'clean', 'harm-found': 'found', 'keep-it-anyway': 'sure' }[s] || 'held'; pct = 46; if (s === 'kept') kept = 'Kept by you, not scanned'; draw(); });
+</script>
+</body>
+</html>

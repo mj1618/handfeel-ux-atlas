@@ -3,7 +3,7 @@
 
 See the page as it will be printed, and set paper, scale, title and legend beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-making.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-making.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports, notices, field sheets and plans: one map on one page

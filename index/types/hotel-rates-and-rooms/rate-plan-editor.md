@@ -76,5 +76,5 @@ The guest card stands above the form, shorter: price, stay and conditions. The s
 ## Also consider
 
 - [Linked rate plans (derived rates)](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms/linked-rate-plans.md): One base price on top. Every other plan follows it by a rule, and all prices move together.
-- [Flight fares and baggage](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.md): Know what a ticket includes, and what the trip really costs, before you pay.
+- [Fares, tickets and baggage](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.md): Know which ticket you need, what it includes, and what the trip really costs, before you pay.
 - [Seasons and weekend prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/seasons-and-weekend-prices.md) in Hosting a holiday rental: One line per season: dates, weekday price, weekend price. Bars show the year.

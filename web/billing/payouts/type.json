@@ -3,7 +3,7 @@
   "name": "Payouts",
   "section": "billing",
   "job": "See what I earned, what is held back and why, and when it reaches my bank.",
-  "summary": "Money a platform owes its users: next payout, history, breakdown, withdrawal, schedule and a failed transfer.",
+  "summary": "Money a platform owes: next payout, history, breakdown, withdrawal, schedule, failed transfer, royalty statement.",
   "usefulness": 54,
   "aka": [
     "payout page",
@@ -19,14 +19,25 @@
     "disbursements",
     "reserve",
     "failed payout",
-    "transfer to bank"
+    "transfer to bank",
+    "royalty statement",
+    "author royalties",
+    "unearned advance",
+    "earn-out",
+    "unrecouped",
+    "advance recoupment",
+    "royalty report",
+    "music royalties",
+    "reserve against returns"
   ],
   "tags": [
     "money",
     "bank",
     "marketplace",
     "sellers",
-    "fees"
+    "fees",
+    "royalties",
+    "advance"
   ],
   "decide": [
     {
@@ -63,6 +74,11 @@
       "if": "A bank sent a payout back",
       "use": "failed-payout-fix",
       "because": "It asks only for the wrong detail and names the new day."
+    },
+    {
+      "if": "People earn a share of sales, and got an advance first",
+      "use": "royalties-against-the-advance",
+      "because": "It shows what each form earned, at which share, and how much of the advance is open."
     }
   ],
   "compare": {
@@ -130,6 +146,14 @@
         "Sends it again",
         "Very good",
         "Medium: reasons, fraud checks"
+      ],
+      "royalties-against-the-advance": [
+        "Have I earned my advance",
+        "A form in a country",
+        "Held for returns, next date",
+        "No",
+        "Good, table becomes cards",
+        "High: rates, steps, returns"
       ]
     }
   },
@@ -153,7 +177,8 @@
     "No bank reference, so a missing transfer cannot be traced.",
     "Instant chosen beforehand, or its fee shown only after the press.",
     "Changing bank details without a check and without telling the owner. That is how payouts are stolen.",
-    "A negative balance shown as an error. Say what caused it and how it is paid off."
+    "A negative balance shown as an error. Say what caused it and how it is paid off.",
+    "A royalty statement of $0.00 that does not say how far the advance is earned"
   ],
   "usedIn": [
     "banking-screen",
@@ -224,6 +249,30 @@
       "publisher": "Airbnb",
       "howUsed": "Status of payouts in the earnings dashboard, release tied to each reservation, faster and slower ways to be paid.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "About royalty statements",
+      "url": "https://kernochan.law.columbia.edu/content/about-royalty-statements",
+      "publisher": "Kernochan Center, Columbia Law School",
+      "howUsed": "Two statements a year, money held for returns, what counts as sold, and that the advance has to be earned back per work or across works.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Royalty contracts",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/royalty-contract",
+      "publisher": "Microsoft Learn",
+      "howUsed": "Contracts that work out the royalty on sales added up over a period: basis for the steps in the share.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Royalties, how to read your statement",
+      "url": "https://www.cedarfort.com/pages/royalty-faqs",
+      "publisher": "Cedar Fort",
+      "howUsed": "A line per edition with copies sold in the period and in all, total earned and payment due.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -964,6 +1013,114 @@
       "apps": [
         "commerce",
         "booking"
+      ]
+    },
+    {
+      "id": "royalties-against-the-advance",
+      "name": "Royalty statement with the advance",
+      "usefulness": 36,
+      "idea": "What each form of a book earned, at which share, and a bar with what is left of the advance.",
+      "bestFor": "Authors, musicians and makers who get a share of sales twice a year after an advance",
+      "avoidWhen": "Money comes from sales minus fees, with no share and no advance: use the payout breakdown",
+      "tradeoffs": {
+        "gains": [
+          "$0.00 is explained in one look at the bar",
+          "A step in the share shows both parts of the sum",
+          "Held and freed money stand side by side"
+        ],
+        "costs": [
+          "Needs copies sold since the first day, not only this period",
+          "Too much for somebody who sells only one thing at one share"
+        ]
+      },
+      "seenIn": [
+        "Cedar Fort: a line per edition, sold in the period and in all",
+        "Publishers that hold money back for returns and take the advance off first"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Large: what is paid out this time. Under it why, or to which account and when",
+          "One button per book",
+          "The advance as a bar in three parts: earned before, this time, still to earn, each with its sum",
+          "Table: form and country, copies sold (and how many came back), price, your share, earned",
+          "Under a form with steps: Your share went up at 5,000 copies",
+          "The sum: all sales, held back for returns, freed from last time, earned this time, goes to the advance, you get"
+        ],
+        "flow": [
+          "Read the sum and the bar",
+          "Open a form with steps: a line with the copies before, now and the next step, and one sum per share",
+          "Follow the lines down to You get",
+          "Change the book, or take the statement as a PDF"
+        ],
+        "behaviour": [
+          "Copies sold are those sent out minus those that came back",
+          "A share with steps counts all copies since the first day. Copies on both sides of a step are worked out apart",
+          "The price is the shop price for printed books and what the shop passes on for e-books. The row says which",
+          "A licence is a fee with your share of it, without copies",
+          "Held back: a fixed part of what printed books earned, freed in the next statement less what came back. E-books hold nothing",
+          "What was earned goes to the advance first. Only what is left over is paid",
+          "Each book has its own advance. One book never pays for another, unless the contract says so, then the page has to say it",
+          "More came back than was sold: the open advance grows, and nothing is owed"
+        ],
+        "states": [
+          "Still earning: $0.00 and what is open",
+          "Advance earned in this period: the rest is paid out",
+          "Step open: both shares with their sums",
+          "Nothing sold: no table, one sentence",
+          "More came back: minus lines, nothing owed"
+        ],
+        "keyboard": [
+          "Tab to the books, then to each step; Enter opens it"
+        ],
+        "phone": "The sums of the bar stand below each other. Each form is a block with what it earned at the right. The sum is as wide as the screen.",
+        "a11y": [
+          "The bar is named “$22,831.65 of $25,000.00 earned”",
+          "The table is a real table; steps are buttons that say if they are open"
+        ],
+        "copy": [
+          "“Nothing to pay out yet. $2,168.35 of your advance is still to be earned.”",
+          "“Still to earn”, not “Unrecouped balance”",
+          "“Held back for returns”, with the day it is freed"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Sum, bar, then one block per form"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same page"
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "The statement as a PDF, twice a year"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The sum, the open advance and a link"
+        }
+      ],
+      "alternatives": [
+        "payout-breakdown",
+        "earnings-by-order"
+      ],
+      "states": [
+        "default",
+        "step-open",
+        "advance-earned",
+        "nothing-sold",
+        "more-came-back"
+      ],
+      "height": 900,
+      "width": "container",
+      "apps": [
+        "any"
       ]
     }
   ],

@@ -3,7 +3,7 @@
 
 Bend a line: left is dark, right is light. Points hold it where you want it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who edit photos often and want one tool for contrast, brightness and a colour style.
@@ -88,4 +88,4 @@ The photo stays at the top while the settings scroll under it. Start again and S
 - [Curve editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/curve-with-points.md) in Fields for design values: Pull points on a line and watch light, colour or speed change with it.
 - Alternative to [White balance with sliders and an eyedropper](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour/white-balance.md): Press something white or grey and the colour cast goes. Two sliders do the rest.
 - Alternative to [Raw develop panel with camera profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/raw-photo-developing/raw-develop-panel.md) in Raw photo developing: Photo beside one panel: camera profile, light, white balance and noise, top to bottom.
-- Alternative to [HDR merge](https://mj1618.github.io/handfeel-ux-atlas/index/types/merge-photos/hdr-merge.md) in Merging several photos into one: Photos from dark to bright become one in which sky and shadows both show. Tick which to use.
+- Alternative to [Drag on a spot in the photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour/drag-on-the-spot.md): Press the sky and drag up or down. The slider it belongs to moves by itself.

@@ -3,7 +3,7 @@
 
 Drag the lines between the steps on a histogram, and the map changes its colours.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-making.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-making.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Analysts, planners and editors who publish a map and must be able to defend its steps
@@ -78,4 +78,4 @@ The map stays on top at 38 % of the height, the histogram under it with lines wi
 ## Also consider
 
 - [Map style panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-making/map-style-panel.md): Choose one look, kinds, steps or size in a panel. The map and its legend change at once.
-- [Histogram](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/histogram.md) in Heat maps, scatter plots, histograms and risk matrix: Columns count how many values fall in each range, with the middle one marked.
+- [Histogram](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/histogram.md) in Heat maps, scatter plots, histograms and radial bars: Columns count how many values fall in each range, with the middle one marked.

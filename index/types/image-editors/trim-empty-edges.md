@@ -3,7 +3,7 @@
 
 Finds where the thing in the picture begins and cuts off the empty rest, for one or many.
 
-One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
+One of 21 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Product photos, logos, icons and scans with a lot of white or transparent space around them

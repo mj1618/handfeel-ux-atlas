@@ -3,7 +3,7 @@
 
 Keep several versions of one design by name: which layers show, and where they stand.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Posters and pictures that go out in several versions: early, last days, without a price.

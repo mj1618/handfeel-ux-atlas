@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car stock by days on the lot</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.ui-pagehead__lead b { color: var(--text); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: var(--sp-8); align-items: start; } .two > * { min-width: 0; }
+.ui-table .ui-two { max-width: 300px; } .carb { all: unset; cursor: pointer; display: block; min-width: 0; } .carb::after { content: ''; position: absolute; inset: 0; } .carb:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); } .ui-table tbody tr { position: relative; } .ui-table tbody tr:hover { background: var(--wash-1); } .ui-table tbody tr.on { background: var(--wash-accent); }
+.days { display: inline-grid; grid-template-columns: 34px 72px; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; } .days b { text-align: right; font-size: var(--fs-16); font-weight: var(--fw-strong); } .days i { height: 8px; border-radius: 2px; background: linear-gradient(90deg, var(--f) calc(var(--v) * 1%), var(--wash-2) 0); } .days.b0 { --f: var(--text-muted); } .days.b1 { --f: var(--text-muted); } .days.b2 { --f: var(--warn); } .days.b3 { --f: var(--bad); }
+.ph { display: none; } .loss { color: var(--bad); font-weight: var(--fw-medium); }
+.det { position: sticky; top: var(--sp-5); display: grid; gap: var(--sp-5); padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); } .det h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .det h2:focus { outline: 0; } .det p { margin: 0; } .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.res { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); margin: 0; } .res dt { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .res dd { margin: 0; font-size: 28px; line-height: 34px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .res small { display: block; font-size: var(--fs-13); line-height: 20px; letter-spacing: 0; font-weight: var(--fw-regular); color: var(--text-muted); }
+.mk { position: relative; height: 84px; } .mk svg { width: 100%; height: 100%; display: block; overflow: visible; } .mk text { font: 12px var(--font-ui); fill: var(--text-muted); font-variant-numeric: tabular-nums; } .mk .me { fill: var(--accent); } .mk .o { fill: var(--surface); stroke: var(--text-muted); stroke-width: 1.5; } .mk text.t { fill: var(--text); font-weight: 600; }
+.ui-totals { margin: 0; } .acts { display: grid; gap: var(--sp-2); } .back { justify-self: start; display: none; }
+@media (max-width: 1000px) { .two { grid-template-columns: minmax(0, 1fr); } .two[data-show="list"] .det { display: none; } .two[data-show="car"] .list { display: none; } .back { display: inline-flex; margin: -8px 0 0 -8px; } .det { position: static; } }
+@media (max-width: 640px) { .ph { display: inline; font-weight: var(--fw-regular); } .days { grid-template-columns: auto 44px; gap: 8px; } .days b { font-size: var(--fs-14); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead" id="top"><div class="ui-pagehead__title"><h1 id="h"></h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-figs" role="tablist" aria-label="Cars by days on the lot" id="figs"></div>
+  <div class="two" id="two" data-show="list"><section class="list" id="list" aria-label="Cars"></section><aside class="det" id="det" aria-label="Price of the chosen car"></aside></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state, KEEP = 32; /* what a car costs per day: space, interest, cleaning */
+/* A used-car dealer, invented models. name, year, km, colour, days, bought for, work done, price, prices of like cars within 50 km */
+const C = [
+  ['Halden Tourer 2.0 estate, automatic', 2019, 88400, 'Grey', 118, 16800, 1240, 21990, [18900, 19450, 19990, 20400, 20490, 20950, 21200, 21500, 22400, 23900]],
+  ['Marro S4 ute, double cab, with canopy and tow bar', 2018, 131000, 'White', 97, 27400, 2150, 34500, [30900, 31500, 32000, 32990, 33400, 33900, 35900]],
+  ['Corvane Lito 1.2', 2021, 41200, 'Red', 83, 11200, 480, 14990, [12400, 12990, 13200, 13490, 13700, 13990, 14200, 14300, 14490, 14700, 15400, 15900]],
+  ['Velmont Quattra coupé', 2016, 97500, 'Black', 72, 19400, 1900, 25900, [24900]],
+  ['Orro Family 7-seater', 2020, 76300, 'Blue', 64, 22100, 760, 27490, [24900, 25900, 26400, 26990, 27900, 28500, 29900]],
+  ['Halden City 1.0', 2022, 28900, 'Silver', 47, 12900, 310, 16490, [14990, 15900, 15990, 16200, 16700, 16990, 17500, 17900]],
+  ['Tessaro E electric', 2022, 35600, 'White', 41, 24300, 220, 29900, [27900, 28500, 29500, 30400, 31900, 32500]],
+  ['Marro X2 4WD', 2020, 69800, 'Green', 33, 23900, 1380, 30490, [28900, 29900, 30900, 31500, 31990, 33000]],
+  ['Corvane Lito 1.2', 2020, 52700, 'Blue', 26, 10300, 640, 13490, [12400, 12990, 13200, 13700, 13990, 14200, 14300, 14490, 14700]],
+  ['Orro Sprint hatch', 2019, 81900, 'Yellow', 21, 9800, 520, 12990, [11900, 12500, 13200, 13490, 13900, 14500]],
+  ['Halden Tourer 1.6 estate', 2021, 47300, 'Blue', 16, 19700, 410, 25490, [23900, 24500, 25900, 26400, 26900, 27500]],
+  ['Velmont Sedan 2.0', 2020, 60100, 'Grey', 11, 18600, 870, 23990, [22900, 23500, 24400, 24900, 25900]],
+  ['Marro Van, long, high roof', 2019, 112600, 'White', 6, 21500, 1190, 28900, [27500, 28500, 29500, 29900, 31000, 32900]],
+  ['Tessaro E electric', 2023, 18200, 'Black', 2, 29800, 150, 36500, [34900, 35900, 36900, 37500, 38900]]
+].map(([n, year, km, colour, days, buy, work, price, like], i) => ({ i, n, year, km, colour, days, buy, work, price, like }));
+let D = S === 'nothing-old' ? C.filter((c) => c.days <= 60) : C.slice(), bucket = 'all', at = S === 'few-like-it' ? 3 : D[0].i, draft = null;
+const B = [['all', 'All cars', () => true], ['0', 'Up to 30 days', (d) => d <= 30], ['1', '31 to 60 days', (d) => d > 30 && d <= 60], ['2', '61 to 90 days', (d) => d > 60 && d <= 90], ['3', 'Over 90 days', (d) => d > 90]];
+const usd = (n) => `${n < 0 ? '−' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-AU')}`, cost = (c) => c.buy + c.work + c.days * KEEP, rank = (c, p = c.price) => c.like.filter((x) => x < p).length + 1, age = (d) => d > 90 ? 3 : d > 60 ? 2 : d > 30 ? 1 : 0, nth = (n) => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+const car = () => C[at], price = () => draft ?? car().price;
+function head() { const old = D.filter((c) => c.days > 60), tied = old.reduce((a, c) => a + cost(c), 0); $('h').textContent = old.length ? `${old.length} of ${D.length} cars have been here over 60 days` : 'No car has been here over 60 days';
+  $('lead').innerHTML = old.length ? `<b>${usd(tied)}</b> is tied up in them. Each car costs ${usd(KEEP)} a day.` : `${D.length} cars in stock, the oldest for ${Math.max(...D.map((c) => c.days))} days. Each car costs ${usd(KEEP)} a day.`;
+  $('figs').innerHTML = B.map(([k, t, f]) => `<button class="ui-fig" role="tab" aria-controls="list" data-value="${k}" aria-selected="${k === bucket}"><b>${D.filter((c) => f(c.days)).length}</b><span>${t}</span></button>`).join(''); }
+function list() { const f = B.find((b) => b[0] === bucket)[2], r = D.filter((c) => f(c.days)).sort((a, b) => b.days - a.days);
+  $('list').innerHTML = !r.length ? '<div class="ui-empty"><h3>No car of this age</h3><p>That is good news. Choose another age, or all cars.</p></div>' : `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Car</th><th>Days here</th><th class="is-num">Cost so far</th><th class="is-num">Price</th><th class="is-num">Price rank</th><th class="is-num">Profit now</th></tr></thead><tbody>${r.map((c) => { const p = c.price - cost(c); return `<tr class="${c.i === at ? 'on' : ''}"><td data-m="title"><button class="carb" data-c="${c.i}" ${c.i === at ? 'aria-current="true"' : ''}><span class="ui-two ui-two--wrap"><span>${esc(c.n)}</span><small>${c.year}, ${c.km.toLocaleString('en-AU')} km, ${c.colour.toLowerCase()}</small></span></button></td><td data-m="status"><span class="days b${age(c.days)}"><b>${c.days}<span class="ph"> days</span></b><i style="--v:${Math.min(100, c.days / 1.2)}"></i></span></td><td class="is-num">${usd(cost(c))}</td><td class="is-num" data-m="end">${usd(c.price)}</td><td class="is-num" data-m="meta"><span class="ph">Price rank </span>${nth(rank(c))} of ${c.like.length + 1}</td><td class="is-num ${p < 0 ? 'loss' : ''}" data-m="meta-end"><span class="ph">Profit </span>${usd(p)}</td></tr>`; }).join('')}</tbody></table></div>`; }
+/* the panel is drawn once per car; while the price moves only the figures and the dots change */
+function panel() { const c = car(), lo = Math.floor(Math.min(...c.like, cost(c), c.price) * .97 / 100) * 100, hi = Math.ceil(Math.max(...c.like, c.price) * 1.02 / 100) * 100;
+  $('det').innerHTML = `<button class="ui-btn ui-btn--ghost back" id="back">${ui.icon('arrow-left')}All cars</button><div><h2 id="dn" tabindex="-1">${esc(c.n)}</h2><p class="fine">${c.days} days here. ${c.like.length} like it for sale within 50 km.</p></div>
+    <dl class="res" aria-live="polite"><div><dt>Price rank</dt><dd id="rk"></dd></div><div><dt>Profit</dt><dd id="pf"></dd></div></dl><div class="mk" id="mk" role="img"></div>
+    <div class="ui-field"><label class="ui-label" for="pr">Price</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="pr" inputmode="numeric" autocomplete="off"></div><input class="ui-range" type="range" id="sl" min="${lo}" max="${hi}" step="10" aria-label="Price"></div>
+    <p class="fine" id="tell"></p><div class="acts"><button class="ui-btn" id="one"></button><button class="ui-btn ui-btn--primary" id="save"></button></div>
+    <details><summary class="fine" style="cursor:pointer;padding:6px 0">What it has cost so far: ${usd(cost(c))}</summary><dl class="ui-totals" style="margin-top:8px"><dt>Bought for</dt><dd>${usd(c.buy)}</dd><dt>Repairs and cleaning</dt><dd>${usd(c.work)}</dd><dt>${c.days} days at ${usd(KEEP)}</dt><dd>${usd(c.days * KEEP)}</dd></dl></details>`;
+  $('pr').value = price().toLocaleString('en-AU'); figures(); }
+function figures() { const c = car(), p = price(), pf = p - cost(c), r = rank(c, p), was = rank(c), of = c.like.length + 1, moved = p !== c.price; $('sl').value = p; $('sl').setAttribute('aria-valuetext', `${usd(p)}, ${nth(r)} of ${of}, profit ${usd(pf)}`);
+  $('rk').innerHTML = `${nth(r)} <small>of ${of}${r === 1 ? ', the cheapest' : ''}${moved && was !== r ? `. Was ${nth(was)}` : ''}</small>`; $('pf').innerHTML = `<span class="${pf < 0 ? 'loss' : ''}">${usd(pf)}</span> <small>${moved ? `Was ${usd(c.price - cost(c))}` : `${usd(KEEP * 7)} less each week`}</small>`;
+  const lo = +$('sl').min, hi = +$('sl').max, W = $('mk').clientWidth || 330, x = (v) => 10 + (v - lo) / (hi - lo) * (W - 20), cx = x(cost(c)), px = x(p), end = (v) => v < 60 ? 'start' : v > W - 60 ? 'end' : 'middle'; $('mk').setAttribute('aria-label', `Prices of like cars: ${c.like.map(usd).join(', ')}. This one: ${usd(p)}`);
+  $('mk').innerHTML = `<svg viewBox="0 0 ${W} 84"><line x1="0" x2="${W}" y1="42" y2="42" stroke="var(--line-press)"/><line x1="${cx}" x2="${cx}" y1="30" y2="60" stroke="var(--text)" stroke-dasharray="3 3"/><text x="${cx}" y="76" text-anchor="${end(cx)}">Your cost</text>${c.like.map((v) => `<circle class="o" cx="${x(v)}" cy="42" r="6"/>`).join('')}<circle class="me" cx="${px}" cy="42" r="10"/><text class="t" x="${px}" y="20" text-anchor="${end(px)}">This car</text></svg>`;
+  $('tell').textContent = c.like.length < 3 ? 'Only one car like it nearby, so the rank says little. Look further away before you lower the price.' : pf < 0 ? `You would lose ${usd(-pf)}. Waiting another month would add ${usd(KEEP * 30)} to that.` : `Buyers who sort by price see ${r - 1 || 'no'} ${r === 2 ? 'car' : 'cars'} before this one.`;
+  const below = c.like.filter((v) => v < p).sort((a, b) => b - a)[0], o = $('one'), t = below ? `One place up: ${usd(below - 10)}` : 'Already the cheapest'; if (o.textContent !== t) o.textContent = t; o.disabled = !below; const s = $('save'), u = moved ? `Change price to ${usd(p)}` : 'Change price'; if (s.textContent !== u) s.textContent = u; s.disabled = !moved; }
+const setP = (p) => { draft = p === car().price ? null : p; $('pr').value = p.toLocaleString('en-AU'); figures(); };
+$('figs').addEventListener('ui:change', (e) => { if (e.detail.value === bucket) return; bucket = e.detail.value; list(); });
+$('list').addEventListener('click', (e) => { const b = e.target.closest('.carb'); if (!b) return; at = +b.dataset.c; draft = null; list(); $('two').dataset.show = 'car'; panel(); if ($('back').offsetParent) { $('dn').focus(); $('two').scrollIntoView(); } else document.querySelector(`.carb[data-c="${at}"]`).focus({ preventScroll: true }); });
+$('det').addEventListener('input', (e) => { if (e.target.id === 'sl') setP(+e.target.value); if (e.target.id === 'pr') { const v = +e.target.value.replace(/[^\d.]/g, ''); if (v >= 500) { draft = Math.round(v) === car().price ? null : Math.round(v); figures(); } } });
+$('det').addEventListener('change', (e) => { if (e.target.id === 'pr') ui.write(e.target, price().toLocaleString('en-AU')); });
+$('det').addEventListener('click', (e) => { const b = e.target.closest('button'), c = car(); if (!b) return; if (b.id === 'back') { $('two').dataset.show = 'list'; document.querySelector(`.carb[data-c="${at}"]`)?.focus(); } if (b.id === 'one') setP(c.like.filter((v) => v < price()).sort((a, z) => z - a)[0] - 10);
+  if (b.id === 'save') { const old = c.price; c.price = price(); draft = null; list(); figures(); $('pr').focus(); ui.toast(`${c.n.split(',')[0]} is now ${usd(c.price)}, ${nth(rank(c))} of ${c.like.length + 1}`, { at: 'left', action: 'Undo', onAction() { c.price = old; list(); if (at === c.i) setP(old); } }); } });
+if (S === 'lower-price') { at = 1; draft = 33390; } if (S === 'below-cost') { at = 0; draft = 18890; } if (!['default', 'nothing-old'].includes(S)) $('two').dataset.show = 'car';
+head(); list(); panel(); addEventListener('resize', figures);
+</script>
+</body>
+</html>

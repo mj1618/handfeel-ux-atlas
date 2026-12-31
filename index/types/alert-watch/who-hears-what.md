@@ -3,7 +3,7 @@
 
 Rules send each alert to the right team. Try one to see where it lands, and test every place.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, services and IT teams where several people or teams share the alerts
@@ -83,3 +83,4 @@ One column: try-out, rules, places. Windows and menus come up from the bottom.
 - [Uptime check set-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/watch-an-address.md): Type an address and test it at once, then choose how often it is checked and who is told.
 - [Notification matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/grid-of-kinds.md) in Notification preferences: A table: kinds of notifications down, channels across, a box where they meet.
 - [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
+- Alternative to [Alarm priority banners (look and sound by urgency)](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/look-and-sound-by-urgency.md): Three ranks differ in colour, sign, flashing and tone. Only the worst one makes a sound.

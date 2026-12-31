@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer drawn as a map of ideas</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, dl, dd, ul, ol, figure { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+.pg { max-width: 1240px; margin: 0 auto; padding: 24px 32px 32px; display: grid; gap: 20px; } .pg > * { min-width: 0; } .q { justify-self: end; max-width: 520px; background: var(--surface-2); color: var(--text); } .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; } .head p { flex: 1 1 320px; } #as { margin-left: auto; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; } .two > * { min-width: 0; } .map { position: relative; min-height: 470px; display: grid; align-items: center; }
+.map > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; } .map > svg path { fill: none; stroke: var(--line-press); stroke-width: 1.5; } .map > svg path.on { stroke: var(--accent); stroke-width: 2.5; } .map > svg path.link { stroke-dasharray: 4 4; }
+.map ul { list-style: none; padding: 0; } .map .root > li, .map li li { display: grid; grid-template-columns: 170px minmax(0, 1fr); align-items: center; gap: 0 36px; } .map .root > li { grid-template-columns: 150px minmax(0, 1fr); } .map ul ul { display: grid; gap: 10px; } .map ul ul ul { gap: 6px; }
+.box { position: relative; z-index: 1; width: 100%; text-align: left; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-md); padding: 9px 12px; cursor: pointer; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; line-height: 20px; } .box:hover { background: var(--wash-1); } .box span { min-width: 0; overflow-wrap: anywhere; } .box b { font-weight: 600; font-variant-numeric: tabular-nums; } .box:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.box[aria-pressed="true"] { background: var(--wash-accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .root > li > .box { display: block; font-weight: 600; padding: 14px; font-size: var(--fs-16); line-height: 22px; } .lead > .box { font-weight: 600; } .leaf > .box { font-size: var(--fs-13); padding-block: 6px; } .box.is-new { border-style: dashed; } .box.wait { color: var(--text-muted); }
+.side { border-left: 1px solid var(--line); padding-left: 32px; display: grid; gap: 16px; min-height: 420px; align-content: start; } .side h2 { font-size: var(--fs-16); line-height: 24px; font-weight: 600; } .side form { display: flex; gap: 8px; } .side form .ui-input { flex: 1; min-width: 0; } .sug { display: grid; gap: 8px; justify-items: start; } .sug .ui-btn { text-align: left; }
+.text { max-width: 720px; display: grid; gap: 14px; line-height: 24px; } .text ul { padding-left: 20px; display: grid; gap: 6px; }
+@media (max-width: 1190px) { .pg { padding: 16px; } .two { grid-template-columns: minmax(0, 1fr); } .map { min-height: 0; } .map > svg { display: none; } .map .root > li, .map li li { display: block; } .map ul ul { margin: 8px 0 0 14px; padding-left: 16px; border-left: 2px solid var(--line); gap: 8px; } .box { min-height: 44px; align-items: center; } .side { border: 0; padding: 12px 0 8px; min-height: 0; } .side h2 { display: none; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <p class="ui-bubble ui-bubble--me q">Why are customers sending things back this month?</p>
+  <div class="head"><p id="lead" role="status"><b>Mostly because things arrive broken.</b> Press a box to read why.</p><span class="ui-segment" role="group" aria-label="Show the answer as" id="as"><button type="button" aria-pressed="true" data-value="map">Map</button><button type="button" aria-pressed="false" data-value="text">Text</button></span></div>
+  <div class="two" id="two"><div class="map" id="map"><svg id="svg" aria-hidden="true"></svg><ul class="root" aria-label="The answer as a map" id="tree"></ul></div>
+    <aside class="side" id="side" aria-labelledby="sh"><h2 id="sh"></h2><p id="st" aria-live="polite"></p><p class="ui-small ui-muted" id="sf"></p><div class="sug" id="sug"></div><form id="ask"><input class="ui-input" id="own" aria-label="Ask about this box" placeholder="Ask about this" autocomplete="off"><button class="ui-btn ui-btn--lg ui-btn--icon" aria-label="Ask" id="send"></button></form></aside></div>
+  <article class="text" id="text" hidden></article>
+</main>
+<script>
+const $ = id => document.getElementById(id), { escape: esc } = ui;
+const BASE = () => [
+  { id: 'all', t: '96 returns since 1 December', x: 'Six reasons came up. Breakage leads, and most of it is one product in one new box.', f: 'Counted from all 96 return forms.', s: ['Is that more than in November?'] },
+  { id: 'broken', p: 'all', t: 'Arrived broken', n: 31, x: 'Nearly a third of all returns. In November it was 9.', f: '31 return forms, 22 with a photo.', s: ['What did it cost us?'] },
+  { id: 'carafe', p: 'broken', t: 'Glass carafe', n: 19, x: 'Before 10 December one carafe came back broken. Since then 18 have.', f: '19 return forms.', s: ['Which courier brought them?', 'What if we stop selling it for now?'], },
+  { id: 'box', p: 'broken', t: 'New box since 10 December', x: 'The carafe moved to a smaller box without padding. This is the likely cause, not a proven one.', f: 'Packing list of 10 December.', s: ['Can we go back to the old box?'] },
+  { id: 'size', p: 'all', t: 'Wrong size', n: 22, x: 'Mostly clothes and table linen. People write “smaller than it looks”.', f: '22 return forms.', s: ['Which sizes come back?'] },
+  { id: 'apron', p: 'size', t: 'Linen apron', n: 14, x: 'The page gives the width but no length. 9 of 14 people say it is too short.', f: '14 return forms, product page.', s: ['Write a better size line'] },
+  { id: 'mind', p: 'all', t: 'Changed their mind', n: 14, x: 'Spread over many products. Nothing stands out.', f: '14 return forms.', s: ['Is that normal for December?'] },
+  { id: 'late', p: 'all', t: 'Arrived too late', n: 9, x: 'All nine were presents, ordered after 18 December.', f: '9 return forms, order dates.', s: ['When should we stop promising Christmas?'] },
+  { id: 'kettle', p: 'all', t: 'Does not work', n: 8, x: 'Half of them are kettles that switch off too early.', f: '8 return forms.', s: ['Are they from one delivery?'] },
+  { id: 'none', p: 'all', t: 'No reason given', n: 12, x: 'These people left the field empty. They may belong to any of the others.', f: '12 return forms.', s: ['Could we ask them?'] }];
+const SAID = { 'Which courier brought them?': ['All three couriers', 'Broken carafes came with all three couriers, in about equal shares. So the courier is hardly the reason.', '19 delivery records.'], 'Can we go back to the old box?': ['140 old boxes left', 'There are 140 old boxes in the warehouse. That is enough for about three weeks of carafes.', 'Stock list, today.'], 'What did it cost us?': ['$1,302 refunded', 'Refunds for the 31 broken items come to $1,302. Return postage is not in it.', '31 refunds.'], 'Is that more than in November?': ['71 in November', 'Yes. There were 71 returns in the same days of November, so 25 more now. 22 of the 25 are breakage.', '71 return forms.'], 'Which sizes come back?': ['Mostly size S', '13 of the 22 were size S. Size L came back twice.', '22 return forms.'] };
+$('send').innerHTML = ui.icon('arrow-up');
+let N, sel, count, timer, busy; const kids = id => N.filter(n => n.p === id), by = id => N.find(n => n.id === id), path = id => { const p = []; for (let n = by(id); n; n = by(n.p)) p.push(n.id); return p; }, narrow = () => innerWidth <= 1190;
+function item(n, lv) { const k = kids(n.id); return `<li class="${lv === 1 ? 'lead' : lv > 1 ? 'leaf' : ''}"><button type="button" class="box ${n.mine ? 'is-new' : ''} ${n.wait ? 'wait' : ''}" data-id="${n.id}" aria-pressed="${sel === n.id}" tabindex="${sel === n.id || (!sel && !lv) ? 0 : -1}" ><span>${esc(n.t)}</span>${n.n ? `<b>${n.n}</b>` : ''}</button>${k.length ? `<ul>${k.map(c => item(c, lv + 1)).join('')}</ul>` : ''}</li>`; }
+function lines() {
+  if (narrow() || $('two').hidden) return; const o = $('map').getBoundingClientRect(), box = id => { const b = $('tree').querySelector(`[data-id="${id}"]`).getBoundingClientRect(); return { l: b.left - o.left, r: b.right - o.left, y: b.top - o.top + b.height / 2 }; }, hot = sel ? path(sel) : [];
+  $('svg').innerHTML = N.filter(n => n.p).sort((a, b) => hot.includes(a.id) - hot.includes(b.id)).map(n => { const a = box(n.p), b = box(n.id), c = (a.r + b.l) / 2; return `<path class="${hot.includes(n.id) ? 'on' : ''}" d="M${a.r} ${a.y}C${c} ${a.y} ${c} ${b.y} ${b.l} ${b.y}"/>`; }).join('');
+}
+function draw(focus) {
+  $('two').append($('side')); $('tree').innerHTML = item(N[0], 0); side(); lines(); if (focus) $('tree').querySelector(`[data-id="${sel}"]`)?.focus({ preventScroll: false });
+}
+function side() {
+  const n = by(sel); $('side').hidden = !n && narrow(); $('sh').textContent = n ? n.t + (n.n ? `: ${n.n} of 96` : '') : 'Nothing is open'; $('st').textContent = n ? n.x : 'Press a box in the map to read what is behind it, or to ask on from there.'; $('sf').textContent = n && !n.wait ? n.f || '' : ''; $('ask').hidden = !n || n.wait; $('sug').innerHTML = n && !n.wait ? (n.s || []).filter(q => !N.some(m => m.q === q)).map(q => `<button type="button" class="ui-btn ui-btn--sm ui-btn--wrap" data-q="${esc(q)}">${esc(q)}</button>`).join('') : ''; $('own').placeholder = 'Ask about this';
+  if (narrow() && n) $('tree').querySelector(`[data-id="${sel}"]`).after($('side')); else $('two').append($('side'));
+}
+function choose(id, focus) { sel = narrow() && sel === id ? null : id; for (const b of $('tree').querySelectorAll('.box')) { const on = b.dataset.id === sel; b.setAttribute('aria-pressed', on); b.tabIndex = on || (!sel && b.dataset.id === id) ? 0 : -1; if (b.dataset.id === id && focus) b.focus(); } side(); lines(); }
+function ask(q) {
+  if (busy) return; const from = path(sel).length > 3 ? by(sel).p : sel, id = 'q' + ++count, a = SAID[q] || ['Not in the returns', 'I do not know that. I can only see your orders, returns and packing lists, and the answer is not in there.', 'Searched 96 return forms.']; busy = true;
+  N.push({ id, p: from, t: 'Looking', x: `“${q}”`, q, mine: true, wait: true }); sel = id; draw(true); timer = setTimeout(() => { busy = false; Object.assign(by(id), { wait: false, t: a[0], x: `“${q}” ${a[1]}`, f: a[2] }); draw(document.activeElement?.dataset?.id === id); ui.say(`New box: ${a[0]}. ${a[1]}`); }, 1300);
+}
+$('tree').addEventListener('click', e => { const b = e.target.closest('.box'); if (b) choose(b.dataset.id); });
+$('tree').addEventListener('keydown', e => {
+  const b = e.target.closest('.box'); if (!b) return; const n = by(b.dataset.id), all = [...$('tree').querySelectorAll('.box')], i = all.indexOf(b); let t = { ArrowDown: all[i + 1]?.dataset.id, ArrowUp: all[i - 1]?.dataset.id, ArrowRight: kids(n.id)[0]?.id, ArrowLeft: n.p, Home: 'all', End: all.at(-1).dataset.id }[e.key];
+  if (['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) { e.preventDefault(); if (t && t !== sel) choose(t, true); }
+});
+$('sug').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) ask(b.dataset.q); }); $('ask').onsubmit = e => { e.preventDefault(); const q = $('own').value.trim(); if (!q) return $('own').focus(); $('own').value = ''; ask(q); };
+const text = () => { const li = n => `<li><b>${esc(n.t)}${n.n ? `, ${n.n}` : ''}.</b> ${esc(n.x)}${kids(n.id).length ? `<ul>${kids(n.id).map(li).join('')}</ul>` : ''}</li>`; $('text').innerHTML = `<p><b>Mostly because things arrive broken.</b> ${esc(N[0].x)}</p><ul>${kids('all').map(li).join('')}</ul>`; };
+function as(v) { $('as').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === v)); $('two').hidden = v === 'text'; $('text').hidden = v !== 'text'; $('lead').hidden = v === 'text'; v === 'text' ? text() : draw(); }
+$('as').addEventListener('ui:change', e => as(e.detail.value)); addEventListener('resize', () => N && (side(), lines()));
+function load(s) {
+  clearTimeout(timer); busy = false; count = 0; N = BASE(); sel = ['whole-map', 'drawing', 'as-text'].includes(s) ? null : s === 'asked-on' ? 'box' : 'carafe'; $('as').hidden = s === 'too-short'; const lead = $('lead');
+  lead.innerHTML = s === 'too-short' ? '<b>96 since 1 December.</b> One figure needs no map.' : '<b>Mostly because things arrive broken.</b> Press a box to read why.'; document.querySelector('.q').textContent = s === 'too-short' ? 'How many things came back this month?' : 'Why are customers sending things back this month?';
+  if (s === 'too-short') { $('two').hidden = true; $('text').hidden = true; return; } if (s === 'asked-on') { const [t, x, f] = SAID['Can we go back to the old box?']; N.push({ id: 'q1', p: 'box', t, x: `“Can we go back to the old box?” ${x}`, f, mine: true, q: 'Can we go back to the old box?' }); count = 1; sel = 'q1'; }
+  as(s === 'as-text' ? 'text' : 'map'); if (s === 'drawing') { const full = N; N = full.slice(0, 2); lead.innerHTML = '<span class="ui-spinner ui-spinner--sm" style="display:inline-block;vertical-align:-2px"></span> Reading 96 return forms'; draw(); const more = () => { N = full.slice(0, N.length + 1); draw(); if (N.length < full.length) timer = setTimeout(more, 700); else { lead.innerHTML = '<b>Mostly because things arrive broken.</b> Press a box to read why.'; } }; timer = setTimeout(more, 1600); }
+}
+document.addEventListener('ui:state', () => load(ui.state)); addEventListener('load', () => lines());
+</script>
+</body>
+</html>

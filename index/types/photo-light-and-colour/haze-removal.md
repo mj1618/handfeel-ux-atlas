@@ -3,7 +3,7 @@
 
 One slider clears mist and dull air. A second one says how far into the distance.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Views, buildings and aerial photos on a dull or misty day.

@@ -3,7 +3,7 @@
   "name": "Code, query and formula editors",
   "section": "files-content",
   "job": "Let people write code, a database query, a formula or a pattern inside your product, and see what is wrong before it runs.",
-  "summary": "Code editor, marks beside lines, SQL editor, notebook, script for a document, formulas, code field, pattern tester.",
+  "summary": "Code editor, marks beside lines, SQL, queries of an app, notebook, document scripts, formulas, code field, patterns.",
   "usefulness": 44,
   "aka": [
     "code editor",
@@ -52,7 +52,16 @@
     "run code in editor",
     "macro editor",
     "script console",
-    "document automation"
+    "document automation",
+    "query panel",
+    "queries panel",
+    "query library",
+    "app builder queries",
+    "data sources",
+    "data calls",
+    "resource queries",
+    "low-code queries",
+    "query list"
   ],
   "tags": [
     "code",
@@ -67,7 +76,8 @@
     "ai",
     "debug",
     "changes",
-    "line numbers"
+    "line numbers",
+    "app builder"
   ],
   "decide": [
     {
@@ -134,6 +144,11 @@
       "if": "The same change is needed in fifty places of the open document",
       "use": "script-for-the-open-document",
       "because": "A few lines do it, and every change is seen before it is made. Not tested yet."
+    },
+    {
+      "if": "People build an app or a dashboard that makes many data calls",
+      "use": "all-queries-of-an-app",
+      "because": "When each one runs, what uses it and what it gives stand together. Not tested yet."
     }
   ],
   "compare": {
@@ -235,6 +250,13 @@
         "List of changes before they happen",
         "Good, script or document",
         "High: safe place to run"
+      ],
+      "all-queries-of-an-app": [
+        "All data calls of an app",
+        "Analysts, developers",
+        "Test run, frame on the screen",
+        "Works, one query at a time",
+        "High"
       ]
     }
   },
@@ -247,7 +269,8 @@
     "Suggestions with a line of help at the side, or only names",
     "Format on leaving the field, or with a button",
     "Font size and line wrap as a setting of each person",
-    "Parameters written as :name, {{name}} or $1"
+    "Parameters written as :name, {{name}} or $1",
+    "Panel at the bottom, or at the left side"
   ],
   "pitfalls": [
     "Tab that never leaves the editor. Escape, then Tab, must get out, and it must be written somewhere.",
@@ -261,7 +284,8 @@
     "A form that rewrites the file and loses comments or fields it does not know.",
     "A pattern or formula accepted without one example that it was tried on.",
     "Loading a heavy editor library for one small JSON field.",
-    "Capital letters and smart quotes put in by phone keyboards. Switch both off."
+    "Capital letters and smart quotes put in by phone keyboards. Switch both off.",
+    "A test run that really changes data."
   ],
   "usedIn": [
     "automation-builders",
@@ -494,6 +518,30 @@
       "url": "https://developers.google.com/apps-script/guides/docs",
       "publisher": "Google",
       "howUsed": "Paragraphs and tables of a document as things a script can change",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Creating and managing queries",
+      "url": "https://docs.tooljet.com/docs/app-builder/connecting-with-data-sources/creating-managing-queries/",
+      "publisher": "ToolJet",
+      "howUsed": "Panel with all queries, editor beside it, preview and run, what depends on a query. Basis for all-queries-of-an-app.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Query settings",
+      "url": "https://docs.tooljet.com/docs/app-builder/connecting-with-data-sources/query-settings/",
+      "publisher": "ToolJet",
+      "howUsed": "Running when the app opens or at an interval, asking before data is changed. Checked for all-queries-of-an-app.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Queries and code",
+      "url": "https://docs.retool.com/queries/concepts/intro",
+      "publisher": "Retool",
+      "howUsed": "What starts a query, values in double braces, results used by parts of the app. Checked for all-queries-of-an-app.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1748,6 +1796,108 @@
         "not-tried"
       ],
       "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "all-queries-of-an-app",
+      "name": "Panel with all queries of an app",
+      "usefulness": 31,
+      "idea": "Every data call of an app in one list: when it runs, what uses it, and a test run beside the screen.",
+      "bestFor": "Tools where people build their own apps or dashboards from data",
+      "avoidWhen": "One query for one report: the SQL editor is enough",
+      "tradeoffs": {
+        "gains": [
+          "One place to see what an app reads and changes",
+          "Slow, failed and unused calls stand out"
+        ],
+        "costs": [
+          "The panel takes half of the screen",
+          "Names must be good, or the list says nothing"
+        ]
+      },
+      "seenIn": [
+        "Retool (queries of an app)",
+        "ToolJet (Queries panel, dependencies, run settings)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Above: the screen that is built. What uses the chosen query has a frame with its name",
+          "Edge between the two to pull",
+          "Left below: search, New, and a row for each query: source, name, last time, when it runs",
+          "Middle: name, Test run, Save. The text of the query, its answer below",
+          "Right: Runs (when), Used by (links), Values in this test"
+        ],
+        "flow": [
+          "Press a query: text and last answer appear, and its place on the screen is framed. Or press the table on the screen: its query opens",
+          "Change the text and press Test run: the answer comes, the screen stays as it is",
+          "Save: the screen uses the new text",
+          "Test all runs every query that only reads, and names those that fail"
+        ],
+        "behaviour": [
+          "Order of the list: as made. Failed ones say so in red in their row",
+          "Runs: when the page opens, when a chosen value changes, when somebody presses, every 5 minutes, or only by hand",
+          "A query that changes data is never run by a test. It shows the rows it would change, old and new",
+          "Values in double braces come from the screen. For a test they are fields, filled with what is chosen now",
+          "After a change of the text the old answer stays and says that it is old",
+          "Save checks first. A text with a mistake is not saved",
+          "A query nobody uses says so and offers to stop it",
+          "A failed call says what the screen shows meanwhile",
+          "Time of the last run in ms, from 1 s on in seconds"
+        ],
+        "states": [
+          "default: a query that reads",
+          "call-failed: the address did not answer",
+          "changes-data: test of an update",
+          "text-changed: a column that does not exist",
+          "nobody-uses-it: runs for nothing",
+          "no-queries: how to start"
+        ],
+        "keyboard": [
+          "Up, Down in the list: query before, next query",
+          "Ctrl/Cmd+Enter: test run. Ctrl/Cmd+S: save",
+          "Up, Down on the edge: panel higher, lower"
+        ],
+        "phone": "A switch at the top: Screen or Queries. The list opens a query over the full width, with a way back.",
+        "a11y": [
+          "The answer is a status: rows or mistake are read out",
+          "The edge is a separator with a value",
+          "The frame on the screen has the name in words"
+        ],
+        "copy": [
+          "“Would change 1 row. This was a test, nothing is changed.”",
+          "“When another order is chosen”, not “onChange”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "List first, one query at a time"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "As on a desktop, settings below the answer"
+        }
+      ],
+      "alternatives": [
+        "sql-editor",
+        "saved-query",
+        "notebook-with-cells"
+      ],
+      "states": [
+        "default",
+        "call-failed",
+        "changes-data",
+        "text-changed",
+        "nobody-uses-it",
+        "no-queries"
+      ],
+      "height": 800,
       "width": "full",
       "apps": [
         "any"

@@ -257,11 +257,11 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | App card in system search `app-card-in-search` | component | 18 | mapped |  | 0 of 2 | Shows a small live part of an app in the phone's own search |
 | Go by code `code-navigation` | component | 18 | mapped |  | 0 of 3 | Experts type a short code to open a screen |
 | Home of large pictures for children `kids-home` | screen | 18 | built | `apps-for-young-children` | 3 of 3 | Pictures and voice in place of words |
-| Linked panels `linked-panels` | component | 18 | mapped |  | 0 of 2 | Panels in one group follow the same item |
+| Linked panels `linked-panels` | component | 18 | built | `windows-and-panels` | 1 of 2 | Panels in one group follow the same item |
 | One-handed reach `one-handed-mode` | layout | 18 | mapped |  | 0 of 3 | Brings the top of a large phone within reach of the thumb |
 | Open in app or browser choice `open-in-app-or-browser-choice` | component | 18 | built | `in-between-pages` | 1 of 1 | Asks where a link should open |
 | Run dialog `run-dialog` | component | 18 | reviewed | `launchers` | 1 of 1 | Type a program name to start it |
-| Desktop widget from a web app `desktop-widget-from-a-web-app` | component | 17 | mapped |  | 0 of 3 | Small live card on the system's widget board |
+| Desktop widget from a web app `desktop-widget-from-a-web-app` | component | 17 | built | `standalone-web-apps` | 1 of 4 | Small live card on the system's widget board |
 | App switch in the system panel `system-control` | component | 17 | mapped |  | 0 of 0 | Switch for an app in the system panel |
 | Saved work session `saved-work-session` | component | 16 | mapped |  | 0 of 3 | Keeps open files, places and state of the work under a name, to go on later |
 | Placed parts that scale `scaled-canvas` | layout | 16 | mapped |  | 0 of 3 | Parts sit at exact places and grow with the screen |

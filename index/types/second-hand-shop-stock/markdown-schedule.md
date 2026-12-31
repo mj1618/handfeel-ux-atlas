@@ -72,5 +72,5 @@ The four steps go across the full width under the name, the button below.
 ## Also consider
 
 - [Consignor account](https://mj1618.github.io/handfeel-ux-atlas/index/types/second-hand-shop-stock/consignor-account.md): Pick a person: what you owe them stands on top, with every item, its share and where it stands.
-- [Expiring and blocked stock](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock.md): Find goods that run out of date or must not be used yet, and decide what happens to them.
+- [Expiring, blocked and wasted stock](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock.md): Find goods that run out of date or must not be used, decide what happens to them, and note what is thrown away.
 - [Price lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists.md): Set prices by customer group, amount and date.

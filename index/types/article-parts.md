@@ -4,7 +4,7 @@
 Let a reader see what a text gives, who wrote it and how long it takes, and take it along.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: article header, article intro, post header, featured image, hero image, standfirst, summary box, key information, key takeaways, key points, TL;DR, TLDR, abstract, at a glance, AI summary of an article, author bio, author box, about the author, about the writer, author block, reading time, minutes read, min read, time to read, time left, print version, printer friendly, print button, print this page, print stylesheet, print CSS, listen to article, audio article, audio version, text to speech, TTS, read aloud, read along, word highlighting, narration, page tools, page actions, share and print, utility list, copy link button, save for later, bookmark article, share buttons, credits, contributors, contributor credits, credits and thanks, acknowledgements, contributor roles, who made this, rolling credits, cite this, citation, citation export, how to cite, reference generator, BibTeX, RIS file, APA MLA Chicago Harvard, highlight text, text highlighting, highlight to share, highlight and note, notes on a text, quote and share, highlights and bookmarks, select and mark, selection toolbar, link to highlight, text fragment link, clippings.
+12 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: article header, article intro, post header, featured image, hero image, standfirst, summary box, key information, key takeaways, key points, TL;DR, TLDR, abstract, at a glance, AI summary of an article, author bio, author box, about the author, about the writer, author block, reading time, minutes read, min read, time to read, time left, print version, printer friendly, print button, print this page, print stylesheet, print CSS, listen to article, audio article, audio version, text to speech, TTS, read aloud, read along, word highlighting, narration, page tools, page actions, share and print, utility list, copy link button, save for later, bookmark article, share buttons, credits, contributors, contributor credits, credits and thanks, acknowledgements, contributor roles, who made this, rolling credits, cite this, citation, citation export, how to cite, reference generator, BibTeX, RIS file, APA MLA Chicago Harvard, highlight text, text highlighting, highlight to share, highlight and note, notes on a text, quote and share, highlights and bookmarks, select and mark, selection toolbar, link to highlight, text fragment link, clippings, applies to England, region notice, regional content notice, devolved nations notice, country version, localised article, state-specific content, where this applies, geographic scope, jurisdiction note.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several people made it: text, figures, pictures, translation, checking: **Credits by role** (`credits-by-role`). Everybody is named for what they did, and the page stays short.
 - If readers name the page as a source in papers, reports or theses: **Cite this page** (`cite-this-page`). They get author, date and title in the right order, not only the address.
 - If people work with the text and need single sentences later: **Mark a passage to keep or share** (`mark-a-passage`). They keep the sentence with its source instead of the whole page.
+- If the rules, prices or words differ from place to place: **Applies to these places** (`applies-to-these-places`). The place is read before the rule, and the other versions are one press away. Not tested yet.
 
 ## Compare
 
@@ -36,6 +37,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Listen to this article (audio player) | Can I hear it instead? | Below the title, bar below | A recording, or a voice | Tables, steps, prices |
 | Cite this page | How do I cite it? | Under the title, or page tools | None, from author and date | Shops, app pages, short news |
 | Read aloud with word highlight | Can you read it with me? | Bar above the text | None | No voice for the language |
+| Applies to these places | Is this true where I live? | Between title and text | One version for each place | The text holds everywhere |
 
 ## Options
 
@@ -94,6 +96,11 @@ Gives the full reference in the style you need, ready to copy, or as a file for 
 The computer reads and marks each word; press any sentence to hear it from there. Best for: Learning a language, dyslexia, tired eyes, checking your own text. Avoid when: People want to put the phone away. Give them the audio player.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/read-aloud-with-word-highlight.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/read-aloud-with-word-highlight.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/read-aloud-with-word-highlight-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/read-aloud-with-word-highlight.html)
 
+### 12. Applies to these places (`applies-to-these-places`)
+
+A line above the text names the places it is about, with links to the versions for other places. Best for: Rules, prices, delivery and advice that differ from country to country or state to state. Avoid when: The text holds everywhere: then the line is only noise.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/applies-to-these-places.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/applies-to-these-places.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/applies-to-these-places-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/applies-to-these-places.html)
+
 ## Pitfalls
 
 - A stock picture that says nothing and fills the first screen
@@ -108,6 +115,7 @@ The computer reads and marks each word; press any sentence to hear it from there
 - A text that jumps back while you scroll on your own
 - A recording that says something else than the changed text
 - A bar that opens while somebody is still selecting, and jumps under the pointer
+- Sending people to the version of another place without asking
 
 ## Often used with it
 

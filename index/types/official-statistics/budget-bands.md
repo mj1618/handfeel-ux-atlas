@@ -71,4 +71,4 @@ Same picture, 460 pixels high or more, with the middle bar in the centre and lon
 
 - [Budget explorer with boxes (treemap)](https://mj1618.github.io/handfeel-ux-atlas/index/types/official-statistics/budget-boxes.md): Spending as boxes sized by amount; press one to see what is inside it.
 - [Budget table that opens line by line](https://mj1618.github.io/handfeel-ux-atlas/index/types/official-statistics/budget-table.md): A list of areas that opens to services and single lines, with last year and the change.
-- [Sankey diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/sankey-diagram.md) in Radar, Sankey, Venn, diverging and state charts: Bands as wide as their amounts run from start to end; press a name to follow it.
+- [Sankey diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/sankey-diagram.md) in Radar, Sankey, Venn, diverging, state and process charts: Bands as wide as their amounts run from start to end; press a name to follow it.

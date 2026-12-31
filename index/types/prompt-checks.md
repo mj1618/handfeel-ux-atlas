@@ -4,7 +4,7 @@
 Make a request to an AI clearer, free of private data and known in price before you send it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: improve my prompt, prompt enhancer, prompt rewriter, prompt optimizer, PII warning, redaction, redact before sending, mask personal data, prompt data guard, AI data loss prevention, DLP, token counter, token and cost meter, cost estimate, tokenizer.
+8 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: improve my prompt, prompt enhancer, prompt rewriter, prompt optimizer, PII warning, redaction, redact before sending, mask personal data, prompt data guard, AI data loss prevention, DLP, token counter, token and cost meter, cost estimate, tokenizer, prompt linting, prompt linter, prompt checker, prompt check while typing, ambiguous prompt, conflicting instructions, prompt quality check.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If law or a contract forbids some data, whoever asks: **Blocked by a company rule** (`blocked-by-rule`). It cannot be sent, and the way out stands next to the reason.
 - If people pay per use, or attach large files: **Token and cost counter** (`token-counter`). Price and room left stand under the box while they write.
 - If developers want to know why a prompt is so long: **Coloured tokens (tokenizer view)** (`coloured-tokens`). It shows every cut, so numbers, tables and other languages explain themselves.
+- If people leave out what the AI needs, or ask for two things that do not go together: **Prompt check with underlines** (`unclear-parts-underlined`). The words that will go wrong are underlined while they type, each with a reason and a fix to press.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Original and improved side by side | Both versions | You, before | Two | More to read | Medium, plus one AI call |
 | Token and cost counter | The price | You | None | An estimate read as a bill | Low |
 | Blocked by a company rule | Why it cannot go | The company | One | False alarms stop work | Medium, plus rules to manage |
+| Prompt check with underlines | Underlined words | You, one by one | One per fix | Marks what is fine | High: a check while typing |
 | Coloured tokens (tokenizer view) | Coloured pieces of text | Nobody: it explains | None | Means nothing to most people | Medium: needs the tokenizer |
 
 ## Options
@@ -61,7 +63,12 @@ Under the box: what this message will cost, and how much still fits. Best for: T
 Send stays shut while a forbidden detail is in the text. It says why and what to do. Best for: Card numbers, health records and secrets in companies that must prove they never leave. Avoid when: People can judge it themselves, or the check is often wrong: warn instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks/blocked-by-rule.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-checks/previews/blocked-by-rule.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-checks/previews/blocked-by-rule-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-checks/blocked-by-rule.html)
 
-### 7. Coloured tokens (tokenizer view) (`coloured-tokens`)
+### 7. Prompt check with underlines (`unclear-parts-underlined`)
+
+Words the AI would have to guess are underlined while you type. Press one: the reason, and a fix to choose. Best for: Prompts that run often or cost a lot, and people who are not used to writing them. Avoid when: Quick questions in a chat. The answer shows sooner than any check what was missing.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks/unclear-parts-underlined.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-checks/previews/unclear-parts-underlined.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-checks/previews/unclear-parts-underlined-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-checks/unclear-parts-underlined.html)
+
+### 8. Coloured tokens (tokenizer view) (`coloured-tokens`)
 
 Your text cut into coloured pieces, one per token, with the count on top. Best for: Prompt editors, developer consoles and lessons about how models read. Avoid when: People only want to know the price: a figure is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks/coloured-tokens.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-checks/previews/coloured-tokens.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-checks/previews/coloured-tokens-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-checks/coloured-tokens.html)
@@ -78,9 +85,10 @@ Your text cut into coloured pieces, one per token, with the count on top. Best f
 - Blocking without a way out, so people take the same text to a private account.
 - Tokens without a meaning. Show the price or the room left first.
 - Counting only the typed words. Files, earlier messages and the answer cost more.
+- Marking too much. Underline only what changes the answer, and keep “It is fine as it is” one press away.
 
 ## Often used with it
 
-[AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [AI product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md), [App builders by prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [AI mode and model controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-mode-controls.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md), [Prompt libraries and playgrounds](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md), [Train a model with your own examples](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-training.md)
+[AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [AI product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md), [App builders by prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [AI mode and model controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-mode-controls.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md), [Prompt libraries and playgrounds](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md), [Train a model with your own examples](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-training.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=prompt-checks. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks.json

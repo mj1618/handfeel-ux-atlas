@@ -3,7 +3,7 @@
 
 Mark the part of a page that matters, then see old and new side by side when it changes.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Price lists of suppliers, rules of an authority, terms, competitors, a page where a date will appear

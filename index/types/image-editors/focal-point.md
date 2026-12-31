@@ -3,7 +3,7 @@
 
 Put one point on what matters. Every shape of the photo is shown beside it.
 
-One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
+One of 21 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Photos that appear in a grid, a banner and on phones: shops, news, property

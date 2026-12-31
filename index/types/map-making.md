@@ -4,7 +4,7 @@
 Turn your own figures into a map that others can read, on the screen or on paper.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 22 of 100, which is how likely a normal product needs this. Also called: thematic map maker, map symbology, style by value, choropleth editor, class breaks, map layout, map composer, map book, atlas, faceted maps, print a map.
+8 options, most useful first. Usefulness 22 of 100, which is how likely a normal product needs this. Also called: thematic map maker, map symbology, style by value, choropleth editor, class breaks, map layout, map composer, map book, atlas, faceted maps, print a map, attribute table, feature table, field calculator, map style editor, basemap designer, map label settings, labelling, visible zoom range, scale visibility, zoom range slider, custom map colours.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If where a step begins changes the message, and somebody has to defend it: **Class break editor with a histogram** (`class-break-editor`). The histogram shows what each line cuts apart.
 - If people have figures and a question, but no idea of map styles: **Suggested map styles** (`suggested-map-styles`). They choose among finished maps of their own data.
 - If every region, district or crew needs its own sheet: **Map series, one page for each area** (`map-series`). One layout makes all pages.
+- If a value is wrong, or many places need the same one: **Attribute table: the rows behind the map** (`table-behind-the-map`). The rows stand beside the map, and one step fills a column. Not tested yet.
+- If the map under the data has the wrong colours or too many names: **Map style editor: roads, water and place names** (`basemap-look-editor`). Each part has its colour and its zooms, checked at three zooms at once. Not tested yet.
 
 ## Compare
 
@@ -22,7 +24,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Map style panel | Colour, kinds, steps, size | A figure | A little | At once, on the map | Screen | Steps chosen without looking |
 | Map print layout | Paper, scale, parts | A finished map | A little | The page itself | Paper, PDF | Small text on paper |
+| Attribute table: the rows behind the map | Which values are right | The rows | A little | At once, on the map | Large screen | One fill changes many rows |
 | Small multiple maps | Which district to follow | A split: year or group | None | All maps together | Large screen, report | Maps too small |
+| Map style editor: roads, water and place names | Roads, water, names and zooms | A ready look | Some | At three zooms at once | Large screen | Names that cannot be read |
 | Class break editor with a histogram | Where each step begins | The spread of the figure | Some | At once, on the map | Large screen | Lines moved to please |
 | Suggested map styles | Which question it answers | A question | None | Before choosing | Any screen | Few details to change |
 | Map series, one page for each area | Areas and one layout | A list of areas | Some | Page by page | Paper, PDF | A bad page goes unseen |
@@ -39,22 +43,32 @@ Choose one look, kinds, steps or size in a panel. The map and its legend change 
 See the page as it will be printed, and set paper, scale, title and legend beside it. Best for: Reports, notices, field sheets and plans: one map on one page. Avoid when: You need the same page for many areas. Use a map series.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-making/map-print-layout.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-making/previews/map-print-layout.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-making/previews/map-print-layout-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-making/map-print-layout.html)
 
-### 3. Small multiple maps (`small-multiple-maps`)
+### 3. Attribute table: the rows behind the map (`table-behind-the-map`)
+
+Choose rows and the places light up; choose places and only their rows stay. Correct values right there. Best for: Checking and correcting the data of a map: districts, customers, pipes, trees. Avoid when: Readers who only look at the map, or a handful of places that fit in labels.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-making/table-behind-the-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-making/previews/table-behind-the-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-making/previews/table-behind-the-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-making/table-behind-the-map.html)
+
+### 4. Small multiple maps (`small-multiple-maps`)
 
 One small map for each year or group, all with the same legend, side by side. Best for: Change over 4 to 9 years, or up to 9 carriers, products or age groups. Avoid when: There are more than about 12 maps, or people need exact figures. Use a line for each area.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-making/small-multiple-maps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-making/previews/small-multiple-maps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-making/previews/small-multiple-maps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-making/small-multiple-maps.html)
 
-### 4. Class break editor with a histogram (`class-break-editor`)
+### 5. Map style editor: roads, water and place names (`basemap-look-editor`)
+
+Set colour, width and zoom of each part of the map, and see it at three zooms side by side. Best for: Giving the map of a website or an app its own look, or making it quiet under data. Avoid when: Showing figures on a map: that is a layer on top. Or when a ready style fits.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-making/basemap-look-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-making/previews/basemap-look-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-making/previews/basemap-look-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-making/basemap-look-editor.html)
+
+### 6. Class break editor with a histogram (`class-break-editor`)
 
 Drag the lines between the steps on a histogram, and the map changes its colours. Best for: Analysts, planners and editors who publish a map and must be able to defend its steps. Avoid when: People only want a quick map. Equal counts in the style panel is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-making/class-break-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-making/previews/class-break-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-making/previews/class-break-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-making/class-break-editor.html)
 
-### 5. Suggested map styles (`suggested-map-styles`)
+### 7. Suggested map styles (`suggested-map-styles`)
 
 Finished maps of your own figures, each under the question it answers. Pick one. Best for: People who make a map a few times a year: owners, teachers, office staff, journalists. Avoid when: Experts who know the style they want. Give them the panel.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-making/suggested-map-styles.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-making/previews/suggested-map-styles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-making/previews/suggested-map-styles-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-making/suggested-map-styles.html)
 
-### 6. Map series, one page for each area (`map-series`)
+### 8. Map series, one page for each area (`map-series`)
 
 Set up one page, and get the same page for every region or district. Best for: Field crews, sales areas, council wards, inspection books: 5 to 200 sheets that must look alike. Avoid when: It is about one map. Use the print layout.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-making/map-series.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-making/previews/map-series.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-making/previews/map-series-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-making/map-series.html)
@@ -74,6 +88,6 @@ Set up one page, and get the same page for every region or district. Best for: F
 
 ## Often used with it
 
-[Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Territory and region maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/territory-maps.md), [Map layers and map styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers.md)
+[Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Territory and region maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/territory-maps.md), [Map layers and map styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=map-making. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-making.json

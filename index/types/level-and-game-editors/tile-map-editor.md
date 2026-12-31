@@ -3,7 +3,7 @@
 
 Paint ground, walls and things square by square, each on its own layer.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Worlds seen from above: role-playing games, farms, towns, puzzle rooms, office maps
@@ -79,4 +79,5 @@ The map keeps squares of 34 px and scrolls. Tiles become one row at the bottom, 
 - [Level editor with instant play](https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors/level-editor-instant-play.md): Paint a side-view level, press Play in the same picture, and see the path of your last run.
 - [3D level blockout (grey boxing)](https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors/3d-level-blockout.md): Draw boxes on the floor and pull them up. Green shows where the player can get.
 - [Game maps and waypoints](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps.md): Know where you are in a game world, where to go next and how far it is.
+- Alternative to [Find and add ready asset packs](https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors/find-and-add-asset-packs.md): Search figures, floors and sounds, see a pack in your own scene, then add it.
 - Alternative to [Track builder, piece by piece](https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors/track-builder.md): Choose the next piece and it snaps onto the end. One press finishes the loop.

@@ -3,7 +3,7 @@
 
 You choose a clean place in the photo and paint with it over a stain, a scratch or a socket.
 
-One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
+One of 21 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dust, stains, cables and small things in the way, when the result must be exact.
@@ -77,4 +77,5 @@ Press Choose, touch the clean place, then paint with a finger. A round magnifier
 - [Old photo repair](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/old-photo-repair.md): One press mends scratches and adds colour; compare with the original and refuse any repair.
 - [Edit with a prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/ai-edit-prompt.md): Write what should change. Three new versions appear beside the original.
 - [Face retouch](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/face-retouch.md): Each face is found; smooth skin, brighten eyes and whiten teeth per person, or all in one press.
+- Alternative to [Push and bend parts of a picture (warp)](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/push-and-bend.md): Push parts with a round brush or pull the points of a net, while faces are held still.
 - Alternative to [Gradient, radial and brush masks](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour/drawn-masks.md) in Photo light, colour and focus: Lay a gradient, a circle or brush strokes on the photo. Changes stay inside.

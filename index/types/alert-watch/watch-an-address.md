@@ -3,7 +3,7 @@
 
 Type an address and test it at once, then choose how often it is checked and who is told.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Websites, checkouts, sign-in pages and interfaces for other programs that have to be reachable

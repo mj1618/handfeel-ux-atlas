@@ -3,7 +3,7 @@
 
 Move a slider for each fact and see the predicted chance change at once.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One case that somebody can still influence: an order, an offer, a loan, a customer about to leave.
@@ -81,5 +81,6 @@ The result sits on top and stays there while the facts scroll below it. The two 
 - [Funnel what-if sliders](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/funnel-what-if.md) in Funnels and retention: Drag one step up to its best month and see how many more customers that would bring.
 - [Automatic decision explained](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/decision-explained.md) in AI warnings and limits: Tells a person why a computer decided so, what would change it, and how to ask a human.
 - [Feature importance bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results/feature-importance-bars.md): One bar per input, longest first: how much each one moves the prediction.
+- Alternative to [Waterfall: why this one result](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results/steps-to-one-prediction.md): Starts at the average and goes up or down with each fact, until it lands on the result for this one case.
 - Alternative to [Controls beside the result](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-notebooks/controls-beside-the-result.md) in Data notebooks: Move a slider in the notebook and the figure and chart next to it follow.
 - Alternative to [Beeswarm plot](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results/beeswarm-plot.md): Every case is a dot in every row: right makes the result more likely, left less.

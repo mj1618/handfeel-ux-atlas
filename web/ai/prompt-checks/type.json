@@ -3,7 +3,7 @@
   "name": "Checks before a prompt is sent",
   "section": "ai",
   "job": "Make a request to an AI clearer, free of private data and known in price before you send it.",
-  "summary": "Improve a prompt, catch private data by warning, stand-in or rule, and see its tokens and price.",
+  "summary": "Improve a prompt, underline what is unclear or clashes, catch private data, and see its tokens and price.",
   "usefulness": 36,
   "aka": [
     "improve my prompt",
@@ -20,7 +20,14 @@
     "token counter",
     "token and cost meter",
     "cost estimate",
-    "tokenizer"
+    "tokenizer",
+    "prompt linting",
+    "prompt linter",
+    "prompt checker",
+    "prompt check while typing",
+    "ambiguous prompt",
+    "conflicting instructions",
+    "prompt quality check"
   ],
   "tags": [
     "ai",
@@ -65,6 +72,11 @@
       "if": "Developers want to know why a prompt is so long",
       "use": "coloured-tokens",
       "because": "It shows every cut, so numbers, tables and other languages explain themselves."
+    },
+    {
+      "if": "People leave out what the AI needs, or ask for two things that do not go together",
+      "use": "unclear-parts-underlined",
+      "because": "The words that will go wrong are underlined while they type, each with a reason and a fix to press."
     }
   ],
   "compare": {
@@ -124,6 +136,13 @@
         "None",
         "Means nothing to most people",
         "Medium: needs the tokenizer"
+      ],
+      "unclear-parts-underlined": [
+        "Underlined words",
+        "You, one by one",
+        "One per fix",
+        "Marks what is fine",
+        "High: a check while typing"
       ]
     }
   },
@@ -146,7 +165,8 @@
     "Warning about every name in a customer tool. After a week nobody reads it.",
     "Blocking without a way out, so people take the same text to a private account.",
     "Tokens without a meaning. Show the price or the room left first.",
-    "Counting only the typed words. Files, earlier messages and the answer cost more."
+    "Counting only the typed words. Files, earlier messages and the answer cost more.",
+    "Marking too much. Underline only what changes the answer, and keep “It is fine as it is” one press away."
   ],
   "usedIn": [
     "ai-assistant-pages",
@@ -160,7 +180,8 @@
     "usage-limits",
     "ai-permissions",
     "prompt-libraries",
-    "ai-settings"
+    "ai-settings",
+    "writing-help"
   ],
   "sources": [
     {
@@ -232,6 +253,30 @@
       "url": "https://ai.google.dev/gemini-api/docs/tokens",
       "publisher": "Google",
       "howUsed": "About 4 characters a token, 100 tokens for 60 to 80 English words",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "What prompts don’t say: understanding and managing underspecification in prompts",
+      "url": "https://arxiv.org/abs/2505.13360",
+      "publisher": "arXiv",
+      "howUsed": "Prompts often leave out what matters, and models fill the gaps in ways that change from version to version",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "promptproof",
+      "url": "https://pypi.org/project/promptproof/",
+      "publisher": "PyPI",
+      "howUsed": "Rules for contradictions and vague words; a fix by itself only where there is one meaning",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "System prompt linter",
+      "url": "https://flaviocopes.com/tools/system-prompt-linter/",
+      "publisher": "Flavio Copes",
+      "howUsed": "Contradictions and vague wording found in the browser, without sending the text",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -955,6 +1000,111 @@
         "table",
         "shortened",
         "empty"
+      ]
+    },
+    {
+      "id": "unclear-parts-underlined",
+      "name": "Prompt check with underlines",
+      "usefulness": 32,
+      "idea": "Words the AI would have to guess are underlined while you type. Press one: the reason, and a fix to choose.",
+      "bestFor": "Prompts that run often or cost a lot, and people who are not used to writing them.",
+      "avoidWhen": "Quick questions in a chat. The answer shows sooner than any check what was missing.",
+      "tradeoffs": {
+        "gains": [
+          "People keep their own words",
+          "Shows why, so they learn it",
+          "Finds clashes that a rewrite hides"
+        ],
+        "costs": [
+          "A check too many annoys",
+          "Needs data to offer real fixes",
+          "Must be quick, or it marks old text"
+        ]
+      },
+      "seenIn": [
+        "Promptproof",
+        "System Prompt Linter"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The normal prompt box. Unclear words have a wavy line below, clashing ones a red one",
+          "In the foot of the box: “5 unclear”, or a check mark and “Clear”",
+          "A card below the words: a short question as its title, one line why, one to three fixes as buttons",
+          "In the card: “It is fine as it is”, and “2 of 5” with an arrow to the next"
+        ],
+        "flow": [
+          "Type. After a short pause the words that need a guess are underlined",
+          "Press an underlined word or the count: the card opens",
+          "Choose a fix: the words change in the text and the next card opens",
+          "Or let it be: the line goes away and stays away",
+          "Send at any time"
+        ],
+        "behaviour": [
+          "Sending is never blocked",
+          "Four kinds: which one is meant, a vague time or amount, two wishes that clash, a second job in the same prompt",
+          "A clash marks both places and lets people choose which one stays",
+          "For a second job: ask for a plan first, or keep it for the next message",
+          "Fixes offer real things from the account: customers, invoices, dates",
+          "Undo takes back one fix",
+          "Checked on the device, or said plainly when it is not"
+        ],
+        "states": [
+          "A card on the first unclear words",
+          "Two wishes that clash",
+          "A second job",
+          "One fixed, with Undo",
+          "Clear",
+          "Sent as it was"
+        ],
+        "keyboard": [
+          "F8: next unclear place",
+          "Enter on a fix: use it",
+          "Escape: close the card, back into the text",
+          "Enter in the box: send"
+        ],
+        "phone": "The card stands below the box in full width, so that the underlined words stay in view.",
+        "a11y": [
+          "The count is read out after a pause, not at every key",
+          "The card names the words it is about",
+          "Two kinds of line differ in more than colour: the card says what is wrong"
+        ],
+        "copy": [
+          "A question: “Which customer?”",
+          "The reason in numbers: “You have 214. The AI would make one up.”",
+          "Never “bad prompt”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A count above the keyboard, one card at a time"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "prompt-boxes/asks-before-it-starts",
+          "how": "Asks the one question that matters most before it starts"
+        }
+      ],
+      "alternatives": [
+        "improve-button",
+        "compare-versions",
+        "prompt-boxes/asks-before-it-starts",
+        "writing-help/change-what-you-marked"
+      ],
+      "states": [
+        "default",
+        "clash",
+        "second-job",
+        "one-mended",
+        "clear",
+        "sent-as-it-was"
+      ],
+      "height": 560,
+      "width": "container",
+      "apps": [
+        "any"
       ]
     }
   ]

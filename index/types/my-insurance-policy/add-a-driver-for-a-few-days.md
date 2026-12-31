@@ -3,7 +3,7 @@
 
 Name, age and the days on a calendar. It costs a few dollars and ends by itself.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/my-insurance-policy.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/my-insurance-policy.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A visit, a long drive, a borrowed car, a trip abroad, a trailer for the weekend.
@@ -78,3 +78,4 @@ Name, age, calendar, then the price box. The strip stays in the box.
 
 - [Edit your policy on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-insurance-policy/edit-policy-page.md): The policy as lines to press. Each choice shows what it adds or saves, and all are saved together.
 - [Change the car on your policy](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-insurance-policy/change-your-car.md): Number plate, start day and the old car, with the amount to pay today beside them.
+- Alternative to [Drivers on a car policy, with what each adds](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans/drivers-and-what-each-adds.md) in Insurance quotes and loan applications: Each driver with licence, claims and what they add to the price. A switch shows it without them.

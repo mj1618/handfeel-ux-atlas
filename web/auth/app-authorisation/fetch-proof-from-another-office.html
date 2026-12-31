@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let one office fetch proof from another</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } h1:focus, h2:focus { outline: 0; } [hidden] { display: none !important; }
+  .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; overflow-wrap: anywhere; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  /* The strip that belongs to the demo, not to the product */
+  .demo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; font-size: var(--fs-13); color: var(--text-muted); } .demo .ui-btn[aria-pressed="true"] { color: var(--text); background: var(--wash-2); }
+  body { background: var(--bg); }
+  .door { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; justify-items: center; padding: 28px 20px 14px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .m { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--primary); color: var(--on-primary); } .m--app { background: var(--c5); color: var(--surface); } .m--lg { width: 52px; height: 52px; border-radius: 13px; } .m--lg .ui-icon { width: 28px; height: 28px; }
+  .card { width: 100%; max-width: var(--w, 540px); align-self: start; margin-top: 24px; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 6px); background: var(--surface); overflow: clip; } .in { padding: 32px 36px; display: grid; gap: 22px; }
+  .pair { display: flex; align-items: center; gap: 12px; color: var(--text-muted); }
+  .card h1 { font-size: 26px; line-height: 34px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; } .lead { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; } .lead b { color: var(--text); font-weight: var(--fw-medium); }
+  .who { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .can h2, .sub { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .can ul { list-style: none; padding: 0; margin-top: 8px; display: grid; gap: 10px; } .can li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; line-height: 20px; } .can .ui-icon { color: var(--good); } .cannot .ui-icon { color: var(--text-muted); } .cannot li { color: var(--text-muted); }
+  .yesno { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .yesno .ui-btn { min-width: 0; }
+  .addr { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .rule { border-top: 1px solid var(--line); padding-top: 18px; } .t { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; min-height: 28px; text-align: start; }
+  .demo { margin-top: 20px; }
+  @media (max-width: 640px) { .door { padding: 16px 12px 12px; } .card { margin-top: 14px; } .in { padding: 22px 18px; gap: 18px; } .card h1 { font-size: 22px; line-height: 30px; } .t { min-height: 44px; } .m--lg { width: 44px; height: 44px; } }
+  /* ---- this option ---- */
+  .m--reg { background: var(--c2); color: var(--surface); } .card { --w: 560px; } .card.is-wide { --w: 940px; }
+  .look { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } .look > .in { align-content: start; } .desk2 { background: var(--surface-2); padding: 28px; display: grid; align-content: start; gap: 10px; }
+  .ui-paper { padding: 28px 28px 32px; font-size: var(--fs-13); line-height: 20px; box-shadow: var(--shadow); min-width: 0; } .ui-paper header { display: flex; justify-content: space-between; gap: 12px; align-items: start; padding-bottom: 14px; border-bottom: 2px solid currentColor; } .ui-paper h2 { font-size: 18px; line-height: 24px; } .ui-paper dl { display: grid; gap: 10px; margin-top: 16px; } .ui-paper dl div { display: grid; gap: 0; } .ui-paper dt { font-size: var(--fs-12); } .ui-paper dd { font-size: var(--fs-14); font-weight: var(--fw-medium); overflow-wrap: anywhere; } .ui-paper footer { margin-top: 18px; padding-top: 10px; border-top: 1px solid currentColor; font-size: var(--fs-12); }
+  .sum { display: grid; } .sum > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); line-height: 20px; } .sum dt { color: var(--text-muted); }
+  .stack { display: grid; gap: 8px; } .steps3 { color: var(--text-muted); font-size: var(--fs-13); } .got { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .got small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .going { display: grid; justify-items: center; gap: 12px; text-align: center; padding: 24px 0; }
+  .yesno .ui-btn { white-space: normal; height: auto; min-height: 44px; padding-block: 8px; }
+  @media (max-width: 760px) { .look { grid-template-columns: minmax(0, 1fr); } .desk2 { padding: 14px; order: 1; } .ui-paper { padding: 18px; } .look > .in { order: 2; } .look .yesno { position: sticky; bottom: 0; background: var(--surface); padding: 10px 0; margin: 0 0 -10px; } html { --bar-bottom: 72px; } }
+</style>
+</head>
+<body>
+<div class="door"><header class="brand" id="brand"></header>
+  <main style="width:100%;display:grid;justify-items:center;align-content:start"><section class="card" id="card"></section></main>
+  <div class="demo" role="group" aria-label="Demo, not part of the product" id="demo"></div>
+</div>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], { icon, escape: esc } = ui, card = $('#card');
+  let timers = []; const later = (fn, ms) => timers.push(setTimeout(fn, ms)), halt = () => { timers.forEach(clearTimeout); timers = []; };
+  /* Two offices: the city, which needs a proof, and the company register, which has it. */
+  const CITY = '<span class="m"><i data-ui-icon="building"></i></span>City of Harrow', REG = '<span class="m m--reg"><i data-ui-icon="archive"></i></span>Company Register';
+  const STEPS = [['default', 'Look at it'], ['question', 'Question'], ['fetching', 'Fetching'], ['used', 'Used'], ['left-out', 'Left out'], ['something-wrong', 'Something wrong'], ['nothing-found', 'Nothing found']];
+  $('#demo').innerHTML = `<span>Demo:</span>${STEPS.map(([k, t]) => `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="${k}">${t}</button>`).join('')}`;
+  const paper = () => `<article class="ui-paper" aria-label="The document"><header><div><p>Company Register</p><h2>Company extract</h2></div><span class="ui-num">28 Dec 2026</span></header><dl><div><dt>Company</dt><dd>Fernbank Studio Pty Ltd</dd></div><div><dt>Number</dt><dd>61 204 118 330</dd></div><div><dt>Registered since</dt><dd>4 March 2019</dd></div><div><dt>Address</dt><dd>48 Napier Street, Harrow 3065</dd></div><div><dt>Directors</dt><dd>Dana Whitfield, Malik Osei</dd></div></dl><footer>Page 1 of 1, sealed by the register</footer></article>`;
+  const step = '<p class="steps3">Business parking permit, step 3 of 4</p>', addr = (a) => `<p class="addr"><i data-ui-icon="lock sm"></i>${a}</p>`;
+  const upload = (first) => `<label class="ui-drop ${first ? '' : 'ui-drop--sm'}"><i data-ui-icon="upload"></i><b>Drop your own document here</b><span>PDF or photo, not older than 3 months</span><input type="file" accept=".pdf,image/*" aria-label="Choose your own document"></label>`;
+  const VIEW = {
+    question: () => [CITY, '', `<div class="in">${step}<div><h1 tabindex="-1">Proof that your company is registered</h1><p class="lead">The Company Register has it already. We can fetch it, and you see it before we do.</p></div><div class="stack"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-do="fetch">Fetch it from the Company Register</button><button class="ui-btn ui-btn--lg ui-btn--block" type="button" data-do="own">Upload it myself</button></div><p class="fine">One document, for this application only. Both ways take the city equally long.</p></div>`],
+    fetching: () => [REG, '', addr('register.example') + '<div class="in"><div class="going"><span class="ui-spinner" role="img" aria-label="Loading"></span><h1 tabindex="-1">Looking for your extract</h1><p class="lead">Usually a few seconds. The city has nothing yet.</p><button class="ui-btn" type="button" data-do="no">Stop, I will upload it myself</button></div></div>'],
+    default: () => [REG, 'is-wide', addr('register.example') + `<div class="look"><div class="desk2">${paper()}</div><div class="in"><div><h1 tabindex="-1">Give this document to the City of Harrow?</h1><p class="lead">The city has not seen it yet.</p></div><dl class="sum"><div><dt>For</dt><dd>Business parking permit, application 2207</dd></div><div><dt>How often</dt><dd>Once. The city cannot come back for more.</dd></div><div><dt>Kept</dt><dd>With the application, then deleted with it</dd></div></dl><div class="yesno"><button class="ui-btn ui-btn--lg" type="button" data-do="no">Do not use it</button><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-do="use">Use this document</button></div><p class="fine rule">Something wrong in it? <button class="t ui-link" type="button" data-do="wrong">What you can do</button></p></div></div>`],
+    used: () => [CITY, '', `<div class="in">${step}<div><h1 tabindex="-1">Proof that your company is registered</h1></div><div class="got">${icon('check')}<span>Company extract, 28 December 2026<small>From the Company Register, with your yes at 2:41 pm</small></span><button class="ui-btn ui-btn--sm" type="button" data-do="out">Take it out</button></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-do="next">Continue</button><p class="fine">You can take it out until you send the application.</p></div>`],
+    'left-out': () => [CITY, '', `<div class="in">${step}<div><h1 tabindex="-1">Proof that your company is registered</h1><p class="lead">Nothing was fetched. The city only knows that you want to send it yourself.</p></div>${upload(true)}<p class="fine">Changed your mind? <button class="t ui-link" type="button" data-do="fetch">Fetch it from the Company Register</button></p></div>`],
+    'something-wrong': () => [REG, '', addr('register.example') + `<div class="in"><div><h1 tabindex="-1">Something in the extract is wrong</h1><p class="lead">The city cannot change it, only the register can. The city has not seen it.</p></div><div class="stack"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-do="fix">Ask the register to correct it</button><button class="ui-btn ui-btn--lg ui-btn--block" type="button" data-do="no">Leave it out and upload my own</button></div><p class="fine">A correction takes about 5 working days. Your application is kept for 30 days. <button class="t ui-link" type="button" data-do="look">Back to the document</button></p></div>`],
+    'nothing-found': () => [CITY, '', `<div class="in">${step}<div><h1 tabindex="-1">The register found no extract</h1><p class="lead">It has nothing under 61 204 118 330. That does not count against you.</p></div>${upload(true)}<p class="fine">Is the number wrong? <button class="t ui-link" type="button" data-do="num">Change it in step 1</button></p></div>`] };
+  function show(s, move) { halt(); const [who, cls, html] = VIEW[s](); $('#brand').innerHTML = who; card.className = 'card ' + cls; card.innerHTML = html; $$('#demo [data-go]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.go === s))); if (move) { scrollTo(0, 0); $('h1', card).focus({ preventScroll: true }); ui.settle(card); } }
+  const done = (h, p) => { card.className = 'card'; card.innerHTML = `<div class="in"><div><h1 tabindex="-1">${h}</h1><p class="lead">${p}</p></div><button class="ui-btn ui-btn--lg ui-btn--block" type="button" data-do="again">Start the demo again</button></div>`; $('h1', card).focus(); };
+  document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) return show(g.dataset.go); const b = e.target.closest('[data-do]'); if (!b || b.getAttribute('aria-busy') === 'true') return; const d = b.dataset.do;
+    if (d === 'fetch') { show('fetching', true); later(() => show('default', true), 1400); } else if (d === 'use') { b.setAttribute('aria-busy', 'true'); later(() => { show('used', true); ui.say('The document is in your application'); }, 600); }
+    else if (d === 'no' || d === 'own') show('left-out', true); else if (d === 'wrong') show('something-wrong', true); else if (d === 'look') show('default', true); else if (d === 'again') show('question', true);
+    else if (d === 'out') { show('question', true); ui.toast('The extract is out of your application', { action: 'Undo', onAction() { show('used', true); } }); }
+    else if (d === 'fix') done('The register has your request', 'You get an email when it is corrected. Then fetch the extract again from step 3.'); else if (d === 'next') done('Step 4: check and send', 'The extract goes along with the application.'); else if (d === 'num') done('Step 1: your company', 'Correct the number here, then come back to step 3.'); });
+  document.addEventListener('ui:files', (e) => { const f = e.detail.files[0]; if (!f) return; $('.ui-drop', card).outerHTML = `<div class="got">${icon('file')}<span>${esc(f.name)}<small>Uploaded by you</small></span><button class="ui-btn ui-btn--sm" type="button" data-do="own">Remove</button></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-do="next">Continue</button>`; ui.say('Document added'); });
+  document.addEventListener('ui:state', () => show(VIEW[ui.state] ? ui.state : 'default'));
+</script>
+</body>
+</html>

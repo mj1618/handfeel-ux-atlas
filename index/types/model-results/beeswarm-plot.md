@@ -3,7 +3,7 @@
 
 Every case is a dot in every row: right makes the result more likely, left less.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Analysts who look for outliers, groups and effects that go both ways.
@@ -75,5 +75,6 @@ Names stand above the rows, dots are smaller, and the facts of the chosen case f
 ## Also consider
 
 - [Feature importance bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results/feature-importance-bars.md): One bar per input, longest first: how much each one moves the prediction.
-- [Scatter plot with four groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/scatter-plot.md) in Heat maps, scatter plots, histograms and risk matrix: One dot per product, two numbers as its place, and a name for each corner.
+- [Scatter plot with four groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/scatter-plot.md) in Heat maps, scatter plots, histograms and radial bars: One dot per product, two numbers as its place, and a name for each corner.
 - [What-if sliders](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results/what-if-sliders.md): Move a slider for each fact and see the predicted chance change at once.
+- Alternative to [Waterfall: why this one result](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results/steps-to-one-prediction.md): Starts at the average and goes up or down with each fact, until it lands on the result for this one case.

@@ -3,7 +3,7 @@
 
 Scope 1, 2 and 3 with a bar for each source, longest first. Press one to see what is in it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/carbon-footprint-calculators.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/carbon-footprint-calculators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first page of a company’s carbon report: what is large, how large, and what is only estimated.

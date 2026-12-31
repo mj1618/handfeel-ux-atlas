@@ -4,7 +4,7 @@
 Plan what is on air, on a stream or on a public screen at each hour, and show people what comes when.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 21 of 100, which is how likely a normal product needs this. Also called: radio schedule, programme schedule, broadcast calendar, show schedule, on air now, what’s on, stream schedule, streaming schedule, digital signage, signage content scheduler, digital signage scheduler, playlist editor, dayparting, screen takeover, programme schedule editor.
+8 options, most useful first. Usefulness 21 of 100, which is how likely a normal product needs this. Also called: radio schedule, programme schedule, broadcast calendar, show schedule, on air now, what’s on, stream schedule, streaming schedule, digital signage, signage content scheduler, digital signage scheduler, playlist editor, dayparting, screen takeover, programme schedule editor, fill a slot, auto fill playlist, autoload playlist, backfill a show, smart block, fill to time, time over or under, music scheduling.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one screen repeats the same slides all day: **Screen playlist editor** (`screen-playlist-editor`). Order and seconds are all there is to decide.
 - If screens change with the time of day: **Dayparting: a day timeline per screen** (`screen-dayparting`). Every screen at any hour is visible in one look.
 - If something has to be on all screens now: **Screen takeover: a message on all screens** (`screen-takeover`). It goes over the plan and gives it back afterwards.
+- If a show has a hole before the next fixed time, such as the news: **Fill the rest of the hour** (`fill-the-rest-of-the-hour`). It finds items that end on the second and leaves the choice to you, one by one.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Weekly programme grid with gaps | Station manager | Is the week full? | The gaps | Shows in half hours | The week repeats | One day at a time |
 | Dayparting: a day timeline per screen | Who runs several screens | What shows at noon? | All screens at one time | Playlists in half hours | 2 to 15 screens | Works, narrow blocks |
 | Stream schedule editor | Streamer | Which dates are different? | The coming dates | Weekly plan plus dates | Plan with exceptions | Good |
+| Fill the rest of the hour | Presenter, music editor | What fits until the news? | Minutes and seconds empty | Items in seconds | A fixed end | Good, rule first, then list |
 
 ## Options
 
@@ -66,6 +68,11 @@ One row per screen, hours across. Move the time and see what every screen shows 
 Set what happens every week once. Then skip or move single dates in the list viewers see. Best for: Streamers, teachers and clubs with a weekly plan and real life in between. Avoid when: Every stream has another day. Then a list of single events is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/broadcast-schedules/stream-schedule-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/broadcast-schedules/previews/stream-schedule-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/broadcast-schedules/previews/stream-schedule-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/broadcast-schedules/stream-schedule-editor.html)
 
+### 8. Fill the rest of the hour (`fill-the-rest-of-the-hour`)
+
+“23:26 empty.” Say what may be used, press Fill, and get a set that ends on the second. Swap single ones. Best for: Radio shows, waiting music, classes and screens that must end at a fixed second. Avoid when: Nothing fixed comes after it: then a playlist that simply goes on is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/broadcast-schedules/fill-the-rest-of-the-hour.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/broadcast-schedules/previews/fill-the-rest-of-the-hour.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/broadcast-schedules/previews/fill-the-rest-of-the-hour-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/broadcast-schedules/fill-the-rest-of-the-hour.html)
+
 ## Pitfalls
 
 - Today’s list starts at midnight, so people have to look for now
@@ -78,9 +85,10 @@ Set what happens every week once. Then skip or move single dates in the list vie
 - "Sent to 4 screens" although one has no connection
 - A takeover without an end that is still there on Monday
 - Slides that change faster than people can read
+- Filling an hour to the minute. News starts on the second: show how much is over or missing.
 
 ## Often used with it
 
-[Live stream pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages.md), [Film and music start pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md), [Event programme planning](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md), [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md), [Online event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/online-events.md), [Publishing a video, podcast or live stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md)
+[Live stream pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages.md), [Film and music start pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md), [Event programme planning](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md), [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md), [Online event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/online-events.md), [Publishing a video, podcast or live stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md), [Music libraries and playlists](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=broadcast-schedules. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/broadcast-schedules.json

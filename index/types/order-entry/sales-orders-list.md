@@ -3,7 +3,7 @@
 
 Every agreed order with how much is delivered, how much is invoiced, and the next step.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Wholesale, trade and service businesses that agree an order first and deliver and invoice it later.

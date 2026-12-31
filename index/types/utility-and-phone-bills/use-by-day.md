@@ -3,7 +3,7 @@
 
 What it cost so far and about how much it will be, with a bar for each day you can open.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/utility-and-phone-bills.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/utility-and-phone-bills.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Homes with a meter that sends readings by itself
@@ -74,3 +74,4 @@ The bars get narrow, so the whole chart takes the finger: slide to choose. The d
 
 - [Power use by hour and price](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-cost-reports/power-by-hour-and-price.md) in Cloud and AI cost reports: Bars by hour over cheap and dear times, split by device. Try a later start and see what it saves.
 - [Why the bill changed](https://mj1618.github.io/handfeel-ux-atlas/index/types/utility-and-phone-bills/why-the-bill-changed.md): “$44.61 more”, then steps from the old bill to the new one: more days, more use, higher price.
+- Alternative to [Your use against homes like yours](https://mj1618.github.io/handfeel-ux-atlas/index/types/utility-and-phone-bills/you-and-your-neighbours.md): Three bars: you, the average home like yours, and the thriftiest. Say what your home is like and they change.

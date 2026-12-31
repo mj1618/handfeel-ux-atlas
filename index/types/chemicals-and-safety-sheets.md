@@ -66,6 +66,6 @@ The cabinets are drawn with their bottles; a search lights one up, a wrong place
 
 ## Often used with it
 
-[Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Expiring and blocked stock](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock.md), [Barcode and label printing](https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md)
+[Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Expiring, blocked and wasted stock](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock.md), [Barcode and label printing](https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=chemicals-and-safety-sheets. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/chemicals-and-safety-sheets.json

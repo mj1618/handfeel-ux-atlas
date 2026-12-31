@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One more press to sign in</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  h1, h2, h3, p, ul, ol, dl { margin: 0; } h1:focus, h2:focus { outline: 0; }
+  .door { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; padding: 32px 20px 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .mark { width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--primary); color: var(--on-primary); }
+  .card { width: 100%; max-width: 540px; align-self: start; margin-top: 28px; padding: 36px 40px 32px; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 6px); background: var(--surface); }
+  .sign { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 20px; border-radius: 50%; background: var(--surface-2); color: var(--text); } .sign--bad { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); color: var(--bad); } .sign--warn { background: color-mix(in oklab, var(--warn) 14%, var(--surface)); color: var(--warn); } .sign--good { background: color-mix(in oklab, var(--good) 13%, var(--surface)); color: var(--good); }
+  .card h1 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  .lead { margin-top: 8px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; } .lead b { color: var(--text); font-weight: var(--fw-medium); }
+  .acts { display: grid; gap: 8px; margin-top: 24px; } .acts--two { grid-template-columns: repeat(2, minmax(0, 1fr)); } .acts .ui-btn { min-width: 0; }
+  .more { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 12px; } .more h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .line { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; } .line > :first-child { min-width: 0; flex: 1 1 120px; text-wrap: pretty; }
+  .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; overflow-wrap: anywhere; }
+  .linkish { padding: 0; border: 0; background: none; font: inherit; text-align: start; cursor: pointer; min-height: 28px; }
+  .form { display: grid; gap: 16px; margin-top: 20px; } .oneline { display: flex; align-items: flex-end; gap: 8px; } .oneline .ui-field { flex: 1; min-width: 0; }
+  .facts { margin-top: 20px; border-top: 1px solid var(--line); } .facts > div { display: grid; grid-template-columns: 24px 88px minmax(0, 1fr); gap: 0 12px; padding: 11px 0; border-bottom: 1px solid var(--line); } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; overflow-wrap: anywhere; } .facts .ui-icon { color: var(--text-muted); } .facts small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  /* The strip that belongs to the demo, not to the product */
+  .demo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; margin-top: 24px; font-size: var(--fs-13); color: var(--text-muted); } .demo .ui-btn[aria-pressed="true"] { color: var(--text); background: var(--wash-2); }
+  @media (max-width: 640px) { .door { padding: 20px 16px 12px; } .card { margin-top: 20px; padding: 24px 20px; } .card h1 { font-size: 24px; line-height: 32px; } .sign { margin-bottom: 14px; width: 44px; height: 44px; } .linkish { min-height: 44px; } .facts > div { grid-template-columns: 24px 72px minmax(0, 1fr); } }
+  @media (max-width: 420px) { .acts--two { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ---- this option ---- */
+  .code { font-size: 28px !important; height: 60px !important; letter-spacing: .3em; text-align: center; font-variant-numeric: tabular-nums; }
+  .giant { margin-top: 20px; padding: 18px; border-radius: var(--r-lg); background: var(--surface-2); text-align: center; font-size: 36px; line-height: 44px; font-weight: var(--fw-strong); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+  .mailnote { width: 100%; max-width: 540px; margin-top: 12px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="door"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 11h14M16 11v12M20 17l3 3 0-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tallyfield</span></div>
+<div style="display:grid;justify-items:center;align-content:start;width:100%"><main class="card" id="card"></main><p class="fine mailnote" id="log" role="status"></p></div>
+<div class="demo" role="group" aria-label="Demo, not part of the product"><span>Demo:</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="default" aria-pressed="false">One button</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="code" aria-pressed="false">Code</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="wrong-code" aria-pressed="false">Wrong code</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="other-device" aria-pressed="false">Other device</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="link-used" aria-pressed="false">Link used</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="signed-in" aria-pressed="false">Signed in</button><button class="ui-btn ui-btn--sm" type="button" id="robot">Let a mail scanner open the link</button></div></div>
+<script>
+const id = (s) => document.getElementById(s), $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+  const MAIL = 'dana@fernbank.example', PW = 'blue-kettle-42';
+  /* The demo's clock starts at 2:14 pm and can be moved on */
+  const clock = { extra: 0, now() { return (14 * 60 + 14) * 60000 + this.extra + performance.now(); }, text(ms = this.now()) { const m = Math.floor(ms / 60000) % 1440, h = Math.floor(m / 60); return (h % 12 || 12) + ':' + String(m % 60).padStart(2, '0') + '\u00a0' + (h < 12 ? 'am' : 'pm'); } };
+  const left = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  let tick = () => {}; setInterval(() => tick(), 250);
+  const busy = (b) => new Promise((ok) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ok(); }, 500); });
+  const mailLike = (v) => /^\S+@\S+\.\S+$/.test(v);
+  const wrong = (input, text) => { const e = id(input.id + '-e'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; if (text) { input.setAttribute('aria-invalid', 'true'); input.focus(); if (input.type === 'password') input.select(); ui.say(e.textContent); } else input.removeAttribute('aria-invalid'); return !!text; };
+  const pass = (i, label, value, auto, help = '') => '<div class="ui-field"><label class="ui-label" for="' + i + '">' + label + '</label><div class="ui-control"><input class="ui-input" id="' + i + '" type="password" value="' + value + '" autocomplete="' + auto + '" aria-describedby="' + i + '-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="' + i + '" aria-label="Show password">' + ui.icon('eye') + '</button></div>' + (help ? '<p class="ui-help">' + help + '</p>' : '') + '<p class="ui-error" id="' + i + '-e" hidden></p></div>';
+  const sign = (icon, kind = '') => '<span class="sign' + (kind ? ' sign--' + kind : '') + '">' + ui.icon(icon) + '</span>';
+  const intro = (icon, kind, h, lead) => sign(icon, kind) + '<h1 tabindex="-1">' + h + '</h1><p class="lead">' + lead + '</p>';
+  const btn = (i, t, kind = 'primary', extra = '') => '<button class="ui-btn' + (kind ? ' ui-btn--' + kind : '') + ' ui-btn--lg ui-btn--block" type="button" id="' + i + '"' + extra + '>' + t + '</button>';
+  const link = (i, t) => '<button class="ui-link linkish" type="button" id="' + i + '">' + t + '</button>';
+  /* Every view is one page: the new title takes the focus, so it is read out */
+  const put = (html, move = true) => { tick = () => {}; id('card').innerHTML = html; if (move) { scrollTo(0, 0); $('h1', id('card')).focus({ preventScroll: true }); ui.settle(id('card')); } };
+  const inside = (h, lead, move) => put(intro('check', 'good', h, lead) + '<div class="acts">' + btn('restart', 'Start the demo again', '') + '</div>', move), restart = () => ui.setState('default');
+  document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) ui.setState(g.dataset.go); if (e.target.closest('#restart')) restart(); if (e.target.closest('a[href="#x"]')) e.preventDefault(); });
+  const start = (views) => document.addEventListener('ui:state', () => { clock.extra = 0; const s = views[ui.state] ? ui.state : 'default'; $$('[data-go]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.go === s)); views[s](); });
+  const signIn = (mail, note, done, bad) => { put('<h1 tabindex="-1">Sign in</h1>' + (note ? '<p class="lead">' + note + '</p>' : '') + '<form class="form" id="si" novalidate><div class="ui-field"><label class="ui-label" for="si-m">Email</label><input class="ui-input" id="si-m" type="email" autocomplete="username" value="' + mail + '" aria-describedby="si-m-e"><p class="ui-error" id="si-m-e" hidden></p></div>' + pass('si-p', 'Password', mail && !bad ? PW : '', 'current-password') + '<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="si-b">Sign in</button></form>'); id('si').onsubmit = async (e) => { e.preventDefault(); if (wrong(id('si-m'), mailLike(id('si-m').value.trim()) ? '' : 'Type your whole email, like name@example.com')) return; if (wrong(id('si-p'), id('si-p').value ? '' : 'Type your password')) return; await busy(id('si-b')); if (id('si-p').value === PW && id('si-m').value.trim() === MAIL) done(); else if (bad) bad(); else wrong(id('si-p'), 'That email and password do not match'); }; };
+
+
+  const HALF = 'd•••@fernbank.example', CODE = '482913', END = '2:40\u00a0pm';
+  let used = false, wrongs = 0, opened = 0;
+  const log = (t) => { id('log').textContent = t; };
+  const done = (move = true) => { used = true; log(''); inside('You are signed in', 'Invoice 2046 opens now. The link and the code are used up.', move); };
+  /* Opening the page only shows it. The link is used up by the press, which sends a form. */
+  const one = (move = false) => { put('<h1 tabindex="-1">Sign in to Tallyfield</h1><p class="lead">as <b>' + HALF + '</b></p><form class="form" id="f"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">Sign in</button></form><div class="more"><p class="line"><span>Did you start on another device?</span>' + link('there', 'Show me the code') + '</p><p class="line"><span>Button not working?</span>' + link('type', 'Type the code from the email') + '</p></div><p class="fine" style="margin-top:20px">You did not ask for this? Close the page. Nobody is signed in, and the link ends at ' + END + '.</p>', move);
+    id('f').onsubmit = async (e) => { e.preventDefault(); if (used) return gone(true); await busy(id('go')); done(); }; id('there').onclick = () => other(true); id('type').onclick = () => code(true); };
+  const code = (move = false, bad = '') => { put('<h1 tabindex="-1">Type the code from the email</h1><p class="lead">We sent it to <b>' + HALF + '</b>, below the link.</p><form class="form" id="f" novalidate><div class="ui-field"><label class="ui-label" for="c">6-digit code</label><input class="ui-input ui-input--code code" id="c" inputmode="numeric" autocomplete="one-time-code" maxlength="9" aria-describedby="c-e"' + (bad ? ' value="482931"' : '') + '><p class="ui-error" id="c-e" hidden></p></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">Sign in</button></form><div class="more"><p class="line"><span>No code in the email?</span>' + link('new', 'Email me a new one') + '</p><p class="line"><span>The link opened here?</span>' + link('back', 'Go on with one press') + '</p></div>', move);
+    const c = id('c'); log('Demo: the code in the email is 482 913'); if (move) c.focus(); if (bad) wrong(c, bad);
+    const check = async () => { const v = c.value.replace(/\D/g, ''); if (v.length < 6) return wrong(c, 'The code has 6 digits'); await busy(id('go')); if (v === CODE && wrongs < 5) return done(); wrongs++; if (wrongs >= 5) { wrong(c, 'Five wrong codes. This one has stopped working, email yourself a new one.'); return; } wrong(c, 'That is not the code. You have ' + (5 - wrongs) + ' more ' + (wrongs === 4 ? 'try.' : 'tries.')); c.select(); };
+    c.oninput = (e) => { if (c.getAttribute('aria-invalid')) wrongClear(c); if (e.inputType !== 'historyUndo' && c.value.replace(/\D/g, '').length === 6 && id('go').getAttribute('aria-busy') !== 'true') check(); };
+    id('f').onsubmit = (e) => { e.preventDefault(); if (id('go').getAttribute('aria-busy') !== 'true') check(); }; id('back').onclick = () => { log(''); one(true); }; id('new').onclick = async () => { await busy(id('new')); wrongs = 0; ui.toast('A new email is on its way. The older link and code no longer work.', { kind: 'good' }); }; };
+  const wrongClear = (c) => { c.removeAttribute('aria-invalid'); id(c.id + '-e').hidden = true; };
+  const other = (move = false) => { put('<h1 tabindex="-1">Type this code on the other device</h1><p class="lead">Go back to where you asked for the link, and type it there. Works until ' + END + '.</p><p class="giant" aria-label="4 8 2, 9 1 3">482 913</p><div class="more"><p class="fine">Never read this code out to anybody, on the phone or in a message. We do not ask for it.</p><p class="line"><span>Would you rather go on here?</span>' + link('here', 'Sign in on this device') + '</p></div>', move); id('here').onclick = () => one(true); };
+  const gone = (move = false) => { used = true; put(intro('check', '', 'This link was already used', 'It signed you in at 2:14 pm on this computer. A link works for one press.') + '<div class="acts">' + btn('fresh', 'Email me a new link') + '</div><div class="more"><p class="line"><span>Was that not you?</span>' + link('sec', 'Secure my account') + '</p></div>', move); id('fresh').onclick = async () => { await busy(id('fresh')); used = false; put(intro('mail', '', 'A new link is on its way', 'It goes to <b>' + HALF + '</b>.') + '<div class="acts">' + btn('openit', 'Open the link', '') + '</div>'); id('openit').onclick = () => one(true); }; id('sec').onclick = () => put(intro('shield', 'good', 'That browser is signed out', 'Now choose a new password. The link for it is in your email.')); };
+  id('robot').onclick = () => { opened++; log(used ? 'The scanner opened the link. It was used before, by your press.' : 'The scanner opened this page ' + (opened === 1 ? 'once' : opened + ' times') + ' and pressed nothing. The link still works.'); };
+  document.addEventListener('ui:state', () => { used = false; wrongs = 0; opened = 0; log(''); }, true);
+  start({ default: () => one(), code: () => code(), 'wrong-code': () => { wrongs = 1; code(false, 'That is not the code. You have 4 more tries.'); }, 'other-device': () => other(), 'link-used': () => gone(), 'signed-in': () => done(false) });
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading screen with chart, order book and ticket</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, dl, dd, ul, ol, figure { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding: 14px 24px; border-bottom: 1px solid var(--line); } .top h1 { font-size: var(--fs-16); line-height: 24px; } .top .last { font-size: 22px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; } .top dl { display: flex; gap: 24px; margin-left: auto; font-size: var(--fs-13); } .top dl div { display: flex; gap: 6px; } .top dt { color: var(--text-muted); } .top dd { font-variant-numeric: tabular-nums; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 268px 300px; } .grid > * { min-width: 0; } .grid > * + * { border-left: 1px solid var(--line); } h2 { font-size: var(--fs-13); line-height: 20px; font-weight: 600; }
+.h { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; min-height: 48px; } .chart { height: 448px; position: relative; margin: 0 0 0 16px; } .chart svg { display: block; width: 100%; height: 100%; } .chart text { font-size: 12px; fill: var(--text-muted); font-variant-numeric: tabular-nums; font-family: var(--font-ui); } .chart .now text { fill: var(--on-strong); }
+.orders { border-top: 1px solid var(--line); } .orders ul { list-style: none; padding: 0 16px 12px; } .orders li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 6px 0; border-top: 1px solid var(--line); } .orders li span:first-child { font-weight: 500; } .orders li button { margin-left: auto; } .none { padding: 0 16px 16px; color: var(--text-muted); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; padding: 0 16px 4px; font-size: 12px; color: var(--text-muted); } .cols span:last-child { text-align: right; }
+.lv { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; width: 100%; height: 24px; padding: 0 16px; border: 0; background: none; font: inherit; font-size: var(--fs-13); font-variant-numeric: tabular-nums; color: var(--text); text-align: left; cursor: pointer; } .lv::before { content: ""; position: absolute; inset: 1px 0 1px auto; width: calc(var(--v) * 1%); background: color-mix(in oklab, var(--tone) 13%, var(--surface)); } .lv > * { position: relative; } .lv b { font-weight: 500; color: var(--tone); } .lv span:last-child { text-align: right; } .lv i { font-style: normal; font-size: 12px; font-weight: 600; } .lv:hover { background: var(--wash-2); } .lv:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; z-index: 1; } .lv.is-on { box-shadow: inset 0 0 0 1px var(--primary); }
+.sell { --tone: var(--bad); } .buy { --tone: var(--good); } .gap { display: flex; justify-content: space-between; padding: 6px 16px; font-size: var(--fs-13); line-height: 20px; border-block: 1px solid var(--line); margin: 4px 0; } .gap b { font-variant-numeric: tabular-nums; }
+.trades { border-top: 1px solid var(--line); margin-top: 8px; } .trades ol { list-style: none; padding: 0 16px 12px; font-size: var(--fs-13); line-height: 22px; font-variant-numeric: tabular-nums; } .trades li { display: grid; grid-template-columns: 1fr 1fr 1fr; } .trades li > * { text-align: right; } .trades li > :first-child { text-align: left; }
+.ticket { display: grid; align-content: start; gap: 18px; padding: 16px; } .wide { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; } .wide button { justify-content: center; } .quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 8px; } .quick .ui-btn { padding-inline: 4px; }
+.picked .ui-control { animation: pick .7s var(--ease-out); } @keyframes pick { from { background: var(--wash-accent); box-shadow: 0 0 0 3px var(--accent); } } #tabs { display: none; }
+@media (max-width: 1080px) and (min-width: 861px) { .grid { grid-template-columns: minmax(0, 1fr) 232px 264px; } .top dl { display: none; } }
+@media (max-width: 860px) { .top { padding: 12px 16px; } .top dl { display: none; } .grid { grid-template-columns: minmax(0, 1fr); } .grid > * + * { border-left: 0; } #tabs { display: grid; margin: 12px 16px; width: auto; } .grid[data-tab="chart"] .bookcol, .grid[data-tab="book"] .chartbox, .grid[data-tab="trades"] .chartbox, .grid[data-tab="book"] .trades, .grid[data-tab="trades"] .book { display: none; } .left { display: contents; } .orders { order: 9; } .chart { height: 260px; } .lv { height: 44px; font-size: var(--fs-14); } .far { display: none; } .ticket { border-top: 1px solid var(--line); scroll-margin-top: 8px; } .trades { border: 0; margin: 0; } .book .h, .trades .h { display: none; } .trades ol { line-height: 32px; font-size: var(--fs-14); } }
+</style>
+</head>
+<body>
+<main>
+<div class="ui-alert ui-alert--banner" id="msg" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p id="mt"></p></div></div>
+<header class="top"><h1>Harbour Foods <span class="ui-muted" style="font-weight:400">HBF</span></h1><span class="last" id="last"></span><span id="chg">Up 1.7% today</span><dl><div><dt>High</dt><dd>25.06</dd></div><div><dt>Low</dt><dd>24.31</dd></div><div><dt>Shares traded</dt><dd>184,220</dd></div></dl></header>
+<span class="ui-segment wide" role="group" aria-label="Show" id="tabs"><button type="button" aria-pressed="false" data-value="chart">Chart</button><button type="button" aria-pressed="true" data-value="book">Order book</button><button type="button" aria-pressed="false" data-value="trades">Last trades</button></span>
+<div class="grid" id="grid" data-tab="book">
+  <div class="left">
+    <section class="chartbox" aria-labelledby="ch"><div class="h"><h2 id="ch">Price</h2><span class="ui-segment ui-segment--sm" role="group" aria-label="One bar is" id="span"><button type="button" aria-pressed="false" data-value="5">5 min</button><button type="button" aria-pressed="true" data-value="60">1 hour</button><button type="button" aria-pressed="false" data-value="day">1 day</button></span></div><div class="chart" id="chart"></div></section>
+    <section class="orders" aria-labelledby="oh"><div class="h"><h2 id="oh" tabindex="-1">Your open orders</h2></div><ul id="orders"></ul><p class="none" id="none">None. An order that is not filled at once waits here and in the book.</p></section>
+  </div>
+  <div class="bookcol">
+    <section class="book" aria-labelledby="bh" id="book"><div class="h"><h2 id="bh">Order book</h2><span class="ui-small ui-muted" id="still"></span></div><div class="cols"><span>Price</span><span>Shares</span></div><div id="asks" class="sell" role="group" aria-label="Sellers, highest price first"></div><p class="gap"><span class="ui-muted">Between them</span><b id="gap"></b></p><div id="bids" class="buy" role="group" aria-label="Buyers, highest price first"></div></section>
+    <section class="trades" aria-labelledby="th"><div class="h"><h2 id="th">Last trades</h2></div><ol id="trades"></ol></section>
+  </div>
+  <form class="ticket" id="ticket" aria-label="Order" novalidate>
+    <span class="ui-segment wide" role="group" aria-label="Buy or sell" id="side"><button type="button" aria-pressed="true" data-value="buy">Buy</button><button type="button" aria-pressed="false" data-value="sell">Sell</button></span>
+    <span class="ui-segment wide" role="group" aria-label="Order type" id="type"><button type="button" aria-pressed="true" data-value="limit">Limit</button><button type="button" aria-pressed="false" data-value="market">Market</button></span>
+    <div class="ui-field" id="pf"><label class="ui-label" for="price">Price</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="price" inputmode="decimal" autocomplete="off" aria-describedby="hint"></div></div>
+    <div class="ui-field"><label class="ui-label" for="qty">Shares</label><div class="ui-control"><input class="ui-input ui-input--num" id="qty" inputmode="numeric" autocomplete="off" aria-describedby="qe"></div><p class="ui-error" id="qe" hidden><i data-ui-icon="alert sm"></i><span></span></p><div class="quick" id="quick"><button type="button" class="ui-btn ui-btn--sm" data-p="25">25%</button><button type="button" class="ui-btn ui-btn--sm" data-p="50">50%</button><button type="button" class="ui-btn ui-btn--sm" data-p="75">75%</button><button type="button" class="ui-btn ui-btn--sm" data-p="100">Max</button></div></div>
+    <p id="hint" role="status" class="ui-small"></p>
+    <dl class="ui-dl" id="sum"></dl>
+    <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"></button>
+  </form>
+</div>
+</main>
+<footer class="ui-muted" style="padding:24px 16px;text-align:center">Example prices, not financial advice.</footer>
+<script>
+const $ = id => document.getElementById(id), FEE = 5, m = n => ui.money(n), c2 = n => n.toFixed(2), r2 = n => Math.round(n * 100) / 100, N = n => n.toLocaleString('en-AU'), DEEP = 9;
+let s = 11, side, type, mid, cash, own, orders, trades, closed, cut, id, over = false, span = '60', picked, tick = 0;
+const rnd = () => (s = s * 16807 % 2147483647) / 2147483647, put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+const size = new Map(), at = p => { const k = c2(p); if (!size.has(k)) size.set(k, 40 + Math.round(rnd() * 38) * 20); return size.get(k); };
+const askP = i => r2(mid + .01 + i * .01), bidP = i => r2(mid - .01 - i * .01), num = v => /^\s*[\d,.]+\s*$/.test(v) ? +v.replace(/,/g, '') : NaN, buy = () => side === 'buy';
+/* the rows stay the same buttons: only what stands in them changes */
+for (const [box, n] of [['asks', DEEP], ['bids', DEEP]]) $(box).innerHTML = Array.from({ length: n }, (_, i) => `<button type="button" class="lv ${(box === 'asks' ? n - 1 - i : i) > 4 ? 'far' : ''}" tabindex="-1" data-i="${box === 'asks' ? n - 1 - i : i}"><b></b><i></i><span></span></button>`).join('');
+const rows = [...document.querySelectorAll('.lv')], priceOf = r => r.parentElement.id === 'asks' ? askP(+r.dataset.i) : bidP(+r.dataset.i);
+function book() {
+  let sum = { asks: 0, bids: 0 }; const total = {}; for (const b of ['asks', 'bids']) for (let i = 0; i < DEEP; i++) total[b + i] = sum[b] += at(b === 'asks' ? askP(i) : bidP(i)); const top = Math.max(sum.asks, sum.bids);
+  for (const r of rows) { const b = r.parentElement.id, p = priceOf(r), mine = orders.filter(o => o.price === p).reduce((t, o) => t + o.left, 0), n = at(p) + mine; put(r.children[0], c2(p)); put(r.children[1], mine ? `Yours ${mine}` : ''); put(r.children[2], N(n)); r.style.setProperty('--v', (total[b + r.dataset.i] / top * 82).toFixed(1)); r.classList.toggle('is-on', type === 'limit' && num($('price').value) === p); r.setAttribute('aria-label', `${b === 'asks' ? 'Sellers' : 'Buyers'}: ${N(n)} shares at ${c2(p)}${mine ? `, ${mine} of them yours` : ''}. Use this price`); }
+  put($('gap'), c2(askP(0) - bidP(0))); if (!rows.some(r => r.tabIndex === 0)) rows[DEEP - 1].tabIndex = 0;
+  put($('last'), m(trades[0].p)); $('trades').innerHTML = trades.slice(0, 7).map(t => `<li><b class="${t.up ? 'buy' : 'sell'}" style="font-weight:500;color:var(--tone)">${c2(t.p)}</b><span>${N(t.n)}</span><span class="ui-muted">${t.at}</span></li>`).join('');
+}
+function match(n, lim) { let left = n, cost = 0; for (let i = 0; i < DEEP && left; i++) { const p = buy() ? askP(i) : bidP(i); if (lim && (buy() ? p > lim : p < lim)) break; const k = Math.min(left, at(p)); cost += k * p; left -= k; } return { got: n - left, left, cost }; }
+const lim = () => type === 'market' ? (buy() ? askP(0) : bidP(0)) : num($('price').value), max = pc => { const p = lim(); return Math.max(0, Math.floor((buy() ? (cash - FEE) / p : own) * pc / 100)) || 0; };
+function problem() { const n = num($('qty').value), p = lim(); if (type === 'limit' && !(p > 0)) return 'Write a price first'; if (!(n > 0) || n % 1) return 'Write a whole number of shares'; if (buy() && n * p + FEE > cash) return `That costs ${m(n * p + FEE)}. You have ${m(cash)}, enough for ${max(100)}`; if (!buy() && n > own) return `You own ${own}`; return ''; }
+const err = (t = '') => { $('qe').hidden = !t; $('qe').lastElementChild.textContent = t; t ? $('qty').setAttribute('aria-invalid', 'true') : $('qty').removeAttribute('aria-invalid'); };
+function ticket() {
+  const n = num($('qty').value) || 0, p = lim() || 0, x = match(n, type === 'limit' ? p : 0), word = buy() ? 'Buys' : 'Sells', best = buy() ? askP(0) : bidP(0); $('pf').hidden = type === 'market';
+  put($('hint'), closed ? 'The order waits until the market opens at 10 am.' : type === 'market' ? `${word} at once at the best prices in the book.` : !p ? 'Press a price in the book, or type one.' : x.got === n && n ? `${word} at once: the book has enough at this price.` : x.got ? `${word} ${x.got} at once. ${x.left} wait in the book.` : `Waits in the book. The best price now is ${c2(best)}.`);
+  const sum = type === 'market' ? x.cost : n * p; $('sum').innerHTML = `<dt>${buy() ? 'You pay' : 'You get'}${type === 'market' ? ' about' : buy() ? ' at most' : ' at least'}</dt><dd class="ui-num"><b>${m(n ? Math.max(0, sum + (buy() ? FEE : -FEE)) : 0)}</b></dd><dt>Fee in it</dt><dd class="ui-num">${m(FEE)}</dd><dt>${buy() ? 'Cash' : 'You own'}</dt><dd class="ui-num">${buy() ? m(cash) : own}</dd>`;
+  put($('go'), `${buy() ? 'Buy' : 'Sell'} ${n ? N(n) : ''} ${n === 1 ? 'share' : 'shares'}`.replace('  ', ' ')); $('go').disabled = cut;
+}
+const list = () => { $('none').hidden = !!orders.length; $('orders').innerHTML = orders.map(o => `<li><span>${o.side === 'buy' ? 'Buy' : 'Sell'} ${o.left} at ${m(o.price)}</span><small class="ui-small ui-muted">${o.got ? `${o.got} of ${o.n} filled, waiting for the rest` : closed ? 'Waiting for the opening' : 'Waiting'}</small><button class="ui-btn ui-btn--sm" type="button" data-x="${o.id}" ${cut ? 'disabled' : ''} aria-label="Cancel: ${o.side} ${o.left} at ${m(o.price)}">Cancel</button></li>`).join(''); };
+/* candles from invented figures, the same every time */
+function chart() {
+  const box = $('chart'), W = box.clientWidth, H = box.clientHeight; if (!W) return; let q = { 5: 5, 60: 23, day: 77 }[span]; const R = () => (q = q * 16807 % 2147483647) / 2147483647, n = Math.min(64, Math.floor((W - 60) / 9)), wob = { 5: .07, 60: .16, day: .42 }[span], K = []; let v = 24.8;
+  for (let i = 0; i < n; i++) { const c = v, o = c + (R() - .47) * wob * 2; K.unshift({ o, c, h: Math.max(o, c) + R() * wob * .7, l: Math.min(o, c) - R() * wob * .7 }); v = o + (R() - .5) * wob * .3; } K[n - 1].c = trades[0].p;
+  const lines = orders.map(o => o.price), hi = Math.max(...K.map(k => k.h), ...lines), lo = Math.min(...K.map(k => k.l), ...lines), y = p => 12 + (hi - p) / (hi - lo) * (H - 44), dx = (W - 60) / n, st = [.05, .1, .2, .5, 1, 2].find(t => (hi - lo) / t < 7), t = [];
+  for (let p = Math.ceil(lo / st) * st; p < hi; p += st) t.push(p); const last = trades[0].p, near = p => Math.abs(y(p) - y(last)) < 16;
+  const when = { 5: ['Yesterday', '10 am', 'Now'], 60: ['14 Dec', '21 Dec', 'Now'], day: ['October', 'November', 'Now'] }[span];
+  box.innerHTML = `<svg role="img" aria-label="Price bars, now ${c2(last)}, highest ${c2(hi)}, lowest ${c2(lo)}">` + t.map(p => `<path d="M0 ${y(p)}H${W - 52}" stroke="var(--line)"/>${near(p) ? '' : `<text x="${W - 44}" y="${y(p) + 4}">${c2(p)}</text>`}`).join('') + K.map((k, i) => { const x = (i + .5) * dx, up = k.c >= k.o, col = up ? 'var(--good)' : 'var(--bad)', a = y(Math.max(k.o, k.c)); return `<path d="M${x.toFixed(1)} ${y(k.h).toFixed(1)}V${y(k.l).toFixed(1)}" stroke="${col}"/><rect x="${(x - dx * .32).toFixed(1)}" y="${a.toFixed(1)}" width="${(dx * .64).toFixed(1)}" height="${Math.max(1, y(Math.min(k.o, k.c)) - a).toFixed(1)}" fill="${up ? 'var(--surface)' : col}" stroke="${col}"/>`; }).join('') + orders.map(o => `<path d="M0 ${y(o.price)}H${W - 52}" stroke="var(--accent)" stroke-dasharray="4 4"/><text x="4" y="${y(o.price) - 5}">${o.side === 'buy' ? 'Buy' : 'Sell'} ${o.left}</text>`).join('') + `<g class="now"><path d="M0 ${y(last)}H${W - 52}" stroke="var(--strong)" stroke-dasharray="1 3"/><rect x="${W - 52}" y="${y(last) - 10}" width="48" height="20" rx="4" fill="var(--strong)"/><text x="${W - 46}" y="${y(last) + 4}">${c2(last)}</text></g>` + when.map((w, i) => `<text x="${[0, (W - 52) / 2, W - 52][i]}" y="${H - 8}" text-anchor="${['start', 'middle', 'end'][i]}">${w}</text>`).join('') + '</svg>';
+}
+const draw = () => { book(); ticket(); list(); chart(); }, clock = () => { const t = 38460 + tick * 3; return `${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; };
+function pick(r) { const p = priceOf(r); if (type === 'market') { type = 'limit'; seg('type', type); } ui.write($('price'), c2(p)); $('pf').classList.remove('picked'); void $('pf').offsetWidth; $('pf').classList.add('picked'); err(); book(); ticket(); ui.say(`Price ${c2(p)}. ${$('hint').textContent}`); if (innerWidth <= 860) $('ticket').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+$('book').addEventListener('click', e => { const r = e.target.closest('.lv'); if (r) { rows.forEach(x => x.tabIndex = x === r ? 0 : -1); pick(r); } });
+$('book').addEventListener('keydown', e => { const r = e.target.closest('.lv'), see = rows.filter(x => x.offsetParent), i = see.indexOf(r), j = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: see.length - 1 }[e.key]; if (!r || j === undefined) return; e.preventDefault(); const t = see[Math.max(0, Math.min(see.length - 1, j))]; r.tabIndex = -1; t.tabIndex = 0; t.focus(); });
+const hold = v => { over = v; put($('still'), v && !closed && !cut ? 'Stands still' : ''); }; $('book').addEventListener('pointerenter', () => hold(true)); $('book').addEventListener('pointerleave', () => hold(false)); $('book').addEventListener('focusin', () => hold(true)); $('book').addEventListener('focusout', () => hold(false));
+function seg(k, v) { $(k).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === v)); }
+$('side').addEventListener('ui:change', e => { side = e.detail.value; err(); ticket(); }); $('type').addEventListener('ui:change', e => { type = e.detail.value; err(); ticket(); book(); }); $('span').addEventListener('ui:change', e => { span = e.detail.value; chart(); }); $('tabs').addEventListener('ui:change', e => { $('grid').dataset.tab = e.detail.value; chart(); });
+$('price').oninput = () => { err(); ticket(); book(); }; $('price').onchange = () => { const p = num($('price').value); if (p > 0) ui.write($('price'), c2(p)); }; $('qty').oninput = () => { err(); ticket(); }; $('quick').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { ui.write($('qty'), String(max(+b.dataset.p))); err(); ticket(); } };
+$('ticket').onsubmit = e => {
+  e.preventDefault(); if (cut) return; const bad = problem(); err(bad); if (bad) return $(bad.includes('price first') ? 'price' : 'qty').focus(); const n = num($('qty').value), p = type === 'limit' ? r2(lim()) : 0, x = closed ? { got: 0, left: n, cost: 0 } : match(n, p), k = buy() ? 1 : -1, word = buy() ? 'Bought' : 'Sold';
+  if (x.got) { cash -= k * x.cost + FEE; own += k * x.got; trades.unshift({ p: r2(x.cost / x.got), n: x.got, up: buy(), at: clock() }); }
+  if (x.left && (p || closed)) { const o = { id: ++id, side, price: p || (buy() ? askP(0) : bidP(0)), n, got: x.got, left: x.left }; orders.unshift(o); }
+  ui.settle($('go')); draw(); ui.toast(x.got === n ? `${word} ${n} at ${m(x.cost / n)}` : x.got ? `${word} ${x.got}. The other ${x.left} wait at ${m(p)}` : closed ? 'Order sent. It waits for the opening' : `Order sent. It waits at ${m(p)}`, { kind: x.got === n ? 'good' : 'info' });
+};
+$('orders').onclick = e => { const b = e.target.closest('[data-x]'); if (!b) return; const o = orders.find(x => x.id === +b.dataset.x); orders = orders.filter(x => x !== o); draw(); $('oh').focus(); ui.toast(`Cancelled: ${o.side} ${o.left} at ${m(o.price)}`); };
+setInterval(() => { if (closed || cut || document.hidden || window.hf?.paused || !orders) return; tick++; for (let i = 0; i < 3; i++) { const p = c2(rnd() < .5 ? askP(Math.floor(rnd() * DEEP)) : bidP(Math.floor(rnd() * DEEP))); size.set(p, 40 + Math.round(rnd() * 38) * 20); } if (tick % 5 === 0 && !over) { mid = r2(Math.min(24.84, Math.max(24.76, mid + (rnd() < .5 ? .01 : -.01)))); } if (tick % 2 === 0) { const up = rnd() < .5; trades.unshift({ p: up ? askP(0) : bidP(0), n: 5 * Math.ceil(rnd() * 40), up, at: clock() }); trades.length = Math.min(trades.length, 12); chart(); } book(); ticket(); }, 1400);
+function load(st) {
+  s = 11; size.clear(); tick = 0; mid = 24.8; cash = 2400; own = 120; id = 0; side = 'buy'; type = st === 'market-order' ? 'market' : 'limit'; closed = st === 'market-closed'; cut = st === 'no-connection'; trades = [[24.8, 60, 1], [24.79, 25, 0], [24.79, 140, 0], [24.8, 35, 1], [24.81, 80, 1], [24.8, 200, 0], [24.79, 15, 0]].map(([p, n, up], i) => ({ p, n, up, at: `10:40:${String(58 - i * 7).padStart(2, '0')}` }));
+  orders = st === 'order-waiting' || cut ? [{ id: ++id, side: 'buy', price: 24.76, n: 40, got: 0, left: 40 }] : st === 'partly-filled' ? [{ id: ++id, side: 'buy', price: 24.77, n: 90, got: 35, left: 55 }] : []; seg('side', side); seg('type', type); $('price').value = '24.77'; $('qty').value = '40'; err();
+  if (st === 'fills-at-once') $('price').value = '24.82'; $('msg').hidden = !closed && !cut; $('msg').className = 'ui-alert ui-alert--banner ui-alert--' + (cut ? 'bad' : 'info'); put($('mt'), cut ? 'No connection. The prices are from 10:41 and nothing can be sent. Orders that wait are still with the exchange.' : closed ? 'The market is closed. It opens tomorrow at 10 am, perhaps at quite another price.' : ''); put($('chg'), closed ? 'Closed' : 'Up 1.7% today'); draw();
+}
+addEventListener('resize', () => orders && chart()); document.addEventListener('ui:state', () => load(ui.state));
+</script>
+</body>
+</html>

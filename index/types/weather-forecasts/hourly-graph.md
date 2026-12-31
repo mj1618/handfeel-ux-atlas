@@ -3,7 +3,7 @@
 
 Temperature line, rain bars and wind arrows on one time line; point at an hour to read it.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who plan to the hour and read charts: sailing, farming, building, energy, sport.

@@ -3,7 +3,7 @@
 
 The parts of the photo are found already. Press one and change only that.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Most changes to one part, by anybody: a dark building under a bright sky, a pale sky.
@@ -86,4 +86,5 @@ The photo stays at the top while the settings scroll under it. Start again and S
 - [Select one thing in a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/select-one-thing-in-a-photo.md) in Image editors: Click a thing, scribble over it or name it. Its outline is found and only that part changes.
 - [Background remover](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/background-remover.md) in Image editors: One press cuts the product out. Brush what went wrong, then choose a new background.
 - Alternative to [Lens blur with a focus point](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour/lens-blur.md): Press what should be sharp. Everything nearer or further away gets soft.
+- Alternative to [Colour mixer: change one colour only (HSL)](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour/change-one-colour-only.md): Choose a colour, or press it in the photo. Three sliders change it wherever it is.
 - Alternative to [Best faces in a group photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/merge-photos/best-faces.md) in Merging several photos into one: Press a face in the group photo and choose a better one from the other shots.

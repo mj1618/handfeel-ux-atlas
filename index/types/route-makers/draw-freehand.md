@@ -3,7 +3,7 @@
 
 Draw a rough line with a finger or the mouse. It moves on to the nearest roads and paths.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones, short walks and runs, and people who know roughly where they want to go.

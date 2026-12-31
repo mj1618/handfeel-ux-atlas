@@ -3,7 +3,7 @@
 
 Somebody writes the query once. Everybody else fills in two fields and gets the rows.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support and finance teams who look up the same thing for another customer every day.
@@ -71,3 +71,4 @@ Fields under each other, rows as a table that scrolls sideways or as cards when 
 - [Step-by-step query builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/step-by-step-query-builder.md) in Report builders: Stack steps such as keep, summarise and sort; each one shows how many rows are left.
 - [Natural-language report builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/ask-and-check.md) in Report builders: Ask in your own words; next to the answer you see how each word was understood.
 - Alternative to [Query history and saved queries](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers/past-and-saved-queries.md) in Database browsers: Every run is listed by day with time and rows. Press one to open it in a tab, or save and share it.
+- Alternative to [Panel with all queries of an app](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/all-queries-of-an-app.md): Every data call of an app in one list: when it runs, what uses it, and a test run beside the screen.

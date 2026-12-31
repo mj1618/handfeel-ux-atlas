@@ -3,7 +3,7 @@
 
 Every service gets a grade from A to D. The row says what to do next to raise it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: More than about 15 services, and an agreed idea of what "good" means
@@ -80,3 +80,4 @@ Grade, name, team and the next step under each other. The count is left out.
 - [Service catalogue table](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues/service-catalogue-table.md): One row per service: what it does, the team that owns it, who is on duty and its documents.
 - [Security weak spots](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md): See the known weak spots in your software and fix the most dangerous first.
 - [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md): Show how full, how far or how healthy something is against a limit or a goal.
+- Alternative to [Business capability map](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues/what-the-business-can-do.md): Boxes in boxes for all a business must be able to do, coloured by the state of the software behind.

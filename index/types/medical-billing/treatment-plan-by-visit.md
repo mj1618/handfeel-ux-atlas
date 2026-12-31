@@ -3,7 +3,7 @@
 
 Each visit with its fee, the insurer’s part and yours. Tick what you want, then sign.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dentists, eye clinics, therapy and vets: several visits, a choice of ways, and a part to pay.

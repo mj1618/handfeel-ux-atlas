@@ -3,7 +3,7 @@
 
 One bar per step, shorter each time, with the number lost written between them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-ups, trials, checkouts, applications and sales stages: three to seven steps in a fixed order.
@@ -99,4 +99,4 @@ Bars lie down, one below the other: name on the left, share and count on the rig
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
 - Alternative to [User flow diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-paths/user-flow-diagram.md) in Customer paths and attribution: Bands as wide as the number of visits run from page to page; press a page to follow it.
 - Alternative to [Funnel drop-off list](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/funnel-drop-off-list.md): Pick a step to list the people who stopped there, with the last thing they did.
-- Alternative to [Sankey diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/sankey-diagram.md) in Radar, Sankey, Venn, diverging and state charts: Bands as wide as their amounts run from start to end; press a name to follow it.
+- Alternative to [Sankey diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/sankey-diagram.md) in Radar, Sankey, Venn, diverging, state and process charts: Bands as wide as their amounts run from start to end; press a name to follow it.

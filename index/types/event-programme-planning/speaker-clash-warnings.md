@@ -3,7 +3,7 @@
 
 A list of what cannot work, such as a speaker in two rooms. Each comes with moves that solve it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The last check before publishing, and late changes: somebody arrives later, a room is lost.

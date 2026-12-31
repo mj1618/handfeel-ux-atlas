@@ -79,4 +79,4 @@ The scales lie below each other and lines run downwards, so names fit and a fing
 
 - [Parallel coordinates coloured by group](https://mj1618.github.io/handfeel-ux-atlas/index/types/multivariate-charts/parallel-by-group.md): One thick line per group over all measures, with a band for the middle half of its members.
 - [Scatter plot matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/multivariate-charts/scatter-plot-matrix.md): A small scatter plot for every pair of measures; a box in one lights up the same dots in all.
-- [Radar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/radar-chart.md) in Radar, Sankey, Venn, diverging and state charts: Scores in five to eight subjects make one round outline; lay two or three over each other.
+- [Radar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/radar-chart.md) in Radar, Sankey, Venn, diverging, state and process charts: Scores in five to eight subjects make one round outline; lay two or three over each other.

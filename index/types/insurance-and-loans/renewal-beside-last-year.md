@@ -3,7 +3,7 @@
 
 Last year’s price and cover beside the new ones. Only what changed is shown, each with its reason.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any insurance or yearly contract that runs on: car, home, pet, health, travel.

@@ -1,9 +1,9 @@
 {
   "id": "expiring-and-blocked-stock",
-  "name": "Expiring and blocked stock",
+  "name": "Expiring, blocked and wasted stock",
   "section": "commerce-admin",
-  "job": "Find goods that run out of date or must not be used yet, and decide what happens to them.",
-  "summary": "Expiry list, markdowns, date checks, stock on hold, a quarantine area, blocking a batch and tracing a lot.",
+  "job": "Find goods that run out of date or must not be used, decide what happens to them, and note what is thrown away.",
+  "summary": "Expiry list, markdowns, date checks, waste log, stock on hold, quarantine area, blocking a batch, tracing a lot.",
   "usefulness": 26,
   "aka": [
     "expiry dashboard",
@@ -25,7 +25,17 @@
     "lot tracking",
     "batch trace",
     "product recall",
-    "where used"
+    "where used",
+    "waste log",
+    "food waste log",
+    "waste tracking",
+    "waste sheet",
+    "spoilage log",
+    "wastage record",
+    "write-off entry",
+    "scrap order",
+    "shrinkage log",
+    "bin log"
   ],
   "tags": [
     "inventory",
@@ -33,7 +43,11 @@
     "food",
     "quality",
     "waste",
-    "recall"
+    "recall",
+    "waste log",
+    "kitchen",
+    "scale",
+    "reasons"
   ],
   "decide": [
     {
@@ -70,6 +84,11 @@
       "if": "A bad lot may have gone into other products, and buyers must be told",
       "use": "where-a-lot-went",
       "because": "It follows the lot both ways and ends in a list to call."
+    },
+    {
+      "if": "Things go in the bin every day and nobody knows how much, or why",
+      "use": "log-what-is-thrown-away",
+      "because": "Three presses at the bin beat a perfect form that nobody fills in."
     }
   ],
   "compare": {
@@ -129,6 +148,13 @@
         "A lot number",
         "Good, steps as a list",
         "High: lots noted at each step"
+      ],
+      "log-what-is-thrown-away": [
+        "What is thrown away, why?",
+        "Whoever stands at the bin",
+        "A product in the hand",
+        "Very good, big buttons",
+        "Low, medium with a scale"
       ]
     }
   },
@@ -152,7 +178,8 @@
     "A forecast shown as a fact, or a made-up one for a new product.",
     "Only the date, no days left. People then count on their fingers.",
     "Marking down without printing or changing the shelf label.",
-    "Telling only those who bought the jar, not those who bought the dish made with it."
+    "Telling only those who bought the jar, not those who bought the dish made with it.",
+    "A waste form with ten fields. Item, amount and reason are enough, the rest is known already."
   ],
   "usedIn": [
     "logistics-screen",
@@ -165,7 +192,9 @@
     "discounts",
     "approvals",
     "production-orders",
-    "inspections"
+    "inspections",
+    "stock-dashboards",
+    "dish-costs-and-allergens"
   ],
   "sources": [
     {
@@ -237,6 +266,30 @@
       "product": "Odoo Inventory",
       "publisher": "Odoo",
       "howUsed": "Lots on receipts and deliveries as the ground for a traceability report.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Scrap inventory",
+      "url": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/scrap_inventory.html",
+      "publisher": "Odoo",
+      "howUsed": "Product, amount and place, and the stock goes down with it.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Solutions",
+      "url": "https://www.winnowsolutions.com/solutions",
+      "publisher": "Winnow",
+      "howUsed": "Waste noted on a tablet at the bin, in kitchens of three sizes, with or without scale and camera.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Tools for Preventing and Diverting Wasted Food",
+      "url": "https://www.epa.gov/sustainable-management-food/tools-preventing-and-diverting-wasted-food",
+      "publisher": "US EPA",
+      "howUsed": "Paper logs that ask for quantity and reason.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -940,6 +993,122 @@
         "not-found"
       ],
       "height": 820,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "logistics"
+      ]
+    },
+    {
+      "id": "log-what-is-thrown-away",
+      "name": "Waste log: item, amount, why",
+      "usefulness": 26,
+      "idea": "At the bin: press the product, weigh or count it, press the reason. Today’s cost stands beside it.",
+      "bestFor": "Food shops, kitchens, bakeries and canteens that want to know what they throw away, and why",
+      "avoidWhen": "Losses are rare or found when counting stock: book them there",
+      "tradeoffs": {
+        "gains": [
+          "Three presses, large enough for wet hands and gloves",
+          "The cost shows at once, so it matters to the person at the bin",
+          "Stock is right again without a second entry"
+        ],
+        "costs": [
+          "Needs a screen near the bin, and a scale for loose food",
+          "Only works if everybody does it, every time",
+          "Reasons are what people press, not always what happened"
+        ]
+      },
+      "seenIn": [
+        "Winnow (tablet at the bin, with or without scale and camera)",
+        "Odoo (scrap order: product, amount, place)",
+        "EPA paper waste logs (amount and reason)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title and a field to find or scan a product",
+          "Twelve large tiles, what is thrown away most first. Each says Weigh or Count",
+          "Beside them today: the cost in large figures, the main reason, last week’s same day, and every entry with time, reason and cost",
+          "After a tile is pressed this side shows: name and stock, a large amount with minus and plus, its cost, five reasons as large buttons"
+        ],
+        "flow": [
+          "Press the product. Loose food takes its weight from the scale, packs start at 1",
+          "Correct the amount with plus and minus, or press it and type",
+          "Press the reason: this saves",
+          "The tiles are ready for the next one, the total has gone up, a message offers Undo"
+        ],
+        "behaviour": [
+          "The reason is the last press and saves. There is no Save button",
+          "Tiles are at least 92 px high, reasons and plus and minus at least 60 px",
+          "Tiles are sorted by how often something was thrown away in the last 4 weeks. They do not change places during a day",
+          "Cost is what you paid, not the selling price",
+          "The amount goes off the stock at once, from the batch that runs out first",
+          "More than the stock says: a warning, not a wall. Saving sets the stock to 0",
+          "For half a second after a change of view no press counts, so that a double press chooses nothing",
+          "Enter in the field opens the first product found. A scanner does the same"
+        ],
+        "states": [
+          "Default: six entries so far",
+          "counting: 3 packs of milk",
+          "weighing: 0.64 kg from the scale",
+          "no-scale: the scale does not answer, type the weight",
+          "more-than-in-stock: 8 thrown away, 6 in stock",
+          "nothing-yet: the first entry of the day"
+        ],
+        "keyboard": [
+          "Type in the field and Enter: open the product",
+          "Tab: amount, plus, reasons. Enter on a reason: saves",
+          "Escape: back to the tiles"
+        ],
+        "phone": "Two tiles in a row. The entry takes the whole screen with a Cancel button, today stands below the tiles.",
+        "a11y": [
+          "After choosing, the focus goes to the name; after saving, back to the tile",
+          "Buttons without an amount are marked as not available and lead to the amount",
+          "Warnings and the saved message are read out"
+        ],
+        "copy": [
+          "“Why? One press saves it”",
+          "“Made too much”, not “overproduction”",
+          "“Thrown away today $34.51”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Its natural place: on the wall at the bin, always on"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Scan, amount, reason, one screen each"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Two loaves, made too much”"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "A sheet at the bin with columns for time, item, amount and reason"
+        }
+      ],
+      "alternatives": [
+        "stock-dashboards/thrown-away-and-why",
+        "expiring-and-blocked-stock/date-check-round",
+        "stock-control",
+        "dish-costs-and-allergens"
+      ],
+      "states": [
+        "default",
+        "counting",
+        "weighing",
+        "no-scale",
+        "more-than-in-stock",
+        "nothing-yet"
+      ],
+      "height": 760,
       "width": "full",
       "apps": [
         "commerce",

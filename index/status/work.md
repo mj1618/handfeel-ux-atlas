@@ -354,7 +354,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Questions and documents for approval on a build `rfi-log` | screen | 19 | built | `approvals` | 1 of 2 | Who must answer what by when, with drawings |
 | Support plan card `support-plan-card` | component | 19 | reviewed | `health-record-pages` | 1 of 2 | One goal of a plan with steps and who helps |
 | Who brings what `bring-list` | component | 18 | mapped |  | 0 of 2 | People claim things to bring |
-| Crew call sheet `crew-call-sheet` | screen | 18 | mapped |  | 0 of 2 | Who works where, from when, and who to call |
+| Crew call sheet `crew-call-sheet` | screen | 18 | built | `event-programme-planning` | 1 of 3 | Who works where, from when, and who to call |
 | Economic calendar `economic-calendar` | component | 18 | mapped |  | 0 of 2 | Figures due today with forecast, last and real value |
 | Free slots at a lower price `free-slots-at-a-lower-price` | flow | 18 | mapped |  | 0 of 0 | Fill empty hours with last-minute prices |
 | Function room diary `function-diary` | screen | 18 | mapped |  | 0 of 2 | Event rooms by hour, held or firm |

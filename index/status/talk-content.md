@@ -650,9 +650,9 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Comments flying over the video `bullet-comments` | component | 18 | mapped |  | 0 of 2 | Reactions of others pass over the picture at that moment |
 | Classroom tools on a screen `classroom-tools` | component | 18 | built | `classroom-tools` | 5 of 5 | Timer, noise meter, name picker and groups |
 | Comic reader `comic-reader` | screen | 18 | built | `book-and-comic-readers` | 4 of 5 | Read panel by panel or in one strip |
-| Applies to these places note `content-notice-region` | element | 18 | mapped |  | 0 of 0 | Say for which region a text holds |
+| Applies to these places note `content-notice-region` | element | 18 | built | `article-parts` | 1 of 1 | Say for which region a text holds |
 | Copies of my work found `copies-found-alert` | screen | 18 | built | `stolen-content-and-likeness` | 4 of 4 | Shows where a likely copy of a picture or text turned up, beside the original, and what to do |
-| Study notes layout `cornell-notes` | layout | 18 | mapped |  | 0 of 0 | Cues at the side, notes, summary below |
+| Study notes layout `cornell-notes` | layout | 18 | built | `notes-apps` | 1 of 1 | Cues at the side, notes, summary below |
 | Crowd control for comments `crowd-control` | component | 18 | mapped |  | 0 of 2 | Folds away or holds comments from people who are not yet trusted in a community |
 | Custom emoji manager `custom-emoji-manager` | screen | 18 | mapped |  | 0 of 2 | Upload, name and remove a group's own small pictures, with places left |
 | Match screen and first line `dating-match` | component | 18 | built | `dating-apps` | 3 of 3 | Celebrate a mutual yes and start the talk |
@@ -661,7 +661,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Fan vote `fan-vote` | flow | 18 | built | `polls` | 1 of 1 | Pick one, share |
 | Interpreter on demand `interpreter-on-demand` | screen | 18 | mapped |  | 0 of 2 | Bring a human interpreter into a call within a minute |
 | Large attachment as a link `large-attachment-link` | component | 18 | mapped |  | 0 of 3 | A file too big for mail goes up to the cloud and a link is sent, with rights set |
-| Technical details of a media file `media-information` | component | 18 | mapped |  | 0 of 3 | Shows codec, size, frame rate, sound tracks and live dropped frames |
+| Technical details of a media file `media-information` | component | 18 | built | `media-players` | 1 of 3 | Shows codec, size, frame rate, sound tracks and live dropped frames |
 | Bring posts and followers over `move-from-other-network` | flow | 18 | mapped |  | 0 of 3 | Change network without starting from nothing |
 | Name pronunciation `name-pronunciation-recording` | component | 18 | mapped |  | 0 of 3 | Hear or record how a person says their own name |
 | People nearby `people-nearby` | screen | 18 | built | `dating-apps` | 2 of 4 | See who is around and open to contact |

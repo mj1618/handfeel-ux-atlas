@@ -3,7 +3,7 @@
  "name": "Browser developer tools",
  "section": "files-content",
  "job": "See what a web page does while it runs, stop it, and find out what is broken or slow.",
- "summary": "Element inspector, console, network waterfall, debugger, time travel, device toolbar and a toolbar on the page.",
+ "summary": "Element inspector, component tree, console, network, debugger, time travel, device toolbar, toolbar on the page.",
  "usefulness": 31,
  "aka": [
   "devtools",
@@ -27,13 +27,25 @@
   "throttling",
   "debug bar",
   "dev overlay",
-  "preview toolbar"
+  "preview toolbar",
+  "component tree",
+  "component inspector",
+  "component tree inspector",
+  "React DevTools",
+  "Vue DevTools",
+  "live visual tree",
+  "visual tree viewer",
+  "props and state",
+  "state inspector",
+  "looking glass"
  ],
  "tags": [
   "developers",
   "debugging",
   "web",
-  "performance"
+  "performance",
+  "components",
+  "state"
  ],
  "decide": [
   {
@@ -70,6 +82,11 @@
    "if": "The whole team checks test versions, not only developers",
    "use": "developer-toolbar",
    "because": "Figures and comments are on the page itself."
+  },
+  {
+   "if": "A part of the app shows the wrong value or state",
+   "use": "tree-of-the-app-parts",
+   "because": "You see what it was given and what it holds, and can try another value. Not tested yet."
   }
  ],
  "compare": {
@@ -129,6 +146,13 @@
     "Yes",
     "The whole team",
     "Folded pill"
+   ],
+   "tree-of-the-app-parts": [
+    "Which part holds which value",
+    "A part of the app",
+    "Yes",
+    "Developers",
+    "Page above, tree below"
    ]
   }
  },
@@ -138,7 +162,8 @@
   "More columns in the request table",
   "Conditional breakpoints and breakpoints that only write a message",
   "Frames drawn as real devices, zoom levels",
-  "Toolbar at the side edge instead of the bottom"
+  "Toolbar at the side edge instead of the bottom",
+  "Values beside the tree, or below it"
  ],
  "pitfalls": [
   "Everything equally loud. The error, the failed call and the changed value need colour, nothing else does",
@@ -146,7 +171,8 @@
   "Letting typed code or a stopped program run into real orders. Say which data the page works with",
   "A developer toolbar that reaches the live site and shows queries to strangers",
   "Drawing the field again at each key, which breaks undo and moves the cursor",
-  "Claiming that a small window is a phone test"
+  "Claiming that a small window is a phone test",
+  "Changes in the inspector that look saved. Say that they are gone after loading the page again"
  ],
  "usedIn": [
   "browser-ide",
@@ -221,6 +247,30 @@
    "url": "https://symfony.com/doc/current/profiler.html",
    "publisher": "Symfony",
    "howUsed": "Bar with figures at the bottom of the page, each opens its details",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "React Developer Tools",
+   "url": "https://react.dev/learn/react-developer-tools",
+   "publisher": "React",
+   "howUsed": "Inspecting components, editing props and state. Basis for tree-of-the-app-parts.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Features",
+   "url": "https://devtools.vuejs.org/getting-started/features",
+   "publisher": "Vue DevTools",
+   "howUsed": "Component tree with state to edit, scrolling to the part, picking on the page. Checked for tree-of-the-app-parts.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "XAML runtime design tools",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/ui/xaml-runtime-design-tools",
+   "publisher": "Microsoft",
+   "howUsed": "Tree of the running app, picking in the app, changes that are not saved to the code. Checked for tree-of-the-app-parts.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -331,6 +381,14 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "rulers-and-guides/measure-any-gap-on-screen",
+     "as": "alternative"
+    },
+    {
+     "ref": "browser-dev-tools/tree-of-the-app-parts",
+     "as": "alternative"
+    },
     {
      "ref": "automated-tests/code-recorder",
      "as": "alternative"
@@ -693,6 +751,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "media-players/technical-details-while-playing",
+     "as": "alternative"
+    },
+    {
      "ref": "performance-profiling/performance-recording",
      "as": "alternative"
     },
@@ -816,7 +878,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "browser-dev-tools/tree-of-the-app-parts",
+     "as": "alternative"
+    }
+   ],
    "path": "web/files-content/browser-dev-tools/debugger-with-breakpoints.html",
    "preview": "web/files-content/browser-dev-tools/previews/debugger-with-breakpoints.jpg",
    "previewSize": [
@@ -946,6 +1013,114 @@
    "previewPhone": "web/files-content/browser-dev-tools/previews/developer-toolbar-phone.jpg"
   },
   {
+   "id": "tree-of-the-app-parts",
+   "name": "Component tree with values",
+   "usefulness": 25,
+   "idea": "The parts the app is built from as a tree, with the values each one holds, to change and try.",
+   "bestFor": "Apps built from components, when a part shows the wrong thing",
+   "avoidWhen": "The colour or gap is wrong: the element inspector finds the style rule",
+   "tradeoffs": {
+    "gains": [
+     "Shows what a part was given and what it holds itself",
+     "Rare states can be tried in seconds, without code"
+    ],
+    "costs": [
+     "Only for apps built with a framework that tells",
+     "Names are missing in the live version"
+    ]
+   },
+   "seenIn": [
+    "React Developer Tools (Components)",
+    "Vue DevTools (Components)",
+    "Visual Studio (Live Visual Tree and Live Property Explorer)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Left: the running page, with a frame and the name on the chosen part",
+     "Bar: Pick on the page, Put back (after a change), switch Sizes",
+     "Tree with search. Parts of a list say which one: “BasketItem Bread knife…”",
+     "Values of the chosen part: link to the part around it, name, file and line, “Own values (state)”, “Given by BasketPage (props)”"
+    ],
+    "flow": [
+     "Press Pick on the page, then the wrong part. The tree opens down to it",
+     "Read: is the value wrong already when it comes in, or is it the own value?",
+     "Change a value. The page follows at every key, and the parts that were drawn again flash",
+     "Put back, or load the page again: everything is as before"
+    ],
+    "behaviour": [
+     "Pointing at a row in the tree frames that part on the page",
+     "Text stands in quotes, numbers and true or false do not. Lists say how many they hold",
+     "Values worked out from others can be read, not changed",
+     "A wrong entry says what is needed, and the page keeps the last good value",
+     "Changed values say “changed”, and their part has a dot in the tree",
+     "Nothing is written into the code",
+     "Sizes shows width and height of the part and the distance to the edges of the part around it",
+     "Search leaves the hits and the way down to them"
+    ],
+    "states": [
+     "default: one part chosen",
+     "value-changed: quantity and sale price tried",
+     "sizes: measures around the summary",
+     "part-found: search for “button”",
+     "no-names: the live version without names"
+    ],
+    "keyboard": [
+     "Up, Down: row before, next row",
+     "Right, Left: open, close, or go in and out",
+     "Enter: to the first value. Up and Down in a number: one more, one less",
+     "Escape: stops picking"
+    ],
+    "phone": "Page above, tree and values in one column below. A tap in the tree goes on to the values.",
+    "a11y": [
+     "Tree with levels, open and closed are said",
+     "Each value is a field with its name as label",
+     "How many parts were drawn again is read out"
+    ],
+    "copy": [
+     "“Own values” and “Given by…” with the terms state and props behind them",
+     "“Only on this screen. Loading the page again brings the old values back.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Watch on the phone, inspect on the computer beside it"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Page above, tree and values side by side below"
+    }
+   ],
+   "alternatives": [
+    "element-inspector",
+    "debugger-with-breakpoints",
+    "time-travel-debugger"
+   ],
+   "states": [
+    "default",
+    "value-changed",
+    "sizes",
+    "part-found",
+    "no-names"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/browser-dev-tools/tree-of-the-app-parts.html",
+   "preview": "web/files-content/browser-dev-tools/previews/tree-of-the-app-parts.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/files-content/browser-dev-tools/previews/tree-of-the-app-parts-phone.jpg"
+  },
+  {
    "id": "time-travel-debugger",
    "name": "Time-travel debugger",
    "usefulness": 24,
@@ -1040,7 +1215,16 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "browser-dev-tools/tree-of-the-app-parts",
+     "as": "alternative"
+    },
+    {
+     "ref": "automated-tests/step-through-a-failed-test",
+     "as": "alternative"
+    }
+   ],
    "path": "web/files-content/browser-dev-tools/time-travel-debugger.html",
    "preview": "web/files-content/browser-dev-tools/previews/time-travel-debugger.jpg",
    "previewSize": [
@@ -1052,6 +1236,7 @@
  ],
  "created": "2026-12-31",
  "linkedFrom": [
+  "rulers-and-guides",
   "automated-tests",
   "performance-profiling"
  ],

@@ -83,6 +83,6 @@ The chart is 280 px high. Values stand only on the wide parts and the dips; a fi
 
 - [Line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/single-line.md): One line over time. Point at it, or use the arrow keys, to read a value.
 - [Stock history with running balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/stock-history.md) in Stock and receiving: Every change of one product in a list, with who, why and the count after it.
-- [State timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/state-timeline.md) in Radar, Sankey, Venn, diverging and state charts: One row per system, with coloured bars as long as each state lasted.
+- [State timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/state-timeline.md) in Radar, Sankey, Venn, diverging, state and process charts: One row per system, with coloured bars as long as each state lasted.
 - [Annotated line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/with-what-happened.md): Notes above the line mark what happened; press one to compare before and after.
 - Alternative to [Price chart with periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/price-with-periods.md): The price and its gain stand on top; period buttons change them, and a drag measures between two days.

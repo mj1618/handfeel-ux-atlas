@@ -3,7 +3,7 @@
 
 Press lined, squared, planner or music paper and it changes under your writing at once.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Notes with a pen on a tablet: lessons, sketches, plans, music
@@ -86,3 +86,4 @@ The papers come up as a sheet over the lower part, five in a row, and the top of
 - [Pen and brush tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md): Draw an exact outline or a painted stroke, with the pen or brush that suits it.
 - [Visible grid with snapping](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/visible-grid.md) in Canvas, whiteboard and drawing editors: Squares, dots, columns or isometric lines behind the work, and things jump onto them.
 - Alternative to [Handwriting to text](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/handwriting-to-text.md): A handwritten page becomes typed text, beside it or in its place, with unsure words marked.
+- Alternative to [Cornell notes: questions, notes, summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/cues-notes-and-summary.md): Notes on the right, questions on the left, a summary below. Cover the notes and answer.

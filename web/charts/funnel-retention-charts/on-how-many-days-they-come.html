@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stickiness chart: on how many days people come back</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); }
+  .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 380px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } .tools .ui-segment button { white-space: nowrap; }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .numbers .ui-table :is(th, td) { white-space: nowrap; } .numbers tbody th { font-weight: var(--fw-regular); text-align: left; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head > div:first-child { flex-basis: 100%; } }
+
+  /* this option */
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } .bar .ui-segment button { white-space: nowrap; }
+  .plot { position: relative; height: 340px; border-radius: var(--r-sm); touch-action: pan-y; } .plot[hidden] { display: none; } .plot > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .b { fill: color-mix(in oklab, var(--c1) 55%, var(--surface)); } .b.is-most { fill: var(--c1); } .b.is-none { fill: var(--wash-3); } .b.is-on { stroke: var(--text); stroke-width: 2.5; } .was { stroke: var(--text); stroke-width: 2; } .fig { fill: var(--text); font: var(--fw-strong) 14px var(--font-ui); font-variant-numeric: tabular-nums; } .sub { fill: var(--text-muted); font: 12px var(--font-ui); font-variant-numeric: tabular-nums; } .cross { stroke: var(--text); }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3) var(--sp-5); margin: 0; padding-top: var(--sp-3); border-top: 1px solid var(--line); } .three dt { color: var(--text-muted); font-size: var(--fs-13); } .three dd { margin: 2px 0 0; font-weight: var(--fw-strong); font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .three dd small { display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .key { display: flex; align-items: center; gap: var(--sp-2); margin: 0; color: var(--text-muted); font-size: var(--fs-13); } .key i { width: 16px; height: 2px; background: var(--text); }
+  .who { border-top: 1px solid var(--line-press); padding-top: var(--sp-4); } .who[hidden] { display: none; } .who__h { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: start; gap: var(--sp-2) var(--sp-3); } .who h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .who p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); } .who ul { margin-top: var(--sp-2); }
+  .days { display: flex; gap: 3px; } .days i { width: 12px; height: 12px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--line-press); } .days i.is-in { background: var(--c1); box-shadow: none; }
+  @media (max-width: 640px) { .tools, .tools .ui-segment, .bar .ui-segment { width: 100%; } .tools .ui-segment button, .bar .ui-segment button { flex: 1; padding-inline: 4px; } .who__h { grid-template-columns: minmax(0, 1fr) auto; } #save { grid-row: 2; justify-self: start; } .plot { height: 300px; } .fig { font-size: 13px; } .days { gap: 2px; } .days i { width: 9px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <section class="card" aria-labelledby="t">
+    <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div>
+      <div class="tools"><span class="ui-segment" id="view" role="group" aria-label="Show as"><button type="button" data-value="days" aria-pressed="true">Days</button><button type="button" data-value="time" aria-pressed="false">Over time</button><button type="button" data-value="table" aria-pressed="false">Table</button></span></div></header>
+    <div class="bar"><span class="ui-segment" id="span" role="group" aria-label="Count days in"><button type="button" data-value="7" aria-pressed="true">A week</button><button type="button" data-value="28" aria-pressed="false">Four weeks</button></span><p class="key" id="key"><i></i><span>Twelve weeks before</span></p></div>
+    <div class="plot" id="plot" role="slider" tabindex="0"><svg aria-hidden="true"></svg></div>
+    <div class="numbers" id="numbers" hidden></div>
+    <section class="who" id="who" aria-live="polite" hidden></section>
+    <dl class="three" id="three"></dl>
+    <p class="foot" id="foot"></p>
+  </section>
+</main>
+
+<script>
+  /* A project planner with a 14-day free trial. One record per trial, 1 December 2025 to 28 December 2026.
+     Made by rule, and the same in every option of this type, so all of them add up to the same numbers. */
+  const MON = ui.date.MONTHS, DAY0 = ui.date.fromIso('2025-12-01'), TODAY = 392, WINDOW = 14;
+  const dateOf = (d) => ui.date.addDays(DAY0, d), dayNo = (y, m, d) => Math.round((Date.UTC(y, m, d) - Date.UTC(2025, 11, 1)) / 864e5);
+  const STEPS = ['Started a trial', 'Created a project', 'Invited a teammate', 'Added a card', 'Paid the first month'];
+  const SOURCES = ['Search', 'Social ads', 'Referral', 'Partner', 'Webinar'], SIZES = ['Just me', '2 to 10 people', '11 to 50 people', 'More than 50'], DEVICES = ['Computer', 'Phone', 'Tablet'];
+  const PRICE = [12, 49, 159, 420];
+  const PEOPLE = (() => {
+    let seed = 41; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const pick = (p) => { let r = rnd(); return Math.max(0, p.findIndex((v) => (r -= v) < 0)); }, out = [];
+    const perDay = [31, 34, 36, 37, 38, 39, 36, 37, 39, 40, 41, 41, 33], NOV = dayNo(2026, 10, 2), JUL = dayNo(2026, 6, 1);
+    for (let d = 0; d <= TODAY; d++) {
+      const day = dateOf(d), month = (day.getFullYear() - 2025) * 12 + day.getMonth() - 11, week = [.62, 1.25, 1.22, 1.15, 1.06, .96, .66][day.getDay()], n = Math.round(perDay[month] * week * (.88 + rnd() * .24));
+      for (let k = 0; k < n; k++) {
+        const source = pick([.385, .3, .19, .112, .013]), size = pick([.33, .45, .17, .05]), device = pick([.7, .25, .05]), broken = d >= NOV && device === 1;
+        const p = { id: out.length, d, month, source, size, device, at: [0, null, null, null, null], stay: 0 };
+        /* What makes somebody go on. Since 2 November the invitation screen gives trouble on phones. */
+        if (rnd() < [.84, .6, .74][device] - (source === 1 ? .07 : 0) + (size === 0 ? -.04 : .02)) p.at[1] = Math.floor(rnd() ** 3 * 6);
+        if (p.at[1] !== null && rnd() < ([.4, .78, .84, .82][size] - (source === 1 ? .05 : 0)) * (broken ? .42 : 1)) p.at[2] = Math.min(13, p.at[1] + Math.floor(rnd() ** 2 * 9));
+        const keen = [.46, .3, .58, .55, .5][source];
+        if (p.at[1] !== null && rnd() < (p.at[2] !== null ? keen : size === 0 ? .15 : .04)) p.at[3] = Math.min(14, (p.at[2] ?? p.at[1]) + 1 + Math.floor(rnd() * (14 - (p.at[2] ?? p.at[1]))));
+        if (p.at[3] !== null && rnd() < .89) p.at[4] = 14;
+        /* How many months they go on paying after the first one. */
+        const lose = [1.55, 1, .55, .35][size] * [1, 1.45, .7, .75, 1][source] * (d + 14 >= JUL ? .7 : 1);
+        while (p.stay < 24 && rnd() >= Math.min(.9, [.17, .115, .08, .055, .035][Math.min(4, p.stay)] * lose)) p.stay++;
+        p.seen = rnd(); p.how = rnd(); p.who = rnd(); out.push(p);
+      }
+    }
+    return out;
+  })();
+  /* How far somebody got, in this order, within 14 days and up to today. With skipping, any later step counts for the ones before it. */
+  const reach = (p, skip) => { let r = 0; for (let s = 1; s < 5; s++) { const did = p.at[s] !== null && p.d + p.at[s] <= TODAY; if (did && (skip || r === s - 1)) r = s; } return r; };
+  const running = (p) => p.d + WINDOW > TODAY;
+  const counts = (list, skip) => { const n = [0, 0, 0, 0, 0]; for (const p of list) for (let s = reach(p, skip); s >= 0; s--) n[s]++; return n; };
+  const VISITS = (m) => Math.round(PEOPLE.filter((p) => p.month === m).length * (19.4 + (m * 7 % 5) * .4)) + m; // people on the website that month
+
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const num = (n) => Math.round(n).toLocaleString('en-AU'), pct = (a, b) => (b ? Math.round(100 * a / b) : 0), share = (a, b) => (a && a / b < .005 ? 'under 1%' : `${pct(a, b)}%`);
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), shortDay = (d) => `${dateOf(d).getDate()} ${MON[dateOf(d).getMonth()].slice(0, 3)}`;
+  /* Customers of 2026 by the month of their first payment. Month 1 is the calendar month after it. A figure counts who was still paying when that month ended. */
+  const NOW_M = 11, CUSTOMERS = PEOPLE.filter((p) => p.at[4] !== null && p.d + WINDOW <= TODAY).map((p) => { const d = dateOf(p.d + WINDOW); return { ...p, join: (d.getFullYear() - 2026) * 12 + d.getMonth() }; }).filter((p) => p.join >= 0);
+  /* Reading a point: mouse, finger and arrow keys all go through here. */
+  function reader(el, { count, at, read, page = 4, wants = () => true }) {
+    let i = null; const go = (v) => { if (v !== i) { i = v; read(i); } }, from = (e) => clamp(at(e.clientX - el.getBoundingClientRect().left), 0, count() - 1);
+    el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') go(from(e)); }); el.addEventListener('pointermove', (e) => { if (wants(e)) go(from(e)); });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(null); }); document.addEventListener('pointerdown', (e) => { if (i !== null && !e.composedPath().includes(el)) go(null); });
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) go(i ?? count() - 1); }); el.addEventListener('blur', () => go(null));
+    el.addEventListener('keydown', (e) => { const k = i ?? count() - 1, to = { ArrowLeft: k - 1, ArrowDown: k - 1, ArrowRight: k + 1, ArrowUp: k + 1, PageDown: k - page, PageUp: k + page, Home: 0, End: count() - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); go(clamp(to, 0, count() - 1)); } else if (e.key === 'Escape' && i !== null) { e.preventDefault(); go(null); } });
+    return { get i() { return i; }, go };
+  }
+  const path = (p) => (p.length ? `M${p.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}` : '');
+
+  /* On which days did each paying customer open the planner? 16 weeks up to Sunday 20 December: the last full week before the holidays. One habit per customer, made by rule. */
+  const LAST = dayNo(2026, 11, 20), SPAN = 112;
+  const mix = (a, b) => { let h = Math.imul(a + 7, 374761393) ^ Math.imul(b + 13, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const FIRST = 'Margaux,Teodor,Aroha,Lachlan,Simone,Vikram,Petra,Gus,Halina,Omar,Bronte,Keiko,Ruben,Sadie,Winnie,Ilya,Noemi'.split(','), NAMES = 'Oyelaran,Brandt,Ngata,Fairweather,Castellanos,Menon,Hruska,Pemberton,Zielinska,Haddad,Ashworth,Mori,van der Westhuizen'.split(',');
+  const USERS = CUSTOMERS.map((p) => { const from = p.d + 14 - (LAST - SPAN + 1), to = p.d + 14 + (p.stay + 1) * 30.4 - (LAST - SPAN + 1), r = mix(p.id, 1), team = p.size > 0, kind = r < (team ? .3 : .14) ? 0 : r < (team ? .62 : .46) ? 1 : r < (team ? .88 : .8) ? 2 : 3; let bits = '', on = [];
+    for (let d = 0; d < SPAN; d++) { const wd = d % 7, work = wd < 5, late = d / SPAN; on.push(d >= from && d <= to && mix(p.id, 100 + d) < [work ? .93 : .16, work ? .4 + .26 * late : .1, work ? .2 : .06, work ? .035 : .02][kind]); }
+    return { p, on, from, to, name: `${FIRST[Math.floor(mix(p.id, 2) * 17)]} ${NAMES[Math.floor(mix(p.id, 3) * 13)]}` }; });
+  const now = { view: 'days', span: 7, sel: null, ...{ 'bar-open': { sel: 5 }, 'four-weeks': { span: 28 }, 'over-time': { view: 'time' }, table: { view: 'table' } }[ui.state] };
+  const sum = (a) => a.reduce((t, v) => t + v, 0), came = (u, end, n) => { let k = 0; for (let d = end - n + 1; d <= end; d++) k += u.on[d]; return k; }, paying = (end, n) => USERS.filter((u) => u.from <= end - n + 1 && u.to >= end), some = (n) => `${num(n)} ${n === 1 ? 'customer' : 'customers'}`, days = (n) => `${n} ${n === 1 ? 'day' : 'days'}`;
+  /* How many came on 0, 1, 2 ... days of the stretch that ends on a day. */
+  const spread = (end, n) => { const g = paying(end, n), c = Array(n + 1).fill(0); g.forEach((u) => c[came(u, end, n)]++); return { c, n: g.length, g }; };
+  /* Average day against the whole week or four weeks, for each week. */
+  const ratio = (end, n) => { const g = paying(end, n), any = g.filter((u) => came(u, end, n)).length; return sum(g.map((u) => came(u, end, n))) / n / any; };
+  const plot = $('#plot'), svg = $('svg', plot); let seen = null, geo, A, Z, R;
+  function count() { const n = now.span; A = spread(SPAN - 1, n); Z = spread(SPAN - 1 - 84, n); R = [...Array(12)].map((_, i) => ({ end: SPAN - 1 - (11 - i) * 7, v: ratio(SPAN - 1 - (11 - i) * 7, n) })); }
+  const label = (end) => { const d = ui.date.addDays(dateOf(LAST - SPAN + 1), end); return `${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}`; }, spanText = () => (now.span === 7 ? 'week' : 'four weeks');
+  function words() {
+    count(); const n = now.span, most = n === 7 ? 4 : 16, regular = sum(A.c.slice(most)), then = sum(Z.c.slice(most)), time = now.view === 'time';
+    $('#t').textContent = time ? `On an average day ${pct(R.at(-1).v, 1)}% of a ${n === 7 ? 'week’s' : 'month’s'} users come, ${R.at(-1).v > R[0].v + .005 ? 'up from' : R.at(-1).v < R[0].v - .005 ? 'down from' : 'as at'} ${pct(R[0].v, 1)}%` : `${pct(regular, A.n)}% of customers come on ${most} or more days of ${n === 7 ? 'a week' : 'four weeks'}`;
+    $('#sub').textContent = time ? `Users on an average day, as a share of everybody who came in the ${spanText()}. Each point is a ${spanText()} ending on a Sunday` : `On how many of the ${n} days up to ${label(SPAN - 1)} a paying customer opened the planner. ${some(A.n)}`;
+    $('#three').innerHTML = [['Regulars', regular, then, `${most} days or more`], ['Now and then', sum(A.c.slice(1, most)), sum(Z.c.slice(1, most)), `1 to ${most - 1} days`], ['Did not come', A.c[0], Z.c[0], 'pay, but were not here']].map(([t, a, b, s]) => `<div><dt>${t}</dt><dd>${pct(a, A.n)}%<small>${s}. Was ${pct(b, Z.n)}%</small></dd></div>`).join('');
+    $('#numbers').innerHTML = `<div class="ui-tablewrap ui-tablewrap--scroll" style="--max:420px" tabindex="0" role="region" aria-label="Customers by days, as a table"><table class="ui-table ui-table--compact ui-table--sticky"><thead><tr><th scope="col" class="is-pin">Days</th><th scope="col" class="is-num">Customers</th><th scope="col" class="is-num">Share</th><th scope="col" class="is-num">Before</th></tr></thead><tbody>${A.c.map((v, i) => `<tr><th scope="row" class="is-pin">${i}</th><td class="is-num">${num(v)}</td><td class="is-num">${share(v, A.n)}</td><td class="is-num">${share(Z.c[i], Z.n)}</td></tr>`).join('')}</tbody></table></div>`;
+    $('#foot').textContent = time ? 'Also called DAU over MAU, or DAU over WAU for a week. It says how often, not how many: watch the number of users beside it.' : 'A day counts once, however often somebody comes. Customers who joined or left within the period are not counted.';
+    $('#key').hidden = now.view !== 'days'; $('#key').style.display = now.view === 'days' ? '' : 'none'; 
+    const box = $('#who'), i = now.sel; box.hidden = i === null || now.view !== 'days'; if (i === null) return;
+    const list = A.g.filter((u) => came(u, SPAN - 1, n) === i); box.innerHTML = `<div class="who__h"><div><h2>${some(list.length)} came on ${days(i)}</h2><p>${i ? 'Filled squares are the days they came, Monday to Sunday.' : 'They pay and do not use it. Write to them before they cancel.'}</p></div>${list.length ? '<button class="ui-btn ui-btn--sm" type="button" id="save">Save as a list</button>' : ''}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" id="shut" aria-label="Close">${ui.icon('x', 'sm')}</button></div><ul class="ui-list ui-list--flush">${list.slice(0, 5).map((u) => `<li class="ui-list__row"><span class="ui-two"><span>${ui.escape(u.name)}</span><small>${SIZES[u.p.size]}</small></span><span class="ui-list__end"><span class="days" role="img" aria-label="Came on ${days(i)}">${u.on.slice(-7).map((v) => `<i class="${v ? 'is-in' : ''}"></i>`).join('')}</span></span></li>`).join('')}</ul>${list.length > 5 ? `<p>and ${num(list.length - 5)} more</p>` : ''}`;
+  }
+  function draw() {
+    const view = now.view, chart = view !== 'table'; plot.hidden = !chart; $('#numbers').hidden = chart; const W = plot.clientWidth, H = plot.clientHeight; if (!W || !chart) return; const phone = innerWidth <= 640, n = now.span, L = view === 'time' ? 42 : 0, T = 26, B = 44; let s = '';
+    if (view === 'days') {
+      const cw = W / (n + 1), gap = n === 7 ? (phone ? 6 : 14) : 3, top = Math.max(...A.c.map((v) => v / A.n), ...Z.c.map((v) => v / Z.n)), y = (v) => T + (H - T - B) * (1 - v / top); geo = { L: 0, step: cw, half: .5 };
+      A.c.forEach((v, i) => { const x = i * cw + gap / 2, w = cw - gap, h = y(0) - y(v / A.n), was = y(Z.c[i] / Z.n); s += `<rect class="b ${i ? (i >= (n === 7 ? 4 : 16) ? 'is-most' : '') : 'is-none'}${i === (seen ?? now.sel) ? ' is-on' : ''}" x="${x}" y="${y(v / A.n)}" width="${w}" height="${Math.max(v ? 1.5 : 0, h)}" rx="2"/><line class="was" x1="${x}" x2="${x + w}" y1="${was}" y2="${was}"/>`; const cx = x + w / 2, lab = Math.min(y(v / A.n), was) - 8;
+        if (n === 7 || i === (seen ?? now.sel)) s += `<text class="fig" x="${Math.max(16, Math.min(W - 16, cx))}" y="${lab}" text-anchor="middle">${share(v, A.n).replace('under ', '<')}</text>`; if (n === 7 || i % (phone ? 7 : 4) === 0) s += `<text class="ui-chart__tick" x="${cx}" y="${H - 24}" text-anchor="middle">${i}</text>`; });
+      s += `<line class="ui-chart__base" x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}"/><text class="ui-chart__tick" x="${W / 2}" y="${H - 4}" text-anchor="middle">Days in the ${spanText()}</text>`;
+    } else {
+      const top = Math.ceil(Math.max(...R.map((r) => r.v)) * 5 + .2) / 5, y = (v) => T + (H - T - B) * (1 - v / top), x = (i) => L + 8 + (W - L - 24) * i / 11; geo = { L: L + 8, step: (W - L - 24) / 11, half: 0 };
+      for (let v = 0; v <= top + .001; v += .2) s += `<line class="${v ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${Math.round(v * 100)}%</text>`;
+      R.forEach((r, i) => { if (i % (phone ? 4 : 2) === (phone ? 3 : 1)) s += `<text class="ui-chart__tick" x="${x(i)}" y="${H - 20}" text-anchor="middle">${label(r.end)}</text>`; }); const k = seen ?? 11; if (seen !== null) s += `<line class="cross" x1="${x(k)}" x2="${x(k)}" y1="${T}" y2="${y(0)}"/>`;
+      s += `<path class="ui-chart__line ui-s1" d="${path(R.map((r, i) => [x(i), y(r.v)]))}"/><circle class="ui-chart__dot ui-s1" cx="${x(k)}" cy="${y(R[k].v)}" r="5"/><text class="fig" x="${Math.min(W - 18, x(k))}" y="${y(R[k].v) - 14}" text-anchor="middle">${pct(R[k].v, 1)}%</text>`;
+    }
+    svg.innerHTML = s; const i = seen ?? (view === 'days' ? now.sel ?? 0 : 11), text = view === 'days' ? `${days(i)}: ${share(A.c[i], A.n)}, ${some(A.c[i])}. Enter shows them` : `${label(R[i].end)}: ${pct(R[i].v, 1)}%`; Object.entries({ label: view === 'days' ? 'Days on which customers came' : 'Weeks', valuemin: 0, valuemax: view === 'days' ? n : 11, valuenow: i, valuetext: text }).forEach(([a, v]) => plot.setAttribute(`aria-${a}`, v)); plot.style.cursor = view === 'days' ? 'pointer' : '';
+  }
+  const at = (px) => (geo.half ? Math.floor(px / geo.step) : Math.round((px - geo.L) / geo.step)), read = reader(plot, { count: () => (now.view === 'days' ? now.span + 1 : 12), page: 7, at, read: (i) => { seen = i; draw(); } });
+  const open = (i) => { now.sel = now.sel === i ? null : i; words(); draw(); if (now.sel !== null) $('#who').scrollIntoView({ block: 'nearest' }); };
+  plot.addEventListener('click', (e) => { if (now.view === 'days') open(clamp(at(e.clientX - plot.getBoundingClientRect().left), 0, now.span)); }); plot.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && now.view === 'days') { e.preventDefault(); open(seen ?? now.sel ?? 0); } });
+  $('#who').addEventListener('click', (e) => { if (e.target.closest('#shut')) { now.sel = null; words(); draw(); plot.focus({ preventScroll: true }); } if (e.target.closest('#save')) ui.toast(`Saved as “Came on ${days(now.sel)}”`, { kind: 'good' }); });
+  const set = () => { seen = null; words(); draw(); }; $('#span').addEventListener('ui:change', (e) => { now.span = +e.detail.value; now.sel = null; set(); }); $('#view').addEventListener('ui:change', (e) => { now.view = e.detail.value; set(); });
+  $$('#span button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.value === now.span))); $$('#view button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === now.view)));
+  set(); new ResizeObserver(() => draw()).observe(plot);
+</script>
+</body>
+</html>

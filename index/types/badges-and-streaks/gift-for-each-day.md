@@ -3,7 +3,7 @@
 
 A row of days shows what each one brings; collect today's gift with one press.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Games, learning, shop and loyalty apps where a short daily visit is worth something to both sides
@@ -77,3 +77,4 @@ Three boxes in a row and the chest over the full width. In the month seven small
 - [Streak counter](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/streak-counter.md): Days in a row as one big number, the last seven days as dots, and today's button.
 - [Goals for today (daily quests)](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/small-goals-for-today.md): Three small jobs for today, each with a progress bar, and a chest that opens when all are done.
 - [Loyalty and membership cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards.md): Show a card or coupon at the till and see what it gives.
+- Alternative to [Battle pass (reward track, free and paid)](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/reward-track-free-and-paid.md): All rewards of a season on one track, free and paid side by side, with what you can collect now.

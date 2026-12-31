@@ -80,6 +80,6 @@ The card fills the width. The day stands above each step, and “Scan another co
 
 ## Also consider
 
-- [Where a lot came from and went](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock/where-a-lot-went.md) in Expiring and blocked stock: A tree from one lot number: what went into it on the left, who got it on the right.
+- [Where a lot came from and went](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock/where-a-lot-went.md) in Expiring, blocked and wasted stock: A tree from one lot number: what went into it on the left, who got it on the right.
 - [Field record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-records/field-record-page.md): One field on one page: when it may be picked, every job this season, and the crops before.
 - Alternative to [Make-up of a lot, against label rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/harvest-and-yield/lot-make-up.md) in Harvest forecasts and picking records: What a mixed batch consists of in percent, and which variety, year and region its label may name.

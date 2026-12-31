@@ -3,7 +3,7 @@
 
 The run is recorded; drag through time and see when a value went wrong.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Faults that are hard to repeat, and wrong values whose cause lies earlier than the crash.
@@ -75,3 +75,5 @@ Code above, history below, the time line at the bottom with two wide step button
 
 - [Debugger with breakpoints](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools/debugger-with-breakpoints.md): The program stops at a line you marked; look at its values and go on step by step.
 - [Live log stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/live-log-stream.md) in Logs, errors and traces: New lines arrive at the bottom while you watch. Scroll up and it pauses.
+- Alternative to [Component tree with values](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools/tree-of-the-app-parts.md): The parts the app is built from as a tree, with the values each one holds, to change and try.
+- Alternative to [Playback of a failed test](https://mj1618.github.io/handfeel-ux-atlas/index/types/automated-tests/step-through-a-failed-test.md) in Automated tests: record and find gaps: Go through a failed run step by step: the page before and after, with the calls and messages of that moment.

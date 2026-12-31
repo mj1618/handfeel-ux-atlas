@@ -3,7 +3,7 @@
 
 Count notes and coins, then see if the drawer is short or over, and what goes to the bank.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. 
 
 - Best for: The end of a shift or a day at any till that takes cash.
@@ -92,6 +92,7 @@ One column: notes, then coins, with the sum and Compare fixed at the bottom. The
 - [Stock by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/counts-by-place.md) in Stock and receiving: Every product shows what can be sold; open it to see where it is and what is promised.
 - Alternative to [End-of-day report (Z report)](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-metrics/end-of-day-report.md) in Subscription and sales figures: One slip like a receipt: sales, refunds, tax, tips, cash. Count the drawer and close the day.
 - Alternative to [Daily sales by payment type](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-metrics/daily-sales-by-payment.md) in Subscription and sales figures: Card, cash, online and gift card in rows; each is compared with what the machine says.
+- Alternative to [Teller screen (bank counter)](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/bank-counter.md): Start from the customer and the ID, count cash by note, and see account and drawer before and after.
 
 ## Tested by agents, not by people
 

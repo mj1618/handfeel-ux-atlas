@@ -3,7 +3,7 @@
 
 Diagnoses, treatments and charges in plain rows, with a list of what is still wrong.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics that write their own claims with staff who are not trained billers

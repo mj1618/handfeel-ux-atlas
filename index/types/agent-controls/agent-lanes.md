@@ -3,7 +3,7 @@
 
 One column for each agent with its last lines. Pause, stop or widen any of them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two to six agents on the same kind of work, such as asking four suppliers for a price.

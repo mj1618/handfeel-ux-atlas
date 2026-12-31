@@ -3,7 +3,7 @@
 
 Seven days across, hours down. Empty hours are red holes: press one to fill it, or drag a show in.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/broadcast-schedules.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/broadcast-schedules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Station managers who plan a week that repeats: radio, TV, school and club stations.
@@ -75,3 +75,4 @@ One day at a time, chosen above. Tap a show, Move, change the day, tap a free ti
 
 - [Schedule grid with a tray of sessions](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning/schedule-grid-with-tray.md) in Event programme planning: Rooms across, time down. Drag sessions from the list into a free place and see clashes at once.
 - [Stream schedule editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/broadcast-schedules/stream-schedule-editor.md): Set what happens every week once. Then skip or move single dates in the list viewers see.
+- Alternative to [Fill the rest of the hour](https://mj1618.github.io/handfeel-ux-atlas/index/types/broadcast-schedules/fill-the-rest-of-the-hour.md): “23:26 empty.” Say what may be used, press Fill, and get a set that ends on the second. Swap single ones.

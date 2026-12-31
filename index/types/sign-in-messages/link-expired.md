@@ -3,7 +3,7 @@
 
 Says why the link does not work, and one press sends a new one.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Magic links, password resets, invitations, email confirmation, shared files with an end date.
@@ -81,3 +81,4 @@ The same card, edge to edge with 16 px of air. Buttons fill the width and stand 
 - [Password reset by email link](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
 - [404 page with suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-found-with-ways-on.md) in Error and no-access pages: Offers the page closest to the address you typed, then a search box.
 - [Check your email](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/check-your-email.md): Says which address got the link, sends it again, and lets you correct the address.
+- Alternative to [One more press after the email link](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/one-more-press-to-go-on.md): The link opens a page with one button. Mail filters that open it first use nothing up; the press signs in.

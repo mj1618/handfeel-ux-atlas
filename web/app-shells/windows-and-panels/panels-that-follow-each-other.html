@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linked panels by colour</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; }
+  body { overflow: hidden; font-size: var(--fs-14); line-height: var(--lh-14); }
+  .desk { display: flex; flex-direction: column; height: 100dvh; }
+  .desk__bar { flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .desk__bar h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .desk__end { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  /* what the panels hold */
+  .pb { container-type: inline-size; height: 100%; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); }
+  .pb__in { padding: 12px 16px 16px; }
+  .mrow { display: block; width: 100%; padding: 10px 16px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; cursor: pointer; }
+  .mrow:hover { background: var(--wash-1); } .mrow[aria-current="true"] { background: var(--wash-accent); }
+  .mrow:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .mrow > span { display: flex; gap: 8px; justify-content: space-between; } .mrow b { font-weight: var(--fw-strong); }
+  .mrow b, .mrow small { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mrow small, .mrow time { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .mrow small { display: block; }
+  .talk { display: flex; flex-direction: column; min-height: 100%; padding: 16px; gap: 12px; }
+  .talk h2, .pb h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .say { max-width: 46ch; padding: 10px 12px; border-radius: var(--r-lg); background: var(--surface-2); } .say p { margin: 0; }
+  .say.is-us { align-self: flex-end; background: var(--wash-accent); }
+  .say small { display: block; margin-top: 4px; color: var(--text-muted); font-size: var(--fs-13); }
+  .reply { margin-top: auto; display: grid; gap: 8px; } .reply .ui-btn { justify-self: end; }
+  .reply textarea, .notes textarea { width: 100%; min-height: 76px; resize: none; }
+  .notes { display: flex; height: 100%; padding: 12px; } .notes textarea { flex: 1; }
+  .lines { margin: 12px 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .lines li { display: flex; gap: 12px; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .lines li > span:first-child { min-width: 0; overflow-wrap: anywhere; } .lines small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; margin: 12px 0 0; } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; overflow-wrap: anywhere; }
+  .tot { display: flex; justify-content: space-between; gap: 12px; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .mrow { min-height: 56px; } }
+  /* ---- this option ---- */
+  .grid { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px; padding: 8px; background: var(--bg); }
+  .pn { --g: var(--line-field); display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; } .pn[data-g="1"], .gd[data-g="1"] { --g: var(--c1); } .pn[data-g="2"], .gd[data-g="2"] { --g: var(--c2); } .pn[data-g="3"], .gd[data-g="3"] { --g: var(--c6); }
+  .pn__h { flex: none; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 10px 4px 6px; border-bottom: 2px solid var(--g); } .pn[data-g="0"] .pn__h { border-bottom: 1px solid var(--line); } .pn__h h2 { font-size: var(--fs-14); line-height: 20px; white-space: nowrap; margin: 0; font-weight: var(--fw-strong); } .pn__h .ui-small { margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gd { width: 22px; height: 22px; flex: none; display: inline-grid; place-items: center; border-radius: 50%; border: 2px solid var(--g); background: var(--surface); color: var(--text); font-size: var(--fs-12); font-weight: var(--fw-strong); line-height: 1; } .gd[data-g="0"] { border-style: dashed; }
+  .pn__h .ui-btn { padding: 0; width: 32px; } .pn .pb { flex: 1; height: auto; min-height: 0; }
+  @keyframes told { from { background: color-mix(in oklab, var(--g) 30%, var(--surface)); } } .pn.is-told .pn__h { animation: told .9s var(--ease-out); }
+  .pn .mrow { padding: 8px 14px; } .pn .mrow[aria-current="true"] { background: color-mix(in oklab, var(--g) 13%, var(--surface)); } .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--fs-13); color: var(--text-muted); } .legend > span { display: inline-flex; align-items: center; gap: 6px; } .phone-only { display: none; } .talk { padding: 12px 14px; } .pb__in { padding: 10px 14px 14px; }
+  #cm { min-width: 280px; } #cm .ui-menu__item { display: flex; gap: 12px; } #cm .gd { flex: none; } #cm .ui-two { flex: 1; }
+  @media (max-width: 859px) { html, body { height: auto; } body { overflow: auto; } .desk { height: auto; min-height: 100dvh; } .desk__bar { position: sticky; top: 0; z-index: 3; flex-wrap: wrap; } .phone-only { display: inline-flex; } .legend { display: none; } .grid { display: flex; flex-direction: column; } .pn { flex: none; } .pn.is-away { display: none; } .pn .pb { height: auto; max-height: 420px; } .pn__h .ui-btn { width: 44px; } .desk__end { margin-left: 0; width: 100%; } .desk__end .ui-segment { width: 100%; } .desk__end .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="desk"><header class="desk__bar"><h1>Customer messages</h1><div class="desk__end"><div class="legend" id="legend" aria-hidden="true"></div><span class="ui-segment phone-only" role="group" aria-label="Show panels" id="seg"></span></div></header><div class="grid" id="grid"></div></main>
+<div class="ui-menu ui-menu--sheet" id="cm" popover></div>
+<script>
+/* The work: messages from customers of a shop, and what belongs to each */
+const CASES = [
+  { who: 'Priya Raghunathan', subj: 'Swap two of the lamps', time: '9:42 am', no: '10482', st: 'To pack', placed: '27 December', ship: 14,
+    talk: [[0, 'Hi, I ordered four desk lamps yesterday. Could two of them be white instead of black?', '9:12 am'], [1, 'Hello Priya, that should work. Let me check that we have two white ones.', '9:30 am'], [0, 'Thank you. If not, please send the four black ones as they are.', '9:42 am']],
+    lines: [['Desk lamp, black', 4, 64], ['LED bulb, warm white', 4, 9.5], ['Cable clips, pack of 20', 1, 12]],
+    mail: 'priya@pellrowe.example', since: 'March 2023', n: 11, spent: 2846.4, to: '48 Napier Street, Fitzroy 3065' },
+  { who: 'Marcus Lindqvist-Oyelaran', subj: 'Invoice with our company name', time: '9:20 am', no: '10479', st: 'Sent', placed: '24 December', ship: 0,
+    talk: [[0, 'Could you put Lindqvist-Oyelaran & Partners on the invoice? Our bookkeeper sent it back.', '9:20 am']],
+    lines: [['Standing desk, oak, 160 cm', 2, 749], ['Cable tray', 2, 39]], mail: 'accounts@lindqvist-oyelaran.example', since: 'June 2021', n: 34, spent: 18920, to: 'Level 3, 210 Collins Street, Melbourne 3000' },
+  { who: 'Hannah Okafor', subj: 'Parcel says delivered, not here', time: '8:55 am', no: '10466', st: 'Delivered', placed: '21 December', ship: 14,
+    talk: [[0, 'Tracking says it was delivered on Thursday, but nothing has arrived. Can you look into it?', '8:55 am']],
+    lines: [['Desk lamp, white', 1, 64]], mail: 'hannah.okafor@mail.example', since: 'December 2026', n: 1, spent: 78, to: '9 Barkly Street, Brunswick 3056' },
+  { who: 'Tom Vella', subj: 'Return of one chair', time: 'Yesterday', no: '10441', st: 'Return open', placed: '15 December', ship: 0,
+    talk: [[0, 'One of the six chairs wobbles. I would like to send it back.', 'Yesterday, 4:10 pm'], [1, 'Sorry about that, Tom. The return label is in your email.', 'Yesterday, 4:40 pm']],
+    lines: [['Meeting chair, grey', 6, 185]], mail: 'tom@vellacafe.example', since: 'May 2024', n: 7, spent: 4310, to: '2 Station Place, Footscray 3011' },
+  { who: 'Aiko Brandt', subj: 'Do you ship to Hobart?', time: 'Yesterday', no: '10437', st: 'Not paid', placed: '14 December', ship: 32,
+    talk: [[0, 'Do you ship bookshelves to Hobart, and what would it cost?', 'Yesterday, 11:05 am']],
+    lines: [['Bookshelf, ash, tall', 1, 420]], mail: 'aiko.brandt@mail.example', since: 'December 2026', n: 1, spent: 0, to: '17 Salamanca Row, Hobart 7000' }];
+const STOCK = [['Desk lamp, white', 23], ['Desk lamp, black', 61], ['LED bulb, warm white', 240], ['Meeting chair, grey', 4], ['Standing desk, oak, 160 cm', 0], ['Bookshelf, ash, tall', 9], ['Cable clips, pack of 20', 118]];
+CASES.forEach((c) => { c.draft = ''; c.note = ''; }); CASES[0].note = 'Prefers delivery before noon.';
+
+const esc = ui.escape, sum = (c) => c.lines.reduce((s, l) => s + l[1] * l[2], c.ship);
+const PANELS = {
+  messages: { name: 'Messages', icon: 'inbox', draw: () => CASES.map((c, i) => `<button class="mrow" type="button" data-case="${i}"${i === now ? ' aria-current="true"' : ''}><span><b>${esc(c.who)}</b><time>${c.time}</time></span><small>${esc(c.subj)}</small></button>`).join('') },
+  conversation: { name: 'Conversation', icon: 'chat', draw: (c) => `<div class="talk"><h2>${esc(c.subj)}</h2>${c.talk.map((t) => `<div class="say${t[0] ? ' is-us' : ''}"><p>${esc(t[1])}</p><small>${t[0] ? 'You' : esc(c.who.split(' ')[0])}, ${t[2]}</small></div>`).join('')}<form class="reply"><textarea class="ui-input ui-textarea" aria-label="Reply to ${esc(c.who)}" placeholder="Reply to ${esc(c.who.split(' ')[0])}" data-keep="draft"></textarea><button class="ui-btn ui-btn--primary">Send reply</button></form></div>` },
+  order: { name: 'Order', icon: 'box', draw: (c) => `<div class="pb__in"><h2>Order ${c.no}</h2><div class="ui-small ui-muted">${c.st}, placed ${c.placed}</div><ul class="lines">${c.lines.map((l) => `<li><span>${esc(l[0])}<small>${l[1]} × ${ui.money(l[2])}</small></span><span class="ui-num">${ui.money(l[1] * l[2])}</span></li>`).join('')}<li><span>Delivery</span><span class="ui-num">${ui.money(c.ship)}</span></li></ul><div class="tot"><span>Total</span><span class="ui-num">${ui.money(sum(c))}</span></div></div>` },
+  customer: { name: 'Customer', icon: 'user', draw: (c) => `<div class="pb__in"><h2>${esc(c.who)}</h2><dl class="facts"><dt>Email</dt><dd>${esc(c.mail)}</dd><dt>Address</dt><dd>${esc(c.to)}</dd><dt>Since</dt><dd>${c.since}</dd><dt>Orders</dt><dd>${c.n}</dd><dt>Spent</dt><dd>${ui.money(c.spent)}</dd></dl></div>` },
+  stock: { name: 'Stock', icon: 'barcode', draw: () => `<div class="pb__in"><ul class="lines" style="margin:0;border-top:0">${STOCK.map((s) => `<li><span>${s[0]}</span><span class="ui-num">${s[1] || '<b style="color:var(--bad)">None left</b>'}</span></li>`).join('')}</ul></div>` },
+  notes: { name: 'Notes', icon: 'edit', draw: (c) => `<div class="notes"><textarea class="ui-input ui-textarea" aria-label="Notes about ${esc(c.who)}" placeholder="Notes only your team can see" data-keep="note"></textarea></div>` }
+};
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], NAMES = ['No colour', 'Blue', 'Orange', 'Green'];
+PANELS.orders = { name: 'Orders', icon: 'box', draw: () => '' };
+/* Each group remembers its one item. A panel without a colour keeps its own. */
+let P, item, seen = 1, asked = 0;
+const LIST = { messages: (c) => [c.who, c.subj, c.time], orders: (c) => ['Order ' + c.no, c.who, c.st] };
+const start = () => { P = [['messages', 1], ['conversation', 1], ['order', 1], ['orders', 2], ['customer', 2], ['order', 0]].map(([k, g], i) => ({ id: i, k, g, own: 3 })); item = [null, 0, 2, 4]; seen = 1; };
+const of = (p) => p.g ? item[p.g] : p.own, group = (g) => P.filter((p) => p.g === g), list = (p) => p.k in LIST;
+const whose = (p) => p.k === 'order' ? CASES[of(p)].who : p.k === 'customer' ? 'Order ' + CASES[of(p)].no : p.k === 'conversation' ? CASES[of(p)].who : '';
+const inner = (p) => list(p) ? CASES.map((c, i) => { const [a, b, t] = LIST[p.k](c); return `<button class="mrow" type="button" data-case="${i}" ${i === of(p) ? 'aria-current="true"' : ''}><span><b>${esc(a)}</b><time>${t}</time></span><small>${esc(b)}</small></button>`; }).join('') : PANELS[p.k].draw(CASES[of(p)]);
+const label = (p) => `${PANELS[p.k].name}: ${p.g ? NAMES[p.g].toLowerCase() + ', group ' + p.g : 'no colour, stays on its item'}. Change`;
+function shell() { $('#grid').innerHTML = P.map((p) => `<section class="pn" data-p="${p.id}" data-g="${p.g}" aria-label="${PANELS[p.k].name}"><header class="pn__h"><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-ui-menu="cm" data-col="${p.id}" aria-label="${label(p)}"><span class="gd" data-g="${p.g}">${p.g || ''}</span></button><h2>${PANELS[p.k].name}</h2><span class="ui-small ui-muted"></span></header><div class="pb" tabindex="-1"></div></section>`).join(''); P.forEach(fill); side(); }
+/* A panel is filled again only when its item changes. Typed replies are kept with the customer. */
+function fill(p) { const el = $(`[data-p="${p.id}"]`), b = $('.pb', el); if (list(p) && b.children.length) $$('[data-case]', b).forEach((x) => { if (+x.dataset.case === of(p)) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); }); else { b.innerHTML = inner(p); $$('[data-keep]', b).forEach((t) => { t.value = CASES[of(p)][t.dataset.keep]; }); if (p.k === 'conversation') b.scrollTop = 1e5; else b.scrollTop = 0; } $('.pn__h .ui-small', el).textContent = p.g ? whose(p) : 'Stays'; }
+function told(ps) { ps.forEach((p) => { const el = $(`[data-p="${p.id}"]`); el.classList.remove('is-told'); void el.offsetWidth; el.classList.add('is-told'); }); }
+function side() { $('#legend').innerHTML = [1, 2, 3].filter((g) => group(g).length).map((g) => `<span><span class="gd" data-g="${g}">${g}</span>${esc(CASES[item[g]].who.split(' ')[0])}</span>`).join('') + (group(0).length ? '<span><span class="gd" data-g="0"></span>Stays</span>' : ''); const gs = [1, 2, 3, 0].filter((g) => group(g).length); if (!gs.includes(seen)) seen = gs[0]; $('#seg').innerHTML = gs.map((g) => `<button type="button" aria-pressed="${g === seen}" data-value="${g}">${g ? NAMES[g] : 'Stays'}</button>`).join(''); away(); }
+const away = () => $$('.pn').forEach((n) => n.classList.toggle('is-away', +n.dataset.g !== seen));
+function pick(p, i) { if (p.g) { if (item[p.g] === i) return; item[p.g] = i; const g = group(p.g); g.forEach(fill); told(g.filter((x) => x !== p)); side(); ui.say(`${g.length - 1} other ${NAMES[p.g].toLowerCase()} ${g.length === 2 ? 'panel shows' : 'panels show'} ${CASES[i].who}`); } else { p.own = i; fill(p); if (!asked++) ui.toast('This list has no colour, so nothing follows it. Press the dashed circle to link it.'); } }
+$('#grid').addEventListener('click', (e) => { const b = e.target.closest('[data-case]'); if (b) pick(P[+b.closest('.pn').dataset.p], +b.dataset.case); });
+$('#grid').addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key], b = e.target.closest('[data-case]'); if (!d || !b) return; e.preventDefault(); const all = $$('[data-case]', b.closest('.pn')), i = Math.max(0, Math.min(all.length - 1, all.indexOf(b) + d)); all[i].focus(); pick(P[+b.closest('.pn').dataset.p], i); });
+$('#grid').addEventListener('input', (e) => { const k = e.target.dataset.keep; if (k) CASES[of(P[+e.target.closest('.pn').dataset.p])][k] = e.target.value; });
+$('#grid').addEventListener('submit', (e) => { e.preventDefault(); const p = P[+e.target.closest('.pn').dataset.p], c = CASES[of(p)], t = c.draft.trim(); if (!t) return $('textarea', e.target).focus(); c.talk.push([1, t, 'just now']); c.draft = ''; fill(p); $(`[data-p="${p.id}"] textarea`).focus(); ui.say('Reply sent'); });
+$('#seg').addEventListener('ui:change', (e) => { seen = +e.detail.value; away(); });
+/* The circle in the corner of a panel: its colour */
+let on = 0; $('#grid').addEventListener('pointerdown', menu, true); $('#grid').addEventListener('keydown', menu, true);
+function menu(e) { const b = e.target.closest('[data-col]'); if (b) draw(+b.dataset.col); }
+function draw(id) { on = id; const p = P[id]; $('#cm').innerHTML = `<div class="ui-menu__label">${PANELS[p.k].name} follows</div>` + [1, 2, 3, 0].map((g) => { const o = P.filter((x) => x.g === g && x !== p).map((x) => PANELS[x.k].name); return `<button class="ui-menu__item" role="menuitemradio" aria-checked="${p.g === g}" data-to="${g}"><span class="gd" data-g="${g}" aria-hidden="true">${g || ''}</span><span class="ui-two"><span>${NAMES[g]}</span><small>${g ? o.length ? 'With ' + o.join(', ') : 'Nobody yet' : 'Stays on what it shows'}</small></span></button>`; }).join(''); }
+$('#cm').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (!b) return; ui.hide($('#cm')); link(P[on], +b.dataset.to); });
+function link(p, g, quiet) { if (p.g === g) return; const was = { g: p.g, own: p.own, item: [...item] }, now = of(p), empty = g && !group(g).length; if (!g) p.own = now; p.g = g; if (empty) item[g] = now; if (list(p)) $(`[data-p="${p.id}"] .pb`).innerHTML = ''; const el = $(`[data-p="${p.id}"]`); el.dataset.g = g; const c = $('.gd', el); c.dataset.g = g; c.textContent = g || ''; $('[data-col]', el).setAttribute('aria-label', label(p)); fill(p); if (innerWidth < 860) seen = g; side(); told([p]); if (quiet) return; $('[data-col]', el).focus({ preventScroll: true }); ui.toast(g ? `${PANELS[p.k].name} follows ${NAMES[g].toLowerCase()}` : `${PANELS[p.k].name} stays on ${CASES[p.own].who}`, { action: 'Undo', onAction() { p.own = was.own; item = was.item; link(p, was.g, true); } }); }
+document.addEventListener('ui:state', () => { const s = ui.state; start(); if (s === 'another-item') { item[1] = 1; } if (s === 'all-one-colour') P.forEach((p) => { p.g = 1; }); if (s === 'nothing-linked') P.forEach((p) => { p.own = p.g ? item[p.g] : p.own; p.g = 0; }); shell(); if (s === 'another-item') told(group(1).slice(1)); if (s === 'choosing-a-colour') addEventListener('load', () => { draw(2); $('[data-col="2"]').click(); }); });
+</script>
+</body>
+</html>

@@ -2,8 +2,8 @@
   "id": "year-in-review",
   "name": "Year in review",
   "section": "dashboards",
-  "job": "Look back at your own numbers for a year or a session, and show them to others if you like.",
-  "summary": "Cards to tap through, one long page, a picture to share, a summary after each session, and a photo sticker.",
+  "job": "Look back at your own numbers for a year, a session or any period, and show them to others if you like.",
+  "summary": "Cards to tap, one long page, a picture to share, a summary after a session, a photo sticker, lists for any period.",
   "usefulness": 31,
   "aka": [
     "wrapped",
@@ -23,7 +23,14 @@
     "share sticker",
     "stats overlay",
     "transparent share card",
-    "photo overlay"
+    "photo overlay",
+    "listening stats",
+    "watching stats",
+    "top artists",
+    "top songs",
+    "top lists",
+    "most played",
+    "listening history"
   ],
   "tags": [
     "story",
@@ -33,7 +40,10 @@
     "picture",
     "sticker",
     "running",
-    "records"
+    "records",
+    "music",
+    "ranking",
+    "period"
   ],
   "decide": [
     {
@@ -60,6 +70,11 @@
       "if": "They want the figures on a photo of their own",
       "use": "photo-sticker",
       "because": "Large figures without a background, dragged into place and saved with or without the photo."
+    },
+    {
+      "if": "People want to look at any time of the year, not once",
+      "use": "top-lists-any-time",
+      "because": "The period is a choice, and the lists are ranked anew for it. Not tested yet."
     }
   ],
   "compare": {
@@ -111,6 +126,14 @@
         "Three figures",
         "A photo or a cut-out sticker",
         "Medium: drag and draw"
+      ],
+      "top-lists-any-time": [
+        "Any day",
+        "Half a minute",
+        "Hours, then the top list",
+        "Medium, 26 weeks per row",
+        "A picture of the top five",
+        "Medium: ranks per period"
       ]
     }
   },
@@ -134,7 +157,8 @@
     "Cards that run on while somebody is reading.",
     "White figures on a bright photo without a shadow.",
     "A share button that opens a sheet before showing what will be shared.",
-    "No way back to it after the first look."
+    "No way back to it after the first look.",
+    "A child’s songs or sleep sounds on top for months. Let people leave them out."
   ],
   "usedIn": [
     "habit-and-fitness-trackers",
@@ -144,7 +168,8 @@
     "digests",
     "stories",
     "stat-tiles",
-    "share-dialogs"
+    "share-dialogs",
+    "streaming-homes"
   ],
   "sources": [
     {
@@ -184,6 +209,14 @@
       "url": "https://support.apple.com/en-asia/guide/watch/apd95450de2a/11.0",
       "publisher": "Apple",
       "howUsed": "Summary after ending a workout, adding how hard it was, and changing it later.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Get User’s Top Items",
+      "url": "https://developer.spotify.com/documentation/web-api/reference/get-users-top-artists-and-tracks",
+      "publisher": "Spotify for Developers",
+      "howUsed": "Top artists and tracks for about 4 weeks, 6 months and a long term",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -744,6 +777,115 @@
       "width": "full",
       "apps": [
         "health",
+        "content"
+      ]
+    },
+    {
+      "id": "top-lists-any-time",
+      "name": "Top lists for any period (listening stats)",
+      "usefulness": 34,
+      "idea": "Open it any day: choose 4 weeks, 6 months or all time and see your top artists, songs or shows anew.",
+      "bestFor": "Music, podcast, film, reading and game apps, whose users are curious more than once a year.",
+      "avoidWhen": "People do the same few things each week. The ranking then never changes.",
+      "tradeoffs": {
+        "gains": [
+          "Always there, no waiting for December",
+          "Arrows show what is new in somebody’s taste",
+          "What does not belong, such as sleep sounds, can be left out"
+        ],
+        "costs": [
+          "Less of an event, so fewer people share it",
+          "Needs a count for each item and day",
+          "Can feel like being watched. Say who sees it"
+        ]
+      },
+      "seenIn": [
+        "Spotify top artists and tracks, by period"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Period: 4 weeks, 6 months, All time. At the right: Make a picture",
+          "One sentence in large letters: “31 hours in 4 weeks”. Below: who is on top, and how much more or less than the period before",
+          "Tabs: Artists, Songs, Shows",
+          "The ranked list: place, arrow with the number of places moved, picture, name and second line, bar, time",
+          "A row opens below itself: 26 weeks as columns with the chosen period in colour, first heard, most played songs, and Leave out of my stats",
+          "Below the list: what is left out, what the arrows compare with, who can see the page"
+        ],
+        "flow": [
+          "Read the sentence and the first three",
+          "Change the period: the same list is ranked anew",
+          "Open a row to see when it began",
+          "Leave out what was not really you. The rest moves up",
+          "Make a picture of the top five, look at it, save it"
+        ],
+        "behaviour": [
+          "Opens on 4 weeks, or the period chosen last",
+          "Ranked by time listened, not by number of plays",
+          "Arrows compare with the period of the same length just before. All time has none",
+          "“New” stands for what was not heard at all in the period before",
+          "The period stays when the tab changes, and the other way round",
+          "Leaving out an artist leaves out their songs and takes the time off the total. It can be counted again at any time",
+          "The picture holds the top five and the total. No name, no times of day",
+          "Counted once a night"
+        ],
+        "states": [
+          "Default: artists, 4 weeks",
+          "Six months and all time: other order, all time without arrows",
+          "Shows: podcasts and series",
+          "One open: the first artist with 26 weeks",
+          "New here: two days of listening, without arrows and with an empty list of shows"
+        ],
+        "keyboard": [
+          "Left and right: period, or tab",
+          "Enter: open or close a row",
+          "Tab: from row to row"
+        ],
+        "phone": "The period fills the width. A row has place, picture, name, and at the right the time with the arrow below. The bar goes.",
+        "a11y": [
+          "The list is an ordered list; each row says place, name, time and movement",
+          "“up 4” in words, not only the arrow",
+          "The large sentence is announced when the period changes"
+        ],
+        "copy": [
+          "“31 hours in 4 weeks”, not “1,870 minutes streamed”",
+          "“5 hours more than the 4 weeks before”",
+          "Never comment on the taste"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same list in the profile of the app"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Top five of the household with their pictures; press one to play"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“What did I listen to most this month?” answers with three names"
+        }
+      ],
+      "alternatives": [
+        "year-in-review/story-cards",
+        "year-in-review/picture-to-share",
+        "streaming-homes"
+      ],
+      "states": [
+        "default",
+        "six-months",
+        "all-time",
+        "shows",
+        "one-open",
+        "new-here"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
         "content"
       ]
     }

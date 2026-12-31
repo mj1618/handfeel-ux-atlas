@@ -3,7 +3,7 @@
 
 Choose what you want in plain words. The code beside it changes and lights up the new line.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One important call with many options, and people who want the code more than the call: embed code, checkout, reports.
@@ -77,3 +77,4 @@ Form first, code below it. A bar at the bottom shows the line that changed last,
 - [Step-by-step API quickstart](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers/step-by-step-quickstart.md): Three calls that belong together. Run one, and its answer is filled into the next.
 - [App builders by prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md): Say what is needed in plain words and get a working page or tool.
 - Alternative to [Component playground with controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/component-previews/component-playground.md) in Component previews: Pick a component, change its settings below it, and take the code that follows.
+- Alternative to [GraphQL explorer: tick the fields you want](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers/tick-the-fields-you-want.md): Open a tree of all the API knows and tick fields. The query writes itself, the answer has just those.

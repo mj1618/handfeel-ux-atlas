@@ -3,7 +3,7 @@
 
 Every sale as a row, grouped by the day its money reaches your bank.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketplaces, rentals and bookings, where people sell few things and ask about one of them.
@@ -81,3 +81,4 @@ One column. An open row puts the steps first and the sum below.
 - [Payout breakdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts/payout-breakdown.md): One payout opened as a sum: sales, minus refunds and fees, equals what the bank gets.
 - [Order detail page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/order-detail-page.md) in Orders and dispatch: One order on one page, with the next step in a box on top.
 - Alternative to [What you would earn (affiliate programme)](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/what-you-would-earn.md) in Partner, sponsor and referral pages: A slider for the people you send, the monthly sum it brings, when it is paid, and your link.
+- Alternative to [Royalty statement with the advance](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts/royalties-against-the-advance.md): What each form of a book earned, at which share, and a bar with what is left of the advance.

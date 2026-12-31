@@ -3,7 +3,7 @@
 
 Lay a gradient, a circle or brush strokes on the photo. Changes stay inside.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Skies that fade, light on one spot, and areas that no program can name.

@@ -4,7 +4,7 @@
 See what a web page does while it runs, stop it, and find out what is broken or slow.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: devtools, dev tools, inspect element, web inspector, console, JavaScript console, debug console, REPL, waterfall, request waterfall, network tab, step debugger, breakpoints, call stack, watch expressions, responsive mode, responsive design mode, device emulator, throttling, debug bar, dev overlay, preview toolbar.
+8 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: devtools, dev tools, inspect element, web inspector, console, JavaScript console, debug console, REPL, waterfall, request waterfall, network tab, step debugger, breakpoints, call stack, watch expressions, responsive mode, responsive design mode, device emulator, throttling, debug bar, dev overlay, preview toolbar, component tree, component inspector, component tree inspector, React DevTools, Vue DevTools, live visual tree, visual tree viewer, props and state, state inspector, looking glass.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the fault is hard to repeat, or the cause is far back: **Time-travel debugger** (`time-travel-debugger`). Start at the wrong value and go back to the line that made it.
 - If it has to work on phones, tablets and slow lines: **Device toolbar with screen sizes and slow line** (`device-toolbar`). Any width by dragging, with the pixels that are too many.
 - If the whole team checks test versions, not only developers: **Developer toolbar on the page** (`developer-toolbar`). Figures and comments are on the page itself.
+- If a part of the app shows the wrong value or state: **Component tree with values** (`tree-of-the-app-parts`). You see what it was given and what it holds, and can try another value. Not tested yet.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Network requests list with waterfall | What failed, what is slow | A request | Yes | Developers, support | Cards with a bar |
 | Debugger with breakpoints | How did it get here | A line you marked | No, it stops | Developers | Small bar over the page |
 | Developer toolbar on the page | Is this version good | The page itself | Yes | The whole team | Folded pill |
+| Component tree with values | Which part holds which value | A part of the app | Yes | Developers | Page above, tree below |
 | Time-travel debugger | When did it go wrong | The wrong result | Recorded before | Developers | Watch only |
 
 ## Options
@@ -61,7 +63,12 @@ The program stops at a line you marked; look at its values and go on step by ste
 A small bar on the page that only your team sees: speed, queries, errors and comments. Best for: Test versions of your own product, looked at by developers and by people who never open developer tools. Avoid when: Customers could see it, or the page is not yours.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools/developer-toolbar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/browser-dev-tools/previews/developer-toolbar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/browser-dev-tools/previews/developer-toolbar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/browser-dev-tools/developer-toolbar.html)
 
-### 7. Time-travel debugger (`time-travel-debugger`)
+### 7. Component tree with values (`tree-of-the-app-parts`)
+
+The parts the app is built from as a tree, with the values each one holds, to change and try. Best for: Apps built from components, when a part shows the wrong thing. Avoid when: The colour or gap is wrong: the element inspector finds the style rule.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools/tree-of-the-app-parts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/browser-dev-tools/previews/tree-of-the-app-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/browser-dev-tools/previews/tree-of-the-app-parts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/browser-dev-tools/tree-of-the-app-parts.html)
+
+### 8. Time-travel debugger (`time-travel-debugger`)
 
 The run is recorded; drag through time and see when a value went wrong. Best for: Faults that are hard to repeat, and wrong values whose cause lies earlier than the crash. Avoid when: You want to try a change at once: a recording cannot be altered.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools/time-travel-debugger.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/browser-dev-tools/previews/time-travel-debugger.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/browser-dev-tools/previews/time-travel-debugger-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/browser-dev-tools/time-travel-debugger.html)
@@ -74,9 +81,10 @@ The run is recorded; drag through time and see when a value went wrong. Best for
 - A developer toolbar that reaches the live site and shows queries to strangers
 - Drawing the field again at each key, which breaks undo and moves the cursor
 - Claiming that a small window is a phone test
+- Changes in the inspector that look saved. Say that they are gone after loading the page again
 
 ## Often used with it
 
-[Coding in the browser](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-ide.md), [Draft previews and checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md), [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md), [Code, query and formula editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md), [Code hints and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md), [Testing a new version by hand and by picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing.md), [Design system sites](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-system-sites.md), [Automated tests: record and find gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/automated-tests.md), [Find what makes it slow](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-profiling.md)
+[Coding in the browser](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-ide.md), [Draft previews and checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md), [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md), [Code, query and formula editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md), [Code hints and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md), [Testing a new version by hand and by picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing.md), [Design system sites](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-system-sites.md), [Rulers, guides, snapping and exact sizes](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides.md), [Automated tests: record and find gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/automated-tests.md), [Find what makes it slow](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-profiling.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=browser-dev-tools. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools.json

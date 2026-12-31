@@ -3,7 +3,7 @@
 
 A speaker opens a link and sees short jobs with dates. The organiser sees who is late with what.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Conferences, courses and lecture series with more than about five speakers from outside.

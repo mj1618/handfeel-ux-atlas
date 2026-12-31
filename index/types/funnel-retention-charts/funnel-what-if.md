@@ -3,7 +3,7 @@
 
 Drag one step up to its best month and see how many more customers that would bring.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. Funnels show the largest loss, and teams then work on it, even when it has never been smaller. Here each step carries its own best month of the year as a reachable goal, and the steps are compared by customers won. Closest: funnel calculators, where you type every rate and compare with general benchmarks. It fails when people take the result for a promise, or when a best month was luck, so small months are left out and a careful figure stands beside the result.

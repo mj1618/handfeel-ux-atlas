@@ -3,7 +3,7 @@
 
 Take one item off sale for a named buyer until a day, with or without a deposit.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Single things that cannot be reordered: cars, machines, furniture, art, used goods, plots.

@@ -3,7 +3,7 @@
 
 Rules as bars with their limits, the file below, and amount, years and decision beside them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loan-and-claim-decisions.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loan-and-claim-decisions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Loan officers and credit teams who decide personal, car or small business loans one at a time.
@@ -89,4 +89,5 @@ One column: title, rules with the bar under each name, the decision box, then mo
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 - [Approve with conditions](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approve-with-conditions.md) in Approvals: Say “Yes, if”: tick what must be true, and the order goes out by itself once it is.
 - [Loan with a soft credit check first](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans/loan-rate-check.md) in Insurance quotes and loan applications: Amount, name and income show real rates at once. The full credit check comes only with yes.
+- Alternative to [Conditions before the loan is paid out](https://mj1618.github.io/handfeel-ux-atlas/index/types/loan-and-claim-decisions/papers-before-payout.md): The papers still missing before signing and before payout, who owes each, and what holds the date.
 - Alternative to [Rating sheet (debits and credits)](https://mj1618.github.io/handfeel-ux-atlas/index/types/life-insurance-applications/debit-credit-rating-sheet.md) in Life insurance applications: Every factor adds or takes off points; the total picks the price class.

@@ -3,7 +3,7 @@
 
 Each ride shows its minutes now. A list beside it puts the ride you are on soonest at the top.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Theme parks, ski lifts, fairs, food halls and any place with several queues at the same time.

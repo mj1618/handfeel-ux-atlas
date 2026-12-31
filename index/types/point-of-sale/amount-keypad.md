@@ -3,7 +3,7 @@
 
 Type each price on a large number pad and charge the sum; no product list needed.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. 
 
 - Best for: Market stalls, trades, repairs and one-person businesses with changing prices.

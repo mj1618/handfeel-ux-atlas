@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who gets what, and where the papers are</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } :is(h1, h2, h3, p, ul) { margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 32px 72px; }
+.top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .top h1 { flex: 1 1 260px; font-size: var(--fs-24); line-height: var(--lh-24); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; margin-top: 20px; align-items: start; }
+.g { display: flex; justify-content: space-between; gap: 12px; padding: 0 0 8px; margin-top: 28px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-14); } .g:first-child { margin-top: 0; } .g span { color: var(--text-muted); font-weight: 400; }
+.rows { list-style: none; padding: 0; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 104px 220px; gap: 4px 16px; align-items: center; min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.row .nm { min-width: 0; } .row .nm b { font-weight: 500; display: block; overflow-wrap: anywhere; } .row .nm small { color: var(--text-muted); font-size: 13px; }
+.row .worth { text-align: right; } .who { justify-content: flex-start; width: 100%; height: auto; min-height: 36px; padding: 6px 8px; text-align: left; white-space: normal; } .who span.t { min-width: 0; overflow-wrap: anywhere; } .who .ui-icon:last-child { margin-left: auto; flex: none; } .who.is-none { color: var(--bad); }
+.row .diff { grid-column: 3; font-size: 13px; color: var(--warn); }
+.side { display: grid; gap: 32px; } .side h2 { font-size: var(--fs-16); line-height: var(--lh-16); margin-bottom: 8px; }
+.ppl { list-style: none; padding: 0; } .ppl button { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; width: 100%; padding: 8px; margin-inline: -8px; width: calc(100% + 16px); border: 0; border-radius: var(--r-md); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .ppl button:hover { background: var(--wash-1); } .ppl button[aria-pressed="true"] { background: var(--wash-accent); font-weight: 600; } .ppl i.bar { grid-column: 2 / 4; height: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; } .ppl i.bar::before { content: ""; display: block; height: 100%; width: var(--v); background: var(--text-muted); } .ppl .none { color: var(--bad); } .ppl .none i.bar::before { background: var(--bad); }
+.papers { list-style: none; padding: 0; } .papers li { padding: 10px 0; border-bottom: 1px solid var(--line); } .papers b { font-weight: 500; display: block; } .papers span { color: var(--text-muted); font-size: 13px; }
+.foot { margin-top: 32px; }
+.share { display: grid; gap: 4px; width: min(300px, 80vw); } .share .p { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 8px; align-items: center; min-height: 40px; } .share .sum { min-height: 20px; }
+.paper h3 { font-size: var(--fs-14); margin: 16px 0 4px; } .paper ul { padding: 0; list-style: none; } .paper li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; } .paper li small { display: block; }
+@media (max-width: 859px) { .wrap { padding: 16px 16px 72px; } .cols { grid-template-columns: minmax(0, 1fr); gap: 36px; } .top .ui-btn { flex: 1; } .top h1 { flex-basis: 100%; } }
+@media (max-width: 639px) { .row { grid-template-columns: minmax(0, 1fr) auto; } .row .who, .row .diff { grid-column: 1 / -1; } .who { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><h1>Who gets what</h1><button class="ui-btn" id="print"><i data-ui-icon="printer"></i>For the family</button><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>Add</button></header>
+  <div id="page"></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-label="Who gets it"><div class="share" id="share"></div></div>
+<dialog class="ui-dialog" id="new" aria-labelledby="new-t"><form method="dialog" id="form"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="new-t">Add something you own or owe</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="n-name">What is it?</label><input class="ui-input" id="n-name" placeholder="Grandfather clock" autofocus></div><div class="ui-field is-half"><label class="ui-label" for="n-kind">Kind</label><span class="ui-select"><select id="n-kind"><option value="things">Thing</option><option value="house">House or land</option><option value="money">Account</option><option value="debts">Debt</option></select></span></div><div class="ui-field is-half"><label class="ui-label" for="n-worth">About how much <span class="ui-label__hint">Optional</span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="n-worth" inputmode="decimal"></div></div><div class="ui-field"><label class="ui-label" for="n-paper">Where is it, or its paper? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="n-paper" placeholder="Blue folder, study"></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="n-ok">Add</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--lg" id="sheet" aria-labelledby="sheet-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sheet-t">For the family</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><article class="ui-paper paper" id="paper"></article></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Close</button><button class="ui-btn ui-btn--primary" onclick="window.print()">Print</button></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, ic = ui.icon;
+const cash = (n) => ui.money(n).replace(/\.00$/, ''), many = (n, w) => `${n} ${n === 1 ? w : w + 's'}`;
+const PPL = [['Malik', 'Husband', 1], ['Ada', 'Daughter', 5], ['Theo', 'Son', 3], ['Ines', 'Friend, carries out the will', 4]];
+const KIND = { house: 'House', money: 'Accounts', things: 'Things', debts: 'Debts' };
+/* to: what you want now, in percent. will: what the signed will says */
+const it = (id, kind, name, worth, paper, to, will = to) => ({ id, kind, name, worth, paper, to, will });
+const DATA = () => [
+  it(1, 'house', 'House, 14 Station Street', 780000, 'Deed at Marrow & Finch', { Malik: 100 }),
+  it(2, 'money', 'Joint savings', 42300, 'Harrow Bank, app on your phone', { Malik: 100 }),
+  it(3, 'money', 'Pension fund', 214000, 'Malik is named with the fund itself', { Malik: 100 }),
+  it(4, 'money', 'Term deposit', 25000, 'Certificate in the safe, bedroom', { Ada: 50, Theo: 50 }),
+  it(5, 'money', 'Shares', 18600, 'Statements in the grey box, study', {}),
+  it(6, 'things', 'Car, station wagon 2022', 24500, 'Papers in the glovebox', { Theo: 100 }),
+  it(7, 'things', 'Gran’s ring', 3200, 'Valuation in the safe, bedroom', { Ada: 100 }),
+  it(8, 'things', 'Piano', 4800, 'Living room', {}),
+  it(9, 'things', 'Camera with two lenses', 1840, 'Study', { Theo: 100 }, { Ada: 100 }),
+  it(10, 'things', 'Stamp albums', 600, 'Top shelf, study', { Ines: 100 }),
+  it(11, 'debts', 'Home loan', 186000, 'Harrow Bank, contract in the blue folder', {}),
+  it(12, 'debts', 'Credit card', 1240, 'Monthly by email', {})];
+const PAPERS = [['Will, signed 4 March 2024', 'Original at Marrow & Finch, copy in the blue folder, study'], ['House deed', 'Marrow & Finch, 02 5550 0148'], ['Life insurance', 'Safe, bedroom. Ines has the second key'], ['Passwords', 'Family vault. Ines can ask to open it'], ['Funeral wishes', 'Blue folder, study']];
+let items = [], only = '', nid = 20, openFor = null;
+const gifts = () => items.filter((i) => i.kind !== 'debts'), none = (i) => i.kind !== 'debts' && !Object.keys(i.to).length;
+const same = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
+const words = (to) => { const e = Object.entries(to); if (!e.length) return 'nobody'; const eq = e.every(([, v]) => Math.abs(v - e[0][1]) <= 1); return eq ? e.map(([n]) => n).join(e.length === 2 ? ' and ' : ', ') + (e.length > 1 ? ', equal parts' : '') : e.map(([n, v]) => `${n} ${v}%`).join(', '); };
+const differs = (i) => i.kind !== 'debts' && i.will && Object.keys(i.will).length && !same(i.to, i.will);
+const partOf = (p) => gifts().reduce((s, i) => s + i.worth * (i.to[p] || 0) / 100, 0), colour = (n) => PPL.find((p) => p[0] === n)?.[2] || 6;
+const av = (n) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${colour(n)}" aria-hidden="true">${esc(n.slice(0, 2).toUpperCase())}</span>`;
+const people = () => [...new Set([...PPL.map((p) => p[0]), ...gifts().flatMap((i) => Object.keys(i.to))])];
+function row(i) { const e = Object.keys(i.to), d = i.kind === 'debts';
+  return `<li class="row" data-id="${i.id}"><div class="nm"><b>${esc(i.name)}</b><small>${esc(i.paper || 'No place written down')}</small></div><span class="worth ui-num">${d ? '−' : ''}${i.worth ? cash(i.worth) : '<span class="ui-muted">No value</span>'}</span>${d ? '<span class="ui-small ui-muted">Is paid first</span>' : `<button class="ui-btn who${e.length ? '' : ' is-none'}" id="who-${i.id}" data-who="${i.id}" aria-label="${esc(i.name)} goes to ${esc(words(i.to))}. Change">${e.length ? `<span class="ui-avatars">${e.map(av).join('')}</span><span class="t">${esc(words(i.to))}</span>` : '<span class="t">Nobody yet</span>'}${ic('chevron-down', 'sm')}</button>`}${differs(i) ? `<span class="diff">The will says ${esc(words(i.will))}</span>` : ''}</li>`; }
+function draw() { const page = $('#page'), f = document.activeElement?.id; $('#print').hidden = !items.length;
+  if (!items.length) { page.innerHTML = `<div class="ui-empty" style="margin-top:40px">${ui.art('files')}<h3>Nothing written down yet</h3><p>Start with the largest: the house, an account, a debt. Names can wait.</p><div class="ui-empty__actions"><button class="ui-btn" data-start="house">House or land</button><button class="ui-btn" data-start="money">Account</button><button class="ui-btn" data-start="things">Thing</button></div></div>`; return; }
+  const n = gifts().filter(none), w = gifts().filter(differs), all = gifts().reduce((s, i) => s + i.worth, 0), owe = items.filter((i) => i.kind === 'debts').reduce((s, i) => s + i.worth, 0);
+  if (only === '?' && !n.length || only === '!' && !w.length) only = '';
+  const show = (i) => !only || (only === '?' ? none(i) : only === '!' ? differs(i) : i.kind !== 'debts' && i.to[only]);
+  const figs = `<div class="ui-figs" id="figs" role="group" aria-label="Show"><button class="ui-fig" data-f="" aria-pressed="${only === ''}"><b>${cash(all - owe)}</b><span>All, after debts</span></button><button class="ui-fig${n.length ? ' ui-fig--bad' : ''}" data-f="?" aria-pressed="${only === '?'}"${n.length ? '' : ' disabled'}><b>${n.length}</b><span>Nobody yet</span></button><button class="ui-fig" data-f="!" aria-pressed="${only === '!'}"${w.length ? '' : ' disabled'}><b>${w.length}</b><span>Will differs</span></button></div>`;
+  const lists = Object.entries(KIND).map(([k, t]) => { const l = items.filter((i) => i.kind === k && show(i)); return l.length ? `<h2 class="g"><b>${t}</b><span class="ui-num">${k === 'debts' ? '−' : ''}${cash(l.reduce((s, i) => s + i.worth * (PPL.some((p) => p[0] === only) ? i.to[only] / 100 : 1), 0))}</span></h2><ul class="rows">${l.map(row).join('')}</ul>` : ''; }).join('');
+  const max = Math.max(...people().map(partOf), 1);
+  page.innerHTML = `<div style="margin-top:16px">${figs}</div><div class="cols"><section aria-label="${only && only !== '?' && only !== '!' ? `What ${esc(only)} gets` : 'What there is'}">${lists || `<p class="ui-muted">${esc(only)} gets nothing yet. Press a name beside a thing to change that.</p>`}</section>
+  <div class="side"><section><h2>What each person gets</h2><ul class="ppl">${people().map((p) => `<li><button data-p="${esc(p)}" aria-pressed="${only === p}">${av(p)}<span>${esc(p)}</span><span class="ui-num">${cash(Math.round(partOf(p)))}</span><i class="bar" style="--v:${partOf(p) / max * 100}%"></i></button></li>`).join('')}${n.length ? `<li><button class="none" data-p="?" aria-pressed="${only === '?'}"><span class="ui-avatar ui-avatar--sm ui-avatar--none" aria-hidden="true">?</span><span>Nobody yet</span><span class="ui-num">${cash(n.reduce((s, i) => s + i.worth, 0))}</span><i class="bar" style="--v:${n.reduce((s, i) => s + i.worth, 0) / max * 100}%"></i></button></li>` : ''}</ul></section>
+  <section><h2>Where the papers are</h2><ul class="papers">${PAPERS.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul></section></div></div><p class="ui-small ui-muted foot">This list is not a will. It tells your family and your solicitor what there is and what you want. Example data, not legal advice.</p>`;
+  if (f) document.getElementById(f)?.focus({ preventScroll: true }); }
+/* who gets it: tick people, equal parts unless you type others */
+function share() { const i = items.find((x) => x.id === openFor), n = Object.keys(i.to), sum = Object.values(i.to).reduce((a, b) => a + b, 0);
+  $('#share').innerHTML = `<b>${esc(i.name)}</b>${people().map((p) => `<div class="p"><label class="ui-choice"><input class="ui-check" type="checkbox" data-t="${esc(p)}"${i.to[p] !== undefined ? ' checked' : ''}><span>${esc(p)}</span></label>${n.length > 1 && i.to[p] !== undefined ? `<div class="ui-control ui-control--sm"><input class="ui-input ui-input--num" data-v="${esc(p)}" inputmode="numeric" value="${i.to[p]}" aria-label="Part of ${esc(p)} in percent"><span class="ui-control__affix">%</span></div>` : ''}</div>`).join('')}<div class="ui-field"><label class="ui-label" for="other">Somebody else</label><input class="ui-input ui-input--sm" id="other" placeholder="Name, then Enter"></div><p class="ui-small sum" id="sum"></p>`; say(sum, n.length); }
+const say = (sum, n) => { const e = $('#sum'), bad = n > 1 && sum !== 100; e.style.color = bad ? 'var(--bad)' : ''; e.textContent = !n ? 'Nobody yet' : bad ? `The parts make ${sum}%, not 100%` : n > 1 ? 'Makes 100%' : 'Gets all of it'; };
+const equal = (i, names) => { i.to = {}; const b = Math.floor(100 / names.length); names.forEach((n, k) => { i.to[n] = b + (k < 100 - b * names.length ? 1 : 0); }); };
+$('#share').addEventListener('change', (e) => { const i = items.find((x) => x.id === openFor), t = e.target.dataset.t; if (!t) return; const n = Object.keys(i.to).filter((p) => p !== t); if (e.target.checked) n.push(t); equal(i, n); share(); draw(); $$('[data-t]', $('#share')).find((b) => b.dataset.t === t).focus(); });
+$('#share').addEventListener('input', (e) => { const p = e.target.dataset.v; if (!p) return; const i = items.find((x) => x.id === openFor); i.to[p] = Math.min(100, Math.max(0, parseInt(e.target.value) || 0)); say(Object.values(i.to).reduce((a, b) => a + b, 0), Object.keys(i.to).length); });
+$('#share').addEventListener('keydown', (e) => { if (e.key !== 'Enter' || e.target.id !== 'other' || !e.target.value.trim()) return; e.preventDefault(); const i = items.find((x) => x.id === openFor), n = e.target.value.trim(); equal(i, [...Object.keys(i.to).filter((p) => p !== n), n]); share(); draw(); $('#other').focus(); });
+$('#pop').addEventListener('toggle', (e) => { if (e.newState === 'closed' && openFor) { const i = items.find((x) => x.id === openFor), s = Object.values(i.to).reduce((a, b) => a + b, 0); Object.keys(i.to).forEach((p) => { if (!i.to[p]) delete i.to[p]; }); if (Object.keys(i.to).length && s !== 100) { equal(i, Object.keys(i.to)); ui.toast('The parts did not make 100%, so they are equal again'); } const id = openFor; openFor = null; draw(); document.getElementById('who-' + id)?.focus({ preventScroll: true }); } });
+const openShare = (id) => { openFor = id; share(); ui.show($('#pop'), document.getElementById('who-' + id), { align: 'end' }); };
+$('#page').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.who) openShare(+b.dataset.who); else if (b.dataset.f !== undefined) { only = b.dataset.f; const f = only; draw(); $$('[data-f]').find((x) => x.dataset.f === f)?.focus(); } else if (b.dataset.p) { only = only === b.dataset.p ? '' : b.dataset.p; const p = b.dataset.p; draw(); $$('[data-p]').find((x) => x.dataset.p === p)?.focus({ preventScroll: true }); } else if (b.dataset.start) begin(b.dataset.start); });
+const begin = (k = 'things') => { $('#form').reset(); $('#n-kind').value = k; $('#n-name').removeAttribute('aria-invalid'); ui.open('new', $('#add')); };
+$('#add').onclick = () => begin();
+$('#form').addEventListener('submit', (e) => { const n = $('#n-name').value.trim(); if (!n) { e.preventDefault(); $('#n-name').setAttribute('aria-invalid', 'true'); $('#n-name').focus(); return; } const i = it(++nid, $('#n-kind').value, n, parseFloat($('#n-worth').value.replace(/[^\d.]/g, '')) || 0, $('#n-paper').value.trim(), {}, null); items.push(i); only = ''; draw(); ui.toast(`${n} added${i.kind === 'debts' ? '' : '. Nobody gets it yet'}`, { action: 'Undo', onAction: () => { items = items.filter((x) => x !== i); draw(); } }); });
+$('#print').onclick = () => { const li = (i, p) => `<li><span>${esc(i.name)}${p && i.to[p] < 100 ? `, ${i.to[p]}%` : ''}<small class="ui-muted">${esc(i.paper)}</small></span><span class="ui-num">${cash(i.worth * (p ? i.to[p] / 100 : 1))}</span></li>`; $('#paper').innerHTML = `<h2 class="ui-title">Wishes of Grace Osei</h2><p class="ui-small ui-muted">28 December 2026. Not a will.</p>${people().filter((p) => gifts().some((i) => i.to[p])).map((p) => `<h3>${esc(p)}</h3><ul>${gifts().filter((i) => i.to[p]).map((i) => li(i, p)).join('')}</ul>`).join('')}${gifts().some(none) ? `<h3>Not decided</h3><ul>${gifts().filter(none).map((i) => li(i)).join('')}</ul>` : ''}<h3>Debts, paid first</h3><ul>${items.filter((i) => i.kind === 'debts').map((i) => li(i)).join('')}</ul><h3>Where the papers are</h3><ul>${PAPERS.map(([a, b]) => `<li><span>${esc(a)}<small class="ui-muted">${esc(b)}</small></span></li>`).join('')}</ul>`; ui.open('sheet', $('#print')); };
+document.addEventListener('ui:state', () => { const st = ui.state; items = st === 'nothing-yet' ? [] : DATA(); only = st === 'one-person' ? 'Ada' : ''; if (st === 'all-decided') { items[4].to = { Ada: 50, Theo: 50 }; items[7].to = { Ada: 100 }; items[8].to = { Ada: 100 }; } draw(); if (st === 'choosing') setTimeout(() => openShare(4), 60); });
+</script>
+</body>
+</html>

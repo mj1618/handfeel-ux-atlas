@@ -3,8 +3,8 @@
 
 Know who a customer is and what is going on with them, before you answer.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: customer-profiles/log-a-call, customer-profiles/staff-notes, customer-profiles/lead-details, customer-profiles/household, customer-profiles/giving-history.
-12 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: customer page, contact page, contact record, customer 360, CRM record, account page, company page, context panel, customer sidebar, merge contacts, deduplicate, duplicate contacts, stakeholder map, client card, log a call, log activity, call log, visit report, meeting note, call outcome, lead page, lead record, lead details, prospect page, enquiry details, convert a lead, qualify a lead, contact card, contact details sheet, quick contact, staff notes, internal note, pinned note, admin comment, account flag, customer alert, sticky note on a customer, household, household record, family record, family group, family household card, family tree of customers, joint letter, same address, donor profile, donor record, giving history, gift history, constituent record, supporter record, donor card, ask amount.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: customer-profiles/log-a-call, customer-profiles/staff-notes, customer-profiles/lead-details, customer-profiles/household, customer-profiles/record-a-death, customer-profiles/giving-history.
+13 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: customer page, contact page, contact record, customer 360, CRM record, account page, company page, context panel, customer sidebar, merge contacts, deduplicate, duplicate contacts, stakeholder map, client card, log a call, log activity, call log, visit report, meeting note, call outcome, lead page, lead record, lead details, prospect page, enquiry details, convert a lead, qualify a lead, contact card, contact details sheet, quick contact, staff notes, internal note, pinned note, admin comment, account flag, customer alert, sticky note on a customer, household, household record, family record, family group, family household card, family tree of customers, joint letter, same address, donor profile, donor record, giving history, gift history, constituent record, supporter record, donor card, ask amount, record a death, mark as deceased, deceased contact, deceased customer, bereavement flag, bereavement, next of kin contact.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If an import or years of web orders left dozens of duplicates: **Duplicate review list** (`duplicate-review-list`). Certain pairs go in one press, and doubtful ones take one press each.
 - If a sale depends on several people in one company: **Relationship map** (`relationship-map`). It shows who approves, who pays, and whom nobody has spoken to.
 - If wrong addresses and old numbers keep costing you deliveries or payments: **Customer details to confirm** (`details-to-confirm`). It brings up the few old details that matter while the customer is there.
+- If somebody tells you that a customer has died: **Record a death on a customer record** (`record-a-death`). Orders, payments, visits and offers stop in one step, and the record says whom to speak to.
 
 ## Compare
 
@@ -37,6 +38,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Relationship map | Who decides, and who pays? | The company page | Big sales, 3 to 20 people | Minutes to fill in | Becomes an indented list | High: map and dragging |
 | Household record | Who belongs together at home? | Any person who lives there | Families, couples, shared homes | A glance, then a menu | Good, tree becomes a list | High: moves, letters, privacy |
 | Customer details to confirm | What may be out of date? | During a call or visit | Details that go wrong quietly | A few seconds each | Good | Medium: a date per detail |
+| Record a death on a customer record | What must stop, whom to call? | A message from the family | A death in the family | Two minutes | Good, one column | Medium: must reach every system |
 | Donor profile with giving history | When do they give, how much? | Any donor’s name | Charities, schools, clubs | A glance, then a call | Good, sum to ask first | Medium: rules for the sum |
 
 ## Options
@@ -96,7 +98,12 @@ People who share a home are one record: who they are to each other, one total, o
 New idea, not seen in a product yet. During a call, asks you to check the three details that are old and needed soon. Best for: Teams that lose time or parcels to old addresses, numbers and invoice contacts. Avoid when: Customers keep their own details up to date in an account, or calls are rare and short. In the test: The questions can be read out as they stand, and each takes one press. Little to look at otherwise.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/details-to-confirm.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/details-to-confirm.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/details-to-confirm-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/details-to-confirm.html)
 
-### 12. Donor profile with giving history (`giving-history`)
+### 12. Record a death on a customer record (`record-a-death`)
+
+One form stops orders, payments, visits and offers, and names whom to speak to. Best for: Every business with repeat orders, visits or letters to private people. Avoid when: The person only moved away or wants no more offers: change that on the profile.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/record-a-death.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/record-a-death.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/record-a-death-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/record-a-death.html)
+
+### 13. Donor profile with giving history (`giving-history`)
 
 One donor: gifts as dots over years and months, what they care about, and what to ask for next. Best for: Charities, schools, churches and clubs that live from people who give again. Avoid when: People buy from you. Then orders and open matters come first, as on the customer profile.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/giving-history.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/giving-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/giving-history-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/giving-history.html)
@@ -121,6 +128,8 @@ One donor: gifts as dots over years and months, what they care about, and what t
 - Two people squeezed into one record as “Marta and Daniel”. When they separate, nobody can take it apart. Keep one record each and group them.
 - Making a household out of everybody at one address. Flatmates and neighbours in a block are not a family.
 - Asking a donor again before anybody thanked them for the last gift.
+- Leaving “Call” and “New order” on the page of somebody who has died. Show the person to speak to instead.
+- Deleting the record. Orders, invoices and tax papers are still needed, and a mistake could not be put back.
 
 ## Test results
 

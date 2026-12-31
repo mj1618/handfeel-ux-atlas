@@ -74,4 +74,4 @@ Map on top in full width, the list below with rows of 48 px. The map is as usefu
 ## Also consider
 
 - [Blood pressure chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-charts/blood-pressure-over-time.md): Each reading is a bar from the upper to the lower value, with both limits drawn through.
-- [Scatter plot with four groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/scatter-plot.md) in Heat maps, scatter plots, histograms and risk matrix: One dot per product, two numbers as its place, and a name for each corner.
+- [Scatter plot with four groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/scatter-plot.md) in Heat maps, scatter plots, histograms and radial bars: One dot per product, two numbers as its place, and a name for each corner.

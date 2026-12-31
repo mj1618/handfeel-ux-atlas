@@ -3,7 +3,7 @@
 
 Drag the photo to look around. It can also turn with the phone or fill a headset.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One room, one view, one spot: a meeting room, a hotel room, a terrace, a stand at a fair.
@@ -84,3 +84,4 @@ Buttons in one row at the bottom. Turn the phone is the widest and has its words
 - [Virtual tour with points to go on](https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view/virtual-tour.md): Press a point on the floor to walk into the next room. A plan shows where you are.
 - [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md): Show a picture that loads well, fits its place and says what it shows.
 - [Full-screen zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/full-screen-zoom.md) in Product image zoom and size views: Press the picture and it fills the screen; pinch, scroll or press to go closer.
+- Alternative to [Build a tour from round photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view/build-a-tour.md): Put round photos on a floor plan, drag arrows to the doors, and see which rooms nobody can reach yet.

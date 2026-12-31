@@ -3,7 +3,7 @@
 
 Four sliders for highlights, lights, darks and shadows bend one curve for you.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors for people who care about photos but do not want to learn curves.
@@ -75,6 +75,6 @@ The photo stays at the top while the settings scroll under it. Start again and S
 - [Tone curve with points](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour/tone-curve.md): Bend a line: left is dark, right is light. Points hold it where you want it.
 - [Histogram while you edit](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/histogram-while-you-edit.md) in Image editors: A graph of all dark and light parts that follows every change and can be dragged itself.
 - [Filters and adjustments](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/filters-adjustments.md) in Image editors: Press a ready-made look, or move sliders for brightness, contrast, colour and warmth.
+- Alternative to [Drag on a spot in the photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour/drag-on-the-spot.md): Press the sky and drag up or down. The slider it belongs to moves by itself.
 - Alternative to [HDR merge](https://mj1618.github.io/handfeel-ux-atlas/index/types/merge-photos/hdr-merge.md) in Merging several photos into one: Photos from dark to bright become one in which sky and shadows both show. Tick which to use.
 - Alternative to [Bracket shooting](https://mj1618.github.io/handfeel-ux-atlas/index/types/merge-photos/bracket-shooting.md) in Merging several photos into one: One press takes a row of photos from dark to bright. You set how many and how far apart.
-- Alternative to [Haze removal with strength and distance](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour/haze-removal.md): One slider clears mist and dull air. A second one says how far into the distance.

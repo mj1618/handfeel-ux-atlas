@@ -75,5 +75,5 @@ The line wraps to two rows and is 44 px high to a finger. The steps come up as a
 
 - [Refund dates on a line](https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking/cancellation-timeline.md): A bar of dates shows when all, part or nothing comes back. Slide to any day.
 - [Card on file, charged only for a no-show](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras/card-on-file.md) in Booking payment, extras and rules: Pay nothing today. A bar with real dates shows what a late cancel costs, then you leave a card.
-- [Price breakdown on press](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/price-breakdown.md) in Flight fares and baggage: Press a total and it opens into flights, nights, taxes and fees that add up to it.
+- [Price breakdown on press](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/price-breakdown.md) in Fares, tickets and baggage: Press a total and it opens into flights, nights, taxes and fees that add up to it.
 - Alternative to [Cancellation request to agree or refuse](https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking/cancellation-request.md): One side asks to cancel. The other agrees, refuses, or corrects the reason in time.

@@ -3,7 +3,7 @@
  "name": "What a model found and why",
  "section": "ai",
  "job": "Give a trained model an input, see what it found or guessed, and see what led to it.",
- "summary": "Model demo page, detection boxes, live camera, highlighted text, sentiment line, what-if sliders, key influencers.",
+ "summary": "Demo page, detection boxes, live camera, marked text, sentiment line, what-if sliders, key drivers, waterfall.",
  "usefulness": 26,
  "aka": [
   "model demo",
@@ -22,7 +22,14 @@
   "key drivers",
   "driver chart",
   "explainable AI",
-  "SHAP plot"
+  "SHAP plot",
+  "waterfall chart",
+  "force plot",
+  "partial dependence plot",
+  "reason codes",
+  "why this prediction",
+  "local explanation",
+  "Shapley values"
  ],
  "tags": [
   "ai",
@@ -77,6 +84,11 @@
    "if": "Analysts look for odd cases and for effects that go both ways",
    "use": "beeswarm-plot",
    "because": "It keeps every case as a dot where a bar keeps only the average"
+  },
+  {
+   "if": "Somebody asks why this one case got this number",
+   "use": "steps-to-one-prediction",
+   "because": "It starts at the average and adds fact by fact until it reaches the number, so the sum can be checked"
   }
  ],
  "compare": {
@@ -150,6 +162,13 @@
     "Follow one case",
     "Analysts",
     "Needs an explanation"
+   ],
+   "steps-to-one-prediction": [
+    "One case",
+    "Steps from average to result",
+    "Open a step, choose another case",
+    "Most, with one sentence",
+    "Read as cause, not as weight"
    ]
   }
  },
@@ -157,7 +176,6 @@
   "Shares as a percentage, or as words such as “very sure” and “not sure”",
   "Outlines that follow the shape in place of boxes, or a soft coloured area",
   "Sound in place of text: the same marks on a time line",
-  "A chart of one single guess that adds up fact by fact (waterfall), beside the sliders",
   "Groups of facts together (“first order and slow delivery”) as further influencers",
   "A button to report a wrong result under every answer",
   "Which version of the model answered, in small type"
@@ -283,6 +301,30 @@
    "url": "https://shap.readthedocs.io/en/latest/example_notebooks/api_examples/plots/beeswarm.html",
    "publisher": "SHAP",
    "howUsed": "One dot per case and feature, piled up where many fall together, coloured by the feature’s value. Basis of beeswarm-plot.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Waterfall plot",
+   "url": "https://shap.readthedocs.io/en/latest/example_notebooks/api_examples/plots/waterfall.html",
+   "publisher": "SHAP",
+   "howUsed": "From the expected value to one prediction, a row per fact, small ones put together in the last row",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Prediction explanations",
+   "url": "https://docs.datarobot.com/en/docs/modeling/analyze-models/understand/pred-explain/index.html",
+   "publisher": "DataRobot",
+   "howUsed": "Which facts pushed one prediction up or down, for one row at a time",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Partial dependence and individual conditional expectation plots",
+   "url": "https://scikit-learn.org/stable/modules/partial_dependence.html",
+   "publisher": "scikit-learn",
+   "howUsed": "How the prediction moves when only one fact changes: the line inside an open row of the importance bars",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -626,7 +668,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "model-results/steps-to-one-prediction",
+     "as": "alternative"
+    }
+   ],
    "path": "web/ai/model-results/key-influencers.html",
    "preview": "web/ai/model-results/previews/key-influencers.jpg",
    "previewSize": [
@@ -853,6 +900,10 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "model-results/steps-to-one-prediction",
+     "as": "alternative"
+    },
     {
      "ref": "data-notebooks/controls-beside-the-result",
      "as": "alternative"
@@ -1197,6 +1248,10 @@
     {
      "ref": "model-results/what-if-sliders",
      "as": "alternative"
+    },
+    {
+     "ref": "model-results/steps-to-one-prediction",
+     "as": "alternative"
     }
    ],
    "path": "web/ai/model-results/feature-importance-bars.html",
@@ -1206,6 +1261,111 @@
     836
    ],
    "previewPhone": "web/ai/model-results/previews/feature-importance-bars-phone.jpg"
+  },
+  {
+   "id": "steps-to-one-prediction",
+   "name": "Waterfall: why this one result",
+   "usefulness": 20,
+   "idea": "Starts at the average and goes up or down with each fact, until it lands on the result for this one case.",
+   "bestFor": "Answering “why 38%?” for one order, loan or patient, to the person who has to act on it.",
+   "avoidWhen": "The question is what matters in general. Take the importance bars or the key drivers.",
+   "tradeoffs": {
+    "gains": [
+     "The steps add up to the number, so it can be checked",
+     "Shows what pushed up and what pulled down",
+     "Leads straight to what can still be changed"
+    ],
+    "costs": [
+     "One case at a time",
+     "Needs a sentence on what the average is",
+     "Facts that belong together share the weight in ways nobody expects"
+    ]
+   },
+   "seenIn": [
+    "SHAP",
+    "DataRobot"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title as the question: “Why 38% for order 4201?”, and a choice of the case",
+     "First bar: the average of all past cases, with their number",
+     "One row per fact: name, its value in this case, a bar from the last level to the new one, and the points with an arrow and a sign",
+     "“3 smaller facts” as one row when each moves it by less than 2 points",
+     "Last bar: the result for this case"
+    ],
+    "flow": [
+     "Read from the top: where all cases start, what moved this one, where it ends",
+     "Press a row: what is usual, what it is here, and whether it can still be changed",
+     "Choose another case: the same facts, in the order of their weight there"
+    ],
+    "behaviour": [
+     "Biggest step first",
+     "The steps and the average add up exactly to the result; rounding goes into the small facts",
+     "The scale ends just above the highest level, in steps of 20%",
+     "Colour is never alone: arrow and plus or minus stand beside it",
+     "When no fact moves it much, the title says so"
+    ],
+    "states": [
+     "Ups and downs",
+     "One step open",
+     "Pushed down below the average",
+     "All small facts shown",
+     "Nothing stands out"
+    ],
+    "keyboard": [
+     "Tab: case, then the rows",
+     "Arrow up and down between rows, Enter opens"
+    ],
+    "phone": "Name and points stand above each bar, the bar has the full width.",
+    "a11y": [
+     "Each row is a button that says the fact, its value and its points in words",
+     "A line in words sums up the biggest pushes"
+    ],
+    "copy": [
+     "“An average order”, not “base value”",
+     "Points, not percent, for the steps: “+18”",
+     "“More likely”, “less likely”, never “good” or “bad”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The three biggest steps as a list, the rest behind one press"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“38%. An average order has 12. The long delivery adds 18, two photos only add 11.”"
+    }
+   ],
+   "alternatives": [
+    "feature-importance-bars",
+    "key-influencers",
+    "what-if-sliders",
+    "beeswarm-plot"
+   ],
+   "states": [
+    "default",
+    "one-open",
+    "pushed-down",
+    "all-facts",
+    "nothing-stands-out"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/ai/model-results/steps-to-one-prediction.html",
+   "preview": "web/ai/model-results/previews/steps-to-one-prediction.jpg",
+   "previewSize": [
+    984,
+    709
+   ],
+   "previewPhone": "web/ai/model-results/previews/steps-to-one-prediction-phone.jpg"
   },
   {
    "id": "beeswarm-plot",
@@ -1306,7 +1466,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "model-results/steps-to-one-prediction",
+     "as": "alternative"
+    }
+   ],
    "path": "web/ai/model-results/beeswarm-plot.html",
    "preview": "web/ai/model-results/previews/beeswarm-plot.jpg",
    "previewSize": [

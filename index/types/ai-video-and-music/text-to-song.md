@@ -3,7 +3,7 @@
 
 One line about the song gives two takes with words and tune. Play them and keep one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who want a song and do not write music or lyrics: a jingle, a birthday, music under a clip

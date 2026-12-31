@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playback of a failed test</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); } :where(h1, h2, p, ol, ul, dl, dd, pre) { margin: 0; }
+  .app { height: 100vh; height: 100dvh; min-height: 620px; display: grid; grid-template: auto auto minmax(0, 1fr) / 340px minmax(0, 1fr); }
+  .top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) var(--sp-5); } .top h1 { font-size: var(--fs-20); line-height: 28px; } .top p { flex: 1; min-width: 200px; color: var(--text-muted); }
+  .film { grid-column: 1 / -1; position: relative; display: flex; gap: 2px; margin: 0 var(--sp-5) var(--sp-4); padding-bottom: 22px; } .film button { position: relative; flex: var(--t) 1 0; min-width: 0; height: 74px; padding: 0; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); overflow: hidden; cursor: pointer; } .film button > i { position: absolute; inset: 0; display: flex; gap: 2px; } .film svg { flex: none; height: 100%; width: auto; background: var(--surface); }
+  .film button[aria-pressed=true] { outline: 3px solid var(--accent); outline-offset: 0; z-index: 1; } .film .bad::after, .film .warn::after { content: ""; position: absolute; inset: auto 0 0; height: 6px; background: var(--bad); } .film .warn::after { background: var(--warn); } .film span { position: absolute; bottom: 0; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .steps { border-top: 1px solid var(--line); border-right: 1px solid var(--line); overflow: auto; } .steps ol { list-style: none; padding: 0; }
+  .st { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 var(--sp-2); width: 100%; min-height: 48px; align-items: center; padding: 8px var(--sp-4) 8px var(--sp-5); border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .st:hover { background: var(--wash-1); } .st[aria-current=true] { background: var(--wash-accent); } .st:focus-visible { outline-offset: -2px; }
+  .st .n { color: var(--text-muted); font-size: var(--fs-13); } .st .bad { color: var(--bad); } .st .warn { color: var(--warn); } .st small { grid-column: 2 / -1; font-size: var(--fs-13); line-height: 18px; } .st .ms { color: var(--text-muted); font-size: var(--fs-13); } .st .tx { overflow-wrap: anywhere; } .st:disabled { cursor: default; color: var(--text-muted); } .st:disabled:hover { background: none; }
+  .view { min-width: 0; min-height: 0; border-top: 1px solid var(--line); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--bg); }
+  .vbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) var(--sp-5); } .vbar .ui-segment { flex: none; } .vbar .end { margin-left: auto; }
+  .pic { min-height: 0; display: flex; gap: var(--sp-5); justify-content: center; padding: 0 var(--sp-5) var(--sp-4); } .pic figure { margin: 0; min-width: 0; flex: 0 1 560px; display: flex; flex-direction: column; min-height: 0; } .pic svg { min-height: 0; flex: 0 1 auto; max-width: 100%; max-height: 100%; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); } .pic figcaption { font-size: var(--fs-13); line-height: 24px; color: var(--text-muted); }
+  .low { background: var(--surface); border-top: 1px solid var(--line); height: 214px; display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; } .low .ui-tabs { margin-inline: var(--sp-5); } .low .in { overflow: auto; padding: var(--sp-2) var(--sp-5) var(--sp-3); }
+  .row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 var(--sp-2); padding: 6px 0; border-bottom: 1px solid var(--line); font: 13px/20px var(--font-mono); overflow-wrap: anywhere; } .row.bad { color: var(--bad); } .row .ui-icon { margin-top: 2px; } .row time { color: var(--text-muted); } .row pre { grid-column: 2 / -1; white-space: pre-wrap; font: inherit; color: var(--text); padding-top: 2px; }
+  .code { font: 13px/22px var(--font-mono); overflow: auto; } .code div { display: grid; grid-template-columns: 32px max-content; padding-right: 12px; } .code i { font-style: normal; color: var(--text-muted); } .code .on { background: var(--wash-accent); } .code .on.bad { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); }
+  .none { color: var(--text-muted); padding: var(--sp-3) 0; } .foot { display: none; }
+  .say { fill: var(--text); font: 15px var(--font-ui); } .say.m { fill: var(--text-muted); } .say.b { font-weight: 600; } .say.r { fill: var(--bad); } .say.w { fill: var(--on-strong); font-weight: 600; } .bx { fill: var(--surface); stroke: var(--line-field); } .hit { fill: none; stroke: var(--accent); stroke-width: 4; } .hit.bad { stroke: var(--bad); } .dot { fill: var(--accent); stroke: var(--surface); stroke-width: 3; }
+  @media (max-width: 1000px) and (min-width: 860px) { .app { grid-template-columns: 280px minmax(0, 1fr); } }
+  @media (max-width: 859px) { .app { display: flex; flex-direction: column; height: auto; padding-bottom: 72px; } .steps { order: 2; } .top { padding: var(--sp-3) var(--sp-4); } .film { margin: 0 var(--sp-4) var(--sp-3); } .film button { height: 48px; } .steps { border-right: 0; } .st { padding-inline: var(--sp-4); } .view { display: block; } .vbar { padding: var(--sp-3) var(--sp-4); } .vbar .end { margin-left: 0; } .pic { padding: 0 var(--sp-4) var(--sp-3); flex-direction: column; gap: var(--sp-2); } .pic figure { flex: none; } .pic svg { width: 100%; height: auto; } .low { height: auto; } .low .ui-tabs { margin-inline: var(--sp-4); } .low .in { padding-inline: var(--sp-4); min-height: 120px; } .foot { position: fixed; z-index: 5; inset: auto 0 0; display: flex; align-items: center; gap: var(--sp-2); padding: 10px var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } .foot span { flex: 1; min-width: 0; text-align: center; font-size: var(--fs-13); } .film span { display: none; } .film { padding-bottom: 0; } }
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <header class="top"><h1>Buy with a discount code</h1><span class="ui-badge ui-badge--bad">Failed</span><p>Run 1,204 on the test server, today 6:12 am, 8.4 s</p><button class="ui-btn" type="button" data-ui-copy="https://tests.harrowstreet.example/runs/1204/discount-code#step-5" id="link"><i data-ui-icon="link"></i>Copy link to this step</button></header>
+  <div class="film" id="film" role="group" aria-label="The run as a film. The width is the time a step took"></div>
+  <nav class="steps" aria-label="Steps of the test"><ol id="steps"></ol></nav>
+  <section class="view" aria-label="The chosen step">
+    <div class="vbar"><span class="ui-segment" role="group" aria-label="Moment" id="when"><button aria-pressed="false" data-value="before">Before</button><button aria-pressed="false" data-value="after">After</button></span><label class="ui-choice end"><input class="ui-switch" type="checkbox" role="switch" id="good"><span>Beside the last good run</span></label></div>
+    <div class="pic" id="pic"></div>
+    <div class="low"><div class="ui-tabs" role="tablist" aria-label="What happened at this step"><button class="ui-tab" role="tab" aria-controls="in" data-value="why">What happened</button><button class="ui-tab" role="tab" aria-controls="in" data-value="calls">Calls <span class="ui-tab__n" id="nc"></span></button><button class="ui-tab" role="tab" aria-controls="in" data-value="msg">Messages <span class="ui-tab__n" id="nm"></span></button><button class="ui-tab" role="tab" aria-controls="in" data-value="code">Code</button></div><div class="in" id="in" tabindex="0"></div></div>
+  </section>
+  <div class="foot" data-ui-foot><button class="ui-btn ui-btn--icon ui-btn--lg" type="button" id="prev" aria-label="Step before"><i data-ui-icon="chevron-left"></i></button><span id="pos"></span><button class="ui-btn ui-btn--icon ui-btn--lg" type="button" id="next" aria-label="Next step"><i data-ui-icon="chevron-right"></i></button></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+/* what the page looked like, drawn from what was recorded */
+const P = (o) => ({ mail: '', code: '', off: false, msg: '', ...o }), T = (x, y, t, c = '', a = 'start') => `<text class="say ${c}" x="${x}" y="${y}" text-anchor="${a}">${esc(t)}</text>`;
+function shot(s, hit, bad, name) {
+  const R = { mail: [40, 236, 480, 36], code: [40, 306, 380, 36], apply: [430, 306, 90, 36], total: [434, 167, 90, 20], place: [40, 378, 480, 40] }, y = s.off ? 142 : 0, r = hit && R[hit];
+  return `<svg viewBox="0 0 560 440" ${name ? `role="img" aria-label="${esc(name)}"` : 'aria-hidden="true"'}>` + (s.blank ? T(280, 220, 'Empty page', 'm', 'middle') : `${T(40, 44, 'Checkout', 'b')}<path d="M40 60H520M40 194H520" stroke="var(--line)"/>${T(40, 86, 'Stoneware bowl, large')}${T(520, 86, '$68.00', '', 'end')}${T(40, 110, 'Linen tea towel, 2')}${T(520, 110, '$36.00', '', 'end')}${T(40, 134, 'Delivery')}${T(520, 134, '$9.50', '', 'end')}${y ? T(40, 158, 'SPRING10, 10% off') + T(520, 158, '\u2212$10.40', '', 'end') : ''}${T(40, 181, 'Total', 'b')}${T(520, 181, s.off ? '$103.10' : '$113.50', 'b', 'end')}
+    ${T(40, 226, 'Email')}<rect class="bx" x="40" y="236" width="480" height="36" rx="6"/>${T(52, 259, s.mail)}${T(40, 296, 'Discount code')}<rect class="bx" x="40" y="306" width="380" height="36" rx="6"/>${T(52, 329, s.code)}<rect class="bx" x="430" y="306" width="90" height="36" rx="6"/>${T(475, 329, s.off ? 'Remove' : 'Apply', '', 'middle')}${s.msg ? T(40, 362, s.msg, 'r') : ''}<rect x="40" y="378" width="480" height="40" rx="6" fill="var(--strong)"/>${T(280, 403, 'Place order', 'w', 'middle')}`) + (r ? `<rect class="hit ${bad ? 'bad' : ''}" x="${r[0] - 6}" y="${r[1] - 6}" width="${r[2] + 12}" height="${r[3] + 12}" rx="8"/>` + (hit === 'apply' || hit === 'mail' || hit === 'code' ? `<circle class="dot" cx="${r[0] + r[2] / 2}" cy="${r[1] + r[3] - 4}" r="8"/>` : '') : '') + '</svg>'; }
+const E = 'mara@oldfield.example', blank = P({ blank: true }), a = P(), b = P({ mail: E }), c = P({ mail: E, code: 'SPRING10' }), d = P({ mail: E, code: 'SPRING10', msg: 'Something went wrong. Try again.' }), ok = P({ mail: E, code: 'SPRING10', off: true });
+const S = [
+  { t: 0.9, at: 0, tx: 'Open <b>/checkout</b>', name: 'Open /checkout', pre: blank, post: a, calls: [['GET /checkout', 200, 310], ['GET /api/basket', 200, 120]], msg: [], line: 2, why: 'The page opened and was ready after 0.9 s.' },
+  { t: 0.4, at: 0.9, tx: 'Type <b>mara@oldfield.example</b> into Email', name: 'Type the email', pre: a, post: b, hit: 'mail', calls: [], msg: [], line: 3, why: 'Found the field by its label “Email”. One field matched.' },
+  { t: 0.3, at: 1.3, tx: 'Type <b>SPRING10</b> into Discount code', name: 'Type the code', pre: b, post: c, hit: 'code', calls: [], msg: [], line: 4, why: 'Found the field by its label “Discount code”. One field matched.' },
+  { t: 1.8, at: 1.6, tx: 'Press <b>Apply</b>', name: 'Press Apply', pre: c, post: d, hit: 'apply', warn: 'A call failed here', calls: [['POST /api/discounts/check', 500, 1642, '{ "error": "end date is missing for SPRING10" }']], msg: ['Discount service answered 500: end date is missing for SPRING10'], line: 5, why: 'The button was found and pressed. The page then showed “Something went wrong. Try again.”', okcalls: [['POST /api/discounts/check', 200, 180]] },
+  { t: 5, at: 3.4, tx: 'Check that the total is <b>$103.10</b>', name: 'Check the total', pre: d, post: d, hit: 'total', bad: true, warn: 'The page shows $113.50', calls: [], msg: [], line: 6, why: 'Waited 5 s for “$103.10”. The page showed “$113.50” the whole time.', cause: true },
+  { tx: 'Press <b>Place order</b>', name: 'Press Place order', off: true, line: 7 }];
+const CODE = ["test('Buy with a discount code', async ({ page }) => {", "  await page.goto('/checkout');", "  await page.getByLabel('Email').fill('mara@oldfield.example');", "  await page.getByLabel('Discount code').fill('SPRING10');", "  await page.getByRole('button', { name: 'Apply' }).click();", "  await expect(page.getByTestId('total')).toHaveText('$103.10');", "  await page.getByRole('button', { name: 'Place order' }).click();", '});'];
+let on = 4, when = 'after', tab = 'why', good = false; const done = S.filter((s) => !s.off);
+$('film').innerHTML = done.map((s, i) => `<button type="button" data-i="${i}" style="--t:${s.t}" class="${s.bad ? 'bad' : s.warn ? 'warn' : ''}" aria-label="${s.name}, from ${s.at} s, took ${s.t} s"><i>${shot(s.post).repeat(Math.max(1, Math.ceil(s.t * 1.7)))}</i></button>`).join('') + [0, 2, 4, 6, 8].map((s) => `<span style="left:${s / 8.4 * 100}%">${s} s</span>`).join('');
+$('steps').innerHTML = S.map((s, i) => `<li><button class="st" type="button" data-i="${i}" ${s.off ? 'disabled' : ''}><span class="n">${s.bad ? `<span class="bad">${ui.icon('x', 'sm')}</span>` : s.warn ? `<span class="warn">${ui.icon('alert', 'sm')}</span>` : i + 1}</span><span class="tx">${s.tx}</span><span class="ms ui-num">${s.off ? 'Not run' : s.t.toFixed(1) + ' s'}</span>${s.warn ? `<small class="${s.bad ? 'bad' : 'warn'}">${s.warn}</small>` : ''}</button></li>`).join('');
+/* the same step in the last run that passed */
+const goodShot = (i) => (i < 3 ? (when === 'before' ? S[i].pre : S[i].post) : i === 3 && when === 'before' ? c : ok);
+function low() {
+  const s = S[on], row = (bad, main, end, more) => `<div class="row ${bad ? 'bad' : ''}">${bad ? ui.icon('x-circle', 'sm') : '<span></span>'}<span>${esc(main)}</span><time>${end}</time>${more ? `<pre>${esc(more)}</pre>` : ''}</div>`;
+  $('nc').textContent = s.calls.length || ''; $('nm').textContent = s.msg.length || '';
+  $('in').innerHTML = tab === 'why' ? `<p>${esc(s.why)}</p>${s.cause ? `<p style="margin-top:8px">The first thing that went wrong is one step earlier: the call that checks the code failed.</p><p style="margin-top:12px"><button class="ui-btn" type="button" id="cause">Go to step 4</button></p>` : ''}${on === 3 ? '<p style="margin-top:8px" class="ui-muted">In the last good run the same call answered in 180 ms.</p>' : ''}`
+    : tab === 'calls' ? (s.calls.map((x) => row(x[1] > 399, `${x[1]}  ${x[0]}`, x[2] + ' ms', x[3])).join('') || '<p class="none">No calls during this step.</p>')
+    : tab === 'msg' ? (s.msg.map((x) => row(true, x, 'checkout.js:88')).join('') || '<p class="none">No messages during this step.</p>')
+    : `<div class="code">${CODE.map((l, i) => `<div class="${i + 1 === s.line ? 'on' + (s.bad ? ' bad' : '') : ''}"><i>${i + 1}</i><span style="white-space:pre">${esc(l)}</span></div>`).join('')}</div>`;
+}
+function draw() {
+  const s = S[on]; document.querySelectorAll('.st').forEach((x, i) => (i === on ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'))); document.querySelectorAll('.film button').forEach((x, i) => x.setAttribute('aria-pressed', i === on));
+  document.querySelectorAll('#when button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.value === when)); $('good').checked = good;
+  const hit = (when === 'before' || s.bad) && s.hit, say = `${when === 'before' ? 'Before' : 'After'} step ${on + 1}`;
+  $('pic').innerHTML = (good ? `<figure><figcaption>Last good run, yesterday 6:10 am</figcaption>${shot(goodShot(on), s.bad ? 'total' : hit, false, `${say} in the last good run`)}</figure>` : '') + `<figure>${good ? '<figcaption>This run</figcaption>' : ''}${shot(when === 'before' ? s.pre : s.post, hit, s.bad, `${say}. ${s.why}`)}</figure>`;
+  $('pos').textContent = `Step ${on + 1} of ${S.length}`; $('prev').disabled = !on; $('next').disabled = on === done.length - 1; $('link').dataset.uiCopy = $('link').dataset.uiCopy.replace(/step-\d/, `step-${on + 1}`); low();
+}
+function go(i, focus) { if (i < 0 || i >= done.length) return; on = i; when = 'after'; draw(); const x = document.querySelectorAll('.st')[i]; if (focus) x.focus({ preventScroll: true }); if (innerWidth > 859) x.scrollIntoView({ block: 'nearest' }); ui.say(`Step ${i + 1}, ${S[i].name}. ${S[i].warn || 'Worked'}`); }
+$('film').onclick = $('steps').onclick = (e) => { const x = e.target.closest('[data-i]'); if (x) { go(+x.dataset.i); if (x.closest('.steps') && innerWidth < 860) scrollTo(0, 0); } };
+$('when').addEventListener('ui:change', (e) => { when = e.detail.value; draw(); }); $('good').onchange = () => { good = $('good').checked; draw(); }; $('prev').onclick = () => go(on - 1); $('next').onclick = () => go(on + 1);
+document.addEventListener('ui:change', (e) => { if (e.target.closest?.('.ui-tabs')) { tab = e.detail.value; low(); } });
+$('in').addEventListener('click', (e) => { if (e.target.closest('#cause')) { const t = document.querySelector('.ui-tab[data-value=calls]'); go(3, true); t.click(); } });
+/* up and down walk through the steps; B and A switch the moment */
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d && !e.target.closest('.in, input')) { e.preventDefault(); go(on + d, true); } if (e.key === 'b' || e.key === 'a') { when = e.key === 'b' ? 'before' : 'after'; draw(); } });
+if (ui.state === 'the-cause') { on = 3; tab = 'calls'; } if (ui.state === 'beside-the-good-run') good = true; if (ui.state === 'before-the-press') { on = 3; when = 'before'; tab = 'code'; }
+if (ui.state === 'nothing-recorded') { $('app').innerHTML = '<div style="grid-column:1/-1"><header class="top"><h1>Buy with a discount code</h1><span class="ui-badge ui-badge--bad">Failed</span><p>Run 1,198 on the test server, 26 December, 8.1 s</p></header><div class="ui-empty"><h3>This run was not recorded</h3><p>The test stopped at step 5: the total was $113.50, not $103.10. Pictures and calls are kept only when recording is on.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" id="again">Run again and record</button></div></div></div>'; $('again').onclick = () => { $('again').setAttribute('aria-busy', 'true'); setTimeout(() => { location.search = location.search.replace(/state=[^&]*/, 'state=default'); }, 900); }; }
+else { draw(); addEventListener('load', () => { if (tab !== 'why') document.querySelector(`.ui-tab[data-value=${tab}]`).click(); }); }
+</script>
+</body>
+</html>

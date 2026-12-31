@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drivers on a car policy, with what each adds</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); } [hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } p { text-wrap: pretty; }
+h1 { font-family: var(--font-display); font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); } .top b { font-size: var(--fs-16); letter-spacing: -.01em; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); } .lead { margin-top: 6px; color: var(--text-muted); }
+.big { font-family: var(--font-display); font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big small { font-size: var(--fs-14); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .foot { margin-top: var(--sp-10); }
+@media (max-width: 860px) { .top { padding: 0 var(--sp-4); } .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-12); } }
+@media (max-width: 640px) { h1 { font-size: 24px; line-height: 32px; } }
+/* ---- this option ---- */
+.got { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-8) var(--sp-12); align-items: start; }
+.sum { position: sticky; top: 24px; display: grid; gap: var(--sp-4); padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .price { font-family: var(--font-display); font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .price small { font-size: var(--fs-16); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); } .sum .ui-totals dt { min-width: 0; overflow-wrap: anywhere; }
+.list { margin: var(--sp-6) 0 var(--sp-4); padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .list > li { display: grid; grid-template-columns: 44px minmax(0, 1fr) 132px 40px; gap: 4px 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.list b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .list small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .fx { text-align: right; font-variant-numeric: tabular-nums; } .fx b { white-space: nowrap; } .is-off .fx b, .is-off .who b { font-weight: var(--fw-regular); color: var(--text-muted); }
+.sw { display: grid; justify-items: center; } .sw i { font-style: normal; } .most { display: grid; gap: 6px; max-width: 420px; margin-top: var(--sp-8); }
+@media (max-width: 860px) { .got { grid-template-columns: minmax(0, 1fr); } .sum { position: static; padding: var(--sp-4); } }
+@media (max-width: 640px) { .list > li { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 12px; } .fx { grid-column: 2; grid-row: 2; text-align: left; } .fx small { display: inline; margin-left: 6px; } .list > li > :last-child { grid-column: 3; grid-row: 1; } }
+</style>
+</head>
+<body>
+<header class="top"><b>Kerrigan</b><span class="ui-small ui-muted">Car insurance</span></header>
+<main class="wrap">
+  <div class="got" id="got"><section><h1 id="h" tabindex="-1">Who drives the car?</h1><p class="lead">2021 Arden Corra 1.8 hatch. Switch somebody off to see the price without them.</p>
+    <ul class="list" id="list"></ul><button class="ui-btn" id="plus" data-ui-dialog="add"><i data-ui-icon="user-plus"></i>Add a driver</button>
+    <div class="most"><label class="ui-label" for="main">Who drives it most?</label><span class="ui-select"><select id="main" aria-describedby="main-h"></select></span><p class="ui-help" id="main-h">Say who really does. If it is not true, a claim may not be paid.</p></div></section>
+    <aside class="sum" aria-label="Your price"><div aria-live="polite"><p class="price" id="price"></p><p class="ui-small ui-muted" id="year"></p></div><dl class="ui-totals" id="lines"></dl><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go"></button><p class="ui-small ui-muted">Comprehensive, $800 excess. For a few days only? Add them later, for just those days.</p></aside></div>
+  <section id="done" hidden style="max-width:560px"><h1 tabindex="-1" id="done-h"></h1><p class="lead" id="done-p"></p><button class="ui-btn" id="undo" style="margin-top:24px">Change the drivers</button></section>
+  <p class="ui-small ui-muted foot">Example data. The prices are invented.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="add" aria-labelledby="add-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><form id="f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="add-t">Add a driver</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="nm">Full name</label><input class="ui-input" id="nm" autocomplete="off" autofocus></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="age">Age</label><input class="ui-input" id="age" inputmode="numeric" maxlength="3" autocomplete="off"></div><div class="ui-field is-half is-keep"><label class="ui-label" for="lic">Years with a licence</label><input class="ui-input" id="lic" inputmode="numeric" maxlength="2" autocomplete="off"></div>
+    <div class="ui-field"><label class="ui-label" for="cl">Claims in the last 5 years</label><span class="ui-select"><select id="cl"><option value="0">None</option><option value="1">One</option><option value="2">Two</option><option value="3">Three or more</option></select></span></div></div><p id="pre" aria-live="polite" style="margin-top:20px;min-height:20px;font-weight:var(--fw-medium)"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add driver</button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, later = (f) => document.readyState === 'complete' ? f() : addEventListener('load', f, { once: true });
+/* An invented price: the main driver counts in full, everybody else by half of what sets them apart */
+const BASE = 92, CLAIM = [1, 1.18, 1.42];
+const risk = (d) => (d.age < 25 ? 1.38 : d.age > 74 ? 1.2 : 1) * (d.lic < 3 ? 1.1 : d.lic > 17 ? .9 : 1) * (CLAIM[d.cl] || 1), cents = (n) => Math.round(n * 100) / 100;
+const adds = (d, m) => d.id === m ? cents(BASE * risk(d)) : cents(BASE * .5 * (risk(d) - 1));
+let all, main, cut;
+const on = () => all.filter((d) => d.on), call = () => on().some((d) => d.cl > 2), total = () => cents(on().reduce((s, d) => s + adds(d, main), 0));
+const some = (n, one, many) => `${n || 'No'} ${n === 1 ? one : many}`, facts = (d) => `${d.age} years old, licence for ${some(d.lic, 'year', 'years')}, ${d.cl > 2 ? '3 or more claims' : some(d.cl, 'claim', 'claims').toLowerCase()}`;
+const fx = (d) => { if (d.cl > 2) return ['By phone', 'price from a person']; const n = adds(d, main); if (d.id === main) return [ui.money(n), 'a month, drives most']; const t = Math.abs(n) < .005 ? 'Same price' : `${n > 0 ? '+' : '−'}${ui.money(Math.abs(n))}`; return [t, d.on ? (Math.abs(n) < .005 ? 'adds nothing' : 'a month') : Math.abs(n) < .005 ? 'not covered' : `${n > 0 ? 'would add' : 'would save'}, not covered`]; };
+function draw() {
+  const L = on(), m = L.find((d) => d.id === main);
+  L.concat(all.filter((d) => !d.on)).forEach((d) => { const li = $(`d-${d.id}`), [a, b] = fx(d); li.className = d.on ? '' : 'is-off'; li.querySelector('.fx').innerHTML = `<b>${a}</b><small>${b}</small>`; const s = li.querySelector('input'); s.checked = d.on; s.hidden = d.id === main; li.querySelector('[data-tip]').hidden = d.id !== main; li.querySelector('.who small').textContent = facts(d); });
+  $('main').innerHTML = L.filter((d) => d.cl < 3).map((d) => `<option value="${d.id}"${d.id === main ? ' selected' : ''}>${esc(d.n)}</option>`).join('');
+  $('price').innerHTML = call() ? '<span style="font-size:24px">A person has to look</span>' : `${ui.money(total())} <small>a month</small>`; $('year').textContent = call() ? 'Somebody has three or more claims. Ring 1800 160 401, or switch them off.' : `${ui.money(total() * 12)} a year, for ${L.length === 1 ? 'one driver' : `${L.length} drivers`}.`;
+  $('lines').hidden = call(); $('lines').innerHTML = `<dt>${esc(m.n)} drives most</dt><dd>${ui.money(adds(m, main))}</dd>` + L.filter((d) => d !== m).map((d) => `<dt>${esc(d.n)}</dt><dd>${ui.money(adds(d, main))}</dd>`).join(''); $('go').textContent = call() ? 'Ask for a call' : `Continue with ${L.length === 1 ? 'one driver' : `${L.length} drivers`}`;
+}
+const rows = () => { $('list').innerHTML = all.map((d) => `<li id="d-${d.id}"><span class="sw"><input class="ui-switch" type="checkbox" role="switch" aria-label="Cover ${esc(d.n)}" data-d="${d.id}"><i hidden data-tip>${ui.icon('check')}<span class="ui-sr">Always covered</span></i></span><span class="who"><b>${esc(d.n)}</b><small></small></span><span class="fx"></span>${d.id === 1 ? '<span></span>' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-x="${d.id}" aria-label="Take ${esc(d.n)} off the list"><i data-ui-icon="trash"></i></button>`}</li>`).join(''); draw(); };
+$('list').addEventListener('change', (e) => { all.find((d) => d.id === +e.target.dataset.d).on = e.target.checked; draw(); });
+$('list').addEventListener('click', (e) => { const b = e.target.closest('[data-x]'); if (!b) return; const old = [...all], wasMain = main, d = all.find((x) => x.id === +b.dataset.x); all = all.filter((x) => x !== d); if (main === d.id) { main = 1; all[0].on = true; } rows(); $('plus').focus(); ui.toast(`${d.n} is off the list`, { action: 'Undo', onAction() { all = old; main = wasMain; rows(); } }); });
+$('main').onchange = () => { main = +$('main').value; draw(); };
+const err = (id, text) => { const f = $(id).closest('.ui-field'); f.querySelector('.ui-error')?.remove(); if (text) { $(id).setAttribute('aria-invalid', 'true'); $(id).setAttribute('aria-describedby', `${id}-e`); f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${id}-e">${ui.icon('alert', 'sm')}<span>${text}</span></p>`); } else $(id).removeAttribute('aria-invalid'); return !text; };
+const whole = (id) => /^\d+$/.test($(id).value.trim()) ? +$(id).value : NaN, typed = () => ({ n: $('nm').value.trim(), age: whole('age'), lic: whole('lic'), cl: +$('cl').value, on: true });
+const pre = () => { const d = typed(); if (!(d.age >= 17 && d.lic >= 0 && d.age - d.lic >= 16)) { $('pre').textContent = ''; return; } const n = adds(d, main); $('pre').textContent = d.cl > 2 ? 'With three or more claims, a person sets the price by phone.' : Math.abs(n) < .005 ? 'The price stays the same.' : `${n > 0 ? 'Adds' : 'Saves'} ${ui.money(Math.abs(n))} a month.`; }; $('f').addEventListener('input', pre); $('f').addEventListener('change', pre);
+$('f').addEventListener('submit', (e) => { e.preventDefault(); const d = typed(), ok = [err('nm', d.n ? '' : 'Write the name as on the licence'), err('age', d.age >= 17 && d.age < 106 ? '' : 'From 17 years'), err('lic', d.lic >= 0 ? (d.age - d.lic >= 16 ? '' : 'That is too many years for this age') : 'A whole number, 0 for a new one')]; if (ok.includes(false)) { $('f').querySelector('[aria-invalid=true]').focus(); return; } d.id = Date.now(); all.push(d); $('f').reset(); $('pre').textContent = ''; ui.close('add'); rows(); });
+$('go').onclick = () => { if (call()) return ui.toast('We ring you today, before 6 pm', { kind: 'good' }); end(); $('done-h').focus(); };
+const end = () => { $('got').hidden = true; $('done').hidden = false; $('done-h').textContent = `${on().length === 1 ? 'One driver is' : `${on().length} drivers are`} on your quote`; $('done-p').textContent = `${on().map((d) => d.n).join(', ')}. ${ui.money(total())} a month. Next: when the cover starts.`; ui.settle($('done')); };
+$('undo').onclick = () => { $('done').hidden = true; $('got').hidden = false; $('h').focus(); };
+document.addEventListener('ui:state', () => { const s = ui.state; main = 1; $('done').hidden = true; $('got').hidden = false;
+  all = [{ id: 1, n: 'Priya Okafor', age: 35, lic: 16, cl: 0, on: true }, { id: 2, n: 'Daniel Okafor', age: 38, lic: 19, cl: 0, on: true }, { id: 3, n: 'Maya Okafor', age: 19, lic: 1, cl: 1, on: true }]; if (s === 'without-maya') all[2].on = false; if (s === 'maya-drives-most') main = 3; if (s === 'needs-a-call') all.push({ id: 4, n: 'Femi Okafor-Lindqvist', age: 29, lic: 9, cl: 3, on: true }); if (s === 'only-you') all = all.slice(0, 1); rows(); if (s === 'continued') end();
+  if (s === 'add-a-driver') later(() => { ui.open('add', $('plus')); $('nm').value = 'Rosa Okafor'; $('age').value = '64'; $('lic').value = '40'; pre(); }); });
+</script>
+</body>
+</html>

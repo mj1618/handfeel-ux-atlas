@@ -4,7 +4,7 @@
 Print the right labels in the right number, and be sure they scan and are on the right thing or person.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 22 of 100, which is how likely a normal product needs this. Also called: barcode label printing, print barcode labels, price labels, shelf label, product labels, label print station, label print and verify, barcode label station, patient label printing, wristband print, patient ID band, specimen labels, thermal label printer, sticker printing.
+6 options, most useful first. Usefulness 22 of 100, which is how likely a normal product needs this. Also called: barcode label printing, print barcode labels, price labels, shelf label, product labels, label print station, label print and verify, barcode label station, patient label printing, wristband print, patient ID band, specimen labels, thermal label printer, sticker printing, reprint, reprint label, reprint receipt, reprint badge, duplicate copy, copy mark, print again, reprint reason.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a label on the wrong item is expensive or dangerous: **Print, then scan to check** (`print-and-verify-labels`). Each item and its label are scanned as a pair, so a mix-up is found at once.
 - If a patient is admitted and needs a band and labels: **Patient labels and wristband** (`patient-labels-and-wristband`). Name and date of birth stand above everything, and the band is checked with the patient.
 - If blood or other samples are taken from a patient: **Specimen labels at the bedside** (`bedside-specimen-labels`). No label exists before the wristband is scanned, so none can go on the wrong tube.
+- If a label or paper was torn, lost or went to the wrong printer: **Reprint with reason and copy mark** (`print-again-with-a-reason`). It finds the print, asks why, and the new one says COPY and makes the old one useless.
 
 ## Compare
 
@@ -21,6 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Barcode label printing screen | A list of items | All at once | No | Mouse or touch | 10 to 500 labels | Low |
 | Patient labels and wristband | A patient record | Band and labels together | Same names, and with the patient | Mouse or touch | 1 band, a few labels | Medium: two printers |
+| Reprint with reason and copy mark | Something printed before | One copy | Yes, old codes stop working | Mouse, touch or scanner | 1 label | Low: needs a print log |
 | Scan an item, print its label | A scan | One per scan | Unknown codes only | Scanner only | One item at a time | Low |
 | Specimen labels at the bedside | The wristband | One per filled tube | Yes, person and tube | Scanner, one press | 1 to 10 tubes | High: orders, mobile printer |
 | Print, then scan to check | Labels just printed | Only replacements | Yes, every label | Scanner only | Up to about 50 labels | Medium |
@@ -37,17 +39,22 @@ List the items, set how many of each, see the label, print them all at once. Bes
 From the patient record: see band and labels, set how many, then check the band with her. Best for: Admission desks, wards, clinics and day surgery. Avoid when: Samples are taken: those labels are printed at the bed, tube by tube.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing/patient-labels-and-wristband.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/label-printing/previews/patient-labels-and-wristband.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/label-printing/previews/patient-labels-and-wristband-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/label-printing/patient-labels-and-wristband.html)
 
-### 3. Scan an item, print its label (`scan-to-print-station`)
+### 3. Reprint with reason and copy mark (`print-again-with-a-reason`)
+
+Find what was printed, say why you need it again, and it comes out marked COPY 1. Best for: Shipping and box labels, receipts, badges and vouchers: anything that must not be used twice. Avoid when: A second one does no harm, such as a price label. There a plain "Again" button is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing/print-again-with-a-reason.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/label-printing/previews/print-again-with-a-reason.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/label-printing/previews/print-again-with-a-reason-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/label-printing/print-again-with-a-reason.html)
+
+### 4. Scan an item, print its label (`scan-to-print-station`)
 
 Scan the item and its label comes out; no list, no buttons. Best for: A bench with a scanner and a printer, where items are labelled one after the other. Avoid when: A whole pallet of one item: print them from a list.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing/scan-to-print-station.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/label-printing/previews/scan-to-print-station.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/label-printing/previews/scan-to-print-station-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/label-printing/scan-to-print-station.html)
 
-### 4. Specimen labels at the bedside (`bedside-specimen-labels`)
+### 5. Specimen labels at the bedside (`bedside-specimen-labels`)
 
 Scan the wristband, fill a tube, print its one label, scan the tube, then the next. Best for: Wards, blood collection, clinics with a mobile printer. Avoid when: There is no printer near the patient.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing/bedside-specimen-labels.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/label-printing/previews/bedside-specimen-labels.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/label-printing/previews/bedside-specimen-labels-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/label-printing/bedside-specimen-labels.html)
 
-### 5. Print, then scan to check (`print-and-verify-labels`)
+### 6. Print, then scan to check (`print-and-verify-labels`)
 
 Scan the box, then the label you stuck on it; a wrong pair turns the screen red. Best for: Medicines, food with allergens, look-alike variants, goods for customers who send wrong labels back. Avoid when: Labels are only for the shelf, and a mistake costs nothing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing/print-and-verify-labels.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/label-printing/previews/print-and-verify-labels.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/label-printing/previews/print-and-verify-labels-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/label-printing/print-and-verify-labels.html)
@@ -63,9 +70,10 @@ Scan the box, then the label you stuck on it; a wrong pair turns the screen red.
 - Two patients with the same name shown as one line. Show the dates of birth side by side and let nobody go on without choosing.
 - A reprinted label without a word about the old one. Say that it has to be destroyed.
 - "Printed" when it was only sent. Say so if the printer cannot report back.
+- A copy that looks like the first print. Two of them on two boxes count as two boxes.
 
 ## Often used with it
 
-[Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Till, printer and card reader setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Shipments and transfers](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Fields for hard-to-type things](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers.md), [Dish costs and allergens](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md), [Chemicals: stock, labels and safety sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/chemicals-and-safety-sheets.md), [Temperature, reading and calibration logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/temperature-and-calibration-logs.md), [Workshop job tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/workshop-job-tickets.md), [Second-hand and one-of-a-kind stock](https://mj1618.github.io/handfeel-ux-atlas/index/types/second-hand-shop-stock.md), [Tailor and groomer job tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/alteration-and-grooming-tickets.md)
+[Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Till, printer and card reader setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Shipments and transfers](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Fields for hard-to-type things](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Dish costs and allergens](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md), [Chemicals: stock, labels and safety sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/chemicals-and-safety-sheets.md), [Temperature, reading and calibration logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/temperature-and-calibration-logs.md), [Workshop job tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/workshop-job-tickets.md), [Second-hand and one-of-a-kind stock](https://mj1618.github.io/handfeel-ux-atlas/index/types/second-hand-shop-stock.md), [Tailor and groomer job tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/alteration-and-grooming-tickets.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=label-printing. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing.json

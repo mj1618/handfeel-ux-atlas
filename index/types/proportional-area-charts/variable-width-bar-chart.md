@@ -71,5 +71,5 @@ Lies on its side: names at the left, bars run to the right, losses to the left. 
 ## Also consider
 
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
-- [Radar, Sankey, Venn, diverging and state charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md): See a profile, a flow, an overlap, a gap to plan or the times something was down, at a glance.
+- [Radar, Sankey, Venn, diverging, state and process charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md): See a profile, a flow, an overlap, a gap to plan or the times something was down, at a glance.
 - [Marimekko chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/proportional-area-charts/marimekko-chart.md): Stacked columns to 100%, each as wide as its group is large.

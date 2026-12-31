@@ -3,7 +3,7 @@
 
 Copy link, share, save and print in one quiet row under the title or at the end.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Guides, help pages, policies, news and recipes that people pass on or use again
@@ -87,3 +87,4 @@ Copy link and Share stay, Save and Print go behind the three dots at the right. 
 - [Listen to this article (audio player)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/listen-player-bar.md): Press Listen and a player reads the article to you; a small bar stays while you scroll away.
 - Alternative to [Mark a passage to keep or share](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/mark-a-passage.md): Select words and a small bar offers keep, quote or a link to them. What you kept stands in one list.
 - Alternative to [Cite this page](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/cite-this-page.md): Gives the full reference in the style you need, ready to copy, or as a file for a reference manager.
+- Alternative to [Applies to these places](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/applies-to-these-places.md): A line above the text names the places it is about, with links to the versions for other places.

@@ -3,7 +3,7 @@
 
 The whole footprint as one rectangle, cut into areas as large as their tonnes. Press one to go inside.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/carbon-footprint-calculators.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/carbon-footprint-calculators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Many sources at several levels in little space, and seeing at a glance what dwarfs the rest.

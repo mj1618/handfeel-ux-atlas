@@ -3,7 +3,7 @@
 
 Only what must be ordered today, dearest gap first, with the order built beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The person who buys: shops and warehouses with 20 to 2,000 products that are sold again and again

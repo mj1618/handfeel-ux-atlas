@@ -3,7 +3,7 @@
 
 Four plain questions, then one plan with the reasons and the next best.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-plan-choice.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-plan-choice.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who choose for the first time, or do not know the words

@@ -3,7 +3,7 @@
 
 Numbered dots show air, pollen or noise. Your place gets one number, one word and advice.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hazard-and-crime-maps.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hazard-and-crime-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Smoke, city air, hay fever, street noise: a value that is measured at stations all the time
@@ -86,3 +86,4 @@ Number and advice first, then the map without the legend, then the switch, the h
 - [Hourly graph (meteogram)](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/hourly-graph.md) in Weather forecasts: Temperature line, rain bars and wind arrows on one time line; point at an hour to read it.
 - [Heat map layer](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/heat-map-layer.md) in Map layers and map styles: The map glows where many points are close together, and shows single dots close up.
 - Alternative to [Air quality monitor](https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices/air-quality-monitor.md) in Smart home devices: One word and a colour for the air in a room, then the cause and one thing to do.
+- Alternative to [Public health dashboard: cases near you](https://mj1618.github.io/handfeel-ux-atlas/index/types/hazard-and-crime-maps/illness-near-you.md): Is it rising where I live? One answer, 12 weeks of cases, the ages it hits, and a map of the areas.

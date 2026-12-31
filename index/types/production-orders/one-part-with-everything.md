@@ -3,7 +3,7 @@
 
 Starts from one part: stock, suppliers, drawings with versions, and every product that needs it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Workshops and makers where one part goes into several products
@@ -81,3 +81,4 @@ One column: sentence, buttons, four figures in two rows, then products, supplier
 - [Flat parts list with shortages](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/flat-parts-list.md): Type how many to make: each part stands once with its total, missing ones first.
 - [Bill of materials tree table](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/bom-tree-table.md): Parts sit inside groups you can open; change a quantity and the cost adds up.
 - [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md): Know what is in stock and where, keep the counts right, and order in time.
+- Alternative to [Engineering change order](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/change-to-a-part.md): Old and new part side by side, the orders it hits, what is left over, who agrees and from when.

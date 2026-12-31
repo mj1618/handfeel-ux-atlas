@@ -83,7 +83,7 @@ The legend wraps over two or three lines. Names stay at the left, figures scroll
 
 ## Also consider
 
-- [Matrix heat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/matrix-heatmap.md) in Heat maps, scatter plots, histograms and risk matrix: One list down, one across, a number in each cell, shaded by how strong the pair is.
+- [Matrix heat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/matrix-heatmap.md) in Heat maps, scatter plots, histograms and radial bars: One list down, one across, a number in each cell, shaded by how strong the pair is.
 - [Number with a bar (data bar)](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells/number-with-a-bar.md) in Table cells: A bar behind or beside each number shows its size, so the column reads like a chart.
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/sort-and-compare.md): Click a column header to sort. Header, first column and totals stay in view.
 - [Best match, with the reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting/best-first-with-reason.md) in Sorting a list: The product puts the best first and each row says why. A plain order is one menu away.

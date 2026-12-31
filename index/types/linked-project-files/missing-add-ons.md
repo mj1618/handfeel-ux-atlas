@@ -3,7 +3,7 @@
 
 On opening, says which effects are missing, where they are used, and offers to get, replace or keep.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Programs with plug-ins or paid effects whose projects are passed on: layout, video, music

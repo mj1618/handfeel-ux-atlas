@@ -4,7 +4,7 @@
 Work out how much carbon a person or a company causes, and see where most of it comes from.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 24 of 100, which is how likely a normal product needs this. Also called: carbon calculator, CO2 calculator, carbon footprint calculator, emissions calculator, carbon accounting, scope 1 2 3, greenhouse gas inventory, GHG inventory, emissions dashboard, emissions breakdown, carbon hotspots, CO2e, carbon Sankey, carbon treemap, reduction plan, net zero planner.
+7 options, most useful first. Usefulness 24 of 100, which is how likely a normal product needs this. Also called: carbon calculator, CO2 calculator, carbon footprint calculator, emissions calculator, carbon accounting, scope 1 2 3, greenhouse gas inventory, GHG inventory, emissions dashboard, emissions breakdown, carbon hotspots, CO2e, carbon Sankey, carbon treemap, reduction plan, net zero planner, ESG data collection, carbon data entry, data collection by site, meter readings by month, utility data collection.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the question is which department or site causes what: **Carbon Sankey diagram** (`carbon-sankey`). It is the only one that shows two splits and how they are connected.
 - If many sources on several levels, in a small space: **Carbon treemap** (`carbon-treemap`). It shows the giant at once, and colour can show what went up.
 - If the figures are known and a goal has to be met: **Carbon reduction planner, what if** (`reduction-planner`). It shows what each change does before anybody agrees to it.
+- If the figures are with other people at several sites: **Data collection by site and month** (`figures-from-each-site`). It shows who owes which month and asks when a number is far off last year. Not tested yet.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Carbon footprint calculator with questions | A person | The question | Two minutes, no papers | Rough | Best there |
 | Carbon footprint breakdown by scope, as bars | A company | Total, then longest bar | Finished figures | Exact, estimates striped | Yes |
 | Business carbon calculator on one page | A small company | Total beside the rows | A year of bills | As good as the bills | Yes, long |
+| Data collection by site and month | A company with several sites | What is missing | A person at each site | Bills attached, slips caught | Yes, month by month |
 | Carbon reduction planner, what if | Whoever makes the plan | Total against the goal | Figures and estimated savings | Estimates | Yes |
 | Carbon Sankey diagram | A company with several parts | The widest band | Figures split two ways | Bands hard to compare | Fewer columns |
 | Carbon treemap | A company with many sources | The largest tile | Figures in levels | Areas hard to compare | Yes, upright |
@@ -44,17 +46,22 @@ Scope 1, 2 and 3 with a bar for each source, longest first. Press one to see wha
 One row per bill, in the units on the bill. The total in tonnes stands beside it and changes as you type. Best for: Small and middle-sized companies that work out their footprint once a year from bills. Avoid when: Many sites, many people entering data, or an audit. That needs an import and a trail of papers.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/carbon-footprint-calculators/one-page-calculator.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/carbon-footprint-calculators/previews/one-page-calculator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/carbon-footprint-calculators/previews/one-page-calculator-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/carbon-footprint-calculators/one-page-calculator.html)
 
-### 4. Carbon reduction planner, what if (`reduction-planner`)
+### 4. Data collection by site and month (`figures-from-each-site`)
+
+A grid of sites and months shows which figures are in, who still owes one, and which look wrong. Best for: Companies with several sites, where other people have the bills: once a month or once a quarter. Avoid when: One person has all the bills. The one-page calculator is quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/carbon-footprint-calculators/figures-from-each-site.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/carbon-footprint-calculators/previews/figures-from-each-site.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/carbon-footprint-calculators/previews/figures-from-each-site-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/carbon-footprint-calculators/figures-from-each-site.html)
+
+### 5. Carbon reduction planner, what if (`reduction-planner`)
 
 Switch changes on and set how far they go. The total drops towards your goal as you do. Best for: After the footprint is known: agreeing on a plan, or showing a board what a goal takes. Avoid when: The footprint itself is not known yet. Savings on a guess are two guesses.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/carbon-footprint-calculators/reduction-planner.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/carbon-footprint-calculators/previews/reduction-planner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/carbon-footprint-calculators/previews/reduction-planner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/carbon-footprint-calculators/reduction-planner.html)
 
-### 5. Carbon Sankey diagram (`carbon-sankey`)
+### 6. Carbon Sankey diagram (`carbon-sankey`)
 
 Bands as wide as their tonnes run from scope to source to the part of the business that causes them. Best for: Showing who causes what: departments, sites or product lines that share the same sources. Avoid when: You only want to know what is largest. Bars say it faster and more exactly.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/carbon-footprint-calculators/carbon-sankey.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/carbon-footprint-calculators/previews/carbon-sankey.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/carbon-footprint-calculators/previews/carbon-sankey-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/carbon-footprint-calculators/carbon-sankey.html)
 
-### 6. Carbon treemap (`carbon-treemap`)
+### 7. Carbon treemap (`carbon-treemap`)
 
 The whole footprint as one rectangle, cut into areas as large as their tonnes. Press one to go inside. Best for: Many sources at several levels in little space, and seeing at a glance what dwarfs the rest. Avoid when: People have to compare similar amounts. Areas are much harder to judge than bars.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/carbon-footprint-calculators/carbon-treemap.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/carbon-footprint-calculators/previews/carbon-treemap.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/carbon-footprint-calculators/previews/carbon-treemap-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/carbon-footprint-calculators/carbon-treemap.html)
@@ -71,9 +78,10 @@ The whole footprint as one rectangle, cut into areas as large as their tonnes. P
 - Red and green for sources. Keep them for more and less, and write the sign.
 - Ending at the figure. Say which one change would help most.
 - Hiding the factors. Show the sum, its source and its year.
+- Chasing figures by email, so that nobody knows which site is late.
 
 ## Often used with it
 
-[Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Radar, Sankey, Venn, diverging and state charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Home energy: solar, battery and cheap hours](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy.md)
+[Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Radar, Sankey, Venn, diverging, state and process charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Fares, tickets and baggage](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.md), [Home energy: solar, battery and cheap hours](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=carbon-footprint-calculators. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/carbon-footprint-calculators.json

@@ -3,7 +3,7 @@
 
 Describe your best customer; see how many companies fit and how many of your customers it finds.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/target-accounts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/target-accounts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Making the first target list, or renewing it once or twice a year.
@@ -74,5 +74,6 @@ The number stays at the top edge while you change the settings below it. The tes
 
 - [Segment builder with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists/segment-from-rules.md) in Customer, company and lead lists: Add rules such as “Spent more than $2,000” and see the number and ten people change.
 - [Fill in missing company facts (data enrichment)](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists/fill-in-missing-facts.md) in Customer, company and lead lists: Empty facts are looked up from the web address; you see the source and accept row by row.
+- Alternative to [Buyer persona card](https://mj1618.github.io/handfeel-ux-atlas/index/types/target-accounts/typical-buyer-on-a-card.md): One card for the person who buys: what they want, what holds them back, their words, each with its proof.
 - Alternative to [Influencer search with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/influencer-and-press-outreach/influencer-search.md) in Influencer and press outreach: Filter by topic, size and audience place. The list is sorted by the people who can buy from you.
 - Alternative to [Similar creators (lookalike search)](https://mj1618.github.io/handfeel-ux-atlas/index/types/influencer-and-press-outreach/similar-creators.md) in Influencer and press outreach: Pick somebody who sold well and see who is like them. Say “more like this” to steer.

@@ -3,7 +3,7 @@
 
 One customer at a time, with the reason to call in large words and the number beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who call customers every day and have signals from several places.
@@ -75,6 +75,6 @@ The current one on top with a wide Call button, answers below, the list under it
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 - [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
 - [Traffic light customer list](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets/health-list.md) in Sales targets: All customers under red, amber and green, each red one with its reason and renewal date.
+- Alternative to [White space grid: who has which product](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals/products-each-customer-lacks.md): Customers down, products across; an empty cell says what it could be worth a year.
 - Alternative to [Companies on your website](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals/website-visitor-companies.md): Which companies looked at your website, at which pages, when and for how long.
 - Alternative to [Target account list](https://mj1618.github.io/handfeel-ux-atlas/index/types/target-accounts/target-account-list.md) in Target companies and buying signs: The companies you want to win, those looking now on top, each with its owner and next step.
-- Alternative to [Email opened and clicked signs](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals/email-opened-and-clicked.md): Each email to a customer shows if a link was clicked, or if it was probably opened.

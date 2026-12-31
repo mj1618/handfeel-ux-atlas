@@ -3,7 +3,7 @@
  "name": "Open restaurant bills",
  "section": "commerce-admin",
  "job": "Find the bill of a table, move or join it, take something off, and get it paid at the table.",
- "summary": "Open bills list, table transfer and merge, moving items, void and comp with a reason, and paying at the table.",
+ "summary": "Open bills, bar tabs with a card held, table transfer and merge, moving items, voids, and paying at the table.",
  "usefulness": 27,
  "aka": [
   "open tabs",
@@ -20,14 +20,22 @@
   "void and discount approval",
   "pay at table terminal",
   "handheld pos",
-  "split check"
+  "split check",
+  "start a tab",
+  "bar tab with card",
+  "open a tab",
+  "card pre-authorisation",
+  "card on hold",
+  "close out a tab",
+  "forgotten tabs"
  ],
  "tags": [
   "restaurant",
   "bar",
   "bills",
   "waiter",
-  "payment"
+  "payment",
+  "card"
  ],
  "decide": [
   {
@@ -54,6 +62,11 @@
    "if": "Only a drink or a dish belongs on another bill",
    "use": "transfer-items",
    "because": "Both bills stand side by side, so both new sums are seen before anything moves."
+  },
+  {
+   "if": "Guests at the bar order round by round and pay when they leave",
+   "use": "tab-with-a-card-held",
+   "because": "The card is read once and gives the name, and a tab nobody closed can still be charged."
   }
  ],
  "compare": {
@@ -99,6 +112,13 @@
     "Move $65.00",
     "Nothing moves until you confirm",
     "Works, one bill at a time"
+   ],
+   "tab-with-a-card-held": [
+    "Who pays for this round?",
+    "The open tab and drinks",
+    "Close tab",
+    "Card held first, charged last",
+    "Good, drinks then lines"
    ]
   }
  },
@@ -110,7 +130,8 @@
   "Tip choices in percent or in round sums",
   "Code, swipe card or fingerprint for the manager",
   "Tax lines on the bill, by country",
-  "A tip asked before or after the card"
+  "A tip asked before or after the card",
+  "The sum that is held first: $1, $50, or what an evening usually costs"
  ],
  "pitfalls": [
   "Sorting open bills by table number only. The guests who asked to pay a quarter of an hour ago are then somewhere in the middle.",
@@ -121,7 +142,8 @@
   "Removing a voided line from sight. It stays on the bill, crossed out, with who, why and when.",
   "A tip screen where No tip is small, grey or missing.",
   "Rounding a split so that the parts do not add up. The last guest pays what is left.",
-  "Asking the waiter to type the number of the other bill."
+  "Asking the waiter to type the number of the other bill.",
+  "A hold that stays at $50 while the tab grows to $200. Only what is held is sure to be paid."
  ],
  "usedIn": [
   "point-of-sale",
@@ -134,7 +156,8 @@
   "dish-costs-and-allergens",
   "payment-fields",
   "seat-maps",
-  "number-fields"
+  "number-fields",
+  "paying-in-person"
  ],
  "sources": [
   {
@@ -190,6 +213,22 @@
    "url": "https://support.toasttab.com/en/article/Basic-Discount-Configuration",
    "publisher": "Toast",
    "howUsed": "Discounts that need manager approval, and fixed or open sums off a check or an item.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Enable and configure pre-authorisation for bar tabs",
+   "url": "https://squareup.com/help/au/en/article/8455-enable-and-configure-preauthorization-for-bar-tabs",
+   "publisher": "Square",
+   "howUsed": "A sum is held for a tab; an inserted card gives the name, a tapped one does not; only the held sum is guaranteed.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Configure and use card pre-authorization",
+   "url": "https://support.toasttab.com/en/article/Card-Pre-Authorization-Configuration-Device-Setup",
+   "publisher": "Toast",
+   "howUsed": "Reading a card starts a tab under its name, and the check is closed later without the card.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -306,7 +345,12 @@
     "commerce",
     "booking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "restaurant-bills/tab-with-a-card-held",
+     "as": "alternative"
+    }
+   ],
    "path": "web/commerce-admin/restaurant-bills/open-bills-list.html",
    "preview": "web/commerce-admin/restaurant-bills/previews/open-bills-list.jpg",
    "previewSize": [
@@ -543,6 +587,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "restaurant-bills/tab-with-a-card-held",
+     "as": "alternative"
+    },
+    {
      "ref": "restaurant-bills/transfer-items",
      "as": "alternative"
     }
@@ -554,6 +602,129 @@
     800
    ],
    "previewPhone": "web/commerce-admin/restaurant-bills/previews/tableside-pay-handheld-phone.jpg"
+  },
+  {
+   "id": "tab-with-a-card-held",
+   "name": "Bar tab with a card held",
+   "usefulness": 25,
+   "idea": "Read the card once: it names the tab and holds $50. Add rounds, then charge it at the end.",
+   "bestFor": "Bars, clubs, hotel lounges and events, where people order several times and stand up to leave.",
+   "avoidWhen": "People order once, or sit at tables with a waiter. Then pay at once or keep a bill per table.",
+   "tradeoffs": {
+    "gains": [
+     "No payment for each round",
+     "Guests keep their card",
+     "Forgotten tabs still get paid"
+    ],
+    "costs": [
+     "Only the held sum is guaranteed",
+     "A hold can stay on the card for days",
+     "Needs a sign that says what happens to forgotten tabs"
+    ]
+   },
+   "seenIn": [
+    "Square",
+    "Toast"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Left: open tabs with name, last digits of the card, how long, sum; \"New tab with a card\" on top, \"Close the bar\" at the bottom",
+     "Middle: drinks and food as tiles, by group",
+     "Right: name of the tab, what is held on which card, lines with one less, total, \"Close tab\"",
+     "New tab: a picture of the reader, \"Insert or tap the guest’s card\", what is held",
+     "Closing: tip, sum, charge the held card, or another card or cash",
+     "Close the bar: the rule for forgotten tabs, and the list with what each card is charged"
+    ],
+    "flow": [
+     "Press \"New tab with a card\"; the guest inserts or taps",
+     "The tab opens under the name on the card",
+     "Press drinks; they are on the tab at once",
+     "At the end press the name, then \"Close tab\", choose the tip and charge. The card is not needed",
+     "After closing time charge all tabs that are left, by the rule"
+    ],
+    "behaviour": [
+     "$50 is held first. When the tab grows past it, the hold goes up in steps of $50, and a message says so",
+     "An inserted card gives the name. A tapped one does not, so the name is asked",
+     "Refused hold: no tab. Another card, or pay each drink",
+     "A tab without a card is marked and offers \"Add a card\"",
+     "Less than one of a line takes the line off",
+     "Paid with cash or another card: the hold is let go",
+     "Forgotten tabs: at a fixed time the held card is charged with the tab and the service charge from the rule. Off by a switch",
+     "Tabs without a card cannot be charged. They can be written off, with Undo",
+     "The service charge has a line of its own on the receipt"
+    ],
+    "states": [
+     "default: a tab with three lines",
+     "insert-card: waiting for a card",
+     "no-name: a tapped card, name is asked",
+     "card-refused: the bank said no",
+     "no-card: a tab with nothing held",
+     "close-tab: tip and sum",
+     "closing-time: three forgotten tabs and the rule"
+    ],
+    "keyboard": [
+     "Tab: tabs, drinks, lines, Close tab",
+     "Enter or Space on a drink: one more",
+     "Enter in the name: opens the tab"
+    ],
+    "phone": "Tabs are the first screen. A press opens drinks with the lines below, and total and Close tab stay at the bottom.",
+    "a11y": [
+     "Adding a drink is read out with the new total",
+     "The hold is text beside a lock, not only a colour",
+     "After charging, the focus goes to the number of open tabs"
+    ],
+    "copy": [
+     "\"$50 is held, nothing is charged. They keep their card.\"",
+     "\"Charge $108.10 to card 4471\"",
+     "\"3 tabs were not closed\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The barkeeper’s phone as card reader and list of tabs"
+    },
+    {
+     "formFactor": "customer’s phone",
+     "ref": "till-and-table/pay-at-the-table",
+     "how": "Scan a code at the bar, hold a card, order and close the tab alone"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same screen on the bar"
+    }
+   ],
+   "alternatives": [
+    "restaurant-bills/open-bills-list",
+    "point-of-sale/put-a-sale-aside",
+    "restaurant-bills/tableside-pay-handheld"
+   ],
+   "states": [
+    "default",
+    "insert-card",
+    "no-name",
+    "card-refused",
+    "no-card",
+    "close-tab",
+    "closing-time"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "booking"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/restaurant-bills/tab-with-a-card-held.html",
+   "preview": "web/commerce-admin/restaurant-bills/previews/tab-with-a-card-held.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/commerce-admin/restaurant-bills/previews/tab-with-a-card-held-phone.jpg"
   },
   {
    "id": "transfer-or-merge-tables",

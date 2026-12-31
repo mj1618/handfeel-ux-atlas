@@ -79,4 +79,4 @@ The picture stays on top while the seats scroll. A press on a block shows its se
 
 - [Area first, then seats](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/area-then-seats.md): Pick a part of the venue by price and view, then seats or a table in it.
 - [Seat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/seat-map.md): All seats on one plan; press the free ones you want.
-- [Panoramas and street view](https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view.md): Let someone look around a place on the screen before they go there.
+- [Panoramas and street view](https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view.md): Let someone look around a place on the screen before they go there, or build such a tour.

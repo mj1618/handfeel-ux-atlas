@@ -3,7 +3,7 @@
 
 Press the table that moves, then a free one to move or a taken one to merge both bills.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Houses with a floor plan, where guests change seats or push tables together.

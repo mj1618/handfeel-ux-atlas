@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Written warning with an end date</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .bad { color: var(--bad); }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 2px; } .g > *, .t > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ui-page { max-width: 1200px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+@media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+.t, .g { align-content: start; }
+/* this option */
+.head { display: grid; gap: 6px; } .head__row { display: flex; gap: 12px 24px; justify-content: space-between; align-items: start; flex-wrap: wrap; } .head__row > .t { flex: 1 1 340px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px 56px; align-items: start; } .main { display: grid; gap: 28px; min-width: 0; } .main > section { display: grid; gap: 8px; } .main > section > p, blockquote { max-width: 64ch; }
+.end { display: grid; gap: 14px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .end__d { font: var(--fw-strong) var(--fs-24)/30px var(--font-display); letter-spacing: -.018em; } .end hr { width: 100%; margin: 0; }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } .steps li { display: grid; gap: 2px; align-content: start; padding-top: 10px; border-top: 3px solid var(--line-press); color: var(--text-muted); } .steps li.was { border-color: var(--text); } .steps li.now { border-color: var(--accent); color: var(--text); } .steps li.now b { font-weight: var(--fw-strong); } .steps b { font-weight: var(--fw-medium); color: var(--text); } .steps span { font-size: var(--fs-13); line-height: 20px; }
+.signs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } .sign { display: grid; gap: 4px; align-content: end; } .sign__n { min-height: 44px; display: flex; align-items: end; border-bottom: 1px solid var(--line-field); padding-bottom: 6px; font: italic 400 20px/28px Georgia, serif; } .sign__n.no { font: inherit; color: var(--text-muted); }
+form.main .ui-field { max-width: 640px; } form.main .ui-segment { justify-self: start; } .short { max-width: 240px; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .cols > .end { order: -1; } } @media (max-width: 640px) { .head__row > .acts { width: 100%; flex-wrap: nowrap; } .head__row > .acts .ui-btn { flex: 1 1 0; width: auto; min-width: 0; } .steps { grid-template-columns: minmax(0, 1fr); gap: 0; } .steps li { grid-template-columns: 1fr auto; gap: 12px; border-top: 0; border-left: 3px solid var(--line-press); padding: 6px 0 6px 12px; } .signs { grid-template-columns: minmax(0, 1fr); } .head__row > .acts, .head__row > .acts .ui-btn { flex: 1 1 100%; } form.main > .acts .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="pg"></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-labelledby="dlg-t"><form id="f2" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlg-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="dlg-b"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ok">Save</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape, D = ui.date, icon = ui.icon;
+const TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const longDay = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const full = (iso) => `${day(iso)} ${iso.slice(0, 4)}`, away = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5), undo = (text, back, o = {}) => ui.toast(text, { action: 'Undo', onAction: back, ...o });
+const err = (id, text) => `<p class="ui-error" id="${id}" hidden>${icon('alert', 'sm')}<span>${text}</span></p>`;
+const bad = (input, on) => { $('#' + input.id + '-e').hidden = !on; if (on) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', input.id + '-e'); input.focus(); } else input.removeAttribute('aria-invalid'); return on; };
+document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); ui.toast('That page is not part of this demo', { kind: 'info' }); } });
+const STEP = { talk: 'Informal talk', first: 'First written warning', final: 'Final written warning', end: 'Dismissal hearing' }, ORDER = Object.keys(STEP), LONG = { first: 6, final: 12 };
+const NEXT = { first: 'If you shout at somebody again while this warning counts, the next step is a final written warning.', final: 'If it happens again while this warning counts, the next step is a hearing that can end your job.' };
+const monthsOn = (iso, n) => D.iso(D.addMonths(D.fromIso(iso), n)), year = (iso) => `${longDay(iso)} ${iso.slice(0, 4)}`;
+const BASE = { step: 'first', given: '2026-12-21', months: 6, what: 'On 8 December you stood close to a driver in the yard and shouted at her in front of four colleagues. The yard camera and one witness confirm it.', change: 'Speak to people in the yard without shouting. If you have to raise your voice for safety, say so. Take part in the half-day course on 14 January.', by: '2027-01-14', reply: 'The forklift was running and I had to be loud. I should have gone to her afterwards. I will do the course.', replied: '2026-12-23', signed: '2026-12-23', witness: '', appeal: '' };
+let V, mode, form, dlg;
+const until = () => monthsOn(V.given, V.months), counts = () => until() > TODAY, appealBy = () => plus(V.given, 14);
+const crumb = `<nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" data-demo>Staff</a></li><li><a href="#x" data-demo>Rhys Dalton</a></li></ol></nav>`;
+const foot = '<p class="q">This company’s own periods: 6 and 12 months, 14 days to appeal. Example data, not legal advice.</p>';
+const ladder = (now, note) => `<ol class="steps" aria-label="Steps">${ORDER.map((k) => { const i = ORDER.indexOf(k), n = ORDER.indexOf(now); return `<li class="${i < n ? 'was' : i === n ? 'now' : ''}" ${i === n ? 'aria-current="step"' : ''}><b>${STEP[k]}</b><span>${note[k] || ''}</span></li>`; }).join('')}</ol>`;
+function record(f) {
+  mode = 'record'; const live = counts(), u = until(), total = away(u) - away(V.given), gone = -away(V.given), left = away(u), waiting = !V.signed && !V.witness;
+  $('#pg').innerHTML = `<header class="head">${crumb}<div class="head__row"><div class="t"><h1 tabindex="-1">${STEP[V.step]}${live ? '' : ' <span class="ui-badge">No longer counts</span>'}</h1><p class="ui-muted">Rhys Dalton, yard manager. Given on ${year(V.given)} by Priya Raghunathan</p></div><div class="acts"><button class="ui-btn" id="print">${icon('printer')}Print</button><button class="ui-btn" id="write">${live ? 'It happened again' : 'Write a warning'}</button></div></div></header>
+  ${ladder(live ? V.step : 'none', live ? { talk: '10 Sep 2026', [V.step]: `Counts until ${full(u).slice(4)}`, ...(V.step === 'final' ? { first: V.prev || '' } : {}) } : { talk: '4 Mar 2026', first: `Ended ${full(u).slice(4)}` })}
+  <div class="cols"><div class="main">
+    <section><h2>What happened</h2><p>${h(V.what)}</p></section><section><h2>What has to change</h2><p>${h(V.change)}</p>${live ? `<p class="q">We look at it together on ${longDay(V.by)}.</p>` : ''}</section><section><h2>If it happens again</h2><p>${live ? h(NEXT[V.step]) : 'Nothing follows from this warning any more. A new case starts at the first step.'}</p></section>
+    <section id="reply"><h2 tabindex="-1">What Rhys says</h2>${V.reply ? `<blockquote>${h(V.reply)}</blockquote><p class="q">In his own words, ${day(V.replied)}</p>` : waiting ? `<div class="ui-field" style="max-width:640px"><label class="ui-label" for="rp">In his own words <span class="ui-label__hint">Can stay empty</span></label><textarea class="ui-textarea" id="rp" rows="3"></textarea></div>` : '<p class="ui-muted">He did not want to say anything.</p>'}</section>
+    <section><h2>Signatures</h2><div class="signs"><div class="sign"><span class="sign__n">Priya Raghunathan</span><b class="ui-strong">Priya Raghunathan</b><span class="q">Head of operations, ${day(V.given)}</span></div><div class="sign">${V.signed ? '<span class="sign__n">Rhys Dalton</span>' : `<span class="sign__n no">${V.witness ? 'Did not want to sign' : 'Not signed yet'}</span>`}<b class="ui-strong">Rhys Dalton</b><span class="q">${V.signed ? `Yard manager, ${day(V.signed)}` : V.witness ? `${V.witness} was there when he got it. The warning counts all the same` : 'Yard manager'}</span></div></div><p class="q">His signature says “I have read this”. It does not say “I agree”.</p>
+    ${waiting ? '<div class="acts"><button class="ui-btn ui-btn--primary" id="signed">Rhys signs now</button><button class="ui-btn" id="refuse">He does not sign</button></div>' : ''}</section></div>
+  <aside class="end" aria-label="How long it counts"><div class="t"><p>${live ? 'Counts until' : 'Stopped counting on'}</p><p class="end__d">${year(u)}</p></div>${live ? `<progress class="ui-progress" max="${total}" value="${Math.max(gone, 1)}" aria-label="Time passed"></progress><p>${left > 27 ? `${Math.round(left / 7)} weeks` : `${left} days`} left. If nothing else happens until then, it no longer counts.</p>` : '<p>It stays in a closed part of the file. Only Imogen Kerr in HR can open it, and nobody may use it for a new step.</p>'}
+    ${live ? `<hr class="ui-divider">${V.appeal ? `<div class="t"><p><b class="ui-strong">Rhys appealed on ${longDay(V.appeal)}</b></p><p>${h(V.why)}</p><p class="q">Decided by ${V.judge}, who had no part in the first decision. The warning counts until then.</p></div>` : `<div class="t"><p>Rhys can appeal until <b class="ui-strong">${longDay(appealBy())}</b></p></div><div><button class="ui-btn" id="appeal">He appeals</button></div>`}` : ''}</aside></div>${foot}`;
+  if (f) $(f)?.focus({ preventScroll: true });
+}
+/* the step follows from what still counts, not from memory */
+function write(from) {
+  mode = 'write'; const has = from && counts() ? V.step : ''; form = { step: has ? 'final' : 'first', sure: has ? 'final' : 'first', months: has ? 12 : 6, has };
+  $('#pg').innerHTML = `<header class="head">${crumb}<h1 tabindex="-1">Written warning for Rhys Dalton</h1></header>
+  <div class="cols"><form class="main" id="wf" novalidate>
+    <div class="ui-field"><span class="ui-label" id="st-l">Step</span><span class="ui-segment" role="group" aria-labelledby="st-l" id="st"><button type="button" data-value="first" aria-pressed="${form.step === 'first'}">First warning</button><button type="button" data-value="final" aria-pressed="${form.step === 'final'}">Final warning</button></span><p class="ui-help">${has ? `A ${has} warning counts until ${full(until())}, so the next step is a final one.` : 'Before this: a talk on 10 September. No warning counts at the moment, so this is the first.'}</p></div>
+    <div class="ui-field" id="skip-f" hidden><label class="ui-label" for="skip">Why another step than the usual one</label><input class="ui-input" id="skip" autocomplete="off">${err('skip-e', 'Give the reason. Rhys can read it')}</div>
+    <div class="ui-field"><label class="ui-label" for="what">What happened</label><textarea class="ui-textarea" id="what" rows="3" placeholder="Day, place and what was seen, without a judgement"></textarea>${err('what-e', 'Say what happened and when')}</div>
+    <div class="ui-field"><label class="ui-label" for="change">What has to change</label><textarea class="ui-textarea" id="change" rows="3" placeholder="What he does from now on, and what you do to help"></textarea>${err('change-e', 'Say what he has to do from now on')}</div>
+    <div class="ui-field"><label class="ui-label" for="by">Look at it together on</label><div class="ui-control short" data-ui-date id="by-box"><input class="ui-input" id="by" data-value="2027-01-28" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div class="ui-field"><span class="ui-label" id="mo-l">Counts for</span><span class="ui-segment" role="group" aria-labelledby="mo-l" id="mo">${[3, 6, 12].map((m) => `<button type="button" data-value="${m}" aria-pressed="${m === form.months}">${m} months</button>`).join('')}</span></div>
+    <div class="acts"><button class="ui-btn ui-btn--primary">Give the warning</button><button class="ui-btn" type="button" id="cancel">Cancel</button></div></form>
+  <aside class="end" id="side" aria-live="polite"></aside></div>${foot}`;
+  ui.enhance($('#pg')); side();
+}
+const side = () => { $('#side').innerHTML = `<div class="t"><p>Given today, it counts until</p><p class="end__d">${year(monthsOn(TODAY, form.months))}</p></div><p>${h(NEXT[form.step])}</p><hr class="ui-divider"><p>Rhys can appeal until ${longDay(plus(TODAY, 14))}.</p>`; $('#skip-f').hidden = form.step === form.sure; };
+document.addEventListener('ui:change', (e) => {
+  if (e.target.closest('#st')) { form.step = e.detail.value; form.months = LONG[form.step]; $$('#mo button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === form.months)); side(); }
+  if (e.target.closest('#mo')) { form.months = +e.detail.value; side(); }
+});
+document.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (e.target.id === 'wf') {
+    if (bad($('#skip'), form.step !== form.sure && !$('#skip').value.trim()) || bad($('#what'), !$('#what').value.trim()) || bad($('#change'), !$('#change').value.trim())) return;
+    if ($('#by').getAttribute('aria-invalid') === 'true') return $('#by').focus();
+    V = { prev: V && form.has ? `${full(V.given).slice(4)}` : '', step: form.step, given: TODAY, months: form.months, what: $('#what').value.trim(), change: $('#change').value.trim(), by: $('#by-box').uiValue || '2027-01-28', reply: '', signed: '', witness: '', appeal: '' }; record('h1'); scrollTo(0, 0); ui.toast('The warning counts from today. Rhys can answer and sign'); return;
+  }
+  const was = { ...V };
+  if (dlg === 'refuse') { if (bad($('#wit'), !$('#wit').value)) return; keepReply(); V.witness = $('#wit').value; ui.close('dlg'); record('#reply h2'); undo('Noted: not signed', () => { V = was; record(); }); }
+  if (dlg === 'appeal') { if (bad($('#ap'), !$('#ap').value.trim())) return; V.appeal = TODAY; V.why = $('#ap').value.trim(); V.judge = $('#ju').value; ui.close('dlg'); record('h1'); undo('Appeal noted', () => { V = was; record(); }); }
+});
+const keepReply = () => { const t = $('#rp')?.value.trim(); if (t) { V.reply = t; V.replied = TODAY; } };
+function win(k, by) {
+  dlg = k; $('#dlg-t').textContent = k === 'refuse' ? 'He does not sign' : 'Rhys appeals';
+  $('#dlg-b').innerHTML = k === 'refuse' ? `<p>The warning counts from the day he got it, with or without his signature. Somebody has to say that he got it.</p><div class="ui-field"><label class="ui-label" for="wit">Who was there</label><span class="ui-select"><select id="wit"><option value="">Choose a person</option><option>Malik Osei</option><option>Tom Albrecht</option></select></span>${err('wit-e', 'Choose who was there')}</div>` : `<div class="ui-field"><label class="ui-label" for="ap">What he thinks is wrong</label><textarea class="ui-textarea" id="ap" rows="3" autofocus></textarea>${err('ap-e', 'Write down his reason in a sentence')}</div><div class="ui-field"><label class="ui-label" for="ju">Who decides</label><span class="ui-select"><select id="ju"><option>Dana Whitlock, managing director</option><option>Ruth Okonkwo, head of finance</option></select></span><p class="ui-help">Priya Raghunathan gave the warning, so she is not on the list.</p></div>`;
+  ui.open('dlg', by);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'write') { write(true); $('h1').focus(); scrollTo(0, 0); }
+  if (b.id === 'cancel') { if (!V) V = { ...BASE }; record('#write'); }
+  if (b.id === 'signed') { const was = { ...V }; keepReply(); V.signed = TODAY; record('#reply h2'); undo('Signed today', () => { V = was; record(); }); }
+  if (b.id === 'refuse' || b.id === 'appeal') win(b.id, b); if (b.id === 'print') print();
+});
+document.addEventListener('ui:state', () => {
+  const s = ui.state; V = { ...BASE };
+  if (s === 'write') return write(false);
+  if (s === 'next-step') return write(true);
+  if (s === 'waiting') Object.assign(V, { given: TODAY, by: '2027-01-14', reply: '', signed: '' });
+  if (s === 'not-signed') Object.assign(V, { reply: '', signed: '', witness: 'Malik Osei' });
+  if (s === 'appeal') Object.assign(V, { appeal: '2026-12-28', why: 'He says one talk was enough, because nobody was hurt and he said sorry.', judge: 'Dana Whitlock, managing director' });
+  if (s === 'ended') Object.assign(V, { given: '2026-06-15', what: 'You came more than 30 minutes late on five days in May, without calling.', change: 'Be there at 6:00 am. Call the office before 5:45 am if you cannot come.', reply: 'My car was broken. It is repaired now.', replied: '2026-06-16', signed: '2026-06-16' });
+  record();
+});
+</script>
+</body>
+</html>

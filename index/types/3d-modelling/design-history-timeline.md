@@ -3,7 +3,7 @@
 
 The steps stand in a strip under the model. Drag the marker or press Play to go through them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Models with up to about 30 steps, teaching, and showing others how a part was made.

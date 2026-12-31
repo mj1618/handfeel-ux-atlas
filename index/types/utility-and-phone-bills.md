@@ -4,7 +4,7 @@
 See how much power, water or data you used, what is left, and why the bill is what it is.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 22 of 100, which is how likely a normal product needs this. Also called: energy bill explained, electricity bill, water bill, utility bill, utility bill breakdown, understand my bill, why is my bill so high, mobile plan usage, phone plan usage, data usage, data left, minutes and texts, smart meter usage, family data plan, shared data, bill comparison.
+7 options, most useful first. Usefulness 22 of 100, which is how likely a normal product needs this. Also called: energy bill explained, electricity bill, water bill, utility bill, utility bill breakdown, understand my bill, why is my bill so high, mobile plan usage, phone plan usage, data usage, data left, minutes and texts, smart meter usage, family data plan, shared data, bill comparison, neighbour comparison, neighbor comparison, home comparison, similar homes comparison, home energy report, compared with homes like yours.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a smart meter sends readings every day: **Energy and water use by day** (`use-by-day`). The next bill can be seen coming, and a leak or an odd day stands out.
 - If several phones share one amount of data: **Shared data by person** (`shared-data-by-person`). It shows who used what, and a limit is set in the same row.
 - If people hold a paper or PDF bill with words they do not know: **Bill explained by numbers** (`numbered-bill-guide`). The bill looks as they know it, with a number at each part.
+- If people ask whether their use is normal: **Your use against homes like yours** (`you-and-your-neighbours`). Beside homes of the same kind the figure gets a meaning, and it says when the gap arises.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Phone plan usage | How much is left? | Any day | Use up to today | Data left | Made for it | Low |
 | Why the bill changed | Why is it more? | When the bill surprises | Two bills, prices, weather | The difference | Good | Medium: splitting it fairly |
 | Energy and water use by day | What will it cost? | During the period | Daily or hourly readings | Cost so far | Good, slide along the days | Medium |
+| Your use against homes like yours | Is my use normal? | Any time, best after a bill | Many homes with known facts | “18% more than homes like yours” | Very good, bars stacked | High: fair groups, privacy |
 | Shared data by person | Who used it? | When it runs low | Use per phone | Data left for all | Good | Medium: limits and rights |
 | Bill explained by numbers | What does this line mean? | The first bill | The bill as a page | The bill and point 1 | Fair: long bill, sheet below | Low, texts to keep up |
 
@@ -49,12 +51,17 @@ How much data is left, in one large figure, and whether it lasts until the new m
 What it cost so far and about how much it will be, with a bar for each day you can open. Best for: Homes with a meter that sends readings by itself. Avoid when: The meter is read once a quarter.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/utility-and-phone-bills/use-by-day.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/utility-and-phone-bills/previews/use-by-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/utility-and-phone-bills/previews/use-by-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/utility-and-phone-bills/use-by-day.html)
 
-### 5. Shared data by person (`shared-data-by-person`)
+### 5. Your use against homes like yours (`you-and-your-neighbours`)
+
+Three bars: you, the average home like yours, and the thriftiest. Say what your home is like and they change. Best for: Suppliers of power, water or heat with thousands of homes, who want people to use less. Avoid when: Fewer than about 20 comparable homes, or nothing is known about them.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/utility-and-phone-bills/you-and-your-neighbours.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/utility-and-phone-bills/previews/you-and-your-neighbours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/utility-and-phone-bills/previews/you-and-your-neighbours-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/utility-and-phone-bills/you-and-your-neighbours.html)
+
+### 6. Shared data by person (`shared-data-by-person`)
 
 One bar for the family’s data, one row per person with what they used and a limit you can set. Best for: Family and small team phone plans with one shared amount. Avoid when: Everybody has their own data.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/utility-and-phone-bills/shared-data-by-person.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/utility-and-phone-bills/previews/shared-data-by-person.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/utility-and-phone-bills/previews/shared-data-by-person-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/utility-and-phone-bills/shared-data-by-person.html)
 
-### 6. Bill explained by numbers (`numbered-bill-guide`)
+### 7. Bill explained by numbers (`numbered-bill-guide`)
 
 The bill as it looks on paper, with a number at each part. Press one and it is explained beside it. Best for: First bills, help pages, and people who hold the paper in their hand. Avoid when: People want one answer, not a tour.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/utility-and-phone-bills/numbered-bill-guide.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/utility-and-phone-bills/previews/numbered-bill-guide.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/utility-and-phone-bills/previews/numbered-bill-guide-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/utility-and-phone-bills/numbered-bill-guide.html)
@@ -70,9 +77,10 @@ The bill as it looks on paper, with a number at each part. Press one and it is e
 - Hiding when the figures were last updated. Use abroad often comes a day late.
 - Parts that do not add up to the sum by a cent. Round the parts so that they do.
 - Selling a larger plan where somebody only wants to know what is left.
+- Praising or blaming with a comparison people cannot check. Say which homes it is made from, and let them correct theirs.
 
 ## Often used with it
 
-[Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md), [Subscription changes: pause, renew, restore, refund](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes.md), [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [Switch or move energy, internet and phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/switching-providers.md), [Home energy: solar, battery and cheap hours](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy.md)
+[Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md), [Subscription changes: pause, renew, restore, refund](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes.md), [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md), [Home energy: solar, battery and cheap hours](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [Switch or move energy, internet and phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/switching-providers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=utility-and-phone-bills. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/utility-and-phone-bills.json

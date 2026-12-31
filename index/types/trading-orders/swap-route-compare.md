@@ -3,7 +3,7 @@
 
 Every route in one list, by what you get after fees. The chosen one shows its path.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Large swaps, wallets that ask several pools and dealers, people who want to know where the money goes

@@ -3,7 +3,7 @@
 
 Every connection is a row: who needs whom, errors, speed and requests. The worst stands on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hundreds of connections, exact figures, screen readers, copying into a report

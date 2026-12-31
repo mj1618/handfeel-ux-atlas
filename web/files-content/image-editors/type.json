@@ -3,7 +3,7 @@
   "name": "Image editors",
   "section": "files-content",
   "job": "Make a photo, or several, fit for its place without leaving the app.",
-  "summary": "Twenty ways: crop, filters, enlarge, trim, retouch flaws, histogram, faces, cut out, prompt, batch, collage, sizes.",
+  "summary": "Twenty-one ways: crop, filters, enlarge, trim, retouch, warp, histogram, faces, cut out, prompt, batch, sizes.",
   "usefulness": 49,
   "aka": [
     "image editor",
@@ -102,7 +102,17 @@
     "spot removal",
     "spot healing",
     "remove dust",
-    "retouch"
+    "retouch",
+    "warp",
+    "liquify",
+    "warp and liquify",
+    "mesh warp",
+    "cage transform",
+    "push brush",
+    "forward warp",
+    "bend picture",
+    "puppet warp",
+    "pinch and bloat"
   ],
   "tags": [
     "photos",
@@ -127,7 +137,10 @@
     "trim",
     "retouching",
     "brush",
-    "dust"
+    "dust",
+    "warp",
+    "liquify",
+    "mesh"
   ],
   "decide": [
     {
@@ -229,6 +242,11 @@
       "if": "Dust, a stain or a socket has to go, and nothing may be made up",
       "use": "paint-over-flaws",
       "because": "You paint with another place of the same photo and see it in the brush first. Not tested yet."
+    },
+    {
+      "if": "A part sits wrong: hair, a fold, a label on a curve",
+      "use": "push-and-bend",
+      "because": "You push it into place, and faces or edges stay where they are. Not tested yet."
     }
   ],
   "compare": {
@@ -379,6 +397,13 @@
         "5 seconds per flaw",
         "Yes, seen in the brush",
         "Medium: brush and matching light"
+      ],
+      "push-and-bend": [
+        "Where parts lie",
+        "A light hand",
+        "2 to 6 strokes",
+        "Yes, seen while pushing",
+        "High: field, brush, holding"
       ]
     }
   },
@@ -399,7 +424,9 @@
     "Brushing a face retouch by hand where nothing was found",
     "The size typed in pixels or centimetres instead of 2 or 4 times",
     "The histogram as a small picture over the photo, only to look at",
-    "Trimming on upload, without asking"
+    "Trimming on upload, without asking",
+    "A turning brush that swirls, beside larger and smaller",
+    "A closed line drawn round a thing instead of a net over the whole picture"
   ],
   "pitfalls": [
     "Overwriting the original. Keep it, save the edit as settings, and offer the way back months later",
@@ -418,7 +445,8 @@
     "Expanding a photo of a real place and not saying that the edges are made up",
     "Recording a crop at a fixed place and playing it on photos where the subject stands elsewhere",
     "Calling a photo sharper when letters and patterns were made up. Say so, and let people put them back",
-    "Trimming to the very edge. Leave a small margin, or the thing sticks to its frame"
+    "Trimming to the very edge. Leave a small margin, or the thing sticks to its frame",
+    "Bending a person and with them the shelf or door frame behind. Watch straight lines and say when they bend"
   ],
   "usedIn": [
     "product-editors",
@@ -691,6 +719,30 @@
       "url": "https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/retouch/",
       "publisher": "darktable",
       "howUsed": "Clone and heal side by side, with the original left as it is.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Warp Transform",
+      "url": "https://docs.gimp.org/3.0/en/gimp-tool-warp.html",
+      "publisher": "GIMP",
+      "howUsed": "Move, grow, shrink, swirl, erase and smooth the warp, with size and strength. Basis for push-and-bend.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Transform Tool",
+      "url": "https://docs.krita.org/en/reference_manual/tools/transform.html",
+      "publisher": "Krita",
+      "howUsed": "Warp with a grid of points, cage, mesh and liquify in one tool; Undo as a brush. Used for push-and-bend.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Cage Transform",
+      "url": "https://docs.gimp.org/3.0/en/gimp-tool-cage.html",
+      "publisher": "GIMP",
+      "howUsed": "A line of points round a part, then the points are dragged.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -2916,6 +2968,113 @@
         "clone"
       ],
       "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "push-and-bend",
+      "name": "Push and bend parts of a picture (warp)",
+      "usefulness": 23,
+      "idea": "Push parts with a round brush or pull the points of a net, while faces are held still.",
+      "bestFor": "A lock of hair, a crease in a shirt, a label that has to lie on a curved bottle.",
+      "avoidWhen": "The whole picture leans (straighten it), or something has to disappear (paint over it).",
+      "tradeoffs": {
+        "gains": [
+          "Moves a part without cutting it out",
+          "What must not move is held",
+          "Any place can be put back later"
+        ],
+        "costs": [
+          "Straight lines behind bend as well",
+          "Pushed far, the picture gets soft",
+          "Easy to misuse on bodies"
+        ]
+      },
+      "seenIn": [
+        "Photoshop",
+        "GIMP",
+        "Krita"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Top: name, Undo, Redo",
+          "The photo, with a ring as large as the brush. Held parts carry stripes",
+          "Brush or Net of points",
+          "Brush: Push, Larger, Smaller, Put back, Hold still; size and strength",
+          "Net: seven by five points, the outer ones fixed",
+          "Hold faces still, on from the start",
+          "How much of it all: 0 to 100",
+          "Below the photo: one line of help or warning, Show original",
+          "Foot: Back to original, Save a copy"
+        ],
+        "flow": [
+          "Drag over a part: it moves with the brush, most in the middle and not at all at the edge",
+          "Where it went too far choose Put back and rub: the photo returns there",
+          "Paint with Hold still over what must not move; with Alt or Option take that away",
+          "Or switch to the net and pull a point: everything up to the next points comes along",
+          "Turn the whole change down with one slider if it looks too much",
+          "Save a copy"
+        ],
+        "behaviour": [
+          "The photo is never changed. A field remembers for each place where its colour comes from, so putting back is exact",
+          "Larger and Smaller go on while the button is held",
+          "One stroke is one step to undo; 40 steps are kept",
+          "Hold works for brush and net",
+          "When a known straight line behind bends more than about 5 pixels: “The shelf behind is bent now. Make it straight”",
+          "The net lies straight again each time it is opened, the bend stays"
+        ],
+        "states": [
+          "Default: a lock of hair pushed in",
+          "Net of points, three of them pulled",
+          "Gone too far: the shelf is bent, with the repair",
+          "Original shown: no ring, no stripes",
+          "Saved"
+        ],
+        "keyboard": [
+          "1 to 5: tools. [ and ]: size",
+          "Arrow keys move the brush, with Shift they push",
+          "Enter: use the brush once",
+          "In the net: Tab to a point, arrow keys pull it",
+          "Ctrl or Command Z, with Shift to redo"
+        ],
+        "phone": "The photo stays at the top while the tools scroll below it, five in a row. One finger pushes; the page scrolls beside the photo.",
+        "a11y": [
+          "The photo says how to use it with the keyboard",
+          "Stripes, not only a colour, show what is held",
+          "The warning is read out"
+        ],
+        "copy": [
+          "“Push”, “Larger”, “Put back”, not “Forward warp”, “Bloat”, “Reconstruct”",
+          "“Hold still”, not “Freeze mask”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "A pen pushes, two fingers move the photo"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Photo on top, five tools below"
+        }
+      ],
+      "alternatives": [
+        "face-retouch",
+        "straighten-leaning-lines",
+        "paint-over-flaws"
+      ],
+      "states": [
+        "default",
+        "net-of-points",
+        "gone-too-far",
+        "saved"
+      ],
+      "height": 820,
       "width": "full",
       "apps": [
         "any"

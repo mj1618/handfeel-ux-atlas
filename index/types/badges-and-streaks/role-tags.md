@@ -3,7 +3,7 @@
 
 Staff, Moderator or Top helper stands beside the name; press the name for more.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Discussions, comments and help pages where readers must judge who is speaking.

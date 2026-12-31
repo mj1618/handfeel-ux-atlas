@@ -2,8 +2,8 @@
   "id": "production-dashboards",
   "name": "Production and machine quality dashboards",
   "section": "dashboards",
-  "job": "See whether the machines make good parts at the right speed, and what costs the most time or quality.",
-  "summary": "Made against plan, OEE with three rings, status board, loss waterfall, ranked losses, control charts.",
+  "job": "See whether the machines make good parts at the right speed, what costs the most, and where help is needed.",
+  "summary": "Made against plan, andon calls, OEE rings, status board, loss waterfall, ranked losses, control charts.",
   "usefulness": 22,
   "aka": [
     "OEE dashboard",
@@ -23,7 +23,14 @@
     "production scoreboard",
     "plan versus actual board",
     "hourly production board",
-    "shift counter"
+    "shift counter",
+    "andon board",
+    "andon",
+    "call for help",
+    "line status board",
+    "factory status board",
+    "help call button",
+    "andon light"
   ],
   "tags": [
     "factory",
@@ -36,7 +43,10 @@
     "manufacturing",
     "counter",
     "target",
-    "scoreboard"
+    "scoreboard",
+    "andon",
+    "stations",
+    "help"
   ],
   "decide": [
     {
@@ -78,6 +88,11 @@
       "if": "The people at the line should see during the shift how it is going",
       "use": "made-against-plan-by-now",
       "because": "Made and should-be stand side by side, large enough for the whole hall."
+    },
+    {
+      "if": "People at the stations need help fast when something goes wrong",
+      "use": "call-for-help-by-station",
+      "because": "One press shows the hall where and what for, until somebody says that they are coming. Not tested yet."
     }
   ],
   "compare": {
@@ -144,6 +159,13 @@
         "A counter and a plan",
         "Speeding up, adding scrap",
         "Very good: two numbers"
+      ],
+      "call-for-help-by-station": [
+        "Who needs help, and where?",
+        "All day, from afar",
+        "A button at each station",
+        "Calling, saying you come",
+        "Good: calls on top"
       ]
     }
   },
@@ -171,7 +193,8 @@
     "Too many alarm rules at once: each one adds false alarms.",
     "Ranking people by the figures of their machine.",
     "A large slice called Other. Ask for the reason while the crew is still there.",
-    "A target that counts on through the break. People then start the second half behind."
+    "A target that counts on through the break. People then start the second half behind.",
+    "A call for help that shows the name of the person. Show the station, or people stop calling."
   ],
   "usedIn": [
     "dashboards",
@@ -279,6 +302,14 @@
       "url": "https://machinemetrics.com/blog/production-display-board",
       "publisher": "MachineMetrics",
       "howUsed": "Part counts against the goal of the day, shown to everybody in the hall.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Andon (manufacturing)",
+      "url": "https://en.wikipedia.org/wiki/Andon_(manufacturing)",
+      "publisher": "Wikipedia",
+      "howUsed": "A worker calls with a cord or button, the board shows where, and the team leader has time to come before the line stops",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1087,6 +1118,119 @@
         "line-stopped",
         "on-a-break",
         "shift-over"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "call-for-help-by-station",
+      "name": "Andon board: call for help by station",
+      "usefulness": 19,
+      "idea": "A person at a station presses what they need. The whole hall sees where, what for and who is coming.",
+      "bestFor": "Lines with people at stations, where a short stop at one of them holds up all the others.",
+      "avoidWhen": "Machines run alone and nobody stands beside them. A board fed by sensors is right there.",
+      "tradeoffs": {
+        "gains": [
+          "One press, without leaving the station",
+          "The call stays until somebody says “I am coming”",
+          "Counts show which station needs a lasting repair"
+        ],
+        "costs": [
+          "Works only if somebody really comes",
+          "People must not be blamed for calling",
+          "Needs a button or tablet at each station"
+        ]
+      },
+      "seenIn": [
+        "Toyota andon cord and board",
+        "Andon systems with buttons and stack lights"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title in large letters: “Station 5 needs help: machine”. The time at the right",
+          "One row of tiles for each line, in the order in which the stations stand in the hall",
+          "A quiet tile: the number of the station, its work, a green lamp and “Working”",
+          "A calling tile is red as a whole: number, what for, minutes and seconds since the call, who was told, and “I am coming”",
+          "A tile where somebody is on the way is amber: the name, the time, and “It runs again”",
+          "The button box at a station: which station, then four large buttons: Material, Machine, Quality, Shift lead",
+          "One line for the day: number of calls, how long until somebody answered, the station that called most"
+        ],
+        "flow": [
+          "At the station, press what you need",
+          "The tile turns red for the whole hall, and the person for this kind is told",
+          "Somebody presses “I am coming” and chooses their name. Tile and button box turn amber with that name",
+          "When it is solved, either side presses “It runs again”",
+          "A call by mistake is taken back at the station"
+        ],
+        "behaviour": [
+          "One call for each station at a time",
+          "A call is never closed by itself",
+          "After 3 minutes without an answer the shift lead is told as well, and the tile says so",
+          "The title names the oldest call without an answer; with several it gives their number",
+          "The board looks the same from day to day: tiles never change places, only their colour",
+          "The clock on a call runs on until it is solved",
+          "A call that was taken back does not count",
+          "Red flashes three times at the start and then stands still"
+        ],
+        "states": [
+          "Default: station 5 waits, station 9 has somebody on the way",
+          "Nobody answers: over 3 minutes, the shift lead was told",
+          "Your call: the button box after the press",
+          "All quiet: every station works"
+        ],
+        "keyboard": [
+          "Tab: from call to call, then the button box",
+          "Enter: “I am coming”, then arrow keys for the name",
+          "Escape: close the list of names"
+        ],
+        "phone": "Calling stations go on top across the full width, the quiet ones stand three in a row below. The button box follows.",
+        "a11y": [
+          "The title is a status and is read out when it changes",
+          "Each button names its station: “I am coming to station 5”",
+          "Colour comes with words: Working, Nobody yet, Malik is coming"
+        ],
+        "copy": [
+          "“I am coming”, not “Acknowledge”",
+          "“It runs again”, not “Resolve”",
+          "“Nobody yet. Malik was told”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The board alone, on a screen above the line, without buttons"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The person who is told gets the station, the kind and “I am coming”"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "A tap on the wrist with the station and one button"
+        },
+        {
+          "formFactor": "hardware",
+          "ref": "",
+          "how": "A cord or four buttons at the station and a lamp above it"
+        }
+      ],
+      "alternatives": [
+        "equipment-status/fault-with-steps-to-fix",
+        "equipment-status/machine-status-board",
+        "production-dashboards/machine-status-board"
+      ],
+      "states": [
+        "default",
+        "nobody-answers",
+        "your-call",
+        "all-quiet"
       ],
       "height": 760,
       "width": "full",

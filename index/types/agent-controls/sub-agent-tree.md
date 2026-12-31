@@ -3,7 +3,7 @@
 
 The main agent on top, its helpers as branches below. Open one, stop it or tell it something.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Jobs that split into parts which wait for each other: research, purchasing, coding.

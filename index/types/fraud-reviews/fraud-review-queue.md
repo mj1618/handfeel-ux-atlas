@@ -3,7 +3,7 @@
 
 All stopped orders in one list, with the reason and when each has to leave.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fraud-reviews.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fraud-reviews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with some risky orders every day, and small teams that share the work.

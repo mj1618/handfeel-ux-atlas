@@ -3,7 +3,7 @@
 
 A row for each kind of thing, a column for each day, and in the cell the number still free.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Rental shops and stores with many of the same thing: chairs, tents, cameras, tools.

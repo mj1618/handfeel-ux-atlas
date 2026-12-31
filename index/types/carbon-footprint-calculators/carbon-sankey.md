@@ -3,7 +3,7 @@
 
 Bands as wide as their tonnes run from scope to source to the part of the business that causes them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/carbon-footprint-calculators.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/carbon-footprint-calculators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Showing who causes what: departments, sites or product lines that share the same sources.
@@ -74,5 +74,5 @@ Two columns, source and part of the business. The scopes become a colour key bel
 
 ## Also consider
 
-- [Sankey diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/sankey-diagram.md) in Radar, Sankey, Venn, diverging and state charts: Bands as wide as their amounts run from start to end; press a name to follow it.
+- [Sankey diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/sankey-diagram.md) in Radar, Sankey, Venn, diverging, state and process charts: Bands as wide as their amounts run from start to end; press a name to follow it.
 - [Carbon footprint breakdown by scope, as bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/carbon-footprint-calculators/breakdown-by-scope.md): Scope 1, 2 and 3 with a bar for each source, longest first. Press one to see what is in it.

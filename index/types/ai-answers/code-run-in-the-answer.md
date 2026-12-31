@@ -3,7 +3,7 @@
 
 Result and chart first, the code that made them folded below. Change a line and run it again.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Questions about figures, asked by people who can read a little code or have a colleague who can

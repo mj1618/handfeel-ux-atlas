@@ -3,7 +3,7 @@
  "name": "Schedules for radio, streams and public screens",
  "section": "calendar-booking",
  "job": "Plan what is on air, on a stream or on a public screen at each hour, and show people what comes when.",
- "summary": "Radio day list and week grid, stream schedule and its editor, screen playlists, day plan and takeover.",
+ "summary": "Radio day list, week grid and filling an hour to the second, stream schedules, screen playlists, day plan, takeover.",
  "usefulness": 21,
  "aka": [
   "radio schedule",
@@ -20,7 +20,15 @@
   "playlist editor",
   "dayparting",
   "screen takeover",
-  "programme schedule editor"
+  "programme schedule editor",
+  "fill a slot",
+  "auto fill playlist",
+  "autoload playlist",
+  "backfill a show",
+  "smart block",
+  "fill to time",
+  "time over or under",
+  "music scheduling"
  ],
  "tags": [
   "radio",
@@ -28,7 +36,8 @@
   "signage",
   "schedule",
   "live",
-  "media"
+  "media",
+  "playlist"
  ],
  "decide": [
   {
@@ -65,6 +74,11 @@
    "if": "Something has to be on all screens now",
    "use": "screen-takeover",
    "because": "It goes over the plan and gives it back afterwards."
+  },
+  {
+   "if": "A show has a hole before the next fixed time, such as the news",
+   "use": "fill-the-rest-of-the-hour",
+   "because": "It finds items that end on the second and leaves the choice to you, one by one."
   }
  ],
  "compare": {
@@ -132,6 +146,14 @@
     "One message",
     "Sudden news",
     "Very good"
+   ],
+   "fill-the-rest-of-the-hour": [
+    "Presenter, music editor",
+    "What fits until the news?",
+    "Minutes and seconds empty",
+    "Items in seconds",
+    "A fixed end",
+    "Good, rule first, then list"
    ]
   }
  },
@@ -156,7 +178,8 @@
   "Two plans at the same time on one screen, and nobody knows which one wins",
   "\"Sent to 4 screens\" although one has no connection",
   "A takeover without an end that is still there on Monday",
-  "Slides that change faster than people can read"
+  "Slides that change faster than people can read",
+  "Filling an hour to the minute. News starts on the second: show how much is over or missing."
  ],
  "usedIn": [
   "live-stream-pages",
@@ -168,7 +191,8 @@
   "streaming-homes",
   "repeat-rules",
   "online-events",
-  "video-publishing"
+  "video-publishing",
+  "music-libraries"
  ],
  "sources": [
   {
@@ -232,6 +256,14 @@
    "url": "https://product.korbyt.com/articles/2483627-playlist-takeover-and-interrupt-to-override-schedule-content",
    "publisher": "Korbyt",
    "howUsed": "A special message replaces everything for a time, then the normal plan returns",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Playlists and smart blocks",
+   "url": "https://libretime.org/docs/user-manual/playlists/",
+   "publisher": "LibreTime",
+   "howUsed": "A block that fills itself from the library by criteria and up to a limit. Basis for the rule in fill-the-rest-of-the-hour.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -956,6 +988,112 @@
     "content",
     "commerce",
     "education"
+   ]
+  },
+  {
+   "id": "fill-the-rest-of-the-hour",
+   "name": "Fill the rest of the hour",
+   "usefulness": 20,
+   "idea": "“23:26 empty.” Say what may be used, press Fill, and get a set that ends on the second. Swap single ones.",
+   "bestFor": "Radio shows, waiting music, classes and screens that must end at a fixed second",
+   "avoidWhen": "Nothing fixed comes after it: then a playlist that simply goes on is enough",
+   "tradeoffs": {
+    "gains": [
+     "No adding up of seconds",
+     "No repeats by accident",
+     "You keep what you like and fill the rest again"
+    ],
+    "costs": [
+     "Needs exact lengths of every item",
+     "A small library soon gives the same sets"
+    ]
+   },
+   "seenIn": [
+    "LibreTime smart blocks and autoloading playlists"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Show and hour, and what comes at the fixed end",
+     "Large on the right: “23:26 empty”, “On time”, “1:16 over” or “15:52 missing”, with the time it ends",
+     "The hour as one bar: planned items grey, filled ones in the accent, the hole dashed",
+     "The list with start to the second, title, artist and length; filled rows have Keep and Swap",
+     "The rule: whole library or a set list, which kinds, not played in the last 4 hours, 24 hours or 3 days",
+     "Button “Fill 23:26”, Undo, Empty it"
+    ],
+    "flow": [
+     "See how much is empty",
+     "Tick what may be used, choose where from",
+     "Press Fill: the set appears and the figure says “On time”",
+     "Pin the ones you like and press “Fill again, keep 2”",
+     "Swap one: up to five others, those that end nearest first, each saying how far over or under the hour would be"
+    ],
+    "behaviour": [
+     "The best set is the one whose length comes nearest to the hole, at most 3 seconds over",
+     "No artist twice in the hour, nothing twice, nothing played too lately",
+     "Jingles and promos stand between longer items, at most two and one",
+     "Planned items are never moved or changed",
+     "Up to 3 seconds over the last song fades; more is red, and the news shows when it would start",
+     "Every change can be undone"
+    ],
+    "states": [
+     "Default: the hole",
+     "From a set list",
+     "One swapped: over the hour",
+     "Some kept",
+     "Too little: the hole that stays and what to allow"
+    ],
+    "keyboard": [
+     "Tab: rule, button, then rows",
+     "Arrows and Enter in the swap menu",
+     "Ctrl or Cmd and Z: undo"
+    ],
+    "phone": "Figure and bar on top, then the rule with the button, the list below. Swap opens as a sheet.",
+    "a11y": [
+     "The figure is announced after each change",
+     "The bar has a text with planned, filled and missing time",
+     "Over and missing are words, not only red"
+    ],
+    "copy": [
+     "“15:52 missing”, “1:16 over”, “On time”",
+     "“Nothing left that fits. Allow more kinds, or a shorter time since it was last on.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same, Fill at the thumb"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "In the studio beside the desk, swap with one touch"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A key in the playout program that fills to the next fixed time"
+    }
+   ],
+   "alternatives": [
+    "weekly-programme-grid",
+    "screen-playlist-editor",
+    "music-libraries/playlist-editor",
+    "play-queue/autoplay-similar"
+   ],
+   "states": [
+    "default",
+    "from-a-set-list",
+    "one-swapped-over",
+    "some-kept",
+    "too-little"
+   ],
+   "height": 780,
+   "width": "full",
+   "apps": [
+    "content",
+    "any"
    ]
   }
  ],

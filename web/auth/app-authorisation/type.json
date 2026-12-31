@@ -3,7 +3,7 @@
   "name": "Allow an app to use your account (OAuth consent)",
   "section": "auth",
   "job": "Decide whether another app may use your account, and for what.",
-  "summary": "One yes, choose rights or records, look at the data, bank data until a date, device code, an admin, sign a payment.",
+  "summary": "One yes, choose rights or records, bank data until a date, device code, an admin, a payment, proof from an office.",
   "usefulness": 57,
   "aka": [
     "OAuth consent screen",
@@ -46,7 +46,14 @@
     "token approval",
     "spending cap",
     "clear signing",
-    "crypto wallet"
+    "crypto wallet",
+    "once-only evidence sharing",
+    "data exchange preview",
+    "fetch documents from another authority",
+    "share evidence between offices",
+    "once-only principle",
+    "evidence preview",
+    "consent to share a document"
   ],
   "tags": [
     "oauth",
@@ -106,6 +113,11 @@
       "if": "One press moves money or tokens out of a wallet, and nobody can bring them back",
       "use": "transaction-in-plain-words",
       "because": "It shows the result of a test run instead of code, and sets a limit where the app asked for none."
+    },
+    {
+      "if": "An office or a company needs a document that another one already has",
+      "use": "fetch-proof-from-another-office",
+      "because": "People see the real document first and then hand it over for this one purpose, or leave it out."
     }
   ],
   "compare": {
@@ -186,6 +198,13 @@
         "All but the sum named",
         "A no, or a lower limit",
         "Very good, face or finger"
+      ],
+      "fetch-proof-from-another-office": [
+        "Whether this document goes over",
+        "2",
+        "All but one document, once",
+        "No document, or a wrong one",
+        "Good: document first, then question"
       ]
     }
   },
@@ -214,7 +233,8 @@
     "A dead end for members: \"Contact your administrator\" without a button.",
     "A waiting screen with only a spinner. When the wrong browser opened, people have no way on: offer the link.",
     "A consent that ends without a word. The report is simply empty one day. Remind two weeks before, and say what stops.",
-    "A signature shown as code, or as “Contract interaction”. If the wallet cannot say what it does, that is the message."
+    "A signature shown as code, or as “Contract interaction”. If the wallet cannot say what it does, that is the message.",
+    "Asking for a yes to a document nobody has seen. Show it, then ask."
   ],
   "usedIn": [
     "sign-in",
@@ -230,7 +250,9 @@
     "extra-checks",
     "download-pages",
     "connected-app-access",
-    "send-money"
+    "send-money",
+    "multi-step-forms",
+    "uploads"
   ],
   "sources": [
     {
@@ -374,6 +396,22 @@
       "url": "https://eips.ethereum.org/EIPS/eip-7730",
       "publisher": "Ethereum Improvement Proposals",
       "howUsed": "Why names of functions and raw numbers do not tell people what they sign. A draft.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "User journey, step 5: preview",
+      "url": "https://ec.europa.eu/digital-building-blocks/sites/display/OOTS/User+Journey+-+Step+5+Preview",
+      "publisher": "European Commission",
+      "howUsed": "The document is shown at the side of the office that holds it, and the person decides then whether it is used",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Regulation (EU) 2018/1724, Article 14",
+      "url": "https://www.legislation.gov.uk/eur/2018/1724/article/14",
+      "publisher": "legislation.gov.uk",
+      "howUsed": "Preview before use, a free choice to go on, and other ways to hand the document in",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1532,6 +1570,111 @@
       "width": "full",
       "apps": [
         "banking",
+        "any"
+      ]
+    },
+    {
+      "id": "fetch-proof-from-another-office",
+      "name": "Let one office fetch proof from another",
+      "usefulness": 38,
+      "idea": "You see the real document at the office that holds it, then hand it over once or leave it out.",
+      "bestFor": "Applications that need a register extract, a diploma, a birth record or a tax notice.",
+      "avoidWhen": "The other side needs the data again and again. Then ask for access until a date.",
+      "tradeoffs": {
+        "gains": [
+          "No searching, scanning and uploading",
+          "Nothing goes over unseen",
+          "Used once, no lasting access"
+        ],
+        "costs": [
+          "Both offices must be connected",
+          "A mistake in the document can only be mended at its source",
+          "Upload must stay as the other way"
+        ]
+      },
+      "seenIn": [
+        "Once-Only Technical System (EU)",
+        "Your Europe"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "In the form: what is needed, Fetch it (filled button), Upload it myself",
+          "At the office that holds it: its own name, colour and address",
+          "The document as it is, at the left",
+          "At the right: who gets it, for what, how often, how long it is kept",
+          "Two buttons: Do not use it, Use this document",
+          "Back in the form: the document with where it came from, and Take it out"
+        ],
+        "flow": [
+          "Choose Fetch it in the form",
+          "Sign in at the other office if it does not know you yet, and wait some seconds",
+          "Look at the document",
+          "Use it, or do not. Both ways lead back to the form",
+          "Go on. It can be taken out until the application is sent"
+        ],
+        "behaviour": [
+          "The office that asks sees nothing before the yes",
+          "A no is not told as a refusal: the form only knows that you send it yourself",
+          "Fetching is a choice. Uploading takes no longer and has no drawback",
+          "Something wrong in it: ask the office that holds it, the application waits",
+          "Nothing found does not count against anybody",
+          "One yes is for one application. The next one asks again"
+        ],
+        "states": [
+          "The document and the question",
+          "Before: fetch or upload",
+          "Fetching",
+          "In the application",
+          "Left out: upload",
+          "Something is wrong",
+          "Nothing found"
+        ],
+        "keyboard": [
+          "Tab: buttons in the order of reading",
+          "Every new step puts the focus on its title"
+        ],
+        "phone": "The document first, the question below it, and both buttons stay at the lower edge.",
+        "a11y": [
+          "The document is real text, not a picture",
+          "Whose page it is stands in words, not only in the colour"
+        ],
+        "copy": [
+          "“Give this document to the City of Harrow?”",
+          "“The city has not seen it yet.”",
+          "“Do not use it”, not “Cancel”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The document from the wallet app, shown before it is handed over"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "A form with a box to tick: “Please ask the register for it”"
+        }
+      ],
+      "alternatives": [
+        "bank-data-until-a-date",
+        "see-what-it-sees",
+        "one-yes-with-plain-rights",
+        "uploads"
+      ],
+      "states": [
+        "default",
+        "question",
+        "fetching",
+        "used",
+        "left-out",
+        "something-wrong",
+        "nothing-found"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
         "any"
       ]
     }

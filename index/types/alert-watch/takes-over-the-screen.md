@@ -3,7 +3,7 @@
 
 A real danger fills the screen with sound and one large button, and rings until somebody answers.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Fire, intruders, a person who needs help, machines that must be stopped: danger within minutes
@@ -87,4 +87,5 @@ The same screen, with the button over the full width in reach of the thumb. An a
 - [Alert list with severity](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/alert-list.md): A table of open problems, worst first. Acknowledge one, solve it, then resolve it.
 - [Required action banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
 - [Weather warnings by level and time](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/warnings-by-level-and-time.md) in Weather forecasts: One row per warning, worst first: its level, a bar from start to end, and what to do.
+- Alternative to [Alarm priority banners (look and sound by urgency)](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/look-and-sound-by-urgency.md): Three ranks differ in colour, sign, flashing and tone. Only the worst one makes a sound.
 - Alternative to [Emergency warning for an area](https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns/warning-for-an-area.md) in Push messages and announcements: Draw the area on a map, take a ready text, choose the channels, and a second person agrees.

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family account ledger</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } p { text-wrap: pretty; }
+h1, h2 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; }
+.muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .end { margin-top: 40px; font-size: var(--fs-13); color: var(--text-muted); }
+h1 { font-size: 24px; line-height: 32px; letter-spacing: -.015em; } h2 { font-size: var(--fs-16); line-height: 24px; }
+.from { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-bottom: 14px; border-bottom: 1px solid var(--line); } .from b { font-size: var(--fs-16); }
+.wrap { width: min(960px, 100% - 64px); margin-inline: auto; padding: 28px 0 48px; }
+@media (max-width: 860px) { .wrap { width: calc(100% - 32px); padding: 20px 0 40px; } h1 { font-size: 22px; line-height: 28px; } }
+/* ---- this option ---- */
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; margin-top: 24px; } .head > div { flex: 1 1 260px; min-width: 0; } .owe { font-family: var(--font-display); font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.ui-figs { margin-top: 24px; } .ui-tablewrap { margin-top: 20px; } #t td { vertical-align: top; } @media (min-width: 720px) { #t tr:not(.ui-table__expand) td { padding-block: 10px; } } .pf { display: none; } #t .open { color: var(--text); font-weight: var(--fw-medium); } #t .ui-table__expand td { padding-top: 0; } #t .ui-table__expand td { grid-column: 1 / -1; } .total td { font-weight: var(--fw-strong); border-top: 1px solid var(--line-press); }
+.split { margin: 0; padding: 0; list-style: none; } .split li { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 4px 0; } .split .num { margin-left: auto; }
+.shares { border-top: 1px solid var(--line); } .shares li { display: grid; grid-template-columns: minmax(0, 1fr) 84px 116px; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); } .shares .num { text-align: right; } .shares small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .restline { display: flex; justify-content: space-between; gap: 16px; font-weight: var(--fw-medium); } .restline.is-warn { color: var(--warn); }
+@media (max-width: 640px) { .pf { display: inline; } .head .ui-btn { width: 100%; } .shares li { grid-template-columns: minmax(0, 1fr) 108px; } .shares li > .num { grid-column: 1; grid-row: 2; text-align: left; } .shares .ui-control { grid-column: 2; grid-row: 1 / span 2; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="from"><b>Fairmont Physical Therapy</b><span class="muted">Family account 2041</span></div>
+  <div class="head"><div><h1 id="h" tabindex="-1">Ballantyne family</h1><p class="owe" id="owe"></p><p class="muted" id="sub"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="pay" data-ui-dialog="take">Take a payment</button></div>
+  <div class="ui-figs" role="tablist" aria-label="Whose lines" id="figs"></div>
+  <div id="panel"><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><caption class="ui-sr">Charges and payments, oldest first</caption><thead><tr><th>Date</th><th>For</th><th>What</th><th class="is-num">Charge</th><th class="is-num">Paid</th><th class="is-num">Balance</th></tr></thead><tbody id="t"></tbody></table></div></div>
+  <p class="end">Example data, not medical advice. Charges are what is left after the insurer.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="take" aria-labelledby="take-t" data-ui-strict><button class="ui-sheet__grip" type="button" aria-label="Close"></button><form id="f" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="take-t">Take a payment</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="amt">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off" autofocus></div></div><div class="ui-field is-half is-keep"><label class="ui-label" for="by">Paid by</label><span class="ui-select"><select id="by"><option>Card</option><option>Cash</option><option>Bank transfer</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="for">Share it over</label><span class="ui-select"><select id="for"></select></span></div></div>
+    <ul class="shares" id="shares" aria-label="How it is shared, oldest charge first"></ul><p class="restline" id="rest" aria-live="polite"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="save">Take payment</button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, M = ui.money, r2 = (n) => Math.round(n * 100) / 100, later = (f) => document.readyState === 'complete' ? f() : addEventListener('load', f, { once: true });
+const day = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; }, cash = (s) => { const t = String(s).replace(/[$,\s]/g, ''); return t === '' ? 0 : /^\d*\.?\d{0,2}$/.test(t) ? +t : NaN; };
+const WHO = { g: 'Grace', o: 'Owen', l: 'Lily', s: 'Sam' };
+let L, only, opened, seq;
+/* a payment keeps the list of charges it went to: { id of the charge: amount } */
+const start = (s) => { only = 'all'; opened = null; seq = 20;
+  L = [{ id: 1, d: '2026-10-06', p: 'o', t: 'First visit, shoulder', c: 84 }, { id: 2, d: '2026-10-13', t: 'Card, Grace', to: { 1: 84 } }, { id: 3, d: '2026-11-03', p: 'l', t: 'Exercises, ankle', c: 55 }, { id: 4, d: '2026-11-17', p: 'o', t: 'Exercises, shoulder', c: 48 }, { id: 5, d: '2026-11-17', t: 'Cash, Owen', to: { 3: 30, 4: 10 } }, { id: 6, d: '2026-12-01', p: 's', t: 'First visit, knee', c: 72 }, { id: 7, d: '2026-12-08', t: 'Insurer paid later', to: { 6: 12 } }, { id: 8, d: '2026-12-14', p: 'g', t: 'First visit, lower back', c: 114 }, { id: 9, d: '2026-12-14', t: 'Copay by card, Grace', to: { 8: 30 } }];
+  if (s === 'only-lily') only = 'l'; if (s === 'all-paid') L.push({ id: 10, d: '2026-12-28', t: 'Card, Grace', to: { 3: 25, 4: 38, 6: 60, 8: 84 } }); if (s === 'credit') L.push({ id: 10, d: '2026-12-28', t: 'Card, Grace', to: { 3: 25, 4: 38, 6: 60, 8: 84 }, extra: 33 }); if (s === 'payment-open') opened = 5; if (s === 'new-family') L = []; if (s === 'payment-shared') { L.push({ id: 10, d: '2026-12-28', t: 'Card, Grace', to: { 3: 25, 4: 38, 6: 37 } }); opened = 10; } draw();
+  if (s === 'share-a-payment') later(() => { ui.open('take', $('pay')); ui.write($('amt'), '100.00'); share(); }); };
+const charge = (id) => L.find((x) => x.id === +id), left = (c) => r2(c.c - L.reduce((s, x) => s + (x.to?.[c.id] || 0), 0)), due = (w = 'all') => L.filter((x) => x.c && left(x) > 0 && (w === 'all' || x.p === w)), sum = (l, f) => r2(l.reduce((s, x) => s + f(x), 0)), credit = () => sum(L, (x) => x.extra || 0);
+const part = (x) => only === 'all' ? r2(sum(Object.values(x.to), (v) => v) + (x.extra || 0)) : sum(Object.entries(x.to).filter(([id]) => charge(id).p === only), ([, v]) => v);
+function draw() {
+  const all = r2(sum(due(), left) - credit()), old = due().filter((x) => (D.today() - D.fromIso(x.d)) / 864e5 > 30);
+  $('owe').textContent = all < 0 ? `${M(-all)} kept for the family` : M(all); $('sub').textContent = !L.length ? 'No visits yet. Grace pays for all four.' : all < 0 ? 'Paid too much. It goes to the next visit.' : !all ? 'Nothing is open. Grace pays for all four.' : `Grace pays for all four.${old.length ? ` ${M(sum(old, left))} is older than 30 days.` : ''}`; $('pay').classList.toggle('ui-btn--primary', all > 0);
+  $('figs').innerHTML = [['all', 'Whole family', Math.max(all, 0)], ...Object.entries(WHO).map(([k, n]) => [k, n, sum(due(k), left)])].map(([k, n, v]) => `<button class="ui-fig" role="tab" data-value="${k}" aria-controls="panel" aria-selected="${only === k}"><b>${M(v)}</b><span>${n}</span></button>`).join('');
+  table();
+}
+function table() { let run = 0; const rows = L.filter((x) => only === 'all' || (x.c ? x.p === only : part(x) > 0));
+  $('t').innerHTML = rows.map((x) => { if (x.c) { run += x.c; const l = left(x); return `<tr><td data-m="meta">${day(x.d)}</td><td><b>${WHO[x.p]}</b></td><td data-m="title"><b class="pf">${WHO[x.p]}: </b>${x.t}${l > 0 ? `<br><span class="open">${l === x.c ? 'Open' : `${M(l)} still open`}</span>` : '<br><span class="ui-small ui-muted">Paid</span>'}</td><td class="is-num" data-m="end">${M(x.c)}</td><td></td><td class="is-num" data-m="meta-end">${M(r2(run))}</td></tr>`; }
+    const v = part(x), ids = Object.keys(x.to), many = ids.length + (x.extra ? 1 : 0) > 1, o = opened === x.id, names = [...new Set(ids.map((i) => WHO[charge(i).p]))].join(', '); run -= v;
+    return `<tr><td data-m="meta">${day(x.d)}</td><td>${names}</td><td data-m="title"><b class="pf">${names}: </b>${esc(x.t)}${only === 'all' && many ? `<br><button class="ui-btn ui-btn--link ui-small" data-o="${x.id}" aria-expanded="${o}" aria-controls="s-${x.id}">Shared over ${ids.length} ${ids.length === 1 ? 'charge' : 'charges'}</button>` : ''}</td><td></td><td class="is-num" data-m="end">−${M(v)}</td><td class="is-num" data-m="meta-end">${M(r2(run))}</td></tr>${o && only === 'all' ? `<tr class="ui-table__expand" id="s-${x.id}"><td colspan="6" data-m="title"><ul class="split">${ids.map((i) => `<li><span>${WHO[charge(i).p]}, ${day(charge(i).d)}, ${charge(i).t}</span><span class="num">${M(x.to[i])}</span></li>`).join('')}${x.extra ? `<li><span>Kept for the next visit</span><span class="num">${M(x.extra)}</span></li>` : ''}</ul></td></tr>` : ''}`; }).join('') + (rows.length ? `<tr class="total"><td></td><td></td><td data-m="title">${r2(run) < 0 ? 'Kept for the next visit' : only === 'all' ? 'The family owes' : `${WHO[only]} owes`}</td><td></td><td></td><td class="is-num" data-m="end">${M(Math.abs(r2(run)))}</td></tr>` : '<tr><td colspan="6" data-m="title">Nothing here yet. The first visit adds the first line.</td></tr>'); }
+$('figs').addEventListener('ui:change', (e) => { only = e.detail.value; table(); });
+$('t').addEventListener('click', (e) => { const b = e.target.closest('[data-o]'); if (!b) return; opened = opened === +b.dataset.o ? null : +b.dataset.o; table(); document.querySelector(`[data-o="${b.dataset.o}"]`).focus(); });
+/* the payment: the amount runs down the open charges, oldest first */
+const boxes = () => [...document.querySelectorAll('#shares input')];
+function lines() { const l = due($('for').value); $('shares').innerHTML = l.map((x) => `<li><span>${WHO[x.p]}<small>${day(x.d)}, ${x.t}</small></span><span class="num ui-muted">${M(left(x))}</span><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" data-c="${x.id}" inputmode="decimal" autocomplete="off" aria-label="For ${WHO[x.p]}, ${day(x.d)}, of ${M(left(x))}"></div></li>`).join(''); share(); }
+function share() { let a = cash($('amt').value) || 0; boxes().forEach((i) => { const v = Math.min(a, left(charge(i.dataset.c))); i.value = v ? ui.money(v, '') : ''; i.removeAttribute('aria-invalid'); a = r2(a - v); }); rest(); }
+function rest() { const a = cash($('amt').value), v = boxes().map((i) => cash(i.value)), over = boxes().find((i, k) => Number.isNaN(v[k]) || v[k] > left(charge(i.dataset.c))), r = r2((a || 0) - sum(v, (x) => x || 0)); boxes().forEach((i) => i === over ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'));
+  const el = $('rest'), t = over ? [`At most ${M(left(charge(over.dataset.c)))} for this charge`, ''] : r < 0 ? ['Shared out too much', M(-r)] : r > 0 ? ['Kept for the next visit', M(r)] : a ? ['All shared out', ''] : ['', '']; el.className = `restline${over || r < 0 ? ' is-warn' : ''}`; el.innerHTML = `<span>${t[0]}</span><span class="num">${t[1]}</span>`; $('save').textContent = a ? `Take ${M(a)}` : 'Take payment'; return { a, r, over }; }
+$('take').addEventListener('ui:open', () => { const w = due(only).length ? only : 'all'; $('for').innerHTML = [['all', 'The whole family, oldest first'], ...Object.entries(WHO).filter(([k]) => due(k).length).map(([k, n]) => [k, `Only ${n}`])].map(([k, n]) => `<option value="${k}">${n}</option>`).join(''); $('for').value = w; ui.write($('amt'), ui.money(sum(due(w), left), '')); lines(); });
+$('for').onchange = lines; $('amt').addEventListener('input', share); $('shares').addEventListener('input', rest);
+$('f').addEventListener('submit', (e) => { e.preventDefault(); const { a, r, over } = rest(); if (!a || r < 0 || over) { if (!a) { $('amt').setAttribute('aria-invalid', 'true'); ui.say('Type the amount'); } (over || $('amt')).focus(); return; } $('amt').removeAttribute('aria-invalid'); const to = {}; boxes().forEach((i) => { const v = cash(i.value); if (v) to[i.dataset.c] = v; });
+  const x = { id: seq++, d: '2026-12-28', t: `${$('by').value}, Grace`, to, extra: r || undefined }; L.push(x); only = 'all'; opened = x.id; ui.close('take'); draw(); $('h').focus(); ui.toast(`${M(a)} taken`, { kind: 'good', action: 'Undo', onAction() { L = L.filter((y) => y !== x); draw(); } }); });
+document.addEventListener('ui:state', () => start(ui.state));
+</script>
+</body>
+</html>

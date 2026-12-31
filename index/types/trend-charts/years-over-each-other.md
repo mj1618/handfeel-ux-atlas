@@ -83,7 +83,7 @@ Every second month has a name. The five years share one row of 44 px buttons und
 ## Also consider
 
 - [Period comparison line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
-- [Calendar heat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/calendar-heatmap.md) in Heat maps, scatter plots, histograms and risk matrix: Every day of the year is a small square, in columns of weeks, darker for more.
+- [Calendar heat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/calendar-heatmap.md) in Heat maps, scatter plots, histograms and radial bars: Every day of the year is a small square, in columns of weeks, darker for more.
 - [Forecast chart with range](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/what-may-come.md): The line goes on past today as a dashed line inside a band that gets wider.
 - [Small multiples](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/small-multiples.md): One small chart for each thing, in a grid; pointing at one reads the same week in all.
 - [Stat with comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.

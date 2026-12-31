@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backtrack compass</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; }
+  .page { max-width: 1080px; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px 56px; align-items: start; }
+  .go { display: grid; justify-items: center; gap: 12px; text-align: center; } .go h1 { font-size: 40px; line-height: 1.1; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .go .far { font-size: var(--fs-20); line-height: 1.35; font-variant-numeric: tabular-nums; } .go .then { color: var(--text-muted); min-height: 20px; }
+  .dial { position: relative; width: min(100%, 340px); aspect-ratio: 1; border-radius: 50%; touch-action: none; cursor: grab; outline-offset: 6px; user-select: none; -webkit-user-select: none; } .dial:active { cursor: grabbing; } .dial svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .rim { fill: var(--surface); stroke: var(--line-field); stroke-width: 2; } .is-on .rim { stroke: var(--good); stroke-width: 7; } .tick { stroke: var(--text-muted); stroke-width: 1.5; } .dial text { font: 500 15px/1 var(--font-ui); fill: var(--text-muted); text-anchor: middle; dominant-baseline: central; } .dial .n { fill: var(--text); font-weight: 700; font-size: 18px; } .arrow { fill: var(--accent); } .is-on .arrow { fill: var(--good); } .top { fill: var(--text); } .is-wait .arrow { fill: none; stroke: var(--text-muted); stroke-width: 2.5; stroke-dasharray: 5 5; }
+  .side { display: grid; gap: 20px; align-content: start; min-width: 0; } .side h2 { font-size: var(--fs-16); line-height: var(--lh-16); } .path { margin-top: 8px; border: 1px solid var(--line); border-radius: var(--r-lg); height: 400px; } .path svg { width: 100%; height: 100%; display: block; } .path text { font: 500 13px/1 var(--font-ui); fill: var(--text); }
+  .t-left { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; } .t-done { fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; } .off { stroke: var(--warn); stroke-width: 2.5; stroke-dasharray: 4 4; }
+  .fig3 { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; } .fig3 div { display: flex; flex-direction: column-reverse; } .fig3 dt { font-size: var(--fs-13); color: var(--text-muted); } .fig3 dd { margin: 0; font-size: var(--fs-20); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .try { grid-column: 1 / -1; font-size: var(--fs-13); color: var(--text-muted); } #note:empty { display: none; }
+  @media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 32px; } .go h1 { font-size: 34px; } .dial { width: min(100%, 290px); } .path { height: 260px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="go" aria-label="Way back"><h1 id="turn"></h1><p class="far" id="far"></p>
+    <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Way the phone points" aria-valuemin="0" aria-valuemax="359"></div>
+    <p class="then" id="then"></p><div class="acts" id="acts"></div></section>
+  <section class="side"><div id="note"></div><div><h2 id="ph">Your path, north at the top</h2><div class="path" id="path"></div></div><dl class="fig3" id="figs"></dl></section>
+  <p class="try" id="try">Try it: drag the compass to turn the phone, then walk.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), rad = Math.PI / 180, mod = (a) => ((a % 360) + 360) % 360, diff = (a, b) => ((a - b + 540) % 360) - 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+/* What the phone wrote down on the way up: a point every 20 m. One unit is 10 m, y runs south. */
+const PTS = [[430, 405], [400, 450], [372, 500], [320, 565], [262, 520], [214, 440], [203, 398]];
+const REC = (() => { const raw = [], q = (i) => PTS[clamp(i, 0, PTS.length - 1)]; for (let i = 0; i < PTS.length - 1; i++) for (let t = 0; t < 1; t += .02) raw.push([0, 1].map((k) => .5 * (2 * q(i)[k] + (q(i + 1)[k] - q(i - 1)[k]) * t + (2 * q(i - 1)[k] - 5 * q(i)[k] + 4 * q(i + 1)[k] - q(i + 2)[k]) * t * t + (3 * q(i)[k] - q(i - 1)[k] - 3 * q(i + 1)[k] + q(i + 2)[k]) * t ** 3)));
+  const out = [raw[0]]; let left = 2; for (let i = 1; i < raw.length; i++) { let [ax, ay] = raw[i - 1]; const [bx, by] = raw[i]; let d = Math.hypot(bx - ax, by - ay); while (d >= left) { ax += (bx - ax) * left / d; ay += (by - ay) * left / d; out.push([ax, ay]); d -= left; left = 2; } left -= d; } return out; })();
+const END = REC.length - 1, MARKS = [[62, 'Footbridge'], [118, 'Gate']].filter(([i]) => i < END);
+const bear = (a, b) => mod(Math.atan2(b[0] - a[0], a[1] - b[1]) / rad), dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) * 10;
+const m = (v) => v >= 950 ? `${(v / 1000).toFixed(1)} km` : `${Math.max(10, Math.round(v / 10) * 10)} m`, mins = (v) => { let t = Math.max(1, Math.round(v / 1000 * 17)); if (t > 20) t = Math.round(t / 5) * 5; return t >= 60 ? `${Math.floor(t / 60)} h ${t % 60} min` : `${t} min`; };
+let i = END, head = 0, mode = 'back', off = 0, timer = 0, lost = false, said = '';
+const at = () => { const p = REC[i]; if (!off) return p; const b = (bear(p, REC[Math.max(0, i - 3)]) + 100) * rad; return [p[0] + Math.sin(b) * off / 10, p[1] - Math.cos(b) * off / 10]; };
+/* The arrow points 60 m ahead on the path, so that it does not jump at every step. Off the path it points to the nearest place on it. */
+const want = () => off ? bear(at(), REC[i]) : bear(REC[i], REC[Math.max(0, i - 3)]);
+function words(d) { const a = Math.abs(d), s = d > 0 ? 'right' : 'left'; return a <= 15 ? 'Straight on' : a < 50 ? `A little to the ${s}` : a < 130 ? `Turn ${s}` : 'Turn around'; }
+function next() { if (i < 6) return 'You can almost see the start.'; const b = want(); for (let j = i - 3; j > 3; j--) { const d = diff(bear(REC[j], REC[Math.max(0, j - 3)]), b), k = MARKS.find(([x]) => x === j); if (k) return `${k[1]} in ${m((i - j) * 20)}`; if (Math.abs(d) > 32) return `In ${m((i - j) * 20)} the path bends ${d > 0 ? 'right' : 'left'}`; } return 'No more bends before the start'; }
+function dial(turn, on) { let t = ''; for (let a = 0; a < 360; a += 15) t += `<line class="tick" x1="0" x2="0" y1="-146" y2="${a % 45 ? -139 : -134}" transform="rotate(${a})"/>`;
+  ['N', 'E', 'S', 'W'].forEach((c, k) => { t += `<g transform="rotate(${k * 90})"><text class="${k ? '' : 'n'}" transform="translate(0 -118) rotate(${head - k * 90})">${c}</text></g>`; });
+  $('dial').innerHTML = `<svg viewBox="-160 -160 320 320" aria-hidden="true"><circle class="rim" r="150"/><path class="top" d="M-9 -159h18L0 -143z"/><g transform="rotate(${-head})">${t}</g>${mode === 'back' && i > 0 ? `<path class="arrow" d="M0 -98 L58 62 L0 30 L-58 62Z" transform="rotate(${turn})"/>` : mode === 'rec' ? '<circle r="15" style="fill:var(--bad)"/>' : `<path d="M-34 2l24 24 46-50" fill="none" stroke="var(--good)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`}</svg>`; $('dial').className = `dial${on ? ' is-on' : ''}${lost ? ' is-wait' : ''}`; }
+function path() { const box = $('path'), W = box.clientWidth || 400, H = box.clientHeight || 300, xs = REC.map((p) => p[0]), ys = REC.map((p) => p[1]), a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys), k = Math.min((W - 130) / (b - a), (H - 90) / (d - c)), X = (p) => W / 2 + (p[0] - (a + b) / 2) * k, Y = (p) => H / 2 - 6 + (p[1] - (c + d) / 2) * k;
+  const line = (l) => l.length > 1 ? 'M' + l.map((p) => `${X(p).toFixed(1)} ${Y(p).toFixed(1)}`).join('L') : '', me = at(), S = REC[0], bar = 50 * k;
+  box.innerHTML = `<svg role="img" aria-label="${mode === 'rec' ? 'The path so far' : `The path back, ${m(i * 20)} long`}"><path class="t-done" d="${line(REC.slice(i))}"/><path class="t-left" d="${line(REC.slice(0, i + 1))}"/>${off ? `<line class="off" x1="${X(me)}" y1="${Y(me)}" x2="${X(REC[i])}" y2="${Y(REC[i])}"/>` : ''}${MARKS.map(([j, n]) => `<circle cx="${X(REC[j])}" cy="${Y(REC[j])}" r="5" style="fill:var(--surface);stroke:var(--text);stroke-width:2"/><text x="${X(REC[j]) + 12}" y="${Y(REC[j]) + 5}">${n}</text>`).join('')}<circle cx="${X(S)}" cy="${Y(S)}" r="7" style="fill:var(--surface);stroke:var(--text);stroke-width:3.5"/><text x="${X(S)}" y="${Y(S) - 16}" text-anchor="middle" style="font-weight:600">Start</text><g transform="translate(${X(me)} ${Y(me)}) rotate(${head})"><path d="M0 -25L10 -8H-10Z" style="fill:var(--accent)"/><circle r="9" style="fill:var(--accent);stroke:var(--surface);stroke-width:3"/></g><path d="M16 ${H - 22}v6h${bar}v-6" fill="none" stroke="var(--text-muted)" stroke-width="1.5"/><text x="${24 + bar}" y="${H - 14}" style="fill:var(--text-muted);font-weight:400">500 m</text></svg>`; }
+function draw() { const turn = diff(want(), head), back = mode === 'back', home = back && i <= 0, on = back && !home && !lost && Math.abs(turn) <= 15, w = mode === 'rec' ? 'Writing down your path' : home ? 'You are back' : lost ? 'Follow the path by eye' : words(turn);
+  $('turn').textContent = w; $('far').textContent = mode === 'rec' ? `${m(END * 20)} from Hallbrook station` : home ? 'Hallbrook station, where you started' : off ? `${m(off)} to your path, then ${m(i * 20)} back` : `${m(i * 20)} back to Hallbrook station`;
+  $('then').textContent = !back ? 'Works without a signal. No map needed.' : home ? '' : lost ? 'Move the phone in a figure of eight, away from metal.' : off ? 'The arrow shows the shortest way to your path.' : next(); dial(turn, on); path();
+  $('dial').setAttribute('aria-valuenow', Math.round(head)); $('dial').setAttribute('aria-valuetext', `${['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round(head / 45) % 8]}. ${back ? w : ''}`);
+  $('figs').innerHTML = (mode === 'rec' ? [[m(END * 20), 'Walked'], ['1 h 25 min', 'Since the start'], ['64%', 'Battery']] : [[m(i * 20), 'Along your path'], [home ? '0 min' : `About ${mins(i * 20)}`, 'On foot'], [home ? '0 m' : m(dist(at(), REC[0])), 'Straight line, not a way']]).map(([a, b]) => `<div><dt>${b}</dt><dd>${a}</dd></div>`).join('');
+  if (w !== said) { if (said) ui.say(w); said = w; } }
+function acts() { const k = mode === 'rec' ? 'rec' : i <= 0 ? 'home' : 'back', walk = timer ? [ui.icon('pause', 'sm'), 'Stop'] : [ui.icon('play', 'sm'), 'Walk']; $('acts').innerHTML = k === 'rec' ? '<button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-do="back">Take me back</button><button class="ui-btn ui-btn--xl" type="button" data-do="mark">Mark this place</button>' : k === 'home' ? '<button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-do="end">Finish</button><button class="ui-btn ui-btn--xl" type="button" data-do="again">Walk it again</button>' : `<button class="ui-btn ui-btn--xl" type="button" data-do="walk">${walk[0]}${walk[1]}</button><button class="ui-btn ui-btn--ghost ui-btn--xl" type="button" data-do="stop">Stop going back</button>`; }
+function halt() { clearInterval(timer); timer = 0; }
+const note = (html) => { $('note').innerHTML = html ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body">${html}</div></div>` : ''; };
+const face = () => { head = mod(want()); };
+$('acts').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const d = b.dataset.do;
+  if (d === 'walk') { if (timer) halt(); else { if (lost) { lost = false; note(''); } timer = setInterval(() => { if (window.hf?.paused) return; head = mod(head + clamp(diff(want(), head), -9, 9)); if (Math.abs(diff(want(), head)) < 20) { if (off) { off = Math.max(0, off - 15); if (!off) note(''); } else i = Math.max(0, i - 1); } if (i <= 0) { halt(); acts(); document.querySelector('[data-do="end"]').focus({ preventScroll: true }); } draw(); }, 90); } }
+  else if (d === 'back') { mode = 'back'; i = END; ui.settle($('acts')); } else if (d === 'mark') { return ui.toast('Marked. It shows on your path.'); } else if (d === 'again') { i = END; face(); head = mod(head + 72); } else { halt(); const old = [mode, i]; mode = 'rec'; i = END; if (d === 'end') ui.toast('Path kept in My walks'); else ui.toast('Still writing down your path', { action: 'Go on', onAction() { [mode, i] = old; acts(); draw(); } }); }
+  acts(); draw(); if (!$('acts').contains(document.activeElement)) $('acts').querySelector('button').focus({ preventScroll: true }); });
+let grab = null; const angle = (e) => { const r = $('dial').getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) / rad; };
+$('dial').addEventListener('pointerdown', (e) => { $('dial').setPointerCapture(e.pointerId); grab = [angle(e), head]; }); $('dial').addEventListener('pointermove', (e) => { if (!grab) return; head = mod(grab[1] - diff(angle(e), grab[0])); draw(); }); for (const n of ['pointerup', 'pointercancel']) $('dial').addEventListener(n, () => { grab = null; });
+$('dial').addEventListener('keydown', (e) => { const s = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5, PageUp: 45, PageDown: -45 }[e.key]; if (!s) return; e.preventDefault(); head = mod(head + s); draw(); });
+new ResizeObserver(() => path()).observe($('path'));
+document.addEventListener('ui:state', () => { const s = ui.state; halt(); mode = s === 'recording' ? 'rec' : 'back'; i = s === 'back-at-the-start' ? 0 : END; off = s === 'off-the-path' ? 90 : 0; lost = s === 'compass-disturbed'; said = ''; face(); if (s !== 'on-course') head = mod(head + (off ? -70 : 72)); note(off ? '<p class="ui-alert__title">You have left your path</p><p>It is 90 m away. Go back to it before you go on.</p>' : lost ? '<p class="ui-alert__title">The compass is disturbed</p><p>The arrow may be wrong. Your place on the path is still right.</p>' : ''); acts(); draw(); });
+</script>
+</body>
+</html>

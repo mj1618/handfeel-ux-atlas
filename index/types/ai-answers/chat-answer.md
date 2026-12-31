@@ -3,7 +3,7 @@
 
 Your question, then a written answer you can stop, retry, copy or ask differently.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
 Rebuild it with the product's own components. 
 
 - Best for: General questions, and as the base for every other option here

@@ -3,7 +3,7 @@
  "name": "Carbon footprint calculators and breakdowns",
  "section": "dashboards",
  "job": "Work out how much carbon a person or a company causes, and see where most of it comes from.",
- "summary": "Calculator with questions or from bills, breakdown by scope as bars, Sankey or treemap, and a what-if planner.",
+ "summary": "Questions or bills, collecting by site, breakdown by scope as bars, Sankey or treemap, and a what-if planner.",
  "usefulness": 24,
  "aka": [
   "carbon calculator",
@@ -21,7 +21,12 @@
   "carbon Sankey",
   "carbon treemap",
   "reduction plan",
-  "net zero planner"
+  "net zero planner",
+  "ESG data collection",
+  "carbon data entry",
+  "data collection by site",
+  "meter readings by month",
+  "utility data collection"
  ],
  "tags": [
   "carbon",
@@ -30,7 +35,9 @@
   "ESG",
   "emissions",
   "chart",
-  "calculator"
+  "calculator",
+  "data collection",
+  "sites"
  ],
  "decide": [
   {
@@ -62,6 +69,11 @@
    "if": "The figures are known and a goal has to be met",
    "use": "reduction-planner",
    "because": "It shows what each change does before anybody agrees to it."
+  },
+  {
+   "if": "The figures are with other people at several sites",
+   "use": "figures-from-each-site",
+   "because": "It shows who owes which month and asks when a number is far off last year. Not tested yet."
   }
  ],
  "compare": {
@@ -114,6 +126,13 @@
     "Figures in levels",
     "Areas hard to compare",
     "Yes, upright"
+   ],
+   "figures-from-each-site": [
+    "A company with several sites",
+    "What is missing",
+    "A person at each site",
+    "Bills attached, slips caught",
+    "Yes, month by month"
    ]
   }
  },
@@ -137,7 +156,8 @@
   "Mixing kWh and MWh. Compare with last year and ask.",
   "Red and green for sources. Keep them for more and less, and write the sign.",
   "Ending at the figure. Say which one change would help most.",
-  "Hiding the factors. Show the sum, its source and its year."
+  "Hiding the factors. Show the sum, its source and its year.",
+  "Chasing figures by email, so that nobody knows which site is late."
  ],
  "usedIn": [],
  "goesWith": [
@@ -145,7 +165,8 @@
   "bar-share-charts",
   "relationship-charts",
   "multi-step-forms",
-  "report-library-pages"
+  "report-library-pages",
+  "approvals"
  ],
  "sources": [
   {
@@ -225,6 +246,22 @@
    "url": "https://www.epa.gov/climateleadership/scope-1-and-scope-2-inventory-guidance",
    "publisher": "US EPA",
    "howUsed": "What counts as scope 1 (own fuel) and scope 2 (bought electricity, steam, heat, cooling).",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "ESG data collection",
+   "url": "https://support.lucanet.com/en/documentation/esg-reporting/collect-data-esgrep/esg-data-collection-esgrep.html",
+   "publisher": "Lucanet",
+   "howUsed": "Editors for each entity, reviewers, marks for complete, and messages for what is missing",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Entering meter readings",
+   "url": "https://help.archibus.com/user_en/Subsystems/webc/Content/energy/bpo/bas_inputting_data.htm",
+   "publisher": "Archibus",
+   "howUsed": "Readings by meter and month, and values marked as anomalies to be looked at",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -563,7 +600,12 @@
     "any",
     "analytics"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "carbon-footprint-calculators/figures-from-each-site",
+     "as": "alternative"
+    }
+   ],
    "path": "web/dashboards/carbon-footprint-calculators/one-page-calculator.html",
    "preview": "web/dashboards/carbon-footprint-calculators/previews/one-page-calculator.jpg",
    "previewSize": [
@@ -571,6 +613,120 @@
     820
    ],
    "previewPhone": "web/dashboards/carbon-footprint-calculators/previews/one-page-calculator-phone.jpg"
+  },
+  {
+   "id": "figures-from-each-site",
+   "name": "Data collection by site and month",
+   "usefulness": 21,
+   "idea": "A grid of sites and months shows which figures are in, who still owes one, and which look wrong.",
+   "bestFor": "Companies with several sites, where other people have the bills: once a month or once a quarter.",
+   "avoidWhen": "One person has all the bills. The one-page calculator is quicker.",
+   "tradeoffs": {
+    "gains": [
+     "What is missing is seen at once, with the person who owes it",
+     "A slip such as one zero too many is caught when it is typed",
+     "Each figure has its bill, so an auditor can follow it"
+    ],
+    "costs": [
+     "Many cells: 9 rows and 12 months are 108 figures",
+     "Needs last year to know what is unusual",
+     "Gives no footprint by itself"
+    ]
+   },
+   "seenIn": [
+    "Lucanet ESG data collection",
+    "Archibus energy data"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title: what is still wrong, such as “5 figures are missing, 1 looks wrong”. Below: how many of how many are in, how many have no proof, when the next month opens",
+     "The grid: a group for each site with its person, a row for each source with its unit, a column for each month",
+     "A cell is a number, or “Add”. Red dashes: late. Grey dashes: still to come. Yellow: far off last year. Dotted line: no proof",
+     "Key to these four",
+     "At the right, for the chosen cell: the field with its unit, last year’s figure for the month, the question when it is far off, the proof, Save",
+     "Below it: who still owes a figure, how many, how late, and Remind"
+    ],
+    "flow": [
+     "Press a missing cell, or type a digit on it",
+     "Type the figure and add the bill",
+     "When it is far off last year: take the suggestion, or give a reason",
+     "Save. The next open figure of the same site opens by itself",
+     "Remind the others. When nothing is open, lock the figures and go to the calculator"
+    ],
+    "behaviour": [
+     "Far off means more than 2.5 times last year’s month, or less than 1/2.5 of it",
+     "When a tenth of the figure fits last year, the question names that number: one zero too many is the usual slip",
+     "A far-off figure is only saved with a reason, and the reason stays with it",
+     "A figure without a proof can be saved. It is marked and counted",
+     "Figures for a month are due on the 10th of the next one. A month opens when it is over",
+     "People see and change only their own site; the one who collects sees all",
+     "A reminder holds a link to exactly the open figures. The button is then replaced by “Reminded just now”",
+     "After locking, a change needs a reason"
+    ],
+    "states": [
+     "Default: 5 missing, 1 with a zero too many, which is open",
+     "One missing: an empty figure of the store",
+     "All in: nobody owes anything, the way to the calculator is open"
+    ],
+    "keyboard": [
+     "Arrow keys: move between cells",
+     "A digit: start typing in the chosen cell",
+     "Enter: open the cell; in the field: save and go to the next",
+     "Escape: close the cell"
+    ],
+    "phone": "One month at a time with arrows on both sides, a row for each source under its site. The chosen cell opens below the list.",
+    "a11y": [
+     "Each cell says site, source, month, figure and state",
+     "The title is announced when it changes",
+     "Colour always comes with a line or a word"
+    ],
+    "copy": [
+     "“That is 7.8 times last year. Is it 7,820?”",
+     "“49 days late”, not “overdue”",
+     "Ask for what stands on the bill, in the unit of the bill"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A link to your own open figures; take a photo of the bill as the proof"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "A reminder with the open figures by name, and one button"
+    },
+    {
+     "formFactor": "spreadsheet",
+     "ref": "",
+     "how": "The same grid sent out and read in again"
+    }
+   ],
+   "alternatives": [
+    "carbon-footprint-calculators/one-page-calculator",
+    "approvals",
+    "imports-exports"
+   ],
+   "states": [
+    "default",
+    "one-missing",
+    "all-in"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/dashboards/carbon-footprint-calculators/figures-from-each-site.html",
+   "preview": "web/dashboards/carbon-footprint-calculators/previews/figures-from-each-site.jpg",
+   "previewSize": [
+    1020,
+    697
+   ],
+   "previewPhone": "web/dashboards/carbon-footprint-calculators/previews/figures-from-each-site-phone.jpg"
   },
   {
    "id": "reduction-planner",
@@ -885,6 +1041,7 @@
  ],
  "created": "2026-12-31",
  "linkedFrom": [
+  "fare-choices",
   "home-energy"
  ],
  "path": "web/dashboards/carbon-footprint-calculators",

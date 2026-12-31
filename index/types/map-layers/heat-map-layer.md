@@ -80,7 +80,7 @@ Total and switch above the map, the three busiest places below. The legend gets 
 
 - [Choropleth map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/areas-by-value.md) in Maps and locations: Districts are shaded by a figure, and a ranking beside the map says the same.
 - [Marker clusters](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/marker-clusters.md) in Markers, pop-ups and map controls: Pins close together become one circle with their number; press it to zoom in.
-- [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md): See when it is busy, how values are spread, and which things do not fit the rest.
+- [Heat maps, scatter plots, histograms and radial bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md): See when it is busy, how values are spread, and which things do not fit the rest.
 - Alternative to [Air quality map](https://mj1618.github.io/handfeel-ux-atlas/index/types/hazard-and-crime-maps/air-quality-map.md) in Hazard, air quality and crime maps: Numbered dots show air, pollen or noise. Your place gets one number, one word and advice.
-- Alternative to [Hexbin map](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-maps/hexbin-map.md) in Hexagon and flow maps: Points are counted in even hexagons. The darker a hexagon, the more it holds.
-- Alternative to [Crime map by area](https://mj1618.github.io/handfeel-ux-atlas/index/types/hazard-and-crime-maps/crime-by-area.md) in Hazard, air quality and crime maps: Areas shaded by crimes per 1,000 residents, one compared with the city. Or the few hot spots.
+- Alternative to [Hexbin map](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-maps/hexbin-map.md) in Hexagon, dot, tile and flow maps: Points are counted in even hexagons. The darker a hexagon, the more it holds.
+- Alternative to [Dot density map](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-maps/one-dot-for-so-many.md) in Hexagon, dot, tile and flow maps: One dot stands for so many. Dots are scattered in their district, so crowding shows by itself.

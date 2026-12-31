@@ -2,8 +2,8 @@
   "id": "court-and-equipment-booking",
   "name": "Court and equipment booking",
   "section": "calendar-booking",
-  "job": "Reserve a court, machine or tool that many people share, for some hours or days.",
-  "summary": "Courts, tee times, open matches, loans by day, one machine, company cars, training first, shared rooms at home.",
+  "job": "Reserve a court, machine or tool that many people share, or see which one is free right now.",
+  "summary": "Courts, tee times, open matches, loans, one machine, company cars, training first, rooms at home, free machines now.",
   "usefulness": 37,
   "aka": [
     "court booking",
@@ -40,7 +40,14 @@
     "party room booking",
     "goods lift booking",
     "common room booking",
-    "fair use limit"
+    "fair use limit",
+    "laundry machine status",
+    "free washers",
+    "laundry room app",
+    "machine availability board",
+    "washer available",
+    "is it free now",
+    "no booking first come first served"
   ],
   "tags": [
     "booking",
@@ -55,7 +62,9 @@
     "cars",
     "residents",
     "amenities",
-    "property"
+    "property",
+    "laundry",
+    "live status"
   ],
   "decide": [
     {
@@ -107,6 +116,11 @@
       "if": "Small groups start one after the other",
       "use": "tee-times",
       "because": "Each start shows its places, and only those with room for the group."
+    },
+    {
+      "if": "Use is short, nobody books, and people only want to know if it is worth going",
+      "use": "free-now-no-booking",
+      "because": "It says what is free this minute and sends a message, without a calendar."
     }
   ],
   "compare": {
@@ -198,6 +212,14 @@
         "About 15 rooms",
         "Very good",
         "Medium: limits per home"
+      ],
+      "free-now-no-booking": [
+        "Nothing: you go there",
+        "Minutes left",
+        "Free or not, never who",
+        "About 20 machines",
+        "Best: looked at from upstairs",
+        "Medium: sensors in the machines"
       ]
     }
   },
@@ -224,7 +246,8 @@
     "Showing only at the last step that a training is needed.",
     "Forgetting the way back: parts, damage, and what happens when it is late.",
     "Dragging as the only way to choose several hours or days.",
-    "A limit that people meet only when they are refused. Show what is left in the list."
+    "A limit that people meet only when they are refused. Show what is left in the list.",
+    "“Free” from a sensor that has gone silent. Say “Not known” when a machine has not answered."
   ],
   "usedIn": [
     "booking-screen",
@@ -237,7 +260,8 @@
     "booking-extras",
     "working-hours",
     "queues-check-in",
-    "asset-registers"
+    "asset-registers",
+    "smart-home-devices"
   ],
   "sources": [
     {
@@ -325,6 +349,22 @@
       "url": "https://intercom.help/payhoa/en/articles/18450731",
       "publisher": "PayHOA",
       "howUsed": "Hours, shortest and longest booking, daily limit, and a fee that goes on the unit's account.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Housing pilots WashAlert app in residence hall laundry facilities",
+      "url": "https://www.psu.edu/news/campus-life/story/housing-pilots-washalert-app-residence-hall-laundry-facilities",
+      "publisher": "Penn State University",
+      "howUsed": "See if a machine is in use and the time left, and get a message before or when a load is finished. Basis for free-now-no-booking.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "WeWash",
+      "url": "https://apps.apple.com/us/app/wewash/id1128795787",
+      "publisher": "WeWash on the App Store",
+      "howUsed": "Which machines are in use, messages about your own washing, and a waiting list when all are taken. Used for free-now-no-booking.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1411,6 +1451,119 @@
       "apps": [
         "property",
         "booking"
+      ]
+    },
+    {
+      "id": "free-now-no-booking",
+      "name": "Which washing machine is free now",
+      "usefulness": 31,
+      "idea": "“2 washers are free now.” The others show the minutes left, and one press gets you a message.",
+      "bestFor": "Laundry rooms, gym machines, phone boxes, chargers and desks: short use, first come, first served",
+      "avoidWhen": "People travel far or need a certain hour: then let them book",
+      "tradeoffs": {
+        "gains": [
+          "No walk down for nothing",
+          "Nobody blocks an hour and stays away",
+          "Your own washing does not stand there finished"
+        ],
+        "costs": [
+          "Free now can be taken a minute later",
+          "Needs a sensor or a connected machine"
+        ]
+      },
+      "seenIn": [
+        "WashAlert at Penn State",
+        "WeWash"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Place and time, “live”",
+          "The answer as the headline: “2 washers are free now” or “Next washer free in 6 minutes”",
+          "Your own washing, if any: minutes left, or done",
+          "A tile for each machine: a ring with the minutes left, its number, and when it is ready. Free ones have the accent",
+          "Washers first, then dryers",
+          "“Nobody can book a machine. First come, first served.”, and when it is usually quiet"
+        ],
+        "flow": [
+          "Open and read the headline",
+          "All taken: press “Tell me when one is free”",
+          "Press a machine: when it is ready, “It is my washing”, “Tell me when it is free”, or “Something is wrong with it”",
+          "Started one: press it and “I have just started it”. It stands on top until you say it is empty"
+        ],
+        "behaviour": [
+          "Minutes come from the machine and change every minute (in the demo every 6 seconds)",
+          "Finished but not emptied is not free: “Still full, 8 min”",
+          "A message goes to everybody who asked, and says so. It keeps nothing for anybody",
+          "No names: nobody sees whose washing it is",
+          "No answer from a machine for 10 minutes: “Not known”, never “Free”",
+          "A fault reported by one person takes the machine out, with Undo"
+        ],
+        "states": [
+          "Default: two free",
+          "All busy: the next one and the message button",
+          "One is free: the message",
+          "Mine running",
+          "Mine done",
+          "No answer from two machines"
+        ],
+        "keyboard": [
+          "Tab: through the machines",
+          "Enter: open a machine",
+          "Escape: close, focus back on it"
+        ],
+        "phone": "Three machines in a row, headline and message button above. A machine opens as a sheet.",
+        "a11y": [
+          "Each tile is one button: “Washer 2: 12 min left, Ready 1:32 pm”",
+          "The headline is announced when it changes",
+          "Free, busy, full and broken differ by word and sign, not only by colour"
+        ],
+        "copy": [
+          "“Next washer free in 6 minutes”",
+          "“Others were told too: first come, first served”",
+          "“You may put the washing in the basket on top”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The message, and the minutes left on the lock screen"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "A tap on the wrist when your washing is done"
+        },
+        {
+          "formFactor": "panel",
+          "ref": "",
+          "how": "A screen at the door of the laundry room"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Is a washing machine free?”"
+        }
+      ],
+      "alternatives": [
+        "machine-hours",
+        "shared-rooms-for-residents",
+        "queues-check-in",
+        "smart-home-devices/progress-ring"
+      ],
+      "states": [
+        "default",
+        "all-busy",
+        "one-is-free",
+        "mine-running",
+        "mine-done",
+        "no-answer"
+      ],
+      "height": 760,
+      "width": "container",
+      "apps": [
+        "any"
       ]
     }
   ],

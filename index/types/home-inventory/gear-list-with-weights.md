@@ -3,7 +3,7 @@
 
 Add things to a trip and watch the total weight. Then switch to Pack and tick them off.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hiking, cycling, air travel with a weight limit, field crews with cases.

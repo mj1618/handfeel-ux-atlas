@@ -3,7 +3,7 @@
 
 All cameras at once, one of them large. Press another to swap, an alarm brings its own forward.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who watch a shop, a yard, a station or a building all day.

@@ -3,7 +3,7 @@
 
 Pick how many days a week; a ring fills up and whole weeks count in a row.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sport, reviews, courses beside a job: things done two to five times a week.
@@ -81,4 +81,4 @@ One column. The dialog is a sheet; the seven numbers stay in one line, 48 px hig
 - [Activity rings](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/activity-rings.md) in Habit and fitness trackers: Three goals are three rings that close during the day; press one to see its hours.
 - Alternative to [Goals for today (daily quests)](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/small-goals-for-today.md): Three small jobs for today, each with a progress bar, and a chest that opens when all are done.
 - Alternative to [Daily goal ring](https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning/daily-goal-ring.md) in Plan your own day and week: A ring fills up to today’s goal. Change the goal for today, every day or each weekday.
-- Alternative to [Reading timer and goal for the year](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists/reading-timer-and-year-goal.md) in Lists of books and films: Time your reading, type the page you reached, and see if your goal for the year holds.
+- Alternative to [Weekly league (up, stay or down)](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/move-up-or-down-a-league.md): Thirty people, one week. Lines show who goes up and who goes down, and at the end your row moves.

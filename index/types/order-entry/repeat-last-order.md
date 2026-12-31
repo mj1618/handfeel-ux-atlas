@@ -3,7 +3,7 @@
 
 Start from an earlier order; it is filled in, and what changed since is marked.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Regular customers who order nearly the same each week or month.
@@ -80,5 +80,6 @@ Earlier orders on top, the new order below. "Was 6" stands beside the amount. Th
 - [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
 - [New order form](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/new-order-form.md): Choose the customer, add products line by line, then choose how it is paid.
 - [Order sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/order-sheet.md): All products in one list with an amount box beside each; fill in what you need.
+- Alternative to [Prices changed: keep the old or take the new](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/keep-old-prices-or-take-new.md): Old and new price side by side for each line; keep or take each one, or all at once.
 - Alternative to [Change one delivery only](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/change-one-delivery.md) in Subscription boxes and standing orders: Pick a date, change the amounts, and choose: only this day, or every week from now on.
 - Alternative to [Store visit with order](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in/store-visit.md) in Checking in at a customer or patient visit: Count the shelf and the order fills itself, take the photo, then check out.

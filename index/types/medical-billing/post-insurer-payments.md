@@ -3,7 +3,7 @@
 
 One payment spread over many charges. Odd lines come first, and nothing may be left over.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any clinic or billing firm that is paid by insurers in one sum for many visits.
@@ -80,3 +80,4 @@ Each line becomes a block: patient and treatment, then the four sums in a row wi
 
 - [Refused and unpaid claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/denied-claims-worklist.md): Claims that came back, grouped by reason, with their worth, last day and one next step in each row.
 - [Patient statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/patient-statement.md): What you owe on top, then charge, discount, insurer and copay as steps down to it.
+- Alternative to [Family account ledger](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/one-account-for-the-family.md): Charges and payments of the whole family in one list. A payment is shared over the oldest charges.

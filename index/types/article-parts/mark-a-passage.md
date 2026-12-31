@@ -3,7 +3,7 @@
 
 Select words and a small bar offers keep, quote or a link to them. What you kept stands in one list.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long texts that people work with: guides, research, course books, policies, transcripts

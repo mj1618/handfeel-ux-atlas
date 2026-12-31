@@ -3,7 +3,7 @@
 
 A second voice says what is seen, in the pauses. The AD button turns it on and off.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Films, lessons and training videos where things are shown that nobody says aloud.

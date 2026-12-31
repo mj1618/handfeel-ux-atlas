@@ -78,6 +78,6 @@ Name and middle value stand above the strip, which takes the full width. A tap p
 
 ## Also consider
 
-- [Box plot by group](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/box-plot.md) in Heat maps, scatter plots, histograms and risk matrix: One bar per group from low to high, the middle marked, so ranges can be compared.
+- [Box plot by group](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/box-plot.md) in Heat maps, scatter plots, histograms and radial bars: One bar per group from low to high, the middle marked, so ranges can be compared.
 - [Violin plot with dots (sina plot)](https://mj1618.github.io/handfeel-ux-atlas/index/types/distribution-charts/violin-with-dots.md): Dots spread as wide as values are common, inside a smooth outline, one shape per group.
 - [Beeswarm plot](https://mj1618.github.io/handfeel-ux-atlas/index/types/distribution-charts/beeswarm-plot.md): All dots packed side by side so none overlap. Search for one and see where it stands.

@@ -3,7 +3,7 @@
 
 Press places on the map. The route follows roads and paths between them, and any part can be pulled.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Planning at a desk, exact routes, long rides and routes for a group.
@@ -82,4 +82,5 @@ The map takes the upper half with a cross in its middle. “Add point” sets a 
 - [Draw a route freehand](https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers/draw-freehand.md): Draw a rough line with a finger or the mouse. It moves on to the nearest roads and paths.
 - [Measure distance and area](https://mj1618.github.io/handfeel-ux-atlas/index/types/measure-on-maps-and-plans/measure-distance-and-area.md) in Measure on maps and plans: Press along the way for its length, or around a field for its area. Drag any point to correct it.
 - [Route planner with stops](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/stops-in-order.md) in Maps and locations: Stops are a numbered list. Move one, and the line on the map and every time follow.
+- Alternative to [Named points along the route (waypoints)](https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers/named-points-on-the-way.md): Mark water, a danger or a turn on the route. Each has a sign, a name and its distance, and calls you.
 - Alternative to [Round trip generator](https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers/round-trip-generator.md): Choose a length and a direction and get three loops that end where they start.

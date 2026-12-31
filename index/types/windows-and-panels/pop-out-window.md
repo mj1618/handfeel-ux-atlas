@@ -3,7 +3,7 @@
 
 Press Pop out and one part of the page moves to its own window, for example on a second screen.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People with two screens, and parts that must stay in sight: an order, a call, a chat, a timer, a preview.

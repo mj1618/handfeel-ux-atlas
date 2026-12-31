@@ -3,7 +3,7 @@
 
 Each step as a line by week, with a grey band for the usual ups and downs.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Checking a release, a campaign or a new price against the months before it.

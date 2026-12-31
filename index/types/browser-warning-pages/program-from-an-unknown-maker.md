@@ -3,7 +3,7 @@
 
 A downloaded program is stopped before its first start. The way on leads through Settings.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-warning-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-warning-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Operating systems, app stores, and work tools that let people add programs, plug-ins or scripts
@@ -86,3 +86,4 @@ The question comes up from the bottom with buttons over the full width. The ordi
 - [Dangerous site warning](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-warning-pages/dangerous-site-warning.md): A full red page with one button, Back to safety. The way on is hidden under Details.
 - [Connection not private warning](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-warning-pages/connection-not-private.md): An open lock and the reason in one line. Details shows the certificate and the way on.
 - [Blocked by the browser](https://mj1618.github.io/handfeel-ux-atlas/index/types/blocked-by-the-browser.md): Tell people that their browser or a blocker holds back a part of the page, and how to go on.
+- Alternative to [Risky download warning (file held back)](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-warning-pages/risky-file-held-back.md): The file is stopped while it arrives. Delete it, scan it, or keep it after one more step.

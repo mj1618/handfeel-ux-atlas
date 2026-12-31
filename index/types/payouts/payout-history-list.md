@@ -3,7 +3,7 @@
 
 All payouts in one table with status and bank reference; search by the amount you see.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Matching payouts to bank statement lines, and finding one that is late or came back.

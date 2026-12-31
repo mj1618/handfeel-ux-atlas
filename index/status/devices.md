@@ -594,9 +594,9 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Which-key popup `which-key-popup` | component | 19 | built | `launchers` | 1 of 1 | After first key, shows what can follow |
 | Wi-Fi setup on small screen `wi-fi-setup-on-small-screen` | flow | 19 | mapped |  | 0 of 3 | Network list and slow typing, or phone help |
 | AirPlay code prompt `airplay-code-prompt` | component | 18 | mapped |  | 0 of 0 | TV shows four digits to type on the phone |
-| Alarm priority banner `alarm-priority-banner` | component | 18 | mapped |  | 0 of 0 | Colour, flash and tone by urgency |
+| Alarm priority banner `alarm-priority-banner` | component | 18 | built | `alert-watch` | 1 of 1 | Colour, flash and tone by urgency |
 | Alarm roster `alarm-roster` | screen | 18 | built | `on-call-schedules` | 1 of 1 | Who gets alarms and in what order |
-| Andon board `andon-board` | page | 18 | mapped |  | 0 of 3 | Stations with calls for help and counts |
+| Andon board `andon-board` | page | 18 | built | `production-dashboards` | 1 of 3 | Stations with calls for help and counts |
 | Announced notifications `announced-notifications` | component | 18 | mapped |  | 0 of 0 | Reads messages in your ear and takes a reply |
 | AR scan the floor guide `ar-scan-the-floor-guide` | component | 18 | built | `augmented-reality` | 1 of 1 | Move the phone to find a surface |
 | ATM account choice `atm-account-choice` | screen | 18 | mapped |  | 0 of 0 | Which account to take from |
@@ -608,7 +608,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Camera control overlay `camera-control-overlay` | component | 18 | mapped |  | 0 of 0 | Slide on a hardware button to change a camera setting |
 | Camera event timeline `camera-event-timeline` | component | 18 | built | `security-cameras` | 3 of 3 | Past clips to scrub, by person or car |
 | Captured screens library `captured-screens-library` | screen | 18 | mapped |  | 0 of 2 | Screenshots and voice notes collect in one place, get sorted, and turn into summaries and tasks |
-| Cast and trivia while paused `cast-and-trivia-while-paused` | component | 18 | mapped |  | 0 of 0 | Shows actors and music in the current scene |
+| Cast and trivia while paused `cast-and-trivia-while-paused` | component | 18 | built | `media-players` | 1 of 1 | Shows actors and music in the current scene |
 | Channel zap banner `channel-zap-banner` | component | 18 | mapped |  | 0 of 0 | Shows channel and programme for a few seconds after switching |
 | Character LCD menu `character-lcd-menu` | screen | 18 | mapped |  | 0 of 0 | Settings on a tiny text screen with few keys |
 | Charger connector states `charger-connector-states` | component | 18 | built | `equipment-status` | 1 of 1 | State of each cable by light and word |
@@ -633,7 +633,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Intercom and drop in `intercom-and-drop-in` | flow | 18 | mapped |  | 0 of 0 | Speak to one room or all |
 | JSON viewer in a terminal `json-viewer-in-a-terminal` | screen | 18 | mapped |  | 0 of 0 | Fold, filter and copy the path of nested data |
 | Junction view `junction-view` | component | 18 | mapped |  | 0 of 0 | Drawn picture of the exit or fork ahead |
-| Laundry machine status `laundry-machine-status` | component | 18 | mapped |  | 0 of 0 | Time left per machine |
+| Laundry machine status `laundry-machine-status` | component | 18 | built | `court-and-equipment-booking` | 1 of 1 | Time left per machine |
 | Library self-issue `library-self-issue` | flow | 18 | built | `self-service-kiosks` | 1 of 1 | Card, stack of books, due dates |
 | Limited contacts access `limited-contacts-access` | component | 18 | built | `people-and-gif-pickers` | 1 of 4 | Let an app see only certain people or groups from the address book, and nothing of the rest |
 | Microwave keypad `microwave-keypad` | screen | 18 | mapped |  | 0 of 3 | Time, power and quick keys |
@@ -661,7 +661,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Staff assist screen `staff-assist-screen` | screen | 18 | built | `self-checkout` | 1 of 1 | Staff mode to approve, void or fix at the machine |
 | Start and stop control `start-and-stop-control` | component | 18 | built | `machine-controls` | 2 of 3 | Start, stop, state and interlock |
 | Table tent number entry `table-tent-number-entry` | screen | 18 | mapped |  | 0 of 0 | Type the number on the marker you took |
-| Tank level `tank-level` | component | 18 | mapped |  | 0 of 3 | Filled shape with level and limits |
+| Tank level `tank-level` | component | 18 | built | `meters-gauges` | 1 of 4 | Filled shape with level and limits |
 | Terminal link `terminal-link` | element | 18 | mapped |  | 0 of 0 | Clickable words in a terminal |
 | Terminal question screen `terminal-question-screen` | screen | 18 | mapped |  | 0 of 4 | One question shown on the payment device |
 | Traffic light countdown `traffic-light-countdown` | element | 18 | mapped |  | 0 of 0 | Seconds left to cross |
@@ -680,7 +680,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | App pairs on a wide canvas `app-pairs-on-a-wide-canvas` | layout | 17 | reviewed | `offscreen-app-canvas` | 0 of 0 | Two or three apps side by side, partly off the screen, slid into view |
 | Automatic cooking programme `automatic-cooking-programme` | flow | 17 | mapped |  | 0 of 0 | Food, weight, how done, start |
 | Automatic rep and lap count `automatic-rep-and-lap-count` | component | 17 | mapped |  | 0 of 0 | Counts swim lengths or lifts by movement and lets you correct it |
-| Backtrack compass `backtrack-compass` | screen | 17 | mapped |  | 0 of 2 | Compass that points back along your path |
+| Backtrack compass `backtrack-compass` | screen | 17 | built | `trail-maps` | 1 of 2 | Compass that points back along your path |
 | Bedside charging clock `bedside-charging-clock` | screen | 17 | built | `home-wall-and-bedside-screens` | 1 of 1 | Clock and alarm shown while charging on its side |
 | Bike share dock screen `bike-share-dock-screen` | flow | 17 | built | `self-service-kiosks` | 1 of 1 | Choose bike, unlock code, dock number |
 | Blind spot warning `blind-spot-warning` | element | 17 | mapped |  | 0 of 0 | Light in mirror that flashes if you signal |

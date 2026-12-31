@@ -79,6 +79,6 @@ Stories become cards to swipe, the next one looks in from the side. Categories s
 ## Also consider
 
 - [App listing page with screenshots](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings/app-listing-page.md): Icon, name and Install at the top, large pictures of the app under it, then reviews.
-- [Software catalogues and service maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues.md): See which software a company runs, who looks after each part, and what else fails when one part fails.
+- [Software catalogues and service maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues.md): See which software a company runs, what it is for, who looks after it, and what else fails when one part fails.
 - [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md): Get visitors quickly to a product they want, or show new ones what the shop sells.
 - [Plugins, modules and beta features](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md): Turn parts of a product on and off, and know what each one changes.

@@ -3,7 +3,7 @@
 
 Drag lines on the chart to set buy price, take profit and stop loss. Gain and loss follow.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Active traders, trading tools with a chart, orders with a target and a stop
@@ -86,4 +86,5 @@ Chart 340 px high on top, panel under it. Labels are 46 px to a finger, and drag
 - [Order type list with pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders/order-type-list.md): Each order type has a small picture of what happens. Pick one and see it with your own prices.
 - [Order ticket with order type tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders/order-ticket.md): Buy or sell, then Market, Limit or Stop in one row. The sum to pay stands beside it.
 - [Share prices and share search](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md): Find a share, fund or coin, see what it costs now, and see where the market moves.
+- Alternative to [Trading screen with chart, order book and ticket](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders/chart-order-book-and-ticket.md): Chart, open bids and offers, last trades and the ticket together. Press a price to use it.
 - Alternative to [News on the price chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-tracking/news-on-price-chart.md) in Company and competitor tracking: Markers on the price line show the days with news. Press one to read it and see the move.

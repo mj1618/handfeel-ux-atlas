@@ -3,7 +3,7 @@
   "name": "Weather forecasts",
   "section": "data-display",
   "job": "Show what the weather will do in the next hours and days, so people can decide what to do and when.",
-  "summary": "Weather page, days, hours, next hour, warnings, rain map, saved places, air and pollen, danger level, best time.",
+  "summary": "Weather page, days, hours, next hour, warnings, rain map, places, air, danger level, best time, tides, avalanches.",
   "usefulness": 28,
   "aka": [
     "weather page",
@@ -52,7 +52,19 @@
     "total fire ban",
     "avalanche danger scale",
     "danger rating dial",
-    "risk level gauge"
+    "risk level gauge",
+    "tide chart",
+    "tide graph",
+    "tide table",
+    "tide times",
+    "high and low water",
+    "high tide",
+    "low tide",
+    "avalanche bulletin",
+    "avalanche forecast",
+    "avalanche rose",
+    "aspect and elevation",
+    "avalanche problems"
   ],
   "tags": [
     "weather",
@@ -128,6 +140,16 @@
       "if": "A danger is there all season, and rules depend on its level",
       "use": "danger-level-today",
       "because": "One fixed scale has a level every day and says what is banned."
+    },
+    {
+      "if": "The sea decides: launching a boat, fishing, walking over the sand",
+      "use": "high-and-low-water",
+      "because": "It turns the tide into hours that are deep or dry enough. Not tested yet."
+    },
+    {
+      "if": "One level for the district is not enough, and people choose between slopes",
+      "use": "avalanche-by-height-and-direction",
+      "because": "It says on which side and from which height the danger holds. Not tested yet."
     }
   ],
   "compare": {
@@ -235,6 +257,22 @@
         "Very fast: a sign",
         "Good, one column",
         "Low: official daily rating"
+      ],
+      "high-and-low-water": [
+        "When is there enough water?",
+        "Seven days",
+        "Height at every minute",
+        "Very fast: one sentence",
+        "Good, days as blocks",
+        "Medium: tide data per place"
+      ],
+      "avalanche-by-height-and-direction": [
+        "Is my slope dangerous?",
+        "Today, morning and afternoon",
+        "Eight directions by height",
+        "Slow: a rose to learn",
+        "Good, rose then answer",
+        "Medium: daily expert report"
       ]
     }
   },
@@ -244,7 +282,7 @@
     "Low before high, or high before low",
     "Chance of rain, amount of rain, or both",
     "Five, seven or ten days",
-    "Tides or snow as extra lines where they matter",
+    "Snow depth as an extra line where it matters",
     "A drawn or photographed sky behind the current temperature, if text stays readable",
     "Air, pollen and UV levels as a dial or a coloured map instead of a scale"
   ],
@@ -259,7 +297,8 @@
     "A warning that looks like an advert. Put it above the temperature and say from when to when.",
     "Asking for the location before showing anything. Let people type a town.",
     "A warning with a level but without what to do. Say what may happen and what to do now.",
-    "A level such as \"Index 112\" without a word and without what to do. Most people do not know the scale."
+    "A level such as \"Index 112\" without a word and without what to do. Most people do not know the scale.",
+    "Sharp borders on a chart of danger. Say that they are not sharp, and treat what is close as inside."
   ],
   "usedIn": [
     "dashboards",
@@ -274,7 +313,8 @@
     "search-boxes",
     "trend-charts",
     "notification-centres",
-    "alert-watch"
+    "alert-watch",
+    "trail-maps"
   ],
   "sources": [
     {
@@ -427,6 +467,46 @@
       "url": "https://www.avalanches.org/standards/avalanche-danger-scale/",
       "publisher": "European Avalanche Warning Services",
       "howUsed": "Five numbered levels with their words and signs of danger. Basis for the avalanche form.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Use Tides on Apple Watch",
+      "url": "https://support.apple.com/guide/watch/tides-apdaf449a0bd/27/watchos/27",
+      "publisher": "Apple",
+      "howUsed": "Current level, future high and low tides, rising and falling, over seven days.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Tide table",
+      "url": "https://en.wikipedia.org/wiki/Tide_table",
+      "publisher": "Wikipedia",
+      "howUsed": "What a tide table holds, and that spring and neap tides show in the heights.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Tides: types and causes of tidal cycles",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html",
+      "publisher": "NOAA",
+      "howUsed": "Most coasts have two high and two low waters a day, some only one, often of different heights.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Distribution Rose",
+      "url": "https://avalanche.org/avalanche-encyclopedia/avalanche/avalanche-problems/distribution-rose/",
+      "publisher": "Avalanche.org",
+      "howUsed": "A mountain seen from above, with 8 directions and 3 bands of height, and that outliers are always possible.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Avalanche problems",
+      "url": "https://www.avalanches.org/standards/avalanche-problems/",
+      "publisher": "European Avalanche Warning Services",
+      "howUsed": "New snow, wind slab, persistent weak layers, wet snow and gliding snow, and where each is found.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1809,6 +1889,229 @@
         "long-job",
         "nothing-fits",
         "added"
+      ]
+    },
+    {
+      "origin": "sourced",
+      "id": "high-and-low-water",
+      "name": "Tide chart with high and low water",
+      "usefulness": 16,
+      "idea": "A curve of the water over the day. Say how deep you need it, and the hours that fit are shaded.",
+      "bestFor": "Harbours, beaches, boat ramps, fishing and walks over the sand, where the hour decides.",
+      "avoidWhen": "Ships that need an official tide table, or a coast with almost no tide.",
+      "tradeoffs": {
+        "gains": [
+          "Answers with hours, not with a curve to interpret",
+          "The whole week can be compared by the same depth",
+          "Right without a connection, because tides are worked out ahead"
+        ],
+        "costs": [
+          "People must know how much water they need",
+          "Wind and air pressure change the real height",
+          "Only good near a place with a tide station"
+        ]
+      },
+      "seenIn": [
+        "Apple Watch: Tides app, 7 days with high, low, rising and falling",
+        "Printed tide tables: times and heights of high and low water"
+      ],
+      "spec": {
+        "anatomy": [
+          "Place and height now, then in large type “Falling until 4:03 pm”",
+          "What you need: Deep enough or Low enough, and a stepper in metres",
+          "Chart of one day: the curve, every high and low with height and time, a line at “Now”, a dashed line at your depth with a handle",
+          "One sentence with the hours that fit",
+          "Table of seven days: high water, low water, the hours that fit",
+          "A line about wind, and that it is not for finding the way at sea"
+        ],
+        "flow": [
+          "Read whether the water rises or falls, and until when",
+          "Set the depth with the stepper, or drag the dashed line. The shaded hours, the sentence and the week follow at once",
+          "Press a day in the table to see its curve",
+          "Point at the curve, or drag along it, to read the height at any time"
+        ],
+        "behaviour": [
+          "Heights above the lowest tide, one decimal. Times in the time zone of the place",
+          "The axis is the same for all days, so spring and neap tides can be seen",
+          "Deep enough starts with 1.8 m, low enough with 0.8 m. Each keeps its own value",
+          "Steps of 0.1 m, from 0 to 4",
+          "Hours that go over midnight say “from 7:11 pm” and “until 12:53 am”",
+          "A day has one or two high waters. Show what there is, never an empty place",
+          "The “Now” line is only on today, and goes while a time is read"
+        ],
+        "states": [
+          "Today with the line at now",
+          "Low enough: the troughs are shaded",
+          "Another day",
+          "Never: “The highest is 3.5 m at 9:40 am”",
+          "Offline: the times still hold, only wind and waves are missing"
+        ],
+        "keyboard": [
+          "Right and Left on the chart: 15 minutes, Page Up and Page Down: 3 hours, Escape: back to now",
+          "Up and Down on the handle: 0.1 m, Page Up and Page Down: 0.5 m"
+        ],
+        "phone": "The chart keeps the whole day, with hours every 6 and only figures at the turns. Each day of the table becomes a block.",
+        "a11y": [
+          "Chart and handle are sliders that say time, height and rising or falling",
+          "The sentence is read out when the depth changes",
+          "The table holds everything the curve shows"
+        ],
+        "copy": [
+          "“Falling until 4:03 pm”, not “Ebb”",
+          "“Deep enough today: 6:14 am to 1:01 pm”",
+          "“Never deep enough today”, with the highest value"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Rising or falling and the next turn, the crown moves through the day."
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page. A widget shows the next high and low water."
+        },
+        {
+          "formFactor": "wall display",
+          "ref": "",
+          "how": "At the harbour: now, next high, next low, in large figures."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“High water is at 9:40, 3.5 metres.”"
+        }
+      ],
+      "alternatives": [
+        "best-time",
+        "hourly-graph"
+      ],
+      "states": [
+        "default",
+        "low-enough",
+        "another-day",
+        "never-deep-enough",
+        "offline"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "origin": "sourced",
+      "id": "avalanche-by-height-and-direction",
+      "name": "Avalanche danger by height and direction (avalanche rose)",
+      "usefulness": 15,
+      "idea": "A rose shows on which slopes the danger holds. Put your slope on it: inside or outside?",
+      "bestFor": "Ski touring, mountain guides and road services that choose between slopes on the same day.",
+      "avoidWhen": "People stay on open runs. The one level for the district is enough and easier to read.",
+      "tradeoffs": {
+        "gains": [
+          "Shows where to go, not only how bad it is",
+          "Tells apart what makes the snow dangerous",
+          "Answers for the slope you plan"
+        ],
+        "costs": [
+          "A rose must be learned: the middle is the summit",
+          "Sharp borders look more certain than they are",
+          "Needs a daily report by experts"
+        ]
+      },
+      "seenIn": [
+        "Avalanche.org: distribution rose with 8 directions and 3 bands of height",
+        "European avalanche warning services: avalanche problems"
+      ],
+      "spec": {
+        "anatomy": [
+          "District, and from when to when the report holds",
+          "Morning or Afternoon",
+          "Rose seen from above: summit in the middle, valley at the rim, eight directions, rings with heights, coloured by danger level",
+          "A black mark on the rose: the slope you plan",
+          "Answer: the level, “Your slope is inside”, the reason and what to do",
+          "Fields for the same slope: the direction it faces, its highest point",
+          "List of snow problems, each with a small rose, its directions, its heights and one sentence",
+          "Muted line: borders are not sharp"
+        ],
+        "flow": [
+          "The rose opens with all problems of this time of day",
+          "Drag the mark, press a place on the rose, or use the two fields. The answer changes at once",
+          "Press a problem to see it alone on the rose, press again for all",
+          "Switch to the afternoon: wet snow appears on the sunny side"
+        ],
+        "behaviour": [
+          "The worst level wins where problems lie over each other",
+          "Problems are sorted by level, then by how much of the rose they cover",
+          "Closer than 100 m in height, or one direction beside a dangerous slope: “Just outside, and close. Treat this one as inside.”",
+          "Outside never says safe: “The danger is lower here, not gone”",
+          "Outside in the morning but inside later: “Outside, but only until noon”",
+          "The answer counts all problems, also when only one is shown",
+          "A problem that belongs to the afternoon switches the time when it is pressed",
+          "Heights in steps of 50 m, directions in eight",
+          "A report that has ended gives no answer, only what held yesterday"
+        ],
+        "states": [
+          "Inside",
+          "Outside",
+          "Near the edge",
+          "Afternoon with wet snow",
+          "One problem alone",
+          "Report too old: no level, a warning"
+        ],
+        "keyboard": [
+          "Right and Left on the mark: next direction",
+          "Up and Down: 50 m, Page Up and Page Down: 200 m",
+          "Space on a problem: show it alone"
+        ],
+        "phone": "The rose first, the answer under it, then the fields and the problems. One finger beside the mark scrolls the page.",
+        "a11y": [
+          "Every place on the rose can also be set with a select box and a slider",
+          "The answer is read out when it changes",
+          "Levels have a number and a word, never only a colour",
+          "Directions and heights of each problem stand in words"
+        ],
+        "copy": [
+          "“Your slope is inside”",
+          "“Lower here, not gone”, never “safe”",
+          "“North-west to east, above 2,200 m”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same rose. The phone can set direction and height from where you stand."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "The level where you are now, and a tap when you enter a named slope."
+        },
+        {
+          "formFactor": "wall display",
+          "ref": "",
+          "how": "At the valley station: level, rose and problems of today."
+        }
+      ],
+      "alternatives": [
+        "danger-level-today",
+        "warnings-by-level-and-time"
+      ],
+      "states": [
+        "default",
+        "outside",
+        "near-the-edge",
+        "afternoon",
+        "one-problem",
+        "report-too-old"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     }
   ],

@@ -3,7 +3,7 @@
 
 The AI works on the page you have open, with a pointer of its own. Press anywhere and it stops.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Filling in or changing 3 to 30 fields on a page that people already know.

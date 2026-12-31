@@ -3,7 +3,7 @@
 
 Top, front and side without depth, beside the 3D view. Drag in one and see it in all.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Exact placing: furniture, stage sets, parts of machines, 3D printing.

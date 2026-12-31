@@ -3,7 +3,7 @@
 
 A table of all open changes, the longest waiting first, with filters above.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The page behind “Pull requests” in every code tool. Finding one change, or looking over the whole team.

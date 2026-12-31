@@ -73,7 +73,7 @@ One column: headline, half circle, table, map, then the list. The map fills the 
 
 ## Also consider
 
-- [Hexagon and flow maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-maps.md): Show on a map where there is how much of something, or how much moves from one place to another.
+- [Hexagon, dot, tile and flow maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-maps.md): Show on a map where there is how much of something, or how much moves from one place to another.
 - [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md): Ask a group one question, or find a time, and see what most of them want or think.
 - [Live switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts/live-switch.md): One switch turns updates on or off; the list also holds still while you are in it.
 - [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.

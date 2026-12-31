@@ -3,7 +3,7 @@
 
 Point at a part of the page, see which style rules it gets, and change them live.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Why does it look like this: a colour, a gap or a size that comes from somewhere.
@@ -80,4 +80,6 @@ Page above, panel below, each scrolls alone. Pick with a tap. Rows are 40 px hig
 
 - [Design token inspector](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-system-sites/design-token-inspector.md) in Design system sites: Point at any part of a real page and see which tokens it uses.
 - [Device toolbar with screen sizes and slow line](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools/device-toolbar.md): See the page at any screen size and on a slow line; drag the edge or pick a device.
+- Alternative to [Screen ruler: measure any gap](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides/measure-any-gap-on-screen.md) in Rulers, guides, snapping and exact sizes: Point between two things: a line finds both edges and says how many pixels. Press to keep it.
+- Alternative to [Component tree with values](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools/tree-of-the-app-parts.md): The parts the app is built from as a tree, with the values each one holds, to change and try.
 - Alternative to [Test recorder that writes code](https://mj1618.github.io/handfeel-ux-atlas/index/types/automated-tests/code-recorder.md) in Automated tests: record and find gaps: Use the page and watch the test appear as code, line by line, ready to copy.

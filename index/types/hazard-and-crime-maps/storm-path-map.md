@@ -3,7 +3,7 @@
 
 The path of a storm with a cone for what is not certain. Says when your town must be ready.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hazard-and-crime-maps.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hazard-and-crime-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hurricanes, cyclones and winter storms, from five days before until they are over

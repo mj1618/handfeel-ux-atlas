@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reprint with a reason and a copy mark</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .lab { box-sizing: border-box; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; width: min(100%, 380px); min-height: 216px; margin: 0; padding: 12px 14px; border-radius: 8px; line-height: 1.25; text-align: left; gap: 8px; overflow: hidden; } .lab b { font-size: 18px; } .lab .hd small { display: block; font-size: 14px; } .lab .bar { display: block; width: 100%; height: 100%; min-height: 72px; } .lab .num { display: flex; justify-content: space-between; align-items: end; gap: 8px; font-family: var(--font-mono); font-size: 14px; } .mark { font: 700 20px/1 var(--font-ui); border: 2px solid currentColor; border-radius: 4px; padding: 4px 8px; white-space: nowrap; }
+  body { background: var(--surface); } p, h1, h2 { margin: 0; } [tabindex="-1"]:focus { outline: none; }
+  .app { display: grid; grid-template-columns: 400px minmax(0, 1fr); max-width: 1200px; min-height: 100dvh; margin: 0 auto; } .app > * { min-width: 0; } .left { padding: 24px 24px 24px 32px; border-right: 1px solid var(--line); } .left h1 { font-size: var(--fs-20); line-height: 28px; margin-bottom: 16px; }
+  .rows { list-style: none; margin: 16px 0 0; padding: 0; } .row { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 2px 12px; width: 100%; min-height: 60px; align-content: center; padding: 8px 12px; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .row:hover { background: var(--wash-1); } .row[aria-current="true"] { background: var(--wash-accent); } .row .ui-icon { grid-row: 1 / 3; align-self: center; color: var(--text-muted); } .row b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .row small { font-size: var(--fs-13); color: var(--text-muted); } .row time { font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; } .row .c { grid-column: 3; }
+  .right { padding: 24px 32px 40px; display: grid; gap: 24px; align-content: start; } .tray { display: grid; justify-items: center; padding: 24px 16px; border-radius: var(--r-lg); background: var(--surface-2); }
+  .why { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .why button { min-height: 44px; padding: 4px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; font-weight: var(--fw-medium); cursor: pointer; } .why button:hover { background: var(--wash-1); } .why button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); }
+  .go { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; } .go .ui-field { flex: 0 1 220px; } .his li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); } .his { list-style: none; margin: 8px 0 0; padding: 0; } .his small { color: var(--text-muted); font-size: var(--fs-13); } .back { display: none; }
+  @media (max-width: 860px) { .app { display: block; min-height: 0; } .left { padding: 16px; border: 0; } .right { display: none; padding: 12px 16px 32px; gap: 20px; } [data-view="one"] .left { display: none; } [data-view="one"] .right { display: grid; } .back { display: inline-flex; justify-self: start; margin-left: -12px; } .go .ui-field, .go .ui-btn { flex: 1 1 100%; } .tray { padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <section class="left"><h1>Print again</h1><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find what was printed" placeholder="Number, name, or scan it"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><ul class="rows" id="rows" aria-label="Printed lately"></ul></section>
+  <section class="right" id="one" aria-label="Chosen print"></section>
+</main>
+<script>
+/* Real Code 128 bars, the same as in the other options of this type */
+const C128 = '212222222122222221121223121322131222122213122312132212221213221312231212112232122132122231113222123122123221223211221132221231213212223112312131311222321122321221312212322112322211212123212321232121111323131123131321112313132113132311211313231113231311112133112331132131113123113321133121313121211331231131213113213311213131311123311321331121312113312311332111314111221411431111111224111422121124121421141122141221112214112412122114122411142112142211241211221114413111241112134111111242121142121241114212124112124211411212421112421211212141214121412121111143111341131141114113114311411113411311113141114131311141411131211412211214211232';
+function bars(text) { const v = [104, ...[...text].map(c => c.charCodeAt(0) - 32)]; v.push(v.reduce((s, x, i) => s + x * (i || 1), 0) % 103); let x = 10, d = ''; for (const w of [...v.map(k => C128.slice(k * 6, k * 6 + 6)), '2331112']) [...w].forEach((n, i) => { if (i % 2 === 0) d += `M${x} 0h${n}v10h-${n}z`; x += +n; }); return `<svg class="bar" viewBox="0 0 ${x + 10} 10" preserveAspectRatio="none" role="img" aria-label="Barcode ${text}" shape-rendering="crispEdges"><path fill="currentColor" d="${d}"/></svg>`; }
+const $ = id => document.getElementById(id), esc = ui.escape, S = ui.state, KIND = { box: ['box', 'Box label'], ship: ['truck', 'Shipping label'], rec: ['receipt', 'Receipt'], badge: ['user', 'Visitor badge'] };
+/* what was printed today; h = every print: [time, who, printer, reason] */
+const LIST = [
+  { id: 'B-20417', k: 'box', n: 'Stoneware mug 350 ml, oat', sub: 'Box 3 of 4, 6 pieces', h: [['2:41 pm', 'Ruben', 'Store room']] },
+  { id: '1047', k: 'rec', n: 'Receipt 1047', sub: '$70.73, card ending 4471', h: [['2:32 pm', 'Priya', 'Counter']] },
+  { id: 'S-4182', k: 'ship', n: 'Margaux Oyelaran', sub: 'Order 4182, 1 parcel', h: [['2:20 pm', 'Ruben', 'Packing bench']] },
+  { id: 'V-0312', k: 'badge', n: 'Tom Hadley', sub: 'Visits Ines Prado', h: [['1:58 pm', 'Front desk', 'Counter']] },
+  { id: 'B-20409', k: 'box', n: 'Linen tea towel, sage', sub: 'Box 1 of 2, 24 pieces', h: [['11:05 am', 'Ruben', 'Store room'], ['11:09 am', 'Ruben', 'Store room', 'Torn'], ['1:52 pm', 'Priya', 'Store room', 'Torn']] },
+  { id: 'S-4179', k: 'ship', n: 'Riverside Community Centre and Function Rooms', sub: 'Order 4179, 2 parcels', used: 'The courier scanned it at 1:30 pm', h: [['10:14 am', 'Ruben', 'Packing bench']] }];
+const WHY = ['Torn', 'Lost', 'Wrong printer', 'Never came out', 'Other']; let at = LIST[0], why = '', other = '', just = false;
+const copies = x => x.h.length - 1, times = n => n === 1 ? 'Printed once' : `Printed ${n} times`;
+function rows() { const t = $('q').value.trim(), xs = LIST.filter(x => ui.matches(`${x.id} ${x.n} ${x.sub} ${KIND[x.k][1]}`, t));
+  $('rows').innerHTML = xs.map(x => `<li><button class="row" type="button" data-id="${x.id}" aria-current="${x === at}">${ui.icon(KIND[x.k][0])}<b>${ui.mark(x.n, t)}</b><time>${x.h.at(-1)[0]}</time><small>${KIND[x.k][1]} ${x.k === 'rec' ? '' : ui.mark(x.id, t)}</small>${copies(x) ? `<small class="c">${copies(x)} ${copies(x) === 1 ? 'copy' : 'copies'}</small>` : ''}</button></li>`).join('') || `<li class="ui-empty"><h3>Nothing printed with “${esc(t)}”</h3><p>Prints are kept for 90 days.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" id="clr">Show all</button></div></li>`; }
+const paper = (x, c) => `<div class="lab ui-paper" role="group" aria-label="${KIND[x.k][1]} for ${esc(x.n)}, ${c ? `marked as copy ${c}` : 'first print'}"><div class="hd"><b>${esc(x.n)}</b><small>${x.sub}</small></div>${bars(c ? `${x.id}-C${c}` : x.id)}<div class="num"><span>${c ? `${x.id}-C${c}` : x.id}<br>28 Dec 2026</span>${c ? `<span class="mark">COPY ${c}</span>` : ''}</div></div>`;
+function one() { const x = at, c = copies(x) + (just ? 0 : 1), stop = x.used && !just, last = x.h.at(-1);
+  $('one').innerHTML = `<button class="ui-btn ui-btn--ghost back" type="button" data-a="back">${ui.icon('arrow-left')}Printed lately</button><div class="tray">${paper(x, stop ? 0 : c)}</div>
+  ${just ? `<div class="ui-stack"><h2 class="ui-title" id="t" tabindex="-1">Copy ${c} sent to ${last[2]}</h2><p>${last[3] === 'Never came out' ? 'If the first one turns up after all, throw it away.' : last[3] === 'Lost' ? 'If the lost one turns up, throw it away.' : 'Throw the old one away.'} Scanners take only copy ${c} from now on.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" type="button" data-a="fine">It came out</button><button class="ui-btn" type="button" data-a="fail">Nothing came out</button></div></div>`
+  : stop ? `<div class="ui-stack"><div class="ui-alert ui-alert--bad">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">This parcel has left</p><p>${x.used}. A second label would send another parcel on the same number.</p></div></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" type="button" data-a="new">Make a new shipping label</button></div></div>`
+  : `${copies(x) > 1 ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${times(x.h.length)} already</p><p>Torn twice on the ${x.h.at(-1)[2]} printer. Try another one.</p></div></div>` : ''}
+  <div><h2 class="ui-heading" id="wh">Why print it again?</h2><div class="why" role="group" aria-labelledby="wh">${WHY.map(w => `<button type="button" data-w="${w}" aria-pressed="${w === why}">${w}</button>`).join('')}</div></div>
+  <div class="ui-field" id="of" ${why === 'Other' ? '' : 'hidden'}><label class="ui-label" for="ot">What happened?</label><input class="ui-input" id="ot" maxlength="60" value="${esc(other)}"></div>
+  <div class="go"><div class="ui-field"><label class="ui-label" for="pr">Printer</label><span class="ui-select"><select id="pr">${['Store room', 'Packing bench', 'Counter'].map(p => `<option ${p === ptr ? 'selected' : ''}>${p}</option>`).join('')}</select></span></div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-a="print" id="go"></button></div>`}
+  <div><h2 class="ui-heading">${times(x.h.length)}</h2><ul class="his">${x.h.map((h, i) => `<li><small>${h[0]}</small><span>${i ? `Copy ${i}: ${esc(h[3])}` : 'First print'}<br><small>${h[1]}, ${h[2]} printer</small></span></li>`).reverse().join('')}</ul></div>`; ready(); }
+let ptr = 'Store room';
+function ready() { const g = $('go'); if (!g) return; const ok = why && (why !== 'Other' || other.trim()); g.disabled = !ok; g.textContent = ok ? `Print copy ${copies(at) + 1}` : why ? 'Say what happened' : 'Choose a reason'; }
+function choose(x, look) { at = x; why = other = ''; just = false; ptr = x.h.at(-1)[2]; rows(); one(); if (look) { $('app').dataset.view = 'one'; if (innerWidth <= 860) { scrollTo(0, 0); $('one').querySelector('.back').focus(); } } }
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const { id, w, a } = b.dataset; if (id) { choose(LIST.find(x => x.id === id), true); document.querySelector(`[data-id="${id}"]`)?.focus({ preventScroll: true }); }
+  if (w) { why = w; document.querySelectorAll('[data-w]').forEach(k => k.setAttribute('aria-pressed', k.dataset.w === w)); $('of').hidden = w !== 'Other'; if (w === 'Other') $('ot').focus(); if (w === 'Wrong printer' && at.h.at(-1)[2] === $('pr').value) $('pr').value = ptr = $('pr').value === 'Counter' ? 'Store room' : 'Counter'; ready(); }
+  if (a === 'print') { at.h.push(['2:46 pm', 'You', ptr, why === 'Other' ? other.trim() : why]); just = true; rows(); one(); ui.settle($('one')); $('t').focus(); }
+  if (a === 'fail') { just = false; at.h.pop(); why = 'Never came out'; rows(); one(); ui.toast('Not counted. Check paper and cable, or choose another printer'); $('go').focus(); }
+  if (a === 'fine') { just = false; why = ''; rows(); one(); back(); ui.toast('Written down. The older ones no longer scan', { kind: 'good' }); }
+  if (a === 'new') ui.toast('A new label with its own number would be made here'); if (a === 'back') back(); if (b.id === 'clr') { $('q').value = ''; rows(); $('q').focus(); } });
+function back() { $('app').dataset.view = ''; (document.querySelector(`[data-id="${at.id}"]`) || $('q')).focus({ preventScroll: true }); }
+document.addEventListener('input', e => { if (e.target.id === 'q') rows(); if (e.target.id === 'ot') { other = e.target.value; ready(); } if (e.target.id === 'pr') ptr = e.target.value; });
+$('q').addEventListener('keydown', e => { if (e.key !== 'Enter') return; const v = e.target.value.trim().toUpperCase().replace(/-C\d+$/, ''), x = LIST.find(i => i.id === v) || LIST.find(i => i.id === document.querySelector('[data-id]')?.dataset.id); if (x && v) { choose(x, true); document.querySelector('[data-w], #one .ui-btn--primary')?.focus(); } });
+choose(S === 'many-copies' ? LIST[3] : S === 'already-used' ? LIST[5] : LIST[0]); if (S === 'default') { why = 'Torn'; one(); } if (S === 'printed') { at.h.push(['2:46 pm', 'You', ptr, 'Torn']); just = true; rows(); one(); } if (S === 'nothing-found') { $('q').value = 'B-19000'; rows(); } if (!['default', 'nothing-found'].includes(S)) $('app').dataset.view = 'one';
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Tap the video for three large buttons in the middle. Tap twice at a side to skip 10 seconds.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones, short films, and players in a feed or a chat

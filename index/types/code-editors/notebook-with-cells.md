@@ -3,7 +3,7 @@
 
 Text, queries and code in pieces, each with its own run button and its result right below.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Finding something out in data, reports that show how the figures were made, courses.
@@ -82,5 +82,6 @@ One column. Run and number stand in the head of the cell, adding is one button b
 - [SQL editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/sql-editor.md): Write a query, see the rows under it, and look at any change before it happens.
 - [Code editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/code-editor.md): A script in your product, with suggestions, marked problems and a safe test run beside it.
 - [Script that changes the open document](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/script-for-the-open-document.md): A few lines of code change the document beside them. Every change is listed before it is made.
+- Alternative to [Panel with all queries of an app](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/all-queries-of-an-app.md): Every data call of an app in one list: when it runs, what uses it, and a test run beside the screen.
 - Alternative to [Shared coding room](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-sharing/shared-coding-room.md) in Share code with others: Two people type in one file, talk, and see the same result when either presses Run.
 - Alternative to [Code cells with results](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-notebooks/code-cells-with-results.md) in Data notebooks: Write code in small cells and run each one; its result appears right below it.

@@ -3,7 +3,7 @@
   "name": "API explorers",
   "section": "data-display",
   "job": "Try a request on the page, copy the code, or see what another system sends you.",
-  "summary": "Try-it panel, endpoint list, workbench, form to code, quickstart, scenarios, webhook tester, collection runner.",
+  "summary": "Try-it panel, endpoint list, workbench, form to code, quickstart, scenarios, webhooks, runner, GraphQL, mock server.",
   "usefulness": 37,
   "aka": [
     "API playground",
@@ -31,7 +31,20 @@
     "run collection",
     "API test runner",
     "run all requests",
-    "data-driven requests"
+    "data-driven requests",
+    "GraphQL explorer",
+    "GraphQL playground",
+    "GraphiQL",
+    "query builder by schema",
+    "schema explorer",
+    "mock server",
+    "API mock",
+    "mock API",
+    "fake API",
+    "stub server",
+    "fake answers",
+    "fake replies",
+    "API mock editor"
   ],
   "tags": [
     "api",
@@ -44,7 +57,11 @@
     "code",
     "test",
     "collection",
-    "csv"
+    "csv",
+    "graphql",
+    "schema",
+    "mock",
+    "rules"
   ],
   "decide": [
     {
@@ -86,6 +103,16 @@
       "if": "The same few requests must run in order, for many customers or before each release",
       "use": "run-a-whole-collection",
       "because": "One press runs the folder for each row of a file, and shows which row broke at which step. Not tested yet."
+    },
+    {
+      "if": "People choose which fields come back, as with GraphQL",
+      "use": "tick-the-fields-you-want",
+      "because": "They tick them in a tree and the query is written for them. Not tested yet."
+    },
+    {
+      "if": "The real service is not there yet, and work must go on",
+      "use": "made-up-answers-for-now",
+      "because": "You write what each call answers, also slow and wrong answers. Not tested yet."
     }
   ],
   "compare": {
@@ -161,6 +188,22 @@
         "Very high: one press",
         "Medium: keep checks up to date",
         "Results good, setup slow"
+      ],
+      "tick-the-fields-you-want": [
+        "A tree of all fields",
+        "Finding out what exists",
+        "High: tick, then run",
+        "High: text works too",
+        "Low: comes from the schema",
+        "Good, one below the other"
+      ],
+      "made-up-answers-for-now": [
+        "A rule and a sample",
+        "Working before the service exists",
+        "Medium: rules have an order",
+        "High while building",
+        "Medium: samples grow old",
+        "Works, one below the other"
       ]
     }
   },
@@ -185,7 +228,8 @@
     "Only \"400 Bad request\". Name the value, say what is wrong and give one that works.",
     "Losing typed values when somebody looks at another call and comes back.",
     "Redrawing the fields at every key, which moves the cursor and breaks undo. Only the code is redrawn.",
-    "A run that only says “2 failed”. Show the row, the step, the value and the answer."
+    "A run that only says “2 failed”. Show the row, the step, the value and the answer.",
+    "Made-up answers that only ever say yes. Add the slow one, the refusal and the empty list."
   ],
   "usedIn": [
     "docs-pages",
@@ -200,7 +244,8 @@
     "tabs",
     "text-fields",
     "alert-watch",
-    "software-testing"
+    "software-testing",
+    "database-browsers"
   ],
   "sources": [
     {
@@ -320,6 +365,38 @@
       "url": "https://learning.postman.com/docs/collections/running-collections/working-with-data-files/",
       "publisher": "Postman",
       "howUsed": "One run for each row of a CSV or JSON file, with a preview of the file",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "GraphOS Studio Explorer",
+      "url": "https://www.apollographql.com/docs/graphos/platform/explorer",
+      "publisher": "Apollo",
+      "howUsed": "Fields added from the schema to the query at the current path, and variables made for their arguments",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "GraphQL",
+      "url": "https://en.wikipedia.org/wiki/GraphQL",
+      "publisher": "Wikipedia",
+      "howUsed": "The answer has the fields that were asked for, in the same shape",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Set up mock servers",
+      "url": "https://learning.postman.com/docs/design-apis/mock-apis/set-up-mock-servers/",
+      "publisher": "Postman",
+      "howUsed": "An address that answers with saved examples, the closest example for each request, and mocks made from past requests",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Stubbing",
+      "url": "https://wiremock.org/docs/stubbing/",
+      "publisher": "WireMock",
+      "howUsed": "Rules with priorities, and a 404 when none fits",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1144,6 +1221,214 @@
         "offline"
       ],
       "height": 820,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "tick-the-fields-you-want",
+      "name": "GraphQL explorer: tick the fields you want",
+      "usefulness": 29,
+      "idea": "Open a tree of all the API knows and tick fields. The query writes itself, the answer has just those.",
+      "bestFor": "GraphQL APIs, and any API where people choose which fields come back.",
+      "avoidWhen": "Each call gives a fixed answer. Then a list of calls is clearer.",
+      "tradeoffs": {
+        "gains": [
+          "No need to know the language or the names",
+          "Ticks and text change each other, so people learn it as they go",
+          "Shows how things are connected: invoice, customer, their invoices"
+        ],
+        "costs": [
+          "Large APIs make a deep tree. It needs a search",
+          "Easy to ask for far too much",
+          "Only reads. Changing data needs more care"
+        ]
+      },
+      "seenIn": [
+        "Apollo GraphOS Explorer"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Left: Fields, with a search and Clear. A tree: an arrow for what has fields of its own, a tick box, the name, and at the right its kind or a word about it",
+          "Under a ticked field: its choices, such as status and first",
+          "Middle: the query as text, with Copy and Run. Below it one line: how many fields, what is wrong, or the fields that fit where the cursor stands",
+          "Right: the answer, with time and size"
+        ],
+        "flow": [
+          "Tick “invoices”. It opens and its number is ticked, so that there is something to ask for",
+          "Tick more fields, also those of the customer inside",
+          "Set status to open and first to 2",
+          "Press Run and read the answer: the same fields in the same order",
+          "Or type in the text. The ticks follow"
+        ],
+        "behaviour": [
+          "Ticking a field inside ticks all that is above it",
+          "A record cannot be asked for without a field. Taking away the last one takes away the record",
+          "Every list starts with first: 3, so nobody loads everything by accident",
+          "The text is written again only by a tick. Typing never moves the cursor",
+          "While the text has a fault the ticks stay as they were. The message says the line and offers the likely name",
+          "While typing, the fields that fit stand below as buttons. Tab takes the first",
+          "After a change the old answer goes grey and says “From the query before”",
+          "The search looks at names on the first two levels"
+        ],
+        "states": [
+          "Default: invoices with customer, and their answer",
+          "Changed: more fields ticked, the answer is from before",
+          "Wrong field: “amount” is not known, “total” is offered",
+          "Empty: nothing ticked",
+          "Offline: Run says so and keeps the query"
+        ],
+        "keyboard": [
+          "Up and down: from tick box to tick box",
+          "Right and left: open and close a field",
+          "Space: tick",
+          "Ctrl or ⌘ and Enter: run",
+          "Enter in the text: a new line at the same depth",
+          "Tab in the text: take the suggested field while a word is being typed"
+        ],
+        "phone": "One below the other: fields, query, answer. Run stays at the bottom, and a run scrolls to the answer.",
+        "a11y": [
+          "Real tick boxes with labels; the arrow says “Fields of customer” and if it is open",
+          "Faults and time are announced",
+          "Tab leaves the text unless a word is half typed"
+        ],
+        "copy": [
+          "“Invoice has no field “amount”, line 4”",
+          "“12 fields asked for”",
+          "Say what a value is only where the name does not: “With tax”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Good for looking up what exists; the query is copied and used at a desk"
+        },
+        {
+          "formFactor": "editor",
+          "ref": "",
+          "how": "The same completion in the code, from the schema of the API"
+        }
+      ],
+      "alternatives": [
+        "api-explorers/form-writes-code",
+        "api-explorers/request-workbench",
+        "database-browsers"
+      ],
+      "states": [
+        "default",
+        "changed",
+        "wrong-field",
+        "empty",
+        "offline"
+      ],
+      "height": 780,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "made-up-answers-for-now",
+      "name": "Mock server: made-up API answers",
+      "usefulness": 28,
+      "idea": "Write rules and sample answers for each call, and your app works before the real service is there.",
+      "bestFor": "Teams that build the app and the service at the same time, and tests that must not depend on others.",
+      "avoidWhen": "The service has a sandbox with test values. Its answers are closer to the truth.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody waits for the other team",
+          "Rare cases, such as slow or no answer, are one choice away",
+          "A call can be switched to the real service one by one"
+        ],
+        "costs": [
+          "Made-up answers drift away from the real ones",
+          "Keeps no data: what was created is not in the next list",
+          "Rules in the wrong order give surprises"
+        ]
+      },
+      "seenIn": [
+        "Postman mock servers",
+        "WireMock"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Top: the test address with Copy",
+          "Left: the calls. Each has a switch “Made up” and its numbered rules: when, status, and a clock if it is slow. An arrow moves a rule up",
+          "Add a rule: an empty one for a call, or one made from a past answer",
+          "Middle: the chosen rule. When it answers (always, or when a value, the id or a header fits), status, how fast, the body, and gaps to fill in such as {{id}}",
+          "Right: Try it. Call, id or what is sent with it, Send, and the answer with the rule that gave it"
+        ],
+        "flow": [
+          "Copy the address into your app",
+          "Press Add a rule and choose a call, or a past answer",
+          "Say when it counts and what it answers",
+          "Send a request to try it. The rule that answered gets a green number",
+          "When no rule fits, press “Make a rule for this”",
+          "Once the real call exists, switch Made up off for it"
+        ],
+        "behaviour": [
+          "For each call the rules are tried from the top, and the first that fits answers",
+          "A new rule with a condition goes first, one that always answers goes last",
+          "A rule that can never be reached is pointed out when it is added",
+          "Gaps are filled from the request: {{id}}, {{body.amount}}, {{number}}, {{today}}. Alone in quotes a gap keeps its kind, so a number stays a number",
+          "Changes count at once. While the body is not valid JSON the last good one answers",
+          "No rule: 404 with the number of rules that were tried",
+          "“Never” holds the connection open, to test giving up",
+          "Switched off, a call goes to the real service and its rules are kept"
+        ],
+        "states": [
+          "Default: 1,800 was sent, and the rule “amount is more than 1000” answered",
+          "Slow: a rule that answers after 3 seconds",
+          "No rule fits: a call without a rule, and the way to make one",
+          "Broken sample: a missing comma, the last good sample answers",
+          "No rules: first run"
+        ],
+        "keyboard": [
+          "Tab: rules, chosen rule, Try it",
+          "Ctrl or ⌘ and Enter: send",
+          "Enter on the arrow: move the rule up"
+        ],
+        "phone": "One below the other: rules, chosen rule, Try it. Choosing a rule scrolls to it.",
+        "a11y": [
+          "Rules are an ordered list and the chosen one is marked as current",
+          "The answer and the rule that gave it are announced",
+          "The switch is named “Made up”"
+        ],
+        "copy": [
+          "“Rule 1 answered: amount is more than 1000”",
+          "“No rule fits. 2 rules were tried.”",
+          "Say made up wherever it could be taken for the real thing"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "The same rules as a file in the project, started with one command"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Only switching a call between made up and real"
+        }
+      ],
+      "alternatives": [
+        "api-explorers/test-scenarios",
+        "api-explorers/see-what-arrives",
+        "software-testing"
+      ],
+      "states": [
+        "default",
+        "slow",
+        "no-rule-fits",
+        "broken-sample",
+        "no-rules"
+      ],
+      "height": 780,
       "width": "full",
       "apps": [
         "any"

@@ -76,6 +76,6 @@ Answer, field and list in one column. The camera replaces the scanner.
 
 ## Also consider
 
-- [Where a lot came from and went](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock/where-a-lot-went.md) in Expiring and blocked stock: A tree from one lot number: what went into it on the left, who got it on the right.
+- [Where a lot came from and went](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock/where-a-lot-went.md) in Expiring, blocked and wasted stock: A tree from one lot number: what went into it on the left, who got it on the right.
 - [Implant card for the patient](https://mj1618.github.io/handfeel-ux-atlas/index/types/surgical-counts-and-implants/implant-card.md): A card like a bank card with patient, device, lot and hospital, and what it means for scans.
 - [Controlled drug register](https://mj1618.github.io/handfeel-ux-atlas/index/types/controlled-drugs/controlled-drug-register.md) in Controlled drugs: register and history check: One page per medicine with a running balance. Every entry is counted and signed by two people.

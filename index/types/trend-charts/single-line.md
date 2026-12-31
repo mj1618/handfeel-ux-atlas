@@ -85,7 +85,7 @@ Full width, 260 px high, every second month named. Touch or slide sideways to re
 - [Stat with sparkline](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.
 - [Metric tabs over a chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/tiles-switch-the-chart.md) in Figures and stat tiles: Press a number and the large chart below switches to it.
 - Alternative to [Line chart with range buttons and dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/range-with-from-and-to.md): Buttons for 1 month to all, and two boxes beside them for any other dates.
-- Alternative to [Heat map by hour and weekday](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/hour-weekday-heatmap.md) in Heat maps, scatter plots, histograms and risk matrix: Seven rows of 24 hours, darker for more; press a cell for the orders behind it.
+- Alternative to [Heat map by hour and weekday](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/hour-weekday-heatmap.md) in Heat maps, scatter plots, histograms and radial bars: Seven rows of 24 hours, darker for more; press a cell for the orders behind it.
 - Alternative to [Chart with a headline finding](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards/finding-as-title.md) in Chart cards: The title says what the chart shows, and the bar it talks about has the colour.
 
 ## Tested by agents, not by people

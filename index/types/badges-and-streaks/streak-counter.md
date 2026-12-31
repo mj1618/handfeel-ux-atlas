@@ -3,7 +3,7 @@
 
 Days in a row as one big number, the last seven days as dots, and today's button.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Habits of a few minutes a day: learning, writing, a daily check.

@@ -83,5 +83,5 @@ One team at a time: choose it from a list that also names the hidden ones, then 
 
 - [Two groups compared](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/compare-groups.md): Choose two groups; every answer shows both shares and whether the difference is clear.
 - [Satisfaction by agent and week](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/scores-by-agent-and-week.md): One score in a grid: weeks across, people or topics down. Press a low one to read why.
-- [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md): See when it is busy, how values are spread, and which things do not fit the rest.
+- [Heat maps, scatter plots, histograms and radial bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md): See when it is busy, how values are spread, and which things do not fit the rest.
 - [Summary by question](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/question-summary.md): One block per question, in the order of the form, each with a chart and who skipped it.

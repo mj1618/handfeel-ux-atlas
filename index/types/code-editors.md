@@ -4,7 +4,7 @@
 Let people write code, a database query, a formula or a pattern inside your product, and see what is wrong before it runs.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-13 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: code editor, script editor, code input, json editor, yaml editor, sql editor, query editor, query console, database browser, formula field, formula bar, expression editor, calculated column, regex tester, pattern field, text to sql, syntax highlighting, config editor, AI formula helper, formula generator, formula from text, editor gutter, gutter, line numbers, code folding, fold arrows, breakpoint, change markers, glyph margin, git gutter, notebook, computational notebook, Cell output area, Cell run state, Cell toolbar and add button, SQL cell, code cell, text cell, collapsed output, rich result, running star/stale mark, insert between cells, editor script console, run code in editor, macro editor, script console, document automation.
+14 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: code editor, script editor, code input, json editor, yaml editor, sql editor, query editor, query console, database browser, formula field, formula bar, expression editor, calculated column, regex tester, pattern field, text to sql, syntax highlighting, config editor, AI formula helper, formula generator, formula from text, editor gutter, gutter, line numbers, code folding, fold arrows, breakpoint, change markers, glyph margin, git gutter, notebook, computational notebook, Cell output area, Cell run state, Cell toolbar and add button, SQL cell, code cell, text cell, collapsed output, rich result, running star/stale mark, insert between cells, editor script console, run code in editor, macro editor, script console, document automation, query panel, queries panel, query library, app builder queries, data sources, data calls, resource queries, low-code queries, query list.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -22,6 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people change longer scripts and need to see, fold, put back or test part by part: **Marks beside the lines** (`marks-beside-the-lines`). What changed, where to stop and what is folded stand beside the line they belong to. Not tested yet.
 - If people explore data step by step and want to show how they got there: **Notebook with cells to run** (`notebook-with-cells`). Text, queries and results stay together, and what is old says so. Not tested yet.
 - If the same change is needed in fifty places of the open document: **Script that changes the open document** (`script-for-the-open-document`). A few lines do it, and every change is seen before it is made. Not tested yet.
+- If people build an app or a dashboard that makes many data calls: **Panel with all queries of an app** (`all-queries-of-an-app`). When each one runs, what uses it and what it gives stand together. Not tested yet.
 
 ## Compare
 
@@ -40,6 +41,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Formula from words | A sentence, then a formula | Anyone, with a check | Parts explained, five real rows | Good | Medium, plus an AI model |
 | Notebook with cells to run | Text, queries and code in pieces | Analysts, developers | Result under each cell | Works, code scrolls sideways | High |
 | Script that changes the open document | A few lines of script | Technical people, others with ready ones | List of changes before they happen | Good, script or document | High: safe place to run |
+| Panel with all queries of an app | All data calls of an app | Analysts, developers | Test run, frame on the screen | Works, one query at a time | High |
 
 ## Options
 
@@ -108,6 +110,11 @@ Text, queries and code in pieces, each with its own run button and its result ri
 A few lines of code change the document beside them. Every change is listed before it is made. Best for: Editors, design tools and price lists where the same change is needed in many places. Avoid when: One change with search and replace is enough, or people cannot check code and have no ready scripts.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/script-for-the-open-document.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/script-for-the-open-document.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/script-for-the-open-document-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/script-for-the-open-document.html)
 
+### 14. Panel with all queries of an app (`all-queries-of-an-app`)
+
+Every data call of an app in one list: when it runs, what uses it, and a test run beside the screen. Best for: Tools where people build their own apps or dashboards from data. Avoid when: One query for one report: the SQL editor is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/all-queries-of-an-app.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/all-queries-of-an-app.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/all-queries-of-an-app-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/all-queries-of-an-app.html)
+
 ## Pitfalls
 
 - Tab that never leaves the editor. Escape, then Tab, must get out, and it must be written somewhere.
@@ -122,6 +129,7 @@ A few lines of code change the document beside them. Every change is listed befo
 - A pattern or formula accepted without one example that it was tried on.
 - Loading a heavy editor library for one small JSON field.
 - Capital letters and smart quotes put in by phone keyboards. Switch both off.
+- A test run that really changes data.
 
 ## Often used with it
 

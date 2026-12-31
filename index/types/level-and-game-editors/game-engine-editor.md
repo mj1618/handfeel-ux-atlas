@@ -3,7 +3,7 @@
 
 Scene list, files, settings and messages stand round one view that you can play in.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams and serious hobbyists who make a whole game and use the tool every day
@@ -80,3 +80,5 @@ The scene stays at the top. Below it one panel at a time: Scene, Inspector, File
 - [Event sheet (when and then)](https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors/event-sheet.md): Every rule is a row: when this happens, then do that. Rows light up while you play.
 - [3D scene editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/3d-scene-editor.md) in 3D scene editors: Add things, move them with arrows, set light and camera, and see the final picture in the corner.
 - [Coding in the browser](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-ide.md): Write, search, run and test the code of a whole project in one browser window.
+- Alternative to [Component inspector: a thing built from parts](https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors/build-a-thing-from-parts.md): A thing gets its abilities by adding parts such as Body, Sound or Health, each with its settings.
+- Alternative to [Find and add ready asset packs](https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors/find-and-add-asset-packs.md): Search figures, floors and sounds, see a pack in your own scene, then add it.

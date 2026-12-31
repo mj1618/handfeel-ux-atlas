@@ -20,7 +20,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Help desk: inbox, tickets, help centre
 
-- Screens: help-centres, support-inboxes, team-wiki-pages, help-desk-screen, content-moderation, forum-home-pages, community-groups, case-files
+- Screens: help-centres, customer-profiles, support-inboxes, team-wiki-pages, help-desk-screen, content-moderation, community-groups, case-files
 - Parts: kanban, returns-refunds, lead-handling, call-centre, complaints-and-warranty, on-call-schedules, duplicate-records, damage-diagrams
 
 ## Projects: tasks, boards, plans
@@ -35,7 +35,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Banking: accounts, payments, cards
 
-- Screens: accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, rewards-referrals, selling-forms, stock-screeners, phone-menus
+- Screens: accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, point-of-sale, trading-orders, stock-screeners, phone-menus
 - Parts: send-money, savings-goals, scheduled-payments, bank-card-help, start-investing, loans-and-credit-scores, credit-limits-and-instalments, mortgages
 
 ## HR: staff, leave, rosters, pay
@@ -45,13 +45,13 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Analytics: reports, charts, metrics
 
-- Screens: dashboard-designs, docs-pages, analytics-report-pages, report-library-pages, analytics-screen, social-dashboards, daily-operations-dashboards, equipment-status
+- Screens: dashboard-designs, analytics-report-pages, report-library-pages, analytics-screen, social-dashboards, daily-operations-dashboards, equipment-status, trading-orders
 - Parts: trend-charts, budgets-forecasts, funnel-retention-charts, session-replays, customer-paths, dashboard-filters, ad-spending, text-and-document-tagging
 
 ## Content: articles, pages, media
 
-- Screens: content-screen, page-builders, video-pages, draft-previews, streaming-homes, music-libraries, journals, giving-a-talk
-- Parts: share-dialogs, design-editors, rulers-and-guides, sports-fixtures, book-and-film-lists, ai-training-opt-out, storyboards-and-shot-lists, setlists-and-stage-plots
+- Screens: page-builders, video-pages, media-players, draft-previews, streaming-homes, music-libraries, journals, giving-a-talk
+- Parts: rulers-and-guides, sports-fixtures, book-and-film-lists, 3d-editors, animation-editors, ai-training-opt-out, storyboards-and-shot-lists, setlists-and-stage-plots
 
 ## Health: patients, records, appointments
 

@@ -3,7 +3,7 @@
 
 All open cases in a table, the next date first, with late and undated ones counted on top.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anybody who carries more than about ten cases, and managers who watch several people

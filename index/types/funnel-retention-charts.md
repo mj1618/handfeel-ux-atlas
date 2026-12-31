@@ -4,7 +4,7 @@
 See where people drop out, and whether customers stay.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 42 of 100, which is how likely a normal product needs this. Also called: conversion funnel, sales funnel, funnel chart, drop-off chart, cohort analysis, cohort table, retention table, retention heatmap, retention curve, churn curve, survival curve, conversion rate over time, checkout funnel, trial conversion.
+9 options, most useful first. Usefulness 42 of 100, which is how likely a normal product needs this. Also called: conversion funnel, sales funnel, funnel chart, drop-off chart, cohort analysis, cohort table, retention table, retention heatmap, retention curve, churn curve, survival curve, conversion rate over time, checkout funnel, trial conversion, customer lifetime value, LTV curve, CLV chart, LTV by cohort, payback chart, CAC payback, payback period, money per customer, stickiness, stickiness chart, DAU over MAU, DAU/MAU, WAU, engagement histogram, days active, usage frequency.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the team has to choose which step to work on next: **Funnel what-if sliders** (`funnel-what-if`). The largest loss is often a loss that never was smaller. Each step is measured against its own best month.
 - If customers pay or return every month, and you ask if newer ones stay longer: **Retention cohort table** (`retention-cohort-table`). Reading down one column compares groups at the same age. A total hides this.
 - If you compare plans, sources or team sizes, or ask when people stop leaving: **Retention curve** (`retention-curve`). Lines show where it levels off and when half have left. A table of numbers does not.
+- If you pay to win customers and ask which source earns its money back, and when: **Customer lifetime value by start group** (`what-a-customer-brings-in`). Money per customer and the cost stand on one scale, and the dot gives the month.
+- If you ask how often people use it, not only if they are still there: **Stickiness chart: on how many days people come back** (`on-how-many-days-they-come`). A customer who comes daily and one who came once both count as kept. Here they stand apart.
 
 ## Compare
 
@@ -23,10 +25,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Funnel chart | Where do they stop? | The largest loss | Counts for each step | Hatched part: still have time | Counts, no percentages | Very good, bars turn sideways |
 | Retention cohort table | Do newer customers stay longer? | One column, downwards | Six or more start months | Hatched last cell of each row | Counts without a shade | Fair, months scroll sideways |
+| Customer lifetime value by start group | When is the cost paid back? | Dots where money passes cost | Payments, and cost per group | Left out, newer lines are shorter | Line ends under 30 | Good, names beside the lines |
 | Funnel breakdown table | Who stops where? | The red cells | Counts by step and group | Left out, and said so | Counts, never marked red | Good, one step at a time |
 | Funnel drop-off list | Which people, and why? | Last thing they did | Names, last action, consent | Not listed until time is over | Works well | Good, rows turn into cards |
 | Conversion rate over time | Since when is it worse? | Points outside the grey band | Months of history | Dotted, not in the figures | Band gets wider | Good, chart below the steps |
 | Retention curve | When do they stop leaving? | Where a line crosses half | Six or more months | Left out | Dotted, or no line | Good, names beside the lines |
+| Stickiness chart: on how many days people come back | How often do they come? | High bars left or right | One record per person and day | Only full weeks | Counts in the table | Very good, eight bars |
 | Funnel what-if sliders | Which step is worth fixing? | Most customers to win | Ten months of rates | Finished month only | Months under 100 left out | Good, result stays at the bottom |
 
 ## Options
@@ -41,27 +45,37 @@ One bar per step, shorter each time, with the number lost written between them. 
 One row per month joined; cells show how many still pay after 1, 2, 3 months. Best for: Subscriptions, memberships, apps and shops that live from people who come back. Avoid when: People buy once, or you have fewer than three or four months.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/retention-cohort-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/previews/retention-cohort-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/previews/retention-cohort-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/retention-cohort-table.html)
 
-### 3. Funnel breakdown table (`funnel-breakdown-table`)
+### 3. Customer lifetime value by start group (`what-a-customer-brings-in`)
+
+Lines add up the money per customer month by month; a dot marks where it passes the cost of winning one. Best for: Subscriptions and shops with repeat orders that spend money on ads, sales or partners. Avoid when: Customers buy once, or you do not know what winning a customer costs.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/what-a-customer-brings-in.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/previews/what-a-customer-brings-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/previews/what-a-customer-brings-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/what-a-customer-brings-in.html)
+
+### 4. Funnel breakdown table (`funnel-breakdown-table`)
 
 One row per group, one column per step; cells far below the others are red. Best for: Finding the device, source, plan or country behind a weak step. Avoid when: You have one group, or fewer than about 100 starts in most of them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/funnel-breakdown-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/previews/funnel-breakdown-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/previews/funnel-breakdown-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/funnel-breakdown-table.html)
 
-### 4. Funnel drop-off list (`funnel-drop-off-list`)
+### 5. Funnel drop-off list (`funnel-drop-off-list`)
 
 Pick a step to list the people who stopped there, with the last thing they did. Best for: Teams who can write, call or help: trials, abandoned checkouts, applications, sales. Avoid when: People are anonymous, or there are too many to do anything for each.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/funnel-drop-off-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/previews/funnel-drop-off-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/previews/funnel-drop-off-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/funnel-drop-off-list.html)
 
-### 5. Conversion rate over time (`conversion-over-time`)
+### 6. Conversion rate over time (`conversion-over-time`)
 
 Each step as a line by week, with a grey band for the usual ups and downs. Best for: Checking a release, a campaign or a new price against the months before it. Avoid when: You have less than about eight periods, or fewer than 30 people in most of them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/conversion-over-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/previews/conversion-over-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/previews/conversion-over-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/conversion-over-time.html)
 
-### 6. Retention curve (`retention-curve`)
+### 7. Retention curve (`retention-curve`)
 
 Lines fall from 100% as customers leave; the 50% line shows when half are gone. Best for: Comparing plans, sources or customer types, and finding out when people settle. Avoid when: You need every start month on its own: use the cohort table.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/retention-curve.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/previews/retention-curve.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/previews/retention-curve-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/retention-curve.html)
 
-### 7. Funnel what-if sliders (`funnel-what-if`)
+### 8. Stickiness chart: on how many days people come back (`on-how-many-days-they-come`)
+
+One bar for 0, 1, 2 ... days of a week, as high as the share of people who came on that many. Best for: Tools people should use most days: planners, chats, dashboards, learning apps. Avoid when: People need the product once a month or once a year, such as tax or insurance.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/on-how-many-days-they-come.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/previews/on-how-many-days-they-come.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/previews/on-how-many-days-they-come-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/on-how-many-days-they-come.html)
+
+### 9. Funnel what-if sliders (`funnel-what-if`)
 
 New idea, not seen in a product yet. Drag one step up to its best month and see how many more customers that would bring. Best for: Planning: which step a team should work on next, and what it may bring. Avoid when: You have only a few months of history, or steps that strongly depend on each other.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/funnel-what-if.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/previews/funnel-what-if.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/previews/funnel-what-if-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/funnel-retention-charts/funnel-what-if.html)
@@ -80,9 +94,11 @@ New idea, not seen in a product yet. Drag one step up to its best month and see 
 - Reading along a cohort row as a trend in time. Each cell is another age, and only a column compares like with like
 - An average line that goes up at the end, because old groups drop out of it one by one
 - A loss that leads nowhere. Offer the people behind it, or say that they are anonymous
+- Lifetime value from turnover. Take off what it costs to serve them, or every ad pays back on paper
+- Calling a customer kept who pays and never comes
 
 ## Often used with it
 
-[Analytics screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [Customer, company and lead lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md), [Customer journey builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders.md), [Abandoned carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/abandoned-carts.md), [Session replays and heat maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/session-replays.md), [Social media dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards.md), [Subscription and sales figures](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-metrics.md)
+[Analytics screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [Subscription and sales figures](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-metrics.md), [Customer paths and attribution](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-paths.md), [Customer, company and lead lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md), [Customer journey builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders.md), [Abandoned carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/abandoned-carts.md), [Session replays and heat maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/session-replays.md), [Social media dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards.md), [Event tracking and conversion goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-tracking.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=funnel-retention-charts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts.json

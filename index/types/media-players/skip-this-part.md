@@ -3,7 +3,7 @@
 
 A button appears when the intro or recap starts and jumps past it. At the end, the next one counts down.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Series, courses and shows whose parts repeat: the same intro, a recap, credits at the end.
@@ -82,3 +82,4 @@ The button stands above the time line at the right, 44 px high, where the thumb 
 - [Two-row video controls with chapters](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/two-row-controls.md): The time line has its own full-width row, cut into chapters, with the buttons below it.
 - [Minimal tap controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/tap-controls.md): Tap the video for three large buttons in the middle. Tap twice at a side to skip 10 seconds.
 - [Resume card on top](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/resume-card.md): One large card with the last lesson, where you stopped, and a Continue button.
+- Alternative to [Who is on screen when you pause (X-ray)](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/who-is-on-screen.md): Pause, and the actors and the song of this very scene are named beside the picture.

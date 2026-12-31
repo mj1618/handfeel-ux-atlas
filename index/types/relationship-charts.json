@@ -1,9 +1,9 @@
 {
  "id": "relationship-charts",
- "name": "Radar, Sankey, Venn, diverging and state charts",
+ "name": "Radar, Sankey, Venn, diverging, state and process charts",
  "section": "charts",
  "job": "See a profile, a flow, an overlap, a gap to plan or the times something was down, at a glance.",
- "summary": "Radar, Sankey, from-to table, Venn, diverging bars, agree or disagree bars, butterfly, state timeline, status grid.",
+ "summary": "Radar, Sankey, from-to table, Venn, diverging and Likert bars, butterfly, state timeline, status grid, process map.",
  "usefulness": 39,
  "aka": [
   "spider chart",
@@ -45,7 +45,16 @@
   "trip table",
   "transition matrix",
   "flow matrix",
-  "transfer table"
+  "transfer table",
+  "process map",
+  "process mining",
+  "process mining map",
+  "real process map",
+  "process discovery",
+  "directly-follows graph",
+  "process variants",
+  "spaghetti diagram",
+  "workflow analysis"
  ],
  "tags": [
   "chart",
@@ -60,7 +69,11 @@
   "overlap",
   "groups",
   "segments",
-  "matrix"
+  "matrix",
+  "process",
+  "steps",
+  "waiting time",
+  "variants"
  ],
  "decide": [
   {
@@ -107,6 +120,11 @@
    "if": "Things move between the same places in both directions",
    "use": "from-to-table",
    "because": "Each pair has its number, and one press shows the way back."
+  },
+  {
+   "if": "Cases go through steps, and you ask which way they really take and where they wait",
+   "use": "real-paths-of-cases",
+   "because": "It is drawn from the records, so detours, loops and long waits show up by themselves."
   }
  ],
  "compare": {
@@ -190,6 +208,14 @@
     "A little: from and to",
     "About 15 places",
     "Good, scrolls from 7 places"
+   ],
+   "real-paths-of-cases": [
+    "Which way do cases really go?",
+    "Case, step and time",
+    "On lines and steps",
+    "A little: what a path is",
+    "About 15 steps, slider helps",
+    "Turned: top to bottom"
    ]
   }
  },
@@ -216,7 +242,8 @@
   "A failure of two minutes that is too thin to see. Give it at least 4 px",
   "Counting closing hours as down time",
   "Colour alone for states. Add words or signs",
-  "Leaving out neutral answers in a chart of opinions. 30% agree and 34% disagree looks like a fight, although 35% do not mind"
+  "Leaving out neutral answers in a chart of opinions. 30% agree and 34% disagree looks like a fight, although 35% do not mind",
+  "A process map with every path at once. Start with the paths that cover most cases"
  ],
  "usedIn": [
   "dashboards",
@@ -238,7 +265,9 @@
   "customer-lists",
   "trend-charts",
   "pattern-charts",
-  "territory-maps"
+  "territory-maps",
+  "order-handling",
+  "diagram-editors"
  ],
  "sources": [
   {
@@ -390,6 +419,22 @@
    "url": "https://arxiv.org/abs/1908.00662",
    "publisher": "arXiv",
    "howUsed": "Ways to show flows between many places, a matrix among them.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Visualize and gain insights from processes",
+   "url": "https://learn.microsoft.com/en-us/power-automate/process-mining-visualize",
+   "publisher": "Microsoft Learn",
+   "howUsed": "Steps as nodes, moves as lines, layers for number, time and repeated work, and variants as single ways.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Process mining",
+   "url": "https://en.wikipedia.org/wiki/Process_mining",
+   "publisher": "Wikipedia",
+   "howUsed": "Finding the real process from records with case, step and time.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1511,11 +1556,136 @@
     490
    ],
    "previewPhone": "web/charts/relationship-charts/previews/butterfly-chart-phone.jpg"
+  },
+  {
+   "id": "real-paths-of-cases",
+   "name": "Process map from real cases",
+   "usefulness": 30,
+   "idea": "A map of the steps orders really took, drawn from records; a slider adds the rare paths.",
+   "bestFor": "Orders, claims, tickets or applications that go through steps, with a time noted at each",
+   "avoidWhen": "Steps are not recorded with a time, or every case takes the same way (use a funnel)",
+   "tradeoffs": {
+    "gains": [
+     "Shows detours and loops nobody drew into the plan",
+     "Says where time is lost, not only how many",
+     "Every line leads to the cases behind it"
+    ],
+    "costs": [
+     "With all paths it soon looks like spaghetti: hence the slider",
+     "Only as good as the records: a step nobody notes is missing",
+     "Has to be explained once"
+    ]
+   },
+   "seenIn": [
+    "Microsoft Power Automate Process Mining (map with counts and times, variants)",
+    "Wikipedia, process mining (finding the process from event logs)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title with the finding: “65% of orders go straight through, the rest take 11 other paths”",
+     "On the lines: Orders or Waiting time",
+     "A slider Paths: “6 of 12 show 1,085 orders, 95%”",
+     "The map: the usual way as one straight line of steps, detours beside it in grey. Each step shows how many orders came through, each line its number or time",
+     "Below left: all paths, most used first, with number and usual time",
+     "Below right: the orders behind what is pressed, slowest first"
+    ],
+    "flow": [
+     "Read the straight line first, then the detours",
+     "Switch to Waiting time: the widest line is where orders lie, the slowest one before sending is red",
+     "Press that line: its orders, and how long they waited",
+     "Pull the slider up: rarer ways appear, down to “packed twice”, 7 orders",
+     "Press a path in the list: only its lines stay in colour, also when it is not on the map yet"
+    ],
+    "behaviour": [
+     "A path is the exact row of steps of one order. Orders with the same row are counted together",
+     "The slider adds paths by number of orders. The list shows a line where the map ends and how many are missing",
+     "Numbers on lines and steps count only the paths on the map, and the slider says how much that is",
+     "A step that is done twice draws a loop, or a line back",
+     "Time is the middle value, not the average, because single orders lie for weeks",
+     "Width follows what is shown, by the root of the number, so that rare lines stay visible",
+     "Steps keep their place when paths are added: nothing jumps",
+     "A line over 24 hours is written in days"
+    ],
+    "states": [
+     "Default: 6 of 12 paths, 95%",
+     "one-path: only the usual way",
+     "all-paths: with every rare one",
+     "waiting-time: times on the lines",
+     "detour: a line pressed, with its orders",
+     "path-followed: one path in colour"
+    ],
+    "keyboard": [
+     "Arrow keys on the slider: one path more or less",
+     "Tab: steps, lines, paths. Enter: show the orders",
+     "Escape: all orders"
+    ],
+    "phone": "The map turns: steps run down the left side, detours stand at the right. Orders come right below it, then the paths.",
+    "a11y": [
+     "Steps and lines are buttons: “Out of stock to Packed: 118 orders, usually 4.3 days”",
+     "The list of paths says the same without the map",
+     "The slider says “6 of 12 paths, 95% of orders”"
+    ],
+    "copy": [
+     "“Usually takes”, not “median”",
+     "“Paths”, not “variants”",
+     "“Straight through” for the usual way"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Top to bottom, tap a line for its orders"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Left to right, the orders in a side sheet"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "Weekly: share that goes straight through, and the slowest line"
+    }
+   ],
+   "alternatives": [
+    "relationship-charts/sankey-diagram",
+    "customer-paths/user-flow-diagram",
+    "funnel-retention-charts/funnel-chart",
+    "pattern-charts/days-each-item-took",
+    "diagram-editors"
+   ],
+   "states": [
+    "default",
+    "one-path",
+    "all-paths",
+    "waiting-time",
+    "detour",
+    "path-followed"
+   ],
+   "height": 900,
+   "width": "container",
+   "apps": [
+    "commerce",
+    "support",
+    "logistics",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/charts/relationship-charts/real-paths-of-cases.html",
+   "preview": "web/charts/relationship-charts/previews/real-paths-of-cases.jpg",
+   "previewSize": [
+    938,
+    785
+   ],
+   "previewPhone": "web/charts/relationship-charts/previews/real-paths-of-cases-phone.jpg"
   }
  ],
  "created": "2026-12-31",
  "linkedFrom": [
   "colour-pickers",
+  "fraud-reviews",
   "customer-paths",
   "carbon-footprint-calculators",
   "official-statistics",

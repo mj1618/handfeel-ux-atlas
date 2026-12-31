@@ -3,7 +3,7 @@
 
 Read about a call on the left, fill in its values, and send it from the panel on the right.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Public API docs with ten or more calls, read by people who are building something right now.

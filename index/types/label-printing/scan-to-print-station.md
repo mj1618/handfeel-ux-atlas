@@ -3,7 +3,7 @@
 
 Scan the item and its label comes out; no list, no buttons.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A bench with a scanner and a printer, where items are labelled one after the other.
@@ -72,5 +72,6 @@ The field on top, the label below it, then the list. The camera takes the place 
 - [Barcode label printing screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing/barcode-label-print-page.md): List the items, set how many of each, see the label, print them all at once.
 - [Print, then scan to check](https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing/print-and-verify-labels.md): Scan the box, then the label you stuck on it; a wrong pair turns the screen red.
 - [Barcode stocktake](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
+- Alternative to [Reprint with reason and copy mark](https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing/print-again-with-a-reason.md): Find what was printed, say why you need it again, and it comes out marked COPY 1.
 - Alternative to [Scan in at the station](https://mj1618.github.io/handfeel-ux-atlas/index/types/workshop-job-tickets/scan-in-at-the-station.md) in Workshop job tickets: Scan the ticket and see only your step. Check, count, sign, and it says where it goes.
 - Alternative to [GHS label maker for containers](https://mj1618.github.io/handfeel-ux-atlas/index/types/chemicals-and-safety-sheets/chemical-container-label.md) in Chemicals: stock, labels and safety sheets: Pick the chemical and the label is ready: name, danger signs, warning, date and number.

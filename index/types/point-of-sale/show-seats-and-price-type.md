@@ -3,7 +3,7 @@
 
 Pick the show and the seats on the plan, then adult, child or member for each, take money and print.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Theatres, cinemas, halls, clubs and museums that sell at a counter

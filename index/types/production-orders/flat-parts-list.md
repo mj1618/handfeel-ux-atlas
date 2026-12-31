@@ -3,7 +3,7 @@
 
 Type how many to make: each part stands once with its total, missing ones first.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Buying, and the question "how many can we make today?"
@@ -76,4 +76,4 @@ Same four columns, the button over the full width under the headline. The drawer
 - [Bill of materials tree table](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/bom-tree-table.md): Parts sit inside groups you can open; change a quantity and the cost adds up.
 - Alternative to [Part record (item master)](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/one-part-with-everything.md): Starts from one part: stock, suppliers, drawings with versions, and every product that needs it.
 - Alternative to [Kitchen prep list by station](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/what-to-prepare-by-station.md): For each station: needed less what is there gives how much to prepare. Cooks tick it off.
-- Alternative to [Paint quantities by colour](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-finishes-and-measurements/paint-quantities.md) in Room finishes and measurements: One line per colour: where it goes, how many litres, and which tins to buy.
+- Alternative to [Cut list with least waste (cutting layout)](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/cut-list-with-least-waste.md): Type sizes and pieces; see every sheet drawn with its parts, its cuts in order and the waste.

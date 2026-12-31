@@ -3,7 +3,7 @@
 
 Write who asks for it, see the letter beside it, then download it, send it or copy a link.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/my-insurance-policy.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/my-insurance-policy.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Car finance, landlords, registration offices, customers who ask a business for a certificate.

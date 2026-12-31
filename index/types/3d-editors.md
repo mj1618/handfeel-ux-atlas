@@ -4,7 +4,7 @@
 Place things, light and camera in a space, and find each of them again.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: 3D editor, modelling view, modeling software, scene view, 3D canvas, 3D viewport, outliner, hierarchy panel, scene graph, scene hierarchy, transform gizmo, quad view, orthographic views, view cube, light settings, camera framing.
+9 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: 3D editor, modelling view, modeling software, scene view, 3D canvas, 3D viewport, outliner, hierarchy panel, scene graph, scene hierarchy, transform gizmo, quad view, orthographic views, view cube, light settings, camera framing, fly navigation, walk navigation, first-person view, first-person controls, WASD controls, walkthrough, fly through, lamp settings, light kinds, point, spot, area and sun light, spot cone, light cone, solo light, render window, render settings, render progress, progressive rendering, samples, quality and output panel.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If things must stand exactly in line or at a measure: **Four views: top, front, side and 3D** (`four-views`). Without depth, a drag changes just two directions, in centimetres.
 - If the result is a picture, not the scene itself: **Camera view with frame and shots** (`camera-view`). You see the frame while you choose place, lens and shape.
 - If the light has to look right and nobody is a lighting expert: **Light placed by its shadow** (`light-by-its-shadow`). You move what you see, and the lamp finds its own place.
+- If several lamps light the scene, and each has its own job: **Lamps with kind, power and cone** (`lamp-kinds-and-cone`). Kind, power, colour and cone belong to one lamp, and Alone shows what it does. Not tested yet.
+- If people want to know how a room or a level feels from inside: **Walk or fly with keys and mouse** (`walk-with-keys-and-mouse`). They move at eye height with the keys they know from games. Not tested yet.
+- If the finished picture takes longer than a few seconds: **Finished picture that forms bit by bit** (`finished-picture-forming`). People see it early, stop it early, and know how long the rest takes. Not tested yet.
 
 ## Compare
 
@@ -23,9 +26,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | 3D scene editor | How do I build it? | Pull arrows | Yes, fields | Good, controls below | Some | Very high |
 | 3D viewport with turn, slide and zoom | What does it look like? | Turn, slide, zoom | No | Very good | Little | High |
 | Scene tree with eye and lock | Where is it? | Find, hide, group | No | Good | Little | Medium |
+| Lamps with kind, power and cone | What does each lamp do? | Choose, aim, open the cone | Yes, for every lamp | Good, values below | Some | High |
 | Four views: top, front, side and 3D | Is it in line? | Drag in flat views | Yes, centimetres | Good, one large | Some | High |
 | Camera view with frame and shots | What is in the picture? | Aim, choose a lens | Lens and shape | Very good | Little | Medium to high |
+| Walk or fly with keys and mouse | How is it to be inside? | Walk and look around | Only the speed | Good, with a stick | Some, known from games | Medium |
 | Light placed by its shadow | Where does the light fall? | Drag the shadow | Direction and height | Good | None | Medium |
+| Finished picture that forms bit by bit | Is the picture good now? | Wait, stop, go on | Passes and time | Very good | Little | High |
 
 ## Options
 
@@ -44,20 +50,35 @@ Look at a scene from anywhere: with depth, flat, or through the camera. The cube
 Everything in the scene as a tree. Hide, lock, rename, group, and find by name. Best for: Scenes with more than about twenty things, many parts inside each other, or several people. Avoid when: Five things that can all be seen and pressed.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/scene-tree.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-editors/previews/scene-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-editors/previews/scene-tree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-editors/scene-tree.html)
 
-### 4. Four views: top, front, side and 3D (`four-views`)
+### 4. Lamps with kind, power and cone (`lamp-kinds-and-cone`)
+
+Each lamp has a kind, a power, a colour and a cone, and is aimed in the scene. Best for: Rooms, stages and product scenes with two to about ten lamps. Avoid when: One quick picture with one light. Dragging the shadow is faster.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/lamp-kinds-and-cone.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-editors/previews/lamp-kinds-and-cone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-editors/previews/lamp-kinds-and-cone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-editors/lamp-kinds-and-cone.html)
+
+### 5. Four views: top, front, side and 3D (`four-views`)
 
 Top, front and side without depth, beside the 3D view. Drag in one and see it in all. Best for: Exact placing: furniture, stage sets, parts of machines, 3D printing. Avoid when: Rough placing, or people who never read a plan.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/four-views.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-editors/previews/four-views.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-editors/previews/four-views-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-editors/four-views.html)
 
-### 5. Camera view with frame and shots (`camera-view`)
+### 6. Camera view with frame and shots (`camera-view`)
 
 Look through the camera: choose lens and picture shape, aim, and keep each shot in a strip. Best for: Product pictures, film shots and banners made from one 3D scene. Avoid when: The scene itself is the result, as in a game or a plan.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/camera-view.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-editors/previews/camera-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-editors/previews/camera-view-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-editors/camera-view.html)
 
-### 6. Light placed by its shadow (`light-by-its-shadow`)
+### 7. Walk or fly with keys and mouse (`walk-with-keys-and-mouse`)
+
+W, A, S and D walk, the mouse looks around. Fly leaves the floor. Best for: Rooms, buildings and game levels that are seen from inside. Avoid when: A single thing on a table. Turning it is easier.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/walk-with-keys-and-mouse.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-editors/previews/walk-with-keys-and-mouse.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-editors/previews/walk-with-keys-and-mouse-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-editors/walk-with-keys-and-mouse.html)
+
+### 8. Light placed by its shadow (`light-by-its-shadow`)
 
 Drag the end of the shadow to where it should fall. The lamp moves to match. Best for: Product and room pictures made by people who are not lighting experts. Avoid when: Scenes with many lamps, or light that must match real lamps.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/light-by-its-shadow.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-editors/previews/light-by-its-shadow.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-editors/previews/light-by-its-shadow-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-editors/light-by-its-shadow.html)
+
+### 9. Finished picture that forms bit by bit (`finished-picture-forming`)
+
+The picture starts grainy and gets clearer with every pass. Stop when it is good. Best for: Good pictures of a scene that take from seconds to hours. Avoid when: The normal view is good enough, or it is ready in a second.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/finished-picture-forming.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-editors/previews/finished-picture-forming.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-editors/previews/finished-picture-forming-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-editors/finished-picture-forming.html)
 
 ## Pitfalls
 
@@ -73,6 +94,8 @@ Drag the end of the shadow to where it should fall. The lamp moves to match. Bes
 - Saving the picture from the working view instead of the camera.
 - No undo for camera and light.
 - Nothing without 3D support: say so, and keep the list usable.
+- A mouse that is caught by the view and no word about Esc. Say it while the mouse is caught.
+- A render with a bar only. Show the picture itself from the first second.
 
 ## Often used with it
 

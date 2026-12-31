@@ -3,7 +3,7 @@
 
 Every change it made is one line with its own Undo. It warns when somebody else changed it since.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agents that change records, prices, tasks or settings without asking each time.

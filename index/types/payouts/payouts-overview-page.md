@@ -3,7 +3,7 @@
 
 The payout on its way, with amount and arrival day, then what is still held and why.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The normal first page: a shop, marketplace or booking product that sends money to its users on a schedule.

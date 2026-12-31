@@ -3,7 +3,7 @@
 
 Every unpaid bill in one list: who waits to pay on top, then name, time open and sum.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any restaurant, cafe or bar where people pay at the end. The one to start with.
@@ -81,3 +81,4 @@ The list fills the screen, time under the sum. A press opens the bill as its own
 - [Table plan with open bills](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/table-plan-with-open-bills.md) in Point of sale and till screens: Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
 - [Open sales as tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/put-a-sale-aside.md) in Point of sale and till screens: Every unfinished sale is a tab on top, so the next customer is served while one fetches her purse.
 - [Tableside pay handheld](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills/tableside-pay-handheld.md): The waiter hands over a small terminal: bill, split, tip, card, receipt, then the next guest.
+- Alternative to [Bar tab with a card held](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills/tab-with-a-card-held.md): Read the card once: it names the tab and holds $50. Add rounds, then charge it at the end.

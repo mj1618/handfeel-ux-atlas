@@ -3,7 +3,7 @@
 
 The waiter hands over a small terminal: bill, split, tip, card, receipt, then the next guest.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Restaurants with table service, above all where cards are not carried away.
@@ -81,4 +81,5 @@ It is a phone-sized screen already and fills the display. On a wide window it is
 - [Pay and split the bill at the table](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table/pay-at-the-table.md) in Till and table service: Scan the code on the bill and pay all of it, an equal part or only what you had.
 - [Payment screen with change](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/payment-with-change.md) in Point of sale and till screens: Card is one button; cash has one button per likely note, each showing the change to give.
 - [Open bills list (open tabs)](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills/open-bills-list.md): Every unpaid bill in one list: who waits to pay on top, then name, time open and sum.
+- Alternative to [Bar tab with a card held](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills/tab-with-a-card-held.md): Read the card once: it names the tab and holds $50. Add rounds, then charge it at the end.
 - Alternative to [Transfer items to another bill](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills/transfer-items.md): Two bills side by side: an arrow moves one item across, and both sums follow.

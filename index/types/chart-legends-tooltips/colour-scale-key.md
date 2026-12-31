@@ -81,6 +81,6 @@ The band takes the whole width and the handles catch a finger 44 px wide. Channe
 ## Also consider
 
 - [Interactive legend](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/legend-that-switches.md): Press a name in the legend to hide or show its line, or press Only to see it alone.
-- [Matrix heat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/matrix-heatmap.md) in Heat maps, scatter plots, histograms and risk matrix: One list down, one across, a number in each cell, shaded by how strong the pair is.
+- [Matrix heat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/matrix-heatmap.md) in Heat maps, scatter plots, histograms and radial bars: One list down, one across, a number in each cell, shaded by how strong the pair is.
 - [Choropleth map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/areas-by-value.md) in Maps and locations: Districts are shaded by a figure, and a ranking beside the map says the same.
 - [Small charts as filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-filters/chart-slicer.md) in Dashboard filters: Small charts show how orders spread. Drag a range or press a bar to filter by it.

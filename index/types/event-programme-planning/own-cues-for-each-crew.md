@@ -3,7 +3,7 @@
 
 Sound sees only sound: the next task in large letters, a countdown, stand by, now, done.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sound, light, screens and stage crew during the show, on a phone or a small screen at their place.
@@ -79,3 +79,5 @@ This is the main form. The card fills the upper half.
 
 - [Run of show table with a live row](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning/run-of-show-table.md): Every cue in a table. The live row counts down, and the top says how far over time you are.
 - [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md): Show how long is left, and what happens then.
+- Alternative to [Crew call sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning/call-sheet.md): “Chloe, be there at 7:15 am.” One page each: where, what to bring, whom to ring, and a button to say yes.
+- Alternative to [Cue list with a Go button](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning/one-button-for-the-next-cue.md): The next cue stands large. One big Go starts its light, sound or film, and a double press is caught.

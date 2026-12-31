@@ -3,7 +3,7 @@
 
 One bar per input, longest first: how much each one moves the prediction.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Checking a model before it is used, and explaining to others what it relies on.
@@ -77,3 +77,4 @@ The same list, bars go across the full width under the names.
 - [Key influencers](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results/key-influencers.md): A ranked list says what makes a result more likely, and how many times. Pick one for the proof.
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
 - Alternative to [What-if sliders](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results/what-if-sliders.md): Move a slider for each fact and see the predicted chance change at once.
+- Alternative to [Waterfall: why this one result](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results/steps-to-one-prediction.md): Starts at the average and goes up or down with each fact, until it lands on the result for this one case.

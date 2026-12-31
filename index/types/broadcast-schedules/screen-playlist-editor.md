@@ -3,7 +3,7 @@
 
 Slides in order, each with its seconds, beside a large preview that plays the loop.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/broadcast-schedules.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/broadcast-schedules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Screens in shops, offices, schools and waiting rooms that repeat a handful of slides.
@@ -78,3 +78,4 @@ Preview on top, list below, seconds under the name. Dragging works by the handle
 - [Storyboards and shot lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/storyboards-and-shot-lists.md): Plan a film picture by picture before the shoot, and tick off what has been filmed.
 - [Play queue: what plays next](https://mj1618.github.io/handfeel-ux-atlas/index/types/play-queue.md): Decide what plays after this: the order, what to add, and what comes when the list ends.
 - Alternative to [Screen takeover: a message on all screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/broadcast-schedules/screen-takeover.md): Write a line, choose screens and an end, and it covers the plan. Pictures show who has it.
+- Alternative to [Fill the rest of the hour](https://mj1618.github.io/handfeel-ux-atlas/index/types/broadcast-schedules/fill-the-rest-of-the-hour.md): “23:26 empty.” Say what may be used, press Fill, and get a set that ends on the second. Swap single ones.

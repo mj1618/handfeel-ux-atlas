@@ -3,7 +3,7 @@
 
 Which companies looked at your website, at which pages, when and for how long.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Businesses that sell to other businesses and have a website with prices or products.

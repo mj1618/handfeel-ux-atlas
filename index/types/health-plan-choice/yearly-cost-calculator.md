@@ -3,7 +3,7 @@
 
 Choose a quiet, normal or bad year and see what each plan would cost.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-plan-choice.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-plan-choice.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Deciding between a low monthly price and a low risk

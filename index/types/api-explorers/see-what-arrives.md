@@ -3,7 +3,7 @@
 
 Copy a test address and watch each message arrive. Open one, and send it on to your own code.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Writing the code that receives webhooks, and finding out what another system really sends.
@@ -87,3 +87,4 @@ The address and the list fill the screen. A message opens in their place, with A
 - [API workbench with saved requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers/request-workbench.md): Your saved requests on the left. Type any address and body, press Send, and read the answer.
 - [Sandbox with test scenarios](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers/test-scenarios.md): Pick the result you want to see, such as a declined card, and run the request that causes it.
 - [Live log stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/live-log-stream.md) in Logs, errors and traces: New lines arrive at the bottom while you watch. Scroll up and it pauses.
+- Alternative to [Mock server: made-up API answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers/made-up-answers-for-now.md): Write rules and sample answers for each call, and your app works before the real service is there.

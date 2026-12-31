@@ -3,7 +3,7 @@
 
 Companies down, topics across; darker means reading more than usual. Press a topic to sort.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/target-accounts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/target-accounts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketing that plans mailings and events by topic, and wants to know who cares.
@@ -69,5 +69,5 @@ A list instead of the grid: choose a topic, or see the strongest topic of each c
 
 ## Also consider
 
-- [Matrix heat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/matrix-heatmap.md) in Heat maps, scatter plots, histograms and risk matrix: One list down, one across, a number in each cell, shaded by how strong the pair is.
+- [Matrix heat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/matrix-heatmap.md) in Heat maps, scatter plots, histograms and radial bars: One list down, one across, a number in each cell, shaded by how strong the pair is.
 - [Buyer intent by topic (topic surge)](https://mj1618.github.io/handfeel-ux-atlas/index/types/target-accounts/buyer-intent-topics.md): One company: what it reads about now, each topic measured against what is usual for it.

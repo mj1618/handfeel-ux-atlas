@@ -3,7 +3,7 @@
 
 Right after a visit, tick what was done from a short list. Your note suggests the charges.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Therapists, doctors and vets who do the same dozen things and charge by visit or by minutes.

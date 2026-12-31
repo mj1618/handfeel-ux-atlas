@@ -529,7 +529,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Sound switch for a site `sound-switch` | component | 18 | mapped |  | 0 of 2 | Turns a site's sound on or off |
 | Embassy website `embassy-website` | page | 17 | mapped |  | 0 of 2 | Visas, passports, help abroad, dates |
 | Lounge finder and access check `lounge-finder` | page | 17 | mapped |  | 0 of 3 | Which lounges are at an airport, when they open and if I may enter |
-| Fact-check website `political-news-factcheck` | page | 17 | mapped |  | 0 of 2 | Claims, verdicts and sources |
+| Fact-check website `political-news-factcheck` | page | 17 | built | `article-pages` | 1 of 2 | Claims, verdicts and sources |
 | Which rides can we go on `ride-height-check` | component | 17 | mapped |  | 0 of 2 | Child's height and age show rides allowed alone, with an adult or not yet |
 | Consent or pay choice `consent-or-pay` | component | 16 | mapped |  | 0 of 3 | Read on with tracking adverts or pay to go without them |
 | Open figures page `open-startup-page` | page | 16 | mapped |  | 0 of 2 | A firm shows its income and users to everybody |

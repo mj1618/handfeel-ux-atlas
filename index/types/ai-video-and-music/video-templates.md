@@ -3,7 +3,7 @@
 
 Pick a moving sample, put in your product and two lines, and see it before you pay.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and small teams that need a sale or product clip today, and many of them that look alike
@@ -81,3 +81,4 @@ Two columns of samples. After choosing: preview, small templates, then the form.
 - [Storyboard to video](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/storyboard.md): Plan a film as a row of scenes. Change one, and only that scene is made again.
 - [Logo, card, flyer and invitation makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers.md): Get a finished logo, card, flyer, invitation, calendar or photo book from ready parts, without being a designer.
 - [Landing page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs.md): Give a landing page a look that fits the business behind it.
+- Alternative to [Talking avatar reads your script](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/speaker-reads-your-script.md): Write what is said, choose who says it. Each scene shows the speaker, and only changed scenes are made again.

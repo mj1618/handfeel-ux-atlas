@@ -3,7 +3,7 @@
 
 Receipts sorted by when the warranty ends. Open one to see the receipt and write to the shop.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Households and small offices with appliances, tools and electronics.
@@ -75,3 +75,4 @@ The same list, full width. Add opens the camera. The panel fills the screen with
 
 - [Home inventory by room](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/home-inventory-by-room.md): Photos of your things, sorted by room, with what you paid. Tick some to make a list for the insurer.
 - [Delivery and returns beside the buy button](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises/promises-beside-buy-button.md) in Shop promises: delivery, returns, warranty: Under Add to cart: the arrival day for your postcode, the last return day, the warranty.
+- Alternative to [Wine cellar by when to drink](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/bottles-by-when-to-drink.md): A picture of the rack beside a list sorted by the years in which each bottle is best.

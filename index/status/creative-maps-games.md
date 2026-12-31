@@ -618,11 +618,11 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Add or subtract mode `add-or-subtract-mode` | component | 18 | built | `selection-tools` | 1 of 1 | Choose if the next selection adds, removes or overlaps |
 | Adjustment clip `adjustment-clip` | component | 18 | built | `video-effects-and-green-screen` | 2 of 2 | An empty clip whose effects fall on all below |
 | Assembly mates `assembly-mates` | component | 18 | built | `putting-machine-parts-together` | 3 of 3 | Fix parts together so they move right |
-| Asset store browser `asset-store-browser` | screen | 18 | mapped |  | 0 of 0 | Find and add packs |
-| Attribute table `attribute-table` | component | 18 | mapped |  | 0 of 0 | Rows of facts tied to things on the map |
+| Asset store browser `asset-store-browser` | screen | 18 | built | `level-and-game-editors` | 1 of 1 | Find and add packs |
+| Attribute table `attribute-table` | component | 18 | built | `map-making` | 1 of 1 | Rows of facts tied to things on the map |
 | Auction house `auction-house` | screen | 18 | built | `trading-and-loot-in-games` | 2 of 2 | Players buy and sell among each other |
-| Avalanche risk by slope `avalanche-risk-by-slope` | component | 18 | mapped |  | 0 of 0 | Danger by height and direction |
-| Battle pass `battle-pass` | screen | 18 | mapped |  | 0 of 3 | Rewards by level in a season, free and paid |
+| Avalanche risk by slope `avalanche-risk-by-slope` | component | 18 | built | `weather-forecasts` | 1 of 1 | Danger by height and direction |
+| Battle pass `battle-pass` | screen | 18 | built | `badges-and-streaks` | 1 of 3 | Rewards by level in a season, free and paid |
 | Bill of materials table `bill-of-materials-table` | component | 18 | built | `production-orders` | 1 of 1 | Parts, counts and references of a drawing |
 | Booklet imposition `booklet-imposition` | component | 18 | mapped |  | 0 of 0 | Order pages so a folded sheet reads right |
 | Boss health bar `boss-health-bar` | component | 18 | built | `game-screens` | 1 of 1 | A large bar with name for the main enemy |
@@ -634,8 +634,8 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Card detail view `card-detail-view` | component | 18 | built | `card-decks-and-fantasy-teams` | 1 of 1 | Read one card large |
 | Chess analysis board `chess-analysis-board` | screen | 18 | built | `chess-analysis` | 4 of 4 | Best moves and who is ahead |
 | Chess move list `chess-move-list` | component | 18 | built | `chess-analysis` | 2 of 2 | Moves you can step through |
-| Chord picker `chord-picker` | component | 18 | mapped |  | 0 of 0 | Choose chords that fit |
-| Remove unused items from a file `clean-up-unused-items` | component | 18 | mapped |  | 0 of 2 | Find layers, styles, colours and parts nothing uses, and delete them |
+| Chord picker `chord-picker` | component | 18 | built | `beat-and-song-makers` | 1 of 1 | Choose chords that fit |
+| Remove unused items from a file `clean-up-unused-items` | component | 18 | built | `linked-project-files` | 1 of 2 | Find layers, styles, colours and parts nothing uses, and delete them |
 | Clipping warning `clipping-warning` | component | 18 | built | `image-editors` | 1 of 1 | Marks parts that are too dark or too bright |
 | Codex `codex` | screen | 18 | reviewed | `list-and-detail-on-console` | 0 of 3 | Things found and read about |
 | Colour mixer pad `colour-mixer-pad` | component | 18 | built | `painting-colours` | 3 of 3 | Blend paints on a pad and pick the mix |
@@ -643,12 +643,12 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Comic panel editor `comic-panel-editor` | component | 18 | mapped |  | 0 of 0 | Cut a page into frames and add speech balloons |
 | Compass `compass` | component | 18 | built | `compass-light-and-noise-meters` | 4 of 8 | A dial for direction |
 | Compass strip `compass-strip` | component | 18 | built | `game-maps` | 1 of 1 | Direction and marks in a band across the top |
-| Component inspector `component-inspector` | component | 18 | mapped |  | 0 of 0 | Parts of one thing in a game, each with settings |
+| Component inspector `component-inspector` | component | 18 | built | `level-and-game-editors` | 1 of 1 | Parts of one thing in a game, each with settings |
 | Credits screen `credits-screen` | screen | 18 | built | `article-parts` | 1 of 1 | Who made it |
 | Cross-play switch `cross-play-switch` | component | 18 | mapped |  | 0 of 0 | Play with people on other devices or not |
 | Cross-probe between views `cross-probe-between-views` | component | 18 | built | `electrical-and-plumbing-plans` | 1 of 1 | Pick a thing in one view, it is found in the other |
-| Cue list with go button `cue-list-with-go-button` | component | 18 | mapped |  | 0 of 0 | The next step large and one button to start it |
-| In-game developer console `developer-console` | screen | 18 | mapped |  | 0 of 0 | Type commands and switch tools |
+| Cue list with go button `cue-list-with-go-button` | component | 18 | built | `event-programme-planning` | 1 of 1 | The next step large and one button to start it |
+| In-game developer console `developer-console` | screen | 18 | built | `level-and-game-editors` | 1 of 1 | Type commands and switch tools |
 | Dope sheet `dope-sheet` | component | 18 | built | `hand-drawn-animation` | 2 of 2 | All keys as dots in rows, to shift in time |
 | Drawing guess game `drawing-guess-game` | screen | 18 | built | `guessing-games` | 2 of 2 | One draws, others type |
 | Dual camera daily moment `dual-camera-daily-moment` | component | 18 | mapped |  | 0 of 0 | Front and back camera at a random time |
@@ -657,9 +657,9 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Emoji or sticker mixer `emoji-or-sticker-mixer` | component | 18 | mapped |  | 0 of 0 | Join parts into a new face |
 | Exploded view `exploded-view` | component | 18 | built | `model-and-plan-viewers` | 1 of 3 | Pull the parts of a model away from each other |
 | Fantasy team picker `fantasy-team-picker` | screen | 18 | built | `card-decks-and-fantasy-teams` | 4 of 4 | Choose players within a budget |
-| Fill a time slot to length `fill-slot-to-length` | component | 18 | mapped |  | 0 of 3 | Fills the rest of a slot with items that fit the time left |
+| Fill a time slot to length `fill-slot-to-length` | component | 18 | built | `broadcast-schedules` | 1 of 4 | Fills the rest of a slot with items that fit the time left |
 | Flat plan `flat-plan` | screen | 18 | mapped |  | 0 of 0 | All pages of an issue on a wall with who and what |
-| Fly or walk navigation `fly-or-walk-navigation` | component | 18 | mapped |  | 0 of 0 | Move through a space with keys and mouse |
+| Fly or walk navigation `fly-or-walk-navigation` | component | 18 | built | `3d-editors` | 1 of 1 | Move through a space with keys and mouse |
 | Foreground and background swatch `foreground-and-background-swatch` | component | 18 | built | `painting-colours` | 1 of 1 | Two overlapping colours with a swap arrow |
 | Four-view layout `four-view-layout` | layout | 18 | built | `3d-editors` | 1 of 1 | Top, front, side and free view together |
 | Frame-by-frame timeline `frame-by-frame-timeline` | component | 18 | built | `hand-drawn-animation` | 3 of 3 | Row of drawn frames |
@@ -670,7 +670,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Gamut mask `gamut-mask` | component | 18 | built | `painting-colours` | 1 of 1 | Cover part of the wheel to keep to fewer colours |
 | Add places to photos `geotag-photos` | component | 18 | mapped |  | 0 of 3 | Put photos on the map by a GPS track, by drag or by place name |
 | Glyph editor `glyph-editor` | screen | 18 | mapped |  | 0 of 3 | Draw one letter against its height lines |
-| Gradient map and split toning `gradient-map` | component | 18 | mapped |  | 0 of 3 | Give dark and light parts of a picture their own colours |
+| Gradient map and split toning `gradient-map` | component | 18 | built | `photo-light-and-colour` | 1 of 3 | Give dark and light parts of a picture their own colours |
 | Green screen keyer `green-screen-keyer` | component | 18 | built | `video-effects-and-green-screen` | 3 of 3 | Take out a coloured ground |
 | Guild screen `guild-screen` | screen | 18 | mapped |  | 0 of 0 | Members, chat, goals |
 | Hangman `hangman` | screen | 18 | built | `guessing-games` | 1 of 1 | Guess a word letter by letter |
@@ -678,7 +678,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Hint button with recharge `hint-button-with-recharge` | component | 18 | mapped |  | 0 of 0 | Help that comes back with time |
 | Hit marker `hit-marker` | component | 18 | built | `in-game-alerts` | 1 of 1 | A tick when a shot lands |
 | How to play `how-to-play` | screen | 18 | mapped |  | 0 of 0 | Rules to look up |
-| Hue and saturation curves `hue-and-saturation-curves` | component | 18 | mapped |  | 0 of 2 | Change one range of colours only |
+| Hue and saturation curves `hue-and-saturation-curves` | component | 18 | built | `photo-light-and-colour` | 1 of 2 | Change one range of colours only |
 | In-game chat box `in-game-chat-box` | component | 18 | mapped |  | 0 of 0 | Words between players, by channel |
 | In-game overlay `in-game-overlay` | component | 18 | built | `game-launchers` | 4 of 4 | Friends, web and recording over any game |
 | Insert effects rack `insert-effects-rack` | component | 18 | built | `synths-and-sound-effects` | 1 of 1 | Effects in order, each with on and off |
@@ -693,25 +693,25 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Layered recording `layered-recording` | component | 18 | built | `multitrack-recording` | 2 of 2 | Record over what you already have |
 | Level up banner `level-up-banner` | component | 18 | built | `in-game-alerts` | 2 of 2 | You reached a new level |
 | Light meter by camera `light-meter-by-camera` | component | 18 | built | `compass-light-and-noise-meters` | 3 of 3 | Measures if a spot has enough light |
-| Light settings `light-settings` | component | 18 | mapped |  | 0 of 0 | Kind, power, colour and cone of a lamp |
+| Light settings `light-settings` | component | 18 | built | `3d-editors` | 1 of 1 | Kind, power, colour and cone of a lamp |
 | Loop region `loop-region` | component | 18 | built | `multitrack-recording` | 3 of 3 | A band over time that repeats |
 | Loot window `loot-window` | component | 18 | built | `trading-and-loot-in-games` | 2 of 2 | Take one or all |
 | Set loudness to a target `loudness-normaliser` | component | 18 | built | `sound-levels` | 1 of 4 | Measure a sound file and bring it to the level a service asks for |
 | Low health warning `low-health-warning` | component | 18 | built | `in-game-alerts` | 1 of 1 | The screen edge shows danger |
 | Magnetic timeline `magnetic-timeline` | component | 18 | reviewed | `ripple-storyline-timeline` | 0 of 0 | Clips close up by themselves |
-| Make room between objects `make-room-tool` | component | 18 | mapped |  | 0 of 2 | Pushes everything on one side of a line away by an amount, or pulls it back |
+| Make room between objects `make-room-tool` | component | 18 | built | `canvas-editors` | 1 of 2 | Pushes everything on one side of a line away by an amount, or pulls it back |
 | Manual camera controls `manual-camera-controls` | component | 18 | mapped |  | 0 of 3 | Shutter, light, focus and colour by hand |
 | Map guess game `map-guess-game` | screen | 18 | built | `guessing-games` | 2 of 2 | Where was this picture taken? Set a pin |
-| Map style editor `map-style-editor` | screen | 18 | mapped |  | 0 of 0 | Colours, words and roads of a map |
+| Map style editor `map-style-editor` | screen | 18 | built | `map-making` | 1 of 1 | Colours, words and roads of a map |
 | Match three board `match-three-board` | component | 18 | built | `jigsaw-and-tile-puzzles` | 4 of 4 | Swap, clear and count moves |
 | Material board `material-board` | component | 18 | mapped |  | 0 of 0 | Real materials beside the picture of a room |
-| Measure marquee `measure-marquee` | component | 18 | mapped |  | 0 of 2 | Drag to read the size of things on screen |
+| Measure marquee `measure-marquee` | component | 18 | built | `rulers-and-guides` | 1 of 2 | Drag to read the size of things on screen |
 | Merchant screen `merchant-screen` | screen | 18 | built | `trading-and-loot-in-games` | 3 of 3 | Trade with a figure |
-| Mesh edit modes `mesh-edit-modes` | component | 18 | mapped |  | 0 of 0 | Choose which part of a shape is picked |
+| Mesh edit modes `mesh-edit-modes` | component | 18 | built | `3d-modelling` | 1 of 1 | Choose which part of a shape is picked |
 | Mesh gradient editor `mesh-gradient-editor` | component | 18 | built | `design-value-fields` | 1 of 1 | Points of colour that melt into each other |
 | Model repair check `model-repair-check` | component | 18 | built | `laser-cnc-and-embroidery-jobs` | 1 of 1 | Holes and thin walls found before printing |
-| Modifier stack `modifier-stack` | component | 18 | mapped |  | 0 of 0 | Ordered list of changes that can be altered later |
-| Motion path `motion-path` | component | 18 | mapped |  | 0 of 0 | The line a thing moves along, on the canvas |
+| Modifier stack `modifier-stack` | component | 18 | built | `3d-modelling` | 1 of 1 | Ordered list of changes that can be altered later |
+| Motion path `motion-path` | component | 18 | built | `animation-editors` | 1 of 1 | The line a thing moves along, on the canvas |
 | Motion tracking `motion-tracking` | component | 18 | mapped |  | 0 of 0 | Follow a thing so words stick to it |
 | Name entry `name-entry` | component | 18 | reviewed | `daisywheel-text-entry` | 0 of 2 | Type a name with few buttons |
 | Noise reduction preview `noise-reduction-preview` | component | 18 | built | `raw-photo-developing` | 2 of 2 | Full-size window while cleaning grain |
@@ -719,7 +719,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Object counter by photo `object-counter-by-photo` | component | 18 | mapped |  | 0 of 0 | Counts the same things in a picture; correct by tapping |
 | Objective complete banner `objective-complete-banner` | component | 18 | mapped |  | 0 of 0 | Goal done, next goal |
 | Odds table and button `odds-table-and-button` | component | 18 | mapped |  | 0 of 2 | Prices of outcomes that change and lock |
-| On-picture adjustment `on-picture-adjustment` | component | 18 | mapped |  | 0 of 0 | Drag on a spot to change the slider that belongs to it |
+| On-picture adjustment `on-picture-adjustment` | component | 18 | built | `photo-light-and-colour` | 1 of 1 | Drag on a spot to change the slider that belongs to it |
 | Overlay and alert editor for streams `overlay-and-alert-editor-for-streams` | component | 18 | mapped |  | 0 of 0 | Place chat and thank-you messages over the picture |
 | Palette editor for indexed colour `palette-editor-for-indexed-colour` | component | 18 | built | `limited-colour-palettes` | 3 of 3 | A fixed list of colours the picture may use |
 | Panorama stitching `panorama-stitching` | component | 18 | built | `merge-photos` | 2 of 2 | Join shots into a wide one |
@@ -742,7 +742,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Quick chat `quick-chat` | component | 18 | built | `team-play-in-games` | 3 of 4 | Ready phrases while playing |
 | Raw photo developing `raw-photo-developing` | screen | 18 | built | `raw-photo-developing` | 1 of 1 | Edit full camera data with profile and noise settings |
 | Reading speed warning `reading-speed-warning` | component | 18 | mapped |  | 0 of 0 | Marks captions too fast or too long to read |
-| Render window `render-window` | component | 18 | mapped |  | 0 of 0 | The finished picture forms bit by bit with time left |
+| Render window `render-window` | component | 18 | built | `3d-editors` | 1 of 1 | The finished picture forms bit by bit with time left |
 | Replay viewer `replay-viewer` | screen | 18 | built | `game-replays-and-spectating` | 3 of 3 | Watch a game again with a time bar |
 | Resource bar `resource-bar` | component | 18 | mapped |  | 0 of 0 | What you own and how fast it grows |
 | Sampler editor `sampler-editor` | component | 18 | built | `spinning-loop-reels` | 0 of 0 | Spread recordings over keys |
@@ -753,15 +753,15 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Setlist and stage prompt `setlist-and-stage-prompt` | component | 18 | built | `setlists-and-stage-plots` | 4 of 4 | Songs in order with big words |
 | Sliding tile puzzle `sliding-tile-puzzle` | component | 18 | mapped |  | 0 of 0 | Slide to put in order |
 | Snow report and piste status `snow-report-and-piste-status` | page | 18 | built | `snow-surf-and-sun-forecasts` | 2 of 2 | Snow depth, new snow, open lifts and slopes |
-| Song sections lane `song-sections-lane` | component | 18 | mapped |  | 0 of 0 | Coloured blocks for verse and chorus |
+| Song sections lane `song-sections-lane` | component | 18 | built | `beat-and-song-makers` | 1 of 1 | Coloured blocks for verse and chorus |
 | Source and program monitors `source-and-program-monitors` | layout | 18 | built | `film-timeline-editing` | 1 of 1 | Raw clip on one side, the edit on the other |
 | Species sightings map `species-sightings-map` | page | 18 | mapped |  | 0 of 0 | Where animals or plants were seen or move |
 | Spectator view `spectator-view` | screen | 18 | built | `game-replays-and-spectating` | 2 of 2 | Watch others play |
 | Spectrum analyser `spectrum-analyser` | component | 18 | built | `sound-spectrum-views` | 2 of 2 | Live curve from low to high |
 | Spot colour library `spot-colour-library` | component | 18 | built | `limited-colour-palettes` | 3 of 3 | Search printed ink codes |
 | Spot the difference `spot-the-difference` | screen | 18 | mapped |  | 0 of 0 | Two pictures, press what is not the same |
-| Spring settings `spring-settings` | component | 18 | mapped |  | 0 of 0 | Set a bouncy movement by feel |
-| Stabilise footage control `stabilise-footage-control` | component | 18 | mapped |  | 0 of 0 | Steady a shaky shot, seeing what is cropped |
+| Spring settings `spring-settings` | component | 18 | built | `animation-editors` | 1 of 1 | Set a bouncy movement by feel |
+| Stabilise footage control `stabilise-footage-control` | component | 18 | built | `clip-speed-and-transitions` | 1 of 1 | Steady a shaky shot, seeing what is cropped |
 | Stage plot `stage-plot` | component | 18 | built | `setlists-and-stage-plots` | 2 of 2 | Where people, amps and microphones stand |
 | Stress result view `stress-result-view` | component | 18 | built | `3d-view-modes` | 2 of 2 | A model coloured by strain with a scale |
 | Sun position and golden hour `sun-position-and-golden-hour` | component | 18 | built | `snow-surf-and-sun-forecasts` | 3 of 3 | Where the sun rises and sets |
@@ -772,17 +772,17 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Annotation timeline with layers `tiered-annotation-timeline` | component | 18 | mapped |  | 0 of 2 | Write what is said or done in rows by speaker or subject, each piece tied to a stretch of time |
 | Tile map editor `tile-map-editor` | screen | 18 | built | `level-and-game-editors` | 1 of 1 | Paint ground and walls by layer |
 | Track header `track-header` | component | 18 | built | `film-timeline-editing` | 1 of 1 | Name, mute, lock and height of a track |
-| Trading card scanner `trading-card-scanner` | component | 18 | mapped |  | 0 of 0 | A photo of a card gives its name and price |
+| Trading card scanner `trading-card-scanner` | component | 18 | built | `home-inventory` | 1 of 1 | A photo of a card gives its name and price |
 | Turn status banner `turn-status-banner` | component | 18 | mapped |  | 0 of 0 | Whose turn it is and what must be done |
 | Upgrade and enchant screen `upgrade-and-enchant-screen` | screen | 18 | mapped |  | 0 of 0 | Make a thing better, with cost and odds |
 | Variable width stroke `variable-width-stroke` | component | 18 | mapped |  | 0 of 0 | Pull a line thicker or thinner along its length |
 | Viewport shading switch `viewport-shading-switch` | component | 18 | built | `3d-view-modes` | 2 of 2 | How the space is drawn while working |
 | Virtual copies `virtual-copies` | component | 18 | built | `raw-photo-developing` | 2 of 2 | Several edits of one picture without copying the file |
-| Virtual tour editor `virtual-tour-editor` | screen | 18 | mapped |  | 0 of 0 | Join round photos with arrows |
-| Warp and liquify `warp-and-liquify` | component | 18 | mapped |  | 0 of 0 | Push and bend parts of a picture |
-| Waypoint editor `waypoint-editor` | component | 18 | mapped |  | 0 of 0 | Add named marks to a route |
+| Virtual tour editor `virtual-tour-editor` | screen | 18 | built | `panoramas-and-street-view` | 1 of 1 | Join round photos with arrows |
+| Warp and liquify `warp-and-liquify` | component | 18 | built | `image-editors` | 1 of 1 | Push and bend parts of a picture |
+| Waypoint editor `waypoint-editor` | component | 18 | built | `route-makers` | 1 of 1 | Add named marks to a route |
 | Weapon wheel that slows time `weapon-wheel-that-slows-time` | component | 18 | reviewed | `slow-time-radial-wheel` | 0 of 0 | Hold to slow the game, flick to a slot, release to equip |
-| Dot density map `dot-density-map` | component | 17 | mapped |  | 0 of 2 | One dot per so many |
+| Dot density map `dot-density-map` | component | 17 | built | `data-maps` | 1 of 3 | One dot per so many |
 | Drone flight planner `drone-flight-planner` | screen | 17 | built | `aerial-site-planners` | 2 of 2 | Draw an area; flight lines and height follow |
 | Bracket shooting `exposure-bracketing` | component | 17 | built | `merge-photos` | 1 of 1 | Takes a row of shots at different brightness; you set how many and how far apart |
 | Golf hole map `golf-hole-map` | screen | 17 | reviewed | `green-flag-yardage-drag` | 0 of 0 | Distance to front, middle and back |
@@ -790,7 +790,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Shot chart `shot-chart` | component | 17 | mapped |  | 0 of 3 | Where shots were taken and which went in |
 | Solar roof designer `solar-roof-designer` | screen | 17 | built | `aerial-site-planners` | 1 of 1 | Outline a roof, place panels, see the yield |
 | Spectrogram `spectrogram` | component | 17 | built | `sound-spectrum-views` | 4 of 4 | Sound as colour over time and pitch |
-| Tile grid map `tile-grid-map` | component | 17 | mapped |  | 0 of 4 | One equal tile per region |
+| Tile grid map `tile-grid-map` | component | 17 | built | `data-maps` | 1 of 4 | One equal tile per region |
 | Vertical text `vertical-text` | component | 17 | mapped |  | 0 of 0 | Words set along a side |
 | Channel mixer `channel-mixer` | component | 16 | mapped |  | 0 of 0 | Set how much red, green and blue feed each colour of a photo |
 | Circuit schematic editor `circuit-schematic-editor` | screen | 16 | mapped |  | 0 of 2 | Place symbols and wire them |

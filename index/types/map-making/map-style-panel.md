@@ -3,7 +3,7 @@
 
 Choose one look, kinds, steps or size in a panel. The map and its legend change at once.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-making.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-making.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Map builders, sales and service maps, reports: anybody who has a figure per area and wants a clear map
@@ -84,3 +84,5 @@ The map stays at the top while the settings scroll under it. The legend stands i
 - [Suggested map styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-making/suggested-map-styles.md): Finished maps of your own figures, each under the question it answers. Pick one.
 - [Class break editor with a histogram](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-making/class-break-editor.md): Drag the lines between the steps on a histogram, and the map changes its colours.
 - [Choropleth map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/areas-by-value.md) in Maps and locations: Districts are shaded by a figure, and a ranking beside the map says the same.
+- Alternative to [Attribute table: the rows behind the map](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-making/table-behind-the-map.md): Choose rows and the places light up; choose places and only their rows stay. Correct values right there.
+- Alternative to [Map style editor: roads, water and place names](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-making/basemap-look-editor.md): Set colour, width and zoom of each part of the map, and see it at three zooms side by side.

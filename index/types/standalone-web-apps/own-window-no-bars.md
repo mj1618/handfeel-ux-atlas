@@ -3,7 +3,7 @@
 
 The site opens like a program: only a title bar, with Back, Reload and Copy link in the page.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Mail, orders, tasks, chat: whatever is open all day and has its own navigation
@@ -81,3 +81,4 @@ Fills the screen under the phone’s status bar. The app menu moves into the hea
 - [App window with a slim bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps/slim-bar-window.md): One thin bar with back, reload and the address stands above the app.
 - [App window with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps/tabbed-app-window.md): The list stays in the first tab; every record you open gets a tab of its own.
 - [Install button and browser prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings/browser-install-prompt.md) in App pages and install prompts: Your own Install button, or the sign in the address bar, opens the browser's small dialog.
+- Alternative to [Web app card on the widget board](https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps/card-on-the-widget-board.md): A small card of your app on the system’s widget board. Three sizes, one question, one press into the app.

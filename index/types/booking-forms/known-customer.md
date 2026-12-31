@@ -3,7 +3,7 @@
 
 Everything is filled in already; read it, change a line if you must, confirm in one press.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Signed-in customers, app users, and people who come from a personal link in a message.

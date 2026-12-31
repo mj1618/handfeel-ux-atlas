@@ -3,7 +3,7 @@
 
 A score from 0 to 100 on the order, and how many points each reason adds or takes.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fraud-reviews.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fraud-reviews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The order page of a shop admin, where a risky order turns up now and then.

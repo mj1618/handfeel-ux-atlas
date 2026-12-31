@@ -3,7 +3,7 @@
 
 The answer is one sentence and a live table you can filter, sort and act on.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
 Rebuild it with the product's own components. 
 
 - Best for: Assistants inside a product: orders, invoices, tickets, stock, bookings

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Still there check: stops unless you answer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, dl, dd, ul, ol, figure { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+.stage { max-width: 1000px; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: minmax(0, 1fr) 272px; gap: 40px; align-items: start; } .stage > * { min-width: 0; } h1 { font-size: var(--fs-20); line-height: 28px; font-weight: 600; }
+.live { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .live ul { list-style: none; padding: 12px 24px; height: 152px; overflow: hidden; display: grid; align-content: end; } .live li { display: flex; gap: 16px; justify-content: space-between; padding: 8px 0; color: var(--text-muted); } .live li b { font-weight: 400; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .live li:last-child { color: var(--text); }
+.bar { border-top: 1px solid var(--line-press); padding: 20px 24px; background: var(--bg); display: grid; gap: 16px; } .row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 20px; align-items: center; } .row h2 { font-size: var(--fs-20); line-height: 28px; font-weight: 600; } .row.is-calm h2 { font-size: var(--fs-16); line-height: 24px; } .row p { color: var(--text-muted); }
+.ring { width: 72px; height: 72px; position: relative; display: grid; place-items: center; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; } .ring svg { position: absolute; inset: 0; transform: rotate(-90deg); } .ring circle { fill: none; stroke-width: 5; stroke: var(--line); } .ring circle + circle { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 207; transition: stroke-dashoffset 1s linear; } .is-late .ring circle + circle { stroke: var(--warn); } .is-late .ring { color: var(--warn); }
+.ic { width: 24px; height: 24px; display: grid; place-items: center; } .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; } .opt label { font-size: var(--fs-13); }
+.ph { display: grid; gap: 10px; } .ph > p { font-size: var(--fs-13); font-weight: 500; } .phone { border: 1px solid var(--line-press); border-radius: 32px; padding: 28px 12px 20px; min-height: 340px; background: var(--surface-2); display: grid; align-content: start; gap: 24px; } .phone time { text-align: center; font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .note { background: var(--surface-float); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: grid; gap: 10px; box-shadow: var(--shadow); } .note small { color: var(--text-muted); font-size: 12px; display: flex; justify-content: space-between; } .note .btns .ui-btn { flex: 1; }
+@media (max-width: 860px) { .stage { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 32px; } .phone { max-width: 320px; min-height: 0; } } @media (max-width: 480px) { .live ul { padding: 8px 16px; } .bar { padding: 16px; } .bar .btns .ui-btn { flex: 1; } .row { gap: 4px 14px; } .row h2 { font-size: 18px; line-height: 24px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section aria-labelledby="t"><h1 class="ui-sr" id="t">Update prices from the supplier list</h1>
+    <div class="live"><ul id="feed" aria-label="Last prices changed"></ul><div class="bar" id="bar" role="group" aria-label="Controls of the price update"><div class="row" id="row"><div id="pic"></div><div><h2 id="h"></h2><p id="p"></p></div></div><div class="btns" id="btns"></div><progress class="ui-progress" id="prog" max="120" aria-label="Prices changed"></progress></div></div>
+    <div class="opt"><label for="ev">Ask if I am still there</label><span class="ui-select ui-select--sm"><select id="ev"><option value="10">Every 10 minutes</option><option value="30" selected>Every 30 minutes</option><option value="60">Every hour</option></select></span></div>
+  </section>
+  <section class="ph" aria-label="The same question on your phone"><p>On your phone at the same time</p><div class="phone"><time id="clock">10:41</time><div class="note" id="note"><small><span>Price update</span><span id="nt">now</span></small><div class="ui-stack ui-stack--sm" style="gap:2px"><b id="nh"></b><span id="np"></span></div><div class="btns" id="nb"></div></div></div></section>
+</main>
+<script>
+const $ = id => document.getElementById(id), { icon } = ui, put = (el, t) => { if (el.textContent !== t) el.textContent = t; }, WAIT = 60, NEXT = 20;
+const GOODS = [['Stoneware bowl, 24 cm', 21, 23.5], ['Olive wood board, large', 54, 58], ['Linen napkins, set of 4', 32, 34], ['Glass jug, 1.2 litres', 28.5, 29.9], ['Enamel roasting dish', 46, 49], ['Salad servers, acacia', 24, 26], ['Cast iron pan, 26 cm', 89, 95], ['Tea towels, set of 3', 19.5, 21], ['Serving platter, oval, speckled white glaze', 62, 66.5], ['Water glasses, set of 6', 36, 38]];
+let kind, n, left, until, by;
+const feed = () => $('feed').innerHTML = [n - 3, n - 2, n - 1].filter(i => i >= 0).map(i => GOODS[i % 10]).map(g => `<li><b>${g[0]}</b><span class="ui-num">${ui.money(g[1])} to ${ui.money(g[2])}</span></li>`).join('');
+const every = () => +$('ev').value, clock = () => 641 + Math.floor((n - 64) / 6), hm = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+const B = (act, words, more = '', ic = '') => `<button class="ui-btn ${more}" type="button" data-act="${act}">${ic ? icon(ic, 'sm') : ''}${words}</button>`;
+function tick() { /* what changes every second; the buttons stay as they are */
+  $('prog').value = n; const late = kind === 'ask' && left <= 15; $('row').classList.toggle('is-late', late); put($('clock'), hm(clock()));
+  if (kind === 'ask') { put($('sec'), String(left)); $('arc').style.strokeDashoffset = 207 * (1 - left / WAIT); put($('nh'), `Still there? Pauses in ${left} s`); document.title = `(${left}) Are you still there?`; }
+  if (kind === 'run') put($('p'), `${n} of 120. ${by ? by + ' ' : ''}Next question at ${hm(clock() + every())}`);
+}
+function go(k, quiet) {
+  const had = $('btns').contains(document.activeElement) || $('nb').contains(document.activeElement); kind = k; $('row').className = 'row' + (k === 'ask' ? '' : ' is-calm'); document.title = 'Still there check: stops unless you answer';
+  $('pic').innerHTML = k === 'ask' ? '<div class="ring" aria-hidden="true"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="33"/><circle cx="36" cy="36" r="33" id="arc"/></svg><span id="sec"></span></div>' : `<span class="ic">${k === 'run' ? '<span class="ui-spinner"></span>' : icon(k === 'done' ? 'check-circle' : 'pause')}</span>`;
+  put($('h'), { ask: 'Are you still there?', run: 'Changing prices', auto: 'Paused, because nobody answered', hand: 'Paused', done: '120 prices changed' }[k]);
+  put($('p'), { ask: 'Without an answer the work pauses. It goes on meanwhile.', run: '', auto: `${n} of 120 changed at ${hm(clock())}. The other ${120 - n} wait, nothing is lost.`, hand: `${n} of 120 changed. Nothing happens until you resume.`, done: 'Finished. No more questions.' }[k]);
+  $('btns').innerHTML = { ask: B('here', 'I am here, go on', 'ui-btn--primary ui-btn--lg') + B('pause', 'Pause now', 'ui-btn--lg'), run: B('pause', 'Pause', '', 'pause'), auto: B('resume', 'Go on from here', 'ui-btn--primary', 'play'), hand: B('resume', 'Resume', 'ui-btn--primary', 'play'), done: '' }[k];
+  $('note').hidden = !['ask', 'auto'].includes(k); put($('nh'), k === 'auto' ? 'Paused, nobody answered' : ''); put($('np'), k === 'auto' ? `${n} of 120 prices changed` : 'Changing prices in Fernhill Home'); $('nb').innerHTML = k === 'auto' ? B('resume', 'Go on') : B('here', 'I am here') + B('pause', 'Pause');
+  tick(); if (!quiet) { ui.say(`${$('h').textContent}. ${k === 'ask' ? `Pauses in ${left} seconds without an answer` : $('p').textContent}`); if (had) $('btns').querySelector('button')?.focus(); if (k !== 'ask') ui.settle($('btns')); ui.settle($('note')); }
+}
+const ACT = { here: from => { by = from ? 'Answered on the phone.' : ''; until = NEXT; go('run'); }, pause: () => go('hand'), resume: () => { by = ''; until = NEXT; go('run'); } };
+document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) ACT[b.dataset.act](!!b.closest('#nb')); }); $('ev').onchange = () => { tick(); ui.say(`Asks every ${every()} minutes`); };
+/* somebody who works on this page is there: the next question moves back */
+for (const t of ['keydown', 'pointerdown']) document.addEventListener(t, e => { if (kind === 'run' && !e.target.closest('[data-act]')) until = NEXT; });
+setInterval(() => { if (document.hidden && kind !== 'ask' || window.hf?.paused || !kind) return; if (!['run', 'ask'].includes(kind)) return;
+  if (left % 2 === 0 || kind === 'run') { n++; feed(); } if (n >= 120) return go('done'); if (kind === 'ask') { left--; if (left <= 0) return go('auto'); if (left === 15) ui.say('15 seconds left'); } else if (--until <= 0 && n < 114) { left = WAIT; return go('ask'); } tick(); }, 1000);
+function load(s) { n = { 'last-seconds': 86, 'nobody-answered': 94, working: 66, 'answered-on-the-phone': 71 }[s] || 64; left = s === 'last-seconds' ? 12 : 42; until = NEXT; by = s === 'answered-on-the-phone' ? 'Answered on the phone.' : ''; feed(); go({ 'nobody-answered': 'auto', working: 'run', 'answered-on-the-phone': 'run', 'paused-by-you': 'hand' }[s] || 'ask', true); }
+document.addEventListener('ui:state', () => load(ui.state));
+</script>
+</body>
+</html>

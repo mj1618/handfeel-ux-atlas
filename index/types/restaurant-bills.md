@@ -4,7 +4,7 @@
 Find the bill of a table, move or join it, take something off, and get it paid at the table.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: open tabs, open checks, bar tabs, transfer table, merge tables, combine checks, move items to another check, void item, comp item, manager approval, manager swipe, void and discount approval, pay at table terminal, handheld pos, split check.
+6 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: open tabs, open checks, bar tabs, transfer table, merge tables, combine checks, move items to another check, void item, comp item, manager approval, manager swipe, void and discount approval, pay at table terminal, handheld pos, split check, start a tab, bar tab with card, open a tab, card pre-authorisation, card on hold, close out a tab, forgotten tabs.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the waiter brings the card machine to the table: **Tableside pay handheld** (`tableside-pay-handheld`). Bill, split, tip and card are one path, and the next guest starts where the last one ended.
 - If guests change tables or two groups sit together: **Transfer or merge tables** (`transfer-or-merge-tables`). A press on the plan says which tables are free and what a merged bill would come to.
 - If only a drink or a dish belongs on another bill: **Transfer items to another bill** (`transfer-items`). Both bills stand side by side, so both new sums are seen before anything moves.
+- If guests at the bar order round by round and pay when they leave: **Bar tab with a card held** (`tab-with-a-card-held`). The card is read once and gives the name, and a tab nobody closed can still be charged.
 
 ## Compare
 
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Open bills list (open tabs) | Who still has to pay? | Tables waiting to pay | Take payment | Card or cash | Good, list then bill |
 | Void and comp with reason | What comes off, and why? | The ticked item | Void $38.00 | Reason, then manager code | Good, one step at a time |
 | Tableside pay handheld | What do you pay? | The sum | Pay $262.00 | Split, tip, card | Made for it |
+| Bar tab with a card held | Who pays for this round? | The open tab and drinks | Close tab | Card held first, charged last | Good, drinks then lines |
 | Transfer or merge tables | Where do they sit now? | The table that moves | A free table | Merging asks, moving does not | Good, two columns |
 | Transfer items to another bill | Whose drink is this? | Two sums side by side | Move $65.00 | Nothing moves until you confirm | Works, one bill at a time |
 
@@ -42,12 +44,17 @@ Tick an item, say void or comp and why. A manager types a code or approves on th
 The waiter hands over a small terminal: bill, split, tip, card, receipt, then the next guest. Best for: Restaurants with table service, above all where cards are not carried away. Avoid when: Guests order and pay at a counter.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills/tableside-pay-handheld.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/restaurant-bills/previews/tableside-pay-handheld.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/restaurant-bills/previews/tableside-pay-handheld-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/restaurant-bills/tableside-pay-handheld.html)
 
-### 4. Transfer or merge tables (`transfer-or-merge-tables`)
+### 4. Bar tab with a card held (`tab-with-a-card-held`)
+
+Read the card once: it names the tab and holds $50. Add rounds, then charge it at the end. Best for: Bars, clubs, hotel lounges and events, where people order several times and stand up to leave. Avoid when: People order once, or sit at tables with a waiter. Then pay at once or keep a bill per table.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills/tab-with-a-card-held.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/restaurant-bills/previews/tab-with-a-card-held.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/restaurant-bills/previews/tab-with-a-card-held-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/restaurant-bills/tab-with-a-card-held.html)
+
+### 5. Transfer or merge tables (`transfer-or-merge-tables`)
 
 Press the table that moves, then a free one to move or a taken one to merge both bills. Best for: Houses with a floor plan, where guests change seats or push tables together. Avoid when: There are no fixed tables. Then a list with Move to is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills/transfer-or-merge-tables.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/restaurant-bills/previews/transfer-or-merge-tables.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/restaurant-bills/previews/transfer-or-merge-tables-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/restaurant-bills/transfer-or-merge-tables.html)
 
-### 5. Transfer items to another bill (`transfer-items`)
+### 6. Transfer items to another bill (`transfer-items`)
 
 Two bills side by side: an arrow moves one item across, and both sums follow. Best for: A drink on the wrong bill, or one guest who joins another table. Avoid when: The whole table moves, or guests want to split one bill while paying.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills/transfer-items.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/restaurant-bills/previews/transfer-items.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/restaurant-bills/previews/transfer-items-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/restaurant-bills/transfer-items.html)
@@ -63,9 +70,10 @@ Two bills side by side: an arrow moves one item across, and both sums follow. Be
 - A tip screen where No tip is small, grey or missing.
 - Rounding a split so that the parts do not add up. The last guest pays what is left.
 - Asking the waiter to type the number of the other bill.
+- A hold that stays at $50 while the tab grows to $200. Only what is held is sure to be paid.
 
 ## Often used with it
 
-[Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md), [Clinic and restaurant dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/daily-operations-dashboards.md), [Till and table service](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md), [Till, printer and card reader setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup.md), [Dish costs and allergens](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Restaurant orders by seat and course](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-orders-and-courses.md)
+[Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md), [Clinic and restaurant dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/daily-operations-dashboards.md), [Till and table service](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md), [Till, printer and card reader setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup.md), [Dish costs and allergens](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Paying in person with a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/paying-in-person.md), [Restaurant orders by seat and course](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-orders-and-courses.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=restaurant-bills. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills.json

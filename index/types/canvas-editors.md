@@ -4,7 +4,7 @@
 Let people place, draw and arrange things freely on a surface, alone or together, and find their way around it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-14 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: whiteboard, canvas editor, infinite canvas, artboard, design editor, drawing canvas, sketch pad, sticky notes, layers panel, layer list, smart guides, alignment guides, snapping, minimap, zoom and pan, retro board, brainstorming board, graphic editor, poster maker, grid settings, grids and guides, layout grid, pixel grid, isometric grid, dot grid, snap to grid, pinboard, bulletin board, tile board, mood board, sticky wall, corkboard, link board, underlay, plan as background, trace over a map, PDF underlay, floor plan tracing, background plan, wireframe view, outline mode, pixel preview, x-ray view, hidden objects, who made this, author colours, attribution, show authors, contributions by person, layer comps, layer compositions, saved visibility sets, layer states, design versions, compositions, variants of a poster, stamps, emoji stamps, reactions on canvas, dot voting, dot votes, stickers.
+15 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: whiteboard, canvas editor, infinite canvas, artboard, design editor, drawing canvas, sketch pad, sticky notes, layers panel, layer list, smart guides, alignment guides, snapping, minimap, zoom and pan, retro board, brainstorming board, graphic editor, poster maker, grid settings, grids and guides, layout grid, pixel grid, isometric grid, dot grid, snap to grid, pinboard, bulletin board, tile board, mood board, sticky wall, corkboard, link board, underlay, plan as background, trace over a map, PDF underlay, floor plan tracing, background plan, wireframe view, outline mode, pixel preview, x-ray view, hidden objects, who made this, author colours, attribution, show authors, contributions by person, layer comps, layer compositions, saved visibility sets, layer states, design versions, compositions, variants of a poster, stamps, emoji stamps, reactions on canvas, dot voting, dot votes, stickers, space tool, insert space, make space, spread objects, push objects apart, insert space on canvas, close gaps.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -23,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several people made a board and somebody asks who added what: **Who drew what** (`who-drew-what`). One press on a name leaves only their parts strong, and each part tells its own story.
 - If one design goes out in several versions that differ in what shows and where: **Saved layer versions (layer comps)** (`named-layer-sets`). The versions live in one file, so a corrected word is right in all of them. Not tested yet.
 - If others should answer quickly on the parts of a board, now or later: **Stamps and reactions on the board** (`stamps-on-the-board`). A mark says agree or question in two presses, and the list shows what got the most. Not tested yet.
+- If something has to go between things that are already in place: **Make room between things** (`make-room-between-things`). One drag moves all that lies beyond, with its lines. Not tested yet.
 
 ## Compare
 
@@ -42,6 +43,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Outline view | On any canvas | Nothing: it shows | Next hidden part | O switches, Tab goes on | Good | Low to medium |
 | Saved layer versions (layer comps) | One design, several versions | Nothing: it keeps what shows | List of versions | Good, [ and ] | Good, strip under the design | Medium |
 | Who drew what | On any shared canvas | Nothing: it tells who | List of a person’s parts | Everything | Good, list under the canvas | Medium |
+| Make room between things | On any canvas | Nothing: it moves | Not its job | Everything, amount as a number | Good | Medium |
 
 ## Options
 
@@ -115,6 +117,11 @@ Keep several versions of one design by name: which layers show, and where they s
 New idea, not seen in a product yet. Press a name, and only what that person added stays strong. Press a part to see who made and changed it. Best for: Boards that a group filled over days: asking back, giving credit, or going through one person’s ideas. Avoid when: Votes or ideas should be judged without names, or everybody works on it at the same moment.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/who-drew-what.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/who-drew-what.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/who-drew-what-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/who-drew-what.html)
 
+### 15. Make room between things (`make-room-between-things`)
+
+Press between two things and drag: all that lies beyond the line moves away, and its lines go with it. Best for: Flow charts, plans and boards where a step has to go in between. Avoid when: Loose sketches where nothing stands in rows.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/make-room-between-things.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/make-room-between-things.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/make-room-between-things-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/make-room-between-things.html)
+
 ## Pitfalls
 
 - A canvas that only a mouse can use. Tab must go from thing to thing, arrow keys must move it, and arrows need a menu.
@@ -129,6 +136,7 @@ New idea, not seen in a product yet. Press a name, and only what that person add
 - Things that hang over the edge of a page and are cut off without a word.
 - A hidden or locked layer that nobody can find again.
 - Pictures of the canvas for screen readers with no text. Give the content as a list in reading order.
+- Moving a whole half of the board and saying nothing about the parts that are out of sight.
 
 ## Often used with it
 

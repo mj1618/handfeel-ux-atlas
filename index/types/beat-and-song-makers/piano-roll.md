@@ -3,7 +3,7 @@
 
 Notes as bars: higher is higher, longer is longer. Bars below show how hard each is played.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tunes, chords and bass lines, and putting right what was played in.

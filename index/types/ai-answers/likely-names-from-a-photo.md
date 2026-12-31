@@ -3,7 +3,7 @@
 
 A photo gives two or three likely names with pictures to compare, and a question that narrows them.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Finding a product, spare part, plant, bird or coin when nobody knows its name

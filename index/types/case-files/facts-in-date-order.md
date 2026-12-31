@@ -3,7 +3,7 @@
 
 One fact per row: its date, the page that proves it, and whether the other side agrees.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lawyers, investigators, insurers and complaint teams who must prove what happened
@@ -84,3 +84,6 @@ Each row becomes a block: date, fact, then proof and the other side next to each
 - [Basic vertical timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
 - [Case page with summary, tabs and timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/case-page-with-timeline.md): The next date and its button on top, facts at the side, tabs with timeline, papers and people.
 - [Evidence from both sides](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty/evidence-from-both-sides.md) in Complaints, disputes and warranty cases: One question at a time, with the buyer’s proof left and the seller’s right.
+- Alternative to [Court deadline calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/all-dates-from-one-day.md): Set the day something happened; every date that follows is counted, each with its rule.
+- Alternative to [Who is who in a case](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/who-is-who-in-the-case.md): Our side, their side and neither, as a list or a map, with a lock on whom you may not call.
+- Alternative to [Court docket: numbered list of filings](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/numbered-court-register.md): Every paper has its number for good, and shows what it answers and what answered it.

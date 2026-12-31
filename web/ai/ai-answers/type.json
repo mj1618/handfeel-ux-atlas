@@ -3,7 +3,7 @@
   "name": "AI answers and sources",
   "section": "ai",
   "job": "Get an answer from an AI, see how far to trust it, and use it.",
-  "summary": "Ten forms of an answer, and five parts around it: waiting line, reasoning, next questions, feedback, AI label.",
+  "summary": "Eleven forms of an answer, and five parts around it: waiting line, reasoning, next questions, feedback, AI label.",
   "usefulness": 68,
   "aka": [
     "AI chat",
@@ -71,7 +71,13 @@
     "visual search",
     "plant identifier",
     "what is this photo",
-    "image recognition"
+    "image recognition",
+    "mind map answer",
+    "answer as a diagram",
+    "answer map",
+    "concept map",
+    "graph beside answer",
+    "node-link diagram"
   ],
   "tags": [
     "ai",
@@ -159,6 +165,11 @@
       "if": "Somebody has a photo of a thing and does not know what it is called",
       "use": "likely-names-from-a-photo",
       "because": "Pictures are compared faster than words, and one question settles things that look alike."
+    },
+    {
+      "if": "The answer has several causes or topics, and people want to go into one of them",
+      "use": "answer-as-a-map",
+      "because": "All points are seen at once, and each question stays where it was asked."
     }
   ],
   "compare": {
@@ -290,6 +301,14 @@
         "It asks you, to narrow down",
         "Very good, camera at hand",
         "High: pictures of everything"
+      ],
+      "answer-as-a-map": [
+        "Linked boxes with short points",
+        "A line under each says from what",
+        "Open a box, switch to text",
+        "Hangs on the box you asked",
+        "Good, a list with steps",
+        "Medium: short points, good layout"
       ]
     }
   },
@@ -303,7 +322,7 @@
     "Waiting line: a light over the words (used here), three dots or a small spinner before them",
     "Label as words with a sparkle (used here), only words, or “AI” alone where space is short",
     "More than two answers in columns, for a tool that tests models. For everyday questions two are enough to read",
-    "More than two answers in columns, for a tool that tests models. For everyday questions two are enough to read"
+    "Map from the middle outwards, or from left to right (used here), which leaves room for words"
   ],
   "pitfalls": [
     "Opening with “Great question” or “Based on your data”. The first bold sentence is the answer.",
@@ -326,7 +345,8 @@
     "Code first and the result below it. Most people only want the result.",
     "Leaving the AI’s sentence above a chart that somebody has changed. Write it again from the new figures.",
     "Showing the best match large although it is at 40%. Below a limit, ask instead of guessing.",
-    "A percentage alone. Put a word before it, and say what the guess went by."
+    "A percentage alone. Put a word before it, and say what the guess went by.",
+    "A map of single words that say nothing until each box is opened. Write the point into the box."
   ],
   "usedIn": [
     "ai-assistant-pages",
@@ -343,7 +363,8 @@
     "ratings",
     "versions-suggestions",
     "code-editors",
-    "uploads"
+    "uploads",
+    "diagram-editors"
   ],
   "sources": [
     {
@@ -599,6 +620,22 @@
       "url": "https://apps.apple.com/us/app/id1364271023",
       "publisher": "Apple App Store",
       "howUsed": "Three guesses as small pictures, each with a confidence, opened for more. Basis for likely-names-from-a-photo.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Use Mind Maps in Gemini Notebook",
+      "url": "https://support.google.com/notebooklm/answer/16212283?hl=en",
+      "publisher": "Google",
+      "howUsed": "Branches open and close, and pressing a point asks about it in the chat. Basis for the map and for asking on from a box.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Graphologue: exploring large language model responses with interactive diagrams",
+      "url": "https://arxiv.org/abs/2305.11473",
+      "publisher": "Jiang, Rayan, Dow, Xia (UIST 2023)",
+      "howUsed": "Answers turned into linked boxes while they are written, with questions asked from a box. Basis for drawing it box by box.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -2019,6 +2056,117 @@
         "content",
         "hr",
         "health"
+      ]
+    },
+    {
+      "id": "answer-as-a-map",
+      "name": "Answer drawn as a map of ideas",
+      "usefulness": 42,
+      "idea": "The points are linked boxes. Press one to read it, or ask on from there.",
+      "bestFor": "Long answers with several causes or topics, where people look at one after the other",
+      "avoidWhen": "The answer is one figure or a short text, or has to be read out or sent by email.",
+      "tradeoffs": {
+        "gains": [
+          "The whole answer fits in one look",
+          "Nobody reads parts they do not need",
+          "A question hangs where it belongs, not at the end of a chat"
+        ],
+        "costs": [
+          "Fine points and order get lost between boxes",
+          "Takes more room than text, and needs a second form for small screens"
+        ]
+      },
+      "seenIn": [
+        "Gemini Notebook (earlier NotebookLM), mind maps",
+        "Graphologue, a research system"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The question",
+          "The answer in one sentence, always as text",
+          "Switch: Map or Text",
+          "The map from left to right: subject, main points, what belongs to them. Numbers stand in the boxes",
+          "Beside it the open box: heading with its count, two or three sentences, what it is based on",
+          "Up to two next questions, and a field to ask about this box"
+        ],
+        "flow": [
+          "The sentence comes first, then the boxes grow one by one, main points before details",
+          "Press a box: it is marked, the line back to the subject is drawn strong, and its text opens beside the map",
+          "Press a question or type one: a box “Looking” hangs on this box at once, then turns into the answer in two to five words",
+          "The new box has a dashed edge, because you asked for it",
+          "Press Text: the same content as a list, with your questions in it"
+        ],
+        "behaviour": [
+          "At most seven main points, sorted by number, with “No reason given” last",
+          "A box holds up to five words and one number, never a sentence",
+          "Four levels at most. A question from the last level hangs beside its box",
+          "Asking moves no other box out of its column",
+          "An answer with one point is not drawn: “One figure needs no map”",
+          "When it does not know, the new box says so and names what was searched"
+        ],
+        "states": [
+          "Default: one box open",
+          "Whole map: nothing open",
+          "Drawing: boxes appear one by one",
+          "Asked on: a box of your own",
+          "As text",
+          "Too short: only the sentence"
+        ],
+        "keyboard": [
+          "Arrow right: into the first box of this one",
+          "Arrow left: back",
+          "Up and down: box above or below",
+          "Home, End: first or last box",
+          "Tab: from the box to its questions and the field"
+        ],
+        "phone": "The map becomes a list with steps to the right and a line at the side. The text of a box opens right under it, and a second press closes it.",
+        "a11y": [
+          "Boxes are buttons in nested lists, so a screen reader hears what belongs to what",
+          "The open box is pressed, its text is read out",
+          "Lines are hidden from screen readers",
+          "The text form holds everything the map does"
+        ],
+        "copy": [
+          "A box says the point: “New box since 10 December”, not “Packaging”",
+          "Counts as plain numbers, explained in the first box",
+          "“The likely cause, not a proven one” when it is a guess"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A list with steps, text under the pressed box"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same map, text in a drawer from the right"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Main points first, then “Which one shall I explain?”"
+        }
+      ],
+      "alternatives": [
+        "ai-answers/chat-answer",
+        "ai-answers/follow-up-suggestions",
+        "diagram-editors/mind-map"
+      ],
+      "states": [
+        "default",
+        "whole-map",
+        "drawing",
+        "asked-on",
+        "as-text",
+        "too-short"
+      ],
+      "height": 700,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     },
     {

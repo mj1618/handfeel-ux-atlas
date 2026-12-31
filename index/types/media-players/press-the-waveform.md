@@ -3,7 +3,7 @@
 
 The sound is drawn as a wave. Press anywhere to play from there, and pin notes to a moment.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Recorded calls, interviews and voice notes that people go back into: to find a pause, a loud part or a moment they noted.

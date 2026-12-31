@@ -3,7 +3,7 @@
 
 Select words in an answer and ask about them beside it. The main chat stays as it is.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
 Rebuild it with the product's own components. 
 
 - Best for: Long answers with terms and figures: reports, explanations, contracts, health and learning texts

@@ -3,7 +3,7 @@
 
 One step fills the screen: picture, three lines, and a large button for each piece done.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A tablet at the workbench, new staff and work with many steps.
@@ -70,6 +70,8 @@ Small drawing on top, lines below, count and large button near the thumb. Only t
 - tablet: Made for it: fixed at the bench in landscape.
 - phone: The same steps, drawing on top.
 - watch: One more done with a press, and the count.
+- Equivalent to [Engineering change order](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/change-to-a-part.md): Old and new part side by side, the orders it hits, what is left over, who agrees and from when.
+- Equivalent to [Cut list with least waste (cutting layout)](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/cut-list-with-least-waste.md): Type sizes and pieces; see every sheet drawn with its parts, its cuts in order and the waste.
 
 ## Also consider
 
@@ -77,5 +79,3 @@ Small drawing on top, lines below, count and large button near the thumb. Only t
 - [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md): Go through the same checks on the spot, record what is wrong with proof, and get it put right.
 - [Production order](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/production-order-page.md): One batch on a page: how many are made, which parts are missing, what to do next.
 - Alternative to [Kitchen prep list by station](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/what-to-prepare-by-station.md): For each station: needed less what is there gives how much to prepare. Cooks tick it off.
-- Alternative to [Temperature and time steps (ramp and hold)](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/temperature-and-time-steps.md): Set each step in a table or drag it on the curve; both always show the same program.
-- Alternative to [Scan in at the station](https://mj1618.github.io/handfeel-ux-atlas/index/types/workshop-job-tickets/scan-in-at-the-station.md) in Workshop job tickets: Scan the ticket and see only your step. Check, count, sign, and it says where it goes.

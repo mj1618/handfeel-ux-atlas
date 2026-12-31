@@ -3,7 +3,7 @@
 
 Shows the next turn, warns when you leave the route, and leads you back the way you came.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Walks, runs and rides outdoors, on the planned route.
@@ -79,3 +79,4 @@ Made for the phone: banner on top, figures and one wide button at the thumb. No 
 
 - [Live run screen with a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/live-run-map.md) in Start, follow and finish a workout: The map follows you and shows the next turn. Pace, distance and time sit in a sheet below.
 - [Activity replay](https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers/activity-replay.md): Plays a recorded track on the map with pace and height, from above or as a flyover.
+- Alternative to [Named points along the route (waypoints)](https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers/named-points-on-the-way.md): Mark water, a danger or a turn on the route. Each has a sign, a name and its distance, and calls you.

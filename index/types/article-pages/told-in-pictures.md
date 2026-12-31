@@ -3,7 +3,7 @@
 
 Six numbered facts, each with a drawing, a large figure and one sentence. Save it as a picture.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Results, yearly figures, surveys and explanations that people share in slides, chats and posts
@@ -81,7 +81,8 @@ One column, one fact under the other, the drawing as wide as the screen. The win
 
 - [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/full-width-visual-story.md): One large picture stays and changes while short texts scroll over it.
 - [Single-column article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/single-column-article.md): Title, picture and text in one centred column, with nothing beside them.
-- [Year in review](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review.md): Look back at your own numbers for a year or a session, and show them to others if you like.
+- [Year in review](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review.md): Look back at your own numbers for a year, a session or any period, and show them to others if you like.
 - [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
 - Alternative to [Love story timeline with photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/wedding-websites/love-story-timeline.md) in Wedding websites for guests: Dated moments with a photo each, down a line from the first meeting to the wedding.
 - Alternative to [Comic in one long strip (webtoon)](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-comic-readers/comic-long-strip.md) in Readers for comics, scripture and short books: Panels run down one long column; you scroll, or let it scroll by itself.
+- Alternative to [Fact check: claim, verdict, proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/claim-then-verdict.md): The claim on top, the verdict in one word, then the proof step by step.

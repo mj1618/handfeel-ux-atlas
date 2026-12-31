@@ -4,7 +4,7 @@
 Let people see what they have earned, and what comes next if they keep going.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: achievements, award, medal, trophy, badge collection, trophy case, gamification, XP, experience points, karma, reputation, trust level, rank, role tag, daily streak, habit chain, streak calendar, personal record, new best, points and badges, leaderboard and achievements, daily goals, daily quests, quests, quest tracker, quest progress, daily challenge, daily check-in, check-in badge, daily reward, missions, goals for today, log-in bonus, daily login reward, daily login calendar, check-in coins, reward chest, claim reward.
+11 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: achievements, award, medal, trophy, badge collection, trophy case, gamification, XP, experience points, karma, reputation, trust level, rank, role tag, daily streak, habit chain, streak calendar, personal record, new best, points and badges, leaderboard and achievements, daily goals, daily quests, quests, quest tracker, quest progress, daily challenge, daily check-in, check-in badge, daily reward, missions, goals for today, log-in bonus, daily login reward, daily login calendar, check-in coins, reward chest, claim reward, league, weekly league, leaderboard, league table, promotion and relegation, promotion zone, league promotion, leaderboard move, battle pass, season pass, reward track, rewards ladder, milestone rewards, free and premium track.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If readers must know at once whose answer to trust: **Role tag beside a name** (`role-tags`). One word beside the name answers it where it is asked.
 - If people come daily and do not know what to do next: **Goals for today (daily quests)** (`small-goals-for-today`). Three small goals name it, and a missed day costs nothing.
 - If a short visit each day should pay off, without a task: **Daily reward calendar (a gift for each day)** (`gift-for-each-day`). People see what every day brings and collect it with one press.
+- If people like to compete, and you have enough of them for groups of 30: **Weekly league (up, stay or down)** (`move-up-or-down-a-league`). A week and a small group give everybody a place within reach. Not tested yet.
+- If you run seasons, and people may pay for more rewards: **Battle pass (reward track, free and paid)** (`reward-track-free-and-paid`). Both rows are open to see, with what paying gives at once. Not tested yet.
 
 ## Compare
 
@@ -32,6 +34,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Goals for today (daily quests) | Two or three different things today | What is left to do today | Nothing, new goals come | High | Busywork for a reward | Medium: goals, midnight, rewards |
 | Weekly goal streak | Enough days a week | How far this week is | Nothing, until Sunday | High | Weaker daily pull | Medium |
 | Daily reward calendar (a gift for each day) | Opening the app each day | Seven gifts, today's marked | Nothing, the gift waits | High | People come only for gifts | Low to medium |
+| Weekly league (up, stay or down) | More points than others this week | Your place and the line | You may slip some places | Very high | Stress, and chasing easy points | High: groups, week ends |
+| Battle pass (reward track, free and paid) | Points over a whole season | Free and paid side by side | Nothing, but less time | High | Paying, then not finishing | High: seasons, rewards, payment |
 
 ## Options
 
@@ -80,6 +84,16 @@ Pick how many days a week; a ring fills up and whole weeks count in a row. Best 
 A row of days shows what each one brings; collect today's gift with one press. Best for: Games, learning, shop and loyalty apps where a short daily visit is worth something to both sides. Avoid when: Coming every day does people no good, or the gift is all they come for.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/gift-for-each-day.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/previews/gift-for-each-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/previews/gift-for-each-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/gift-for-each-day.html)
 
+### 10. Weekly league (up, stay or down) (`move-up-or-down-a-league`)
+
+Thirty people, one week. Lines show who goes up and who goes down, and at the end your row moves. Best for: Learning and fitness apps with many people, where a week is a good stretch and strangers may compete. Avoid when: At work, among friends, or with few people. Being last in front of people you know hurts.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/move-up-or-down-a-league.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/previews/move-up-or-down-a-league.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/previews/move-up-or-down-a-league-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/move-up-or-down-a-league.html)
+
+### 11. Battle pass (reward track, free and paid) (`reward-track-free-and-paid`)
+
+All rewards of a season on one track, free and paid side by side, with what you can collect now. Best for: Games and apps with seasons of one to three months, where a paid extra should be clear before anybody pays. Avoid when: Products for children, or when the paid row would hold what people need. Then sell it plainly.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/reward-track-free-and-paid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/previews/reward-track-free-and-paid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/previews/reward-track-free-and-paid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/reward-track-free-and-paid.html)
+
 ## Pitfalls
 
 - Rewarding what is easy to count instead of what helps: people then open the app, press once and leave.
@@ -94,6 +108,7 @@ A row of days shows what each one brings; collect today's gift with one press. B
 - Changing old rules without a word. Whoever earned a badge keeps it.
 - Goals for today that nobody can reach in a normal day. Three small ones that take ten minutes in all are enough.
 - A row of gifts that starts again at day 1 after one missed day. People who lose it once do not come back for it.
+- Selling a season pass in its last days without saying what can still be reached.
 
 ## Often used with it
 

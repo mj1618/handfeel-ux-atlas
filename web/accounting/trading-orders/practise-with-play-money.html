@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper trading: practise with play money</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, dl, dd, ul, ol, figure { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+.band { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 10px 32px; border-bottom: 1px solid var(--line); background: var(--surface); } .band p { flex: 1 1 220px; min-width: 0; } .is-play .band { background: var(--strong); color: var(--on-strong); border-color: var(--strong); } .is-play .band p span { opacity: 1; } .is-play .frame { box-shadow: inset 4px 0 0 var(--strong), inset -4px 0 0 var(--strong); }
+.band .ui-segment button { white-space: nowrap; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 32px 32px 24px; display: grid; gap: 28px; } .who { display: flex; justify-content: space-between; align-items: end; gap: 8px 16px; flex-wrap: wrap; } .who h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; } .who > div:last-child { text-align: right; } .who b { font-size: var(--fs-24); line-height: 32px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; } .two > * { min-width: 0; } .t { display: grid; gap: 20px; } .wide { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; } .wide button { justify-content: center; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: 600; } .big { font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .acc { display: grid; gap: 16px; } .hold { list-style: none; padding: 0; } .hold li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); } .hold li:last-child { border-bottom: 1px solid var(--line); } .hold li > :last-child { text-align: right; }
+@media (max-width: 860px) { .band { padding: 10px 16px; } .wrap { padding: 20px 16px; } .two { grid-template-columns: minmax(0, 1fr); gap: 36px; } .is-play .frame { box-shadow: inset 3px 0 0 var(--strong), inset -3px 0 0 var(--strong); } }
+@media (max-width: 480px) { .band .ui-segment { width: 100%; display: grid; grid-template-columns: 1fr 1fr; } .band .ui-segment button { justify-content: center; } }
+</style>
+</head>
+<body>
+<div id="root" class="is-play">
+<div class="band"><span class="ui-segment" role="group" aria-label="Account" id="acct"><button type="button" aria-pressed="true" data-value="play">Practice</button><button type="button" aria-pressed="false" data-value="real">Real money</button></span><p id="bt"></p><button class="ui-btn ui-btn--sm" id="over" data-ui-dialog="reset">Start over</button></div>
+<div class="frame"><main class="wrap">
+<header class="who"><div><h1>Harbour Foods</h1><p class="ui-muted" id="sub">HBF. Live price</p></div><div><b class="ui-num" id="px"></b><p class="ui-muted">Up 1.7% today</p></div></header>
+<div class="two">
+  <form class="t" id="form" novalidate>
+    <span class="ui-segment wide" role="group" aria-label="Buy or sell" id="side"><button type="button" aria-pressed="true" data-value="buy">Buy</button><button type="button" aria-pressed="false" data-value="sell">Sell</button></span>
+    <div class="ui-field"><label class="ui-label" for="qty">Shares</label><div class="ui-control"><input class="ui-input ui-input--num" id="qty" inputmode="numeric" autocomplete="off" aria-describedby="qh qe"></div><p class="ui-help" id="qh"></p><p class="ui-error" id="qe" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <dl class="ui-totals" id="sum"></dl>
+    <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go"></button><p class="ui-small ui-muted" id="note"></p>
+  </form>
+  <section class="acc" aria-labelledby="ah"><div><h2 id="ah"></h2><p class="big" id="worth"></p><p class="ui-muted" id="gain"></p></div><ul class="hold" id="hold"></ul></section>
+</div></main></div></div>
+<dialog class="ui-dialog" id="reset"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Start over with practice money</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="How much to start with"><label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="2400"><span class="ui-choice__text"><span>$2,400</span><span class="ui-small ui-muted">What you have in your real account</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="10000" checked><span>$10,000</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="100000"><span>$100,000</span></label></div><p>Your practice shares and orders are cleared. Your real account is not touched.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Start over</button></div></dialog>
+<dialog class="ui-dialog" id="toreal"><div class="ui-dialog__head"><h2 class="ui-dialog__title">From here on it is your own money</h2></div><div class="ui-dialog__body ui-stack"><dl class="ui-dl ui-dl--rows"><div><dt>Your cash</dt><dd class="ui-num">$2,400.00</dd></div><div><dt>Harbour Foods you own</dt><dd>120 shares</dd></div></dl><p>Nothing comes along from practice. Orders are not always filled at once here, and the price can move before they are.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep practising</button><button class="ui-btn" data-ui-close="yes">Use real money</button></div></dialog>
+<dialog class="ui-dialog" id="sure"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="st"></h2></div><div class="ui-dialog__body ui-stack"><dl class="ui-dl ui-dl--rows" id="sl"></dl><p>This order is for real.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Go back</button><button class="ui-btn ui-btn--primary" data-ui-close="yes" id="sy"></button></div></dialog>
+<footer class="ui-muted" style="padding:24px 16px;text-align:center">Example prices, not financial advice.</footer>
+<script>
+const $ = id => document.getElementById(id), FEE = 5, m = n => ui.money(n), N = n => n.toLocaleString('en-AU'), put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+let mode, side, px, A, tick = 0, start;
+const acc = () => A[mode], play = () => mode === 'play', buy = () => side === 'buy', num = v => /^\s*[\d,]+\s*$/.test(v) ? +v.replace(/,/g, '') : NaN;
+const max = () => buy() ? Math.max(0, Math.floor((acc().cash - FEE) / px)) : acc().own, err = (t = '') => { $('qe').hidden = !t; $('qe').lastElementChild.textContent = t; t ? $('qty').setAttribute('aria-invalid', 'true') : $('qty').removeAttribute('aria-invalid'); };
+const problem = () => { const n = num($('qty').value); return !(n > 0) ? 'Write how many shares, such as 40' : n > max() ? (buy() ? `Your ${play() ? 'practice ' : ''}cash is enough for ${N(max())}` : `You have ${N(acc().own)}`) : ''; };
+function draw() {
+  const a = acc(), n = num($('qty').value) || 0, gross = n * px, worth = a.cash + a.own * px + a.other.reduce((t, o) => t + o[2], 0), d = worth - a.start; $('root').classList.toggle('is-play', play()); $('acct').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === mode)); $('over').hidden = !play();
+  const t = play() ? '<b>Invented money.</b> <span>Prices are live, nothing is bought.</span>' : '<b>Your own money.</b> <span>Orders go to the market.</span>'; if ($('bt').innerHTML !== t) $('bt').innerHTML = t;
+  put($('px'), m(px)); put($('qh'), buy() ? `${m(a.cash)} ${play() ? 'practice cash' : 'cash'}, up to ${N(max())} shares` : `You have ${N(a.own)}`);
+  $('sum').innerHTML = `<dt>${N(n)} × ${m(px)}</dt><dd>${m(gross)}</dd><dt>Fee, as with real money</dt><dd>${m(FEE)}</dd><div class="ui-totals__sum"><dt>${play() ? (buy() ? 'Practice money you use' : 'Practice money you get') : buy() ? 'You pay about' : 'You get about'}</dt><dd>${m(n ? Math.max(0, gross + (buy() ? FEE : -FEE)) : 0)}</dd></div>`; if (!play()) $('sum').children[2].textContent = 'Fee';
+  put($('go'), play() ? `Send practice ${side === 'buy' ? 'buy' : 'sell'} order` : 'Review real order'); put($('note'), play() ? 'Practice orders are filled at once. Real ones can wait, or get a worse price.' : 'You see the order once more before it is sent.');
+  put($('ah'), play() ? 'Your practice account' : 'Your account'); put($('worth'), m(worth)); put($('gain'), !play() ? 'Cash and shares' : Math.abs(d) < .005 ? `Started today with ${m(a.start)}` : `${m(Math.abs(d))} ${d > 0 ? 'more' : 'less'} than the ${m(a.start)} you started with`);
+  $('hold').innerHTML = [['Cash', '', a.cash], ...(a.own ? [['Harbour Foods', `${N(a.own)} shares`, a.own * px]] : []), ...a.other].map(([x, y, z]) => `<li><span class="ui-two"><span>${x}</span>${y ? `<small>${y}</small>` : ''}</span><span class="ui-num">${m(z)}</span></li>`).join('');
+}
+function fill(n) { if (play()) return done(n, A.play, buy(), px); const b = buy(), p = px; $('qty').value = ''; draw(); ui.settle($('go')); ui.toast('Order sent. Not filled yet'); $('qty').focus(); setTimeout(() => done(n, A.real, b, Math.round((p + (b ? .02 : -.02)) * 100) / 100, true), 1800); }
+function done(n, a, b, at, real) { const k = b ? 1 : -1; a.cash -= k * n * at + FEE; a.own += k * n; if (!real) { $('qty').value = ''; err(); ui.settle($('go')); $('qty').focus(); } draw(); ui.toast(`${real ? 'Real money: ' : 'Practice: '}${b ? 'bought' : 'sold'} ${N(n)} at ${m(at)}`, { kind: 'good' }); }
+function sure() { const n = num($('qty').value); $('st').textContent = `${buy() ? 'Buy' : 'Sell'} ${N(n)} shares with real money?`.replace('Sell ' + N(n) + ' shares with real money', `Sell ${N(n)} of your shares`); $('sl').innerHTML = `<div><dt>${buy() ? 'Taken from your cash, about' : 'Paid to you, about'}</dt><dd class="ui-num"><b>${m(n * px + (buy() ? FEE : -FEE))}</b></dd></div><div><dt>${buy() ? 'Cash after it' : 'Shares after it'}</dt><dd class="ui-num">${buy() ? m(acc().cash - n * px - FEE) : N(acc().own - n)}</dd></div>`; $('sy').textContent = buy() ? 'Buy with real money' : 'Sell real shares'; ui.open('sure', $('go')); }
+$('form').onsubmit = e => { e.preventDefault(); const p = problem(); err(p); if (p) return $('qty').focus(); play() ? fill(num($('qty').value)) : sure(); };
+$('acct').addEventListener('ui:change', e => { if (e.detail.value === mode) return; if (e.detail.value === 'real') { draw(); ui.open('toreal', $('acct').firstElementChild); } else { mode = 'play'; $('qty').value = ''; err(); draw(); ui.say('Practice account. Invented money'); } });
+$('toreal').addEventListener('close', () => { if ($('toreal').returnValue === 'yes') { mode = 'real'; side = 'buy'; seg(); $('qty').value = ''; err(); draw(); ui.settle($('form')); ui.say('Real account'); $('acct').lastElementChild.focus(); } else draw(); $('toreal').returnValue = ''; });
+$('sure').addEventListener('close', () => { if ($('sure').returnValue === 'yes') fill(num($('qty').value)); $('sure').returnValue = ''; });
+$('reset').addEventListener('close', () => { if ($('reset').returnValue === 'yes') { const n = +document.querySelector('[name=a]:checked').value, old = A.play; A.play = { cash: n, own: 0, other: [], start: n }; $('qty').value = ''; err(); draw(); ui.toast(`Started over with ${m(n)}`, { action: 'Undo', onAction() { A.play = old; draw(); } }); } $('reset').returnValue = ''; });
+const seg = () => $('side').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === side)); $('side').addEventListener('ui:change', e => { side = e.detail.value; err(); draw(); }); $('qty').oninput = () => { err(); draw(); };
+setInterval(() => { if (!A || document.hidden || window.hf?.paused || $('sure').open) return; tick++; px = Math.round((24.8 + [.01, .02, .01, 0, -.01, 0, .01, .03][tick % 8]) * 100) / 100; draw(); }, 2500);
+function load(s) {
+  px = 24.8; side = 'buy'; seg(); err(); mode = s === 'real-account' || s === 'real-order' ? 'real' : 'play'; const first = s === 'first-day'; A = { play: first ? { cash: 1e4, own: 0, other: [], start: 1e4 } : { cash: 4210, own: 150, other: [['Northgate Energy', '80 shares', 2476]], start: 1e4 }, real: { cash: 2400, own: 120, other: [], start: 0 } }; $('qty').value = mode === 'real' && s !== 'real-order' ? '' : '40'; draw();
+  const later = f => document.readyState === 'complete' ? f() : addEventListener('load', () => setTimeout(f)); if (s === 'start-over') later(() => ui.open('reset', $('over'))); if (s === 'before-real-money') later(() => ui.open('toreal', $('acct').firstElementChild)); if (s === 'real-order') later(sure);
+}
+document.addEventListener('ui:state', () => load(ui.state));
+</script>
+</body>
+</html>

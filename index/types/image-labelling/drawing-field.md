@@ -80,3 +80,4 @@ Fields one under the other, over the full width less a margin for scrolling. Sen
 - [Image annotation](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/annotate.md) in Image editors: Draw arrows, boxes and text on the photo, and cover what is private.
 - [Whiteboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/whiteboard.md) in Canvas, whiteboard and drawing editors: An open surface for sticky notes, boxes and arrows that several people move at once.
 - [Image hotspot editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/hotspot-editor.md): Press the picture to place a numbered dot, then give it a title, text and link.
+- Alternative to [Sketch to picture, live](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/from-a-rough-sketch.md) in AI generators: Draw roughly where things go. The picture beside it follows each stroke.

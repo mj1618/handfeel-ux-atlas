@@ -3,7 +3,7 @@
  "name": "Animation editors",
  "section": "files-content",
  "job": "Make drawings, words or pictures move, and set when, how far and how smoothly.",
- "summary": "Motion presets, bars and keyframes on a timeline, easing presets, curve and graph editors, stop motion.",
+ "summary": "Presets, bars and keyframes on a timeline, a path on the canvas, easing, springs, curve editors, stop motion.",
  "usefulness": 23,
  "aka": [
   "animation timeline",
@@ -23,7 +23,20 @@
   "stop motion player",
   "image sequence",
   "flipbook",
-  "frame by frame animation"
+  "frame by frame animation",
+  "motion path",
+  "motion paths",
+  "trajectory line",
+  "path animation",
+  "follow path",
+  "animate along a path",
+  "spring animation",
+  "spring settings",
+  "bounce",
+  "stiffness and damping",
+  "spring physics",
+  "overshoot",
+  "CSS linear()"
  ],
  "tags": [
   "animation",
@@ -32,7 +45,9 @@
   "easing",
   "keyframes",
   "stop motion",
-  "design"
+  "design",
+  "spring",
+  "path"
  ],
  "decide": [
   {
@@ -69,6 +84,16 @@
    "if": "The film is made of photos or drawings, one after the other",
    "use": "image-sequence-player",
    "because": "Order, speed and how long each picture stays are all in one strip."
+  },
+  {
+   "if": "A thing moves in a curve across the picture",
+   "use": "path-on-the-canvas",
+   "because": "The way is a line that people bend by hand, and dots show the speed. Not tested yet."
+  },
+  {
+   "if": "People drag, throw or press the thing, and it should feel alive",
+   "use": "spring-by-feel",
+   "because": "A spring takes over the speed of the hand, and two sliders set it. Not tested yet."
   }
  ],
  "compare": {
@@ -128,6 +153,20 @@
     "One picture",
     "Very good",
     "Medium"
+   ],
+   "path-on-the-canvas": [
+    "The way, and speed on it",
+    "Little",
+    "By eye, or arrow keys",
+    "Good",
+    "Medium to high"
+   ],
+   "spring-by-feel": [
+    "Stiffness and bounce",
+    "None",
+    "Values to copy",
+    "Very good",
+    "Low"
    ]
   }
  },
@@ -141,7 +180,8 @@
   "Loop between two marks",
   "A sound wave under the bars to move on the beat",
   "Copying a movement from one thing to all others",
-  "Export as video, GIF or code"
+  "Export as video, GIF or code",
+  "A path that is closed and runs round and round"
  ],
  "pitfalls": [
   "Choosing a movement and seeing nothing. Play it at once on the real thing.",
@@ -153,7 +193,9 @@
   "Too much movement. Suggest one movement per thing and lengths under a second.",
   "Ignoring reduced motion, in the editor and in what it exports.",
   "Curves that let time run backwards. Keep the handles between the two keys.",
-  "Only one Undo for a drag that made forty steps."
+  "Only one Undo for a drag that made forty steps.",
+  "A path without its speed. Put a dot for every moment on the line, close dots mean slow.",
+  "Stiffness, damping and mass as three bare numbers. Offer bounce, and say how long it takes."
  ],
  "usedIn": [
   "design-editors",
@@ -166,7 +208,8 @@
   "video-titles-and-captions",
   "design-value-fields",
   "layer-effects",
-  "canvas-editors"
+  "canvas-editors",
+  "shape-editing"
  ],
  "sources": [
   {
@@ -276,6 +319,46 @@
    "accessed": "2026-12-31",
    "verified": true,
    "product": "Brush Ninja"
+  },
+  {
+   "title": "Motion Paths",
+   "url": "https://docs.blender.org/manual/en/latest/animation/motion_paths.html",
+   "publisher": "Blender",
+   "howUsed": "The way of a thing drawn as a line with a mark for each moment, used in path-on-the-canvas.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Follow Path Constraint",
+   "url": "https://docs.blender.org/manual/en/latest/animation/constraints/relationship/follow_path.html",
+   "publisher": "Blender",
+   "howUsed": "Turning along the curve as a switch, used in path-on-the-canvas.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "CSS motion path",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_motion_path",
+   "publisher": "MDN",
+   "howUsed": "What a path, a distance along it and turning along it are called on the web, for path-on-the-canvas.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Transitions",
+   "url": "https://motion.dev/docs/react-transitions",
+   "publisher": "Motion",
+   "howUsed": "Stiffness, damping and mass, bounce as the simpler value, and the speed of the hand going into the spring, used in spring-by-feel.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "linear()",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function/linear",
+   "publisher": "MDN",
+   "howUsed": "A bounce written as a list of points in CSS, used in spring-by-feel.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
@@ -491,6 +574,116 @@
    "previewPhone": "web/files-content/animation-editors/previews/start-and-length-bars-phone.jpg"
   },
   {
+   "id": "path-on-the-canvas",
+   "name": "Path on the canvas",
+   "usefulness": 20,
+   "idea": "The way of a thing is a line on the picture. Bend it, and the thing flies along.",
+   "bestFor": "Anything that moves in a curve: a plane, a route, a falling leaf.",
+   "avoidWhen": "Straight moves in or out. A preset does that.",
+   "tradeoffs": {
+    "gains": [
+     "The whole way is seen without playing",
+     "A curve is bent by hand, with no numbers",
+     "Dots show where it is slow"
+    ],
+    "costs": [
+     "The line covers the picture",
+     "Exact places need the arrow keys"
+    ]
+   },
+   "seenIn": [
+    "PowerPoint",
+    "Blender"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The picture with the thing on its line",
+     "Points, and two arms at the chosen one",
+     "A dot for every tenth of a second",
+     "Play, time, length",
+     "Turn along the path",
+     "Speed at the chosen point, smooth or corner"
+    ],
+    "flow": [
+     "Pull the line where it should bend, or draw a new one",
+     "Press a point to set its speed",
+     "Pull the thing along the line to look at one moment",
+     "Play"
+    ],
+    "behaviour": [
+     "Pulling the line moves the arms beside it, the points stay",
+     "A double click on the line adds a point",
+     "The dots move while you change the speed",
+     "The same length whatever the line: only the speed changes",
+     "A drawn line becomes a few points, not hundreds"
+    ],
+    "states": [
+     "Curve that ends slowly",
+     "Straight line with two points",
+     "Corners",
+     "Even speed: dots all the same distance",
+     "Not turning"
+    ],
+    "keyboard": [
+     "Tab: from point to point",
+     "Arrow keys: move the point, with Shift: five steps",
+     "Delete: remove the point",
+     "Arrow keys on the plane: through time",
+     "Space: play or stop",
+     "Ctrl or Cmd + Z: undo"
+    ],
+    "phone": "The picture goes over the full width, the settings are below. Points have a larger area for the finger.",
+    "a11y": [
+     "Every point is a button with its place, kind and speed",
+     "Nothing plays by itself",
+     "Speed is a slider with a number"
+    ],
+    "copy": [
+     "“Speed here”",
+     "“Turn along the path”",
+     "“Draw a new path”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Picture on top, settings below"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Draw the path with the pen"
+    }
+   ],
+   "alternatives": [
+    "animation-editors/keyframe-timeline",
+    "shape-editing"
+   ],
+   "states": [
+    "default",
+    "straight",
+    "corner",
+    "even-speed",
+    "not-turning"
+   ],
+   "height": 640,
+   "width": "full",
+   "apps": [
+    "content",
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/animation-editors/path-on-the-canvas.html",
+   "preview": "web/files-content/animation-editors/previews/path-on-the-canvas.jpg",
+   "previewSize": [
+    1200,
+    640
+   ],
+   "previewPhone": "web/files-content/animation-editors/previews/path-on-the-canvas-phone.jpg"
+  },
+  {
    "id": "keyframe-timeline",
    "name": "Keyframe timeline",
    "usefulness": 19,
@@ -590,6 +783,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "animation-editors/path-on-the-canvas",
+     "as": "alternative"
+    },
+    {
      "ref": "hand-drawn-animation/cel-timeline-with-layers",
      "as": "alternative"
     },
@@ -688,6 +885,10 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "animation-editors/spring-by-feel",
+     "as": "alternative"
+    },
     {
      "ref": "hand-drawn-animation/timing-chart",
      "as": "alternative"
@@ -790,6 +991,10 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "animation-editors/spring-by-feel",
+     "as": "alternative"
+    },
     {
      "ref": "hand-drawn-animation/timing-chart",
      "as": "alternative"
@@ -1016,6 +1221,109 @@
     720
    ],
    "previewPhone": "web/files-content/animation-editors/previews/graph-editor-phone.jpg"
+  },
+  {
+   "id": "spring-by-feel",
+   "name": "Spring by feel",
+   "usefulness": 14,
+   "idea": "Two sliders, stiffness and bounce. Pull the thing, let go and feel it.",
+   "bestFor": "Things people drag or throw in an app, and playful buttons.",
+   "avoidWhen": "The length must be exact, as in a film or with music.",
+   "tradeoffs": {
+    "gains": [
+     "Felt with the hand, not read from a number",
+     "Two sliders instead of three values of physics",
+     "Can be caught and thrown again on the way"
+    ],
+    "costs": [
+     "No fixed length",
+     "Too much bounce soon annoys"
+    ]
+   },
+   "seenIn": [
+    "Figma",
+    "Motion"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The picture, with one thing that can be pulled",
+     "The course over time, with a mark where it is settled",
+     "Starts: Gentle, Quick, Bouncy, No bounce",
+     "Stiffness and Bounce",
+     "Settles in, and how far it goes too far",
+     "Values or CSS to copy"
+    ],
+    "flow": [
+     "Start from one of four",
+     "Pull the thing and let go",
+     "Change stiffness or bounce, and it plays again",
+     "Copy the values"
+    ],
+    "behaviour": [
+     "The throw of the hand goes into the spring",
+     "The curve from before stays pale while a slider moves",
+     "Settled means less than one hundredth away",
+     "CSS has no spring, so the curve becomes a list of points for linear()"
+    ],
+    "states": [
+     "Pulled, before letting go",
+     "No bounce",
+     "Very bouncy: takes two seconds",
+     "Stiff and fast"
+    ],
+    "keyboard": [
+     "Arrow keys on the thing: pull it, let go of the key to let go",
+     "Enter: play",
+     "Arrow keys: sliders"
+    ],
+    "phone": "Picture and curve stay on top while the sliders scroll below.",
+    "a11y": [
+     "Length and overshoot are written in numbers",
+     "With reduced motion it goes to its place at once, and only Play shows the spring",
+     "The code can be reached and copied with keys"
+    ],
+    "copy": [
+     "“Pull and let go”",
+     "“Settles in 0.49 s”",
+     "“Goes too far by 13%”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Picture and curve on top, sliders below"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Turn the crown for the bounce, a tap plays it"
+    }
+   ],
+   "alternatives": [
+    "animation-editors/easing-presets",
+    "animation-editors/bezier-curve-editor"
+   ],
+   "states": [
+    "default",
+    "no-bounce",
+    "very-bouncy",
+    "stiff"
+   ],
+   "height": 640,
+   "width": "full",
+   "apps": [
+    "content"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/animation-editors/spring-by-feel.html",
+   "preview": "web/files-content/animation-editors/previews/spring-by-feel.jpg",
+   "previewSize": [
+    1200,
+    640
+   ],
+   "previewPhone": "web/files-content/animation-editors/previews/spring-by-feel-phone.jpg"
   }
  ],
  "created": "2026-12-31",

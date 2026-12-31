@@ -3,7 +3,7 @@
 
 Each face is found; smooth skin, brighten eyes and whiten teeth per person, or all in one press.
 
-One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
+One of 21 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team pages, profile photos, school and wedding photographers
@@ -88,3 +88,4 @@ The photo stays on top while the sliders scroll below, so the face is always in 
 - [Select one thing in a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/select-one-thing-in-a-photo.md): Click a thing, scribble over it or name it. Its outline is found and only that part changes.
 - [People, places and things](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries/people-places-things.md) in Personal photo libraries: Press a face, a place or a thing. Then add another to narrow it down.
 - Alternative to [Paint over flaws from another place](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/paint-over-flaws.md): You choose a clean place in the photo and paint with it over a stain, a scratch or a socket.
+- Alternative to [Push and bend parts of a picture (warp)](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/push-and-bend.md): Push parts with a round brush or pull the points of a net, while faces are held still.

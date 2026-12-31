@@ -2,8 +2,8 @@
   "id": "my-insurance-policy",
   "name": "Your insurance policy: change it, prove it",
   "section": "billing",
-  "job": "Look after the insurance you already have: report a change, see the new price, and show proof that you are covered.",
-  "summary": "Change the car, edit the policy on one page, add a driver for days, insurance card, proof as a PDF.",
+  "job": "Look after the insurance you already have: report a change, see what is left of your cover, and show proof of it.",
+  "summary": "Change the car, edit the policy, add a driver for days, cover left this year, insurance card, proof as a PDF.",
   "usefulness": 20,
   "aka": [
     "policy change",
@@ -25,7 +25,15 @@
     "proof of insurance PDF",
     "temporary driver",
     "add a driver",
-    "manage my policy"
+    "manage my policy",
+    "remaining benefits",
+    "benefits used",
+    "annual limits",
+    "extras limits",
+    "benefit tracker",
+    "excess paid so far",
+    "deductible met",
+    "use it or lose it"
   ],
   "tags": [
     "insurance",
@@ -34,7 +42,9 @@
     "card",
     "wallet",
     "pdf",
-    "dates"
+    "dates",
+    "limits",
+    "excess"
   ],
   "decide": [
     {
@@ -61,6 +71,11 @@
       "if": "Something is different for a few days only",
       "use": "add-a-driver-for-a-few-days",
       "because": "It ends by itself, so nobody pays for a change they forgot."
+    },
+    {
+      "if": "Cover has a yearly limit, and people ask how much of it is left",
+      "use": "what-is-left-this-year",
+      "because": "One bar for each kind of treatment, and the day it all starts again."
     }
   ],
   "compare": {
@@ -106,6 +121,13 @@
         "For those days",
         "By itself",
         "Calendar, then price"
+      ],
+      "what-is-left-this-year": [
+        "Knowing what is left",
+        "Nothing, or a price to test",
+        "What you would pay yourself",
+        "Starts again each year",
+        "Made for it, bars stay"
       ]
     }
   },
@@ -127,7 +149,8 @@
     "Handing over an unlocked phone with everything else on it.",
     "Letting people think that a certificate insures the one who gets it.",
     "A temporary change that has to be taken back by hand.",
-    "A new car without a new card. The proof belongs on the last page of the change."
+    "A new car without a new card. The proof belongs on the last page of the change.",
+    "Showing what is used but not the bills still waiting, so people plan with money that is already gone"
   ],
   "usedIn": [
     "banking-screen"
@@ -137,7 +160,9 @@
     "claims-and-incidents",
     "digital-id-cards",
     "loyalty-cards",
-    "subscription-changes"
+    "subscription-changes",
+    "medical-billing",
+    "usage-limits"
   ],
   "sources": [
     {
@@ -193,6 +218,22 @@
       "url": "https://www.nextinsurance.com/blog/live-certificate/",
       "publisher": "ERGO NEXT",
       "howUsed": "Email, download, print or link, as many as needed, and the difference between receiving a certificate and being insured.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Check your annual limits on Extras",
+      "url": "https://www.nib.com.au/help/health/check-annual-limits",
+      "publisher": "nib",
+      "howUsed": "My Extras usage lists each service with what is left to claim; a limit counts for the calendar year.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Check your extras limits and usage",
+      "url": "https://www.hbf.com.au/support/guides/how-to/check-your-extras-limits-and-usage",
+      "publisher": "HBF",
+      "howUsed": "Choose a person and a service to see what is used this year and what is available.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -745,6 +786,117 @@
       "width": "full",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "what-is-left-this-year",
+      "name": "Cover used and left this year",
+      "usefulness": 18,
+      "idea": "One bar for each kind of treatment: used, sent in and left, with the day it starts again.",
+      "bestFor": "Health, dental and pet policies with a yearly limit for each kind of treatment",
+      "avoidWhen": "The policy has no yearly limits, as most car and home cover: show the policy page",
+      "tradeoffs": {
+        "gains": [
+          "The amount left is the largest thing in each row",
+          "Bills that are on their way are already counted",
+          "A typed price says what you would pay yourself"
+        ],
+        "costs": [
+          "Only as good as the bills that came in",
+          "Many kinds of treatment make a long page"
+        ]
+      },
+      "seenIn": [
+        "nib: My Extras usage lists each service with what is left",
+        "HBF: choose a person and a service, see used and available"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading, days left and the day all limits start again",
+          "Whose cover: You, Ella",
+          "What the three parts of a bar mean",
+          "One row per kind of treatment: name, what is left, the bar, then used, sent in and the limit in small words",
+          "Open a row: the bills it went to, and a field for a planned price",
+          "Last: the excess, as a bar of its own that fills up"
+        ],
+        "flow": [
+          "Read how much is left for each kind",
+          "Open a row to see which bills used it",
+          "Type the price of something planned: what we pay, what you pay, what is left then",
+          "Switch to another person on the policy"
+        ],
+        "behaviour": [
+          "Left is the limit minus what was paid minus what is sent in and not paid yet",
+          "Some kinds count visits instead of money. Their bar works the same",
+          "The planned price: our share of it, at most what is left. If the limit ends there, it also says what we would pay after the new start",
+          "The excess is kept apart, because more is better there: once it is paid, we pay the rest",
+          "Used up is written in words, and the row keeps its place",
+          "On the day of the new start all bars are full. Older bills count for the old year",
+          "Only one row is open at a time"
+        ],
+        "states": [
+          "Some used, one used up, one untouched",
+          "Price typed: we pay, you pay",
+          "Nothing left: you pay all, and from when it changes",
+          "Another person: their own limits",
+          "New year: all full"
+        ],
+        "keyboard": [
+          "Tab from row to row, Enter opens and closes",
+          "Tab then goes into the price field"
+        ],
+        "phone": "The same rows, full width. The bills and the price field stand below each other.",
+        "a11y": [
+          "Each row is a button that says name, left, used and limit; the bar is not read",
+          "The answer to a price is read out",
+          "Used, sent in and left differ in pattern, not only in colour"
+        ],
+        "copy": [
+          "“$380 left”, not “Remaining benefit: $380.00”",
+          "“63 days to use it.”",
+          "“Sent in, not paid yet”, not “Pending”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Same bars; what is left on top"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Two columns of kinds"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Not needed: nobody plans treatment there"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "Two months before the new start: what is left, per person"
+        }
+      ],
+      "alternatives": [
+        "usage-limits/meters-with-a-date",
+        "medical-billing/insurance-eligibility-check"
+      ],
+      "states": [
+        "default",
+        "one-open",
+        "type-a-price",
+        "nothing-left",
+        "somebody-else",
+        "starts-again"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "any",
+        "health"
       ]
     }
   ],

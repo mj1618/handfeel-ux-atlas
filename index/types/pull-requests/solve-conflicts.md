@@ -3,7 +3,7 @@
 
 Your lines, theirs and the result side by side. Press one side, both, or type your own.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Several conflicts in one or more files, solved in the browser by the person who knows the change.

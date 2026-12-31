@@ -3,7 +3,7 @@
 
 Press a point on the floor to walk into the next room. A plan shows where you are.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Homes, offices, hotels, schools and venues that people choose from far away.
@@ -77,4 +77,5 @@ The plan opens with a button at the top right. Rooms are a row at the bottom, 44
 - [Floor plan with rooms](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/floor-plan-with-rooms.md) in 3D models and floor plans: Press a room on the plan to see its photo and size, and where the photo was taken.
 - [Walk-through tour](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/walk-through.md) in 3D models and floor plans: Stand in the room, drag to look around, and press a circle on the floor to walk on.
 - [360° photo viewer](https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view/panorama-viewer.md): Drag the photo to look around. It can also turn with the phone or fill a headset.
+- Alternative to [Build a tour from round photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view/build-a-tour.md): Put round photos on a floor plan, drag arrows to the doors, and see which rooms nobody can reach yet.
 - Alternative to [360° video player](https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view/360-video-player.md): The film plays and you look around in it. A button at the edge points to what is being shown.

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forward: fix an exchange rate for a later date</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, dl, dd, ul { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 40px 32px 24px; display: grid; gap: 28px; } .wrap h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: 600; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; align-items: start; } .two > * { min-width: 0; } .left { display: grid; gap: 28px; } .part { display: grid; gap: 8px; }
+.bill { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; } .bill:first-child { border-top: 1px solid var(--line); } .bill:hover { background: var(--wash-1); } .bill > :last-child { text-align: right; }
+.bill:has(input:disabled) { cursor: default; background: none; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.side { background: var(--surface-2); border-radius: var(--r-lg); padding: 24px; display: grid; gap: 18px; } .big { font-size: 34px; line-height: 40px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.clock { display: grid; gap: 8px; } .clock p { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; } .clock .ui-progress { width: 100%; }
+.done { max-width: 600px; display: grid; gap: 20px; } .done h2 { font-size: var(--fs-24); line-height: 32px; }
+@media (max-width: 860px) { .wrap { padding: 20px 16px 16px; } .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } .side { padding: 20px 16px; } } @media (max-width: 480px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header><h1>Fix a euro rate for later</h1><p class="ui-muted">Agree the rate today, pay on the day you need the money</p></header>
+<form class="two" id="form" novalidate>
+  <div class="left">
+    <section class="part" aria-labelledby="bh"><h2 id="bh">Which bills is it for?</h2><div id="bills"></div><p class="ui-small ui-muted" id="cover" role="status"></p></section>
+    <div class="pair">
+      <div class="ui-field"><label class="ui-label" for="amt">Euros you need</label><div class="ui-control"><span class="ui-control__affix">€</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off" aria-describedby="ah ae"></div><p class="ui-help" id="ah"></p><p class="ui-error" id="ae" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="ui-field"><label class="ui-label" for="day">On this day</label><div class="ui-control" data-ui-date id="daybox"><input class="ui-input" id="day" data-value="2027-02-11" data-min="2026-12-31" data-max="2027-12-28" aria-describedby="dh"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help" id="dh"></p><p class="ui-error" id="de" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    </div>
+  </div>
+  <aside class="side" aria-label="The rate">
+    <div><p id="pl"></p><p class="big" id="pay"></p></div>
+    <dl class="ui-dl" id="lines"></dl>
+    <div class="clock" id="clock"><p><b id="cl"></b><span id="cs"></span></p><progress class="ui-progress" max="30" value="30" id="bar" aria-label="Seconds this rate holds"></progress></div>
+    <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go"></button>
+    <p class="ui-small ui-muted">Binding. If the euro gets cheaper you still pay this rate, and closing early can cost money.</p>
+  </aside>
+</form>
+<section class="done" id="sent" hidden><h2 id="sh" tabindex="-1"></h2><p id="sp"></p><dl class="ui-dl ui-dl--rows" id="sd"></dl><div class="ui-row ui-row--wrap"><button class="ui-btn" id="paper"><i data-ui-icon="download"></i>Contract (PDF)</button><button class="ui-btn" id="again">Fix another rate</button></div></section>
+</main>
+<footer class="ui-muted" style="padding:24px 16px;text-align:center">Example rates, not financial advice.</footer>
+<script>
+const $ = id => document.getElementById(id), D = ui.date, HOLD = 30, SPOT = .5962, m = n => ui.money(n), e = n => '€' + n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const B = [{ id: 1, who: 'Keramik Adler', no: 'KA-7731', eur: 18400, due: '2027-02-12' }, { id: 2, who: 'Vetro Lume', no: '2026/1184', eur: 9650, due: '2027-02-26' }, { id: 3, who: 'Holzwerk Brandt und Söhne', no: 'HB-20933', eur: 22000, due: '2027-03-31' }], OPEN = 50050;
+let on, own, phase, left, rate, n = 0, fixedDay, settleDay;
+const amt = () => { const v = $('amt').value.replace(/[€,\s]/g, ''); return v && /^\d+(\.\d{0,2})?$/.test(v) ? +v : NaN; }, day = () => settleDay, text = iso => D.text(D.fromIso(iso));
+const work = iso => { let d = D.fromIso(iso); do d = D.addDays(d, -1); while ([0, 6].includes(d.getDay())); return D.iso(d); };
+const days = iso => Math.round((D.fromIso(iso) - D.today()) / 864e5), fwd = () => Math.round((SPOT - days(day() || '2027-02-11') * .00002 - (n % 3) * .0003) * 1e4) / 1e4;
+const put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+const badDay = () => { if (!day()) return 'Choose a day'; const d = D.fromIso(day()).getDay(); return d === 0 || d === 6 ? 'Banks are closed at the weekend. Choose Monday to Friday' : ''; }, badAmt = () => { const a = amt(); return Number.isNaN(a) ? 'Write an amount, such as 18,400' : a < 1000 ? 'The smallest amount is €1,000' : ''; };
+const show = (id, t) => { $(id).hidden = !t; $(id).lastElementChild.textContent = t; $(id === 'ae' ? 'amt' : 'day').toggleAttribute('aria-invalid', !!t); if (t) $(id === 'ae' ? 'amt' : 'day').setAttribute('aria-invalid', 'true'); };
+function bills() { $('bills').innerHTML = B.map(b => `<label class="bill"><input class="ui-check" type="checkbox" value="${b.id}" ${on.has(b.id) ? 'checked' : ''}><span class="ui-two"><span>${b.who}</span><small>${b.no}, due ${text(b.due)}</small></span><span class="ui-num">${e(b.eur)}</span></label>`).join(''); }
+function draw() {
+  const a = amt(), ok = !badAmt() && !badDay(), aud = ok ? a / rate : 0, dep = Math.round(aud * 5) / 100, firm = phase === 'firm', old = phase === 'old', late = B.find(b => on.has(b.id) && day() && b.due <= day());
+  put($('cover'), on.size ? `Covers ${e(Math.min(a || 0, OPEN))} of ${e(OPEN)} in open euro bills` : `No bill chosen. ${e(OPEN)} in euro bills is open`);
+  put($('ah'), own || !on.size ? 'Your own amount' : 'The bills you ticked'); put($('dh'), late ? `After the bill of ${late.who} is due` : day() ? `In ${days(day())} days${on.size && !own ? ', before the first bill is due' : ''}` : '');
+  put($('pl'), day() ? `You pay on ${text(day())}` : 'You pay'); put($('pay'), ok ? m(aud) : '–');
+  $('lines').innerHTML = `<dt>${firm || phase === 'done' ? 'Your fixed rate' : old ? 'Rate that ran out' : 'Rate at the moment'}</dt><dd class="ui-num"><b>1 AUD = ${rate.toFixed(4)} EUR</b></dd><dt>If you paid today</dt><dd class="ui-num">${SPOT.toFixed(4)}</dd><dt>Deposit now, 5%</dt><dd class="ui-num">${m(dep)}</dd><dt>Rest on the day</dt><dd class="ui-num">${m(aud - dep)}</dd>`;
+  $('clock').hidden = !firm && !old; put($('cl'), old ? 'This rate has run out' : 'This rate is yours for'); put($('cs'), old ? '' : `${left} s`); $('bar').hidden = old; $('bar').value = left; $('bar').classList.toggle('ui-progress--warn', left <= 8);
+  put($('go'), firm ? 'Fix this rate' : old ? 'Get a new rate' : 'Get a firm rate');
+}
+function ask() { n++; rate = fwd(); phase = 'firm'; left = HOLD; draw(); ui.settle($('go'), 700); ui.say(`1 dollar is ${rate} euros. This rate is yours for 30 seconds`); }
+const loosen = () => { if (phase !== 'done') { phase = 'open'; rate = fwd(); } draw(); };
+function setDay(iso) { settleDay = iso; $('daybox').uiSet?.(iso); }
+function fromBills() { const c = B.filter(b => on.has(b.id)); own = false; if (c.length) { ui.write($('amt'), c.reduce((t, b) => t + b.eur, 0).toLocaleString('en-AU', { minimumFractionDigits: 2 })); setDay(work(c.map(b => b.due).sort()[0])); } show('ae', ''); show('de', ''); loosen(); }
+$('bills').onchange = x => { const id = +x.target.value; x.target.checked ? on.add(id) : on.delete(id); fromBills(); };
+$('amt').oninput = () => { own = true; show('ae', ''); loosen(); }; $('amt').onchange = () => { if (!badAmt()) ui.write($('amt'), amt().toLocaleString('en-AU', { minimumFractionDigits: 2 })); setTimeout(() => { if (document.activeElement !== $('amt')) show('ae', badAmt()); }, 250); };
+$('daybox').addEventListener('ui:change', x => { settleDay = x.detail.bad ? '' : x.detail.value; show('de', x.detail.bad ? '' : badDay()); loosen(); });
+$('form').onsubmit = x => { x.preventDefault(); const a = badAmt(), d = badDay(); show('ae', a); show('de', d); if (a) return $('amt').focus(); if (d) return $('day').focus(); phase === 'firm' ? fix(true) : ask(); };
+function fix(focus) {
+  phase = 'done'; const aud = amt() / rate, dep = Math.round(aud * 5) / 100, c = B.filter(b => on.has(b.id)); $('form').hidden = true; $('sent').hidden = false;
+  $('sh').textContent = `${e(amt())} fixed at ${rate.toFixed(4)}`; $('sp').textContent = `On ${text(day())} we take ${m(aud - dep)} from your business account and the euros are there the same day.`;
+  $('sd').innerHTML = [['Deposit, taken now', m(dep)], ['Rest on ' + text(day()), m(aud - dep)], ['For', c.length && !own ? c.map(b => ui.escape(b.who)).join('<br>') : 'No bill'], ['Contract', 'FW-3382']].map(([a, b]) => `<div><dt>${a}</dt><dd class="ui-num">${b}</dd></div>`).join(''); ui.settle($('sent')); if (focus) $('sh').focus();
+}
+$('again').onclick = () => { load('choose'); $('bills').querySelector('input').focus(); }; $('paper').onclick = () => ui.toast('FW-3382.pdf is ready');
+setInterval(() => { if (phase !== 'firm' || document.hidden || window.hf?.paused) return; if (--left <= 0) { phase = 'old'; ui.say('This rate has run out. Get a new one'); ui.settle($('go'), 900); } draw(); }, 1000);
+function load(s) {
+  $('form').hidden = false; $('sent').hidden = true; n = 0; own = s === 'own-amount'; on = new Set(own ? [] : s === 'all-bills' ? [1, 2, 3] : [1, 2]); settleDay = own ? '2027-06-30' : s === 'weekend' ? '2027-02-13' : '2027-02-11'; const put2 = () => setDay(settleDay); document.readyState === 'complete' ? put2() : addEventListener('load', () => queueMicrotask(put2));
+  $('amt').value = own ? '60,000.00' : s === 'all-bills' ? '50,050.00' : '28,050.00'; bills(); show('ae', ''); show('de', ''); rate = fwd(); phase = ['default', 'fixed'].includes(s) ? 'firm' : s === 'rate-ran-out' ? 'old' : 'open'; left = s === 'default' ? 24 : HOLD; draw(); if (s === 'weekend') show('de', badDay()); if (s === 'fixed') fix();
+}
+document.addEventListener('ui:state', () => load(ui.state));
+</script>
+</body>
+</html>

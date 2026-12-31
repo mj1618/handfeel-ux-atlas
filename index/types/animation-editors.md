@@ -4,7 +4,7 @@
 Make drawings, words or pictures move, and set when, how far and how smoothly.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: animation timeline, keyframe editor, keyframes, motion presets, animate panel, text animation, kinetic typography presets, easing picker, bezier curve editor, cubic-bezier editor, graph editor, F-curves, curve editor, dope sheet, stop motion player, image sequence, flipbook, frame by frame animation.
+9 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: animation timeline, keyframe editor, keyframes, motion presets, animate panel, text animation, kinetic typography presets, easing picker, bezier curve editor, cubic-bezier editor, graph editor, F-curves, curve editor, dope sheet, stop motion player, image sequence, flipbook, frame by frame animation, motion path, motion paths, trajectory line, path animation, follow path, animate along a path, spring animation, spring settings, bounce, stiffness and damping, spring physics, overshoot, CSS linear().
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If developers or designers need one exact curve to use everywhere: **Bezier curve editor** (`bezier-curve-editor`). Two handles and four numbers, ready to copy as CSS.
 - If a value rises and falls several times, as in a bounce or a walk: **Graph editor** (`graph-editor`). The whole course is one line, and speed is how steep it is.
 - If the film is made of photos or drawings, one after the other: **Image sequence player** (`image-sequence-player`). Order, speed and how long each picture stays are all in one strip.
+- If a thing moves in a curve across the picture: **Path on the canvas** (`path-on-the-canvas`). The way is a line that people bend by hand, and dots show the speed. Not tested yet.
+- If people drag, throw or press the thing, and it should feel alive: **Spring by feel** (`spring-by-feel`). A spring takes over the speed of the hand, and two sliders set it. Not tested yet.
 
 ## Compare
 
@@ -23,11 +25,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|
 | Motion presets panel | Kind, speed, direction | None | Rough | Very good | Medium |
 | Timeline with animation bars | Start and length | Little | To 0.1 s | Good | Medium |
+| Path on the canvas | The way, and speed on it | Little | By eye, or arrow keys | Good | Medium to high |
 | Keyframe timeline | Any value at any time | Some practice | Every value and 0.1 s | Possible, tight | High |
 | Easing presets | One of eight curves | None | As offered | Very good | Low |
 | Bezier curve editor | The shape of one movement | Little | Two decimals | Good | Low |
 | Image sequence player | Order and speed of pictures | None | One picture | Very good | Medium |
 | Graph editor | A value over the whole time | High | 0.01 s and single values | For small changes | High |
+| Spring by feel | Stiffness and bounce | None | Values to copy | Very good | Low |
 
 ## Options
 
@@ -41,30 +45,40 @@ Press a ready movement such as Slide or Pop and see it at once on your design. B
 Each animation is a bar on a time line. Drag it to start later, pull its end to last longer. Best for: Banners, slides and short clips where ready movements must follow each other well. Avoid when: A thing needs more than one movement, or its path matters.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors/start-and-length-bars.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/previews/start-and-length-bars.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/previews/start-and-length-bars-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/start-and-length-bars.html)
 
-### 3. Keyframe timeline (`keyframe-timeline`)
+### 3. Path on the canvas (`path-on-the-canvas`)
+
+The way of a thing is a line on the picture. Bend it, and the thing flies along. Best for: Anything that moves in a curve: a plane, a route, a falling leaf. Avoid when: Straight moves in or out. A preset does that.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors/path-on-the-canvas.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/previews/path-on-the-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/previews/path-on-the-canvas-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/path-on-the-canvas.html)
+
+### 4. Keyframe timeline (`keyframe-timeline`)
 
 Diamonds in rows mark a value at a moment. The movement between them is filled in. Best for: Motion design, product films, games, and any path that no ready movement has. Avoid when: People want one simple entrance: presets take two presses.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors/keyframe-timeline.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/previews/keyframe-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/previews/keyframe-timeline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/keyframe-timeline.html)
 
-### 4. Easing presets (`easing-presets`)
+### 5. Easing presets (`easing-presets`)
 
 Eight curves side by side, each with a dot that runs at the same time. Press the one that feels right. Best for: Settings of a prototype, a website builder or a design system. Avoid when: An exact curve is given, or it must be adjusted.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors/easing-presets.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/previews/easing-presets.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/previews/easing-presets-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/easing-presets.html)
 
-### 5. Bezier curve editor (`bezier-curve-editor`)
+### 6. Bezier curve editor (`bezier-curve-editor`)
 
 Pull two handles to shape how a movement starts and ends, and copy the four numbers. Best for: Design systems and front-end tools that need one exact curve. Avoid when: The value goes up and down more than once: use a graph.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors/bezier-curve-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/previews/bezier-curve-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/previews/bezier-curve-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/bezier-curve-editor.html)
 
-### 6. Image sequence player (`image-sequence-player`)
+### 7. Image sequence player (`image-sequence-player`)
 
 Pictures in a strip play as a film. Set the speed, change the order, hold one longer. Best for: Stop motion, drawings frame by frame, time lapse, and turning a product around. Avoid when: The film exists already as a video.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors/image-sequence-player.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/previews/image-sequence-player.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/previews/image-sequence-player-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/image-sequence-player.html)
 
-### 7. Graph editor (`graph-editor`)
+### 8. Graph editor (`graph-editor`)
 
 A value is drawn as a line over time. Pull points and handles; steeper means faster. Best for: Bounces, walks, camera moves and other movements that change direction. Avoid when: People have never animated: a graph of values does not look like a movement.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors/graph-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/previews/graph-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/previews/graph-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/graph-editor.html)
+
+### 9. Spring by feel (`spring-by-feel`)
+
+Two sliders, stiffness and bounce. Pull the thing, let go and feel it. Best for: Things people drag or throw in an app, and playful buttons. Avoid when: The length must be exact, as in a film or with music.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors/spring-by-feel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/previews/spring-by-feel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/previews/spring-by-feel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/animation-editors/spring-by-feel.html)
 
 ## Pitfalls
 
@@ -78,9 +92,11 @@ A value is drawn as a line over time. Pull points and handles; steeper means fas
 - Ignoring reduced motion, in the editor and in what it exports.
 - Curves that let time run backwards. Keep the handles between the two keys.
 - Only one Undo for a drag that made forty steps.
+- A path without its speed. Put a dot for every moment on the line, close dots mean slow.
+- Stiffness, damping and mass as three bare numbers. Offer bounce, and say how long it takes.
 
 ## Often used with it
 
-[Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [Video editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md), [Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md), [Video titles and caption styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions.md), [Fields for design values](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields.md), [Layer effects and blending](https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Hand-drawn animation](https://mj1618.github.io/handfeel-ux-atlas/index/types/hand-drawn-animation.md)
+[Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [Video editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md), [Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md), [Video titles and caption styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions.md), [Fields for design values](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields.md), [Layer effects and blending](https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Shape editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md), [Hand-drawn animation](https://mj1618.github.io/handfeel-ux-atlas/index/types/hand-drawn-animation.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=animation-editors. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors.json

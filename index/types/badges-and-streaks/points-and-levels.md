@@ -3,7 +3,7 @@
 
 Everything useful gives points; a bar shows how many are left to the next level.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with several useful actions of different size, where one badge each would be too much.
@@ -77,4 +77,5 @@ The medal is 84 px and stays beside the title. The rows keep value and button at
 - [Reputation that unlocks rights](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/reputation-privileges.md): Others' votes give you points, and each level lets you do more in the community.
 - [Loyalty card with barcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards/card-with-barcode.md) in Loyalty and membership cards: Your card on the screen; press it and the code fills the phone for the till.
 - Alternative to [Goals for today (daily quests)](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/small-goals-for-today.md): Three small jobs for today, each with a progress bar, and a chest that opens when all are done.
+- Alternative to [Weekly league (up, stay or down)](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/move-up-or-down-a-league.md): Thirty people, one week. Lines show who goes up and who goes down, and at the end your row moves.
 - Alternative to [Match result with scoreboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/match-result.md) in Game scores and results: Your place or Victory in huge letters, everybody else in a table, and Play again.

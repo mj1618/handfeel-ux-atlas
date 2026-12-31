@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise stock options: cost and tax</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, dl, dd, ul { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 40px 32px 24px; display: grid; gap: 32px; } .wrap > * { min-width: 0; }
+.who { display: flex; justify-content: space-between; align-items: end; gap: 8px 24px; flex-wrap: wrap; } .who h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: 600; } .part { display: grid; gap: 12px; }
+.grant { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.2fr) 190px; gap: 4px 24px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); } .grant:last-child { border-bottom: 1px solid var(--line); }
+.grant b { font-weight: 600; } .grant small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .grant .soon { color: var(--warn); font-weight: 500; } .grant .ui-error { grid-column: 1 / -1; justify-self: end; }
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.way { position: relative; display: grid; align-content: start; gap: 16px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; } .way:hover { background: var(--wash-1); }
+.way:has(input:checked) { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); background: var(--wash-accent); } .way:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .way:has(input:disabled) { cursor: default; background: var(--surface-2); border-color: var(--line); }
+.way > span:first-child { display: flex; gap: 10px; align-items: center; font-weight: 600; } .way .keep { font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; } .way .keep + small { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); display: block; }
+.sum { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px 56px; align-items: end; } .sum { min-width: 0; } .sum .ui-dl { max-width: 460px; grid-template-columns: minmax(0, 1fr) auto; } .sum dt { overflow-wrap: anywhere; } .act { display: grid; gap: 12px; }
+.done { max-width: 560px; display: grid; gap: 20px; } .done h2 { font-size: var(--fs-24); line-height: 32px; }
+@media (max-width: 860px) { .wrap { padding: 20px 16px 16px; gap: 28px; } .ways { grid-template-columns: minmax(0, 1fr); gap: 8px; } .way { padding: 16px; gap: 8px; } .sum { grid-template-columns: minmax(0, 1fr); } .grant { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 16px; } .grant > :last-of-type { justify-self: stretch; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="who"><div><h1>Exercise your options</h1><p class="ui-muted">Harbour Foods. Buy shares at the price from your grant</p></div><p><span class="ui-muted">A share is worth</span> <b class="ui-num">$24.80</b></p></header>
+<form id="form" class="wrap" style="padding:0;margin:0;max-width:none" novalidate>
+  <section class="part" aria-labelledby="g"><h2 id="g">How many from each grant?</h2><div id="grants"></div></section>
+  <section class="part" aria-labelledby="w"><h2 id="w">How do you want to pay?</h2><div class="ui-alert ui-alert--info" id="shut" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">Staff cannot sell shares until 4 February</p><p>The company publishes its results first. You can still pay yourself and keep the shares.</p></div></div><div class="ways" role="radiogroup" aria-labelledby="w" id="ways"></div></section>
+  <section class="sum" aria-label="How it is worked out"><dl class="ui-dl" id="lines"></dl><div class="act"><p id="note" role="status"></p><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">Review</button></div></section>
+</form>
+<section class="done" id="rev" hidden aria-labelledby="rh"><h2 id="rh" tabindex="-1"></h2><dl class="ui-dl ui-dl--rows" id="rl"></dl><p id="rn"></p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"></button><button class="ui-btn ui-btn--lg" id="back">Change</button></div></section>
+<section class="done" id="sent" hidden><h2 id="sh" tabindex="-1"></h2><p id="sp"></p><dl class="ui-dl ui-dl--rows" id="sd"></dl><div><button class="ui-btn" id="again">Back to your grants</button></div></section>
+</main>
+<footer class="ui-muted" style="padding:24px 16px;text-align:center">Example prices and an invented tax rate, not financial or tax advice.</footer>
+<script>
+const $ = id => document.getElementById(id), NOW = 24.8, FEE = 15, TAX = .37, CASH = 2400, m = n => ui.money(n), N = n => n.toLocaleString('en-AU');
+const G = [{ id: 'a', name: 'Grant of January 2017', at: 6.2, has: 400, last: '29 January 2027', left: '32 days left' }, { id: 'b', name: 'Grant of March 2023', at: 14.5, has: 600, more: '200 more from 1 March', last: '1 March 2033' }, { id: 'c', name: 'Grant of July 2025', at: 27, has: 150, more: '450 more by 2028', last: '1 July 2035' }];
+const W = [['cover', 'Sell some, keep the rest'], ['cash', 'Pay it yourself'], ['all', 'Sell all of them']];
+let way, shut;
+$('grants').innerHTML = G.map(g => `<div class="grant"><div><b>${g.name}</b><small>${N(g.has)} ready${g.more ? `, ${g.more}` : ''}</small></div><div><span class="ui-num">${m(g.at)}</span> a share<small>${g.at < NOW ? `${m(NOW - g.at)} below today` : `${m(g.at - NOW)} above today`}</small></div><div>${g.left ? `<span class="soon">${g.left}</span>` : 'Open for years'}<small>Last day ${g.last}</small></div><div class="ui-control"><input class="ui-input ui-input--num" id="q-${g.id}" inputmode="numeric" autocomplete="off" aria-label="Options from ${g.name}" aria-describedby="e-${g.id}"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-all="${g.id}" aria-label="All ${g.has} from ${g.name}">All</button></div><p class="ui-error" id="e-${g.id}" hidden>${ui.icon('alert', 'sm')}<span></span></p></div>`).join('');
+$('ways').innerHTML = W.map(([k, t]) => `<label class="way"><span><input class="ui-radio" type="radio" name="way" value="${k}" aria-describedby="d-${k}">${t}</span><span id="d-${k}"><span class="keep" id="k-${k}"></span><small id="s-${k}"></small></span></label>`).join('');
+const num = v => /^\s*[\d,\s]*$/.test(v) ? Number(v.replace(/[,\s]/g, '')) : NaN, q = g => { const n = num($('q-' + g.id).value); return n > 0 && n <= g.has ? n : 0; };
+function sums() {
+  const n = G.reduce((t, g) => t + q(g), 0), cost = G.reduce((t, g) => t + q(g) * g.at, 0), gain = G.reduce((t, g) => t + q(g) * Math.max(0, NOW - g.at), 0), tax = Math.round(gain * TAX * 100) / 100, due = n ? cost + tax + FEE : 0, sell = Math.min(n, Math.ceil(due / NOW - 1e-9));
+  return { n, cost, gain, tax, due, cash: { pay: due, keep: n, get: 0, sell: 0 }, cover: { pay: 0, keep: n - sell, get: Math.max(0, sell * NOW - due), sell }, all: { pay: 0, keep: 0, get: n * NOW - due, sell: n } };
+}
+const sh = n => N(n) + (n === 1 ? ' share' : ' shares');
+const problem = g => { const n = num($('q-' + g.id).value); return Number.isNaN(n) || n % 1 ? 'Write a whole number, such as 100' : n > g.has ? `Only ${N(g.has)} are ready to exercise` : ''; };
+const err = (g, t = '') => { const e = $('e-' + g.id); e.hidden = !t; e.lastElementChild.textContent = t; t ? $('q-' + g.id).setAttribute('aria-invalid', 'true') : $('q-' + g.id).removeAttribute('aria-invalid'); };
+const put = (id, t) => { if ($(id).textContent !== t) $(id).textContent = t; };
+function draw() {
+  const s = sums(), x = s[way], loss = s.n && s.all.get < 0;
+  put('k-cash', `Keep ${sh(s.n)}`); put('s-cash', `You pay ${m(s.due)} now`); put('k-cover', `Keep ${sh(s.cover.keep)}`); put('s-cover', s.n ? `${N(s.cover.sell)} are sold and pay for everything` : 'Nothing to pay from your own money'); put('k-all', `Get ${m(Math.max(0, s.all.get))}`); put('s-all', s.n ? 'In your account in 2 working days' : 'No shares left at the end');
+  if (loss) { put('k-cover', 'Not possible'); put('s-cover', 'All shares together would not pay the cost'); put('k-all', `Lose ${m(-s.all.get)}`); put('s-all', 'The cost is higher than the shares bring'); }
+  document.querySelectorAll('[name=way]').forEach(r => { r.checked = r.value === way; r.disabled = shut && r.value !== 'cash'; });
+  const row = (a, b, c = '') => `<dt>${a}</dt><dd class="ui-num ${c}">${b}</dd>`;
+  $('lines').innerHTML = G.filter(q).map(g => row(`${N(q(g))} options at ${m(g.at)}`, m(q(g) * g.at))).join('') + row(`Tax, 37% of the ${m(s.gain)} you gain`, m(s.tax)) + row('Fee', m(s.n ? FEE : 0)) + row('<b>Costs together</b>', `<b>${m(s.due)}</b>`) + (x.sell ? row(`${N(x.sell)} shares sold at ${m(NOW)}`, m(x.sell * NOW)) : '') + (x.get > 0 ? row(way === 'cover' ? 'Left over, paid to you' : '<b>Paid to you</b>', m(x.get)) : '');
+  const over = G.find(g => q(g) && g.at > NOW);
+  put('note', !s.n ? 'Choose how many options to use.' : over ? `The July 2025 options cost ${m(over.at)} each. On the market a share is ${m(NOW)}, so waiting is cheaper.` : loss ? 'The costs are higher than what the shares bring.' : way === 'cash' && s.due > CASH ? `You have ${m(CASH)} here. Add ${m(s.due - CASH)} before you send this.` : way === 'cash' ? 'You keep every share. If the price falls, so does their value.' : 'Shares are sold at the price of that moment, which can differ a little.');
+}
+function view(v) { $('form').hidden = v !== 'form'; $('rev').hidden = v !== 'rev'; $('sent').hidden = v !== 'sent'; }
+const rows = r => r.map(([a, b]) => `<div><dt>${a}</dt><dd class="ui-num">${b}</dd></div>`).join('');
+function review(focus) {
+  const s = sums(), x = s[way]; view('rev'); $('rh').textContent = `Exercise ${N(s.n)} options?`;
+  $('rl').innerHTML = rows([['Cost, tax and fee', m(s.due)], ...(way === 'cash' ? [['You pay', `<b>${m(s.due)}</b>`]] : [['Shares sold at about ' + m(NOW), N(x.sell)]]), ['Shares you keep', `<b>${N(x.keep)}</b>`], ...(way === 'cash' ? [] : [['Paid to you, about', `<b>${m(x.get)}</b>`]])]);
+  $('rn').textContent = 'An exercise cannot be undone. The options are used up and the tax is due this year.'; $('send').textContent = `Exercise ${N(s.n)} options`; ui.settle($('rev')); if (focus) $('rh').focus();
+}
+function sent(focus) {
+  const s = sums(), x = s[way]; view('sent'); $('sh').textContent = `${N(s.n)} options exercised`; $('sp').textContent = way === 'cash' ? `${N(x.keep)} shares are yours from today.` : way === 'cover' ? `${N(x.keep)} shares are yours. ${N(x.sell)} were sold to pay for them.` : `All ${N(x.sell)} shares were sold. The money arrives on 30 December.`;
+  $('sd').innerHTML = rows([['Tax paid for you', m(s.tax)], ...(x.get > 0 ? [['Paid to you', m(x.get)]] : []), ['For your tax return', 'Statement EX-3107']]); ui.settle($('sent')); if (focus) $('sh').focus();
+}
+for (const g of G) { const i = $('q-' + g.id); i.addEventListener('input', () => { err(g); draw(); }); i.addEventListener('change', () => { if (!problem(g)) ui.write(i, N(num(i.value))); setTimeout(() => { if (document.activeElement !== i) err(g, problem(g)); }, 250); }); }
+$('grants').onclick = e => { const b = e.target.closest('[data-all]'); if (!b) return; const g = G.find(x => x.id === b.dataset.all); ui.write($('q-' + g.id), N(g.has)); err(g); draw(); };
+$('ways').onchange = e => { way = e.target.value; draw(); };
+$('form').onsubmit = e => { e.preventDefault(); G.forEach(g => err(g, problem(g))); const bad = G.find(problem); if (bad) return $('q-' + bad.id).focus(); const s = sums(); if (!s.n) return $('q-a').focus(); if (way === 'cash' && s.due > CASH) { ui.toast(`Add ${m(s.due - CASH)} first, or sell some shares to pay`, { kind: 'warn' }); return; } if (s.all.get < 0) { ui.toast('This costs more than the shares are worth', { kind: 'warn' }); return; } review(true); };
+$('back').onclick = () => { view('form'); $('go').focus(); }; $('send').onclick = () => sent(true); $('again').onclick = () => { load('default'); $('q-a').focus(); };
+function load(s) {
+  shut = s === 'selling-closed'; way = shut || s === 'pay-yourself' ? 'cash' : s === 'sell-all' ? 'all' : 'cover'; $('shut').hidden = !shut; G.forEach(g => err(g));
+  $('q-a').value = s === 'nothing-chosen' || s === 'price-above-market' ? '0' : shut ? '100' : '400'; $('q-b').value = s === 'two-grants' ? '600' : '0'; $('q-c').value = s === 'price-above-market' ? '150' : '0'; view('form'); draw(); if (s === 'review') review(); if (s === 'exercised') sent();
+}
+document.addEventListener('ui:state', () => load(ui.state));
+</script>
+</body>
+</html>

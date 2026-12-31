@@ -461,12 +461,12 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Voice cloning set-up `voice-cloning` | flow | 19 | built | `sound-and-voice-settings` | 1 of 4 | Read some lines so a machine can speak in that voice |
 | Web scraper set-up `web-scraper-setup` | flow | 19 | built | `imports-exports` | 1 of 3 | Point at a page and say what to collect |
 | Trust this project `workspace-trust-prompt` | component | 19 | built | `dangerous-command-warnings` | 2 of 2 | Open strange files safely until trusted |
-| Talking avatar video maker `avatar-video-maker` | screen | 18 | mapped |  | 0 of 2 | A made-up speaker reads a script |
+| Talking avatar video maker `avatar-video-maker` | screen | 18 | built | `ai-video-and-music` | 1 of 2 | A made-up speaker reads a script |
 | Certificate details `certificate-viewer` | component | 18 | mapped |  | 0 of 2 | Who signed, for whom and until when |
 | Needed command tools and their state `command-tools-status` | component | 18 | built | `local-development-setup` | 3 of 3 | Which outside command programs are found on this machine, their version, and how to install or update |
 | Timeline of my computer work for an AI `computer-work-timeline-for-ai` | screen | 18 | mapped |  | 0 of 3 | Private record of apps and steps used, so an AI can find things again or say where you stopped |
 | Copy live data to a test environment `copy-environment` | flow | 18 | mapped |  | 0 of 3 | Refresh a test copy from the real one, choosing what comes along and what is masked |
-| GraphQL explorer `graphql-explorer` | screen | 18 | mapped |  | 0 of 2 | Tick fields to build a question to an API |
+| GraphQL explorer `graphql-explorer` | screen | 18 | built | `api-explorers` | 1 of 2 | Tick fields to build a question to an API |
 | Job matrix `job-matrix` | component | 18 | mapped |  | 0 of 2 | Same job over versions and systems |
 | Model routing rules `model-routing` | screen | 18 | mapped |  | 0 of 2 | Which model answers which kind of request, and what if it fails |
 | Operations notebook `operations-notebook` | component | 18 | built | `work-handovers` | 1 of 1 | Timed notes with pictures of what the screen showed |
@@ -480,33 +480,33 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Change that may have caused it `suspect-change` | component | 18 | built | `error-tracking` | 1 of 3 | Point from a fault to the likely change |
 | Variables list `variables-explorer` | component | 18 | built | `data-notebooks` | 2 of 2 | Names, kinds and values right now |
 | AI pointer on a shared page `ai-pointer-presence` | component | 17 | built | `agent-controls` | 1 of 3 | Show where an AI is working among people |
-| Answer drawn as a map of ideas `answer-as-diagram` | component | 17 | mapped |  | 0 of 2 | See a long answer as linked points |
+| Answer drawn as a map of ideas `answer-as-diagram` | component | 17 | built | `ai-answers` | 1 of 2 | See a long answer as linked points |
 | Answer time and speed `answer-timing` | element | 17 | built | `ai-run-traces` | 1 of 3 | How long an answer took and how fast it came |
-| Made-up API answers `api-mock-editor` | screen | 17 | mapped |  | 0 of 2 | Work before the real service is there |
+| Made-up API answers `api-mock-editor` | screen | 17 | built | `api-explorers` | 1 of 2 | Work before the real service is there |
 | App size breakdown `app-size-breakdown` | screen | 17 | mapped |  | 0 of 2 | What makes a download large |
 | Autoscaling settings `autoscaling-settings` | component | 17 | mapped |  | 0 of 2 | Lowest and highest size, against real load |
-| Batch jobs for prompts `batch-prompt-jobs` | screen | 17 | mapped |  | 0 of 2 | Run thousands of requests cheaply and fetch the results later |
+| Batch jobs for prompts `batch-prompt-jobs` | screen | 17 | built | `prompt-libraries` | 1 of 2 | Run thousands of requests cheaply and fetch the results later |
 | Tidy a graph `canvas-tidy-tools` | component | 17 | built | `large-flowchart-tools` | 4 of 4 | Line boxes up, frame them and find one |
-| Commit message helper `commit-message-help` | component | 17 | mapped |  | 0 of 2 | A short clear note about a change |
+| Commit message helper `commit-message-help` | component | 17 | built | `pull-requests` | 1 of 2 | A short clear note about a change |
 | Parts a comparison should ignore `comparison-ignore-parts` | component | 17 | mapped |  | 0 of 1 | Leaves out values that differ on every run, such as times and numbers, so that only real changes show up |
-| Component tree inspector `component-tree-inspector` | screen | 17 | mapped |  | 0 of 2 | Parts of a running app with their values |
-| Still there check `confirm-presence` | component | 17 | mapped |  | 0 of 2 | A long run stops unless a person confirms |
+| Component tree inspector `component-tree-inspector` | screen | 17 | built | `browser-dev-tools` | 1 of 2 | Parts of a running app with their values |
+| Still there check `confirm-presence` | component | 17 | built | `agent-controls` | 1 of 2 | A long run stops unless a person confirms |
 | A tool controls this window `debug-in-control-banner` | component | 17 | built | `agent-controls` | 1 of 3 | Say that something else steers the browser, and end it |
 | Fact box from a public dataset `fact-box-from-a-public-dataset` | component | 17 | built | `live-values-in-documents` | 1 of 1 | Fills a list from a live feed |
 | Say what a command will do `git-readback` | component | 17 | built | `dangerous-command-warnings` | 1 of 3 | The effect of a risky step in words before it runs |
 | Graph database explorer `graph-database-explorer` | screen | 17 | built | `linked-data-explorers` | 3 of 3 | Query, then open nodes to follow links |
 | JSON as a diagram `json-diagram` | component | 17 | built | `linked-data-explorers` | 2 of 2 | See nested data as boxes and lines |
 | Set-up, run and clean-up scripts `lifecycle-scripts` | component | 17 | built | `local-development-setup` | 2 of 2 | Commands a project runs when a working copy is made, started and removed |
-| Load test report `load-test-report` | screen | 17 | mapped |  | 0 of 2 | How speed holds when many people come |
+| Load test report `load-test-report` | screen | 17 | built | `reliability-reports` | 1 of 3 | How speed holds when many people come |
 | Controls in a notebook `notebook-inputs` | component | 17 | built | `data-notebooks` | 2 of 2 | Move a slider and results follow |
-| Prompt checker `prompt-linting` | component | 17 | mapped |  | 0 of 2 | Mark unclear parts of a prompt before it is sent |
-| Queries of an app `query-panel` | component | 17 | mapped |  | 0 of 1 | Data calls an app makes, with test and result |
+| Prompt checker `prompt-linting` | component | 17 | built | `prompt-checks` | 1 of 2 | Mark unclear parts of a prompt before it is sent |
+| Queries of an app `query-panel` | component | 17 | built | `code-editors` | 1 of 1 | Data calls an app makes, with test and result |
 | Resources of an app `resource-tree` | component | 17 | mapped |  | 0 of 1 | What belongs to an app and what is ill |
 | Robot episode replay `robot-episode-replay` | screen | 17 | built | `media-players` | 1 of 3 | Plays one robot run: camera views, joints and commands on one time line, to find the fault |
 | Install a shared set-up `shared-setup-install` | flow | 17 | mapped |  | 0 of 3 | Read what a bundle of agents, skills and connections holds, approve risky parts, fill in secrets |
-| Sketch to picture `sketch-to-picture` | component | 17 | mapped |  | 0 of 2 | Turn a rough drawing into finished art |
+| Sketch to picture `sketch-to-picture` | component | 17 | built | `ai-generators` | 1 of 2 | Turn a rough drawing into finished art |
 | Sub-flow `sub-flow` | component | 17 | built | `large-flowchart-tools` | 2 of 2 | Fold steps into one reusable box |
-| Test playback `test-trace-player` | screen | 17 | mapped |  | 0 of 2 | Step through a failed test with pictures |
+| Test playback `test-trace-player` | screen | 17 | built | `automated-tests` | 1 of 2 | Step through a failed test with pictures |
 | Attack test for an AI `ai-red-team` | screen | 16 | mapped |  | 0 of 2 | Try harmful questions and mark bad answers |
 | Cherry-pick a change `cherry-pick` | component | 16 | mapped |  | 0 of 3 | Copy one finished change to another branch |
 | Mark that a customer's AI is writing `customer-ai-agent-mark` | element | 16 | mapped |  | 0 of 1 | Shows on a support talk that a visitor's own AI agent, not a person, probably started it |

@@ -3,7 +3,7 @@
 
 Starts from the finished appointment: services are filled in. Add goods, tip and next visit.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Salons, spas, clinics, garages and trainers: work done by a person, with a few goods beside it.

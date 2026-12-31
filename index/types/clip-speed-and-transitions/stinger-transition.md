@@ -3,7 +3,7 @@
 
 A short clip of your own sweeps over the picture. The cut happens while it covers everything.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Live streams and series with their own look, where every change of scene should show it.

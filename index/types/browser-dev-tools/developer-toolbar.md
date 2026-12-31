@@ -3,7 +3,7 @@
 
 A small bar on the page that only your team sees: speed, queries, errors and comments.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Test versions of your own product, looked at by developers and by people who never open developer tools.

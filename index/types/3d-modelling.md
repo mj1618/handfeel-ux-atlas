@@ -4,7 +4,7 @@
 Give a solid thing its shape and its surface, and change any step later.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 20 of 100, which is how likely a normal product needs this. Also called: extrude, extrude handle, push pull tool, CAD modelling, parametric modelling, model history, part timeline, design history, rollback bar, material slots, surface settings, material preview ball, preview sphere, shader graph, shader editor, PBR materials.
+8 options, most useful first. Usefulness 20 of 100, which is how likely a normal product needs this. Also called: extrude, extrude handle, push pull tool, CAD modelling, parametric modelling, model history, part timeline, design history, rollback bar, material slots, surface settings, material preview ball, preview sphere, shader graph, shader editor, PBR materials, mesh editing, edit mode, vertex, edge and face, vertices, polygon modelling, loop cut, knife preview, edge loop, modifier stack, modifiers, effects stack, procedural stack, constraint list on an object, array modifier, mirror modifier.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody wants one certain look and can describe it: **Material editor with sliders** (`material-editor`). Colour, shine and metal are three sliders, and the model shows it live.
 - If most people just want oak, brass or matt black: **Material library** (`material-library`). Drag a ball onto the part. No settings to understand.
 - If artists build surfaces that no slider offers: **Material node graph** (`material-node-graph`). Patterns, colours and ranges can be joined in any way.
+- If the shape is free, and no measure tells how it must be: **Points, edges or faces** (`points-edges-or-faces`). Any point can be pulled anywhere, one by one or a whole ring at once. Not tested yet.
+- If one plain shape is repeated, twisted or mirrored, and people want to try orders: **Stack of changes on one object** (`stack-of-changes-on-one-object`). Every change stays loose: move it, set it, or switch it off. Not tested yet.
 
 ## Compare
 
@@ -25,7 +27,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Material editor with sliders | One surface, by look | Little | Sliders stay | Yes, 0 to 100 | Good | Medium |
 | Material library | Which material, by name | None | Drop another one | No | Very good | Medium: good presets |
 | Design history timeline | How it was built, step by step | Little | Any step, any time | Yes, in a card | Good up to 10 steps | High: rebuild from steps |
+| Points, edges or faces | The shape, point by point | Much | Undo, or pull again | Height and width | Fair, for small changes | High |
 | Material node graph | Any surface at all | Much | Every box stays | Yes, in each box | Poor | High |
+| Stack of changes on one object | What happens, in which order | Little | Any change, and its place | Yes, sliders | Good | Medium to high |
 
 ## Options
 
@@ -54,10 +58,20 @@ Ready materials as little balls. Drag one onto a part and it wears it. Best for:
 The steps stand in a strip under the model. Drag the marker or press Play to go through them. Best for: Models with up to about 30 steps, teaching, and showing others how a part was made. Avoid when: There are hundreds of steps. A strip of icons cannot be searched.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling/design-history-timeline.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-modelling/previews/design-history-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-modelling/previews/design-history-timeline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-modelling/design-history-timeline.html)
 
-### 6. Material node graph (`material-node-graph`)
+### 6. Points, edges or faces (`points-edges-or-faces`)
+
+Choose whether you take points, edges or faces, then pull only those. Best for: Free shapes: figures, furniture, things for games. Avoid when: Parts with exact measures that change later. A list of steps fits better.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling/points-edges-or-faces.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-modelling/previews/points-edges-or-faces.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-modelling/previews/points-edges-or-faces-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-modelling/points-edges-or-faces.html)
+
+### 7. Material node graph (`material-node-graph`)
 
 Boxes joined by wires: patterns go in at the left, a finished surface comes out at the right. Best for: Game and film artists, and teams that build a material library for others. Avoid when: People want a nice wood in ten seconds.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling/material-node-graph.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-modelling/previews/material-node-graph.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-modelling/previews/material-node-graph-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-modelling/material-node-graph.html)
+
+### 8. Stack of changes on one object (`stack-of-changes-on-one-object`)
+
+A plain shape goes through a list of changes. Each can be moved, set or switched off. Best for: Repeated, twisted or mirrored shapes that people want to play with. Avoid when: Every change belongs to its own face or edge. Use the list of steps.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling/stack-of-changes-on-one-object.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-modelling/previews/stack-of-changes-on-one-object.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-modelling/previews/stack-of-changes-on-one-object-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/3d-modelling/stack-of-changes-on-one-object.html)
 
 ## Pitfalls
 
@@ -71,6 +85,8 @@ Boxes joined by wires: patterns go in at the left, a finished surface comes out 
 - A material preview only on a ball. Shine looks different on a flat face.
 - Grey balls until the real ones have loaded. Keep small ready pictures.
 - Wires that can run in a circle. Refuse, and say why.
+- Points at the back taken by accident. Take only what is seen, and offer See through as a switch.
+- A list where order matters and nothing shows it. Give every row a small picture of the shape so far.
 
 ## Often used with it
 

@@ -82,3 +82,5 @@ One column: title and buttons, levels as a vertical line, hearing, papers. The d
 
 - [Claim and dispute status](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/claim-status-tracker.md) in Claims, disputes and incident reports: The title says whose turn it is; below it stand the steps, the days and the money.
 - [Appeal a decision step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/appeals-and-court-claims/appeal-step-by-step.md): The date on the letter gives your last day. Then why, papers and hearing, one question at a time.
+- Alternative to [Written warning with an end date](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/warning-with-an-end-date.md) in Case files and case intake: What happened, what has to change, and the day the warning stops counting.
+- Alternative to [Court docket: numbered list of filings](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/numbered-court-register.md) in Case files and case intake: Every paper has its number for good, and shows what it answers and what answered it.

@@ -78,4 +78,4 @@ Chart on top, list below it. Rows are 44 px high.
 
 - [Trend line and drawing toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/technical-analysis-charts/trend-line-tools.md): Choose a line, channel, box or note, draw it on the chart, and drag its ends later.
 - [Measure tool](https://mj1618.github.io/handfeel-ux-atlas/index/types/technical-analysis-charts/measure-tool.md): Drag from one point to another and read the change, the percent and the time.
-- [Buy, sell and swap: trading orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders.md): Buy, sell or swap a share or coin, and know the price, the cost and the risk before you send the order.
+- [Buy, sell and swap: trading orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders.md): Buy, sell or swap a share, coin or currency, and know the price, the cost and the risk before you send the order.

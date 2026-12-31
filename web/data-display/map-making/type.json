@@ -3,7 +3,7 @@
   "name": "Making and printing maps",
   "section": "data-display",
   "job": "Turn your own figures into a map that others can read, on the screen or on paper.",
-  "summary": "Style a map by its data, choose where the steps fall, compare years side by side, and print it to scale.",
+  "summary": "Style a map by its data or its base, work in the table behind it, compare years, print it to scale.",
   "usefulness": 22,
   "aka": [
     "thematic map maker",
@@ -16,7 +16,18 @@
     "map book",
     "atlas",
     "faceted maps",
-    "print a map"
+    "print a map",
+    "attribute table",
+    "feature table",
+    "field calculator",
+    "map style editor",
+    "basemap designer",
+    "map label settings",
+    "labelling",
+    "visible zoom range",
+    "scale visibility",
+    "zoom range slider",
+    "custom map colours"
   ],
   "tags": [
     "map",
@@ -24,7 +35,11 @@
     "print",
     "style",
     "report",
-    "geography"
+    "geography",
+    "table",
+    "basemap",
+    "labels",
+    "zoom"
   ],
   "decide": [
     {
@@ -56,6 +71,16 @@
       "if": "Every region, district or crew needs its own sheet",
       "use": "map-series",
       "because": "One layout makes all pages."
+    },
+    {
+      "if": "A value is wrong, or many places need the same one",
+      "use": "table-behind-the-map",
+      "because": "The rows stand beside the map, and one step fills a column. Not tested yet."
+    },
+    {
+      "if": "The map under the data has the wrong colours or too many names",
+      "use": "basemap-look-editor",
+      "because": "Each part has its colour and its zooms, checked at three zooms at once. Not tested yet."
     }
   ],
   "compare": {
@@ -115,6 +140,22 @@
         "All maps together",
         "Large screen, report",
         "Maps too small"
+      ],
+      "table-behind-the-map": [
+        "Which values are right",
+        "The rows",
+        "A little",
+        "At once, on the map",
+        "Large screen",
+        "One fill changes many rows"
+      ],
+      "basemap-look-editor": [
+        "Roads, water, names and zooms",
+        "A ready look",
+        "Some",
+        "At three zooms at once",
+        "Large screen",
+        "Names that cannot be read"
       ]
     }
   },
@@ -126,7 +167,8 @@
     "A save button that makes a template for the next map",
     "Export as picture, PDF or for the web beside Print",
     "A slider that plays the years: good for a talk, bad for comparing",
-    "A grid over the map with letters and numbers for finding places on paper"
+    "A grid over the map with letters and numbers for finding places on paper",
+    "Hills as shading, with a slider for its strength, as one more part of the base map"
   ],
   "pitfalls": [
     "Shading large areas by an amount. Big districts look busy because they are big: use circles or a share.",
@@ -149,7 +191,8 @@
     "maps",
     "territory-maps",
     "map-layers",
-    "report-builders"
+    "report-builders",
+    "editable-grids"
   ],
   "created": "2026-12-31",
   "sources": [
@@ -230,6 +273,38 @@
       "url": "https://vega.github.io/vega-lite/examples/geo_repeat.html",
       "publisher": "Vega-Lite",
       "howUsed": "The same map repeated for several figures. Basis for small-multiple-maps; the shared scale is our choice, that example uses separate ones.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Working with the Attribute Table",
+      "url": "https://docs.qgis.org/3.44/en/docs/user_manual/working_with_vector/attribute_table.html",
+      "publisher": "QGIS",
+      "howUsed": "Showing only selected features, editing cells and filling a column with one value.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Feature table component",
+      "url": "https://developers.arcgis.com/javascript/latest/references/map-components/components/arcgis-feature-table/",
+      "publisher": "Esri",
+      "howUsed": "Rows and places with one selection, filter by selection and zoom to a feature.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Style specification: layers",
+      "url": "https://maplibre.org/maplibre-style-spec/layers/",
+      "publisher": "MapLibre",
+      "howUsed": "Parts of a map with colour, width and first and last zoom.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Maputnik wiki",
+      "url": "https://github.com/maplibre/maputnik/wiki",
+      "publisher": "Maputnik",
+      "howUsed": "A visual editor for map styles, layer by layer.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -831,6 +906,210 @@
         "logistics",
         "property",
         "projects"
+      ]
+    },
+    {
+      "id": "table-behind-the-map",
+      "name": "Attribute table: the rows behind the map",
+      "usefulness": 24,
+      "idea": "Choose rows and the places light up; choose places and only their rows stay. Correct values right there.",
+      "bestFor": "Checking and correcting the data of a map: districts, customers, pipes, trees.",
+      "avoidWhen": "Readers who only look at the map, or a handful of places that fit in labels.",
+      "tradeoffs": {
+        "gains": [
+          "A wrong value is found on the map and corrected in the same place",
+          "One value for many places in one step",
+          "Sums of the chosen places at once"
+        ],
+        "costs": [
+          "Table and map share the screen, so both are smaller",
+          "A careless fill changes many rows: undo has to be near"
+        ]
+      },
+      "seenIn": [
+        "QGIS",
+        "ArcGIS",
+        "Felt"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Map on the left, chosen places filled",
+          "Table on the right with one row for each place and a box in front",
+          "All or chosen only, with the number",
+          "Filter field",
+          "“Fill a column”: column, new value and how many rows change",
+          "At the foot: how many are chosen and their sum and share",
+          "Undo and redo"
+        ],
+        "flow": [
+          "Press districts, or draw a box over several",
+          "Press “Chosen”: only their rows stay",
+          "Double-press a cell, type, press Enter",
+          "Or open “Fill a column”, choose column and value, and press “Change 3 rows”"
+        ],
+        "behaviour": [
+          "Map and table have one selection. Whatever is chosen in one is chosen in the other",
+          "Pointing at a row outlines its place, and the other way round",
+          "“Zoom to chosen” moves the map; choosing alone never does",
+          "The fill counts rows that already have the value and changes only the others",
+          "A changed cell stays bold until the next change",
+          "One fill is one step to undo"
+        ],
+        "states": [
+          "Default: two rows chosen",
+          "Chosen on the map: only their rows",
+          "Fill a column open",
+          "Filtered",
+          "One value corrected"
+        ],
+        "keyboard": [
+          "Arrow keys move through the cells, Enter edits, Escape leaves the old value",
+          "Space chooses the row",
+          "On the map the arrow keys go to the next place, Space chooses it",
+          "Ctrl or Cmd with Z takes back"
+        ],
+        "phone": "The map lies above the table. The region column is hidden, and “Fill a column” opens from below.",
+        "a11y": [
+          "A real table with column headings and sort order",
+          "Each place on the map is a button with its name and whether it is chosen",
+          "The number of chosen rows is said after each change"
+        ],
+        "copy": [
+          "The button says the result: “Change 3 rows”",
+          "“5 chosen rows. 2 already have this value.”",
+          "“2 chosen: 500 orders, 13.4% late”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Map above, table below with fewer columns"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Fill in values on site, with the map to find the place"
+        }
+      ],
+      "alternatives": [
+        "map-style-panel",
+        "basemap-look-editor"
+      ],
+      "states": [
+        "default",
+        "chosen-on-the-map",
+        "fill-a-column",
+        "filtered",
+        "one-corrected"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "analytics",
+        "any"
+      ]
+    },
+    {
+      "id": "basemap-look-editor",
+      "name": "Map style editor: roads, water and place names",
+      "usefulness": 22,
+      "idea": "Set colour, width and zoom of each part of the map, and see it at three zooms side by side.",
+      "bestFor": "Giving the map of a website or an app its own look, or making it quiet under data.",
+      "avoidWhen": "Showing figures on a map: that is a layer on top. Or when a ready style fits.",
+      "tradeoffs": {
+        "gains": [
+          "One change is checked at region, town and street at once",
+          "Says when names are hard to read",
+          "Hides what is not needed, such as shops"
+        ],
+        "costs": [
+          "Many settings: a ready look to start from is a must",
+          "Three maps are small on a laptop"
+        ]
+      },
+      "seenIn": [
+        "Maputnik",
+        "Google Maps Platform",
+        "Mapbox Studio"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "On top undo, redo and “Save style”",
+          "“Start from”: three ready looks",
+          "A line for each part, from names on top to land at the bottom: colour, name, a small bar for its zooms, an eye",
+          "Under the open line: colours, own colour, width or letter size, first and last zoom",
+          "Three maps of the same place at zoom 10, 13 and 16, each with its own zoom buttons"
+        ],
+        "flow": [
+          "Choose the look that is nearest",
+          "Press a part in the list, or press it on a map",
+          "Change colour, width or zooms and look at the three maps",
+          "Hide what nobody needs",
+          "Save"
+        ],
+        "behaviour": [
+          "Every change shows at once on all three maps",
+          "Pressing something on a map opens its line and lights it up for a moment",
+          "Dragging one map moves all three; zoom belongs to each",
+          "Names never overlap: the more important one stays",
+          "A warning when letters have less than 4.5 to 1 against the land, when water looks like land, or when a part shows on none of the three",
+          "A ready look changes the colours and keeps zooms and hidden parts",
+          "One pull of a slider is one step to undo"
+        ],
+        "states": [
+          "Default: water open",
+          "Names: towns open",
+          "Hard to read: pale street names with the warning",
+          "Fewer names: shops and suburbs hidden",
+          "Night"
+        ],
+        "keyboard": [
+          "Tab through the lines, Enter opens one, the eye is its own button",
+          "On a map: arrow keys move, plus and minus zoom",
+          "Ctrl or Cmd with Z takes back"
+        ],
+        "phone": "One map stays on top with a switch for region, town and street; the list scrolls under it.",
+        "a11y": [
+          "Each colour is a button with its code as name",
+          "The warning is text with the contrast, not only a colour",
+          "The eye tells whether the part is shown"
+        ],
+        "copy": [
+          "Everyday names: “Streets”, not “road-minor-case”",
+          "“Shows from zoom 12 to 18”",
+          "“Hard to read on the land: contrast 2.0 to 1. From 4.5 it is easy.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "One map with a switch for the three zooms"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Settings at the side, three maps upright"
+        }
+      ],
+      "alternatives": [
+        "map-style-panel",
+        "table-behind-the-map"
+      ],
+      "states": [
+        "default",
+        "names",
+        "hard-to-read",
+        "fewer-names",
+        "night"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     }
   ]

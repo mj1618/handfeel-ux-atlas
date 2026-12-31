@@ -84,4 +84,4 @@ Cells grow to 32 px, groups stand below each other, and the group in trouble com
 - [Status cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/status-cards.md): One card per service and server, with its state, one figure and one action. Trouble comes first.
 - [Containers by machine](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/containers-by-machine.md): Hundreds of containers fold into machine, app and copy. What keeps stopping is open, with the reason.
 - [Network map with devices and cables](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/network-map.md): Routers, switches and devices joined by their cables, site by site. A dead one shows all it cuts off.
-- [Hexbin map](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-maps/hexbin-map.md) in Hexagon and flow maps: Points are counted in even hexagons. The darker a hexagon, the more it holds.
+- [Hexbin map](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-maps/hexbin-map.md) in Hexagon, dot, tile and flow maps: Points are counted in even hexagons. The darker a hexagon, the more it holds.

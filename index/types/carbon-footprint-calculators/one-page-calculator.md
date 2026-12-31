@@ -3,7 +3,7 @@
 
 One row per bill, in the units on the bill. The total in tonnes stands beside it and changes as you type.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/carbon-footprint-calculators.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/carbon-footprint-calculators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small and middle-sized companies that work out their footprint once a year from bills.
@@ -78,3 +78,4 @@ Field under its name at full width. A bar at the bottom keeps the total in view,
 - [Carbon footprint calculator with questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/carbon-footprint-calculators/question-calculator.md): One question at a time about car, flights, food and home. Your yearly tonnes move with every answer.
 - [Calculator with live result](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.
 - [Calculation with working](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/calculation-with-working.md) in Checkers and calculators: The answer is a sum you can read; press a line to see its source or change it.
+- Alternative to [Data collection by site and month](https://mj1618.github.io/handfeel-ux-atlas/index/types/carbon-footprint-calculators/figures-from-each-site.md): A grid of sites and months shows which figures are in, who still owes one, and which look wrong.

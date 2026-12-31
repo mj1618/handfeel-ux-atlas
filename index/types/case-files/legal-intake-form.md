@@ -3,7 +3,7 @@
 
 One question at a time; the answers decide the next one and whether you can be helped.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Law firms, advice centres, insurers and benefits offices that get many enquiries they cannot take

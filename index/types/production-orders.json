@@ -3,7 +3,7 @@
  "name": "Parts lists and production orders",
  "section": "commerce-admin",
  "job": "Know which parts go into a product, and get the right number of it made.",
- "summary": "Parts lists as tree, list, picture or grid, the record of one part, work orders, oven programs and kitchen prep lists.",
+ "summary": "Parts lists, part records, work orders, oven programs, prep lists, cut lists, part changes and blend trials.",
  "usefulness": 30,
  "aka": [
   "bill of materials",
@@ -42,7 +42,23 @@
   "mise en place",
   "par list",
   "par sheet",
-  "par level"
+  "par level",
+  "cut list",
+  "cutting list",
+  "cut list optimiser",
+  "cutting layout",
+  "sheet nesting",
+  "nesting layout",
+  "cut plan",
+  "fit parts on sheet",
+  "engineering change order",
+  "ECO",
+  "ECN",
+  "part change",
+  "blend trial",
+  "trial blend",
+  "bench blend",
+  "mix calculator"
  ],
  "tags": [
   "manufacturing",
@@ -53,7 +69,11 @@
   "purchasing",
   "kitchen",
   "suppliers",
-  "versions"
+  "versions",
+  "cutting",
+  "waste",
+  "change",
+  "blend"
  ],
  "decide": [
   {
@@ -105,6 +125,21 @@
    "if": "A kitchen prepares the same things every day, in amounts that change",
    "use": "what-to-prepare-by-station",
    "because": "What is needed less what is there gives the amount, for each station."
+  },
+  {
+   "if": "Parts are cut from boards, sheets or bars",
+   "use": "cut-list-with-least-waste",
+   "because": "It draws every sheet with its cuts in order, and the waste follows each change."
+  },
+  {
+   "if": "A part gets a new version and several people have to agree",
+   "use": "change-to-a-part",
+   "because": "Old and new, the orders it hits, the stock that is left and the day it starts are on one page."
+  },
+  {
+   "if": "You mix lots and want to compare before touching a tank",
+   "use": "try-mixes-on-paper",
+   "because": "Trials stand side by side with cost, values and litres, and the best one becomes the order."
   }
  ],
  "compare": {
@@ -185,6 +220,27 @@
     "Needed less what is there",
     "Very good, for counting too",
     "Low"
+   ],
+   "change-to-a-part": [
+    "What does this change touch?",
+    "Design, buying, production",
+    "Per order, and what is left",
+    "Good, one long page",
+    "High: versions by day"
+   ],
+   "cut-list-with-least-waste": [
+    "How do we cut them?",
+    "Workshop, whoever saws",
+    "Per sheet, with the waste",
+    "Good, drawing first",
+    "High: the fitting itself"
+   ],
+   "try-mixes-on-paper": [
+    "Which mix do we make?",
+    "Whoever makes the blend",
+    "Shares and litres per trial",
+    "Fair, scrolls sideways",
+    "Low"
    ]
   }
  },
@@ -198,7 +254,8 @@
   "A coloured dot beside the words for part status",
   "For a machine program: speed, pressure or humidity in place of the fan, and °F in place of °C",
   "Prep amounts by guests, by day of the week, or as one fixed number",
-  "Parts of the record as tabs or one below the other"
+  "Parts of the record as tabs or one below the other",
+  "Shapes other than rectangles, for laser and water jet: the same screen, with outlines read from a drawing file"
  ],
  "pitfalls": [
   "The same part in three groups, and nobody adds it up. The buyer orders for one of them.",
@@ -212,7 +269,10 @@
   "Starting an order that cannot be finished without saying for how many the parts are enough.",
   "A program the oven cannot follow. Check each step against how fast it can heat and cool, and offer the number that works.",
   "Changing a part without looking where else it goes.",
-  "A prep list without a count: it is the same every day, and the bins fill up."
+  "A prep list without a count: it is the same every day, and the bins fill up.",
+  "A cutting plan that forgets the width of the saw blade. After ten cuts the last part is 3 cm short.",
+  "A new version of a part with no word about the old ones on the shelf.",
+  "Expected values shown for shares that do not add up to 100%."
  ],
  "usedIn": [
   "logistics-screen",
@@ -227,7 +287,8 @@
   "order-handling",
   "job-sheets",
   "change-history",
-  "working-with-suppliers"
+  "working-with-suppliers",
+  "approvals"
  ],
  "sources": [
   {
@@ -331,6 +392,38 @@
    "url": "https://www.webstaurantstore.com/article/583/kitchen-prep-lists.html",
    "publisher": "WebstaurantStore",
    "howUsed": "Columns of a prep sheet: item, par, on hand, prep; sheets divided by station.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "OpenCutList documentation",
+   "url": "https://docs.opencutlist.org/",
+   "publisher": "OpenCutList",
+   "howUsed": "Parts list, cutting diagrams, labels, cost; sheet goods are treated differently from solid wood.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "CutList Optimizer",
+   "url": "https://www.cutlistoptimizer.com/",
+   "publisher": "CutList Optimizer",
+   "howUsed": "Panels, stock sheets, grain direction, and a result that is out of date after a change.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Engineering change orders",
+   "url": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/plm/manage_changes/engineering_change_orders.html",
+   "publisher": "Odoo",
+   "howUsed": "Old and new parts list compared, stages, and a change that counts as soon as possible or at a date.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Blend trials",
+   "url": "https://support.innovint.us/hc/en-us/blend-trials",
+   "publisher": "InnoVint",
+   "howUsed": "Mock blends by percent or volume with cost and predicted values; whole lots can be used up.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -562,7 +655,7 @@
      "as": "alternative"
     },
     {
-     "ref": "room-finishes-and-measurements/paint-quantities",
+     "ref": "production-orders/cut-list-with-least-waste",
      "as": "alternative"
     }
    ],
@@ -688,6 +781,10 @@
     {
      "ref": "workshop-job-tickets/job-traveller",
      "as": "alternative"
+    },
+    {
+     "ref": "production-orders/try-mixes-on-paper",
+     "as": "alternative"
     }
    ],
    "path": "web/commerce-admin/production-orders/production-order-page.html",
@@ -803,7 +900,12 @@
     "commerce",
     "logistics"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "production-orders/change-to-a-part",
+     "as": "alternative"
+    }
+   ],
    "path": "web/commerce-admin/production-orders/one-part-with-everything.html",
    "preview": "web/commerce-admin/production-orders/previews/one-part-with-everything.jpg",
    "previewSize": [
@@ -1255,12 +1357,12 @@
      "as": "alternative"
     },
     {
-     "ref": "production-orders/temperature-and-time-steps",
-     "as": "alternative"
+     "ref": "production-orders/change-to-a-part",
+     "as": "equivalent"
     },
     {
-     "ref": "workshop-job-tickets/scan-in-at-the-station",
-     "as": "alternative"
+     "ref": "production-orders/cut-list-with-least-waste",
+     "as": "equivalent"
     }
    ],
    "path": "web/commerce-admin/production-orders/shop-floor-work-order.html",
@@ -1364,7 +1466,12 @@
    "apps": [
     "commerce"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "production-orders/try-mixes-on-paper",
+     "as": "alternative"
+    }
+   ],
    "path": "web/commerce-admin/production-orders/bom-variant-matrix.html",
    "preview": "web/commerce-admin/production-orders/previews/bom-variant-matrix.jpg",
    "previewSize": [
@@ -1372,6 +1479,241 @@
     840
    ],
    "previewPhone": "web/commerce-admin/production-orders/previews/bom-variant-matrix-phone.jpg"
+  },
+  {
+   "id": "change-to-a-part",
+   "name": "Engineering change order",
+   "usefulness": 24,
+   "idea": "Old and new part side by side, the orders it hits, what is left over, who agrees and from when.",
+   "bestFor": "Makers of physical products where design, buying and production all have a say in a new version.",
+   "avoidWhen": "One person decides and nothing is in stock. Then save a new version in the part record.",
+   "tradeoffs": {
+    "gains": [
+     "Everybody agrees to the same page",
+     "The day decides by itself which order gets which version",
+     "What is left over has an owner"
+    ],
+    "costs": [
+     "Parts lists need versions with a start",
+     "Slower than changing the part",
+     "Only as good as the stock figures"
+    ]
+   },
+   "seenIn": [
+    "Odoo"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Number of the change, who asked and when; title \"version C becomes D\"; how many have agreed",
+     "Old and new in two columns: drawing, thread, weight, price, supplier. Only what differs is marked. Below, why",
+     "\"From when\": from a day, or when the old one is used up",
+     "Table of what it touches: product, open order, start, amount, and which version it gets",
+     "Side: who agrees, with their words; Agree and Send back",
+     "Side: old parts in stock and on the way, used by orders, left over, and what happens to them with its cost"
+    ],
+    "flow": [
+     "Read what changes and why",
+     "Move the day and watch which orders get C or D and how many C are left",
+     "Choose what happens with the rest",
+     "Agree, or send it back with a sentence",
+     "When all have agreed, parts lists change by themselves on that day"
+    ],
+    "behaviour": [
+     "An order gets the new version when it starts on or after the day",
+     "Used up: orders take the old one in the order of their start, until one of them would not have enough. That one and all later ones get the new version",
+     "If an order would need the new part before it arrives, a red line names the order and Agree is off",
+     "The cost of the rest: rework per piece, scrap at its price, keeping costs nothing",
+     "The day cannot be changed after you answered. Take your answer back first",
+     "A change of the page after somebody agreed asks them again",
+     "Sent back: nothing changes, and the sentence stands beside the name",
+     "Running orders are never changed"
+    ],
+    "states": [
+     "default: two of three agreed, your answer is missing",
+     "when-used-up: no day, the stock decides",
+     "too-early: the new part arrives too late for an order",
+     "sent-back: with the reason",
+     "all-agreed: when it starts"
+    ],
+    "keyboard": [
+     "Tab: when, day, what to do with the rest, Agree, Send back",
+     "The day can be typed: 11 jan, +14"
+    ],
+    "phone": "One column: what changes, from when, what it touches, who agrees, what is left. Old and new stay side by side.",
+    "a11y": [
+     "Changed cells say \"changed\" to a screen reader",
+     "Versions are letters, not only colours",
+     "After an answer the focus goes to the title"
+    ],
+    "copy": [
+     "\"Version C becomes D\", not \"Revision released\"",
+     "\"1 of 4 open orders would be made with D.\"",
+     "\"What has to be different?\" when sending back"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One page to read, with Agree and Send back at the end"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "What changes, from when, and a link to answer"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "production-orders/shop-floor-work-order",
+     "how": "At the bench: the new drawing from the day it counts"
+    }
+   ],
+   "alternatives": [
+    "production-orders/one-part-with-everything",
+    "approvals/any-order-together",
+    "change-history/values-with-from-and-to-dates"
+   ],
+   "states": [
+    "default",
+    "when-used-up",
+    "too-early",
+    "sent-back",
+    "all-agreed"
+   ],
+   "height": 960,
+   "width": "full",
+   "apps": [
+    "logistics",
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/production-orders/change-to-a-part.html",
+   "preview": "web/commerce-admin/production-orders/previews/change-to-a-part.jpg",
+   "previewSize": [
+    1020,
+    816
+   ],
+   "previewPhone": "web/commerce-admin/production-orders/previews/change-to-a-part-phone.jpg"
+  },
+  {
+   "id": "cut-list-with-least-waste",
+   "name": "Cut list with least waste (cutting layout)",
+   "usefulness": 23,
+   "idea": "Type sizes and pieces; see every sheet drawn with its parts, its cuts in order and the waste.",
+   "bestFor": "Joiners, sign makers, metal and glass shops: anybody who cuts parts from sheets, boards or bars.",
+   "avoidWhen": "Parts have free shapes. A laser or water jet needs outlines from a drawing, not lengths and widths.",
+   "tradeoffs": {
+    "gains": [
+     "Fewer sheets than by hand",
+     "The drawing is the work instruction",
+     "One part can be turned or locked without starting again"
+    ],
+    "costs": [
+     "The fitting is real work to build",
+     "Sizes have to be right, blade included",
+     "The best plan can mean more cuts"
+    ]
+   },
+   "seenIn": [
+    "OpenCutList",
+    "CutList Optimizer"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title with the result: \"3 sheets, 9% waste\"",
+     "Sheets, or Boards and bars",
+     "Left: parts with letter, name, length and width in mm, pieces, \"May be turned\"; below, size of the sheet and the saw blade",
+     "Right: a small picture of each sheet with its waste; the chosen sheet large and to scale, parts with letter and size, waste hatched, pieces worth keeping named with their size",
+     "Below: Cuts in order, Print cut list; for a chosen part, Turn and Lock here",
+     "Bars: one bar for each way of cutting, with \"6 × this way\" and what is left"
+    ],
+    "flow": [
+     "Type the parts and the sheet; the layout follows",
+     "Look through the sheets",
+     "Press a part to turn it or lock it; the others make room",
+     "Press Cuts in order and go through them with Next cut, at the saw",
+     "Print one page for each sheet"
+    ],
+    "behaviour": [
+     "The layout is worked out again a quarter of a second after the last key",
+     "Cuts go from edge to edge: first strips along the sheet, then parts off each strip, then trims",
+     "The width of the blade is taken off at every cut",
+     "Fewest sheets first, then the least used on the last sheet, so that one large piece is left",
+     "A part that may not be turned keeps its grain along the sheet",
+     "Turned parts stay turned. Locked parts keep sheet and place. \"Let go of all parts\" takes both back",
+     "Turning says so when it costs a sheet more, and can be undone",
+     "Changing the size of a part unlocks it",
+     "A part larger than the sheet is named on top and left out",
+     "Bars: the way of cutting that leaves the least is used as often as it can, then the next"
+    ],
+    "states": [
+     "default: three sheets",
+     "part-locked: one part chosen and locked",
+     "cuts-in-order: the first cut in red, step by step",
+     "boards: bars in one length",
+     "does-not-fit: a part larger than the sheet"
+    ],
+    "keyboard": [
+     "Tab: fields, sheets, then the parts on the sheet from top left",
+     "Enter or Space on a part: choose it",
+     "Enter on Next cut: go on, focus stays"
+    ],
+    "phone": "The drawing first, with letters only; the parts and the sheet size below it.",
+    "a11y": [
+     "Each part on the drawing is a button named with letter, name, size and locked",
+     "Cuts are said in words: \"Strip 2: cut B off at 764 mm\"",
+     "Waste is hatched, not only coloured"
+    ],
+    "copy": [
+     "\"3 sheets, 9% waste\"",
+     "\"Press a part to turn it or lock it.\"",
+     "\"A Side does not fit\", then its size"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "At the saw: one sheet, Next cut large"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "production-orders/shop-floor-work-order",
+     "how": "Beside the saw, step by step"
+    },
+    {
+     "formFactor": "paper",
+     "ref": "label-printing/barcode-label-print-page",
+     "how": "One page per sheet, and a label for each part"
+    }
+   ],
+   "alternatives": [
+    "production-orders/flat-parts-list",
+    "production-orders/shop-floor-work-order"
+   ],
+   "states": [
+    "default",
+    "part-locked",
+    "cuts-in-order",
+    "boards",
+    "does-not-fit"
+   ],
+   "height": 840,
+   "width": "full",
+   "apps": [
+    "logistics",
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/production-orders/cut-list-with-least-waste.html",
+   "preview": "web/commerce-admin/production-orders/previews/cut-list-with-least-waste.jpg",
+   "previewSize": [
+    1200,
+    840
+   ],
+   "previewPhone": "web/commerce-admin/production-orders/previews/cut-list-with-least-waste-phone.jpg"
   },
   {
    "id": "temperature-and-time-steps",
@@ -1497,6 +1839,121 @@
     860
    ],
    "previewPhone": "web/commerce-admin/production-orders/previews/temperature-and-time-steps-phone.jpg"
+  },
+  {
+   "id": "try-mixes-on-paper",
+   "name": "Blend trials side by side",
+   "usefulness": 18,
+   "idea": "Mixes in columns with shares from each tank: cost, values and litres follow; make the best one.",
+   "bestFor": "Juice, wine, coffee, tea, paint, feed: products mixed from lots that differ in price and values.",
+   "avoidWhen": "The recipe is fixed. Then a parts list and an order are enough.",
+   "tradeoffs": {
+    "gains": [
+     "No tank is touched while you think",
+     "Cost, values and taste are compared in one look",
+     "The order is filled in from the trial"
+    ],
+    "costs": [
+     "Expected values are only right for things that mix evenly",
+     "Needs a fresh measurement of every lot",
+     "More than five trials no longer fit side by side"
+    ]
+   },
+   "seenIn": [
+    "InnoVint"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title with product and batch; \"Add a trial\"",
+     "Table: tanks down, trials across. Under each tank what is in it",
+     "Row by row for each trial: share in percent, sum, sugar and acid with their aim, cost a litre, most you can make and which tank is empty then, taste in words, Choose",
+     "Foot that stays in sight: litres from each tank for the chosen trial, the cost, how many litres to make, \"Make order from Trial B\""
+    ],
+    "flow": [
+     "Type the shares; everything below follows",
+     "Add a trial: it starts as a copy of the chosen one",
+     "Mix a glass by hand and write down how it tastes",
+     "Choose one and say how many litres",
+     "Make the order: litres are set aside in each tank"
+    ],
+    "behaviour": [
+     "Expected value: share times value of each tank, added up. Good for sugar, acid, alcohol and cost",
+     "A value outside the aim is red and says above or below. It does not stop anybody",
+     "While the shares are not 100%, values are left out, and a button adds or takes the difference at the largest share",
+     "Most you can make: the tank that runs out first decides, rounded down to 10 litres",
+     "More litres than possible: the button offers the largest amount",
+     "The cheapest trial is marked, only when there are two or more",
+     "Up to six trials",
+     "The other trials stay with the order",
+     "Undo gives the litres back"
+    ],
+    "states": [
+     "default: three trials, the second chosen",
+     "one-trial: the start",
+     "not-100: 5% missing",
+     "too-much: more litres than there are",
+     "order-made: litres from each tank, and what stays"
+    ],
+    "keyboard": [
+     "Up and down arrow or Enter: next tank in the same trial",
+     "Tab: next trial"
+    ],
+    "phone": "The names of the tanks stay on the left, trials scroll sideways. Litres and the main button stay at the bottom.",
+    "a11y": [
+     "Each field is named \"Gala in Trial B, percent\"",
+     "The table can be scrolled with the keyboard",
+     "Out of the aim is said in words"
+    ],
+    "copy": [
+     "\"5% missing\", \"Add to Gala\"",
+     "\"8,660 litres, then Pink Lady is empty\"",
+     "\"No tank is touched until you make the order.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "In the cellar: taste notes beside the shares"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Two trials at a time, for tasting notes"
+    },
+    {
+     "formFactor": "spreadsheet",
+     "ref": "",
+     "how": "The same table as a file, for people who work out their own values"
+    }
+   ],
+   "alternatives": [
+    "production-orders/bom-variant-matrix",
+    "production-orders/production-order-page",
+    "dish-costs-and-allergens/recipe-cost-sheet"
+   ],
+   "states": [
+    "default",
+    "one-trial",
+    "not-100",
+    "too-much",
+    "order-made"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "logistics",
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/production-orders/try-mixes-on-paper.html",
+   "preview": "web/commerce-admin/production-orders/previews/try-mixes-on-paper.jpg",
+   "previewSize": [
+    1020,
+    680
+   ],
+   "previewPhone": "web/commerce-admin/production-orders/previews/try-mixes-on-paper-phone.jpg"
   }
  ],
  "created": "2026-12-31",

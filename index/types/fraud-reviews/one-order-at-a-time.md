@@ -3,7 +3,7 @@
 
 One question, three reasons and the card beside the order. Cancel, ask or send, then the next.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fraud-reviews.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fraud-reviews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Working through a pile, also by people who do this once a week.

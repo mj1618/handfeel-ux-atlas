@@ -2,8 +2,8 @@
   "id": "panoramas-and-street-view",
   "name": "Panoramas and street view",
   "section": "data-display",
-  "job": "Let someone look around a place on the screen before they go there.",
-  "summary": "360° photo, virtual tour, 360° video, street view, street view beside a map, and 3D map.",
+  "job": "Let someone look around a place on the screen before they go there, or build such a tour.",
+  "summary": "360° photo, virtual tour and its editor, 360° video, street view, street view with a map, and 3D map.",
   "usefulness": 28,
   "aka": [
     "360 photo",
@@ -18,7 +18,11 @@
     "oriented imagery",
     "360 video",
     "3D map",
-    "globe view"
+    "globe view",
+    "virtual tour editor",
+    "tour builder",
+    "hotspots between rooms",
+    "hotspot editor"
   ],
   "tags": [
     "panorama",
@@ -28,7 +32,9 @@
     "3D",
     "virtual tour",
     "place",
-    "drag"
+    "drag",
+    "editor",
+    "floor plan"
   ],
   "decide": [
     {
@@ -60,6 +66,11 @@
       "if": "The way itself or an event has to be shown, not one spot",
       "use": "360-video-player",
       "because": "The camera moves for people, and they only turn their head."
+    },
+    {
+      "if": "You make the tour yourself, from your own round photos",
+      "use": "build-a-tour",
+      "because": "Plan, photo and arrows are in view together, and gaps are named. Not tested yet."
     }
   ],
   "compare": {
@@ -112,6 +123,13 @@
         "Dial, and names at the edge",
         "A 360° camera, editing",
         "Good, needs data"
+      ],
+      "build-a-tour": [
+        "Your photos and the plan",
+        "Dragging points and arrows",
+        "Cone on the floor plan",
+        "One 360° photo per room",
+        "Works, a large screen is better"
       ]
     }
   },
@@ -151,7 +169,8 @@
     "map-layers",
     "images",
     "model-and-plan-viewers",
-    "media-players"
+    "media-players",
+    "uploads"
   ],
   "sources": [
     {
@@ -258,6 +277,30 @@
       "product": "Mapbox",
       "publisher": "Mapbox",
       "howUsed": "Buildings raised by their height on a map that starts tilted by 45 degrees and slightly turned.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Floor plan",
+      "url": "https://www.kuula.co/help/floor-plan",
+      "publisher": "Kuula",
+      "howUsed": "Photos as points on a floor plan with the viewing direction.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Marzipano documentation",
+      "url": "https://www.marzipano.net/docs.html",
+      "publisher": "Marzipano",
+      "howUsed": "Arrows placed in a round photo by direction, and a tool that makes tours.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Link a floor plan to your virtual tour",
+      "url": "https://help.nodalview.com/en/articles/6262224-link-a-floor-plan-to-your-virtual-tour",
+      "publisher": "Nodalview",
+      "howUsed": "Placing the photos of a tour on the plan by hand.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -876,6 +919,114 @@
         "playing",
         "looking-away",
         "error"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "build-a-tour",
+      "name": "Build a tour from round photos",
+      "usefulness": 31,
+      "idea": "Put round photos on a floor plan, drag arrows to the doors, and see which rooms nobody can reach yet.",
+      "bestFor": "Estate agents, hotels, schools and museums that make a tour themselves from their own photos.",
+      "avoidWhen": "One photo of one room: a viewer is enough. Or a scanner that joins the rooms by itself.",
+      "tradeoffs": {
+        "gains": [
+          "Forgotten rooms and dead ends show before visitors find them",
+          "The plan sets the first direction, the hand only corrects it",
+          "Trying is one press away"
+        ],
+        "costs": [
+          "Every room needs its own photo and at least one arrow in and one out",
+          "Placing by hand takes about a minute for each room"
+        ]
+      },
+      "seenIn": [
+        "Kuula",
+        "Marzipano Tool",
+        "Nodalview"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Floor plan with a point for each photo, arrows between them and a cone for where one looks",
+          "List of the photos with a small picture, what is missing and the button that solves it",
+          "The open photo, to be turned by hand, with its arrows",
+          "Under the photo “Add an arrow” and “Look here on arriving”",
+          "On top how many photos still need something, undo, “Try the tour” and “Publish”"
+        ],
+        "flow": [
+          "Add the photos",
+          "Put each on the plan where it was taken",
+          "Add an arrow, choose the room, drag it to the door",
+          "Turn to the best view and press “Look here on arriving”",
+          "Solve what the list still marks",
+          "Try the tour, then publish"
+        ],
+        "behaviour": [
+          "A new arrow starts in the direction the plan gives",
+          "Reachable means by arrows from the first photo, not that a point stands on the plan",
+          "“Nobody can get here” adds the arrow in the nearest room that can be reached",
+          "An arrow in one direction only has one head on the plan",
+          "A chosen arrow shows where it leads, and can be changed or taken away",
+          "Publishing with something missing leads to the first of it",
+          "Trying starts in the first room and shows what visitors see"
+        ],
+        "states": [
+          "Default: three photos need something",
+          "An arrow is chosen",
+          "Ready: all rooms can be reached",
+          "Trying the tour",
+          "No photos yet"
+        ],
+        "keyboard": [
+          "Arrow keys on the photo look around, plus and minus zoom",
+          "Arrow keys on an arrow move it, with Shift faster, Delete takes it away",
+          "Arrow keys on a point move the photo on the plan, Enter opens it",
+          "Escape stops trying"
+        ],
+        "phone": "The photo stays on top, plan and list lie below. Arrows and points are dragged with a finger.",
+        "a11y": [
+          "Arrows of the open photo also stand as buttons in the list, so those out of view can be reached",
+          "What is missing is said in words with an icon",
+          "No picture without WebGL: a message says so"
+        ],
+        "copy": [
+          "What is wrong, then the button: “Nobody can get here”, “Add arrow”",
+          "“Set by the plan. Drag it to the door.”",
+          "“All 5 rooms can be reached”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Photo on top, plan and list below; new photos come straight from the camera"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same as on a laptop, points moved with a pencil"
+        },
+        {
+          "formFactor": "spatial",
+          "ref": "",
+          "how": "Stand in the photo and point at the door"
+        }
+      ],
+      "alternatives": [
+        "virtual-tour",
+        "panorama-viewer"
+      ],
+      "states": [
+        "default",
+        "arrow-chosen",
+        "ready",
+        "trying",
+        "no-photos"
       ],
       "height": 760,
       "width": "full",

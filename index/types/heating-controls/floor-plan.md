@@ -70,5 +70,5 @@ A simpler plan: two rooms side by side, corridor between, stairs below. Tabs sho
 ## Also consider
 
 - [Building controls screen by floor](https://mj1618.github.io/handfeel-ux-atlas/index/types/heating-controls/building-by-floor.md): Alarms with their cause on top, then every room by floor with its temperature.
-- [Indoor and illustrated maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps.md): Find a shop, a room or a sight inside a building or a park, and the way to it.
+- [Indoor and illustrated maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps.md): Find a shop, a room, a sight or a product on its shelf, and the way to it.
 - Alternative to [Floor plan control](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-blind-and-fan-controls/floor-plan-control.md) in Light, blind and fan controls for a room: Lamps, blinds and fans stand on a drawing of the home. Press one to switch it.

@@ -3,7 +3,7 @@
 
 Give up to four pictures and say of each: copy its look, its person or its pose.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Series that must look alike, the same person in several pictures, and looks nobody can put into words
@@ -81,3 +81,4 @@ One column. Kind and slider take the full width under each small picture, and yo
 - [Image generator with style pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/image-style-picker.md): Nine pictures of the same scene show the styles. Press one, choose the shape, and make.
 - [Image prompt box with chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/image-prompt-chips.md): One box for the words, with chips for style, shape and number. Samples below start you off.
 - [AI product photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/product-in-a-scene.md): Start with a photo of your item and choose or describe a scene. Only what is around it changes.
+- Alternative to [Sketch to picture, live](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/from-a-rough-sketch.md): Draw roughly where things go. The picture beside it follows each stroke.

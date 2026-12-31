@@ -3,7 +3,7 @@
 
 Say how light red, green or blue becomes in grey, or drag on the photo to change that grey.
 
-One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
+One of 21 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Photographers, magazines and print, where the photo itself has to be good in grey
@@ -88,4 +88,5 @@ The photo stays on top and is dragged with one finger. Starting points scroll si
 - [Filters and adjustments](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/filters-adjustments.md): Press a ready-made look, or move sliders for brightness, contrast, colour and warmth.
 - [Select one thing in a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/select-one-thing-in-a-photo.md): Click a thing, scribble over it or name it. Its outline is found and only that part changes.
 - Alternative to [White balance with sliders and an eyedropper](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour/white-balance.md) in Photo light, colour and focus: Press something white or grey and the colour cast goes. Two sliders do the rest.
+- Alternative to [Colour mixer: change one colour only (HSL)](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour/change-one-colour-only.md) in Photo light, colour and focus: Choose a colour, or press it in the photo. Three sliders change it wherever it is.
 - Alternative to [Histogram while you edit](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/histogram-while-you-edit.md): A graph of all dark and light parts that follows every change and can be dragged itself.

@@ -3,7 +3,7 @@
 
 Drag cut-out figures over your own photo, then save the photo or only the sticker.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sport, travel and cooking, where people have a photo of the moment anyway.

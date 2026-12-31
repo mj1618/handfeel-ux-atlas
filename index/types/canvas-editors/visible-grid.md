@@ -3,7 +3,7 @@
 
 Squares, dots, columns or isometric lines behind the work, and things jump onto them.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Screens, floor plans, icons, pixel work, maps and diagrams where all sizes come from one measure
@@ -86,4 +86,4 @@ The canvas on top, the settings below it. A finger drags at once and the jumps c
 - [Drag-and-drop page builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/drag-and-drop-grid.md) in Page builders and publishing: Put every heading, text and picture anywhere on a grid, with a separate layout for phones.
 - Alternative to [Draw over a plan or a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/trace-over-a-plan.md): A PDF page or a piece of map lies pale and locked below, and what is drawn on it has real sizes.
 - Alternative to [Snap menu with a magnet button](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides/snap-menu.md) in Rulers, guides, snapping and exact sizes: The magnet switches snapping on or off. Its list says what things stick to.
-- Alternative to [Column guides](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides/column-guides.md) in Rulers, guides, snapping and exact sizes: Type how many columns, the gap and the margin. All lines appear at once.
+- Alternative to [Make room between things](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/make-room-between-things.md): Press between two things and drag: all that lies beyond the line moves away, and its lines go with it.

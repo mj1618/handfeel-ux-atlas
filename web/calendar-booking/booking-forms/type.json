@@ -3,7 +3,7 @@
   "name": "Booking details forms and widgets",
   "section": "calendar-booking",
   "job": "Give the last details and finish a booking, also from somebody else’s website.",
-  "summary": "The form after a time was chosen: new, known, for others, groups, car hire, fetch and return; and website widgets.",
+  "summary": "The form after a time was chosen: new, known, for others, groups; car hire, interpreter, fetch and return; widgets.",
   "usefulness": 54,
   "aka": [
     "booking form",
@@ -37,7 +37,13 @@
     "pickup and delivery",
     "pick-up and return",
     "collection and delivery slots",
-    "repair pick-up"
+    "repair pick-up",
+    "interpreter booking",
+    "book an interpreter",
+    "language services booking",
+    "phone interpreter",
+    "sign language interpreter",
+    "over-the-phone interpreting"
   ],
   "tags": [
     "booking",
@@ -46,7 +52,9 @@
     "widget",
     "reservation",
     "group",
-    "car hire"
+    "car hire",
+    "interpreter",
+    "language"
   ],
   "decide": [
     {
@@ -88,6 +96,11 @@
       "if": "You fetch something, work on it and bring it back",
       "use": "fetch-and-bring-back",
       "because": "The return depends on the pick-up and the service. One form keeps the two in step."
+    },
+    {
+      "if": "What is needed decides who is free, as with interpreters",
+      "use": "interpreter-by-language",
+      "because": "Language first, then each way shows its first free time and its price, so nobody picks a day in vain."
     }
   ],
   "compare": {
@@ -154,6 +167,13 @@
         "1 to 5",
         "A price that is only estimated",
         "Medium: working days, two routes"
+      ],
+      "interpreter-by-language": [
+        "Its own page, before any time",
+        "A language, nothing else",
+        "2 to 6",
+        "Wrong dialect chosen",
+        "High: people, skills, free times"
       ]
     }
   },
@@ -183,7 +203,8 @@
     "Asking for all names of a group before the places are held. Nobody has them yet, so nobody books.",
     "A daily price that grows at the last step because the driver is 23. Ask the age before the first price.",
     "A return time that silently moves when the service is changed. Say from when, to when and why.",
-    "One exact price before anything is weighed. Give a range, and ask before going over it."
+    "One exact price before anything is weighed. Give a range, and ask before going over it.",
+    "Asking for a date before the language. For a rare language the one free person decides the day."
   ],
   "usedIn": [
     "booking-screen",
@@ -299,6 +320,22 @@
       "url": "https://poplin.co/how-it-works/",
       "publisher": "Poplin",
       "howUsed": "The time of the order and the service decide the return, prices by weight, large orders take a day longer.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "What to include in an interpreter booking",
+      "url": "https://www.health.qld.gov.au/public-health/groups/multicultural/interpreting-translation/language-services-program-framework/section-3-making-and-managing-bookings/what-to-include-in-an-interpreter-booking",
+      "publisher": "Queensland Health",
+      "howUsed": "Language and dialect, onsite, phone or video, the wish for a woman or man, and phone or video when nobody fits. Basis for interpreter-by-language.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Arranging an interpreter",
+      "url": "https://www.vic.gov.au/guidelines-using-interpreting-services/arranging-interpreter",
+      "publisher": "Victorian Government",
+      "howUsed": "Why to ask for the language and not the country, and when phone or video is the better way. Used for interpreter-by-language.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1199,6 +1236,119 @@
       "apps": [
         "booking",
         "commerce"
+      ]
+    },
+    {
+      "id": "interpreter-by-language",
+      "name": "Book an interpreter by language",
+      "usefulness": 22,
+      "idea": "Choose the language, then by phone, by video or in person. Each shows its first free time and price.",
+      "bestFor": "Clinics, councils, schools, courts and agencies that need an interpreter now or for a visit",
+      "avoidWhen": "There is one fixed team and only the time is open: then start with the calendar",
+      "tradeoffs": {
+        "gains": [
+          "The first free time is there before any date is asked",
+          "Phone now and in person next week can be compared",
+          "Dialect and the wish for a woman or man are not forgotten"
+        ],
+        "costs": [
+          "Needs the free times of every interpreter",
+          "More questions than a plain time booking"
+        ]
+      },
+      "seenIn": [
+        "Queensland Health: what a booking has to say",
+        "Government and hospital language services"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Which language: one field to type in, with each language also in its own script; a country finds it too",
+          "Which kind: only for languages with kinds, with “Not sure”",
+          "How: three cards, by phone, by video, in person, each with its first free time and price",
+          "When: up to five free times for the chosen way; by phone the first is “Now”",
+          "What it is about, how long, anybody or a woman or a man",
+          "“Samira K. again”, when somebody interpreted here before",
+          "Beside it: the choice in words, how many are free then, the price and one button"
+        ],
+        "flow": [
+          "Type a language or a country and choose it",
+          "Choose the kind, or “Not sure”",
+          "Compare the three ways and press one",
+          "Leave the first free time or take another",
+          "Press “Call an interpreter now” or “Book Tue 5 Jan, 9:30 am”",
+          "Phone now: a number and a code. Otherwise: who comes or joins, and when"
+        ],
+        "behaviour": [
+          "Every answer filters the interpreters again; times, number and price follow at once",
+          "If the chosen way has nobody left, the first way that has somebody is chosen",
+          "A way nobody offers stays visible, with the reason: “Signs have to be seen”, “Nobody in the next 2 weeks”",
+          "Phone and video cost by the minute, at least 15; in person at least an hour, plus the way",
+          "Asking for the same person drops the wish for a woman or man and moves to their kind",
+          "Nobody fits: it names what is in the way and offers to drop it"
+        ],
+        "states": [
+          "Default: Arabic, by phone now",
+          "Nothing chosen: only the language field",
+          "Rare language: one interpreter, days away",
+          "Sign language: no phone",
+          "Nobody fits",
+          "Same person again, in person",
+          "Booked"
+        ],
+        "keyboard": [
+          "Type, arrows, Enter: choose the language",
+          "Tab: next question; arrows inside a question",
+          "Enter on the button: book"
+        ],
+        "phone": "One column. The three ways are rows with time and price, the button spans the width at the end.",
+        "a11y": [
+          "Every question is a named group of radio buttons",
+          "The result beside the form is announced",
+          "Names of languages in their own script, with the language marked"
+        ],
+        "copy": [
+          "“Now, in about 3 min”, not “immediately”",
+          "“Ask which country they come from” when the kind is not known",
+          "“The interpreter should be: anybody, a woman, a man”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Point at your language on the screen, then one press to call"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "At the front desk: the patient points at the own language"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "Inside the appointment: the language is known from the file"
+        }
+      ],
+      "alternatives": [
+        "details-with-time-held",
+        "driver-first",
+        "slot-pickers",
+        "field-helpers/help-you-need"
+      ],
+      "states": [
+        "default",
+        "nothing-chosen",
+        "rare-language",
+        "sign-language",
+        "nobody-fits",
+        "same-person",
+        "booked"
+      ],
+      "height": 880,
+      "width": "full",
+      "apps": [
+        "booking"
       ]
     }
   ]

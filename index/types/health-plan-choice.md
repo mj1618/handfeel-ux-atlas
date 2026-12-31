@@ -4,7 +4,7 @@
 Find out which health plan covers your doctors and medicines, what it costs you, and sign up for it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: insurance marketplace, health insurance comparison, open enrolment, employee benefits, benefit plans, accepted insurance plans, insurance checker, out-of-pocket calculator, plan recommendation.
+7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: insurance marketplace, health insurance comparison, open enrolment, employee benefits, benefit plans, accepted insurance plans, insurance checker, out-of-pocket calculator, plan recommendation, add a dependant, add a dependent, dependent verification, covered family members, qualifying life event, add a newborn to insurance.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If there are two to four plans and people want to see everything: **Compare health plans side by side** (`compare-health-plans`). The same line stands beside itself, and equal lines can be hidden.
 - If people do not know the words and want advice: **Guided questions with a recommendation** (`guided-plan-questions`). Four plain questions lead to one plan, with reasons that can be changed.
 - If the question is a low price or a low risk: **Yearly cost calculator** (`yearly-cost-calculator`). It shows a quiet and a bad year in the same bars.
+- If the plan is chosen, and a birth, a wedding or a divorce changes who is on it: **Dependants and proof** (`who-is-covered`). Each person has a price, a paper to send and a last day, in one list.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Benefits enrolment | What you have now | One total for each pay | 2 to 5 per benefit | Low when little changes | Missing the last day | Good: total stays in view |
 | Accepted insurance | The card in your hand | Yes, no or some doctors | Any number of insurers | Very low: one word | A list that is out of date | Very good |
 | Compare health plans side by side | Plans side by side | Every line compared | 2 to 4 | Medium: read about ten lines | Too many equal lines | Tight: three narrow columns |
+| Dependants and proof | The people on the plan | Who is covered, until when | One, already chosen | Low: one person, one paper | The proof comes too late | Good: one block per person |
 | Guided questions with a recommendation | Four questions | One plan and the next best | Any, one is shown | Low: about one minute | Advice people do not trust | Very good: one question each |
 | Yearly cost calculator | The year you expect | Cost of each plan as bars | 2 to 5 | Low: three ready years | Says nothing about doctors | Good: bars first |
 
@@ -49,12 +51,17 @@ Type the plan on your card and read yes, no, or which doctor takes it. Best for:
 Three plans in columns. Your own doctors and medicine are the first lines. Best for: Employers and insurers with two to four plans, and people who want to see it all. Avoid when: There are more than four plans: let people pick three first.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-plan-choice/compare-health-plans.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/health-plan-choice/previews/compare-health-plans.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/health-plan-choice/previews/compare-health-plans-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/health-plan-choice/compare-health-plans.html)
 
-### 5. Guided questions with a recommendation (`guided-plan-questions`)
+### 5. Dependants and proof (`who-is-covered`)
+
+The people on your plan with what each one costs, and the paper still to send by a last day. Best for: Employees and policy holders who add or end a person after a birth, a wedding or a divorce. Avoid when: Everybody chooses a plan anew: tick the people in the enrolment page.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-plan-choice/who-is-covered.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/health-plan-choice/previews/who-is-covered.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/health-plan-choice/previews/who-is-covered-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/health-plan-choice/who-is-covered.html)
+
+### 6. Guided questions with a recommendation (`guided-plan-questions`)
 
 Four plain questions, then one plan with the reasons and the next best. Best for: People who choose for the first time, or do not know the words. Avoid when: You are paid for some plans and not for others: a recommendation would mislead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-plan-choice/guided-plan-questions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/health-plan-choice/previews/guided-plan-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/health-plan-choice/previews/guided-plan-questions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/health-plan-choice/guided-plan-questions.html)
 
-### 6. Yearly cost calculator (`yearly-cost-calculator`)
+### 7. Yearly cost calculator (`yearly-cost-calculator`)
 
 Choose a quiet, normal or bad year and see what each plan would cost. Best for: Deciding between a low monthly price and a low risk. Avoid when: The doctor or a medicine decides: show who is covered first.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-plan-choice/yearly-cost-calculator.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/health-plan-choice/previews/yearly-cost-calculator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/health-plan-choice/previews/yearly-cost-calculator-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/health-plan-choice/yearly-cost-calculator.html)
@@ -71,9 +78,10 @@ Choose a quiet, normal or bad year and see what each plan would cost. Best for: 
 - Going without cover in one press, with no word on what it means.
 - Recommending a plan without saying who pays for the advice, or why.
 - Asking about illnesses when the number of visits is enough.
+- Asking for a birth certificate without the last day, or without saying what happens to the cover if it does not come
 
 ## Often used with it
 
-[Patient registration and requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md), [Bank and insurance websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-and-insurance-websites.md), [Medical bills and insurance claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md), [Insurance quotes and loan applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md)
+[Patient registration and requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md), [Bank and insurance websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-and-insurance-websites.md), [Medical bills and insurance claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md), [Insurance quotes and loan applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Household and work questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=health-plan-choice. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-plan-choice.json

@@ -3,7 +3,7 @@
 
 A grid of product groups and places, shaded by value; press a cell to see its products.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Businesses with two or more places, and anybody who has to explain the stock figure in the accounts
@@ -70,6 +70,6 @@ Three place columns with short amounts ($15k), the group total under its name. T
 
 ## Also consider
 
-- [Matrix heat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/matrix-heatmap.md) in Heat maps, scatter plots, histograms and risk matrix: One list down, one across, a number in each cell, shaded by how strong the pair is.
+- [Matrix heat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/matrix-heatmap.md) in Heat maps, scatter plots, histograms and radial bars: One list down, one across, a number in each cell, shaded by how strong the pair is.
 - [Table of all locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/table-of-all-locations.md) in Dashboards: One row per site or client with the same figures. A press opens its dashboard.
 - [Stock by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/counts-by-place.md) in Stock and receiving: Every product shows what can be sold; open it to see where it is and what is promised.

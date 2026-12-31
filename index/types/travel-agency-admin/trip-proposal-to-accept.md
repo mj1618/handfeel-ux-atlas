@@ -77,5 +77,5 @@ Cards become short rows below each other with name and price in one line. The ba
 ## Also consider
 
 - [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
-- [Flight fares and baggage](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.md): Know what a ticket includes, and what the trip really costs, before you pay.
+- [Fares, tickets and baggage](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.md): Know which ticket you need, what it includes, and what the trip really costs, before you pay.
 - [Day-by-day itinerary builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-agency-admin/day-by-day-itinerary-builder.md): Flights, stays and tours by day; drag them, and price and margin change beside them.

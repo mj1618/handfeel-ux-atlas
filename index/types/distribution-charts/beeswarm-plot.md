@@ -73,5 +73,5 @@ Search and team buttons above, the same swarm with smaller dots. A tap takes the
 ## Also consider
 
 - [Strip plot](https://mj1618.github.io/handfeel-ux-atlas/index/types/distribution-charts/strip-plot.md): Every value is one dot on a line, nudged a little so that none hides another.
-- [Scatter plot with four groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/scatter-plot.md) in Heat maps, scatter plots, histograms and risk matrix: One dot per product, two numbers as its place, and a name for each corner.
-- [Histogram](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/histogram.md) in Heat maps, scatter plots, histograms and risk matrix: Columns count how many values fall in each range, with the middle one marked.
+- [Scatter plot with four groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/scatter-plot.md) in Heat maps, scatter plots, histograms and radial bars: One dot per product, two numbers as its place, and a name for each corner.
+- [Histogram](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/histogram.md) in Heat maps, scatter plots, histograms and radial bars: Columns count how many values fall in each range, with the middle one marked.

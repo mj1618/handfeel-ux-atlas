@@ -76,4 +76,4 @@ The scales lie on their side, one below the other, and the lines run down. High 
 
 - [Runs table with curves (experiment tracking)](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-training/runs-table-with-curves.md): Every training is a row. The dot puts its curve on the chart above.
 - [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
-- [Radar, Sankey, Venn, diverging and state charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md): See a profile, a flow, an overlap, a gap to plan or the times something was down, at a glance.
+- [Radar, Sankey, Venn, diverging, state and process charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md): See a profile, a flow, an overlap, a gap to plan or the times something was down, at a glance.

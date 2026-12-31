@@ -3,7 +3,7 @@
 
 A small button on every cut opens the transitions. Pick one, set its length, or use it everywhere.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any film of several clips: a soft change between two scenes, or one calm dissolve on every cut.

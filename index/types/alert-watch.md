@@ -4,7 +4,7 @@
 Hear about real problems early, and about nothing else.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-15 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: monitoring alerts, alert list, alert centre, incident list, incident management, on-call alerts, watchdog, health status, status board, anomaly alert, alert rule, threshold alert, snooze alert, mute alert, alert grouping, alert fatigue, retry, escalation, heartbeat monitor, cron monitor, dead man’s switch, follow a task, watchers, task followers, subscribers, collaborators on a task, watch issue, why am I getting this, alert rules list, monitors list, alert definitions, manage alerts, noisy alerts, uptime check, uptime monitor, monitor setup, health check, ping monitor, API monitor, website monitoring, alert routing, contact points, alert contact points, notification channels for alerts, notification policies, routing rules, send a test alert, alert destinations, alarm history, alarm journal, alert log, past incidents, alarm report, most frequent alarms, bad actors report, critical alert, full-screen alert, takeover alert, full-screen intent, page on call, emergency alert, website change alert, page watch, page monitor, change detection, content change monitoring, price change alert.
+16 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: monitoring alerts, alert list, alert centre, incident list, incident management, on-call alerts, watchdog, health status, status board, anomaly alert, alert rule, threshold alert, snooze alert, mute alert, alert grouping, alert fatigue, retry, escalation, heartbeat monitor, cron monitor, dead man’s switch, follow a task, watchers, task followers, subscribers, collaborators on a task, watch issue, why am I getting this, alert rules list, monitors list, alert definitions, manage alerts, noisy alerts, uptime check, uptime monitor, monitor setup, health check, ping monitor, API monitor, website monitoring, alert routing, contact points, alert contact points, notification channels for alerts, notification policies, routing rules, send a test alert, alert destinations, alarm history, alarm journal, alert log, past incidents, alarm report, most frequent alarms, bad actors report, critical alert, full-screen alert, takeover alert, full-screen intent, page on call, emergency alert, website change alert, page watch, page monitor, change detection, content change monitoring, price change alert, alarm priority, high, medium and low priority alarm, alarm banner, alarm sound, alarm tone, silence alarm, pause alarm sound.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -24,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If once a month you want to know which alarms to repair or silence: **Which alarms come most often (alarm history)** (`which-alarm-comes-most`). It counts the past by cause and shows what is left after your decisions. Not tested yet.
 - If people are in danger and somebody must act within a minute: **Full-screen alert (takes over until answered)** (`takes-over-the-screen`). It cannot be overlooked, and it rings until one person has taken it. Not tested yet.
 - If something you depend on stands on somebody else’s page: **Watch a web page for changes** (`page-watched-for-changes`). You hear about the part you marked, with old and new beside each other. Not tested yet.
+- If people hear alarms from across the room and must know at once how fast to go: **Alarm priority banners (look and sound by urgency)** (`look-and-sound-by-urgency`). Rank is in the colour, the flashing and the tone, and only the worst one sounds. Not tested yet.
 
 ## Compare
 
@@ -42,6 +43,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Uptime check set-up | Is this address up? | One address at a time | Two failures make one alert | Test it, choose who hears | Good, one column | Low: a check from outside |
 | Who gets which alert (routing and test) | Who is told, and where? | Rules from top to bottom | Sends each to one team | Add places, test, set rules | Good, rules then places | Medium: a sender per channel |
 | Which alarms come most often (alarm history) | What makes most of the noise? | Most often, longest, or unanswered | Counts them by cause | Repair, raise limit, silence | Good, a block per cause | Medium: a log of all alarms |
+| Alarm priority banners (look and sound by urgency) | How fast must I go? | Worst first, newest on top | Only the worst one sounds | Take it, or silence 2 minutes | Good, as cards with a head | Medium: ranks, tones, silence |
 | Full-screen alert (takes over until answered) | Is anybody in danger now? | One at a time | Not for that: a few a year | Take it, or pass it on | Very good, made for it | Medium: sound, phone permission |
 | Watch a web page for changes | What is new on that page? | Newest change first | One message per look | Compare, mark, choose parts | Good, only the changes | High: fetch, cut up, compare |
 
@@ -112,12 +114,17 @@ Rules send each alert to the right team. Try one to see where it lands, and test
 Past alarms counted by cause, most first, with how long they lasted and who answered. Best for: A monthly look at the alarms of a team, plant or building, to repair or silence the few that make the noise. Avoid when: You want to change limits and owners. The list of all rules does that, and shows counts too.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/which-alarm-comes-most.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/which-alarm-comes-most.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/which-alarm-comes-most-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/which-alarm-comes-most.html)
 
-### 14. Full-screen alert (takes over until answered) (`takes-over-the-screen`)
+### 14. Alarm priority banners (look and sound by urgency) (`look-and-sound-by-urgency`)
+
+Three ranks differ in colour, sign, flashing and tone. Only the worst one makes a sound. Best for: Control rooms, wards, kitchens and warehouses, where people hear the alarm before they read it. Avoid when: Everybody sits at the screen all day. A sorted list is calmer and enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/look-and-sound-by-urgency.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/look-and-sound-by-urgency.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/look-and-sound-by-urgency-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/look-and-sound-by-urgency.html)
+
+### 15. Full-screen alert (takes over until answered) (`takes-over-the-screen`)
 
 A real danger fills the screen with sound and one large button, and rings until somebody answers. Best for: Fire, intruders, a person who needs help, machines that must be stopped: danger within minutes. Avoid when: It can wait ten minutes. Use the list, or it is pressed away unread the next time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/takes-over-the-screen.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/takes-over-the-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/takes-over-the-screen-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/takes-over-the-screen.html)
 
-### 15. Watch a web page for changes (`page-watched-for-changes`)
+### 16. Watch a web page for changes (`page-watched-for-changes`)
 
 Mark the part of a page that matters, then see old and new side by side when it changes. Best for: Price lists of suppliers, rules of an authority, terms, competitors, a page where a date will appear. Avoid when: You want to know if a site is up, or the other side offers a feed or messages about changes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/page-watched-for-changes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/page-watched-for-changes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/page-watched-for-changes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/page-watched-for-changes.html)
@@ -139,6 +146,7 @@ Mark the part of a page that matters, then see old and new side by side when it 
 - A place nobody tests. A phone number or a web address that stopped working is found out in the middle of an outage.
 - A full-screen alarm for something that can wait. After the second time people press it away without reading.
 - Watching a whole web page. Dates and adverts change daily, and the one change that matters is lost.
+- Every alarm with the same beep. After a week nobody can tell a warm freezer from a low battery.
 
 ## Often used with it
 

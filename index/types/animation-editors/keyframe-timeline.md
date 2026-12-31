@@ -3,7 +3,7 @@
 
 Diamonds in rows mark a value at a moment. The movement between them is filled in.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Motion design, product films, games, and any path that no ready movement has.
@@ -82,5 +82,6 @@ Names and values take 150 px, the rest is the timeline. Rows are 48 px high. Goo
 - [Graph editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors/graph-editor.md): A value is drawn as a line over time. Pull points and handles; steeper means faster.
 - [Timeline with animation bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors/start-and-length-bars.md): Each animation is a bar on a time line. Drag it to start later, pull its end to last longer.
 - [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md): Place, line up and write things on a canvas.
+- Alternative to [Path on the canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors/path-on-the-canvas.md): The way of a thing is a line on the picture. Bend it, and the thing flies along.
 - Alternative to [Cel timeline with layers](https://mj1618.github.io/handfeel-ux-atlas/index/types/hand-drawn-animation/cel-timeline-with-layers.md) in Hand-drawn animation: One row for each layer. Numbered blocks are drawings, and the line behind shows how long each is held.
 - Alternative to [Dope sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/hand-drawn-animation/dope-sheet.md) in Hand-drawn animation: Every key is a dot in the row of its part. Drag a box around some and move or stretch them in time.

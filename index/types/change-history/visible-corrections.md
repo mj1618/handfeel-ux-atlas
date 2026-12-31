@@ -83,6 +83,7 @@ Day and figure on the first line, times and Fix on the second, the reason below 
 - [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 - [Basic vertical timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
 - Alternative to [Suggested edits](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/suggested-edits.md) in Comments and mentions: Change the text yourself. The owner accepts or declines each change.
+- Alternative to [Reprint with reason and copy mark](https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing/print-again-with-a-reason.md) in Barcode and label printing: Find what was printed, say why you need it again, and it comes out marked COPY 1.
 
 ## Tested by agents, not by people
 

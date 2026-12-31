@@ -3,7 +3,7 @@
 
 One row per file or call, with a bar that shows when it ran and how long it took.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A page that is slow or shows no data: which call failed, which one everybody waits for.
@@ -81,5 +81,6 @@ Each request is a small card: name, status, time, and its bar over the full widt
 - [Browser console](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools/browser-console.md): Messages of the page with errors in red, and a line at the end to try code.
 - [Request log with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/request-log.md) in Logs, errors and traces: One line per request. Press one to see beside it what was sent, what came back and why.
 - [Developer toolbar on the page](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools/developer-toolbar.md): A small bar on the page that only your team sees: speed, queries, errors and comments.
+- Alternative to [Technical details over the film (stats for nerds)](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/technical-details-while-playing.md) in Audio and video players: Format, sound, line speed and lost frames stand live over the film, with the trouble marked.
 - Alternative to [Performance recording](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-profiling/performance-recording.md) in Find what makes it slow: Loading and computing in lanes over time. Zoom in on the red block to see what it does.
 - Alternative to [Unused code report](https://mj1618.github.io/handfeel-ux-atlas/index/types/automated-tests/unused-code-report.md) in Automated tests: record and find gaps: Which files the page loaded for nothing, and how many KB. It counts while you use the page.

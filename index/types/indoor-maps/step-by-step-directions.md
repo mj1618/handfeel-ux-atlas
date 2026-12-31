@@ -3,7 +3,7 @@
 
 Say where you are and where to. Each step tells what you pass, floor by floor.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hospitals, airports, universities and any building where people are late and lost.
@@ -77,4 +77,5 @@ The map fills the screen with one step below it in large letters, and Back and N
 
 - [Indoor map with floor buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps/floor-buttons.md): One floor fills the screen. Change floor at the edge, press a room to see what it is.
 - [Route planner with stops](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/stops-in-order.md) in Maps and locations: Stops are a numbered list. Move one, and the line on the map and every time follow.
+- Alternative to [Where it stands in the shop (aisle finder)](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps/where-it-stands-in-the-shop.md): Search a product or paste your list, see aisle and bay on the plan, and walk it in the shortest order.
 - Alternative to [Guide path on the ground](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps/path-on-the-ground.md) in Game maps and waypoints: Arrows on the road lead to the goal. Leave them on, or press Q to see them for a few seconds.

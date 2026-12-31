@@ -78,6 +78,6 @@ One app per row with its button under the text. The dialog comes up from the bot
 ## Also consider
 
 - [Installed plugins list](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers/installed-plugins-list.md) in Plugins, modules and beta features: Every plugin in one table: what it does, its version, when it was last used, and a switch.
-- [Software catalogues and service maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues.md): See which software a company runs, who looks after each part, and what else fails when one part fails.
+- [Software catalogues and service maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues.md): See which software a company runs, what it is for, who looks after it, and what else fails when one part fails.
 - [Purchase requests and suppliers](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md): Ask to buy, get a yes, know the supplier and chase what is late.
 - Alternative to [Installed apps list](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/installed-apps.md): Every app with its size and last use. Tick the ones to remove, or repair one.

@@ -3,7 +3,7 @@
   "name": "Medical bills and insurance claims",
   "section": "billing",
   "job": "Find out what the insurer covers, claim it, and show the patient what is left to pay.",
-  "summary": "Eligibility, permission, plan, estimate, charges, coding, claims by editor, form or photo, payment, refusal, statement.",
+  "summary": "Eligibility, permission, plan, estimate, charges, coding, claims, payment, refusal, statement, family account.",
   "usefulness": 29,
   "aka": [
     "eligibility check",
@@ -67,7 +67,14 @@
     "remittance posting",
     "payment posting",
     "EOB posting",
-    "835 file"
+    "835 file",
+    "family account",
+    "guarantor account",
+    "family ledger",
+    "patient ledger",
+    "household balance",
+    "payment allocation",
+    "split a payment over charges"
   ],
   "tags": [
     "health",
@@ -76,7 +83,8 @@
     "copay",
     "deductible",
     "claim",
-    "statement"
+    "statement",
+    "family"
   ],
   "decide": [
     {
@@ -143,6 +151,11 @@
       "if": "An insurer pays many visits in one sum",
       "use": "post-insurer-payments",
       "because": "Lines that fit are done already. People only answer the odd ones, until nothing is left over."
+    },
+    {
+      "if": "One adult pays for the whole family, and charges and payments get mixed up",
+      "use": "one-account-for-the-family",
+      "because": "One list for all, a balance per person, and a payment pays the oldest charges first."
     }
   ],
   "compare": {
@@ -244,6 +257,13 @@
         "Two answers per odd line",
         "Short, refused and unknown lines",
         "Works, one block per line"
+      ],
+      "one-account-for-the-family": [
+        "Front desk, billers",
+        "What the family owes",
+        "Type one sum, check shares",
+        "Old charges still open",
+        "Good, one block per line"
       ]
     }
   },
@@ -275,7 +295,8 @@
     "An estimate with one total and no word that a second company sends its own bill.",
     "Ticking charges by itself from the note. A person has to say what was done.",
     "A code nobody can find in the note. The insurer asks for the proof a year later, when nobody remembers.",
-    "Posting a payment as one sum. Nobody sees that one line was paid too low."
+    "Posting a payment as one sum. Nobody sees that one line was paid too low.",
+    "Putting a family payment on whoever is at the desk, so an old charge of a child stays open"
   ],
   "usedIn": [
     "health-screen",
@@ -527,6 +548,22 @@
       "url": "https://x12.org/codes/claim-adjustment-reason-codes",
       "publisher": "X12",
       "howUsed": "Reason 197, permission missing; also 45 for the contract price and 3 for the part of the patient.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Account Module",
+      "url": "https://opendental.com/manual/account.html",
+      "publisher": "Open Dental",
+      "howUsed": "The account shows charges, payments and claims of a patient; the base of the ledger.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Payment",
+      "url": "https://opendental.com/manual/payment.html",
+      "publisher": "Open Dental",
+      "howUsed": "A payment goes to the oldest open charges of the whole family, or of one patient if preferred. What is left over is kept as a prepayment.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1862,6 +1899,117 @@
       "apps": [
         "health",
         "accounting"
+      ]
+    },
+    {
+      "id": "one-account-for-the-family",
+      "name": "Family account ledger",
+      "usefulness": 23,
+      "idea": "Charges and payments of the whole family in one list. A payment is shared over the oldest charges.",
+      "bestFor": "Clinics and dentists where one parent or partner pays for several patients",
+      "avoidWhen": "The patient reads it alone at home: send a statement with one sum to pay",
+      "tradeoffs": {
+        "gains": [
+          "One sum for the family, and one for each person",
+          "Sharing a payment takes no arithmetic",
+          "Every payment shows which charges it paid"
+        ],
+        "costs": [
+          "A long list after some years",
+          "Needs care when a child grows up or parents separate"
+        ]
+      },
+      "seenIn": [
+        "Open Dental: a payment goes to the oldest charges of the whole family, or of one patient"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Family name, what they owe in all, who pays, how much is older than 30 days",
+          "Take a payment as the main button",
+          "Figures that are also the filter: whole family, then each person with their balance",
+          "The list, oldest first: date, person, what, charge, paid, balance after the line",
+          "Under a charge: Paid, or how much is still open. Under a shared payment: Shared over 2 charges",
+          "Last line: what the family or the person owes"
+        ],
+        "flow": [
+          "Press a person to see only their lines and balance",
+          "Take a payment: the amount starts with all that is owed",
+          "The amount runs down the open charges, oldest first, and each share can be typed over",
+          "Choose Only Lily to pay for one person",
+          "Take $100.00: the payment is added as the last line, opened to show its shares"
+        ],
+        "behaviour": [
+          "A charge is what is left for the family after the insurer",
+          "Shares: oldest charge first, across all persons, until the amount is used up",
+          "Changing the amount shares it out again. Typing a share leaves the others alone",
+          "No share can be higher than what is open on that charge",
+          "Money left over is kept for the next visit and the family balance shows it",
+          "More shared out than was paid: the payment cannot be taken",
+          "A payment for several people counts in each person’s view only with their part",
+          "Taking a payment can be undone"
+        ],
+        "states": [
+          "Open charges: sum and age",
+          "One person: their lines and their sum",
+          "Sharing a payment: one field per open charge",
+          "Paid: $0.00, the button is no longer the main one",
+          "Paid too much: how much is kept",
+          "New family: no lines yet"
+        ],
+        "keyboard": [
+          "Left and right move between the persons",
+          "Enter takes the payment, Tab goes through the shares",
+          "Enter on “Shared over” opens the shares"
+        ],
+        "phone": "The persons scroll sideways. Each line is a block: person and what, amount at the right, date and balance under it. The payment comes up from the bottom.",
+        "a11y": [
+          "The list is a real table with a caption",
+          "Each share is named with person, day and what is open",
+          "What is left over is read out"
+        ],
+        "copy": [
+          "“$25.00 still open”, “Paid”",
+          "“Kept for the next visit”, not “Unapplied credit”",
+          "“Grace pays for all four.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Lines as blocks, payment from the bottom"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same table at the desk"
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "A family statement with one part per person"
+        }
+      ],
+      "alternatives": [
+        "patient-statement",
+        "post-insurer-payments"
+      ],
+      "states": [
+        "default",
+        "only-lily",
+        "share-a-payment",
+        "payment-shared",
+        "payment-open",
+        "credit",
+        "all-paid",
+        "new-family"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "any",
+        "health"
       ]
     }
   ],

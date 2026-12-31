@@ -3,7 +3,7 @@
 
 Paint a side-view level, press Play in the same picture, and see the path of your last run.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Building games for players, children and first game projects, and quick tuning of jumps
@@ -82,4 +82,5 @@ The level keeps squares of about 40 px and scrolls sideways. Move in the row of 
 - [Tile map editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors/tile-map-editor.md): Paint ground, walls and things square by square, each on its own layer.
 - [Event sheet (when and then)](https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors/event-sheet.md): Every rule is a row: when this happens, then do that. Rows light up while you play.
 - [Game screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md): Start a game, choose a level, see while you play how you are doing and what to press, and follow the story.
+- Alternative to [Developer console in the running game](https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors/commands-while-you-play.md): A line over the running game: type a few letters, pick a command, and see which cheats are still on.
 - Alternative to [Track builder, piece by piece](https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors/track-builder.md): Choose the next piece and it snaps onto the end. One press finishes the loop.

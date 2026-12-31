@@ -3,7 +3,7 @@
 
 Write a query, see the rows under it, and look at any change before it happens.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Admin and analytics products whose people know SQL and want to look things up themselves.

@@ -79,7 +79,7 @@ Ten dots per row, 34 px each. The panel is a bar fixed to the bottom, with previ
 
 ## Also consider
 
-- [Scatter plot with four groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/scatter-plot.md) in Heat maps, scatter plots, histograms and risk matrix: One dot per product, two numbers as its place, and a name for each corner.
+- [Scatter plot with four groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/scatter-plot.md) in Heat maps, scatter plots, histograms and radial bars: One dot per product, two numbers as its place, and a name for each corner.
 - [Waffle chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/pictogram-charts/waffle-chart.md): 100 squares in a grid. Each is 1%, so a share can be counted.
 - [Grouped and stacked columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/parts-of-several-totals.md) in Bar and share charts: One column per total, split into the same few parts, stacked or side by side.
 - Alternative to [Icon array: people out of 100](https://mj1618.github.io/handfeel-ux-atlas/index/types/pictogram-charts/icon-array.md): 100 small people, and those it happens to are coloured: "9 in 100".

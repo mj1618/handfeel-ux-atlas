@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tide chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; }
+  .wp { max-width: 1000px; margin: 0 auto; padding: 24px 32px 32px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; } .top .where { color: var(--text-muted); } .top h1 { font-size: 32px; line-height: 40px; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .need { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .need .ui-stepper { flex: none; width: 136px; } .need label { display: flex; align-items: center; gap: 8px; }
+  .chart { position: relative; touch-action: pan-y; } .chart > svg { display: block; width: 100%; height: 330px; overflow: visible; } .chart text { font: 400 13px/1 var(--font-ui); fill: var(--text-muted); font-variant-numeric: tabular-nums; } .chart .b { fill: var(--text); font-weight: 600; }
+  .grid { stroke: var(--line); } .sea { fill: color-mix(in oklab, var(--accent) 13%, var(--surface)); } .fit { fill: color-mix(in oklab, var(--accent) 42%, var(--surface)); } .wave { fill: none; stroke: var(--accent); stroke-width: 2.5; } .now { stroke: var(--text); stroke-width: 1.5; } .lim { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 6 4; } .read { stroke: var(--text-muted); }
+  .grip { position: absolute; right: 0; width: 48px; height: 44px; margin-top: -22px; display: grid; place-items: center; cursor: ns-resize; touch-action: none; border-radius: var(--r-md); } .grip span { display: grid; place-items: center; width: 30px; height: 26px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); }
+  .hit { position: absolute; inset: 0 52px 26px 44px; cursor: crosshair; border-radius: var(--r-md); }
+  .ans { font-size: var(--fs-16); line-height: 24px; } .ans b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 8px; vertical-align: -2px; background: color-mix(in oklab, var(--accent) 42%, var(--surface)); }
+  .week { border-top: 1px solid var(--line-press); } .w { display: grid; grid-template-columns: 116px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 4px 16px; align-items: center; width: 100%; min-height: 46px; padding: 6px 12px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; font-variant-numeric: tabular-nums; } button.w { cursor: pointer; } button.w:hover { background: var(--wash-1); } .w[aria-pressed="true"] { background: var(--wash-accent); } .w b { font-weight: var(--fw-strong); } .w.h { min-height: 34px; font-size: var(--fs-13); color: var(--text-muted); } .w small { font-size: var(--fs-13); color: var(--text-muted); } .w i { font-style: normal; display: inline-block; margin-right: 14px; white-space: nowrap; } .w .k { display: none; }
+  .say { font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 760px) { .wp { padding: 16px 16px 28px; } .top h1 { font-size: 26px; line-height: 33px; } .need, .need .ui-segment { width: 100%; } .need .ui-segment button { flex: 1; } .chart > svg { height: 270px; } .w.h { display: none; } .w { grid-template-columns: 52px minmax(0, 1fr); padding: 10px 8px; } .w > b, .w > .f { grid-column: 1 / -1; } .w > .k { display: block; font-size: var(--fs-13); color: var(--text-muted); } }
+</style>
+</head>
+<body>
+<main class="wp">
+  <header class="top"><div><p class="where" id="where"></p><h1 id="big"></h1></div></header>
+  <div id="note" hidden></div>
+  <div class="need"><span class="ui-segment" role="group" aria-label="What you need" id="way"><button type="button" aria-pressed="true" data-value="deep">Deep enough</button><button type="button" aria-pressed="false" data-value="dry">Low enough</button></span>
+    <label for="lim"><span id="ll"></span></label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Less water"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="lim" type="number" min="0" max="4" step="0.1" value="1.8"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="More water"><i data-ui-icon="plus sm"></i></button></div><span>m</span></div>
+  <div class="chart" id="chart"><svg id="svg" aria-hidden="true"></svg><div class="hit" id="hit" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="0" aria-valuemax="24"></div><div class="grip" id="grip" role="slider" tabindex="0" aria-label="Water you need, in metres" aria-valuemin="0" aria-valuemax="4"><span><i data-ui-icon="up-down sm"></i></span></div></div>
+  <p class="ans" id="ans" aria-live="polite"></p>
+  <section aria-label="Seven days"><div class="week" id="week"></div></section>
+  <p class="say" id="say">Heights are above the lowest tide. Strong wind and low air pressure can add 30 cm or more. Example data for an invented bay, not for finding your way at sea.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), st = ui.state, today = ui.date.today(), NOW = 13 + 10 / 60, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+/* Four waves on top of each other: moon twice a day, sun twice a day, and both once a day. h counts hours from today at midnight. */
+const tide = (h) => 1.95 + 1.18 * Math.cos((h - 10.2) * 2 * Math.PI / 12.42) + .38 * Math.cos((h - 8.6) * 2 * Math.PI / 12) + .16 * Math.cos((h - 7) * 2 * Math.PI / 23.93) + .1 * Math.cos((h - 3) * 2 * Math.PI / 25.82);
+const clock = (h) => { const t = Math.round(h * 60), q = ((t % 1440) + 1440) % 1440; return `${(Math.floor(q / 60) + 11) % 12 + 1}:${String(q % 60).padStart(2, '0')} ${q < 720 ? 'am' : 'pm'}`; }, mt = (v) => `${v.toFixed(1)} m`;
+const turns = (a, b) => { const out = [], s = 1 / 60; for (let h = a; h < b; h += s) { const p = tide(h - s), q = tide(h), r = tide(h + s); if (q >= p && q > r) out.push({ h, v: q, high: true }); else if (q <= p && q < r) out.push({ h, v: q, high: false }); } return out; };
+let way = st === 'low-enough' ? 'dry' : 'deep', need = { deep: st === 'never-deep-enough' ? 3.9 : 1.8, dry: .8 }, day = st === 'another-day' ? 3 : 0, read = null;
+const ok = (h) => way === 'deep' ? tide(h) >= need.deep : tide(h) <= need.dry;
+const spans = (d) => { const out = [], s = 1 / 60; let from = null; for (let k = 0; k <= 1440; k++) { const h = d * 24 + k * s, y = ok(h); if (y && from === null) from = h; if ((!y || k === 1440) && from !== null) { out.push([from, h]); from = null; } } return out; };
+const name = (i) => i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : ui.date.DAYS[ui.date.addDays(today, i).getDay()], md = (i) => { const d = ui.date.addDays(today, i); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const range = ([a, b], d) => { const all = a <= d * 24 + .01 && b >= d * 24 + 23.99; return all ? 'all day' : a <= d * 24 + .01 ? `until ${clock(b)}` : b >= d * 24 + 23.99 ? `from ${clock(a)}` : `${clock(a)} to ${clock(b)}`; };
+let X, Y; const TOP = 4;
+function chart() { const W = $('chart').clientWidth, H = $('svg').clientHeight, L = 44, R = W - 52, T = 30, B = H - 26, o = day * 24; X = (h) => L + (h - o) / 24 * (R - L); Y = (v) => B - v / TOP * (B - T); let s = '';
+  for (let v = 0; v <= 4; v++) s += `<line class="grid" x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 10}" y="${Y(v) + 4}" text-anchor="end">${v} m</text>`;
+  const pts = (a, b) => { const l = []; for (let h = a; h < b; h += .1) l.push(`${X(h).toFixed(1)} ${Y(tide(h)).toFixed(1)}`); l.push(`${X(b).toFixed(1)} ${Y(tide(b)).toFixed(1)}`); return l.join('L'); }, area = (a, b, c) => `<path class="${c}" d="M${X(a)} ${B}L${pts(a, b)}L${X(b)} ${B}Z"/>`;
+  s += area(o, o + 24, 'sea') + spans(day).map(([a, b]) => area(a, b, 'fit')).join('') + `<path class="wave" d="M${pts(o, o + 24)}"/>`; const step = W < 520 ? 6 : 3; for (let k = 0; k <= 24; k += step) s += `<text x="${X(o + k)}" y="${H - 5}" text-anchor="${k === 0 ? 'start' : k === 24 ? 'end' : 'middle'}">${k % 24 === 0 ? '12 am' : k === 12 ? '12 pm' : k % 12 + (k < 12 ? ' am' : ' pm')}</text>`;
+  const ly = Y(need[way]); s += `<line class="lim" x1="${L}" x2="${R}" y1="${ly}" y2="${ly}"/>`;
+  for (const t of turns(o, o + 24)) { const x = clamp(X(t.h), L + 34, R - 34), y = t.high ? Y(t.v) - 24 : Y(t.v) + (Y(t.v) > B - 46 ? -24 : 20); s += `<circle cx="${X(t.h)}" cy="${Y(t.v)}" r="4" style="fill:var(--accent)"/><text class="b" text-anchor="middle" x="${x}" y="${y}" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px">${W < 520 ? '' : t.high ? 'High ' : 'Low '}${mt(t.v)}<tspan x="${x}" dy="15" style="font-weight:400">${clock(t.h)}</tspan></text>`; }
+  if (day === 0 && read === null) s += `<line class="now" x1="${X(NOW)}" x2="${X(NOW)}" y1="${T - 12}" y2="${B}"/><circle cx="${X(NOW)}" cy="${Y(tide(NOW))}" r="7" style="fill:var(--text);stroke:var(--surface);stroke-width:3"/><text class="b" x="${X(NOW)}" y="${T - 18}" text-anchor="middle">Now</text>`;
+  if (read !== null) { const x = X(o + read); s += `<line class="read" x1="${x}" x2="${x}" y1="${T - 12}" y2="${B}"/><circle cx="${x}" cy="${Y(tide(o + read))}" r="6" style="fill:var(--surface);stroke:var(--accent);stroke-width:3"/><text class="b" x="${clamp(x, L + 50, R - 50)}" y="${T - 18}" text-anchor="middle">${clock(read)}, ${mt(tide(o + read))}</text>`; }
+  $('svg').innerHTML = s; $('grip').style.top = `${ly}px`; const g = $('grip'); g.setAttribute('aria-valuenow', need[way]); g.setAttribute('aria-valuetext', mt(need[way])); const r = read ?? (day ? 12 : NOW); $('hit').setAttribute('aria-valuenow', r.toFixed(2)); $('hit').setAttribute('aria-valuetext', `${clock(r)}, ${mt(tide(o + r))}, ${tide(o + r + .1) > tide(o + r) ? 'rising' : 'falling'}`); }
+function draw(week = true) { const n = turns(NOW, NOW + 14)[0], up = n.high, f = spans(day), w = way === 'deep' ? 'Deep enough' : 'Low enough', d = day < 2 ? name(day).toLowerCase() : `on ${name(day)}`;
+  if (day === 0) { $('where').textContent = `Harrow Bay jetty, now ${mt(tide(NOW))}`; $('big').textContent = `${up ? 'Rising' : 'Falling'} until ${clock(n.h)}`; } else { $('where').textContent = 'Harrow Bay jetty'; $('big').textContent = `${name(day)}, ${md(day)}`; }
+  $('ll').textContent = way === 'deep' ? 'At least' : 'At most'; chart();
+  const best = turns(day * 24, day * 24 + 24).filter((t) => t.high === (way === 'deep')).sort((a, b) => way === 'deep' ? b.v - a.v : a.v - b.v)[0];
+  $('ans').innerHTML = f.length ? `<span class="sw"></span>${w} ${d}: ${f.map((s) => `<b>${range(s, day)}</b>`).join(', ').replace(/, (?=[^,]*$)/, ' and ')}` : `Never ${w.toLowerCase()} ${d}. The ${way === 'deep' ? 'highest' : 'lowest'} is <b>${mt(best.v)} at ${clock(best.h)}</b>.`;
+  if (week) { const t = (l) => l.map((x) => `<i>${clock(x.h)} <small>${mt(x.v)}</small></i>`).join(' '), foc = document.activeElement?.dataset?.d; $('week').innerHTML = `<div class="w h" aria-hidden="true"><span>Day</span><span>High water</span><span>Low water</span><span>${w}</span></div>` + Array.from({ length: 7 }, (_, i) => { const l = turns(i * 24, i * 24 + 24), s = spans(i); return `<button class="w" type="button" data-d="${i}" aria-pressed="${i === day}"><b>${i < 2 ? name(i) : `${name(i).slice(0, 3)} ${md(i)}`}</b><span class="k">High</span><span>${t(l.filter((x) => x.high))}</span><span class="k">Low</span><span>${t(l.filter((x) => !x.high))}</span><span class="f">${s.length ? s.map((x) => { const r = range(x, i); return `<i>${r[0].toUpperCase() + r.slice(1)}</i>`; }).join(' ') : '<small>Never</small>'}</span></button>`; }).join(''); if (foc !== undefined) document.querySelector(`[data-d="${foc}"]`)?.focus({ preventScroll: true }); } }
+const setNeed = (v, box = true) => { need[way] = clamp(Math.round(v * 10) / 10, 0, 4); if (box) $('lim').value = need[way].toFixed(1); draw(); };
+$('lim').addEventListener('input', () => { const v = parseFloat($('lim').value); if (!Number.isNaN(v)) setNeed(v, false); }); $('lim').addEventListener('change', () => { $('lim').value = need[way].toFixed(1); });
+$('way').addEventListener('ui:change', (e) => { way = e.detail.value; $('lim').value = need[way].toFixed(1); draw(); });
+$('week').addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (!b) return; day = +b.dataset.d; read = null; draw(); $('chart').scrollIntoView({ block: 'nearest' }); });
+$('hit').addEventListener('pointermove', (e) => { const r = $('hit').getBoundingClientRect(); read = clamp((e.clientX - r.left) / r.width, 0, 1) * 24; chart(); }); $('hit').addEventListener('pointerdown', (e) => { const r = $('hit').getBoundingClientRect(); read = clamp((e.clientX - r.left) / r.width, 0, 1) * 24; chart(); }); $('hit').addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { read = null; chart(); } }); $('hit').addEventListener('blur', () => { read = null; chart(); });
+$('hit').addEventListener('keydown', (e) => { const r = read ?? (day ? 12 : NOW), to = { ArrowRight: r + .25, ArrowUp: r + .25, ArrowLeft: r - .25, ArrowDown: r - .25, Home: 0, End: 23.99, PageUp: r + 3, PageDown: r - 3, Escape: null }[e.key]; if (to === undefined) return; e.preventDefault(); read = to === null ? null : clamp(to, 0, 23.99); chart(); });
+let drag = false; $('grip').addEventListener('pointerdown', (e) => { drag = true; $('grip').setPointerCapture(e.pointerId); }); $('grip').addEventListener('pointermove', (e) => { if (!drag) return; const r = $('svg').getBoundingClientRect(), H = r.height; setNeed((H - 26 - (e.clientY - r.top)) / (H - 56) * TOP); }); for (const n of ['pointerup', 'pointercancel']) $('grip').addEventListener(n, () => { drag = false; });
+$('grip').addEventListener('keydown', (e) => { const s = { ArrowUp: .1, ArrowRight: .1, ArrowDown: -.1, ArrowLeft: -.1, PageUp: .5, PageDown: -.5 }[e.key]; if (!s) return; e.preventDefault(); setNeed(need[way] + s); });
+document.querySelectorAll('#way button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === way)); $('lim').value = need[way].toFixed(1);
+if (st === 'offline') { $('note').hidden = false; $('note').innerHTML = `<div class="ui-alert">${ui.icon('offline')}<div class="ui-alert__body"><p class="ui-alert__title">No connection since 7 am</p><p>These times still hold. Tides are worked out a year ahead. Only the wind and the waves are missing.</p></div></div>`; }
+new ResizeObserver(() => chart()).observe($('chart')); draw();
+</script>
+</body>
+</html>

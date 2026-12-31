@@ -3,7 +3,7 @@
 
 Put your automations in order. A line shows which ones the remaining runs are enough for.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. In the products we looked at, a limit stops everything at once, or people hunt for something to pause. Here the order decides, and the line shows what fits until the reset. The closest thing is a home battery that switches off non-essential circuits first. In the test the important automations were safe without a single press, against three presses on the usage meters. It fails if use is so uneven that the line jumps every day, or if everything is called important.

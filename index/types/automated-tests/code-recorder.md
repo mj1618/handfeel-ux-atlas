@@ -3,7 +3,7 @@
 
 Use the page and watch the test appear as code, line by line, ready to copy.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automated-tests.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automated-tests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Developers who keep tests with the code and want a quick first draft
@@ -76,3 +76,4 @@ Page, then code, which wraps instead of scrolling. Run and Copy stay at the bott
 - [Test recorder with steps in words](https://mj1618.github.io/handfeel-ux-atlas/index/types/automated-tests/step-recorder.md): Use the page once. Each click becomes a sentence, and the list runs again by itself.
 - [Element inspector](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools/element-inspector.md) in Browser developer tools: Point at a part of the page, see which style rules it gets, and change them live.
 - [Test explorer that runs on save](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-ide/test-explorer-with-watch.md) in Coding in the browser: All tests in a tree. Change the code beside it, and the tests it touches run again.
+- Alternative to [Playback of a failed test](https://mj1618.github.io/handfeel-ux-atlas/index/types/automated-tests/step-through-a-failed-test.md): Go through a failed run step by step: the page before and after, with the calls and messages of that moment.

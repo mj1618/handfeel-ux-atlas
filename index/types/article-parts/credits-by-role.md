@@ -3,7 +3,7 @@
 
 Names everybody who had a part, grouped by what they did. One line at first, all of them on request.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports, courses, translated pages, podcasts, films and open projects made by several people

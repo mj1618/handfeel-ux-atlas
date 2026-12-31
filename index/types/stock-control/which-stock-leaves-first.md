@@ -80,7 +80,7 @@ The products become a select that also names the rule. The four rules stand belo
 
 ## Also consider
 
-- [Expiring and blocked stock](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock.md): Find goods that run out of date or must not be used yet, and decide what happens to them.
+- [Expiring, blocked and wasted stock](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock.md): Find goods that run out of date or must not be used, decide what happens to them, and note what is thrown away.
 - [Locations in shipping order](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/which-place-sends-first.md): Drag places into the order in which they send, and switch what each may do.
 - [Stock by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/counts-by-place.md): Every product shows what can be sold; open it to see where it is and what is promised.
 - [Warehouse map](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/map-of-the-warehouse.md): Racks and bays from above, coloured by how full they are or how often they are picked.

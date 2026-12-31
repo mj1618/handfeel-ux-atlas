@@ -3,7 +3,7 @@
 
 A circle fills up around its percentage; small ones stand in front of a name.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One goal in a small square: a card, a profile, a list of people with a goal each.
@@ -79,5 +79,5 @@ The large ring stands above its words, 160 to 180 px. Small rings in rows stay a
 - [Ring or bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns/time-left-ring.md) in Countdowns and time left: A ring or a bar gets shorter as the time runs out, with the number in it or above it.
 - [Gauge with zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/gauge-with-zones.md): A needle points into a named zone such as fast, on target or slow.
 - Alternative to [Savings goals with progress rings](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/progress-rings.md) in Savings goals: One card per goal: a ring with the percentage, the amount, and when you get there.
+- Alternative to [Radial bar chart (bars around a circle)](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/bars-around-a-circle.md) in Heat maps, scatter plots, histograms and radial bars: 24 bars stand around a clock, longer for more, so a stretch over midnight stays in one piece.
 - Alternative to [Quota gauge](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets/quota-gauge.md) in Sales targets: A half circle fills up to your target. Tick open deals to see how far they get you.
-- Alternative to [Daily goal ring](https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning/daily-goal-ring.md) in Plan your own day and week: A ring fills up to today’s goal. Change the goal for today, every day or each weekday.

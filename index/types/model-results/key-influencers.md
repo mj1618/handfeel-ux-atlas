@@ -3,7 +3,7 @@
 
 A ranked list says what makes a result more likely, and how many times. Pick one for the proof.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Managers and teams who ask why customers leave, orders come back or projects run late.
@@ -76,3 +76,4 @@ One column. The proof opens directly under the influencer that was pressed.
 - [Feature importance bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results/feature-importance-bars.md): One bar per input, longest first: how much each one moves the prediction.
 - [Prediction with its reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/prediction-with-reasons.md) in To-do cards and insights: A score for a record, with the reasons that raise or lower it and how often such guesses came true.
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
+- Alternative to [Waterfall: why this one result](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results/steps-to-one-prediction.md): Starts at the average and goes up or down with each fact, until it lands on the result for this one case.

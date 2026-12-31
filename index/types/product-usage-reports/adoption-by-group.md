@@ -72,5 +72,5 @@ One group at a time, chosen above. Bars per feature, with a dark mark where ever
 ## Also consider
 
 - [Feature adoption table](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-usage-reports/feature-adoption-table.md): One row per feature: share of people who use it, how often, and how many keep using it.
-- [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md): See when it is busy, how values are spread, and which things do not fit the rest.
+- [Heat maps, scatter plots, histograms and radial bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md): See when it is busy, how values are spread, and which things do not fit the rest.
 - [Funnels and retention](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts.md): See where people drop out, and whether customers stay.

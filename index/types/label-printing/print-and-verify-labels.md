@@ -3,7 +3,7 @@
 
 Scan the box, then the label you stuck on it; a wrong pair turns the screen red.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Medicines, food with allergens, look-alike variants, goods for customers who send wrong labels back.

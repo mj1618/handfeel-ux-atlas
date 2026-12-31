@@ -3,7 +3,7 @@
  "name": "Pull requests",
  "section": "files-content",
  "job": "See which code changes wait for you, what blocks them, and take them in.",
- "summary": "Lists of open changes, the merge box, merging when ready, solving conflicts, and AI summaries and remarks.",
+ "summary": "Lists of open changes, commit messages, the merge box, merging when ready, conflicts, AI summaries and remarks.",
  "usefulness": 33,
  "aka": [
   "pull request list",
@@ -26,7 +26,14 @@
   "resolve conflicts",
   "three-way merge",
   "merge editor",
-  "ours and theirs"
+  "ours and theirs",
+  "commit message",
+  "commit message helper",
+  "AI commit message",
+  "generate commit message",
+  "commit box",
+  "conventional commits",
+  "commit dialog"
  ],
  "tags": [
   "pull request",
@@ -34,7 +41,9 @@
   "review",
   "checks",
   "code",
-  "ai"
+  "ai",
+  "commit",
+  "message"
  ],
  "decide": [
   {
@@ -71,6 +80,11 @@
    "if": "A change and main touched the same lines in several places",
    "use": "solve-conflicts",
    "because": "Each place gets its choice, a count says what is left, and the result can still be typed."
+  },
+  {
+   "if": "People save a change and write only “fix” or “update”",
+   "use": "message-drafted-from-the-change",
+   "because": "The draft says what changed in one line, and asks the person only for why."
   }
  ],
  "compare": {
@@ -130,6 +144,13 @@
     "How many are left",
     "Use this side",
     "High: comparing, saving a commit"
+   ],
+   "message-drafted-from-the-change": [
+    "How do I describe it?",
+    "The change you save now",
+    "The drafted first line",
+    "Commit",
+    "Medium: AI, short text"
    ]
   }
  },
@@ -140,7 +161,9 @@
   "Avatars of the reviewers in the row",
   "The merge box at the end of the talk or in a side column",
   "Which way of merging comes first",
-  "Names for how sure the AI is"
+  "Names for how sure the AI is",
+  "Kind and place as fields, or typed as part of the line",
+  "A small picture for each kind instead of a word"
  ],
  "pitfalls": [
   "A Merge button that is switched off without a reason. Say what is left, and put the button that solves it in the same row.",
@@ -151,7 +174,8 @@
   "An AI summary that stays after new commits. Say from which version it is and offer to write it again.",
   "AI remarks that count as an approval. Say on the page that a person still has to look.",
   "Twenty AI remarks on spelling. The likely bug has to be first, the rest must be easy to hide.",
-  "Conflicts named “ours” and “theirs”. Nobody remembers which is which. Name the branch and the person."
+  "Conflicts named “ours” and “theirs”. Nobody remembers which is which. Name the branch and the person.",
+  "A drafted message that guesses the reason. The changed lines say what, never why: ask the person for that."
  ],
  "usedIn": [
   "agent-work",
@@ -162,7 +186,9 @@
   "approvals",
   "table-filters",
   "comments",
-  "status-trackers"
+  "status-trackers",
+  "code-history-and-branches",
+  "writing-help"
  ],
  "sources": [
   {
@@ -258,6 +284,30 @@
    "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-on-github",
    "publisher": "GitHub",
    "howUsed": "Files at the side, each marked as solved, then one commit. Limits of an editor in the browser.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Committing and reviewing changes to your project in GitHub Desktop",
+   "url": "https://docs.github.com/en/desktop/making-changes-in-a-branch/committing-and-reviewing-changes-to-your-project-in-github-desktop",
+   "publisher": "GitHub Docs",
+   "howUsed": "A button in the message box writes message and details from the chosen changes, a second press writes another. Basis for message-drafted-from-the-change.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Conventional Commits 1.0.0",
+   "url": "https://www.conventionalcommits.org/en/v1.0.0/",
+   "publisher": "Conventional Commits",
+   "howUsed": "Kind and place before the first line: feat, fix and others.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Staging and committing changes",
+   "url": "https://code.visualstudio.com/docs/sourcecontrol/staging-commits",
+   "publisher": "Visual Studio Code",
+   "howUsed": "A short first line, choosing files and lines, undoing a commit.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -708,6 +758,130 @@
    "previewPhone": "web/files-content/pull-requests/previews/solve-conflicts-phone.jpg"
   },
   {
+   "id": "message-drafted-from-the-change",
+   "name": "Commit message drafted from the change",
+   "usefulness": 30,
+   "idea": "The changed lines become a short message: kind, place, what changes. You correct it and commit.",
+   "bestFor": "Code tools for teams that read their history, or that build release notes from it.",
+   "avoidWhen": "Commits are squashed and only the pull request title is kept. Draft that instead.",
+   "tradeoffs": {
+    "gains": [
+     "No more messages that only say “fix”",
+     "The same form every time, so lists and release notes work",
+     "What only a person knows gets its own field"
+    ],
+    "costs": [
+     "Read too fast, a wrong draft goes into the history for good",
+     "Sends code to an AI service"
+    ]
+   },
+   "seenIn": [
+    "GitHub Desktop",
+    "Visual Studio Code"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Heading with the branch it goes to",
+     "Line: Drafted by AI from all 4 files, and Write another",
+     "Kind (new, fix, test, text, tidy up), Place, What changes with a count to 50",
+     "Details, a few lines",
+     "Why, empty, with the hint Only you know this",
+     "The first line exactly as it will be saved: feat(cart): ship orders from $150 for free",
+     "Commit",
+     "Under it the changed files with a tick each and their lines"
+    ],
+    "flow": [
+     "Tick the files that belong together",
+     "Press Draft from the change",
+     "Read it against the lines below and correct it",
+     "Add why",
+     "Commit, then push or undo"
+    ],
+    "behaviour": [
+     "The draft comes only when asked for, and reads only the ticked files",
+     "It takes 1 to 2 seconds. Stop is in the same place as the button",
+     "Own words in the fields are replaced, with Undo for 6 seconds",
+     "Write another gives a different draft from the same files",
+     "Files ticked on or off after the draft: a notice says the draft is about others, with Draft again",
+     "Why is never filled in by the AI",
+     "More than 50 letters: the count turns to a warning and says why. It can still be saved",
+     "Lower case first letter, no full stop, says what the change does",
+     "Without a file or a first line Commit goes to what is missing",
+     "Undo the commit brings everything back into the fields"
+    ],
+    "states": [
+     "default: a draft from 4 files",
+     "before: empty, with the button",
+     "writing: grey lines, Stop",
+     "fewer-files: the draft no longer fits",
+     "too-long: 77 letters",
+     "no-draft: the service did not answer, own words are kept",
+     "saved: the message, push or undo"
+    ],
+    "keyboard": [
+     "mod+Enter: commit",
+     "Tab: kind, place, first line, details, why"
+    ],
+    "phone": "Kind and place share a line, everything else is full width, Commit fills the width. The changed lines follow under the form.",
+    "a11y": [
+     "Drafting and its end are read out, with the first line",
+     "The notice about other files stands before the fields",
+     "The count belongs to its field"
+    ],
+    "copy": [
+     "Draft from the change",
+     "Drafted by AI from all 4 files",
+     "Only you know this",
+     "The draft is about all 4 files, you now save 2"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A small button in the message box of the editor"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "The draft opens in the text editor before it is saved"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "For small corrections made on the web page"
+    }
+   ],
+   "alternatives": [
+    "pull-requests/ai-summary",
+    "writing-help/drafts-in-the-fields",
+    "code-history-and-branches/commit-history-by-day"
+   ],
+   "states": [
+    "default",
+    "before",
+    "writing",
+    "fewer-files",
+    "too-long",
+    "no-draft",
+    "saved"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/pull-requests/message-drafted-from-the-change.html",
+   "preview": "web/files-content/pull-requests/previews/message-drafted-from-the-change.jpg",
+   "previewSize": [
+    844,
+    778
+   ],
+   "previewPhone": "web/files-content/pull-requests/previews/message-drafted-from-the-change-phone.jpg"
+  },
+  {
    "id": "ai-summary",
    "name": "AI summary on top of a pull request",
    "usefulness": 29,
@@ -799,7 +973,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "pull-requests/message-drafted-from-the-change",
+     "as": "alternative"
+    }
+   ],
    "path": "web/files-content/pull-requests/ai-summary.html",
    "preview": "web/files-content/pull-requests/previews/ai-summary.jpg",
    "previewSize": [
@@ -1023,11 +1202,11 @@
  ],
  "linkedFrom": [
   "linked-tasks",
-  "code-history-and-branches",
   "code-package-pages",
   "code-navigation",
   "software-testing",
-  "turnaround-reports"
+  "turnaround-reports",
+  "automated-tests"
  ],
  "path": "web/files-content/pull-requests",
  "doc": "index/types/pull-requests.md",

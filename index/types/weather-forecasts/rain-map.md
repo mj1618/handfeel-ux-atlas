@@ -3,7 +3,7 @@
 
 Play the rain across the map; a card says when it reaches your place and for how long.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Short decisions outdoors: leave now or wait, cover the stock, stop the game.

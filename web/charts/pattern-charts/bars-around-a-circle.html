@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radial bar chart: orders around the clock</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 320px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .plot { position: relative; min-width: 0; }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } }
+
+
+  /* this option */
+  .plot { height: 500px; touch-action: pan-y; border-radius: var(--r-sm); user-select: none; -webkit-user-select: none; } .plot[hidden] { display: none; } .plot > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .h { fill: color-mix(in oklab, var(--c1) 45%, var(--surface)); cursor: pointer; } .h.is-top { fill: var(--c1); } .h.is-in { fill: var(--c2); } .hit { fill: transparent; cursor: pointer; } .hit:hover { fill: var(--wash-1); } .ring { fill: none; stroke: var(--line); } .arc { fill: none; stroke: var(--c2); stroke-width: 3; } .tick { fill: var(--text-muted); font: 13px var(--font-ui); } .tick.is-main { fill: var(--text); font-weight: var(--fw-medium); } .big { fill: var(--text); font: var(--fw-strong) 30px var(--font-ui); letter-spacing: -.01em; font-variant-numeric: tabular-nums; } .mid { fill: var(--text); font: var(--fw-medium) 14px var(--font-ui); } .low { fill: var(--text-muted); font: 13px var(--font-ui); } .low.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+  .pick { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-2) var(--sp-3); } .pick .ui-select { width: 104px; } .pick p { margin: 0; flex: none; } .pick b { font-variant-numeric: tabular-nums; }
+  .forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); margin-top: var(--sp-4); padding-top: var(--sp-6); border-top: 1px solid var(--line); } .form { margin: 0; min-width: 0; display: grid; gap: var(--sp-3); align-content: start; } .form figcaption { font-weight: var(--fw-medium); line-height: 20px; } .form figcaption small { display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); line-height: 18px; } .form svg { display: block; width: 100%; max-width: 260px; height: auto; }
+  .track { fill: none; stroke: var(--surface-2); } .val { fill: none; stroke: var(--c1); } .line { fill: none; stroke: var(--text); stroke-width: 2; }
+  @media (max-width: 760px) { .forms { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 640px) { .plot { height: 372px; } .tools, .tools .ui-segment { width: 100%; } .tools .ui-segment button { flex: 1; } .big { font-size: 22px; } .mid { font-size: 13px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div><div class="tools"><span class="ui-segment" id="what" role="group" aria-label="Count"><button type="button" data-value="n" aria-pressed="true">Orders</button><button type="button" data-value="v" aria-pressed="false">Sales</button></span><span class="ui-segment" id="view" role="group" aria-label="Show as"><button type="button" data-value="round" aria-pressed="true">Round</button><button type="button" data-value="straight" aria-pressed="false">Straight</button><button type="button" data-value="table" aria-pressed="false">Table</button></span></div></header>
+  <div class="plot" id="plot" role="slider" tabindex="0"><svg aria-hidden="true"></svg></div>
+  <div class="pick" id="pick"><label for="from">From</label><span class="ui-select ui-select--sm"><select id="from"></select></span><label for="to">to</label><span class="ui-select ui-select--sm"><select id="to"></select></span><p id="sum" role="status"></p></div>
+  <div id="numbers" hidden></div>
+  <section class="forms" id="forms" aria-label="The same chart in other forms"></section>
+</main>
+
+<script>
+  /* An invented online homewares shop. Orders from 1 January to 27 December 2026, made by rule, so every option of this type counts the same orders. No orders were recorded on 9 to 11 June: the counter was off. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, MON = ui.date.MONTHS;
+  const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], STATES = ['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT'], KINDS = ['Bedding', 'Kitchen', 'Lighting', 'Rugs', 'Throws and blankets', 'Outdoor dining', 'Fans', 'Bathroom', 'Storage', 'Candles'];
+  const CARRIERS = ['Local van', 'Parcel lockers', 'Parcel post', 'Road express', 'Bulky freight'];
+  const LAST = 360, dateOf = (i) => ui.date.addDays(ui.date.fromIso('2026-01-01'), i), wd = (i) => (i + 3) % 7, OFF = [159, 160, 161];
+  const ORDERS = (() => {
+    let seed = 20261228; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const norm = () => Math.sqrt(-2 * Math.log(rnd() || .5)) * Math.cos(6.2832 * rnd()), cum = (w) => { let t = 0; const c = w.map((x) => (t += x)); return () => { const r = rnd() * t; return c.findIndex((x) => r < x); }; };
+    const WORK = [2, 1, .5, .4, .4, 1, 3, 7, 11, 13, 15, 18, 27, 22, 15, 14, 14, 16, 18, 24, 33, 29, 15, 6], REST = [3, 2, 1, .5, .4, .5, 2, 5, 12, 22, 29, 28, 24, 20, 18, 17, 16, 15, 15, 18, 22, 18, 10, 5];
+    const hours = DAYS.map((_, d) => cum((d > 4 ? REST : WORK).map((x, h) => x * (d === 6 && h > 17 ? 1.75 : d === 4 && h > 17 ? .55 : 1)))), WEEK = [1.02, 1.05, .98, .95, .84, .93, 1.22], SEASON = [.86, .8, .88, .92, 1.02, .9, .88, .9, .96, 1.06, 1.38, 1.3];
+    const kind = STATES.map((s) => cum([16, 15, 11, s === 'TAS' || s === 'ACT' ? 14 : 8, { TAS: 26, ACT: 20, VIC: 15, QLD: 4, NT: 1, WA: 6 }[s] ?? 10, { QLD: 17, NT: 15, WA: 16, TAS: 3 }[s] ?? 9, { NT: 24, QLD: 15, WA: 10, TAS: 1, VIC: 4 }[s] ?? 5, 9, 9, 8])), state = cum([31, 27, 19, 10, 7, 2.6, 2.2, 1.2]);
+    const FIRST = 'Margaux,Teodor,Aroha,Lachlan,Simone,Vikram,Petra,Gus,Halina,Omar,Bronte,Keiko,Ruben,Sadie,Winnie,Ilya,Noemi'.split(','), NAMES = 'Oyelaran,Brandt,Ngata,Fairweather,Castellanos,Menon,Hruska,Pemberton,Zielinska,Haddad,Ashworth,Mori,van der Westhuizen'.split(',');
+    const out = []; let no = 3204;
+    for (let i = 0; i <= LAST; i++) {
+      const d = dateOf(i), m = d.getMonth(), dd = d.getDate(), w = wd(i); if (OFF.includes(i)) continue;
+      let n = 30 * SEASON[m] * WEEK[w] * (1 + (rnd() - .5) * .34); if (m === 10 && dd > 25 && dd < 31) n *= dd === 27 ? 3.1 : 1.7; if (m === 11) n *= dd === 25 ? .05 : dd === 24 ? .5 : dd > 25 ? .7 : dd > 18 ? .85 : 1.15; if (m === 6 && dd > 19 && dd < 27) n *= 1.6; if (m === 0 && dd < 3) n *= .35;
+      const day = Array.from({ length: Math.round(n) }, () => ({ h: hours[w](), min: Math.floor(rnd() * 60) })).sort((a, b) => a.h - b.h || a.min - b.min);
+      for (const o of day) {
+        const trade = rnd() < .035, st = state(), k = kind[st](), r = rnd(), c = k === 5 && r < .5 || k === 3 && r < .4 ? 4 : st === 1 && r > .78 ? 0 : r > .62 ? 1 : r > .22 ? 2 : 3;
+        const days = Math.max(.3, [() => 1.1 + norm() * .3, () => 3.6 + norm() * .55, () => 1.3 + Math.exp(.55 + norm() * .62), () => 2.3 + norm() * .55 + (rnd() < .04 ? 3 : 0), () => 6.4 + norm() * 1.7 + (rnd() < .05 ? 5 : 0)][c]() * (st > 2 && c > 1 ? 1.12 : 1));
+        out.push({ no: no++, i, w, h: o.h, min: o.min, st, k, c, days: Math.round(days * 10) / 10, v: Math.round((trade ? 380 + Math.exp(5.4 + norm() * .8) : Math.max(9, Math.exp(4.36 + norm() * .56))) * 100) / 100, who: `${FIRST[Math.floor(rnd() * 17)]} ${NAMES[Math.floor(rnd() * 13)]}` });
+      }
+    }
+    return out;
+  })();
+  const num = (n) => n.toLocaleString('en-AU'), dollars = (n) => `$${num(Math.round(n))}`, plural = (n, one, many = `${one}s`) => `${num(n)} ${n === 1 ? one : many}`, sum = (a) => a.reduce((t, x) => t + x, 0), clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const day = (i, long) => { const d = dateOf(i); return `${long ? `${DAYS[wd(i)]} ` : ''}${d.getDate()} ${long ? MON[d.getMonth()] : MON[d.getMonth()].slice(0, 3)}`; }, hour = (h) => `${h % 12 || 12} ${h % 24 < 12 ? 'am' : 'pm'}`, span = (h) => `${h % 12 || 12}${(h < 12) === ((h + 1) % 24 < 12) ? '' : h < 12 ? ' am' : ' pm'} to ${hour(h + 1)}`;
+  const quant = (sorted, p) => { const x = (sorted.length - 1) * p, a = Math.floor(x); return sorted[a] + (sorted[Math.min(a + 1, sorted.length - 1)] - sorted[a]) * (x - a); };
+  const nice = (raw) => { const m = 10 ** Math.floor(Math.log10(raw)); return [1, 2, 2.5, 5, 10].find((k) => k * m >= raw * .98) * m; };
+  const narrow = matchMedia('(max-width: 640px)'), val = (l, k) => (k === 'v' ? sum(l.map((o) => o.v)) : l.length), BY = Array.from({ length: 24 }, (_, h) => ORDERS.filter((o) => o.h === h)), fmt = (v, k = now.what) => (k === 'v' ? dollars(v) : num(v)), hr = (h) => hour(h % 24);
+  const now = { what: 'n', view: 'round', a: 0, len: 1, ...{ straight: { view: 'straight' }, sales: { what: 'v' }, table: { view: 'table' } }[ui.state] }, plot = $('#plot'), svg = $('svg', plot);
+  let V, TOP, ALL, geo; const load = () => { V = BY.map((l) => val(l, now.what)); TOP = V.indexOf(Math.max(...V)); ALL = sum(V); };
+  /* The longest stretch in which every hour has less than half of the average, also across midnight. */
+  const quiet = () => { let best = [0, 0]; for (let a = 0; a < 24; a++) { let n = 0; while (n < 24 && V[(a + n) % 24] < ALL / 48) n++; if (n > best[1]) best = [a, n]; } return best; };
+  const isIn = (h) => (h - now.a + 24) % 24 < now.len, part = () => sum(V.filter((_, h) => isIn(h))), name = () => (now.len === 24 ? 'The whole day' : now.len === 1 ? span(now.a) : `${hr(now.a)} to ${hr(now.a + now.len)}`), share = (v) => `${v / ALL < .1 ? (v / ALL * 100).toFixed(1) : Math.round(v / ALL * 100)}%`;
+  const pt = (r, t, cx = 0, cy = 0) => `${(cx + r * Math.sin(t)).toFixed(1)} ${(cy - r * Math.cos(t)).toFixed(1)}`, wedge = (r0, r1, a, b, cx, cy) => `M${pt(r0, a, cx, cy)}L${pt(r1, a, cx, cy)}A${r1} ${r1} 0 ${b - a > Math.PI ? 1 : 0} 1 ${pt(r1, b, cx, cy)}L${pt(r0, b, cx, cy)}A${r0} ${r0} 0 ${b - a > Math.PI ? 1 : 0} 0 ${pt(r0, a, cx, cy)}Z`, arc = (r, a, b, cx, cy) => `M${pt(r, a, cx, cy)}A${r} ${r} 0 ${b - a > Math.PI ? 1 : 0} 1 ${pt(r, b, cx, cy)}`;
+  function draw() {
+    const W = plot.clientWidth, H = plot.clientHeight; if (!W) return; const step = nice(Math.max(...V) / 5), top = Math.ceil(Math.max(...V) / step) * step; let s = '';
+    if (now.view === 'round') {
+      const cx = W / 2, cy = H / 2, R = Math.min(W / 2 - 30, H / 2 - 24), r0 = R * (W < 480 ? .45 : .36), u = Math.PI * 2 / 24, r = (v) => r0 + (R - 12 - r0) * v / top; geo = { cx, cy, r0, u };
+      for (let v = 0; v <= top; v += step) s += `<circle class="ring" cx="${cx}" cy="${cy}" r="${r(v)}"/>`;
+      V.forEach((v, h) => { s += `<path class="h${isIn(h) ? ' is-in' : h === TOP ? ' is-top' : ''}" d="${wedge(r0, r(v), h * u + .02, (h + 1) * u - .02, cx, cy)}"/><path class="hit" data-h="${h}" d="${wedge(r0, R - 6, h * u, (h + 1) * u, cx, cy)}"/>`; });
+      if (now.len < 24) s += `<path class="arc" d="${arc(R - 5, now.a * u + .01, (now.a + now.len) * u - .01, cx, cy)}"/>`;
+      for (let h = 0; h < 24; h += 3) { const [x, y] = pt(R + 12, h * u, cx, cy).split(' '); s += `<text class="tick${h % 6 ? '' : ' is-main'}" x="${x}" y="${+y + 4}" text-anchor="${h % 12 === 0 ? 'middle' : h < 12 ? 'start' : 'end'}" dx="${h % 12 === 0 ? 0 : h < 12 ? -7 : 7}">${hr(h)}</text>`; }
+      for (let v = step * 2; v < top; v += step * 2) s += `<text class="low halo" x="${cx + 3}" y="${cy - r(v) + 4}" style="font-size:12px">${now.what === 'v' ? `$${v / 1000}k` : num(v)}</text>`;
+      s += `<text class="mid" x="${cx}" y="${cy - 24}" text-anchor="middle">${name()}</text><text class="big" x="${cx}" y="${cy + 10}" text-anchor="middle">${fmt(part())}</text><text class="low" x="${cx}" y="${cy + 32}" text-anchor="middle">${share(part())} of ${now.what === 'v' ? 'sales' : 'orders'}</text>`;
+    } else {
+      const L = 48, T = 34, B = 30, cw = (W - L) / 24, y = (v) => T + (H - T - B) * (1 - v / top); geo = { L, cw };
+      for (let v = 0; v <= top; v += step) s += `<line class="${v ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${now.what === 'v' ? `$${v / 1000}k` : num(v)}</text>`;
+      V.forEach((v, h) => { const x = L + h * cw; s += `<rect class="h${isIn(h) ? ' is-in' : h === TOP ? ' is-top' : ''}" x="${x + 1.5}" width="${cw - 3}" y="${y(v)}" height="${y(0) - y(v)}"/><rect class="hit" data-h="${h}" x="${x}" width="${cw}" y="${T}" height="${y(0) - T}"/>${h % (W < 560 ? 6 : 3) ? '' : `<text class="tick" x="${x}" y="${H - 8}">${hr(h)}</text>`}`; });
+      const runs = now.a + now.len > 24 ? [[now.a, 24], [0, now.a + now.len - 24]] : [[now.a, now.a + now.len]]; runs.forEach(([a, b]) => { s += `<line class="arc" x1="${L + a * cw + 1.5}" x2="${L + b * cw - 1.5}" y1="${T - 6}" y2="${T - 6}"/>`; }); s += `<text class="mid" x="${L}" y="14">${name()}: ${fmt(part())}, ${share(part())}</text>`;
+    }
+    svg.innerHTML = s; Object.entries({ label: 'Hours of the day', valuemin: 0, valuemax: 23, valuenow: now.a, valuetext: `${name()}: ${fmt(part())}, ${share(part())}` }).forEach(([a, v]) => plot.setAttribute(`aria-${a}`, v));
+  }
+  function words() {
+    const [qa, qn] = quiet(); $('#t').textContent = `Busiest from ${span(TOP)}, quiet from ${hr(qa)} to ${hr(qa + qn)}`; $('#sub').textContent = `${now.what === 'v' ? `Sales of ${dollars(ALL)}` : `${num(ALL)} orders`} by hour of the day, 1 January to 27 December 2026`;
+    $('#from').value = now.a; $('#to').value = (now.a + now.len) % 24; $('#sum').innerHTML = `<span class="ui-muted">or ${matchMedia('(pointer: coarse)').matches || narrow.matches ? 'press an hour' : 'drag along the hours'}</span>`;
+    const table = now.view === 'table'; plot.hidden = table; $('#pick').style.display = table ? 'none' : ''; $('#forms').style.display = table ? 'none' : ''; $('#numbers').hidden = !table; if (table) $('#numbers').innerHTML = `<div class="ui-tablewrap ui-tablewrap--scroll" style="--max:560px" tabindex="0" role="region" aria-label="By hour, as a table"><table class="ui-table ui-table--compact ui-table--sticky"><thead><tr><th scope="col" class="is-pin">Hour</th><th scope="col" class="is-num">${now.what === 'v' ? 'Sales' : 'Orders'}</th><th scope="col" class="is-num">Share</th></tr></thead><tbody>${V.map((v, h) => `<tr><th scope="row" class="is-pin" style="font-weight:400">${span(h)}</th><td class="is-num">${fmt(v)}</td><td class="is-num">${share(v)}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  const all = () => { words(); draw(); }, set = (a, len) => { now.a = (a + 48) % 24; now.len = clamp(len, 1, 24); all(); };
+  /* Drag along the hours with a mouse; a tap takes one hour. Past midnight it just goes on. */
+  const hourAt = (e) => { const r = plot.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; return now.view === 'round' ? Math.floor(((Math.atan2(x - geo.cx, geo.cy - y) + Math.PI * 2) % (Math.PI * 2)) / geo.u) % 24 : clamp(Math.floor((x - geo.L) / geo.cw), 0, 23); };
+  let drag = null; plot.addEventListener('pointerdown', (e) => { const h = e.target.dataset?.h; if (h === undefined || e.button) return; if (e.pointerType !== 'mouse') { drag = { tap: +h }; return; } drag = { from: +h, last: +h, by: 0 }; plot.setPointerCapture(e.pointerId); set(+h, 1); });
+  plot.addEventListener('pointermove', (e) => { if (!drag || drag.tap !== undefined) return; const h = hourAt(e); let d = h - drag.last; if (now.view === 'round') d = (d + 36) % 24 - 12; if (!d) return; drag.by = clamp(drag.by + d, -23, 23); drag.last = h; drag.by < 0 ? set(drag.from + drag.by, 1 - drag.by) : set(drag.from, 1 + drag.by); });
+  addEventListener('pointerup', () => { if (drag?.tap !== undefined) set(drag.tap, 1); drag = null; }); addEventListener('pointercancel', () => { drag = null; });
+  plot.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!d) return; e.preventDefault(); e.shiftKey ? set(now.a, now.len + d) : set(now.a + d, now.len); });
+  $('#from').innerHTML = $('#to').innerHTML = Array.from({ length: 24 }, (_, h) => `<option value="${h}">${hr(h)}</option>`).join(''); $('#pick').addEventListener('change', () => { const a = +$('#from').value, b = +$('#to').value; set(a, (b - a + 24) % 24 || 24); });
+  $('#what').addEventListener('ui:change', (e) => { now.what = e.detail.value; load(); all(); }); $('#view').addEventListener('ui:change', (e) => { now.view = e.detail.value; all(); });
+  $$('#what button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === now.what)); $$('#view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === now.view));
+  load(); [now.a, now.len] = ui.state === 'one-hour' ? [TOP, 1] : quiet(); new ResizeObserver(draw).observe(plot); all();
+  /* Other forms: rings with a track each, the months of a year, two groups on top of each other. */
+  (() => {
+    const T = Math.PI * 2, fast = [0, 1, 2, 3].map((c) => { const l = ORDERS.filter((o) => o.c === c); return [CARRIERS[c], l.filter((o) => o.days <= 3).length / l.length]; }).sort((a, b) => b[1] - a[1]);
+    const rings = fast.map(([n, v], i) => { const r = 88 - i * 17; return `<path class="track" stroke-width="11" d="${arc(r, 0, T * .75, 134, 104)}"/><path class="val" stroke-width="11" d="${arc(r, 0, T * .75 * v, 134, 104)}"/><text class="low" style="font-size:12px" x="128" y="${104 - r + 4}" text-anchor="end">${n.replace('Parcel ', '').replace(/^./, (c) => c.toUpperCase())} <tspan font-weight="600" fill="var(--text)">${Math.round(v * 100)}%</tspan></text>`; }).join('');
+    const m = MON.map((_, i) => ORDERS.filter((o) => dateOf(o.i).getMonth() === i).length), mt = Math.max(...m), year = m.map((v, i) => `<path class="h${v === mt ? ' is-top' : ''}" d="${wedge(34, 34 + 48 * v / mt, i * T / 12 + .03, (i + 1) * T / 12 - .03, 110, 104)}"/><text class="low" style="font-size:12px" text-anchor="middle" x="${pt(95, (i + .5) * T / 12, 110, 108).split(' ')[0]}" y="${pt(95, (i + .5) * T / 12, 110, 108).split(' ')[1]}">${MON[i].slice(0, 3)}</text>`).join('');
+    const per = (w) => BY.map((l) => l.filter((o) => (o.w > 4) === w).length / (w ? 2 : 5)), A = per(true), B = per(false), t = Math.max(...A, ...B), r = (v) => 34 + 52 * v / t, two = A.map((v, h) => `<path class="h" d="${wedge(34, r(v), h * T / 24 + .02, (h + 1) * T / 24 - .02, 110, 104)}"/><path class="line" d="${arc(r(B[h]), h * T / 24 + .02, (h + 1) * T / 24 - .02, 110, 104)}"/>`).join('') + [0, 6, 12, 18].map((h) => { const [x, y] = pt(97, h * T / 24, 110, 108).split(' '); return `<text class="low" style="font-size:12px" text-anchor="middle" x="${x}" y="${y}">${h % 12 || 12}</text>`; }).join('');
+    const fig = (a, b, g, l, w = 220) => `<figure class="form"><figcaption>${a}<small>${b}</small></figcaption><svg viewBox="0 0 ${w} 210" role="img" aria-label="${l}">${g}</svg></figure>`;
+    $('#forms').innerHTML = fig('Rings, one track each', 'Delivered within 3 days. Outer rings look longer, so write the figure', rings, fast.map(([n, v]) => `${n} ${Math.round(v * 100)}%`).join(', '), 244) + fig('Twelve months', 'December stands next to January', year, m.map((v, i) => `${MON[i]} ${v}`).join(', ')) + fig('Two groups', 'Bars: a weekend day. Black line: a working day', two, 'Weekend days are busier in the morning, working days at noon and in the evening');
+  })();
+</script>
+</body>
+</html>

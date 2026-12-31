@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collect carbon figures from each site</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: var(--sp-6) var(--sp-6) 96px; display: grid; gap: var(--sp-5); } .wrap > * { min-width: 0; }
+.head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 296px; gap: var(--sp-6); align-items: start; } .two > * { min-width: 0; }
+.fine { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+table.grid { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .grid th { font-weight: var(--fw-regular); text-align: right; color: var(--text-muted); padding: 6px 6px; } .grid th:first-child { width: 126px; text-align: left; padding-left: 0; }
+.grid .site th { padding-top: var(--sp-4); color: var(--text); font-size: var(--fs-14); font-weight: var(--fw-strong); text-align: left; } .grid .site span { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); margin-left: 6px; } .grid tbody tr:not(.site) { border-top: 1px solid var(--line); } .grid tbody th small { display: block; font-size: var(--fs-12); line-height: 16px; } .grid tbody tr:not(.site) th { color: var(--text); line-height: 18px; }
+.grid td { padding: 2px 1px; }
+.c { position: relative; display: block; width: 100%; height: 38px; padding: 0 5px; border: 1px solid transparent; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; text-align: right; cursor: pointer; white-space: nowrap; } .c:hover { background: var(--wash-1); }
+.c.owed { border: 1px dashed var(--line-field); color: var(--text-muted); text-align: center; } .c.late { border-color: var(--bad); color: var(--bad); border-style: dashed; font-weight: var(--fw-medium); } .c.odd { background: color-mix(in oklab, var(--warn) 20%, var(--surface)); font-weight: var(--fw-strong); } .c.noproof::after { content: ''; position: absolute; right: 5px; bottom: 5px; left: 35%; border-bottom: 1.5px dotted var(--line-field); }
+.c[aria-pressed="true"] { border: 2px solid var(--accent); padding: 0 4px; } .c:disabled { cursor: default; color: var(--text-muted); text-align: center; background: none; }
+.key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); margin: var(--sp-4) 0 0; padding: 0; list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .key li { display: flex; align-items: center; gap: 8px; } .key .c { width: 24px; height: 16px; padding: 0; pointer-events: none; } .key .c.noproof::after { left: 3px; right: 3px; bottom: 5px; }
+.side { position: sticky; top: var(--sp-5); display: grid; gap: var(--sp-6); } .side h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.box { display: grid; gap: var(--sp-4); padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); } .box[hidden] { display: none; } .box .ui-spread { flex-wrap: nowrap; align-items: start; } .proof { display: flex; align-items: center; gap: 8px; min-width: 0; } .proof span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.odds { display: grid; gap: var(--sp-2); } .odds > div { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.owes { list-style: none; margin: var(--sp-2) 0 0; padding: 0; } .owes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .owes b { font-weight: var(--fw-medium); } .owes small { display: block; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .owes small.bad { color: var(--bad); }
+.months { display: none; }
+@media (max-width: 960px) { .two { grid-template-columns: minmax(0, 1fr); } .side { position: static; } }
+@media (max-width: 760px) {
+  .wrap { padding: var(--sp-5) var(--sp-4) 96px; } .head h1 { font-size: 22px; line-height: 29px; }
+  .months { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; text-align: center; margin-bottom: var(--sp-2); font-weight: var(--fw-strong); }
+  .grid thead, .grid td:not(.is-m) { display: none; } .grid, .grid tbody { display: block; } .grid tr { display: grid; grid-template-columns: minmax(0, 1fr) 128px; align-items: center; } .grid tbody tr:not(.site) { min-height: 56px; } .grid .site th { grid-column: 1 / -1; width: auto; } .grid th:first-child { width: auto; } .grid td.is-m { display: block; } .grid td .c { height: 44px; font-size: var(--fs-16); padding: 0 10px; } .grid tbody tr:not(.site) th { font-size: var(--fs-14); }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><h1 id="h" role="status"></h1><p id="sub"></p></header>
+  <div class="two">
+    <section aria-label="Figures by site and month"><div class="months"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="mb" aria-label="Month before"><i data-ui-icon="chevron-left"></i></button><span id="mn" aria-live="polite"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="mf" aria-label="Next month"><i data-ui-icon="chevron-right"></i></button></div>
+      <table class="grid"><thead id="th"></thead><tbody id="tb"></tbody></table>
+      <ul class="key"><li><span class="c late" aria-hidden="true"></span>Missing and late</li><li><span class="c owed" aria-hidden="true"></span>Still to come</li><li><span class="c odd" aria-hidden="true"></span>Far off last year</li><li><span class="c noproof" aria-hidden="true"></span>No proof</li></ul></section>
+    <aside class="side"><form class="box" id="box" hidden></form><section id="owe"></section></aside>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+/* Harrow Goods, as in the other options for a company: warehouse, store and office. The year is the same: 160,000 kWh of electricity, 110,000 kWh of gas, 14,000 litres, 110,000 km, 12 tonnes. */
+const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], LONG = ui.date.MONTHS;
+const WHO = { nadia: ['Nadia Petrov', 'warehouse'], tom: ['Tom Adeyemi', 'store'], imogen: ['Imogen Hale', 'office'] };
+const cool = [1.2, 1.1, 1, .9, .9, 1, 1.1, 1, .9, .9, 1, 1], heat = [.1, .1, .3, .8, 1.5, 2.1, 2.4, 2.1, 1.4, .7, .3, .2], flat = [.9, .9, 1, 1, 1, .9, 1, 1, 1.1, 1.1, 1.1, 1], fly = [.4, 1.6, .5, 1.1, 1.8, .3, .7, 1.4, 1.6, 1.2, 1.1, .3];
+const row = (site, k, n, u, year, form, step, lastYear, proof) => ({ site, k, n, u, id: `${site}-${k}`, step, proof, v: form.map((f) => Math.round(year / 12 * f / step) * step), was: form.map((f, i) => Math.round(year / 12 * f * lastYear * (.96 + i * 37 % 9 / 100) / step) * step), files: form.map((_, i) => `${proof}-${M[i].toLowerCase()}.pdf`), why: [] });
+const R = [
+  row('nadia', 'power', 'Electricity', 'kWh', 95000, cool, 10, 1.3, 'power-bill'), row('nadia', 'gas', 'Gas', 'kWh', 82200, heat, 10, 1.1, 'gas-bill'), row('nadia', 'fuel', 'Fuel for our vans', 'litres', 14000, flat, 5, 1.12, 'fuel-cards'), row('nadia', 'waste', 'Waste', 'tonnes', 7.6, flat, .01, 1.15, 'waste-note'),
+  row('tom', 'power', 'Electricity', 'kWh', 40000, cool, 10, 1.2, 'power-bill'), row('tom', 'waste', 'Waste', 'tonnes', 3.3, flat, .01, 1.1, 'waste-note'),
+  row('imogen', 'power', 'Electricity', 'kWh', 25000, cool, 10, 1.3, 'power-bill'), row('imogen', 'gas', 'Gas', 'kWh', 27800, heat, 10, 1.1, 'gas-bill'), row('imogen', 'fly', 'Flights', 'km', 110000, fly, 50, 1.18, 'travel-agent')];
+const get = (id) => R.find((r) => r.id === id), DUE = 10; /* figures for a month are due on the 10th of the next one; December opens on 1 January */
+R.forEach((r) => { r.v[11] = null; r.files[11] = null; });
+const miss = (id, ...m) => m.forEach((i) => { get(id).v[i] = null; get(id).files[i] = null; });
+if (S !== 'all-in') { miss('tom-power', 9, 10); miss('tom-waste', 9, 10); miss('imogen-fly', 10); get('nadia-fuel').files[8] = null; get('imogen-gas').files[4] = null; get('nadia-power').v[10] = 78200; }
+let at = { default: ['nadia-power', 10], 'one-missing': ['tom-power', 10] }[S] || null, month = 10; const sent = {};
+const num = (v) => v.toLocaleString('en-AU', { maximumFractionDigits: 2 }), odd = (r, i) => r.v[i] !== null && !r.why[i] && (r.v[i] > r.was[i] * 2.5 || r.v[i] < r.was[i] / 2.5);
+const lateBy = (i) => { const d = Math.round((ui.date.today() - new Date(2026, i + 1, DUE)) / 864e5); return d; };
+const kind = (r, i) => i === 11 ? 'off' : r.v[i] === null ? (lateBy(i) > 0 ? 'late' : 'owed') : odd(r, i) ? 'odd' : r.files[i] ? '' : 'noproof';
+const words = { late: 'missing and late', owed: 'still to come', odd: 'far off last year', noproof: 'no proof', '': 'has a proof', off: 'opens on 1 January' };
+function grid() {
+  $('th').innerHTML = `<tr><th scope="col"><span class="ui-sr">Figure</span></th>${M.map((m) => `<th scope="col">${m}</th>`).join('')}</tr>`; let last = '';
+  $('tb').innerHTML = R.map((r) => { const head = r.site === last ? '' : `<tr class="site"><th colspan="13" scope="rowgroup">${WHO[r.site][1].replace(/^./, (c) => c.toUpperCase())}<span>${WHO[r.site][0]}</span></th></tr>`; last = r.site;
+    return `${head}<tr><th scope="row">${r.n}<small>${r.u}</small></th>${M.map((m, i) => { const k = kind(r, i), on = at && at[0] === r.id && at[1] === i; return `<td class="${i === month ? 'is-m' : ''}"><button type="button" class="c ${k}" data-r="${r.id}" data-i="${i}" aria-pressed="${!!on}" tabindex="${on || (!at && r === R[0] && !i) ? 0 : -1}" ${k === 'off' ? 'disabled' : ''} aria-label="${WHO[r.site][1]}, ${r.n}, ${LONG[i]}: ${r.v[i] === null ? '' : `${num(r.v[i])} ${r.u}, `}${words[k]}">${r.v[i] === null ? k === 'off' ? '–' : 'Add' : num(r.v[i])}</button></td>`; }).join('')}</tr>`; }).join('');
+  $('mn').textContent = `${LONG[month]} 2026`; $('mb').disabled = !month; $('mf').disabled = month === 10; }
+function heads() { const cells = R.flatMap((r) => r.v.slice(0, 11).map((_, i) => kind(r, i))), no = cells.filter((k) => k === 'late' || k === 'owed').length, o = cells.filter((k) => k === 'odd').length, p = cells.filter((k) => k === 'noproof').length, all = cells.length;
+  $('h').textContent = no || o ? [no && `${no} ${no === 1 ? 'figure is' : 'figures are'} missing`, o && `${o} ${o === 1 ? 'looks' : 'look'} wrong`].filter(Boolean).join(', ') : 'All figures up to November are in';
+  $('sub').textContent = `Carbon figures for 2026, ${all - no} of ${all} in.${p ? ` ${p} without a proof.` : ''} December opens on 1 January.`;
+  $('owe').innerHTML = `<h2>Who still owes a figure</h2>` + (no ? `<ul class="owes">${Object.entries(WHO).map(([k, w]) => { const a = R.filter((r) => r.site === k).flatMap((r) => r.v.slice(0, 11).map((v, i) => v === null ? i : -1).filter((i) => i > -1)); if (!a.length) return ''; const d = lateBy(Math.min(...a)); return `<li><span><b>${w[0]}</b><small>${a.length} for the ${w[1]}</small><small class="${d > 0 ? 'bad' : ''}">${d > 0 ? `Oldest is ${d} days late` : 'Not due yet'}</small></span>${sent[k] ? '<span class="fine">Reminded just now</span>' : `<button type="button" class="ui-btn ui-btn--sm" data-remind="${k}">Remind</button>`}</li>`; }).join('')}</ul>` : '<p class="fine" style="margin-top:4px">Nobody. The calculator can start with these figures.</p><button type="button" class="ui-btn ui-btn--primary ui-btn--block" id="go" style="margin-top:12px">Lock and work out the footprint</button>'); }
+function box() { const b = $('box'); b.hidden = !at; if (!at) return; const r = get(at[0]), i = at[1];
+  b.innerHTML = `<div class="ui-spread"><div><h2>${r.n}, ${LONG[i]}</h2><p class="fine">${WHO[r.site][1].replace(/^./, (c) => c.toUpperCase())}, ${WHO[r.site][0]}</p></div><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="shut" aria-label="Close">${ui.icon('x', 'sm')}</button></div>
+    <div class="ui-field"><label class="ui-label" for="val">Used in the month</label><div class="ui-control"><input class="ui-input ui-input--num" id="val" inputmode="decimal" autocomplete="off" value="${r.v[i] === null ? '' : num(r.v[i])}" aria-describedby="was"><span class="ui-control__affix">${r.u}</span></div><p class="ui-help" id="was">${LONG[i]} last year: ${num(r.was[i])}</p><p class="ui-error" id="err" hidden></p></div><div id="odd" class="odds"></div><div id="proof"></div><button class="ui-btn ui-btn--primary ui-btn--block" id="save">Save</button>`; oddBox(); proof(); }
+const read = () => { const s = $('val').value.replace(/[\s,]/g, ''); return s === '' ? null : /^\d*\.?\d+$/.test(s) ? +s : NaN; };
+function oddBox() { const r = get(at[0]), i = at[1], v = read(), far = v !== null && !Number.isNaN(v) && (v > r.was[i] * 2.5 || v < r.was[i] / 2.5), o = $('odd'); const h = r.why[i] && v === r.v[i] ? `<p class="fine">Far off last year. Reason: ${esc(r.why[i])}</p>` : far ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p>${v ? `That is ${v > r.was[i] ? `${num(Math.round(v / r.was[i] * 10) / 10)} times` : `only ${Math.round(v / r.was[i] * 100)}% of`} last year.` : 'Nothing at all this month?'} ${Math.abs(v / 10 - r.was[i]) < r.was[i] * .4 ? `Is it ${num(v / 10)}?` : 'What happened?'}</p></div></div>${Math.abs(v / 10 - r.was[i]) < r.was[i] * .4 ? `<div><button type="button" class="ui-btn ui-btn--sm" id="fix">Change to ${num(v / 10)}</button></div>` : ''}<div class="ui-field"><label class="ui-label" for="why">Or say why it is right</label><input class="ui-input" id="why" autocomplete="off" placeholder="New cold room since October"></div>` : ''; if (o.dataset.h !== h) { o.innerHTML = h; o.dataset.h = h; } o.hidden = !h; }
+function proof() { const r = get(at[0]), i = at[1]; $('proof').innerHTML = r.files[i] ? `<div class="proof">${ui.icon('paperclip', 'sm')}<span>${esc(r.files[i])}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" id="off">Remove</button></div>` : `<label class="ui-drop ui-drop--sm">${ui.icon('upload')}<b>Add the bill or a photo</b><input type="file" aria-label="Add the bill or a photo"></label>`; }
+const cell = (r = at?.[0], i = at?.[1]) => document.querySelector(`.c[data-r="${r}"][data-i="${i}"]`);
+function draw() { grid(); heads(); }
+function pick(r, i, type) { at = [r, i]; month = i; grid(); box(); if (type !== undefined) { const v = $('val'); if (type) v.value = type; v.focus(); type ? v.setSelectionRange(9, 9) : v.select(); oddBox(); } else cell().focus({ preventScroll: true }); if (matchMedia('(max-width: 960px)').matches) $('box').scrollIntoView({ block: 'center' }); }
+function next() { /* the next open figure of the same person, then of anybody */ const site = get(at[0]).site, list = R.flatMap((r) => r.v.slice(0, 11).map((_, i) => [r, i])).filter(([r, i]) => ['late', 'owed', 'odd'].includes(kind(r, i))); return list.find(([r]) => r.site === site) || list[0]; }
+$('tb').addEventListener('click', (e) => { const b = e.target.closest('.c'); if (b) pick(b.dataset.r, +b.dataset.i, ''); });
+$('tb').addEventListener('keydown', (e) => { const b = e.target.closest('.c'); if (!b) return; const k = R.findIndex((r) => r.id === b.dataset.r), i = +b.dataset.i, d = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key];
+  if (d) { e.preventDefault(); const r = R[k + d[0]], j = i + d[1]; if (r && j >= 0 && j < 11) { const n = cell(r.id, month !== i && !d[1] ? month : j); n && n.offsetParent && (b.tabIndex = -1, n.tabIndex = 0, n.focus()); } } else if (/^\d$/.test(e.key) && !e.metaKey && !e.ctrlKey) { e.preventDefault(); pick(b.dataset.r, i, e.key); } });
+$('box').addEventListener('input', (e) => { if (e.target.id === 'val') { $('err').hidden = true; $('val').removeAttribute('aria-invalid'); oddBox(); } });
+$('box').addEventListener('ui:files', (e) => { get(at[0]).files[at[1]] = e.detail.files[0].name; proof(); draw(); $('off').focus(); });
+$('box').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'shut') { const c = [...at]; at = null; box(); grid(); cell(...c)?.focus(); } if (b.id === 'fix') { ui.write($('val'), num(read() / 10)); oddBox(); $('save').focus(); } if (b.id === 'off') { get(at[0]).files[at[1]] = null; proof(); draw(); $('proof').querySelector('input').focus(); } });
+$('box').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); $('shut').click(); } });
+$('box').addEventListener('submit', (e) => { e.preventDefault(); const r = get(at[0]), i = at[1], v = read(), bad = v === null ? 'Write the figure from the bill' : Number.isNaN(v) ? `Only the number, such as ${num(r.was[i])}` : ''; if (bad) { $('err').textContent = bad; $('err').hidden = false; $('val').setAttribute('aria-invalid', 'true'); $('val').focus(); return; }
+  const why = $('why')?.value.trim(); if ($('why') && !why) { $('why').setAttribute('aria-invalid', 'true'); $('why').focus(); return; } const old = [r.v[i], r.why[i]], here = [...at]; r.v[i] = v; r.why[i] = why || (v === old[0] ? old[1] : '') || undefined; const n = next(), name = `${r.n}, ${LONG[i]} saved`; if (n) { at = [n[0].id, n[1]]; month = n[1]; } else at = null; draw(); box(); if (at) { $('val').focus(); ui.settle($('save')); } else $('go')?.focus();
+  ui.toast(r.files[i] ? name : `${name}, without a proof`, { action: 'Undo', onAction() { [r.v[i], r.why[i]] = old; at = here; month = i; draw(); box(); } }); });
+$('owe').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.remind) { const k = b.dataset.remind; sent[k] = 1; heads(); ui.toast(`${WHO[k][0]} gets a message with a link to the open figures`); } if (b.id === 'go') { b.outerHTML = `<p class="fine" style="margin-top:12px" tabindex="-1" id="done">${ui.icon('lock', 'sm')} Locked. Changes now need a reason.</p>`; $('done').focus(); } });
+$('mb').onclick = () => { month--; grid(); }; $('mf').onclick = () => { month++; grid(); };
+draw(); box();
+</script>
+</body>
+</html>

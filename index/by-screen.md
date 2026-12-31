@@ -14,7 +14,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - sign-in-walls (Sign in to continue and guest access; login wall): permissions, dialogs
 - bot-checks (CAPTCHA; reCAPTCHA): extra-checks, calls-to-action
 - sign-in-messages (Sign-in messages: link sent, expired, locked, failed; check your email): extra-checks, transactional-emails, seats-licences, multi-step-forms
-- app-authorisation (Allow an app to use your account (OAuth consent); authorise application): integrations, connect-and-verify, permissions, ai-permissions, extra-checks, connected-app-access, send-money
+- app-authorisation (Allow an app to use your account (OAuth consent); authorise application): integrations, connect-and-verify, permissions, ai-permissions, extra-checks, connected-app-access, send-money, multi-step-forms
 - entry-gates (Choices before you enter; age gate): switchers, language-region-pickers, identity-checks, id-number-fields, first-run, parental-controls
 
 ## Pages of any product
@@ -179,7 +179,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - support-and-safety-pages (manuals and downloads; serial number lookup): help-blocks, post-composers, complaints-and-warranty
 - translations (Translated pages and texts; translate this): language-region-pickers, message-kinds
 - magazine-and-member-websites (online magazine site; membership website): article-cards, plan-pickers, locked-features, enquiry-forms
-- pull-requests (pull request list; merge box): table-filters, comments, status-trackers
+- pull-requests (pull request list; merge box): table-filters, comments, status-trackers, code-history-and-branches, writing-help
 - page-setup (Page setup and print layout; margins): wayfinding, printed-documents, table-borders-and-styles, model-and-plan-viewers, imports-exports, heading-and-figure-numbering, text-editors
 - export-presets (Export in many sizes and formats; slices): imports-exports, design-editors, video-publishing, icons-logos, model-and-plan-viewers, long-jobs, share-dialogs
 - music-libraries (album grid; song library): music-podcast-players, trees-reordering, bulk-actions, voice-input-fields, duplicate-files, imports-exports, photo-sorting, menus
@@ -252,7 +252,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - crm-screen (sales dashboard; contact page): pipelines, customer-profiles, record-pages, timelines, attention-insights, message-composers, quotes, task-lists
 - help-desk-screen (support inbox; ticket page): support-inboxes, message-threads, message-composers, customer-profiles, triage-queues, returns-refunds, dashboards, chat-widgets
 - review-management (Answering the reviews you receive; customer reviews inbox): ratings, triage-queues, transactional-emails, campaigns, problem-reports
-- case-files (matter management; benefit case file): timelines, kanban, multi-step-forms, enquiry-forms, contracts, team-schedulers, permissions
+- case-files (matter management; benefit case file): timelines, kanban, multi-step-forms, enquiry-forms, contracts, team-schedulers, permissions, appeals-and-court-claims
 - insurance-agent-tools (broker dashboard; agency home): insurance-and-loans, sales-targets, claims-and-incidents, comparisons
 - phone-menus (Phone menus and getting through to a person; IVR): call-centre, chat-widgets
 
@@ -283,7 +283,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - point-of-sale (POS; till): returns-refunds, stock-control, discounts, payment-fields, number-fields, getting-paid, customer-credit, treatment-bookings
 - logistics-screen (dispatch screen; delivery management): maps, team-schedulers, status-trackers, order-handling, stock-control, triage-queues, alert-watch, sync-presence
 - production-orders (bill of materials; BOM): stock-control, product-editors, tree-tables, editable-grids, job-sheets, change-history
-- expiring-and-blocked-stock (expiry dashboard; expired goods list): stock-control, price-lists, discounts, inspections
+- expiring-and-blocked-stock (expiry dashboard; expired goods list): stock-control, price-lists, discounts, inspections, dish-costs-and-allergens
 - table-orders-and-courses (Restaurant orders by seat and course; seat numbers on order): restaurant-bills, till-setup, dish-costs-and-allergens, seat-maps
 - kitchen-stations (Kitchen pass and recipe; expo screen): dish-costs-and-allergens, till-and-table
 
@@ -295,7 +295,8 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - banking-screen (Banking: accounts, payments and cards; account overview): list-and-detail, bank-overview-pages, transaction-history-pages, multi-step-forms, extra-checks, status-trackers, date-ranges, confirmations
 - bank-overview-pages (online banking home; accounts page): stat-tiles, trend-charts, bank-reconciliation, stacked-lists, send-money, start-investing, stock-tickers, alert-watch
 - working-with-suppliers (request for quotation; RFQ): purchase-requests, bills-expenses, stock-control, stat-tiles, contracts, subcontractor-bids
-- stock-screeners (share screener; filter shares): table-filters, data-tables, trading-orders, start-investing, comparisons
+- trading-orders (Buy, sell and swap: trading orders; order ticket): start-investing, stock-tickers, number-fields, send-money, switchers, confirmations
+- stock-screeners (share screener; filter shares): table-filters, data-tables, start-investing, comparisons
 
 ## AI
 

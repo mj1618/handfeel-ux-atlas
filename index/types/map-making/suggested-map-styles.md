@@ -3,7 +3,7 @@
 
 Finished maps of your own figures, each under the question it answers. Pick one.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-making.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-making.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who make a map a few times a year: owners, teachers, office staff, journalists

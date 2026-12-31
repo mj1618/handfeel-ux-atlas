@@ -4,7 +4,7 @@
 Try a request on the page, copy the code, or see what another system sends you.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: API playground, API console, API explorer, API reference with try it, try the API, request builder, try it panel, interactive API docs, API sandbox, REST client, API tester, code generator, API quickstart, webhook tester, webhook inspector, request inbox, request bin, event replay, webhook debugger, test webhook address, collection runner, API collections, run collection, API test runner, run all requests, data-driven requests.
+10 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: API playground, API console, API explorer, API reference with try it, try the API, request builder, try it panel, interactive API docs, API sandbox, REST client, API tester, code generator, API quickstart, webhook tester, webhook inspector, request inbox, request bin, event replay, webhook debugger, test webhook address, collection runner, API collections, run collection, API test runner, run all requests, data-driven requests, GraphQL explorer, GraphQL playground, GraphiQL, query builder by schema, schema explorer, mock server, API mock, mock API, fake API, stub server, fake answers, fake replies, API mock editor.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If most of the work is handling what can go wrong: **Sandbox with test scenarios** (`test-scenarios`). They pick the result, such as a declined card, and get the test value that causes it.
 - If another system will send messages to your code, and you want to see what they look like: **Webhook tester with a live list** (`see-what-arrives`). Every message that arrives is shown as it came, and can be sent on to your code as often as you like.
 - If the same few requests must run in order, for many customers or before each release: **Collection runner with a data file** (`run-a-whole-collection`). One press runs the folder for each row of a file, and shows which row broke at which step. Not tested yet.
+- If people choose which fields come back, as with GraphQL: **GraphQL explorer: tick the fields you want** (`tick-the-fields-you-want`). They tick them in a tree and the query is written for them. Not tested yet.
+- If the real service is not there yet, and work must go on: **Mock server: made-up API answers** (`made-up-answers-for-now`). You write what each call answers, also slow and wrong answers. Not tested yet.
 
 ## Compare
 
@@ -30,6 +32,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Step-by-step API quickstart | A goal, such as getting paid | First success in minutes | Very high | None: used once | High: a story to maintain | Very good |
 | Webhook tester with a live list | An address you give away | Seeing what is sent to you | High: copy, paste, wait | High while building | Medium: an address that takes everything | Good, list then message |
 | Collection runner with a data file | A folder of saved requests | Many rows, checks, repeats | Medium: needs values and order | Very high: one press | Medium: keep checks up to date | Results good, setup slow |
+| GraphQL explorer: tick the fields you want | A tree of all fields | Finding out what exists | High: tick, then run | High: text works too | Low: comes from the schema | Good, one below the other |
+| Mock server: made-up API answers | A rule and a sample | Working before the service exists | Medium: rules have an order | High while building | Medium: samples grow old | Works, one below the other |
 
 ## Options
 
@@ -73,6 +77,16 @@ Copy a test address and watch each message arrive. Open one, and send it on to y
 Runs a folder of requests in order, once for each row of a file, and shows what passed and failed. Best for: Checking an API before a release, or doing the same few calls for a list of customers. Avoid when: Somebody wants to try one request. The workbench is quicker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers/run-a-whole-collection.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/api-explorers/previews/run-a-whole-collection.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/api-explorers/previews/run-a-whole-collection-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/api-explorers/run-a-whole-collection.html)
 
+### 9. GraphQL explorer: tick the fields you want (`tick-the-fields-you-want`)
+
+Open a tree of all the API knows and tick fields. The query writes itself, the answer has just those. Best for: GraphQL APIs, and any API where people choose which fields come back. Avoid when: Each call gives a fixed answer. Then a list of calls is clearer.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers/tick-the-fields-you-want.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/api-explorers/previews/tick-the-fields-you-want.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/api-explorers/previews/tick-the-fields-you-want-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/api-explorers/tick-the-fields-you-want.html)
+
+### 10. Mock server: made-up API answers (`made-up-answers-for-now`)
+
+Write rules and sample answers for each call, and your app works before the real service is there. Best for: Teams that build the app and the service at the same time, and tests that must not depend on others. Avoid when: The service has a sandbox with test values. Its answers are closer to the truth.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers/made-up-answers-for-now.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/api-explorers/previews/made-up-answers-for-now.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/api-explorers/previews/made-up-answers-for-now-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/api-explorers/made-up-answers-for-now.html)
+
 ## Pitfalls
 
 - Empty fields at the start. Nobody knows a valid customer id: fill in one that works.
@@ -85,6 +99,7 @@ Runs a folder of requests in order, once for each row of a file, and shows what 
 - Losing typed values when somebody looks at another call and comes back.
 - Redrawing the fields at every key, which moves the cursor and breaks undo. Only the code is redrawn.
 - A run that only says “2 failed”. Show the row, the step, the value and the answer.
+- Made-up answers that only ever say yes. Add the slow one, the refusal and the empty list.
 
 ## Often used with it
 

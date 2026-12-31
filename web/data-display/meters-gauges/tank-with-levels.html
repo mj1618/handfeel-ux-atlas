@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tank level with room left and days left</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; max-width: 1040px; margin: 0 auto; padding: 40px 32px 48px; }
+  .stage h2, .stage h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .stage p { margin: 0; }
+  .hero { display: grid; gap: var(--sp-6); width: 100%; max-width: 640px; margin: 0 auto; } .hero h2 { font-size: var(--fs-16); line-height: 24px; }
+  .try { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); }
+  .forms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 32px 40px; }
+  .form { display: grid; gap: 12px; align-content: start; min-width: 0; } .cap { margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .word { display: inline-flex; align-items: flex-start; gap: 6px; } .word .ui-icon { flex: none; width: 16px; height: 16px; margin-top: 2px; } .is-warn > .ui-icon { color: var(--warn); } .is-bad > .ui-icon { color: var(--bad); } .is-good > .ui-icon { color: var(--good); }
+  @media (max-width: 640px) { .stage { gap: 32px; padding: 20px 16px 32px; } .try { grid-template-columns: minmax(0, 1fr); } }
+  /* ---- this option ---- */
+  .hero { max-width: 760px; } .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; } .main { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 24px 40px; align-items: center; }
+  .tank { display: block; width: 100%; height: auto; overflow: visible; } .tank text { font: 500 14px/1 var(--font-ui); fill: var(--text); font-variant-numeric: tabular-nums; } .tank .t-room { text-anchor: middle; } .tank .t-now { text-anchor: middle; font-size: 22px; font-weight: 600; } .tank .q { fill: var(--text-muted); font-size: 13px; }
+  .t-air { fill: color-mix(in oklab, var(--text) 4%, var(--surface)); } .t-wall { fill: none; stroke: var(--line-field); stroke-width: 3; stroke-linejoin: round; } .t-lid { fill: color-mix(in oklab, var(--text) 10%, var(--surface)); stroke: var(--line-field); stroke-width: 3; }
+  .t-in { fill: color-mix(in oklab, var(--tone) 27%, var(--surface)); } .t-top { fill: color-mix(in oklab, var(--tone) 50%, var(--surface)); } .t-mark { fill: none; stroke: var(--text); stroke-width: 2; } .t-mark.is-high { stroke-dasharray: 5 4; } .t-arrow { stroke: var(--text-muted); stroke-width: 1.5; fill: none; }
+  .tank, .lv { --tone: var(--accent); } .is-warn { --tone: var(--warn); } .is-bad { --tone: var(--bad); }
+  .days { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } .facts { display: grid; gap: 16px; } .facts .word { font-size: var(--fs-14); line-height: 20px; } .facts dl { margin: 0; } .facts dd { margin: 0; } .facts dl > div { padding: 10px 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; } .facts dl small { flex-basis: 100%; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .facts dd { font-weight: var(--fw-strong); }
+  .form .tank { max-width: 200px; } .form p { font-size: var(--fs-13); line-height: 20px; } .form b { font-weight: var(--fw-strong); } .form .bodyrow { display: grid; gap: 8px; align-content: start; } .form.is-wide { grid-column: 1 / -1; }
+  .lv { position: relative; height: 14px; border-radius: 7px; background: var(--wash-3); } .lv > i { position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 7px; background: var(--tone); } .lv > u { position: absolute; top: -4px; bottom: -4px; left: var(--x); width: 2px; margin-left: -1px; background: var(--text); box-shadow: 0 0 0 1px var(--surface); } .lv.is-unknown { background: repeating-linear-gradient(115deg, var(--wash-3) 0 4px, transparent 4px 8px); }
+  .rows { display: grid; gap: 0; } .rows > div { display: grid; grid-template-columns: minmax(0, 150px) minmax(80px, 1fr) 86px 112px 150px; gap: 4px 20px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-14); } .rows .num { text-align: right; } .rows .lv { height: 10px; }
+  .hero .big-lv { padding: 34px 0; } .big-lv .lv { height: 28px; border-radius: 6px; } .big-lv .lv > i { border-radius: 6px; } .big-lv .ends { position: relative; height: 22px; font-size: 12px; line-height: 16px; } .big-lv .ends span { position: absolute; left: var(--x); translate: -50% 6px; white-space: nowrap; }
+  @media (max-width: 700px) { .main { grid-template-columns: minmax(0, 1fr); } .main .tank { max-width: 320px; margin: 0 auto; } .rows > div { grid-template-columns: minmax(0, 1fr) auto; } .rows .lv { grid-column: 1 / -1; order: 3; } .rows .last { text-align: right; order: 2; grid-column: 1 / -1; display: none; } .rows .room { display: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage">
+  <section class="hero" aria-label="Diesel tank">
+    <div class="top"><h2>Diesel, main depot</h2><span class="ui-segment" role="group" aria-label="Drawn as" id="as"><button data-value="cut" aria-pressed="true">Cutaway</button><button data-value="3d" aria-pressed="false">3D</button><button data-value="bar" aria-pressed="false">Bar</button></span></div>
+    <div class="main"><div id="pic"></div><div class="facts" id="facts" aria-live="off"></div></div>
+    <div class="try"><label for="lv">Try another level</label><input class="ui-range" id="lv" type="range" min="0" max="10000" step="20"><label for="use">Used in a day</label><input class="ui-range" id="use" type="range" min="0" max="1500" step="20"></div>
+  </section>
+  <section class="forms" id="forms" aria-label="All states"></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui, n = (v) => Math.round(v).toLocaleString('en-AU'), L = (v) => `${n(v)} L`;
+const D = ui.date, today = D.today(), on = (d) => (d < 1 ? 'today' : d < 2 ? 'tomorrow' : `${D.DAYS[D.addDays(today, d).getDay()].slice(0, 3)} ${D.addDays(today, d).getDate()} ${D.MONTHS[D.addDays(today, d).getMonth()].slice(0, 3)}`);
+const when = (d) => (d < 2 ? on(d) : `on ${on(d)}`), word = (tone, text) => `<span class="word is-${tone}">${icon(tone === 'good' ? 'check-circle' : 'alert', 'sm')}<span>${text}</span></span>`;
+/* one tank: what it holds, how high it may be filled, when to order, how long a delivery takes, what a full truck brings */
+const T = { name: 'Diesel, main depot', cap: 10000, high: 9000, low: 2000, wait: 3, load: 5000, use: 460, now: 4140 };
+/* everything that is said comes from here, so the picture, the bar and the words cannot disagree */
+function read(t) {
+  if (t.now === null) return { ...t, tone: 'none', days: null, room: null };
+  const days = t.use ? t.now / t.use : Infinity, room = Math.max(0, t.high - t.now), toLow = t.use ? (t.now - t.low) / t.use : Infinity;
+  const tone = t.now > t.high || days < t.wait ? 'bad' : t.now <= t.low ? 'warn' : 'plain'; return { ...t, days, room, toLow, tone, fits: room >= t.load ? 0 : t.use ? Math.ceil((t.load - room) / t.use) : Infinity };
+}
+const left = (r) => (r.now === null ? 'Not known' : r.now <= 0 ? 'Empty' : r.days === Infinity ? 'Not in use' : r.days < 1 ? 'Empty today' : r.days > 90 ? 'Over 3 months left' : `${Math.floor(r.days)} ${Math.floor(r.days) === 1 ? 'day' : 'days'} left`);
+function advice(r) {
+  if (r.now === null) return word('warn', `No reading since Sat 26 Dec. It was ${L(r.last)} then, so about ${L(r.last - 2 * r.use)} now.`);
+  if (r.now > r.high) return word('bad', `${L(r.now - r.high)} above the safe fill. Nothing more goes in.`);
+  if (r.days < r.wait) return word('bad', r.now <= 0 ? 'Order now. A delivery takes 3 days.' : `Order now. It is empty ${when(r.days)}, before a delivery can come.`);
+  if (r.now <= r.low) return word('warn', `Order now. A delivery takes ${r.wait} days.`);
+  return r.use ? `Order ${when(r.toLow)}, when it falls to ${L(r.low)}.` : 'Nothing is used at present, so there is no date.';
+}
+/* litres are not height when a round tank lies on its side */
+const lie = (f) => { let a = 0, b = 1; for (let i = 0; i < 24; i++) { const h = (a + b) / 2, u = 2 * Math.acos(1 - 2 * h); (u - Math.sin(u)) / (2 * Math.PI) < f ? a = h : b = h; } return (a + b) / 2; };
+let uid = 0;
+function tank(t, { way = 'cut', small = false } = {}) {
+  const r = read(t), f = r.now === null ? 0 : Math.min(1, r.now / r.cap), id = `k${uid++}`, label = r.now === null ? `role="img" aria-label="${esc(t.name)}: not known"` : `role="meter" aria-label="${esc(t.name)}" aria-valuemin="0" aria-valuemax="${t.cap}" ${r.now === null ? '' : `aria-valuenow="${Math.round(r.now)}"`} aria-valuetext="${r.now === null ? 'Not known' : `${L(r.now)} of ${L(r.cap)}, room for ${L(r.room)}, ${left(r)}`}"`, tone = `is-${r.tone}`;
+  if (way === 'lying') { const h = 110, y = (v) => 14 + h * (1 - lie(v / r.cap)), yy = y(r.now); return `<svg class="tank ${tone}" viewBox="0 0 300 140" ${label}><clipPath id="${id}"><rect x="6" y="14" width="196" height="${h}" rx="34"/></clipPath><rect class="t-air" x="6" y="14" width="196" height="${h}" rx="34"/><rect class="t-in" x="6" y="${yy}" width="196" height="140" clip-path="url(#${id})"/><rect class="t-wall" x="6" y="14" width="196" height="${h}" rx="34"/><path class="t-mark is-high" d="M196 ${y(r.high)}h18"/><text x="220" y="${y(r.high) + 5}">Fill to ${n(r.high)}</text><path class="t-mark" d="M196 ${y(r.low)}h18"/><text x="220" y="${y(r.low) + 5}">Order ${n(r.low)}</text><text class="t-now" style="font-size:18px" x="104" y="${Math.max(yy + 26, 60)}">${L(r.now)}</text></svg>`; }
+  const solid = way === '3d', W = 190, H = 280, X = 6, Y = 26, e = 16, y = (v) => Y + H * (1 - v / r.cap), yy = y(f * r.cap), ty = yy < y(r.low) - 44 ? Math.min((yy + Y + H) / 2 + 12, y(r.low) - 14) : Math.min(yy, y(r.low)) - (solid ? 24 : 12), foot = Math.min(yy - (solid ? 20 : 6), ty < yy ? ty - 26 : 999), gap = foot - y(r.high), rm = y(r.high) + gap / 2 + 4, body = `M${X} ${Y}V${Y + H}A${W / 2} ${e} 0 0 0 ${X + W} ${Y + H}V${Y}`, mid = X + W / 2, mark = (v) => `<path class="t-mark ${v === r.high ? 'is-high' : ''}" d="M${solid ? `${X} ${y(v)}A${W / 2} ${e} 0 0 0 ${X + W} ${y(v)}h14` : `${X} ${y(v)}H${X + W + 14}`}"/>`;
+  return `<svg class="tank ${tone}" viewBox="0 0 ${small ? 212 : 330} 330" ${label}><defs><linearGradient id="${id}"><stop offset="0" stop-color="var(--text)" stop-opacity=".26"/><stop offset=".3" stop-color="var(--surface)" stop-opacity=".5"/><stop offset=".6" stop-color="var(--surface)" stop-opacity="0"/><stop offset="1" stop-color="var(--text)" stop-opacity=".3"/></linearGradient><pattern id="${id}h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="var(--line-field)" stroke-width="2"/></pattern></defs>
+    <path class="t-air" d="${body}"/>${r.now === null ? `<path d="${body}" fill="url(#${id}h)" opacity=".5"/>` : f > 0 ? `<path class="t-in" d="M${X} ${yy}V${Y + H}A${W / 2} ${e} 0 0 0 ${X + W} ${Y + H}V${yy}${solid ? `A${W / 2} ${e} 0 0 1 ${X} ${yy}` : ''}Z"/><${solid ? `ellipse class="t-top" cx="${mid}" cy="${yy}" rx="${W / 2}" ry="${e}"` : `path class="t-top" d="M${X} ${yy}h${W}v4h-${W}z"`}/>` : ''}${solid ? `<path d="${body}A${W / 2} ${e} 0 0 0 ${X} ${Y}" fill="url(#${id})"/>` : ''}
+    ${mark(r.high)}${mark(r.low)}<path class="t-wall" d="${body}"/><ellipse class="t-lid" cx="${mid}" cy="${Y}" rx="${W / 2}" ry="${e}"/>
+    ${small ? '' : `<text x="${X + W + 20}" y="${y(r.high) - 2}">Safe fill</text><text class="q" x="${X + W + 20}" y="${y(r.high) + 15}">${L(r.high)}</text><text x="${X + W + 20}" y="${y(r.low) - 2}">Order here</text><text class="q" x="${X + W + 20}" y="${y(r.low) + 15}">${L(r.low)}</text>`}
+    ${!small && r.now !== null && gap > 66 ? `<path class="t-arrow" d="M${mid} ${y(r.high) + 6}V${rm - 21}M${mid} ${foot}V${rm + 11}M${mid - 5} ${y(r.high) + 12}l5 -6 5 6M${mid - 5} ${foot - 6}l5 6 5 -6"/><text class="t-room" x="${mid}" y="${rm}">Room for ${L(r.room)}</text>` : ''}
+    ${r.now === null ? '' : `<text class="t-now" ${small ? 'style="font-size:26px"' : ''} x="${mid}" y="${ty}">${L(r.now)}</text>`}</svg>`;
+}
+const bar = (t) => { const r = read(t); return `<div class="lv is-${r.tone} ${r.now === null ? 'is-unknown' : ''}" ${r.now === null ? `role="img" aria-label="${esc(t.name)}: not known"` : `role="meter" aria-label="${esc(t.name)}" aria-valuemin="0" aria-valuemax="${t.cap}" aria-valuenow="${Math.round(r.now)}" aria-valuetext="${L(r.now)} of ${L(r.cap)}, ${left(r)}"`} style="--w:${(r.now || 0) / r.cap * 100}%"><i></i><u style="--x:${r.low / r.cap * 100}%"></u><u style="--x:${r.high / r.cap * 100}%"></u></div>`; };
+let way = 'cut', t = { ...T };
+function draw() {
+  const r = read(t); uid = 0;
+  $('#pic').innerHTML = way === 'bar' ? `<div class="big-lv"><p><b>${r.now === null ? 'Not known' : L(r.now)}</b> of ${L(r.cap)}</p><div style="height:12px"></div>${bar(t)}<div class="ends"><span style="--x:${r.low / r.cap * 100}%">Order here</span><span style="--x:${r.high / r.cap * 100 - 4}%">Safe fill</span></div></div>` : tank(t, { way });
+  $('#facts').innerHTML = `<div><p class="days">${left(r)}</p><p>${r.days && r.days < 90 && r.days >= 1 ? `Empty ${when(r.days)}, at ${L(r.use)} a day` : '&nbsp;'}</p></div><p>${advice(r)}</p><dl><div><dt>Room for</dt><dd class="num">${r.room === null ? 'Not known' : L(r.room)}</dd><small>${r.room === null ? 'Read the gauge at the tank before a delivery' : r.fits === 0 ? `A full truck of ${L(r.load)} fits now` : r.fits < 60 ? `A full truck of ${L(r.load)} fits from ${on(r.fits)}` : `A full truck of ${L(r.load)} does not fit`}</small></div><div><dt>In the tank</dt><dd class="num">${r.now === null ? 'Not known' : L(r.now)}</dd><small>${r.now === null ? 'The sensor does not answer' : 'Read today, 2:41 pm'}</small></div></dl>`;
+}
+const form = (cap, inner, cls = '') => `<div class="form ${cls}"><h3 class="cap">${cap}</h3>${inner}</div>`, small = (cap, now, more = {}) => { const x = { ...T, now, ...more }, r = read(x); return form(cap, `${tank(x, { small: true, way: more.way })}<p><b>${left(r)}</b><br>${advice(r)}</p>`); };
+const lying = { ...T, name: 'Heating oil, office', cap: 4000, high: 3800, low: 800, use: 35, now: 2450, load: 1000 };
+const ROWS = [['Diesel, depot north', 1450, 520], ['Diesel, main depot', 4140, 460], ['AdBlue, main depot', 2180, 110, 3000, 2850, 600], ['Rainwater, wash bay', null, 200], ['Heating oil, office', 2450, 35, 4000, 3800, 800]].map(([name, now, use, cap = 10000, high = 9000, low = 2000]) => ({ ...T, name, now, use, cap, high, low, last: 5060 }));
+function forms() {
+  uid = 100; $('#forms').innerHTML = small('Time to order', 1780) + small('Runs out before a delivery', 980) + small('Too full', 9340) + small('Not known', null, { last: 5060 }) + small('3D', 6120, { way: '3d' }) + form('Lying on its side', `${tank(lying, { way: 'lying' }).replace('class="tank', 'style="max-width:300px" class="tank')}<p><b>${left(read(lying))}</b><br>Room for ${L(read(lying).room)}. Half the height is half the litres, a quarter of the height is only a fifth.</p>`)
+    + form('Many tanks, the first to run out on top', `<div class="rows">${ROWS.map((x) => { const r = read(x); return `<div><span>${esc(x.name)}</span>${bar(x)}<span class="num room">${r.now === null ? '' : L(r.now)}</span><span class="num">${left(r)}</span><span class="last">${r.now === null ? 'No reading for 2 days' : r.tone === 'plain' ? `Room for ${L(r.room)}` : `<span class="word is-${r.tone}">${icon('alert', 'sm')}<span>Order now</span></span>`}</span></div>`; }).join('')}</div>`, 'is-wide');
+}
+const lv = $('#lv'), use = $('#use'), fill = (el) => el.style.setProperty('--v', `${el.value / el.max * 100}%`);
+lv.addEventListener('input', () => { t.now = +lv.value; t.last = T.now; draw(); fill(lv); }); use.addEventListener('input', () => { t.use = +use.value; draw(); fill(use); });
+$('#as').addEventListener('ui:change', (e) => { way = e.detail.value; draw(); });
+document.addEventListener('ui:state', () => { const s = ui.state; t = { ...T, now: { 'time-to-order': 1780, 'too-late': 980, 'too-full': 9340, 'not-known': null }[s] ?? (s === 'not-known' ? null : T.now), last: 5060 }; way = s === 'solid-3d' ? '3d' : s === 'as-a-bar' ? 'bar' : 'cut'; $$('#as button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === way)); lv.value = t.now ?? 0; use.value = t.use; fill(lv); fill(use); draw(); }); forms();
+</script>
+</body>
+</html>

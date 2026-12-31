@@ -3,7 +3,7 @@
 
 Pins mark the beats found in a recording. Pull one, or all, onto the lines of the bar.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Guitar, drums or singing recorded without a click, or slightly early and late.

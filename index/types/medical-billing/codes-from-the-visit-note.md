@@ -3,7 +3,7 @@
 
 A list of visits, the note, and the codes beside it, each tied to the words that prove it.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics and billing firms with coders who turn finished visits into codes for the claim.

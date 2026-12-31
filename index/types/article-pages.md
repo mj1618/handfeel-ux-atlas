@@ -3,8 +3,8 @@
 
 Let someone read an article, or find one part of it, without distraction.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: article-pages/map-that-follows-the-text, article-pages/told-in-pictures, article-pages/turn-pages-at-the-edges.
-9 options, most useful first. Usefulness 71 of 100, which is how likely a normal product needs this. Also called: blog post, blog post layout, article template, reading page, story page, long read, news article, post detail page, scrollytelling, live blog, sidenotes, article layout with table of contents, longform article, footnotes, infographic, visual summary, fact sheet, data story, key figures page, in numbers, story map, scrolling map, map that follows the text, map animation story, animated map, map with moving camera, route playback, map presentation, 3D map tour, map tour, page turning, tap edges to turn, tap zones, paged reading, e-reader page, reading mode with pages, swipe to turn the page.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: article-pages/map-that-follows-the-text, article-pages/told-in-pictures, article-pages/turn-pages-at-the-edges, article-pages/claim-then-verdict.
+10 options, most useful first. Usefulness 71 of 100, which is how likely a normal product needs this. Also called: blog post, blog post layout, article template, reading page, story page, long read, news article, post detail page, scrollytelling, live blog, sidenotes, article layout with table of contents, longform article, footnotes, infographic, visual summary, fact sheet, data story, key figures page, in numbers, story map, scrolling map, map that follows the text, map animation story, animated map, map with moving camera, route playback, map presentation, 3D map tour, map tour, page turning, tap edges to turn, tap zones, paged reading, e-reader page, reading mode with pages, swipe to turn the page, fact check, fact-check article, debunking site, claim and verdict, verdict card, verdict cards, truth scale, rating scale for claims, claim review, myth or fact, search a claim, rumour check.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a few figures are the story, and people will pass it on as a picture: **Facts told in pictures (infographic)** (`told-in-pictures`). Six figures with a drawing each are read in a minute and still make sense without the page. Not tested yet.
 - If the story moves from place to place, and where it happens explains it: **Story map** (`map-that-follows-the-text`). The map keeps the reader’s place, and still can be used as a map.
 - If people read for half an hour or more, in one hand, on a phone or an e-reader: **Pages that turn at the edges** (`turn-pages-at-the-edges`). A page stands still, and one thumb turns it. Not tested yet.
+- If somebody has claimed something, and readers want to know whether it is true: **Fact check: claim, verdict, proof** (`claim-then-verdict`). Claim and verdict are read in five seconds, and the proof is there for those who doubt it. Not tested yet.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Story map | 4 to 10 places, short texts | Step buttons, then scroll | The map, half the screen | None on the map | After the end | Map on top, text below | A place and frame per step |
 | Facts told in pictures (infographic) | 4 to 8 facts, one sentence each | Look: all in one or two screens | Nothing, the page is the picture | One source line at the end | Link to the full story | One fact under the other | A drawing for each fact |
 | Pages that turn at the edges | 2,000 words and up | Contents in the menu | Nothing until you ask | Opens over the page | On the last page | Made for it | Text only, pages build themselves |
+| Fact check: claim, verdict, proof | One claim, 200 to 800 words | Search, then fixed parts | Nothing | Numbered source, one press | Cards with claim and verdict | Verdict on the first screen | Hours of checking |
 
 ## Options
 
@@ -80,6 +82,11 @@ Six numbered facts, each with a drawing, a large figure and one sentence. Save i
 The text is cut into pages of the screen. Press the right edge to go on, the left to go back. Best for: Long stories, books, manuals and courses read for a long time, above all on phones and e-readers. Avoid when: People look something up, compare two places, or read for under five minutes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/turn-pages-at-the-edges.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/previews/turn-pages-at-the-edges.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/previews/turn-pages-at-the-edges-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/turn-pages-at-the-edges.html)
 
+### 10. Fact check: claim, verdict, proof (`claim-then-verdict`)
+
+The claim on top, the verdict in one word, then the proof step by step. Best for: Fact checks of what somebody has said, and pages against rumours or myths. Avoid when: A question with no clear claim, or a matter of opinion.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/claim-then-verdict.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/previews/claim-then-verdict.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/previews/claim-then-verdict-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/claim-then-verdict.html)
+
 ## Pitfalls
 
 - Jumps inside the page that leave no trace in the history. After a note or a part, Back has to return to the line, not leave the article.
@@ -96,6 +103,7 @@ The text is cut into pages of the screen. Press the right edge to go on, the lef
 - Forgetting print: header, buttons and side column out, notes and link targets in.
 - An infographic that is only an image: no text for screen readers and search, and too small to read on a phone. Build it from text and drawings, and make the picture from that.
 - A map that catches the scroll wheel, so that readers are stuck in the middle of the page.
+- A false claim as the headline. Quote it with its speaker, and put the verdict right below it.
 
 ## Test results
 
@@ -126,6 +134,6 @@ Goals:
 
 ## Often used with it
 
-[Blog and news front pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md), [Sharing and discussing charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Light and dark mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md)
+[Blog and news front pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Heat maps, scatter plots, histograms and radial bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md), [Sharing and discussing charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Light and dark mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=article-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.json

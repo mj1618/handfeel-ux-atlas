@@ -3,7 +3,7 @@
 
 Choose court and case, say what each paper is, open or sealed, pay, and get the stamp.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Law firms, court portals and people who file for themselves
@@ -85,3 +85,5 @@ One column. The list of what is missing, the fee and the button come after the p
 - [Next step menu of a case](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/allowed-next-steps.md): One button lists what may be done at this stage, what it sends out, and why other steps must wait.
 - [Dropzone with file list](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/dropzone-with-file-list.md) in File uploads: Drop files on one area or press it; each file gets its own row below.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- Alternative to [Court deadline calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/all-dates-from-one-day.md): Set the day something happened; every date that follows is counted, each with its rule.
+- Alternative to [Court docket: numbered list of filings](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/numbered-court-register.md): Every paper has its number for good, and shows what it answers and what answered it.

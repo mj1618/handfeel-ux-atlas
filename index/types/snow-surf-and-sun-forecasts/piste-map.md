@@ -75,5 +75,5 @@ The map keeps its size and scrolls sideways from edge to edge. The card stands r
 ## Also consider
 
 - [Snow report with lifts and runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/snow-surf-and-sun-forecasts/snow-report.md): New snow, depth, open lifts and open runs as four figures, then each lift and run by name.
-- [Indoor and illustrated maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps.md): Find a shop, a room or a sight inside a building or a park, and the way to it.
-- [Hiking and cycling trails](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps.md): Find a trail that suits you, and see how long and how steep it is.
+- [Indoor and illustrated maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps.md): Find a shop, a room, a sight or a product on its shelf, and the way to it.
+- [Hiking and cycling trails](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps.md): Find a trail that suits you, see how long and steep it is, and find the way back.

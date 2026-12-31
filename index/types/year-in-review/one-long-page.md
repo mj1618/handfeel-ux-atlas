@@ -3,7 +3,7 @@
 
 The year as an article: headings that say the answer, each with its chart, down to every run.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who like to look closely, and products used on a computer: reading, money, projects, shops.

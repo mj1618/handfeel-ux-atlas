@@ -77,4 +77,5 @@ The video sticks to the top at full width with the title under it. The tabs and 
 
 - [Time-stamped notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-notes-and-questions/time-stamped-notes.md): Start typing and the video waits; the note keeps the minute and leads back to it.
 - [Notes list and editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/list-and-note.md) in Notes: All notes in a list on the left, newest first; the one you choose opens beside it, ready to edit.
+- Alternative to [Cornell notes: questions, notes, summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/cues-notes-and-summary.md) in Notes: Notes on the right, questions on the left, a summary below. Cover the notes and answer.
 - Alternative to [All my notes by lesson](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-notes-and-questions/all-notes-by-lesson.md): One page with every note of the course, under the name of its lesson, with one search.

@@ -4,7 +4,7 @@
 Let someone put several things on the screen the way their work needs, and get that arrangement back.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: split view, split editor, split tab, side by side, dock manager, dockable panels, tool windows, docking layout, IDE layout, dock widgets, dockers, movable panels, floating panels, panels folded to icons, icon dock, workspaces, perspectives, screen layouts, layout presets, window layouts, pop out, undock, tear off, open in new window, second screen, always on top, document picture-in-picture, multi-screen, app window, title bar, window snapping, window manager.
+6 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: split view, split editor, split tab, side by side, dock manager, dockable panels, tool windows, docking layout, IDE layout, dock widgets, dockers, movable panels, floating panels, panels folded to icons, icon dock, workspaces, perspectives, screen layouts, layout presets, window layouts, pop out, undock, tear off, open in new window, second screen, always on top, document picture-in-picture, multi-screen, app window, title bar, window snapping, window manager, symbol linking, linked panels, linked controls, remote control widgets, sync widgets, link windows by colour, colour groups, linked views, linked charts.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If experts use six or more tools at once, all day: **Dockable panels** (`dockable-panels`). No fixed layout suits them all, and setting it up once pays off.
 - If one person does several kinds of work with the same panels: **Saved layouts (workspaces)** (`saved-layouts`). One press changes the whole screen. Add it to dockable panels.
 - If you build a desktop app, or a web desktop with several apps: **App window (title bar, resize, snap)** (`app-window`). People already know how to move, size, snap and close it.
+- If several panels show parts of the same customer, order or share, and picking it again in each one is a chore: **Linked panels by colour** (`panels-that-follow-each-other`). Panels with the same colour change together. One without a colour stays where it is, to compare.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Open in its own window (pop-out) | One part of the page | One press | Window can get lost | Yes, to another screen | Small window on top | Medium: two windows, one state |
 | Dockable panels | Every tool panel | Some minutes, once | Easily: offer undo, reset | Only as floating panels | One panel, one pinned | High: use a library |
 | Saved layouts (workspaces) | The whole screen | None with ready-made ones | No: put back any time | No | Picks panels and order | Low on top of docking |
+| Linked panels by colour | What each panel follows | One press per panel | Wrong colour, wrong item | No | One colour at a time | Medium: one item per group |
 | App window (title bar, resize, snap) | Whole apps | Little, but every time | Windows cover each other | It is not in one | One app fills the screen | High in a browser |
 
 ## Options
@@ -47,7 +49,12 @@ Drag any panel by its name; shaded places show where it will dock, stack as a ta
 Tabs on top change the whole arrangement of panels: one for replying, one for packing. Best for: People who do two to eight kinds of work in one app, and teams that want the same start for everybody. Avoid when: Everybody does one kind of work. Then one good layout that remembers small changes is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels/saved-layouts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/windows-and-panels/previews/saved-layouts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/windows-and-panels/previews/saved-layouts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/windows-and-panels/saved-layouts.html)
 
-### 5. App window (title bar, resize, snap) (`app-window`)
+### 5. Linked panels by colour (`panels-that-follow-each-other`)
+
+Give panels the same colour and they show the same customer. Pick another in one, the others follow. Best for: Trading, support, dispatch and lab screens with many panels about one thing at a time. Avoid when: There is one list and one detail. Then the detail always follows, and nobody needs colours.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels/panels-that-follow-each-other.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/windows-and-panels/previews/panels-that-follow-each-other.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/windows-and-panels/previews/panels-that-follow-each-other-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/windows-and-panels/panels-that-follow-each-other.html)
+
+### 6. App window (title bar, resize, snap) (`app-window`)
 
 A frame with a title bar: move it, pull its edges, snap it to half the screen, collect tabs. Best for: Desktop apps that draw their own frame, remote desktops, web desktops and admin systems with several apps. Avoid when: It is one web app. Windows inside a page cover each other, and browser tabs already do this.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels/app-window.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/windows-and-panels/previews/app-window.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/windows-and-panels/previews/app-window-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/windows-and-panels/app-window.html)
@@ -63,6 +70,7 @@ A frame with a title bar: move it, pull its edges, snap it to half the screen, c
 - Windows that open outside the screen after the second monitor is gone. Check the place on every opening.
 - Free arranging for people who visit once a week. They need one good layout.
 - Starting with an empty space and a box of panels. Start with a layout that already works.
+- Linked panels that change without a sign. Show the colour, flash the head for a moment, and write the name of the item in it.
 
 ## Often used with it
 

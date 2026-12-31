@@ -3,7 +3,7 @@
 
 Says which address got the link, sends it again, and lets you correct the address.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-up, magic links, password reset, and any change of email address.
@@ -82,4 +82,5 @@ The same card, edge to edge with 16 px of air. Buttons fill the width and stand 
 - [One-time code input](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
 - [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, or get a new number, and get it working.
 - Alternative to [Link expired or already used](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/link-expired.md): Says why the link does not work, and one press sends a new one.
+- Alternative to [One more press after the email link](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/one-more-press-to-go-on.md): The link opens a page with one button. Mail filters that open it first use nothing up; the press signs in.
 - Alternative to [Confirm by email (double opt-in)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks/confirm-by-email.md) in Bot checks (CAPTCHA): No puzzle: the form is kept, and counts once you press the link we mailed you.

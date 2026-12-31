@@ -64,6 +64,6 @@ Fields down, seasons across. Choose next season’s crop and see at once if it c
 
 ## Often used with it
 
-[Maps of fields, trees and street assets](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-and-asset-maps.md), [Expiring and blocked stock](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock.md), [Farm, brewery and winery websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-and-winery-websites.md), [Harvest forecasts and picking records](https://mj1618.github.io/handfeel-ux-atlas/index/types/harvest-and-yield.md)
+[Maps of fields, trees and street assets](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-and-asset-maps.md), [Expiring, blocked and wasted stock](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock.md), [Farm, brewery and winery websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-and-winery-websites.md), [Harvest forecasts and picking records](https://mj1618.github.io/handfeel-ux-atlas/index/types/harvest-and-yield.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=farm-records. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-records.json

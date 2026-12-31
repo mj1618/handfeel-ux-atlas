@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where it stands in the shop: aisle finder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { margin: 0; background: var(--surface); } :is(h1, h2, p, ul, ol) { margin: 0; padding: 0; list-style: none; }
+  .shop { display: grid; grid-template-columns: 392px minmax(0, 1fr); height: 100%; min-height: 600px; }
+  .side { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-right: 1px solid var(--line); }
+  .top { position: relative; display: grid; gap: var(--sp-3); padding: var(--sp-5) var(--sp-5) var(--sp-3); } .top h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); }
+  .find { position: relative; } .hits { position: absolute; z-index: 20; inset: calc(100% + 4px) 0 auto; max-height: 340px; overflow: auto; padding: 4px; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); } .hits p { padding: var(--sp-3); font-size: var(--fs-13); line-height: 20px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); padding: 0 var(--sp-5) var(--sp-2); } .bar h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .list { flex: 1; min-height: 0; overflow: auto; border-top: 1px solid var(--line); }
+  .it { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto 44px; align-items: center; gap: 0 var(--sp-3); min-height: 60px; padding: 6px var(--sp-2) 6px var(--sp-5); box-sizing: border-box; border-bottom: 1px solid var(--line); }
+  .it:hover { background: var(--wash-1); } .it.is-on { background: var(--wash-accent); } .it__go { all: unset; cursor: pointer; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .it__go::before { content: ""; position: absolute; inset: 0 48px 0 0; } .it__go:focus-visible::before { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: var(--r-md); }
+  .it small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-weight: 400; } .it .al { font-size: var(--fs-16); font-weight: var(--fw-strong); text-align: right; max-width: 108px; } .it.is-next .al { font-size: var(--fs-20); } .it.is-done .it__go { text-decoration: line-through; color: var(--text-muted); font-weight: 400; } .it.is-done .al { font-size: var(--fs-13); font-weight: 400; color: var(--text-muted); }
+  .it .tick { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; position: relative; } .it .ui-btn { position: relative; justify-self: start; margin-top: 4px; }
+  .nr { display: grid; place-items: center; min-width: 24px; height: 24px; box-sizing: border-box; padding: 0 5px; border-radius: 12px; background: var(--primary); color: var(--on-primary); font: 600 13px/1 var(--font-ui); font-variant-numeric: tabular-nums; } .nr--off { background: var(--wash-3); color: var(--text); }
+  .foot { padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); font-size: var(--fs-13); }
+  .floor { position: relative; min-width: 0; min-height: 0; container-type: size; display: grid; place-items: center; background: color-mix(in oklab, var(--text) 5%, var(--surface)); }
+  .plan { position: relative; width: min(96cqw, 96cqh * 1000 / 640); aspect-ratio: 1000 / 640; } .plan svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .s-hall { fill: light-dark(var(--surface), color-mix(in oklab, var(--text) 14%, var(--surface))); stroke: color-mix(in oklab, var(--text) 40%, var(--surface)); stroke-width: 4; } .s-shelf { fill: light-dark(color-mix(in oklab, oklch(from var(--c2) l .09 75) 26%, var(--surface)), color-mix(in oklab, var(--text) 7%, var(--surface))); stroke: color-mix(in oklab, var(--text) 34%, var(--surface)); stroke-width: 1; }
+  .s-till { fill: color-mix(in oklab, var(--text) 16%, var(--surface)); } .s-bay { fill: color-mix(in oklab, var(--accent) 24%, var(--surface)); stroke: var(--accent); stroke-width: 1.5; } .s-bay.is-on { fill: var(--primary); } .s-way { fill: none; stroke: var(--primary); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; opacity: .85; }
+  .plan text { font: 500 14px/1 var(--font-ui); fill: var(--text); text-anchor: middle; dominant-baseline: central; } .plan text.a { font-size: 19px; font-weight: 700; } .plan text.a.is-hit { fill: var(--accent); }
+  .pin { position: absolute; translate: -50% -50%; border: 2px solid var(--surface); height: 30px; min-width: 30px; border-radius: 15px; cursor: pointer; z-index: 2; } .pin::after { content: ""; position: absolute; inset: -8px; } .pin.is-on { z-index: 3; scale: 1.25; } .pin:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .say { position: absolute; z-index: 6; width: max-content; max-width: min(250px, 60cqw); translate: -50% calc(-100% - 24px); padding: 8px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 18px; pointer-events: none; } .say b { display: block; font-size: var(--fs-16); line-height: 22px; } .say.is-low { translate: -50% 24px; }
+  @media (max-width: 859px) {
+    .shop { display: flex; flex-direction: column; height: auto; min-height: 100%; } .side { display: contents; } .top { order: 1; padding: var(--sp-4) var(--sp-4) var(--sp-3); z-index: 9; } .floor { order: 2; position: sticky; top: 0; z-index: 8; height: 68vw; max-height: 46dvh; flex: none; } .bar { order: 3; padding: var(--sp-3) var(--sp-4) var(--sp-2); } .list { order: 4; overflow: visible; flex: none; } .foot { order: 5; padding: var(--sp-3) var(--sp-4) var(--sp-6); }
+    .it { padding-left: var(--sp-4); } .plan text { font-size: 25px; } .plan text.a { font-size: 32px; } .plan text.small { display: none; } .pin { height: 26px; min-width: 26px; }
+  }
+</style>
+</head>
+<body>
+<main class="shop">
+  <div class="side">
+    <div class="top"><h1>Greenfold Market</h1>
+      <div class="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" role="combobox" aria-expanded="false" aria-controls="hits" aria-label="Find a product" placeholder="Find a product" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><div class="hits" id="hits" role="listbox" aria-label="Products" hidden></div></div></div>
+    <div class="bar"><h2 id="sum" tabindex="-1"></h2><button class="ui-btn ui-btn--sm" data-ui-dialog="paste"><i data-ui-icon="file"></i>Paste a list</button></div>
+    <ol class="list" id="list" aria-label="My list, in the order of the way"></ol>
+    <div class="foot"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="cold" checked><span>Frozen things last</span></label><button class="ui-btn ui-btn--ghost ui-btn--sm" id="clear">Empty the list</button></div>
+  </div>
+  <section class="floor" aria-label="Plan of the shop"><div class="plan" id="plan"></div></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="paste"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Paste a list</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="text">One thing on each line</label><textarea class="ui-textarea" id="text" rows="8" autofocus></textarea></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="use">Find them</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon;
+/* The shop: 1000 by 640 units, 1 unit is 6 cm. Nine aisles with four bays each side, bay 1 at the tills. Counters stand along the walls. */
+const TOP = 120, LOW = 480, BAY = 75, aisleX = (k) => 114 + k * 76, IN = [75, LOW], TILL = [520, LOW];
+const WALL = { fruit: ['Fruit and veg', 40, 150, 58, 300], bakery: ['Bakery', 40, 32, 190, 56], meat: ['Meat', 250, 32, 210, 56], fish: ['Fish', 480, 32, 120, 56], dairy: ['Milk and eggs', 620, 32, 340, 56], frozen: ['Frozen', 906, 150, 58, 300] };
+/* id | name | other words | aisle or counter | bay, or how far along the counter in % | side when you come from the tills */
+const GOODS = `bread|Wholemeal bread|loaf toast|bakery|40|
+rolls|Bread rolls, 6|buns|bakery|75|
+bananas|Bananas|fruit|fruit|78|
+apples|Apples, 1 kg|fruit pink lady|fruit|45|
+tomatoes|Tomatoes|veg|fruit|22|
+mince|Beef mince, 500 g|meat|meat|45|
+chicken|Chicken thighs|meat|meat|75|
+salmon|Salmon fillets|fish|fish|50|
+milk|Milk, 2 litres|full cream|dairy|72|
+eggs|Free-range eggs, 12|egg|dairy|30|
+butter|Butter|spread|dairy|12|
+yoghurt|Greek yoghurt|yogurt|dairy|48|
+rice|Basmati rice, 1 kg|grain|4|3|right
+pasta|Spaghetti|noodles|4|2|left
+sauce|Tomato pasta sauce|passata|4|1|left
+oil|Olive oil, 750 ml|cooking|3|2|right
+beans|Tinned black beans|can canned legumes|3|4|left
+coffee|Ground coffee|beans filter|1|2|right
+tea|Breakfast tea, 100 bags|black|1|3|right
+cereal|Rolled oats|porridge muesli|2|4|left
+oat|Oat milk, 1 litre|plant dairy free|2|1|right|almond|Wednesday
+almond|Almond milk, 1 litre|plant dairy free|2|2|right
+soap|Dishwashing liquid|detergent washing up|7|3|left
+paper|Toilet paper, 12 rolls|loo|8|2|right
+bags|Bin bags|rubbish garbage|7|1|right
+shampoo|Shampoo|hair|6|3|left
+nappies|Nappies, size 4|diapers baby|9|3|left
+catfood|Cat food, 12 tins|pet|9|1|right
+peas|Frozen peas|veg|frozen|62|
+icecream|Vanilla ice cream|dessert|frozen|25|`.split('\n').map((l) => { const [id, name, also, at, bay, side, swap, back] = l.split('|'), g = { id, name, also, side, swap, back, bay: +bay };
+  if (WALL[at]) { const [label, x, y, w, h] = WALL[at], up = h > w, f = bay / 100, cx = up ? x + w / 2 : x + w * f, cy = up ? y + h * f : y + h / 2; return { ...g, at, cold: at === 'frozen', label, where: at === 'frozen' ? 'Right-hand wall' : at === 'fruit' ? 'At the entrance' : 'Along the back wall', p: up ? [at === 'fruit' ? 118 : 886, cy] : [cx, TOP], pin: up ? [at === 'fruit' ? x + w : x, cy] : [cx, y + h], box: up ? [x, cy - 26, w, 52] : [cx - 32, y, 64, h] }; }
+  const x = aisleX(+at), y = LOW - 30 - (bay - .5) * BAY, s = side === 'left' ? -1 : 1; return { ...g, at: +at, label: `Aisle ${at}`, where: '', p: [x, y], pin: [x + s * 29, y], box: [s < 0 ? x - 38 : x + 21, y - BAY / 2 + 1, 17, BAY - 2] }; });
+const good = (id) => GOODS.find((g) => g.id === id);
+/* on foot from a to b: along one aisle, or round by the front or the back */
+const walk = (a, b) => (a[0] === b[0] ? Math.abs(a[1] - b[1]) : Math.abs(a[0] - b[0]) + Math.min(a[1] + b[1] - 2 * TOP, 2 * LOW - a[1] - b[1]));
+const line = (a, b) => { if (a[0] === b[0]) return [b]; const y = a[1] + b[1] - 2 * TOP < 2 * LOW - a[1] - b[1] ? TOP : LOW; return [[a[0], y], [b[0], y], b]; };
+/* the shortest order: every order is weighed for up to 11 things, more are improved pair by pair */
+function order(from, things, to) {
+  const n = things.length; if (!n) return []; const P = things.map((t) => t.p), D = P.map((a) => P.map((b) => walk(a, b)));
+  if (n > 11) { const o = [], rest = [...things]; let at = from; while (rest.length) { rest.sort((a, b) => walk(at, a.p) - walk(at, b.p)); o.push(rest.shift()); at = o.at(-1).p; } const len = (l) => [from, ...l.map((t) => t.p), to].reduce((s, p, i, a) => s + (i ? walk(a[i - 1], p) : 0), 0); for (let more = true; more;) { more = false; for (let i = 0; i < n - 1; i++) for (let j = i + 1; j < n; j++) { const q = [...o.slice(0, i), ...o.slice(i, j + 1).reverse(), ...o.slice(j + 1)]; if (len(q) < len(o) - .01) { o.splice(0, n, ...q); more = true; } } } return o; }
+  const F = 1 << n, best = Array.from({ length: F }, () => Array(n).fill(1e9)), via = Array.from({ length: F }, () => Array(n).fill(-1)); P.forEach((p, i) => { best[1 << i][i] = walk(from, p); });
+  for (let m = 1; m < F; m++) for (let i = 0; i < n; i++) if (best[m][i] < 1e9) for (let j = 0; j < n; j++) if (!(m & 1 << j)) { const c = best[m][i] + D[i][j]; if (c < best[m | 1 << j][j]) { best[m | 1 << j][j] = c; via[m | 1 << j][j] = i; } }
+  let m = F - 1, i = P.map((p, k) => [best[m][k] + walk(p, to), k]).sort((a, b) => a[0] - b[0])[0][1]; const out = []; while (i >= 0) { out.unshift(things[i]); const b = via[m][i]; m ^= 1 << i; i = b; } return out;
+}
+let mine = [], done = [], lost = [], on = null, way = [];
+const START = { default: ['bread', 'mince', 'rice', 'oil', 'milk', 'paper', 'peas', 'oat'], 'one-thing': ['rice'], 'half-way': ['bread', 'mince', 'rice', 'oil', 'milk', 'paper', 'peas'], searching: ['bread', 'milk'], empty: [], 'not-sold-here': ['bread', 'milk', 'paper'] };
+function plan() {
+  const todo = mine.filter((g) => !done.includes(g) && !g.back), from = done.length ? done.at(-1).p : IN, cold = $('#cold').checked ? todo.filter((g) => g.cold) : [], dry = todo.filter((g) => !cold.includes(g));
+  const a = order(from, dry, cold.length ? cold[0].p : TILL); way = [...a, ...order(a.at(-1)?.p || from, cold, TILL)];
+  let p = from, len = 0, pts = done.length ? [from] : [[IN[0], 612], IN]; for (const g of way) { len += walk(p, g.p); const l = line(p, g.p); if (g.side) { const before = l.length > 1 ? l.at(-2)[1] : p[1], back = before === g.p[1] ? g.back0 : before < g.p[1]; g.back0 = back; g.where = `Bay ${g.bay}, on your ${(g.side === 'left') !== !!back ? 'left' : 'right'}`; } pts.push(...l); p = g.p; } if (mine.length) { len += walk(p, TILL); pts.push(...line(p, TILL), [TILL[0], 516]); } return { len: Math.round(len * .06 / 5) * 5, pts: mine.length ? pts : [] };
+}
+function draw() {
+  const { len, pts } = plan(), out = mine.filter((g) => g.back && !done.includes(g)), n = way.length; if (on && !mine.includes(on)) on = null;
+  $('#sum').textContent = !mine.length ? 'Your list is empty' : !n && !out.length ? 'You have everything. The tills are at the front.' : done.length ? `${n} to go, ${len} m to the tills` : `${n} ${n === 1 ? 'thing' : 'things'}, ${len} m on foot`;
+  const row = (g, i, kind) => `<li class="it ${on === g ? 'is-on' : ''} ${kind === 'todo' && !i ? 'is-next' : ''} ${kind === 'done' ? 'is-done' : ''}" data-id="${g.id}"><span class="nr ${kind === 'todo' ? '' : 'nr--off'}" aria-hidden="true">${kind === 'todo' ? i + 1 : kind === 'done' ? ic('check', 'sm') : '!'}</span><div><button class="it__go" aria-pressed="${on === g}">${esc(g.name)}<small>${kind === 'out' ? `Sold out, back on ${g.back}` : g.where}</small></button>${kind === 'out' ? `<button class="ui-btn ui-btn--sm" data-swap="${g.swap}">Take ${esc(good(g.swap).name.split(',')[0].toLowerCase())}</button>` : ''}</div><span class="al">${kind === 'out' ? '' : g.label}</span>${kind === 'out' ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-drop aria-label="Take ${esc(g.name)} off the list">${ic('x', 'sm')}</button>` : `<label class="tick"><input class="ui-check ui-check--lg" type="checkbox" ${kind === 'done' ? 'checked' : ''} aria-label="${esc(g.name)} is in the trolley"></label>`}</li>`;
+  $('#list').innerHTML = way.map((g, i) => row(g, i, 'todo')).join('') + out.map((g) => row(g, 0, 'out')).join('') + lost.map((t) => `<li class="it" data-lost="${esc(t)}"><span class="nr nr--off" aria-hidden="true">?</span><div>${esc(t)}<small>Not found in this shop. Ask at the desk by the entrance.</small></div><span></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-drop aria-label="Take ${esc(t)} off the list">${ic('x', 'sm')}</button></li>`).join('') + done.map((g) => row(g, 0, 'done')).join('')
+    || `<li class="ui-empty"><h3>What do you need?</h3><p>Search for a product, or paste your whole list. The shortest way through the shop shows here.</p></li>`;
+  $('#clear').hidden = !mine.length && !lost.length;
+  const hit = new Set(way.map((g) => g.at)), W = Object.entries(WALL), shelf = Array.from({ length: 10 }, (_, k) => { const x = aisleX(k) + 38; return [-17, 0].map((d) => [0, 1, 2, 3].map((b) => `<rect class="s-shelf" x="${x + d}" y="${LOW - 30 - (b + 1) * BAY}" width="17" height="${BAY}"/>`).join('')).join(''); }).join('');
+  const bays = way.map((g) => `<rect class="s-bay ${on === g ? 'is-on' : ''}" x="${g.box[0]}" y="${g.box[1]}" width="${g.box[2]}" height="${g.box[3]}"/>`).join('');
+  const same = []; way.forEach((g, i) => { const s = same.find((x) => Math.hypot(x.g.pin[0] - g.pin[0], x.g.pin[1] - g.pin[1]) < 30); if (s) s.n.push(i + 1); else same.push({ g, n: [i + 1] }); });
+  const at = ([x, y]) => `left:${x / 10}%;top:${y / 6.4}%`;
+  $('#plan').innerHTML = `<svg viewBox="0 0 1000 640" aria-hidden="true"><path class="s-hall" d="M130 620H980V20H20V620H44"/><rect class="s-hall" x="22" y="22" width="956" height="596" style="stroke:none"/>${W.map(([, [, x, y, w, h]]) => `<rect class="s-shelf" x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>`).join('')}${shelf}${Array.from({ length: 8 }, (_, i) => `<rect class="s-till" x="${300 + i * 72}" y="528" width="26" height="58" rx="3"/>`).join('')}${bays}
+    ${pts.length ? `<path class="s-way" d="M${pts.map((p) => p.join(' ')).join('L')}"/>` : ''}${W.map(([k, [t, x, y, w, h]]) => `<text class="small" ${h > w ? `transform="translate(${k === 'fruit' ? x + 15 : x + w - 15} ${y + h / 2}) rotate(-90)"` : `x="${x + w / 2}" y="${y + 17}"`}>${t}</text>`).join('')}${Array.from({ length: 9 }, (_, i) => `<text class="a ${hit.has(i + 1) ? 'is-hit' : ''}" x="${aisleX(i + 1)}" y="505">${i + 1}</text>`).join('')}<text x="87" y="598">In</text><text x="590" y="604">Tills</text></svg>`
+    + same.map(({ g, n }) => `<button class="nr pin ${n.some((k) => way[k - 1] === on) ? 'is-on' : ''}" data-id="${g.id}" style="${at(g.pin)}" aria-label="${n.map((k) => `${k}, ${esc(way[k - 1].name)}, ${way[k - 1].label}`).join('. ')}">${n.length > 2 ? `${n[0]}-${n.at(-1)}` : n.join(', ')}</button>`).join('')
+    + (on && !on.back && !done.includes(on) ? `<div class="say ${on.pin[1] < 200 ? 'is-low' : ''}" style="left:clamp(130px, ${on.pin[0] / 10}%, calc(100% - 130px));top:${on.pin[1] / 6.4}%"><b>${on.label}</b>${esc(on.name)}. ${on.where}</div>` : '');
+}
+const pick = (g, focus) => { on = on === g ? null : g; draw(); if (focus) $(`${focus}[data-id="${g.id}"]${focus === '.it' ? ' .it__go' : ''}`)?.focus({ preventScroll: true }); if (on) ui.say(`${g.name}: ${g.label}, ${g.where}`); };
+const add = (g) => { if (!mine.includes(g)) mine.push(g); on = g; draw(); $(`.it[data-id="${g.id}"]`)?.scrollIntoView({ block: 'nearest' }); ui.say(`${g.name} added. ${g.label}, ${g.where}`); };
+$('#list').addEventListener('click', (e) => { const li = e.target.closest('.it'); if (!li || e.target.closest('.tick')) return; const g = good(li.dataset.id), sw = e.target.closest('[data-swap]');
+  if (sw) { mine[mine.indexOf(g)] = good(sw.dataset.swap); on = good(sw.dataset.swap); draw(); $(`.it[data-id="${on.id}"] .it__go`).focus(); } else if (e.target.closest('[data-drop]')) { if (g) mine.splice(mine.indexOf(g), 1); else lost.splice(lost.indexOf(li.dataset.lost), 1); draw(); $('#sum').focus(); } else if (g) pick(g, '.it'); });
+$('#list').addEventListener('change', (e) => { const g = good(e.target.closest('.it').dataset.id); if (e.target.checked) done.push(g); else done.splice(done.indexOf(g), 1); if (on === g) on = null; draw(); const next = way[0]; ($('.it input') || $('#sum')).focus({ preventScroll: true }); ui.say(e.target.checked ? next ? `Next: ${next.name}, ${next.label}` : $('#sum').textContent : `${g.name} is back on the list`); });
+$('#plan').addEventListener('click', (e) => { const b = e.target.closest('.pin'); if (!b) return; const n = way.filter((g) => Math.hypot(g.pin[0] - good(b.dataset.id).pin[0], g.pin[1] - good(b.dataset.id).pin[1]) < 30), next = n[(n.indexOf(on) + 1) % n.length]; on = n.length === 1 && on === next ? null : next; draw(); $(`.pin[data-id="${b.dataset.id}"]`)?.focus(); $('.it.is-on')?.scrollIntoView({ block: 'nearest' }); });
+/* search: a word anywhere in the name or among the other words */
+const q = $('#q'), hits = $('#hits'), nav = ui.listbox(q, hits, { first: true, pick(o) { const g = good(o.dataset.id); q.value = ''; shut(); add(g); q.dispatchEvent(new Event('input', { bubbles: true })); } });
+const found = (t) => GOODS.map((g) => ({ g, s: ui.matches(g.name, t) ? (g.name.toLowerCase().startsWith(t.toLowerCase()) ? 0 : 1) : ui.matches(`${g.name} ${g.also}`, t) ? 2 : 9 })).filter((x) => x.s < 9).sort((a, b) => a.s - b.s).map((x) => x.g);
+const shut = () => { hits.hidden = true; q.setAttribute('aria-expanded', 'false'); };
+const look = () => { const t = q.value.trim(); if (!t) return shut(); const f = found(t).slice(0, 7); hits.innerHTML = f.length ? f.map((g) => `<div class="ui-option" role="option" data-id="${g.id}"><span class="ui-two"><span>${ui.mark(g.name, t)}</span><small>${g.back ? `Sold out, back on ${g.back}` : g.side ? `Bay ${g.bay}` : g.where}</small></span><span class="ui-option__end">${g.label}</span></div>`).join('') : `<p>Nothing called “${esc(t)}” here. Try a shorter word, or ask at the desk by the entrance.</p>`; hits.hidden = false; q.setAttribute('aria-expanded', 'true'); nav.refresh(); };
+q.addEventListener('input', look); q.addEventListener('focus', look); q.addEventListener('blur', () => setTimeout(shut, 150)); q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !hits.hidden) { shut(); e.preventDefault(); } });
+$('#paste').addEventListener('ui:open', () => { $('#text').value ||= 'milk\neggs\nspaghetti\ntoilet paper\nbirthday candles\nbananas'; });
+$('#use').addEventListener('click', () => { const old = [mine, done, lost]; mine = [...mine]; lost = [...lost]; let n = 0, m = 0, h = 0; for (const l of $('#text').value.split(/[\n,;]+/).map((x) => x.replace(/^[\s\-*•]*\d*\s*x?\s*/i, '').trim()).filter(Boolean)) { const g = found(l)[0]; if (!g) { m++; if (!lost.includes(l)) lost.push(l); } else if (!mine.includes(g)) { mine.push(g); n++; } else h++; } on = null; ui.close('paste'); draw(); ui.toast([n && `${n} added`, h && `${h} already on the list`, m && `${m} not found`].filter(Boolean).join(', ').replace(/^./, (c) => c.toUpperCase()) || 'Nothing to add', { action: 'Undo', onAction() { [mine, done, lost] = old; draw(); } }); });
+$('#cold').addEventListener('change', draw); $('#clear').addEventListener('click', () => { const old = [mine, done, lost]; mine = []; done = []; lost = []; on = null; draw(); q.focus(); ui.toast('The list is empty', { action: 'Undo', onAction() { [mine, done, lost] = old; draw(); } }); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && on && !$('dialog[open]')) { on = null; draw(); } });
+document.addEventListener('ui:state', () => { mine = (START[ui.state] || START.default).map(good); done = ui.state === 'half-way' ? ['bread', 'mince'].map(good) : []; lost = ui.state === 'not-sold-here' ? ['birthday candles'] : []; on = { default: 'rice', 'one-thing': 'rice' }[ui.state] ? good('rice') : null; draw(); if (ui.state === 'searching') { q.value = 'milk'; queueMicrotask(() => { look(); q.focus({ preventScroll: true }); }); } });
+</script>
+</body>
+</html>

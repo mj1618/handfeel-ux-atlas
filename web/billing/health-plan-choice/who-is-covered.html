@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People covered by your plan, with proof</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); } [hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); box-sizing: border-box; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; } [tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-8) var(--sp-12); align-items: start; } .cols > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 12px 24px; } .head > div { min-width: 0; flex: 1 1 260px; }
+.people { border-top: 1px solid var(--line-press); } .people > li { border-bottom: 1px solid var(--line); padding: 16px 0; }
+.r { display: grid; grid-template-columns: 36px minmax(0, 1fr) 128px 92px 92px; gap: 4px 16px; align-items: center; } .r b { font-weight: var(--fw-strong); } .r .num { text-align: right; } .r > :last-child { justify-self: end; } .r small { display: block; }
+.proof { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; align-items: center; margin: 14px 0 0 52px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-md); } .proof b { font-weight: var(--fw-strong); } .proof.is-warn { border-color: color-mix(in oklab, var(--warn) 55%, var(--surface)); background: color-mix(in oklab, var(--warn) 7%, var(--surface)); } .proof.is-bad { border-color: color-mix(in oklab, var(--bad) 55%, var(--surface)); background: color-mix(in oklab, var(--bad) 6%, var(--surface)); }
+.pay { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); } .pay .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.gets { padding: 14px 16px; border-radius: var(--r-md); background: var(--surface-2); display: grid; gap: 2px; } .plan { display: flex; justify-content: space-between; gap: 16px; flex: 1; }
+.file { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); } .file span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .pay { position: static; } }
+@media (max-width: 640px) { .r { grid-template-columns: 36px minmax(0, 1fr) auto; gap: 4px 12px; } .r .plans { grid-column: 2; grid-row: 2; } .r .num { grid-column: 3; grid-row: 1; } .r > :last-child { grid-column: 3; grid-row: 2; } .proof { margin-left: 0; grid-template-columns: minmax(0, 1fr); } .proof .ui-btn { justify-self: start; } .head .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="h" tabindex="-1">Who is covered</h1><p class="quiet" id="lead"></p></div><button class="ui-btn" id="plus" data-ui-dialog="add"><i data-ui-icon="user-plus"></i>Add someone</button></header>
+  <div class="cols"><ul class="people" id="list" aria-label="People covered"></ul><aside class="pay" id="pay" aria-label="Cost each pay" aria-live="polite"></aside></div>
+  <p class="quiet">Example data, not insurance advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="add" aria-labelledby="add-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><form id="af" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="add-t">Add someone</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-fields">
+    <div class="ui-field is-half"><label class="ui-label" for="why">What happened</label><span class="ui-select"><select id="why" autofocus><option value="birth">A birth or adoption</option><option value="wed">A wedding</option><option value="lost">They lost other cover</option></select></span></div>
+    <div class="ui-field is-half"><label class="ui-label" for="when">On which day</label><div class="ui-control" data-ui-date id="whenbox"><input class="ui-input" id="when" data-max="2026-12-28" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div class="ui-field"><label class="ui-label" for="nm">Full name</label><input class="ui-input" id="nm" autocomplete="off"></div>
+    <div class="ui-field" id="relf" hidden><span class="ui-label" id="rel-l">They are your</span><span class="ui-segment" role="group" aria-labelledby="rel-l" id="rel" style="justify-self:start"><button type="button" aria-pressed="true" data-value="kid">Child</button><button type="button" aria-pressed="false" data-value="adult">Partner</button></span></div>
+    <fieldset class="ui-choices ui-field" style="border:0;padding:0;margin:0"><legend>Cover them with</legend><label class="ui-choice"><input class="ui-check" type="checkbox" id="p-m" checked><span class="plan"><span>Alder Select, medical</span><span class="num quiet" data-a="m"></span></span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="p-d" checked><span class="plan"><span>Alder Dental</span><span class="num quiet" data-a="d"></span></span></label></fieldset>
+    <div class="gets ui-field" id="gets" aria-live="polite"></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="add-go">Add</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="prove" aria-labelledby="pv-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pv-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-choices" role="radiogroup" aria-label="Which paper" id="papers"></div>
+    <div id="dropbox"><label class="ui-drop"><i data-ui-icon="upload"></i><b>Drop the photo or PDF here</b><span>or choose a file, up to 20 MB. All four corners must show.</span><input type="file" accept="image/*,.pdf" aria-label="Choose the paper"></label><p style="margin-top:8px"><button class="ui-btn ui-btn--link" type="button" id="sample">Use an example scan</button></p></div>
+    <div class="file" id="file" hidden><i data-ui-icon="file"></i><span id="file-n"></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="file-x">Take off</button></div><p class="ui-error" id="file-e" hidden><i data-ui-icon="alert sm"></i><span>Choose the photo or PDF first</span></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" id="pv-go">Send for checking</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="stop" aria-labelledby="st-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="st-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-choices" role="radiogroup" aria-label="Why"><label class="ui-choice"><input class="ui-radio" type="radio" name="sw" value="other" checked autofocus><span>They have other cover now</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="sw" value="split"><span>We separated or divorced</span></label></div>
+    <div class="ui-field"><label class="ui-label" for="last">Last day covered</label><div class="ui-control" data-ui-date id="lastbox"><input class="ui-input" id="last" data-value="2026-12-31" data-min="2026-12-28" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div class="gets" id="st-g" aria-live="polite"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close id="st-k"></button><button class="ui-btn ui-btn--danger" id="st-go">End cover</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, m = (n) => `$${n.toFixed(2)}`, later = (f) => document.readyState === 'complete' ? f() : addEventListener('load', f, { once: true });
+const day = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()]}`, T = D.today(), WINDOW = 30; // days after a birth, a wedding or lost cover
+const COST = { me: { m: 64, d: 9 }, adult: { m: 72, d: 9 }, kid: { m: 34, d: 6 } }, NAMES = { m: 'Medical', d: 'Dental' };
+const PAPER = { birth: ['Birth certificate', 'Birth record from the hospital', 'Adoption or custody paper'], wed: ['Marriage certificate', 'Last tax return with both names'], lost: ['Letter from the old insurer with the last day'] };
+const cost = (p) => p.plans.reduce((s, k) => s + COST[p.k][k], 0), first = (p) => p.n.split(' ')[0];
+let people, open;
+const start = (s) => {
+  people = [{ id: 1, n: 'Grace Whitlock', k: 'me', sub: 'You', plans: ['m', 'd'], proof: 'ok' }, { id: 2, n: 'Tom Whitlock', k: 'adult', sub: 'Partner, born 9 June 1988', plans: ['m', 'd'], proof: 'ok' }, { id: 3, n: 'Ella Whitlock', k: 'kid', sub: 'Child, born 4 March 2019', plans: ['m', 'd'], proof: 'ok' }, { id: 4, n: 'Noah Whitlock', k: 'kid', sub: 'Child, born 12 December 2026', plans: ['m', 'd'], proof: 'need', why: 'birth', by: D.fromIso('2027-01-11') }];
+  if (s === 'being-checked') people[3].proof = 'check'; if (s === 'sent-back') people[3].proof = 'back'; if (s === 'only-you') people = people.slice(0, 1); if (s === 'cover-ends') { people[3].proof = 'ok'; people[1].until = D.fromIso('2026-12-31'); } if (s === 'add-someone' || s === 'too-late') people = people.slice(0, 3); draw();
+  if (s === 'add-someone' || s === 'too-late') later(() => { ui.open('add', $('plus')); $('whenbox').uiSet(s === 'too-late' ? '2026-11-09' : '2026-12-12'); $('nm').value = 'Noah Whitlock'; gets(); });
+};
+const proof = (p) => { const t = PAPER[p.why]?.[0].toLowerCase(), left = p.by && Math.round((p.by - T) / 864e5);
+  if (p.until) return `<div class="proof"><p><b>Covered until ${day(p.until)}</b><br><span class="quiet">${esc(first(p))} gets a letter about how to stay insured alone.</span></p><button class="ui-btn ui-btn--sm" data-keep="${p.id}">Keep ${esc(first(p))} covered</button></div>`;
+  if (p.proof === 'need') return `<div class="proof is-warn"><p><b>Send the ${t} by ${day(p.by)}</b><br><span class="quiet">${left} days left. ${esc(first(p))} is covered until then, and after it only with the paper.</span></p><button class="ui-btn ui-btn--primary" data-prove="${p.id}">Send the paper</button></div>`;
+  if (p.proof === 'back') return `<div class="proof is-bad"><p><b>The ${t} came back: the date is cut off</b><br><span class="quiet">Send a new photo with all four corners by ${day(p.by)}, in ${left} days.</span></p><button class="ui-btn ui-btn--primary" data-prove="${p.id}">Send a new photo</button></div>`;
+  return p.proof === 'check' ? `<div class="proof"><p><b>We are checking the ${t}</b><br><span class="quiet">You hear from us by ${day(D.addDays(T, 4))}. ${esc(first(p))} stays covered.</span></p><button class="ui-btn ui-btn--sm" data-back="${p.id}">Take it back</button></div>` : ''; };
+function draw() {
+  const now = people.reduce((s, p) => s + cost(p), 0), next = people.filter((p) => !p.until).reduce((s, p) => s + cost(p), 0), n = people.length - 1, need = people.filter((p) => ['need', 'back'].includes(p.proof)).length;
+  $('lead').textContent = `${n ? `You and ${n === 1 ? 'one more' : `${n} others`}` : 'Only you'}, on Alder Select and Alder Dental.${need ? ` ${need === 1 ? 'One paper is' : `${need} papers are`} missing.` : ''}`;
+  $('list').innerHTML = people.map((p, i) => `<li><div class="r"><span class="ui-avatar ui-avatar--${i % 6 + 1}" aria-hidden="true">${esc(p.n.split(' ').map((x) => x[0]).slice(0, 2).join(''))}</span><span><b>${esc(p.n)}</b><small class="quiet">${p.sub}</small></span><span class="plans quiet">${p.plans.map((k) => NAMES[k]).join(', ')}</span><span class="num">${m(cost(p))}</span>${p.k === 'me' || p.until ? '<span></span>' : `<button class="ui-btn ui-btn--sm" data-stop="${p.id}" aria-label="End cover for ${esc(p.n)}">End cover</button>`}</div>${proof(p)}</li>`).join('');
+  $('pay').innerHTML = `<div><h2 class="h2">You pay</h2><p class="big">${m(now)}</p><p class="quiet">each pay, every two weeks${next !== now ? `. From ${day(D.addDays(people.find((p) => p.until).until, 1))}: <b>${m(next)}</b>` : ''}.</p></div><dl class="ui-totals">${people.map((p) => `<dt>${p.k === 'me' ? 'You' : esc(first(p))}</dt><dd>${m(cost(p))}</dd>`).join('')}</dl><p class="quiet">Everybody can be changed in December. In between only within ${WINDOW} days of a birth, a wedding or lost cover.</p>`;
+}
+/* adding */
+const err = (id, text) => { const f = $(id).closest('.ui-field'); f.querySelector('.ui-error')?.remove(); if (text) { $(id).setAttribute('aria-invalid', 'true'); $(id).setAttribute('aria-describedby', `${id}-e`); f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${id}-e">${ui.icon('alert', 'sm')}<span>${text}</span></p>`); } else $(id).removeAttribute('aria-invalid'); };
+let kin = 'kid'; const kind = () => $('why').value === 'birth' ? 'kid' : $('why').value === 'wed' ? 'adult' : kin, plans = () => ['m', 'd'].filter((k) => $(`p-${k}`).checked);
+function gets() {
+  const k = kind(), v = $('whenbox').uiValue, d = v ? D.fromIso(v) : null, ago = d ? Math.round((T - d) / 864e5) : 0, late = ago > WINDOW, sum = plans().reduce((s, x) => s + COST[k][x], 0); $('relf').hidden = $('why').value !== 'lost';
+  document.querySelectorAll('[data-a]').forEach((x) => { x.textContent = `+ ${m(COST[k][x.dataset.a])}`; });
+  $('gets').innerHTML = late ? `<b>That was ${ago} days ago</b><span class="quiet">You can add somebody within ${WINDOW} days. The next chance is December 2027, or after another change in the family.</span>` : !plans().length ? '<b>Tick at least one plan</b>' : `<b>${m(sum)} more each pay</b><span class="quiet">${d ? `Covered from ${day(d)}. Send the ${PAPER[$('why').value][0].toLowerCase()} by ${day(D.addDays(d, WINDOW))}.` : 'Choose the day, and you see from when.'}</span>`;
+  $('add-go').disabled = late || !plans().length; return { d, k };
+}
+$('af').addEventListener('change', gets); $('rel').addEventListener('ui:change', (e) => { kin = e.detail.value; gets(); }); $('whenbox').addEventListener('ui:change', () => { if ($('whenbox').uiValue) err('when'); gets(); }); $('add').addEventListener('ui:open', gets);
+$('af').addEventListener('submit', (e) => { e.preventDefault(); const n = $('nm').value.trim(), { d, k } = gets(); err('when', d ? '' : 'Choose the day'); err('nm', n ? '' : 'Write the name as on their papers'); if (!d || !n) { $(d ? 'nm' : 'when').focus(); return; }
+  const why = $('why').value, p = { id: Date.now(), n, k, sub: `${k === 'kid' ? 'Child' : 'Partner'}, ${why === 'birth' ? 'born' : 'covered from'} ${day(d)} ${d.getFullYear()}`, plans: plans(), proof: 'need', why, by: D.addDays(d, WINDOW) }; people.push(p); $('af').reset(); $('whenbox').uiSet(''); ui.close('add'); draw(); ui.toast(`${n} is covered from ${day(d)}`, { action: 'Undo', onAction() { people = people.filter((x) => x !== p); draw(); } }); });
+/* proof and ending */
+const pick = (name) => { $('file').hidden = !name; $('dropbox').hidden = !!name; $('file-n').textContent = name || ''; $('file-e').hidden = true; };
+$('prove').addEventListener('ui:files', (e) => { const f = e.detail.files[0]; if (f) { pick(f.name); $('pv-go').focus(); } }); $('sample').onclick = () => { pick(`${open.n.replace(/ /g, '-').toLowerCase()}-certificate.jpg`); $('pv-go').focus(); }; $('file-x').onclick = () => { pick(''); $('sample').focus(); };
+$('pv-go').onclick = () => { if ($('file').hidden) { $('file-e').hidden = false; $('sample').focus(); return; } const was = open.proof; open.proof = 'check'; const p = open; ui.close('prove'); draw(); $('h').focus(); ui.toast('Sent for checking', { action: 'Undo', onAction() { p.proof = was; draw(); } }); };
+const less = () => { const v = $('lastbox').uiValue || '2026-12-31'; $('st-g').innerHTML = `<b>${m(cost(open))} less each pay</b><span class="quiet">From ${day(D.addDays(D.fromIso(v), 1))}. You can add ${esc(first(open))} again in December, or if the other cover ends.</span>`; }; $('lastbox').addEventListener('ui:change', less);
+$('st-go').onclick = () => { const v = $('lastbox').uiValue; if (!v) return $('last').focus(); open.until = D.fromIso(v); ui.close('stop'); draw(); $('h').focus(); };
+$('list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const [act, id] = Object.entries(b.dataset)[0]; open = people.find((p) => p.id === +id);
+  if (act === 'prove') { $('pv-t').textContent = `Proof for ${open.n}`; $('papers').innerHTML = PAPER[open.why].map((t, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="pp"${i ? '' : ' checked autofocus'}><span>${t}</span></label>`).join(''); pick(''); ui.open('prove', b); }
+  if (act === 'stop') { $('st-t').textContent = `End cover for ${open.n}?`; $('st-k').textContent = `Keep ${first(open)} covered`; less(); ui.open('stop', b); }
+  if (act === 'keep') { delete open.until; draw(); document.querySelector(`[data-stop="${id}"]`).focus(); } if (act === 'back') { open.proof = 'need'; draw(); document.querySelector(`[data-prove="${id}"]`).focus(); } });
+document.addEventListener('ui:state', () => start(ui.state));
+</script>
+</body>
+</html>

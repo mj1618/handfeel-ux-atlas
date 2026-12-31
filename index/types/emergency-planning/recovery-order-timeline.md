@@ -72,6 +72,6 @@ Headline first, then the ticks, then each bar at full width under its name.
 
 - [Business impact table](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-planning/business-impact-table.md): Rate how bad it is when each activity stands still for hours, days or weeks.
 - [Gantt chart with dependencies](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/bars-and-links.md) in Gantt charts, roadmaps and goals: Tasks as bars on a calendar, joined by lines. Move one and see what it does to the end date.
-- [Software catalogues and service maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues.md): See which software a company runs, who looks after each part, and what else fails when one part fails.
+- [Software catalogues and service maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues.md): See which software a company runs, what it is for, who looks after it, and what else fails when one part fails.
 - [Task dependencies](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/what-waits-for-what.md) in Task lists and task pages: A map of which task waits for which, and the one that holds up the most.
 - Alternative to [Recovery plan as a run sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-planning/recovery-run-sheet.md): The next step in large type with a name, a number and a time; all steps below.

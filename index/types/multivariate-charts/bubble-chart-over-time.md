@@ -76,5 +76,5 @@ Play and slider in one row, speed below it. Fewer numbers on the lower scale. A 
 ## Also consider
 
 - [Bubble chart with a trail behind one dot](https://mj1618.github.io/handfeel-ux-atlas/index/types/multivariate-charts/bubble-with-trail.md): The path of one store over all years stands still in the chart, the others are grey.
-- [Scatter plot with four groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/scatter-plot.md) in Heat maps, scatter plots, histograms and risk matrix: One dot per product, two numbers as its place, and a name for each corner.
+- [Scatter plot with four groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/scatter-plot.md) in Heat maps, scatter plots, histograms and radial bars: One dot per product, two numbers as its place, and a name for each corner.
 - [Time step selector](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/time-step-selector.md) in Chart controls: type, time step, breakdown and records: By hour, day, week or month; Automatic picks a step that fits the period.

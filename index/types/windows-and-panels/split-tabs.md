@@ -3,7 +3,7 @@
 
 Drag a tab to the side, or press Split, and two open items stand next to each other.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Comparing two records, or reading one thing while writing another, in an app with tabs or a list.
@@ -91,3 +91,4 @@ The two views stand one above the other, each with its tab row, and the line bet
 - [Closable document tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/open-documents.md) in Tabs: Each record you open gets a tab you can close, pin, move and reopen.
 - Alternative to [Saved layouts (workspaces)](https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels/saved-layouts.md): Tabs on top change the whole arrangement of panels: one for replying, one for packing.
 - Alternative to [App window with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps/tabbed-app-window.md) in Web apps without the browser around them: The list stays in the first tab; every record you open gets a tab of its own.
+- Alternative to [Linked panels by colour](https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels/panels-that-follow-each-other.md): Give panels the same colour and they show the same customer. Pick another in one, the others follow.

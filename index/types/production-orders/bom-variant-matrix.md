@@ -3,7 +3,7 @@
 
 Parts down, product versions across: every difference stands out in one grid.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A product in colours, sizes or models that share most parts.
@@ -75,3 +75,4 @@ The part column stays in place and the versions scroll sideways; the third colum
 - [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
 - [Variant matrix editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/options-make-a-grid.md) in Product and variant editors: Sizes across, colours down. Type one number in every version you selected.
 - [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- Alternative to [Blend trials side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/try-mixes-on-paper.md): Mixes in columns with shares from each tank: cost, values and litres follow; make the best one.

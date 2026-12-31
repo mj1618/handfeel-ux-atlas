@@ -3,7 +3,7 @@
   "name": "Prompt libraries and playgrounds",
   "section": "ai",
   "job": "Try, keep and share the prompts that work.",
-  "summary": "Save prompts with blanks, start them in a chat, on an item or in a page, test, compare, version and schedule them.",
+  "summary": "Save prompts with blanks, start them anywhere, test, compare, version, schedule, or run a whole file as a batch.",
   "usefulness": 43,
   "aka": [
     "prompt library",
@@ -43,7 +43,14 @@
     "prompt button in a page",
     "runnable prompt",
     "ask about this page",
-    "chat about this page"
+    "chat about this page",
+    "batch jobs",
+    "batch API",
+    "bulk prompts",
+    "batch processing",
+    "bulk generation",
+    "run a prompt on a spreadsheet",
+    "overnight job"
   ],
   "tags": [
     "ai",
@@ -113,6 +120,11 @@
       "if": "Many people open the same document with the same question",
       "use": "prompt-button-in-a-page",
       "because": "The author leaves the prompt in the page, and it already knows the page."
+    },
+    {
+      "if": "The same prompt has to run over thousands of rows and nobody waits for it",
+      "use": "thousands-of-requests-for-later",
+      "because": "A file goes in, a file comes out, at half the price, and failed rows can be run again by themselves."
     }
   ],
   "compare": {
@@ -212,6 +224,14 @@
         "No, but Try it",
         "Good, chat as a sheet",
         "Medium: block, chat, page access"
+      ],
+      "thousands-of-requests-for-later": [
+        "One prompt, thousands of rows",
+        "People with a long list",
+        "Upload a file, see the price",
+        "Only the failed rows",
+        "Fine to watch, poor to start",
+        "High"
       ]
     }
   },
@@ -231,7 +251,8 @@
     "A scheduled task sends or changes something by itself on its first run. Let people try it once",
     "Results that say nothing new every day. Offer “only when there is something”",
     "Saving a prompt puts it live at once. Keep saving and going live apart",
-    "A ready prompt in a page that does not show its words. Readers do not know what they are sending"
+    "A ready prompt in a page that does not show its words. Readers do not know what they are sending",
+    "Starting a file of 12,000 rows with a prompt nobody has tried. Test it on ten rows first."
   ],
   "usedIn": [
     "ai-assistant-pages",
@@ -251,7 +272,8 @@
     "record-pages",
     "experiments-rollouts",
     "releases",
-    "text-editors"
+    "text-editors",
+    "long-jobs"
   ],
   "sources": [
     {
@@ -389,6 +411,14 @@
       "url": "https://www.notion.com/help/buttons",
       "publisher": "Notion",
       "howUsed": "Buttons in a page that readers press, inserted with /. Used for prompt-button-in-a-page.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Batch processing",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "publisher": "Anthropic",
+      "howUsed": "Half the price, up to 100,000 requests, mostly within an hour and at most 24 hours, results kept 29 days, failed and expired requests not charged",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1602,6 +1632,109 @@
       "width": "full",
       "apps": [
         "content",
+        "any"
+      ]
+    },
+    {
+      "id": "thousands-of-requests-for-later",
+      "name": "Batch jobs: one prompt, a whole file",
+      "usefulness": 32,
+      "idea": "Upload a file, one request per row, at half the price. Results come back as a file within a day.",
+      "bestFor": "Product texts, sorting reviews, translating a catalogue: many rows, no hurry.",
+      "avoidWhen": "Somebody waits for the answer, or there are fewer than about 50 rows. Use a test table.",
+      "tradeoffs": {
+        "gains": [
+          "Half the price of asking one by one",
+          "Nobody has to keep a page open",
+          "Failed rows are named and can be run again"
+        ],
+        "costs": [
+          "The end time is a promise of “at the latest”",
+          "A mistake in the prompt is made thousands of times",
+          "Results come as a file and have to be put somewhere"
+        ]
+      },
+      "seenIn": [
+        "Claude Console",
+        "OpenAI Platform"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "List of jobs: name, when, number of rows, and the state in a word with a sign",
+          "The open job: how many worked, how many failed, what was charged",
+          "Reasons for the failed rows with a number each",
+          "Download results (filled button), failed rows, run them again",
+          "New job: prompt, file, which column fills which blank, both prices side by side, latest time"
+        ],
+        "flow": [
+          "Choose a prompt with blanks and drop a file",
+          "See that each blank has its column, and what it costs now and as a batch",
+          "Start. The job stands at the top of the list and counts",
+          "Close the page. An email comes when it is done, if wanted",
+          "Download the results, fix or run the failed rows again"
+        ],
+        "behaviour": [
+          "Start stays off until every blank has a column",
+          "Rows with an empty blank are left out and counted before the start",
+          "Failed rows and rows that were not reached cost nothing",
+          "“Run again” takes only the rows where a second try can help",
+          "Stop keeps what is done and lets the rest go on later",
+          "After 24 hours the job ends. What is done can be downloaded",
+          "Results stay for 29 days, and the page says until when"
+        ],
+        "states": [
+          "Finished, some rows failed",
+          "Running",
+          "New job",
+          "Wrong file: which columns are missing",
+          "Time ran out",
+          "No jobs yet"
+        ],
+        "keyboard": [
+          "Tab: New batch job, then the list, then the open job",
+          "Enter opens a job"
+        ],
+        "phone": "The list first; a job opens as its own page with a way back.",
+        "a11y": [
+          "State is a word, never only a colour",
+          "The number done is read out at the start and at the end, not all the time"
+        ],
+        "copy": [
+          "“At the latest tomorrow, 2:41 pm”, not “24 h SLA”",
+          "“49 failed”, then why, then what to do",
+          "The price on the button: “Start, $13.64”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A notice when it is done, with the number of failed rows"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "Drop a file on a folder, the results appear beside it"
+        }
+      ],
+      "alternatives": [
+        "prompt-test-table",
+        "scheduled-ai-tasks",
+        "ai-assistant-pages/batch-prompt-table",
+        "assistant-setup/batch-test"
+      ],
+      "states": [
+        "default",
+        "running",
+        "new-job",
+        "wrong-file",
+        "ran-out",
+        "empty"
+      ],
+      "height": 680,
+      "width": "full",
+      "apps": [
         "any"
       ]
     }

@@ -72,5 +72,5 @@ The list of shares goes below the chart. A finger drags sideways, up and down st
 ## Also consider
 
 - [Percentile curve](https://mj1618.github.io/handfeel-ux-atlas/index/types/distribution-charts/percentile-curve.md): Half, 75, 90 and 95 of 100 are marked on a smooth curve. Press one and read its time.
-- [Histogram](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/histogram.md) in Heat maps, scatter plots, histograms and risk matrix: Columns count how many values fall in each range, with the middle one marked.
-- [Cycle time chart (days each item took)](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/days-each-item-took.md) in Heat maps, scatter plots, histograms and risk matrix: Each finished item is a dot by its end day and the days it took, with a line that most stay under.
+- [Histogram](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/histogram.md) in Heat maps, scatter plots, histograms and radial bars: Columns count how many values fall in each range, with the middle one marked.
+- [Cycle time chart (days each item took)](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/days-each-item-took.md) in Heat maps, scatter plots, histograms and radial bars: Each finished item is a dot by its end day and the days it took, with a line that most stay under.

@@ -4,7 +4,7 @@
 Watch AI agents while they work, stop or steer them, and take back what went wrong.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: pause agent, stop agent, cancel run, resume agent, steer agent, agent run controls, computer use viewer, operator view, browser agent, agentic browsing, auto browse, take over browser, shared screen, shared vision, parallel agents, swarm view, agent lanes, sub-agents list, best of n, agent audit trail, reverse action, undo log of AI.
+9 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: pause agent, stop agent, cancel run, resume agent, steer agent, agent run controls, computer use viewer, operator view, browser agent, agentic browsing, auto browse, take over browser, shared screen, shared vision, parallel agents, swarm view, agent lanes, sub-agents list, best of n, agent audit trail, reverse action, undo log of AI, still there check, are you still there, presence check, dead man’s switch, vigilance control, watch mode, inactivity pause, auto-pause.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a main agent hands parts of a job to helpers: **Sub-agent tree** (`sub-agent-tree`). It shows who waits for whom, and one branch can be stopped alone.
 - If two to six agents do the same kind of work and speed matters: **Agent lanes side by side** (`agent-lanes`). Equal columns make it easy to see who is behind or stuck.
 - If there is no single right answer, such as a text, a picture or a layout: **Several tries, pick the best** (`pick-best-result`). Choosing from three finished results is easier than describing the right one.
+- If somebody has to stay near while it works, and may walk away: **Still there check** (`stops-unless-you-answer`). It pauses by itself when nobody answers, so no one has to remember to stop it.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Agent lanes side by side | 2 to 6 | Each one’s last lines | Buttons under each lane | Stop one, keep the others | Lanes stack, two lines each | Medium |
 | Several tries, pick the best | 2 to 4, same task | Finished results | Choose one | Take another, or make more | One below the other | Low, but costs several runs |
 | AI pointer in your own page | One | Your own page | Press anywhere | Put back, or type over it | Same page, bar at the bottom | Medium: it uses your own controls |
+| Still there check | One | A question with a countdown | Answer, here or by phone | It pauses, the rest waits | A message with two buttons | Low, medium with phone messages |
 
 ## Options
 
@@ -73,6 +75,11 @@ Three agents do the same task. You see the results side by side and keep one. Be
 The AI works on the page you have open, with a pointer of its own. Press anywhere and it stops. Best for: Filling in or changing 3 to 30 fields on a page that people already know. Avoid when: Hundreds of changes: do them at once and show agent-undo-log.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls/agent-pointer-in-your-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-controls/previews/agent-pointer-in-your-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-controls/previews/agent-pointer-in-your-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-controls/agent-pointer-in-your-page.html)
 
+### 9. Still there check (`stops-unless-you-answer`)
+
+A countdown asks if you still follow. Without an answer the work pauses by itself. Best for: Long runs that cost money or change records while a person is supposed to watch. Avoid when: The job is meant to run overnight, or can be put back completely. Then a report at the end is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls/stops-unless-you-answer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-controls/previews/stops-unless-you-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-controls/previews/stops-unless-you-answer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-controls/stops-unless-you-answer.html)
+
 ## Pitfalls
 
 - A stop button that only stops the picture while the work goes on somewhere else.
@@ -85,9 +92,11 @@ The AI works on the page you have open, with a pointer of its own. Press anywher
 - Offering undo for a sent email or a payment. Say that it cannot come back, and offer the next best thing.
 - A wall of moving logs with nothing on top. Say first how many work and who waits for you.
 - Moving the page under the hands of somebody who has just taken over.
+- Asking so often that people press yes without looking.
+- A run that goes on when the message to the phone did not arrive. No answer always means pause.
 
 ## Often used with it
 
-[AI product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md), [AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [App builders by prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md), [Agents at work](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md), [AI run traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces.md), [AI warnings and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md)
+[AI product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md), [AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [App builders by prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md), [Agents at work](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md), [AI run traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces.md), [AI warnings and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=agent-controls. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls.json

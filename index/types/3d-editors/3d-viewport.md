@@ -3,7 +3,7 @@
 
 Look at a scene from anywhere: with depth, flat, or through the camera. The cube brings you back.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The middle of any 3D tool: planning, printing, building, medicine, games.
@@ -82,5 +82,5 @@ One finger turns, two fingers slide and zoom. The bar is at the bottom within re
 - [Four views: top, front, side and 3D](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/four-views.md): Top, front and side without depth, beside the 3D view. Drag in one and see it in all.
 - [Camera view with frame and shots](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/camera-view.md): Look through the camera: choose lens and picture shape, aim, and keep each shot in a strip.
 - Alternative to [3D scene editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/3d-scene-editor.md): Add things, move them with arrows, set light and camera, and see the final picture in the corner.
+- Alternative to [Walk or fly with keys and mouse](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/walk-with-keys-and-mouse.md): W, A, S and D walk, the mouse looks around. Fly leaves the floor.
 - Alternative to [Viewport shading switch and overlays](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-view-modes/viewport-shading-switch.md) in 3D view modes: Four buttons draw the model as lines, clay, colours or lit. A menu adds grid, edges and sizes.
-- Alternative to [Perspective guides](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-aids/perspective-guides.md) in Drawing aids: Lines run to one, two or three vanishing points, and your strokes stick to them.

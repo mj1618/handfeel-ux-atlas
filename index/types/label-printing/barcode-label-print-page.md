@@ -3,7 +3,7 @@
 
 List the items, set how many of each, see the label, print them all at once.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and stores that label a delivery, or a shelf after new prices.
@@ -73,6 +73,7 @@ The label comes first, then its settings, then the list. The print button stays 
 - phone: Label on top, list below, print button at the thumb.
 - tablet: List and label side by side at the goods-in desk.
 - desktop: The system print dialog, only when there is no label printer.
+- Equivalent to [Cut list with least waste (cutting layout)](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/cut-list-with-least-waste.md) in Parts lists and production orders: Type sizes and pieces; see every sheet drawn with its parts, its cuts in order and the waste.
 
 ## Also consider
 
@@ -81,4 +82,3 @@ The label comes first, then its settings, then the list. The print button stays 
 - [Receive purchase order](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/what-arrived.md) in Stock and receiving: The order is the checklist: press All here, and type only what is missing or damaged.
 - Alternative to [Calibration due list](https://mj1618.github.io/handfeel-ux-atlas/index/types/temperature-and-calibration-logs/calibration-due-list.md) in Temperature, reading and calibration logs: All instruments by due date: do not use, due soon, later. Tick some to send away or print labels.
 - Alternative to [GHS label maker for containers](https://mj1618.github.io/handfeel-ux-atlas/index/types/chemicals-and-safety-sheets/chemical-container-label.md) in Chemicals: stock, labels and safety sheets: Pick the chemical and the label is ready: name, danger signs, warning, date and number.
-- Alternative to [Calibration record with label](https://mj1618.github.io/handfeel-ux-atlas/index/types/temperature-and-calibration-logs/calibration-record.md) in Temperature, reading and calibration logs: Type what it reads against a reference; the error, the result and the label appear by themselves.

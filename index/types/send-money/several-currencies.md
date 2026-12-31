@@ -75,3 +75,4 @@ The same rows, full width. The name wraps under the code. With the number keys o
 
 - [Currency converter: send, fee, rate, they get](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/currency-converter.md): Two linked amounts. Type in either; fee and rate stand between them.
 - [Number input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/number-input.md) in Number, money and slider fields: A plain box for typing a number, with a unit or prefix and a short hint.
+- Alternative to [Forward: fix an exchange rate for a later date](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders/currency-for-a-later-date.md) in Buy, sell and swap: trading orders: Tick the bills due later, get a rate that holds for 30 seconds, and fix it for that day.

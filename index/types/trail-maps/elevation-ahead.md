@@ -3,7 +3,7 @@
 
 You stand still on the profile, and the next 2.5 km slide towards you as you walk.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: On the way: walking, running, cycling.
@@ -81,3 +81,4 @@ The sentence on top, then the map edge to edge, then the profile. It can be read
 
 - [Elevation profile coloured by slope](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps/slope-coloured-profile.md): Steep parts are red on the profile and on the map, and every climb is in a list.
 - [Elevation profile under the map](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps/elevation-profile.md): The height along the trail. Slide along it, and a dot shows the same place on the map.
+- Alternative to [Backtrack compass (back the way you came)](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps/back-the-way-you-came.md): One arrow turns with you and points back along the path you walked, with the distance.

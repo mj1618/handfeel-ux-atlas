@@ -483,7 +483,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Consignment account `consignment` | screen | 18 | built | `second-hand-shop-stock` | 2 of 2 | Goods you sell for others and what you owe them |
 | Everything ready at the same time `cook-together-timeline` | screen | 18 | mapped |  | 0 of 3 | Counts back from the time to eat, so several dishes or a long dough finish together |
 | Trade-in at the counter `counter-buyback` | flow | 18 | built | `second-hand-shop-stock` | 2 of 2 | Take in used goods against a price |
-| Shop floor map `in-store-map` | component | 18 | mapped |  | 0 of 3 | Where in the shop a thing is |
+| Shop floor map `in-store-map` | component | 18 | built | `indoor-maps` | 1 of 4 | Where in the shop a thing is |
 | One-of-a-kind item record `jewellery-stock-record` | screen | 18 | built | `second-hand-shop-stock` | 2 of 2 | Stones, weight, papers and price of a single piece |
 | Parametric part search `parametric-part-search` | page | 18 | mapped |  | 0 of 3 | Narrow thousands of parts by many measured values, picked in lists side by side |
 | Price match request `price-match` | flow | 18 | mapped |  | 0 of 2 | Ask a shop to meet a lower price elsewhere |
@@ -493,7 +493,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Business or private seller notice `seller-trader-status` | component | 18 | mapped |  | 0 of 3 | Says if a seller is a firm or a private person, who they are and which rights follow |
 | Shelf plan and check `shelf-planogram` | screen | 18 | mapped |  | 0 of 3 | Where each product stands on a shelf, and if it does |
 | Tip settings `tipping-settings` | component | 18 | mapped |  | 0 of 2 | Decides whether buyers are asked for a tip, and which amounts are offered |
-| Trip emissions note `travel-footprint` | component | 18 | mapped |  | 0 of 3 | How much a flight or stay weighs on the climate |
+| Trip emissions note `travel-footprint` | component | 18 | built | `fare-choices` | 1 of 4 | How much a flight or stay weighs on the climate |
 | When bookings open `booking-opening-dates` | component | 17 | mapped |  | 0 of 2 | Tells from which day trips for a later season can be booked, and up to which date they can be now |
 | Buy or give points `buy-points` | flow | 17 | mapped |  | 0 of 3 | Pay money for missing points, or send points to somebody as a present |
 | Call a waiter `call-waiter` | element | 17 | mapped |  | 0 of 2 | Ask for help, water or the bill from the table |

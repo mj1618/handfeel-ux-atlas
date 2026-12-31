@@ -3,7 +3,7 @@
 
 A sound comes from the side you have to turn to and gets faster when you are near.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Blind and partly sighted walkers, runners, and anybody who keeps the phone in the pocket.

@@ -3,7 +3,7 @@
 
 One figure for how fast the budget goes right now, and which alarms it sets off.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reliability-reports.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reliability-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Whoever is on duty and has to decide: get up now, or fix it on Monday.

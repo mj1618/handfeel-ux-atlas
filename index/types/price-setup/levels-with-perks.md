@@ -3,7 +3,7 @@
 
 Monthly levels as cards, as fans will see them; tick perks from one list and limit the places.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Creators, clubs, museums and small teachers who sell two to five monthly levels to fans or members.
@@ -84,3 +84,4 @@ The level names stand in a row on top. One card shows at a time, and its form fo
 - [Plans and features grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup/plan-feature-grid.md): Plans are columns, features are rows; tick or type what each plan gets.
 - [Price form with a pricing model](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup/pricing-model-form.md): Choose how you charge; only the fields for that show, beside an example bill.
 - [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans or lengths, see the full price and choose or change one.
+- Alternative to [Pause billing for all members](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup/stop-charging-everybody.md): Stop every charge for one month, until a date or until you say so, with a message to all.

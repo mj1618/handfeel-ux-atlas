@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conditions before the loan is paid out</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); } [hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } p { text-wrap: pretty; }
+h1 { font-family: var(--font-display); font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); } .top b { font-size: var(--fs-16); letter-spacing: -.01em; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); } .lead { margin-top: 6px; color: var(--text-muted); }
+.big { font-family: var(--font-display); font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big small { font-size: var(--fs-14); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .foot { margin-top: var(--sp-10); }
+@media (max-width: 860px) { .top { padding: 0 var(--sp-4); } .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-12); } }
+@media (max-width: 640px) { h1 { font-size: 24px; line-height: 32px; } }
+/* ---- this option ---- */
+.wrap { max-width: 1000px; }
+.way { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: var(--sp-6) 0 0; padding: 0; list-style: none; } .way li { position: relative; padding: 22px 16px 0 0; } .way li::before { content: ""; position: absolute; top: 6px; left: 0; right: 0; height: 2px; background: var(--line-press); } .way li::after { content: ""; position: absolute; top: 0; left: 0; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--line-field); background: var(--surface); } .way .is-done::after { background: var(--text); border-color: var(--text); } .way .is-done::before { background: var(--text); } .way .is-now::after { border-color: var(--accent); border-width: 4px; } .way li:last-child::before { display: none; }
+.way b { display: block; font-size: var(--fs-16); line-height: 24px; } .way .is-late { color: var(--warn); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: var(--sp-6); padding: 14px 16px; border-radius: var(--r-md); background: var(--surface-2); } .bar p { flex: 1 1 260px; min-width: 0; }
+.sech { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-top: var(--sp-8); padding-bottom: 8px; border-bottom: 1px solid var(--line-press); }
+.papers { margin: 0; padding: 0; list-style: none; } .papers li { display: grid; grid-template-columns: minmax(0, 1fr) 150px 150px 104px; gap: 4px 16px; align-items: center; min-height: 68px; padding: 10px 0; box-sizing: border-box; border-bottom: 1px solid var(--line); } .papers small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .papers small.is-bad { color: var(--bad); } .papers .ui-status { white-space: normal; } .papers li > :last-child { justify-self: end; }
+.nm { display: block; min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; cursor: pointer; } .nm:hover { text-decoration: underline; } .filter { margin-top: var(--sp-6); }
+.paper { padding: 20px; } .paper dl { margin-top: 12px; }
+@media (max-width: 640px) { .way { grid-template-columns: minmax(0, 1fr); } .way li { padding: 0 0 16px 28px; } .way li::before { left: 6px; right: auto; top: 6px; bottom: -6px; width: 2px; height: auto; } .way li::after { top: 5px; } .papers li { grid-template-columns: minmax(0, 1fr) auto; padding: 14px 0; } .papers .t { grid-column: 1 / -1; } .papers .w { grid-column: 1; } .papers .s { grid-column: 1; } .papers li > :last-child { grid-column: 2; grid-row: 2 / span 2; align-self: end; } .bar .ui-btn { width: 100%; } .nm { min-height: 32px; } }
+</style>
+</head>
+<body>
+<header class="top"><b>Kerrigan Loans</b><span class="ui-small ui-muted">Loan L-20418</span></header>
+<main class="wrap">
+  <h1 id="h" tabindex="-1"></h1><p class="lead">Tomasz Wieczorek, approved with conditions on 23 December. $27,500 over 5 years.</p>
+  <ol class="way" id="way" aria-label="The way to the payout"></ol>
+  <div class="bar" id="bar"><p id="bar-t" aria-live="polite"></p><button class="ui-btn ui-btn--primary" id="go"></button></div>
+  <span class="ui-segment filter" role="group" aria-label="Who has to do it" id="who"><button type="button" aria-pressed="true" data-value="all">Everybody</button><button type="button" aria-pressed="false" data-value="him">Tomasz</button><button type="button" aria-pressed="false" data-value="other">Others</button><button type="button" aria-pressed="false" data-value="us">Us</button></span>
+  <div id="lists"></div>
+  <p class="ui-small ui-muted foot">Example data. The conditions are those of an invented lender.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="one" aria-labelledby="one-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p id="one-w"></p><article class="ui-paper paper" id="one-p"></article>
+    <div class="ui-field" id="why-f" hidden><label class="ui-label" for="why" id="why-l"></label><textarea class="ui-textarea" id="why" rows="3"></textarea><p class="ui-error" id="why-e" hidden><i data-ui-icon="alert sm"></i><span>Write one sentence</span></p></div></div>
+  <div class="ui-dialog__foot" id="one-f"></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, later = (f) => document.readyState === 'complete' ? f() : addEventListener('load', f, { once: true });
+const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], dm = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()]}`, long = (d) => `${WD[d.getDay()]} ${dm(d)}`, at = (s) => D.fromIso(s);
+const PEOPLE = { him: 'Tomasz', other: 'Brightwater Council', us: 'Malik Osei, us' };
+let P, step, moved, only, open, mode;
+/* st: need, asked, in, back, ok, skip */
+const start = (s) => { only = 'all'; moved = 0; step = 'papers';
+  P = [{ id: 'pay', g: 'sign', n: 'Payslip for December', w: 'Pay after tax of $5,400 or more', who: 'him', due: '2027-01-04', st: 'in', doc: [['Employer', 'Brightwater Council'], ['Month', 'December 2026'], ['Pay after tax', '$5,412.80'], ['Paid on', '22 December 2026']] },
+    { id: 'card', g: 'sign', n: 'Letter that the credit card is closed', w: 'Nothing owed, account closed', who: 'him', due: '2027-01-04', st: 'back', why: 'The letter still shows $90 owed' },
+    { id: 'quote', g: 'sign', n: 'Kitchen quote, signed by the builder', w: 'At least $27,500, with start date', who: 'him', due: '2027-01-04', st: 'need' },
+    { id: 'id', g: 'sign', n: 'Passport or ID card', w: 'Valid on the day of signing', who: 'him', due: '2027-01-04', st: 'ok', on: '24 Dec' },
+    { id: 'job', g: 'pay', n: 'Employer confirms the job', w: 'Not older than 10 days at payout', who: 'other', due: '2027-01-07', st: 'asked', on: '23 Dec' },
+    { id: 'ins', g: 'pay', n: 'Home insurance certificate', w: 'Covers the new kitchen', who: 'him', due: '2027-01-07', st: 'need' },
+    { id: 'acct', g: 'pay', n: 'Check the account for the payout', w: 'In his name, open for 3 months', who: 'us', due: '2027-01-07', st: 'need' }];
+  const ok = (...ids) => P.filter((p) => ids.includes(p.id)).forEach((p) => { p.st = 'ok'; p.on = '28 Dec'; });
+  if (s === 'ready-to-sign') ok('pay', 'card', 'quote'); if (['ready-to-pay', 'waiting-for-signature', 'paid-out'].includes(s)) { ok('pay', 'card', 'quote'); step = 'sent'; } if (s === 'ready-to-pay' || s === 'paid-out') { ok('job', 'ins', 'acct'); step = 'signed'; } if (s === 'paid-out') step = 'paid'; if (s === 'date-moves') { moved = 7; ok('pay', 'card'); P[2].late = true; } draw();
+  if (s === 'check-a-paper') later(() => show('pay', document.querySelector('[data-c=pay]'))); };
+const left = (g) => P.filter((p) => p.g === g && !['ok', 'skip'].includes(p.st)).length, sign = () => D.addDays(at('2027-01-05'), moved), payout = () => D.addDays(at('2027-01-08'), moved), due = (p) => D.addDays(at(p.due), p.late || moved ? moved : 0);
+const n = (x, one = 'paper', many = 'papers') => `${x} ${x === 1 ? one : many}`;
+const stat = (p) => ({ need: '<span class="ui-status">Missing</span>', asked: `<span class="ui-status ui-status--part">Asked ${p.on}</span>`, in: '<span class="ui-status ui-status--part ui-status--info">Came in, not checked</span>', back: '<span class="ui-status ui-status--bad">Sent back</span>', ok: `<span class="ui-status ui-status--done">Accepted ${p.on}</span>`, skip: '<span class="ui-status ui-status--done">Not needed</span>' })[p.st];
+const act = (p) => ['ok', 'skip'].includes(p.st) ? '<span></span>' : p.st === 'in' || p.who === 'us' ? `<button class="ui-btn ui-btn--sm" data-c="${p.id}" aria-label="Check: ${p.n}">Check</button>` : p.told ? '<button class="ui-btn ui-btn--sm ui-btn--done" aria-disabled="true"><i data-ui-icon="check sm"></i>Reminded</button>' : `<button class="ui-btn ui-btn--sm" data-r="${p.id}" aria-label="Remind ${PEOPLE[p.who]}: ${p.n}">Remind</button>`;
+const list = (g, t, by) => { const l = P.filter((p) => p.g === g && (only === 'all' || p.who === only)); return `<section aria-labelledby="g-${g}"><div class="sech"><h2 id="g-${g}">${t}</h2><span class="ui-small ui-muted">${left(g) ? `${n(left(g))} open, by ${long(by)}` : 'All here'}</span></div><ul class="papers">${l.map((p) => `<li><span class="t"><button class="nm" data-c="${p.id}">${p.n}</button><small class="${p.st === 'back' ? 'is-bad' : ''}">${p.st === 'back' || p.st === 'skip' ? esc(p.why) : p.w}</small></span><span class="w">${PEOPLE[p.who]}</span><span class="s">${stat(p)}</span>${act(p)}</li>`).join('') || '<li><span class="t ui-muted">Nothing here for them.</span></li>'}</ul></section>`; };
+function draw() {
+  const a = left('sign'), b = left('pay'), paid = step === 'paid', signed = step === 'signed' || paid;
+  $('h').textContent = paid ? 'Paid out today' : a + b ? `${n(a + b)} before the payout` : signed ? 'Everything is here' : 'All papers are here';
+  $('way').innerHTML = [['Approved', '23 December', 'is-done'], [signed ? 'Signed' : 'Signing', signed ? '28 December' : `${long(sign())}${a ? `, ${n(a)} open` : ''}`, signed ? 'is-done' : 'is-now'], ['Payout', paid ? '28 December' : `${long(payout())}${b ? `, ${n(b)} open` : ''}`, paid ? 'is-done' : signed ? 'is-now' : '']].map(([t, d, c]) => `<li class="${c}"${c === 'is-now' ? ' aria-current="step"' : ''}><b>${t}</b><span class="${moved && c !== 'is-done' ? 'is-late' : 'ui-muted'}">${d}</span></li>`).join('');
+  const him = P.filter((p) => p.g === 'sign' && p.who === 'him' && ['need', 'back'].includes(p.st)).length, chk = P.filter((p) => p.st === 'in').length;
+  $('bar-t').innerHTML = paid ? '$27,500.00 is on its way to the account ending 4471.' : signed ? (b ? `Signed. ${n(b, 'paper still holds', 'papers still hold')} the payout.` : 'Signed, and nothing holds the payout.') : step === 'sent' ? 'The contract is with Tomasz. He can sign until 12 January.' : moved ? `<b>The dates moved by a week.</b> The kitchen quote was due and did not come. Tomasz was told.` : a ? `<b>${[chk && `${n(chk)} to check`, him && `${him} to come from Tomasz`].filter(Boolean).join(', ')}.</b> If they are not in by ${long(D.addDays(sign(), -1))}, signing and payout move.` : 'All papers for signing are accepted. The contract can go out.';
+  const g = $('go'); g.hidden = paid; g.textContent = signed ? 'Pay out $27,500' : step === 'sent' ? 'He signed on paper' : 'Send contract to sign'; g.disabled = signed ? !!b : step !== 'sent' && !!a; g.classList.toggle('ui-btn--primary', step !== 'sent');
+  $('lists').innerHTML = list('sign', 'Before signing', D.addDays(sign(), -1)) + list('pay', 'Before the payout', D.addDays(payout(), -1));
+}
+$('who').addEventListener('ui:change', (e) => { only = e.detail.value; draw(); });
+$('go').onclick = () => { const was = step; step = step === 'papers' ? 'sent' : step === 'sent' ? 'signed' : 'paid'; draw(); $('h').focus(); if (step !== 'signed') ui.toast(step === 'sent' ? 'Contract sent to Tomasz' : 'Payout started', { kind: 'good', action: 'Undo', onAction() { step = was; draw(); } }); };
+function show(id, by) { open = P.find((p) => p.id === id); mode = ''; $('one-t').textContent = open.n; $('one-w').innerHTML = `Asked for: ${open.w}. ${['ok', 'skip'].includes(open.st) ? '' : `By ${long(due(open))}, from ${PEOPLE[open.who]}.`}`; $('one-p').hidden = !open.doc; $('one-p').innerHTML = open.doc ? `<b>${open.n}</b><dl class="ui-dl">${open.doc.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : ''; $('why').value = ''; foot(); ui.open('one', by); }
+function foot() { const done = ['ok', 'skip'].includes(open.st), has = open.st === 'in' || open.who === 'us'; $('why-f').hidden = !mode; $('why-e').hidden = true; $('why-l').textContent = mode === 'skip' ? 'Why it is not needed (goes into the file)' : `What is wrong (${PEOPLE[open.who]} reads this)`;
+  $('one-f').innerHTML = mode ? `<button class="ui-btn" data-m="">Back</button><button class="ui-btn ui-btn--primary" data-do="${mode}">${mode === 'skip' ? 'Do without it' : 'Send back'}</button>` : done ? '<button class="ui-btn" data-do="open">Open it again</button>' : `<button class="ui-btn ui-btn--ghost is-start" data-m="skip">Do without it</button>${has ? `${open.who === 'us' ? '' : '<button class="ui-btn" data-m="back">Send back</button>'}<button class="ui-btn ui-btn--primary" data-do="ok">${open.who === 'us' ? 'It is right' : 'Accept'}</button>` : '<button class="ui-btn" data-ui-close>Close</button>'}`; }
+$('one-f').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if ('m' in b.dataset) { mode = b.dataset.m; foot(); ui.settle($('one-f')); mode ? $('why').focus() : $('one-f').querySelector('button').focus(); return; } const d = b.dataset.do; if (!d) return;
+  if (mode && !$('why').value.trim()) { $('why-e').hidden = false; $('why').focus(); return; } const p = open, was = { ...p }; p.st = d === 'open' ? (p.doc ? 'in' : 'need') : d; if (mode) p.why = $('why').value.trim(); p.on = '28 Dec'; ui.close('one'); draw(); document.querySelector(`.nm[data-c="${p.id}"]`)?.focus();
+  ui.toast({ ok: `${p.n}: accepted`, back: 'Sent back to Tomasz', skip: 'Not needed any more', open: 'Open again' }[d], { action: 'Undo', onAction() { Object.assign(p, was); draw(); } }); });
+$('lists').addEventListener('click', (e) => { const c = e.target.closest('[data-c]'), r = e.target.closest('[data-r]'); if (c) show(c.dataset.c, c); if (r) { const p = P.find((x) => x.id === r.dataset.r); p.told = true; draw(); document.querySelector(`.nm[data-c="${p.id}"]`).focus(); ui.toast(`${PEOPLE[p.who]} was reminded by email`, { action: 'Undo', onAction() { p.told = false; draw(); } }); } });
+document.addEventListener('ui:state', () => start(ui.state));
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Names, places, dates and amounts are coloured in the text. The key above filters them.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Messages, contracts, applications and notes from which facts are taken.

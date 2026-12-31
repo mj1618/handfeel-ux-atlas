@@ -76,5 +76,5 @@ The chart lies on its side: groups are rows with their height as size, names at 
 
 - [Grouped and stacked columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/parts-of-several-totals.md) in Bar and share charts: One column per total, split into the same few parts, stacked or side by side.
 - [Treemap with drill-down](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/blocks-you-enter.md) in Bar and share charts: Larger share, larger block. Press a block to see what is inside it.
-- [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md): See when it is busy, how values are spread, and which things do not fit the rest.
+- [Heat maps, scatter plots, histograms and radial bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md): See when it is busy, how values are spread, and which things do not fit the rest.
 - Alternative to [Variable width bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/proportional-area-charts/variable-width-bar-chart.md): Bars as high as the rate and as wide as the amount, so the area is the result.

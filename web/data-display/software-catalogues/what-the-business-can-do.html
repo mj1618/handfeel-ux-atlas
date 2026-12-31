@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business capability map</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .ui-page { margin-inline: auto; } .ui-page h1 { overflow-wrap: anywhere; } :is(h1, h2)[tabindex="-1"]:focus { outline: none; } .ui-toolbar .ui-select { max-width: 100%; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; } .map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .area { min-width: 0; padding: 12px; border-radius: var(--r-lg); background: color-mix(in oklab, var(--text) 5%, var(--surface)); } .area h2 { margin: 0 0 10px; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .area ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .cap { --f: var(--surface); --l: var(--line-press); display: grid; align-content: space-between; gap: 6px; width: 100%; height: 100%; min-height: 76px; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--l); border-radius: var(--r-md); background: var(--f); color: var(--text); font: 500 var(--fs-13)/18px var(--font-ui); text-align: left; cursor: pointer; overflow-wrap: anywhere; hyphens: auto; }
+  .cap small { font-size: 12px; line-height: 16px; font-weight: 400; } .is-ok { --f: color-mix(in oklab, var(--good) 13%, var(--surface)); --l: color-mix(in oklab, var(--good) 45%, var(--surface)); } .is-old { --f: color-mix(in oklab, var(--warn) 17%, var(--surface)); --l: color-mix(in oklab, var(--warn) 60%, var(--surface)); } .is-end { --f: color-mix(in oklab, var(--bad) 15%, var(--surface)); --l: var(--bad); } .is-gap { --f: repeating-linear-gradient(135deg, var(--surface) 0 7px, color-mix(in oklab, var(--text) 11%, var(--surface)) 7px 8px); --l: var(--text); border-style: dashed; }
+  .cap:hover { box-shadow: 0 0 0 1px var(--l); } .cap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .cap[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--accent); border-color: var(--accent); } .cap b { font-weight: var(--fw-strong); } .is-some .cap:not(.is-hit) { --f: var(--surface); --l: var(--line); color: var(--text-muted); border-style: solid; }
+  .side { position: sticky; top: 24px; } .side h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .side h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; } .side p { margin: 0; } .side .ui-list__row { width: 100%; text-align: left; } .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; } .side .ui-dl { margin: 0; }
+  .key { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); } .key li { display: flex; align-items: center; gap: 10px; } .key i { flex: none; width: 24px; height: 16px; box-sizing: border-box; border-radius: 3px; border: 1px solid var(--l); background: var(--f); } .key .is-gap { border-style: dashed; } .key span { margin-left: auto; }
+  @media (max-width: 1100px) { .map { grid-template-columns: repeat(2, minmax(0, 1fr)); } .split { grid-template-columns: minmax(0, 1fr) 260px; gap: 24px; } }
+  @media (max-width: 859px) { .split { grid-template-columns: minmax(0, 1fr); gap: 20px; } .side { position: static; } html:not(.has-one) .side { order: -1; } .key { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; } .side h2.k { display: none; } .ui-toolbar .ui-segment { width: 100%; } .ui-toolbar .ui-segment button { flex: 1; }
+    .has-one .side { position: fixed; z-index: 5; inset: auto 0 0; max-height: 60vh; overflow: auto; box-sizing: border-box; padding: 16px 16px 20px; background: var(--surface-float); border-top: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 16px 16px 0 0; } .has-one .ui-page { padding-bottom: 62vh; } .cap { scroll-margin-top: 60px; } }
+  @media (max-width: 620px) { .map { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">What the shop must be able to do</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-toolbar"><span class="ui-segment" role="group" aria-label="Show" id="show"><button data-value="all" aria-pressed="true">All</button><button data-value="two" aria-pressed="false">Two systems</button><button data-value="none" aria-pressed="false">No system</button></span><span class="ui-select"><select id="sys" aria-label="Mark what a system carries"></select></span></div>
+  <div class="split"><div class="map" id="map"></div><aside class="side ui-stack" id="side" aria-live="polite"></aside></div>
+</main>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)], esc = ui.escape, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+/* the software of the same online shop as in the other options: id | name | state (0 good, 1 getting old, 2 must be replaced) | why | team */
+const SYS = Object.fromEntries(`web|Online shop|0||Storefront
+app|Phone app|0||Storefront
+search|Product search|0||Storefront
+reviews|Reviews|1|No team looks after it|
+checkout|Checkout|0||Storefront
+payments|Payments|1|Fails under load in the last weeks|Payments
+discounts|Discounts|0||Storefront
+orders|Orders|0||Orders and delivery
+stock|Stock|0||Orders and delivery
+delivery|Delivery|0||Orders and delivery
+messages|Emails and texts|0||Customer accounts
+invoices|Invoices and credit notes for business customers|0||Payments
+accounts|Accounts|0||Customer accounts
+help|Help centre|0||Customer accounts
+desk|Old help desk|2|The maker stops on 30 June 2027|Customer accounts
+sheet|Stock spreadsheet|1|Copied by hand every Monday|Orders and delivery
+books|Accounting package|0||Finance
+till|Till in the showroom|1|Its own customer list|Storefront
+buying|Purchase database|2|Nobody left who can change it|Orders and delivery
+news|Newsletter tool|0||Marketing`.split('\n').map((l) => { const [id, name, bad, why, team] = l.split('|'); return [id, { id, name, bad: +bad, why, team }]; }));
+/* what the business must be able to do, whatever software it has: area > name | who answers for it | systems */
+const AREAS = `Win customers
+Show products|Imogen Kerr|web app
+Find products|Imogen Kerr|search
+Collect reviews|Imogen Kerr|reviews
+Send newsletters|Rosa Lindholm|news messages
+Know which adverts work|Rosa Lindholm|
+Sell
+Take orders online|Imogen Kerr|checkout
+Sell in the showroom|Imogen Kerr|till
+Set prices and offers|Imogen Kerr|discounts till
+Quote for large orders|Priya Raghunathan|
+Get paid
+Take card payments|Priya Raghunathan|payments
+Send invoices|Priya Raghunathan|invoices books
+Give refunds|Priya Raghunathan|payments
+Chase late payers|Priya Raghunathan|books
+Deliver
+Keep track of orders|Malik Osei|orders
+Pack and send|Malik Osei|delivery
+Tell people where it is|Malik Osei|delivery messages
+Take returns|Malik Osei|orders
+Buy and store
+Order from suppliers|Malik Osei|buying
+Count the stock|Malik Osei|stock sheet
+Plan what to buy|Malik Osei|sheet
+Check quality|Malik Osei|
+Look after people
+Answer questions|Rosa Lindholm|help desk
+Know the customer|Rosa Lindholm|accounts till
+Handle complaints|Rosa Lindholm|desk
+Protect personal data|Rosa Lindholm|accounts`.split('\n').reduce((all, l) => { const [name, who, sys] = l.split('|'); if (who === undefined) all.push({ name, caps: [] }); else all.at(-1).caps.push({ id: name.toLowerCase().replace(/\W+/g, '-'), name, who, area: all.at(-1).name, sys: sys.split(' ').filter(Boolean).map((s) => SYS[s]) }); return all; }, []);
+/* one of two systems is meant to stay beside the other: that is no double */
+const MEANT = { 'show-products': 'One is for browsers, one for phones. That is on purpose.', 'tell-people-where-it-is': 'Delivery knows the place, Emails and texts sends it. That is on purpose.' };
+const CAPS = AREAS.flatMap((a) => a.caps), STATE = [['is-ok', 'Works well'], ['is-old', 'Getting old'], ['is-end', 'Must be replaced'], ['is-gap', 'No system']];
+const state = (c) => (c.sys.length ? Math.max(...c.sys.map((s) => s.bad)) : 3), double = (c) => c.sys.length > 1 && !MEANT[c.id];
+let me = '', show = 'all', sys = '';
+const hit = (c) => (sys ? c.sys.some((s) => s.id === sys) : show === 'two' ? double(c) : show === 'none' ? !c.sys.length : true);
+function draw() {
+  const some = sys || show !== 'all', n = CAPS.filter(hit).length; $('#lead').textContent = sys ? `${SYS[sys].name} carries ${plural(n, 'thing')} the business does.` : show === 'two' ? `${n} are done by two systems that do the same. One of each could go.` : show === 'none' ? `${n} have no system. Somebody does them by hand, or nobody does.` : `${CAPS.length} abilities. ${CAPS.filter((c) => state(c) === 2).length} rest on software that must be replaced, ${CAPS.filter((c) => !c.sys.length).length} have none.`;
+  $('#map').className = `map${some ? ' is-some' : ''}`; document.documentElement.classList.toggle('has-one', !!me);
+  $('#map').innerHTML = AREAS.map((a, i) => `<section class="area" aria-labelledby="a${i}"><h2 id="a${i}">${a.name}</h2><ul>${a.caps.map((c) => { const st = state(c); return `<li><button class="cap ${STATE[st][0]} ${hit(c) ? 'is-hit' : ''}" data-id="${c.id}" aria-pressed="${me === c.id}"><span>${c.name}</span><small>${st === 3 ? '<b>No system</b>' : `${st ? `${STATE[st][1]}` : ''}${st && double(c) ? ', ' : ''}${double(c) ? `<b>${st ? 'two' : 'Two'} systems</b>` : ''}` || '<span class="ui-sr">Works well</span>'}</small></button></li>`; }).join('')}</ul></section>`).join(''); side();
+}
+function side() {
+  const c = CAPS.find((x) => x.id === me); if (!c) { $('#side').innerHTML = `<h2 class="k">State of the software</h2><ul class="key">${STATE.map(([cls, t], i) => `<li><i class="${cls}"></i>${t}<span class="ui-num ui-muted">${CAPS.filter((x) => state(x) === i).length}</span></li>`).join('')}</ul>`; return; }
+  const n = c.sys.length, say = !n ? 'No software does this. Today it is done by hand, or not at all.' : MEANT[c.id] || (n > 1 ? `${n} systems do the same. Keep one and move the rest over.` : c.sys[0].bad ? 'One system, and it is the weak point.' : 'One system, and it works well.');
+  $('#side').innerHTML = `<div class="head"><div><p class="ui-small ui-muted">${c.area}</p><h2>${c.name}</h2></div><button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close">${ui.icon('x')}</button></div><p>${say}</p>${n ? `<div><h3>${n > 1 ? 'Systems that do it' : 'System that does it'}</h3><ul class="ui-list ui-list--flush">${[...c.sys].sort((a, b) => b.bad - a.bad).map((s) => `<li><button class="ui-list__row" data-sys="${s.id}"><span class="ui-two ui-two--wrap ui-list__main"><span>${esc(s.name)}</span><small>${s.why || `Looked after by ${s.team}`}</small></span>${s.bad ? `<span class="ui-badge ui-badge--${s.bad > 1 ? 'bad' : 'warn'}">${s.bad > 1 ? 'Replace' : 'Old'}</span>` : ''}</button></li>`).join('')}</ul></div>` : ''}<dl class="ui-dl"><dt>Answers for it</dt><dd>${c.who}</dd></dl>${n ? '' : '<button class="ui-btn" id="find">Start looking for one</button>'}`;
+}
+const pick = (id) => { me = me === id ? '' : id; draw(); ($(`.cap[data-id="${id}"]`) || $('#h')).focus({ preventScroll: true }); if (innerWidth < 860 && me) $(`.cap[data-id="${id}"]`).scrollIntoView({ block: 'start' }); };
+const mark = (id) => { sys = id; $('#sys').value = id; show = 'all'; $$('#show button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'all')); if (me && innerWidth < 860) me = ''; draw(); };
+document.addEventListener('click', (e) => { const b = e.target.closest('.cap'), s = e.target.closest('[data-sys]'); if (b) pick(b.dataset.id); else if (s) { mark(s.dataset.sys); $('#sys').focus({ preventScroll: true }); ui.say($('#lead').textContent); } else if (e.target.closest('#shut')) pick(me); else if (e.target.closest('#find')) ui.toast('Written on the list of what to buy next year', { kind: 'good' }); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (me) return pick(me); if (sys || show !== 'all') return mark(''); } const b = e.target.closest?.('.cap'), k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!b || !k) return; e.preventDefault(); const mid = (x) => { const r = x.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, a = mid(b); let best = null, s = 1e9; for (const x of $$('.cap')) { const m = mid(x), dx = m[0] - a[0], dy = m[1] - a[1], f = dx * k[0] + dy * k[1], o = Math.abs(dx * k[1]) + Math.abs(dy * k[0]); if (f > 8 && f + o * 3 < s) { s = f + o * 3; best = x; } } best?.focus(); });
+$('#show').addEventListener('ui:change', (e) => { show = e.detail.value; sys = ''; $('#sys').value = ''; if (me && !hit(CAPS.find((c) => c.id === me))) me = ''; draw(); });
+$('#sys').innerHTML = '<option value="">Mark a system</option>' + Object.values(SYS).sort((a, b) => a.name.localeCompare(b.name)).map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join(''); $('#sys').onchange = (e) => { me = ''; mark(e.target.value); };
+document.addEventListener('ui:state', () => { const k = ui.state; me = { 'one-chosen': 'count-the-stock', 'nothing-behind-it': 'quote-for-large-orders' }[k] || ''; sys = k === 'one-system' ? 'till' : ''; show = k === 'two-systems' ? 'two' : k === 'no-system' ? 'none' : 'all'; $('#sys').value = sys; $$('#show button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === show)); draw(); if (me && innerWidth < 860) $(`.cap[data-id="${me}"]`).scrollIntoView({ block: 'start' }); }); draw();
+</script>
+</body>
+</html>

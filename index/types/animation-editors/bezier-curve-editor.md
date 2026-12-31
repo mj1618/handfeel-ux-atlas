@@ -3,7 +3,7 @@
 
 Pull two handles to shape how a movement starts and ends, and copy the four numbers.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Design systems and front-end tools that need one exact curve.
@@ -74,4 +74,5 @@ Curve on top at just under half the height, then the track and the fields.
 - [Easing presets](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors/easing-presets.md): Eight curves side by side, each with a dot that runs at the same time. Press the one that feels right.
 - [Graph editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors/graph-editor.md): A value is drawn as a line over time. Pull points and handles; steeper means faster.
 - [Curve editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/curve-with-points.md) in Fields for design values: Pull points on a line and watch light, colour or speed change with it.
+- Alternative to [Spring by feel](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors/spring-by-feel.md): Two sliders, stiffness and bounce. Pull the thing, let go and feel it.
 - Alternative to [Timing chart for in-betweens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hand-drawn-animation/timing-chart.md) in Hand-drawn animation: Two finished drawings and a line with marks between them. Slide a mark, and the guide to trace moves.

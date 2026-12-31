@@ -3,7 +3,7 @@
 
 Add things, move them with arrows, set light and camera, and see the final picture in the corner.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Room planners, product scenes, simple game levels and pictures made from 3D models.
@@ -83,5 +83,5 @@ The scene is above and stays in view, the values are below. The list becomes a s
 - [3D model viewer](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/3d-model-viewer.md) in 3D models and floor plans: Drag the model to turn it, zoom in, or jump to front, side and top.
 - [Selection box with handles](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/selection-box-with-handles.md) in Design editor tools: A box around the chosen thing: drag a corner to size it, the round grip to turn it.
 - Alternative to [Scene tree with eye and lock](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/scene-tree.md): Everything in the scene as a tree. Hide, lock, rename, group, and find by name.
+- Alternative to [Lamps with kind, power and cone](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/lamp-kinds-and-cone.md): Each lamp has a kind, a power, a colour and a cone, and is aimed in the scene.
 - Alternative to [Push and pull a face (extrude)](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling/push-pull.md) in 3D modelling tools: Click a face and drag its arrow. Out adds material, in cuts it away.
-- Alternative to [Game engine editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors/game-engine-editor.md) in Level and game editors: Scene list, files, settings and messages stand round one view that you can play in.

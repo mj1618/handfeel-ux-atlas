@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who is on screen when you pause</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pl { --night: oklch(0.19 0.012 265); --day: oklch(0.98 0.003 265); --lit: oklch(0.78 0.13 75); position: relative; container: pl / inline-size; border-radius: var(--r-lg); overflow: hidden; background: var(--night); color: var(--day); color-scheme: dark; outline: none; }
+  .pl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pl:fullscreen { border-radius: 0; display: grid; align-content: center; }
+  .pl.is-wide { position: fixed; inset: 0; z-index: 50; border-radius: 0; display: grid; align-content: center; }
+  .pl-pic { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+  .pl-pic > svg, .still svg { display: block; width: 100%; height: 100%; }
+  .fm text { font-family: var(--font-ui); }
+  .pl-b { flex: none; display: inline-grid; place-items: center; min-width: 40px; height: 40px; padding: 0 8px; border: 0; border-radius: var(--r-md); background: transparent; color: var(--day); font: 600 13px/1 var(--font-ui); font-variant-numeric: tabular-nums; cursor: pointer; }
+  @media (hover: hover) { .pl-b:hover { background: color-mix(in oklab, var(--day) 18%, transparent); } }
+  .pl-b:focus-visible, .pl-big:focus-visible { outline: 2px solid var(--day); outline-offset: -3px; }
+  .pl-b svg text { font: 700 7px var(--font-ui); fill: currentColor; stroke: none; }
+  .pl-b[aria-pressed="true"]::after { content: ""; width: 18px; height: 2px; margin-top: -8px; border-radius: 1px; background: var(--lit); }
+  .pl-big { display: grid; place-items: center; width: 76px; height: 76px; padding: 0; border: 0; border-radius: 50%; background: var(--night); color: var(--day); cursor: pointer; }
+  .pl-big svg { width: 32px; height: 32px; }
+  .pl .solid svg { fill: currentColor; }
+  .pl-seek { --at: 0%; --got: 0%; appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 24px; margin: 0; background: transparent; cursor: pointer; }
+  .pl-seek::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--lit) var(--at), color-mix(in oklab, var(--day) 55%, transparent) var(--at) var(--got), color-mix(in oklab, var(--day) 28%, transparent) var(--got)); }
+  .pl-seek::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--lit) var(--at), color-mix(in oklab, var(--day) 55%, transparent) var(--at) var(--got), color-mix(in oklab, var(--day) 28%, transparent) var(--got)); }
+  .pl-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; border: 0; background: var(--day); }
+  .pl-seek::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; border: 0; background: var(--day); }
+  .pl-seek:focus-visible { outline: 2px solid var(--day); outline-offset: 0; border-radius: 4px; }
+  .pl-time { flex: none; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pl-tip { position: absolute; z-index: 3; bottom: 100%; width: 168px; margin-bottom: 6px; padding: 4px 4px 6px; border-radius: var(--r-md); background: var(--night); box-shadow: 0 0 0 1px color-mix(in oklab, var(--day) 30%, var(--night)); font-size: 12px; line-height: 16px; text-align: center; pointer-events: none; }
+  .pl-tip .still { aspect-ratio: 16 / 9; margin-bottom: 4px; border-radius: 4px; overflow: hidden; }
+  .pl-cap { position: absolute; left: 0; right: 0; bottom: 5%; padding: 0 16px; text-align: center; font-size: clamp(14px, 2.4cqi, 26px); line-height: 1.35; pointer-events: none; transition: translate var(--dur-2); }
+  .pl-cap span { padding: 2px 8px; background: oklch(0.12 0 0 / .85); color: oklch(0.98 0 0); -webkit-box-decoration-break: clone; box-decoration-break: clone; text-wrap: balance; }
+  @media (max-width: 639px) { .pl-b { min-width: 44px; height: 44px; } }
+  body { padding: 24px; } main { max-width: 960px; margin: 0 auto; }
+  .pl-ctl { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 48px 12px 8px; background: linear-gradient(to top, color-mix(in oklab, var(--night) 96%, transparent) 55%, transparent); transition: opacity var(--dur-3); }
+  .pl-row { display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .pl-row .pl-time { padding: 0 6px; }
+  .pl-line { position: relative; flex: 1; min-width: 40px; }
+  .pl-vol { width: 76px; flex: none; }
+  .pl-over { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 16px 16px 64px; text-align: center; pointer-events: none; }
+  .pl-over > * { pointer-events: auto; }
+  .pl-over.is-dim { background: color-mix(in oklab, var(--night) 88%, transparent); }
+  .pl-over p { margin: 0; max-width: 40ch; } .pl-over .pl-b { border: 1px solid color-mix(in oklab, var(--day) 50%, transparent); padding: 0 16px; gap: 8px; grid-auto-flow: column; }
+  .pl-wait { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--night); } .pl-over .ui-spinner { width: 36px; height: 36px; color: var(--day); }
+  .pl-note { position: absolute; z-index: 1; left: 50%; top: 14%; translate: -50% 0; padding: 6px 14px; border-radius: 99px; background: var(--night); font: 600 15px/20px var(--font-ui); pointer-events: none; }
+  .pl .pl-cap { z-index: 1; bottom: calc(var(--ctl, 64px) + 8px); }
+  .pl.is-idle .pl-ctl { opacity: 0; } .pl.is-idle { cursor: none; } .pl.is-idle .pl-cap { bottom: 5%; }
+  .pl > .ui-menu { color: var(--text); color-scheme: normal; }
+  .pl-under { margin: 12px 0 0; }
+  @media (max-width: 639px) { body { padding: 16px; } .pl-ctl { padding: 32px 4px 2px; } .pl-over { padding-bottom: 48px; } }
+  @container pl (max-width: 560px) { .pl-vol, .pl [data-p="sound"], .pl [data-p="left"] { display: none; } }
+  .who { position: absolute; z-index: 3; left: 0; top: 0; bottom: 60px; width: 38%; min-width: 300px; box-sizing: border-box; padding: 20px 16px 8px 20px; overflow: auto; background: linear-gradient(to right, color-mix(in oklab, var(--night) 96%, transparent) 82%, transparent); display: flex; flex-direction: column; gap: 4px; }
+  .who[hidden] { display: none; } .who h2 { margin: 0; font-size: 16px; line-height: 24px; flex: 1; min-width: 0; } .who__h { display: flex; align-items: center; gap: 4px; margin: 0 0 6px; min-height: 40px; } .who__h .pl-b:first-child { margin-left: -10px; }
+  .row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; margin-left: -8px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } @media (hover: hover) { .row:hover { background: color-mix(in oklab, var(--day) 14%, transparent); } } .row:focus-visible, .at:focus-visible, .who .pl-b:focus-visible { outline: 2px solid var(--day); outline-offset: -2px; }
+  .face { flex: none; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; background: oklch(0.86 0.03 85); display: grid; place-items: center; } .face svg { width: 100%; height: 100%; } .face--song { border-radius: var(--r-md); background: var(--lit); color: var(--night); } .face--song svg { width: 24px; height: 24px; } .face--big { width: 84px; height: 84px; }
+  .row b, .big b { display: block; font-size: 15px; line-height: 20px; } .row small, .big small, .quiet { display: block; font-size: 13px; line-height: 18px; color: color-mix(in oklab, var(--day) 78%, var(--night)); } .row > span:last-child { min-width: 0; }
+  .big { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; } .big b { font-size: 18px; line-height: 24px; } .who p { margin: 0 0 10px; font-size: 14px; line-height: 20px; } .who h3 { margin: 4px 0 6px; font-size: 13px; line-height: 18px; font-weight: 600; }
+  .ats { display: flex; flex-wrap: wrap; gap: 6px; } .at { min-height: 36px; padding: 0 12px; border: 1px solid color-mix(in oklab, var(--day) 45%, transparent); border-radius: var(--r-md); background: none; color: inherit; font: 600 13px/1 var(--font-ui); font-variant-numeric: tabular-nums; cursor: pointer; } .at[aria-current] { background: var(--day); color: var(--night); } @media (hover: hover) { .at:not([aria-current]):hover { background: color-mix(in oklab, var(--day) 14%, transparent); } }
+  .who .all { align-self: flex-start; margin-top: 6px; } .who .all, .home { border: 1px solid color-mix(in oklab, var(--day) 45%, transparent); padding: 0 14px; } .ringed { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .ringed ellipse { fill: none; stroke: var(--lit); stroke-width: 7; }
+  .home { position: absolute; z-index: 4; right: 16px; bottom: 72px; background: var(--night); } .home[hidden] { display: none; }
+  @media (max-width: 760px) { .pl { overflow: visible; margin: 0 -16px; border-radius: 0; } .who { position: static; width: auto; min-width: 0; padding: 12px 16px 20px; background: none; } .home { bottom: auto; top: 12px; right: 12px; } .at { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="pl" id="pl" tabindex="0" aria-label="Video: Harrow Street, episode 3">
+    <div class="pl-pic"><svg class="fm" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A scene of the series"></svg>
+      <svg class="ringed" id="ringed" viewBox="0 0 1280 720" aria-hidden="true"></svg><div class="pl-over"></div><div class="pl-note" hidden></div><div class="pl-cap" aria-hidden="true"></div>
+      <div class="pl-ctl"><div class="pl-row">
+        <button class="pl-b" data-p="play"></button>
+        <span class="pl-time" data-p="time">0:00</span>
+        <div class="pl-line"><div class="pl-tip" hidden><div class="still"><svg class="fm" viewBox="0 0 1280 720" aria-hidden="true"></svg></div><b></b></div>
+          <input class="pl-seek" type="range" min="0" max="2640" step="1" value="0" aria-label="Position"></div>
+        <span class="pl-time" data-p="left">44:00</span>
+        <button class="pl-b" data-p="sound"></button>
+        <input class="pl-seek pl-vol" type="range" min="0" max="100" step="5" value="80" aria-label="Volume">
+        <button class="pl-b" data-p="who" aria-label="Who is on screen" title="Who is on screen (I)" aria-expanded="false" aria-controls="who"><i data-ui-icon="users"></i></button>
+        <button class="pl-b" data-ui-menu="speed" aria-label="Speed, normal">1x</button>
+        <button class="pl-b" data-p="full" aria-label="Full screen" title="Full screen (F)"></button>
+      </div></div>
+    </div>
+    <button class="pl-b home" type="button" id="home" hidden></button>
+    <div class="who" id="who" role="region" aria-label="Who is on screen" hidden></div>
+  </section>
+</main>
+<div class="ui-menu" id="speed" popover><div class="ui-menu__label">Speed</div><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-rate="0.5"><i data-ui-icon="check"></i><span>0.5x</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-rate="0.75"><i data-ui-icon="check"></i><span>0.75x</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-rate="1"><i data-ui-icon="check"></i><span>Normal</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-rate="1.25"><i data-ui-icon="check"></i><span>1.25x</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-rate="1.5"><i data-ui-icon="check"></i><span>1.5x</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-rate="2"><i data-ui-icon="check"></i><span>2x</span></button></div>
+<script>
+const DUR = 2640;
+const CH = [[0, 'Early morning'], [180, 'The café'], [900, 'The kitchen'], [1500, 'At the counter'], [2200, 'The street at night']];
+const chapterAt = (t) => { let i = CH.length - 1; while (i && t < CH[i][0]) i--; return i; };
+const chapterEnd = (i) => i + 1 < CH.length ? CH[i + 1][0] : DUR;
+const clock = (t) => { t = Math.max(0, Math.floor(t + .001)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
+const spoken = (t) => { t = Math.floor(t); const m = Math.floor(t / 60), s = t % 60; return `${m ? `${m} minute${m > 1 ? 's' : ''} ` : ''}${s} second${s === 1 ? '' : 's'}`; };
+/* the film: five drawn scenes, each a function of the second */
+const C = { paper: 'oklch(0.965 0.012 85)', ink: 'oklch(0.27 0.03 265)', grey: 'oklch(0.55 0.02 265)', line: 'oklch(0.87 0.015 85)', card: 'oklch(0.995 0.003 85)', sea: 'oklch(0.52 0.13 255)', sand: 'oklch(0.86 0.07 75)', green: 'oklch(0.55 0.11 155)', red: 'oklch(0.58 0.16 28)' };
+const R = (x, y, w, h, f, r = 0, more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${more}/>`;
+const T = (x, y, s, text, f = C.ink, w = 600, a = 'start') => `<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${f}" text-anchor="${a}">${text}</text>`;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+/* the people of the series: how they look, who plays them, what else they were in */
+const CAST = {
+  nadia: { actor: 'Leila Marchetti', part: 'Nadia, runs the café', about: 'Also in The Night Ferry and Two Keys.', skin: 'oklch(0.68 0.08 55)', hair: 'oklch(0.24 0.03 40)', top: 'oklch(0.5 0.12 25)', cut: 'long' },
+  tom: { actor: 'Owen Tranter', part: 'Tom, brings the bread', about: 'Also in Low Water and The Glass House.', skin: 'oklch(0.84 0.06 60)', hair: 'oklch(0.5 0.1 50)', top: C.green, cut: 'beard' },
+  ruth: { actor: 'Ruth Adeyemi', part: 'Mrs Field, from upstairs', about: 'On stage since 1988. Also in Two Keys.', skin: 'oklch(0.48 0.06 45)', hair: 'oklch(0.78 0.01 85)', top: 'oklch(0.48 0.1 310)', cut: 'bun' },
+  sam: { actor: 'Jonah Pell', part: 'Sam, Nadia’s brother', about: 'His first series.', skin: 'oklch(0.66 0.08 55)', hair: 'oklch(0.2 0.02 40)', top: C.sea, cut: 'short' } };
+const SONGS = [{ from: 0, to: 150, name: 'First Light', by: 'The Paper Lanterns' }, { from: 690, to: 846, name: 'Slow Tram Home', by: 'Marlo and the Harbour Band' }, { from: 2240, to: 2640, name: 'Leave a Light On', by: 'Ines Calder' }];
+/* one person, head at 0,0 */
+const head = (c, more = '') => { const long = c.cut === 'long', d = `<path d="M-120 200c0-84 50-118 120-118s120 34 120 118z" fill="${c.top}"/><rect x="-24" y="42" width="48" height="60" rx="22" fill="${c.skin}"/>`;
+  return (c.cut === 'bun' ? `<circle cx="0" cy="-82" r="30" fill="${c.hair}"/>` : '') + d + (long ? `<path d="M-76 40c-16-130 168-130 152 0l-6 52h-140z" fill="${c.hair}"/>` : '') + `<ellipse rx="58" ry="68" fill="${c.skin}"/>` + (c.cut === 'beard' ? `<path d="M-57 12c4 34 24 60 57 60s53-26 57-60c-14 14-30 8-57 8s-43 6-57-8z" fill="${c.hair}"/>` : '') + `<path d="${long ? 'M-62 0c-6-88 130-88 124 0-14-30-50-48-76-48-22 0-40 20-48 48z' : 'M-62-6c-8-86 132-86 124 0-10-34-40-42-62-42s-52 8-62 42z'}" fill="${c.hair}"/><circle cx="-21" cy="2" r="5" fill="${C.ink}"/><circle cx="21" cy="2" r="5" fill="${C.ink}"/><path d="M-13 34q13 9 26 0" fill="none" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/>${c.cut === 'bun' ? `<g fill="none" stroke="${C.ink}" stroke-width="4"><circle cx="-21" cy="2" r="16"/><circle cx="21" cy="2" r="16"/><path d="M-5 0h10"/></g>` : ''}` + more; };
+/* who stands where in each scene */
+const ON = [[], [['nadia', 700, 330, 1.35], ['tom', 1040, 350, 1.45]], [['nadia', 900, 330, 1.5]], [['ruth', 610, 370, 1.2], ['sam', 860, 330, 1.3], ['nadia', 1110, 360, 1.25]], [['tom', 960, 380, 1.4]]];
+const place = ([id, x, y, k], t, n) => { const w = Math.sin(t * .8 + n * 2) * 5; return { id, x: x + w, y: y + Math.sin(t * 1.3 + n) * 3, k }; };
+const people = (i, t) => ON[i].map((p, n) => { const q = place(p, t, n); return `<g transform="translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) scale(${q.k})">${head(CAST[q.id])}</g>`; }).join('');
+const lamp = (x, l) => R(x - 2, 0, 4, l, C.ink) + `<path d="M${x - 46} ${l + 40}q46-76 92 0z" fill="oklch(0.42 0.07 160)"/><circle cx="${x}" cy="${l + 42}" r="13" fill="oklch(0.94 0.09 90)"/>`;
+const cup = (x, y, f) => R(x, y, 46, 38, f, 8) + `<path d="M${x + 46} ${y + 8}q20 0 18 12t-20 10" fill="none" stroke="${f}" stroke-width="7"/>`;
+const house = (x, w, h, f, lit) => R(x, 560 - h, w, h, f) + [0, 1, 2].flatMap((r) => [0, 1].map((c) => R(x + w * (.18 + c * .4), 560 - h + 36 + r * 92, w * .24, 54, (r + c + x) % 3 ? lit : 'oklch(0.36 0.04 260)', 3))).join('');
+const street = (sky, wall, lit) => R(0, 0, 1280, 720, sky) + [[0, 230, 400], [230, 200, 330], [430, 260, 440], [690, 210, 350], [900, 380, 410]].map(([x, w, h], i) => house(x, w, h, `color-mix(in oklab, ${wall} ${100 - i % 3 * 14}%, white)`, lit)).join('') + R(0, 560, 1280, 160, 'oklch(0.5 0.015 265)') + R(0, 556, 1280, 12, 'oklch(0.72 0.01 85)') + [0, 1, 2, 3, 4].map((i) => R(60 + i * 270, 634, 130, 10, 'oklch(0.85 0.02 85)')).join('');
+const scenes = [
+  (p, t) => street('oklch(0.88 0.05 60)', 'oklch(0.55 0.07 40)', 'oklch(0.72 0.03 240)') + `<circle cx="${980 + p * 60}" cy="${150 - p * 50}" r="46" fill="oklch(0.95 0.09 85)"/>` + R(470, 440, 180, 120, 'oklch(0.4 0.07 160)') + T(560, 480, 26, 'Café', 'oklch(0.96 0.02 85)', 700, 'middle'),
+  (p, t) => R(0, 0, 1280, 720, 'oklch(0.86 0.045 75)') + R(820, 90, 340, 270, 'oklch(0.84 0.05 220)', 6) + R(984, 90, 12, 270, 'oklch(0.97 0.01 85)') + R(820, 220, 340, 10, 'oklch(0.97 0.01 85)') + R(470, 170, 230, 12, 'oklch(0.5 0.07 50)') + [0, 1, 2].map((i) => cup(486 + i * 72, 132, ['oklch(0.97 0.01 85)', 'oklch(0.62 0.12 30)', C.sea][i])).join('') + lamp(560, 60) + lamp(900, 40) + people(1, t) + R(0, 600, 1280, 120, 'oklch(0.5 0.07 50)') + R(0, 594, 1280, 16, 'oklch(0.62 0.08 55)') + cup(830, 556, 'oklch(0.97 0.01 85)') + [0, 1, 2].map((i) => `<ellipse cx="${1130 + i * 34}" cy="${578 - i % 2 * 18}" rx="42" ry="20" fill="oklch(0.68 0.11 ${60 + i * 6})"/>`).join(''),
+  (p, t) => R(0, 0, 1280, 720, 'oklch(0.9 0.02 200)') + [0, 1, 2, 3].flatMap((r) => Array.from({ length: 11 }, (_, i) => R(i * 118, 60 + r * 80, 112, 74, 'oklch(0.95 0.012 200)', 3))).join('') + R(1090, 260, 190, 460, 'oklch(0.72 0.02 260)', 6) + R(1110, 420, 150, 110, 'oklch(0.3 0.02 260)', 6) + people(2, t) + R(0, 590, 1280, 130, 'oklch(0.78 0.04 75)') + `<ellipse cx="640" cy="584" rx="90" ry="34" fill="oklch(0.93 0.03 85)"/>`,
+  (p, t) => R(0, 0, 1280, 720, 'oklch(0.8 0.05 150)') + R(500, 80, 700, 14, 'oklch(0.5 0.07 50)') + R(500, 200, 700, 14, 'oklch(0.5 0.07 50)') + Array.from({ length: 11 }, (_, i) => R(512 + i * 62, 30 + i % 3 * 8, 40, 50 - i % 3 * 8, [C.sand, 'oklch(0.62 0.12 30)', 'oklch(0.95 0.02 85)'][i % 3], 5) + R(512 + i * 62, 148, 40, 52, [C.sea, C.sand, 'oklch(0.55 0.1 150)'][i % 3], 5)).join('') + people(3, t) + R(0, 610, 1280, 110, 'oklch(0.42 0.06 160)') + R(0, 604, 1280, 16, 'oklch(0.62 0.08 55)'),
+  (p, t) => street('oklch(0.3 0.06 270)', 'oklch(0.4 0.05 270)', 'oklch(0.86 0.12 85)') + R(730, 200, 10, 380, 'oklch(0.24 0.02 265)') + `<circle cx="735" cy="196" r="24" fill="oklch(0.95 0.1 90)"/>` + people(4, t)
+];
+const frame = (t, talk = -1) => { const i = chapterAt(t); return R(0, 0, 1280, 720, C.paper) + scenes[i]((t - CH[i][0]) / (chapterEnd(i) - CH[i][0]), t, talk); };
+const still = (t) => `<svg class="fm" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${frame(t)}</svg>`;
+const own = (d, more = '') => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${more}>${d}</svg>`;
+const IC = {
+  play: own('<path d="M6 3.5v13l10.5-6.5z" fill="currentColor"/>'), pause: own('<path d="M6.5 4v12M13.5 4v12" stroke-width="3.2"/>'), again: ui.icon('refresh'),
+  sound: own('<path d="M3 7.5v5h3l4 3.5V4L6 7.5zM13 7.5a3.5 3.5 0 0 1 0 5M15.3 5a7 7 0 0 1 0 10"/>'), mute: own('<path d="M3 7.5v5h3l4 3.5V4L6 7.5zM13.5 8l4 4M17.5 8l-4 4"/>'),
+  cc: own('<rect x="2" y="4" width="16" height="12" rx="2"/><path d="M8.6 8.6a2 2 0 1 0 0 2.8M14.2 8.6a2 2 0 1 0 0 2.8"/>'), pip: own('<rect x="2" y="4" width="16" height="12" rx="2"/><rect x="10" y="9.500" width="6" height="4.500" rx="1" fill="currentColor"/>'),
+  back: own('<path d="M5.200 6.200A6.500 6.500 0 1 1 3.500 10.500M5.300 2.600v3.800h3.800"/><text x="10" y="13" text-anchor="middle">10</text>'), fwd: own('<path d="M14.800 6.200A6.500 6.500 0 1 0 16.500 10.500M14.700 2.600v3.800h-3.800"/><text x="10" y="13" text-anchor="middle">10</text>'),
+  next: own('<path d="M4 4v12l9-6z" fill="currentColor"/><path d="M15.500 4v12" stroke-width="2.200"/>'), full: ui.icon('maximize'), gear: ui.icon('gear')
+};
+/* the clock of a player */
+const playhead = (dur, draw, t = 0) => { let last = 0; const s = { t, dur, on: false, busy: false, ended: false, rate: 1, vol: 80, mute: false };
+  const tick = (n) => { if (!s.on) return; if (!s.busy && !(window.hf && hf.paused)) { s.t = Math.min(s.dur, s.t + Math.min(1, (n - last) / 1000) * s.rate); } last = n; if (s.t >= s.dur) { s.on = false; s.ended = true; draw('end'); return; } draw('tick'); requestAnimationFrame(tick); };
+  s.play = () => { if (s.on) return; if (s.t >= s.dur) s.t = 0; s.ended = false; s.on = true; last = performance.now(); requestAnimationFrame(tick); draw('play'); };
+  s.pause = () => { s.on = false; draw('pause'); }; s.flip = () => s.on ? s.pause() : s.play();
+  s.seek = (v) => { s.t = Math.min(s.dur, Math.max(0, v)); s.ended = false; draw('seek'); }; return s; };
+/* the picture, drawn about ten times a second and only when it differs */
+const screen = (svg) => { let k = ''; return (t, talk = -1) => { const key = `${Math.floor(t * 10)}/${talk}`; if (key !== k) { k = key; svg.innerHTML = frame(t, talk); } }; };
+const fill = (el) => { el.classList.contains('is-wide') ? el.classList.remove('is-wide') : document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen ? el.requestFullscreen().catch(() => el.classList.add('is-wide')) : el.classList.add('is-wide'); };
+/* who speaks (0 Nadia, 1 Tom), and what: spread evenly over each chapter */
+const CUES = [];
+/* one player: root holds the picture, the controls and the words */
+const rig = (root, o = {}) => {
+  const $ = (s) => root.querySelector(s), seek = $('.pl-seek'), cap = $('.pl-cap'), over = $('.pl-over'), note = $('.pl-note'), vol = $('.pl-vol'), draw = screen($('.pl-pic > svg'));
+  const b = (n) => $(`[data-p="${n}"]`), put = (el, icon, name, key) => { if (!el || el.dataset.now === name) return; el.dataset.now = name; el.innerHTML = icon; el.setAttribute('aria-label', name); el.title = key ? `${name} (${key})` : name; };
+  const X = { cc: o.cc ?? false, mode: '', cues: o.cues || CUES }; let wait, gone, shown = '', overNow = null;
+  const P = playhead(o.dur || DUR, (why) => { if (why === 'end') { X.mode = 'ended'; wake(); ui.say('The video has ended'); } if (why === 'play' || why === 'seek') { if (X.mode !== 'busy') X.mode = ''; } if (why === 'play' || why === 'pause') wake(); paint(); }, o.at || 0);
+  const OVER = {
+    start: () => `<button class="pl-big solid" data-p="big" aria-label="Play, ${spoken(P.dur)}">${IC.play}</button>`,
+    busy: () => '<span class="pl-wait"><span class="ui-spinner" role="img" aria-label="Loading"></span></span>',
+    ended: () => `<button class="pl-big" data-p="big" aria-label="Watch again">${IC.again}</button>`,
+    error: () => '<p><b>The video stopped loading</b><br>Check your connection. It goes on from the same place.</p><button class="pl-b" data-p="retry">Try again</button>' };
+  const paint = () => {
+    const c = X.cues.find((c) => P.t >= c.from && P.t < c.to), at = P.t / P.dur * 100;
+    draw(P.t, P.on && !P.busy && c ? c.who : -1);
+    seek.value = P.t; seek.style.setProperty('--at', `${at}%`); seek.style.setProperty('--got', `${X.mode === 'error' ? at + 2 : Math.min(100, at + 22)}%`);
+    seek.setAttribute('aria-valuetext', `${spoken(P.t)} of ${spoken(P.dur)}`);
+    if (b('time')) b('time').textContent = clock(P.t); if (b('left')) b('left').textContent = o.left ? `-${clock(P.dur - P.t)}` : clock(P.dur);
+    put(b('play'), P.on ? IC.pause : P.ended ? IC.again : IC.play, P.on ? 'Pause' : P.ended ? 'Watch again' : 'Play', 'K');
+    put(b('sound'), P.mute || !P.vol ? IC.mute : IC.sound, P.mute || !P.vol ? 'Sound on' : 'Mute', 'M'); if (vol) { vol.value = P.mute ? 0 : P.vol; vol.style.setProperty('--at', vol.value + '%'); vol.style.setProperty('--got', vol.value + '%'); }
+    if (b('cc')) b('cc').setAttribute('aria-pressed', X.cc);
+    const words = X.cc && c && !OVER[X.mode] ? (o.say ? o.say(c) : ui.escape(c.text)) : ''; if (words !== shown) { shown = words; cap.innerHTML = words ? `<span>${words}</span>` : ''; }
+    if (overNow !== X.mode) { overNow = X.mode; over.innerHTML = OVER[X.mode]?.() || ''; over.classList.toggle('is-dim', X.mode === 'error' || X.mode === 'ended'); }
+    o.paint?.(P, X);
+  };
+  const idle = () => { if (P.on && !X.mode && !root.querySelector('.pl-ctl :focus-visible, .pl-ctl:hover') && !document.querySelector('.ui-menu:popover-open, .ui-popover:popover-open')) root.classList.add('is-idle'); else if (P.on) wait = setTimeout(idle, 1000); };
+  const wake = () => { root.classList.remove('is-idle'); clearTimeout(wait); if (P.on) wait = setTimeout(idle, 3000); };
+  const flash = (t) => { note.textContent = t; note.hidden = false; clearTimeout(gone); gone = setTimeout(() => note.hidden = true, 700); };
+  const jump = (d) => { P.seek(P.t + d); flash(`${d > 0 ? '+' : '\u2212'}${Math.abs(d)} s`); wake(); };
+  const loud = (v) => { P.vol = clamp(v, 0, 100); P.mute = false; paint(); flash(`Volume ${P.vol}%`); wake(); };
+  const act = { play: P.flip, big: () => { root.focus({ preventScroll: true }); P.play(); }, retry: () => { X.mode = 'busy'; P.busy = true; paint(); setTimeout(() => { P.busy = false; X.mode = ''; P.play(); paint(); b('play').focus(); }, 900); },
+    sound: () => { P.mute = !P.mute; if (!P.vol) P.vol = 50; paint(); }, cc: () => { X.cc = !X.cc; paint(); flash(X.cc ? 'Captions on' : 'Captions off'); }, full: () => fill(root), back: () => jump(-10), fwd: () => jump(10) };
+  root.addEventListener('click', (e) => { const p = e.target.closest('[data-p]')?.dataset.p; if (act[p]) { act[p](); wake(); } });
+  let finger = false, was = false; const pic = $('.pl-pic');
+  if (!o.tap) {
+  pic.addEventListener('pointerdown', (e) => { finger = e.pointerType !== 'mouse'; was = root.classList.contains('is-idle'); });
+  pic.addEventListener('click', (e) => { if (e.target.closest('button, input, .pl-ctl')) return; if (finger) { if (was) wake(); else if (P.on) root.classList.add('is-idle'); else P.play(); } else if (X.mode !== 'error') P.flip(); });
+  pic.addEventListener('dblclick', (e) => { if (!finger && !e.target.closest('button, input, .pl-ctl')) fill(root); });
+  }
+  for (const n of ['pointermove', 'focusin']) root.addEventListener(n, wake);
+  seek.addEventListener('input', () => { const v = +seek.value; P.seek(v); wake(); });
+  vol?.addEventListener('input', () => { P.vol = +vol.value; P.mute = false; paint(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('.ui-menu:popover-open, .ui-popover:popover-open') || [...document.querySelectorAll('dialog[open]')].some((d) => !d.contains(root)) || !root.offsetWidth || e.target.matches('input:not([type=range]), textarea, select')) return;
+    const k = e.key.toLowerCase(), press = e.target.closest?.('button, a, .ui-switch'), onVol = e.target === vol; let hit = true;
+    if (k === ' ' && !press || k === 'k') P.flip(); else if (k === 'arrowleft' && !onVol) jump(-5); else if (k === 'arrowright' && !onVol) jump(5); else if (k === 'j') jump(-10); else if (k === 'l') jump(10);
+    else if (k === 'arrowup') loud(P.vol + 5); else if (k === 'arrowdown') loud(P.vol - 5); else if (k === 'm') { act.sound(); flash(P.mute ? 'Sound off' : 'Sound on'); } else if (k === 'f') act.full(); else if (/^[0-9]$/.test(k)) P.seek(P.dur * +k / 10);
+    else if (k === 'escape' && root.classList.contains('is-wide')) root.classList.remove('is-wide'); else if (!o.keys?.(e, k)) hit = false;
+    if (hit) { e.preventDefault(); wake(); } });
+  const tip = $('.pl-tip'), line = $('.pl-line'); if (tip) { const pt = screen($('.pl-tip svg')); const move = (e) => { const r = seek.getBoundingClientRect(), t = clamp((e.clientX - r.left - 7) / (r.width - 14)) * P.dur, W = tip.offsetWidth || 168, box = root.getBoundingClientRect(), me = line.getBoundingClientRect(); tip.hidden = false; pt(t); tip.querySelector('b').textContent = clock(t); const n = tip.querySelector('i'); if (n) n.textContent = CH[chapterAt(t)][1]; tip.style.left = clamp(e.clientX - me.left - W / 2, box.left + 8 - me.left, box.right - 8 - W - me.left) + 'px'; };
+    line.addEventListener('pointermove', move); line.addEventListener('pointerdown', move); for (const n of ['pointerleave', 'pointerup', 'pointercancel']) line.addEventListener(n, (e) => { if (n === 'pointerleave' || e.pointerType !== 'mouse') tip.hidden = true; }); }
+  /* in full screen only what is inside the player can be pressed, so its menus live in it */
+  for (const m of root.querySelectorAll('[data-ui-menu]')) root.append(document.getElementById(m.dataset.uiMenu));
+  paint(); wake();
+  return { P, X, paint, wake, flash, jump, act };
+};
+const speedMenu = (id, S) => { const m = document.getElementById(id), label = document.querySelector(`[data-ui-menu="${id}"]`); m.addEventListener('click', (e) => { const i = e.target.closest('[data-rate]'); if (!i) return; S.P.rate = +i.dataset.rate; label.textContent = `${i.dataset.rate}x`; label.setAttribute('aria-label', `Speed, ${i.dataset.rate} times`); S.wake(); }); };
+document.querySelector('[data-p="full"]').innerHTML = IC.full;
+/* this option: while the film stands still, the people and the song of this very moment */
+const who = document.getElementById('who'), home = document.getElementById('home'), whoB = document.querySelector('[data-p="who"]'), START = 761;
+let view = 'scene', shut = false, key = '', from = null, ready = true, late, first = '';
+const songAt = (t) => SONGS.find((s) => t >= s.from && t < s.to), note = '<span class="face face--song"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg></span>';
+const face = (id, big) => `<span class="face ${big ? 'face--big' : ''}"><svg viewBox="-92 -112 184 184" aria-hidden="true">${head(CAST[id])}</svg></span>`;
+const personRow = (id) => `<button class="row" type="button" data-id="${id}">${face(id)}<span><b>${CAST[id].actor}</b><small>${CAST[id].part}</small></span></button>`, songRow = (s) => `<button class="row" type="button" data-song="${SONGS.indexOf(s)}">${note}<span><b>${s.name}</b><small>${s.by}</small></span></button>`;
+const back = (to, word) => `<button class="pl-b" type="button" data-go="${to}" aria-label="Back to ${word}">${ui.icon('arrow-left')}</button>`, close = `<button class="pl-b" type="button" data-shut aria-label="Hide" title="Hide (I)">${ui.icon('x')}</button>`;
+const times = (list) => `<div class="ats">${list.map((t) => { const here = chapterAt(S.P.t) === chapterAt(t) || (songAt(t) && songAt(t) === songAt(S.P.t)); return `<button class="at" type="button" data-t="${t}" ${here ? 'aria-current="true"' : ''}>${clock(t)}<span class="ui-sr">, ${CH[chapterAt(t)][1]}</span>${here ? '&nbsp;now' : ''}</button>`; }).join('')}</div>`;
+const VIEW = {
+  scene: (i, s) => `<div class="who__h"><h2>In this scene</h2>${close}</div>` + (ON[i].length ? ON[i].map((p) => personRow(p[0])).join('') : '<p class="quiet">Nobody is on screen here.</p>') + (s ? songRow(s) : '<p class="quiet" style="margin-top:6px">No music at this moment.</p>') + '<button class="pl-b all" type="button" data-go="all">Everyone in this episode</button>',
+  all: () => `<div class="who__h">${back('scene', 'this scene')}<h2>Everyone in this episode</h2>${close}</div>` + Object.keys(CAST).map(personRow).join('') + '<h3>Music</h3>' + SONGS.map(songRow).join(''),
+  person: (i, s, id) => `<div class="who__h">${back(first || 'scene', 'the list')}<h2>${ON[i].some((p) => p[0] === id) ? 'In this scene' : 'In this episode'}</h2>${close}</div><div class="big">${face(id, 1)}<span><b>${CAST[id].actor}</b><small>${CAST[id].part}</small></span></div><p>${CAST[id].about}</p><h3>On screen at</h3>${times(CH.filter((c, n) => ON[n].some((p) => p[0] === id)).map((c) => c[0]))}`,
+  song: (i, s, n) => { const g = SONGS[n]; return `<div class="who__h">${back(first || 'scene', 'the list')}<h2>${s === g ? 'Playing now' : 'In this episode'}</h2>${close}</div><div class="big">${note}<span><b>${g.name}</b><small>${g.by}</small></span></div><p>Heard from ${clock(g.from)} to ${clock(g.to)}.</p><div class="ats"><button class="at" type="button" data-t="${g.from}">Hear it from the start</button><button class="at" type="button" data-ui-copy="${g.name}, ${g.by}">Copy the title</button></div>`; } };
+const ring = (id) => { const i = chapterAt(S.P.t), n = ON[i].findIndex((p) => p[0] === id); const q = n < 0 ? null : place(ON[i][n], Math.floor(S.P.t * 10) / 10, n); document.getElementById('ringed').innerHTML = q ? `<ellipse cx="${q.x}" cy="${q.y - (CAST[id].cut === 'bun' ? 14 : 0) * q.k}" rx="${84 * q.k}" ry="${(CAST[id].cut === 'bun' ? 108 : 92) * q.k}"/>` : ''; };
+function draw(P, X) {
+  const open = !P.on && !X.mode && !shut && ready; who.hidden = !open; whoB.setAttribute('aria-expanded', open); home.hidden = from === null || Math.abs(P.t - from) < 1; if (!home.hidden) home.textContent = `Back to ${clock(from)}`; if (!open) { key = ''; ring(); return; }
+  const i = chapterAt(P.t), s = songAt(P.t), [v, id] = view.split(':'), now = [i, s?.name, view].join(); if (now === key) return; key = now;
+  const f = who.contains(document.activeElement), at = f && document.activeElement.dataset.t; who.innerHTML = VIEW[v](i, s, id); ring(v === 'person' ? id : ''); if (f) (at && who.querySelector(`[data-t="${at}"]`) || who.querySelector('.row, .pl-b'))?.focus({ preventScroll: true });
+}
+let S = null; S = rig(document.getElementById('pl'), { at: START, paint: (P, X) => { if (!S) return; if (P.on) { clearTimeout(late); ready = false; view = 'scene'; shut = false; } else if (!ready && !X.wait) { X.wait = true; late = setTimeout(() => { ready = true; X.wait = false; S.paint(); }, 350); } draw(P, X); }, keys: (e, k) => { if (k === 'i') { toggle(); return true; } if (k === 'escape' && !who.hidden) { if (view !== 'scene') go(first && view !== 'all' ? first : 'scene'); else toggle(); return true; } return false; } }); speedMenu('speed', S);
+const wasPlay = S.P.play; const go = (v) => { const old = view; first = v === 'all' ? '' : v === 'scene' ? '' : old === 'all' ? 'all' : first; view = v; S.paint(); const b = old.includes(':') && who.querySelector(old.startsWith('song') ? `[data-song="${old.split(':')[1]}"]` : `[data-id="${old.split(':')[1]}"]`); (b || who.querySelector('.pl-b, .row')).focus({ preventScroll: true }); };
+function toggle() { if (S.P.on) { S.P.pause(); ready = true; clearTimeout(late); S.X.wait = false; shut = false; S.paint(); } else { shut = !shut; S.paint(); } if (!who.hidden) (who.querySelector('.row') || who.querySelector('.pl-b')).focus({ preventScroll: true }); else whoB.focus({ preventScroll: true }); }
+whoB.onclick = toggle; home.onclick = () => { const t = from; from = null; S.P.seek(t); S.paint(); document.querySelector('[data-p="play"]').focus({ preventScroll: true }); };
+who.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.id) go('person:' + b.dataset.id); else if (b.dataset.song) go('song:' + b.dataset.song); else if (b.dataset.go) go(b.dataset.go); else if ('shut' in b.dataset) toggle(); else if (b.dataset.t) { if (from === null) from = S.P.t; S.P.seek(+b.dataset.t); if (view.startsWith('song')) { S.P.play(); document.getElementById('pl').focus({ preventScroll: true }); } S.paint(); ui.say(`${CH[chapterAt(S.P.t)][1]}, ${clock(S.P.t)}`); } });
+for (const n of ['pointerover', 'focusin']) who.addEventListener(n, (e) => ring(e.target.closest('[data-id]')?.dataset.id || (view.startsWith('person') ? view.split(':')[1] : ''))); who.addEventListener('pointerleave', () => ring(view.startsWith('person') ? view.split(':')[1] : ''));
+const show = (s) => { S.P.busy = false; S.X.mode = ''; from = null; shut = false; first = ''; view = { actor: 'person:tom', song: 'song:1', 'whole-episode': 'all' }[s] || 'scene'; S.P.pause(); S.P.seek({ 'nobody-there': 60, 'three-people': 1720 }[s] ?? START); ready = true; if (s === 'playing') S.P.play(); S.paint(); };
+document.addEventListener('ui:state', () => show(ui.state)); show(ui.state);
+</script>
+</body>
+</html>

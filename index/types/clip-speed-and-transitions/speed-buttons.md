@@ -3,7 +3,7 @@
 
 One speed for the whole clip: press 0.5×, 1× or 2×, or type how long it should last.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Short films made by people who edit now and then: one clip is too slow, or one should be slow motion.
@@ -78,3 +78,4 @@ The steps stand in one row under the film, at least 44 px high. Fields and switc
 - [Speed curve](https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions/speed-curve.md): A line over the clip shows its speed. Lift a point to go faster, or start from a ready-made curve.
 - [Trim handles on a film strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/film-strip-trimmer.md) in Video editors: Pull the two ends of a strip of small pictures to cut the start and the end.
 - Alternative to [Change speed by percent](https://mj1618.github.io/handfeel-ux-atlas/index/types/pitch-and-tempo-editors/change-speed-by-percent.md) in Changing pitch and length of a recording: One slider from 50 to 200 %. The new length shows below the old one, and the pitch stays.
+- Alternative to [Steady a shaky shot](https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions/steady-a-shaky-shot.md): One slider from as filmed to fully still. A frame shows how much of the edge is cut away for it.

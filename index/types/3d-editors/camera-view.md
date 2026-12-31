@@ -3,7 +3,7 @@
 
 Look through the camera: choose lens and picture shape, aim, and keep each shot in a strip.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Product pictures, film shots and banners made from one 3D scene.
@@ -74,3 +74,4 @@ Frame as wide as the screen, controls in two short rows, shots in a strip at the
 
 - [3D viewport with turn, slide and zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/3d-viewport.md): Look at a scene from anywhere: with depth, flat, or through the camera. The cube brings you back.
 - [Crop, rotate and resize](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/crop-rotate-resize.md) in Image editors: Drag a frame over the photo, turn it straight, and save it at the size you need.
+- Alternative to [Finished picture that forms bit by bit](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/finished-picture-forming.md): The picture starts grainy and gets clearer with every pass. Stop when it is good.

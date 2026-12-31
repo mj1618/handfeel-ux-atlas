@@ -3,7 +3,7 @@
 
 One card with plate, name and "Covered today". Show it full screen, put it in the wallet or send it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/my-insurance-policy.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/my-insurance-policy.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Roadside checks, a crash, the car hire desk: whenever somebody looks at your phone.

@@ -3,7 +3,7 @@
   "name": "3D scene editors",
   "section": "files-content",
   "job": "Place things, light and camera in a space, and find each of them again.",
-  "summary": "3D editor, viewport, scene tree, four views, camera view with shots, light placed by its shadow.",
+  "summary": "Scene, tree, four views, camera, walking inside, lamps, light by its shadow, and the finished picture forming.",
   "usefulness": 23,
   "aka": [
     "3D editor",
@@ -21,7 +21,26 @@
     "orthographic views",
     "view cube",
     "light settings",
-    "camera framing"
+    "camera framing",
+    "fly navigation",
+    "walk navigation",
+    "first-person view",
+    "first-person controls",
+    "WASD controls",
+    "walkthrough",
+    "fly through",
+    "lamp settings",
+    "light kinds",
+    "point, spot, area and sun light",
+    "spot cone",
+    "light cone",
+    "solo light",
+    "render window",
+    "render settings",
+    "render progress",
+    "progressive rendering",
+    "samples",
+    "quality and output panel"
   ],
   "tags": [
     "3d",
@@ -31,7 +50,8 @@
     "light",
     "tree",
     "model",
-    "render"
+    "render",
+    "walk"
   ],
   "decide": [
     {
@@ -63,6 +83,21 @@
       "if": "The light has to look right and nobody is a lighting expert",
       "use": "light-by-its-shadow",
       "because": "You move what you see, and the lamp finds its own place."
+    },
+    {
+      "if": "Several lamps light the scene, and each has its own job",
+      "use": "lamp-kinds-and-cone",
+      "because": "Kind, power, colour and cone belong to one lamp, and Alone shows what it does. Not tested yet."
+    },
+    {
+      "if": "People want to know how a room or a level feels from inside",
+      "use": "walk-with-keys-and-mouse",
+      "because": "They move at eye height with the keys they know from games. Not tested yet."
+    },
+    {
+      "if": "The finished picture takes longer than a few seconds",
+      "use": "finished-picture-forming",
+      "because": "People see it early, stop it early, and know how long the rest takes. Not tested yet."
     }
   ],
   "compare": {
@@ -122,6 +157,30 @@
         "Good",
         "None",
         "Medium"
+      ],
+      "lamp-kinds-and-cone": [
+        "What does each lamp do?",
+        "Choose, aim, open the cone",
+        "Yes, for every lamp",
+        "Good, values below",
+        "Some",
+        "High"
+      ],
+      "walk-with-keys-and-mouse": [
+        "How is it to be inside?",
+        "Walk and look around",
+        "Only the speed",
+        "Good, with a stick",
+        "Some, known from games",
+        "Medium"
+      ],
+      "finished-picture-forming": [
+        "Is the picture good now?",
+        "Wait, stop, go on",
+        "Passes and time",
+        "Very good",
+        "Little",
+        "High"
       ]
     }
   },
@@ -135,7 +194,9 @@
     "Eye and lock always seen, or on the row you point at",
     "Chosen things with an outline or a box",
     "Picture of the camera in a corner",
-    "Thirds, centre cross or no lines in the frame"
+    "Thirds, centre cross or no lines in the frame",
+    "Eye height that can be set, for a child or a wheelchair",
+    "Lamp power in lumen, watts or per cent"
   ],
   "pitfalls": [
     "A view that gets lost under the floor or far away. Stop it there, and give Fit a button.",
@@ -149,7 +210,9 @@
     "A thing that jumps when it goes into a group. It stays where it stands.",
     "Saving the picture from the working view instead of the camera.",
     "No undo for camera and light.",
-    "Nothing without 3D support: say so, and keep the list usable."
+    "Nothing without 3D support: say so, and keep the list usable.",
+    "A mouse that is caught by the view and no word about Esc. Say it while the mouse is caught.",
+    "A render with a bar only. Show the picture itself from the first second."
   ],
   "usedIn": [
     "model-and-plan-viewers",
@@ -239,6 +302,38 @@
       "url": "https://www.lightmap.co.uk/hdrlightstudio/",
       "publisher": "Lightmap",
       "howUsed": "Press the model where the light should appear, and the lamp is placed for you. The same way round, from result to lamp, in light-by-its-shadow.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Walk/Fly Navigation",
+      "url": "https://docs.blender.org/manual/en/latest/editors/3dview/navigate/walk_fly.html",
+      "publisher": "Blender",
+      "howUsed": "W, A, S, D, E and Q, speed on the wheel, Shift to run, Space to go to a place, gravity on or off, used in walk-with-keys-and-mouse.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Walking through a Model",
+      "url": "https://help.sketchup.com/en/sketchup/walking-through-model",
+      "publisher": "SketchUp Help",
+      "howUsed": "The eye stays at its height, and walls stop you, used in walk-with-keys-and-mouse.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Light Objects",
+      "url": "https://docs.blender.org/manual/en/latest/render/lights/light_object.html",
+      "publisher": "Blender",
+      "howUsed": "The four kinds point, spot, area and sun, with the cone and its edge, used in lamp-kinds-and-cone.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Sampling",
+      "url": "https://docs.blender.org/manual/en/latest/render/cycles/render_settings/sampling.html",
+      "publisher": "Blender",
+      "howUsed": "Passes, a time limit and less grain with every pass, used in finished-picture-forming.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -560,6 +655,108 @@
       ]
     },
     {
+      "id": "lamp-kinds-and-cone",
+      "name": "Lamps with kind, power and cone",
+      "usefulness": 23,
+      "idea": "Each lamp has a kind, a power, a colour and a cone, and is aimed in the scene.",
+      "bestFor": "Rooms, stages and product scenes with two to about ten lamps.",
+      "avoidWhen": "One quick picture with one light. Dragging the shadow is faster.",
+      "tradeoffs": {
+        "gains": [
+          "Every lamp can be found, named and changed",
+          "“Alone” shows what one lamp does",
+          "Cone, reach and aim are pulled in the scene itself"
+        ],
+        "costs": [
+          "People have to know what a spot or a panel is for",
+          "Many lamps slow the view down"
+        ]
+      },
+      "seenIn": [
+        "Blender",
+        "Unity"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The scene, with a badge for every lamp",
+          "For the chosen lamp: its cone, its aim and its reach as handles",
+          "List of lamps with Alone and an on/off switch",
+          "Kind: bulb, spot, panel, sun",
+          "Only the values this kind has: power, colour, cone, edge, width, reach",
+          "Add lamp, Copy lamp, Delete"
+        ],
+        "flow": [
+          "Add a lamp and choose its kind",
+          "Drag its badge to the place, and its aim to the thing",
+          "Open or close the cone at its rim",
+          "Set power and colour",
+          "Press Alone to see this lamp by itself"
+        ],
+        "behaviour": [
+          "Changing the kind keeps place, aim and colour",
+          "The aim keeps to the floor, the wall or the thing under it",
+          "A lamp outside the picture waits as a badge at the edge",
+          "Alone is a look, not a change: the switches stay as they were",
+          "Delete can be undone"
+        ],
+        "states": [
+          "Spot chosen, with cone and aim",
+          "One lamp alone",
+          "Wide panel with a soft edge",
+          "Sun: only direction, no place",
+          "No lamps yet: one button"
+        ],
+        "keyboard": [
+          "N: next lamp",
+          "Arrow keys, Page Up, Page Down: move the lamp",
+          "Shift + arrow keys: move the aim",
+          "S: alone, O: on or off",
+          "Delete, and Ctrl or Cmd + Z"
+        ],
+        "phone": "The scene is above. The list and the values scroll below it.",
+        "a11y": [
+          "Every badge is a button with the name of the lamp",
+          "Colour is written too: “3200 K, warm”",
+          "Handles have sliders that do the same"
+        ],
+        "copy": [
+          "“Alone”",
+          "“Edge of the cone”",
+          "“Add lamp”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Scene above, lamps and values below"
+        },
+        {
+          "formFactor": "spatial",
+          "ref": "",
+          "how": "Take the lamp in the hand and point it"
+        }
+      ],
+      "alternatives": [
+        "3d-editors/light-by-its-shadow",
+        "3d-editors/3d-scene-editor"
+      ],
+      "states": [
+        "default",
+        "lamp-alone",
+        "wide-panel",
+        "sun",
+        "no-lamps"
+      ],
+      "height": 660,
+      "width": "full",
+      "apps": [
+        "content",
+        "commerce"
+      ]
+    },
+    {
       "id": "four-views",
       "name": "Four views: top, front, side and 3D",
       "usefulness": 22,
@@ -750,6 +947,106 @@
       ]
     },
     {
+      "id": "walk-with-keys-and-mouse",
+      "name": "Walk or fly with keys and mouse",
+      "usefulness": 20,
+      "idea": "W, A, S and D walk, the mouse looks around. Fly leaves the floor.",
+      "bestFor": "Rooms, buildings and game levels that are seen from inside.",
+      "avoidWhen": "A single thing on a table. Turning it is easier.",
+      "tradeoffs": {
+        "gains": [
+          "Things have their real size, because the eye is at eye height",
+          "People who play games know it already",
+          "A long way through a building goes fast"
+        ],
+        "costs": [
+          "Others have to learn two hands at once",
+          "Easy to get lost without a plan"
+        ]
+      },
+      "seenIn": [
+        "Blender",
+        "SketchUp"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The view, at eye height",
+          "Walk or Fly",
+          "Key hints that light up, and can be pressed",
+          "Speed",
+          "Small plan with the place and the direction",
+          "Back to start"
+        ],
+        "flow": [
+          "Click the view: the mouse now looks around",
+          "Walk with W, A, S, D, run with Shift",
+          "Turn the wheel for the speed",
+          "Switch to Fly to see the room from above",
+          "Esc gives the mouse back"
+        ],
+        "behaviour": [
+          "Walls and furniture stop you, and you slide along them",
+          "Fly goes through everything, up and down with E and Q",
+          "From outside, the near walls are left out",
+          "A press on the plan or the floor takes you there",
+          "The keys go by their place on the keyboard, so other layouts work too"
+        ],
+        "states": [
+          "Walking at eye height",
+          "Flying above the rooms",
+          "In the door between two rooms",
+          "In the second room"
+        ],
+        "keyboard": [
+          "W, A, S, D: walk",
+          "Arrow keys: look around, without a mouse",
+          "Shift: run",
+          "F: walk or fly, E and Q: up and down",
+          "Space: go to the place in the middle",
+          "H: back to the start"
+        ],
+        "phone": "A stick for the left thumb, looking by dragging, and a tap on the floor to go there.",
+        "a11y": [
+          "Everything works with keys alone",
+          "The hints are real buttons that can be held",
+          "No swaying while walking, and jumps are short with reduced motion"
+        ],
+        "copy": [
+          "“Walk”",
+          "“Fly”",
+          "“Back to start”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Stick to walk, drag to look, tap the floor to go there"
+        },
+        {
+          "formFactor": "spatial",
+          "ref": "",
+          "how": "Point at the floor and let go to stand there"
+        }
+      ],
+      "alternatives": [
+        "3d-editors/3d-viewport",
+        "model-and-plan-viewers"
+      ],
+      "states": [
+        "default",
+        "flying",
+        "at-the-door",
+        "work-room"
+      ],
+      "height": 660,
+      "width": "full",
+      "apps": [
+        "content"
+      ]
+    },
+    {
       "id": "light-by-its-shadow",
       "name": "Light placed by its shadow",
       "usefulness": 19,
@@ -838,6 +1135,102 @@
         "soft-studio"
       ],
       "height": 620,
+      "width": "full",
+      "apps": [
+        "content",
+        "commerce"
+      ]
+    },
+    {
+      "id": "finished-picture-forming",
+      "name": "Finished picture that forms bit by bit",
+      "usefulness": 18,
+      "idea": "The picture starts grainy and gets clearer with every pass. Stop when it is good.",
+      "bestFor": "Good pictures of a scene that take from seconds to hours.",
+      "avoidWhen": "The normal view is good enough, or it is ready in a second.",
+      "tradeoffs": {
+        "gains": [
+          "A mistake is seen after seconds, not at the end",
+          "People stop when it is good enough",
+          "The part that matters can come first"
+        ],
+        "costs": [
+          "The computer is busy meanwhile",
+          "Time left is a guess at first"
+        ]
+      },
+      "seenIn": [
+        "Blender"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The picture, from grain to clear",
+          "Quality with passes and time",
+          "Light",
+          "A frame for the part that comes first",
+          "Progress: pass, how grainy, time left",
+          "Stop here, Go on, Save picture",
+          "Earlier pictures to compare"
+        ],
+        "flow": [
+          "Choose light and quality",
+          "Make the picture",
+          "Look at it after a few seconds",
+          "Stop, change something, or let it finish",
+          "Save it, or compare it with an earlier one"
+        ],
+        "behaviour": [
+          "Each pass covers the whole picture, so there is something to see from the start",
+          "Changing the light while it runs starts again",
+          "Stop keeps what is there, and Go on carries on from it",
+          "A better quality goes on too, it does not start again",
+          "The last pictures are kept with their time"
+        ],
+        "states": [
+          "Forming, with a part first",
+          "Not started: only the plain view",
+          "Stopped and still grainy",
+          "Finished",
+          "Compared with an earlier picture"
+        ],
+        "keyboard": [
+          "Tab: through the settings",
+          "Arrow keys on the frame: move it, with Shift: change its size",
+          "Delete on the frame: whole picture again",
+          "Arrow keys on the line: compare"
+        ],
+        "phone": "Picture and progress stay on top, settings below.",
+        "a11y": [
+          "The bar has the pass and the time left as text",
+          "Finished is announced once, not every pass",
+          "The frame can be moved with keys"
+        ],
+        "copy": [
+          "“Stop here”",
+          "“Start with a part”",
+          "“Pass 40 of 160, 24 s left”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Picture on top, settings below. A message when it is finished"
+        }
+      ],
+      "alternatives": [
+        "3d-editors/camera-view",
+        "ai-generators"
+      ],
+      "states": [
+        "default",
+        "not-started",
+        "stopped",
+        "finished",
+        "compared"
+      ],
+      "height": 660,
       "width": "full",
       "apps": [
         "content",

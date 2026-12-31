@@ -4,7 +4,7 @@
 Make a photo, or several, fit for its place without leaving the app.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-20 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: image editor, photo editor, image cropper, crop image, crop and rotate, resize image, focal point picker, hotspot, image filters, photo adjustments, image annotation, screenshot markup, redact image, blur image, background remover, remove bg, AI image editing, magic edit, generative edit, bulk image editor, media editor, magic resize, resize to formats, ad size generator, banner resizer, banner generator, social media sizes, photo collage, collage maker, photo grid, collage board, memory board, select subject, object selection, subject selection, foreground select, AI mask, recolour an object, smart select, old photo repair, photo restoration, restore and colour, colourise photo, scratch removal, black and white converter, black and white mixer, monochrome mixer, greyscale conversion, grayscale, channel mixer, face editor, portrait retouch, face and body retouch, skin smoothing, teeth whitening, red-eye fix, remove blemishes, expand picture, outpainting, generative expand, uncrop, enlarge canvas, extend background, macro recorder, actions panel, photo actions, batch actions, droplets, recipes for photos, image upscaler, upscale image, enlarge picture, enhance resolution, super resolution, photo enhancer, perspective correction, keystone correction, straighten building, lens shift, histogram, RGB histogram, tonal graph, levels, clipping warning, autocrop, trim transparent pixels, trim whitespace, crop to content, zealous crop, clone stamp, healing brush, clone tool, heal tool, spot removal, spot healing, remove dust, retouch.
+21 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: image editor, photo editor, image cropper, crop image, crop and rotate, resize image, focal point picker, hotspot, image filters, photo adjustments, image annotation, screenshot markup, redact image, blur image, background remover, remove bg, AI image editing, magic edit, generative edit, bulk image editor, media editor, magic resize, resize to formats, ad size generator, banner resizer, banner generator, social media sizes, photo collage, collage maker, photo grid, collage board, memory board, select subject, object selection, subject selection, foreground select, AI mask, recolour an object, smart select, old photo repair, photo restoration, restore and colour, colourise photo, scratch removal, black and white converter, black and white mixer, monochrome mixer, greyscale conversion, grayscale, channel mixer, face editor, portrait retouch, face and body retouch, skin smoothing, teeth whitening, red-eye fix, remove blemishes, expand picture, outpainting, generative expand, uncrop, enlarge canvas, extend background, macro recorder, actions panel, photo actions, batch actions, droplets, recipes for photos, image upscaler, upscale image, enlarge picture, enhance resolution, super resolution, photo enhancer, perspective correction, keystone correction, straighten building, lens shift, histogram, RGB histogram, tonal graph, levels, clipping warning, autocrop, trim transparent pixels, trim whitespace, crop to content, zealous crop, clone stamp, healing brush, clone tool, heal tool, spot removal, spot healing, remove dust, retouch, warp, liquify, warp and liquify, mesh warp, cage transform, push brush, forward warp, bend picture, puppet warp, pinch and bloat.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -29,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If buildings lean, or a wall was taken from the side: **Straighten leaning lines (perspective correction)** (`straighten-leaning-lines`). Turning cannot repair that. Four points on a window or a wall can.
 - If people judge light by eye and prints come out with empty white patches: **Histogram while you edit** (`histogram-while-you-edit`). The graph shows lost white that a bright screen hides, and can be dragged.
 - If dust, a stain or a socket has to go, and nothing may be made up: **Paint over flaws from another place** (`paint-over-flaws`). You paint with another place of the same photo and see it in the brush first. Not tested yet.
+- If a part sits wrong: hair, a fold, a label on a curve: **Push and bend parts of a picture (warp)** (`push-and-bend`). You push it into place, and faces or edges stay where they are. Not tested yet.
 
 ## Compare
 
@@ -53,6 +54,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Face retouch | Skin, eyes and teeth per person | None | 1 press, then a look | Mostly, look at each face | High, needs face detection |
 | Straighten leaning lines (perspective correction) | Angle you look from | None, a little for corners | 1 press or 4 points | Yes | Medium: some geometry |
 | Black and white with a slider per colour | How light each colour becomes | A little, looks to start from | 1 press or 6 sliders | Yes | Medium: work on every pixel |
+| Push and bend parts of a picture (warp) | Where parts lie | A light hand | 2 to 6 strokes | Yes, seen while pushing | High: field, brush, holding |
 | Histogram while you edit | Dark and light parts | Reading the graph | 2 to 5 drags | Yes | Medium: counts every pixel |
 
 ## Options
@@ -152,7 +154,12 @@ Walls that lean and shop fronts seen from the side come upright: by itself, by s
 Say how light red, green or blue becomes in grey, or drag on the photo to change that grey. Best for: Photographers, magazines and print, where the photo itself has to be good in grey. Avoid when: One grey look for all photos is enough: that is a filter.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/black-and-white-by-colour.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/black-and-white-by-colour.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/black-and-white-by-colour-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/black-and-white-by-colour.html)
 
-### 20. Histogram while you edit (`histogram-while-you-edit`)
+### 20. Push and bend parts of a picture (warp) (`push-and-bend`)
+
+Push parts with a round brush or pull the points of a net, while faces are held still. Best for: A lock of hair, a crease in a shirt, a label that has to lie on a curved bottle. Avoid when: The whole picture leans (straighten it), or something has to disappear (paint over it).
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/push-and-bend.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/push-and-bend.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/push-and-bend-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/push-and-bend.html)
+
+### 21. Histogram while you edit (`histogram-while-you-edit`)
 
 A graph of all dark and light parts that follows every change and can be dragged itself. Best for: Photographers and print, where white must not be lost. Avoid when: People who want one press to make it better: that is a filter.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/histogram-while-you-edit.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/histogram-while-you-edit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/histogram-while-you-edit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/histogram-while-you-edit.html)
@@ -176,6 +183,7 @@ A graph of all dark and light parts that follows every change and can be dragged
 - Recording a crop at a fixed place and playing it on photos where the subject stands elsewhere
 - Calling a photo sharper when letters and patterns were made up. Say so, and let people put them back
 - Trimming to the very edge. Leave a small margin, or the thing sticks to its frame
+- Bending a person and with them the shelf or door frame behind. Watch straight lines and say when they bend
 
 ## Often used with it
 

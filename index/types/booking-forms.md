@@ -4,7 +4,7 @@
 Give the last details and finish a booking, also from somebody else’s website.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 54 of 100, which is how likely a normal product needs this. Also called: booking form, booking details form, appointment form, reservation form, booking widget, booking embed, embedded scheduler, inline embed, popup widget, book now button, floating booking button, book on behalf of someone, returning customer booking, hold timer, group booking form, party booking, book for others, private group, car hire booking, rent a car form, rental checkout, rental car booking, vehicle rental booking, young driver fee, add a driver, laundry pickup, laundry booking, dry cleaning booking, pickup and delivery, pick-up and return, collection and delivery slots, repair pick-up.
+9 options, most useful first. Usefulness 54 of 100, which is how likely a normal product needs this. Also called: booking form, booking details form, appointment form, reservation form, booking widget, booking embed, embedded scheduler, inline embed, popup widget, book now button, floating booking button, book on behalf of someone, returning customer booking, hold timer, group booking form, party booking, book for others, private group, car hire booking, rent a car form, rental checkout, rental car booking, vehicle rental booking, young driver fee, add a driver, laundry pickup, laundry booking, dry cleaning booking, pickup and delivery, pick-up and return, collection and delivery slots, repair pick-up, interpreter booking, book an interpreter, language services booking, phone interpreter, sign language interpreter, over-the-phone interpreting.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one person books for a team, a family or a party: **Group booking: number first, names later** (`group-number-first`). They know the number, not the names. Hold the places first, collect the rest by link.
 - If age or a licence decides what can be hired, and at what price: **Driver first, then the car** (`driver-first`). Asked first, it takes away wrong prices and a refusal at the desk.
 - If you fetch something, work on it and bring it back: **Pick-up and return times** (`fetch-and-bring-back`). The return depends on the pick-up and the service. One form keeps the two in step.
+- If what is needed decides who is free, as with interpreters: **Book an interpreter by language** (`interpreter-by-language`). Language first, then each way shows its first free time and its price, so nobody picks a day in vain.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Group booking: number first, names later | Its own page, after the time | A number, name, mobile, email | About 6 | Names that never come | Medium: link, list, last day |
 | Pick-up and return times | Its own page, with both times | An amount, no names | 1 to 5 | A price that is only estimated | Medium: working days, two routes |
 | Driver first, then the car | Its own page, before the choice | Age, licence, then name, mobile, email | About 9 | Questions before the first car | Medium: rules for each car |
+| Book an interpreter by language | Its own page, before any time | A language, nothing else | 2 to 6 | Wrong dialect chosen | High: people, skills, free times |
 
 ## Options
 
@@ -73,6 +75,11 @@ Two times in one booking: fetched and brought back. The service sets the earlies
 Age and licence come first, so you see only cars you can take, at your real daily price. Best for: Car, van, boat and equipment hire, where age or a licence decides what is possible. Avoid when: Nothing depends on the person. Then ask for details last.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms/driver-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/previews/driver-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/previews/driver-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/driver-first.html)
 
+### 9. Book an interpreter by language (`interpreter-by-language`)
+
+Choose the language, then by phone, by video or in person. Each shows its first free time and price. Best for: Clinics, councils, schools, courts and agencies that need an interpreter now or for a visit. Avoid when: There is one fixed team and only the time is open: then start with the calendar.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms/interpreter-by-language.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/previews/interpreter-by-language.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/previews/interpreter-by-language-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/interpreter-by-language.html)
+
 ## Pitfalls
 
 - A clock that ticks from the first second. It rushes slow readers and people with help. Count only at the end, and let them have more time.
@@ -90,6 +97,7 @@ Age and licence come first, so you see only cars you can take, at your real dail
 - A daily price that grows at the last step because the driver is 23. Ask the age before the first price.
 - A return time that silently moves when the service is changed. Say from when, to when and why.
 - One exact price before anything is weighed. Give a range, and ask before going over it.
+- Asking for a date before the language. For a rare language the one free person decides the day.
 
 ## Often used with it
 

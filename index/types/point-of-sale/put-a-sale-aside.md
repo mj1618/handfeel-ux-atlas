@@ -3,7 +3,7 @@
 
 Every unfinished sale is a tab on top, so the next customer is served while one fetches her purse.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Counters where people forget something, ask for a price or are served two at a time.
@@ -78,3 +78,4 @@ Two tabs fit, the rest scrolls sideways or stands in "All". The sale is a sheet 
 - [Product tiles with cart](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/product-tiles-with-cart.md): Press a product tile to add it; the cart grows beside the tiles, with Pay and the total below.
 - Alternative to [Hold an item for a buyer](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/hold-for-a-buyer.md) in Order entry by staff: Take one item off sale for a named buyer until a day, with or without a deposit.
 - Alternative to [Open bills list (open tabs)](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills/open-bills-list.md) in Open restaurant bills: Every unpaid bill in one list: who waits to pay on top, then name, time open and sum.
+- Alternative to [Bar tab with a card held](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills/tab-with-a-card-held.md) in Open restaurant bills: Read the card once: it names the tab and holds $50. Add rounds, then charge it at the end.

@@ -4,7 +4,7 @@
 Study one loan request or insurance claim as the person in charge, and decide how much to lend or pay.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 20 of 100, which is how likely a normal product needs this. Also called: credit decision workspace, underwriting workspace, underwriting workbench, credit decision view, credit decision, underwrite a loan, loan approval screen, loan decisioning, manual review of a loan, counter offer, claim file, claims adjuster workspace, adjuster desk, claims handler screen, claim reserve, claim settlement, coverage check, coverage analysis, repair estimate review, refer queue.
+7 options, most useful first. Usefulness 20 of 100, which is how likely a normal product needs this. Also called: credit decision workspace, underwriting workspace, underwriting workbench, credit decision view, credit decision, underwrite a loan, loan approval screen, loan decisioning, manual review of a loan, counter offer, claim file, claims adjuster workspace, adjuster desk, claims handler screen, claim reserve, claim settlement, coverage check, coverage analysis, repair estimate review, refer queue, loan conditions, stipulations, prior to funding, prior to closing, conditions precedent, clear to close, closing checklist.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If what was asked for does not fit, and you want to offer something else: **Loan amount and term grid** (`amount-and-term-grid`). Every amount and length that fits is in view, so the counter offer is one press.
 - If a builder, garage or clinic sent a bill or an estimate: **Repair estimate line by line** (`estimate-line-by-line`). You take off one line and say why, instead of arguing about the total.
 - If it is not clear if the policy pays at all: **Cover check: policy beside the facts** (`cover-check`). Each clause stands beside the fact it is about, and the letter writes itself from the answers.
+- If the loan is approved, but papers are still missing before signing or payout: **Conditions before the loan is paid out** (`papers-before-payout`). Each paper has an owner and a last day, and you see which one holds the date.
 
 ## Compare
 
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|
 | Credit decision workspace | Amount, years, yes or no | Rules against their limits | One press | Reasons chosen from the file | Rules, decision, then the file |
 | Claim file | The next step and the money | What to do next | One press per step | Notes, in order of time | Next step, cover, then money |
+| Conditions before the loan is paid out | If each paper is good enough | What holds the date | One press per paper | Reason with each paper sent back | Way to the payout, then papers |
 | Review only the failed checks | Each failed check | What failed, and its proof | One press | Built from your answers | One question after the other |
 | Repair estimate line by line | What each line is worth | Lines that look too high | Two presses | A reason for each line | One block per line |
 | Loan amount and term grid | Amount and years | What fits, as a map | Two presses | Which rule each cell breaks | Whole grid fits, small figures |
@@ -39,22 +41,27 @@ Rules as bars with their limits, the file below, and amount, years and decision 
 Next step on top, cover and notes below, and the money set aside, paid and left always in view. Best for: Claims handlers who look after a claim from the first call to the last payment. Avoid when: Small claims with one bill and one payment: check the estimate line by line and be done.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/loan-and-claim-decisions/claim-file.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/loan-and-claim-decisions/previews/claim-file.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/loan-and-claim-decisions/previews/claim-file-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/loan-and-claim-decisions/claim-file.html)
 
-### 3. Review only the failed checks (`failed-rules-first`)
+### 3. Conditions before the loan is paid out (`papers-before-payout`)
+
+The papers still missing before signing and before payout, who owes each, and what holds the date. Best for: The person at a lender who brings an approved loan to signing and payout. Avoid when: Nothing is decided yet: use the decision workspace and ask for the paper there.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/loan-and-claim-decisions/papers-before-payout.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/loan-and-claim-decisions/previews/papers-before-payout.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/loan-and-claim-decisions/previews/papers-before-payout-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/loan-and-claim-decisions/papers-before-payout.html)
+
+### 4. Review only the failed checks (`failed-rules-first`)
 
 Checks that passed are folded away. You answer the ones that failed, and the answers make the decision. Best for: Lenders and insurers whose rules engine sends only doubtful cases to people. Avoid when: The person has to form a picture of the whole customer, as with large business loans.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/loan-and-claim-decisions/failed-rules-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/loan-and-claim-decisions/previews/failed-rules-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/loan-and-claim-decisions/previews/failed-rules-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/loan-and-claim-decisions/failed-rules-first.html)
 
-### 4. Repair estimate line by line (`estimate-line-by-line`)
+### 5. Repair estimate line by line (`estimate-line-by-line`)
 
 Every line of the bill with what was asked and what you pay. Remarks point at lines that look too high. Best for: Home, car, pet and travel claims with a bill or an estimate. Avoid when: Fixed sums, such as a delayed flight, or a car that is a total loss.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/loan-and-claim-decisions/estimate-line-by-line.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/loan-and-claim-decisions/previews/estimate-line-by-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/loan-and-claim-decisions/previews/estimate-line-by-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/loan-and-claim-decisions/estimate-line-by-line.html)
 
-### 5. Loan amount and term grid (`amount-and-term-grid`)
+### 6. Loan amount and term grid (`amount-and-term-grid`)
 
 Monthly payments for every amount and length. What breaks a rule is struck out, the rest can be offered. Best for: Counter offers: the request does not fit, and there are several ways to make it fit. Avoid when: Amount and length are fixed, or the rate depends on much more than these two.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/loan-and-claim-decisions/amount-and-term-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/loan-and-claim-decisions/previews/amount-and-term-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/loan-and-claim-decisions/previews/amount-and-term-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/loan-and-claim-decisions/amount-and-term-grid.html)
 
-### 6. Cover check: policy beside the facts (`cover-check`)
+### 7. Cover check: policy beside the facts (`cover-check`)
 
 One question at a time, with the policy clause left and the known facts right. The letter grows beside it. Best for: Claims where it is open if the policy pays: leaks, storms, old damage, late reports. Avoid when: Cover is plain from the start. Then four questions are only in the way.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/loan-and-claim-decisions/cover-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/loan-and-claim-decisions/previews/cover-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/loan-and-claim-decisions/previews/cover-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/loan-and-claim-decisions/cover-check.html)
@@ -70,9 +77,10 @@ One question at a time, with the policy clause left and the known facts right. T
 - Finding out after sending that the sum is above your own limit. Name the person who decides before the press.
 - A decision that overwrites the file. Keep who decided, when, and the exception in words.
 - A reason for taking money off a bill that is asked for later. Ask it in the line.
+- One long list of papers that does not say which ones hold the signing and which only the payout
 
 ## Often used with it
 
-[Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Insurance quotes and loan applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md), [Claims, disputes and incident reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md), [Case files and case intake](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md), [Medical bills and insurance claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md), [Life insurance applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/life-insurance-applications.md)
+[Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Insurance quotes and loan applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md), [Claims, disputes and incident reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md), [Case files and case intake](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md), [Medical bills and insurance claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Life insurance applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/life-insurance-applications.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=loan-and-claim-decisions. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/loan-and-claim-decisions.json

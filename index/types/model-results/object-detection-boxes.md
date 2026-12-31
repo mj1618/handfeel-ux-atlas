@@ -3,7 +3,7 @@
 
 Boxes with names lie over the photo. A list beside it counts each kind.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Counting stock, checking shelves, damage on parts, reading what is in a photo.

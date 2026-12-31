@@ -3,7 +3,7 @@
 
 Right after you finish: the main figure, one thing worth knowing, how it felt, and Save.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anything with a clear end: a run, a lesson, a practice, a delivery round, a work session.

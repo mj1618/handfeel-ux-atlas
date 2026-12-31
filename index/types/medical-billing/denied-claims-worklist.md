@@ -3,7 +3,7 @@
 
 Claims that came back, grouped by reason, with their worth, last day and one next step in each row.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics and billing services with more than a few refused claims a week.

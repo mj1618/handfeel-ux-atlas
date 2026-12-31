@@ -3,7 +3,7 @@
 
 Orders that share a device, card, address or phone, side by side as a table or a map.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fraud-reviews.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fraud-reviews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Repeat fraud under changing names, and refund or voucher abuse.
@@ -80,3 +80,4 @@ Each order is a card that says "Same device, card". The map is drawn narrower, w
 - [Duplicate review list](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/duplicate-review-list.md) in Customer profiles and duplicates: All suspected duplicates in one list: merge the certain ones together, check the rest.
 - [Fraud review queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/fraud-reviews/fraud-review-queue.md): All stopped orders in one list, with the reason and when each has to leave.
 - Alternative to [Suspicious sign-ups in groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/fraud-reviews/suspicious-sign-ups.md): Bursts of new accounts from one connection, removed or kept as a group.
+- Alternative to [Money laundering alert with money flow](https://mj1618.github.io/handfeel-ux-atlas/index/types/fraud-reviews/follow-the-money.md): Who paid in on the left, who was paid on the right; mark what is explained, then report or close.

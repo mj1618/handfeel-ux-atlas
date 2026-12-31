@@ -3,7 +3,7 @@
 
 Under the answer stand up to three next questions. Press one to ask it, or change it first.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants on data people do not know well, and chat on a phone where typing is slow
@@ -87,5 +87,6 @@ Rows over the full width, at least 44 px high; long questions wrap. The pencil i
 - [Prompt suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/start-from-examples.md) in Prompt boxes: Real requests under the box. Press one, change the marked word, send.
 - [Ask about selected text](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/ask-about-selected-text.md): Select words in an answer and ask about them beside it. The main chat stays as it is.
 - [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
+- Alternative to [Answer drawn as a map of ideas](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/answer-as-a-map.md): The points are linked boxes. Press one to read it, or ask on from there.
 - Alternative to [Scheduled task offered in the chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/schedule-in-chat.md) in Prompt libraries and playgrounds: Say “every Monday at 8” in a chat, or accept the offer under an answer, and turn on a card.
 - Alternative to [AI action button on an item](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/jobs-that-suit-the-item.md) in Prompt libraries and playgrounds: Each item has a button with the AI job that suits its kind. The arrow beside it lists the others.

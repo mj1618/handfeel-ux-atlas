@@ -2,8 +2,8 @@
   "id": "hazard-and-crime-maps",
   "name": "Hazard, air quality and crime maps",
   "section": "data-display",
-  "job": "See what danger, bad air or crime there is near you, how fresh the news is and what to do.",
-  "summary": "Fire and flood warnings, earthquakes, storm paths, air quality, local incidents, crime by area and crisis maps.",
+  "job": "See what danger, bad air, illness or crime there is near you, how fresh the news is and what to do.",
+  "summary": "Fire and flood warnings, earthquakes, storm paths, air, local incidents, crime by area, illness and crisis maps.",
   "usefulness": 22,
   "aka": [
     "hazard map",
@@ -27,7 +27,14 @@
     "crime mapping",
     "hot spots",
     "needs map",
-    "common operational picture"
+    "common operational picture",
+    "public health dashboard",
+    "outbreak dashboard",
+    "disease map",
+    "flu tracker",
+    "COVID dashboard",
+    "epidemic curve",
+    "cases by area"
   ],
   "tags": [
     "map",
@@ -36,7 +43,10 @@
     "safety",
     "air",
     "crime",
-    "emergency"
+    "emergency",
+    "health",
+    "illness",
+    "cases"
   ],
   "decide": [
     {
@@ -73,6 +83,11 @@
       "if": "A team on duty has to send help to many places at once",
       "use": "crisis-map",
       "because": "It shows which needs nobody is going to, and lets you send somebody."
+    },
+    {
+      "if": "An illness goes round, and people want to know if it rises near them",
+      "use": "illness-near-you",
+      "because": "The title answers for one area, and the columns show how complete the last weeks are. Not tested yet."
     }
   ],
   "compare": {
@@ -140,6 +155,14 @@
         "How many have nobody",
         "Teams on duty",
         "Send a team, report"
+      ],
+      "illness-near-you": [
+        "Is it rising near me?",
+        "Areas by cases or direction",
+        "One week",
+        "Rising, falling or the same",
+        "Everybody, health offices",
+        "No, advice only"
       ]
     }
   },
@@ -165,7 +188,8 @@
     "Crime counts without the number of residents. The busiest area is always the worst then.",
     "The exact address of a victim. Move the point to the middle of the street.",
     "An old break-in that looks like one happening now. Only what is going on now is red.",
-    "Pins that hide each other in the middle of town, with no list beside them."
+    "Pins that hide each other in the middle of town, with no list beside them.",
+    "A curve that seems to fall because the last reports are missing. Mark the weeks that are not complete."
   ],
   "usedIn": [
     "emergency-and-public-works-pages",
@@ -175,7 +199,8 @@
   "goesWith": [
     "map-parts",
     "map-layers",
-    "maps"
+    "maps",
+    "trend-charts"
   ],
   "sources": [
     {
@@ -271,6 +296,30 @@
       "url": "https://en.wikipedia.org/wiki/Common_operational_picture",
       "publisher": "Wikipedia",
       "howUsed": "One identical display shared by everybody in charge, with the place and status of teams. Informed crisis-map.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "UKHSA data dashboard",
+      "url": "https://ukhsa-dashboard.data.gov.uk/",
+      "publisher": "UK Health Security Agency",
+      "howUsed": "Cases over time by illness, and the note that the latest weeks are not complete",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "COVID-NET",
+      "url": "https://www.cdc.gov/covid/php/covid-net/index.html",
+      "publisher": "CDC",
+      "howUsed": "Rates by age group, and estimates for the most recent weeks because reports come late",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Preventing spread of respiratory viruses when you’re sick",
+      "url": "https://www.cdc.gov/respiratory-viruses/prevention/precautions-when-sick.html",
+      "publisher": "CDC",
+      "howUsed": "The advice: at home until better and 24 hours without fever, then 5 days of extra care",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1014,6 +1063,113 @@
       "width": "full",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "illness-near-you",
+      "name": "Public health dashboard: cases near you",
+      "usefulness": 23,
+      "idea": "Is it rising where I live? One answer, 12 weeks of cases, the ages it hits, and a map of the areas.",
+      "bestFor": "Health offices and news sites, in the season of flu and other infections, for everybody.",
+      "avoidWhen": "You need single cases or patients. This shows only sums of an area, on purpose.",
+      "tradeoffs": {
+        "gains": [
+          "The title answers for your own area",
+          "The last weeks show what is reported and what is still to come",
+          "Any week can be put on the map"
+        ],
+        "costs": [
+          "Counts only those who were tested",
+          "Small areas have too few cases to show",
+          "Always about a week behind"
+        ]
+      },
+      "seenIn": [
+        "UKHSA data dashboard",
+        "CDC COVID-NET"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Where and Illness as two choices",
+          "Title: “Flu is rising in University”",
+          "The number per 100,000 people for the week, and the week before",
+          "12 weeks as columns. In the last two a striped part stands for the reports still to come, with a line that says so",
+          "What to do now: three lines",
+          "By age: four bars, and the age with most in the title",
+          "How it is counted and when it was updated",
+          "The map: areas shaded by cases, or by rising and falling, with the week in the legend"
+        ],
+        "flow": [
+          "Choose the area, or press it on the map",
+          "Read the title and the advice",
+          "Press a week: number, ages and map go to that week",
+          "Switch the map to Rising or falling to see where it comes from"
+        ],
+        "behaviour": [
+          "Rising or falling means more than 10% against the week before, else “about the same”",
+          "Always per 100,000 people, so that large and small areas can be compared",
+          "The number and the title count the estimate for weeks that are not complete, and the number then says “About”",
+          "Fewer than 5 cases: no number and no ages, the area is striped on the map",
+          "The colour steps stay the same for all weeks, so that weeks can be compared",
+          "Another illness keeps the area and the week",
+          "Advice says “What to do now” when it rises or is above 100, else “If you feel ill”",
+          "Updated once a week on a named day"
+        ],
+        "states": [
+          "Default: flu, rising, last week",
+          "Rising map: the map shows the direction",
+          "Falling: COVID-19",
+          "Few cases: RSV with fewer than 5 cases, no number"
+        ],
+        "keyboard": [
+          "Left and right on the columns: week by week, Home and End",
+          "Arrow keys on the map: move; plus and minus: zoom; Enter: the area in the middle"
+        ],
+        "phone": "Answer and weeks first, then the map, then advice, ages and how it is counted.",
+        "a11y": [
+          "Each column says its week, number and if it is estimated",
+          "Arrows ↑ and ↓ stand beside the names, not only colour",
+          "The title is a status and is announced"
+        ],
+        "copy": [
+          "“is rising”, not “an increase of 38.2%”",
+          "“About 183” while reports are missing",
+          "Say what is not known: “Many never take a test”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The answer for your area as a widget, updated weekly"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "In a waiting room: title, columns, the three lines of advice"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "A message when an illness starts to rise in your area"
+        }
+      ],
+      "alternatives": [
+        "hazard-and-crime-maps/air-quality-map",
+        "trend-charts",
+        "emergency-and-public-works-pages"
+      ],
+      "states": [
+        "default",
+        "rising-map",
+        "falling",
+        "few-cases"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "health"
       ]
     }
   ],

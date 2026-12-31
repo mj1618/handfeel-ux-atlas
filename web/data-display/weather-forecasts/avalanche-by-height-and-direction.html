@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avalanche danger by height and direction</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; }
+  .wp { max-width: 1000px; margin: 0 auto; padding: 24px 32px 32px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; } .top h1 { font-size: var(--fs-20); line-height: var(--lh-20); } .top p { color: var(--text-muted); font-size: var(--fs-13); }
+  .main { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 20px 48px; align-items: start; } .main > * { min-width: 0; }
+  .rose { position: relative; max-width: 470px; width: 100%; margin-inline: auto; } .rose svg { display: block; width: 100%; height: auto; touch-action: pan-y; cursor: crosshair; } .rose text { font: 600 13px/1 var(--font-ui); text-anchor: middle; dominant-baseline: central; fill: var(--text); } .rose .ring { font-weight: 500; font-size: 12px; fill: var(--ink); }
+  .rose .me { cursor: grab; touch-action: none; outline: none; } .rose .me:focus-visible .foc { stroke: var(--accent); stroke-width: 3; } .foc { fill: transparent; stroke: none; }
+  .key { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; padding: 0; margin-top: 8px; list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .key li { display: flex; gap: 8px; align-items: center; } .key i { width: 16px; height: 16px; border-radius: 3px; border: 1px solid var(--line-field); }
+  .ans { display: grid; gap: 6px; } .ans h2 { font-size: 32px; line-height: 38px; letter-spacing: -.02em; text-wrap: balance; } .ans .lv { justify-self: start; padding: 4px 10px; border-radius: var(--r-sm); font-weight: var(--fw-strong); color: var(--ink); border: 1px solid var(--line-field); } .ans .lv.is-d { color: var(--ink); } .ans p { font-size: var(--fs-16); line-height: 24px; }
+  .set { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px 24px; margin-top: 16px; padding: 14px 0 16px; border-block: 1px solid var(--line); } .set h3 { grid-column: 1 / -1; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .probs { list-style: none; padding: 0; margin-top: 16px; } .probs h3 { font-size: var(--fs-16); } .p { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 14px; width: 100%; padding: 12px 8px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; align-items: center; } .p:hover { background: var(--wash-1); } .p[aria-pressed="true"] { background: var(--wash-accent); } .p svg { width: 64px; height: 64px; } .p b { font-weight: var(--fw-strong); } .p small { display: block; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .p .in { color: var(--text); font-weight: var(--fw-medium); }
+  .say { font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 760px) { .wp { padding: 16px 16px 28px; } .main { grid-template-columns: minmax(0, 1fr); } .top .ui-segment { width: 100%; } .top .ui-segment button { flex: 1; } .ans h2 { font-size: 27px; line-height: 33px; } .rose { max-width: 350px; } }
+</style>
+</head>
+<body>
+<main class="wp">
+  <header class="top"><div><h1>Varn valley, today</h1><p id="valid">Snow report from 8 am, holds until 5 pm</p></div><span class="ui-segment" role="group" aria-label="Time of day" id="time"><button type="button" aria-pressed="true" data-value="am">Morning</button><button type="button" aria-pressed="false" data-value="pm">Afternoon</button></span></header>
+  <div id="note" hidden></div>
+  <div class="main">
+    <div><div class="rose" id="rose"></div><ul class="key" id="key"></ul></div>
+    <div><section class="ans" id="ans" aria-live="polite"></section>
+      <div class="set"><h3>Slope you plan</h3><div class="ui-field"><label class="ui-label" for="dir">It faces</label><span class="ui-select"><select id="dir"></select></span></div><div class="ui-field"><label class="ui-label" for="alt">Highest point <output class="ui-label__hint" id="altv"></output></label><input class="ui-range" type="range" id="alt" min="1400" max="3000" step="50"></div></div>
+      <ul class="probs" id="probs" aria-label="What makes the snow dangerous"></ul></div>
+  </div>
+  <p class="say">Seen from above: the middle is the summit, the rim is the valley. Borders are never sharp, so leave a margin. Example data for an invented valley, not a snow report.</p>
+</main>
+<script>
+/* The level colours mean the same in every theme. */
+for (const [k, v] of Object.entries({ '--l1': [204, 232, 150], '--l2': [252, 234, 80], '--l3': [250, 156, 50], '--ink': [30, 24, 12], '--halo': [255, 255, 255] })) document.documentElement.style.setProperty(k, `rgb(${v})`);
+const $ = (id) => document.getElementById(id), st = ui.state, D = ['North', 'North-east', 'East', 'South-east', 'South', 'South-west', 'West', 'North-west'], S = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'], LO = 1400, HI = 3000, R = 190, W = ['', 'Low', 'Moderate', 'Considerable'], clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mt = (v) => `${v.toLocaleString('en-AU')} m`;
+/* A problem: which directions, from which height to which, which part of the day, and the level there */
+const P = [
+  { id: 'wind', n: 'Wind slab', dirs: [0, 1, 2, 7], lo: 2200, hi: HI, l: 3, when: 'am pm', what: 'Hard plates of blown snow behind ridges. One person can set them off.', where: 'North-west to east, above 2,200 m' },
+  { id: 'old', n: 'Weak old snow', dirs: [0, 1, 7], lo: 2000, hi: 2600, l: 3, when: 'am pm', what: 'A weak layer deep down. You see no signs of it.', where: 'North-west to north-east, 2,000 to 2,600 m' },
+  { id: 'wet', n: 'Wet snow', dirs: [3, 4, 5], lo: LO, hi: 2300, l: 2, when: 'pm', what: 'The sun softens the snow. Slides come down by themselves.', where: 'South-east to south-west, below 2,300 m' }];
+let time = st === 'afternoon' ? 'pm' : 'am', only = st === 'one-problem' ? 'old' : null, me = { default: [1, 2400], 'one-problem': [1, 2400], afternoon: [4, 2100], outside: [4, 2400], 'near-the-edge': [1, 1950], 'report-too-old': [1, 2400] }[st] || [1, 2400];
+const old = st === 'report-too-old', live = () => P.filter((p) => p.when.includes(time)), shown = () => live().filter((p) => !only || p.id === only), has = (p, d, h) => p.dirs.includes(d) && h >= p.lo && h <= p.hi;
+const levelAt = (d, h, l = live()) => Math.max(1, ...l.filter((p) => has(p, d, h)).map((p) => p.l)), rad = (h) => 16 + (HI - h) / (HI - LO) * (R - 16);
+const pt = (r, a) => { const t = (a - 90) * Math.PI / 180; return `${(r * Math.cos(t)).toFixed(1)} ${(r * Math.sin(t)).toFixed(1)}`; };
+const wedge = (d, lo, hi, q = 1) => { const a = d * 45 - 22.5, b = a + 45, o = rad(lo) * q, i = hi >= HI ? 0 : rad(hi) * q; return `M${pt(o, a)}A${o} ${o} 0 0 1 ${pt(o, b)}L${i ? `${pt(i, b)}A${i} ${i} 0 0 0 ${pt(i, a)}` : '0 0'}Z`; };
+/* cut at every height where something begins or ends, then colour each piece by the worst level in it */
+const cuts = (l) => [...new Set([LO, HI, ...l.flatMap((p) => [p.lo, p.hi])])].sort((a, b) => a - b);
+const pieces = (l, q = 1, low = 'var(--l1)') => D.map((_, d) => cuts(l).slice(0, -1).map((h, i, c) => { const to = cuts(l)[i + 1], v = levelAt(d, (h + to) / 2, l); return `<path d="${wedge(d, h, to, q)}" style="fill:${v > 1 ? `var(--l${v})` : low};stroke:${v > 1 ? `var(--l${v})` : low};stroke-width:.6"/>`; }).join('')).join('');
+function rose() { const foc = document.activeElement?.classList?.contains('me'); let s = pieces(shown(), 1, only ? 'var(--surface-2)' : 'var(--l1)');
+  for (let d = 0; d < 8; d++) s += `<path d="M0 0L${pt(R, d * 45 - 22.5)}" style="stroke:var(--surface);stroke-width:1.5"/><text transform="translate(${pt(R + 20, d * 45)})" ${d % 2 ? 'style="font-weight:400"' : 'style="font-size:16px"'}>${S[d]}</text>`;
+  for (const h of [LO, 1800, 2200, 2600]) s += `<circle r="${rad(h)}" fill="none" style="stroke:var(--ink);stroke-opacity:${h === LO ? .8 : .28}"/>`; for (const h of [1800, 2200, 2600]) s += `<g transform="translate(${pt(rad(h), 157.5)})"><rect x="-28" y="-9" width="56" height="18" rx="4" style="fill:var(--halo)"/><text class="ring">${mt(h)}</text></g>`;
+  const [x, y] = pt(rad(me[1]), me[0] * 45).split(' '); s += `<g class="me" tabindex="0" role="application" aria-label="Your slope: ${D[me[0]]}, ${mt(me[1])}. Arrow keys left and right turn it, up and down change the height." transform="translate(${x} ${y})"><circle class="foc" r="24"/><circle r="13" style="fill:var(--ink);stroke:var(--halo);stroke-width:3.5"/><path d="M-6 4L0 -6L6 4Z" style="fill:var(--halo)"/></g>`;
+  $('rose').innerHTML = `<svg viewBox="-222 -218 444 436" id="svg" role="group" aria-label="Rose of directions and heights">${s}</svg>`; if (foc) $('rose').querySelector('.me').focus({ preventScroll: true }); }
+const mini = (p) => `<svg viewBox="-196 -196 392 392" aria-hidden="true">${pieces([p], 1, 'var(--surface-2)')}<circle r="${R}" fill="none" style="stroke:var(--line-field);stroke-width:5"/></svg>`;
+function draw() { const [d, h] = me, hit = live().filter((p) => has(p, d, h)), l = levelAt(d, h), soon = !hit.length && time === 'am' && P.find((p) => !p.when.includes('am') && has(p, d, h)), near = !hit.length && live().some((p) => [d, (d + 1) % 8, (d + 7) % 8].some((x) => has(p, x, h) || has(p, x, h + 100) || has(p, x, h - 100))); rose();
+  const names = hit.map((p) => p.n.toLowerCase()).join(' and '), h2 = old ? 'No answer for today' : hit.length ? 'Your slope is inside' : soon ? 'Outside, but only until noon' : near ? 'Just outside, and close' : 'Your slope is outside';
+  $('ans').innerHTML = `<span class="lv" style="background:${old ? 'var(--halo)' : `var(--l${l})`}">${old ? 'No level' : `${l} ${W[l]}`}</span><h2>${h2}</h2><p>${old ? 'The report ended yesterday at 5 pm. New snow or wind may have changed everything since.' : hit.length ? `${names[0].toUpperCase() + names.slice(1)} at ${mt(h)}, facing ${D[d].toLowerCase()}. ${l === 3 ? 'Choose another slope.' : 'It is too late for this slope today. Be off it by noon.'}` : soon ? `${soon.n} reaches this slope in the afternoon. Go early and be off it by noon.` : near ? 'A dangerous slope begins less than 100 m higher or lower, or around the corner. Treat this one as inside.' : `Nothing is named for ${D[d].toLowerCase()} at ${mt(h)}. The danger is lower here, not gone.`}</p>`;
+  $('dir').value = d; if (+$('alt').value !== h) $('alt').value = h; $('altv').textContent = mt(h); $('alt').setAttribute('aria-valuetext', mt(h));
+  $('key').innerHTML = [3, 2, 1].filter((v) => v === 3 || v === 1 || time === 'pm').map((v) => `<li><i style="background:var(--l${v})"></i>${v} ${W[v]}</li>`).join('');
+  const f = document.activeElement?.dataset?.p; $('probs').innerHTML = P.map((p) => { const on = p.when.includes(time); return `<li><button class="p" type="button" data-p="${p.id}" aria-pressed="${only === p.id}">${mini(p)}<span><b>${p.n}</b><small>${p.where}${on ? '' : '. Only in the afternoon'}</small><small>${p.what}</small></span></button></li>`; }).join(''); if (f) document.querySelector(`[data-p="${f}"]`).focus({ preventScroll: true }); }
+$('dir').innerHTML = D.map((n, i) => `<option value="${i}">${n}</option>`).join('');
+const put = (e) => { const r = $('svg').getBoundingClientRect(), k = 444 / r.width, x = (e.clientX - r.left - r.width / 2) * k, y = (e.clientY - r.top - r.height / 2) * k, a = Math.atan2(y, x) * 180 / Math.PI + 90, q = Math.hypot(x, y); me = [((Math.round(a / 45) % 8) + 8) % 8, clamp(Math.round((HI - (q - 16) / (R - 16) * (HI - LO)) / 50) * 50, LO, HI)]; draw(); };
+let drag = false; $('rose').addEventListener('pointerdown', (e) => { if (!e.target.closest('svg')) return; if (e.target.closest('.me')) { drag = true; $('rose').setPointerCapture(e.pointerId); $('rose').querySelector('.me').focus({ preventScroll: true, focusVisible: false }); e.preventDefault(); } }); $('rose').addEventListener('pointermove', (e) => { if (drag) put(e); }); for (const n of ['pointerup', 'pointercancel']) $('rose').addEventListener(n, () => { setTimeout(() => { drag = false; }); });
+$('rose').addEventListener('click', (e) => { if (!drag && !e.target.closest('.me')) put(e); });
+$('rose').addEventListener('keydown', (e) => { const [d, h] = me, to = { ArrowRight: [(d + 1) % 8, h], ArrowLeft: [(d + 7) % 8, h], ArrowUp: [d, h + 50], ArrowDown: [d, h - 50], PageUp: [d, h + 200], PageDown: [d, h - 200] }[e.key]; if (!to || !e.target.closest('.me')) return; e.preventDefault(); me = [to[0], clamp(to[1], LO, HI)]; draw(); });
+$('dir').addEventListener('change', (e) => { me[0] = +e.target.value; draw(); }); $('alt').addEventListener('input', (e) => { me[1] = +e.target.value; draw(); });
+$('probs').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (!b) return; const p = P.find((x) => x.id === b.dataset.p); only = only === p.id ? null : p.id; if (only && !p.when.includes(time)) { time = 'pm'; press(); } draw(); });
+const press = () => document.querySelectorAll('#time button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === time)); press();
+$('time').addEventListener('ui:change', (e) => { time = e.detail.value; if (only && !P.find((p) => p.id === only).when.includes(time)) only = null; draw(); });
+if (old) { $('valid').textContent = 'Snow report from yesterday, 8 am'; $('note').hidden = false; $('note').innerHTML = `<div class="ui-alert ui-alert--warn">${ui.icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">This report is over</p><p>It held until yesterday at 5 pm. The new one could not be loaded. The rose shows yesterday.</p></div><button class="ui-btn ui-btn--sm" type="button" onclick="ui.toast('Still no connection. Ask at the valley station.')">Load again</button></div>`; }
+draw();
+</script>
+</body>
+</html>

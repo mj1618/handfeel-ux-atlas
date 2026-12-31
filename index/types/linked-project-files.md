@@ -4,7 +4,7 @@
 Keep the pictures and files a project uses up to date, and send it on with nothing missing.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: links panel, linked assets, smart object, resource manager, external references, relink, link media, collect for output, collect files, collect all and save, pack and go, package project, archive with data, preflight, missing links, missing plug-ins, missing plugin, missing effect, offline effect, freeze effect, replace plug-in.
+8 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: links panel, linked assets, smart object, resource manager, external references, relink, link media, collect for output, collect files, collect all and save, pack and go, package project, archive with data, preflight, missing links, missing plug-ins, missing plugin, missing effect, offline effect, freeze effect, replace plug-in, purge unused, purge, clean up document, remove unused items, orphan data, unused swatches, unused styles, unused symbols, reduce file size.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody goes on working with the project: **Package to a folder with copies** (`package-to-folder`). Everything stays a normal file in a tidy folder.
 - If it goes by email or into the archive: **One archive file with everything inside** (`one-archive-file`). One file, with its size and whether it fits before you make it.
 - If a project was made with plug-ins or effects that the next person may not have: **Missing add-ons: what will not work** (`missing-add-ons`). It shows which places suffer, and offers to get, replace or freeze each one.
+- If a file has grown heavy, and old styles and pictures fill the lists: **Remove what nothing uses from a file (purge)** (`remove-what-nothing-uses`). It shows what no page uses, why, and how much smaller the file gets. Not tested yet.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Check before packaging (preflight) | Before sending | What would go wrong | One by one | Good, passed is folded | Good | High: many checks |
 | One archive file with everything inside | Handing over | How large it gets | Quality of the pictures | Very good | Very good | Medium |
 | Missing add-ons: what will not work | On opening | Which places will not work | One by one, or all | Good, grouped by add-on | Good, list under the page | High: last look is stored |
+| Remove what nothing uses from a file (purge) | Before handing over, or yearly | What can go, how much | All at once or one | Very good, by kind | Good | High: knows every use |
 
 ## Options
 
@@ -66,6 +68,11 @@ Everything in one file. A bar shows what makes it large and whether it still fit
 On opening, says which effects are missing, where they are used, and offers to get, replace or keep. Best for: Programs with plug-ins or paid effects whose projects are passed on: layout, video, music. Avoid when: Everything the project needs is built in or travels with the file.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files/missing-add-ons.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/linked-project-files/previews/missing-add-ons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/linked-project-files/previews/missing-add-ons-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/linked-project-files/missing-add-ons.html)
 
+### 8. Remove what nothing uses from a file (purge) (`remove-what-nothing-uses`)
+
+Lists pictures, layers, styles, colours and parts that nothing uses, and how much smaller the file gets. Best for: Files that have been copied and changed for years, templates, files to hand over. Avoid when: The large things are outside the file. Look at the linked files.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files/remove-what-nothing-uses.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/linked-project-files/previews/remove-what-nothing-uses.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/linked-project-files/previews/remove-what-nothing-uses-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/linked-project-files/remove-what-nothing-uses.html)
+
 ## Pitfalls
 
 - Updating without a word. A new crop or price can break a finished page, so say it and offer undo.
@@ -78,9 +85,11 @@ On opening, says which effects are missing, where they are used, and offers to g
 - A hand-over that fails at 95 percent because the stick is full. Compare sizes first.
 - Calling everything up to date while a disk is not connected.
 - Dropping the settings of a missing add-on when the project is saved. Keep them, so that it works again later.
+- Having to clean up three times, because a removed style leaves its colour behind. Follow the chain at once.
+- Deleting a hidden layer that has something on it. Leave it unticked and say what is there.
 
 ## Often used with it
 
-[Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [Page layout and typesetting](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md), [Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md), [Video editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md), [Duplicate and replaced files](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-files.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Plugins, modules and beta features](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md)
+[Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [Page layout and typesetting](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md), [Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md), [Video editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md), [Duplicate and replaced files](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-files.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Plugins, modules and beta features](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md), [Data cleaning and extraction](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=linked-project-files. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files.json

@@ -3,7 +3,7 @@
 
 All offers for the same sum and years. Change either, and costs, fees and the cheapest move with it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Loan brokers, banks with partners, and comparison sites, once two to five offers are there.

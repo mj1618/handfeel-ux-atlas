@@ -3,7 +3,7 @@
 
 Choose how you charge; only the fields for that show, beside an example bill.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The one page where a price is made: software, memberships, services, anything billed again and again.

@@ -3,7 +3,7 @@
 
 All services as boxes from customers to databases. Lines show who needs whom, red shows what fails.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Finding the source of an outage, and explaining the whole to newcomers, up to about 40 services

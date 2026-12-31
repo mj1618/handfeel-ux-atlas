@@ -86,7 +86,7 @@ Basket first, result below. A bar at the bottom always shows the total and "1 of
 - [Discount form with summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts/discount-form.md): Fill in the rule on the left; one sentence on the right says what shoppers get.
 - [Rule test on past records](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
 - [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md): See what you are buying and what it costs, change it, and go on to pay.
-- Alternative to [Discount combinations table](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules/discount-combinations-table.md) in Checkout and return rules: Tick which kinds of discount may be used together, and see what one order then pays.
+- Alternative to [Discount combinations table](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules/discount-combinations-table.md) in Checkout, payment and return rules: Tick which kinds of discount may be used together, and see what one order then pays.
 - Alternative to [Price check](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists/price-check.md) in Price lists: Pick customer, product, cases and date; see the price and why it is that one.
 - Alternative to [Loyalty program setup with a cost preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/program-setup.md) in Loyalty points, referrals and delivery pass: Set points and rewards; beside them, what last month's orders would have cost you.
 

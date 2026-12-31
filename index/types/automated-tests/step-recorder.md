@@ -3,7 +3,7 @@
 
 Use the page once. Each click becomes a sentence, and the list runs again by itself.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automated-tests.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automated-tests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, forms and sign-ups that must keep working, tested by people who know the business
@@ -83,3 +83,4 @@ The page comes first and the steps below it. The bar at the bottom shows the las
 - [Test recorder that writes code](https://mj1618.github.io/handfeel-ux-atlas/index/types/automated-tests/code-recorder.md): Use the page and watch the test appear as code, line by line, ready to copy.
 - [Test case runner](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing/test-case-runner.md) in Testing a new version by hand and by picture: One step at a time: what to do, what you should see, then Pass or Fail.
 - [Untested buttons shown on the page](https://mj1618.github.io/handfeel-ux-atlas/index/types/automated-tests/untested-parts-of-the-page.md): The page itself, with a red mark on every button and field no test has used.
+- Alternative to [Playback of a failed test](https://mj1618.github.io/handfeel-ux-atlas/index/types/automated-tests/step-through-a-failed-test.md): Go through a failed run step by step: the page before and after, with the calls and messages of that moment.

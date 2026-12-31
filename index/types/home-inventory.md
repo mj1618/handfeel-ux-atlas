@@ -4,7 +4,7 @@
 Keep what you own and your important papers in one place, so that you or your family find them when needed.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: home inventory, household items list, contents inventory, what I own, pack-out list, collection cataloguer, collection catalogue, collection tracker, coins, cards, stamps, warranty keeper, receipt keeper, product warranty tracker, gear list, packing list by weight, digital vault, family document safe, secure notes, important papers organiser, digital legacy, emergency access, wardrobe planner, outfit planner, digital wardrobe, digital closet, virtual closet, capsule wardrobe, what to wear.
+10 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: home inventory, household items list, contents inventory, what I own, pack-out list, collection cataloguer, collection catalogue, collection tracker, coins, cards, stamps, warranty keeper, receipt keeper, product warranty tracker, gear list, packing list by weight, digital vault, family document safe, secure notes, important papers organiser, digital legacy, emergency access, wardrobe planner, outfit planner, digital wardrobe, digital closet, virtual closet, capsule wardrobe, what to wear, will inventory, estate inventory, estate and asset inventory, who inherits what, asset list for the family, wine cellar, wine cellar inventory, wine rack, drinking window, cellar tracker, trading card scanner, card scanner, collection value, card price check.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one person keeps passports, policies and notes and needs them fast: **Personal document vault** (`personal-document-vault`). Sorted by kind, locked, and each says where the original lies.
 - If family should see some papers now and all of them in an emergency: **Shared family vault with trusted contact** (`family-vault-with-trusted-contact`). Each collection says who sees it, and one trusted person can ask for the rest.
 - If the question is what to wear, and the wardrobe is full: **Outfits from your own clothes** (`outfits-from-your-clothes`). Your own clothes are laid out as whole outfits, for the weather of the day. Not tested yet.
+- If your family should know what there is, who gets it and where the will lies: **Who gets what, and where the papers are** (`who-gets-what`). It counts what has nobody yet and says where every paper is. Not tested yet.
+- If things are best in certain years and stand in a rack: **Wine cellar by when to drink** (`bottles-by-when-to-drink`). The list says what to open first, the picture where it stands. Not tested yet.
+- If somebody has a box of cards and wants to know what they are worth: **Scan a collector’s card for name and price** (`scan-a-collectors-card`). Held up one after the other, they name themselves and add up. Not tested yet.
 
 ## Compare
 
@@ -26,8 +29,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Home inventory by room | Room | What do we own? | A photo for each thing | As a list for the insurer | Very good, camera at hand |
 | Shared family vault with trusted contact | Collection | Who can see what? | Scan, then choose people | Per collection, all in an emergency | Good |
 | Outfits from your own clothes | Kind, and day of wearing | What do I wear? | A photo of each piece | No | Good, made for it |
+| Who gets what, and where the papers are | Kind, then person | Who gets it, where is it? | A value and a name each | One page to print | Good |
 | Collection checklist with gaps | Number in the set | What is still missing? | Type the numbers you have | Copy the missing list | Very good at a swap |
 | Gear list with weights | Kind of gear | How heavy is it? | Weigh everything once | Not needed | Good, best for packing |
+| Wine cellar by when to drink | Years to drink | What do I open next? | Every bottle and its place | No | Good, rack on top |
+| Scan a collector’s card for name and price | Order of scanning | What is it worth? | None, only a camera | No | Best, made for it |
 
 ## Options
 
@@ -56,15 +62,30 @@ Collections of papers that each show who sees them, and one person who can ask f
 Your clothes as cut-out pictures, put together into outfits and planned for the days of the week. Best for: People who want to wear what they have, and choose the evening before. Avoid when: People only want a list of what they own, for the insurance.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/outfits-from-your-clothes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/previews/outfits-from-your-clothes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/previews/outfits-from-your-clothes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/outfits-from-your-clothes.html)
 
-### 6. Collection checklist with gaps (`collection-checklist`)
+### 6. Who gets what, and where the papers are (`who-gets-what`)
+
+House, accounts, things and debts with a value, each with the person who is to get it. Best for: Getting affairs in order, talks with family or a solicitor, and the first weeks after a death. Avoid when: You only need the list for the insurer or a safe place for scans. Those are other options here.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/who-gets-what.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/previews/who-gets-what.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/previews/who-gets-what-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/who-gets-what.html)
+
+### 7. Collection checklist with gaps (`collection-checklist`)
 
 Every number of a set has a place. What you lack is an empty frame you press when you get it. Best for: Cards, coins, stamps, comics, records: sets with a known list. Avoid when: There is no complete list to compare with. Then use photos in groups.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/collection-checklist.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/previews/collection-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/previews/collection-checklist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/collection-checklist.html)
 
-### 7. Gear list with weights (`gear-list-with-weights`)
+### 8. Gear list with weights (`gear-list-with-weights`)
 
 Add things to a trip and watch the total weight. Then switch to Pack and tick them off. Best for: Hiking, cycling, air travel with a weight limit, field crews with cases. Avoid when: Weight does not matter. A plain checklist is quicker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/gear-list-with-weights.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/previews/gear-list-with-weights.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/previews/gear-list-with-weights-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/gear-list-with-weights.html)
+
+### 9. Wine cellar by when to drink (`bottles-by-when-to-drink`)
+
+A picture of the rack beside a list sorted by the years in which each bottle is best. Best for: Wine at home, and anything that gets better and then worse: whisky aside, also cheese or preserves. Avoid when: There are ten bottles and all are for this month. A plain list will do.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/bottles-by-when-to-drink.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/previews/bottles-by-when-to-drink.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/previews/bottles-by-when-to-drink-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/bottles-by-when-to-drink.html)
+
+### 10. Scan a collector’s card for name and price (`scan-a-collectors-card`)
+
+Hold up a card: its name and price by condition appear, it joins the pile, and you hold up the next. Best for: Going through a box of cards, a shop that buys collections, a table at a market. Avoid when: You want to see which cards of a set are missing. Use the checklist.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/scan-a-collectors-card.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/previews/scan-a-collectors-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/previews/scan-a-collectors-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/home-inventory/scan-a-collectors-card.html)
 
 ## Pitfalls
 
@@ -77,9 +98,11 @@ Add things to a trip and watch the total weight. Then switch to Pack and tick th
 - Everything red that ends some day. Mark only what ends within two months.
 - A collection that shows only what you own, so that the gaps have to be worked out.
 - No way to get the list out. An insurer needs a file.
+- A list of who gets what that looks like a will. Say that it is not one, and show where the two differ.
+- A price with no word on condition, date or where it comes from.
 
 ## Often used with it
 
-[Bank and insurance websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-and-insurance-websites.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Password managers and vaults](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults.md), [Insurance quotes and loan applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md), [Complaints, disputes and warranty cases](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.md), [Weather forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md)
+[Bank and insurance websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-and-insurance-websites.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Password managers and vaults](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults.md), [Insurance quotes and loan applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md), [Complaints, disputes and warranty cases](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.md), [Weather forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md), [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=home-inventory. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory.json

@@ -3,7 +3,7 @@
 
 Card is one button; cash has one button per likely note, each showing the change to give.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. 
 
 - Best for: The last step of any till, and anywhere staff take cash, cards and mixed payments in person.

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Several cases as one group</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .bad { color: var(--bad); }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 2px; } .g > *, .t > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ui-page { max-width: 1200px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+@media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+.t, .g { align-content: start; }
+/* this option */
+.head { display: grid; gap: 6px; } .head__row { display: flex; gap: 12px 24px; justify-content: space-between; align-items: start; flex-wrap: wrap; } .head__row > .t { flex: 1 1 340px; }
+.cs { border-top: 1px solid var(--line-press); } .cs li { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 210px 36px; gap: 4px 24px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: center; } .cs li > * { min-width: 0; } .cs b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .cs li.lead b { font-weight: var(--fw-strong); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px 56px; align-items: start; } .two > section { display: grid; gap: 12px; }
+.rows li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 16px; padding: 11px 0; border-top: 1px solid var(--line); } .rows li:first-child { border-top-color: var(--line-press); } .rows time { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .rows li > div { min-width: 0; overflow-wrap: anywhere; } .rows li.new { background: var(--wash-accent); }
+.which { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .filter { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; } .filter .ui-select { width: 290px; }
+.pick { max-height: 300px; overflow: auto; border-top: 1px solid var(--line); } .pick .ui-choice { padding: 10px 2px; border-bottom: 1px solid var(--line); }
+.write { display: grid; gap: 10px; } .write .acts .ui-select { flex: 1 1 200px; } .write textarea { min-height: 44px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .cs li { grid-template-columns: minmax(0, 1fr) 40px; } .cs li > :nth-child(1) { grid-column: 1; } .cs li > :nth-child(2), .cs li > :nth-child(3) { grid-column: 1 / -1; } .cs li > :nth-child(4) { grid-column: 2; grid-row: 1; } .filter .ui-select { width: 100%; } } @media (max-width: 640px) { .head__row > .acts { width: 100%; } .head__row > .acts .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="pg"></main>
+<div class="ui-menu" id="more" popover aria-label="This case"><button class="ui-menu__item" data-act="lead"><i data-ui-icon="flag"></i><span></span></button><button class="ui-menu__item" data-act="show"><i data-ui-icon="filter"></i><span>Show only this case</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-act="out"><i data-ui-icon="x"></i><span>Take out of the group</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-labelledby="dlg-t"><form id="form" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlg-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="dlg-b"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ok"></button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape, D = ui.date, icon = ui.icon;
+const TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const longDay = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const full = (iso) => `${day(iso)} ${iso.slice(0, 4)}`, away = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5), undo = (text, back, o = {}) => ui.toast(text, { action: 'Undo', onAction: back, ...o });
+const err = (id, text) => `<p class="ui-error" id="${id}" hidden>${icon('alert', 'sm')}<span>${text}</span></p>`;
+const bad = (input, on) => { $('#' + input.id + '-e').hidden = !on; if (on) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', input.id + '-e'); input.focus(); } else input.removeAttribute('aria-invalid'); return on; };
+document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); ui.toast('That page is not part of this demo', { kind: 'info' }); } });
+const C = { b: ['Bellbird Tenants Group', 'C-2233', 'Rent increase', 'Settlement talks', 'Imogen Kerr'], g: ['Grace Adeyemi', 'C-2270', 'Notice to leave', 'Hearing', 'Imogen Kerr'], y: ['Yusuf Demir', 'C-2214', 'Rent increase', 'Lodged', 'Malik Osei'], c: ['Chloe Barrett', 'C-2190', 'Rent increase', 'Closed in November, settled', 'Tom Albrecht'] };
+const MORE = { l: ['Lucia Romano', 'C-2295', 'Rent increase', 'New', 'Tom Albrecht', 1], p: ['Peter Novak', 'C-2281', 'Repairs', 'Getting papers', 'Malik Osei', 1], a: ['Ailsa McKinnon', 'C-2288', 'Bond not returned', 'Getting papers', 'Tom Albrecht'], h: ['Hana Suzuki', 'C-2292', 'Unpaid wages', 'New', 'Tom Albrecht'] };
+const ALL = { ...C, ...MORE }, live = (k) => !/^Closed/.test(ALL[k][3]), nm = (k) => ALL[k][0];
+let V, dlg, cur, fresh;
+const keep = () => JSON.stringify(V), back = (s) => () => { V = JSON.parse(s); draw(); };
+const followers = () => V.lead ? V.ids.filter((k) => k !== V.lead && V.follow.includes(k)) : [];
+/* what is meant for the leading case also goes into those that follow it */
+const reach = (to) => to === 'all' ? V.ids.filter(live) : to === V.lead ? [to, ...followers()] : [to];
+const names = (l) => l.length > 2 ? `${l.length} cases` : l.map(nm).join(' and ');
+const inView = (x) => V.only === 'all' || x.in.includes(V.only);
+function draw(f) {
+  const n = V.ids.length, dates = V.dates.filter(inView).sort((a, b) => a.d < b.d ? -1 : 1), notes = V.notes.filter(inView);
+  $('#pg').innerHTML = `<header class="head"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" data-demo>Cases</a></li><li><a href="#x" data-demo>Groups</a></li></ol></nav><div class="head__row"><div class="t"><h1 tabindex="-1">${h(V.name)}</h1><p class="ui-muted">${h(V.about)}</p></div><div class="acts"><button class="ui-btn" id="rename">Rename</button><button class="ui-btn" id="addcase">${icon('plus')}Add cases</button></div></div></header>
+  <section class="g"><h2>${n} ${n === 1 ? 'case' : 'cases'} in this group</h2><ul class="cs">${V.ids.map((k) => { const [a, id, type, st, who] = ALL[k], lead = k === V.lead; return `<li class="${lead ? 'lead' : ''}"><div class="t"><span><b>${h(a)}</b></span><span class="q">${type}, ${id}</span></div><div class="t"><span>${st}</span><span class="q">${who}</span></div><div>${lead ? '<span class="ui-badge ui-badge--accent">Leading case</span>' : V.lead && live(k) ? `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-fol="${k}" ${V.follow.includes(k) ? 'checked' : ''}><span>Follows it<span class="ui-sr">: ${h(a)}</span></span></label>` : ''}</div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" data-k="${k}" aria-label="More for ${h(a)}">${icon('more')}</button></li>`; }).join('')}</ul>${V.lead ? `<p class="q">What you write in ${h(nm(V.lead))} goes into the cases that follow it too.</p>` : n > 1 ? '<p class="q">No leading case. Each one goes its own way, and you read them together here.</p>' : '<p>Add the cases that belong with it. Their dates and notes then stand together here, and one note can go into all of them.</p>'}</section>
+  ${n > 1 ? `<div class="filter"><label class="ui-label" for="only">Dates and notes of</label><span class="ui-select"><select id="only"><option value="all">All ${n} cases</option>${V.ids.map((k) => `<option value="${k}" ${V.only === k ? 'selected' : ''}>${h(nm(k))}</option>`).join('')}</select></span></div>` : ''}
+  <div class="two"><section aria-labelledby="hd"><div class="ui-spread"><h2 id="hd" tabindex="-1">Next dates</h2><button class="ui-btn ui-btn--sm" id="adddate">Add a date</button></div>${dates.length ? `<ul class="rows">${dates.map((x) => `<li class="${x === fresh ? 'new' : ''}"><time datetime="${x.d}">${day(x.d)}</time><div><p>${h(x.t)}</p><p class="which">${h(names(x.in))}</p></div></li>`).join('')}</ul>` : '<p class="ui-muted">No dates yet.</p>'}</section>
+  <section aria-labelledby="hn"><h2 id="hn">Notes</h2><form class="write" id="nf" novalidate><textarea class="ui-textarea" id="nt" rows="2" aria-label="Write a note" placeholder="${n > 1 && V.only === 'all' ? 'Write one note for all of them' : 'Write a note'}"></textarea>${err('nt-e', 'Write the note first')}<div class="acts"><span class="ui-select"><select id="to" aria-label="Goes into">${options(V.only === 'all' ? 'all' : V.only)}</select></span><button class="ui-btn">Save note</button></div></form>${notes.length ? `<ul class="rows">${notes.map((x) => `<li class="${x === fresh ? 'new' : ''}"><time datetime="${x.d}">${x.d === TODAY ? 'Today' : day(x.d)}</time><div><p>${h(x.t)}</p><p class="which">${x.w}, for ${h(x.in.length > 2 ? `${x.in.length} cases` : names(x.in))}</p></div></li>`).join('')}</ul>` : '<p class="ui-muted">No notes yet.</p>'}</section></div>`;
+  if (f) $(f)?.focus({ preventScroll: true });
+}
+const options = (on) => `${V.ids.filter(live).length > 1 ? `<option value="all">All ${V.ids.filter(live).length} open cases</option>` : ''}${V.ids.filter(live).map((k) => `<option value="${k}" ${on === k ? 'selected' : ''}>${h(nm(k))}${k === V.lead && followers().length ? ` and ${followers().length} that ${followers().length === 1 ? 'follows' : 'follow'}` : ''}</option>`).join('')}`;
+function win(k, by) {
+  dlg = k; $('#dlg-t').textContent = { date: 'Add a date', add: 'Add cases to this group', name: 'Name of the group' }[k]; $('#ok').textContent = { date: 'Add date', add: 'Add to the group', name: 'Save' }[k];
+  $('#dlg-b').innerHTML = k === 'date' ? `<div class="ui-field"><label class="ui-label" for="wh">What happens</label><input class="ui-input" id="wh" autocomplete="off" autofocus>${err('wh-e', 'Say what happens on this day')}</div><div class="ui-field"><label class="ui-label" for="dd">When</label><div class="ui-control" data-ui-date id="dd-box"><input class="ui-input" id="dd" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div>${err('dd-e', 'Choose the day')}</div><div class="ui-field"><label class="ui-label" for="dt">For</label><span class="ui-select"><select id="dt">${options(V.lead || 'all')}</select></span><p class="ui-help" id="dt-h" aria-live="polite"></p></div>`
+    : k === 'add' ? `<div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="fc" type="search" aria-label="Find a case" placeholder="Client or number" autofocus></div><div class="pick" id="pick"></div>${err('fc-e', 'Tick the cases that belong together')}` : `<div class="ui-field"><label class="ui-label" for="gn">Name</label><input class="ui-input" id="gn" value="${h(V.name)}" autocomplete="off" autofocus>${err('gn-e', 'Give the group a name')}</div><div class="ui-field"><label class="ui-label" for="ga">Why they belong together</label><input class="ui-input" id="ga" value="${h(V.about)}" autocomplete="off"></div>`;
+  ui.enhance($('#dlg-b')); if (k === 'date') tell(); if (k === 'add') { picked = new Set(); list(); } ui.open('dlg', by);
+}
+let picked = new Set();
+const tell = () => { const l = reach($('#dt').value); $('#dt-h').textContent = l.length > 1 ? `Goes into ${l.length} cases: ${l.map(nm).join(', ')}.` : 'Goes into this case only.'; };
+const list = () => { const q = $('#fc').value, l = Object.keys(ALL).filter((k) => !V.ids.includes(k) && ui.matches(`${nm(k)} ${ALL[k][1]} ${ALL[k][2]}`, q)); $('#pick').innerHTML = l.map((k) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${k}" ${picked.has(k) ? 'checked' : ''}><span class="ui-choice__text"><span>${ui.mark(nm(k), q)}</span><span class="ui-small ui-muted">${ALL[k][2]}, ${ui.mark(ALL[k][1], q)}${ALL[k][5] || C[k] ? '. Also against Lakeside Rentals' : ''}</span></span></label>`).join('') || `<p class="ui-muted" style="padding:12px 0">No other case with “${h(q)}”.</p>`; };
+$('#dlg-b').addEventListener('input', (e) => { if (e.target.id === 'fc') list(); });
+$('#dlg-b').addEventListener('change', (e) => { if (e.target.id === 'dt') tell(); if (e.target.type === 'checkbox') { e.target.checked ? picked.add(e.target.value) : picked.delete(e.target.value); $('#fc-e').hidden = true; } });
+document.addEventListener('submit', (e) => {
+  e.preventDefault(); const was = keep(); let say, f = 'h1';
+  if (e.target.id === 'nf') { if (bad($('#nt'), !$('#nt').value.trim())) return; const l = reach($('#to').value); fresh = { d: TODAY, t: $('#nt').value.trim(), w: 'Imogen Kerr', in: l }; V.notes.unshift(fresh); draw('#nt'); return undo(l.length > 1 ? `Saved in ${l.length} cases` : 'Saved', back(was)); }
+  if (dlg === 'date') { if (bad($('#wh'), !$('#wh').value.trim()) || bad($('#dd'), !$('#dd-box').uiValue)) return; const l = reach($('#dt').value); fresh = { d: $('#dd-box').uiValue, t: $('#wh').value.trim(), in: l }; V.dates.push(fresh); say = l.length > 1 ? `The date is in ${l.length} cases` : 'Date added'; f = '#hd'; }
+  if (dlg === 'add') { if (!picked.size) { $('#fc-e').hidden = false; return $('#fc').focus(); } V.ids.push(...picked); picked.forEach((k) => { if (k === 'p') V.dates.push({ d: '2027-01-20', t: 'Photos of the flat from Peter', in: ['p'] }); }); say = picked.size === 1 ? `${nm([...picked][0])} is in the group` : `${picked.size} cases are in the group`; }
+  if (dlg === 'name') { if (bad($('#gn'), !$('#gn').value.trim())) return; V.name = $('#gn').value.trim(); V.about = $('#ga').value.trim(); say = 'Saved'; f = '#rename'; }
+  ui.close('dlg'); draw(f); undo(say, back(was));
+});
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'only') { V.only = e.target.value; draw('#only'); }
+  if (e.target.dataset.fol) { const k = e.target.dataset.fol, on = e.target.checked; V.follow = on ? [...V.follow, k] : V.follow.filter((x) => x !== k); draw(`[data-fol="${k}"]`); ui.toast(on ? `New dates and notes of ${nm(V.lead)} now go to ${nm(k)} too` : `${nm(k)} goes its own way. What it has already stays`); }
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const a = b.dataset.act;
+  if (b.id === 'adddate') win('date', b); if (b.id === 'addcase') win('add', b); if (b.id === 'rename') win('name', b);
+  if (b.dataset.uiMenu === 'more') { cur = b.dataset.k; const l = $('[data-act=lead]'); l.hidden = !live(cur); $('span', l).textContent = cur === V.lead ? 'No longer the leading case' : 'Make it the leading case'; }
+  if (a) { const was = keep(); ui.hide($('#more')); if (a === 'lead') { const off = cur === V.lead; V.lead = off ? '' : cur; V.follow = V.follow.filter((k) => k !== cur); draw(`[data-k="${cur}"]`); undo(off ? 'No case leads now' : `${nm(cur)} leads now`, back(was)); } if (a === 'show') { V.only = cur; draw('#only'); } if (a === 'out') { V.ids = V.ids.filter((k) => k !== cur); if (V.lead === cur) V.lead = ''; V.follow = V.follow.filter((k) => k !== cur); V.only = 'all'; ['dates', 'notes'].forEach((p) => { V[p] = V[p].map((x) => ({ ...x, in: x.in.filter((k) => k !== cur) })).filter((x) => x.in.length); }); draw('h1'); undo(`${nm(cur)} is out of the group. The case itself keeps everything`, back(was)); } }
+});
+document.addEventListener('ui:state', () => {
+  const s = ui.state; fresh = null;
+  V = { name: 'Rent at 18 Marlin Street', about: 'Same landlord, Lakeside Rentals, and the same letter about higher rent', ids: ['b', 'y', 'g', 'c'], lead: 'b', follow: ['y'], only: 'all',
+    dates: [{ d: '2027-01-05', t: 'Hearing, 10:00 am', in: ['g'] }, { d: '2027-01-14', t: 'Reply to the offer of the landlord', in: ['b', 'y'] }, { d: '2027-01-21', t: 'Answer from the landlord', in: ['y'] }, { d: '2027-02-09', t: 'Talk with the mediator, 2:00 pm', in: ['b', 'y'] }],
+    notes: [{ d: '2026-12-22', t: 'The landlord offers 4% instead of 11%, for the whole house. Nobody answers before all tenants have met.', w: 'Imogen Kerr', in: ['b', 'g', 'y'] }, { d: '2026-12-17', t: 'The letter to Yusuf has the same mistake: no start date.', w: 'Malik Osei', in: ['y'] }, { d: '2026-11-20', t: 'Settled at 3%. We can show this to the mediator.', w: 'Tom Albrecht', in: ['c'] }] };
+  if (s === 'no-leading-case') Object.assign(V, { lead: '', follow: [] }); if (s === 'one-case') V.only = 'y';
+  if (s === 'new-group') Object.assign(V, { ids: ['b'], lead: '', follow: [], dates: [], notes: [] });
+  draw(); if (s === 'add-a-date') setTimeout(() => win('date', $('#adddate')), 60); if (s === 'add-cases') setTimeout(() => win('add', $('#addcase')), 60);
+});
+</script>
+</body>
+</html>

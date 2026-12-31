@@ -4,7 +4,7 @@
 Build a game or one level of it, and try it at once.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 20 of 100, which is how likely a normal product needs this. Also called: level editor, map editor, game level editor, tile map editor, level designer, track builder, level blockout tools, grey boxing, game engine editor, game maker workspace, course maker, visual scripting for games.
+9 options, most useful first. Usefulness 20 of 100, which is how likely a normal product needs this. Also called: level editor, map editor, game level editor, tile map editor, level designer, track builder, level blockout tools, grey boxing, game engine editor, game maker workspace, course maker, visual scripting for games, component inspector, add component, game object inspector, collision layer matrix, which layers touch, asset store, asset store browser, asset library, package manager for games, developer console, in-game console, cheat menu, debug menu, console commands.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody who does not write code should make the rules: **Event sheet (when and then)** (`event-sheet`). Rules read as sentences and light up when they happen.
 - If the game is in 3D and you want to test sizes before making art: **3D level blockout (grey boxing)** (`3d-level-blockout`). Boxes take seconds, and the floor shows where the player can get.
 - If the level is one line: a race track, a coaster, a marble run: **Track builder, piece by piece** (`track-builder`). You only choose the next piece, so ends always meet.
+- If things share abilities, and somebody mixes them without code: **Component inspector: a thing built from parts** (`build-a-thing-from-parts`). Each ability is a part to add, switch off, copy or remove. Not tested yet.
+- If nobody has time to draw and record everything: **Find and add ready asset packs** (`find-and-add-asset-packs`). Ready packs are tried in the real scene, with licence and size said first. Not tested yet.
+- If testers have to get to a certain place or state again and again: **Developer console in the running game** (`commands-while-you-play`). A typed word jumps there, and chips show every cheat that is still on. Not tested yet.
 
 ## Compare
 
@@ -23,8 +26,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Level editor with instant play | Painting parts | Under a minute | Same picture, one press | Path of the last run | Good, sideways scroll |
 | Tile map editor | Painting squares on layers | A few minutes | Same picture, one press | Only by playing | Fair, needs Move tool |
 | Game engine editor | Placing things, setting values | Hours to days | Runs in the scene | Console with a link | Poor, one panel at once |
+| Component inspector: a thing built from parts | Adding parts to a thing | An hour | Runs in the scene | A part says what it lacks | Fair, one thing at once |
 | Event sheet (when and then) | Choosing When and Then | Ten minutes | Small game beside it | Rows light up | Good |
+| Find and add ready asset packs | Choosing ready packs | Under a minute | Shown in your scene | Licence, size, version | Good, list then scene |
 | 3D level blockout (grey boxing) | Drawing boxes, pulling height | A few minutes | Same picture, one press | Unreachable floor loses its green | Fair, small squares |
+| Developer console in the running game | Not building, testing | Minutes, a list helps | Over the running game | Names the wrong word | Fair, press the list |
 | Track builder, piece by piece | Adding the next piece | Seconds | Drive a lap | Refuses pieces that clash | Very good |
 
 ## Options
@@ -44,17 +50,32 @@ Paint ground, walls and things square by square, each on its own layer. Best for
 Scene list, files, settings and messages stand round one view that you can play in. Best for: Teams and serious hobbyists who make a whole game and use the tool every day. Avoid when: People who only want to build a level, and any phone-first product.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors/game-engine-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/level-and-game-editors/previews/game-engine-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/level-and-game-editors/previews/game-engine-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/level-and-game-editors/game-engine-editor.html)
 
-### 4. Event sheet (when and then) (`event-sheet`)
+### 4. Component inspector: a thing built from parts (`build-a-thing-from-parts`)
+
+A thing gets its abilities by adding parts such as Body, Sound or Health, each with its settings. Best for: Engines and builders where many kinds of things share the same abilities. Avoid when: There are five fixed kinds of things. Then one short list of values is easier.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors/build-a-thing-from-parts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/level-and-game-editors/previews/build-a-thing-from-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/level-and-game-editors/previews/build-a-thing-from-parts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/level-and-game-editors/build-a-thing-from-parts.html)
+
+### 5. Event sheet (when and then) (`event-sheet`)
 
 Every rule is a row: when this happens, then do that. Rows light up while you play. Best for: Beginners, schools and small games made without code. Avoid when: Games with hundreds of rules, or teams that write code.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors/event-sheet.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/level-and-game-editors/previews/event-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/level-and-game-editors/previews/event-sheet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/level-and-game-editors/event-sheet.html)
 
-### 5. 3D level blockout (grey boxing) (`3d-level-blockout`)
+### 6. Find and add ready asset packs (`find-and-add-asset-packs`)
+
+Search figures, floors and sounds, see a pack in your own scene, then add it. Best for: Builders with a library: engines, level makers, video and slide tools. Avoid when: Everything has to be drawn by your own team.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors/find-and-add-asset-packs.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/level-and-game-editors/previews/find-and-add-asset-packs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/level-and-game-editors/previews/find-and-add-asset-packs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/level-and-game-editors/find-and-add-asset-packs.html)
+
+### 7. 3D level blockout (grey boxing) (`3d-level-blockout`)
 
 Draw boxes on the floor and pull them up. Green shows where the player can get. Best for: First version of a 3D level: sizes, ways and heights before any art. Avoid when: Final decoration, round or natural shapes, or flat games.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors/3d-level-blockout.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/level-and-game-editors/previews/3d-level-blockout.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/level-and-game-editors/previews/3d-level-blockout-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/level-and-game-editors/3d-level-blockout.html)
 
-### 6. Track builder, piece by piece (`track-builder`)
+### 8. Developer console in the running game (`commands-while-you-play`)
+
+A line over the running game: type a few letters, pick a command, and see which cheats are still on. Best for: Testing: getting to a place fast, switching damage off, changing speed. Avoid when: Players or testers who never type. Give them a menu with switches.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors/commands-while-you-play.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/level-and-game-editors/previews/commands-while-you-play.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/level-and-game-editors/previews/commands-while-you-play-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/level-and-game-editors/commands-while-you-play.html)
+
+### 9. Track builder, piece by piece (`track-builder`)
 
 Choose the next piece and it snaps onto the end. One press finishes the loop. Best for: Race tracks, coasters, marble runs, pipes: levels that are one line. Avoid when: Open worlds, or tracks with many branches.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors/track-builder.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/level-and-game-editors/previews/track-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/level-and-game-editors/previews/track-builder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/level-and-game-editors/track-builder.html)
@@ -70,9 +91,12 @@ Choose the next piece and it snaps onto the end. One press finishes the loop. Be
 - Two starts or two doors. Placing the second one moves the first.
 - The arrow keys scroll the page while the game runs.
 - On a phone a finger both paints and scrolls. Give moving its own tool.
+- A cheat that stays on unseen, so that a fault is hunted for an hour. Show what is on, all the time.
+- A pack whose licence turns up only after it is in the game. Say it before adding.
+- A part that needs another one and does nothing without a word.
 
 ## Often used with it
 
-[Band, video game and esports websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md), [Game screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md), [Touch controls and ability buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-game-controls.md), [Game maps and waypoints](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps.md), [3D scene editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors.md), [Visual programming: blocks and boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/visual-programming.md)
+[Band, video game and esports websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md), [Game screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md), [Touch controls and ability buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-game-controls.md), [Game maps and waypoints](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps.md), [3D scene editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors.md), [Plugins, modules and beta features](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Visual programming: blocks and boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/visual-programming.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=level-and-game-editors. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors.json

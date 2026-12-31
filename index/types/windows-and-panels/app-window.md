@@ -3,7 +3,7 @@
 
 A frame with a title bar: move it, pull its edges, snap it to half the screen, collect tabs.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Desktop apps that draw their own frame, remote desktops, web desktops and admin systems with several apps.

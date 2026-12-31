@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unclear parts underlined</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .room { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); max-width: 800px; margin: 0 auto; padding: 48px 24px 40px; }
+  .talk { display: grid; gap: var(--sp-4); min-width: 0; } .talk:empty { display: none; }
+  .talk .ui-bubble--me { justify-self: end; max-width: 88%; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .reply { display: grid; gap: var(--sp-3); line-height: 1.6; } .reply p { margin: 0; max-width: 66ch; overflow-wrap: anywhere; } .wait { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); }
+  .cap { margin: 0 0 10px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .pb { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); cursor: text; min-width: 0; }
+  .pb:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .pb__text { position: relative; min-width: 0; }
+  .pb__in, .pb__under { display: block; box-sizing: border-box; width: 100%; min-height: 58px; margin: 0; padding: 2px 6px; border: 0; font: inherit; font-size: var(--fs-16); line-height: 27px; letter-spacing: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .pb__in { position: relative; outline: 0; resize: none; overflow: hidden; background: none; color: var(--text); } .pb__in::placeholder { color: var(--text-muted); opacity: 1; }
+  .pb__under { position: absolute; inset: 0; color: transparent; pointer-events: none; user-select: none; } .pb__under mark { color: transparent; border: 0; border-radius: 4px; padding: 0; font-weight: inherit; box-shadow: none; text-decoration: none; background: none; }
+  .pb__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .pb__start { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+  .under { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 10px 0 0; padding-inline: 6px; min-height: 28px; font-size: var(--fs-14); line-height: 20px; } .under p { margin: 0; min-width: 0; flex: 0 1 auto; } .under:empty { display: none; } .under .is-bad { color: var(--bad); }
+  @media (max-width: 640px) { .room { padding: 24px 16px 32px; } }
+  /* ---- this option ---- */
+  .room { min-height: 480px; align-content: start; }
+  .pb__under mark { border-radius: 0; text-decoration: underline 2px wavy var(--warn); text-decoration-skip-ink: none; text-underline-offset: 5px; } .pb__under mark.is-clash { text-decoration-color: var(--bad); } .pb__under mark.is-now { background: color-mix(in oklab, var(--warn) 20%, transparent); border-radius: 4px; } .pb__under mark.is-clash.is-now { background: color-mix(in oklab, var(--bad) 14%, transparent); }
+  .wrap2 { position: relative; }
+  .tip { position: absolute; z-index: 3; width: min(360px, 100%); padding: 14px 16px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-float, var(--surface)); box-shadow: var(--shadow); display: grid; gap: 4px; } .tip[hidden] { display: none; }
+  .tip h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .tip p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .tip__fix { display: grid; gap: 6px; margin-top: 8px; } .tip__fix .ui-btn { justify-content: flex-start; text-align: start; white-space: normal; height: auto; min-height: 36px; padding-block: 6px; } .tip__foot { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+  @media (max-width: 640px) { .tip { position: static; width: auto; margin-top: 10px; box-shadow: none; } .tip__fix .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="room">
+  <div class="talk" id="talk"></div>
+  <div><div class="wrap2"><div id="box"></div><section class="tip" id="tip" aria-labelledby="th" hidden></section></div>
+    <div class="under" id="line" role="status"></div></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+/* ---- the business: Northside Supplies, a wholesaler, writes to a customer who pays late. The same request in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+/* The box: grows with the text, Enter sends (not on a touch screen), Shift+Enter makes a line. marks(text) colours passages behind the text; the text itself is never redrawn. */
+function promptBox(host, { text = '', label = 'Your request', placeholder = 'Ask for a text, a list or an answer', start = '', marks, typed, send }) {
+  host.innerHTML = `<form class="pb" novalidate><div class="pb__text"><div class="pb__under" aria-hidden="true"></div><textarea class="pb__in" rows="2" aria-label="${esc(label)}" placeholder="${esc(placeholder)}"></textarea></div><div class="pb__foot"><div class="pb__start">${start}</div><button class="ui-btn ui-btn--primary ui-btn--icon" data-send aria-label="Send">${icon('arrow-up')}</button></div></form>`;
+  const form = $('.pb', host), input = $('.pb__in', host), under = $('.pb__under', host), btn = $('[data-send]', host), touch = matchMedia('(pointer: coarse)');
+  const box = { form, input, btn, stop: false,
+    get text() { return input.value; },
+    draw() {
+      input.style.height = 'auto'; if (input.scrollHeight) input.style.height = `${input.scrollHeight}px`;
+      if (marks) { let at = 0, h = ''; for (const m of marks(input.value)) { h += esc(input.value.slice(at, m.start)) + `<mark class="${m.cls ?? ''}">${esc(input.value.slice(m.start, m.end))}</mark>`; at = m.end; } under.innerHTML = h + esc(input.value.slice(at)); }
+      if (!input.value.trim() || box.stop) btn.setAttribute('aria-disabled', 'true'); else btn.removeAttribute('aria-disabled');
+    },
+    write(t) { ui.write(input, t); box.draw(); }, focus() { input.focus({ preventScroll: true }); },
+    go() { const t = input.value.trim(); if (!t) return box.focus(); send?.(t, box); } };
+  form.onsubmit = (e) => { e.preventDefault(); box.go(); };
+  form.onclick = (e) => { if (!e.target.closest('button, input, textarea, a, select, label')) input.focus(); };
+  input.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !touch.matches) { e.preventDefault(); if (!e.repeat) box.go(); } };
+  input.oninput = () => { box.draw(); typed?.(input.value, box); };
+  let w = 0; new ResizeObserver(() => { if (input.clientWidth !== w) { w = input.clientWidth; box.draw(); } }).observe(input);
+  input.value = text; box.draw(); return box;
+}
+const MAIL = (who = 'Dana') => `Hello ${who}, a friendly reminder that invoice INV-2042 for $6,415 was due a week ago. Could you let me know when we can expect the payment? If it is already on its way, please ignore this.`;
+/* The message goes up as a bubble; the answer follows. */
+function answer(talk, q, html = `<p>${esc(MAIL())}</p>`, done) {
+  talk.innerHTML = `<div class="ui-bubble ui-bubble--me">${esc(q)}</div><div class="reply"><p class="wait"><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>Writing</p></div>`; ui.say('Sent');
+  const el = $('.reply', talk); setTimeout(() => { if (!el.isConnected) return; el.innerHTML = html; ui.say('The answer is ready'); done?.(el); }, 900); return el;
+}
+/* ---- this option ---- */
+/* What is looked for: words that leave a choice open, two wishes that do not go together, and a second job in the same request.
+   Rules on the device, no call to a model. Each find: the words, why, and one to three ways to say it. A fix changes only those words. */
+const RULES = [
+  { id: 'who', re: /\b(the|our|a) (customer|client)\b/i, off: /Royal Hotel|Harbour Bakery|Pellrowe/i, t: 'Which customer?', why: 'You have 214. The AI would make one up.', fix: ['Royal Hotel', 'Harbour Bakery'] },
+  { id: 'what', re: /\b(the|that|this) (late |old |open )?(invoice|bill)\b(?! INV)/i, off: /INV-\d+/, t: 'Which invoice?', why: 'Without a number the email has gaps to fill in.', fix: ['invoice INV-2042 for $6,415, due 21 December'] },
+  { id: 'when', re: /\b(soon|asap|as soon as possible|in time|shortly)\b/i, t: 'By when?', why: '“Soon” can be a day or a month.', fix: ['by Friday 8 January', 'within 7 days'] },
+  { id: 'few', re: /\b(a few|some|several) (?=\w)/i, t: 'How many?', why: '“A few” gives a different number each time.', fix: ['3 ', '5 '] },
+  { id: 'good', re: /\b(nicely|nice|good|better|professional)\b/i, t: 'What is it like when it is right?', why: 'Everybody means something else by it.', fix: ['friendly, no blame', 'short and formal'] }];
+const TEXT = 'Write an email to the customer about the late invoice, detailed but under 50 words. Ask them to pay soon. Then plan calls for everybody else who is late.';
+const CLEAR = 'Write a friendly email to Royal Hotel about invoice INV-2042 for $6,415, due 21 December, under 50 words. Ask them to pay by Friday 8 January.';
+let skip = new Set(), cur = null, before = null, wait = 0, went = false;
+function finds(t) {
+  const out = [], put = (o) => { if (!skip.has(o.id) && !out.some((x) => o.start < x.end && o.end > x.start)) out.push({ ...o, text: t.slice(o.start, o.end) }); };
+  const len = t.match(/\bunder (\d+) words\b/i), big = t.match(/\b(detailed|in detail|thorough|complete)\b/i);
+  if (len && big && +len[1] <= 80) { put({ id: 'clash', cls: 'is-clash', start: big.index, end: big.index + big[0].length, t: 'These two do not go together', why: `“${big[0]}” and “${len[0]}”. The AI drops one of them, and you do not know which.`, fixes: [['Keep it short', (s) => s.replace(/\b(detailed|thorough|complete)( but| and)? /i, (m, a, b) => b ? '' : 'short ').replace(/ in detail\b/i, '')], ['Keep it detailed', (s) => s.replace(/(,| but| and)? under \d+ words\b/i, '')]] }); put({ id: 'clash2', of: 'clash', cls: 'is-clash', start: len.index, end: len.index + len[0].length }); }
+  for (const r of RULES) { const m = t.match(r.re); if (m && !(r.off && r.off.test(t))) put({ id: r.id, start: m.index, end: m.index + m[0].trimEnd().length, t: r.t, why: r.why, fixes: r.fix.map((f) => [f.trim(), (s) => { const k = s.match(r.re); return s.slice(0, k.index) + f.trim() + s.slice(k.index + k[0].trimEnd().length); }]) }); }
+  const two = t.match(/\b(Then|Also|And then|After that)\b[^.!?\n]*[.!?]?/); if (two && two.index > 20) put({ id: 'two', start: two.index, end: two.index + two[0].length, t: 'A second job in one request', why: 'Two jobs at once make both weaker. The first can go now.', fixes: [['Keep it for the next message', (s) => { next = two[0].replace(/^(Then|Also|And then|After that),? /, '').replace(/^./, (c) => c.toUpperCase()); return s.replace(two[0], '').trim(); }], ['Ask for a plan first', (s) => s.trim() + ' Show me your plan for both before you write anything.']] });
+  return out.sort((a, b) => a.start - b.start);
+}
+let next = '';
+const list = (t) => finds(t).filter((f) => !f.of), tip = $('#tip'), line = $('#line');
+const box = promptBox($('#box'), { text: TEXT, start: '<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="how" aria-describedby="th"></button>', marks: (t) => finds(t).map((f) => ({ ...f, cls: (f.cls || '') + (cur && (f.id === cur || f.of === cur) ? ' is-now' : '') })), typed: () => { hide(); line.innerHTML = ''; before = null; clearTimeout(wait); wait = setTimeout(count, 500); }, send });
+const how = $('#how'); $('.pb__in').setAttribute('aria-describedby', 'how');
+function count() { const n = list(box.text).length; how.innerHTML = n ? icon('alert', 'sm') + `${n} unclear` : box.text.trim() ? icon('check', 'sm') + 'Clear' : ''; how.hidden = !box.text.trim(); how.disabled = !n; how.setAttribute('aria-label', n ? `${n} unclear ${n === 1 ? 'part' : 'parts'}, show the next` : 'Nothing unclear'); return n; }
+function show(id, focus) {
+  const f = finds(box.text).find((x) => x.id === id); if (!f) return hide(); cur = id; box.draw(); const all = list(box.text), at = all.findIndex((x) => x.id === id) + 1;
+  tip.innerHTML = `<h2 id="th">${esc(f.t)}</h2><p>${esc(f.why)}</p><div class="tip__fix">${f.fixes.map((x, i) => `<button class="ui-btn" type="button" data-fix="${i}">${esc(x[0])}</button>`).join('')}</div><div class="tip__foot"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-skip>It is fine as it is</button>${all.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-next>${at} of ${all.length}${icon('arrow-right', 'sm')}</button>` : ''}</div>`; tip.hidden = false; place();
+  if (focus) $('[data-fix]', tip).focus({ preventScroll: true }); ui.say(`${f.t} ${f.why}`);
+}
+function place() { if (tip.hidden || innerWidth <= 640) { tip.style.left = tip.style.top = ''; return; } const m = $('.pb__under mark.is-now'), w = $('.wrap2').getBoundingClientRect(); if (!m) return; const r = m.getClientRects()[0]; tip.style.left = Math.max(0, Math.min(r.left - w.left - 12, w.width - tip.offsetWidth)) + 'px'; tip.style.top = (line.innerHTML ? line.getBoundingClientRect().bottom : w.bottom) - w.top + 8 + 'px'; }
+function hide() { if (tip.hidden && !cur) return; cur = null; tip.hidden = true; box.draw(); }
+function after(id, focus) { const all = list(box.text); count(); const n = all.find((f) => f.start >= went) || all[0]; if (n) { show(n.id, focus); ui.settle(tip); } else { hide(); box.focus(); ui.say('Nothing unclear any more'); } }
+tip.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const f = finds(box.text).find((x) => x.id === cur), kb = e.detail === 0; went = f.start;
+  if (b.dataset.fix) { const [name, go] = f.fixes[+b.dataset.fix]; before = { t: box.text, skip: new Set(skip), next }; const was = f.id; if (was === 'two' && b.dataset.fix === '1') skip.add('two'); box.write(go(box.text)); line.innerHTML = `<p>${was === 'two' && b.dataset.fix === '0' ? 'Kept for the next message.' : 'Changed.'}</p><button class="ui-btn ui-btn--sm" type="button" data-undo>${icon('undo', 'sm')}Undo</button>`; after(was, kb); }
+  else if ('skip' in b.dataset) { skip.add(cur); if (cur === 'clash') skip.add('clash2'); box.draw(); after(cur, kb); }
+  else { const all = list(box.text), i = all.findIndex((x) => x.id === cur); show(all[(i + 1) % all.length].id, kb); if (kb) $('[data-next]', tip)?.focus(); } };
+line.onclick = (e) => { if (!e.target.closest('[data-undo]') || !before) return; skip = before.skip; next = before.next; box.write(before.t); before = null; line.innerHTML = ''; hide(); count(); box.focus(); };
+const go = (focus) => { const all = list(box.text); if (all.length) { const i = all.findIndex((x) => x.id === cur); show(all[(i + 1) % all.length].id, focus); } };
+how.onclick = (e) => go(e.detail === 0);
+box.input.addEventListener('click', () => { const p = box.input.selectionStart; if (p !== box.input.selectionEnd) return; const f = finds(box.text).find((x) => p >= x.start && p <= x.end); if (f) show(f.of || f.id); else hide(); });
+addEventListener('keydown', (e) => { if (e.key === 'F8') { e.preventDefault(); go(true); } if (e.key === 'Escape' && !tip.hidden) { hide(); box.focus(); } }); addEventListener('resize', place);
+document.addEventListener('pointerdown', (e) => { if (!tip.hidden && !e.target.closest('.tip, .pb')) hide(); });
+/* Sending is never held up. What stayed open comes back as a question. */
+function send(t) { const open = list(t), rest = next; hide(); line.innerHTML = ''; const ask = open.find((f) => ['who', 'what'].includes(f.id));
+  answer($('#talk'), t, ask ? `<p>${ask.id === 'who' ? 'Which customer do you mean? You have 214, and 9 of them are late.' : 'Which invoice do you mean? Two are open: INV-2042 and INV-2051.'}</p>` : '<p>Hello, invoice INV-2042 for $6,415 was due on 21 December. Could you pay it by Friday 8 January? If it is already on its way, please ignore this. Thank you.</p>'); skip = new Set(); next = ''; box.write(rest); count(); box.focus(); }
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'clear') { box.input.value = CLEAR; box.draw(); } count(); if (s === 'default') show('who'); if (s === 'clash') show('clash'); if (s === 'second-job') show('two'); if (s === 'sent-as-it-was') send(box.text); if (s === 'one-mended') { show('who'); $('[data-fix]', tip).click(); } }); addEventListener('load', place);
+count();
+</script>
+</body>
+</html>

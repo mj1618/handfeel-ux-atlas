@@ -3,7 +3,7 @@
 
 One bar at the bottom says what it does now, with Pause, Stop and a box to tell it something.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One job of half a minute to an hour that somebody follows, or comes back to.
@@ -87,3 +87,4 @@ The bar takes the full width at the bottom. The buttons get their own row and sh
 - [Agent step log](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/steps-in-plain-words.md) in Agents at work: A list of steps in plain words: done, running now and still to come. Open one to see the work.
 - [Inline progress bar with count](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/count-in-place.md) in Progress and long jobs: A bar where you pressed the button, with "340 of 1,250" and the time left.
 - [Queued messages above the prompt box](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces/message-queue.md) in AI run traces: Keep writing while the AI is busy. Messages wait in a list you can sort, edit, or send at once.
+- Alternative to [Still there check](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls/stops-unless-you-answer.md): A countdown asks if you still follow. Without an answer the work pauses by itself.

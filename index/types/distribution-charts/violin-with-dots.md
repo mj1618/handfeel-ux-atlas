@@ -70,6 +70,6 @@ Four groups fit side by side. A tap sets the band. For more than four, turn it i
 
 ## Also consider
 
-- [Box plot by group](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/box-plot.md) in Heat maps, scatter plots, histograms and risk matrix: One bar per group from low to high, the middle marked, so ranges can be compared.
+- [Box plot by group](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/box-plot.md) in Heat maps, scatter plots, histograms and radial bars: One bar per group from low to high, the middle marked, so ranges can be compared.
 - [Strip plot](https://mj1618.github.io/handfeel-ux-atlas/index/types/distribution-charts/strip-plot.md): Every value is one dot on a line, nudged a little so that none hides another.
 - [Ridgeline chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/distribution-charts/ridgeline-chart.md): One hill per month, each a little in front of the last, so a shift shows at a glance.

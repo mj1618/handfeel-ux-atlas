@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly league</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, p, ol { margin: 0; } .stage { min-height: 100vh; display: grid; place-items: center; align-content: center; padding: var(--sp-6); } .card { inline-size: min(100%, 960px); display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .me { padding: 28px; display: grid; gap: 14px; align-content: start; justify-items: center; text-align: center; border-right: 1px solid var(--line); } .me .big { width: 132px; height: 148px; } .me h1 { font-size: var(--fs-24); line-height: 30px; text-wrap: balance; } .me h1:focus { outline: 0; } .me p { color: var(--text-muted); text-wrap: balance; } .me .ui-btn { width: 100%; }
+  .rail { list-style: none; padding: 0; display: flex; justify-content: center; gap: 6px; } .rail svg { width: 30px; height: 34px; display: block; } .rail li { display: grid; justify-items: center; gap: 4px; } .rail li::after { content: ""; width: 6px; height: 6px; border-radius: 50%; } .rail li[aria-current]::after { background: var(--text); }
+  .list { min-width: 0; padding: 12px 0; } .list header { display: flex; justify-content: space-between; gap: 12px; padding: 4px 24px 10px; font-size: var(--fs-13); color: var(--text-muted); } #rows { list-style: none; padding: 0; position: relative; }
+  .r { display: grid; grid-template-columns: 34px 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 38px; padding: 3px 24px; background: var(--surface); } .r .n { text-align: right; color: var(--text-muted); font-variant-numeric: tabular-nums; } .r .w { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .r .p { font-variant-numeric: tabular-nums; } .r.is-me { position: sticky; top: 0; bottom: 0; z-index: 2; background: color-mix(in oklab, var(--accent) 14%, var(--surface)); font-weight: var(--fw-strong); box-shadow: inset 0 0 0 1px var(--accent); } .r.is-me .n { color: var(--text); }
+  .cut { display: flex; align-items: center; gap: 8px; padding: 5px 24px; font-size: var(--fs-13); font-weight: var(--fw-strong); } .cut::before, .cut::after { content: ""; height: 2px; flex: 1; background: currentColor; } .cut.up { color: var(--good); } .cut.down { color: var(--bad); }
+  .more { display: block; width: 100%; min-height: 38px; border: 0; background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); cursor: pointer; padding: 4px 24px 4px 98px; text-align: left; } .more:hover { background: var(--wash-1); color: var(--text); } .more:focus-visible { outline-offset: -2px; }
+  .try { inline-size: min(100%, 960px); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (prefers-reduced-motion: no-preference) { .pop { animation: pop 600ms var(--ease-spring); } @keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.12); } } }
+  @media (max-width: 760px) { .stage { padding: 0 0 16px; place-items: start stretch; align-content: start; } .card { grid-template-columns: minmax(0, 1fr); border: 0; border-radius: 0; } .me { padding: 16px; gap: 10px; border-right: 0; border-bottom: 1px solid var(--line); } .me .big { width: 84px; height: 94px; } .r, .cut, .list header { padding-inline: 16px; } .r { min-height: 44px; gap: 10px; } .more { min-height: 44px; padding-left: 88px; } .try { padding-inline: 16px; } }
+</style>
+</head>
+<body>
+<main class="stage"><section class="card"><div class="me" id="me" aria-live="polite"></div><div class="list"><header><span id="who">30 people this week</span><span id="left"></span></header><ol id="rows"></ol></div></section><div class="try" id="try"></div></main>
+<script>
+/* Metals look the same in every theme. */
+for (const [k, v] of Object.entries({ '--bronze': [196, 128, 80], '--bronze-d': [122, 70, 36], '--silver': [190, 200, 212], '--silver-d': [104, 116, 132], '--gold': [246, 190, 60], '--gold-d': [150, 100, 10], '--ruby': [214, 62, 84], '--ruby-d': [122, 18, 38], '--jade': [70, 178, 136], '--jade-d': [16, 94, 66] })) document.documentElement.style.setProperty(k, `rgb(${v})`);
+const $ = (id) => document.getElementById(id), L = [['Bronze', 'bronze'], ['Silver', 'silver'], ['Gold', 'gold'], ['Ruby', 'ruby'], ['Jade', 'jade']], UP = 7, DOWN = 5;
+const shield = (i, cls = '', locked) => `<svg class="${cls}" viewBox="0 0 66 74" aria-hidden="true"><path d="M33 3l27 9v23c0 18-11 29-27 36C17 64 6 53 6 35V12z" style="fill:${locked ? 'var(--surface-2)' : `var(--${L[i][1]})`};stroke:${locked ? 'var(--line-field)' : `var(--${L[i][1]}-d)`};stroke-width:3"/>${locked ? '' : `<path d="M33 11l19.500 6.500V35c0 13-7 21-19.500 27z" style="fill:var(--${L[i][1]}-d);opacity:.22"/><path d="M33 22l4.300 9 9.700 1.200-7.200 6.700 1.900 9.700L33 43.800l-8.700 4.800 1.900-9.700-7.200-6.700 9.700-1.200z" style="fill:var(--${L[i][1]}-d)"/>`}</svg>`;
+const NAMES = ['Priya Raghunathan', 'Malik Osei', 'Aiko Mori', 'Tom Baker', 'Rosa Marino', 'Omar Haddad', 'Jonas Lind', 'Emma Clarke', 'Wilhelmina Featherstonehaugh', 'Lena Fischer', 'Noah Kim', 'Ana Souza', 'Ben Carter', 'Yusuf Demir', 'Ingrid Dahl', 'Leo Rossi', 'Mei Lin', 'Kofi Mensah', 'Ella Novak', 'Hugo Martin', 'Zara Ahmed', 'Finn Walsh', 'Ruth Cohen', 'Ivan Petrov', 'Nina Berg', 'Paul Okafor', 'Tess Doyle', 'Raj Patel', 'Clara Voss'];
+const PTS = [980, 870, 790, 720, 640, 560, 450, 430, 390, 370, 350, 330, 320, 300, 290, 270, 260, 240, 230, 210, 200, 180, 170, 150, 120, 90, 70, 40, 10];
+let league = 1, mine = 412, over = false, open = false, view = null, days = '1 day 4 h';
+const people = () => [...NAMES.map((n, i) => ({ n, p: PTS[i], c: i % 6 + 1 })), { n: 'You', p: mine, me: true, c: 6 }].sort((a, b) => b.p - a.p || !!b.me - !!a.me);
+const isTop = () => league === L.length - 1, bottom = () => league === 0, placeOf = (l) => l.findIndex((x) => x.me) + 1, zone = (n) => n <= UP && !isTop() ? 'up' : n > 30 - DOWN && !bottom() ? 'down' : 'stay', nth = (n) => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+/* the rows between are folded, so that both lines are seen at once. Your row is never folded. */
+function rows() { const l = people(), at = placeOf(l), show = (n) => open || n <= 10 || n > 26 - 1 || Math.abs(n - at) <= 1; let s = '', gap = 0, from = 0;
+  const flush = () => { if (gap) s += `<li data-id="gap${from}"><button class="more" type="button" data-open>${gap} more people</button></li>`; gap = 0; };
+  l.forEach((x, i) => { const n = i + 1; if (!show(n)) { if (!gap) from = n; gap++; } else { flush(); s += `<li class="r${x.me ? ' is-me' : ''}" data-id="${x.n}" ${x.me ? 'aria-current="true"' : ''}><span class="n">${n}</span><span class="ui-avatar ui-avatar--sm ui-avatar--${x.c}" aria-hidden="true">${x.me ? 'ST' : x.n.split(' ').map((w) => w[0]).join('')}</span><span class="w">${x.n}</span><span class="p">${x.p} points</span></li>`; }
+    if (n === UP && !isTop()) { flush(); s += `<li class="cut up" data-id="up">${ui.icon('arrow-up', 'sm')}${over ? 'Went' : 'Go'} up to ${L[league + 1][0]}</li>`; } if (n === 30 - DOWN && !bottom()) { flush(); s += `<li class="cut down" data-id="down">${ui.icon('arrow-down', 'sm')}${over ? 'Went' : 'Go'} down to ${L[league - 1][0]}</li>`; } }); flush(); return s; }
+/* every row slides from its old place to its new one */
+function paint(move) { const box = $('rows'), was = new Map([...box.children].map((e) => [e.dataset.id, e.getBoundingClientRect().top])), foc = document.activeElement?.closest?.('#rows'); box.innerHTML = rows(); if (foc) { box.tabIndex = -1; box.focus({ preventScroll: true, focusVisible: false }); }
+  if (move && !matchMedia('(prefers-reduced-motion: reduce)').matches) for (const e of box.children) { const a = was.get(e.dataset.id), d = a === undefined ? 0 : a - e.getBoundingClientRect().top; if (d) e.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: e.classList.contains('is-me') ? 900 : 700, easing: 'cubic-bezier(.3, 0, .1, 1)' }); } }
+function side(pop) { const l = people(), at = placeOf(l), z = zone(at), rail = (i) => `<ol class="rail" aria-label="Leagues">${L.map((x, k) => `<li ${k === i ? 'aria-current="true"' : ''}>${shield(k, '', k > i)}<span class="ui-sr">${x[0]}${k === i ? ', you are here' : ''}</span></li>`).join('')}</ol>`; let h, p, b, i = league;
+  if (over) { i = league + (z === 'up' ? 1 : z === 'down' ? -1 : 0); h = z === 'up' ? `You move up to ${L[i][0]}` : z === 'down' ? `You go down to ${L[i][0]}` : `You stay in ${L[i][0]}`; p = `You came ${nth(at)} of 30 with ${mine} points.${z === 'down' ? ' What you have learned stays yours.' : z === 'stay' && !isTop() ? ` ${people()[UP - 1].p - mine + 10} more would have been enough.` : ''}`; b = `Start the week in ${L[i][0]}`; }
+  else if (view === 'none') { h = `${L[league][0]} league`; p = 'Finish one lesson, and you join a group of 30 for this week.'; b = 'Start a lesson'; }
+  else { h = `${L[league][0]} league`; const need = l[UP - 1].p - mine + 10; p = z === 'up' ? `You are ${nth(at)}. Stay in the first ${UP} to go up.` : z === 'down' ? `You are ${nth(at)}. ${l[30 - DOWN - 1].p - mine + 10} points more and you stay.` : isTop() ? `You are ${nth(at)}. This is the highest league.` : `You are ${nth(at)}. ${need} points more and you go up.`; b = 'Do a lesson, +50 points'; }
+  $('me').innerHTML = `${shield(i, `big${pop ? ' pop' : ''}`)}<h1 id="h" tabindex="-1">${h}</h1><p>${p}</p>${rail(i)}<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="go">${b}</button>`; $('left').textContent = over ? 'Week of 21 December' : `Ends in ${days}`; }
+function draw(move, pop) { side(pop); if (view === 'none') { $('rows').innerHTML = `<li class="ui-empty"><h3>Your group is not made yet</h3><p>${UP} of 30 go up at the end of the week, ${DOWN} go down.</p></li>`; $('who').textContent = ''; $('left').textContent = `Ends in ${days}`; } else { $('who').textContent = over ? 'Final places' : '30 people this week'; paint(move); }
+  $('try').innerHTML = over || view === 'none' ? '' : '<span>Try it:</span><button class="ui-btn ui-btn--sm" type="button" data-end>End the week</button>'; }
+/* the week ends: others earned a little more at the last moment, then the rows slide and the shield changes */
+function end(final) { view = null; mine = final; over = true; draw(true); const h = $('h'); side(true); $('h').focus({ preventScroll: true, focusVisible: false }); ui.settle($('me')); }
+$('me').addEventListener('click', (e) => { if (!e.target.closest('#go')) return; if (over) { const z = zone(placeOf(people())); league += z === 'up' ? 1 : z === 'down' ? -1 : 0; over = false; mine = 0; view = 'none'; days = '7 days'; draw(); $('go').focus({ preventScroll: true }); return; } if (view === 'none') { view = null; mine = 0; } const a = placeOf(people()); mine += 50; draw(true); const b = placeOf(people()); $('go').focus({ preventScroll: true }); ui.say(b < a ? `You are ${nth(b)} now` : `${mine} points`); });
+$('rows').addEventListener('click', (e) => { if (!e.target.closest('[data-open]')) return; open = true; paint(); });
+$('try').addEventListener('click', (e) => { if (e.target.closest('[data-end]')) end(mine); });
+document.addEventListener('ui:state', () => { const s = ui.state; over = false; open = false; view = null; league = 1; mine = 412; days = '1 day 4 h'; if (s === 'in-danger') mine = 60; if (s === 'highest-league') { league = 4; mine = 600; } if (s === 'not-started') { view = 'none'; days = '5 days'; } if (['moved-up', 'stayed', 'moved-down'].includes(s)) { over = true; mine = { 'moved-up': 662, stayed: 412, 'moved-down': 60 }[s]; } draw(); });
+</script>
+</body>
+</html>

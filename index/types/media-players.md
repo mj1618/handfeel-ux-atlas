@@ -4,7 +4,7 @@
 Play sound or film, with controls, captions and a way back to where you stopped.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-16 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: video player, audio player, media player, player controls, playback controls, transport bar, player overlay, controls row, scrubber, seek bar, subtitles, captions, closed captions, continue watching, resume playback, resume shelf, TV player controls, podcast player, voice message player, overlay controls, on-media controls, overlaid controls, floating controls, picture controls, auto-hide controls, waveform player, scrubbable waveform, waveform view, wave player, audio waveform, sound wave display, timeline scrubber, waveform seek, now playing card, media keys, lock screen controls, media keys and lock screen controls, system media controls, media notification, media session, headphone buttons, skip intro, skip recap, skip credits, next episode, up next countdown, autoplay next, skip ahead, skip back and ahead seconds, video chapter and skip buttons, camera viewer, live view, camera feed, IP camera, webcam, security camera, CCTV view, snapshot camera, buffering, video buffering, video loading, rebuffering, loading spinner on video, buffered range, loaded part, quality menu, video quality, adaptive bitrate, stalled video, audio description, AD, audio description track, described video, descriptive audio, video description, text description, audio track menu, video wall, camera grid, camera wall, CCTV wall, CCTV operator wall, video matrix, multi-camera view, surveillance dashboard, control room, camera tour, alarm video, NVR, sensor graph with video, time series viewer, data synced to video, video with motion data, video with telemetry, synchronized graphs, motion analysis, video analysis, linked cursor.
+18 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: video player, audio player, media player, player controls, playback controls, transport bar, player overlay, controls row, scrubber, seek bar, subtitles, captions, closed captions, continue watching, resume playback, resume shelf, TV player controls, podcast player, voice message player, overlay controls, on-media controls, overlaid controls, floating controls, picture controls, auto-hide controls, waveform player, scrubbable waveform, waveform view, wave player, audio waveform, sound wave display, timeline scrubber, waveform seek, now playing card, media keys, lock screen controls, media keys and lock screen controls, system media controls, media notification, media session, headphone buttons, skip intro, skip recap, skip credits, next episode, up next countdown, autoplay next, skip ahead, skip back and ahead seconds, video chapter and skip buttons, camera viewer, live view, camera feed, IP camera, webcam, security camera, CCTV view, snapshot camera, buffering, video buffering, video loading, rebuffering, loading spinner on video, buffered range, loaded part, quality menu, video quality, adaptive bitrate, stalled video, audio description, AD, audio description track, described video, descriptive audio, video description, text description, audio track menu, video wall, camera grid, camera wall, CCTV wall, CCTV operator wall, video matrix, multi-camera view, surveillance dashboard, control room, camera tour, alarm video, NVR, sensor graph with video, time series viewer, data synced to video, video with motion data, video with telemetry, synchronized graphs, motion analysis, video analysis, linked cursor, X-ray, who is on screen, cast in this scene, cast and trivia while paused, what song is this, scene information, InSight, technical details, technical details of a media file, stats for nerds, codec information, media info, media information, stream details, playback info, dropped frames.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -25,6 +25,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the film shows things that nobody says aloud: **Audio description of the scenes** (`scenes-described-aloud`). A second voice describes them in the pauses, for people who cannot see the picture.
 - If somebody watches several cameras at the same time: **Video wall of many cameras** (`many-cameras-at-once`). All stay in view, and the one that matters becomes large.
 - If something was measured while you filmed: **Sensor graph in step with a video** (`measured-lines-under-the-film`). Press a peak in the graph, and the film shows what happened.
+- If people pause to ask who that is, or what the song is: **Who is on screen when you pause (X-ray)** (`who-is-on-screen`). The names of this scene stand beside the picture, and nobody leaves the film to search.
+- If support has to find out why a film looks or sounds bad: **Technical details over the film (stats for nerds)** (`technical-details-while-playing`). The verdict names the trouble, and one press copies the numbers for a message.
 
 ## Compare
 
@@ -44,6 +46,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Skip intro and next episode | A button over a video | One button, some seconds | Jumps past a marked part | Button above the time line | Medium: parts need marks |
 | Live camera picture | Picture from a camera | A sign and a few buttons | Not its job: only now | Full width, stills save data | High: a server for live video |
 | Audio description of the scenes | A second voice | Nothing, or its words | Marks show described places | Panel under the film | High: texts must be written |
+| Who is on screen when you pause (X-ray) | Names beside a paused film | A third, only while paused | Good: scenes of one person | Panel under the film | High: people marked per scene |
+| Technical details over the film (stats for nerds) | Facts about what plays | A corner, only when asked | Not its job | Box under the film | Medium: the browser knows most |
 | Video wall of many cameras | Many camera pictures | Signs and one row | Last 30 minutes, with alarm marks | One large, others two abreast | High: many live streams |
 | Sensor graph in step with a video | Graphs tied to a film | Nothing, they lie below | Best: peaks can be seen | Film on top, graphs below | High: one clock for both |
 
@@ -119,12 +123,22 @@ A live view with its age on it. On a weak line a new still comes every 10 second
 A second voice says what is seen, in the pauses. The AD button turns it on and off. Best for: Films, lessons and training videos where things are shown that nobody says aloud. Avoid when: The speaker already says everything that is shown. Write the next film that way and you need no second voice.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/scenes-described-aloud.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/scenes-described-aloud.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/scenes-described-aloud-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/scenes-described-aloud.html)
 
-### 15. Video wall of many cameras (`many-cameras-at-once`)
+### 15. Who is on screen when you pause (X-ray) (`who-is-on-screen`)
+
+Pause, and the actors and the song of this very scene are named beside the picture. Best for: Series, films and concerts, where people pause to ask who that is or what the song is called. Avoid when: There is no data per scene. A list of the whole cast on the title page is enough then.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/who-is-on-screen.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/who-is-on-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/who-is-on-screen-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/who-is-on-screen.html)
+
+### 16. Technical details over the film (stats for nerds) (`technical-details-while-playing`)
+
+Format, sound, line speed and lost frames stand live over the film, with the trouble marked. Best for: Your own video service, meetings and learning sites, where support asks why it looks or sounds bad. Avoid when: Most viewers. Keep it behind a right-click or in the menu, never in the first view.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/technical-details-while-playing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/technical-details-while-playing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/technical-details-while-playing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/technical-details-while-playing.html)
+
+### 17. Video wall of many cameras (`many-cameras-at-once`)
 
 All cameras at once, one of them large. Press another to swap, an alarm brings its own forward. Best for: People who watch a shop, a yard, a station or a building all day. Avoid when: There are one or two cameras, or people look only now and then. Then one picture with small ones below is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/many-cameras-at-once.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/many-cameras-at-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/many-cameras-at-once-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/many-cameras-at-once.html)
 
-### 16. Sensor graph in step with a video (`measured-lines-under-the-film`)
+### 18. Sensor graph in step with a video (`measured-lines-under-the-film`)
 
 Graphs of what was measured lie under the film. One marker runs through all of them. Best for: Sport, physiotherapy, research, machine tests: anything filmed while something was measured. Avoid when: Only sound was recorded. Then press the waveform.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/measured-lines-under-the-film.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/measured-lines-under-the-film.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/measured-lines-under-the-film-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/measured-lines-under-the-film.html)
@@ -145,6 +159,8 @@ Graphs of what was measured lie under the film. One marker runs through all of t
 - A live sign on a picture that stands still. Show the age and count it.
 - A ring that comes for every tiny stop. Wait half a second before showing it.
 - An alarm that takes the picture away while somebody looks at another moment.
+- Naming somebody who has not appeared yet in the story. Show only who is in this scene, and the whole cast on request.
+- Technical details without a verdict. People see twelve numbers and still do not know which one is the trouble.
 
 ## Often used with it
 

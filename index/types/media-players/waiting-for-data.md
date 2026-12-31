@@ -3,7 +3,7 @@
 
 A ring over the picture after half a second, the loaded part on the time bar, then a lower quality.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every player that streams video or sound over lines you do not control.
@@ -82,3 +82,4 @@ Same ring, the message under it is short. On mobile data start with a lower qual
 
 - [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md): Show that content or a change is on its way, and what to do when it is slow or fails.
 - [Video player with one control row](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/video-controls-bar.md): One row over the bottom of the video: play, time line, sound, captions, full screen.
+- Alternative to [Technical details over the film (stats for nerds)](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/technical-details-while-playing.md): Format, sound, line speed and lost frames stand live over the film, with the trouble marked.

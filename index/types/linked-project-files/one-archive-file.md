@@ -3,7 +3,7 @@
 
 Everything in one file. A bar shows what makes it large and whether it still fits in an email.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sending a project once, and keeping finished ones.
@@ -79,3 +79,4 @@ Fits on one screen. The button takes the full width.
 - [Package to a folder with copies](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files/package-to-folder.md): Tick what goes along and see the new folder fill up beside it, with the size of every file.
 - [Make a video smaller](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/smaller-file-with-estimate.md) in Export in many sizes and formats: Say how large the file may be, or slide the quality. See size, time and a sample first.
 - [Storage, backups and deletion](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md): See what takes space, choose where files are kept, get an earlier state back, or remove it for good.
+- Alternative to [Remove what nothing uses from a file (purge)](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files/remove-what-nothing-uses.md): Lists pictures, layers, styles, colours and parts that nothing uses, and how much smaller the file gets.

@@ -3,7 +3,7 @@
 
 Each month against the uptime in a customer's contract, with the credit you owe.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reliability-reports.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reliability-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Account managers and customers who check a contract at the end of a month.

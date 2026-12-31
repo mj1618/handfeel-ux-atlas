@@ -3,7 +3,7 @@
 
 For each station: needed less what is there gives how much to prepare. Cooks tick it off.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Restaurants, cafes, canteens and caterers that cook ahead every day

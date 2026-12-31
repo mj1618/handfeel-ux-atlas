@@ -68,5 +68,5 @@ No table. Choose “One person” and read that person’s themes, or “One the
 ## Also consider
 
 - [Codebook tree with all quotes of a theme](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-and-document-tagging/codebook-with-quotes.md): A tree of themes on the left; press one to read every quote marked with it.
-- [Matrix heat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/matrix-heatmap.md) in Heat maps, scatter plots, histograms and risk matrix: One list down, one across, a number in each cell, shaded by how strong the pair is.
+- [Matrix heat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/matrix-heatmap.md) in Heat maps, scatter plots, histograms and radial bars: One list down, one across, a number in each cell, shaded by how strong the pair is.
 - [Two groups compared](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/compare-groups.md) in Form and survey responses: Choose two groups; every answer shows both shares and whether the difference is clear.

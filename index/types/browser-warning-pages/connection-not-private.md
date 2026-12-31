@@ -3,7 +3,7 @@
 
 An open lock and the reason in one line. Details shows the certificate and the way on.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-warning-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-warning-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Certificates that ran out, belong to another name or are missing, and a wrong clock

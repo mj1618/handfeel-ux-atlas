@@ -77,5 +77,5 @@ The diagram fills the width with circles of 96 px, details and slider below.
 ## Also consider
 
 - [Energy balance report](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy/energy-balance.md): Two split bars: where your solar power went, and where the power you used came from.
-- [Radar, Sankey, Venn, diverging and state charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md): See a profile, a flow, an overlap, a gap to plan or the times something was down, at a glance.
+- [Radar, Sankey, Venn, diverging, state and process charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md): See a profile, a flow, an overlap, a gap to plan or the times something was down, at a glance.
 - [Equipment and machine status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md): See which machines work, which stand still and since when, and get the broken one going again.

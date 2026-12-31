@@ -73,6 +73,6 @@ The measure and both values stand above the bar. The middle line stays in the mi
 ## Also consider
 
 - [Two groups compared](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/compare-groups.md) in Form and survey responses: Choose two groups; every answer shows both shares and whether the difference is clear.
-- [Diverging bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/diverging-bar-chart.md) in Radar, Sankey, Venn, diverging and state charts: Bars go right when over plan and left when under, from one line in the middle.
+- [Diverging bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/diverging-bar-chart.md) in Radar, Sankey, Venn, diverging, state and process charts: Bars go right when over plan and left when under, from one line in the middle.
 - [Breakdown table with bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/breakdown-table.md) in Chart controls: type, time step, breakdown and records: A table under the chart lists every part with a bar; unfold it further and tick rows to draw them.
 - Alternative to [Grouped column chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/slope-and-dumbbell-charts/grouped-column-chart.md): Each measure has one column per group, side by side. Add or remove a group.

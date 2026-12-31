@@ -3,7 +3,7 @@
 
 Photos of your things, sorted by room, with what you paid. Tick some to make a list for the insurer.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Households, holiday homes, small offices and anybody asked for a contents list.
@@ -79,5 +79,5 @@ Rooms become a row that slides sideways, things two per row. The side panel fill
 - [Asset register](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/asset-register.md) in Asset registers: A list of everything you own with who has it and where. Press one to hand it over.
 - [Warranty and receipt tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/warranty-tracker.md): Receipts sorted by when the warranty ends. Open one to see the receipt and write to the shop.
 - Alternative to [Outfits from your own clothes](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/outfits-from-your-clothes.md): Your clothes as cut-out pictures, put together into outfits and planned for the days of the week.
+- Alternative to [Who gets what, and where the papers are](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/who-gets-what.md): House, accounts, things and debts with a value, each with the person who is to get it.
 - Alternative to [Collection checklist with gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/collection-checklist.md): Every number of a set has a place. What you lack is an empty frame you press when you get it.
-- Alternative to [Gear list with weights](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/gear-list-with-weights.md): Add things to a trip and watch the total weight. Then switch to Pack and tick them off.

@@ -75,4 +75,4 @@ Chart in full width, time in range below it, days as buttons of 44 px that wrap.
 ## Also consider
 
 - [Blood glucose day chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-charts/blood-glucose-day.md): One day as a line over a target band, with meals and insulin below on the same clock.
-- [Box plot by group](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/box-plot.md) in Heat maps, scatter plots, histograms and risk matrix: One bar per group from low to high, the middle marked, so ranges can be compared.
+- [Box plot by group](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/box-plot.md) in Heat maps, scatter plots, histograms and radial bars: One bar per group from low to high, the middle marked, so ranges can be compared.

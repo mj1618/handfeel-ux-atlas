@@ -3,7 +3,7 @@
   "name": "Stock dashboards",
   "section": "dashboards",
   "job": "See what runs out, what lies too long and what to order.",
-  "summary": "Overview, low stock, value by place, today in the warehouse, slow stock, and what was lost and why.",
+  "summary": "Overview, low stock, value by place, today in the warehouse, slow stock, losses by reason, and cars by days here.",
   "usefulness": 39,
   "aka": [
     "inventory dashboard",
@@ -26,7 +26,14 @@
     "write-off report",
     "wastage report",
     "goods and waste report",
-    "stock adjustments by reason"
+    "stock adjustments by reason",
+    "vehicle inventory",
+    "car stock",
+    "lot inventory",
+    "days on lot",
+    "days in stock",
+    "dealer inventory",
+    "price to market"
   ],
   "tags": [
     "stock",
@@ -41,7 +48,10 @@
     "multi-location",
     "waste",
     "shrinkage",
-    "loss"
+    "loss",
+    "cars",
+    "dealer",
+    "price rank"
   ],
   "decide": [
     {
@@ -73,6 +83,11 @@
       "if": "Goods break, go off or disappear, and you want to know what to tackle first",
       "use": "thrown-away-and-why",
       "because": "It adds up what is gone by reason and by product, beside the weeks before. Not tested yet."
+    },
+    {
+      "if": "Every item is a single one, such as a used car",
+      "use": "each-car-by-days-on-the-lot",
+      "because": "Each has its own age, cost and price among like ones nearby. Not tested yet."
     }
   ],
   "compare": {
@@ -125,6 +140,13 @@
         "The last 4 and 12 weeks",
         "Find the cause, read the notes",
         "Every week or month"
+      ],
+      "each-car-by-days-on-the-lot": [
+        "Which car needs a new price?",
+        "Cars over 60 days",
+        "Since the day each was bought",
+        "Change the price",
+        "Every day"
       ]
     }
   },
@@ -147,7 +169,8 @@
     "Average days of stock for the whole business: it hides that half is out and half lies for years",
     "Slow stock without a decision, so the same list comes back every month",
     "Counts that are hours old and do not say so",
-    "“Other” as the largest reason. Offer five or six reasons and ask for a note."
+    "“Other” as the largest reason. Offer five or six reasons and ask for a note.",
+    "Average age for a lot of cars. Ten new ones hide the one that has stood there for 118 days."
   ],
   "usedIn": [
     "stock-control",
@@ -225,6 +248,22 @@
       "url": "https://en.wikipedia.org/wiki/Shrinkage_(accounting)",
       "publisher": "Wikipedia",
       "howUsed": "The usual causes of lost stock, and loss given as a share of sales",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "3 ways dealers work to minimize inventory age in used vehicles",
+      "url": "https://www.vauto.com/resources/3-ways-dealers-work-to-minimize-inventory-age-in-used-vehicles/",
+      "publisher": "vAuto",
+      "howUsed": "Age steps for used cars, and checking the place among competitors before each price change",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "3 indicators to make market smart used vehicle pricing decisions",
+      "url": "https://digitaldealer.com/dealer-management/3-indicators-to-make-market-smart-used-vehicle-pricing-decisions",
+      "publisher": "Digital Dealer",
+      "howUsed": "Comparing the price with like cars in the same market",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -851,6 +890,109 @@
         "commerce",
         "logistics",
         "accounting"
+      ]
+    },
+    {
+      "id": "each-car-by-days-on-the-lot",
+      "name": "Car stock by days on the lot",
+      "usefulness": 24,
+      "idea": "Every car with its days here, cost so far and price rank nearby. Move the price; rank and profit follow.",
+      "bestFor": "Used-car dealers, and anybody who sells single things that lose value: boats, machines, watches.",
+      "avoidWhen": "You sell many of the same product. Then age and price belong to the product.",
+      "tradeoffs": {
+        "gains": [
+          "Age, cost and rank stand side by side for each car",
+          "The effect of a lower price is seen before it is changed",
+          "Each further day is counted as a cost"
+        ],
+        "costs": [
+          "Needs the prices of like cars nearby",
+          "The rank ignores condition and extras",
+          "Tempts people to always go lower"
+        ]
+      },
+      "seenIn": [
+        "vAuto"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title: how many cars have been here over 60 days. Below: the money tied up in them, and what a car costs a day",
+          "Figures that filter: all, up to 30 days, 31 to 60, 61 to 90, over 90",
+          "The list, oldest first: car with year, km and colour; days with a bar; cost so far; price; price rank, such as “9th of 11”; profit now",
+          "Beside it, the chosen car: price rank and profit in large figures",
+          "A line with a dot for each like car at its price, this car as a large dot, and a dashed mark at your cost",
+          "The price as a field and as a slider, “One place up: $21,490”, and “Change price”",
+          "What it has cost so far, folded: bought for, repairs, days"
+        ],
+        "flow": [
+          "The oldest car is chosen",
+          "Move the slider, type a price, or press One place up",
+          "Rank, profit and the dot change at once, each with what it was before",
+          "Press “Change price to $33,390”. The list follows, with Undo"
+        ],
+        "behaviour": [
+          "Cost so far is the price paid, the work done, and a fixed sum for each day",
+          "Rank 1 is the cheapest. Cars with the same price count as after this one",
+          "Bars are grey up to 60 days, amber to 90, then red",
+          "One place up is ten dollars below the next cheaper car",
+          "Below cost the profit is red, and the text says what another month would add",
+          "With fewer than 3 like cars the page says that the rank means little",
+          "Like means the same model, up to one year and 20,000 km apart, within 50 km",
+          "Nothing is changed until the button is pressed. Another car drops the draft"
+        ],
+        "states": [
+          "Default: 14 cars, 5 of them over 60 days",
+          "Lower price: a car moved from 7th to 5th place, with what it was before",
+          "Below cost: a price that loses money",
+          "Few like it: one like car nearby",
+          "Nothing old: no car over 60 days"
+        ],
+        "keyboard": [
+          "Tab: from car to car, Enter chooses",
+          "Arrow keys on the slider: $10",
+          "Page up and down on the slider: a larger step"
+        ],
+        "phone": "Cards with car, days, price, rank and profit. A press opens the car as a page of its own with a way back.",
+        "a11y": [
+          "The slider says price, rank and profit",
+          "The row of dots has one label with all prices",
+          "A loss has a minus sign as well as the colour"
+        ],
+        "copy": [
+          "“9th of 11”, not a percentage",
+          "“Days here”, counted from the day it was bought",
+          "“You would lose $2,926. Waiting another month would add $960 to that.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Stand beside the car, scan its sticker, see days, rank and price"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "On Monday: the cars that passed 45, 60 and 90 days"
+        }
+      ],
+      "alternatives": [
+        "stock-dashboards/slow-stock-ageing",
+        "vehicle-listings",
+        "price-setup"
+      ],
+      "states": [
+        "default",
+        "lower-price",
+        "below-cost",
+        "few-like-it",
+        "nothing-old"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "commerce"
       ]
     }
   ],

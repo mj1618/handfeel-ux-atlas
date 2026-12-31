@@ -3,7 +3,7 @@
 
 Notes only staff see. The important one stands above everything, until the day you set.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any team where several people deal with the same customer: what a colleague must know before calling, delivering or taking an order.
@@ -82,3 +82,4 @@ The pinned note comes first at full width, with Take off top below the text. Pin
 - [Customer profile with highlights](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/customer-profile-with-highlights.md): Name on top, then what is open now, then the history with details beside it.
 - [Customer details to confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/details-to-confirm.md): During a call, asks you to check the three details that are old and needed soon.
 - [Log a call, visit or note](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/log-a-call.md): After a call, press how it went, write a line, and set the next step in one form.
+- Alternative to [Record a death on a customer record](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/record-a-death.md): One form stops orders, payments, visits and offers, and names whom to speak to.

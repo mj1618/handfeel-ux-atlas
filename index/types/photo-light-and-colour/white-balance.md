@@ -3,7 +3,7 @@
 
 Press something white or grey and the colour cast goes. Two sliders do the rest.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Photos from lamps, shade or cloudy days, products and rooms whose colour has to be right.

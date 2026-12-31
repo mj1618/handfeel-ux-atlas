@@ -3,7 +3,7 @@
 
 One page for people without an account: read only, with who shared it at the top.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Suppliers, couriers, clients and auditors who need one page of yours

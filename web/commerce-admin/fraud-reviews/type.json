@@ -3,7 +3,7 @@
  "name": "Fraud reviews",
  "section": "commerce-admin",
  "job": "Decide whether an order or a sign-up is real before it goes on.",
- "summary": "Review queue, risk score with signals, one at a time, fraud rules, linked orders and suspicious sign-ups.",
+ "summary": "Review queue, risk score, one at a time, rules, linked orders, sign-ups in groups, and a money flow alert.",
  "usefulness": 36,
  "aka": [
   "fraud review",
@@ -21,7 +21,13 @@
   "fake accounts",
   "suspicious sign-ups",
   "suspicious signature review",
-  "manual review"
+  "manual review",
+  "money laundering alert",
+  "AML alert",
+  "suspicious activity case",
+  "transaction monitoring alert",
+  "money flow",
+  "suspicious activity report"
  ],
  "tags": [
   "orders",
@@ -29,7 +35,9 @@
   "cards",
   "security",
   "review",
-  "rules"
+  "rules",
+  "payments",
+  "bank"
  ],
  "decide": [
   {
@@ -61,6 +69,11 @@
    "if": "Fake accounts arrive in bursts, to collect vouchers or votes",
    "use": "suspicious-sign-ups",
    "because": "Forty accounts are one decision, because the pattern shows only in the group."
+  },
+  {
+   "if": "You run accounts or payouts, and money passes through one of them too fast",
+   "use": "follow-the-money",
+   "because": "Who paid in and who was paid stand on two sides, and only what nobody can explain stays marked."
   }
  ],
  "compare": {
@@ -120,6 +133,14 @@
     "Medium: signs of real people",
     "Medium: shared Wi-Fi",
     "Hundreds of accounts"
+   ],
+   "follow-the-money": [
+    "One account over some days",
+    "Money in and money out",
+    "Slow, a case with notes",
+    "High: what is explained turns grey",
+    "Low: closing with a reason is equal",
+    "A few cases a week"
    ]
   }
  },
@@ -130,7 +151,8 @@
   "Notes on a case for the next person",
   "The same pages for bookings, insurance claims, loan requests or refunds",
   "A code from the bank asked for by rule, instead of blocking",
-  "A weekly line: how many approved orders were charged back after all"
+  "A weekly line: how many approved orders were charged back after all",
+  "Money flow as bands, as arrows with sums, or as two lists"
  ],
  "pitfalls": [
   "Calling somebody a fraudster. Say what is unusual, and leave the word out of every message to the customer.",
@@ -143,7 +165,8 @@
   "Counting frauds stopped, and not the real customers stopped with them.",
   "Linking people by one address. A block of flats, an office or a family shares it.",
   "A rule that blocks a whole country. Combine it with another sign, or hold instead of blocking.",
-  "A second press that decides on the next order as well. Ignore presses for half a second."
+  "A second press that decides on the next order as well. Ignore presses for half a second.",
+  "A payment pattern shown as a plain list. Money that only passes through shows when in and out stand on two sides of the account."
  ],
  "usedIn": [
   "order-handling",
@@ -156,7 +179,8 @@
   "customer-profiles",
   "bot-checks",
   "identity-checks",
-  "returns-refunds"
+  "returns-refunds",
+  "relationship-charts"
  ],
  "sources": [
   {
@@ -196,6 +220,22 @@
    "url": "https://github.com/alphagov/e-petitions/tree/master/app/views/admin/trending_ips/index.html.erb",
    "publisher": "UK Parliament petitions",
    "howUsed": "Signatures counted per connection with start, end and number, and an action for the group.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "AML investigations: following suspicious activity beyond the alert",
+   "url": "https://neo4j.com/blog/fraud-detection/aml-investigations-following-suspicious-activity-beyond-the-alert/",
+   "publisher": "Neo4j",
+   "howUsed": "An alert is a starting point: follow payments between accounts and look for a reasonable explanation.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Investigating cases",
+   "url": "https://docs.oracle.com/cd/F81211_01/html/User_Guide/5_Investigating_Cases.htm",
+   "publisher": "Oracle",
+   "howUsed": "Case page with events, accounts, a graph and the list of transactions.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -824,6 +864,119 @@
    "apps": [
     "commerce",
     "any"
+   ]
+  },
+  {
+   "id": "follow-the-money",
+   "name": "Money laundering alert with money flow",
+   "usefulness": 18,
+   "idea": "Who paid in on the left, who was paid on the right; mark what is explained, then report or close.",
+   "bestFor": "Banks, payment services, marketplaces with payouts and gift card sellers, where one account shows a pattern.",
+   "avoidWhen": "You judge single orders. Then nobody needs a flow, and a list or a score is faster.",
+   "tradeoffs": {
+    "gains": [
+     "Money that only passes through is seen at once",
+     "Every account ends with a written explanation or in the report",
+     "The report is half written from the notes"
+    ],
+    "costs": [
+     "Needs all payments of the account with names",
+     "More than about ten accounts a side have to be grouped",
+     "Slow: one case can take an hour"
+    ]
+   },
+   "seenIn": [
+    "Oracle Financial Services",
+    "Neo4j"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title: what came in and went out without an explanation, and in how many days. Below: whose account, since when, and what they said they earn",
+     "Flow: accounts that paid in on the left, the account in the middle with what is left in it, accounts that were paid on the right. Bands as wide as their sums",
+     "Slider \"Up to 20 December\": the flow as it was on that day",
+     "Payments of the chosen account with day, reference and sum, and a field \"What explains this money?\"",
+     "Side column: why it was stopped, how many accounts are not explained, Write report, Close without a report, Ask for his payslips",
+     "A line that the customer is not told about the case"
+    ],
+    "flow": [
+     "Read the title and look at the widest bands",
+     "Press an account: its payments appear below",
+     "Write what explains it and mark it as explained. Its band turns grey and the title counts less",
+     "Go on until only what cannot be explained is left",
+     "Write the report, or close with a reason"
+    ],
+    "behaviour": [
+     "Bands are coloured while not explained, grey when explained, accent when chosen",
+     "What is known, such as wages and rent, is explained from the start by the rule for repeated payments",
+     "The title is worked out from accounts that are not explained",
+     "An explanation needs words, and can be taken back",
+     "The report is filled in with sums, names, days and the notes; everything can be changed before it is sent",
+     "Closing with open accounts is allowed: the question says how many, and a reason is needed",
+     "The filled button is Write report while something is open, and Close when nothing is",
+     "After a report, payments abroad wait. After closing, the same pattern within 90 days opens the case again with its notes",
+     "More than ten accounts a side: the smallest are one line, \"12 others\""
+    ],
+    "states": [
+     "default: one account chosen, not explained",
+     "all-payments: nothing chosen, every payment listed by day",
+     "all-explained: grey bands, closing is the main button",
+     "report: the filled-in report",
+     "sent: number of the report and what happens to the account",
+     "closed: the reason, and Open it again"
+    ],
+    "keyboard": [
+     "Tab: accounts from left to right, slider, payments, buttons",
+     "Enter or Space: choose an account, once more to let go",
+     "Arrow keys on the slider: one day"
+    ],
+    "phone": "No bands. Money in as a list, the account, money out as a list, with arrows between. The words \"not explained\" carry the colour.",
+    "a11y": [
+     "Accounts are toggle buttons with name, sum and explained or not",
+     "The bands are decoration: every sum stands in the button",
+     "The report opens as a dialog that a press outside does not close"
+    ],
+    "copy": [
+     "\"Not explained\", never \"criminal\" or \"laundered\"",
+     "\"$19,350 came in and $19,300 went out within 3 days\"",
+     "To the customer: \"We are checking this payment\", and nothing about the case"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same flow with the payments below"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Two lists with the account between them"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "A message to the analyst with the number of the case only, never names or sums"
+    }
+   ],
+   "alternatives": [
+    "fraud-reviews/linked-orders",
+    "relationship-charts/sankey-diagram",
+    "identity-checks/company-owners-and-matches"
+   ],
+   "states": [
+    "default",
+    "all-payments",
+    "all-explained",
+    "report",
+    "sent",
+    "closed"
+   ],
+   "height": 920,
+   "width": "container",
+   "apps": [
+    "banking",
+    "commerce"
    ]
   }
  ],

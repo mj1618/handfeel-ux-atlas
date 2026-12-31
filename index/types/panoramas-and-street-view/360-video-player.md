@@ -3,7 +3,7 @@
 
 The film plays and you look around in it. A button at the edge points to what is being shown.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Showing a way in, a walk through a site, an event or a training scene.

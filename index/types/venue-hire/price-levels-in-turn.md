@@ -75,6 +75,6 @@ The stair stays, with short labels. Each level becomes a small form: name, then 
 ## Also consider
 
 - [Ticket types as rows with limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/ticket-rows-with-limits.md): One row for each kind of ticket with price, number and sale dates. Open a row to change it.
-- [Flight fares and baggage](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.md): Know what a ticket includes, and what the trip really costs, before you pay.
+- [Fares, tickets and baggage](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.md): Know which ticket you need, what it includes, and what the trip really costs, before you pay.
 - [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md): Set up a discount that does what you mean, and see what it costs.
 - Alternative to [Sales by discount code and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports/sales-by-code-and-email.md) in Booking and ticket sales reports: Every discount code and every email with the tickets it brought and what it cost you.

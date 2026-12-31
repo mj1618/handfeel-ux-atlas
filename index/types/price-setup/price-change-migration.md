@@ -3,7 +3,7 @@
 
 Set the new price, then choose who keeps the old one and who moves, and when.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every price increase of something people pay again and again.
@@ -83,3 +83,4 @@ Each group is a block: price, customers and total on top, the two buttons below.
 - [Renewal reminder](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/renewal-reminder.md) in Subscription changes: pause, renew, restore, refund: Two weeks before the charge: the day, the sum, the card, and three ways to answer.
 - [Plan change with proration](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/change-with-the-sum.md) in Pricing and plan pickers: Pick another plan and see what you pay today, what you pay next and what you lose.
 - Alternative to [Price change notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/costs-and-fees/price-change-notice.md) in Costs, fees and price changes: On the billing page: price now, new price, from when, and your choices with their sums.
+- Alternative to [Pause billing for all members](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup/stop-charging-everybody.md): Stop every charge for one month, until a date or until you say so, with a message to all.

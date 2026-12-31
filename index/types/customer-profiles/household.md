@@ -3,7 +3,7 @@
 
 People who share a home are one record: who they are to each other, one total, one letter.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Insurers, banks, clinics, clubs, charities and shops where partners, children and parents are customers too
@@ -86,4 +86,5 @@ One column. The tree becomes an indented list: parents, then partners, then chil
 - [Relationship map](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/relationship-map.md): A small chart of the customer’s people: who approves, who orders and who pays.
 - [Company page with contacts by role](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/company-page-with-contacts.md): One page per company: who to contact for what, filtered by location.
 - [Merge duplicate contacts](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/merge-duplicate-contacts.md): Two contacts side by side: choose between what differs and see the result.
+- Alternative to [Record a death on a customer record](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/record-a-death.md): One form stops orders, payments, visits and offers, and names whom to speak to.
 - Alternative to [Donor profile with giving history](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/giving-history.md): One donor: gifts as dots over years and months, what they care about, and what to ask for next.

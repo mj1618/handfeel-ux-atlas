@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch jobs: thousands of requests, results later</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 24px; border-bottom: 1px solid var(--line); background: var(--surface); } .head > .btns { margin-left: auto; } .head > div:first-child { min-width: 0; }
+.name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+@media (max-width: 860px) { .head { padding: 12px 16px; } .head > .btns { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.blank { padding: 1px 6px; border-radius: 4px; background: var(--wash-accent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 35%, transparent); overflow-wrap: anywhere; } .blank.is-full { box-shadow: none; } .ptext { white-space: pre-wrap; line-height: 24px; overflow-wrap: anywhere; } .res { white-space: pre-wrap; line-height: 22px; overflow-wrap: anywhere; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; } .top > .btns { margin-left: auto; }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+/* ---- this option ---- */
+html, body { height: 100%; } body { display: flex; flex-direction: column; } [hidden] { display: none !important; }
+.two { flex: 1; min-height: 0; display: grid; grid-template-columns: 380px minmax(0, 1fr); } .jobs { border-right: 1px solid var(--line); overflow-y: auto; } .one { overflow-y: auto; padding: 24px 32px 40px; display: grid; gap: 24px; align-content: start; }
+.job { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; width: 100%; padding: 12px 24px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; } .job:hover { background: var(--wash-1); } .job[aria-current=true] { background: var(--wash-accent); } .job:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .job b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .job .fine { grid-column: 1; } .job .ui-status { grid-area: 1 / 2; } .job .ui-num { grid-area: 2 / 2; justify-self: end; font-size: var(--fs-13); color: var(--text-muted); } .job .ui-progress { grid-column: 1 / -1; margin-top: 6px; }
+.big { display: flex; flex-wrap: wrap; gap: 12px 40px; } .big div { display: grid; } .big b { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .big .is-bad b { color: var(--bad); }
+.facts { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 16px; } .facts dt { color: var(--text-muted); } .why { border-top: 1px solid var(--line); } .why li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); } .why .ui-num { font-weight: var(--fw-strong); text-align: end; } .why .fine { grid-column: 2; }
+.price { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: var(--r-lg); } .price > div { padding: 14px 16px; display: grid; gap: 2px; align-content: start; } .price > div + div { border-left: 1px solid var(--line); } .price b { font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; } .price .is-now b { color: var(--text-muted); font-weight: var(--fw-regular); }
+.filed { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .match { display: grid; gap: 6px; } .match li { display: grid; grid-template-columns: 20px minmax(0, 1fr) minmax(0, 1fr); gap: 12px; } .match svg { color: var(--good); } .match .is-no svg { color: var(--bad); }
+.back { display: none; justify-self: start; }
+@media (max-width: 860px) { html, body { height: auto; } .two { grid-template-columns: minmax(0, 1fr); } .jobs { border: 0; } .job { padding-inline: 16px; } .one { padding: 16px 16px 32px; } .two[data-show=list] .one, .two[data-show=one] .jobs { display: none; } .back { display: inline-flex; } .facts { grid-template-columns: 110px minmax(0, 1fr); } .head > .btns, .head > .btns .ui-btn { width: 100%; } .big { gap: 8px 24px; } .big b { font-size: var(--fs-24); line-height: 32px; } .one .btns .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<header class="head"><div><h1>Batch jobs</h1><p class="fine">One prompt, a whole file of requests, at half the price. Results within 24 hours.</p></div><div class="btns"><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>New batch job</button></div></header>
+<main class="two" id="two" data-show="list"><nav class="jobs" id="jobs" aria-label="Batch jobs"></nav><section class="one" id="one" aria-live="off"></section></main>
+<dialog class="ui-dialog ui-dialog--full" id="new" data-ui-strict><div class="ui-dialog__head"><h2 class="ui-dialog__title">New batch job</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="nb"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="start" disabled>Start</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui, n0 = (n) => n.toLocaleString('en-AU');
+/* The business: Fernhill Home, an online shop for bedding, lamps and tableware. The prompts are those of its library. Example prices. */
+const PROMPTS = [['Reply to a late delivery', .0022, ['customer name', 'order number', 'item', 'new date']], ['Product text from facts', .0046, ['item', 'facts']], ['Sort a review by topic', .0009, ['review']]];
+let JOBS, cur, plan, tick;
+const seed = () => { JOBS = [
+  { id: 1, name: 'Product texts, spring range', file: 'spring-range.csv', p: 1, all: 12400, ok: 12351, bad: 49, st: 'done', from: 'Today, 8:05 am', to: 'Today, 8:52 am', keep: '26 January 2027', why: [[31, 'The row has no facts', 'Rows 214, 1,077, 1,078 and 28 more', 0], [18, 'The answer broke off', 'Longer than 400 words. Rows 90, 2,310 and 16 more', 1]] },
+  { id: 2, name: 'Replies to late deliveries', file: 'late-orders.csv', p: 0, all: 2480, ok: 1512, bad: 0, st: 'run', from: 'Today, 1:55 pm', by: 'Tomorrow, 1:55 pm' },
+  { id: 3, name: 'Reviews of 2026 by topic', file: 'reviews-2026.csv', p: 2, all: 8312, ok: 8312, bad: 0, st: 'done', from: '22 December, 5:30 pm', to: '22 December, 6:11 pm', keep: '20 January 2027', why: [] },
+  { id: 4, name: 'Product texts, bed linen', file: 'linen.csv', p: 1, all: 9000, ok: 6400, bad: 0, st: 'late', from: '19 December, 9:00 am', to: '20 December, 9:00 am', keep: '17 January 2027', why: [[2600, 'Not reached within 24 hours', 'Nothing was charged for these', 2]] },
+  { id: 5, name: 'Product texts, test run', file: 'test.csv', p: 1, all: 3000, ok: 1120, bad: 0, st: 'stop', from: '18 December, 2:20 pm', to: '18 December, 2:31 pm', keep: '16 January 2027', why: [[1880, 'Stopped by you', 'Nothing was charged for these', 2]] }]; cur = 1; };
+const cost = (j) => j.ok * PROMPTS[j.p][1] / 2, STATE = { wait: ['', 'Waiting'], run: ['--part', 'Running'], done: ['--done', 'Finished'], late: ['--stopped --warn', 'Time ran out'], stop: ['--stopped', 'Stopped'] };
+const badge = (j) => { const [c, t] = j.st === 'done' && j.bad ? ['--done', `${n0(j.bad)} failed`] : STATE[j.st]; return `<span class="ui-status ${c.split(' ').filter(Boolean).map((x) => 'ui-status' + x).join(' ')}${j.st === 'done' && j.bad ? ' ui-status--bad' : ''}">${t}</span>`; };
+const live = (j) => j.st === 'run' || j.st === 'wait';
+const rows = () => { $('#jobs').innerHTML = JOBS.map((j) => `<button class="job" type="button" data-id="${j.id}" aria-current="${j.id === cur}"><b>${esc(j.name)}</b>${badge(j)}<span class="fine">${live(j) ? `${n0(j.ok)} of ${n0(j.all)}` : j.from}</span><span class="ui-num">${live(j) ? '' : n0(j.all)}</span>${j.st === 'run' ? `<progress class="ui-progress" max="${j.all}" value="${j.ok}" aria-label="${esc(j.name)}"></progress>` : ''}</button>`).join('') || '<div class="ui-empty"><i data-ui-art="files"></i><h3>No batch jobs yet</h3><p>For work that can wait: a file with up to 100,000 rows, one prompt for all of them.</p></div>'; };
+function detail() {
+  const j = JOBS.find((x) => x.id === cur), el = $('#one'), more = j ? (j.why || []).filter((w) => w[3]).reduce((t, w) => t + w[0], 0) : 0; el.hidden = !j; $('#two').style.gridTemplateColumns = JOBS.length ? '' : 'minmax(0, 1fr)'; if (!j) return; const gone = (j.why || []).reduce((t, w) => t + w[0], 0), P = PROMPTS[j.p];
+  el.innerHTML = `<button class="ui-btn ui-btn--ghost back" data-back>${icon('arrow-left')}Batch jobs</button><div><h2 tabindex="-1" class="ui-title">${esc(j.name)}</h2><p class="ui-muted">${j.st === 'wait' ? 'Waiting for its turn' : j.st === 'run' ? `At the latest ${j.by.toLowerCase()}. Most jobs take less than an hour.` : j.st === 'late' ? 'Not everything fitted into 24 hours. What is done is here.' : j.st === 'stop' ? 'You stopped it. What was done until then is here.' : `Finished ${j.to.toLowerCase()}`}</p></div>
+  <div class="big"><div><b>${n0(j.ok)}</b><span>${live(j) ? `of ${n0(j.all)} done` : 'done'}</span></div>${gone ? `<div class="${j.bad ? 'is-bad' : ''}"><b>${n0(gone)}</b><span>${j.bad ? 'failed' : 'not run'}</span></div>` : ''}<div><b>${money(cost(j))}</b><span>${live(j) ? 'so far' : 'charged'}</span></div></div>
+  ${live(j) ? `<progress class="ui-progress ui-progress--thick" max="${j.all}" value="${j.ok}" aria-label="Done so far"></progress><div class="btns"><button class="ui-btn" data-tell aria-pressed="${!!j.tell}">${icon(j.tell ? 'check' : 'bell')}${j.tell ? 'You get an email' : 'Email me when it is done'}</button><button class="ui-btn" data-stop>Stop</button></div>` : `<div class="btns"><button class="ui-btn ui-btn--primary" data-get>${icon('download')}Download results</button>${more ? `<button class="ui-btn" data-again>${icon('refresh')}Run ${n0(more)} again</button>` : ''}</div>`}
+  ${gone ? `<section class="ui-stack ui-stack--sm"><div class="ui-heading"><h3>${j.bad ? 'What failed' : 'What was not run'}</h3>${j.bad ? '<button class="ui-btn ui-btn--sm" data-bad>Download failed rows</button>' : ''}</div><ul class="why">${j.why.map((w) => `<li><span class="ui-num">${n0(w[0])}</span><b class="ui-strong">${w[1]}</b><span class="fine">${w[2]}${w[3] === 0 ? '. Fill the gaps in the failed rows, then hand them in as a new job.' : w[3] === 1 ? '. Running them again often helps.' : ''}</span></li>`).join('')}</ul></section>` : ''}
+  <dl class="facts"><dt>Prompt</dt><dd>${P[0]}, version 3</dd><dt>File</dt><dd>${esc(j.file)}</dd><dt>Started</dt><dd>${j.from}</dd>${j.keep ? `<dt>Results kept</dt><dd>until ${j.keep}</dd>` : ''}</dl>`;
+}
+const draw = () => { rows(); detail(); };
+/* While a job runs only the numbers change, so nothing jumps and the focus stays. */
+function beat() { for (const j of JOBS) { if (j.st === 'wait' && --j.hold <= 0) { j.st = 'run'; draw(); } else if (j.st === 'run') { j.ok = Math.min(j.all, j.ok + Math.ceil(j.all / 160)); if (j.ok === j.all) { j.st = 'done'; j.to = 'Today, 2:41 pm'; j.keep = '26 January 2027'; j.why = []; const had = document.activeElement?.dataset; const id = had?.id; const inside = $('#one').contains(document.activeElement); draw(); if (id) $(`[data-id="${id}"]`)?.focus(); else if (inside && cur === j.id) $('#one h2').focus(); ui.toast(`${j.name}: results are ready`, { kind: 'good' }); } else { const b = $(`.job[data-id="${j.id}"]`); if (b) { $('progress', b).value = j.ok; $('.fine', b).textContent = `${n0(j.ok)} of ${n0(j.all)}`; } if (cur === j.id) { const g = $$('.big b'); g[0].textContent = n0(j.ok); g[g.length - 1].textContent = money(cost(j)); $('#one progress').value = j.ok; } } } } }
+$('#jobs').onclick = (e) => { const b = e.target.closest('[data-id]'); if (!b) return; cur = +b.dataset.id; $$('.job').forEach((x) => x.setAttribute('aria-current', x === b)); detail(); $('#two').dataset.show = 'one'; if (innerWidth <= 860) { scrollTo(0, 0); $('#one h2').focus({ preventScroll: true }); ui.settle($('#one')); } else $('#one').scrollTop = 0; };
+$('#jobs').onkeydown = (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key], all = $$('.job'), i = all.indexOf(e.target); if (d && i >= 0) { e.preventDefault(); all[Math.max(0, Math.min(all.length - 1, i + d))].focus(); } };
+const add = (o) => { const j = { id: Date.now(), ok: 0, bad: 0, st: 'wait', hold: 4, from: 'Today, 2:41 pm', by: 'Tomorrow, 2:41 pm', ...o }; JOBS.unshift(j); cur = j.id; $('#two').dataset.show = 'one'; draw(); $('#one h2').focus(); };
+$('#one').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset, j = JOBS.find((x) => x.id === cur), gone = (j.why || []).reduce((t, w) => t + w[0], 0);
+  if ('back' in d) { $('#two').dataset.show = 'list'; $(`[data-id="${cur}"]`).focus(); }
+  else if ('get' in d) ui.toast(`Saved ${j.file.replace('.csv', '')}-results.csv, ${n0(j.ok)} rows. Your columns first, the answer last.`, { kind: 'good' });
+  else if ('bad' in d) ui.toast(`Saved ${j.file.replace('.csv', '')}-failed.csv, ${n0(gone)} rows with the reason`, { kind: 'good' });
+  else if ('again' in d) add({ name: j.name + ', again', file: j.file.replace('.csv', '') + '-failed.csv', p: j.p, all: (j.why || []).filter((w) => w[3]).reduce((t, w) => t + w[0], 0) });
+  else if ('tell' in d) { j.tell = !j.tell; detail(); $('[data-tell]').focus(); }
+  else if ('stop' in d) { const was = { ...j }; j.st = 'stop'; j.to = 'Today, 2:41 pm'; j.keep = '26 January 2027'; j.why = [[j.all - j.ok, 'Stopped by you', 'Nothing was charged for these', 2]]; draw(); $('#one h2').focus(); ui.toast('Job stopped', { action: 'Go on', onAction() { Object.assign(j, { st: was.st === 'wait' ? 'run' : was.st, why: undefined, keep: undefined }); draw(); } }); } };
+/* The new job: file, prompt, what it costs now and later, start */
+const FILES = { good: { file: 'late-orders-january.csv', rows: 12400, cols: ['customer name', 'order number', 'item', 'new date'], gaps: 3 }, bad: { file: 'orders-export.csv', rows: 5210, cols: ['customer name', 'order number', 'item'], gaps: 0 } };
+function form() {
+  const f = plan.f, P = PROMPTS[plan.p], miss = f ? P[2].filter((c) => !f.cols.includes(c)) : [], ok = f && !miss.length, full = f ? (f.rows - f.gaps) * P[1] : 0;
+  $('#nb').innerHTML = `<div class="ui-field"><label class="ui-label" for="pr">Prompt</label><span class="ui-select"><select id="pr" autofocus>${PROMPTS.map((x, i) => `<option value="${i}" ${i === plan.p ? 'selected' : ''}>${x[0]}</option>`).join('')}</select></span></div>
+  ${f ? `<div class="filed">${icon('file')}<span class="ui-two"><span>${f.file}</span><small>${n0(f.rows)} rows, one request each</small></span><button class="ui-btn ui-btn--sm" type="button" id="other">Change</button></div>
+  <ul class="match" aria-label="Blanks and columns">${P[2].map((c) => miss.includes(c) ? `<li class="is-no">${icon('x')}<span>{${c}}</span><b class="ui-strong">No such column</b></li>` : `<li>${icon('check')}<span>{${c}}</span><span class="ui-muted">Column “${c}”</span></li>`).join('')}</ul>
+  ${ok ? `${f.gaps ? `<p class="fine">${f.gaps} rows have an empty blank and are left out.</p>` : ''}<div class="price"><div class="is-now"><span>One by one, now</span><b>${money(full)}</b></div><div><span>As a batch</span><b>${money(full / 2)}</b><span class="fine">By tomorrow, 2:41 pm at the latest. Mostly within the hour.</span></div></div>` : '<p class="ui-error">' + icon('alert', 'sm') + '<span>Add the column to the file, or choose a prompt without this blank.</span></p>'}`
+  : `<label class="ui-drop">${icon('upload')}<b>Drop a CSV file here</b><span>One row for each request, up to 100,000</span><input type="file" accept=".csv" aria-label="Choose a CSV file"></label><p class="fine">No file at hand? <button class="ui-link" type="button" data-try="good">Use a sample file</button> or <button class="ui-link" type="button" data-try="bad">one with a column missing</button></p>`}`;
+  $('#start').disabled = !ok; $('#start').textContent = ok ? `Start, ${money(full / 2)}` : 'Start';
+}
+const fresh = (f) => { plan = { p: 0, f }; form(); ui.open('new'); };
+$('#add').onclick = () => fresh(null);
+$('#nb').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'other') { plan.f = null; form(); $('#nb [type=file]').focus(); } if (b.dataset.try) { plan.f = FILES[b.dataset.try]; form(); $('#other').focus(); } };
+$('#nb').addEventListener('change', (e) => { if (e.target.id === 'pr') { plan.p = +e.target.value; form(); $('#pr').focus(); } }); $('#nb').addEventListener('ui:files', async (e) => { const f = e.detail.files[0]; if (!f) return; const t = (await f.text()).trim().split(/\r?\n/); plan.f = { file: f.name, rows: Math.max(0, t.length - 1), cols: t[0].split(',').map((c) => c.trim().replace(/^"|"$/g, '').toLowerCase()), gaps: 0 }; form(); });
+$('#start').onclick = () => { const f = plan.f; ui.close('new'); add({ name: PROMPTS[plan.p][0] + ', ' + f.file.replace('.csv', ''), file: f.file, p: plan.p, all: f.rows - f.gaps }); };
+document.addEventListener('ui:state', () => { const s = ui.state; clearInterval(tick); seed(); cur = { running: 2, 'all-done': 3, 'ran-out': 4 }[s] || 1; $('#two').dataset.show = s === 'default' ? 'list' : 'one'; if (s === 'empty') JOBS = []; draw(); tick = setInterval(beat, 500); if (s === 'new-job') addEventListener('load', () => fresh(FILES.good)); if (s === 'wrong-file') addEventListener('load', () => fresh(FILES.bad)); });
+</script>
+</body>
+</html>

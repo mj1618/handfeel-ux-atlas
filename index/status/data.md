@@ -228,7 +228,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Table at an earlier time `table-time-travel` | component | 20 | built | `change-history` | 1 of 4 | See all rows as they were on a chosen day. Hides near versions of one record |
 | Weather of several places `weather-places` | screen | 20 | built | `weather-forecasts` | 1 of 2 | Each saved place with now, high and low |
 | Biggest movers `market-movers` | component | 18 | mapped |  | 0 of 2 | Those that rose, fell or traded most today |
-| Take data offline and sync back `offline-editing-checkout` | flow | 18 | mapped |  | 0 of 2 | Copy a part of shared data to work without a connection, then send the changes back |
+| Take data offline and sync back `offline-editing-checkout` | flow | 18 | built | `sync-presence` | 1 of 2 | Copy a part of shared data to work without a connection, then send the changes back |
 | Paste options `paste-special` | component | 18 | mapped |  | 0 of 2 | Choose what of the copied cells to keep |
 | Print area of a table `print-area` | screen | 18 | mapped |  | 0 of 2 | Set where pages end when a wide table is printed |
 | Race results `race-results` | component | 18 | mapped |  | 0 of 3 | Place, gap and lap times, live or final |

@@ -79,7 +79,14 @@
   "door sales",
   "theatre till",
   "will call",
-  "ticket counter"
+  "ticket counter",
+  "teller screen",
+  "bank teller",
+  "bank counter",
+  "branch counter",
+  "cash withdrawal at the counter",
+  "cash deposit",
+  "supervisor override"
  ],
  "tags": [
   "touch",
@@ -101,7 +108,10 @@
   "scale",
   "weight",
   "tickets",
-  "seats"
+  "seats",
+  "bank",
+  "teller",
+  "id check"
  ],
  "decide": [
   {
@@ -188,6 +198,11 @@
    "if": "You sell tickets for numbered seats at a counter",
    "use": "show-seats-and-price-type",
    "because": "Show, seats and price types are on one screen, and collecting and returning use the same plan."
+  },
+  {
+   "if": "People take money out of an account or pay it in at a counter",
+   "use": "bank-counter",
+   "because": "It starts from the person and the ID, counts by note, and keeps account and drawer in step."
   }
  ],
  "compare": {
@@ -353,6 +368,15 @@
     "Seats sold, by price type",
     "Fair, small seats",
     "No, one way to pay"
+   ],
+   "bank-counter": [
+    "Cash in and out of accounts",
+    "None: notes are laid out",
+    "Accounts, limits, a second person",
+    "Medium: ID, limits, counting",
+    "Cash per teller and customer",
+    "Fair, long but one column",
+    "Does not apply"
    ]
   }
  },
@@ -370,7 +394,8 @@
   "Adverts between customers, or only the name of the shop",
   "Tip amounts in percent, in money, or in money for small sales",
   "Weight in grams, kilograms or pounds",
-  "Seats as squares or circles, with or without their number"
+  "Seats as squares or circles, with or without their number",
+  "Which notes are laid out first: large ones, small ones, or as the customer likes"
  ],
  "pitfalls": [
   "A total that is small or out of sight. Cashier and customer both look for it all the time.",
@@ -391,7 +416,8 @@
   "Telling a customer \"we do not have it\" when another shop does.",
   "Adding a weight that is still moving, or the same bag twice. Wait for steady, and for zero in between.",
   "Weighing the box and charging for it.",
-  "A seat that two counters can sell at the same moment."
+  "A seat that two counters can sell at the same moment.",
+  "Paying cash out before the notes on the counter add up to the amount."
  ],
  "usedIn": [
   "shop-orders-screen",
@@ -412,7 +438,8 @@
   "paying-in-person",
   "stock-control/counts-by-place",
   "seat-maps",
-  "ticket-pickers"
+  "ticket-pickers",
+  "identity-checks"
  ],
  "sources": [
   {
@@ -707,6 +734,22 @@
    "url": "https://www.spektrix.com/en-us/role-box-office/",
    "publisher": "Spektrix",
    "howUsed": "Which jobs a theatre box office does in one system.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Cash withdrawal",
+   "url": "https://docs.oracle.com/en/industries/financial-services/banking-branch/14.7.0.0.0/teusg/cash-withdrawal.html",
+   "publisher": "Oracle",
+   "howUsed": "Withdrawal at the counter: balance check, denominations, and authorization when it is needed.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Teller and cashier management",
+   "url": "https://docs.mifos.org/mifosx/user-manual/for-administrators-mifos-x-platform/administration/organization/teller-cashier-management",
+   "publisher": "Mifos",
+   "howUsed": "Each teller has a drawer of their own that is kept in step with the accounts.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1998,6 +2041,10 @@
     {
      "ref": "restaurant-bills/open-bills-list",
      "as": "alternative"
+    },
+    {
+     "ref": "restaurant-bills/tab-with-a-card-held",
+     "as": "alternative"
     }
    ],
    "path": "web/commerce-admin/point-of-sale/put-a-sale-aside.html",
@@ -2260,6 +2307,10 @@
     },
     {
      "ref": "subscription-metrics/daily-sales-by-payment",
+     "as": "alternative"
+    },
+    {
+     "ref": "point-of-sale/bank-counter",
      "as": "alternative"
     }
    ],
@@ -2878,6 +2929,128 @@
     860
    ],
    "previewPhone": "web/commerce-admin/point-of-sale/previews/show-seats-and-price-type-phone.jpg"
+  },
+  {
+   "id": "bank-counter",
+   "name": "Teller screen (bank counter)",
+   "usefulness": 18,
+   "idea": "Start from the customer and the ID, count cash by note, and see account and drawer before and after.",
+   "bestFor": "Bank branches, credit unions, exchange offices and anybody who pays cash out of accounts.",
+   "avoidWhen": "You sell goods. A till starts from products and never touches an account.",
+   "tradeoffs": {
+    "gains": [
+     "Account and drawer change together",
+     "The notes to hand over are laid out",
+     "Large sums cannot go out on one person’s word"
+    ],
+    "costs": [
+     "Needs limits and a second person nearby",
+     "More steps than a cash machine",
+     "The drawer has to be counted into the system each morning"
+    ]
+   },
+   "seenIn": [
+    "Oracle Banking Branch",
+    "Mifos"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Bar: branch, counter, what is in the drawer, who works here",
+     "Customer with name, day of birth, since when, and which ID was seen",
+     "Accounts as cards with their balance",
+     "Cash out or Cash in, and the amount for cash out",
+     "Table by note: how many, sum, what the drawer has after it. Coins as one sum",
+     "Slip on the right: the sum in large figures, account now and after, drawer now and after, the main button"
+    ],
+    "flow": [
+     "Look at the ID and press which one it was",
+     "Choose the account",
+     "Cash out: type the amount. The notes are laid out; change them if she wants smaller ones",
+     "Cash in: count what she gives, the sum follows",
+     "Above the limit a second person looks and types their code",
+     "Press \"Pay out $1,250.00\", hand over note by note from the list, print the slip to sign"
+    ],
+    "behaviour": [
+     "Without a checked ID the main button is off and says so",
+     "Notes are laid out with the fewest pieces the drawer has, but never only the largest",
+     "If the laid out notes do not match the amount, the difference stands on the slip with \"Lay it out for me\"",
+     "Cash out is limited by the balance; the slip says how much she can take",
+     "Above $5,000 the button says \"Ask for a second yes\". The name of the second person goes on the slip",
+     "The second yes pays out at once, so amount and notes cannot change after it",
+     "Account and drawer are booked in the same moment",
+     "Taking it back makes a second booking; nothing disappears from the list of the day"
+    ],
+    "states": [
+     "default: cash out, notes laid out",
+     "check-id: nothing can be paid yet",
+     "cash-in: counted by note",
+     "over-the-limit: needs a second person",
+     "second-yes: the code of the second person",
+     "not-enough: more than the balance",
+     "paid-out: what to hand over, the new balance"
+    ],
+    "keyboard": [
+     "Tab: account, cash in or out, amount, notes, main button",
+     "Enter in the amount: goes to the main button",
+     "Up and down arrow in a note field: one more, one less"
+    ],
+    "phone": "One column. The column \"In the drawer after\" goes away, the main button stays at the bottom.",
+    "a11y": [
+     "Accounts are radio buttons with name and balance",
+     "Each note field is named \"$50 notes\"",
+     "A wrong code is said beside the field, and the field is selected"
+    ],
+    "copy": [
+     "\"Pay out $1,250.00\", not \"Submit transaction\"",
+     "\"Which ID did you look at?\"",
+     "\"$359.80 too much. She can take up to $6,840.20 from this account.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "For staff who visit customers: ID by camera, small sums only"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Turned round for the signature"
+    },
+    {
+     "formFactor": "cash machine",
+     "ref": "",
+     "how": "The customer does it alone with card and PIN, up to a daily limit"
+    }
+   ],
+   "alternatives": [
+    "point-of-sale/cash-drawer-closing",
+    "point-of-sale/payment-with-change",
+    "getting-paid/cash-and-cheques-in-one-deposit"
+   ],
+   "states": [
+    "default",
+    "check-id",
+    "cash-in",
+    "over-the-limit",
+    "second-yes",
+    "not-enough",
+    "paid-out"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "banking"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/point-of-sale/bank-counter.html",
+   "preview": "web/commerce-admin/point-of-sale/previews/bank-counter.jpg",
+   "previewSize": [
+    1200,
+    860
+   ],
+   "previewPhone": "web/commerce-admin/point-of-sale/previews/bank-counter-phone.jpg"
   }
  ],
  "created": "2026-12-28",

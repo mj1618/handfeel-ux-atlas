@@ -3,7 +3,7 @@
 
 Send stays shut while a forbidden detail is in the text. It says why and what to do.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Card numbers, health records and secrets in companies that must prove they never leave

@@ -3,7 +3,7 @@
 
 Each van with its time and what is packed, then the orders to pick, pack and load.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams of 1 to 10 who send orders the same day, from a warehouse or a back room

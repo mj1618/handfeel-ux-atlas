@@ -3,7 +3,7 @@
 
 Collections of papers that each show who sees them, and one person who can ask for all of them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Couples and families, and anybody who wants papers to be found if they cannot help.
@@ -80,3 +80,4 @@ One card per row. Who sees it comes up from the bottom. The request keeps its tw
 - [Personal document vault](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/personal-document-vault.md): A locked list of papers by kind, each with its end date and where the original lies.
 - [Shared vaults per team](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults/shared-vaults-per-team.md) in Password managers and vaults: Logins live in vaults, and each vault says who can use, see or change them.
 - [Data rooms and document bundles](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-rooms.md): Hand many confidential papers to outsiders in a fixed order, and control and see who reads what.
+- Alternative to [Who gets what, and where the papers are](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/who-gets-what.md): House, accounts, things and debts with a value, each with the person who is to get it.

@@ -3,7 +3,7 @@
   "name": "Rulers, guides, snapping and exact sizes",
   "section": "files-content",
   "job": "Put things in a design at an exact place and size, and in line with each other.",
-  "summary": "Number fields, a size label at the pointer, ruler guides, column guides and a snap menu.",
+  "summary": "Number fields, a size label at the pointer, a screen ruler, ruler guides, column guides and a snap menu.",
   "usefulness": 31,
   "aka": [
     "transform panel",
@@ -24,14 +24,25 @@
     "snap menu",
     "magnet",
     "snap to grid",
-    "rulers"
+    "rulers",
+    "screen ruler",
+    "pixel ruler",
+    "measure tool",
+    "measure marquee",
+    "measure lens",
+    "measure distance",
+    "spacing measure",
+    "redlines",
+    "on-screen measuring"
   ],
   "tags": [
     "canvas",
     "design",
     "alignment",
     "precision",
-    "editor"
+    "editor",
+    "measure",
+    "spacing"
   ],
   "decide": [
     {
@@ -63,6 +74,11 @@
       "if": "You build a full editor and wonder where to start",
       "use": "position-and-size-fields",
       "because": "Then add the label and the snap menu. Rulers and columns come last."
+    },
+    {
+      "if": "Something is there already and you want its size or distance",
+      "use": "measure-any-gap-on-screen",
+      "because": "Point at it. The edges are found without a design file."
     }
   ],
   "compare": {
@@ -108,6 +124,13 @@
         "Yes, the whole page",
         "What a gap and margin are",
         "Good"
+      ],
+      "measure-any-gap-on-screen": [
+        "A pointer that finds edges",
+        "Yes, if edges are clear",
+        "Yes, measures stay",
+        "Nothing",
+        "Works, point above the finger"
       ]
     }
   },
@@ -119,7 +142,9 @@
     "Guides kept with the page, or with the whole file",
     "Rulers that start at the corner of the chosen frame",
     "Grid drawn as dots or as lines",
-    "Label under the box instead of beside the pointer"
+    "Label under the box instead of beside the pointer",
+    "A magnifier at the pointer for single pixels",
+    "Down and across at the same time, as a cross"
   ],
   "pitfalls": [
     "Snapping without saying to what. Draw the line and name the place.",
@@ -130,7 +155,9 @@
     "Fields that read 0 or the first value when several things differ. Write Mixed.",
     "Deleting a guide by accident with no undo, or moving one instead of the picture. Offer Lock.",
     "Columns of 45.33 px without a word. Browsers and printers then round differently.",
-    "Hidden guides that still pull."
+    "Hidden guides that still pull.",
+    "Measuring to a shadow instead of the edge. Let people set what counts as an edge.",
+    "A measure that is gone as soon as the pointer moves. Keep it until it is deleted."
   ],
   "usedIn": [
     "design-editors",
@@ -145,7 +172,8 @@
     "design-value-fields",
     "number-fields",
     "pan-and-zoom",
-    "toolbars"
+    "toolbars",
+    "browser-dev-tools"
   ],
   "sources": [
     {
@@ -209,6 +237,30 @@
       "url": "https://help.sketchup.com/en/sketchup/measuring-angles-and-distances-model-precisely",
       "publisher": "SketchUp",
       "howUsed": "A measurements box that takes an exact length while you draw.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Screen Ruler utility for Windows",
+      "url": "https://learn.microsoft.com/en-us/windows/powertoys/screen-ruler",
+      "publisher": "Microsoft",
+      "howUsed": "Bounds, spacing, horizontal and vertical, tolerance for edges, press to copy. Basis for measure-any-gap-on-screen.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "PixelSnap 2 for Mac",
+      "url": "https://pixelsnap.com/",
+      "publisher": "PixelSnap",
+      "howUsed": "A drawn area closes on the object, several measures stay, tolerance for shadows.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "xScope",
+      "url": "https://xscope.app/",
+      "publisher": "The Iconfactory",
+      "howUsed": "Dimensions of any element under the pointer.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -702,6 +754,121 @@
       "width": "full",
       "apps": [
         "content"
+      ]
+    },
+    {
+      "id": "measure-any-gap-on-screen",
+      "name": "Screen ruler: measure any gap",
+      "usefulness": 31,
+      "idea": "Point between two things: a line finds both edges and says how many pixels. Press to keep it.",
+      "bestFor": "Checking a built page against its design, and measuring in pictures or apps you have no file for.",
+      "avoidWhen": "You have the design file. Choosing a thing there already shows its size and distances.",
+      "tradeoffs": {
+        "gains": [
+          "Works on anything that can be seen",
+          "Finds the edges itself, to the pixel",
+          "Several measures stay and are copied together"
+        ],
+        "costs": [
+          "Soft edges and pictures need a second look",
+          "Knows pixels, not what a thing is"
+        ]
+      },
+      "seenIn": [
+        "Microsoft PowerToys",
+        "PixelSnap",
+        "xScope"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Down, Across, Box, Line, with one line of help beside them",
+          "The picture of the screen",
+          "While measuring: a red line with small feet at both edges and the value beside it",
+          "Kept measures: in the main colour, each with a number and its value",
+          "Kept: a list with number, value, kind, copy and delete, and Copy all",
+          "What counts as an edge: a slider from every small change to only strong edges"
+        ],
+        "flow": [
+          "Choose Down and point between two things: the line reaches from edge to edge",
+          "Press: it stays and stands in the list",
+          "Box: drag roughly around a thing, the box closes on it. Or press the thing",
+          "Line: drag from one point to another for length and angle",
+          "Copy one value, or all"
+        ],
+        "behaviour": [
+          "From the point the line goes on in both directions while the colour stays the same",
+          "Same means: no colour channel differs by more than the slider says",
+          "A drawn box moves each side in until it meets something that is not the ground. The dashed line shows what was drawn. Nothing inside: the drawn size counts",
+          "A press with Box takes the whole patch of one colour",
+          "Values are pixels of the picture, whatever the zoom",
+          "Shift keeps a line straight",
+          "The tool stays chosen after a measure",
+          "Pointing at a row of the list lights up its line",
+          "Deleting offers Undo. mod+Z takes the last step back"
+        ],
+        "states": [
+          "default: one gap being measured, two kept",
+          "box: a rough box closes on the heading",
+          "line: length and angle",
+          "several: six measures",
+          "soft-edge: at the lowest setting the shadow counts as an edge",
+          "nothing-kept"
+        ],
+        "keyboard": [
+          "1, 2, 3, 4: Down, Across, Box, Line",
+          "Arrow keys: move the point by 1, with Shift by 10",
+          "Enter: keep. With Box and Line: start, then end",
+          "Escape: stop",
+          "mod+Z: undo"
+        ],
+        "phone": "The list stands under the picture, and the picture shows only the numbers of kept measures. The measured point lies 52 px above the finger. Lifting the finger keeps it.",
+        "a11y": [
+          "The picture takes the focus and says each value while the point moves",
+          "Every value stands in the list as text",
+          "Line and label differ by more than colour: a measure in progress has no number"
+        ],
+        "copy": [
+          "Point at a gap: it finds the edge above and below. Press to keep it.",
+          "160 × 52 px",
+          "Further right it passes over shadows and soft edges."
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "Over the whole screen, started by a key, gone with Escape"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "On a screenshot, with the point above the finger"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "With the pen, exact without an offset"
+        }
+      ],
+      "alternatives": [
+        "rulers-and-guides/size-label-while-drawing",
+        "browser-dev-tools/element-inspector",
+        "measure-on-maps-and-plans/measure-distance-and-area"
+      ],
+      "states": [
+        "default",
+        "box",
+        "line",
+        "several",
+        "soft-edge",
+        "nothing-kept"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "content",
+        "any"
       ]
     }
   ],

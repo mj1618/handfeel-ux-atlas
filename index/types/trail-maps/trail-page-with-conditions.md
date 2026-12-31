@@ -3,7 +3,7 @@
 
 The whole page of one trail: open or not, the ground section by section, reports from walkers, the way there.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Parks, tourist offices and trail apps: the page a search result, a sign or a shared link leads to.

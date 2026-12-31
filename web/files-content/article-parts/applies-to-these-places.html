@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applies to these places</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  :where(.demo) :where(p, h2, h3, dl, ul) { margin: 0; }
+  .demo .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; } .forms > * { min-width: 0; } .wide { grid-column: 1 / -1; }
+  .art { padding: var(--sp-8) max(var(--sp-6), (100% - 700px) / 2); overflow-wrap: anywhere; } .art .t { font-size: 32px; line-height: 40px; letter-spacing: -.01em; margin-bottom: var(--sp-2); } .art .t:focus { outline: none; }
+  .read { font-size: 18px; line-height: 30px; margin-top: var(--sp-2) !important; } .art h3.s { margin-top: var(--sp-6); font-size: 20px; line-height: 28px; }
+  .where { margin: var(--sp-5) 0 var(--sp-6); padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: var(--wash-accent); display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 2px var(--sp-3); font-size: var(--fs-16); line-height: 24px; }
+  .where > .ui-icon { margin-top: 2px; } .where p b { font-weight: var(--fw-strong); } .where > :not(.ui-icon) { grid-column: 2; }
+  .else { display: flex; flex-wrap: wrap; gap: 0 var(--sp-4); margin-top: var(--sp-1); font-size: var(--fs-14); line-height: 20px; } .else .ui-link { padding: 4px 0; } .else span { padding: 4px 0; color: var(--text-muted); }
+  .you { margin-top: var(--sp-5); } .you + .where { margin-top: var(--sp-3); }
+  .pane { padding: var(--sp-5); overflow-wrap: anywhere; } .pane .where { margin: var(--sp-3) 0 0; padding: var(--sp-3) var(--sp-4); } .pane h3 { font-size: var(--fs-16); line-height: 24px; }
+  .only { display: inline-flex; align-items: center; gap: 6px; margin-top: var(--sp-1) !important; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }  .rule p + p { margin-top: var(--sp-2); }
+  .more { margin-top: var(--sp-1); }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .art { padding: var(--sp-5) var(--sp-4); } .art .t { font-size: 26px; line-height: 32px; } .where { padding: var(--sp-4); } .else span { width: 100%; padding: 4px 0 0; } .else .ui-link { padding: 10px 0; } .pane { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Applies to these places</h1>
+  <div class="forms">
+    <section class="wide"><h2 class="cap">Above the text: where it holds, and the versions for other places</h2><article class="ui-card art"><h2 class="t" id="t" tabindex="-1">How to get invoices paid on time</h2><p class="ui-muted">Priya Raghunathan, 28 December 2026, 5 min read</p>
+      <div id="you"></div><div id="where"></div><div id="text"></div></article></section>
+    <section><h2 class="cap">Only one part differs: said at that part, not on top</h2><div class="ui-card pane rule"><h3>Send it on a working day</h3><p>Invoices that arrive on a public holiday are read last. Send them the day before.</p><p class="only"><i data-ui-icon="map-pin sm"></i>Only in Western Australia</p><p>Use the calendar for your state. Some holidays fall on another day there.</p></div></section>
+    <section><h2 class="cap">Many places: the reader's own first, the rest on request</h2><div class="ui-card pane"><h3>Delivery times and freight</h3><div class="where"><i data-ui-icon="map-pin"></i><p>Applies to <b>Australia</b> and 6 other countries</p><div class="more"><button class="ui-link" type="button" aria-expanded="false" aria-controls="all" id="more">Show all 7</button><p id="all" hidden>Australia, Canada, Fiji, Ireland, New Zealand, Singapore, United Kingdom</p></div></div></div></section>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+/* the same article, one version for each place. Only what differs is kept here */
+const V = {
+  au: { name: 'Australia', title: 'Tax invoice', id: 'your ABN', bank: 'BSB and account number' },
+  nz: { name: 'New Zealand', title: 'Taxable supply information', id: 'your GST number', bank: 'account number with its bank and branch' },
+  uk: { name: 'United Kingdom', title: 'Invoice', id: 'your VAT number', bank: 'sort code and account number' },
+  ie: { name: 'Ireland', title: 'Invoice', id: 'your VAT number', bank: 'IBAN and BIC' } };
+let at = 'au';
+/* an answer such as "Canada" when there is no version yet */
+const NONE = ui.state === 'no-version-for-you' ? 'Canada' : '';
+function draw() {
+  const v = V[at], two = ui.state === 'two-places' && (at === 'au' || at === 'nz'), rest = Object.keys(V).filter((k) => k !== at && !(two && (k === 'au' || k === 'nz')));
+  $('where').innerHTML = `<section class="where" aria-label="Where this applies">${ui.icon('map-pin')}<p>Applies to <b>${two ? 'Australia and New Zealand' : v.name}</b></p><div class="else"><span>Version for</span>${rest.map((k) => `<a class="ui-link" href="#${k}" data-v="${k}" aria-label="Read the version for ${V[k].name}">${V[k].name}</a>`).join('')}</div></section>`;
+  const y = ui.state === 'reader-elsewhere' && at !== 'nz' && !draw.shut ? `<div class="ui-alert ui-alert--info you"><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">You seem to be in New Zealand</p><p>This page is about Australia.</p></div><button class="ui-btn ui-btn--sm" type="button" data-v="nz">Read the New Zealand version</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" id="stay" aria-label="Stay on this version"><i data-ui-icon="x sm"></i></button></div>` : NONE ? `<div class="ui-alert ui-alert--info you"><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">There is no version for ${NONE} yet</p><p>The advice holds everywhere. Tax words and bank details are for ${v.name}.</p></div></div>` : '';
+  $('you').innerHTML = y;
+  $('text').innerHTML = `<p class="read">Most late payments are not a refusal. The invoice lies in the wrong inbox, a number is missing, or nobody knows who has to approve it.</p>
+    <h3 class="s">Write what the accounts team looks for</h3><p class="read">Put “${v.title}” at the top${two ? ' in Australia, “Taxable supply information” in New Zealand' : ''}, then ${two ? 'your ABN or GST number' : v.id} and the order number.</p>
+    <h3 class="s">Make paying easy</h3><p class="read">Give the ${two ? 'account number the way your bank writes it' : v.bank} in one line, ready to copy. Name the due date as a day, such as Friday 15 January, not as “14 days net”.</p>`;
+}
+/* going to another version keeps the reader where they were */
+function go(k) { const y = scrollY; at = k; draw(); scrollTo(0, y); $('t').focus({ preventScroll: true }); ui.say(`Version for ${V[k].name}`); }
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-v]'); if (a) { e.preventDefault(); go(a.dataset.v); } if (e.target.closest('#stay')) { draw.shut = true; draw(); $('t').focus({ preventScroll: true }); } });
+$('more').onclick = () => { const o = $('all').hidden; $('all').hidden = !o; $('more').setAttribute('aria-expanded', o); $('more').textContent = o ? 'Show fewer' : 'Show all 7'; };
+if (ui.state === 'other-version') at = 'uk';
+draw();
+</script>
+</body>
+</html>

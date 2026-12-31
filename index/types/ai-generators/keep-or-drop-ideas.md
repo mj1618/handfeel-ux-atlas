@@ -3,7 +3,7 @@
 
 A list of short ideas. Keep one and it is saved, drop one and a closer one takes its place.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Names, slogans, titles, topics: many short ideas of which you need three.

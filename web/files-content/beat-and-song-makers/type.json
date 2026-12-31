@@ -3,7 +3,7 @@
   "name": "Beat and song makers",
   "section": "files-content",
   "job": "Build a song from tracks, notes and ready sounds, and hear it while you change it.",
-  "summary": "Step sequencer, song view, piano roll, sound browser, loop launcher, list of notes, recording pulled into time.",
+  "summary": "Step sequencer, song view, song parts, piano roll, chords, sound browser, loops, list of notes, beats in time.",
   "usefulness": 23,
   "aka": [
     "digital audio workstation",
@@ -28,7 +28,19 @@
     "Quantise control",
     "quantize audio",
     "fix timing of a recording",
-    "time stretching"
+    "time stretching",
+    "chord picker",
+    "chord track",
+    "chord strips",
+    "chord progression builder",
+    "chord suggestions",
+    "chords in key",
+    "arrangement markers",
+    "song sections",
+    "song structure",
+    "song parts",
+    "arranger track",
+    "verse chorus bridge"
   ],
   "tags": [
     "music",
@@ -38,7 +50,9 @@
     "midi",
     "loops",
     "tracks",
-    "sound"
+    "sound",
+    "chords",
+    "song structure"
   ],
   "decide": [
     {
@@ -75,6 +89,16 @@
       "if": "A recording was played well but not quite in time",
       "use": "pull-beats-into-time",
       "because": "The hits are found for you, and each one is pulled to the beat. Not tested yet."
+    },
+    {
+      "if": "Whole parts should change places, or come twice",
+      "use": "verse-and-chorus-blocks",
+      "because": "All tracks go with the part, and the first order stays. Not tested yet."
+    },
+    {
+      "if": "The song needs chords and nobody knows music theory",
+      "use": "chord-track",
+      "because": "Only chords that fit are offered, and the other tracks follow. Not tested yet."
     }
   ],
   "compare": {
@@ -142,6 +166,22 @@
         "Some",
         "Fair, pins are close",
         "High: sound is stretched"
+      ],
+      "verse-and-chorus-blocks": [
+        "Named parts above all tracks",
+        "Drag a whole part",
+        "Trying another order",
+        "Little",
+        "Good, buttons at the foot",
+        "Medium to high"
+      ],
+      "chord-track": [
+        "Chords on a line",
+        "Pick a chord that fits",
+        "Harmony without theory",
+        "None",
+        "Good, four chords in sight",
+        "High: tracks must follow"
       ]
     }
   },
@@ -155,8 +195,8 @@
     "A click while recording",
     "Swing for all, or for one row",
     "Sounds with a small wave, or names only",
-    "Section names above the tracks",
-    "Pins moved fully to the beat, or only part of the way"
+    "Pins moved fully to the beat, or only part of the way",
+    "Chord names as letters, or as numbers of the key"
   ],
   "pitfalls": [
     "Sound that waits for the picture. Set each sound ahead of time on the sound clock; the picture only follows.",
@@ -170,7 +210,8 @@
     "Space scrolls the page instead of starting and stopping.",
     "Drag as the only way. Arrow keys and typed values do the same.",
     "Strength bars that change by a hair at a press. Allow painting across many.",
-    "Mute and solo that look the same when they are on."
+    "Mute and solo that look the same when they are on.",
+    "A chord change that also moves the drums, or a track nobody asked to change."
   ],
   "usedIn": [
     "sound-editing",
@@ -251,6 +292,38 @@
       "url": "https://www.ableton.com/en/manual/audio-clips-tempo-and-warping/",
       "publisher": "Ableton",
       "howUsed": "Beats found by the program, markers that are pulled, all put in time at once",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Overview of chords in Logic Pro for Mac",
+      "url": "https://support.apple.com/guide/logicpro/chords-overview-lgcp2633963f/mac",
+      "publisher": "Apple",
+      "howUsed": "Chord track that players follow, chords of a single part, chord groups. Basis for chord-track.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Edit chords in Logic Pro for Mac",
+      "url": "https://support.apple.com/guide/logicpro/edit-chords-lgcp5bdc8ead/mac",
+      "publisher": "Apple",
+      "howUsed": "Root, kind, extra notes and another bass note. Checked for chord-track.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Edit arrangement markers in Logic Pro for Mac",
+      "url": "https://support.apple.com/guide/logicpro/edit-arrangement-markers-lgcpf7c0a3d7/mac",
+      "publisher": "Apple",
+      "howUsed": "Moving and copying a section with everything on all tracks. Basis for verse-and-chorus-blocks.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Sections",
+      "url": "https://manual.ardour.org/editing-and-arranging/sections/",
+      "publisher": "Ardour",
+      "howUsed": "Cutting, copying and repeating a section across all tracks. Checked for verse-and-chorus-blocks.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -935,6 +1008,204 @@
         "no-beats"
       ],
       "height": 480,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "verse-and-chorus-blocks",
+      "name": "Verse and chorus blocks",
+      "usefulness": 22,
+      "idea": "A lane above the tracks names the parts of the song. Drag the chorus and every track goes with it.",
+      "bestFor": "Finding the best order when the parts are there",
+      "avoidWhen": "Only one track is to be moved: that is the arrangement view",
+      "tradeoffs": {
+        "gains": [
+          "One move instead of one for each track, and nothing is left behind",
+          "Other orders can be tried without losing the first"
+        ],
+        "costs": [
+          "Sounds that ring over the edge of a part are cut there",
+          "Every bar has to belong to a part"
+        ]
+      },
+      "seenIn": [
+        "Logic Pro (arrangement markers)",
+        "Ardour (sections)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Play, place in the song, tempo. Right: the orders if there are several, Try another order, Undo",
+          "Lane “Parts”: a coloured block for each part with name and length",
+          "Below it the tracks, cut at the same places",
+          "Under it the chosen part: Repeat, earlier, later, length, Rename, take out, Hear the change into it"
+        ],
+        "flow": [
+          "Press the chorus: its block and its piece of every track are marked",
+          "Drag it: all tracks go with it, the other parts make room while you drag",
+          "Repeat puts the same part right behind itself",
+          "Try another order makes a copy of the order. Switch between them while the song plays"
+        ],
+        "behaviour": [
+          "Parts lie end to end. Moving one never leaves a gap and never covers anything",
+          "A repeated part is the same part: it says “2×”, and a change in one is a change in both, until “Make this one different”",
+          "Taking a part out of an order does not delete it from the others",
+          "A shorter length hides the end and keeps it. Longer repeats the last four bars",
+          "The colour belongs to the kind of part: all choruses look alike",
+          "One drag is one step to undo",
+          "“Hear the change into it” plays from one bar before",
+          "A song without names gets an offer: the places where most tracks change are named Intro, Verse, Chorus, End"
+        ],
+        "states": [
+          "default: five parts, chorus chosen",
+          "repeated: verse and chorus twice",
+          "another-order: second order that starts with the chorus",
+          "no-names-yet: offer to name the parts"
+        ],
+        "keyboard": [
+          "Left, Right: part before, next part",
+          "Alt+Left, Alt+Right: move the part",
+          "Ctrl/Cmd+D: repeat. Delete: take out. F2: rename",
+          "Space: play and pause"
+        ],
+        "phone": "The song scrolls sideways. First tap chooses a block, then it can be dragged. The buttons stand in a bar at the foot.",
+        "a11y": [
+          "Each block is a button: “Chorus, place 3 of 5, bar 13, 8 bars”",
+          "After a move the new place is read out",
+          "Everything a drag does is also a button"
+        ],
+        "copy": [
+          "Verse, Chorus, Bridge: the words musicians use",
+          "“Try another order”, not “Duplicate arrangement”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Blocks with buttons at the foot"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Good with a finger: blocks are high enough to carry"
+        }
+      ],
+      "alternatives": [
+        "arrangement-view",
+        "loop-launch-grid",
+        "chord-track"
+      ],
+      "states": [
+        "default",
+        "repeated",
+        "another-order",
+        "no-names-yet"
+      ],
+      "height": 560,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "chord-track",
+      "name": "Chord track with chords that fit",
+      "usefulness": 19,
+      "idea": "Lay chords on a line above the song and pick from those that fit. Bass, chords and tune follow.",
+      "bestFor": "People who hear what they want but do not know which notes make it",
+      "avoidWhen": "Music with no chords, or a player who wants each note by hand",
+      "tradeoffs": {
+        "gains": [
+          "No wrong notes, without knowing any theory",
+          "One change instead of one for each track"
+        ],
+        "costs": [
+          "Ready-made choices sound alike",
+          "A tune that follows can lose what made it special"
+        ]
+      },
+      "seenIn": [
+        "Logic Pro (chord track and chord strips)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Play, tempo, key of the song, Undo",
+          "Lane “Chord track”: a block for each chord, as wide as it lasts",
+          "Below it bass, chords and tune, each with a switch Follow. Drums have none",
+          "Under it the chosen chord: Hear it after the one before, Split, Delete",
+          "Choices in three groups: Fit best after F, Also in A minor, More tension, not in the key",
+          "Colour (plain, 7, sus4) and Lowest note, and the notes of the chord"
+        ],
+        "flow": [
+          "Press a chord: it sounds, and the choices appear",
+          "Press another one: it sounds, takes the place, and the three tracks are redrawn",
+          "Listen to it after the chord before, then to the whole song",
+          "Pull the edge to make a chord longer. The next one gets shorter"
+        ],
+        "behaviour": [
+          "Fit best: the three with the highest score. A step down a fifth counts most, then notes in common with the chord before",
+          "Each choice says why in few words: “Shares 2 notes”, “Brings in G#”",
+          "Bass plays the lowest note and the fifth. In the tune only notes on strong beats and long notes move, to the nearest note of the chord",
+          "A track with Follow off keeps what it played",
+          "A new key of the same kind moves all chords with it. From minor to major the chords stay and only the choices change",
+          "Shortest length is half a bar. Deleting gives the time to the chord before",
+          "A chord that is not in the key says so on its block"
+        ],
+        "states": [
+          "default: third of eight chords chosen",
+          "outside-the-key: E in A minor",
+          "other-bass-note: G/B",
+          "half-a-bar: two chords in one bar",
+          "nothing-chosen",
+          "no-chords: four ready rows of four chords"
+        ],
+        "keyboard": [
+          "Left, Right: chord before, next chord",
+          "Shift+Left, Shift+Right: half a bar shorter, longer",
+          "Enter: to the choices. Delete: takes the chord out",
+          "Space: play and pause"
+        ],
+        "phone": "The song scrolls sideways, about four chords are seen. The choices stand below in three columns.",
+        "a11y": [
+          "Each chord is a button: “G, bar 4, 1 bar”",
+          "After a change the new chord and what followed it are read out",
+          "Every choice can be heard with Enter"
+        ],
+        "copy": [
+          "Chord names as musicians write them: Am, F, G7, C/E",
+          "“Fit best after F”, not “Diatonic suggestions”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Four chords in sight, choices below"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The choices as large pads to play"
+        }
+      ],
+      "alternatives": [
+        "piano-roll",
+        "loop-and-sample-browser",
+        "verse-and-chorus-blocks"
+      ],
+      "states": [
+        "default",
+        "outside-the-key",
+        "other-bass-note",
+        "half-a-bar",
+        "nothing-chosen",
+        "no-chords"
+      ],
+      "height": 860,
       "width": "full",
       "apps": [
         "any"

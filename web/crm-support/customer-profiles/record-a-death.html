@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record a death on a customer record</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .bad { color: var(--bad); }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 2px; } .g > *, .t > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ui-page { max-width: 1200px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+@media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+.t, .g { align-content: start; }
+/* this option */
+.head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px 16px; align-items: center; } .head > div { min-width: 0; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px 64px; align-items: start; } .fields { display: grid; gap: 22px; } .fields .ui-segment { justify-self: start; } .half { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; } .half > * { min-width: 0; }
+.stop { border-top: 1px solid var(--line-press); } .stop li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 12px; padding: 11px 0; border-bottom: 1px solid var(--line); } .stop li > .ui-icon { margin-top: 2px; } .stop li.off { color: var(--text-muted); } .stop label { display: contents; cursor: pointer; } .stop b { font-weight: var(--fw-medium); display: block; } .stop .ui-check { margin-top: 2px; }
+.speak { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 18px 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .speak h2 { font-size: var(--fs-20); line-height: 28px; }
+.rest { display: grid; gap: 28px; } .open { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); border-top: 1px solid var(--line-press); }
+.hist li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); } .hist time { color: var(--text-muted); }
+.sure { padding: 12px 16px; border-radius: var(--r-lg); background: var(--surface-2); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: space-between; } .sure p { flex: 1 1 300px; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .ui-page > nav { display: none; } .head { grid-template-columns: auto minmax(0, 1fr); } .head > .ui-btn { grid-column: 1 / -1; } } @media (max-width: 640px) { .fields .ui-segment { width: 100%; } .fields .ui-segment button { flex: 1; } .speak { grid-template-columns: auto minmax(0, 1fr); padding: 16px; } .speak .acts { grid-column: 1 / -1; } .speak .acts .ui-btn, .go .ui-btn { flex: 1; } .open { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#x" data-demo><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span>Harbour Office</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x" data-demo>Inbox</a><a class="ui-tab" href="#x" data-demo>Orders</a><a class="ui-tab" href="#x" data-demo aria-current="page">Customers</a><a class="ui-tab" href="#x" data-demo>Invoices</a><a class="ui-tab" href="#x" data-demo>Products</a></nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--1" title="Priya Raghunathan">PR</span></div></header>
+<div class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#x" data-demo aria-label="Back to customers"><i data-ui-icon="arrow-left"></i></a><span class="ui-truncate">Customers</span></div>
+<main class="ui-page" id="pg"></main>
+<dialog class="ui-dialog" id="wrong" aria-labelledby="wr-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="wr-t">Was this recorded by mistake?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body g" id="wr-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Leave it as it is</button><button class="ui-btn ui-btn--primary" id="undo">Put everything back</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape, D = ui.date, icon = ui.icon;
+const TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const longDay = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const full = (iso) => `${day(iso)} ${iso.slice(0, 4)}`, away = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5), undo = (text, back, o = {}) => ui.toast(text, { action: 'Undo', onAction: back, ...o });
+const err = (id, text) => `<p class="ui-error" id="${id}" hidden>${icon('alert', 'sm')}<span>${text}</span></p>`;
+const bad = (input, on) => { $('#' + input.id + '-e').hidden = !on; if (on) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', input.id + '-e'); input.focus(); } else input.removeAttribute('aria-invalid'); return on; };
+document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); ui.toast('That page is not part of this demo', { kind: 'info' }); } });
+/* what is running: id, icon, what, detail, words once it has ended, words while it only waits */
+const RUN = [
+  ['order', 'refresh', 'Repeat order, every 2 months', 'Next: Tue 5 January, paper and ink, $64.20', 'Ended. The box for 5 January is not sent', 'Waits. The box for 5 January is held back'],
+  ['pay', 'card', 'Payments from the card ending 4471', 'Next: $64.20 on Mon 4 January', 'Ended. The card is taken off', 'Wait. Nothing is taken on 4 January'],
+  ['visit', 'calendar', 'Visit on Thu 7 January, 10:00 am', 'Malik Osei repairs the reading chair', 'Cancelled. Malik was told', 'On hold. Malik was told'],
+  ['call', 'phone', 'Call planned for Wed 30 December', 'Tom Albrecht, about the new lamps', 'Off Tom’s list', 'Off Tom’s list for now'],
+  ['news', 'mail', 'Offers by email and post', '2 emails a month, the spring catalogue', 'Ended', 'Wait'],
+  ['remind', 'receipt', 'Reminders for invoice INV-2051', '$86.40, due Fri 8 January', 'Ended. The invoice is still open', 'Wait. The invoice is still open'],
+];
+const NAME = 'Ilse Achterberg', full2 = (iso) => `${longDay(iso)} ${iso.slice(0, 4)}`;
+let V, runs;
+const crumb = '<nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" data-demo>Customers</a></li><li><a href="#x" data-demo>Ilse Achterberg</a></li></ol></nav>';
+const died = () => V.date ? `${V.about ? 'about ' : ''}${full2(V.date)}` : '';
+function ask() {
+  $('#pg').innerHTML = `${crumb}<header class="t"><h1 tabindex="-1">Record the death of ${NAME}</h1><p class="ui-muted">Customer since May 2009, 12 Rowan Street, Fitzroy</p></header>
+  <form id="f" class="g" style="gap:28px" novalidate><div class="cols"><div class="fields">
+    <div class="ui-field"><span class="ui-label" id="su">How sure is it?</span><span class="ui-segment" role="group" aria-labelledby="su" id="sure"><button type="button" data-value="sure" aria-pressed="${V.sure}">Confirmed</button><button type="button" data-value="told" aria-pressed="${!V.sure}">Only reported</button></span><p class="ui-help" id="su-h"></p></div>
+    <div class="ui-field"><label class="ui-label" for="d">Date of death <span class="ui-label__hint">Leave empty if not known</span></label><div class="ui-control" data-ui-date id="d-box" style="max-width:240px"><input class="ui-input" id="d" data-value="${V.date}" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div></div>
+    <div class="half"><div class="ui-field"><label class="ui-label" for="who">Who told you</label><input class="ui-input" id="who" autocomplete="off" value="${h(V.who)}">${err('who-e', 'Write who told you, so that somebody can ask again')}</div><div class="ui-field"><label class="ui-label" for="rel">Who this is</label><span class="ui-select"><select id="rel">${['Daughter', 'Son', 'Partner', 'Other family', 'Executor or lawyer', 'Neighbour or friend', 'A letter came back'].map((x) => `<option ${x === V.rel ? 'selected' : ''}>${x}</option>`).join('')}</select></span></div></div>
+    <div class="ui-field"><label class="ui-label" for="tel">Phone or email</label><input class="ui-input" id="tel" autocomplete="off" value="${h(V.tel)}"></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="speak" ${V.speak ? 'checked' : ''}><span class="ui-choice__text"><span>Speak to this person from now on</span><span class="ui-small ui-muted">Shown on top of the record instead of Ilse’s number</span></span></label></div>
+  <section class="g"><div class="t"><h2 id="st-h"></h2><p class="q">Untick what the family wants to keep for now.</p></div>${runs.length ? `<ul class="stop">${runs.map(([k, ic, a, b]) => `<li><label><input class="ui-check" type="checkbox" value="${k}" ${V.stop.includes(k) ? 'checked' : ''}><span><b>${a}</b><span class="q">${b}</span></span></label></li>`).join('')}</ul>` : '<p>No orders, visits or payments are planned. Offers were never sent.</p>'}<p class="q">Orders, invoices and notes are all kept.</p></section></div>
+  <div class="acts go"><button class="ui-btn ui-btn--primary" id="save"></button><button class="ui-btn" type="button" data-demo>Cancel</button></div></form>`;
+  ui.enhance($('#pg')); words();
+}
+function words() {
+  const n = V.stop.length; $('#su-h').textContent = V.sure ? 'By a certificate, the family or an official letter.' : 'Everything waits for 30 days. Nothing is cancelled until somebody confirms it.';
+  $('#st-h').textContent = V.sure ? 'This stops today' : 'This waits from today'; $('#save').textContent = !n ? 'Record it' : `Record it and ${V.sure ? 'stop' : 'pause'} ${n} ${n === 1 ? 'thing' : 'things'}`;
+}
+function record(f) {
+  const s = V.sure, on = runs.filter(([k]) => V.stop.includes(k)), off = runs.filter(([k]) => !V.stop.includes(k)), fam = V.speak && V.who;
+  $('#pg').innerHTML = `${crumb}<header class="head"><span class="ui-avatar ui-avatar--lg" aria-hidden="true">IA</span><div><h1 tabindex="-1">${NAME}</h1><p>${s ? `Died${died() ? ` ${V.about ? '' : 'on '}${died()}` : ', date not known'}` : 'Reported to have died, not confirmed yet'}. <span class="ui-muted">Customer from May 2009</span></p></div><button class="ui-btn" data-ui-dialog="wrong">Recorded by mistake</button></header>
+  ${s ? '' : `<div class="sure"><p><b class="ui-strong">Everything waits until Wednesday 27 January.</b> Then Priya Raghunathan is asked to find out more.</p><button class="ui-btn ui-btn--primary" id="confirm">It is confirmed</button></div>`}
+  <section class="speak" aria-label="Who to speak to"><span class="ui-avatar ui-avatar--lg ${fam ? 'ui-avatar--4' : ''}" aria-hidden="true">${fam ? h(V.who.split(' ').map((w) => w[0]).slice(0, 2).join('')) : icon('user')}</span><div class="t"><h2>${fam ? `Speak to ${h(V.who)}` : 'Nobody to speak to yet'}</h2><p>${fam ? `${h(V.rel)}. ${h(V.tel || 'No number yet')}` : 'Do not call or write to Ilse. Add somebody when the family gets in touch.'}</p></div>${fam ? `<div class="acts"><button class="ui-btn" data-demo>${icon('phone')}Call</button><button class="ui-btn" data-demo>${icon('mail')}Write</button></div>` : '<div class="acts"><button class="ui-btn" id="edit">Add somebody</button></div>'}</section>
+  <div class="cols"><section class="g"><h2>${on.length ? s ? 'Stopped today' : 'Waiting since today' : 'Nothing had to stop'}</h2>${on.length ? `<ul class="stop">${on.map((r) => `<li>${icon(s ? 'check' : 'pause')}<span><b>${r[2]}</b><span class="q">${r[s ? 4 : 5]}</span></span></li>`).join('')}</ul>` : ''}${off.length ? `<h2>Still running</h2><ul class="stop">${off.map((r) => `<li>${icon(r[1])}<span><b>${r[2]}</b><span class="q">${r[3]}. The family wants to keep it</span></span></li>`).join('')}</ul>` : ''}</section>
+  <div class="rest">${runs.length ? `<section class="g"><h2>Still to settle</h2><div class="open"><div><b class="ui-strong">${V.paid ? 'Invoice INV-2051 is written off' : 'Invoice INV-2051, $86.40'}</b><p class="q">${V.paid ? 'Nobody gets a letter about it' : 'No reminder goes out. Decide with the family'}</p></div>${V.paid ? '' : '<button class="ui-btn" id="off">Write it off</button>'}</div><p class="q">The spring catalogue was printed on 18 December and may still arrive. ${fam ? `Tell ${h(V.who.split(' ')[0])}.` : ''}</p></section>` : ''}
+  <section class="g"><h2>History</h2><ol class="hist"><li><time>Today</time><span>${s ? 'Death recorded' : 'Death reported'} by Priya Raghunathan. ${V.who ? `Told by ${h(V.who)}` : ''}</span></li><li><time>5 Nov</time><span>Repeat order delivered, $64.20</span></li><li><time>12 Oct</time><span>Ilse called: the reading chair makes a noise</span></li><li><time>May 2009</time><span>First order, a desk lamp</span></li></ol></section></div></div>`;
+  $('#wr-b').innerHTML = `<p>${NAME} becomes an ordinary customer again.</p>${on.length ? `<ul class="t">${on.map((r) => `<li>${r[2]} ${/^(Payments|Offers|Reminders)/.test(r[2]) ? 'start' : 'starts'} again</li>`).join('')}</ul>` : ''}<p class="q">Your colleagues still see in the history that it was a mistake.</p>`;
+  if (f) { $(f)?.focus({ preventScroll: true }); scrollTo(0, 0); }
+}
+document.addEventListener('ui:change', (e) => { if (e.target.closest('#sure')) { V.sure = e.detail.value === 'sure'; words(); } if (e.target.closest('#d-box') && !e.detail.bad) V.date = e.detail.value || ''; });
+document.addEventListener('change', (e) => { const t = e.target; if (t.closest('.stop')) { V.stop = $$('.stop input:checked').map((x) => x.value); words(); } if (t.id === 'speak') V.speak = t.checked; if (t.id === 'rel') { V.rel = t.value; if (/came back|Neighbour/.test(t.value)) { V.speak = $('#speak').checked = false; } } });
+document.addEventListener('submit', (e) => {
+  e.preventDefault(); V.who = $('#who').value.trim(); V.tel = $('#tel').value.trim();
+  if (bad($('#who'), !V.who && V.rel !== 'A letter came back')) return; if ($('#d').getAttribute('aria-invalid') === 'true') return $('#d').focus();
+  record('h1'); const n = V.stop.length; ui.toast(n ? `${n} ${n === 1 ? 'thing' : 'things'} ${V.sure ? 'stopped' : 'paused'}. The team was told` : 'Recorded. The team was told');
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'confirm') { V.sure = true; record('h1'); undo('Confirmed. What waited has ended', () => { V.sure = false; record(); }); }
+  if (b.id === 'off') { V.paid = true; record('h1'); undo('Invoice INV-2051 is written off', () => { V.paid = false; record(); }); }
+  if (b.id === 'edit') { V.speak = true; ask(); $('#who').focus(); }
+  if (b.id === 'undo') { ui.close('wrong'); $('#pg').innerHTML = `${crumb}<header class="head"><span class="ui-avatar ui-avatar--lg ui-avatar--6" aria-hidden="true">IA</span><div><h1 tabindex="-1">${NAME}</h1><p class="ui-muted">Customer since May 2009, 12 Rowan Street, Fitzroy</p></div><button class="ui-btn" id="again">Record a death</button></header><div class="ui-alert ui-alert--info">${icon('undo')}<div class="ui-alert__body"><p class="ui-alert__title">Everything runs again</p><p>${V.stop.length ? 'The repeat order, payments and visit are on their old dates. Malik and Tom were told.' : 'Nothing had been stopped.'}</p></div></div>`; setTimeout(() => $('h1').focus(), 50); }
+  if (b.id === 'again') { ask(); $('h1').focus(); }
+});
+document.addEventListener('ui:state', () => {
+  const s = ui.state; runs = s === 'nothing-running' ? [] : RUN;
+  V = { sure: !/reported/.test(s), date: '2026-12-19', about: false, who: 'Marta Achterberg', rel: 'Daughter', tel: '0491 570 156', speak: true, stop: runs.map((r) => r[0]), paid: false };
+  if (s === 'nobody-to-speak-to') Object.assign(V, { who: '', rel: 'A letter came back', tel: '', speak: false, sure: false, date: '' });
+  /^(recorded|reported|nobody|mistake)/.test(s) ? record() : ask();
+  if (s === 'mistake') setTimeout(() => ui.open('wrong', $('[data-ui-dialog=wrong]')), 60);
+});
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 One figure fills the screen; tap for the next card, and share any of them.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Consumer products with a year of personal data: sport, music, reading, learning, shopping.
@@ -90,3 +90,4 @@ The card fills the screen to the edges. Arrows go away; tapping and swiping stay
 - [One long page](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review/one-long-page.md): The year as an article: headings that say the answer, each with its chart, down to every run.
 - [Poster to share](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review/picture-to-share.md): See the finished picture while you choose its shape, figures and colour, then save it.
 - [Tap-through web story](https://mj1618.github.io/handfeel-ux-atlas/index/types/stories/web-story.md) in Stories: One story as a page with its own link; press through six pictures at your own pace.
+- Alternative to [Top lists for any period (listening stats)](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review/top-lists-any-time.md): Open it any day: choose 4 weeks, 6 months or all time and see your top artists, songs or shows anew.

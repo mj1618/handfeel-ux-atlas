@@ -3,7 +3,7 @@
 
 One bar per resource: how much is left, when it resets, and whether it lasts until then.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md
 Rebuild it with the product's own components. 
 
 - Best for: Plans with several limits, such as runs, storage and seats, shared by a team.

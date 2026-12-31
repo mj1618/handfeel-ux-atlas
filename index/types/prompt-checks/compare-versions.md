@@ -3,7 +3,7 @@
 
 Your request and an improved one next to each other. Untick additions, then choose one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long or expensive runs, prompts that are saved and used again, and teams that want to learn to write them
@@ -77,3 +77,4 @@ The cards stand above each other, improved first, each with a full-width button.
 - [Improve prompt button](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks/improve-button.md): Press Improve and your rough request is rewritten in the box, with Undo beside it.
 - [Rewrite selected text](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/change-what-you-marked.md) in Writing and filling-in help: Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
 - [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/shows-its-assumptions.md) in Prompt boxes: While you type, it lists what it will use, marks what it assumed, and lets you change it.
+- Alternative to [Prompt check with underlines](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks/unclear-parts-underlined.md): Words the AI would have to guess are underlined while you type. Press one: the reason, and a fix to choose.

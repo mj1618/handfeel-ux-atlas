@@ -3,7 +3,7 @@
 
 The whole booking sits inside a page of the firm’s own website, and never changes its height.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A "Book" or "Contact" page on the website of a clinic, salon, studio or adviser.

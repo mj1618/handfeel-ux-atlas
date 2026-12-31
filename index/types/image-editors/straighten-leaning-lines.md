@@ -3,7 +3,7 @@
 
 Walls that lean and shop fronts seen from the side come upright: by itself, by sliders, by corners.
 
-One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
+One of 21 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Property listings, shop fronts, pictures on a wall, products on a shelf
@@ -86,3 +86,4 @@ Corners have a large area to press. The photo stays on top, the three ways below
 - [Crop, rotate and resize](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/crop-rotate-resize.md): Drag a frame over the photo, turn it straight, and save it at the size you need.
 - [Corner handles with a magnifier](https://mj1618.github.io/handfeel-ux-atlas/index/types/scan-clean-up/adjust-corners.md) in Scan clean-up: Drag the four corners onto the paper. A magnifier shows the spot under your finger.
 - [Expand the picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/expand-the-picture.md): Drag the edges outwards; the empty part is filled in, with three versions to choose from.
+- Alternative to [Push and bend parts of a picture (warp)](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/push-and-bend.md): Push parts with a round brush or pull the points of a net, while faces are held still.

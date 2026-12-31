@@ -3,7 +3,7 @@
 
 Five parts to tick off. Gaps in where you lived show as holes in a bar. One fee covers every home.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agencies and landlords who check history, income and references before they choose

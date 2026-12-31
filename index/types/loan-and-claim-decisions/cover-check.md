@@ -3,7 +3,7 @@
 
 One question at a time, with the policy clause left and the known facts right. The letter grows beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loan-and-claim-decisions.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loan-and-claim-decisions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Claims where it is open if the policy pays: leaks, storms, old damage, late reports.

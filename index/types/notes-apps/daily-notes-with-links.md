@@ -3,7 +3,7 @@
 
 One page per day, today on top. Type [[ to link a name, and its page collects every mention.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who keep a log: managers, consultants, researchers, support leads. Everything that starts with “today”.

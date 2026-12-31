@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samples sent and what they said</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .bad { color: var(--bad); }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 2px; } .g > *, .t > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ui-page { max-width: 1200px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+@media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+.t, .g { align-content: start; }
+/* this option */
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: start; } .head > .t { flex: 1 1 340px; }
+.grp { display: grid; } .grp > h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line-press); } .all { display: grid; gap: 30px; }
+.s { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.25fr) 190px; gap: 4px 28px; padding: 13px 0; border-bottom: 1px solid var(--line); align-items: center; } .s > * { min-width: 0; } .s b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .s .acts { justify-content: flex-end; } .s.new { background: var(--wash-accent); }
+.way { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-top: 6px; max-width: 220px; } .way i { height: 4px; border-radius: 2px; background: var(--line-press); } .way i.on { background: var(--text); }
+.say { max-width: 46ch; } .won { display: inline-flex; gap: 6px; align-items: center; font-weight: var(--fw-medium); } .won .ui-icon { color: var(--good); }
+.res { display: flex; } .res .ui-segment { flex-wrap: wrap; height: auto; }
+@media (max-width: 900px) { .s { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 16px 0; } .s .acts { justify-content: flex-start; } .s .acts .ui-btn { flex: 1; } .way { max-width: none; } .head .ui-btn { width: 100%; } .res .ui-segment { width: 100%; } .res .ui-segment button { flex: 1 1 40%; } .s > :empty { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><header class="head"><div class="t"><h1 tabindex="-1">Samples</h1><p class="ui-muted">Since July: 24 samples for $1,120 led to 9 orders for $38,400</p></div><button class="ui-btn" id="new">Send a sample</button></header>
+  <div class="ui-figs" role="tablist" aria-label="Samples" id="figs"></div><div class="all" id="out"></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-labelledby="dlg-t"><form id="form" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlg-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="dlg-b"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ok"></button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape, D = ui.date, icon = ui.icon;
+const TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const longDay = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const full = (iso) => `${day(iso)} ${iso.slice(0, 4)}`, away = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5), undo = (text, back, o = {}) => ui.toast(text, { action: 'Undo', onAction: back, ...o });
+const err = (id, text) => `<p class="ui-error" id="${id}" hidden>${icon('alert', 'sm')}<span>${text}</span></p>`;
+const bad = (input, on) => { $('#' + input.id + '-e').hidden = !on; if (on) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', input.id + '-e'); input.focus(); } else input.removeAttribute('aria-invalid'); return on; };
+document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); ui.toast('That page is not part of this demo', { kind: 'info' }); } });
+/* how many days each sample needs before a call makes sense, and what it costs us */
+const KIND = { chair: ['Office chair to try', 7, 45], card: ['Fabric colour cards', 4, 6], lamp: ['Desk lamp to try', 5, 28], wood: ['3 pieces of oak', 4, 12], door: ['Locker door, 2 colours', 4, 18], foot: ['Footrest to try', 7, 22] };
+const START = [
+  { p: 'Daniel Brandt', f: 'Castellan Freight', tel: '(03) 5550 0114', k: 'chair', st: 'try', sent: '2026-12-17', got: '2026-12-21', want: 'Thinks about 24 chairs' },
+  { p: 'Dr Priya Shah', f: 'Lumen Dental Group', tel: '(03) 5550 0115', k: 'wood', st: 'try', sent: '2026-12-21', got: '2026-12-23', want: 'Wants the desks in oak' },
+  { p: 'Amy Lin', f: 'Tallow Architects', tel: '(03) 5550 0119', k: 'lamp', st: 'try', sent: '2026-12-14', got: '2026-12-16', want: '12 lamps for a client' },
+  { p: 'Ken Doyle', f: 'Quayside Hotels', tel: '(03) 5550 0126', k: 'card', st: 'ask', asked: '2026-12-24', want: '60 lobby chairs in March', hint: 'First sample. Buys $8,000 a year' },
+  { p: 'Hana Suzuki', f: 'Fernhill Sports', tel: '(03) 5550 0137', k: 'chair', st: 'ask', asked: '2026-12-27', want: 'Did not say what for', hint: 'Had 3 samples this year, no order' },
+  { p: 'Jo Whitcombe', f: 'Bellbird Logistics', tel: '(03) 5550 0131', k: 'door', st: 'way', sent: '2026-12-18', due: '2026-12-23', want: '40 lockers for the depot' },
+  { p: 'Mei Tanaka', f: 'Harbour Physio', tel: '(03) 5550 0110', k: 'foot', st: 'way', sent: '2026-12-23', due: '2026-12-29', want: 'One for each of 6 rooms' },
+  { p: 'Dr Amara Osei-Lindqvist', f: 'Northgate Community Health Network', tel: '(03) 5550 0112', k: 'chair', st: 'try', sent: '2026-12-21', got: '2026-12-24', want: '35 chairs for 11 rooms' },
+  { p: 'Marta Achterberg', f: 'Lindqvist Dental Group', k: 'card', st: 'done', r: 'yes', say: 'Black hides the marks best. The staff voted.', on: '2026-12-21', order: ['4182', 2370] },
+  { p: 'Ruth Okonkwo', f: 'Outbound Council', k: 'lamp', st: 'done', r: 'yes', say: 'Right light for the counter. We take 40.', on: '2026-12-18', order: ['4171', 3960] },
+  { p: 'Greg Marlow', f: 'Marlow Accounting', k: 'chair', st: 'done', r: 'change', say: 'Comfortable, but the arms hit our desks.', on: '2026-12-17' },
+  { p: 'Ailsa McKinnon', f: 'Kestrel Property', k: 'foot', st: 'done', r: 'no', say: 'Nobody used it after the second day.', on: '2026-12-15' },
+];
+const RES = { yes: 'Likes it', change: 'Wants something else', no: 'No', none: 'Not reached' };
+let L, show, cur, mode, fresh;
+/* the call day: when it arrived plus the days to try it, never on a weekend */
+const callDay = (x) => { let d = plus(x.got, x.again ? 0 : KIND[x.k][1]); if (x.again) d = x.again; while (D.fromIso(d).getDay() % 6 === 0) d = plus(d, 1); return d; };
+const group = (x) => x.st === 'try' ? callDay(x) <= TODAY ? 'call' : 'try' : x.st;
+const G = [['call', 'Call now', 'They had time to try it'], ['ask', 'Asked for one, you decide', ''], ['way', 'On the way', ''], ['try', 'Trying it', ''], ['done', 'Answered', '']];
+const ago = (iso) => { const n = -away(iso); return n === 0 ? 'today' : n === 1 ? 'yesterday' : `${n} days ago`; };
+function mid(x) {
+  const g = group(x);
+  if (g === 'ask') return `<p>Asked ${ago(x.asked)}</p><p class="q">Costs us $${KIND[x.k][2]}</p>`;
+  const steps = { way: 1, try: 2, call: 3, done: 4 }[g], bar = `<div class="way" aria-hidden="true">${[1, 2, 3, 4].map((i) => `<i class="${i <= steps ? 'on' : ''}"></i>`).join('')}</div>`;
+  if (g === 'way') { const late = x.due < TODAY; return `<p>${late ? `<span class="ui-badge ui-badge--warn">Not there yet</span> due ${day(x.due)}` : `Arrives ${x.due === plus(TODAY, 1) ? 'tomorrow' : day(x.due)}`}</p>${bar}`; }
+  if (g === 'done') return `<p>${RES[x.r]}</p>${bar}`;
+  const c = callDay(x), n = -away(c); return `<p>Arrived ${day(x.got)}${g === 'try' ? `, call on ${day(c)}` : ''}</p>${g === 'call' && n > 0 ? `<p class="q bad">Call was due ${day(c)}</p>` : ''}${bar}`;
+}
+function row(x, i) {
+  const g = group(x), A = { call: `<button class="ui-btn ui-btn--sm" data-a="answer">Write down the answer</button>`, ask: `<button class="ui-btn ui-btn--sm" data-a="send">Send it</button><button class="ui-btn ui-btn--sm" data-a="refuse">Say no</button>`, way: `<button class="ui-btn ui-btn--sm" data-a="got">It arrived</button>`, try: `<button class="ui-btn ui-btn--sm" data-a="answer">Answer came early</button>`, done: x.r === 'change' && !x.next ? `<button class="ui-btn ui-btn--sm" data-a="other">Send another</button>` : '' }[g];
+  const txt = g === 'done' ? `<p class="say">“${h(x.say)}”</p><p class="q">${day(x.on)}</p>` : g === 'call' ? `<p><span class="ui-num ui-strong">${x.tel}</span></p><p class="q">${h(x.want)}</p>` : `<p>${h(x.want)}</p>${x.hint && g === 'ask' ? `<p class="q">${x.hint}</p>` : ''}`;
+  return `<li class="s ${x === fresh ? 'new' : ''}" data-i="${i}"><div class="t"><b>${h(x.p)}</b><span class="q">${h(x.f)}</span></div><div><p>${KIND[x.k][0]}</p>${mid(x)}</div><div>${txt}</div><div class="acts">${A || (x.order ? `<span class="won">${icon('check', 'sm')}Order ${x.order[0]}, ${ui.money(x.order[1])}</span>` : x.next ? '<span class="q">Another one was sent</span>' : '')}</div></li>`;
+}
+function draw(f) {
+  const N = (k) => L.filter((x) => group(x) === k).length;
+  $('#figs').innerHTML = [['all', 'All', L.length], ['call', 'Call now', N('call')], ['ask', 'You decide', N('ask')], ['way', 'On the way', N('way')], ['try', 'Trying it', N('try')], ['done', 'Answered', N('done')]].map(([k, t, n]) => `<button class="ui-fig" role="tab" data-value="${k}" aria-selected="${k === show}" tabindex="${k === show ? 0 : -1}"><b>${n}</b><span>${t}</span></button>`).join('');
+  const key = { call: callDay, try: callDay, ask: (x) => x.asked, way: (x) => x.due }, gs = G.filter(([k]) => (show === 'all' || show === k) && N(k));
+  $('#out').innerHTML = !L.length ? `<div class="ui-empty">${ui.art('box')}<h3>No samples yet</h3><p>Send one to a customer who cannot decide. We tell you on which day to call.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-a="new">Send a sample</button></div></div>` : gs.map(([k, t]) => `<section class="grp"><h2 id="g-${k}" tabindex="-1">${t}</h2><ul>${L.map((x, i) => [x, i]).filter(([x]) => group(x) === k).sort((a, b) => k === 'done' ? (a[0].on < b[0].on ? 1 : -1) : key[k](a[0]) < key[k](b[0]) ? -1 : 1).map(([x, i]) => row(x, i)).join('')}</ul></section>`).join('') || `<div class="ui-empty"><h3>${show === 'call' ? 'No calls today' : 'Nothing here'}</h3><p>${show === 'call' ? 'The next sample is ready for a call when its days are over.' : 'No samples at this step.'}</p></div>`;
+  if (f) $(f)?.focus({ preventScroll: true });
+}
+const keep = () => JSON.stringify(L), after = (say, was, k) => { if (show !== 'all' && show !== k) show = 'all'; draw(`#g-${k}`); undo(say, () => { L = JSON.parse(was); draw(); }); };
+const pickKind = (on, id = 'kd') => `<div class="ui-field"><label class="ui-label" for="${id}">Sample</label><span class="ui-select"><select id="${id}">${Object.entries(KIND).map(([k, v]) => `<option value="${k}" ${k === on ? 'selected' : ''}>${v[0]}</option>`).join('')}</select></span><p class="ui-help" id="kd-h"></p></div>`;
+const tell = () => { if ($('#kd')) { const v = KIND[$('#kd').value]; $('#kd-h').textContent = `Costs us $${v[2]}. We remind you to call ${v[1]} days after it arrived.`; } };
+function win(m, i, by) {
+  mode = m; cur = i; const x = L[i];
+  $('#dlg-t').textContent = { answer: `What did ${x?.p} say?`, refuse: `No sample for ${x?.p}`, new: 'Send a sample', other: `Another sample for ${x?.p}` }[m]; $('#ok').textContent = { answer: 'Save answer', refuse: 'Send this answer', new: 'Send', other: 'Send' }[m];
+  $('#dlg-b').innerHTML = m === 'answer' ? `<p class="ui-muted">${KIND[x.k][0]}, arrived ${day(x.got)}. <span class="ui-num">${x.tel}</span></p><div class="res"><span class="ui-segment" role="group" aria-label="Answer" id="res">${Object.entries(RES).map(([k, t], j) => `<button type="button" data-value="${k}" aria-pressed="${!j}">${t}</button>`).join('')}</span></div><div class="ui-field" id="w-f"><label class="ui-label" for="wo">In their words</label><textarea class="ui-textarea" id="wo" rows="2" autofocus></textarea>${err('wo-e', 'Write a few words. The next person needs them')}</div><div class="ui-field" id="o-f"><label class="ui-label" for="or">Order that follows <span class="ui-label__hint">Empty if none yet</span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="or" inputmode="decimal" autocomplete="off"></div>${err('or-e', 'Write the amount in numbers, such as 4300')}</div><p id="n-f" hidden>We remind you again tomorrow, ${longDay(plus(TODAY, 1))}.</p>`
+    : m === 'refuse' ? `<div class="ui-field"><label class="ui-label" for="wo">What we write</label><textarea class="ui-textarea" id="wo" rows="5" autofocus>Hello ${h(x.p.split(' ')[0])},\n\nthank you for asking. We cannot send another sample this year, but you can try every chair in our showroom, any weekday from 9 to 5.</textarea>${err('wo-e', 'Write a short answer')}</div>`
+    : `${m === 'new' ? `<div class="ui-field"><label class="ui-label" for="pe">Customer</label><input class="ui-input" id="pe" autofocus autocomplete="off">${err('pe-e', 'Write who gets it')}</div>` : ''}${pickKind(m === 'other' ? 'chair' : 'card')}<div class="ui-field"><label class="ui-label" for="wa">What it is for</label><input class="ui-input" id="wa" autocomplete="off" value="${m === 'other' ? 'Lower arms, for 30 desks' : ''}"></div>`;
+  ui.enhance($('#dlg-b')); tell(); ui.open('dlg', by);
+}
+$('#dlg-b').addEventListener('change', tell);
+$('#dlg-b').addEventListener('ui:change', (e) => { if (e.target.closest('#res')) { const v = e.detail.value; $('#w-f').hidden = v === 'none'; $('#o-f').hidden = v !== 'yes'; $('#n-f').hidden = v !== 'none'; } });
+$('#form').addEventListener('submit', (e) => {
+  e.preventDefault(); const was = keep(), x = L[cur];
+  if (mode === 'answer') {
+    const r = $('#res [aria-pressed=true]').dataset.value; if (r === 'none') { x.got ??= TODAY; x.again = plus(TODAY, 1); fresh = x; ui.close('dlg'); return after(`We remind you on ${longDay(callDay(x))}`, was, 'try'); }
+    if (bad($('#wo'), !$('#wo').value.trim())) return; const amt = r === 'yes' ? $('#or').value.replace(/[$,\s]/g, '') : ''; if (bad($('#or'), amt !== '' && !(+amt > 0))) return;
+    Object.assign(x, { st: 'done', r, say: $('#wo').value.trim(), on: TODAY }); if (amt) x.order = ['4196', +amt]; fresh = x; ui.close('dlg'); return after(amt ? 'Answer and order are saved' : 'Answer saved', was, 'done');
+  }
+  if (mode === 'refuse') { if (bad($('#wo'), !$('#wo').value.trim())) return; L.splice(cur, 1); ui.close('dlg'); return after(`${x.p} gets your answer by email`, was, 'ask'); }
+  if (mode === 'new' && bad($('#pe'), !$('#pe').value.trim())) return;
+  fresh = { p: mode === 'new' ? $('#pe').value.trim() : x.p, f: mode === 'new' ? 'New here' : x.f, tel: '(03) 5550 0100', k: $('#kd').value, st: 'way', sent: TODAY, due: plus(TODAY, 3), want: $('#wa').value.trim() || 'Did not say what for' }; if (mode === 'other') x.next = 1; L.push(fresh); ui.close('dlg'); after('The sample goes out today', was, 'way');
+});
+$('#figs').addEventListener('ui:change', (e) => { show = e.detail.value; draw(`#figs [data-value="${show}"]`); });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a, i = +b.closest('[data-i]')?.dataset.i, was = keep(), x = L[i];
+  if (b.id === 'new' || a === 'new') return win('new', -1, b); if (['answer', 'refuse', 'other'].includes(a)) win(a, i, b);
+  if (a === 'send') { Object.assign(x, { st: 'way', sent: TODAY, due: plus(TODAY, 3) }); fresh = x; after(`Goes out today, arrives ${day(x.due)}`, was, 'way'); }
+  if (a === 'got') { Object.assign(x, { st: 'try', got: TODAY }); fresh = x; after(`We remind you to call on ${longDay(callDay(x))}`, was, 'try'); }
+});
+document.addEventListener('ui:state', () => {
+  const s = ui.state; L = s === 'no-samples' ? [] : JSON.parse(JSON.stringify(START)); fresh = null; show = { 'you-decide': 'ask', answered: 'done', 'no-calls': 'call' }[s] || 'all'; if (s === 'no-calls') L = L.filter((x) => group(x) !== 'call');
+  draw(); if (s === 'write-the-answer') setTimeout(() => win('answer', 0, $('[data-i="0"] button')), 60); if (s === 'say-no') setTimeout(() => win('refuse', 4, $('[data-i="4"] [data-a=refuse]')), 60);
+});
+</script>
+</body>
+</html>

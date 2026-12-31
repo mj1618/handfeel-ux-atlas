@@ -3,7 +3,7 @@
 
 Runs a folder of requests in order, once for each row of a file, and shows what passed and failed.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Checking an API before a release, or doing the same few calls for a list of customers.

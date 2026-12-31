@@ -4,7 +4,7 @@
 Correct the light, colour and sharpness of a photo, in all of it or only in one part.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 22 of 100, which is how likely a normal product needs this. Also called: photo editor adjustments, develop module, colour correction, color grading, curves, RGB curves, white balance, temperature and tint, eyedropper grey, selective edit, mask and selective edit, graduated filter, radial filter, mask painter, depth blur, bokeh slider, portrait blur editor, refocus, dehaze, remove fog.
+10 options, most useful first. Usefulness 22 of 100, which is how likely a normal product needs this. Also called: photo editor adjustments, develop module, colour correction, color grading, curves, RGB curves, white balance, temperature and tint, eyedropper grey, selective edit, mask and selective edit, graduated filter, radial filter, mask painter, depth blur, bokeh slider, portrait blur editor, refocus, dehaze, remove fog, HSL sliders, hue and saturation curves, colour mixer, color mixer, colour equaliser, HSL panel, selective colour, change one colour, targeted adjustment, targeted adjustment tool, on-picture adjustment, drag on image, split toning, color grading wheels, duotone, tritone, gradient map, shadows and highlights colour.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the photo looks grey and flat from mist or dull air: **Haze removal with strength and distance** (`haze-removal`). It works more on what is far away, which contrast cannot do.
 - If people want full control over contrast or a colour style: **Tone curve with points** (`tone-curve`). Any light can be moved, for all colours or for one.
 - If you want the power of a curve without its risks: **Tone curve in four ranges** (`tone-ranges`). Four sliders bend the line. It can never break the photo.
+- If one colour is wrong, wherever it is: the sky, the grass, a red: **Colour mixer: change one colour only (HSL)** (`change-one-colour-only`). It needs no mask. Choose the colour and move a slider.
+- If people see what is wrong, but do not know which slider it is: **Drag on a spot in the photo** (`drag-on-the-spot`). They drag on the thing itself, and the right slider follows.
+- If many photos should have one look, or be in your two colours: **Split toning and gradient map** (`colours-for-dark-and-light`). Dark and light parts take your colours, whatever was in the photo.
 
 ## Compare
 
@@ -24,10 +27,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | White balance with sliders and an eyedropper | Colour of all | Press something grey | Almost nothing | Good | Very good | Low |
 | Automatic masks: sky, house, garden | One found part | Press the part | Nothing | As good as the finding | Very good | High, needs a model |
 | Lens blur with a focus point | Sharpness by distance | Press what is sharp | Almost nothing | Good | Very good | High, needs a depth map |
+| Colour mixer: change one colour only (HSL) | One colour everywhere | Press the colour | A little | Good, by colour not place | Very good | Medium |
+| Drag on a spot in the photo | Light or colour of the spot | Drag on the photo | Nothing | Medium | Good, best with a pen | Medium |
 | Gradient, radial and brush masks | Any area you draw | Choose a shape | A little | High, by hand | Good, fingers cover edges | Medium |
 | Tone curve with points | Any light or colour | Drag the line | Most of all | Highest | Fair, small targets | Medium |
 | Tone curve in four ranges | Four ranges of light | Move a slider | A little | Medium | Very good | Low |
 | Haze removal with strength and distance | Mist, by distance | Move one slider | Nothing | Medium | Very good | Medium |
+| Split toning and gradient map | Colour by light | Choose a ready strip | A little | Low, it is a mood | Very good | Low |
 
 ## Options
 
@@ -46,25 +52,40 @@ The parts of the photo are found already. Press one and change only that. Best f
 Press what should be sharp. Everything nearer or further away gets soft. Best for: Portraits, products and food, where one thing should stand out from a busy background. Avoid when: Every part has to be readable: documents, floor plans, proof of damage.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour/lens-blur.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/previews/lens-blur.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/previews/lens-blur-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/lens-blur.html)
 
-### 4. Gradient, radial and brush masks (`drawn-masks`)
+### 4. Colour mixer: change one colour only (HSL) (`change-one-colour-only`)
+
+Choose a colour, or press it in the photo. Three sliders change it wherever it is. Best for: A sky that should be deeper, grass that is too yellow, a product whose red is not quite right. Avoid when: The whole photo has a colour cast, or only one of two red things should change.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour/change-one-colour-only.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/previews/change-one-colour-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/previews/change-one-colour-only-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/change-one-colour-only.html)
+
+### 5. Drag on a spot in the photo (`drag-on-the-spot`)
+
+Press the sky and drag up or down. The slider it belongs to moves by itself. Best for: People who know what looks wrong but not which slider it is, and work with pen or finger. Avoid when: Exact values have to be typed or repeated. Then the sliders themselves are quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour/drag-on-the-spot.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/previews/drag-on-the-spot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/previews/drag-on-the-spot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/drag-on-the-spot.html)
+
+### 6. Gradient, radial and brush masks (`drawn-masks`)
 
 Lay a gradient, a circle or brush strokes on the photo. Changes stay inside. Best for: Skies that fade, light on one spot, and areas that no program can name. Avoid when: People only want the sky or the person: let it be found.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour/drawn-masks.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/previews/drawn-masks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/previews/drawn-masks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/drawn-masks.html)
 
-### 5. Tone curve with points (`tone-curve`)
+### 7. Tone curve with points (`tone-curve`)
 
 Bend a line: left is dark, right is light. Points hold it where you want it. Best for: People who edit photos often and want one tool for contrast, brightness and a colour style. Avoid when: Most people only want it brighter. Give them one slider.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour/tone-curve.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/previews/tone-curve.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/previews/tone-curve-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/tone-curve.html)
 
-### 6. Tone curve in four ranges (`tone-ranges`)
+### 8. Tone curve in four ranges (`tone-ranges`)
 
 Four sliders for highlights, lights, darks and shadows bend one curve for you. Best for: Editors for people who care about photos but do not want to learn curves. Avoid when: One slider for brightness is enough, or colours need curves of their own.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour/tone-ranges.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/previews/tone-ranges.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/previews/tone-ranges-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/tone-ranges.html)
 
-### 7. Haze removal with strength and distance (`haze-removal`)
+### 9. Haze removal with strength and distance (`haze-removal`)
 
 One slider clears mist and dull air. A second one says how far into the distance. Best for: Views, buildings and aerial photos on a dull or misty day. Avoid when: The photo is only dark or flat all over, or the mist is what makes it beautiful.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour/haze-removal.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/previews/haze-removal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/previews/haze-removal-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/haze-removal.html)
+
+### 10. Split toning and gradient map (`colours-for-dark-and-light`)
+
+Dark, middle and light parts each get a colour, from a slight tone to a picture in two inks. Best for: One look for a whole set of photos, title pictures in brand colours, old prints. Avoid when: Colours have to be right: products, food, skin.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour/colours-for-dark-and-light.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/previews/colours-for-dark-and-light.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/previews/colours-for-dark-and-light-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/photo-light-and-colour/colours-for-dark-and-light.html)
 
 ## Pitfalls
 
@@ -77,6 +98,8 @@ One slider clears mist and dull air. A second one says how far into the distance
 - Blur that lets the colours of the sharp thing leak into the background.
 - Haze removal at full strength as the start. Skies turn dark and grainy.
 - Redrawing only after the slider is let go. The photo has to follow the finger.
+- Changing grey together with one colour. A white wall with a trace of blue then gets spots: leave weak colours out.
+- Hard borders between two colours. A pixel between green and yellow has to follow both.
 
 ## Often used with it
 

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alarm that looks and sounds as urgent as it is</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ul { margin: 0; }
+  .wp { max-width: 940px; margin: 0 auto; padding: 24px 32px 32px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; } .top h1 { font-size: var(--fs-20); line-height: var(--lh-20); }
+  .als { list-style: none; padding: 0; display: grid; gap: 12px; } .al { display: grid; grid-template-columns: 116px minmax(0, 1fr) auto; border: 2px solid var(--c); border-radius: var(--r-lg); overflow: clip; background: var(--surface); min-width: 0; }
+  .lamp { position: relative; display: grid; place-items: center; align-content: center; gap: 4px; background: var(--c); color: var(--on); font-weight: 700; } .lamp svg { width: 46px; height: 46px; } .lamp b { font-size: var(--fs-14); line-height: 18px; padding-inline: 6px; text-align: center; }
+  .r3 { --c: var(--red); --on: var(--paper); --dim: var(--red-d); } .r2 { --c: var(--amber); --on: var(--ink); --dim: var(--amber-d); } .r1 { --c: var(--blue); --on: var(--ink); }
+  .txt { padding: 16px 20px; display: grid; gap: 4px; align-content: center; min-width: 0; } .txt h2 { font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .r3 .txt h2 { font-size: 24px; line-height: 30px; } .txt p { color: var(--text-muted); } .hear { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 4px; font-size: var(--fs-13); } .hear .ui-icon { flex: none; }
+  .beat { width: 132px; height: 18px; flex: none; } .beat rect { fill: var(--text); } .is-mute .beat rect { fill: var(--line-field); }
+  .do { display: grid; align-content: center; gap: 8px; padding: 14px 16px 14px 0; } .is-mine { border-style: dashed; }
+  /* The worst: twice a second. The second: once in two seconds. The third stands still. Never more than three flashes in a second. */
+  @media (prefers-reduced-motion: no-preference) { .r3:not(.is-mine) .lamp { animation: fl .5s steps(1) infinite; } .r2:not(.is-mine) .lamp { animation: fl 2s steps(1) infinite; } @keyframes fl { 50% { background: var(--dim); color: var(--dim-on); } } }
+  .is-paused .lamp { animation-play-state: paused; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); } .none { padding: 48px 0; text-align: center; display: grid; justify-items: center; gap: 6px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+  @media (max-width: 640px) { .wp { padding: 16px 16px 28px; } .al { grid-template-columns: minmax(0, 1fr); } .lamp { grid-template-columns: auto auto; justify-content: start; gap: 10px; padding: 8px 16px; } .lamp svg { width: 30px; height: 30px; } .txt { padding: 12px 16px; } .do { padding: 0 16px 14px; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } .r3 .txt h2 { font-size: 21px; line-height: 27px; } .top .ui-btn { width: 100%; } .r3 .do .ui-btn { min-height: 48px; } }
+</style>
+</head>
+<body>
+<main class="wp">
+  <header class="top"><h1>Alarms</h1><button class="ui-btn" type="button" id="snd" aria-pressed="false"></button></header>
+  <ul class="als" id="als" tabindex="-1"></ul>
+  <div class="try"><span>Try it, set off an alarm:</span><button class="ui-btn ui-btn--sm" type="button" data-new="3">Act now</button><button class="ui-btn ui-btn--sm" type="button" data-new="2">Act soon</button><button class="ui-btn ui-btn--sm" type="button" data-new="1">Good to know</button></div>
+</main>
+<script>
+/* Signal colours mean the same in every theme. */
+for (const [k, v] of Object.entries({ '--red': [186, 20, 36], '--red-d': [255, 226, 226], '--amber': [250, 190, 40], '--amber-d': [255, 244, 212], '--blue': [170, 206, 236], '--paper': [255, 255, 255], '--ink': [36, 24, 4], '--dim-on': [110, 8, 20] })) document.documentElement.style.setProperty(k, `rgb(${v})`);
+const $ = (id) => document.getElementById(id), CALM = 120;
+/* rank: word, how often it sounds (seconds), its tones [start, length, pitch] */
+const RANK = { 3: { w: 'Act now', every: 5, tone: [[0, .14, 988], [.2, .14, 988], [.4, .14, 988], [.75, .14, 1175], [.95, .14, 1175]], how: 'five fast tones, every 5 seconds' }, 2: { w: 'Act soon', every: 20, tone: [[0, .3, 659], [.45, .3, 659], [.9, .3, 659]], how: 'three slow tones, every 20 seconds' }, 1: { w: 'Good to know', every: 0, tone: [[0, .5, 440]], how: 'one low tone, once' } };
+const SIGN = { 3: '<path d="M16 4h16l12 12v16L32 44H16L4 32V16z" fill="currentColor" stroke="none"/><path d="M15 13v13M24 13v13M33 13v13M15 34v.1M24 34v.1M33 34v.1" stroke="var(--c)"/>', 2: '<path d="M24 5L45 42H3z" fill="currentColor" stroke="none"/><path d="M20 20v10M28 20v10M20 36v.1M28 36v.1" stroke="var(--c)"/>', 1: '<circle cx="24" cy="24" r="19" fill="currentColor" stroke="none"/><path d="M24 13v14M24 35v.1" stroke="var(--c)"/>' };
+const POOL = { 3: [['Freezer 2 is too warm: −9 °C', 'Your limit is −15 °C. Food for $4,300 inside.'], ['Card payments are failing', '6 of the last 20 failed. Usually 1 in 50.']], 2: [['Stock sync with the warehouse has stopped', '214 products may show the wrong stock.'], ['The website is slow', 'Pages take 4.8 seconds. Usually 1.2.']], 1: [['Text message credit runs out on Wednesday', '180 left, about 90 are sent a day.'], ['A new sign-in for the bank feed is needed', 'No transactions since Sunday 6:00 pm.']] };
+let list = [], sound = false, calm = 0, audio, left = 1, serial = 0; const make = (r, k, at, mine) => ({ id: ++serial, r, t: POOL[r][k][0], s: POOL[r][k][1], at, mine });
+const open = () => list.filter((a) => !a.mine), worst = () => open().reduce((m, a) => !m || a.r > m.r ? a : m, null);
+function play(r) { audio ??= new AudioContext(); audio.resume(); const t = audio.currentTime + .03; for (const [s, l, f] of RANK[r].tone) { const o = audio.createOscillator(), g = audio.createGain(); o.type = r === 3 ? 'square' : 'sine'; o.frequency.value = f; const v = r === 3 ? .09 : r === 2 ? .12 : .08; g.gain.setValueAtTime(0, t + s); g.gain.linearRampToValueAtTime(v, t + s + .02); g.gain.setValueAtTime(v, t + s + l - .03); g.gain.linearRampToValueAtTime(0, t + s + l); o.connect(g).connect(audio.destination); o.start(t + s); o.stop(t + s + l + .02); } }
+const beat = (r) => { const o = r === 3 ? [0, 66] : [0]; return `<svg class="beat" viewBox="0 0 132 18" aria-hidden="true">${o.flatMap((x) => RANK[r].tone.map(([s, l, f]) => { const h = r === 3 ? (f > 1000 ? 18 : 13) : r === 2 ? 11 : 6; return `<rect x="${x + s * 48}" y="${18 - h}" width="${Math.max(4, l * 46)}" height="${h}" rx="1.500"/>`; })).join('')}</svg>`; };
+const secs = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
+function hear(a) { const w = worst(); if (a.mine) return ['', 'Quiet. You are on it.', 'check']; if (a !== w) return [' is-mute', a.r === w.r ? 'Shares the tone above' : 'Quiet while something worse sounds', 'bell-off']; if (calm) return [' is-mute', `Silent for <span id="cd">${secs(calm)}</span>. The light stays on.`, 'bell-off']; return [sound ? '' : ' is-mute', sound ? RANK[a.r].how[0].toUpperCase() + RANK[a.r].how.slice(1) : `Would sound: ${RANK[a.r].how}`, sound ? 'bell' : 'bell-off']; }
+function draw() { list.sort((a, b) => !!a.mine - !!b.mine || b.r - a.r || b.id - a.id); const w = worst(), f = document.activeElement?.dataset?.k;
+  $('als').innerHTML = list.length ? list.map((a) => { const [c, t, i] = hear(a), top = a === w; return `<li class="al r${a.r}${a.mine ? ' is-mine' : ''}${c}" ${a.r === 3 && !a.mine ? 'role="alert"' : ''}><div class="lamp"><svg viewBox="0 0 48 48" fill="none" stroke-width="5" stroke-linecap="round" aria-hidden="true">${SIGN[a.r]}</svg><b>${RANK[a.r].w}</b></div><div class="txt"><h2>${a.t}</h2><p>${a.s} Since ${a.at}.</p><div class="hear">${a.mine ? '' : beat(a.r)}${ui.icon(i, 'sm')}<span>${t}</span></div></div><div class="do">${a.mine ? `<button class="ui-btn" type="button" data-k="over-${a.id}">It is over</button>` : a.r === 1 ? `<button class="ui-btn" type="button" data-k="over-${a.id}">Got it</button>` : `<button class="ui-btn ${top ? 'ui-btn--primary' : ''}" type="button" data-k="take-${a.id}">I am on it</button>${top ? `<button class="ui-btn" type="button" data-k="calm-${a.id}" ${calm ? 'aria-disabled="true"' : ''}>${calm ? 'Silenced' : 'Silence 2 min'}</button>` : ''}`}</div></li>`; }).join('') : `<li class="none">${ui.icon('check-circle')}<b>No alarms</b><span class="ui-muted">30 checks, the last one a minute ago</span></li>`;
+  $('snd').innerHTML = `${ui.icon(sound ? 'bell' : 'bell-off')}${sound ? 'Sound is on' : 'Turn the sound on'}`; $('snd').setAttribute('aria-pressed', sound); if (f) (document.querySelector(`[data-k="${f}"]`) || document.querySelector('#als [data-k]') || $('als')).focus({ preventScroll: true }); }
+const ring = () => { const w = worst(); if (w && sound && !calm && !window.hf?.paused) play(w.r); left = w ? RANK[w.r].every || Infinity : 1; };
+$('als').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b || b.getAttribute('aria-disabled')) return; const [k, id] = b.dataset.k.split('-'), a = list.find((x) => x.id === +id), was = worst();
+  if (k === 'take') { a.mine = true; ui.say(`You are on it: ${a.t}`); } else if (k === 'over') { const keep = [...list]; list = list.filter((x) => x !== a); ui.toast(a.r === 1 ? 'Read' : `Over: ${a.t}`, { action: 'Undo', onAction() { list = keep; draw(); } }); } else { calm = CALM; ui.say('Silent for 2 minutes. The light stays on.'); }
+  if (worst() !== was) { calm = 0; left = 2; } draw(); ui.settle($('als')); });
+$('snd').onclick = () => { sound = !sound; draw(); if (sound) ring(); };
+/* A new alarm of the same rank or worse breaks the silence. */
+document.querySelectorAll('[data-new]').forEach((b) => { b.onclick = () => { const r = +b.dataset.new, was = worst(), n = make(r, list.some((a) => a.t === POOL[r][0][0]) ? 1 : 0, '10:46 am'); if (list.some((a) => a.t === n.t)) return ui.toast('This alarm is already there'); list.push(n); if (!was || r >= was.r) calm = 0; draw(); if (worst() === n) ring(); if (r < 3) ui.say(`${RANK[r].w}: ${n.t}`); }; });
+setInterval(() => { if (window.hf?.paused || (calm && ui.state === 'silenced' && calm < 100)) return; if (calm) { calm--; const c = $('cd'); if (c && calm) c.textContent = secs(calm); if (!calm) { draw(); ring(); } } else if (--left <= 0) ring(); }, 1000);
+window.hf?.on?.('pause', () => document.body.classList.toggle('is-paused', !!hf.paused));
+document.addEventListener('ui:state', () => { const s = ui.state, a = make(3, 0, '10:42 am'), b = make(2, 0, '9:40 am'), c = make(1, 0, '8:00 am'); calm = 0; list = { 'worst-one-taken': [{ ...a, mine: true }, b, c], 'only-good-to-know': [c], 'no-alarms': [], 'two-at-once': [a, make(3, 1, '10:44 am'), b] }[s] || [a, b, c]; if (s === 'silenced') calm = 104; draw(); });
+</script>
+</body>
+</html>

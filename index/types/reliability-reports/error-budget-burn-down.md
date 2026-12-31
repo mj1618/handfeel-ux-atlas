@@ -3,7 +3,7 @@
 
 A line falls from 100% beside the line of even use, and goes on to the day it runs out.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reliability-reports.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reliability-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The weekly meeting that decides between new features and repairs.

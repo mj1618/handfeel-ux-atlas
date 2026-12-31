@@ -3,7 +3,7 @@
 
 Width and height stand beside the pointer while you drag, and you can type them.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Drawing boxes, lines, areas and crops, on a board, a plan or a picture.
@@ -74,4 +74,5 @@ The label stands 44 px above the finger, or below it at the top edge. Nobody can
 - [Position and size fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides/position-and-size-fields.md): X, Y, width, height and angle as numbers: type them, or a sum such as 320 / 2.
 - [Smart guides](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/smart-guides.md) in Canvas, whiteboard and drawing editors: Lines appear while you drag, when edges, centres or gaps agree, and it snaps there.
 - [Selection box with handles](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/selection-box-with-handles.md) in Design editor tools: A box around the chosen thing: drag a corner to size it, the round grip to turn it.
+- Alternative to [Screen ruler: measure any gap](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides/measure-any-gap-on-screen.md): Point between two things: a line finds both edges and says how many pixels. Press to keep it.
 - Alternative to [Type length and angle while drawing (dynamic input)](https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing/length-and-angle-while-drawing.md) in Exact drawing and geometry: Point the way, type the length, press Enter. The next line starts where this one ends.

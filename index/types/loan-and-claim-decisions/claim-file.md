@@ -3,7 +3,7 @@
 
 Next step on top, cover and notes below, and the money set aside, paid and left always in view.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loan-and-claim-decisions.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loan-and-claim-decisions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Claims handlers who look after a claim from the first call to the last payment.
@@ -84,3 +84,4 @@ One column: next step, cover, money, what happened, notes. Pay and reserve come 
 - [Cover check: policy beside the facts](https://mj1618.github.io/handfeel-ux-atlas/index/types/loan-and-claim-decisions/cover-check.md): One question at a time, with the policy clause left and the known facts right. The letter grows beside it.
 - [Case page with summary, tabs and timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/case-page-with-timeline.md) in Case files and case intake: The next date and its button on top, facts at the side, tabs with timeline, papers and people.
 - [Claim and dispute status](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/claim-status-tracker.md) in Claims, disputes and incident reports: The title says whose turn it is; below it stand the steps, the days and the money.
+- Alternative to [Conditions before the loan is paid out](https://mj1618.github.io/handfeel-ux-atlas/index/types/loan-and-claim-decisions/papers-before-payout.md): The papers still missing before signing and before payout, who owes each, and what holds the date.

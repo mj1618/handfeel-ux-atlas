@@ -3,7 +3,7 @@
   "name": "Audio and video players",
   "section": "files-content",
   "job": "Play sound or film, with controls, captions and a way back to where you stopped.",
-  "summary": "Controls, captions, audio players, waveform, buffering, live cameras, video wall, skipping, lock screen, resume.",
+  "summary": "Controls, captions, who is on screen, waveform, buffering, technical details, cameras, skipping, lock screen, resume.",
   "usefulness": 47,
   "aka": [
     "video player",
@@ -103,7 +103,23 @@
     "synchronized graphs",
     "motion analysis",
     "video analysis",
-    "linked cursor"
+    "linked cursor",
+    "X-ray",
+    "who is on screen",
+    "cast in this scene",
+    "cast and trivia while paused",
+    "what song is this",
+    "scene information",
+    "InSight",
+    "technical details",
+    "technical details of a media file",
+    "stats for nerds",
+    "codec information",
+    "media info",
+    "media information",
+    "stream details",
+    "playback info",
+    "dropped frames"
   ],
   "tags": [
     "video",
@@ -132,7 +148,11 @@
     "control room",
     "sensor",
     "graph",
-    "measurement"
+    "measurement",
+    "cast",
+    "music",
+    "codec",
+    "diagnostics"
   ],
   "decide": [
     {
@@ -214,6 +234,16 @@
       "if": "Something was measured while you filmed",
       "use": "measured-lines-under-the-film",
       "because": "Press a peak in the graph, and the film shows what happened."
+    },
+    {
+      "if": "People pause to ask who that is, or what the song is",
+      "use": "who-is-on-screen",
+      "because": "The names of this scene stand beside the picture, and nobody leaves the film to search."
+    },
+    {
+      "if": "Support has to find out why a film looks or sounds bad",
+      "use": "technical-details-while-playing",
+      "because": "The verdict names the trouble, and one press copies the numbers for a message."
     }
   ],
   "compare": {
@@ -336,6 +366,20 @@
         "Best: peaks can be seen",
         "Film on top, graphs below",
         "High: one clock for both"
+      ],
+      "who-is-on-screen": [
+        "Names beside a paused film",
+        "A third, only while paused",
+        "Good: scenes of one person",
+        "Panel under the film",
+        "High: people marked per scene"
+      ],
+      "technical-details-while-playing": [
+        "Facts about what plays",
+        "A corner, only when asked",
+        "Not its job",
+        "Box under the film",
+        "Medium: the browser knows most"
       ]
     }
   },
@@ -356,7 +400,9 @@
     "The loaded part in a lighter tone, or not shown at all",
     "Quality as a number (720p), or as words: better picture, less data",
     "Audio description as a switch, or as one line in the list of sound tracks",
-    "Four, nine or sixteen tiles, all the same or one large"
+    "Four, nine or sixteen tiles, all the same or one large",
+    "The cast on the left over the picture, or as small faces in a row at the bottom",
+    "More or fewer technical lines: colour space, buffer in seconds, server name"
   ],
   "pitfalls": [
     "Controls that fade while somebody uses the keyboard, so the focus is on something nobody can see.",
@@ -372,7 +418,9 @@
     "Menus that stand outside the player in the page: in full screen they show but cannot be pressed. Put them inside it.",
     "A live sign on a picture that stands still. Show the age and count it.",
     "A ring that comes for every tiny stop. Wait half a second before showing it.",
-    "An alarm that takes the picture away while somebody looks at another moment."
+    "An alarm that takes the picture away while somebody looks at another moment.",
+    "Naming somebody who has not appeared yet in the story. Show only who is in this scene, and the whole cast on request.",
+    "Technical details without a verdict. People see twelve numbers and still do not know which one is the trouble."
   ],
   "usedIn": [
     "video-pages",
@@ -694,6 +742,38 @@
       "product": "Kinovea",
       "publisher": "Kinovea",
       "howUsed": "Measuring movement in a film",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Prime Video’s X-Ray feature",
+      "url": "https://www.aboutamazon.com.au/news/entertainment/whos-that-actor-whats-that-song-prime-videos-interactive-x-ray-feature-has-the-answer",
+      "publisher": "Amazon",
+      "howUsed": "What comes up on pause: cast, music, a jump to the scene of a song. Basis for who-is-on-screen.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Send YouTube debug info",
+      "url": "https://support.google.com/youtube/answer/7519898?hl=en",
+      "publisher": "YouTube Help",
+      "howUsed": "Stats for nerds by right-click, over the playing video, and sent to support. Basis for technical-details-while-playing.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Advanced usage",
+      "url": "https://docs.videolan.me/vlc-user/desktop/3.0/en/advanced/index.html",
+      "publisher": "VideoLAN",
+      "howUsed": "Where a desktop player keeps its details about streams and codecs.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Codec support",
+      "url": "https://jellyfin.org/docs/general/clients/codec-support/",
+      "publisher": "Jellyfin",
+      "howUsed": "Which formats a device can and cannot play, and what follows from it.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -2516,6 +2596,234 @@
       "apps": [
         "health",
         "education"
+      ]
+    },
+    {
+      "id": "who-is-on-screen",
+      "name": "Who is on screen when you pause (X-ray)",
+      "usefulness": 27,
+      "idea": "Pause, and the actors and the song of this very scene are named beside the picture.",
+      "bestFor": "Series, films and concerts, where people pause to ask who that is or what the song is called.",
+      "avoidWhen": "There is no data per scene. A list of the whole cast on the title page is enough then.",
+      "tradeoffs": {
+        "gains": [
+          "Answers the question where it comes up",
+          "The way back to the same second is always there",
+          "Finds other scenes with the same person"
+        ],
+        "costs": [
+          "Somebody has to mark people and songs for each scene",
+          "Covers a third of a picture somebody paused to look at"
+        ]
+      },
+      "seenIn": [
+        "Amazon Prime Video"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Film with one row of controls, one button of it for who is on screen",
+          "While paused: a dark panel on the left third with In this scene, one row for each person (face, actor, part), one for the song, and Everyone in this episode",
+          "A person: larger face, name, part, one line about them, the times they are on screen",
+          "A song: title, artist, from when to when it is heard, Hear it from the start, Copy the title",
+          "Back to 12:41 above the controls, once somebody has jumped away"
+        ],
+        "flow": [
+          "Pause: after a third of a second the panel is there",
+          "Look, and press play: it is gone and the film goes on",
+          "Or press a person: a ring marks them in the picture, and their scenes are listed",
+          "Press a time to jump there. The film stays paused",
+          "Back to 12:41 returns to where you were"
+        ],
+        "behaviour": [
+          "Shows only who is in this scene, in the order they stand from left to right",
+          "A pause shorter than 350 ms shows nothing, so that a quick stop does not flash",
+          "Moving the time line while paused changes the names with the scene",
+          "Pointing at a row draws a ring around that person in the picture",
+          "The first jump remembers where you were. Further jumps do not change it",
+          "A song is named only while it is heard",
+          "Hear it from the start plays at once, because a song cannot be judged from a still",
+          "Hiding the panel counts for this pause only",
+          "Each new pause starts with the scene, not with the last person"
+        ],
+        "states": [
+          "default: two people and a song",
+          "actor: one person, ringed in the picture",
+          "song: a song with its times",
+          "three-people: no music at this moment",
+          "nobody-there: a street without people, only a song",
+          "whole-episode: all people and songs",
+          "playing: no panel"
+        ],
+        "keyboard": [
+          "Space or K: pause and play",
+          "I: pause and show, or hide",
+          "Tab and Enter: choose a row",
+          "Escape: one step back, then hide",
+          "Arrow keys: 5 seconds"
+        ],
+        "phone": "The panel stands under the film, so that it covers nothing. Rows are 64 px high.",
+        "a11y": [
+          "The panel is a region with a name",
+          "Faces are pictures without a text of their own, the name stands beside them",
+          "Focus stays in the panel when its content changes, and goes to the film when it plays"
+        ],
+        "copy": [
+          "In this scene",
+          "Nobody is on screen here.",
+          "No music at this moment.",
+          "Back to 12:41"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Up on the remote control opens a row of faces along the bottom"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Panel under the film, or over its lower half in full screen"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Who is that?” is answered with actor and part"
+        }
+      ],
+      "alternatives": [
+        "media-players/video-controls-bar",
+        "media-players/skip-this-part",
+        "video-pages"
+      ],
+      "states": [
+        "default",
+        "actor",
+        "song",
+        "three-people",
+        "nobody-there",
+        "whole-episode",
+        "playing"
+      ],
+      "height": 600,
+      "width": "container",
+      "apps": [
+        "content",
+        "education"
+      ]
+    },
+    {
+      "id": "technical-details-while-playing",
+      "name": "Technical details over the film (stats for nerds)",
+      "usefulness": 26,
+      "idea": "Format, sound, line speed and lost frames stand live over the film, with the trouble marked.",
+      "bestFor": "Your own video service, meetings and learning sites, where support asks why it looks or sounds bad.",
+      "avoidWhen": "Most viewers. Keep it behind a right-click or in the menu, never in the first view.",
+      "tradeoffs": {
+        "gains": [
+          "Says which part is the trouble, not only numbers",
+          "Support gets one text instead of a photo of the screen"
+        ],
+        "costs": [
+          "Words few people know",
+          "Covers a corner of the film"
+        ]
+      },
+      "seenIn": [
+        "YouTube",
+        "VLC",
+        "Jellyfin"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Dark box at the top left of the film: a verdict in one sentence, then six rows: picture, shown at, sound, line speed with a small graph, loaded, lost frames",
+          "Copy as text and All details under them",
+          "All details: the film gets smaller, a panel beside it with the tabs Now, Film and As text",
+          "Film: format, size, frames, colour, each sound track, file, length, qualities",
+          "As text: exactly what is copied"
+        ],
+        "flow": [
+          "Right-click the film, or press the button or I",
+          "Read the first line: it says what is wrong",
+          "Look at the marked row for the number behind it",
+          "Copy as text and send it to support",
+          "All details for sound tracks and file"
+        ],
+        "behaviour": [
+          "The numbers change once a second, not with each picture, and stand still while the film is paused",
+          "A row is marked when it is the cause: line below what the film needs, less than 5 seconds loaded, more than 1 in 100 frames lost, a format this browser cannot play",
+          "The dashed line in the graph is what the film needs, the other the last 20 seconds",
+          "Shown at counts real pixels, so a sharp screen shows twice the size",
+          "The box stays open while the film plays and when the controls fade",
+          "The text holds film, place, time, numbers and version. No account, no address, no location",
+          "The page of tabs replaces the box, never both"
+        ],
+        "states": [
+          "default: plays well",
+          "slow-line: line and loaded part marked",
+          "slow-computer: lost frames marked",
+          "no-sound: sound format marked",
+          "all-details: panel with tabs beside the film",
+          "as-text: what is copied",
+          "closed: only the film"
+        ],
+        "keyboard": [
+          "I: show or hide",
+          "Tab: the buttons of the box",
+          "Arrow keys in the tabs: next tab"
+        ],
+        "phone": "The box stands under the film in full width. All details follow under it.",
+        "a11y": [
+          "The verdict is a text, the marked row starts with Problem",
+          "The numbers are not read out as they change",
+          "The graph has a name, its value stands beside it as text"
+        ],
+        "copy": [
+          "Plays well",
+          "The line is too slow for 1080p",
+          "This browser cannot play the sound",
+          "18.4 Mbit/s, needs 4.5"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Under the film, opened from the settings of the player"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Opened in the settings, large letters for a photo of the screen"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "A window of its own with tabs"
+        }
+      ],
+      "alternatives": [
+        "media-players/waiting-for-data",
+        "about-and-version/system-information-for-support",
+        "browser-dev-tools/network-requests-list"
+      ],
+      "states": [
+        "default",
+        "slow-line",
+        "slow-computer",
+        "no-sound",
+        "all-details",
+        "as-text",
+        "closed"
+      ],
+      "height": 640,
+      "width": "full",
+      "apps": [
+        "content",
+        "education",
+        "support"
       ]
     }
   ],

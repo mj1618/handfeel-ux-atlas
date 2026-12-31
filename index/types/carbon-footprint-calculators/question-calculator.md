@@ -3,7 +3,7 @@
 
 One question at a time about car, flights, food and home. Your yearly tonnes move with every answer.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/carbon-footprint-calculators.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/carbon-footprint-calculators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Everybody who has no bills at hand: public sites, energy suppliers, banks, schools, travel apps.

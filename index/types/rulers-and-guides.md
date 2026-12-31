@@ -4,7 +4,7 @@
 Put things in a design at an exact place and size, and in line with each other.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: transform panel, x y w h fields, dimensions panel, info palette, reference point, size readout, dimensions HUD, live measurements, guides, guidelines, ruler guides, column guides, layout grid, margin guides, snapping, snap menu, magnet, snap to grid, rulers.
+6 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: transform panel, x y w h fields, dimensions panel, info palette, reference point, size readout, dimensions HUD, live measurements, guides, guidelines, ruler guides, column guides, layout grid, margin guides, snapping, snap menu, magnet, snap to grid, rulers, screen ruler, pixel ruler, measure tool, measure marquee, measure lens, measure distance, spacing measure, redlines, on-screen measuring.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a few lines of one design matter, such as a fold, a safe area or a common left edge: **Ruler guides** (`ruler-guides`). A line is pulled out in one move and stays until it is taken away.
 - If a page, banner or slide needs the same columns and margins everywhere: **Column guides** (`column-guides`). Four numbers make all lines at once, evenly spaced.
 - If you build a full editor and wonder where to start: **Position and size fields** (`position-and-size-fields`). Then add the label and the snap menu. Rulers and columns come last.
+- If something is there already and you want its size or distance: **Screen ruler: measure any gap** (`measure-any-gap-on-screen`). Point at it. The edges are found without a design file.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Position and size fields | Numbers in a side panel | Yes, typed | Yes, all at once | Nothing, if X and Y are known | Good, fields below |
 | Size label while drawing | The pointer, and digits | Yes, if you type | No, one at a time | Typing during the drag | Good, label above the finger |
 | Snap menu with a magnet button | Dragging, with a pull | Yes, to other things | Yes, in line | The magnet and one key | Good, magnet under the picture |
+| Screen ruler: measure any gap | A pointer that finds edges | Yes, if edges are clear | Yes, measures stay | Nothing | Works, point above the finger |
 | Ruler guides | Lines from the rulers | Yes, dragged or typed | Yes, along one line | That rulers can be pulled | Works, little room |
 | Column guides | Columns, gap and margin | Yes, worked out | Yes, the whole page | What a gap and margin are | Good |
 
@@ -43,12 +45,17 @@ Width and height stand beside the pointer while you drag, and you can type them.
 The magnet switches snapping on or off. Its list says what things stick to. Best for: Editors where things stick to several kinds of places: grid, guides, pages, neighbours. Avoid when: There is one grid and nothing else. A plain switch is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides/snap-menu.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/rulers-and-guides/previews/snap-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/rulers-and-guides/previews/snap-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/rulers-and-guides/snap-menu.html)
 
-### 4. Ruler guides (`ruler-guides`)
+### 4. Screen ruler: measure any gap (`measure-any-gap-on-screen`)
+
+Point between two things: a line finds both edges and says how many pixels. Press to keep it. Best for: Checking a built page against its design, and measuring in pictures or apps you have no file for. Avoid when: You have the design file. Choosing a thing there already shows its size and distances.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides/measure-any-gap-on-screen.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/rulers-and-guides/previews/measure-any-gap-on-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/rulers-and-guides/previews/measure-any-gap-on-screen-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/rulers-and-guides/measure-any-gap-on-screen.html)
+
+### 5. Ruler guides (`ruler-guides`)
 
 Drag a line out of the ruler. Things stick to it, and its number can be typed. Best for: Print, banners, icons and slides with a few lines that matter. Avoid when: All pages share the same columns. Use column guides.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides/ruler-guides.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/rulers-and-guides/previews/ruler-guides.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/rulers-and-guides/previews/ruler-guides-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/rulers-and-guides/ruler-guides.html)
 
-### 5. Column guides (`column-guides`)
+### 6. Column guides (`column-guides`)
 
 Type how many columns, the gap and the margin. All lines appear at once. Best for: Web pages, newsletters, slides and posters with a layout grid. Avoid when: You need one single line. Pull a ruler guide.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides/column-guides.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/rulers-and-guides/previews/column-guides.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/rulers-and-guides/previews/column-guides-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/rulers-and-guides/column-guides.html)
@@ -64,9 +71,11 @@ Type how many columns, the gap and the margin. All lines appear at once. Best fo
 - Deleting a guide by accident with no undo, or moving one instead of the picture. Offer Lock.
 - Columns of 45.33 px without a word. Browsers and printers then round differently.
 - Hidden guides that still pull.
+- Measuring to a shadow instead of the edge. Let people set what counts as an edge.
+- A measure that is gone as soon as the pointer moves. Keep it until it is deleted.
 
 ## Often used with it
 
-[Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md), [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md), [Fields for design values](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Pan and zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Measure on maps and plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/measure-on-maps-and-plans.md), [Page layout and typesetting](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md), [Shape editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md), [Drawing aids](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-aids.md), [Exact drawing and geometry](https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing.md)
+[Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md), [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md), [Fields for design values](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Pan and zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Browser developer tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Measure on maps and plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/measure-on-maps-and-plans.md), [Page layout and typesetting](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md), [Shape editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md), [Drawing aids](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-aids.md), [Exact drawing and geometry](https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=rulers-and-guides. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides.json

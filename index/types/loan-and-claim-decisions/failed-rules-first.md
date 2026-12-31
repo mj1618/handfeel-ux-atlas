@@ -3,7 +3,7 @@
 
 Checks that passed are folded away. You answer the ones that failed, and the answers make the decision.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loan-and-claim-decisions.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loan-and-claim-decisions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lenders and insurers whose rules engine sends only doubtful cases to people.

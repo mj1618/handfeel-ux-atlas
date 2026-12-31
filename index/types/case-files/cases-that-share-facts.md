@@ -3,7 +3,7 @@
 
 Other cases with the same address, number or name, each showing which facts match.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Housing, fraud, complaints, security and insurance, where one landlord, account or number is behind many cases.
@@ -80,3 +80,4 @@ Facts first, cases below. The button goes under the labels, and the comparison f
 - [Case page with summary, tabs and timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/case-page-with-timeline.md): The next date and its button on top, facts at the side, tabs with timeline, papers and people.
 - [Case evaluation: take or decline](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/take-or-decline-review.md): Each enquiry with time limit, conflict and fit already checked, beside Take and Decline.
 - [Duplicate check while creating](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/duplicate-check.md) in Validation and errors: Existing records that match appear beside the form as you type. Pick one instead.
+- Alternative to [Several cases as one group](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/several-cases-as-one-group.md): Cases with the same cause under one name, with their dates and notes together.

@@ -3,7 +3,7 @@
 
 Colour, shine, metal and texture as sliders, shown on a ball and on the model.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Product pictures, configurators and game items, where a surface needs one certain look.

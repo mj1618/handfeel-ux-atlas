@@ -2,8 +2,8 @@
  "id": "automated-tests",
  "name": "Automated tests: record and find gaps",
  "section": "files-content",
- "job": "Make tests that run by themselves, and see what they never touch.",
- "summary": "Record clicks as a test, in words or code, and see which lines, files, changes and buttons no test reaches.",
+ "job": "Make tests that run by themselves, see why one failed, and what they never touch.",
+ "summary": "Record clicks as a test, play back a failed one, and see which lines, files and buttons no test reaches.",
  "usefulness": 21,
  "aka": [
   "test recorder",
@@ -26,14 +26,23 @@
   "diff coverage",
   "unused code",
   "dead code",
-  "UI coverage"
+  "UI coverage",
+  "trace viewer",
+  "test trace player",
+  "test replay",
+  "step replay",
+  "failed test playback",
+  "test run film strip",
+  "debug a failed test",
+  "flaky test"
  ],
  "tags": [
   "testing",
   "code",
   "developer",
   "quality",
-  "coverage"
+  "coverage",
+  "debugging"
  ],
  "decide": [
   {
@@ -70,6 +79,11 @@
    "if": "Testers think in buttons and pages, not in lines",
    "use": "untested-parts-of-the-page",
    "because": "The gap is marked on the button itself, with Record a test beside it."
+  },
+  {
+   "if": "A test failed and nobody knows why",
+   "use": "step-through-a-failed-test",
+   "because": "You see the page, the calls and the messages of that moment. Not tested yet."
   }
  ],
  "compare": {
@@ -129,6 +143,13 @@
     "Marks on the page",
     "Tests that use the page",
     "Record the missing test"
+   ],
+   "step-through-a-failed-test": [
+    "Why did this test fail?",
+    "Developers, testers",
+    "Pictures step by step",
+    "A recorded run",
+    "Repair page or test"
    ]
   }
  },
@@ -140,7 +161,8 @@
   "Bars alone or with a mark for the goal",
   "Red and green, or blue and orange for people who mix them up; the count stays either way",
   "The language of the code: any that your test tool speaks",
-  "Export as CSV, JSON or a file of the test tool"
+  "Export as CSV, JSON or a file of the test tool",
+  "Film along the top, or a small picture at each step"
  ],
  "pitfalls": [
   "A recording with no check at the end. It passes as long as nothing crashes, so say that a check is missing.",
@@ -152,7 +174,8 @@
   "Colours left on lines that changed since the run. Take them away and say so.",
   "Showing unused code as dead code. It was not needed in this one visit.",
   "Secrets in recordings: passwords and card numbers must become variables.",
-  "A strict coverage goal with no way out. People then write empty tests. Let them leave lines out with a reason everybody can read."
+  "A strict coverage goal with no way out. People then write empty tests. Let them leave lines out with a reason everybody can read.",
+  "Opening a failed run at its first step. Open it where it failed."
  ],
  "usedIn": [
   "browser-ide",
@@ -229,10 +252,134 @@
    "howUsed": "Tested and untested elements marked on a picture of the page, with a score for each page. Basis for untested-parts-of-the-page.",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "Trace viewer",
+   "url": "https://playwright.dev/docs/trace-viewer",
+   "publisher": "Playwright",
+   "howUsed": "Film strip, before and after, calls, messages and source for each action, recording on the first retry. Basis for step-through-a-failed-test.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Test Replay",
+   "url": "https://docs.cypress.io/cloud/features/test-replay",
+   "publisher": "Cypress",
+   "howUsed": "Going back to the moment of failure, with page, calls and messages. Checked for step-through-a-failed-test.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "created": "2026-12-31",
  "variants": [
+  {
+   "id": "step-through-a-failed-test",
+   "name": "Playback of a failed test",
+   "usefulness": 22,
+   "idea": "Go through a failed run step by step: the page before and after, with the calls and messages of that moment.",
+   "bestFor": "A test that failed at night on the server and passes on your own computer",
+   "avoidWhen": "Checking one small function: the message of the test says it all",
+   "tradeoffs": {
+    "gains": [
+     "Nobody has to make the failure happen again",
+     "Shows the first thing that went wrong, often a step before the red one"
+    ],
+    "costs": [
+     "Runs get slower and take space when they are recorded",
+     "Pictures can hold private data"
+    ]
+   },
+   "seenIn": [
+    "Playwright (trace viewer: film strip, steps, before and after, calls, messages)",
+    "Cypress (test replay)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Name of the test, Failed, when and where it ran, Copy link to this step",
+     "Film along the top: one part for each step, as wide as it took long, seconds below. An orange or red foot marks trouble",
+     "Left: steps in words with their time. The failed one has a red cross and one line on what was there instead",
+     "Middle: picture of the page with a frame around what the step touched. Above it: Before and After, and “Beside the last good run”",
+     "Below: What happened, Calls, Messages, Code, all only for the chosen step"
+    ],
+    "flow": [
+     "Open the failed run: the failed step is chosen, the wrong part of the page has a red frame",
+     "What happened says what the test waited for and what the page showed",
+     "If something went wrong earlier, a button leads there: “Go to step 4”, with the failed call open",
+     "Switch on “Beside the last good run”: both pictures of this step stand next to each other"
+    ],
+    "behaviour": [
+     "The film and the list always show the same step",
+     "A step with a failed call or an error message is orange, even if the test went on",
+     "Steps after the failure are listed as “Not run” and cannot be opened",
+     "A new step opens at After. The chosen tab stays",
+     "Before shows where the press will land, as a dot in a frame",
+     "The film repeats the picture of a long step, so that a wait looks long",
+     "The last good run is the newest one of the same test that passed",
+     "Record on the second try after a failure, and keep it for failed runs only. Passwords and card numbers are blacked out before saving"
+    ],
+    "states": [
+     "default: the failed step",
+     "the-cause: step 4 with the failed call",
+     "before-the-press: the page before step 4, line of code",
+     "beside-the-good-run: two pictures",
+     "nothing-recorded: what is known, and Run again and record"
+    ],
+    "keyboard": [
+     "Up and Down: step before, next step",
+     "B and A: before, after",
+     "Tab: film, steps, moment, tabs"
+    ],
+    "phone": "Film on top, then picture and tabs, the list of steps last. A bar at the foot has step before, “Step 5 of 6” and next step.",
+    "a11y": [
+     "Each step in the film is a button with name, start and length",
+     "The picture has a text: “After step 5. Waited 5 s for $103.10…”",
+     "A new step is read out with what went wrong",
+     "Cross, triangle and words, not only colour"
+    ],
+    "copy": [
+     "“Waited 5 s for “$103.10”. The page showed “$113.50” the whole time.”",
+     "“This run was not recorded”, and what to do about it"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Picture first, steps with buttons at the foot"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "As on a desktop, the list narrower"
+    }
+   ],
+   "alternatives": [
+    "step-recorder",
+    "code-recorder",
+    "browser-dev-tools/time-travel-debugger"
+   ],
+   "states": [
+    "default",
+    "the-cause",
+    "before-the-press",
+    "beside-the-good-run",
+    "nothing-recorded"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/automated-tests/step-through-a-failed-test.html",
+   "preview": "web/files-content/automated-tests/previews/step-through-a-failed-test.jpg",
+   "previewSize": [
+    1020,
+    646
+   ],
+   "previewPhone": "web/files-content/automated-tests/previews/step-through-a-failed-test-phone.jpg"
+  },
   {
    "id": "step-recorder",
    "name": "Test recorder with steps in words",
@@ -336,7 +483,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "automated-tests/step-through-a-failed-test",
+     "as": "alternative"
+    }
+   ],
    "path": "web/files-content/automated-tests/step-recorder.html",
    "preview": "web/files-content/automated-tests/previews/step-recorder.jpg",
    "previewSize": [
@@ -756,7 +908,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "automated-tests/step-through-a-failed-test",
+     "as": "alternative"
+    }
+   ],
    "path": "web/files-content/automated-tests/code-recorder.html",
    "preview": "web/files-content/automated-tests/previews/code-recorder.jpg",
    "previewSize": [

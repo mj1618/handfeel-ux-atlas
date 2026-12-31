@@ -66,11 +66,11 @@ Name and value in one row, the line below at full width.
 ## The same job elsewhere
 
 - phone: Rows with the line below the figure.
-- map: The same figures as a coloured map. See [Hexagon and flow maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-maps.md): Show on a map where there is how much of something, or how much moves from one place to another.
+- map: The same figures as a coloured map. See [Hexagon, dot, tile and flow maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-maps.md): Show on a map where there is how much of something, or how much moves from one place to another.
 - print: One page for each area.
 
 ## Also consider
 
 - [Compare two places](https://mj1618.github.io/handfeel-ux-atlas/index/types/official-statistics/compare-two-places.md): Choose two places; their differences are listed with the largest first.
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
-- [Hexagon and flow maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-maps.md): Show on a map where there is how much of something, or how much moves from one place to another.
+- [Hexagon, dot, tile and flow maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-maps.md): Show on a map where there is how much of something, or how much moves from one place to another.

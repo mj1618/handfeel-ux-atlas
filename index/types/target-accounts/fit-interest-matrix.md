@@ -3,7 +3,7 @@
 
 Each company is a dot: higher fits better, further right is more interested. Four corners say what to do.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/target-accounts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/target-accounts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agreeing in a meeting which of 10 to 60 companies to call first.
@@ -69,7 +69,7 @@ Dots without names, 32 px to press; the chosen corner is listed below with all n
 
 ## Also consider
 
-- [Scatter plot with four groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/scatter-plot.md) in Heat maps, scatter plots, histograms and risk matrix: One dot per product, two numbers as its place, and a name for each corner.
+- [Scatter plot with four groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/scatter-plot.md) in Heat maps, scatter plots, histograms and radial bars: One dot per product, two numbers as its place, and a name for each corner.
 - [Target account list](https://mj1618.github.io/handfeel-ux-atlas/index/types/target-accounts/target-account-list.md): The companies you want to win, those looking now on top, each with its owner and next step.
 - Alternative to [Account tiers board](https://mj1618.github.io/handfeel-ux-atlas/index/types/target-accounts/account-tiers-board.md): Three columns by how much time a company gets; the first two have a limit.
 - Alternative to [White space map: products by department](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-success-plans/white-space-map.md) in Account and success plans: A grid of products and departments; every empty cell shows what it would be worth.

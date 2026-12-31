@@ -3,8 +3,8 @@
   "name": "Speed and reliability reports (SLO, error budget)",
   "section": "data-display",
   "usefulness": 20,
-  "job": "See which pages or calls of your software are slow or fail, and how much more trouble your promise allows.",
-  "summary": "Endpoint table, regressions, error budget as bars or burn-down, burn rate with alarms, and the monthly SLA report.",
+  "job": "See which pages or calls of your software are slow or fail, how much trouble your promise allows, and how many visitors it holds.",
+  "summary": "Endpoint table, regressions, error budget, burn rate with alarms, monthly SLA report and load test.",
   "aka": [
     "SLO",
     "error budget",
@@ -21,14 +21,23 @@
     "latency report",
     "p95",
     "performance regression",
-    "uptime report"
+    "uptime report",
+    "load test",
+    "load test report",
+    "load test result",
+    "stress test",
+    "load curve",
+    "virtual users",
+    "capacity test"
   ],
   "tags": [
     "monitoring",
     "performance",
     "reliability",
     "devops",
-    "sre"
+    "sre",
+    "load test",
+    "capacity"
   ],
   "decide": [
     {
@@ -60,6 +69,11 @@
       "if": "A customer's contract promises uptime per month",
       "use": "sla-report-by-month",
       "because": "It counts minutes as the contract does and works out the credit."
+    },
+    {
+      "if": "A sale or a launch is coming and you ask whether it holds",
+      "use": "when-many-come-at-once",
+      "because": "It names the number of visitors where it breaks, and what breaks first. Not tested yet."
     }
   ],
   "compare": {
@@ -112,6 +126,13 @@
         "One customer",
         "Finished months",
         "None"
+      ],
+      "when-many-come-at-once": [
+        "How many can come at once?",
+        "Where it breaks",
+        "The most used pages",
+        "One test on a copy",
+        "Little"
       ]
     }
   },
@@ -121,7 +142,8 @@
     "A column for the total time people wait (calls × time)",
     "Budget in minutes instead of failed calls",
     "A link from each row to its releases or errors",
-    "One promise as a small tile on a dashboard"
+    "One promise as a small tile on a dashboard",
+    "A load test over time instead of over visitors, when it holds one number for hours"
   ],
   "pitfalls": [
     "Averages. A few very slow calls vanish in them; show the slowest 5%.",
@@ -249,6 +271,22 @@
       "url": "https://uptimerobot.com/",
       "publisher": "UptimeRobot",
       "howUsed": "Uptime, incidents and maintenance shared with customers.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Thresholds",
+      "url": "https://grafana.com/docs/k6/latest/using-k6/thresholds/",
+      "publisher": "Grafana k6",
+      "howUsed": "Limits that a test keeps or not, such as the slowest 5% and the share of failures.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Performance test metrics",
+      "url": "https://learning.postman.com/docs/collections/performance-testing/performance-test-metrics/",
+      "publisher": "Postman",
+      "howUsed": "Response time and error rate beside the number of virtual users.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -884,6 +922,112 @@
         "error"
       ],
       "height": 800,
+      "width": "full",
+      "apps": [
+        "any",
+        "analytics"
+      ]
+    },
+    {
+      "id": "when-many-come-at-once",
+      "name": "Load test report: when many come at once",
+      "usefulness": 20,
+      "idea": "Speed and errors while pretend visitors climb, the point where it breaks, and each limit kept or not.",
+      "bestFor": "Before a sale, a ticket start or a launch, to know whether the shop holds.",
+      "avoidWhen": "Watching the live product: a test says nothing about today.",
+      "tradeoffs": {
+        "gains": [
+          "One figure to talk about: breaks at 1,900 visitors",
+          "Shows what gives way first, so the repair is clear",
+          "Compares with the test before"
+        ],
+        "costs": [
+          "Only as true as the pretend visitors and the copy they use",
+          "Needs a goal: how many must it hold?"
+        ]
+      },
+      "seenIn": [
+        "Grafana k6",
+        "Postman",
+        "Gatling"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Choice of the test",
+          "Large: where it breaks, and under it how many are needed",
+          "Two charts over the number of visitors: the slowest 5% of pages and the failed pages, each with its limit",
+          "Shaded: the number it has to hold. A mark for the busiest hour so far",
+          "Table of limits: value at the chosen number, kept up to, kept or not",
+          "What gives way first, with a mark for what is needed"
+        ],
+        "flow": [
+          "Read where it breaks and compare it with the need",
+          "Move along a chart: both charts and the table show the same number of visitors",
+          "See what gives way first",
+          "Switch on the test before to see whether it got better"
+        ],
+        "behaviour": [
+          "The line at the bottom is visitors at once, not time, because that is the question",
+          "It breaks where the first limit is passed",
+          "A limit is kept when it holds up to the number needed, even if it is passed later",
+          "While it runs the charts grow; it can be stopped",
+          "A test stopped before the needed number gives no verdict"
+        ],
+        "states": [
+          "Default: breaks too early",
+          "With the test before",
+          "Passed: holds all 3,000",
+          "Running",
+          "Stopped early: no verdict",
+          "The report could not be loaded"
+        ],
+        "keyboard": [
+          "Tab to a chart, left and right arrow move by 50 visitors",
+          "Tab to the switch and to the choice of the test"
+        ],
+        "phone": "Charts one under the other in full width. The table drops “Kept up to”, which stands on the charts.",
+        "a11y": [
+          "Each chart has a name and tells the value while one moves",
+          "Kept and not kept are words, not only colours",
+          "While the test runs only the end is said, not every step"
+        ],
+        "copy": [
+          "“Breaks at 1,900 visitors at once”",
+          "“You need 2,300, twice the busiest hour of this year.”",
+          "“Slowest 5% of pages”, not “p95 latency”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Charts under each other, shorter table"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "The limits as lines with kept or not, and an exit code for the build"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "While it runs: visitors so far and the two charts"
+        }
+      ],
+      "alternatives": [
+        "endpoint-performance-table",
+        "performance-regressions"
+      ],
+      "states": [
+        "default",
+        "with-the-test-before",
+        "passed",
+        "running",
+        "stopped-early",
+        "error"
+      ],
+      "height": 920,
       "width": "full",
       "apps": [
         "any",

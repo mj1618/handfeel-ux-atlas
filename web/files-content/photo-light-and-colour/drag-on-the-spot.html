@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag on a spot in the photo</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); display: grid; grid-template-columns: minmax(0, 1fr) 344px; grid-template-areas: "top top" "stage side" "foot foot"; }
+  .ed__top { grid-area: top; display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .stage { grid-area: stage; min-width: 0; background: var(--surface-2); padding: 24px; display: grid; align-content: center; justify-items: center; }
+  .photo { position: relative; width: 100%; aspect-ratio: 4 / 3; user-select: none; -webkit-user-select: none; }
+  .photo canvas { display: block; width: 100%; height: 100%; border-radius: 4px; }
+  .under { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+  .under p { margin: 0; flex: 1 1 200px; min-width: 0; }
+  .side { grid-area: side; min-width: 0; border-left: 1px solid var(--line); padding: 20px; display: grid; gap: 20px; align-content: start; }
+  .side p { margin: 0; } .side h2 { font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); margin: 0; }
+  .sl .ui-label { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .sl output { font-weight: var(--fw-strong); }
+  .ed__foot { grid-area: foot; display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--surface); border-radius: 0 0 var(--r-lg) var(--r-lg); }
+  @media (max-width: 859px) {
+    body { padding: 0; } .ed { border: 0; border-radius: 0; grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "stage" "side" "foot"; min-height: 100vh; grid-template-rows: auto auto 1fr auto; }
+    .stage { position: sticky; top: 0; z-index: 4; padding: 0 0 8px; } .photo { width: min(100%, 52vh); } .photo canvas { border-radius: 0; }
+    .under { padding: 0 16px; margin-top: 8px; justify-content: flex-end; }
+    .side { border-left: 0; border-top: 1px solid var(--line); padding: 16px; }
+    .ed__foot { position: sticky; bottom: 0; z-index: 5; border-radius: 0; } .ed__foot .ui-btn { flex: 1; }
+  }
+  @media (max-width: 859px) and (pointer: fine) { .under { justify-content: space-between; } }
+  .photo canvas { cursor: ns-resize; touch-action: none; } .photo canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ring { position: absolute; z-index: 2; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; border: 3px solid var(--surface-float); box-shadow: 0 0 0 1px var(--strong), inset 0 0 0 1px var(--strong); pointer-events: none; }
+  .ring::before, .ring::after { content: ""; position: absolute; left: 50%; width: 12px; height: 12px; margin-left: -6px; border: solid var(--surface-float); border-width: 3px 0 0 3px; filter: drop-shadow(0 0 1px var(--strong)); } .ring::before { top: -24px; rotate: 45deg; } .ring::after { bottom: -24px; rotate: 225deg; }
+  .tag { position: absolute; z-index: 3; padding: 6px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; box-shadow: var(--shadow); } .tag small { display: block; font-size: 13px; line-height: 18px; font-weight: 400; }
+  .mode { display: flex; } .mode button { flex: 1; } .list { display: grid; gap: 2px; margin: 0 -12px; } .list .sl { padding: 8px 12px 6px; border-radius: var(--r-md); } .list .sl.is-on { background: var(--wash-accent); } .list .ui-label { margin-bottom: 0; } .list .ui-label > span { display: inline-flex; align-items: center; gap: 8px; flex: 1; } .all { display: none; } .list i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 25%, transparent); } [hidden] { display: none !important; }
+  @media (max-width: 859px) { .stage { position: relative; } .photo { width: 100%; } .side { gap: 12px; } .under { justify-content: space-between; } .under p { flex: 1 1 180px; } .list .sl { padding-block: 4px; } .list:not(.is-all) .is-zero:not(.is-on) { display: none; } .all { display: inline-flex; justify-self: start; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Drag on the photo</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button></header>
+  <section class="stage" aria-label="Photo">
+    <div class="photo" id="photo"><canvas id="cv" width="800" height="600" role="img" aria-label="A white house with a red door, a garden, hills behind it, and a table with a mug and a plant in front"></canvas><div class="ring" id="ring" hidden></div><div class="tag" id="tag" hidden></div></div>
+    <div class="under"><p class="ui-small ui-muted" id="hint">Press a spot and drag up for more, down for less.</p><button class="ui-btn ui-btn--toggle" id="before" type="button" aria-pressed="false">Before</button></div>
+  </section>
+  <section class="side" aria-label="Settings">
+    <div><h2 style="margin-bottom:8px" id="m-h">Dragging changes</h2><div class="ui-segment mode" role="group" aria-labelledby="m-h" id="mode"><button type="button" aria-pressed="false" data-value="light">Light</button><button type="button" aria-pressed="true" data-value="strength">Strength</button><button type="button" aria-pressed="false" data-value="tint">Tint</button></div></div>
+    <div class="list" id="list"></div>
+    <button class="ui-btn all" id="all" type="button" aria-expanded="false" aria-controls="list">All sliders</button>
+  </section>
+  <footer class="ed__foot"><button class="ui-btn" id="reset" type="button">Start again</button><button class="ui-btn ui-btn--primary" id="save" type="button">Save photo</button></footer>
+</main>
+<script>
+/* The sample photo is drawn here, 800 by 600. A photo keeps its colours in every theme, so they do not come from the theme.
+   Every group has a class for what it is. The same drawing in flat numbers gives the parts of the picture and how far away they are. */
+const W = 800, H = 600, N = W * H, $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n)), signed = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n), rgb = (...c) => `rgb(${c})`;
+const PARTS = ['', 'sky', 'hills', 'hills', 'garden', 'house', 'garden', 'table'], FAR = [0, 1, .9, .76, .6, .47, 0, .07];
+const blob = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const leaf = (r, l, c) => `<path transform="rotate(${r})" d="M0 0Q${-l * .2} ${-l * .55} 0 ${-l}Q${l * .2} ${-l * .55} 0 0z" fill="${c}"/>`;
+const win = (x, y, w = 40, h = 46) => `<path d="M${x} ${y}h${w}v${h}h${-w}z" fill="${rgb(250, 249, 245)}"/><path d="M${x + 4} ${y + 4}h${w - 8}v${h - 8}h${8 - w}z" fill="url(#gl)"/><path d="M${x + w / 2} ${y + 4}v${h - 8}M${x + 4} ${y + h / 2}h${w - 8}" stroke="${rgb(250, 249, 245)}" stroke-width="3"/><path d="M${x - 3} ${y + h}h${w + 6}v5h${-w - 6}z" fill="${rgb(214, 208, 196)}"/>`;
+const SCENE = `
+<g class="r1"><path d="M0 0h800v340H0z" fill="url(#sk)"/><g fill="${rgb(250, 251, 252)}"><ellipse cx="180" cy="92" rx="92" ry="20" opacity=".8"/><ellipse cx="226" cy="76" rx="56" ry="22" opacity=".85"/><ellipse cx="140" cy="82" rx="40" ry="16" opacity=".8"/><ellipse cx="640" cy="62" rx="96" ry="16" opacity=".7"/><ellipse cx="690" cy="50" rx="50" ry="17" opacity=".75"/><ellipse cx="430" cy="140" rx="70" ry="9" opacity=".5"/></g></g>
+<g class="r2"><path d="M0 238Q90 176 190 214Q280 170 372 196Q470 214 560 204Q660 158 730 186Q770 200 800 196V400H0z" fill="${rgb(112, 134, 158)}"/></g>
+<g class="r3"><path d="M0 292Q120 232 250 270T520 262T800 250V420H0z" fill="${rgb(98, 132, 92)}"/><path d="M0 318Q160 276 330 300T800 284V420H0z" fill="${rgb(84, 120, 74)}"/></g>
+<g class="r4">${[[150, 330, 44], [196, 318, 48], [236, 340, 38], [112, 348, 34], [612, 322, 44], [656, 336, 40], [700, 322, 46], [748, 340, 40], [792, 332, 38]].map(([x, y, r]) => blob(x, y, r, rgb(62, 98, 54)) + blob(x - r * .25, y - r * .3, r * .62, rgb(88, 128, 66))).join('')}</g>
+<g class="r5"><path d="M536 158h30v60h-30z" fill="${rgb(150, 92, 74)}"/><path d="M531 152h40v9h-40z" fill="${rgb(118, 70, 58)}"/><path d="M262 262h326v142H262z" fill="${rgb(238, 234, 224)}"/><path d="M262 262h326v16H262z" fill="${rgb(150, 146, 140)}"/><path d="M244 268L304 178H556L608 268z" fill="${rgb(92, 97, 108)}"/><path d="M304 178H556l4 8H299z" fill="${rgb(130, 135, 146)}"/>
+<path d="M366 404V256l62-70 62 70V404z" fill="${rgb(247, 243, 234)}"/><path d="M350 262l78-90 78 90-10 9-68-78-68 78z" fill="${rgb(72, 77, 88)}"/><path d="M490 262h14V404h-14z" fill="${rgb(196, 191, 181)}"/>${win(292, 306)}${win(526, 306)}${win(408, 226, 40, 40)}
+<path d="M404 316h48v88h-48z" fill="${rgb(250, 249, 245)}"/><path d="M409 321h38v83h-38z" fill="${rgb(184, 44, 40)}"/><path d="M414 328h12v28h-12zM430 328h12v28h-12zM414 364h12v32h-12zM430 364h12v32h-12z" fill="${rgb(156, 32, 32)}"/><circle cx="442" cy="362" r="2.5" fill="${rgb(236, 200, 110)}"/><path d="M394 304h68l8 12h-84z" fill="${rgb(72, 77, 88)}"/><path d="M398 400h60v8h-60z" fill="${rgb(182, 180, 176)}"/></g>
+<g class="r6"><path d="M0 396Q220 380 420 396T800 390V600H0z" fill="url(#lw)"/><path d="M262 404Q420 392 600 406L650 420Q430 412 240 420z" fill="${rgb(48, 80, 38)}"/><path d="M400 406h58Q470 460 560 530L640 600H350Q440 500 400 406z" fill="${rgb(206, 202, 194)}"/><path d="M400 406h10Q440 500 372 600H350Q440 500 400 406z" fill="${rgb(172, 168, 160)}"/>
+${[[270, 396, 17], [300, 398, 15], [330, 396, 16], [360, 399, 14], [500, 398, 15], [530, 396, 17], [562, 398, 16], [590, 398, 14]].map(([x, y, r]) => blob(x, y, r, rgb(66, 108, 52)) + blob(x - 4, y - 5, r * .6, rgb(98, 144, 70))).join('')}${[[272, 390], [296, 392], [326, 388], [506, 392], [534, 388], [566, 392]].map(([x, y], i) => blob(x, y, 4, i % 2 ? rgb(238, 196, 72) : rgb(226, 120, 148)) + blob(x + 10, y + 5, 3.5, i % 2 ? rgb(226, 120, 148) : rgb(250, 246, 240))).join('')}</g>
+<g class="r7"><path d="M0 540Q400 524 800 536V600H0z" fill="url(#tb)"/><path d="M0 540Q400 524 800 536v7Q400 531 0 547z" fill="${rgb(214, 170, 120)}"/><path d="M0 566Q400 552 800 562M0 590Q400 578 800 586" fill="none" stroke="${rgb(112, 74, 44)}" stroke-width="2"/>
+<g transform="translate(118 556)">${[-64, 62, -40, 38, -18, 18, 0].map((r, i) => leaf(r, 118 + i * 9, i % 2 ? rgb(78, 134, 70) : rgb(58, 110, 58))).join('')}<path d="M-46-8H46L34 40H-34z" fill="${rgb(190, 98, 66)}"/><path d="M-50-18H50V0H-50z" fill="${rgb(208, 116, 80)}"/><path d="M22-18H50V0H46L34 40H14z" fill="${rgb(150, 72, 48)}"/></g>
+<g transform="translate(672 508)"><path d="M44-34q40-4 34 30-8 30-42 30" fill="none" stroke="${rgb(226, 225, 222)}" stroke-width="11"/><path d="M-50-56H50L43 44Q42 56 28 56H-28Q-42 56-43 44z" fill="${rgb(244, 243, 240)}"/><path d="M18-56H50L43 44Q42 56 28 56H8Q22 0 18-56z" fill="${rgb(204, 203, 200)}"/><ellipse cy="-56" rx="50" ry="10" fill="${rgb(224, 223, 220)}"/><ellipse cy="-54" rx="42" ry="7" fill="${rgb(88, 56, 38)}"/></g></g>`;
+const DEFS = `<linearGradient id="sk" x2="0" y2="1"><stop stop-color="${rgb(92, 148, 206)}"/><stop offset=".75" stop-color="${rgb(204, 224, 238)}"/></linearGradient><linearGradient id="lw" x2="0" y2="1"><stop stop-color="${rgb(122, 162, 78)}"/><stop offset="1" stop-color="${rgb(74, 116, 50)}"/></linearGradient><linearGradient id="gl" x2="1" y2="1"><stop stop-color="${rgb(150, 184, 210)}"/><stop offset="1" stop-color="${rgb(62, 82, 104)}"/></linearGradient><linearGradient id="tb" x2="0" y2="1"><stop stop-color="${rgb(184, 134, 88)}"/><stop offset="1" stop-color="${rgb(142, 96, 60)}"/></linearGradient>`;
+const FLAT = `<style>${[1, 2, 3, 4, 5, 6, 7].map((i) => `.r${i} *{fill:${rgb(i * 30, 0, 0)}!important;opacity:1!important}.r${i} [fill=none]{fill:none!important;stroke:${rgb(i * 30, 0, 0)}!important}`).join('')}</style>`;
+async function raster(style) { const im = new Image(); im.src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${style}<defs>${DEFS}</defs>${SCENE}</svg>`); await im.decode(); const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0); return g.getImageData(0, 0, W, H).data; }
+/* clean: the true picture. src: the photo as it was taken, with the fault this page mends. part: what each pixel belongs to. far: 0 near, 1 the sky. */
+let clean, src, part = new Uint8Array(N), far = new Float32Array(N), before = false, waiting = 0;
+const cv = $('#cv'), ctx = cv.getContext('2d'), out = ctx.createImageData(W, H);
+async function develop(fault = (r, g, b) => [r, g, b]) {
+  const [p, f] = await Promise.all([raster(''), raster(FLAT)]); let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647 - .5);
+  clean = new Float32Array(N * 3); src = new Uint8ClampedArray(N * 3);
+  for (let i = 0; i < N; i++) { const y = (i / W) | 0, x = i % W; let k = Math.round(f[i * 4] / 30) || 1; if (i && Math.abs(f[i * 4] / 30 - k) > .15) k = part[i - 1] || k; part[i] = k;
+    far[i] = k === 6 ? clamp(.47 - (y - 396) / 204 * .36, .1, .47) : FAR[k];
+    const grain = rnd() * (k === 4 || k === 6 ? 26 : 7), v = 1 - (((x - 400) / 400) ** 2 + ((y - 300) / 300) ** 2) * .07;
+    for (let c = 0; c < 3; c++) clean[i * 3 + c] = clamp((p[i * 4 + c] + grain) * v, 0, 255);
+    const q = fault(clean[i * 3], clean[i * 3 + 1], clean[i * 3 + 2], far[i], k); src[i * 3] = q[0]; src[i * 3 + 1] = q[1]; src[i * 3 + 2] = q[2]; } }
+/** Draws once per frame at most. The page gives `pixels(o)`, which fills o with red, green, blue, 255. */
+function render() { if (waiting) return; waiting = requestAnimationFrame(() => { waiting = 0; const o = out.data; if (before) for (let i = 0, j = 0; i < N * 3; i += 3, j += 4) { o[j] = src[i]; o[j + 1] = src[i + 1]; o[j + 2] = src[i + 2]; o[j + 3] = 255; } else pixels(o); ctx.putImageData(out, 0, 0); }); }
+/** Where on the photo a press landed, in its own 800 by 600 pixels. */
+const spot = (e) => { const b = cv.getBoundingClientRect(); return [clamp((e.clientX - b.left) / b.width * W, 0, W - 1), clamp((e.clientY - b.top) / b.height * H, 0, H - 1)]; };
+/** The mean colour of the 9 by 9 pixels around a point. */
+const colourAt = (x, y, p = src) => { const t = [0, 0, 0]; let n = 0; for (let v = -4; v <= 4; v++) for (let u = -4; u <= 4; u++) { const X = Math.round(x) + u, Y = Math.round(y) + v; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; n++; for (let c = 0; c < 3; c++) t[c] += p[(Y * W + X) * 3 + c]; } return t.map((a) => a / n); };
+/* Undo and redo for the whole edit. S is the edit, as plain data; sync() puts it into the controls. */
+let S, first, last, past = [], next = [];
+const mark = () => { const now = JSON.stringify(S); if (now === last) return; past.push(last); next = []; last = now; bar(); };
+const put = (t) => { last = t; S = JSON.parse(t); setBefore(false); sync(); render(); bar(); };
+function bar() { for (const [id, off] of [['undo', !past.length], ['redo', !next.length], ['reset', last === first]]) { const b = $('#' + id), had = document.activeElement === b; b.disabled = off; if (off && had) $('.side input, .side button')?.focus(); } }
+const undo = () => { if (past.length) { next.push(last); put(past.pop()); ui.say('Undone'); } }, redo = () => { if (next.length) { past.push(last); put(next.pop()); ui.say('Done again'); } };
+function setBefore(on) { before = on; const b = $('#before'); b.setAttribute('aria-pressed', on); document.documentElement.classList.toggle('is-before', on); }
+$('#undo').onclick = undo; $('#redo').onclick = redo; $('#before').onclick = () => { setBefore(!before); render(); ui.say(before ? 'The photo as it was' : 'With your changes'); };
+$('#reset').onclick = () => { past.push(last); next = []; put(first); ui.toast('All changes are off', { action: 'Undo', onAction: undo }); };
+$('#save').onclick = (e) => { const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast('Saved as a copy. The first photo is kept.', { kind: 'good' }); }, 700); };
+addEventListener('keydown', (e) => { if (e.target.matches('input:not([type=range]):not([type=checkbox]), textarea')) return; if (ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); redo(); } else if (ui.isKey(e, 'mod+z')) { e.preventDefault(); undo(); } });
+/** A slider that is one value of the edit. Twice on its name puts it back. */
+function slider(id, get, set, text = signed, zero = 0) { const el = $('#' + id), o = $(`#${id}-o`); el.show = () => { const v = get(); if (+el.value !== v) el.value = v; const t = text(v); if (o.textContent !== t) o.textContent = t; el.setAttribute('aria-valuetext', t); };
+  el.addEventListener('input', () => { if (before) setBefore(false); set(+el.value); el.show(); render(); }); el.addEventListener('change', mark);
+  const back = () => { set(zero); sync(); render(); mark(); }; el.closest('.sl').querySelector('label').addEventListener('dblclick', back); return el; }
+/** Drag with mouse, pen or finger. start returns false to leave the press alone. */
+function dragging(el, start, move, end) { el.addEventListener('pointerdown', (e) => { if (e.button || start(e) === false) return; e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch {} const x = e.clientX, y = e.clientY, m = (v) => move(v, v.clientX - x, v.clientY - y), u = (v) => { el.removeEventListener('pointermove', m); el.removeEventListener('pointerup', u); el.removeEventListener('pointercancel', u); end?.(v); };
+  el.addEventListener('pointermove', m); el.addEventListener('pointerup', u); el.addEventListener('pointercancel', u); }); }
+async function begin(start, fault, states = {}) { await develop(fault); if (typeof prepare === 'function') prepare(); S = structuredClone(start); first = last = JSON.stringify(S); const go = states[ui.state]; if (go) { go(); const now = JSON.stringify(S); if (now !== last) { past.push(last); last = now; } } sync(); render(); bar(); document.documentElement.dataset.ready = ''; }
+/* Eight colours on the wheel. A pixel belongs to the two nearest ones, by how near it is, and grey belongs to none. */
+const COL = [['red', 'Red', 2, rgb(206, 52, 44)], ['orange', 'Orange', 28, rgb(222, 128, 48)], ['yellow', 'Yellow', 54, rgb(222, 190, 50)], ['green', 'Green', 98, rgb(92, 152, 66)], ['aqua', 'Aqua', 176, rgb(60, 172, 160)], ['blue', 'Blue', 212, rgb(62, 126, 204)], ['purple', 'Purple', 272, rgb(130, 88, 196)], ['pink', 'Pink', 328, rgb(208, 86, 146)]];
+const WHAT = { tint: 'Tint', strength: 'Strength', light: 'Lightness' };
+const hue = new Uint16Array(N), own = new Float32Array(N), NEAR = [];
+for (let h = 0; h < 360; h++) { let i = COL.findLastIndex((c) => c[2] <= h); if (i < 0) i = 7; const j = (i + 1) % 8, gap = (COL[j][2] - COL[i][2] + 360) % 360, t = ((h - COL[i][2] + 360) % 360) / gap; NEAR.push([i, j, t]); }
+const hueOf = (r, g, b) => { const hi = Math.max(r, g, b), d = hi - Math.min(r, g, b); if (!d) return 0; const h = hi === r ? (g - b) / d : hi === g ? 2 + (b - r) / d : 4 + (r - g) / d; return Math.round(h * 60 + 360) % 360; };
+const ownOf = (r, g, b) => { const hi = Math.max(r, g, b), s = hi ? (hi - Math.min(r, g, b)) / hi : 0, t = clamp((s - .09) / .18, 0, 1); return t * t * (3 - 2 * t); };
+function wheel() { for (let i = 0; i < N; i++) { const r = src[i * 3], g = src[i * 3 + 1], b = src[i * 3 + 2]; hue[i] = hueOf(r, g, b); own[i] = ownOf(r, g, b); } }
+/** One small matrix for each of the 360 hues: turn the colour, make it stronger, make it lighter. */
+const LUT = new Float32Array(360 * 9);
+function mixer(m) { for (let h = 0; h < 360; h++) { const [i, j, t] = NEAR[h], v = (k) => m[COL[i][0]][k] * (1 - t) + m[COL[j][0]][k] * t, a = v('tint') / 100 * 1.15, s = Math.max(0, 1 + v('strength') / 100), l = 2 ** (v('light') / 100 * .95), c = Math.cos(a) * s, n = Math.sin(a) * s, R = .299, G = .587, B = .114;
+    LUT.set([R + c * (1 - R) - n * R, G - c * G - n * G, B - c * B + n * (1 - B), R - c * R + n * .143, G + c * (1 - G) + n * .14, B - c * B - n * .283, R - c * R - n * (1 - R), G - c * G + n * G, B + c * (1 - B) + n * B].map((x) => x * l), h * 9); } }
+const NONE = () => Object.fromEntries(COL.map((c) => [c[0], { tint: 0, strength: 0, light: 0 }]));
+/* Four parts of the light. Each lifts or lowers its own stretch, and the line can never fall. */
+const TONES = [['high', 'Highlights', .9, 'rgb(244, 244, 244)'], ['lights', 'Lights', .65, 'rgb(180, 180, 180)'], ['darks', 'Darks', .37, 'rgb(104, 104, 104)'], ['shadows', 'Shadows', .12, 'rgb(34, 34, 34)']], CURVE = new Float32Array(256);
+const bump = (x, m) => { const d = Math.abs(x - m) / .27; return d < 1 ? Math.cos(d * Math.PI / 2) ** 2 : 0; };
+function tones() { let hi = 0; for (let i = 0; i < 256; i++) { const x = i / 255, y = x + TONES.reduce((n, t) => n + S.tone[t[0]] / 100 * .16 * bump(x, t[2]), 0); hi = Math.max(hi, clamp(y, 0, 1.05)); CURVE[i] = i ? hi / x : 1; } }
+let mode = 'strength', at = [470, 60], seen = null, live = null; const prepare = wheel;
+const rows = () => mode === 'light' ? TONES.map((t) => [t[0], t[1], t[3]]) : COL.map((c) => [c[0], c[1], c[3]]), get = (id) => mode === 'light' ? S.tone[id] : S.mix[id][mode], set = (id, v) => { v = clamp(Math.round(v), -100, 100); if (mode === 'light') S.tone[id] = v; else S.mix[id][mode] = v; }, nameOf = (id) => rows().find((r) => r[0] === id)[1];
+/** Which sliders this spot belongs to, and how much: one, or two that share it. */
+function belongs(x, y) { const c = colourAt(x, y); if (mode === 'light') { const l = (c[0] * .299 + c[1] * .587 + c[2] * .114) / 255, w = TONES.map((t) => [t[0], bump(l, t[2])]).filter((t) => t[1] > .2).sort((a, b) => b[1] - a[1]); if (!w.length) w.push([l > .5 ? 'high' : 'shadows', 1]); return w.slice(0, 2).map((t) => [t[0], t[1] / w[0][1]]); }
+  if (ownOf(...c) < .12) return null; const [i, j, t] = NEAR[hueOf(...c)], w = [[COL[i][0], 1 - t], [COL[j][0], t]].filter((q) => q[1] > .15).sort((a, b) => b[1] - a[1]); return w.map((q) => [q[0], q[1] / w[0][1]]); }
+function list() { $('#list').innerHTML = rows().map(([id, n, c]) => `<div class="sl" data-r="${id}"><label class="ui-label" for="s-${id}"><span><i style="background:${c}"></i>${n}</span><output class="ui-num"></output></label><input class="ui-range" type="range" id="s-${id}" min="-100" max="100"></div>`).join(''); }
+$('#list').addEventListener('input', (e) => { if (before) setBefore(false); set(e.target.id.slice(2), +e.target.value); live = null; sync(); render(); }); $('#list').addEventListener('change', mark);
+$('#list').addEventListener('dblclick', (e) => { const r = e.target.closest('label')?.parentElement; if (r) { set(r.dataset.r, 0); sync(); render(); mark(); } });
+new ResizeObserver(() => { if (live) sync(); }).observe(cv);
+function sync() {
+  const who = live?.who || seen; for (const [id] of rows()) { const r = $(`[data-r="${id}"]`), v = get(id), el = $('input', r); if (+el.value !== v) el.value = v; el.setAttribute('aria-valuetext', signed(v)); $('output', r).textContent = signed(v); r.classList.toggle('is-on', !!who?.some((w) => w[0] === id)); r.classList.toggle('is-zero', !v); }
+  const ring = $('#ring'), tag = $('#tag'); ring.hidden = tag.hidden = !live; if (!live) return; ring.style.left = at[0] / W * 100 + '%'; ring.style.top = at[1] / H * 100 + '%';
+  tag.innerHTML = live.who ? live.who.map(([id], i) => i ? `<small>${nameOf(id)} ${signed(get(id))}</small>` : `${nameOf(id)} ${signed(get(id))}`).join('') : 'No colour here<small>Grey and white have none. Change Light instead.</small>';
+  const b = cv.getBoundingClientRect(), x = at[0] / W * b.width, y = at[1] / H * b.height, w = tag.offsetWidth, h = tag.offsetHeight; tag.style.left = (x + 34 + w > b.width ? Math.max(4, x - w - 34) : x + 34) + 'px'; tag.style.top = clamp(y - h / 2 - (live.touch ? 34 : 0), 4, b.height - h - 4) + 'px';
+}
+function pixels(o) { tones(); mixer(S.mix); for (let i = 0, q = 0, j = 0; i < N; i++, q += 3, j += 4) { const r = src[q], g = src[q + 1], b = src[q + 2], w = own[i], k = hue[i] * 9, l = CURVE[(r * .299 + g * .587 + b * .114) | 0]; o[j] = l * (r + w * (r * LUT[k] + g * LUT[k + 1] + b * LUT[k + 2] - r)); o[j + 1] = l * (g + w * (r * LUT[k + 3] + g * LUT[k + 4] + b * LUT[k + 5] - g)); o[j + 2] = l * (b + w * (r * LUT[k + 6] + g * LUT[k + 7] + b * LUT[k + 8] - b)); o[j + 3] = 255; } }
+const press = (touch) => { live = { who: belongs(...at), touch }; if (live.who) live.from = live.who.map(([id]) => get(id)); }, pull = (v) => live.who.forEach(([id, share], i) => set(id, live.from[i] + v * share));
+const setMode = (m) => { mode = m; $$('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === m)); list(); }; list();
+$('#mode').addEventListener('ui:change', (e) => { live = null; seen = null; setMode(e.detail.value); sync(); });
+$('#all').onclick = (e) => { const on = $('#list').classList.toggle('is-all'); e.currentTarget.setAttribute('aria-expanded', on); e.currentTarget.textContent = on ? 'Only the changed ones' : 'All sliders'; };
+let gone; dragging(cv, (e) => { clearTimeout(gone); at = spot(e); if (before) { setBefore(false); render(); } press(e.pointerType === 'touch'); sync(); cv.focus({ preventScroll: true }); if (!live.who) ui.say('Grey has no colour to change'); }, (e, dx, dy) => { if (!live?.who || Math.abs(dy) < 3 && !live.moved) return; live.moved = true; pull(-dy * .7); sync(); render(); }, () => { mark(); gone = setTimeout(() => { live = null; sync(); }, live?.who ? 1200 : 3000); });
+cv.addEventListener('pointermove', (e) => { if (e.buttons || e.pointerType === 'touch') return; seen = belongs(...spot(e)); if (live && !live.frozen) return; $$('#list .sl').forEach((r) => r.classList.toggle('is-on', !!(live?.who || seen)?.some((w) => w[0] === r.dataset.r))); }); cv.addEventListener('pointerleave', () => { seen = null; sync(); });
+cv.tabIndex = 0; cv.addEventListener('focus', () => { if (cv.matches(':focus-visible') && !live) { press(); sync(); } }); cv.addEventListener('blur', () => { live = null; sync(); });
+cv.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], n = { '+': 5, '=': 5, '-': -5, '−': -5 }[e.key]; if (e.metaKey || e.ctrlKey || (!d && !n)) return; e.preventDefault(); clearTimeout(gone); if (before) { setBefore(false); render(); } if (d) { const k = e.shiftKey ? 40 : 8; at = [clamp(at[0] + d[0] * k, 0, W - 1), clamp(at[1] + d[1] * k, 0, H - 1)]; press(); sync(); if (live.who) ui.say(live.who.map((w) => nameOf(w[0])).join(' and ')); } else { press(); if (!live.who) return sync(); pull(n); sync(); render(); mark(); ui.say(live.who.map((w) => `${nameOf(w[0])} ${signed(get(w[0]))}`).join(', ')); } });
+const hold = (x, y, v, m) => { if (m) setMode(m); at = [x, y]; press(); if (live.who && v) pull(v); };
+begin({ tone: Object.fromEntries(TONES.map((t) => [t[0], 0])), mix: NONE() }, (r, g, b) => { const y = r * .3 + g * .59 + b * .11; return [y + (r - y) * .72, y + (g - y) * .72, y + (b - y) * .72]; }, { default: () => hold(470, 60, 85), light: () => hold(330, 220, 90, 'light'), tint: () => hold(620, 470, -80, 'tint'), 'no-colour': () => hold(680, 500, 0), 'no-changes': () => {} });
+</script>
+</body>
+</html>

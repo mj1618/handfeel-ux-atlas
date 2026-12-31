@@ -3,7 +3,7 @@
 
 Drag any panel by its name; shaded places show where it will dock, stack as a tab or float.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Expert tools used all day with many panels: editors, trading, monitoring, dispatch, support with several systems.
@@ -83,7 +83,6 @@ One panel fills the screen, with all panels in a row at the bottom. "Keep on top
 - foldable: Main panel on one half, tabs of the others on the other half.
 - terminal: Panes that move with a prefix key and an arrow.
 - kiosk: Fixed layout set by the owner. Visitors move nothing.
-- Equivalent to [Add-on side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/extension-and-add-on-panels/side-panel.md) in Extensions and add-ons inside another app: An outside tool in a panel beside your work. It follows the record you open.
 
 ## Also consider
 
@@ -93,3 +92,4 @@ One panel fills the screen, with all panels in a row at the bottom. "Keep on top
 - [App window (title bar, resize, snap)](https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels/app-window.md): A frame with a title bar: move it, pull its edges, snap it to half the screen, collect tabs.
 - Alternative to [Split view (two tabs side by side)](https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels/split-tabs.md): Drag a tab to the side, or press Split, and two open items stand next to each other.
 - Alternative to [Open in its own window (pop-out)](https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels/pop-out-window.md): Press Pop out and one part of the page moves to its own window, for example on a second screen.
+- Alternative to [Linked panels by colour](https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels/panels-that-follow-each-other.md): Give panels the same colour and they show the same customer. Pick another in one, the others follow.

@@ -3,7 +3,7 @@
 
 All outside files in a list beside the page: missing first, then changed, with Update beside each.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Layout, presentation, video and spreadsheet tools whose projects use files from elsewhere.
@@ -77,3 +77,4 @@ The pages stand on top, the list under them. Details open under the chosen row. 
 - [Media clean-up list](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages/media-clean-up-list.md) in Media library pages: Not all files, only what is wrong with them, and each row has its fix in it.
 - [Replace a file, keep its link](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-files/replace-file-keep-link.md) in Duplicate and replaced files: On the file’s page: old beside new, what stays, one press. Old versions can come back.
 - Alternative to [Find missing files in one folder](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files/find-missing-files.md): When you open a project, show one folder and all missing files are looked for there.
+- Alternative to [Remove what nothing uses from a file (purge)](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files/remove-what-nothing-uses.md): Lists pictures, layers, styles, colours and parts that nothing uses, and how much smaller the file gets.

@@ -3,7 +3,7 @@
 
 Three to five main points in a tinted box above the text, each with a link to its part.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long guides, reports, policies and help pages that people open to get one answer
@@ -77,3 +77,4 @@ Full width with 16 px inside. Pairs stand under each other: label, then value.
 - [Plain summary beside legal text](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/plain-summary-beside-legal-text.md) in Legal and policy pages: Each section has a short everyday summary next to the exact words.
 - [Article with sticky table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.
 - Alternative to [Eyebrow and lead paragraph](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text/eyebrow-and-lead-paragraph.md) in Names, IDs and terms in text: A few words above the title say what it is; a larger first paragraph gives the answer.
+- Alternative to [Applies to these places](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/applies-to-these-places.md): A line above the text names the places it is about, with links to the versions for other places.

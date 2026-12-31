@@ -3,7 +3,7 @@
 
 Tick kind, features and a price range. What fits in stock shows beside it, and can be offered.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Used cars, homes, furniture, machines: things that come and go, and a customer who waits for the right one.
@@ -74,3 +74,4 @@ The form first, what fits below it.
 - [Price and stock watch list](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages/price-and-stock-watch-list.md) in Saved items and wish list pages: Shows what each thing cost when saved and costs now, and tells you at your price.
 - [Lead details](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/lead-details.md) in Customer profiles and duplicates: One new enquiry: what they asked for, how far you are, and a button to make them a customer.
 - Alternative to [Old leads that fit new stock](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals/new-stock-for-old-leads.md): Something came in or got cheaper: see who once asked for it and went away, why it fits now, and the ready email.
+- Alternative to [Samples sent and what they said](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals/samples-sent-and-answers.md): Every sample has a day to call, set when it arrives, and ends with an answer.

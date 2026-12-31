@@ -4,7 +4,7 @@
 Decide whether to take a case on, then keep its facts and next date in view until it is decided.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-13 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: case management, matter management, case record, case file, benefit case file, welfare case, caseworker page, case summary, matter list, case list, docket, caseload, legal intake questionnaire, case evaluation form, client intake, free consultation form, free case review, conflict check, similar cases, similar alerts, related cases, linked by shared facts, common observables, case matching, caseload dashboard, case dashboard, workload by worker, team caseload, reassign cases, supervisor view, new matter opening, file opening, open a matter, conflict search, engagement letter, case actions, case actions menu, next step, next actions, status transitions, workflow actions, beneficiary case file, needs assessment, support plan, care plan with goals, outcome tracking, distance travelled, service user record, social work case file, case chronology, case timeline builder, storyline of evidence, fact list, facts with sources, court e-filing, e-filing, file to court, filing under seal, proposed order, HR case, employee relations case, grievance case, workplace investigation, confidential case, restricted case, who viewed this case.
+18 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: case management, matter management, case record, case file, benefit case file, welfare case, caseworker page, case summary, matter list, case list, docket, caseload, legal intake questionnaire, case evaluation form, client intake, free consultation form, free case review, conflict check, similar cases, similar alerts, related cases, linked by shared facts, common observables, case matching, caseload dashboard, case dashboard, workload by worker, team caseload, reassign cases, supervisor view, new matter opening, file opening, open a matter, conflict search, engagement letter, case actions, case actions menu, next step, next actions, status transitions, workflow actions, beneficiary case file, needs assessment, support plan, care plan with goals, outcome tracking, distance travelled, service user record, social work case file, case chronology, case timeline builder, storyline of evidence, fact list, facts with sources, court e-filing, e-filing, file to court, filing under seal, proposed order, HR case, employee relations case, grievance case, workplace investigation, confidential case, restricted case, who viewed this case, docket sheet, docket entries, court docket, register of actions, court register, written warning, disciplinary record, final warning, warning letter, court deadline calculator, rules-based calendar, rules-based calendaring, limitation dates, docketing, party relationship map, party and role list, parties and contacts, cast of characters, litigants, case bundle, grouped matters, matter group, lead case, consolidated cases, mass claim.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -22,6 +22,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a case turns on what happened when, and on who can prove it: **Case chronology with sources** (`facts-in-date-order`). Each fact has its date, its page and what the other side says, so gaps are plain.
 - If papers have to reach a court by a last day: **File papers with a court** (`file-with-the-court`). It checks kinds, seals and fee before sending, then shows the stamp or what to repair.
 - If a complaint is about somebody on your own staff: **Private staff case (HR case)** (`private-staff-case`). Only named people can open it, each look is written down, and the title gives nothing away.
+- If everything filed at the court has to be found by its number: **Court docket: numbered list of filings** (`numbered-court-register`). Each paper keeps its number, and one press shows what it answers and what answered it.
+- If somebody on your staff gets a written warning: **Written warning with an end date** (`warning-with-an-end-date`). The day it stops counting, the next step and the last day to appeal stand on one page.
+- If one day in court decides five other dates: **Court deadline calculator** (`all-dates-from-one-day`). It counts them all with the rule beside each, and shows old and new when the day moves.
+- If many people take part and nobody may call the wrong one: **Who is who in a case** (`who-is-who-in-the-case`). Three sides, and a lock on everybody you may only reach through a lawyer.
+- If several clients have the same trouble with the same company: **Several cases as one group** (`several-cases-as-one-group`). One note and one date go into all of them, and each case stays its own.
 
 ## Compare
 
@@ -39,7 +44,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Client file with needs, plan and outcomes | Is the help working? | Support worker, the person | Start, now and goal | One person | Scores set without the person |
 | Cases that share the same facts | Is it linked to others? | Caseworker, investigator | Number of equal facts | One against all | Chance taken for a link |
 | Case chronology with sources | What happened, and who says so? | Lawyer, investigator | Date, then the fact | One | Opinions written as facts |
+| Court deadline calculator | When is everything due? | Lawyer, assistant | Dates in order | One | A rule that is out of date |
+| Who is who in a case | Who is this, may I call? | Everybody in the case | Our side, theirs, neither | One | Calling somebody with a lawyer |
 | File papers with a court | Has the court got it? | Lawyer, assistant, people alone | Papers, then what is missing | One | A sealed paper sent open |
+| Written warning with an end date | Does the warning still count? | Manager, HR, the person | The last day it counts | One, few readers | Kept after its end |
+| Several cases as one group | What do these cases share? | Lawyer, team leader | The cases, then shared dates | 2 to about 30 | A note in the wrong case |
+| Court docket: numbered list of filings | What was filed, and what answered? | Lawyer, assistant, court office | Number, then the paper | One | A sealed name shown |
 
 ## Options
 
@@ -103,10 +113,35 @@ Other cases with the same address, number or name, each showing which facts matc
 One fact per row: its date, the page that proves it, and whether the other side agrees. Best for: Lawyers, investigators, insurers and complaint teams who must prove what happened. Avoid when: You only need to see what your own office did: use the case timeline.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/facts-in-date-order.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/facts-in-date-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/facts-in-date-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/facts-in-date-order.html)
 
-### 13. File papers with a court (`file-with-the-court`)
+### 13. Court deadline calculator (`all-dates-from-one-day`)
+
+Set the day something happened; every date that follows is counted, each with its rule. Best for: Lawyers, patent offices, tenders; every plan counted from one day. Avoid when: Dates have nothing to do with each other: use the list by next date.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/all-dates-from-one-day.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/all-dates-from-one-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/all-dates-from-one-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/all-dates-from-one-day.html)
+
+### 14. Who is who in a case (`who-is-who-in-the-case`)
+
+Our side, their side and neither, as a list or a map, with a lock on whom you may not call. Best for: Lawyers, investigators, social work, insurance claims. Avoid when: Only two or three people take part: name them on the case page.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/who-is-who-in-the-case.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/who-is-who-in-the-case.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/who-is-who-in-the-case-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/who-is-who-in-the-case.html)
+
+### 15. File papers with a court (`file-with-the-court`)
 
 Choose court and case, say what each paper is, open or sealed, pay, and get the stamp. Best for: Law firms, court portals and people who file for themselves. Avoid when: Papers go to an office that only needs an email or an upload.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/file-with-the-court.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/file-with-the-court.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/file-with-the-court-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/file-with-the-court.html)
+
+### 16. Written warning with an end date (`warning-with-an-end-date`)
+
+What happened, what has to change, and the day the warning stops counting. Best for: Firms with their own staff; also schools, clubs and housing. Avoid when: You are still finding out what happened: use the private staff case.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/warning-with-an-end-date.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/warning-with-an-end-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/warning-with-an-end-date-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/warning-with-an-end-date.html)
+
+### 17. Several cases as one group (`several-cases-as-one-group`)
+
+Cases with the same cause under one name, with their dates and notes together. Best for: Tenants of one house, workers of one firm, buyers of one bad product. Avoid when: You only want to know which cases share a fact: use cases that share facts.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/several-cases-as-one-group.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/several-cases-as-one-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/several-cases-as-one-group-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/several-cases-as-one-group.html)
+
+### 18. Court docket: numbered list of filings (`numbered-court-register`)
+
+Every paper has its number for good, and shows what it answers and what answered it. Best for: Law firms, legal departments, courts and tribunals. Avoid when: You prove what happened day by day: use the chronology with sources.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/numbered-court-register.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/numbered-court-register.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/numbered-court-register-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/numbered-court-register.html)
 
 ## Pitfalls
 
@@ -132,9 +167,15 @@ Choose court and case, say what each paper is, open or sealed, pay, and get the 
 - A court sends a paper back and only an email says why. Put the reason and the last day at that paper.
 - A subject line such as “Harassment, R. Dalton” in a list or an email. Use the case number only.
 - Letting the manager named in a complaint read it because managers see everything in their team.
+- Giving a paper a new number when another is withdrawn. The number is quoted elsewhere, so it stays.
+- A warning without a last day. It hangs over the person for years and nobody knows whether it counts.
+- Moving saved dates without asking when the start day changes. Show old and new, then let somebody press.
+- Moving a date that a judge has set. It stays where it is until the judge changes it.
+- A phone number beside a person who has a lawyer. Show the lawyer’s number instead.
+- Writing one note into all cases of a group without naming the cases. Say where it goes before it is saved.
 
 ## Often used with it
 
-[Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [List pages (index pages)](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md), [Contracts](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md), [Closed, full or not eligible](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Need help blocks and help menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md), [Live values in documents](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-values-in-documents.md), [Grant applications and tracking](https://mj1618.github.io/handfeel-ux-atlas/index/types/grants.md), [Loan and insurance claim decisions](https://mj1618.github.io/handfeel-ux-atlas/index/types/loan-and-claim-decisions.md), [Writing to politicians and public offices](https://mj1618.github.io/handfeel-ux-atlas/index/types/write-to-public-officials.md)
+[Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [List pages (index pages)](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md), [Contracts](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md), [Closed, full or not eligible](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Appeal a decision or answer a claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/appeals-and-court-claims.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Need help blocks and help menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md), [Live values in documents](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-values-in-documents.md), [Grant applications and tracking](https://mj1618.github.io/handfeel-ux-atlas/index/types/grants.md), [Loan and insurance claim decisions](https://mj1618.github.io/handfeel-ux-atlas/index/types/loan-and-claim-decisions.md), [Writing to politicians and public offices](https://mj1618.github.io/handfeel-ux-atlas/index/types/write-to-public-officials.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=case-files. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.json

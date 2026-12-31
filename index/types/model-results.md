@@ -4,7 +4,7 @@
 Give a trained model an input, see what it found or guessed, and see what led to it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: model demo, machine learning demo, object detection view, bounding boxes, named entity recognition, NER, highlighted text output, sentiment analysis view, emotion analysis view, what-if tool, prediction explorer, feature importance, key influencers, key drivers, driver chart, explainable AI, SHAP plot.
+10 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: model demo, machine learning demo, object detection view, bounding boxes, named entity recognition, NER, highlighted text output, sentiment analysis view, emotion analysis view, what-if tool, prediction explorer, feature importance, key influencers, key drivers, driver chart, explainable AI, SHAP plot, waterfall chart, force plot, partial dependence plot, reason codes, why this prediction, local explanation, Shapley values.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If managers ask what makes something more or less likely: **Key influencers** (`key-influencers`). “2.2 times more likely when delivery takes over 7 days” needs no training to read
 - If you need to check or explain which inputs a model relies on: **Feature importance bars** (`feature-importance-bars`). One ranked list, and each row opens to show the direction
 - If analysts look for odd cases and for effects that go both ways: **Beeswarm plot** (`beeswarm-plot`). It keeps every case as a dot where a bar keeps only the average
+- If somebody asks why this one case got this number: **Waterfall: why this one result** (`steps-to-one-prediction`). It starts at the average and adds fact by fact until it reaches the number, so the sum can be checked
 
 ## Compare
 
@@ -31,6 +32,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Sentiment over time | A call or a chat | A line that falls or climbs | Jump to the sentence | Everybody | Mood taken as fact |
 | Live camera detection | The camera | Small marks on real things | Press one, correct it | Everybody | Shaking marks, bad light |
 | Feature importance bars | The whole model | The longest bar | Open a row, choose a group | People who know the model | Says nothing about direction |
+| Waterfall: why this one result | One case | Steps from average to result | Open a step, choose another case | Most, with one sentence | Read as cause, not as weight |
 | Beeswarm plot | Many single cases | A cloud of dots | Follow one case | Analysts | Needs an explanation |
 
 ## Options
@@ -75,7 +77,12 @@ Small marks follow things in the camera. Press one: the picture stops and says w
 One bar per input, longest first: how much each one moves the prediction. Best for: Checking a model before it is used, and explaining to others what it relies on. Avoid when: The question is about one case. Then show that case.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results/feature-importance-bars.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/model-results/previews/feature-importance-bars.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/model-results/previews/feature-importance-bars-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/model-results/feature-importance-bars.html)
 
-### 9. Beeswarm plot (`beeswarm-plot`)
+### 9. Waterfall: why this one result (`steps-to-one-prediction`)
+
+Starts at the average and goes up or down with each fact, until it lands on the result for this one case. Best for: Answering “why 38%?” for one order, loan or patient, to the person who has to act on it. Avoid when: The question is what matters in general. Take the importance bars or the key drivers.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results/steps-to-one-prediction.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/model-results/previews/steps-to-one-prediction.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/model-results/previews/steps-to-one-prediction-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/model-results/steps-to-one-prediction.html)
+
+### 10. Beeswarm plot (`beeswarm-plot`)
 
 Every case is a dot in every row: right makes the result more likely, left less. Best for: Analysts who look for outliers, groups and effects that go both ways. Avoid when: The readers have never seen one and nobody is there to explain it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results/beeswarm-plot.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/model-results/previews/beeswarm-plot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/model-results/previews/beeswarm-plot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/model-results/beeswarm-plot.html)

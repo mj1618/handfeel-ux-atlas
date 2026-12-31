@@ -83,6 +83,6 @@ The same, with the band across the whole width. The finished picture stands high
 
 ## Also consider
 
-- [Panoramas and street view](https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view.md): Let someone look around a place on the screen before they go there.
+- [Panoramas and street view](https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view.md): Let someone look around a place on the screen before they go there, or build such a tour.
 - [Zoom buttons and dial](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls/zoom-buttons-and-dial.md): Press .5, 1 or 3 to jump closer. Drag over them and a dial sets it exactly.
 - [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md): Take a photo that has to come out in a set way: right for a passport, or in the same pose as last time.

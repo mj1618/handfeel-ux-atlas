@@ -3,7 +3,7 @@
 
 Set length, climb and needs. The trails that fit stay in the list and on the map.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A region, park or app with dozens to thousands of trails.

@@ -3,7 +3,7 @@
 
 Tick an item, say void or comp and why. A manager types a code or approves on their phone.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every place where the kitchen starts before the guest pays.

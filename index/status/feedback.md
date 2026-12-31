@@ -182,10 +182,10 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Unverified app warning `unverified-app-warning` | component | 20 | built | `browser-warning-pages` | 1 of 3 | Stops a program from an unknown maker before its first start, with a deliberate way on |
 | Private feedback to the platform `private-feedback-to-platform` | component | 19 | built | `review-management` | 1 of 2 | After a stay or job, tell only the company what felt wrong; the other person never sees it |
 | Error shake `rejected-shake` | element | 19 | built | `press-feedback` | 1 of 4 | A field or key pad shakes when the answer is wrong |
-| Risky download warning `risky-download-warning` | component | 18 | mapped |  | 0 of 3 | Holds a file that may do harm: delete it, scan it or keep it all the same |
+| Risky download warning `risky-download-warning` | component | 18 | built | `browser-warning-pages` | 1 of 3 | Holds a file that may do harm: delete it, scan it or keep it all the same |
 | Send a test message `test-notification` | component | 18 | built | `notification-preferences` | 1 of 4 | Checks that alerts really arrive |
 | Download countdown `download-wait` | component | 17 | mapped |  | 0 of 2 | Waits some seconds before a file starts |
-| League result `league-move` | screen | 17 | mapped |  | 0 of 2 | Shows your new place after a round |
+| League result `league-move` | screen | 17 | built | `badges-and-streaks` | 1 of 2 | Shows your new place after a round |
 | Waking up page `cold-start` | page | 16 | mapped |  | 0 of 2 | The app was asleep and is starting |
 | Lives `hearts-lives` | element | 16 | mapped |  | 0 of 3 | How many mistakes are left before stopping |
 | Reward reveal `reward-reveal` (for show) | component | 16 | mapped |  | 0 of 11 | Tap, scratch or hold to find out what you got |

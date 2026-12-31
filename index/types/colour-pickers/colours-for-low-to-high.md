@@ -90,4 +90,4 @@ The heat map comes first, with the days across and the hours down, then the scal
 - [Swatch palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/preset-swatches.md): A small grid of ready colours. Press one and it is chosen.
 - [Ready-made colour themes](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/ready-made-themes.md): Choose a finished set of four matching colours, then change one if you like.
 - [Choropleth map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/areas-by-value.md) in Maps and locations: Districts are shaded by a figure, and a ranking beside the map says the same.
-- [Radar, Sankey, Venn, diverging and state charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md): See a profile, a flow, an overlap, a gap to plan or the times something was down, at a glance.
+- [Radar, Sankey, Venn, diverging, state and process charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md): See a profile, a flow, an overlap, a gap to plan or the times something was down, at a glance.

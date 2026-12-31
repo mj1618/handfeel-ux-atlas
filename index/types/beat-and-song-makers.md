@@ -4,7 +4,7 @@
 Build a song from tracks, notes and ready sounds, and hear it while you change it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: digital audio workstation, DAW, music maker, beat maker, drum machine, tracks area, song view, multi-track recorder, note editor, MIDI editor, note grid, velocity editor, sound browser, clip launcher, session view, event list, beat detection, warp markers, flex time, Quantise control, quantize audio, fix timing of a recording, time stretching.
+9 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: digital audio workstation, DAW, music maker, beat maker, drum machine, tracks area, song view, multi-track recorder, note editor, MIDI editor, note grid, velocity editor, sound browser, clip launcher, session view, event list, beat detection, warp markers, flex time, Quantise control, quantize audio, fix timing of a recording, time stretching, chord picker, chord track, chord strips, chord progression builder, chord suggestions, chords in key, arrangement markers, song sections, song structure, song parts, arranger track, verse chorus bridge.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the order of the parts is not known yet, or changes while playing live: **Loop launcher** (`loop-launch-grid`). Any part starts in time with the others, in any order.
 - If many notes were played in, and a few are slightly wrong: **List of notes with exact values** (`note-event-list`). Exact numbers, and the odd ones can be listed alone.
 - If a recording was played well but not quite in time: **Pull recorded beats into time** (`pull-beats-into-time`). The hits are found for you, and each one is pulled to the beat. Not tested yet.
+- If whole parts should change places, or come twice: **Verse and chorus blocks** (`verse-and-chorus-blocks`). All tracks go with the part, and the first order stays. Not tested yet.
+- If the song needs chords and nobody knows music theory: **Chord track with chords that fit** (`chord-track`). Only chords that fit are offered, and the other tracks follow. Not tested yet.
 
 ## Compare
 
@@ -25,8 +27,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Arrangement view with tracks | Whole song on a line | Move and stretch parts | Finishing a song | Some | Fair, one track high | High |
 | Piano roll with strength bars | Notes by pitch and time | Draw a note | Tunes, chords, bass | Some | Fair, needs scrolling | High |
 | Sound browser that plays in your song | A list of sounds | Hear, then add | Starting from ready sounds | None | Very good | Medium |
+| Verse and chorus blocks | Named parts above all tracks | Drag a whole part | Trying another order | Little | Good, buttons at the foot | Medium to high |
 | Loop launcher | Parts by sound | Start a part | Trying orders, playing live | Little | Good | Medium to high |
 | Pull recorded beats into time | Wave with a pin per beat | Pull a pin | Putting a recording in time | Some | Fair, pins are close | High: sound is stretched |
+| Chord track with chords that fit | Chords on a line | Pick a chord that fits | Harmony without theory | None | Good, four chords in sight | High: tracks must follow |
 | List of notes with exact values | Notes as rows | Type a number | Exact repair | Knows the terms | Good | Low |
 
 ## Options
@@ -51,17 +55,27 @@ Notes as bars: higher is higher, longer is longer. Bars below show how hard each
 Go down a list of loops and hear each one in the key and speed of your song. Add what fits. Best for: Making music from ready loops, sound effects for film, and any large collection of sounds. Avoid when: Fewer than about ten sounds: a plain list does.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers/loop-and-sample-browser.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/beat-and-song-makers/previews/loop-and-sample-browser.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/beat-and-song-makers/previews/loop-and-sample-browser-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/beat-and-song-makers/loop-and-sample-browser.html)
 
-### 5. Loop launcher (`loop-launch-grid`)
+### 5. Verse and chorus blocks (`verse-and-chorus-blocks`)
+
+A lane above the tracks names the parts of the song. Drag the chorus and every track goes with it. Best for: Finding the best order when the parts are there. Avoid when: Only one track is to be moved: that is the arrangement view.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers/verse-and-chorus-blocks.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/beat-and-song-makers/previews/verse-and-chorus-blocks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/beat-and-song-makers/previews/verse-and-chorus-blocks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/beat-and-song-makers/verse-and-chorus-blocks.html)
+
+### 6. Loop launcher (`loop-launch-grid`)
 
 Loops in a grid. Press one and it joins in on the next bar; press a row to start a whole part. Best for: Trying out orders before the song is fixed, playing live, and workshops with children. Avoid when: A finished order that only has to be polished.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers/loop-launch-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/beat-and-song-makers/previews/loop-launch-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/beat-and-song-makers/previews/loop-launch-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/beat-and-song-makers/loop-launch-grid.html)
 
-### 6. Pull recorded beats into time (`pull-beats-into-time`)
+### 7. Pull recorded beats into time (`pull-beats-into-time`)
 
 Pins mark the beats found in a recording. Pull one, or all, onto the lines of the bar. Best for: Guitar, drums or singing recorded without a click, or slightly early and late. Avoid when: The notes are MIDI: move those directly. Or a new take is quicker than ten repairs.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers/pull-beats-into-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/beat-and-song-makers/previews/pull-beats-into-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/beat-and-song-makers/previews/pull-beats-into-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/beat-and-song-makers/pull-beats-into-time.html)
 
-### 7. List of notes with exact values (`note-event-list`)
+### 8. Chord track with chords that fit (`chord-track`)
+
+Lay chords on a line above the song and pick from those that fit. Bass, chords and tune follow. Best for: People who hear what they want but do not know which notes make it. Avoid when: Music with no chords, or a player who wants each note by hand.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers/chord-track.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/beat-and-song-makers/previews/chord-track.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/beat-and-song-makers/previews/chord-track-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/beat-and-song-makers/chord-track.html)
+
+### 9. List of notes with exact values (`note-event-list`)
 
 Every note as a row: start, note, length, strength. Type the value, or list only the odd ones. Best for: Repairing a recording, exact timing, and people who work by keyboard or with a screen reader. Avoid when: Writing a tune from nothing, or judging its shape.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers/note-event-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/beat-and-song-makers/previews/note-event-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/beat-and-song-makers/previews/note-event-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/beat-and-song-makers/note-event-list.html)
@@ -80,6 +94,7 @@ Every note as a row: start, note, length, strength. Type the value, or list only
 - Drag as the only way. Arrow keys and typed values do the same.
 - Strength bars that change by a hair at a press. Allow painting across many.
 - Mute and solo that look the same when they are on.
+- A chord change that also moves the drums, or a track nobody asked to change.
 
 ## Often used with it
 

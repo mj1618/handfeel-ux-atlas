@@ -3,7 +3,7 @@
 
 One bar for the family’s data, one row per person with what they used and a limit you can set.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/utility-and-phone-bills.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/utility-and-phone-bills.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Family and small team phone plans with one shared amount

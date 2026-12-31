@@ -354,13 +354,13 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Quarantined mail review `quarantined-mail` | page | 19 | built | `mail-rules` | 1 of 3 | Look at held mails and let through or delete |
 | Screen capture block `screen-capture-block` | component | 19 | built | `visibility-settings` | 1 of 3 | Stops screenshots, recordings and assistants from reading the screen, says so, and can pause for a while |
 | Startup apps `startup-apps` | page | 19 | built | `device-check-ups` | 2 of 2 | What opens by itself |
-| Plan that moves up by itself `auto-plan-upgrade` | component | 18 | mapped |  | 0 of 3 | Says that the plan goes up when a count passes its limit, with the new price and from when |
+| Plan that moves up by itself `auto-plan-upgrade` | component | 18 | built | `usage-limits` | 1 of 3 | Says that the plan goes up when a count passes its limit, with the new price and from when |
 | Game controller settings `controller-settings` | page | 18 | mapped |  | 0 of 1 | Test buttons and sticks, and set dead zones |
 | Transfer a domain name `domain-transfer` | flow | 18 | mapped |  | 0 of 3 | Move a web address to another provider: unlock, code, approve, wait |
 | Legal hold `legal-hold` | page | 18 | mapped |  | 0 of 2 | Stop deletion for a case, for chosen people and kinds |
 | Language packs `offline-language-packs` | page | 18 | mapped |  | 0 of 3 | Load languages, voices or dictionaries for use without a net, with size and removal |
-| Pause billing for all customers `pause-billing-for-all-members` | flow | 18 | mapped |  | 0 of 3 | A seller stops charging every subscriber for a while and says why and until when |
-| Payment routing rules `payment-routing` | page | 18 | mapped |  | 0 of 2 | Which provider takes a payment, and which is next if it fails |
+| Pause billing for all customers `pause-billing-for-all-members` | flow | 18 | built | `price-setup` | 1 of 3 | A seller stops charging every subscriber for a while and says why and until when |
+| Payment routing rules `payment-routing` | page | 18 | built | `checkout-and-return-rules` | 1 of 2 | Which provider takes a payment, and which is next if it fails |
 | Privacy impact assessment `privacy-assessment` | flow | 18 | mapped |  | 0 of 2 | Questions, risks and measures before a new use of data |
 | Private browsing `private-browsing` | screen | 18 | mapped |  | 0 of 0 | Browse without leaving a history on this device |
 | Rules check-up `rule-check-up` | screen | 18 | mapped |  | 0 of 4 | Finds rules that never fire, hide behind another or contradict each other |

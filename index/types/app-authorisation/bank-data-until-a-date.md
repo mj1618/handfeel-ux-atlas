@@ -3,7 +3,7 @@
 
 Names the data and an end date, sends you to your bank to agree, and asks before it ends.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accounting, budgeting, lending and tax products that read bank accounts.
@@ -89,3 +89,4 @@ The same card at full width. When the bank’s app is installed it opens instead
 - [Consent screen: one yes, rights in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/one-yes-with-plain-rights.md): One page says who asks, what it can and cannot do, then Allow or Cancel.
 - [OAuth connection](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/let-them-do-it.md) in Connecting and verifying domains, banks and email: Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
 - [Connected apps list](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/connected-apps-list.md) in Apps and people with access: Every app that can use my account: what it sees and changes, its last use, and Remove access.
+- Alternative to [Let one office fetch proof from another](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/fetch-proof-from-another-office.md): You see the real document at the office that holds it, then hand it over once or leave it out.

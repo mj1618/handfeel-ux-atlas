@@ -3,7 +3,7 @@
 
 A list of what the AI does by itself, with the next run, the last result and a switch.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Morning summaries, weekly checks, and drafts whenever an email, order or review comes in.
@@ -87,3 +87,4 @@ The list fills the screen; a task opens as a page with Back. The form is one col
 - [Vertical step builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/steps-downwards.md) in Automation builders: Steps in one line from top to bottom; press a plus to add one, press a step to change it.
 - [Automation list with status](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/automation-list.md) in Automation overviews and runs: One row per automation: last result, next run and an on switch, broken ones on top.
 - [Repeat menu with a custom rule](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/common-then-custom.md) in Repeat and weekday pickers: Pick a common repeat made from the date, such as every Tuesday, or open Custom.
+- Alternative to [Batch jobs: one prompt, a whole file](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/thousands-of-requests-for-later.md): Upload a file, one request per row, at half the price. Results come back as a file within a day.

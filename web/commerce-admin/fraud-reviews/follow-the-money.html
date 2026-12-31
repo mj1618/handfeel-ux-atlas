@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money laundering alert with money flow</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p, h1, h2, h3, ul { margin: 0; } ul { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: none; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; } .two > * { min-width: 0; }
+.flow { position: relative; display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr) minmax(0, 170px) minmax(0, 1fr) minmax(0, 210px); align-items: center; } .flow svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.flow path { fill: none; stroke: color-mix(in oklab, var(--warn) 62%, var(--surface)); } .flow path.ok { stroke: color-mix(in oklab, var(--text) 16%, var(--surface)); } .flow path.on { stroke: var(--accent); }
+.flow .side { display: grid; gap: 10px; position: relative; } .flow .side:last-child { grid-column: 5; } .flow .mid { grid-column: 3; }
+.flow h3 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); } .arrow { display: none; }
+.acc { position: relative; display: grid; width: 100%; box-sizing: border-box; min-height: 60px; align-content: center; padding: 8px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.acc:hover { background: var(--wash-1); } .acc[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .acc b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .acc small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .mid .acc { min-height: 96px; background: var(--surface-2); cursor: default; } .mid .acc b { font-weight: var(--fw-strong); }
+.time { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; } .time output { min-width: 96px; text-align: right; }
+.what { border-top: 1px solid var(--line-press); padding-top: 16px; display: grid; gap: 12px; }
+.pay li { display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; gap: 4px 12px; padding: 9px 0; border-top: 1px solid var(--line); } .pay li:last-child { border-bottom: 1px solid var(--line); } .pay small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .out { color: var(--text); }
+.ex { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; } .ex .ui-field { flex: 1 1 220px; }
+.why li { padding: 8px 0 8px 20px; position: relative; } .why li::before { content: ""; position: absolute; left: 4px; top: 16px; width: 6px; height: 6px; border-radius: 50%; background: var(--text-muted); }
+.side2 { display: grid; gap: 24px; } .do { display: grid; gap: 8px; } .fine { font-size: var(--fs-13); color: var(--text-muted); }
+.rep .ui-textarea { min-height: 210px; } .done { max-width: 560px; }
+@media (max-width: 1000px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+@media (max-width: 760px) { .flow { grid-template-columns: minmax(0, 1fr); gap: 8px; } .flow svg { display: none; } .flow .side, .flow .side:last-child, .flow .mid { grid-column: 1; } .flow .side { gap: 6px; } .arrow { display: flex; justify-content: center; color: var(--text-muted); rotate: 90deg; } .mid .acc { min-height: 0; } .acc { min-height: 52px; }
+ .acc.no small { color: var(--warn); } .pay li { grid-template-columns: 52px minmax(0, 1fr) auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1160px;margin-inline:auto">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" id="up">Alerts</a></li><li aria-current="page">Case 118</li></ol></nav><div class="ui-pagehead__title"><h1 id="h" tabindex="-1"></h1></div><p class="ui-pagehead__lead" id="ld"></p></header>
+  <div class="two" id="case"><div class="ui-stack ui-stack--lg">
+    <div class="flow" id="flow"><svg id="lines" aria-hidden="true"></svg><div class="side" id="in"></div><span class="arrow">→</span><div class="mid"><div class="acc" id="me"></div></div><span class="arrow">→</span><div class="side" id="out"></div></div>
+    <div class="time"><label for="day">Up to</label><input class="ui-range" type="range" id="day" min="14" max="20" value="20"><output id="dayt" class="ui-num"></output></div>
+    <section class="what" id="what" aria-live="polite"></section>
+  </div>
+  <aside class="side2"><section><h2 class="ui-heading">Why it was stopped</h2><ul class="why" id="why"></ul></section><section class="do" id="do"></section><p class="fine">The customer is not told that this case exists.</p></aside></div>
+  <section class="done ui-stack" id="done" hidden></section>
+  <p class="fine">Example data, not legal advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--lg rep" id="rep" aria-labelledby="rt" data-ui-strict><form id="rf"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rt">Report to the authority</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><dl class="ui-dl" id="facts"></dl><div class="ui-field"><label class="ui-label" for="txt">What happened</label><textarea class="ui-textarea" id="txt" aria-describedby="txth"></textarea><p class="ui-help" id="txth">Written from the payments that are not explained. Change what you like.</p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Back to the case</button><button class="ui-btn ui-btn--primary">Send report</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="cls" aria-labelledby="ct"><form id="cf"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ct">Close without a report</h2></div><div class="ui-dialog__body ui-stack"><p id="open"></p><div class="ui-field"><label class="ui-label" for="cr">Why is it fine?</label><textarea class="ui-textarea" id="cr" autofocus></textarea><p class="ui-error" id="cre" hidden><i data-ui-icon="alert sm"></i><span>Write a reason. The next check will read it.</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Close case</button></div></form></dialog>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, esc = ui.escape, m = n => ui.money(n).replace('.00', '');
+/* one person's account: who paid in, who was paid; [December day, amount, reference] */
+const P = [
+  { id: 'wage', n: 'Marlow Ceramics', in: 1, k: 'Employer', p: [[14, 1900, 'Wages']], note: 'Wages, the same sum every two weeks' },
+  { id: 'elena', n: 'Elena Marsh', in: 1, k: 'First payment ever', p: [[16, 4900, 'Loan']] }, { id: 'marc', n: 'Marc Fenwick', in: 1, k: 'First payment ever', p: [[16, 4800, 'Loan']] },
+  { id: 'paul', n: 'Paul Fenwick', in: 1, k: 'First payment ever', p: [[17, 4950, 'Car']] }, { id: 'sara', n: 'Sara Olsen', in: 1, k: 'First payment ever', p: [[17, 4700, 'Loan']] },
+  { id: 'rent', n: 'Lygon Street Homes', k: 'Landlord', p: [[15, 1450, 'Rent']], note: 'Rent, paid every month since November' },
+  { id: 'kes', n: 'Kestrel Trade Ltd', k: 'Company abroad', p: [[17, 9600, 'Invoice 1'], [18, 9100, 'Invoice 2']] }, { id: 'atm', n: 'Cash machine', k: 'Dock Lane, 11:52 pm', p: [[18, 600, 'Cash']] }];
+let sel = S === 'all-payments' ? '' : 'kes', day = 20, over = '', asked = false;
+const tot = (x, d = day) => x.p.reduce((s, p) => s + (p[0] <= d ? p[1] : 0), 0), sum = (f, d) => P.filter(f).reduce((s, x) => s + tot(x, d), 0), odd = x => !x.note;
+function head() { const i = sum(x => x.in && odd(x), 20), o = sum(x => !x.in && odd(x), 20);
+  $('h').textContent = !i && !o ? 'All of this money is explained' : i && o ? `${m(i)} came in and ${m(o)} went out within 3 days` : `${m(i || o)} is still not explained`;
+  $('ld').textContent = 'Dominic Farrugia, personal account, opened 9 November. He said he earns about $3,800 a month.'; }
+const box = x => `<button class="acc ${odd(x) ? 'no' : ''}" type="button" data-id="${x.id}" aria-pressed="${sel === x.id}"><b>${x.n}</b><small>${tot(x) ? `${m(tot(x))}, ${odd(x) ? 'not explained' : 'explained'}` : 'Nothing yet'}</small></button>`;
+function flow() { const f = document.activeElement?.closest?.('.acc')?.dataset.id; $('in').innerHTML = `<h3>Money in, ${m(sum(x => x.in))}</h3>` + P.filter(x => x.in).map(box).join(''); $('out').innerHTML = `<h3>Money out, ${m(sum(x => !x.in))}</h3>` + P.filter(x => !x.in).map(box).join('');
+  $('me').innerHTML = `<b>Dominic Farrugia</b><small>Left in the account</small><small class="ui-num" style="color:var(--text)">${m(210 + sum(x => x.in) - sum(x => !x.in))}</small>`; $('dayt').textContent = `${day} December`; if (f) document.querySelector(`[data-id="${f}"]`)?.focus({ preventScroll: true }); lines(); }
+function lines() { const b = $('flow').getBoundingClientRect(), c = $('me').getBoundingClientRect(); if (innerWidth <= 760) return; const mk = side => { const xs = P.filter(x => !!x.in === side && tot(x)), w = x => Math.max(2, tot(x) / 640), all = xs.reduce((s, x) => s + w(x) + 2, 0); let y = c.top - b.top + c.height / 2 - all / 2;
+    return xs.map(x => { const r = document.querySelector(`[data-id="${x.id}"]`).getBoundingClientRect(), t = w(x), yy = y + t / 2; y += t + 2; const a = side ? [r.right - b.left, r.top - b.top + r.height / 2, c.left - b.left, yy] : [c.right - b.left, yy, r.left - b.left, r.top - b.top + r.height / 2], h = (a[0] + a[2]) / 2; return `<path class="${sel === x.id ? 'on' : odd(x) ? '' : 'ok'}" stroke-width="${t.toFixed(1)}" d="M${a[0]} ${a[1]}C${h} ${a[1]} ${h} ${a[3]} ${a[2]} ${a[3]}"/>`; }).join(''); }; $('lines').innerHTML = mk(true) + mk(false); }
+function what() { const x = P.find(q => q.id === sel), ps = (x ? [x] : P).flatMap(q => q.p.map(p => [q, ...p])).filter(p => p[1] <= day).sort((a, b) => a[1] - b[1]);
+  $('what').innerHTML = `<div class="ui-spread"><h2 class="ui-heading">${x ? x.n : 'All payments'}</h2>${x ? '<button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-a="all">Show all payments</button>' : `<span class="fine">Press an account to explain it</span>`}</div><ul class="pay">${ps.map(([q, d, n, r]) => `<li><span class="fine">${d} Dec</span><span>${x ? r : `${q.in ? 'From' : 'To'} ${q.n}`}<small>${x ? q.k : r}</small></span><span class="ui-num">${q.in ? '+' : '−'}${m(n)}</span></li>`).join('') || '<li><span></span><span class="fine">Nothing up to this day</span></li>'}</ul>${!x ? '' : x.note ? `<div class="ui-spread"><p><b>Explained:</b> ${esc(x.note)}</p><button class="ui-btn ui-btn--sm" type="button" data-a="un">Not explained after all</button></div>` : `<form class="ex" id="exf"><div class="ui-field"><label class="ui-label" for="note">What explains this money?</label><input class="ui-input" id="note" autocomplete="off" placeholder="Such as: sold his car, contract seen"></div><button class="ui-btn ui-btn--lg">Mark as explained</button></form>`}`; }
+function side() { const n = P.filter(odd).length, ins = P.filter(x => x.in && odd(x)).length; $('why').innerHTML = ['4 people paid in who never did before', 'Almost the same sum each, within 2 days', 'Nearly all of it left within a day, abroad or as cash', 'Account is 7 weeks old'].map(t => `<li>${t}</li>`).join('');
+  $('do').innerHTML = `<h2 class="ui-heading">${n ? `${n} of 8 accounts not explained` : 'Nothing is left open'}</h2><button class="ui-btn ${n ? 'ui-btn--primary' : ''}" type="button" data-a="rep">Write report</button><button class="ui-btn ${n ? '' : 'ui-btn--primary'}" type="button" data-a="cls">Close without a report</button><button class="ui-btn ui-btn--ghost" type="button" data-a="ask" ${asked ? 'disabled' : ''}>${asked ? 'Asked for his payslips' : 'Ask for his payslips'}</button>`; }
+const draw = () => { head(); flow(); what(); side(); };
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+function report() { const i = P.filter(x => x.in && odd(x)), o = P.filter(x => !x.in && odd(x)), t = xs => xs.reduce((s, x) => s + tot(x, 20), 0); $('facts').innerHTML = `<dt>Customer</dt><dd>Dominic Farrugia, account opened 9 November 2026</dd><dt>In, not explained</dt><dd class="ui-num">${m(t(i))}</dd><dt>Out, not explained</dt><dd class="ui-num">${m(t(o))}</dd><dt>Goes with it</dt><dd>Picture of the flow and the payments</dd>`;
+  $('txt').value = [i.length && `Between 16 and 17 December 2026 the account received ${m(t(i))} from ${list(i.map(x => x.n))}. None of them had paid into it before.`, o.length && `By 18 December ${m(t(o))} had left it: ${list(o.map(x => `${m(tot(x, 20))} to ${x.id === 'atm' ? 'a cash machine' : x.n}`))}.`, 'The customer told us he earns about $3,800 a month. These payments do not fit that.', ...P.filter(x => x.note).map(x => `Explained: ${x.n}. ${x.note}.`)].filter(Boolean).join('\n\n'); }
+function end(k) { over = k; $('case').hidden = !!k; $('done').hidden = !k; if (!k) return draw(); $('h').textContent = k === 'sent' ? 'Report sent' : 'Case closed without a report'; $('ld').textContent = 'Dominic Farrugia, case 118';
+  $('done').innerHTML = k === 'sent' ? `<p>Sent today at 2:41 pm by you. Number R-2026-0118.</p><p>Payments abroad from this account wait for you until the authority answers. The customer sees “We are checking this payment”.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-a="next">Next alert</button><button class="ui-btn" data-a="copy">Download a copy</button></div>` : `<p>Your reason: ${esc(reason)}</p><p>The payments go on. If the same happens again within 90 days, this case opens with your notes.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-a="next">Next alert</button><button class="ui-btn" data-a="re">Open it again</button></div>`; $('h').focus(); }
+let reason = 'He sold a caravan to four friends who share it. Contract seen.';
+document.addEventListener('click', e => { const b = e.target.closest('button'), a = b?.dataset.a, id = b?.dataset.id; if (id) { sel = sel === id ? '' : id; flow(); what(); } if (e.target.closest('#up')) { e.preventDefault(); ui.toast('This goes back to the alerts'); }
+  if (a === 'all') { const was = sel; sel = ''; flow(); what(); document.querySelector(`[data-id="${was}"]`).focus({ preventScroll: true }); } if (a === 'un') { P.find(x => x.id === sel).note = ''; draw(); $('note').focus({ preventScroll: true }); }
+  if (a === 'rep') { report(); ui.open('rep', b); } if (a === 'cls') { const n = P.filter(odd).length; $('open').textContent = n ? `${n} ${n === 1 ? 'account is' : 'accounts are'} still not explained.` : 'Every account has an explanation.'; $('cr').value = n ? '' : [...new Set(P.map(x => x.note))].slice(1, 3).join('. '); $('cre').hidden = true; ui.open('cls', b); }
+  if (a === 'ask') { asked = true; side(); ui.toast('Dominic is asked for his last 3 payslips, as in a usual yearly check'); } if (a === 're') { end(''); $('h').focus(); } if (a === 'next') ui.toast('The next alert would open here'); if (a === 'copy') ui.toast('The report would download here'); });
+document.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'exf') { const v = $('note').value.trim(), x = P.find(q => q.id === sel); if (!v) return $('note').focus(); x.note = v; draw(); ui.toast(`${x.n} is explained`, { action: 'Undo', onAction() { x.note = ''; draw(); } }); document.querySelector(`[data-id="${x.id}"]`).focus({ preventScroll: true }); }
+  if (e.target.id === 'rf') { ui.close('rep'); end('sent'); } if (e.target.id === 'cf') { reason = $('cr').value.trim(); $('cre').hidden = !!reason; $('cr').setAttribute('aria-invalid', !reason); if (!reason) return $('cr').focus(); ui.close('cls'); end('closed'); } });
+$('day').addEventListener('input', e => { day = +e.target.value; flow(); what(); }); addEventListener('resize', lines);
+if (S === 'all-explained') { const t = 'Sold a caravan to four friends, contract seen'; P.forEach(x => { x.note ||= x.in ? t : x.id === 'atm' ? 'Cash for the holidays' : 'Bought a boat engine, two invoices seen'; }); }
+draw(); if (S === 'report') addEventListener('load', () => { report(); ui.open('rep'); }); if (S === 'sent' || S === 'closed') end(S); document.fonts?.ready.then(lines);
+</script>
+</body>
+</html>

@@ -319,21 +319,21 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Blood pressure chart `blood-pressure-chart` | component | 18 | built | `medical-charts` | 2 of 3 | Upper and lower values over time by zone |
 | Bubble chart over time `bubble-chart-over-time` | component | 18 | built | `multivariate-charts` | 2 of 2 | Dots that move as the years play |
 | Calories left ring `calories-left-ring` | component | 18 | built | `health-diaries` | 1 of 4 | Eaten, burned and left for the day |
-| Capability map `capability-map` | component | 18 | mapped |  | 0 of 2 | What a business can do, in boxes, coloured by state |
-| Customer lifetime value chart `customer-lifetime-value-chart` | component | 18 | mapped |  | 0 of 2 | What a customer brings in as months pass, by starting group |
+| Capability map `capability-map` | component | 18 | built | `software-catalogues` | 1 of 3 | What a business can do, in boxes, coloured by state |
+| Customer lifetime value chart `customer-lifetime-value-chart` | component | 18 | built | `funnel-retention-charts` | 1 of 2 | What a customer brings in as months pass, by starting group |
 | Cycle ring `cycle-ring` | component | 18 | built | `health-diaries` | 1 of 3 | Day of the cycle and phase on a circle |
 | Data flow diagram `data-flow-diagram` | component | 18 | built | `data-catalogues` | 1 of 4 | Where data goes and what changes it |
-| Listening and watching stats `listening-and-watching-stats` | screen | 18 | mapped |  | 0 of 2 | Top songs, shows and minutes of a person |
+| Listening and watching stats `listening-and-watching-stats` | screen | 18 | built | `year-in-review` | 1 of 2 | Top songs, shows and minutes of a person |
 | Macro bars `macro-bars` | component | 18 | built | `health-diaries` | 1 of 4 | Protein, carbs and fat against goals |
 | Map of where reports gather `map-of-where-reports-gather` | screen | 18 | built | `map-layers` | 1 of 4 | Shades a map by how many reports or events happened there |
 | Marimekko chart `marimekko-chart` | component | 18 | built | `proportional-area-charts` | 2 of 2 | Parts of a whole where width and height both count |
 | Match statistics `match-statistics` | component | 18 | built | `status-trackers` | 1 of 4 | Two sides' numbers facing each other |
-| Model explanation chart `model-explanation-chart` | component | 18 | mapped |  | 0 of 2 | How each input pushed one prediction up or down |
+| Model explanation chart `model-explanation-chart` | component | 18 | built | `model-results` | 2 of 2 | How each input pushed one prediction up or down |
 | Parallel coordinates `parallel-coordinates` | component | 18 | built | `multivariate-charts` | 2 of 2 | Many measures per item as lines across several scales |
-| Process mining map `process-mining-map` | screen | 18 | mapped |  | 0 of 2 | The real paths of cases through a process, with count and time |
-| Public health dashboard `public-health-dashboard` | page | 18 | mapped |  | 0 of 3 | Cases, trends and maps by area |
-| Radial bar chart `radial-bar-chart` | component | 18 | mapped |  | 0 of 2 | Bars bent round a circle, or standing on it |
-| Stickiness chart `stickiness-chart` | component | 18 | mapped |  | 0 of 2 | On how many days of a period people come back |
+| Process mining map `process-mining-map` | screen | 18 | built | `relationship-charts` | 1 of 2 | The real paths of cases through a process, with count and time |
+| Public health dashboard `public-health-dashboard` | page | 18 | built | `hazard-and-crime-maps` | 1 of 3 | Cases, trends and maps by area |
+| Radial bar chart `radial-bar-chart` | component | 18 | built | `pattern-charts` | 1 of 2 | Bars bent round a circle, or standing on it |
+| Stickiness chart `stickiness-chart` | component | 18 | built | `funnel-retention-charts` | 1 of 3 | On how many days of a period people come back |
 | Streamgraph `streamgraph` | component | 18 | mapped |  | 0 of 2 | Flowing bands around a middle line |
 | Strip plot `strip-plot` | component | 18 | built | `distribution-charts` | 3 of 3 | Every value as one dot, moved a little so none hide |
 | Survival curve `survival-curve` | component | 18 | built | `funnel-retention-charts` | 0 of 2 | Share still alive or working as time passes |
@@ -348,9 +348,9 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Proportional area chart `proportional-area-chart` | component | 17 | built | `proportional-area-charts` | 3 of 3 | Compare amounts by size of circles or squares |
 | Ridgeline chart `ridgeline-chart` | component | 17 | built | `distribution-charts` | 1 of 2 | Many spreads, one behind the other |
 | Technical indicators `technical-indicators` | component | 17 | built | `technical-analysis-charts` | 2 of 3 | Averages and oscillators over or under a price |
-| Tide chart `tide-chart` | component | 17 | mapped |  | 0 of 3 | High and low water through the day |
+| Tide chart `tide-chart` | component | 17 | built | `weather-forecasts` | 1 of 3 | High and low water through the day |
 | Training load chart `training-load-chart` | component | 17 | mapped |  | 0 of 2 | Fitness against tiredness over weeks |
-| Usage compared with neighbours `usage-compared-with-neighbours` | component | 17 | mapped |  | 0 of 2 | You beside the average and the best homes |
+| Usage compared with neighbours `usage-compared-with-neighbours` | component | 17 | built | `utility-and-phone-bills` | 1 of 3 | You beside the average and the best homes |
 | Alert noise report `alert-noise-report` | page | 16 | mapped |  | 0 of 2 | Which alerts fire too often and lead to nothing |
 | Alluvial diagram `alluvial-diagram` | component | 16 | mapped |  | 0 of 2 | How groups change make-up from stage to stage |
 | Auction dashboard `auction-dashboard` | page | 16 | mapped |  | 0 of 2 | Live bids, won items and what ends soon |

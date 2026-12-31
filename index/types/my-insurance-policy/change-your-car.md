@@ -3,7 +3,7 @@
 
 Number plate, start day and the old car, with the amount to pay today beside them.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/my-insurance-policy.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/my-insurance-policy.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A new car, a new address, a new boiler: one change that moves the price.

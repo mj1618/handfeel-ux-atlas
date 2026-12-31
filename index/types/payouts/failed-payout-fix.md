@@ -3,7 +3,7 @@
 
 Says why the bank sent the money back, where it is now, and asks only for what is wrong.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The link in the email after a payout came back: closed account, wrong number, other name.

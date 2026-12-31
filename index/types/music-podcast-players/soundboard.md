@@ -86,3 +86,4 @@ Three pads in a row, twelve fill the screen. Keys, volume and the help line go. 
 
 - [Calm sound mixer with sleep timer](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players/mix-calm-sounds.md): Rain, fire and wind play together, each with its own slider, until the timer fades them out.
 - [Play queue: what plays next](https://mj1618.github.io/handfeel-ux-atlas/index/types/play-queue.md): Decide what plays after this: the order, what to add, and what comes when the list ends.
+- Alternative to [Cue list with a Go button](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning/one-button-for-the-next-cue.md) in Event programme planning: The next cue stands large. One big Go starts its light, sound or film, and a double press is caught.

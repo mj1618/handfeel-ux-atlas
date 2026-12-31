@@ -1,9 +1,9 @@
 {
  "id": "data-maps",
- "name": "Hexagon and flow maps",
+ "name": "Hexagon, dot, tile and flow maps",
  "section": "charts",
  "job": "Show on a map where there is how much of something, or how much moves from one place to another.",
- "summary": "Hexbin maps, flow maps with width by amount, lines from one place, and connection maps with arcs.",
+ "summary": "Hexbin, dot density and tile grid maps, flow maps with width by amount, and connection maps with arcs.",
  "usefulness": 22,
  "aka": [
   "hexbin map",
@@ -23,7 +23,20 @@
   "arc map",
   "spider map",
   "desire lines",
-  "link map"
+  "link map",
+  "dot density map",
+  "dot distribution map",
+  "dot map",
+  "dasymetric map",
+  "one dot per person",
+  "tile grid map",
+  "tile map",
+  "hex tile map",
+  "hex map",
+  "honeycomb tile map",
+  "cartogram",
+  "equal-area cartogram",
+  "state tile map"
  ],
  "tags": [
   "map",
@@ -32,7 +45,11 @@
   "flow",
   "routes",
   "density",
-  "movement"
+  "movement",
+  "districts",
+  "regions",
+  "tiles",
+  "dots"
  ],
  "decide": [
   {
@@ -59,6 +76,16 @@
    "if": "People want to know if there is a line from A to B, not how much moves",
    "use": "connection-map",
    "because": "Thin arcs show the network, and two selects give the way with its changes."
+  },
+  {
+   "if": "Each state or district has one figure, and small ones must not get lost",
+   "use": "one-equal-tile-per-region",
+   "because": "All tiles have the same size, so a city counts as much as an empty region."
+  },
+  {
+   "if": "You have counts for districts and want to show crowding, or how two or three groups mix",
+   "use": "one-dot-for-so-many",
+   "because": "Many dots look like many, and colours show who lives next to whom."
   }
  ],
  "compare": {
@@ -110,18 +137,36 @@
     "About 80 lines",
     "Good, selects help",
     "Medium: finding the way"
+   ],
+   "one-equal-tile-per-region": [
+    "Which district is worst?",
+    "One figure per district",
+    "Written in every tile",
+    "About 60 tiles",
+    "Very good, short names",
+    "Low, tiles placed by hand"
+   ],
+   "one-dot-for-so-many": [
+    "Where is it crowded, with whom?",
+    "Counts for districts",
+    "Press a district",
+    "Three groups",
+    "Good, fewer and larger dots",
+    "Medium: scattering in borders"
    ]
   }
  },
  "smallVariations": [
   "Squares or triangles instead of hexagons",
   "Hexagons as columns in a tilted view. Pretty, but the front ones hide the back ones",
-  "One equal hexagon for each state or district, a different chart that shares the name",
+  "Hexagons instead of squares in a tile grid map",
   "Dots that run along the lines to show the direction. Offer a way to stop them",
   "Straight lines or curves",
   "Colours from another part of the theme, as long as they go from pale to strong",
   "A slider for the hour of the day below the map",
-  "A globe for flights across the oceans"
+  "A globe for flights across the oceans",
+  "Two or four steps of dots per amount",
+  "A tile with a flag, an arrow or a bar instead of the figure"
  ],
  "pitfalls": [
   "A colourful map under the data. Use a plain grey one with few names.",
@@ -133,7 +178,9 @@
   "Counts that only show where people live. Offer a share as well.",
   "Half of four is not a trend. Leave hexagons with few points grey.",
   "Rainbow colours, in which nobody can say which is more.",
-  "No list. A map cannot be read out, sorted or copied."
+  "No list. A map cannot be read out, sorted or copied.",
+  "Dots that people take for addresses. Say in words that they are scattered by chance.",
+  "Shading districts by plain counts. Use a share, or let dots show the count."
  ],
  "usedIn": [
   "logistics-screen",
@@ -142,7 +189,8 @@
  "goesWith": [
   "chart-legends-tooltips",
   "map-layers",
-  "map-parts"
+  "map-parts",
+  "territory-maps"
  ],
  "sources": [
   {
@@ -214,6 +262,38 @@
    "url": "https://www.data-to-viz.com/story/MapConnection.html",
    "publisher": "from Data to Viz",
    "howUsed": "Many connections on one map hide each other; curves and fewer lines help. Informed connection-map.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Dot distribution map",
+   "url": "https://en.wikipedia.org/wiki/Dot_distribution_map",
+   "publisher": "Wikipedia",
+   "howUsed": "Dots at real places or scattered by chance within districts, and the first map of this kind from 1830.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Dot density",
+   "url": "https://developers.arcgis.com/javascript/latest/visualization/data-driven-styles/dot-density/",
+   "publisher": "Esri",
+   "howUsed": "A fixed value per dot, dots placed by chance within the border, one colour per group, no need to divide by area.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Let’s Tesselate: Hexagons For Tile Grid Maps",
+   "url": "https://blog.apps.npr.org/2015/05/11/hex-tile-maps.html",
+   "publisher": "NPR Visuals",
+   "howUsed": "Why equal tiles: large empty states win on a real map. Squares scan better, hexagons keep more neighbours.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "plotOptions.tilemap",
+   "url": "https://api.highcharts.com/highcharts/plotOptions.tilemap",
+   "publisher": "Highcharts",
+   "howUsed": "Tiles as a chart type with colour axis, labels and gaps.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -326,6 +406,10 @@
    "linkedFrom": [
     {
      "ref": "servers-and-services/map-of-many-machines",
+     "as": "alternative"
+    },
+    {
+     "ref": "data-maps/one-dot-for-so-many",
      "as": "alternative"
     }
    ],
@@ -448,6 +532,129 @@
     760
    ],
    "previewPhone": "web/charts/data-maps/previews/flow-map-phone.jpg"
+  },
+  {
+   "id": "one-equal-tile-per-region",
+   "name": "Tile grid map",
+   "usefulness": 22,
+   "idea": "Every district is one equal tile near its true place, with its short name and figure inside.",
+   "bestFor": "One figure for each state, district or country, when small ones count as much as large ones",
+   "avoidWhen": "People need roads, distances or exact borders, or the figure is about points and not districts",
+   "tradeoffs": {
+    "gains": [
+     "Small districts can be read and pressed like large ones",
+     "Name and figure stand in the tile, so nothing has to be pointed at",
+     "Works as plain buttons, without a map library"
+    ],
+    "costs": [
+     "Somebody has to place the tiles once by hand",
+     "People who know the region need a moment to find their way",
+     "Neighbours are not always neighbours"
+    ]
+   },
+   "seenIn": [
+    "NPR (hexagon tiles for states)",
+    "FiveThirtyEight, Bloomberg Business and The New York Times (named by NPR)",
+    "Highcharts (tilemap series: squares, circles, diamonds, hexagons)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title with the finding: “Westhope has the most late parcels: 26%, against 6.1% on average”",
+     "Show as: Squares, Hexagons, By week, By size, Real map",
+     "Tiles with name and figure, shaded in five steps",
+     "One line below for the chosen district, and the legend",
+     "Ranked list beside it, with the average as a line between the districts above and below it"
+    ],
+    "flow": [
+     "See the dark tiles and read their figures",
+     "Press a tile: outline, and the line below says 55 of 212 parcels, 26%, its place and its four weeks",
+     "Press it again or Escape to let go",
+     "Switch to Real map: the same districts, colours and choice in their true form"
+    ],
+    "behaviour": [
+     "All tiles have one size. Columns and rows are set by hand so that north stays north and the coast stays at its side",
+     "Shade is a share, never a plain count: a count only shows where people live",
+     "Fixed steps for the shades. A district with fewer than 50 parcels is hatched and shows “1 of 40”",
+     "Hexagons: every second row moves by half a tile, which keeps more neighbours together",
+     "By week: four small bars in each tile, all on one scale, no shade",
+     "By size: the square grows with the number of parcels, colour stays the share",
+     "Names are written in full from 100 px tile width, below that as three letters"
+    ],
+    "states": [
+     "Default: squares with shares",
+     "picked: one district chosen",
+     "hexagons: the same as hexagons",
+     "by-week: a small bar chart in each tile",
+     "by-size: area for the number, colour for the share",
+     "real-map: the true borders to compare"
+    ],
+    "keyboard": [
+     "Tab: one stop for all tiles, then the list",
+     "Arrow keys: to the next tile in that direction, over gaps",
+     "Enter or Space: choose, again to let go",
+     "Escape: let go"
+    ],
+    "phone": "Four or five tiles across the full width with three-letter names, figure below. The list with full names follows under the legend.",
+    "a11y": [
+     "Tiles are buttons in a group: “Kelby, 3.3% late”",
+     "The line below is a status and is read out",
+     "The list holds every figure in order, so the map is never the only way"
+    ],
+    "copy": [
+     "“1 of 40” instead of a share when there are few",
+     "“under 3%”, “20%+” in the legend"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same with short names, the ranked list right below"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "Tiles full screen, readable from across the room"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Only the three worst districts as a list"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "A table with shaded cells in the same rows and columns"
+    }
+   ],
+   "alternatives": [
+    "maps/areas-by-value",
+    "territory-maps",
+    "pattern-charts/matrix-heatmap",
+    "data-maps/one-dot-for-so-many"
+   ],
+   "states": [
+    "default",
+    "picked",
+    "hexagons",
+    "by-week",
+    "by-size",
+    "real-map"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/charts/data-maps/one-equal-tile-per-region.html",
+   "preview": "web/charts/data-maps/previews/one-equal-tile-per-region.jpg",
+   "previewSize": [
+    1104,
+    712
+   ],
+   "previewPhone": "web/charts/data-maps/previews/one-equal-tile-per-region-phone.jpg"
   },
   {
    "id": "one-place-to-many",
@@ -668,6 +875,124 @@
     760
    ],
    "previewPhone": "web/charts/data-maps/previews/connection-map-phone.jpg"
+  },
+  {
+   "id": "one-dot-for-so-many",
+   "name": "Dot density map",
+   "usefulness": 19,
+   "idea": "One dot stands for so many. Dots are scattered in their district, so crowding shows by itself.",
+   "bestFor": "Counts for districts, above all when two or three groups live side by side and their mix matters",
+   "avoidWhen": "You have the real places (use points or hexagons), or people must read exact figures",
+   "tradeoffs": {
+    "gains": [
+     "Crowding shows without any shades or legend steps",
+     "Two or three groups can be seen mixed on one map",
+     "The amount per dot can be explained in one line"
+    ],
+    "costs": [
+     "Dots look like addresses and are not",
+     "Exact figures only by pressing a district",
+     "More than three colours turn into noise"
+    ]
+   },
+   "seenIn": [
+    "ArcGIS (dot density style with a value per dot)",
+    "Wikipedia, dot distribution map (districts of France in 1830, one dot for 10,000 people)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Plain map with thin district borders and town names",
+     "Coloured dots in the districts",
+     "Key at the bottom left with one dot in its real size: “One dot: 5 parcels”",
+     "Beside the map: total, one dot stands for 1, 5 or 20 parcels, the groups with colour, count and a tick, a switch “Only where people live”",
+     "List of the most crowded districts, in parcels for every 100 km²",
+     "Card for the chosen district with the count of each group"
+    ],
+    "flow": [
+     "See where dots crowd and which colour leads",
+     "Point at a district: name and count",
+     "Press it: its border gets strong and a card shows the three groups",
+     "Untick Homes: only the others stay",
+     "Change the amount per dot: the first dots stay where they are, others join or go"
+    ],
+    "behaviour": [
+     "Number of dots = count divided by the amount per dot, rounded",
+     "Places are drawn by chance but always the same: the map never flickers and looks the same tomorrow",
+     "Dots stay off lakes and woods. With “Only where people live” they keep to towns and roads",
+     "Dots of all groups are drawn in mixed order, so that no colour lies on top",
+     "Dots grow a little when you zoom in, their number does not change",
+     "Up to three groups. Each amount has its own dot size, so that the fullest district does not run into one blot"
+    ],
+    "states": [
+     "Default: 5 parcels per dot, three groups",
+     "one-each: 4,180 dots, one for each parcel",
+     "twenty-each: few large dots",
+     "one-group: only shops and offices",
+     "where-people-live: dots near towns and roads",
+     "picked: a district with its counts"
+    ],
+    "keyboard": [
+     "Arrow keys: move the map. Plus and minus: zoom",
+     "Enter: choose the district in the middle",
+     "Escape: let go",
+     "Tab: amount, groups, switch, list"
+    ],
+    "phone": "Amount and groups first, then the map with the key on it, then the list. The chosen district moves below the card.",
+    "a11y": [
+     "The map is a group with a name. All counts are also in the card and the list as text",
+     "The card is a status and is read out",
+     "Each group can be shown alone, for people who mix up the colours"
+    ],
+    "copy": [
+     "“One dot: 5 parcels”",
+     "“A dot stands for parcels somewhere in its district, not for an address.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Larger amount per dot, so that fewer and larger dots remain"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "As on a desktop, two fingers zoom"
+    },
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "Works well in two colours, with the key beside the title"
+    }
+   ],
+   "alternatives": [
+    "data-maps/hexbin-map",
+    "maps/areas-by-value",
+    "map-layers/heat-map-layer",
+    "data-maps/one-equal-tile-per-region"
+   ],
+   "states": [
+    "default",
+    "one-each",
+    "twenty-each",
+    "one-group",
+    "where-people-live",
+    "picked"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/charts/data-maps/one-dot-for-so-many.html",
+   "preview": "web/charts/data-maps/previews/one-dot-for-so-many.jpg",
+   "previewSize": [
+    1020,
+    646
+   ],
+   "previewPhone": "web/charts/data-maps/previews/one-dot-for-so-many-phone.jpg"
   },
   {
    "id": "hexbin-size-and-colour",

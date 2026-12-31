@@ -80,4 +80,4 @@ The name and its values stand on one line, the dots on a line of their own below
 
 - [Dumbbell chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/slope-and-dumbbell-charts/dumbbell-chart.md) in Slope, dumbbell and group comparison charts: One row per item with two dots. The bar between them is the gap.
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
-- [Box plot by group](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/box-plot.md) in Heat maps, scatter plots, histograms and risk matrix: One bar per group from low to high, the middle marked, so ranges can be compared.
+- [Box plot by group](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/box-plot.md) in Heat maps, scatter plots, histograms and radial bars: One bar per group from low to high, the middle marked, so ranges can be compared.

@@ -4,7 +4,7 @@
 Choose which companies to win as customers, and see which of them are looking for something now.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: target account list, ABM list, account-based marketing, buyer intent, intent data, intent signal, topic surge, surge score, ideal customer profile, ICP, account tiering, account scoring, key accounts.
+7 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: target account list, ABM list, account-based marketing, buyer intent, intent data, intent signal, topic surge, surge score, ideal customer profile, ICP, account tiering, account scoring, key accounts, buyer persona, persona card, user persona, customer persona, buyer profile, typical customer.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a meeting must agree whom to call first: **Fit and interest matrix** (`fit-interest-matrix`). Four named corners settle it, and nobody argues about scores.
 - If there are more good companies than your team can look after: **Account tiers board** (`account-tiers-board`). Each tier has a limit, so moving one up means moving one down.
 - If marketing plans a mailing or event about one topic: **Intent heatmap by topic** (`intent-heatmap`). Press a topic and the companies reading about it come first.
+- If sales and marketing describe the buyer differently: **Buyer persona card** (`typical-buyer-on-a-card`). The card says what this person wants and fears, with the interviews that say so. Not tested yet.
 
 ## Compare
 
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Target account list | Who needs me this week? | Salespeople, daily | 10 to 500 | Give to, plan a call | Good, as cards | Fit and interest per company |
 | Buyer intent by topic (topic surge) | What is this company looking for? | A salesperson before calling | One at a time | Give to a salesperson | Very good | Topics to watch |
+| Buyer persona card | Who is the person that buys? | Sales, marketing, product | Up to four personas | Tick what came up in a call | Good, one column | Five interviews or more |
 | Ideal customer profile (ICP) finder | Which companies should be targets? | Sales lead, twice a year | Hundreds, six shown | Add to targets | Good | Company data, some customers |
 | Fit and interest matrix | Whom do we call first? | Team meeting | 10 to 60 | One action per corner | Fair: dots without names | Fit and interest per company |
 | Account tiers board | Who gets our time? | Sales and marketing, monthly | Up to about 60 | Move up or down | Good, by menu | An agreed limit per tier |
@@ -39,22 +41,27 @@ The companies you want to win, those looking now on top, each with its owner and
 One company: what it reads about now, each topic measured against what is usual for it. Best for: A salesperson who wants to know what to talk about before calling. Avoid when: You want to compare many companies: use the list or the heatmap.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/target-accounts/buyer-intent-topics.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/target-accounts/previews/buyer-intent-topics.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/target-accounts/previews/buyer-intent-topics-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/target-accounts/buyer-intent-topics.html)
 
-### 3. Ideal customer profile (ICP) finder (`ideal-customer-profile`)
+### 3. Buyer persona card (`typical-buyer-on-a-card`)
+
+One card for the person who buys: what they want, what holds them back, their words, each with its proof. Best for: Teams that sell to other companies and want sales, marketing and product to mean the same person. Avoid when: You have talked to fewer than about five buyers. Then it is a list of guesses, and the card says so.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/target-accounts/typical-buyer-on-a-card.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/target-accounts/previews/typical-buyer-on-a-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/target-accounts/previews/typical-buyer-on-a-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/target-accounts/typical-buyer-on-a-card.html)
+
+### 4. Ideal customer profile (ICP) finder (`ideal-customer-profile`)
 
 Describe your best customer; see how many companies fit and how many of your customers it finds. Best for: Making the first target list, or renewing it once or twice a year. Avoid when: You sell to a few dozen companies you all know by name.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/target-accounts/ideal-customer-profile.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/target-accounts/previews/ideal-customer-profile.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/target-accounts/previews/ideal-customer-profile-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/target-accounts/ideal-customer-profile.html)
 
-### 4. Fit and interest matrix (`fit-interest-matrix`)
+### 5. Fit and interest matrix (`fit-interest-matrix`)
 
 Each company is a dot: higher fits better, further right is more interested. Four corners say what to do. Best for: Agreeing in a meeting which of 10 to 60 companies to call first. Avoid when: People work from it daily, or there are hundreds: a list is quicker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/target-accounts/fit-interest-matrix.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/target-accounts/previews/fit-interest-matrix.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/target-accounts/previews/fit-interest-matrix-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/target-accounts/fit-interest-matrix.html)
 
-### 5. Account tiers board (`account-tiers-board`)
+### 6. Account tiers board (`account-tiers-board`)
 
 Three columns by how much time a company gets; the first two have a limit. Best for: Sales and marketing deciding together who gets a personal plan and who gets the newsletter. Avoid when: One person sells to a dozen companies.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/target-accounts/account-tiers-board.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/target-accounts/previews/account-tiers-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/target-accounts/previews/account-tiers-board-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/target-accounts/account-tiers-board.html)
 
-### 6. Intent heatmap by topic (`intent-heatmap`)
+### 7. Intent heatmap by topic (`intent-heatmap`)
 
 Companies down, topics across; darker means reading more than usual. Press a topic to sort. Best for: Marketing that plans mailings and events by topic, and wants to know who cares. Avoid when: You watch one or two topics only: a list says the same.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/target-accounts/intent-heatmap.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/target-accounts/previews/intent-heatmap.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/target-accounts/previews/intent-heatmap-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/target-accounts/intent-heatmap.html)
@@ -69,6 +76,7 @@ Companies down, topics across; darker means reading more than usual. Press a top
 - A target list with 400 names. If the team can call 40, the list is 40.
 - A company that is looking now and belongs to nobody.
 - High interest from a company that never could be a customer, on top of the list.
+- A persona with an age, a hobby and a stock photo, but no word on what stops them from buying.
 
 ## Often used with it
 

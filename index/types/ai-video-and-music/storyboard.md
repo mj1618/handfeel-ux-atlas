@@ -3,7 +3,7 @@
 
 Plan a film as a row of scenes. Change one, and only that scene is made again.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clips over about ten seconds, with a beginning and an end, or words on the picture
@@ -83,3 +83,4 @@ Film on top, the row of scenes under it to swipe, then the form of the chosen sc
 - [AI slides with an outline first](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/slides-outline-first.md) in AI generators: From a topic you get a list of titles and points. Put it right, then make the slides.
 - Alternative to [Storyboard grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/storyboards-and-shot-lists/storyboard-grid.md) in Storyboards and shot lists: Numbered pictures in rows, scene by scene, each with its text, sound and seconds.
 - Alternative to [AI video templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/video-templates.md): Pick a moving sample, put in your product and two lines, and see it before you pay.
+- Alternative to [Talking avatar reads your script](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/speaker-reads-your-script.md): Write what is said, choose who says it. Each scene shows the speaker, and only changed scenes are made again.

@@ -3,7 +3,7 @@
 
 The site you know and the one you got, one above the other, with the odd letters marked.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-warning-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-warning-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Addresses one or two letters away from one the person uses, in browsers and mail apps

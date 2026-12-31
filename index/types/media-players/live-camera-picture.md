@@ -3,7 +3,7 @@
 
 A live view with its age on it. On a weak line a new still comes every 10 seconds instead.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cameras at a door, a site, a loading bay or a stable, and machines watched from far away.

@@ -3,7 +3,7 @@
 
 One row per service: what it does, the team that owns it, who is on duty and its documents.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies with more than about ten services and more than two teams
@@ -79,3 +79,4 @@ Each row becomes a card: name, what it does, owner and person on duty, health at
 - [Service page](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues/service-page.md): One page per service: what is wrong, who is on duty, the runbook, the latest changes.
 - [Service scorecards with grades](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues/service-scorecards.md): Every service gets a grade from A to D. The row says what to do next to raise it.
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- Alternative to [Business capability map](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues/what-the-business-can-do.md): Boxes in boxes for all a business must be able to do, coloured by the state of the software behind.

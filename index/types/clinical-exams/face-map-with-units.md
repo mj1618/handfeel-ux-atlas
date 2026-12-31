@@ -87,5 +87,5 @@ The face takes the full width, points are 28 px. The chosen point stands right u
 
 - [Tooth surface chart (geometric)](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinical-exams/tooth-surface-chart.md): Every tooth is a square cut into five surfaces. Pick decay or filling once, then press the surfaces.
 - [Physical exam form (all normal, then exceptions)](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinical-exams/physical-exam-form.md): One row per body part: Normal or Abnormal. Mark what is wrong, then all others normal in one press.
-- [Where a lot came from and went](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock/where-a-lot-went.md) in Expiring and blocked stock: A tree from one lot number: what went into it on the left, who got it on the right.
+- [Where a lot came from and went](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock/where-a-lot-went.md) in Expiring, blocked and wasted stock: A tree from one lot number: what went into it on the left, who got it on the right.
 - Alternative to [Skin scan marked on the face](https://mj1618.github.io/handfeel-ux-atlas/index/types/body-scan-results/skin-map-on-the-face.md) in Body scan results: Your own photo with numbered marks where the app saw something. Press one to see it enlarged.

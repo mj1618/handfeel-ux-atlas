@@ -3,7 +3,7 @@
 
 Something came in or got cheaper: see who once asked for it and went away, why it fits now, and the ready email.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cars, homes, furniture, machines and other single things, where most who ask leave because the right one is not there.
@@ -84,3 +84,4 @@ Things on top, people below. Pressing a thing goes to its people. Read message s
 - [Customer want list](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals/customer-want-list.md): Tick kind, features and a price range. What fits in stock shows beside it, and can be offered.
 - [Daily call list with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals/daily-call-list.md): One customer at a time, with the reason to call in large words and the number beside it.
 - [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
+- Alternative to [White space grid: who has which product](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals/products-each-customer-lacks.md): Customers down, products across; an empty cell says what it could be worth a year.

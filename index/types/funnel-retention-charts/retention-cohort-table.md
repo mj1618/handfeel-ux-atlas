@@ -3,7 +3,7 @@
 
 One row per month joined; cells show how many still pay after 1, 2, 3 months.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Subscriptions, memberships, apps and shops that live from people who come back.
@@ -89,5 +89,6 @@ The first column stays, the months scroll sideways and the fifth is cut off at t
 - [Retention curve](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/retention-curve.md): Lines fall from 100% as customers leave; the 50% line shows when half are gone.
 - [Cohort retention page](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen/cohort-retention-page.md) in Analytics screens: One row per sign-up week shows how many are still active; press a figure to see who.
 - [Inactive customer alerts](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/gone-quiet.md) in To-do cards and insights: Lists regulars who are late against their own habit, with the message ready to send.
-- Alternative to [Matrix heat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/matrix-heatmap.md) in Heat maps, scatter plots, histograms and risk matrix: One list down, one across, a number in each cell, shaded by how strong the pair is.
+- Alternative to [Matrix heat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/matrix-heatmap.md) in Heat maps, scatter plots, histograms and radial bars: One list down, one across, a number in each cell, shaded by how strong the pair is.
+- Alternative to [Customer lifetime value by start group](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/what-a-customer-brings-in.md): Lines add up the money per customer month by month; a dot marks where it passes the cost of winning one.
 - Alternative to [Revenue by start month](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-metrics/revenue-by-start-month.md) in Subscription and sales figures: A row per start month shows how much of its first revenue those customers still pay.

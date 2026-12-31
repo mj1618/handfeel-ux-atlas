@@ -3,7 +3,7 @@
   "name": "Sign-in messages: link sent, expired, locked, failed",
   "section": "auth",
   "job": "Tell people at the door what happened and give them the way on.",
-  "summary": "Small pages around sign-in: email sent, dead link, locked, failed, exists, suspended, signed out, timed out, in use.",
+  "summary": "Small pages around sign-in: email sent, one more press, dead link, locked, failed, exists, suspended, signed out.",
   "usefulness": 58,
   "aka": [
     "check your email page",
@@ -53,7 +53,15 @@
     "session timeout page",
     "your session has expired",
     "answers deleted for your security",
-    "start again page"
+    "start again page",
+    "link interstitial",
+    "continue sign-in page",
+    "prefetch guard",
+    "link scanner check",
+    "magic link confirmation",
+    "click to continue",
+    "link used up by a mail filter",
+    "confirm sign-in"
   ],
   "tags": [
     "account",
@@ -112,6 +120,11 @@
       "if": "People fill in something long, also without an account, and are away when the time runs out",
       "use": "timed-out-what-was-kept",
       "because": "The first question is whether the work is lost. It says so part by part and goes on from there."
+    },
+    {
+      "if": "You send sign-in links to companies, where mail filters open every link first",
+      "use": "one-more-press-to-go-on",
+      "because": "Opening the page uses nothing up. Only a press signs in, and the code from the email is the way round."
     }
   ],
   "compare": {
@@ -192,6 +205,13 @@
         "Go on where I stopped",
         "A timer, while you were away",
         "Start again, with what you need"
+      ],
+      "one-more-press-to-go-on": [
+        "After pressing the link",
+        "Who is signing in, and where",
+        "Press Sign in",
+        "Nobody: filters open links first",
+        "Type the code from the email"
       ]
     }
   },
@@ -370,6 +390,38 @@
       "url": "https://github.com/alphagov/govuk-design-system/discussions/6249",
       "publisher": "GOV.UK Design System community",
       "howUsed": "Why services end quiet visits, and the trouble it causes for people who write for a long time or leave the desk for a moment.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Email link interstitial",
+      "url": "https://github.com/alphagov/notifications-admin/tree/main/app/templates/views/email-link-interstitial.html",
+      "publisher": "GOV.UK Notify",
+      "howUsed": "A page between email and sign-in with one Continue button that sends a form",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Email scanners and links that work once",
+      "url": "https://docs.descope.com/flows/use-cases/email-scanner",
+      "publisher": "Descope",
+      "howUsed": "Mail scanners open links and use them up; a page with a button in between stops that",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Magic links used up by link scanners",
+      "url": "https://github.com/orgs/supabase/discussions/41618",
+      "publisher": "Supabase",
+      "howUsed": "A landing page with a press of its own, or a code in place of the link",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Protected email links",
+      "url": "https://stytch.com/docs/b2b/guides/magic-links/protected-eml",
+      "publisher": "Stytch",
+      "howUsed": "What to do about filters that open links before people do",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1448,6 +1500,108 @@
         "any",
         "banking",
         "health"
+      ]
+    },
+    {
+      "id": "one-more-press-to-go-on",
+      "name": "One more press after the email link",
+      "usefulness": 55,
+      "idea": "The link opens a page with one button. Mail filters that open it first use nothing up; the press signs in.",
+      "bestFor": "Links that work once, sent to work addresses, where filters look at every link.",
+      "avoidWhen": "The link may be opened many times and signs nobody in. Then go straight to the page.",
+      "tradeoffs": {
+        "gains": [
+          "Links are no longer dead on arrival",
+          "Shows who is about to sign in, and where",
+          "Works with the code where the button does not"
+        ],
+        "costs": [
+          "One press more for everybody",
+          "Some filters press buttons too, so the code has to stay",
+          "Easy to skip by a script that presses by itself"
+        ]
+      },
+      "seenIn": [
+        "GOV.UK Notify",
+        "Descope"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title: Sign in to and the name of the product",
+          "The address, half hidden",
+          "One filled button: Sign in",
+          "Did you start on another device? Show me the code",
+          "Button not working? Type the code from the email",
+          "One line for those who did not ask for it"
+        ],
+        "flow": [
+          "Press the link in the email",
+          "The page opens and does nothing yet",
+          "Press Sign in: now the link is used up, and you are in",
+          "Started on another device: the page shows a code to type there"
+        ],
+        "behaviour": [
+          "Opening the page changes nothing on the server. Only the form that the button sends does",
+          "No script presses the button by itself, or the filter is let in again",
+          "Link and code are one: using either ends both",
+          "The code is checked at the sixth digit. After five wrong ones it stops working",
+          "The page is not kept by the browser and tells no other site its address",
+          "Pressed a second time: says when and where it was used, and sends a new one"
+        ],
+        "states": [
+          "One button",
+          "Type the code",
+          "Wrong code, tries left",
+          "Started on another device",
+          "Link already used",
+          "Signed in"
+        ],
+        "keyboard": [
+          "Enter on the button signs in",
+          "The code field has the focus when it opens; paste works"
+        ],
+        "phone": "Button in full width, high enough for a thumb. The code comes from the keyboard’s suggestion.",
+        "a11y": [
+          "The title takes the focus on every step",
+          "A wrong code is read out with the tries left"
+        ],
+        "copy": [
+          "“Sign in”, not “Continue” alone",
+          "“You did not ask for this? Close the page.”",
+          "“Never read this code out to anybody.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The link opens the app, which asks “Sign in as Dana?”"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "The code is read out digit by digit, only on request"
+        }
+      ],
+      "alternatives": [
+        "sign-in-messages/check-your-email",
+        "sign-in-messages/link-expired",
+        "sign-in/link-by-email",
+        "extra-checks/one-code-field"
+      ],
+      "states": [
+        "default",
+        "code",
+        "wrong-code",
+        "other-device",
+        "link-used",
+        "signed-in"
+      ],
+      "height": 700,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     }
   ],

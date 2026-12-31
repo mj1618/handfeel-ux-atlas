@@ -2,8 +2,8 @@
  "id": "indoor-maps",
  "name": "Indoor and illustrated maps",
  "section": "data-display",
- "job": "Find a shop, a room or a sight inside a building or a park, and the way to it.",
- "summary": "Floor buttons, shop directory, directions, stacked floors, exhibitor plan, drawn park map, waiting times.",
+ "job": "Find a shop, a room, a sight or a product on its shelf, and the way to it.",
+ "summary": "Floor buttons, shop directory, directions, exhibitor plan, park map, waiting times and aisle finder.",
  "usefulness": 25,
  "aka": [
   "indoor map",
@@ -27,7 +27,13 @@
   "queue times map",
   "theme park wait times",
   "ride queue",
-  "live waiting times"
+  "live waiting times",
+  "aisle finder",
+  "indoor store map",
+  "in-store map",
+  "product locator",
+  "shopping list route",
+  "aisle number"
  ],
  "tags": [
   "map",
@@ -38,7 +44,10 @@
   "event",
   "queue",
   "waiting time",
-  "live"
+  "live",
+  "shop",
+  "shopping list",
+  "aisle"
  ],
  "decide": [
   {
@@ -75,6 +84,11 @@
    "if": "Visitors ask where to go first because there are queues",
    "use": "waiting-times-on-the-map",
    "because": "It adds the walk to the wait and puts the ride they are on soonest at the top. Not tested yet."
+  },
+  {
+   "if": "People look for a product on a shelf, or have a shopping list",
+   "use": "where-it-stands-in-the-shop",
+   "because": "It names aisle and bay, and sorts the list into one walk. Not tested yet."
   }
  ],
  "compare": {
@@ -142,6 +156,14 @@
     "Minutes on foot, no route",
     "Live times, every few minutes",
     "Very good: map above the list"
+   ],
+   "where-it-stands-in-the-shop": [
+    "A product or a list",
+    "No, one floor",
+    "Search or paste a list",
+    "Yes, past everything on it",
+    "Every move of a shelf",
+    "Good, plan above the list"
    ]
   }
  },
@@ -177,7 +199,8 @@
   "store-finders",
   "visit-pages",
   "ticket-pickers",
-  "queues-check-in"
+  "queues-check-in",
+  "comboboxes"
  ],
  "sources": [
   {
@@ -249,6 +272,22 @@
    "url": "https://queue-times.com/",
    "publisher": "Queue Times",
    "howUsed": "Waiting times of parks, and rides that are closed or open later",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "AisleRunner",
+   "url": "https://apps.apple.com/us/app/aislerunner/id561006157",
+   "publisher": "App Store",
+   "howUsed": "A shopping list sorted aisle by aisle, so that one pass through the shop is enough.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Mappedin developer pages",
+   "url": "https://developer.mappedin.com/",
+   "publisher": "Mappedin",
+   "howUsed": "Product search on an indoor map as a ready example.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -378,6 +417,121 @@
    "previewPhone": "web/data-display/indoor-maps/previews/floor-buttons-phone.jpg"
   },
   {
+   "id": "where-it-stands-in-the-shop",
+   "name": "Where it stands in the shop (aisle finder)",
+   "usefulness": 28,
+   "idea": "Search a product or paste your list, see aisle and bay on the plan, and walk it in the shortest order.",
+   "bestFor": "Supermarkets, hardware shops, warehouses open to the public, and staff who pick orders.",
+   "avoidWhen": "Shops small enough to see the shelves from the door, or shops that do not keep shelf places up to date.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody has to ask or walk every aisle",
+     "One walk through the shop instead of three",
+     "Sold-out things show before one stands in front of an empty shelf"
+    ],
+    "costs": [
+     "Every move of a shelf must be entered, or the pin is wrong",
+     "The plan and the aisle signs in the shop have to match"
+    ]
+   },
+   "seenIn": [
+    "Mappedin",
+    "AisleRunner",
+    "Shopping apps of large supermarkets"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Search field with suggestions that already name the aisle",
+     "“Paste a list” beside the number of things and the metres on foot",
+     "The list in walking order: number, product, bay and side, the aisle in large type, a box to tick",
+     "The plan from above: aisles with the numbers of the signs, counters along the walls, entrance and tills",
+     "Numbered pins and one line from the entrance past every pin to the tills",
+     "At the end what is sold out, with a replacement, and what this shop does not sell"
+    ],
+    "flow": [
+     "Type a product and press a suggestion, or paste a list with one thing on each line",
+     "The list sorts itself into the shortest way",
+     "Press a line: its shelf and pin are marked on the plan",
+     "Tick what is in the basket. The line and the pin go quiet, and the next one is marked"
+    ],
+    "behaviour": [
+     "Up to eleven stops the shortest order is worked out exactly, above that nearly",
+     "Frozen things can be kept for the end; the switch says so and the metres change",
+     "Left and right are told from the direction one walks in that aisle, not from the tills",
+     "Suggestions match other words too, such as “loaf” for bread",
+     "A line of the pasted list that fits nothing stays, marked as not found, and the message counts added, already there and not found",
+     "A sold-out product has no pin. Its replacement can be taken with one press",
+     "Emptying the list can be undone"
+    ],
+    "states": [
+     "Default: seven things and one sold out",
+     "One thing: one pin and one way",
+     "Half way: two are ticked",
+     "Searching",
+     "Empty list",
+     "Not sold here"
+    ],
+    "keyboard": [
+     "Down and up arrow in the suggestions, Enter adds, Escape closes",
+     "Tab goes line by line; Enter marks the shelf, Space ticks the box"
+    ],
+    "phone": "Search on top, the plan under it, the list below. Boxes are 44 px or more, because one hand holds the basket.",
+    "a11y": [
+     "The plan is described in words; every place on it stands in the list as text",
+     "The search is a combobox that reads the number of hits",
+     "The number of a pin and of its line are the same, so colour is not needed"
+    ],
+    "copy": [
+     "Place as on the signs: “Aisle 4”, then “Bay 3, on your left”",
+     "“Sold out, back on Wednesday”, with what to take in its place",
+     "“Not found in this shop. Ask at the desk by the entrance.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Plan on top, list below with large boxes to tick"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "At the entrance: search one product, see it on the plan, send it to the phone"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Where is the rice?” gives “Aisle 4, bay 3, on the left”"
+    }
+   ],
+   "alternatives": [
+    "store-directory-beside-the-map",
+    "step-by-step-directions"
+   ],
+   "states": [
+    "default",
+    "one-thing",
+    "half-way",
+    "searching",
+    "empty",
+    "not-sold-here"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/indoor-maps/where-it-stands-in-the-shop.html",
+   "preview": "web/data-display/indoor-maps/previews/where-it-stands-in-the-shop.jpg",
+   "previewSize": [
+    1020,
+    612
+   ],
+   "previewPhone": "web/data-display/indoor-maps/previews/where-it-stands-in-the-shop-phone.jpg"
+  },
+  {
    "id": "store-directory-beside-the-map",
    "name": "Store directory beside the map",
    "usefulness": 27,
@@ -471,6 +625,10 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "indoor-maps/where-it-stands-in-the-shop",
+     "as": "alternative"
+    },
     {
      "ref": "indoor-maps/exhibitor-floor-plan",
      "as": "alternative"
@@ -705,6 +863,10 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "indoor-maps/where-it-stands-in-the-shop",
+     "as": "alternative"
+    },
     {
      "ref": "game-maps/path-on-the-ground",
      "as": "alternative"

@@ -3,7 +3,7 @@
 
 Go down a list of loops and hear each one in the key and speed of your song. Add what fits.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Making music from ready loops, sound effects for film, and any large collection of sounds.
@@ -76,3 +76,4 @@ Filters open as a sheet with the number of results on its button. Rows are high,
 - [Asset library panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/asset-library-panel.md) in Design editor tools: Search ready-made and own pictures, icons and shapes at the side, and drag them in.
 - Alternative to [Step sequencer](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers/step-sequencer.md): Six sounds, sixteen steps. Press a step and that sound plays there on every round.
 - Alternative to [Sound browser with four knobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/synths-and-sound-effects/sound-browser.md) in Synthesisers and sound effects: Go down a list and hear each sound, then change the one you like with four plain knobs.
+- Alternative to [Chord track with chords that fit](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers/chord-track.md): Lay chords on a line above the song and pick from those that fit. Bass, chords and tune follow.

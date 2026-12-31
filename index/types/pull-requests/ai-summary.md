@@ -3,7 +3,7 @@
 
 Two plain sentences on what changes, then three places to look at first.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Changes of 3 to 50 files, and reviewers who do not know this part of the code.
@@ -74,3 +74,4 @@ The summary fills the first screen. The bar sits at the bottom edge near the thu
 
 - [AI review comments on lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests/ai-line-comments.md): AI remarks stand under the line they are about, each with a correction to accept.
 - [Guided review in reading order](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/guided-tour.md) in Code review pages: Short stops that explain the change, most important lines first, whatever file they are in.
+- Alternative to [Commit message drafted from the change](https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests/message-drafted-from-the-change.md): The changed lines become a short message: kind, place, what changes. You correct it and commit.

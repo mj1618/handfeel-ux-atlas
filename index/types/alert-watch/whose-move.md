@@ -3,7 +3,7 @@
 
 Your problems on top, then what others are on, what recovers by itself, and what is coming up.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. Alert lists sort by severity and show the owner as a column, so each person reads every row to find out whether it is their turn. Here the owner is the order, and “recovering by itself” and “coming up” are owners too. The closest are the acknowledged state in PagerDuty and saved searches by owner in Opsgenie. It fails if problems are not passed on, or if someone takes a problem and does nothing: that is why each hand-over ends at a time.

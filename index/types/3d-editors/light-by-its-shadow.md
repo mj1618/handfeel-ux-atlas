@@ -3,7 +3,7 @@
 
 Drag the end of the shadow to where it should fall. The lamp moves to match.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Product and room pictures made by people who are not lighting experts.
@@ -75,3 +75,4 @@ The scene is above and the controls below. The handle has a large area for the f
 
 - [3D scene editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/3d-scene-editor.md): Add things, move them with arrows, set light and camera, and see the final picture in the corner.
 - [Filters and adjustments](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/filters-adjustments.md) in Image editors: Press a ready-made look, or move sliders for brightness, contrast, colour and warmth.
+- Alternative to [Lamps with kind, power and cone](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/lamp-kinds-and-cone.md): Each lamp has a kind, a power, a colour and a cone, and is aimed in the scene.

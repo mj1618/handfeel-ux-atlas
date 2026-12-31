@@ -3,7 +3,7 @@
   "name": "Order entry by staff",
   "section": "commerce-admin",
   "job": "Take an order for somebody else quickly and without mistakes.",
-  "summary": "New order form, order sheet, repeat order, pasted message, product picker, sales orders list and hold for a buyer.",
+  "summary": "New order form, order sheet, repeat order, pasted message, picker, orders list, holds, and prices that changed.",
   "usefulness": 46,
   "aka": [
     "draft order",
@@ -54,7 +54,13 @@
     "reserve a vehicle",
     "put aside for a customer",
     "layaway deposit",
-    "reserve stock"
+    "reserve stock",
+    "reprice order",
+    "lock prices",
+    "recalculate prices",
+    "update prices on quote",
+    "price change on open order",
+    "price hold"
   ],
   "tags": [
     "orders",
@@ -65,7 +71,8 @@
     "payment link",
     "barcode",
     "deposit",
-    "reservation"
+    "reservation",
+    "price change"
   ],
   "decide": [
     {
@@ -107,6 +114,11 @@
       "if": "There is only one of it, and somebody wants to think or get the money first",
       "use": "hold-for-a-buyer",
       "because": "It is off sale until a set day, and back on sale by itself if nobody buys."
+    },
+    {
+      "if": "Prices moved while an order or quote was still open",
+      "use": "keep-old-prices-or-take-new",
+      "because": "Old and new price stand side by side for each line, and the total says what your choice costs."
     }
   ],
   "compare": {
@@ -182,6 +194,14 @@
         "No, staff only",
         "Good",
         "Medium: ends by itself"
+      ],
+      "keep-old-prices-or-take-new": [
+        "An open order",
+        "Up to about 30 lines",
+        "Customer surprised by the total",
+        "No, staff only",
+        "Good, two buttons per line",
+        "Medium: keeps both prices"
       ]
     }
   },
@@ -194,7 +214,8 @@
     "Discount for the order or for one line",
     "How the order came in: phone, email, counter",
     "Reserving stock for a number of days while the payment is open",
-    "Length of a hold as ready buttons, a date, or hours for goods that sell fast"
+    "Length of a hold as ready buttons, a date, or hours for goods that sell fast",
+    "For prices that went down: take them by themselves, or ask"
   ],
   "pitfalls": [
     "Hiding products that are out of stock. Staff need to say when they come back, so show them with the date.",
@@ -207,7 +228,8 @@
     "A button that says Save. Say what happens: create the order, send the link, charge the card.",
     "Treating an unpaid link as an order to pack.",
     "Counting an order as done when it is delivered but not invoiced.",
-    "A hold without an end. Nobody dares to sell the item, and the buyer has long forgotten it."
+    "A hold without an end. Nobody dares to sell the item, and the buyer has long forgotten it.",
+    "New prices on an open order without a word. The customer compares the invoice with what was agreed."
   ],
   "usedIn": [
     "shop-orders-screen",
@@ -223,7 +245,8 @@
     "quotes",
     "invoice-editors",
     "comboboxes",
-    "vehicle-listings"
+    "vehicle-listings",
+    "price-lists"
   ],
   "sources": [
     {
@@ -303,6 +326,14 @@
       "url": "https://cargurus.helpscoutdocs.com/article/557-reservation-deposit-consumer-terms-and-conditions",
       "publisher": "CarGurus",
       "howUsed": "A car is held up to 72 hours once the dealer confirms, with a refundable deposit that is taken off the price",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Lock or unlock the price for an order or invoice",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/sales/lock-unlock-price-order-invoice",
+      "publisher": "Microsoft",
+      "howUsed": "Lock pricing or use current pricing on an open order; prices set by hand are not touched by the price list.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1162,6 +1193,118 @@
         "back-on-sale"
       ],
       "height": 840,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "crm"
+      ]
+    },
+    {
+      "id": "keep-old-prices-or-take-new",
+      "name": "Prices changed: keep the old or take the new",
+      "usefulness": 34,
+      "idea": "Old and new price side by side for each line; keep or take each one, or all at once.",
+      "bestFor": "Wholesale, trade and project orders that stay open for weeks while price lists change.",
+      "avoidWhen": "Orders are paid at once, or the contract fixes the price. Then nothing should be asked.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody finds out from the invoice",
+          "The total shows the cost of being kind",
+          "Prices can be held until a day"
+        ],
+        "costs": [
+          "The price at order time has to be stored on each line",
+          "A question more before delivery",
+          "Long orders need the buttons for all lines"
+        ]
+      },
+      "seenIn": [
+        "Microsoft Dynamics 365 Sales"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Bar with order number and customer",
+          "Title: how many prices changed since the order began; below, how many went up and down",
+          "Buttons for all lines: Keep all old, Lower price each, Take all new",
+          "Lines with picture, product, amount, price on the order, price today, difference. The two prices are the buttons",
+          "Lines without a change come last and say \"not changed\"",
+          "\"Hold these prices\" with a day, and \"Send Amara the new total\"",
+          "Foot that stays in sight: new total, what it was, the difference, and the main button"
+        ],
+        "flow": [
+          "Open an order whose prices changed; a line on the order leads here",
+          "Look at the total for each of the three choices",
+          "Change single lines if needed",
+          "Hold the prices until a day, if you promised it",
+          "Save. The page says the new total and what happens at the next change"
+        ],
+        "behaviour": [
+          "It starts with the lower price for each line, so that the customer never pays more by accident",
+          "A price agreed by hand is marked and stays old when you press Take all new. Change it on its own line",
+          "The three buttons follow the lines: when a mix fits none of them, none is pressed",
+          "The difference of a line is amount times price difference, and is empty when the old price stays",
+          "Totals are with tax",
+          "Held prices: later changes of the price list do not touch the order until the day. The page then shows both totals and \"Stop holding\"",
+          "The message to the customer goes out only if the total changed",
+          "Nothing is asked for lines that are delivered or invoiced: they keep their price"
+        ],
+        "states": [
+          "default: five changed, lower price each",
+          "all-new: today’s prices, except the one agreed by hand",
+          "all-kept: old prices",
+          "held: prices are held until 15 January",
+          "no-change: nothing to decide",
+          "saved: the new total and Undo"
+        ],
+        "keyboard": [
+          "Tab: from line to line",
+          "Left and right arrow: old or new price of the line",
+          "Enter on the main button saves"
+        ],
+        "phone": "Each line is a card with two large buttons, \"On the order\" and \"Today\". Total and main button stay at the bottom.",
+        "a11y": [
+          "Each line is a group of two radio buttons named with product and price",
+          "The new total is read out after a press on a button for all",
+          "Changes are said in words and with a sign, not only by colour"
+        ],
+        "copy": [
+          "\"5 prices changed since 30 November\"",
+          "The button says what it does: \"Keep the old prices\", \"Save 1 new, 4 old\"",
+          "\"On the order\" and \"Today\", not \"Original\" and \"Current list price\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A card per line with two buttons"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The customer gets the new total with old and new price per line"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same table"
+        }
+      ],
+      "alternatives": [
+        "order-entry/repeat-last-order",
+        "quotes/numbered-revisions",
+        "working-with-suppliers/agreed-prices"
+      ],
+      "states": [
+        "default",
+        "all-new",
+        "all-kept",
+        "held",
+        "no-change",
+        "saved"
+      ],
+      "height": 820,
       "width": "full",
       "apps": [
         "commerce",

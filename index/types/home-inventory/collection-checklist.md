@@ -3,7 +3,7 @@
 
 Every number of a set has a place. What you lack is an empty frame you press when you get it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cards, coins, stamps, comics, records: sets with a known list.
@@ -77,3 +77,5 @@ Three places per row. The number field stands under the figures at full width.
 
 - [Home inventory by room](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/home-inventory-by-room.md): Photos of your things, sorted by room, with what you paid. Tick some to make a list for the insurer.
 - Alternative to [Outfits from your own clothes](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/outfits-from-your-clothes.md): Your clothes as cut-out pictures, put together into outfits and planned for the days of the week.
+- Alternative to [Wine cellar by when to drink](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/bottles-by-when-to-drink.md): A picture of the rack beside a list sorted by the years in which each bottle is best.
+- Alternative to [Scan a collector’s card for name and price](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/scan-a-collectors-card.md): Hold up a card: its name and price by condition appear, it joins the pile, and you hold up the next.

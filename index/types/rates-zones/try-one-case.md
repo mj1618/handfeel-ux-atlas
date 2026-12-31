@@ -87,8 +87,8 @@ One column: the form, then the answer, then the reasons. “Start from an order�
 - [Rate change preview on past orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones/preview-on-past-orders.md): Type a new price and see what last month's orders would have paid, before anyone else does.
 - [Zones with rates](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones/places-with-rates.md): Countries are grouped into zones, each with its prices; places in no zone are listed last.
 - [View as another user](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/view-as-user.md) in Roles and permissions: See the product with somebody else’s access, and ask why something is hidden.
-- Alternative to [Order limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules/order-limits.md) in Checkout and return rules: Set the least and most per order and per product, and try them in a basket beside it.
-- Alternative to [Extra fees by rule](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules/extra-fees-by-rule.md) in Checkout and return rules: List each fee, when it applies and on which channel, and see it as its own line on a test order.
+- Alternative to [Order limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules/order-limits.md) in Checkout, payment and return rules: Set the least and most per order and per product, and try them in a basket beside it.
+- Alternative to [Extra fees by rule](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules/extra-fees-by-rule.md) in Checkout, payment and return rules: List each fee, when it applies and on which channel, and see it as its own line on a test order.
 - Alternative to [City tax by night, age and area](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones/by-night-age-and-area.md): Rates by area and room price, children free, a limit of nights; a sample stay adds it up line by line.
 
 ## Tested by agents, not by people

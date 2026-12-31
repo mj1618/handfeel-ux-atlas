@@ -3,7 +3,7 @@
 
 One row per page or call: how slow, how often it fails, how often it is used.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reliability-reports.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reliability-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Developers who want to know what to make faster next.
@@ -82,3 +82,4 @@ Each row is a card: name and address left, speed right, calls and failures below
 - [Performance regressions](https://mj1618.github.io/handfeel-ux-atlas/index/types/reliability-reports/performance-regressions.md): Only what got slower or fails more since last week, worst change first.
 - [Error pages and deployments](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking.md): See one fault, find what caused it, and get a good version live again.
 - [Service overview (golden signals)](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/service-overview.md) in Servers and services: Load, errors and speed on one time line, with a mark for each change. Press a change to find it.
+- Alternative to [Load test report: when many come at once](https://mj1618.github.io/handfeel-ux-atlas/index/types/reliability-reports/when-many-come-at-once.md): Speed and errors while pretend visitors climb, the point where it breaks, and each limit kept or not.

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Court deadline calculator</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .bad { color: var(--bad); }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 2px; } .g > *, .t > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ui-page { max-width: 1200px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+@media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+.t, .g { align-content: start; }
+/* this option */
+.head { display: grid; gap: 6px; }
+.ask { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px 20px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); align-items: end; }
+.shift { display: flex; gap: 6px; } .shift > .ui-control { flex: 1; min-width: 0; } .shift .ui-btn--nudge { height: var(--h-lg); width: var(--h-lg); flex: none; }
+.moved { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: var(--r-lg); background: var(--wash-accent); }
+.dates { border-top: 1px solid var(--line-press); } .dates > li { display: grid; grid-template-columns: 196px minmax(0, 1fr) 130px auto; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: start; } .dates > li > * { min-width: 0; }
+.d { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .d s { display: block; font-size: var(--fs-13); line-height: 20px; font-weight: 400; color: var(--text-muted); } .d span { display: block; font-size: var(--fs-13); line-height: 20px; font-weight: 400; color: var(--text-muted); }
+#dates .ui-link { padding: 3px 0; } .d .bad { color: var(--bad); } .w b { font-weight: var(--fw-medium); line-height: 24px; } .why { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .why .ui-link { font-size: inherit; } .skip { display: flex; gap: 6px; font-size: var(--fs-13); line-height: 20px; } .skip .ui-icon { flex: none; margin-top: 2px; }
+.rule { margin-top: 8px; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); line-height: 20px; display: grid; gap: 6px; max-width: 60ch; }
+.for { line-height: 24px; color: var(--text-muted); font-size: var(--fs-13); } .dates > li.start { color: var(--text-muted); } .dates > li.start .d { color: var(--text); }
+@media (max-width: 860px) { .ask { grid-template-columns: minmax(0, 1fr); padding: 16px; } .dates > li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; } .d { grid-column: 1; } .w { grid-column: 1 / -1; grid-row: 2; } .for { grid-column: 1 / -1; grid-row: 3; } .dates .ui-btn--icon { grid-column: 2; grid-row: 1; margin-top: -6px; } .d s, .d span { display: inline; margin: 0 6px 0 0; } .d span { margin: 0 0 0 6px; white-space: nowrap; } .d s { display: block; } .moved .ui-btn, .go .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="head"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" data-demo>Cases</a></li><li><a href="#x" data-demo>Tomasz Wierzbicki v Corrigan Freight</a></li></ol></nav><h1 tabindex="-1">Court deadlines</h1></header>
+  <section class="ask" aria-label="The day everything counts from"><div class="ui-field"><label class="ui-label" for="kind">What happened</label><span class="ui-select"><select id="kind"><option value="served">Claim served on the other side</option><option value="hearing">Hearing day set by the court</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="day">On</label><div class="shift"><div class="ui-control" data-ui-date id="day-box"><input class="ui-input" id="day" data-value="2026-12-15"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><button class="ui-btn ui-btn--icon ui-btn--nudge" data-nudge="-1" aria-label="One day earlier"><i data-ui-icon="minus sm"></i></button><button class="ui-btn ui-btn--icon ui-btn--nudge" data-nudge="1" aria-label="One day later"><i data-ui-icon="plus sm"></i></button></div></div>
+    <div class="ui-field"><label class="ui-label" for="court">Rules of</label><span class="ui-select"><select id="court"><option value="hc">Work Tribunal, Harbour City</option><option value="nd">Work Tribunal, Northern District</option></select></span></div></section>
+  <div id="note"></div>
+  <section class="g"><div class="ui-spread"><h2 id="n" role="status"></h2><span class="go acts" id="go"></span></div><ol class="dates" id="dates"></ol></section>
+  <p class="q">Invented courts and rules, not legal advice. Public holidays: 25 and 28 December, 1 and 26 January, 26 and 29 March.</p>
+</main>
+<div class="ui-menu" id="more" popover aria-label="This date"><button class="ui-menu__item" data-act="judge"><i data-ui-icon="calendar"></i><span>The judge set another day</span></button><button class="ui-menu__item" data-act="done"><i data-ui-icon="check"></i><span>Mark as done</span></button><button class="ui-menu__item" data-act="back"><i data-ui-icon="undo"></i><span>Go by the rule again</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-labelledby="dlg-t"><form id="form" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlg-t">The judge set another day</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p id="dlg-p"></p><div class="ui-field"><label class="ui-label" for="jd">New day</label><div class="ui-control" data-ui-date id="jd-box"><input class="ui-input" id="jd" autofocus><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="jd-e" hidden><i data-ui-icon="alert sm"></i><span>Choose the day from the order</span></p></div><div class="ui-field"><label class="ui-label" for="jo">From which order <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="jo" autocomplete="off" placeholder="Order of 22 December"></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Use this day</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape, D = ui.date, icon = ui.icon;
+const TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const longDay = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const full = (iso) => `${day(iso)} ${iso.slice(0, 4)}`, away = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5), undo = (text, back, o = {}) => ui.toast(text, { action: 'Undo', onAction: back, ...o });
+const err = (id, text) => `<p class="ui-error" id="${id}" hidden>${icon('alert', 'sm')}<span>${text}</span></p>`;
+const bad = (input, on) => { $('#' + input.id + '-e').hidden = !on; if (on) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', input.id + '-e'); input.focus(); } else input.removeAttribute('aria-invalid'); return on; };
+document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); ui.toast('That page is not part of this demo', { kind: 'info' }); } });
+const FREE = { '2026-12-25': 'Christmas Day', '2026-12-28': 'a public holiday', '2027-01-01': 'New Year’s Day', '2027-01-26': 'Australia Day', '2027-03-26': 'Good Friday', '2027-03-29': 'Easter Monday' };
+const closed = (iso) => FREE[iso] || (D.fromIso(iso).getDay() % 6 === 0 ? 'a weekend' : '');
+/* id, what, whose job, days (minus = before), court days?, counts from, number of the rule, days in the other district */
+const RULES = {
+  served: [['proof', 'Tell the court that the claim was served', 'Our job', 3, 1, '', 9, 5], ['answer', 'Answer of the other side', 'Corrigan Freight', 21, 0, '', 14, 28], ['reply', 'Our reply to their answer', 'Our job', 14, 0, 'answer', 15, 14], ['papers', 'Lists of papers from both sides', 'Both sides', 42, 0, '', 22, 42], ['add', 'Last day to add a claim', 'Our job', 60, 0, '', 27, 60], ['talk', 'Talk with a mediator is over', 'Both sides', 90, 0, '', 31, 90]],
+  hearing: [['expert', 'Expert reports', 'Both sides', -42, 0, '', 38, -42], ['state', 'Written statements of all witnesses', 'Both sides', -28, 0, '', 36, -28], ['bundle', 'One folder with all papers', 'Our job', -10, 1, '', 41, -10], ['names', 'Names of everybody who comes', 'Both sides', -7, 0, '', 44, -5]] };
+let V, cur;
+const step = (iso, dir) => { do iso = plus(iso, dir); while (closed(iso)); return iso; };
+function count(kind, start, court, hand) {
+  const out = {};
+  return RULES[kind].map(([id, what, who, nA, unit, from, rule, nB]) => {
+    const n = court === 'nd' ? nB : nA, dir = n < 0 ? -1 : 1, base = from ? out[from] : start; let d = base, raw = '';
+    if (unit) for (let i = 0; i < Math.abs(n); i++) d = step(d, dir); else { d = plus(base, n); if (closed(d)) { raw = d; while (closed(d)) d = plus(d, dir); } }
+    const own = hand[id]; out[id] = own ? own.d : d;
+    return { id, what, who, n, unit, from, rule, base, raw, dir, ruleDay: d, d: out[id], own };
+  });
+}
+const today = () => count(V.kind, V.day, V.court, V.hand), before = () => V.saved ? count(V.kind, V.saved.day, V.saved.court, V.hand) : null;
+const src = (x) => x.from ? 'their answer' : V.kind === 'served' ? 'the service' : 'the hearing';
+const math = (x) => `${Math.abs(x.n)} ${x.unit ? 'court days' : 'days'} ${x.n < 0 ? 'before' : 'after'} ${src(x)}`;
+function draw(f) {
+  const old = before(), l = today().map((x, i) => old && V.done[x.id] ? old[i] : x), ch = old ? l.filter((x, i) => x.d !== old[i].d && !V.done[x.id]) : [], live = l.filter((x) => !V.done[x.id]);
+  $('#n').textContent = `${l.length} dates follow from ${longDay(V.day)}`;
+  $('#go').innerHTML = !V.saved ? `<button class="ui-btn ui-btn--primary" id="save">Put ${live.length} dates in the case</button>` : ch.length ? '' : `<span class="ui-status ui-status--done">In the case, reminders are on</span>`;
+  $('#note').innerHTML = ch.length ? `<div class="moved"><div class="t"><p><b class="ui-strong">${ch.length} of ${live.length} dates move</b>, because ${V.saved.court !== V.court ? 'the rules of another court count' : `the day is ${longDay(V.day)}, not ${longDay(V.saved.day)}`}.</p><p class="q">The case still has the old ones.</p></div><div class="acts"><button class="ui-btn" id="keep">Keep the old dates</button><button class="ui-btn ui-btn--primary" id="move">Move ${ch.length} ${ch.length === 1 ? 'date' : 'dates'}</button></div></div>` : '';
+  const start = `<li class="start"><div class="d">${full(V.day)}</div><div class="w"><b>${V.kind === 'served' ? 'Claim served on Corrigan Freight' : 'Hearing, 9:30 am'}</b><p class="why">This day itself is not counted</p></div><span class="for"></span><span></span></li>`;
+  const li = l.map((x, i) => {
+    const late = x.d < TODAY && !V.done[x.id], was = old && old[i].d !== x.d ? old[i].d : '', n = away(x.d);
+    return `<li id="d-${x.id}"><div class="d">${was ? `<s>${full(was)}</s>` : ''}${full(x.d)}${V.done[x.id] ? '<span>Done</span>' : late ? `<span class="bad">${-n} days late</span>` : n < 31 ? `<span>${n === 0 ? 'Today' : `In ${n} days`}</span>` : ''}</div>
+      <div class="w"><b>${x.what}</b>${x.own ? `<p class="skip">${icon('lock', 'sm')}<span>Set by the judge${x.own.o ? `, ${h(x.own.o.replace(/^O/, 'o'))}` : ''}. It stays when the day above moves. By the rule it would be ${day(x.ruleDay)}.</span></p>` : `<p class="why">${math(x)}. <button class="ui-link" data-rule="${x.id}" aria-expanded="${V.open === x.id}">Rule ${x.rule}</button></p>${x.raw ? `<p class="skip">${icon('calendar', 'sm')}<span>${day(x.raw)} is ${closed(x.raw)}, so the court day ${x.dir > 0 ? 'after' : 'before'} it counts</span></p>` : ''}`}
+      ${V.open === x.id && !x.own ? `<div class="rule"><p>${ruleText(x)}</p><p><span class="ui-num">Day 0: ${day(x.base)}</span>, <span class="ui-num">day 1: ${day(x.unit ? step(x.base, x.dir) : plus(x.base, x.dir))}</span>, <span class="ui-num">day ${Math.abs(x.n)}: ${day(x.raw || x.ruleDay)}</span>${x.raw ? `, <span class="ui-num">moved to ${day(x.ruleDay)}</span>` : ''}</p></div>` : ''}</div>
+      <span class="for">${x.who}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" data-x="${x.id}" aria-label="More for: ${x.what}">${icon('more')}</button></li>`; });
+  $('#dates').innerHTML = (V.kind === 'served' ? [start, ...li] : [...li, start]).join('');
+  if (f) $(f)?.focus({ preventScroll: true });
+}
+const ruleText = (x) => `Rule ${x.rule}. “${x.what}: ${Math.abs(x.n)} ${x.unit ? 'court days' : 'days'} ${x.n < 0 ? 'before' : 'after'} ${x.from ? 'the answer is due' : V.kind === 'served' ? 'the claim was served' : 'the hearing'}.” ${x.unit ? 'Weekends and holidays are not counted.' : `Weekends and holidays are counted. If the last day falls on one, the court day ${x.dir > 0 ? 'after' : 'before'} it counts.`}`;
+const setDay = (iso) => { V.day = iso; $('#day-box').uiSet(iso); };
+$('#day-box').addEventListener('ui:change', (e) => { if (!e.detail.bad && e.detail.value) { V.day = e.detail.value; draw(); } });
+$('#court').addEventListener('change', (e) => { V.court = e.target.value; draw(); });
+$('#kind').addEventListener('change', (e) => { V.kind = e.target.value; V.saved = null; V.done = {}; V.hand = {}; V.open = ''; setDay(V.kind === 'hearing' ? '2027-04-23' : '2026-12-15'); if (V.kind === 'served') V.done = { proof: 1 }; draw(); });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.nudge) { setDay(plus(V.day, +d.nudge)); draw(); ui.say(longDay(V.day)); }
+  if (d.rule) { V.open = V.open === d.rule ? '' : d.rule; draw(`[data-rule="${d.rule}"]`); }
+  if (d.uiMenu === 'more') { cur = d.x; $('[data-act=back]').hidden = !V.hand[cur]; $('[data-act=done] span').textContent = V.done[cur] ? 'Not done yet' : 'Mark as done'; }
+  if (b.id === 'save') { V.saved = { day: V.day, court: V.court }; draw(); $('h1').focus({ preventScroll: true }); undo('The dates are in the case. We remind you 7 days and 1 day before', () => { V.saved = null; draw(); }); }
+  if (b.id === 'move') { const was = V.saved; V.saved = { day: V.day, court: V.court }; draw(); $('h1').focus({ preventScroll: true }); undo('Moved in the case and in the calendars of the team', () => { V.saved = was; draw(); }); }
+  if (b.id === 'keep') { V.court = $('#court').value = V.saved.court; setDay(V.saved.day); draw('#day'); }
+  if (d.act) {
+    const x = today().find((y) => y.id === cur), was = JSON.stringify([V.hand, V.done]), f = `[data-x="${cur}"]`, back = () => { [V.hand, V.done] = JSON.parse(was); draw(); };
+    ui.hide($('#more'));
+    if (d.act === 'judge') { $('#dlg-p').textContent = `${x.what}. By the rule: ${longDay(x.ruleDay)}.`; $('#jd-box').uiSet(x.d); $('#jo').value = V.hand[cur]?.o || ''; $('#jd-e').hidden = true; ui.open('dlg', $(f)); }
+    if (d.act === 'done') { V.done[cur] ? delete V.done[cur] : V.done[cur] = 1; draw(f); undo(V.done[cur] ? 'Marked as done' : 'Open again', back); }
+    if (d.act === 'back') { delete V.hand[cur]; draw(f); undo('Counted by the rule again', back); }
+  }
+});
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#jd-box').uiValue; if (bad($('#jd'), !v)) return; const was = JSON.stringify(V.hand); V.hand[cur] = { d: v, o: $('#jo').value.trim() }; ui.close('dlg'); draw(`[data-x="${cur}"]`); undo('This date stays, whatever happens to the others', () => { V.hand = JSON.parse(was); draw(); }); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; V = { kind: 'served', day: '2026-12-15', court: 'hc', saved: null, hand: {}, done: { proof: 1 }, open: '' };
+  if (s === 'day-moved') Object.assign(V, { saved: { day: '2026-12-15', court: 'hc' }, day: '2026-12-17' });
+  if (s === 'count-back') Object.assign(V, { kind: 'hearing', day: '2027-04-23', done: {} });
+  if (s === 'set-by-the-judge') Object.assign(V, { saved: { day: '2026-12-15', court: 'hc' }, hand: { papers: { d: '2027-02-10', o: 'Order of 22 December' } } });
+  if (s === 'rule-open') V.open = 'papers'; if (s === 'late') V.done = {};
+  $('#kind').value = V.kind; $('#court').value = V.court; draw(); queueMicrotask(() => { $('#day-box').uiSet?.(V.day); }); addEventListener('load', () => setTimeout(() => $('#day-box').uiSet(V.day)));
+});
+</script>
+</body>
+</html>

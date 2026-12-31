@@ -3,7 +3,7 @@
 
 Press Improve and your rough request is rewritten in the box, with Undo beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants for everybody, picture makers and app builders, where requests are short and a second try is cheap
@@ -82,3 +82,4 @@ The same. The button keeps its word, because a sparkle alone says nothing. Undo 
 - [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/shows-its-assumptions.md) in Prompt boxes: While you type, it lists what it will use, marks what it assumed, and lets you change it.
 - [Clarifying questions before it starts](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/asks-before-it-starts.md) in Prompt boxes: After you send a job, it asks two or three short questions with answers to press.
 - [Rewrite selected text](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/change-what-you-marked.md) in Writing and filling-in help: Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
+- Alternative to [Prompt check with underlines](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks/unclear-parts-underlined.md): Words the AI would have to guess are underlined while you type. Press one: the reason, and a fix to choose.

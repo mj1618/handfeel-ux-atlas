@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical details while it plays</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pl { --night: oklch(0.19 0.012 265); --day: oklch(0.98 0.003 265); --lit: oklch(0.78 0.13 75); position: relative; container: pl / inline-size; border-radius: var(--r-lg); overflow: hidden; background: var(--night); color: var(--day); color-scheme: dark; outline: none; }
+  .pl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pl:fullscreen { border-radius: 0; display: grid; align-content: center; }
+  .pl.is-wide { position: fixed; inset: 0; z-index: 50; border-radius: 0; display: grid; align-content: center; }
+  .pl-pic { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+  .pl-pic > svg, .still svg { display: block; width: 100%; height: 100%; }
+  .fm text { font-family: var(--font-ui); }
+  .pl-b { flex: none; display: inline-grid; place-items: center; min-width: 40px; height: 40px; padding: 0 8px; border: 0; border-radius: var(--r-md); background: transparent; color: var(--day); font: 600 13px/1 var(--font-ui); font-variant-numeric: tabular-nums; cursor: pointer; }
+  @media (hover: hover) { .pl-b:hover { background: color-mix(in oklab, var(--day) 18%, transparent); } }
+  .pl-b:focus-visible, .pl-big:focus-visible { outline: 2px solid var(--day); outline-offset: -3px; }
+  .pl-b svg text { font: 700 7px var(--font-ui); fill: currentColor; stroke: none; }
+  .pl-b[aria-pressed="true"]::after { content: ""; width: 18px; height: 2px; margin-top: -8px; border-radius: 1px; background: var(--lit); }
+  .pl-big { display: grid; place-items: center; width: 76px; height: 76px; padding: 0; border: 0; border-radius: 50%; background: var(--night); color: var(--day); cursor: pointer; }
+  .pl-big svg { width: 32px; height: 32px; }
+  .pl .solid svg { fill: currentColor; }
+  .pl-seek { --at: 0%; --got: 0%; appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 24px; margin: 0; background: transparent; cursor: pointer; }
+  .pl-seek::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--lit) var(--at), color-mix(in oklab, var(--day) 55%, transparent) var(--at) var(--got), color-mix(in oklab, var(--day) 28%, transparent) var(--got)); }
+  .pl-seek::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--lit) var(--at), color-mix(in oklab, var(--day) 55%, transparent) var(--at) var(--got), color-mix(in oklab, var(--day) 28%, transparent) var(--got)); }
+  .pl-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; border: 0; background: var(--day); }
+  .pl-seek::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; border: 0; background: var(--day); }
+  .pl-seek:focus-visible { outline: 2px solid var(--day); outline-offset: 0; border-radius: 4px; }
+  .pl-time { flex: none; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pl-tip { position: absolute; z-index: 3; bottom: 100%; width: 168px; margin-bottom: 6px; padding: 4px 4px 6px; border-radius: var(--r-md); background: var(--night); box-shadow: 0 0 0 1px color-mix(in oklab, var(--day) 30%, var(--night)); font-size: 12px; line-height: 16px; text-align: center; pointer-events: none; }
+  .pl-tip .still { aspect-ratio: 16 / 9; margin-bottom: 4px; border-radius: 4px; overflow: hidden; }
+  .pl-cap { position: absolute; left: 0; right: 0; bottom: 5%; padding: 0 16px; text-align: center; font-size: clamp(14px, 2.4cqi, 26px); line-height: 1.35; pointer-events: none; transition: translate var(--dur-2); }
+  .pl-cap span { padding: 2px 8px; background: oklch(0.12 0 0 / .85); color: oklch(0.98 0 0); -webkit-box-decoration-break: clone; box-decoration-break: clone; text-wrap: balance; }
+  @media (max-width: 639px) { .pl-b { min-width: 44px; height: 44px; } }
+  body { padding: 24px; } main { max-width: 960px; margin: 0 auto; }
+  .pl-ctl { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 48px 12px 8px; background: linear-gradient(to top, color-mix(in oklab, var(--night) 96%, transparent) 55%, transparent); transition: opacity var(--dur-3); }
+  .pl-row { display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .pl-row .pl-time { padding: 0 6px; }
+  .pl-line { position: relative; flex: 1; min-width: 40px; }
+  .pl-vol { width: 76px; flex: none; }
+  .pl-over { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 16px 16px 64px; text-align: center; pointer-events: none; }
+  .pl-over > * { pointer-events: auto; }
+  .pl-over.is-dim { background: color-mix(in oklab, var(--night) 88%, transparent); }
+  .pl-over p { margin: 0; max-width: 40ch; } .pl-over .pl-b { border: 1px solid color-mix(in oklab, var(--day) 50%, transparent); padding: 0 16px; gap: 8px; grid-auto-flow: column; }
+  .pl-wait { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--night); } .pl-over .ui-spinner { width: 36px; height: 36px; color: var(--day); }
+  .pl-note { position: absolute; z-index: 1; left: 50%; top: 14%; translate: -50% 0; padding: 6px 14px; border-radius: 99px; background: var(--night); font: 600 15px/20px var(--font-ui); pointer-events: none; }
+  .pl .pl-cap { z-index: 1; bottom: calc(var(--ctl, 64px) + 8px); }
+  .pl.is-idle .pl-ctl { opacity: 0; } .pl.is-idle { cursor: none; } .pl.is-idle .pl-cap { bottom: 5%; }
+  .pl > .ui-menu { color: var(--text); color-scheme: normal; }
+  .pl-under { margin: 12px 0 0; }
+  @media (max-width: 639px) { body { padding: 16px; } .pl-ctl { padding: 32px 4px 2px; } .pl-over { padding-bottom: 48px; } }
+  @container pl (max-width: 560px) { .pl-vol, .pl [data-p="sound"], .pl [data-p="left"] { display: none; } }
+  main { max-width: 1240px; } .split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; max-width: 960px; margin: 0 auto; } .split.is-all { max-width: none; grid-template-columns: minmax(0, 1fr) 376px; }
+  .nf { position: absolute; z-index: 2; left: 16px; top: 16px; width: 392px; max-width: calc(100% - 32px); box-sizing: border-box; padding: 12px 16px; border-radius: var(--r-md); background: color-mix(in oklab, var(--night) 98%, transparent); font-size: 13px; line-height: 20px; } .nf[hidden], .all[hidden] { display: none; }
+  .nf__h { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px; } .nf__h b { flex: 1; min-width: 0; font-size: 15px; line-height: 20px; padding-top: 4px; } .nf__h .pl-b { min-width: 28px; height: 28px; margin: 0 -8px 0 0; padding: 0; }
+  .rows { margin: 0; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 3px 12px; } .rows dt { color: color-mix(in oklab, currentColor 74%, transparent); } .rows dd { margin: 0; font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; } .rows .is-bad { font-weight: 600; } .nf .is-bad { color: var(--lit); } .rows .is-bad svg:not(.sp) { width: 14px; height: 14px; margin-right: 5px; flex: none; }
+  .sp { width: 96px; height: 18px; } .sp path { fill: none; stroke: currentColor; stroke-width: 1.5; } .sp .need { stroke-dasharray: 3 3; opacity: .7; } .nf__f { display: flex; gap: 8px; margin-top: 10px; } .nf__f .pl-b { height: 32px; border: 1px solid color-mix(in oklab, var(--day) 45%, transparent); padding: 0 12px; }
+  .all { min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px 20px 20px; background: var(--surface); } .all__h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; } .all h2 { margin: 0; font-size: 16px; line-height: 24px; } .all h3 { margin: 18px 0 6px; font-size: 14px; line-height: 20px; } .all h3:first-child { margin-top: 0; } .all .rows { font-size: 14px; grid-template-columns: 104px minmax(0, 1fr); gap: 6px 12px; } .all .is-bad { color: var(--bad); } .all .says { margin: 0 0 14px; font-size: 14px; line-height: 20px; }
+  .all [id^='t-'] { margin-top: 16px; } .all pre { margin: 0 0 12px; padding: 12px; border-radius: var(--r-md); background: var(--surface-2); font: 12px/18px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; } .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; } .try p { margin: 0; flex: 1 1 260px; min-width: 0; }
+  @media (max-width: 1040px) { .split.is-all { grid-template-columns: minmax(0, 1fr); max-width: 960px; } }
+  @media (max-width: 639px) { .pl { margin: 0 -16px; border-radius: 0; overflow: visible; } .nf { position: static; width: auto; max-width: none; border-radius: 0; background: none; padding: 12px 16px 16px; font-size: 14px; } .nf__h .pl-b { min-width: 44px; height: 44px; margin: -10px -12px -6px 0; } .nf__f .pl-b { height: 44px; flex: 1; } .try .ui-segment { width: 100%; display: flex; } .try .ui-segment button { flex: 1; padding-inline: 4px; } }
+</style>
+</head>
+<body>
+<main><div class="split" id="split">
+  <section class="pl" id="pl" tabindex="0" aria-label="Video: Get paid on time">
+    <div class="pl-pic"><svg class="fm" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A lesson about invoices"></svg>
+      <div class="pl-over"></div><div class="pl-note" hidden></div><div class="pl-cap" aria-hidden="true"></div>
+      <div class="pl-ctl"><div class="pl-row">
+        <button class="pl-b" data-p="play"></button>
+        <span class="pl-time" data-p="time">0:00</span>
+        <div class="pl-line"><div class="pl-tip" hidden><div class="still"><svg class="fm" viewBox="0 0 1280 720" aria-hidden="true"></svg></div><b></b></div>
+          <input class="pl-seek" type="range" min="0" max="384" step="1" value="0" aria-label="Position"></div>
+        <span class="pl-time" data-p="left">6:24</span>
+        <button class="pl-b" data-p="sound"></button>
+        <input class="pl-seek pl-vol" type="range" min="0" max="100" step="5" value="80" aria-label="Volume">
+        <button class="pl-b" data-p="cc" aria-label="Captions" title="Captions (C)" aria-pressed="false"></button>
+        <button class="pl-b" data-ui-menu="speed" aria-label="Speed, normal">1x</button>
+        <button class="pl-b" data-p="info" aria-label="Technical details" title="Technical details (I)" aria-pressed="true"><i data-ui-icon="info"></i></button>
+        <button class="pl-b" data-p="full" aria-label="Full screen" title="Full screen (F)"></button>
+      </div></div>
+    </div>
+    <div class="nf" id="nf" role="region" aria-label="Technical details"><div class="nf__h"><b id="say"></b><button class="pl-b" type="button" data-p="info" aria-label="Close"><i data-ui-icon="x sm"></i></button></div><dl class="rows" id="rows"></dl><div class="nf__f"><button class="pl-b" type="button" data-ui-copy="#plain">Copy as text</button><button class="pl-b" type="button" id="more">All details</button></div></div>
+  </section>
+  <aside class="all" id="all" aria-label="All details" hidden><div class="all__h"><h2>Technical details</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="less" aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-tabs" role="tablist" aria-label="Technical details" id="tabs"><button class="ui-tab" role="tab" aria-controls="t-now">Now</button><button class="ui-tab" role="tab" aria-controls="t-film">Film</button><button class="ui-tab" role="tab" aria-controls="t-text">As text</button></div>
+    <div id="t-now"><p class="says" id="says2"></p><dl class="rows" id="rows2"></dl></div>
+    <div id="t-film" hidden><h3>Picture</h3><dl class="rows"><dt>Format</dt><dd>H.264, High profile</dd><dt>Size</dt><dd>1920 × 1080</dd><dt>Frames</dt><dd>25 a second</dd><dt>Colour</dt><dd>8 bit, BT.709</dd></dl><h3>Sound tracks</h3><dl class="rows"><dt>English</dt><dd id="tr1"></dd><dt>German</dt><dd>AAC, stereo, 48 kHz</dd></dl><h3>File</h3><dl class="rows"><dt>Container</dt><dd>MP4, in parts of 6 s</dd><dt>Length</dt><dd>6:24</dd><dt>Qualities</dt><dd>1080p, 720p, 480p</dd></dl></div>
+    <div id="t-text" hidden><pre id="plain" tabindex="0" aria-label="Details as text"></pre><button class="ui-btn" type="button" data-ui-copy="#plain"><i data-ui-icon="copy"></i>Copy</button></div></aside>
+  </div>
+  <div class="split" id="under"><div class="try"><p class="ui-small ui-muted" id="what"></p><span class="ui-segment" role="group" aria-label="Try a problem" id="cond"><button aria-pressed="true" data-value="good">Good</button><button aria-pressed="false" data-value="line">Slow line</button><button aria-pressed="false" data-value="computer">Slow computer</button><button aria-pressed="false" data-value="sound">No sound</button></span></div></div>
+</main>
+<div class="ui-menu" id="ctx" popover><button class="ui-menu__item" data-c="info"><span>Technical details</span><kbd>I</kbd></button><button class="ui-menu__item" data-c="all"><span>All details</span></button></div>
+<div class="ui-menu" id="speed" popover><div class="ui-menu__label">Speed</div><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-rate="0.5"><i data-ui-icon="check"></i><span>0.5x</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-rate="0.75"><i data-ui-icon="check"></i><span>0.75x</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-rate="1"><i data-ui-icon="check"></i><span>Normal</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-rate="1.25"><i data-ui-icon="check"></i><span>1.25x</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-rate="1.5"><i data-ui-icon="check"></i><span>1.5x</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-rate="2"><i data-ui-icon="check"></i><span>2x</span></button></div>
+<script>
+const DUR = 384;
+const CH = [[0, 'Why invoices get paid late'], [62, 'Write the invoice'], [158, 'Send it'], [236, 'Reminders'], [318, 'When the money arrives']];
+const chapterAt = (t) => { let i = CH.length - 1; while (i && t < CH[i][0]) i--; return i; };
+const chapterEnd = (i) => i + 1 < CH.length ? CH[i + 1][0] : DUR;
+const clock = (t) => { t = Math.max(0, Math.floor(t + .001)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
+const spoken = (t) => { t = Math.floor(t); const m = Math.floor(t / 60), s = t % 60; return `${m ? `${m} minute${m > 1 ? 's' : ''} ` : ''}${s} second${s === 1 ? '' : 's'}`; };
+/* the film: five drawn scenes, each a function of the second */
+const C = { paper: 'oklch(0.965 0.012 85)', ink: 'oklch(0.27 0.03 265)', grey: 'oklch(0.55 0.02 265)', line: 'oklch(0.87 0.015 85)', card: 'oklch(0.995 0.003 85)', sea: 'oklch(0.52 0.13 255)', sand: 'oklch(0.86 0.07 75)', green: 'oklch(0.55 0.11 155)', red: 'oklch(0.58 0.16 28)' };
+const R = (x, y, w, h, f, r = 0, more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${more}/>`;
+const T = (x, y, s, text, f = C.ink, w = 600, a = 'start') => `<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${f}" text-anchor="${a}">${text}</text>`;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const person = (x, y, s, who, open) => { const hair = who ? 'oklch(0.42 0.05 55)' : 'oklch(0.24 0.03 40)', skin = who ? 'oklch(0.84 0.06 60)' : 'oklch(0.68 0.08 55)', top = who ? C.green : C.sea;
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-120 200c0-84 50-118 120-118s120 34 120 118z" fill="${top}"/><rect x="-24" y="42" width="48" height="60" rx="22" fill="${skin}"/>${who ? '' : `<path d="M-76 40c-16-130 168-130 152 0l-6 52h-140z" fill="${hair}"/>`}<ellipse cx="0" cy="0" rx="58" ry="68" fill="${skin}"/><path d="${who ? 'M-62-6c-8-86 132-86 124 0-10-34-40-42-62-42s-52 8-62 42z' : 'M-62 0c-6-88 130-88 124 0-14-30-50-48-76-48-22 0-40 20-48 48z'}" fill="${hair}"/><circle cx="-21" cy="2" r="5" fill="${C.ink}"/><circle cx="21" cy="2" r="5" fill="${C.ink}"/><ellipse cx="0" cy="33" rx="${open ? 13 : 15}" ry="${open ? 9 : 2.5}" fill="${open ? 'oklch(0.36 0.09 25)' : C.ink}"/></g>`; };
+const scenes = [
+  (p, t, talk) => T(96, 190, 62, 'Get paid on time') + T(98, 240, 28, 'Lesson 3 of 8', C.grey, 400) + Array.from({ length: 28 }, (_, i) => { const x = 98 + i % 7 * 74, y = 300 + Math.floor(i / 7) * 74, late = i > 13, on = i < p * 34; return R(x, y, 62, 62, on ? late ? C.red : C.sand : C.card, 10, `stroke="${C.line}" stroke-width="2"`) + T(x + 31, y + 40, 24, i + 1, on && late ? C.card : C.ink, 600, 'middle'); }).join('') + person(985, 390, 1.75, talk === 1 ? 1 : 0, talk >= 0 && Math.floor(t * 5) % 2),
+  (p, t, talk) => { const rows = [['Kitchen bench, oak', '2,400.00'], ['Fitting, 6 hours', '570.00'], ['Delivery', '85.00'], ['Removal of old bench', '120.00']], n = clamp(Math.floor(p * 6), 0, 4); return R(120, 60, 640, 620, C.card, 14, `stroke="${C.line}" stroke-width="2"`) + T(168, 138, 40, 'Tax invoice') + T(712, 138, 26, 'INV-2046', C.grey, 400, 'end') + T(168, 196, 26, 'Bellbird Primary School', C.ink, 400) + R(168, 226, 544, 3, C.ink) + rows.map((r, i) => i < n ? T(168, 284 + i * 62, 27, r[0], C.ink, 400) + T(712, 284 + i * 62, 27, r[1], C.ink, 400, 'end') + R(168, 306 + i * 62, 544, 2, C.line) : i === n ? R(168, 262 + i * 62, clamp(p * 6 % 1) * 340, 26, C.sand, 4) : '').join('') + (p > .72 ? T(168, 560, 30, 'Due 11 January') + R(158, 582, 300, 6, C.red, 3) : '') + T(712, 640, 44, '$' + ['0.00', '2,400.00', '2,970.00', '3,055.00', '3,175.00'][n], C.ink, 700, 'end') + person(1010, 420, 1.35, talk === 1 ? 1 : 0, talk >= 0 && Math.floor(t * 5) % 2); },
+  (p, t, talk) => R(120, 90, 720, 520, C.card, 14, `stroke="${C.line}" stroke-width="2"`) + T(164, 160, 27, 'To', C.grey, 400) + T(250, 160, 27, 'office@bellbird.example') + R(164, 184, 632, 2, C.line) + T(164, 232, 27, 'Invoice 2046 for $3,175.00') + [0, 1, 2].map((i) => R(164, 276 + i * 44, clamp(p * 5 - i) * [560, 600, 320][i], 18, C.line, 9)).join('') + R(164, 440, 260, 76, C.sand, 10) + T(294, 488, 26, 'INV-2046.pdf', C.ink, 600, 'middle') + R(596, 510, 200, 64, p > .75 ? C.green : C.sea, 10) + T(696, 552, 28, p > .75 ? 'Sent' : 'Send', C.card, 600, 'middle') + (p > .3 ? `<path d="M0 0v44l11-10 8 18 9-4-8-18h15z" transform="translate(${760 - clamp((p - .3) * 3) * 60} ${660 - clamp((p - .3) * 3) * 116})" fill="${C.ink}" stroke="${C.card}" stroke-width="3"/>` : '') + person(1050, 420, 1.3, talk === 1 ? 1 : 0, talk >= 0 && Math.floor(t * 5) % 2),
+  (p, t, talk) => T(96, 170, 52, 'Three friendly reminders') + R(130, 330, 700, 6, C.line, 3) + R(130, 330, clamp(p * 1.2) * 700, 6, C.sea, 3) + [['3 days before', 'Nearly due'], ['On the day', 'Due today'], ['7 days after', 'Now late']].map((r, i) => { const x = 150 + i * 330, on = p * 1.2 > i / 2 - .02; return `<circle cx="${x}" cy="333" r="22" fill="${on ? C.sea : C.card}" stroke="${on ? C.sea : C.line}" stroke-width="5"/>` + T(i ? i > 1 ? x + 20 : x : x - 20, 410, 28, r[0], C.ink, 600, ['start', 'middle', 'end'][i]) + T(i ? i > 1 ? x + 20 : x : x - 20, 450, 26, r[1], C.grey, 400, ['start', 'middle', 'end'][i]); }).join('') + person(1060, 430, 1.25, talk === 1 ? 1 : 0, talk >= 0 && Math.floor(t * 5) % 2),
+  (p, t, talk) => T(96, 160, 30, 'Business account', C.grey, 400) + T(96, 236, 72, '$' + Math.round(8420 + clamp(p * 1.6) * 3175).toLocaleString('en-AU') + '.00') + [.35, .5, .42, .66, .58, .74, clamp(p * 1.6)].map((h, i) => R(100 + i * 100, 620 - h * 300, 70, h * 300, i === 6 ? C.green : C.sand, 8)).join('') + R(96, 622, 720, 3, C.ink) + (p > .6 ? R(520, 90, 300, 74, C.green, 37) + T(670, 137, 28, 'Paid in 9 days', C.card, 600, 'middle') : '') + person(1040, 420, 1.3, talk === 1 ? 1 : 0, talk >= 0 && Math.floor(t * 5) % 2)
+];
+const frame = (t, talk = -1) => { const i = chapterAt(t); return R(0, 0, 1280, 720, C.paper) + scenes[i]((t - CH[i][0]) / (chapterEnd(i) - CH[i][0]), t, talk); };
+const still = (t) => `<svg class="fm" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${frame(t)}</svg>`;
+const own = (d, more = '') => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${more}>${d}</svg>`;
+const IC = {
+  play: own('<path d="M6 3.5v13l10.5-6.5z" fill="currentColor"/>'), pause: own('<path d="M6.5 4v12M13.5 4v12" stroke-width="3.2"/>'), again: ui.icon('refresh'),
+  sound: own('<path d="M3 7.5v5h3l4 3.5V4L6 7.5zM13 7.5a3.5 3.5 0 0 1 0 5M15.3 5a7 7 0 0 1 0 10"/>'), mute: own('<path d="M3 7.5v5h3l4 3.5V4L6 7.5zM13.5 8l4 4M17.5 8l-4 4"/>'),
+  cc: own('<rect x="2" y="4" width="16" height="12" rx="2"/><path d="M8.6 8.6a2 2 0 1 0 0 2.8M14.2 8.6a2 2 0 1 0 0 2.8"/>'), pip: own('<rect x="2" y="4" width="16" height="12" rx="2"/><rect x="10" y="9.500" width="6" height="4.500" rx="1" fill="currentColor"/>'),
+  back: own('<path d="M5.200 6.200A6.500 6.500 0 1 1 3.500 10.500M5.300 2.600v3.800h3.800"/><text x="10" y="13" text-anchor="middle">10</text>'), fwd: own('<path d="M14.800 6.200A6.500 6.500 0 1 0 16.500 10.500M14.700 2.600v3.800h-3.800"/><text x="10" y="13" text-anchor="middle">10</text>'),
+  next: own('<path d="M4 4v12l9-6z" fill="currentColor"/><path d="M15.500 4v12" stroke-width="2.200"/>'), full: ui.icon('maximize'), gear: ui.icon('gear')
+};
+/* the clock of a player */
+const playhead = (dur, draw, t = 0) => { let last = 0; const s = { t, dur, on: false, busy: false, ended: false, rate: 1, vol: 80, mute: false };
+  const tick = (n) => { if (!s.on) return; if (!s.busy && !(window.hf && hf.paused)) { s.t = Math.min(s.dur, s.t + Math.min(1, (n - last) / 1000) * s.rate); } last = n; if (s.t >= s.dur) { s.on = false; s.ended = true; draw('end'); return; } draw('tick'); requestAnimationFrame(tick); };
+  s.play = () => { if (s.on) return; if (s.t >= s.dur) s.t = 0; s.ended = false; s.on = true; last = performance.now(); requestAnimationFrame(tick); draw('play'); };
+  s.pause = () => { s.on = false; draw('pause'); }; s.flip = () => s.on ? s.pause() : s.play();
+  s.seek = (v) => { s.t = Math.min(s.dur, Math.max(0, v)); s.ended = false; draw('seek'); }; return s; };
+/* the picture, drawn about ten times a second and only when it differs */
+const screen = (svg) => { let k = ''; return (t, talk = -1) => { const key = `${Math.floor(t * 10)}/${talk}`; if (key !== k) { k = key; svg.innerHTML = frame(t, talk); } }; };
+const fill = (el) => { el.classList.contains('is-wide') ? el.classList.remove('is-wide') : document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen ? el.requestFullscreen().catch(() => el.classList.add('is-wide')) : el.classList.add('is-wide'); };
+/* who speaks (0 Nadia, 1 Tom), and what: spread evenly over each chapter */
+const WORDS = [
+  [[0, 'Most invoices are not paid late because someone will not pay.'], [0, 'They are late because something was missing or unclear.'], [1, 'I see it every week. No due date, or a wrong name.'], [1, 'Then the invoice waits on a desk until someone asks.'], [0, 'So today we do three things.'], [0, 'A clear invoice, sent the same day, with reminders that send themselves.'], [1, 'It takes about ten minutes to set up.'], [0, 'Let us start with the invoice itself.']],
+  [[0, 'Choose the customer first. The address fills itself in.'], [0, 'One line for each thing you did.'], [1, 'Write it the way your customer would say it.'], [0, 'So "Kitchen bench, oak", not a product code.'], [0, 'Add the hours you spent fitting it.'], [1, 'Delivery gets a line of its own. People ask about it otherwise.'], [0, 'The total adds up as you type.'], [0, 'Now the most important part: the date.'], [1, 'Write a day, not "30 days". A day goes into a calendar.'], [0, 'Fourteen days is normal for small jobs.'], [0, 'Check the name once more, and it is ready.']],
+  [[0, 'Send it on the day the work is done.'], [1, 'The longer you wait, the longer they wait.'], [0, 'The number and the amount go in the subject.'], [0, 'Two sentences are enough. What it is for, and when it is due.'], [1, 'Attach the PDF as well. Some offices print everything.'], [0, 'Check the address. Is it the person who pays?'], [0, 'Then press Send.'], [1, 'You can see here when it was opened.']],
+  [[0, 'Nobody likes to chase money.'], [1, 'So let the reminders do it.'], [0, 'The first goes out three days before the due date.'], [0, 'The second on the day itself, very short.'], [1, 'And one a week later, still friendly.'], [0, 'If the money arrives, the rest are not sent.'], [1, 'After that, pick up the phone. It works better than a fourth email.']],
+  [[0, 'The payment turns up in your bank feed.'], [0, 'It has the same amount and number, so it matches by itself.'], [1, 'Check that once, then trust it.'], [0, 'This one was paid in nine days.'], [1, 'Last year it was thirty-one.'], [0, 'Next time: what to do when a customer pays only part.']]
+];
+const CUES = WORDS.flatMap((list, c) => { const a = CH[c][0], step = (chapterEnd(c) - a) / list.length; return list.map(([who, text], i) => ({ from: a + i * step + .4, to: a + (i + 1) * step - .3, who, text })); });
+const cueAt = (t) => CUES.find((c) => t >= c.from && t < c.to);
+/* one player: root holds the picture, the controls and the words */
+const rig = (root, o = {}) => {
+  const $ = (s) => root.querySelector(s), seek = $('.pl-seek'), cap = $('.pl-cap'), over = $('.pl-over'), note = $('.pl-note'), vol = $('.pl-vol'), draw = screen($('.pl-pic > svg'));
+  const b = (n) => $(`[data-p="${n}"]`), put = (el, icon, name, key) => { if (!el || el.dataset.now === name) return; el.dataset.now = name; el.innerHTML = icon; el.setAttribute('aria-label', name); el.title = key ? `${name} (${key})` : name; };
+  const X = { cc: o.cc ?? false, mode: '', cues: o.cues || CUES }; let wait, gone, shown = '', overNow = null;
+  const P = playhead(o.dur || DUR, (why) => { if (why === 'end') { X.mode = 'ended'; wake(); ui.say('The video has ended'); } if (why === 'play' || why === 'seek') { if (X.mode !== 'busy') X.mode = ''; } if (why === 'play' || why === 'pause') wake(); paint(); }, o.at || 0);
+  const OVER = {
+    start: () => `<button class="pl-big solid" data-p="big" aria-label="Play, ${spoken(P.dur)}">${IC.play}</button>`,
+    busy: () => '<span class="pl-wait"><span class="ui-spinner" role="img" aria-label="Loading"></span></span>',
+    ended: () => `<button class="pl-big" data-p="big" aria-label="Watch again">${IC.again}</button>`,
+    error: () => '<p><b>The video stopped loading</b><br>Check your connection. It goes on from the same place.</p><button class="pl-b" data-p="retry">Try again</button>' };
+  const paint = () => {
+    const c = X.cues.find((c) => P.t >= c.from && P.t < c.to), at = P.t / P.dur * 100;
+    draw(P.t, P.on && !P.busy && c ? c.who : -1);
+    seek.value = P.t; seek.style.setProperty('--at', `${at}%`); seek.style.setProperty('--got', `${X.mode === 'error' ? at + 2 : Math.min(100, at + 22)}%`);
+    seek.setAttribute('aria-valuetext', `${spoken(P.t)} of ${spoken(P.dur)}`);
+    if (b('time')) b('time').textContent = clock(P.t); if (b('left')) b('left').textContent = o.left ? `-${clock(P.dur - P.t)}` : clock(P.dur);
+    put(b('play'), P.on ? IC.pause : P.ended ? IC.again : IC.play, P.on ? 'Pause' : P.ended ? 'Watch again' : 'Play', 'K');
+    put(b('sound'), P.mute || !P.vol ? IC.mute : IC.sound, P.mute || !P.vol ? 'Sound on' : 'Mute', 'M'); if (vol) { vol.value = P.mute ? 0 : P.vol; vol.style.setProperty('--at', vol.value + '%'); vol.style.setProperty('--got', vol.value + '%'); }
+    if (b('cc')) b('cc').setAttribute('aria-pressed', X.cc);
+    const words = X.cc && c && !OVER[X.mode] ? (o.say ? o.say(c) : ui.escape(c.text)) : ''; if (words !== shown) { shown = words; cap.innerHTML = words ? `<span>${words}</span>` : ''; }
+    if (overNow !== X.mode) { overNow = X.mode; over.innerHTML = OVER[X.mode]?.() || ''; over.classList.toggle('is-dim', X.mode === 'error' || X.mode === 'ended'); }
+    o.paint?.(P, X);
+  };
+  const idle = () => { if (P.on && !X.mode && !root.querySelector('.pl-ctl :focus-visible, .pl-ctl:hover') && !document.querySelector('.ui-menu:popover-open, .ui-popover:popover-open')) root.classList.add('is-idle'); else if (P.on) wait = setTimeout(idle, 1000); };
+  const wake = () => { root.classList.remove('is-idle'); clearTimeout(wait); if (P.on) wait = setTimeout(idle, 3000); };
+  const flash = (t) => { note.textContent = t; note.hidden = false; clearTimeout(gone); gone = setTimeout(() => note.hidden = true, 700); };
+  const jump = (d) => { P.seek(P.t + d); flash(`${d > 0 ? '+' : '\u2212'}${Math.abs(d)} s`); wake(); };
+  const loud = (v) => { P.vol = clamp(v, 0, 100); P.mute = false; paint(); flash(`Volume ${P.vol}%`); wake(); };
+  const act = { play: P.flip, big: () => { root.focus({ preventScroll: true }); P.play(); }, retry: () => { X.mode = 'busy'; P.busy = true; paint(); setTimeout(() => { P.busy = false; X.mode = ''; P.play(); paint(); b('play').focus(); }, 900); },
+    sound: () => { P.mute = !P.mute; if (!P.vol) P.vol = 50; paint(); }, cc: () => { X.cc = !X.cc; paint(); flash(X.cc ? 'Captions on' : 'Captions off'); }, full: () => fill(root), back: () => jump(-10), fwd: () => jump(10) };
+  root.addEventListener('click', (e) => { const p = e.target.closest('[data-p]')?.dataset.p; if (act[p]) { act[p](); wake(); } });
+  let finger = false, was = false; const pic = $('.pl-pic');
+  if (!o.tap) {
+  pic.addEventListener('pointerdown', (e) => { finger = e.pointerType !== 'mouse'; was = root.classList.contains('is-idle'); });
+  pic.addEventListener('click', (e) => { if (e.target.closest('button, input, .pl-ctl')) return; if (finger) { if (was) wake(); else if (P.on) root.classList.add('is-idle'); else P.play(); } else if (X.mode !== 'error') P.flip(); });
+  pic.addEventListener('dblclick', (e) => { if (!finger && !e.target.closest('button, input, .pl-ctl')) fill(root); });
+  }
+  for (const n of ['pointermove', 'focusin']) root.addEventListener(n, wake);
+  seek.addEventListener('input', () => { const v = +seek.value; P.seek(v); wake(); });
+  vol?.addEventListener('input', () => { P.vol = +vol.value; P.mute = false; paint(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('.ui-menu:popover-open, .ui-popover:popover-open') || [...document.querySelectorAll('dialog[open]')].some((d) => !d.contains(root)) || !root.offsetWidth || e.target.matches('input:not([type=range]), textarea, select')) return;
+    const k = e.key.toLowerCase(), press = e.target.closest?.('button, a, .ui-switch'), onVol = e.target === vol; let hit = true;
+    if (k === ' ' && !press || k === 'k') P.flip(); else if (k === 'arrowleft' && !onVol) jump(-5); else if (k === 'arrowright' && !onVol) jump(5); else if (k === 'j') jump(-10); else if (k === 'l') jump(10);
+    else if (k === 'arrowup') loud(P.vol + 5); else if (k === 'arrowdown') loud(P.vol - 5); else if (k === 'm') { act.sound(); flash(P.mute ? 'Sound off' : 'Sound on'); } else if (k === 'c') act.cc(); else if (k === 'f') act.full(); else if (/^[0-9]$/.test(k)) P.seek(P.dur * +k / 10);
+    else if (k === 'escape' && root.classList.contains('is-wide')) root.classList.remove('is-wide'); else if (!o.keys?.(e, k)) hit = false;
+    if (hit) { e.preventDefault(); wake(); } });
+  const tip = $('.pl-tip'), line = $('.pl-line'); if (tip) { const pt = screen($('.pl-tip svg')); const move = (e) => { const r = seek.getBoundingClientRect(), t = clamp((e.clientX - r.left - 7) / (r.width - 14)) * P.dur, W = tip.offsetWidth || 168, box = root.getBoundingClientRect(), me = line.getBoundingClientRect(); tip.hidden = false; pt(t); tip.querySelector('b').textContent = clock(t); const n = tip.querySelector('i'); if (n) n.textContent = CH[chapterAt(t)][1]; tip.style.left = clamp(e.clientX - me.left - W / 2, box.left + 8 - me.left, box.right - 8 - W - me.left) + 'px'; };
+    line.addEventListener('pointermove', move); line.addEventListener('pointerdown', move); for (const n of ['pointerleave', 'pointerup', 'pointercancel']) line.addEventListener(n, (e) => { if (n === 'pointerleave' || e.pointerType !== 'mouse') tip.hidden = true; }); }
+  /* in full screen only what is inside the player can be pressed, so its menus live in it */
+  for (const m of root.querySelectorAll('[data-ui-menu]')) root.append(document.getElementById(m.dataset.uiMenu));
+  paint(); wake();
+  return { P, X, paint, wake, flash, jump, act };
+};
+const speedMenu = (id, S) => { const m = document.getElementById(id), label = document.querySelector(`[data-ui-menu="${id}"]`); m.addEventListener('click', (e) => { const i = e.target.closest('[data-rate]'); if (!i) return; S.P.rate = +i.dataset.rate; label.textContent = `${i.dataset.rate}x`; label.setAttribute('aria-label', `Speed, ${i.dataset.rate} times`); S.wake(); }); };
+document.querySelector('[data-p="cc"]').innerHTML = IC.cc; document.querySelector('[data-p="full"]').innerHTML = IC.full;
+/* this option: what is played, how it arrives, and which of it is the trouble. Once a second, not at every picture. */
+const $ = (id) => document.getElementById(id); let cond = 'good', on = true, all = false, last = -1, seen = 3100, lost = 3, line = [18.4], rnd = 7; const wob = (n) => ((rnd = rnd * 16807 % 2147483647) / 2147483647 - .5) * n;
+const NEED = 4.5, SAY = { good: 'Plays well', line: 'The line is too slow for 1080p', computer: 'This device is too slow for 1080p', sound: 'This browser cannot play the sound' };
+const DO = { good: 'The details are open. Try a problem to see what they say.', line: 'What helps: choose 720p, or wait until more has loaded.', computer: 'What helps: choose 720p, or close other programs.', sound: 'What helps: choose the German sound track, or another browser.' };
+const speed = () => Math.max(.4, (cond === 'line' ? 2.1 : 18.4) + wob(cond === 'line' ? 1.4 : 5)), ahead = () => cond === 'line' ? 2 + Math.round((S.P.t * 7) % 3) : 24 + Math.round(S.P.t % 6);
+const shownAt = () => { const b = document.querySelector('.pl-pic').getBoundingClientRect(), k = devicePixelRatio; return `${Math.round(b.width * k)} × ${Math.round(b.height * k)}`; };
+const spark = () => { const top = Math.max(NEED * 1.3, ...line), y = (v) => (17 - v / top * 16).toFixed(1); return `<svg class="sp" viewBox="0 0 96 18" role="img" aria-label="Speed over the last 20 seconds"><path class="need" d="M0 ${y(NEED)}H96"/><path d="M${line.map((v, i) => `${(i * 96 / 19).toFixed(1)} ${y(v)}`).join('L')}"/></svg>`; };
+let ah = 24; const rows = () => { const p = (lost / seen * 100); return [
+  ['Picture', '1920 × 1080, 25 a second, H.264'], ['Shown at', shownAt()], ['Sound', cond === 'sound' ? 'DTS, 5.1, not supported here' : 'AAC, stereo, 48 kHz', cond === 'sound'],
+  ['Line speed', `${line.at(-1).toFixed(1)} Mbit/s, needs ${NEED}`, cond === 'line', spark], ['Loaded', `${ah} s ahead`, cond === 'line'], ['Lost frames', `${lost.toLocaleString('en-AU')} of ${seen.toLocaleString('en-AU')}${p >= 1 ? `, ${Math.round(p)}%` : ''}`, cond === 'computer']]; };
+function write() {
+  const r = rows(), html = r.map(([n, v, bad, more]) => `<dt>${n}</dt><dd class="${bad ? 'is-bad' : ''}"><span style="display:inline-flex;align-items:center">${bad ? ui.icon('alert') + '<span class="ui-sr">Problem: </span>' : ''}${v}</span>${more ? more() : ''}</dd>`).join('');
+  $('rows').innerHTML = html; $('rows2').innerHTML = html; $('say').textContent = SAY[cond]; $('says2').innerHTML = `<b>${SAY[cond]}.</b> ${cond === 'good' ? '' : DO[cond]}`; $('what').textContent = cond === 'good' && !on && !all ? 'Press I, or right-click the picture, for the technical details.' : DO[cond]; $('tr1').textContent = cond === 'sound' ? 'DTS, 5.1, 48 kHz' : 'AAC, stereo, 48 kHz';
+  if (!getSelection().toString() || !$('plain').contains(getSelection().anchorNode)) $('plain').textContent = [`${SAY[cond]}`, `Get paid on time, lesson 3, at ${clock(S.P.t)}`, '28 December 2026, 2:15 pm', '', ...r.map(([n, v]) => `${n}: ${v}`), 'Container: MP4, in parts of 6 s', 'Player: 4.2, browser: 143 on a computer'].join('\n');
+}
+let S = null; S = rig($('pl'), { at: 124, paint: (P) => { if (!S || Math.floor(P.t) === last) return; last = Math.floor(P.t); if (P.on) { line = [...line.slice(1), speed()]; seen += 25; lost += cond === 'computer' ? 6 + Math.round(wob(4)) : 0; ah = ahead(); } write(); }, keys: (e, k) => { if (k === 'i') { act.info(); return true; } return false; } }); speedMenu('speed', S);
+const act = S.act, layout = () => { $('nf').hidden = !on || all; $('all').hidden = !all; $('split').classList.toggle('is-all', all); $('under').classList.toggle('is-all', all); document.querySelector('.pl-ctl [data-p="info"]').setAttribute('aria-pressed', on || all); write(); };
+act.info = () => { if (all) { all = false; on = false; } else on = !on; layout(); if (!on) document.querySelector('.pl-ctl [data-p="info"]').focus({ preventScroll: true }); };
+$('more').onclick = () => { all = true; layout(); $('tabs').querySelector('[aria-selected="true"], button').focus({ preventScroll: innerWidth > 1040 }); }; $('less').onclick = () => { all = false; on = true; layout(); $('more').focus({ preventScroll: true }); };
+document.querySelector('.pl-pic').addEventListener('contextmenu', (e) => { e.preventDefault(); ui.show($('ctx'), null, { at: { x: e.clientX, y: e.clientY } }); });
+$('ctx').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (!b) return; ui.hide($('ctx')); if (b.dataset.c === 'info') { if (!on && !all) act.info(); } else if (b.dataset.c === 'all') $('more').click(); });
+const set = (c) => { cond = c; line = Array.from({ length: 20 }, speed); seen = 3100; lost = c === 'computer' ? 742 : 3; ah = c === 'line' ? 2 : 24; for (const b of $('cond').children) b.setAttribute('aria-pressed', b.dataset.value === c); write(); };
+$('cond').addEventListener('ui:change', (e) => { set(e.detail.value); if (!on && !all) { on = true; layout(); } }); addEventListener('resize', () => write());
+const show = (s) => { S.P.pause(); S.P.seek(124); on = s !== 'closed'; all = s === 'all-details' || s === 'as-text'; set({ 'slow-line': 'line', 'slow-computer': 'computer', 'no-sound': 'sound', 'as-text': 'line' }[s] || 'good'); layout(); if (s === 'as-text') queueMicrotask(() => requestAnimationFrame(() => $('tabs').children[2].click())); if (s === 'playing') S.P.play(); };
+document.addEventListener('ui:state', () => show(ui.state)); show(ui.state);
+</script>
+</body>
+</html>

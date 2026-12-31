@@ -3,7 +3,7 @@
 
 All jobs in one list, each with its own Pause and Stop. One button pauses them all.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People or teams with 3 to 20 jobs running or waiting.

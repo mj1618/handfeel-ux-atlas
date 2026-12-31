@@ -3,7 +3,7 @@
 
 Small marks follow things in the camera. Press one: the picture stops and says what it is.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shop, museum, warehouse and garden apps where people point a phone at something to learn about it.

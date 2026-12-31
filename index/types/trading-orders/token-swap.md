@@ -3,7 +3,7 @@
 
 Two linked amounts: type what you pay or what you want, and the other one follows.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Wallets, exchanges and any product that changes one balance into another: coins, currencies, points

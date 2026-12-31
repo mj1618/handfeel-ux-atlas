@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verse and chorus blocks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { padding: 20px 24px; } main { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .tools .end { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .playbtn { min-width: 96px; } .playbtn svg { fill: currentColor; } .bpm { display: flex; align-items: center; gap: 6px; } .bpm input { width: 60px; }
+  .t-drums { --k: var(--c1); } .t-bass { --k: var(--c2); } .t-keys { --k: var(--c3); } .t-lead { --k: var(--c5); } .t-shake { --k: var(--c6); }
+  .mini { display: block; width: 100%; height: 100%; color: var(--k); pointer-events: none; } .mini rect { fill: currentColor; }
+  .arr { --head: 148px; position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); user-select: none; -webkit-user-select: none; overscroll-behavior-x: contain; }
+  .in { position: relative; width: calc(var(--head) + var(--bars) * var(--px)); min-width: 100%; } .r { display: flex; height: 62px; border-top: 1px solid var(--line); } .r--rule { height: 28px; border: 0; background: var(--surface-2); }
+  .h { position: sticky; left: 0; z-index: 6; flex: none; width: var(--head); padding: 6px 12px; background: var(--surface); border-right: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 8px; box-sizing: border-box; } .r--rule .h { background: var(--surface-2); } .h b { font-weight: 600; }
+  .lane { position: relative; flex: 1; } .r--rule .lane { cursor: pointer; touch-action: pan-x; } .r--rule span { position: absolute; top: 6px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; pointer-events: none; padding-left: 4px; }
+  .now { position: absolute; z-index: 4; top: 0; bottom: 0; width: 2px; margin-left: calc(var(--head) - 1px); background: var(--text); pointer-events: none; } .now::before { content: ""; position: absolute; top: 14px; left: -5px; border: 6px solid transparent; border-top: 9px solid var(--text); } .pos { min-width: 72px; }
+  .clip { position: absolute; top: 4px; bottom: 4px; border: 1px solid color-mix(in oklab, var(--k) 45%, var(--surface)); border-radius: var(--r-sm); background: color-mix(in oklab, var(--k) 15%, var(--surface)); overflow: hidden; pointer-events: none; }
+  @media (max-width: 640px) { body { padding: 12px 16px; } .arr { --head: 78px; margin-inline: -16px; border-radius: 0; border-inline: 0; } .h { padding: 4px 8px; } .tools .end { margin-left: 0; } }
+
+  .r--sec { height: 64px; border: 0; } .r--sec .lane { background: var(--bg); } .r[data-t] { height: 56px; }
+  .s-intro, .s-end { --q: var(--c6); } .s-verse { --q: var(--c1); } .s-chorus { --q: var(--c2); } .s-bridge { --q: var(--c3); }
+  .sec { position: absolute; top: 6px; bottom: 6px; padding: 0 10px; border: 1px solid color-mix(in oklab, var(--q) 60%, var(--surface)); border-radius: var(--r-md); background: color-mix(in oklab, var(--q) 24%, var(--surface)); color: var(--text); font: 600 15px/20px var(--font-ui); text-align: left; cursor: grab; touch-action: pan-x; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .sec small { display: block; font: 400 var(--fs-12)/16px var(--font-ui); overflow: hidden; text-overflow: ellipsis; } .sec.is-on { box-shadow: 0 0 0 2px var(--accent); border-color: var(--accent); z-index: 3; } .is-held { cursor: grabbing; }
+  .col { position: absolute; top: 0; bottom: 0; } .go { transition: left var(--dur-2) var(--ease-out); } .held { z-index: 5; } .r[data-t] .col.is-on { background: var(--wash-accent); } .r[data-t] .col { border-left: 1px solid var(--line); } .col .clip { left: 2px; right: 2px; } .held .clip, .sec.held { box-shadow: var(--shadow); } .sec.held.is-on { box-shadow: var(--shadow), 0 0 0 2px var(--accent); }
+  .orders { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 44px; } .act b { margin-right: 4px; } .act .bpm .ui-select { width: 104px; } .act .gap { flex: 1; }
+  .in { transition: none; } @media (max-width: 640px) { .act { position: fixed; z-index: 20; inset: auto 0 0; padding: 8px 16px; background: var(--surface); border-top: 1px solid var(--line); } .act b { width: 100%; } .act .gap { display: none; } main { padding-bottom: 130px; } .act .lb { display: none; } .sec { padding: 0 6px; font-size: 13px; } .h b { font-size: 13px; } .orders .ui-segment { max-width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Parts of the song: Autumn sale advert</h1>
+  <div class="tools">
+    <button class="ui-btn ui-btn--icon ui-btn--lg" id="home" data-ui-tip="Back to the start" data-ui-tip-key="home"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4.5v11M15.5 5v10L8 10z"/></svg></button>
+    <button class="ui-btn ui-btn--primary ui-btn--lg playbtn" id="play" data-space></button>
+    <span class="ui-num pos" id="pos"></span>
+    <label class="bpm"><input class="ui-input ui-input--num" id="bpm" inputmode="numeric" aria-label="Tempo, beats per minute"><span class="ui-small ui-muted">BPM</span></label>
+    <span class="end orders"><span id="orders"></span><button class="ui-btn" type="button" id="try"><i data-ui-icon="copy"></i>Try another order</button><button class="ui-btn ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-key="mod+z"><i data-ui-icon="undo"></i></button></span>
+  </div>
+  <div class="arr" id="arr" tabindex="-1"><div class="in" id="in"></div></div>
+  <div class="act" id="act" role="group" aria-label="The chosen part" data-ui-foot></div>
+</main>
+<script>
+/* ---- the song all options share, and a small sound maker: everything you hear is made here, no files are loaded ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'], noteName = (m) => NOTES[m % 12] + (Math.floor(m / 12) - 1);
+const every = (n, from, to, note, len, vel) => { const o = []; for (let s = from; s < to; s += n) o.push([s, note, len || 1, vel || 80]); return o; };
+const chord = (s, len, ...n) => n.map((m) => [s, m, len, 74]);
+/* one event: [sixteenth, note or drum, length in sixteenths, strength 1 to 127] */
+const PARTS = {
+  beat: { name: 'Main beat', kind: 'drums', bars: 1, ev: [[0, 'kick', 1, 112], [7, 'kick', 1, 84], [10, 'kick', 1, 104], [4, 'snare', 1, 104], [12, 'snare', 1, 108], ...every(2, 0, 16, 'hat', 1, 66)] },
+  light: { name: 'Light beat', kind: 'drums', bars: 1, ev: [[0, 'kick', 1, 100], [8, 'kick', 1, 90], ...every(4, 2, 16, 'hat', 1, 60)] },
+  claps: { name: 'Claps', kind: 'shake', bars: 1, ev: [[4, 'clap', 1, 90], [12, 'clap', 1, 96], [15, 'clap', 1, 60]] },
+  shaker: { name: 'Shaker', kind: 'shake', bars: 1, ev: every(1, 0, 16, 'shake', 1, 0).map((e, i) => [e[0], 'shake', 1, i % 4 ? 44 : 78]) },
+  bass: { name: 'Bass line', kind: 'bass', bars: 4, ev: [[0, 33], [6, 33], [10, 36], [16, 29], [22, 29], [26, 33], [32, 36], [38, 36], [42, 40], [48, 31], [54, 31], [58, 35]].map(([s, n]) => [s, n, 4, 96]) },
+  chords: { name: 'Soft chords', kind: 'keys', bars: 4, ev: [...chord(0, 14, 57, 60, 64), ...chord(16, 14, 57, 60, 65), ...chord(32, 14, 55, 60, 64), ...chord(48, 14, 55, 59, 62)] },
+  stabs: { name: 'Short chords', kind: 'keys', bars: 4, ev: [[0, 57, 60, 64], [6, 57, 60, 64], [16, 57, 60, 65], [22, 57, 60, 65], [32, 55, 60, 64], [38, 55, 60, 64], [48, 55, 59, 62], [54, 55, 59, 62]].flatMap(([s, ...n]) => chord(s, 3, ...n)) },
+  tune: { name: 'Main tune', kind: 'lead', bars: 4, ev: [[0, 76, 4, 92], [4, 74, 2, 80], [6, 72, 6, 96], [14, 72, 2, 70], [16, 69, 6, 90], [24, 72, 4, 84], [28, 74, 4, 88], [32, 76, 6, 100], [40, 79, 4, 104], [44, 76, 4, 86], [48, 74, 10, 94], [60, 71, 4, 72]] },
+  answer: { name: 'Answer', kind: 'lead', bars: 4, ev: [[8, 81, 3, 80], [12, 79, 4, 76], [40, 84, 3, 84], [44, 83, 4, 78], [56, 79, 6, 80]] },
+};
+const TRACKS = [{ id: 'drums', name: 'Drums', kind: 'drums' }, { id: 'shake', name: 'Claps', kind: 'shake' }, { id: 'bass', name: 'Bass', kind: 'bass' }, { id: 'keys', name: 'Chords', kind: 'keys' }, { id: 'lead', name: 'Tune', kind: 'lead' }];
+/* a small drawing of what a part plays, repeated over the bars it covers */
+function mini(part, bars = part.bars, off = 0) {
+  const W = bars * 16, len = part.bars * 16, n = part.ev.filter((e) => typeof e[1] === 'number').map((e) => e[1]), lo = Math.min(...n), hi = Math.max(...n, lo + 4), row = { kick: 13, snare: 7, clap: 7, hat: 2, open: 2, shake: 6, tom: 10 }; let r = '';
+  for (let k = -1; k * len < W + off; k++) for (const [s, p, l, v] of part.ev) { const x = s + k * len - off; if (x >= W || x + l <= 0) continue; const h = typeof p === 'string'; r += `<rect x="${Math.max(0, x).toFixed(2)}" y="${h ? row[p] ?? 6 : (1 + (hi - p) / (hi - lo) * 12).toFixed(2)}" width="${(h ? 0.55 : Math.min(l - 0.25, W - x, x + l)).toFixed(2)}" height="${h ? 2.6 : 1.7}" opacity="${(0.45 + v / 230).toFixed(2)}"/>`; }
+  return `<svg class="mini" viewBox="0 0 ${W} 16" preserveAspectRatio="none" aria-hidden="true">${r}</svg>`;
+}
+const A = { ctx: null, out: {}, level: {},
+  on() { if (!A.ctx) { try { const c = A.ctx = new (window.AudioContext || window.webkitAudioContext)(), m = c.createDynamicsCompressor(), g = c.createGain(); g.gain.value = 0.5; g.connect(m); m.connect(c.destination); A.master = g; const n = c.createBuffer(1, c.sampleRate, c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; A.noise = n; } catch { return false; } } if (A.ctx.state === 'suspended') A.ctx.resume(); return true; },
+  bus(t) { if (!A.out[t]) { A.out[t] = A.ctx.createGain(); A.out[t].connect(A.master); A.out[t].gain.value = A.level[t] ?? 0.8; } return A.out[t]; },
+  set(t, v) { A.level[t] = v; if (A.out[t]) A.out[t].gain.setTargetAtTime(v, A.ctx.currentTime, 0.02); },
+  at(when) { return A.ctx.currentTime + Math.max(0, (when ?? performance.now()) - performance.now()) / 1000; },
+  /* play one sound: a drum name or a note number */
+  play(what, { when, len = 0.3, vel = 90, track = 'all', kind = 'keys' } = {}) {
+    if (!A.on() || A.ctx.state !== 'running' && A.ctx.currentTime === 0 && when) return; const c = A.ctx, t = A.at(when), g = c.createGain(), v = (vel / 127) ** 1.6; g.connect(A.bus(track));
+    const osc = (type, f, a, stop, det = 0) => { const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); o.detune.value = det; const q = c.createGain(); q.gain.value = a; o.connect(q); o.start(t); o.stop(t + stop); return [o, q]; };
+    const hiss = (type, f, a, stop) => { const s = c.createBufferSource(), b = c.createBiquadFilter(); s.buffer = A.noise; b.type = type; b.frequency.value = f; const q = c.createGain(); q.gain.value = a; s.connect(b); b.connect(q); q.connect(g); s.start(t, Math.random() * 0.4); s.stop(t + stop); };
+    const fall = (peak, d) => { g.gain.setValueAtTime(peak * v, t); g.gain.exponentialRampToValueAtTime(0.0008, t + d); };
+    if (what === 'kick') { const [o, q] = osc('sine', 150, 1, 0.4); o.frequency.exponentialRampToValueAtTime(44, t + 0.12); q.connect(g); fall(1.1, 0.38); }
+    else if (what === 'snare') { osc('triangle', 190, 0.5, 0.2)[1].connect(g); hiss('highpass', 1500, 0.7, 0.22); fall(0.7, 0.2); }
+    else if (what === 'clap') { hiss('bandpass', 1500, 1.4, 0.25); g.gain.setValueAtTime(0.7 * v, t); g.gain.setValueAtTime(0.1 * v, t + 0.012); g.gain.setValueAtTime(0.7 * v, t + 0.024); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.22); }
+    else if (what === 'hat') { hiss('highpass', 7500, 0.6, 0.07); fall(0.5, 0.06); } else if (what === 'open') { hiss('highpass', 7000, 0.6, 0.35); fall(0.45, 0.32); }
+    else if (what === 'shake') { hiss('bandpass', 5200, 0.8, 0.09); fall(0.4, 0.08); } else if (what === 'tom') { const [o, q] = osc('sine', 170, 1, 0.4); o.frequency.exponentialRampToValueAtTime(90, t + 0.2); q.connect(g); fall(0.8, 0.35); }
+    else { const f = 440 * 2 ** ((what - 69) / 12), b = c.createBiquadFilter(), e = t + Math.max(0.08, len); b.type = 'lowpass'; b.connect(g); const S = { bass: ['triangle', 'square', 0.9, 0.12, 700], keys: ['triangle', 'sine', 0.34, 0.3, 2400], lead: ['triangle', 'sawtooth', 0.42, 0.1, 2800] }[kind] || ['triangle', 'sine', 0.4, 0.2, 2400]; b.frequency.value = S[4]; osc(S[0], f, S[2], len + 0.4)[1].connect(b); osc(S[1], f, S[3], len + 0.4, 5)[1].connect(b); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * 0.75, t + 0.008); g.gain.setTargetAtTime(v * 0.45, t + 0.02, 0.18); g.gain.setTargetAtTime(0.0001, e, 0.05); }
+  } };
+/* the clock: counts sixteenths and looks a tenth of a second ahead, so notes are never late. step(n, when, ms per sixteenth) */
+function clock(o) {
+  const C = { bpm: 96, on: false, at: 0, swing: 0, from: () => 0, to: () => 16 }; let t0 = 0, p0 = 0, next = 0, tm = 0, raf = 0; const ms = () => 15000 / C.bpm; Object.assign(C, o);
+  const pos = () => p0 + (performance.now() - t0) / ms();
+  const run = () => { const span = Math.max(1, C.to() - C.from()); while (t0 + (next - p0) * ms() < performance.now() + 110) { const s = C.from() + (((next - C.from()) % span) + span) % span, w = t0 + (next - p0) * ms(); if (C.once && next >= C.to()) return setTimeout(C.stop, 120); C.step(s, w + (s % 2 ? C.swing * ms() : 0), ms()); next++; } };
+  const show = () => { if (!C.on) return; const span = Math.max(1, C.to() - C.from()), p = pos(); C.at = p < C.from() ? p : C.from() + (((p - C.from()) % span) + span) % span; C.frame(C.at); raf = requestAnimationFrame(show); };
+  C.play = () => { A.on(); C.on = true; if (C.at >= C.to() || C.at < C.from()) C.at = C.from(); p0 = C.at; next = Math.ceil(p0 - 0.001); t0 = performance.now() + 60; clearInterval(tm); tm = setInterval(run, 25); run(); cancelAnimationFrame(raf); raf = requestAnimationFrame(show); C.changed?.(); };
+  C.stop = () => { C.on = false; clearInterval(tm); cancelAnimationFrame(raf); C.changed?.(); C.frame(C.at); };
+  C.go = (p) => { C.at = p; if (C.on) { p0 = p; next = Math.ceil(p - 0.001); t0 = performance.now() + 30; } C.frame(p); };
+  C.tempo = (b) => { const p = C.on ? pos() : C.at; C.bpm = b; if (C.on) { p0 = p; t0 = performance.now(); } };
+  document.addEventListener('keydown', (e) => { if (e.key === ' ' && !e.target.closest('input:not([type=range]), textarea, select, .ui-menu, .ui-popover, dialog')) { if (e.target.closest('button') && !e.target.closest('[data-space]')) return; e.preventDefault(); C.on ? C.stop() : C.play(); } });
+  return C;
+}
+const PAUSE = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3" height="12" rx=".5"/><rect x="12" y="4" width="3" height="12" rx=".5"/></svg>';
+/* the Play button and the tempo box, the same in every option */
+function transport(C) { const b = $('#play'), t = $('#bpm'); const draw = () => { b.innerHTML = `${C.on ? PAUSE : ui.icon('play')}<span>${C.on ? 'Pause' : 'Play'}</span>`; }; C.changed = ((old) => () => { draw(); old?.(); })(C.changed); b.onclick = () => (C.on ? C.stop() : C.play()); draw(); if (t) { t.value = C.bpm; t.onchange = () => { const v = clamp(Math.round(+t.value) || C.bpm, 50, 200); t.value = v; C.tempo(v); }; } }
+/* undo by snapshots */
+function undoer(get, set, btn) { const past = [], next = []; const on = () => { btn.disabled = !past.length; }; on(); const Z = { keep(s) { past.push(s ?? JSON.stringify(get())); if (past.length > 60) past.shift(); next.length = 0; on(); }, undo() { if (!past.length) return; next.push(JSON.stringify(get())); set(JSON.parse(past.pop())); on(); }, redo() { if (!next.length) return; past.push(JSON.stringify(get())); set(JSON.parse(next.pop())); on(); } }; btn.onclick = Z.undo; return Z; }
+/* ---- the song as parts. A part holds what every track plays in it; an order is a list of parts ---- */
+const SEC = () => ({ intro: { name: 'Intro', kind: 'intro', len: 4, t: { drums: ['light'], keys: ['chords'] } }, verse: { name: 'Verse', kind: 'verse', len: 8, t: { drums: ['beat'], shake: ['shaker'], bass: ['bass'], keys: ['chords'], lead: [null, 'tune'] } }, chorus: { name: 'Chorus', kind: 'chorus', len: 8, t: { drums: ['beat'], shake: ['claps'], bass: ['bass'], keys: ['stabs'], lead: ['tune'] } }, bridge: { name: 'Bridge', kind: 'bridge', len: 4, t: { bass: ['bass'], keys: ['chords'], lead: ['answer'] } }, end: { name: 'End', kind: 'end', len: 4, t: { drums: ['light'], keys: ['chords'], lead: ['answer'] } } });
+let S = { sec: SEC(), orders: [{ name: 'First order', list: ['intro', 'verse', 'chorus', 'end'] }], use: 0 }, on = 2, px = 40, lift = null;
+if (ui.state === 'default') S.orders[0].list = ['intro', 'verse', 'chorus', 'bridge', 'end']; if (ui.state === 'repeated') { S.orders[0].list = ['intro', 'verse', 'chorus', 'verse', 'chorus', 'end']; on = 4; }
+if (ui.state === 'another-order') { S.orders.push({ name: 'Chorus first', list: ['chorus', 'verse', 'bridge', 'chorus', 'end'] }); S.use = 1; on = 0; } let named = ui.state !== 'no-names-yet';
+const L = () => S.orders[S.use].list, sec = (i) => S.sec[L()[i]], at = (i) => L().slice(0, i).reduce((a, k) => a + S.sec[k].len, 0), BARS = () => Math.max(24, at(L().length)), arr = $('#arr'), IN = $('#in');
+const partOf = (s, t, bar) => { const p = s.t[t]; return p ? p[p.length > 1 ? Math.min(p.length - 1, Math.floor(bar / 4)) : 0] : null; };
+IN.innerHTML = '<div class="r r--rule"><div class="h"></div><div class="lane" id="rule" role="slider" tabindex="0" aria-label="Position in the song" aria-valuemin="1"></div></div><div class="r r--sec"><div class="h"><b>Parts</b></div><div class="lane" id="secs" role="group" aria-label="Parts of the song, in order"></div></div>' + TRACKS.map((t) => `<div class="r t-${t.kind}" data-t="${t.id}"><div class="h"><b>${t.name}</b></div><div class="lane"></div></div>`).join('') + '<div class="now" id="now"></div>';
+/* the same part twice says so: a change in one is a change in both */
+const twin = (i) => L().filter((k) => k === L()[i]).length;
+function draw(focus) {
+  IN.style.setProperty('--px', px + 'px'); IN.style.setProperty('--bars', BARS()); $('#rule').innerHTML = Array.from({ length: Math.ceil(BARS() / 4) }, (_, i) => `<span style="left:${i * 4 * px}px">${i * 4 + 1}</span>`).join(''); $('#rule').setAttribute('aria-valuemax', BARS());
+  const box = (i, x) => `left:${(x ?? at(i)) * px}px;width:${sec(i).len * px}px`;
+  $('#secs').innerHTML = named ? L().map((k, i) => `<button type="button" class="sec s-${sec(i).kind}${i === on ? ' is-on' : ''}" data-i="${i}" data-space aria-pressed="${i === on}" aria-label="${sec(i).name}, place ${i + 1} of ${L().length}, bar ${at(i) + 1}, ${sec(i).len} bars" style="left:${at(i) * px + 1}px;width:${sec(i).len * px - 2}px">${ui.escape(sec(i).name)}<small>${sec(i).len} bars${twin(i) > 1 ? `, ${twin(i)}×` : ''}</small></button>`).join('') : '';
+  for (const t of TRACKS) $(`[data-t=${t.id}] .lane`).innerHTML = L().map((k, i) => { const s = sec(i); let h = ''; for (let b = 0; b < s.len; b += 4) { const p = partOf(s, t.id, b), w = Math.min(4, s.len - b); if (p && !(b && partOf(s, t.id, b - 4) === p)) { let n = w; while (b + n < s.len && partOf(s, t.id, b + n) === p) n += Math.min(4, s.len - b - n); h += `<div class="clip" style="left:${b * px + 2}px;width:${n * px - 4}px;right:auto">${mini(PARTS[p], n)}</div>`; } } return `<div class="col${named && i === on ? ' is-on' : ''}" data-i="${i}" style="${box(i)}">${h}</div>`; }).join('');
+  $('#orders').innerHTML = S.orders.length > 1 ? `<span class="ui-segment" role="group" aria-label="Order of the parts">${S.orders.map((o, i) => `<button data-value="${i}" aria-pressed="${i === S.use}">${ui.escape(o.name)}</button>`).join('')}</span>` : '';
+  $('#try').disabled = !named || S.orders.length > 3; acts(); frame(C.at); if (focus) $(`.sec[data-i="${on}"]`)?.focus({ preventScroll: true });
+}
+function acts() { const s = named && sec(on);
+  if (!named) { $('#act').innerHTML = '<b>The song has no named parts yet.</b><span class="ui-muted">The tracks change together at bars 5, 13 and 21.</span><button class="ui-btn ui-btn--primary" type="button" id="find">Name the 4 parts</button>'; return; }
+  $('#act').innerHTML = s ? `<b>${ui.escape(s.name)}</b><button class="ui-btn" type="button" data-a="rep"><i data-ui-icon="copy"></i>Repeat</button><button class="ui-btn ui-btn--icon" type="button" data-a="left" aria-label="Earlier" ${on ? '' : 'disabled'}><i data-ui-icon="arrow-left"></i></button><button class="ui-btn ui-btn--icon" type="button" data-a="right" aria-label="Later" ${on < L().length - 1 ? '' : 'disabled'}><i data-ui-icon="arrow-right"></i></button><label class="bpm"><span class="lb">Length</span><span class="ui-select"><select id="len" aria-label="Length of ${ui.escape(s.name)}">${[2, 4, 8, 16].map((n) => `<option value="${n}" ${n === s.len ? 'selected' : ''}>${n} bars</option>`).join('')}</select></span></label>${twin(on) > 1 ? `<button class="ui-btn" type="button" data-a="own">Make this one different</button>` : ''}<button class="ui-btn ui-btn--ghost" type="button" data-a="name">Rename</button><button class="ui-btn ui-btn--icon ui-btn--ghost" type="button" data-a="del" data-ui-tip="Take out of the song"><i data-ui-icon="trash"></i></button><span class="gap"></span><button class="ui-btn ui-btn--ghost" type="button" data-a="hear"><i data-ui-icon="play"></i>Hear the change into it</button>` : '<span class="ui-muted">Press a part to repeat, shorten or move it.</span>'; }
+const U = undoer(() => S, (s) => { S = s; on = Math.min(on, L().length - 1); draw(); }, $('#undo'));
+function move(i, to, quiet) { if (to < 0 || to >= L().length || i === to) return; if (!quiet) U.keep(); L().splice(to, 0, L().splice(i, 1)[0]); on = to; }
+const DO = { rep() { U.keep(); L().splice(on + 1, 0, L()[on]); on++; draw(true); ui.say(`${sec(on).name} repeated. It starts at bar ${at(on) + 1}`); show(); }, left() { move(on, on - 1); draw(); $('[data-a=left]:not(:disabled), [data-a=right]')?.focus(); say(); }, right() { move(on, on + 1); draw(); ($('[data-a=right]:not(:disabled)') || $('[data-a=left]')).focus(); say(); },
+  own() { U.keep(); const o = sec(on); let n = 2; while (Object.values(S.sec).some((s) => s.name === `${o.name} ${n}`)) n++; const k = 'x' + Date.now(); S.sec[k] = { ...JSON.parse(JSON.stringify(o)), name: `${o.name} ${n}` }; L()[on] = k; draw(true); ui.toast(`Now its own part: ${S.sec[k].name}`); },
+  name() { const b = $('[data-a=name]'); b.outerHTML = `<input class="ui-input" id="nm" style="width:150px" aria-label="Name of this part" value="${ui.escape(sec(on).name)}" maxlength="24">`; const f = $('#nm'); f.focus(); f.select(); let end = false; const ok = (keep) => { if (end) return; end = true; const v = f.value.trim(); if (keep && v && v !== sec(on).name) { U.keep(); sec(on).name = v; } draw(true); }; f.onblur = () => ok(true); f.onkeydown = (e) => { if (e.key === 'Enter') ok(true); if (e.key === 'Escape') ok(false); }; },
+  del() { if (L().length < 2) return ui.toast('A song needs at least one part'); U.keep(); const n = sec(on).name; L().splice(on, 1); on = Math.min(on, L().length - 1); draw(true); ui.toast(`${n} is out of this order`, { action: 'Undo', onAction: U.undo }); }, hear() { C.go(Math.max(0, at(on) - 1) * 16); if (!C.on) C.play(); } };
+const say = () => { ui.say(`${sec(on).name}, place ${on + 1} of ${L().length}, bar ${at(on) + 1}`); show(); }, show = () => { const x = at(on) * px, w = arr.clientWidth - $('.h').offsetWidth; if (x < arr.scrollLeft || x + sec(on).len * px > arr.scrollLeft + w) arr.scrollLeft = x - 20; };
+$('#act').addEventListener('click', (e) => { const a = e.target.closest('[data-a]'); if (a) DO[a.dataset.a](); if (e.target.closest('#find')) { named = true; on = 0; draw(true); ui.toast('4 parts named. Press one to rename it'); } });
+$('#act').addEventListener('change', (e) => { if (e.target.id === 'len') { U.keep(); sec(on).len = +e.target.value; draw(); $('#len').focus(); ui.say(`${sec(on).name}, ${sec(on).len} bars`); } });
+$('#try').onclick = () => { U.keep(); const n = ['First order', 'Second order', 'Third order', 'Fourth order'].find((x) => !S.orders.some((o) => o.name === x)); S.orders.push({ name: n, list: [...L()] }); S.use = S.orders.length - 1; draw(true); ui.toast('A copy of the order. The first one stays as it is'); };
+$('#orders').addEventListener('ui:change', (e) => { S.use = +e.target.dataset.value; on = Math.min(on, L().length - 1); C.go(0); draw(); $(`#orders [data-value="${S.use}"]`)?.focus(); });
+function frame(p) { const b = p / 16; $('#now').style.left = b * px + 'px'; const t = `Bar ${Math.floor(b) + 1}.${Math.floor(b % 1 * 4) + 1}`; if ($('#pos').textContent !== t) { $('#pos').textContent = t; $('#rule').setAttribute('aria-valuenow', Math.floor(b) + 1); $('#rule').setAttribute('aria-valuetext', t); } if (C.on) { const x = b * px - arr.scrollLeft, w = arr.clientWidth - $('.h').offsetWidth; if (x > w * .92 || x < 0) arr.scrollLeft = b * px - w * .1; } }
+const C = clock({ from: () => 0, to: () => at(L().length) * 16, frame, step(s, when, ms) { let i = 0; while (i < L().length - 1 && s >= at(i + 1) * 16) i++; const q = s - at(i) * 16, bar = Math.floor(q / 16); for (const t of TRACKS) { const k = partOf(sec(i), t.id, bar), p = PARTS[k]; if (!p) continue; const r = q % (p.bars * 16); for (const [a, n, l, v] of p.ev) if (a === r) A.play(n, { when, len: l * ms / 1000 * .95, vel: v, track: t.id, kind: p.kind }); } } }); transport(C); $('#home').onclick = () => C.go(0);
+/* carrying a part: the column of every track goes with it, the others make room */
+let D = null; const barAt = (e) => (e.clientX - $('#rule').getBoundingClientRect().left) / px;
+const cols = (id) => $$(`[data-id="${id}"]`);
+arr.addEventListener('pointerdown', (e) => { if (e.button) return; if (e.target.closest('#rule')) return C.go(clamp(Math.floor(barAt(e) * 4) / 4, 0, at(L().length) - .25) * 16); const b = e.target.closest('.sec'); if (!b) return; const i = +b.dataset.i, was = on; if (e.pointerType === 'touch' && was !== i) return; D = { i, i0: i, x: barAt(e), a: at(i), was: JSON.stringify(S), id: e.pointerId, touch: e.pointerType === 'touch' }; if (D.touch) b.style.touchAction = 'none'; });
+function begin() { D.go = true; on = D.i; draw(); arr.setPointerCapture(D.id); L().forEach((_, i) => $$(`.sec[data-i="${i}"], .col[data-i="${i}"]`).forEach((n) => { n.dataset.id = i; n.classList.add(i === D.i ? 'held' : 'go'); })); D.order = L().map((_, i) => i); D.keys = [...L()]; }
+arr.addEventListener('pointermove', (e) => { if (!D) return; const d = barAt(e) - D.x; if (!D.go) { if (Math.abs(d) * px < 5) return; begin(); } const len = S.sec[D.keys[D.i0]].len, x = clamp(D.a + d, 0, at(L().length) - len);
+  const rest = D.order.filter((i) => i !== D.i0); let to = 0, a = 0, near = 1e9; for (let k = 0; k <= rest.length; k++) { if (Math.abs(x - a) < near) { near = Math.abs(x - a); to = k; } if (k < rest.length) a += S.sec[D.keys[rest[k]]].len; } rest.splice(to, 0, D.i0); D.order = rest; let p = 0; for (const i of rest) { cols(i).forEach((n) => { const sc = n.classList.contains('sec') ? 1 : 0; n.style.left = (i === D.i0 ? x : p) * px + sc + 'px'; }); p += S.sec[D.keys[i]].len; } });
+const drop = (e) => { if (!D) return; const d = D; D = null; if (!d.go) return; if (e.type === 'pointercancel') return draw(); const to = d.order.indexOf(d.i0); S.orders[S.use].list = d.order.map((i) => d.keys[i]); on = to; if (JSON.stringify(S) !== d.was) U.keep(d.was); draw(true); say(); skip = true; setTimeout(() => { skip = false; }, 0); }; let skip = false; arr.addEventListener('pointerup', drop); arr.addEventListener('pointercancel', drop);
+$('#secs').addEventListener('click', (e) => { const b = e.target.closest('.sec'); if (b && !skip) { on = +b.dataset.i; draw(true); } }); $('#secs').addEventListener('dblclick', () => $('[data-a=name]')?.click());
+$('#secs').addEventListener('keydown', (e) => { const b = e.target.closest('.sec'); if (!b) return; if (e.key === ' ') { e.preventDefault(); e.stopPropagation(); $('#play').click(); return; } const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); if (e.altKey) { on = +b.dataset.i; move(on, on + d); draw(true); say(); } else { on = clamp(+b.dataset.i + d, 0, L().length - 1); draw(true); show(); } } if ((e.key === 'd' || e.key === 'D') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); DO.rep(); } if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); DO.del(); } if (e.key === 'F2') { e.preventDefault(); $('[data-a=name]').click(); } });
+const size = () => { px = Math.max(innerWidth < 640 ? 15 : 24, (arr.clientWidth - $('.h').offsetWidth) / BARS()); draw(); }; addEventListener('resize', size); size();
+</script>
+</body>
+</html>

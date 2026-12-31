@@ -237,7 +237,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Typed in twice by two people `double-data-entry` | flow | 18 | mapped |  | 0 of 2 | Catch typing mistakes in important records by entering them twice |
 | Emergency access `emergency-access` | flow | 18 | mapped |  | 0 of 3 | Get into a system or record in an emergency, with a reason and a trace |
 | Limited photo access `limited-photo-access` | component | 18 | built | `photo-libraries` | 1 of 3 | Let an app see only the pictures you choose |
-| One more press to go on `link-scanner-check` | page | 18 | mapped |  | 0 of 2 | Stop mail scanners from using up a sign-in link |
+| One more press to go on `link-scanner-check` | page | 18 | built | `sign-in-messages` | 1 of 2 | Stop mail scanners from using up a sign-in link |
 | Live scene description `live-scene-description` | screen | 18 | mapped |  | 0 of 0 | The camera names doors, people and text aloud |
 | Move to a new phone or computer `move-to-new-device` | flow | 18 | mapped |  | 0 of 3 | Copy apps, chats and settings from the old device |
 | Paste button without a permission question `paste-button-without-a-permission-question` | component | 18 | mapped |  | 0 of 0 | System paste button that needs no extra permission question |

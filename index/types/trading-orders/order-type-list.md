@@ -3,7 +3,7 @@
 
 Each order type has a small picture of what happens. Pick one and see it with your own prices.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trading products with five or more order types, learning modes, people who place their first stop

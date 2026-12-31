@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Royalty statement with the advance</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); } [hidden] { display: none !important; } h1, h2, p, ul, dl, dd { margin: 0; } ul { padding: 0; list-style: none; } p { text-wrap: pretty; } h1:focus { outline: 0; }
+/* ---- this option ---- */
+.page { max-width: 900px; } .big { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.03em; margin: 0; } .books { justify-self: start; max-width: 100%; }
+.adv .meter { display: flex; gap: 2px; height: 20px; border-radius: 5px; overflow: hidden; background: var(--surface-2); } .adv .meter i { min-width: 0; } .m1 { background: color-mix(in oklab, var(--text) 42%, var(--surface)); } .m2 { background: var(--accent); } .m3 { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-field); }
+.adv dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; margin-top: 14px; } .adv dt { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .adv dt i { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 2px; } .adv dd { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); margin-bottom: 8px; } #t td { vertical-align: top; } @media (min-width: 720px) { #t tr:not(.ui-table__expand) td { padding-block: 10px; } } #t td .ui-small, #t td[data-m="meta-end"] { white-space: normal; } #t .ui-btn { text-align: left; justify-content: flex-start; } #t .ui-table__expand td { padding-top: 0; grid-column: 1 / -1; }
+.steps { display: grid; gap: 6px; padding: 4px 0 8px; } .steps li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; } .lad { position: relative; height: 34px; margin: 4px 0 2px; } .lad i { position: absolute; top: 0; height: 12px; } .lad i:first-child { border-radius: 3px 0 0 3px; } .lad b { position: absolute; top: -3px; width: 2px; height: 18px; background: var(--text); } .lad span { position: absolute; top: 17px; transform: translateX(-50%); font-size: var(--fs-12); line-height: 16px; white-space: nowrap; }
+.sum { margin-top: 20px; margin-left: auto; max-width: 460px; } .sum > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 24px; padding: 8px 0; border-bottom: 1px solid var(--line); } .sum small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .sum .is-t { font-weight: var(--fw-strong); border-bottom-color: var(--line-press); } .sum .is-e { font-weight: var(--fw-strong); font-size: 20px; line-height: 28px; border-bottom: 3px double var(--text); }
+.pf { display: none; } @media (max-width: 640px) { .pf { display: inline; } .adv dl { grid-template-columns: minmax(0, 1fr); gap: 4px; } .adv dl > div { display: flex; justify-content: space-between; gap: 16px; } .sum { max-width: none; } .books { display: flex; } .big { font-size: 34px; line-height: 42px; } }
+@media (forced-colors: active) { .meter i { border: 1px solid; } .m2 { background: Highlight; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#s">Statements</a></li><li aria-current="page">July to December 2026</li></ol></nav>
+    <div class="ui-pagehead__title"><h1 class="big ui-num" id="h" tabindex="-1"></h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="pdf"><i data-ui-icon="download"></i>Statement as PDF</button></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <span class="ui-segment books" role="group" aria-label="Book" id="books"><button type="button" data-value="bread" aria-pressed="true">Bread at Home</button><button type="button" data-value="soup" aria-pressed="false">Soups for Winter</button></span>
+  <section class="adv" aria-labelledby="a-h"><h2 id="a-h"></h2><div class="meter" id="bar" role="img"></div><dl id="al"></dl></section>
+  <section aria-labelledby="t-h"><h2 id="t-h">What the book earned</h2><div class="ui-tablewrap" id="tw"><table class="ui-table ui-table--reflow"><thead><tr><th>Form and country</th><th class="is-num">Sold</th><th class="is-num">Price</th><th class="is-num">Your share</th><th class="is-num">Earned</th></tr></thead><tbody id="t"></tbody></table></div><div class="sum" id="sum"></div></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), M = ui.money, N = (n) => n.toLocaleString('en-AU').replace('-', '−'), r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100, pc = (n) => `${+(n * 100).toFixed(1)}%`;
+/* sold and back are copies; before = copies sold until June; steps = [from copy, share] */
+const BOOKS = {
+  bread: { adv: 25000, was: 16900, freed: 410, rows: [{ n: 'Hardback', w: 'Australia', sold: 640, back: 52, before: 4612, price: 39.99, steps: [[0, .1], [5000, .125], [10000, .15]], print: 1 }, { n: 'Hardback', w: 'United Kingdom and Ireland', sold: 236, back: 26, price: 34, steps: [[0, .08]], print: 1 }, { n: 'E-book', w: 'All countries', sold: 812, back: 0, price: 9.1, net: 1, steps: [[0, .25]] }, { n: 'Audiobook', w: 'All countries', sold: 174, back: 0, price: 9.8, net: 1, steps: [[0, .25]] }, { n: 'Licence', w: 'German edition', fee: 1000, share: .75 }] },
+  soup: { adv: 9000, was: 8412.5, freed: 266.4, rows: [{ n: 'Paperback', w: 'Australia', sold: 912, back: 61, before: 6204, price: 29.99, steps: [[0, .075], [10000, .1]], print: 1 }, { n: 'E-book', w: 'All countries', sold: 305, back: 0, price: 8.4, net: 1, steps: [[0, .25]] }] } };
+let book, open, B;
+const parts = (r) => { if (r.fee) return [{ c: 0, s: r.share, e: r2(r.fee * r.share) }]; const c = r.sold - r.back, a = r.before || 0; if (c <= 0 || r.steps.length === 1) { const s = [...r.steps].reverse().find(([f]) => a >= f)[1]; return [{ c, s, e: r2(c * r.price * s) }]; } return r.steps.map(([f, s], i) => { const to = r.steps[i + 1]?.[0] ?? Infinity, k = Math.max(0, Math.min(a + c, to) - Math.max(a, f)); return { c: k, s, e: r2(k * r.price * s), f }; }).filter((x) => x.c); };
+const earned = (r) => r2(parts(r).reduce((s, x) => s + x.e, 0));
+const cell = (r, i) => { const p = parts(r), c = r.fee ? 0 : r.sold - r.back, step = r.steps?.length > 1, on = open === i, next = step && r.steps.find(([f]) => f > r.before + c);
+  const top = step ? (next && p.length === 1 ? next[0] : r.steps.at(-1)[0]) : 0, X = (n) => `${Math.min(100, Math.max(0, n / top * 100))}%`, line = step && c > 0;
+  return `<tr><td data-m="title"><b>${r.n}</b>, ${r.w}${step ? `<br><button class="ui-btn ui-btn--link ui-small" data-s="${i}" aria-expanded="${on}" aria-controls="x-${i}">${p.length > 1 ? `Your share went up at ${N(p[1].f)} copies` : next ? `Goes up at ${N(next[0])} copies` : 'Highest step reached'}</button>` : ''}</td><td class="is-num" data-m="meta">${r.fee ? '' : `${N(c)}<span class="pf"> sold</span>${r.back ? `<br><span class="ui-small ui-muted">${N(r.sold)}, ${N(r.back)} came back</span>` : ''}`}</td><td class="is-num" data-m="status">${M(r.fee || r.price)}<br><span class="ui-small ui-muted">${r.fee ? 'fee' : r.net ? 'after the shop' : 'in the shop'}</span></td><td class="is-num" data-m="meta-end">${p.map((x) => pc(x.s)).join(', then ')}</td><td class="is-num" data-m="end">${M(earned(r))}</td></tr>
+  ${step ? `<tr class="ui-table__expand" id="x-${i}"${on ? '' : ' hidden'}><td colspan="5" data-m="title"><ul class="steps">${line ? `<li aria-hidden="true" style="display:block"><div class="lad"><i class="m1" style="left:0;width:${X(r.before)}"></i><i class="m2" style="left:${X(r.before)};width:${(c / top * 100)}%"></i><i class="m3" style="left:${X(r.before + c)};right:0"></i>${r.steps.slice(1).filter(([f]) => f < top).map(([f, s]) => `<b style="left:${X(f)}"></b><span style="left:${X(f)}">${N(f)}: ${pc(s)}</span>`).join('')}</div></li>` : ''}${p.map((x) => `<li><span>${N(x.c)} copies × ${M(r.price)} × ${pc(x.s)}</span><span class="ui-num">${M(x.e)}</span></li>`).join('')}<li class="ui-small ui-muted"><span>${N(r.before)} copies were sold before July, ${N(r.before + c)} now.${next ? ` From copy ${N(next[0] + 1)} your share is ${pc(next[1])}.` : ''}</span></li></ul></td></tr>` : ''}`; };
+function draw() {
+  const none = !B.rows.length, sales = r2(B.rows.reduce((s, r) => s + earned(r), 0)), print = r2(B.rows.filter((r) => r.print).reduce((s, r) => s + earned(r), 0)), held = print > 0 ? r2(-.2 * print) : 0, now = r2(sales + held + B.freed), left0 = r2(B.adv - B.was), eats = Math.min(now, left0), pay = r2(now - eats), left = r2(left0 - eats);
+  $('h').textContent = M(pay); $('lead').textContent = pay ? 'To your account ending 4471 by 31 March 2027. The advance is earned, so everything from now on is yours.' : now < 0 ? 'Nothing to pay out. More copies came back than were sold, so a little more of the advance is open. You owe nothing.' : none ? 'Nothing to pay out. The book did not sell in these six months.' : `Nothing to pay out yet. ${M(left)} of your advance is still to be earned.`;
+  $('a-h').textContent = `Your advance of ${M(B.adv).replace('.00', '')}`; const w = (n) => `${Math.max(0, n) / B.adv * 100}%`, was = now < 0 ? B.was + now : B.was; $('bar').setAttribute('aria-label', `${M(r2(B.was + eats))} of ${M(B.adv)} earned`); $('bar').innerHTML = `<i class="m1" style="width:${w(was)}"></i>${eats > 0 ? `<i class="m2" style="width:${w(eats)}"></i>` : ''}${left ? '<i class="m3" style="flex:1"></i>' : ''}`;
+  $('al').innerHTML = [['m1', 'Earned until June', B.was], ['m2', 'July to December', eats], ['m3', 'Still to earn', left]].map(([c, t, v]) => `<div><dt><i class="${c}"></i>${t}</dt><dd class="ui-num">${M(v)}</dd></div>`).join('');
+  $('tw').hidden = none; $('t').innerHTML = B.rows.map(cell).join('');
+  $('sum').innerHTML = [none ? ['Sales', 'None', 0] : ['All sales', '', sales], held && ['Held back for returns', '20% of printed books. You get it in June 2027, less what comes back.', held], B.freed && ['Held back last time, now free', '', B.freed], ['Earned this time', '', now, 'is-t'], [now < 0 ? 'Added to the advance' : 'Goes to the advance', '', -eats], ['You get', '', pay, 'is-e']].filter(Boolean).map(([t, s, v, c]) => `<div class="${c || ''}"><span>${t}${s ? `<small>${s}</small>` : ''}</span><span class="ui-num">${M(v)}</span></div>`).join('');
+}
+$('t').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (!b) return; open = open === +b.dataset.s ? null : +b.dataset.s; draw(); document.querySelector(`[data-s="${b.dataset.s}"]`).focus(); });
+$('books').addEventListener('ui:change', (e) => { book = e.detail.value; B = BOOKS[book]; open = null; draw(); });
+$('pdf').onclick = () => ui.toast('The statement is ready to download', { kind: 'good' }); document.addEventListener('click', (e) => { if (e.target.closest('a[href="#s"]')) { e.preventDefault(); ui.toast('This goes back to all statements'); } });
+document.addEventListener('ui:state', () => { const s = ui.state; book = s === 'advance-earned' ? 'soup' : 'bread'; B = BOOKS[book]; open = s === 'step-open' ? 0 : null;
+  if (s === 'nothing-sold') B = { ...B, rows: [], freed: 0 }; if (s === 'more-came-back') B = { ...B, was: 22831.65, freed: 100, rows: [{ ...B.rows[0], sold: 160, back: 210, before: 5200 }, { ...B.rows[1], sold: 20, back: 60 }, { ...B.rows[2], sold: 60 }] };
+  document.querySelectorAll('#books button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === book)); draw(); });
+</script>
+</body>
+</html>

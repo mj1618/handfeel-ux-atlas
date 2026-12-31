@@ -85,3 +85,4 @@ The dialog fills the width with both buttons in reach of the thumb. The count go
 - [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/wait-then-gone.md): It is erased on a set date, and anyone can stop it until then.
 - [Row density and display settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density.md): Let someone fit more or less on the screen, and remember it.
 - [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
+- Alternative to [Still there check](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls/stops-unless-you-answer.md) in Controls for AI agents: A countdown asks if you still follow. Without an answer the work pauses by itself.

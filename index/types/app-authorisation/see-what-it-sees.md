@@ -3,7 +3,7 @@
 
 Beside each right you see your real projects and names that the app would get.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. Every consent page describes rights in the abstract. Nobody can tell that "see your projects" includes "Salary review 2027". This one shows the real rows, marks the delicate ones, and lets people leave them out on the spot. The closest thing is the photo prompt of the iPhone, which says how many photos an app would get. It can fail if the data loads slowly, if people read the preview as "already shared", or if they stop reading at the first five rows.
@@ -86,3 +86,4 @@ The rights are rows that unfold. One is open at a time and its data stands direc
 - [Consent screen: one yes, rights in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/one-yes-with-plain-rights.md): One page says who asks, what it can and cannot do, then Allow or Cancel.
 - [Resource picker: choose the projects](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/choose-the-records.md): Search and tick the projects, pages or folders the app may touch; the rest stays closed.
 - [Action preview and approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/this-act-this-effect.md) in AI approvals and permissions: You see the finished email or change, edit it in place, then send it or not.
+- Alternative to [Let one office fetch proof from another](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/fetch-proof-from-another-office.md): You see the real document at the office that holds it, then hand it over once or leave it out.

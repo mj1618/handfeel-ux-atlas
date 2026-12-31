@@ -70,4 +70,4 @@ Steps take the full width, each 44 px high. The chart is 380 px high.
 ## Also consider
 
 - [Contour plot with lines of equal value](https://mj1618.github.io/handfeel-ux-atlas/index/types/multivariate-charts/contour-lines.md): Lines join places with the same result, so you can read the way to the next line.
-- [Matrix heat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/matrix-heatmap.md) in Heat maps, scatter plots, histograms and risk matrix: One list down, one across, a number in each cell, shaded by how strong the pair is.
+- [Matrix heat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/matrix-heatmap.md) in Heat maps, scatter plots, histograms and radial bars: One list down, one across, a number in each cell, shaded by how strong the pair is.

@@ -3,7 +3,7 @@
 
 Answer their questions, attach the evidence from the record, then wait with a date and object if needed.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Therapy, scans, operations and dear medicines that insurers pay only after they have agreed.

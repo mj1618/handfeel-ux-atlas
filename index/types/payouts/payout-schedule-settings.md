@@ -3,7 +3,7 @@
 
 Choose daily, weekly, monthly or by hand, and see your next three payout dates change.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Letting people decide how often money comes, and how small a payout may be.

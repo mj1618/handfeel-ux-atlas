@@ -86,6 +86,6 @@ All branches to one side, folded but for one. A bar with Branch, Below, rename a
 
 - [Drag-and-drop diagram editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/shape-editor.md): Drag shapes from a list onto a surface and draw lines between them.
 - [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
+- Alternative to [Answer drawn as a map of ideas](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/answer-as-a-map.md) in AI answers and sources: The points are linked boxes. Press one to read it, or ask on from there.
 - Alternative to [Fishbone diagram (cause and effect)](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/fishbone-causes.md): The problem is the head; possible causes hang on bones by kind, and the likely ones get checked.
 - Alternative to [Collapsible tree, left to right](https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts/collapsible-tree.md) in Tree and sunburst charts: Branches open to the right when you press them and close again.
-- Alternative to [Radial tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts/radial-tree.md) in Tree and sunburst charts: A tree in the round: the root in the middle, all ends on the outer circle.

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment routing: which provider takes the payment</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:var(--sp-10);align-items:start}.two>*{min-width:0}.two[hidden]{display:none}
+.b{position:sticky;top:var(--sp-6)}.swap{display:none}
+.rules{margin:0;padding:0;list-style:none}
+.rule{display:grid;grid-template-columns:28px 20px minmax(0,1fr) minmax(0,250px) auto;gap:var(--sp-1) var(--sp-3);align-items:center;padding:var(--sp-4) 0;border-top:1px solid var(--line)}.rule:last-child{border-bottom:1px solid var(--line)}
+.rule p{margin:0}.rule .no{color:var(--text-muted);font-variant-numeric:tabular-nums;text-align:right}.rule .if,.rule .to b{font-weight:var(--fw-strong)}.rule small{display:block;color:var(--text-muted);font-size:var(--fs-13);line-height:18px}.rule .never{color:var(--warn)}
+.rule.is-hit{background:var(--wash-accent);box-shadow:-10px 0 var(--wash-accent),10px 0 var(--wash-accent)}.rule.is-held{position:relative;background:var(--surface);z-index:2;box-shadow:var(--shadow);border-color:transparent}
+.grip{display:grid;place-items:center;width:28px;height:36px;padding:0;border:0;border-radius:var(--r-sm);background:none;color:var(--text-muted);cursor:grab;touch-action:none}.grip:hover{background:var(--wash-1)}.grip:focus-visible{outline:2px solid var(--accent)}
+.split{display:flex;gap:2px;height:6px;margin:4px 0}.split i{flex:var(--v) 1 0;background:var(--c1);border-radius:3px}.split i+i{background:color-mix(in oklab,var(--c1) 40%,var(--surface))}
+.shop{border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-5);display:grid;gap:var(--sp-4);background:var(--surface)}.shop h2,.shop p{margin:0}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-3)}
+.out{border-top:1px solid var(--line);padding-top:var(--sp-4);display:grid;gap:var(--sp-3)}.out h3{margin:0;font-size:var(--fs-20);line-height:28px}
+.way{margin:0;padding:0;list-style:none;display:grid;gap:var(--sp-2)}.way li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:var(--sp-2);line-height:20px}.way li>svg{color:var(--text-muted)}.way .is-no{color:var(--text-muted)}.way .is-bad>svg{color:var(--bad)}.way .is-ok>svg{color:var(--good)}.way small{display:block;color:var(--text-muted);font-size:var(--fs-13)}
+.sum{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:var(--sp-3)}.sum.is-any{grid-template-columns:minmax(0,1fr)}.ui-field[hidden],.sum [hidden]{display:none}#what button{flex:1;padding-inline:6px}#what{display:flex}
+@media(max-width:959px){.two{grid-template-columns:minmax(0,1fr)}.b{position:static}.swap{display:flex}.swap button{flex:1}.two[data-show=a]>.b,.two[data-show=b]>.a{display:none}}
+@media(max-width:640px){.rule{grid-template-columns:36px minmax(0,1fr) auto}.rule .no{display:none}.rule .to{grid-column:2/-1;grid-row:2}.rule .ui-btn{grid-column:3;grid-row:1}.grip{width:36px;height:44px}}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+<header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Payment routing</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" type="button" id="add">Add rule</button></div><p class="ui-pagehead__lead">The first rule that fits decides who takes a card payment. Buyers see no difference.</p></header>
+<div class="ui-segment swap" id="swap" role="group" aria-label="View"><button type="button" aria-pressed="true" data-value="a">Rules</button><button type="button" aria-pressed="false" data-value="b">Test payment</button></div>
+<div class="two" id="two" data-show="a">
+<section class="a" aria-label="Rules in order"><ol class="rules" id="rules"></ol></section>
+<aside class="b" aria-label="Test payment"><div class="shop"><h2 class="ui-title" style="font-size:var(--fs-16)">Test payment</h2>
+<div class="pair"><div class="ui-field"><label class="ui-label" for="tc">Card</label><span class="ui-select"><select id="tc"><option value="visa">Visa</option><option value="mc">Mastercard</option><option value="amex">American Express</option></select></span></div>
+<div class="ui-field"><label class="ui-label" for="tl">From</label><span class="ui-select"><select id="tl"><option value="AU">Australia</option><option value="NZ">New Zealand</option><option value="DE">Germany</option></select></span></div></div>
+<div class="ui-field"><label class="ui-label" for="ta">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="ta" inputmode="decimal" value="180.00"></div></div>
+<div class="ui-field"><span class="ui-label" id="wl">What happens</span><div class="ui-segment" id="what" role="group" aria-labelledby="wl"><button type="button" data-value="ok">All works</button><button type="button" data-value="down">First is down</button><button type="button" data-value="no">Bank says no</button></div></div>
+<div class="out" id="out" role="status"></div></div></aside></div>
+<div class="ui-empty" id="one" hidden><i data-ui-art="money"></i><h3>Harbour Pay takes every payment</h3><p>With a second provider you can send cards to whoever is cheaper, and payments go on when one is down.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" id="connect">Connect a provider</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg"><form id="f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+<div class="ui-dialog__body"><div class="ui-fields">
+<div class="ui-field is-half" data-if><label class="ui-label" for="fc">Card</label><span class="ui-select"><select id="fc"><option value="any">Any card</option><option value="visa">Visa</option><option value="mc">Mastercard</option><option value="amex">American Express</option></select></span></div>
+<div class="ui-field is-half" data-if><label class="ui-label" for="fl">Card from</label><span class="ui-select"><select id="fl"><option value="any">Any country</option><option value="AU">Australia</option><option value="NZ">New Zealand</option><option value="out">Outside Australia</option></select></span></div>
+<div class="ui-field" data-if><label class="ui-label" for="fo">Amount</label><div class="sum" id="fs"><span class="ui-select"><select id="fo"><option value="any">Any amount</option><option value="over">Over</option><option value="under">Under</option></select></span><div class="ui-control" id="fbx"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="fb" inputmode="decimal" aria-label="Amount in dollars"></div></div><p class="ui-error" id="fe" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+<div class="ui-field"><label class="ui-label" for="f1">Goes to</label><span class="ui-select"><select id="f1"></select></span></div>
+<div class="ui-field"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="fsp"><span>Share with a second provider</span></label></div>
+<div class="ui-field" id="shr"><label class="ui-label" for="fr">Share <span class="ui-label__hint" id="frt"></span></label><input class="ui-range" type="range" id="fr" min="5" max="95" step="5"><span class="ui-select" style="margin-top:var(--sp-2)"><select id="f2" aria-label="Second provider"></select></span></div>
+<div class="ui-field"><label class="ui-label" for="fn">If it does not answer</label><span class="ui-select"><select id="fn"></select></span><p class="ui-help">Tried once, within the same payment. When the bank says no, nobody else is asked.</p></div>
+</div></div>
+<div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" type="button" id="del">Delete</button><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save rule</button></div></form></dialog>
+<script>
+const $=i=>document.getElementById(i),$$=s=>[...document.querySelectorAll(s)],esc=ui.escape,S=ui.state;
+const PRO={h:{n:'Harbour Pay',p:1.4,f:.3},n:{n:'Northgate',p:1.7,f:.1},l:{n:'Lumen',p:2.2,f:0}},CARD={any:'Any card',visa:'Visa',mc:'Mastercard',amex:'American Express'},LAND={AU:'Australia',NZ:'New Zealand',DE:'Germany'};
+let id=9,rules=[{id:1,card:'amex',land:'any',op:'any',sum:0,to:'l',two:null,share:70,next:'h'},{id:2,card:'any',land:'out',op:'any',sum:0,to:'n',two:null,share:70,next:'h'},{id:3,card:'any',land:'any',op:'over',sum:1000,to:'h',two:null,share:70,next:'n'},{id:4,last:true,card:'any',land:'any',op:'any',sum:0,to:'h',two:'n',share:70,next:'l'}];
+if(S==='never-used')rules.splice(2,0,{id:5,card:'any',land:'NZ',op:'over',sum:500,to:'h',two:null,share:70,next:'n'});
+let what={'first-is-down':'down','bank-says-no':'no'}[S]||'ok',edit=null;
+const cash=n=>'$'+n.toLocaleString('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}),dollars=t=>{const n=parseFloat(String(t).replace(/[$,\s]/g,''));return n>0?n:null};
+const title=r=>{if(r.last)return'Everything else';const l={any:'',AU:'from Australia',NZ:'from New Zealand',out:'from outside Australia'}[r.land],a=r.op==='any'?'':`${r.op} ${cash(r.sum)}`;let t=r.card==='any'?(l?'Cards':a?'Payments':'Any payment'):CARD[r.card];return[t,l,a].filter(Boolean).join(' ')};
+const wide=(a,b,k)=>a[k]==='any'||a[k]===b[k]||k==='land'&&a.land==='out'&&b.land==='NZ',covers=(a,b)=>wide(a,b,'card')&&wide(a,b,'land')&&(a.op==='any'||a.op===b.op&&(a.op==='over'?a.sum<=b.sum:a.sum>=b.sum));
+/* Why a rule does not fit this payment, or null when it does. */
+const miss=(r,t)=>r.card!=='any'&&r.card!==t.card?`the card is a ${CARD[t.card]}`.replace('a American','an American'):r.land==='out'&&t.land==='AU'||r.land!=='any'&&r.land!=='out'&&r.land!==t.land?`the card is from ${LAND[t.land]}`:r.op==='over'&&!(t.sum>r.sum)?`${cash(t.sum)} is not over ${cash(r.sum)}`:r.op==='under'&&!(t.sum<r.sum)?`${cash(t.sum)} is not under ${cash(r.sum)}`:null;
+const pay=()=>({card:$('tc').value,land:$('tl').value,sum:dollars($('ta').value)});
+function draw(){const t=pay(),hit=t.sum?rules.find(r=>!miss(r,t)):null;
+$('rules').innerHTML=rules.map((r,i)=>{const by=r.last?-1:rules.slice(0,i).findIndex(a=>covers(a,r));return`<li class="rule${r===hit?' is-hit':''}" data-id="${r.id}">${r.last?'<span></span>':`<button class="grip" type="button" data-grip aria-label="Move rule ${i+1}, ${title(r)}. Arrow up and down">${ui.icon('grip')}</button>`}<span class="no">${i+1}</span><p><span class="if">${title(r)}</span>${by>=0?`<small class="never">Never used: rule ${by+1} takes all of these first</small>`:''}</p><div class="to">${r.two?`<b>${PRO[r.to].n} ${r.share}%, ${PRO[r.two].n} ${100-r.share}%</b><div class="split" aria-hidden="true"><i style="--v:${r.share}"></i><i style="--v:${100-r.share}"></i></div>`:`<b>${PRO[r.to].n}</b>`}<small>${r.next?`If down: ${PRO[r.next].n}`:'If down: the buyer sees an error'}</small></div><button class="ui-btn ui-btn--sm" type="button" data-edit aria-label="Change rule ${i+1}, ${title(r)}">Change</button></li>`}).join('');
+$$('#what button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===what));test(t,hit)}
+function test(t,hit){if(!hit){$('out').innerHTML='<p class="ui-muted">Type an amount to see who takes it.</p>';return}
+const way=[],row=(c,i,a,b)=>way.push(`<li class="${c}">${ui.icon(i,'sm')}<span>${a}${b?`<small>${b}</small>`:''}</span></li>`);for(const r of rules){const m=miss(r,t);if(r===hit)break;row('is-no','minus',`Rule ${rules.indexOf(r)+1} does not fit: ${m}`)}
+row('','arrow-right',`Rule ${rules.indexOf(hit)+1} fits: ${title(hit)}`,hit.two?`${hit.share} of 100 go to ${PRO[hit.to].n}, this one too`:'');let end=hit.to,h;
+const cost=p=>`Costs you ${ui.money(t.sum*PRO[p].p/100+PRO[p].f)}`;
+if(what==='down'){row('is-bad','x-circle',`${PRO[hit.to].n} does not answer`,'Given up after 8 seconds');end=hit.next;if(end){row('is-ok','check-circle',`${PRO[end].n} takes it`,cost(end));h=`Paid through ${PRO[end].n}`}else{h='Not paid';row('is-bad','x-circle','Nobody is next','The buyer sees: “Please try again in a few minutes.”')}}
+else if(what==='no'){h='Not paid';row('is-bad','x-circle',`${PRO[end].n} asks the bank, the bank says no`,'Nobody else is asked: the answer would be the same. The buyer sees: “Your bank declined this card. Try another one.”')}
+else{row('is-ok','check-circle',`${PRO[end].n} takes it`,cost(end));h=`Paid through ${PRO[end].n}`}
+$('out').innerHTML=`<h3>${h}</h3><ol class="way">${way.join('')}</ol>`}
+/* moving a rule: drag the grip, or arrow up and down on it. “Everything else” stays last. */
+const move=(r,to)=>{const a=rules.indexOf(r);to=Math.max(0,Math.min(rules.length-2,to));if(to===a)return false;rules.splice(a,1);rules.splice(to,0,r);return true};
+$('rules').addEventListener('keydown',e=>{const g=e.target.closest('[data-grip]'),d={ArrowUp:-1,ArrowDown:1}[e.key];if(!g||!d)return;e.preventDefault();const r=rules.find(x=>x.id==g.closest('li').dataset.id);if(move(r,rules.indexOf(r)+d)){draw();ui.say(`Now rule ${rules.indexOf(r)+1}`);document.querySelector(`[data-id="${r.id}"] [data-grip]`).focus()}});
+$('rules').addEventListener('pointerdown',e=>{const g=e.target.closest('[data-grip]');if(!g||e.button)return;const li=g.closest('li'),r=rules.find(x=>x.id==li.dataset.id),y0=e.clientY,was=[...rules];li.classList.add('is-held');g.setPointerCapture(e.pointerId);let dy=0;
+const go=v=>{dy=v.clientY-y0;li.style.transform=`translateY(${dy}px)`},stop=v=>{g.removeEventListener('pointermove',go);g.removeEventListener('pointerup',stop);g.removeEventListener('pointercancel',stop);const mid=li.getBoundingClientRect().top+li.offsetHeight/2,to=$$('.rule').filter(x=>x!==li&&!x.matches(':last-child')&&x.getBoundingClientRect().top+x.offsetHeight/2<mid).length;if(v.type==='pointerup'&&move(r,to))ui.toast(`Now rule ${rules.indexOf(r)+1}`,{action:'Undo',onAction(){rules=was;draw()}});draw();document.querySelector(`[data-id="${r.id}"] [data-grip]`).focus({preventScroll:true})};
+g.addEventListener('pointermove',go);g.addEventListener('pointerup',stop);g.addEventListener('pointercancel',stop)});
+const opt=(skip,none)=>(none?`<option value="">${none}</option>`:'')+Object.entries(PRO).filter(([k])=>!skip.includes(k)).map(([k,p])=>`<option value="${k}">${p.n}, ${p.p}%${p.f?` + ${Math.round(p.f*100)}c`:''}</option>`).join('');
+function form(){const keep=(el,html)=>{const v=el.value;el.innerHTML=html;if([...el.options].some(o=>o.value===v))el.value=v};const sp=$('fsp').checked;$('shr').hidden=!sp;keep($('f2'),opt([$('f1').value]));keep($('fn'),opt(sp?[]:[$('f1').value],'Nobody, show an error'));const any=$('fo').value==='any';$('fbx').hidden=any;$('fs').classList.toggle('is-any',any);$('frt').textContent=`${PRO[$('f1').value].n} ${$('fr').value}%, ${PRO[$('f2').value].n} ${100-$('fr').value}%`}
+function change(r){edit=r;const v=r||{card:'any',land:'any',op:'any',sum:0,to:'h',two:null,share:70,next:'n'};$('dt').textContent=!r?'Add rule':r.last?'Everything else':`Change rule ${rules.indexOf(r)+1}`;$$('[data-if]').forEach(e=>e.hidden=!!v.last);$('fe').hidden=true;$('fb').removeAttribute('aria-invalid');$('del').hidden=!r||r.last;$('fc').value=v.card;$('fl').value=v.land;$('fo').value=v.op;$('fb').value=v.sum?v.sum.toFixed(2):'';$('f1').innerHTML=opt([]);$('f1').value=v.to;$('fsp').checked=!!v.two;$('fr').value=v.share;$('f2').innerHTML=opt([v.to]);if(v.two)$('f2').value=v.two;$('fn').innerHTML=opt([],'Nobody, show an error');$('fn').value=v.next||'';form();ui.open('dlg');$(v.last?'f1':'fc').focus()}
+$('f').addEventListener('input',form);$('f').addEventListener('change',form);
+$('f').addEventListener('submit',e=>{e.preventDefault();const last=edit&&edit.last,op=last?'any':$('fo').value,sum=op==='any'?0:dollars($('fb').value),bad=(m,el)=>{$('fe').hidden=false;$('fe').querySelector('span').textContent=m;el.focus()};if(op!=='any'&&!sum){$('fb').setAttribute('aria-invalid','true');return bad('Type an amount, such as 500.',$('fb'))}
+if(!last&&op==='any'&&$('fc').value==='any'&&$('fl').value==='any')return bad('Choose a card, a country or an amount. Without one it is the same as “Everything else”.',$('fc'));
+const was=rules.map(r=>({...r})),v={card:last?'any':$('fc').value,land:last?'any':$('fl').value,op,sum,to:$('f1').value,two:$('fsp').checked?$('f2').value:null,share:+$('fr').value,next:$('fn').value||null};if(edit)Object.assign(edit,v);else rules.splice(rules.length-1,0,{id:id++,...v});ui.close('dlg');draw();ui.toast(edit?'Rule changed, for new payments':'Rule added above “Everything else”',{action:'Undo',onAction(){rules=was;draw()}})});
+$('del').onclick=()=>{const was=[...rules];rules=rules.filter(r=>r!==edit);ui.close('dlg');draw();ui.toast('Rule deleted',{action:'Undo',onAction(){rules=was;draw()}})};
+$('rules').addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(b)change(rules.find(r=>r.id==b.closest('li').dataset.id))});$('add').onclick=()=>change(null);$('connect').onclick=()=>{$('one').hidden=true;$('two').hidden=$('add').hidden=false;$('swap').style.display='';ui.toast('Northgate and Lumen connected',{kind:'good'});draw()};
+['tc','tl'].forEach(i=>$(i).addEventListener('change',draw));$('ta').addEventListener('input',draw);$('ta').addEventListener('change',()=>{const n=dollars($('ta').value);if(n)ui.write($('ta'),n.toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2}))});$('what').addEventListener('ui:change',e=>{what=e.detail.value;draw()});$('swap').addEventListener('ui:change',e=>{$('two').dataset.show=e.detail.value});
+if(S==='never-used')$('tl').value='NZ';if(S==='bank-says-no'||S==='first-is-down'){$('two').dataset.show='b';$$('#swap button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value==='b'))}
+if(S==='one-provider'){$('one').hidden=false;$('two').hidden=$('add').hidden=true;$('swap').style.display='none'}draw();if(S==='changing')addEventListener('load',()=>change(rules.at(-1)));
+</script>
+</body>
+</html>

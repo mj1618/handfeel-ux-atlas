@@ -3,7 +3,7 @@
 
 The policy as lines to press. Each choice shows what it adds or saves, and all are saved together.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/my-insurance-policy.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/my-insurance-policy.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who want to pay less, or whose life changed in more than one way.

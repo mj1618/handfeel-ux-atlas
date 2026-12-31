@@ -69,5 +69,5 @@ Scales lie below each other. Press a scale for its values. Group buttons wrap.
 ## Also consider
 
 - [Parallel coordinates with ranges to filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/multivariate-charts/parallel-coordinates.md): One upright scale per measure, one line per thing. Drag along a scale to keep a range.
-- [Radar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/radar-chart.md) in Radar, Sankey, Venn, diverging and state charts: Scores in five to eight subjects make one round outline; lay two or three over each other.
-- [Box plot by group](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/box-plot.md) in Heat maps, scatter plots, histograms and risk matrix: One bar per group from low to high, the middle marked, so ranges can be compared.
+- [Radar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/radar-chart.md) in Radar, Sankey, Venn, diverging, state and process charts: Scores in five to eight subjects make one round outline; lay two or three over each other.
+- [Box plot by group](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/box-plot.md) in Heat maps, scatter plots, histograms and radial bars: One bar per group from low to high, the middle marked, so ranges can be compared.

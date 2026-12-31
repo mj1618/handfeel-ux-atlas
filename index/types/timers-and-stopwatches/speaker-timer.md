@@ -84,4 +84,4 @@ What the speaker sees stays on top, the desk scrolls below it. Good for a helper
 
 - [Stopwatch with laps](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/stopwatch-with-laps.md): Press Start and large digits count up. Lap writes each round into a list.
 - [Full-screen interval timer](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/full-screen-interval-timer.md): The whole screen is dark for work and light for rest, with the seconds as large as they fit.
-- [Event programme planning](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md): Plan who is on where and when at an event, get what you need from the speakers, and keep to the plan on the day.
+- [Event programme planning](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md): Plan who is on where and when at an event, brief speakers and crew, and run the show on the day.

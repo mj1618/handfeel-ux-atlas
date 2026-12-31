@@ -3,7 +3,7 @@
  "name": "Barcode and label printing",
  "section": "commerce-admin",
  "job": "Print the right labels in the right number, and be sure they scan and are on the right thing or person.",
- "summary": "Label list with preview, scan to print, print and check, patient wristbands, labels at the bedside.",
+ "summary": "Label list with preview, scan to print, print and check, wristbands, bedside labels, and reprints with a copy mark.",
  "usefulness": 22,
  "aka": [
   "barcode label printing",
@@ -19,7 +19,15 @@
   "patient ID band",
   "specimen labels",
   "thermal label printer",
-  "sticker printing"
+  "sticker printing",
+  "reprint",
+  "reprint label",
+  "reprint receipt",
+  "reprint badge",
+  "duplicate copy",
+  "copy mark",
+  "print again",
+  "reprint reason"
  ],
  "tags": [
   "barcode",
@@ -27,7 +35,9 @@
   "printing",
   "scanner",
   "patient safety",
-  "stock"
+  "stock",
+  "reprint",
+  "receipt"
  ],
  "decide": [
   {
@@ -54,6 +64,11 @@
    "if": "Blood or other samples are taken from a patient",
    "use": "bedside-specimen-labels",
    "because": "No label exists before the wristband is scanned, so none can go on the wrong tube."
+  },
+  {
+   "if": "A label or paper was torn, lost or went to the wrong printer",
+   "use": "print-again-with-a-reason",
+   "because": "It finds the print, asks why, and the new one says COPY and makes the old one useless."
   }
  ],
  "compare": {
@@ -105,6 +120,14 @@
     "Scanner, one press",
     "1 to 10 tubes",
     "High: orders, mobile printer"
+   ],
+   "print-again-with-a-reason": [
+    "Something printed before",
+    "One copy",
+    "Yes, old codes stop working",
+    "Mouse, touch or scanner",
+    "1 label",
+    "Low: needs a print log"
    ]
   }
  },
@@ -115,7 +138,8 @@
   "Bands with a clip or with glue, adult, child and mother with baby",
   "One printer for all, or one per kind of label",
   "Save as PDF instead of printing",
-  "A sheet of labels in an office printer: see label-sheet in printed documents"
+  "A sheet of labels in an office printer: see label-sheet in printed documents",
+  "How often is too often before the screen says so: two, three, or never"
  ],
  "pitfalls": [
   "A barcode squeezed to fit the label. Below a certain bar width no scanner reads it, so check before printing.",
@@ -126,7 +150,8 @@
   "Bed or room number used to tell patients apart. Patients move, so use name with date of birth or number.",
   "Two patients with the same name shown as one line. Show the dates of birth side by side and let nobody go on without choosing.",
   "A reprinted label without a word about the old one. Say that it has to be destroyed.",
-  "\"Printed\" when it was only sent. Say so if the printer cannot report back."
+  "\"Printed\" when it was only sent. Say so if the printer cannot report back.",
+  "A copy that looks like the first print. Two of them on two boxes count as two boxes."
  ],
  "usedIn": [
   "shop-orders-screen",
@@ -139,7 +164,8 @@
   "printed-documents",
   "shipments",
   "patient-records",
-  "field-helpers"
+  "field-helpers",
+  "change-history"
  ],
  "sources": [
   {
@@ -187,6 +213,22 @@
    "url": "https://github.com/openmrs/openmrs-esm-patient-chart/tree/main/packages/esm-patient-label-printing-app",
    "publisher": "OpenMRS",
    "howUsed": "Printing for a patient can be started from the record, the queue and billing. Basis for patient-labels-and-wristband.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Label reprinting",
+   "url": "https://docs.staedean.com/life-sciences/docs/label-reprinting",
+   "publisher": "STAEDEAN",
+   "howUsed": "A reason is required for a reprint; the log keeps label, person, reason, printer, copies and time.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Reprint and void wave labels",
+   "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/reprint-and-void-wave-labels",
+   "publisher": "Microsoft",
+   "howUsed": "Labels already made are found again and printed again or made void.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -299,15 +341,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "production-orders/cut-list-with-least-waste",
+     "as": "equivalent"
+    },
+    {
      "ref": "temperature-and-calibration-logs/calibration-due-list",
      "as": "alternative"
     },
     {
      "ref": "chemicals-and-safety-sheets/chemical-container-label",
-     "as": "alternative"
-    },
-    {
-     "ref": "temperature-and-calibration-logs/calibration-record",
      "as": "alternative"
     }
    ],
@@ -428,6 +470,123 @@
    "previewPhone": "web/commerce-admin/label-printing/previews/patient-labels-and-wristband-phone.jpg"
   },
   {
+   "id": "print-again-with-a-reason",
+   "name": "Reprint with reason and copy mark",
+   "usefulness": 23,
+   "idea": "Find what was printed, say why you need it again, and it comes out marked COPY 1.",
+   "bestFor": "Shipping and box labels, receipts, badges and vouchers: anything that must not be used twice.",
+   "avoidWhen": "A second one does no harm, such as a price label. There a plain \"Again\" button is enough.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody can use the old and the new one",
+     "Reasons show which printer eats labels",
+     "The last prints are one press away"
+    ],
+    "costs": [
+     "One press more than printing again",
+     "Every print has to be written down",
+     "Scanners must know which copy is the newest"
+    ]
+   },
+   "seenIn": [
+    "Microsoft Dynamics 365",
+    "STAEDEAN"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Left: search box and the last prints, newest first: picture of the kind, name, kind and number, time, number of copies",
+     "Right: the label as it will come out, with COPY 1 in a frame and the copy number in its code",
+     "\"Why print it again?\": Torn, Lost, Wrong printer, Never came out, Other",
+     "Printer, and \"Print copy 1\"",
+     "Below: every print of this label with time, person, printer and reason"
+    ],
+    "flow": [
+     "Press a print in the list, or scan the torn label",
+     "Press the reason",
+     "Change the printer if needed and press \"Print copy 1\"",
+     "The screen says what to do with the old one",
+     "Press \"It came out\" or \"Nothing came out\""
+    ],
+    "behaviour": [
+     "The button is off and says \"Choose a reason\" until one is pressed. Other needs a few words",
+     "The code of a copy ends in -C1, -C2. Scanners take only the newest",
+     "Wrong printer changes the printer to another one by itself",
+     "From the third print on, a line says how often and on which printer",
+     "A shipping label the courier has scanned cannot be printed again. It offers a new label with its own number",
+     "Nothing came out takes the print off the count and keeps the page open",
+     "Scanning a copy finds the same entry as the first print",
+     "Prints are kept for 90 days"
+    ],
+    "states": [
+     "default: a box label, Torn chosen",
+     "many-copies: printed three times, with a warning",
+     "already-used: the parcel has left",
+     "printed: what to do with the old one",
+     "nothing-found: number not known"
+    ],
+    "keyboard": [
+     "Typing or scanning in the search box and Enter: opens the first match and goes to the reasons",
+     "Tab: reasons, printer, print",
+     "Space: press a reason"
+    ],
+    "phone": "The list first. A press opens the label with the reasons below it, and a way back on top.",
+    "a11y": [
+     "Reasons are a named group of pressed buttons",
+     "The preview is named with its copy number",
+     "After printing the focus goes to the result line"
+    ],
+    "copy": [
+     "\"Print copy 1\", not \"Reprint\"",
+     "\"Throw the old one away. Scanners take only copy 1 from now on.\"",
+     "\"This parcel has left\", then what to do"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Scan the torn label with the camera and press the reason"
+    },
+    {
+     "formFactor": "handheld scanner",
+     "ref": "",
+     "how": "Scan, reason as three large buttons, prints on the belt printer"
+    },
+    {
+     "formFactor": "till",
+     "ref": "",
+     "how": "Last receipts with Print again; the paper says COPY"
+    }
+   ],
+   "alternatives": [
+    "label-printing/scan-to-print-station",
+    "printed-documents/batch-print",
+    "change-history/visible-corrections"
+   ],
+   "states": [
+    "default",
+    "many-copies",
+    "already-used",
+    "printed",
+    "nothing-found"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "logistics"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/label-printing/print-again-with-a-reason.html",
+   "preview": "web/commerce-admin/label-printing/previews/print-again-with-a-reason.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/commerce-admin/label-printing/previews/print-again-with-a-reason-phone.jpg"
+  },
+  {
    "id": "scan-to-print-station",
    "name": "Scan an item, print its label",
    "usefulness": 22,
@@ -522,6 +681,10 @@
     "logistics"
    ],
    "linkedFrom": [
+    {
+     "ref": "label-printing/print-again-with-a-reason",
+     "as": "alternative"
+    },
     {
      "ref": "workshop-job-tickets/scan-in-at-the-station",
      "as": "alternative"

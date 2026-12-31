@@ -4,7 +4,7 @@
 Draw your own walk, run or ride on a map, take it along without internet, and follow or replay it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: route builder, route planner, route editor on a map, plan a run, custom route, way points, rubber band routing, round trip generator, loop generator, offline map download, map area selector, GPS track, activity replay, 3D flyover, backtrack, track back route, breadcrumb trail, audio beacon, sound navigation, sonar ping, walk by sound, spatial audio navigation.
+9 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: route builder, route planner, route editor on a map, plan a run, custom route, way points, rubber band routing, round trip generator, loop generator, offline map download, map area selector, GPS track, activity replay, 3D flyover, backtrack, track back route, breadcrumb trail, audio beacon, sound navigation, sonar ping, walk by sound, spatial audio navigation, waypoints, waypoint editor, waypoint marker, course points, cue sheet, route notes.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody walks and needs to know where to go now: **Follow a route and track back** (`follow-and-track-back`). The next turn is large, leaving the route is noticed, and the way back is one press.
 - If people cannot or do not want to look at a screen on the way: **Follow a way by sound** (`follow-by-sound`). The sound comes from the side to turn to, so eyes and hands stay free.
 - If the walk is over and people want to see it again or show it: **Activity replay** (`activity-replay`). It plays the way with pace and height, and jumps to the best parts.
+- If water, a danger or a hidden turn on the way must not be missed: **Named points along the route (waypoints)** (`named-points-on-the-way`). Each point has a name and a distance, and calls before one gets there. Not tested yet.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Route builder (press points) | Before | Press places in order | An exact route | Yes, with a cross | Many presses on long routes | High: routing |
 | Offline map: choose an area | Before | Fit a frame | One map without signal | Yes | Frame too small | Medium |
 | Follow a route and track back | On the way | Walk | The next turn | Yes | Weak GPS, empty battery | High: position |
+| Named points along the route (waypoints) | Before, and on the way | Press the route, name it | A list that calls you | Yes, with a cross | Too many calls | Medium |
 | Draw a route freehand | Before | Draw one line | A route near your line | Yes, point by point | Follows the wrong path | High: matching |
 | Activity replay | Afterwards | Press play | The walk as a film | Yes | Shows where you live | Medium |
 | Round trip generator | Before | Choose length and direction | Three loops | Yes | Repeats a path | High: routing |
@@ -48,27 +50,32 @@ Put a frame around the area. It shows the size and keeps that map on the phone. 
 Shows the next turn, warns when you leave the route, and leads you back the way you came. Best for: Walks, runs and rides outdoors, on the planned route. Avoid when: Driving in a city: that needs lanes, traffic and a voice.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers/follow-and-track-back.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/previews/follow-and-track-back.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/previews/follow-and-track-back-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/follow-and-track-back.html)
 
-### 4. Draw a route freehand (`draw-freehand`)
+### 4. Named points along the route (waypoints) (`named-points-on-the-way`)
+
+Mark water, a danger or a turn on the route. Each has a sign, a name and its distance, and calls you. Best for: Hikes, bike tours and runs with things one must not miss, and routes made for others. Avoid when: Short walks in a town, or turns that the directions already tell.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers/named-points-on-the-way.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/previews/named-points-on-the-way.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/previews/named-points-on-the-way-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/named-points-on-the-way.html)
+
+### 5. Draw a route freehand (`draw-freehand`)
 
 Draw a rough line with a finger or the mouse. It moves on to the nearest roads and paths. Best for: Phones, short walks and runs, and people who know roughly where they want to go. Avoid when: The route must take exact small paths. Press points instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers/draw-freehand.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/previews/draw-freehand.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/previews/draw-freehand-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/draw-freehand.html)
 
-### 5. Activity replay (`activity-replay`)
+### 6. Activity replay (`activity-replay`)
 
 Plays a recorded track on the map with pace and height, from above or as a flyover. Best for: After a run, ride or tour: looking back, comparing efforts and showing friends. Avoid when: Somebody needs a figure such as the average pace. Show a summary.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers/activity-replay.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/previews/activity-replay.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/previews/activity-replay-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/activity-replay.html)
 
-### 6. Round trip generator (`round-trip-generator`)
+### 7. Round trip generator (`round-trip-generator`)
 
 Choose a length and a direction and get three loops that end where they start. Best for: Regular runners, holidays in an unknown place, a walk before dinner. Avoid when: People have a destination or want certain places on the way.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers/round-trip-generator.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/previews/round-trip-generator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/previews/round-trip-generator-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/round-trip-generator.html)
 
-### 7. Offline maps: list of regions (`offline-map-regions`)
+### 8. Offline maps: list of regions (`offline-map-regions`)
 
 Find a country or region by name, download it, and keep all maps up to date in one list. Best for: Travellers, delivery and field teams, and apps that work offline all the time. Avoid when: Somebody needs one valley. A whole region takes far more space.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers/offline-map-regions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/previews/offline-map-regions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/previews/offline-map-regions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/offline-map-regions.html)
 
-### 8. Follow a way by sound (`follow-by-sound`)
+### 9. Follow a way by sound (`follow-by-sound`)
 
 A sound comes from the side you have to turn to and gets faster when you are near. Best for: Blind and partly sighted walkers, runners, and anybody who keeps the phone in the pocket. Avoid when: Loud streets, places with a turn every few metres, or people without stereo headphones.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers/follow-by-sound.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/previews/follow-by-sound.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/previews/follow-by-sound-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/follow-by-sound.html)

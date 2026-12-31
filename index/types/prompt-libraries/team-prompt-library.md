@@ -3,7 +3,7 @@
 
 A searchable list of saved prompts; open one, fill the blanks and use it in a chat.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams of 3 to 300 who use AI for the same letters, summaries and checks each week.

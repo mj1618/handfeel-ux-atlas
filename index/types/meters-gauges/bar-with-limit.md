@@ -3,7 +3,7 @@
 
 A bar fills towards a limit, words say how much is left, and it changes before it is full.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Storage, seats, budgets, credits and anything else that can run out.

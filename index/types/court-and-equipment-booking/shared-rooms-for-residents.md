@@ -3,7 +3,7 @@
 
 All shared rooms with their next free time, and how many bookings your home has left in each.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apartment buildings, student homes, co-housing and offices with a gym, party room, terrace or goods lift.
@@ -85,3 +85,4 @@ Each room is a block: name, next free time, bookings left, with Book at the righ
 - [Machine booking by the hour](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/machine-hours.md): One machine, a week of hours; drag over the free ones and see how many you have left.
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md): See what I have booked, get there, and change it if I must.
+- Alternative to [Which washing machine is free now](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/free-now-no-booking.md): “2 washers are free now.” The others show the minutes left, and one press gets you a message.

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measure any gap on the screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+.frame { height: 100vh; height: 100dvh; min-height: 520px; display: flex; flex-direction: column; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+.bar p { margin: 0; flex: 1 1 220px; min-width: 0; font-size: 13px; line-height: 20px; color: var(--text-muted); }
+.work { flex: 1; display: flex; min-height: 0; min-width: 0; }
+.panel { flex: 0 0 312px; min-width: 0; border-left: 1px solid var(--line); padding: 20px; overflow: auto; display: flex; flex-direction: column; gap: 20px; }
+.panel h2 { margin: 0; font-size: 16px; line-height: 24px; }
+.ab { position: relative; flex: 1; min-width: 0; min-height: 0; overflow: hidden; background: var(--bg); user-select: none; -webkit-user-select: none; touch-action: pan-y; outline: none; }
+.ab.is-draw { cursor: crosshair; touch-action: none; }
+.ab-page { position: absolute; left: 0; top: 0; width: 800px; height: 500px; transform-origin: 0 0; background: color-mix(in oklab, var(--accent) 11%, var(--surface)); box-shadow: 0 0 0 1px var(--line); }
+.ab-over { position: absolute; inset: 0; pointer-events: none; }
+.ob { position: absolute; left: 0; top: 0; touch-action: none; cursor: move; outline: none; line-height: 1.12; } .is-draw .ob { cursor: crosshair; pointer-events: none; }
+.ob svg { display: block; width: 100%; height: 100%; }
+.ob-title { font-weight: 700; letter-spacing: -.03em; } .ob-text { line-height: 1.4; }
+.ob-button, .ob-new { display: grid; place-items: center; border-radius: 8px; font-weight: 600; } .ob-button { background: var(--primary); color: var(--on-primary); }
+.ob-new { background: color-mix(in oklab, var(--accent) 24%, var(--surface)); border: 1px solid var(--accent); } .ob-line::before { content: ''; position: absolute; inset: -10px 0; } .ob-line { background: var(--text); border-radius: 2px; }
+.sel { position: absolute; left: 0; top: 0; border: 1.5px solid var(--accent); } .sel.is-key { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); } .sel.is-locked { border-style: dashed; }
+.hd { position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; pointer-events: auto; touch-action: none; } .hd::after { content: ''; position: absolute; inset: 11px; background: var(--surface); border: 1.5px solid var(--accent); border-radius: 2px; }
+.hd[data-h=nw], .hd[data-h=se] { cursor: nwse-resize; } .hd[data-h=ne], .hd[data-h=sw] { cursor: nesw-resize; } .hd[data-h=turn] { cursor: grab; } .hd[data-h=turn]::after, .hd[data-h=a]::after, .hd[data-h=b]::after { border-radius: 50%; }
+.stick { position: absolute; background: var(--bad); } .tag { position: absolute; padding: 2px 7px; border-radius: 5px; background: var(--strong); color: var(--on-strong); font-size: 13px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tag.is-stick { background: var(--bad); color: var(--surface); }
+.hand { position: absolute; width: 26px; height: 26px; margin: -3px 0 0 -4px; pointer-events: none; } .hand path { fill: var(--text); stroke: var(--surface); stroke-width: 1.5; }
+@media (max-width: 760px) { .frame { height: auto; min-height: 100dvh; } .bar { padding: 12px 16px; } .work { flex-direction: column; } .ab { flex: none; height: min(64vw, 420px); } .panel { flex: none; border-left: 0; border-top: 1px solid var(--line); padding: 20px 16px 32px; overflow: visible; } }
+/* ---- this option ---- */
+.ab { cursor: crosshair; touch-action: none; } .ab:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; } #shot { position: absolute; box-shadow: 0 0 0 1px var(--line); } #over { position: absolute; inset: 0; pointer-events: none; }
+.ln { position: absolute; background: var(--accent); } .ln::before, .ln::after { content: ''; position: absolute; background: inherit; } .ln--x { height: 2px; margin-top: -1px; } .ln--x::before, .ln--x::after { width: 2px; height: 14px; top: -6px; left: 0; } .ln--x::after { left: auto; right: 0; } .ln--y { width: 2px; margin-left: -1px; } .ln--y::before, .ln--y::after { height: 2px; width: 14px; left: -6px; top: 0; } .ln--y::after { top: auto; bottom: 0; } .ln--l { height: 2px; margin-top: -1px; transform-origin: 0 50%; } .ln--l::before, .ln--l::after { width: 2px; height: 14px; top: -6px; left: 0; } .ln--l::after { left: auto; right: 0; }
+.bx { position: absolute; box-sizing: border-box; border: 2px solid var(--accent); } .raw { position: absolute; box-sizing: border-box; border: 1.5px dashed var(--text); } .live, .live::before, .live::after { background: var(--bad); } .bx.live { background: none; border-color: var(--bad); } .is-lit.ln, .is-lit.bx { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+.tag { z-index: 2; box-shadow: 0 0 0 2px var(--surface); background: var(--accent); color: var(--on-accent); transform: translate(-50%, -50%); } .tag.is-live { background: var(--bad); color: var(--surface); font-size: 16px; line-height: 24px; padding: 2px 10px; z-index: 3; } .tag i { font-style: normal; font-weight: 400; margin-right: 6px; padding-right: 6px; border-right: 1px solid color-mix(in srgb, currentColor 45%, transparent); }
+.list { list-style: none; margin: 0; padding: 0; display: grid; } .list li { display: flex; align-items: center; gap: 4px; padding: 6px 0; border-bottom: 1px solid var(--line); } .list li > b { flex: none; width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-size: 13px; } .list li > span { flex: 1; min-width: 0; padding-left: 6px; font-weight: 600; font-variant-numeric: tabular-nums; } .list small { display: block; font-weight: 400; font-size: 13px; line-height: 18px; color: var(--text-muted); } .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; margin-bottom: 4px; } .none { margin: 0; color: var(--text-muted); font-size: 14px; line-height: 20px; } .soft p { margin: 6px 0 0; }
+@media (max-width: 760px) { .bar .ui-segment { width: 100%; display: flex; } .bar .ui-segment button { flex: 1; } .bar p { flex-basis: 100%; } .panel { gap: 24px; } }
+</style>
+</head>
+<body>
+<main class="frame"><div class="bar"><span class="ui-segment" role="group" aria-label="What to measure" id="tool"><button data-value="down" aria-pressed="true" title="Down (1)">Down</button><button data-value="across" aria-pressed="false" title="Across (2)">Across</button><button data-value="box" aria-pressed="false" title="Box (3)">Box</button><button data-value="line" aria-pressed="false" title="Line (4)">Line</button></span><p id="tip"></p></div>
+  <div class="work"><div class="ab" id="ab" tabindex="0" role="application" aria-label="Picture to measure" aria-describedby="tip"><canvas id="shot"></canvas><div id="over"></div></div>
+    <aside class="panel" aria-label="Kept measures"><section><div class="head"><h2>Kept</h2><button class="ui-btn ui-btn--sm" type="button" id="copy"><i data-ui-icon="copy sm"></i>Copy all</button></div><ul class="list" id="list"></ul><p class="none" id="none">Nothing yet. What you press or draw is kept here.</p></section>
+      <section class="soft"><div class="ui-field"><label class="ui-label" for="tol">What counts as an edge <output class="ui-label__hint" id="tol-o"></output></label><input class="ui-range" type="range" id="tol" min="2" max="60" value="30"></div><p class="none ui-small">Further right it passes over shadows and soft edges.</p></section></aside></div></main>
+<script>
+const $ = (id) => document.getElementById(id), clamp = (n, a, b) => Math.max(a, Math.min(b, n)), W = 800, H = 500, root = $('ab'), over = $('over'), shot = $('shot'), g = shot.getContext('2d'), HAND = '<path d="M5 3l14 7-6 2-3 6z"/>';
+/* ---- the picture on the screen: the same banner as in the other options, here only as pixels ---- */
+const probe = document.createElement('i'); probe.hidden = true; document.body.append(probe); const col = (c) => { probe.style.color = c; return getComputedStyle(probe).color; }, mix = (a, n, b = '--surface') => col(`color-mix(in oklab, var(${a}) ${n}%, var(${b}))`);
+function banner(c) {
+  const F = getComputedStyle(document.body).fontFamily, p = (d, f) => { c.fillStyle = f; c.fill(new Path2D(d)); }; c.fillStyle = mix('--accent', 11); c.fillRect(0, 0, W, H); c.fillStyle = col('var(--text)'); c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+  c.font = `700 52px ${F}`; if ('letterSpacing' in c) c.letterSpacing = '-1.5px'; c.fillText('New year sale', 60, 152, 340); if ('letterSpacing' in c) c.letterSpacing = '0px'; c.font = `400 20px ${F}`; c.fillText('20% off every desk lamp', 60, 240, 340); c.fillText('until 10 January', 60, 268, 340);
+  c.save(); c.shadowColor = col('color-mix(in srgb, var(--text) 15%, transparent)'); c.shadowBlur = 18 * c.getTransform().a; c.shadowOffsetY = 8 * c.getTransform().a; c.fillStyle = col('var(--primary)'); c.beginPath(); c.roundRect(60, 312, 160, 52, 8); c.fill(); c.restore(); c.fillStyle = col('var(--on-primary)'); c.font = `600 18px ${F}`; c.textAlign = 'center'; c.fillText('Shop lamps', 140, 344);
+  c.save(); c.translate(440, 60); c.beginPath(); c.rect(0, 0, 300, 380); c.clip(); p('M0 0h300v380H0z', mix('--accent-2', 24)); p('M0 306h300v74H0z', mix('--accent-2', 52)); p('M128 146 40 306h176z', mix('--accent-2', 10)); c.strokeStyle = col('var(--text)'); c.lineWidth = 9; c.lineJoin = c.lineCap = 'round'; c.stroke(new Path2D('M196 300V176l-62-62')); p('M150 82l34 34-64 58-50-50z', col('var(--accent)')); p('M206 176a10 10 0 1 1-20 0 10 10 0 1 1 20 0zM152 306c0-14 20-20 44-20s44 6 44 20z', col('var(--text)')); c.restore();
+}
+let px; function shoot() { const c = document.createElement('canvas'); c.width = W; c.height = H; const t = c.getContext('2d', { willReadFrequently: true }); banner(t); px = t.getImageData(0, 0, W, H).data; }
+/* ---- finding edges ---- */
+let tol = 30; const at = (x, y) => (y * W + x) * 4, differ = (a, b) => Math.max(Math.abs(px[a] - px[b]), Math.abs(px[a + 1] - px[b + 1]), Math.abs(px[a + 2] - px[b + 2])) > tol;
+/** How far the colour under the point goes on, to both sides. */
+function span(x, y, dx, dy) { const o = at(x, y); let a = 0, b = 0; while (x - dx * (a + 1) >= 0 && y - dy * (a + 1) >= 0 && !differ(o, at(x - dx * (a + 1), y - dy * (a + 1)))) a++; while (x + dx * (b + 1) < W && y + dy * (b + 1) < H && !differ(o, at(x + dx * (b + 1), y + dy * (b + 1)))) b++; return [a, b + 1]; }
+/** The thing inside a drawn box: every side moves in until it meets something that is not the ground. */
+function shrink(x1, y1, x2, y2) { const o = at(x1, y1), row = (y) => { for (let x = x1; x < x2; x++) if (differ(o, at(x, y))) return true; }, cl = (x) => { for (let y = y1; y < y2; y++) if (differ(o, at(x, y))) return true; }; let [a, b, c, d] = [x1, y1, x2, y2]; while (b < d && !row(b)) b++; if (b === d) return null; while (d > b && !row(d - 1)) d--; while (a < c && !cl(a)) a++; while (c > a && !cl(c - 1)) c--; return [a, b, c, d]; }
+/** A press without a drag: the whole patch of this colour. */
+function patch(x, y) { const o = at(x, y), seen = new Uint8Array(W * H), q = [y * W + x]; let [a, b, c, d] = [x, y, x, y]; seen[q[0]] = 1; while (q.length) { const i = q.pop(), u = i % W, v = i / W | 0; a = Math.min(a, u); c = Math.max(c, u); b = Math.min(b, v); d = Math.max(d, v); for (const [n, ok] of [[i - 1, u > 0], [i + 1, u < W - 1], [i - W, v > 0], [i + W, v < H - 1]]) if (ok && !seen[n] && !differ(o, n * 4)) { seen[n] = 1; q.push(n); } } return [a, b, c + 1, d + 1]; }
+/* ---- measures ---- */
+const TIP = { down: 'Point at a gap: it finds the edge above and below. Press to keep it.', across: 'Point at a gap: it finds the edge left and right. Press to keep it.', box: 'Drag around a thing: the box closes on it. Or press the thing.', line: 'Drag from one point to another. Shift keeps it straight.' }, NAME = { down: 'Down', across: 'Across', box: 'Box', line: 'Line' };
+let tool = 'down', kept = [], past = [], live = null, raw = null, from = null, pt = null, show = false, lit = -1, K = 1, X = 0, Y = 0;
+const len = (m) => Math.hypot(m[2] - m[0], m[3] - m[1]), deg = (m) => Math.round(Math.abs(Math.atan2(m[3] - m[1], m[2] - m[0]) * 180 / Math.PI)), says = ({ t, m }) => t === 'down' ? `${m[3] - m[1]} px` : t === 'across' ? `${m[2] - m[0]} px` : t === 'box' ? `${m[2] - m[0]} × ${m[3] - m[1]} px` : `${Math.round(len(m))} px`, short = (q) => says(q).replace(' px', '');
+const gap = (x, y) => { if (tool === 'down') { const [a, b] = span(x, y, 0, 1); return { t: tool, m: [x, y - a, x, y + b] }; } const [a, b] = span(x, y, 1, 0); return { t: tool, m: [x - a, y, x + b, y] }; };
+const boxOf = (a, b) => { const r = [Math.min(a.x, b.x), Math.min(a.y, b.y), Math.max(a.x, b.x) + 1, Math.max(a.y, b.y) + 1]; raw = r; return { t: 'box', m: shrink(...r) || r }; };
+const lineOf = (a, b, even) => { let { x, y } = b; if (even) Math.abs(x - a.x) > Math.abs(y - a.y) ? y = a.y : x = a.x; return { t: 'line', m: [a.x, a.y, x, y] }; };
+function add(cls, css, html = '', tag = 'div') { const e = tag === 'svg' ? document.createElementNS('http://www.w3.org/2000/svg', 'svg') : document.createElement(tag); e.setAttribute('class', cls); for (const k in css) e.style[k] = typeof css[k] === 'number' ? css[k] + 'px' : css[k]; e.innerHTML = html; over.append(e); return e; }
+const sx = (x) => x * K + X, sy = (y) => y * K + Y;
+function one(q, n) {
+  const [a, b, c, d] = q.m, on = n < 0, cls = on ? ' live' : n === lit ? ' is-lit' : ''; let tx = (sx(a) + sx(c)) / 2, ty = (sy(b) + sy(d)) / 2;
+  if (q.t === 'box') { add('bx' + cls, { left: sx(a) - 2, top: sy(b) - 2, width: (c - a) * K + 4, height: (d - b) * K + 4 }); ty = sy(d) + 20; if (ty > root.clientHeight - 14) ty = sy(b) - 20; } else if (q.t === 'down') { add('ln ln--y' + cls, { left: sx(a + .5), top: sy(b), height: (d - b) * K }); } else if (q.t === 'across') add('ln ln--x' + cls, { left: sx(a), top: sy(b + .5), width: (c - a) * K }); else add('ln ln--l' + cls, { left: sx(a), top: sy(b), width: len(q.m) * K, transform: `rotate(${Math.atan2(d - b, c - a)}rad)` });
+  const e = add('tag' + (on ? ' is-live' : ''), { left: 0, top: 0 }, (on ? '' : K < .7 ? n + 1 : `<i>${n + 1}</i>`) + (on ? says(q) : K < .7 ? '' : short(q)) + (on && q.t === 'line' ? ` <small>${deg(q.m)}°</small>` : '')), w = e.offsetWidth / 2 + 4, h = e.offsetHeight / 2 + 4;
+  /* the label stands beside the line when it would hide it */
+  if (q.t === 'down') tx += w + 10; if (q.t === 'across' && (c - a) * K < w * 2 + 16) ty -= h + 10; if (q.t === 'line') { const r = Math.atan2(d - b, c - a); tx += Math.sin(r) * (w + 4); ty -= Math.cos(r) * (h + 6); }
+  if (tx + w > root.clientWidth) tx = tx - 2 * w - 20; e.style.left = clamp(tx, w, root.clientWidth - w) + 'px'; e.style.top = clamp(ty, h, root.clientHeight - h) + 'px';
+}
+function draw() { over.replaceChildren(); kept.forEach((q, i) => one(q, i)); if (raw && live) add('raw', { left: sx(raw[0]), top: sy(raw[1]), width: (raw[2] - raw[0]) * K, height: (raw[3] - raw[1]) * K }); if (live) one(live, -1); if (show && pt) { const e = add('hand', { left: sx(pt.x), top: sy(pt.y) }, HAND, 'svg'); e.setAttribute('viewBox', '0 0 24 24'); } }
+function list() { $('list').innerHTML = kept.map((q, i) => `<li data-n="${i}"><b>${i + 1}</b><span>${says(q)}<small>${NAME[q.t]}${q.t === 'line' ? `, ${deg(q.m)}°` : ''}</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-ui-copy="${says(q).replace(' px', '')}" aria-label="Copy ${says(q)}"><i data-ui-icon="copy sm"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-x="${i}" aria-label="Delete measure ${i + 1}"><i data-ui-icon="x sm"></i></button></li>`).join(''); $('none').hidden = kept.length > 0; $('copy').disabled = !kept.length; }
+const mark = () => past.push(JSON.stringify(kept)), back = () => { if (past.length) { kept = JSON.parse(past.pop()); list(); draw(); ui.say('Undone'); } };
+function keep(q) { if (q.t !== 'box' && len(q.m) < 1) return; mark(); kept.push(q); live = null; raw = null; from = null; list(); draw(); ui.say(`Kept: ${NAME[q.t]} ${says(q)}`); }
+function setTool(t) { tool = t; live = raw = from = null; show = false; [...$('tool').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === t)); $('tip').textContent = TIP[t]; draw(); }
+const point = (e, lift = 0) => { const b = root.getBoundingClientRect(); return { x: clamp(Math.floor((e.clientX - b.left - X) / K), 0, W - 1), y: clamp(Math.floor((e.clientY - b.top - lift - Y) / K), 0, H - 1) }; };
+/* with a finger the point is above it, so that it can be seen */
+const lift = (e) => e.pointerType === 'touch' && (tool === 'down' || tool === 'across') ? 52 : 0;
+root.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch' && !e.buttons) return; pt = point(e, lift(e)); show = !!lift(e); if (from) { if (Math.hypot(pt.x - from.x, pt.y - from.y) * K < 4) return; live = tool === 'box' ? boxOf(from, pt) : lineOf(from, pt, e.shiftKey); } else live = tool === 'down' || tool === 'across' ? gap(pt.x, pt.y) : null; draw(); });
+root.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); root.focus({ preventScroll: true }); try { root.setPointerCapture(e.pointerId); } catch {} pt = point(e, lift(e)); raw = null; show = !!lift(e); if (tool === 'box' || tool === 'line') { from = pt; live = null; } else live = gap(pt.x, pt.y); draw(); });
+root.addEventListener('pointerup', (e) => { if (e.button) return; const f = from; from = null; if (!live && f && tool === 'box') live = { t: 'box', m: patch(f.x, f.y) }; show = false; if (live) keep(live); else draw(); });
+root.addEventListener('pointercancel', () => { from = live = raw = null; draw(); }); root.addEventListener('pointerleave', () => { if (!from && !show) { live = null; draw(); } });
+root.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (d) { e.preventDefault(); const n = e.shiftKey ? 10 : 1; pt ??= { x: 200, y: 190 }; pt = { x: clamp(pt.x + d[0] * n, 0, W - 1), y: clamp(pt.y + d[1] * n, 0, H - 1) }; show = true; live = from ? (tool === 'box' ? boxOf(from, pt) : lineOf(from, pt)) : tool === 'down' || tool === 'across' ? gap(pt.x, pt.y) : null; draw(); if (live) ui.say(says(live)); }
+  else if (e.key === 'Enter') { e.preventDefault(); pt ??= { x: 200, y: 190 }; if ((tool === 'box' || tool === 'line') && !from) { from = pt; show = true; draw(); ui.say('Start set. Move to the other end and press Enter.'); } else { keep(live || gap(pt.x, pt.y)); show = true; draw(); } } else if (e.key === 'Escape') { live = raw = from = null; show = false; draw(); } });
+document.addEventListener('keydown', (e) => { if (e.target.matches('input:not([type=range])')) return; if (ui.isKey(e, 'mod+z')) { e.preventDefault(); return back(); } const t = ['down', 'across', 'box', 'line'][+e.key - 1]; if (t && !e.metaKey && !e.ctrlKey && !e.altKey) setTool(t); });
+$('tool').addEventListener('ui:change', (e) => setTool(e.detail.value));
+$('list').addEventListener('click', (e) => { const b = e.target.closest('[data-x]'); if (!b) return; const n = +b.dataset.x; mark(); kept.splice(n, 1); lit = -1; list(); draw(); ($('list').querySelectorAll('[data-x]')[Math.min(n, kept.length - 1)] || root).focus({ preventScroll: true }); ui.toast('Measure deleted', { action: 'Undo', onAction: back }); });
+for (const [n, on] of [['pointerover', 1], ['focusin', 1], ['pointerleave', 0], ['focusout', 0]]) $('list').addEventListener(n, (e) => { const l = on ? +(e.target.closest?.('li')?.dataset.n ?? -1) : -1; if (l !== lit) { lit = l; draw(); } });
+$('copy').onclick = async () => { const t = kept.map((q, i) => `${i + 1}. ${NAME[q.t]} ${says(q)}`).join('\n'); try { await navigator.clipboard.writeText(t); ui.toast(`${kept.length} ${kept.length === 1 ? 'measure' : 'measures'} copied`); } catch { ui.toast('Could not copy. Your browser did not allow it.', { kind: 'bad' }); } };
+const edge = () => { tol = +$('tol').value; $('tol-o').textContent = tol < 10 ? 'Every small change' : tol < 36 ? 'Clear edges' : 'Only strong edges'; }; $('tol').addEventListener('input', () => { edge(); if (live && pt && !from) { live = live.t === 'box' ? live : gap(pt.x, pt.y); draw(); } });
+function fit() { const b = root.getBoundingClientRect(), m = innerWidth <= 760 ? 12 : 36; K = Math.max(.2, Math.min(1.5, (b.width - 2 * m) / W, (b.height - 2 * m) / H)); X = Math.round((b.width - W * K) / 2); Y = Math.round((b.height - H * K) / 2); const r = devicePixelRatio * K; shot.width = Math.round(W * r); shot.height = Math.round(H * r); Object.assign(shot.style, { left: X + 'px', top: Y + 'px', width: W * K + 'px', height: H * K + 'px' }); g.setTransform(r, 0, 0, r, 0, 0); banner(g); draw(); }
+/* the places for the pictures of each state */
+const mid = (a, b) => ({ x: a, y: b }), take = (t, x, y) => { tool = t; return t === 'box' ? { t, m: patch(x, y) } : gap(x, y); };
+document.addEventListener('ui:state', () => {
+  const s = ui.state; $('tol').value = s === 'soft-edge' ? 2 : 30; edge(); shoot(); past = []; kept = s === 'nothing-kept' ? [] : [take('box', 70, 320), take('across', 330, 338)]; if (s === 'several') kept.push(take('down', 158, 290), take('down', 590, 30), take('across', 20, 338), { t: 'line', m: [220, 312, 484, 178] }); list();
+  setTool({ box: 'box', line: 'line', 'soft-edge': 'down' }[s] || 'down'); if (s === 'default') { pt = mid(65, 190); live = gap(pt.x, pt.y); } if (s === 'box') { from = null; kept = []; list(); pt = mid(404, 176); live = boxOf(mid(44, 92), pt); } if (s === 'line') { pt = mid(560, 184); live = lineOf(mid(220, 338), pt); } if (s === 'soft-edge') { kept = []; list(); pt = mid(140, 440); live = gap(pt.x, pt.y); } show = !!live; fit();
+});
+new ResizeObserver(fit).observe(root); window.hf?.on?.('theme', () => { shoot(); fit(); });
+</script>
+</body>
+</html>

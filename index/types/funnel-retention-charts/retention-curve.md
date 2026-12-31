@@ -3,7 +3,7 @@
 
 Lines fall from 100% as customers leave; the 50% line shows when half are gone.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Comparing plans, sources or customer types, and finding out when people settle.
@@ -88,4 +88,6 @@ Chart and names side by side, 112 px for the names, 320 px high. Every second mo
 - [Retention cohort table](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/retention-cohort-table.md): One row per month joined; cells show how many still pay after 1, 2, 3 months.
 - [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
 - [Indexed line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/common-start.md) in Line charts and trends: Every line starts at 0% and shows how much it grew since the day you pick.
+- Alternative to [Customer lifetime value by start group](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/what-a-customer-brings-in.md): Lines add up the money per customer month by month; a dot marks where it passes the cost of winning one.
+- Alternative to [Stickiness chart: on how many days people come back](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/on-how-many-days-they-come.md): One bar for 0, 1, 2 ... days of a week, as high as the share of people who came on that many.
 - Alternative to [Revenue by start month](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-metrics/revenue-by-start-month.md) in Subscription and sales figures: A row per start month shows how much of its first revenue those customers still pay.

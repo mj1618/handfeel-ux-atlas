@@ -3,7 +3,7 @@
 
 The text is cut into pages of the screen. Press the right edge to go on, the left to go back.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long stories, books, manuals and courses read for a long time, above all on phones and e-readers.

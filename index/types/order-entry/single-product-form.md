@@ -3,7 +3,7 @@
 
 One product, its choices, the amount and the address on one page with a live price.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Made-to-order and printed goods, school or team orders, and forms sent as a link.

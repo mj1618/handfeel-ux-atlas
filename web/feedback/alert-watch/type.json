@@ -3,7 +3,7 @@
   "name": "Alerts and monitoring",
   "section": "feedback",
   "job": "Hear about real problems early, and about nothing else.",
-  "summary": "Alert list, grouping, limits, muting, retries, uptime, page changes, who gets what, past alarms, full-screen alarms.",
+  "summary": "Alert list, grouping, limits, muting, retries, uptime, page changes, routing, past alarms, urgency by look and sound.",
   "usefulness": 45,
   "aka": [
     "monitoring alerts",
@@ -72,7 +72,14 @@
     "page monitor",
     "change detection",
     "content change monitoring",
-    "price change alert"
+    "price change alert",
+    "alarm priority",
+    "high, medium and low priority alarm",
+    "alarm banner",
+    "alarm sound",
+    "alarm tone",
+    "silence alarm",
+    "pause alarm sound"
   ],
   "tags": [
     "alerts",
@@ -162,6 +169,11 @@
       "if": "Something you depend on stands on somebody else’s page",
       "use": "page-watched-for-changes",
       "because": "You hear about the part you marked, with old and new beside each other. Not tested yet."
+    },
+    {
+      "if": "People hear alarms from across the room and must know at once how fast to go",
+      "use": "look-and-sound-by-urgency",
+      "because": "Rank is in the colour, the flashing and the tone, and only the worst one sounds. Not tested yet."
     }
   ],
   "compare": {
@@ -293,12 +305,19 @@
         "Compare, mark, choose parts",
         "Good, only the changes",
         "High: fetch, cut up, compare"
+      ],
+      "look-and-sound-by-urgency": [
+        "How fast must I go?",
+        "Worst first, newest on top",
+        "Only the worst one sounds",
+        "Take it, or silence 2 minutes",
+        "Good, as cards with a head",
+        "Medium: ranks, tones, silence"
       ]
     }
   },
   "smallVariations": [
     "Words for severity: Critical to Low, P1 to P4, or only Urgent and Not urgent",
-    "Sound for critical alerts, and none for the rest",
     "Search, tags and saved filters over the list",
     "Bulk actions: acknowledge several at once",
     "A comment field on each alert",
@@ -323,7 +342,8 @@
     "Messages without a reason. People cannot tell which of five settings to change, so they switch off all of them.",
     "A place nobody tests. A phone number or a web address that stopped working is found out in the middle of an outage.",
     "A full-screen alarm for something that can wait. After the second time people press it away without reading.",
-    "Watching a whole web page. Dates and adverts change daily, and the one change that matters is lost."
+    "Watching a whole web page. Dates and adverts change daily, and the one change that matters is lost.",
+    "Every alarm with the same beep. After a week nobody can tell a warm freezer from a low battery."
   ],
   "usedIn": [
     "app-home-pages",
@@ -570,6 +590,22 @@
       "url": "https://visualping.io/",
       "publisher": "Visualping",
       "howUsed": "Previous and current version beside each other, with added and removed text marked.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "SV300 ventilator operator’s manual",
+      "url": "https://www.mindray.com/content/dam/xpace/en_gb/resources/downloads/education/education-svseries/SV300-Operators-Manual.pdf",
+      "publisher": "Mindray",
+      "howUsed": "Chapter 10: three priorities with fast red, slow yellow and steady yellow lamp, marks !!!, !! and !, a tone for each, and the sound paused for 120 seconds.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Understanding 2.3.1: Three flashes or below threshold",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+      "publisher": "W3C",
+      "howUsed": "The limit of three flashes in one second.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -2253,6 +2289,120 @@
         "part-is-gone"
       ],
       "height": 820,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "origin": "sourced",
+      "id": "look-and-sound-by-urgency",
+      "name": "Alarm priority banners (look and sound by urgency)",
+      "usefulness": 34,
+      "idea": "Three ranks differ in colour, sign, flashing and tone. Only the worst one makes a sound.",
+      "bestFor": "Control rooms, wards, kitchens and warehouses, where people hear the alarm before they read it.",
+      "avoidWhen": "Everybody sits at the screen all day. A sorted list is calmer and enough.",
+      "tradeoffs": {
+        "gains": [
+          "How fast to go is clear from across the room",
+          "Sounds never pile up",
+          "Works without colour: signs, words and rhythm say the same"
+        ],
+        "costs": [
+          "Somebody must rank every alarm, and keep the top rank rare",
+          "Flashing tires people if it goes on",
+          "A browser gives no sound before the first press"
+        ]
+      },
+      "seenIn": [
+        "Mindray SV300 ventilator: red and fast, yellow and slow, yellow and steady, with a tone for each priority"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title and the switch for the sound",
+          "One banner per alarm, the worst on top",
+          "Banner: a coloured lamp with sign and word at the left, then title, one line with the reason and since when, the rhythm of its tone as small bars, and what the sound does now",
+          "Buttons at the right: I am on it, and Silence 2 min only on the one that sounds"
+        ],
+        "flow": [
+          "An alarm comes: its banner takes its place by rank and its tone plays",
+          "Press “Silence 2 min”: the sound stops, the lamp goes on, the time counts down",
+          "Press “I am on it”: lamp still, frame dashed, moved below the open ones. The next worst alarm sounds now",
+          "“It is over” takes it away, with Undo"
+        ],
+        "behaviour": [
+          "Act now: red, eight-sided sign with three marks, two flashes a second, five fast tones every 5 seconds",
+          "Act soon: amber, triangle with two marks, one flash in two seconds, three slow tones every 20 seconds",
+          "Good to know: blue, circle with one mark, no flashing, one low tone once",
+          "Only the lamp flashes, never the text, and never more than three times a second",
+          "Only the worst open alarm sounds. The others say “Quiet while something worse sounds”",
+          "Two of the same rank share one tone",
+          "A new alarm of the same rank or worse breaks the silence. A lesser one does not",
+          "Newest first within a rank",
+          "People cannot change the rank in the alarm itself. It belongs to the rule",
+          "With reduced motion nothing flashes. Sign, colour and word stay"
+        ],
+        "states": [
+          "All three ranks at once",
+          "Silenced, with the time left",
+          "The worst one taken: the second one sounds",
+          "Two of the highest rank",
+          "Only good to know",
+          "No alarms: when the last check was",
+          "Sound still off: “Would sound: …”"
+        ],
+        "keyboard": [
+          "Tab: sound, then the buttons of each banner from the worst down",
+          "After “I am on it” the focus stays on that alarm’s place"
+        ],
+        "phone": "The lamp becomes a coloured head across the banner, the buttons stand side by side below. The highest rank asks to break through silent mode.",
+        "a11y": [
+          "The highest rank is read out at once, the others when there is a pause",
+          "Rank is said by word, sign and rhythm, not only by colour",
+          "The flashing keeps under three a second"
+        ],
+        "copy": [
+          "Ranks say what to do: Act now, Act soon, Good to know",
+          "“Freezer 2 is too warm: −9 °C”, not “TEMP_HI 02”",
+          "“Silent for 1:44. The light stays on.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Three notification levels: breaks through silent mode, normal sound, no sound."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Three rhythms on the wrist, a long strong one for the worst."
+        },
+        {
+          "formFactor": "wall display",
+          "ref": "",
+          "how": "The banners across the room, the lamp at least a hand wide."
+        },
+        {
+          "formFactor": "smart home",
+          "ref": "",
+          "how": "A lamp that flashes red, glows amber or stays off."
+        }
+      ],
+      "alternatives": [
+        "takes-over-the-screen",
+        "alert-list",
+        "who-hears-what"
+      ],
+      "states": [
+        "default",
+        "silenced",
+        "worst-one-taken",
+        "two-at-once",
+        "only-good-to-know",
+        "no-alarms"
+      ],
+      "height": 720,
       "width": "container",
       "apps": [
         "any"

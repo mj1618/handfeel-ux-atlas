@@ -3,7 +3,7 @@
 
 The same page for a TV on the wall: huge figures, no buttons, pages that turn by themselves.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Packing rooms, support teams, kitchens, front desks
@@ -84,3 +84,4 @@ For checking only: figure on top, rows below, controls always visible at the bot
 - [Wall display dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - [Full screen app](https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps/full-screen-app.md): One order fills the whole screen, with big things to tick and Exit in the corner.
 - [Clinic and restaurant dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/daily-operations-dashboards.md): See while the day runs if there are enough staff, tables or beds, and what the day brings in.
+- Alternative to [Web app card on the widget board](https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps/card-on-the-widget-board.md): A small card of your app on the system’s widget board. Three sizes, one question, one press into the app.

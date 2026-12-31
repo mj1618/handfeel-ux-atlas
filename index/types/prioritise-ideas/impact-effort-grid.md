@@ -73,6 +73,6 @@ Waiting ideas on top in a box that scrolls after four, then the grid with number
 
 - [Team votes decide the place](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas/team-votes-grid.md): Everybody votes alone. The average places each idea, and you only talk about the gaps.
 - [RICE score table](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas/rice-score-table.md): Reach, effect, certainty and weeks per idea. The table works out a score and sorts itself.
-- [Risk matrix with drag to move](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/risk-matrix.md) in Heat maps, scatter plots, histograms and risk matrix: Named risks stand on a grid of how likely and how bad; drag one and see where it stood before.
+- [Risk matrix with drag to move](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/risk-matrix.md) in Heat maps, scatter plots, histograms and radial bars: Named risks stand on a grid of how likely and how bad; drag one and see where it stood before.
 - [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md): Let people place, draw and arrange things freely on a surface, alone or together, and find their way around it.
 - Alternative to [Urgent and important (Eisenhower matrix)](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas/eisenhower-matrix.md): Four boxes that say what to do with a task: do now, plan, hand over or drop.

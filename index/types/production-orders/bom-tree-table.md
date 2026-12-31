@@ -3,7 +3,7 @@
 
 Parts sit inside groups you can open; change a quantity and the cost adds up.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product with more than about ten parts, or with groups that are built separately.

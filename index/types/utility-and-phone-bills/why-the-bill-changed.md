@@ -3,7 +3,7 @@
 
 “$44.61 more”, then steps from the old bill to the new one: more days, more use, higher price.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/utility-and-phone-bills.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/utility-and-phone-bills.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who call because a bill is higher than the last
@@ -73,3 +73,4 @@ The bar moves under the name and amount of each step. The rest is the same.
 - [Bill breakdown: energy, network, tax](https://mj1618.github.io/handfeel-ux-atlas/index/types/utility-and-phone-bills/bill-breakdown.md): The sum on top, one bar in three parts under it. Open a part to see how it is worked out.
 - [Cost table with change](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-cost-reports/cost-change-table.md) in Cloud and AI cost reports: Only what changed since last month, largest first. Open a row to see since when and why.
 - Alternative to [Energy and water use by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/utility-and-phone-bills/use-by-day.md): What it cost so far and about how much it will be, with a bar for each day you can open.
+- Alternative to [Your use against homes like yours](https://mj1618.github.io/handfeel-ux-atlas/index/types/utility-and-phone-bills/you-and-your-neighbours.md): Three bars: you, the average home like yours, and the thriftiest. Say what your home is like and they change.

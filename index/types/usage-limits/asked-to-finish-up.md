@@ -3,7 +3,7 @@
 
 Near its budget the job finishes its step and reports. You add another portion or end it there.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: AI jobs that run for minutes or hours by themselves and whose cost nobody can know beforehand: research, analysis, clean-up.
