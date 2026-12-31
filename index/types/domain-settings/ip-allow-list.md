@@ -3,7 +3,7 @@
 
 A short list of networks with a note for each. Your own address is offered first.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies with offices and a VPN, and any admin or API access that should stay inside.

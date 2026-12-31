@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy impact assessment</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; } [tabindex="-1"]:focus-visible { outline: 0; }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; } .pg p, .ui-dialog p, .ui-popover p { margin: 0; text-wrap: pretty; } .pg ul, .pg ol, .ui-dialog ul { margin: 0; padding: 0; list-style: none; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); } .head > div:first-child { flex: 1 1 260px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; } .head p { color: var(--text-muted); }
+.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; } .is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; padding-top: 6px; } .ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+/* this option */
+.pg { max-width: 960px; margin-inline: auto; width: 100%; } .steps { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.qs { border-top: 1px solid var(--line-press); } .qs li { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 8px 24px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); } .qs .ui-segment { justify-self: end; width: 132px; flex: none; } .qs .ui-segment button { flex: 1; }
+.res { padding: 16px 20px; border-radius: var(--r-lg); background: var(--surface-2); display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; } .res > div { flex: 1 1 280px; } .sect { display: grid; gap: 20px; }
+.rk { border-top: 1px solid var(--line-press); } .rk > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 176px; gap: 12px 32px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: start; } .rk h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; } .rk .ui-choices { gap: 0; } .rk .ui-choice { min-height: 32px; } .rk .own { display: flex; gap: 8px; margin-top: 8px; } .rk .own input { flex: 1; min-width: 0; }
+.lv { display: grid; grid-template-columns: 1fr 16px 1fr; gap: 8px; align-items: center; } .lv > span { display: block; padding: 6px 4px; border-radius: var(--r-sm); text-align: center; font-weight: var(--fw-strong); background: var(--surface-2); } .lv > .l3 { background: color-mix(in oklab, var(--bad) 20%, var(--surface)); } .lv > .l2 { background: color-mix(in oklab, var(--warn) 15%, var(--surface)); } .lv > .ui-icon { justify-self: center; } .cap2 { display: grid; grid-template-columns: 1fr 16px 1fr; gap: 8px; text-align: center; margin-bottom: 4px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; } .facts { margin: 0; grid-template-columns: minmax(0, 1fr) auto; } .facts dd { white-space: nowrap; }
+@media (max-width: 760px) { .rk > li { grid-template-columns: minmax(0, 1fr); } .lv, .cap2 { max-width: 240px; } .pair { grid-template-columns: minmax(0, 1fr); } .acts .ui-btn { flex: 1 1 100%; } } @media (max-width: 480px) { .qs li { grid-template-columns: minmax(0, 1fr); } .qs .ui-segment { justify-self: start; } }
+</style>
+</head>
+<body>
+<main class="ui-page pg">
+  <header class="head"><div><p class="fine">Privacy impact assessment: count customers with cameras</p><h1 id="t" tabindex="-1"></h1><p id="s"></p></div></header>
+  <div class="ui-tabs" role="tablist" aria-label="Parts" id="tabs"><button class="ui-tab" role="tab" aria-controls="p1" data-value="1">1. Short check</button><button class="ui-tab" role="tab" aria-controls="p2" data-value="2">2. Risks and measures</button><button class="ui-tab" role="tab" aria-controls="p3" data-value="3">3. Decision</button></div>
+  <section class="sect" id="p1" hidden><ol class="qs" id="qs"></ol><div class="res" id="res" role="status"></div></section>
+  <section class="sect" id="p2" hidden></section>
+  <section class="sect" id="p3" hidden></section>
+  <p class="fine">Questions after articles 35 and 36 of the European data protection law, shortened. Example data, not legal advice.</p>
+</main>
+<script>
+{
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = ui.date, TODAY = D.iso(D.today()), at = (s) => D.fromIso(s);
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, gap = (a, b) => Math.round((at(b) - at(a)) / 864e5), plus = (s, n) => D.iso(D.addDays(at(s), n));
+const day = (s) => `${at(s).getDate()} ${D.MONTHS[at(s).getMonth()].slice(0, 3)}`, wday = (s) => `${D.DAYS[at(s).getDay()].slice(0, 3)} ${day(s)}`, long = (s) => `${D.DAYS[at(s).getDay()]} ${at(s).getDate()} ${D.MONTHS[at(s).getMonth()]}`;
+// draw again and keep the focus on the same control
+const put = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.dataset.k; el.innerHTML = html; if (k) $(`[data-k="${CSS.escape(k)}"]`, el)?.focus({ preventScroll: true }); };
+
+const Q = [['Do cameras or sensors watch a place that is open to everyone?', 'cameras watch an open place'], ['Does a computer judge people, and does the result matter to them?', 'a computer judges people'], ['Is it about health, belief, origin or crimes, for many people?', 'the data is sensitive'], ['Are children or your own staff among them?', 'staff are among them'], ['Is the technology new to you?', 'the technology is new']];
+/* q: the answer that raises it, 0 = always; b: level before, 3 high; m: measures [text, how far it lowers, taken] */
+const R = [
+  { id: 'face', q: 1, t: 'People are recognised in the pictures', b: 3, m: [['The camera counts, and keeps no pictures', 2, 1], ['Look straight down, so that no face is seen', 1, 0]] },
+  { id: 'staff', q: 4, t: 'The boss follows what single people do', b: 3, m: [['Show totals for each hour, never one person', 1, 0], ['Leave the till and the staff door out of the picture', 1, 0]] },
+  { id: 'judge', q: 2, t: 'The computer is wrong, and nobody checks', b: 3, m: [['A person looks at every no', 1, 0], ['People can ask for a second look', 1, 0]] },
+  { id: 'sens', q: 3, t: 'Somebody learns about an illness or a belief', b: 3, m: [['Do not store the reason', 2, 0], ['Only two people may open it', 1, 0]] },
+  { id: 'know', q: 1, t: 'Customers do not know that they are counted', b: 2, m: [['A sign at every entrance', 1, 1], ['A page that explains it, with a way to ask', 0, 0]] },
+  { id: 'new', q: 5, t: 'The maker of the cameras gets a copy', b: 2, m: [['Contract: nothing leaves our systems', 1, 0]] },
+  { id: 'keep', q: 0, t: 'Figures are kept longer than anybody needs them', b: 2, m: [['Delete after 13 months, by itself', 1, 1]] }];
+let A = [1, 0, 0, 1, 0], step = 2, done = '', text = { w: 'Count how many people come in, for each hour and door, to plan the staff on the floor.', l: 'We tried counting receipts. That misses everybody who leaves without buying.' };
+if (state === 'short-check') { A = [null, null, null, null, null]; step = 1; } if (state === 'not-needed') { A = [0, 0, 0, 0, 0]; step = 1; } if (state === 'approved' || state === 'decision') { R[1].m.forEach((m) => { m[2] = 1; }); step = 3; if (state === 'approved') done = 'yes'; } if (state === 'still-high') { R[1].m[0][2] = 1; R[0].m[0][2] = 0; step = 3; }
+if (state === 'still-high') R[0].m.push(['Only two people can open the pictures', 0, 1]);
+const L = ['', 'Low', 'Medium', 'High'], full = () => A.some((x) => x === 1), known = () => A.every((x) => x !== null), list = () => R.filter((r) => !r.q || A[r.q - 1]), after = (r) => Math.max(1, r.b - r.m.reduce((s, m) => s + (m[2] ? m[1] : 0), 0)), bare = (r) => !r.m.some((m) => m[2]), hi = () => list().filter((r) => after(r) === 3 && !bare(r)), noM = () => list().filter(bare);
+const lv = (r) => `<div class="cap2 fine" aria-hidden="true"><span>Now</span><span></span><span>Then</span></div><div class="lv"><span class="l${r.b}"><span class="ui-sr">Without measures: </span>${L[r.b]}</span>${icon('arrow-right', 'sm')}<span class="l${after(r)}"><span class="ui-sr">With measures: </span>${bare(r) ? '?' : L[after(r)]}</span></div>`;
+function draw() {
+  const n = list().length, u = noM().length, H = hi(), t = $('#t'), s = $('#s'), y = A.filter(Boolean).length;
+  [1, 2, 3].forEach((i) => { $('#p' + i).hidden = i !== step; const b = $(`#tabs [data-value="${i}"]`); b.setAttribute('aria-selected', i === step); b.tabIndex = i === step ? 0 : -1; b.disabled = i > 1 && !full(); });
+  t.textContent = done === 'yes' ? 'Allowed: the cameras may start' : done === 'no' ? 'Sent back: not in this way' : done === 'ask' ? 'Waiting for the authority. Do not start yet' : !known() && !full() ? 'Is a full assessment needed?' : !full() ? 'No full assessment is needed' : u ? `${many(u, 'risk has', 'risks have')} no measure yet` : H.length ? `Still high: ${H[0].t[0].toLowerCase() + H[0].t.slice(1)}` : 'Every risk has a measure, none is high';
+  s.textContent = done ? 'Decided on 28 December by Leila Haddad, privacy officer.' : !full() ? 'Five questions before you use data about people in a new way. One yes is enough.' : `Do not start before Leila Haddad, privacy officer, has said yes.`;
+  put($('#qs'), Q.map(([q], i) => `<li><span id="q${i}">${q}</span><span class="ui-segment" role="group" aria-labelledby="q${i}"><button type="button" data-k="q${i}y" data-q="${i}" data-value="1" aria-pressed="${A[i] === 1}">Yes</button><button type="button" data-k="q${i}n" data-q="${i}" data-value="0" aria-pressed="${A[i] === 0}">No</button></span></li>`).join(''));
+  put($('#res'), full() ? `<div><p><b>A full assessment is needed</b></p><p class="fine">Because ${Q.filter((q, i) => A[i]).map((q) => q[1]).join(' and ')}.</p></div><button class="ui-btn ui-btn--primary" data-go="2" data-k="go">Look at ${many(n, 'risk')}</button>` : known() ? `<div><p><b>${done === 'note' ? 'Kept in the record, 28 December' : 'You may start'}</b></p><p class="fine">Five times no. Keep the answers, and ask again when something changes.</p></div>${done === 'note' ? '' : '<button class="ui-btn ui-btn--primary" data-note data-k="go">Keep the answers</button>'}` : `<div><p><b>${A.filter((x) => x !== null).length} of 5 answered</b></p><p class="fine">The risks to look at follow from your answers.</p></div>`);
+  put($('#p2'), `<ul class="rk">${list().map((r) => `<li><div><h3>${r.t}</h3><p class="fine">${r.q ? `You said: ${Q[r.q - 1][1]}` : 'Asked every time'}</p></div><fieldset class="ui-choices"><legend class="ui-sr">Measures against: ${r.t}</legend>${r.m.map((m, j) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-r="${r.id}" data-m="${j}" data-k="${r.id}${j}"${m[2] ? ' checked' : ''}><span>${h(m[0])}</span></label>`).join('')}${r.add ? `<form class="own" data-f="${r.id}"><input class="ui-input ui-input--sm" data-k="i${r.id}" aria-label="Another measure" placeholder="Another measure"><button class="ui-btn ui-btn--sm">Add</button></form>` : `<div><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-add="${r.id}" data-k="a${r.id}" style="margin-left:-8px">${icon('plus', 'sm')}Another measure</button></div>`}</fieldset><div>${lv(r)}</div></li>`).join('')}</ul><div class="acts"><button class="ui-btn${u ? '' : ' ui-btn--primary'}" data-go="3" data-k="go3">Go to the decision</button></div>`);
+  put($('#p3'), `<div class="pair"><div class="ui-field"><label class="ui-label" for="w1">What is new, and what for?</label><textarea class="ui-textarea" id="w1" data-k="w1" rows="4"${done ? ' readonly' : ''}>${h(text.w)}</textarea></div><div class="ui-field"><label class="ui-label" for="w2">Why does less data not do?</label><textarea class="ui-textarea" id="w2" data-k="w2" rows="4"${done ? ' readonly' : ''}>${h(text.l)}</textarea></div></div>
+    <div><h2 class="h">What is left with the measures</h2><dl class="ui-dl facts">${[...list()].sort((a, b) => after(b) - after(a)).map((r) => `<dt>${r.t}</dt><dd>${bare(r) ? '<span class="is-bad">No measure yet</span>' : after(r) === 3 ? '<span class="ui-badge ui-badge--bad">High</span>' : L[after(r)]}</dd>`).join('')}</dl></div>
+    ${done ? `<div class="ui-alert ${done === 'yes' ? 'ui-alert--good' : 'ui-alert--info'}">${icon(done === 'yes' ? 'check-circle' : 'info')}<div class="ui-alert__body"><p class="ui-alert__title">${done === 'yes' ? 'Leila Haddad said yes' : done === 'no' ? 'Leila Haddad said no' : 'The question went to the authority'}</p><p>${done === 'yes' ? 'Look at it again when something changes, at the latest on 28 December 2027.' : done === 'no' ? 'Change the plan or the measures, then ask again.' : 'The cameras stay off until there is an answer.'}</p></div><button class="ui-btn ui-btn--sm" data-re data-k="re">Open again</button></div>`
+      : u ? `<div class="res"><div><p><b>Leila Haddad cannot decide yet</b></p><p class="fine">${many(u, 'risk has', 'risks have')} no measure.</p></div><button class="ui-btn ui-btn--primary" data-go="2" data-k="b2">Back to the risks</button></div>`
+        : H.length ? `<div class="ui-alert ui-alert--bad">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">A high risk is left, so ask the authority first</p><p>${H[0].t}. Or go back and take a stronger measure.</p></div></div><div class="acts"><button class="ui-btn ui-btn--primary" data-go="2" data-k="b2">Back to the risks</button><button class="ui-btn" data-done="ask">Ask the authority</button></div>`
+          : `<div><h2 class="h">Leila Haddad decides</h2><p class="fine">You are signed in as Leila.</p></div><div class="acts"><button class="ui-btn ui-btn--primary" data-done="yes">Yes, it may start</button><button class="ui-btn" data-done="no">Not in this way</button></div>`}`);
+}
+const go = (n) => { step = n; draw(); scrollTo(0, 0); $('#t').focus({ preventScroll: true }); ui.settle($('#p' + n)); };
+$('#tabs').addEventListener('ui:change', (e) => { if (+e.detail.value !== step) { step = +e.detail.value; draw(); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.q) { A[d.q] = +d.value; done = ''; draw(); } if (d.go) go(+d.go); if ('note' in d) { done = 'note'; draw(); done = ''; ui.toast('Answers kept in the record'); } if (d.add) { R.find((r) => r.id === d.add).add = 1; draw(); $(`[data-f="${d.add}"] input`).focus(); }
+  if (d.done) { done = d.done; draw(); $('#t').focus({ preventScroll: true }); scrollTo(0, 0); } if ('re' in d) { done = ''; draw(); $('#t').focus({ preventScroll: true }); } });
+document.addEventListener('change', (e) => { const d = e.target.dataset; if (d.r) { const r = R.find((x) => x.id === d.r); r.m[d.m][2] = +e.target.checked; done = ''; draw(); ui.say(`${r.t}: ${bare(r) ? 'no measure' : L[after(r)]}`); } if (e.target.id === 'w1') text.w = e.target.value; if (e.target.id === 'w2') text.l = e.target.value; });
+document.addEventListener('submit', (e) => { e.preventDefault(); const r = R.find((x) => x.id === e.target.dataset.f), i = $('input', e.target), t = i.value.trim(); if (!t) { r.add = 0; draw(); return; } r.m.push([t, 0, 1]); r.add = 0; draw(); $(`[data-add="${r.id}"]`).focus(); ui.toast(after(r) > 1 ? 'Added. The level stays until Leila has looked at it' : 'Added'); });
+draw();
+}
+</script>
+</body>
+</html>

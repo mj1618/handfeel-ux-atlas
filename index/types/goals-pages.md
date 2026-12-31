@@ -4,7 +4,7 @@
 Show how far goals and projects are, what they cost, and what is in danger.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: OKR, objectives and key results, goal tracking, team goals, goal tree, OKR tree, cascading goals, alignment map, percent done, project completion, task progress, project budget, cost tracking, budget burn, project health, set a target, target editor, goal set-up, sales target, monthly targets, metric goal.
+9 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: OKR, objectives and key results, goal tracking, team goals, goal tree, OKR tree, cascading goals, alignment map, percent done, project completion, task progress, project budget, cost tracking, budget burn, project health, set a target, target editor, goal set-up, sales target, monthly targets, metric goal, strategy map, balanced scorecard, BSC, strategy on a page, cause and effect map, strategic objectives map, four perspectives.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If tasks do not show how far the work really is: **Progress set by hand with a reason** (`progress-set-by-hand`). Somebody who knows gives the figure, with a reason that others can read.
 - If a project has money to spend and somebody answers for it: **Project budget: spent, promised and left** (`project-budget-page`). Spent is not enough: orders and work still to come decide where it ends.
 - If a figure is already measured, and somebody wants to say how high it should be: **Set a goal from the figure** (`goal-from-a-figure`). The goal starts from last year, is spread over the months, and has a date and a person.
+- If you want to check whether goals for people and process really lead to money: **Strategy map: goals by cause (balanced scorecard)** (`goals-in-four-rows`). Lines from cause to effect show the goals that nothing causes and the work that leads nowhere.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Set a goal from the figure | How much should it be? | The measured figure, last year | Once a year, months if needed | One figure, 12 months | Good, months as rows | Medium |
 | Progress set by hand with a reason | What does the lead think? | A person, with a reason | Weekly | One project | Very good | Low |
 | Goal map with lines between goals | What is loose or thin? | Results, per goal | Each goal needs a parent | About 20 boxes | One company goal at once | High: layout and dragging |
+| Strategy map: goals by cause (balanced scorecard) | Does one goal cause another? | People draw and judge it | Once a quarter | About 20 goals | Rows, causes in words | High |
 
 ## Options
 
@@ -73,6 +75,11 @@ Drag a slider to say how far it is; when it falls or looks odd, it asks why. Bes
 Goals as boxes joined by lines, company on top; drag a loose goal onto the one it helps. Best for: Planning meetings and all-hands talks, for up to about 20 goals. Avoid when: Daily work or many goals: boxes take a lot of room and a table is faster to read.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/goal-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/previews/goal-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/previews/goal-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/goal-map.html)
 
+### 9. Strategy map: goals by cause (balanced scorecard) (`goals-in-four-rows`)
+
+Goals in four rows, from people up to money. Lines show what should cause what. Best for: A leadership team that wants to check once a quarter whether its goals really lead to each other. Avoid when: A team only wants to follow its numbers. Then the list of goals is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/goals-in-four-rows.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/previews/goals-in-four-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/previews/goals-in-four-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/goals-pages/goals-in-four-rows.html)
+
 ## Pitfalls
 
 - A percentage without saying of what. "54%" of tasks, hours and money are three different things.
@@ -87,9 +94,10 @@ Goals as boxes joined by lines, company on top; drag a loose goal onto the one i
 - Leaving orders out of the budget. They are not billed yet, but the money is gone.
 - A bar cut off at 100%. Show how far over it goes.
 - Comparing a person by their goals. This page is for the work.
+- Arrows between goals that nobody ever checks against the figures
 
 ## Often used with it
 
-[Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Form and survey responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md), [Performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md), [Food, mood and health diaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md), [Project portfolios](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios.md), [Sales targets](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets.md)
+[Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Diagram editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Form and survey responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md), [Performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md), [Food, mood and health diaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md), [Project portfolios](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios.md), [Sales targets](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=goals-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.json

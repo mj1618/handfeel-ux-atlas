@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take a number stand, get served at your table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 220px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.okhead { display: flex; gap: 10px; } .okhead .ui-icon { color: var(--good); flex: none; margin-top: 6px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.both { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: var(--sp-10) var(--sp-12); align-items: start; } .both > * { min-width: 0; }
+.who { display: none; } .ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: var(--sp-6) var(--sp-8); align-items: center; }
+.stand { display: block; width: 100%; max-width: 300px; margin: 0 auto; } .stand .card { fill: var(--surface); stroke: var(--text); stroke-width: 2.5; } .stand .wire { fill: none; stroke: var(--text); stroke-width: 5; stroke-linecap: round; } .stand .top { fill: var(--surface-2); stroke: var(--line-press); } .stand text { font: 700 82px var(--font-ui); fill: var(--text); text-anchor: middle; font-variant-numeric: tabular-nums; } .stand .none { fill: var(--text-muted); font-weight: 400; }
+.pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); } .pad button { height: 64px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-24); font-weight: var(--fw-medium); cursor: pointer; display: grid; place-items: center; } .pad button:hover { background: var(--wash-1); } .pad button:active { background: var(--wash-3); } .pad .word { font-size: var(--fs-14); }
+.err { min-height: 44px; display: grid; gap: var(--sp-2); align-content: start; } .go { display: grid; gap: var(--sp-2); }
+.seen { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); padding: var(--sp-5); display: grid; gap: var(--sp-3); }
+.run { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); } .run li { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 2px var(--sp-3); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-3); } .run .n { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .run .making .n { color: var(--text-muted); font-weight: var(--fw-regular); } .run .togo { font-size: var(--fs-16); } .run .acts { grid-column: 2; padding-top: var(--sp-2); } .run .mine { border-color: var(--accent); }
+.wait { display: grid; gap: var(--sp-5); justify-items: center; text-align: center; padding: var(--sp-4) 0; } .wait .ui-steps { justify-self: stretch; justify-content: center; }
+@media (max-width: 1000px) { .both { grid-template-columns: minmax(0, 1fr); } .who { display: flex; justify-self: start; } .both > .is-away { display: none; } }
+@media (max-width: 640px) { .ask { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .ask .stand { max-width: 172px; } .pad button { height: 56px; } .err { min-height: 0; } .wait .stand { max-width: 220px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="ui-segment who" role="group" aria-label="Whose screen" id="who"><button type="button" aria-pressed="true" data-value="guest">Guest</button><button type="button" aria-pressed="false" data-value="staff">Staff</button></span>
+  <div class="both"><section class="ui-stack ui-stack--lg" id="guest" aria-label="The guest’s screen at the counter"></section>
+  <aside class="seen is-away" id="staff" aria-labelledby="sh"><div><h2 class="h2" id="sh">Bring to the tables</h2><p class="quiet">What the staff see</p></div><ul class="run" id="run"></ul></aside></div>
+</main>
+<script>
+/* ---- the same people and data in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state, money = ui.money;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`, sum = (a, f) => a.reduce((t, x) => t + f(x), 0), cents = (n) => Math.round(n * 100) / 100;
+/* Harrow Street: a homeware shop with a cafe. The till, the tables and the counter belong to the same place. */
+const SHOP = 'Harrow Street', TABLE = 12;
+/* Draw again without losing the keyboard's place: pressable things carry data-k. */
+function paint(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) (el.querySelector(`[data-k="${CSS.escape(k)}"]:not(:disabled)`) || el.querySelector(`[data-k="${CSS.escape(k)}"]`)?.parentElement.querySelector('button:not(:disabled)'))?.focus({ preventScroll: true });
+}
+/* ---- this option ---- */
+/* Stands go from 1 to 60. A number is taken from the moment it is typed until the food is on the table and the stand is back. */
+const MAX = 60, ORDER = { no: 214, sum: 31, items: 'Mushrooms on toast, 2 flat whites' };
+let typed = S === 'nothing-typed' ? '' : S === 'number-in-use' ? '14' : S === 'no-such-stand' ? '72' : '27', err = '', me = null, away = false, uid = 9, timer;
+let Q = [{ id: 1, n: 14, items: 'Eggs on sourdough, pot of tea', s: 'ready', m: 4 }, { id: 2, n: 8, items: '2 buttermilk pancakes, hot chocolate', s: 'ready', m: 1 }, { id: 3, n: 41, items: 'Toasted granola', s: 'making', m: 6 }, { id: 4, n: 33, items: '4 flat whites, 2 orange juices', s: 'making', m: 2 }];
+const stand = (t) => `<svg class="stand" viewBox="0 0 260 250" role="img" aria-label="${t ? 'Number stand ' + t : 'A number stand, no number typed yet'}"><path class="top" d="M10 214h240l-18 26H28z"/><path class="wire" d="M130 142v70M96 214h68"/><rect class="card" x="50" y="14" width="160" height="128" rx="12"/><text x="130" y="107" class="${t ? '' : 'none'}">${t || '–'}</text></svg>`;
+const holder = (n) => Q.find((q) => q.n === n);
+function guest() {
+  if (!me) return paint($('guest'), `<header><h1 class="h1" id="gh" tabindex="-1">Take a number stand and type its number</h1><p class="p ui-muted">Your order is paid, ${money(ORDER.sum)}. Sit where you like. We look for your number.</p></header>
+    <div class="ask">${stand(typed)}<div class="pad" role="group" aria-label="Number on your stand">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `<button type="button" data-d="${d}" data-k="d${d}">${d}</button>`).join('')}<button type="button" class="word" data-d="clear" data-k="dc">Clear</button><button type="button" data-d="0" data-k="d0">0</button><button type="button" data-d="back" data-k="db" aria-label="Take the last digit off">${icon('arrow-left')}</button></div></div>
+    <div class="err" role="alert">${err === 'used' ? `<p class="ui-error">${icon('alert', 'sm')}<span>${typed} is already on a table. Look at your stand again.</span></p><button class="ui-btn" type="button" data-add data-k="add" style="justify-self:start">It is my stand, add this order</button>` : err ? `<p class="ui-error">${icon('alert', 'sm')}<span>${err}</span></p>` : ''}</div>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" data-go data-k="go">${typed ? `Bring it to number ${typed}` : 'Bring it to my number'}</button><button class="ui-btn ui-btn--ghost ui-btn--xl ui-btn--block" type="button" data-away data-k="away">I am taking it with me</button></div>`);
+  const n = me.n, st = me.s, step = (i, t) => { const at = { making: 0, ready: 1, lost: 1, done: 2 }[st]; return `<li ${i < at || st === 'done' ? 'class="is-done"' : i === at ? 'aria-current="step"' : ''}>${t}</li>`; };
+  const [h, p] = away ? { making: ['We call order 214 at the counter', 'It takes about 8 minutes. You need no number stand.'], ready: ['Order 214 is ready', 'Fetch it at the counter.'], done: ['Enjoy your meal', 'See you next time.'] }[st] : { making: [`Put number ${n} on your table`, 'Turn it so that it can be seen from the counter. It takes about 8 minutes.'], ready: ['Your order is coming', `Somebody with a tray is looking for number ${n}.`], lost: ['We could not find you', `Hold up number ${n}, or come to the counter. Your order is kept warm.`], done: ['Enjoy your meal', 'We took the number stand back with us.'] }[st];
+  paint($('guest'), `<div class="wait"><header><h1 class="h1" id="gh" tabindex="-1">${h}</h1><p class="p ui-muted">${p}</p></header>${away || st === 'done' ? '' : stand(n)}${away ? '' : `<ol class="ui-steps" aria-label="Your order">${step(0, 'In the kitchen')}${step(1, 'On its way')}${step(2, 'At your table')}</ol>`}<p class="quiet">Order ${ORDER.no}: ${ORDER.items.toLowerCase()}</p>${st === 'making' ? `<button class="ui-btn ui-btn--lg" type="button" data-change data-k="ch">${away ? 'I am staying after all' : 'Wrong number? Change it'}</button>` : ''}${st === 'done' ? '<button class="ui-btn ui-btn--lg" type="button" data-again data-k="ag">Next guest</button>' : ''}</div>`);
+}
+const rank = { lost: 0, ready: 1, making: 2 };
+function staff() {
+  const L = [...Q].filter((q) => q.s !== 'done').sort((a, b) => rank[a.s] - rank[b.s] || b.m - a.m);
+  paint($('run'), L.map((q) => { const ago = q.m ? `${q.m} min` : 'just now', out = q.s !== 'making'; return `<li class="${q.s} ${q === me ? 'mine' : ''}"><span class="n ${q.n ? '' : 'togo'}">${q.n || 'To go'}</span><span class="ui-two ui-two--wrap"><b>${q.s === 'making' ? `In the kitchen, ${ago}` : q.s === 'lost' ? 'Not found, on the screen' : `Ready, ${ago}`}</b><small>${q.items}</small></span>${out ? `<span class="acts"><button class="ui-btn" type="button" data-brought="${q.id}" data-k="b${q.id}" aria-label="Number ${q.n} brought">Brought</button>${q.s === 'ready' && q.n ? `<button class="ui-btn ui-btn--ghost" type="button" data-lost="${q.id}" data-k="l${q.id}" aria-label="Number ${q.n} not found">Not found</button>` : ''}</span>` : ''}</li>`; }).join('') || '<li style="display:block" class="ui-muted">Nothing to bring. New numbers turn up here by themselves.</li>');
+}
+const draw = () => { guest(); staff(); };
+const cook = () => { clearTimeout(timer); timer = setTimeout(() => { if (me && me.s === 'making') { me.s = 'ready'; me.m = 0; draw(); ui.say(me.n ? `Your order is coming to number ${me.n}` : 'Order 214 is ready at the counter'); } }, 9000); };
+function use(force) {
+  const n = +typed; err = !typed ? 'Type the number that is printed on your stand.' : n < 1 || n > MAX ? `There is no stand ${typed}. They go from 1 to ${MAX}.` : !force && holder(n) ? 'used' : '';
+  if (err) return draw();
+  me = { id: ++uid, n, items: ORDER.items, s: 'making', m: 0 }; away = false; Q.push(me); draw(); $('gh').focus(); ui.settle($('guest')); cook();
+}
+const digit = (d) => { err = ''; typed = d === 'clear' ? '' : d === 'back' ? typed.slice(0, -1) : typed.length > 1 ? typed : (typed + d).replace(/^0/, ''); guest(); ui.say(typed || 'Empty'); };
+$('guest').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.d) return digit(d.d);
+  if ('go' in d) use(); if ('add' in d) use(true);
+  if ('away' in d) { me = { id: ++uid, n: 0, items: ORDER.items, s: 'making', m: 0 }; away = true; Q.push(me); draw(); $('gh').focus(); ui.settle($('guest')); cook(); }
+  if ('change' in d) { clearTimeout(timer); Q = Q.filter((q) => q !== me); me = null; away = false; typed = ''; draw(); $('gh').focus(); ui.settle($('guest')); }
+  if ('again' in d) { me = null; away = false; typed = ''; draw(); $('gh').focus(); } };
+$('run').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const q = Q.find((x) => x.id === +(b.dataset.brought || b.dataset.lost)), was = q.s;
+  if (b.dataset.lost) { q.s = 'lost'; draw(); return ui.toast(`Number ${q.n} is on the screen at the counter`, { action: 'Undo', onAction() { q.s = was; draw(); } }); }
+  const i = Q.indexOf(q); q.s = 'done'; Q.splice(i, 1); draw(); ui.settle($('run')); ui.toast(q.n ? `Number ${q.n} brought. Take the stand back with you` : 'Order 214 handed over', { action: 'Undo', onAction() { q.s = was; Q.splice(i, 0, q); draw(); } }); };
+addEventListener('keydown', (e) => { if (me || e.ctrlKey || e.metaKey || e.altKey) return; if (/^\d$/.test(e.key)) digit(e.key); else if (e.key === 'Backspace') digit('back'); else if (e.key === 'Enter' && (document.activeElement === document.body || document.activeElement.id === 'gh')) use(); });
+$('who').addEventListener('ui:change', (e) => { const g = e.detail.value === 'guest'; $('guest').classList.toggle('is-away', !g); $('staff').classList.toggle('is-away', g); });
+if (S === 'number-in-use' || S === 'no-such-stand') use(); else if (['on-the-table', 'coming', 'not-found'].includes(S)) { use(); clearTimeout(timer); me.s = { 'on-the-table': 'making', coming: 'ready', 'not-found': 'lost' }[S]; draw(); document.activeElement.blur(); } else draw();
+</script>
+</body>
+</html>

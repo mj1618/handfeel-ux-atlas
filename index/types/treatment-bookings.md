@@ -4,7 +4,7 @@
 Book a visit with several treatments or people, and use visits you have already paid for.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: multi-service booking, combine treatments, combo services, parallel booking, back-to-back appointments, salon booking, spa booking, couples booking, couples massage, group booking, bridal party booking, book together, visit pack, package of sessions, ten visits, punch card, prepaid visits, packages and series, membership with credits, monthly facial, rollover credits, redeem a session, course of treatments, consultation form, patch test, patch test record, skin test, allergy test before colour, health questionnaire before treatment, client consultation, intake form for a salon.
+10 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: multi-service booking, combine treatments, combo services, parallel booking, back-to-back appointments, salon booking, spa booking, couples booking, couples massage, group booking, bridal party booking, book together, visit pack, package of sessions, ten visits, punch card, prepaid visits, packages and series, membership with credits, monthly facial, rollover credits, redeem a session, course of treatments, consultation form, patch test, patch test record, skin test, allergy test before colour, health questionnaire before treatment, client consultation, intake form for a salon, wellness plan, pet health plan, pet membership, yearly care plan, care plan with included services, plan usage, services left, treatment plan.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If clients pay each month and get a visit for it: **Monthly membership with credits** (`monthly-membership-credits`). Each month is a box, so people see which visit ends first and what comes next.
 - If a pack only works when the visits are regular: **Book a series of visits at once** (`book-the-whole-series`). All dates are made in a minute, and only the ones that clash need a thought.
 - If a treatment can harm somebody, such as hair colour, lash tint or a peel: **Health questions and patch test before a treatment** (`health-questions-and-patch-test`). The answers decide if the visit can happen, and the skin test is booked with it, early enough.
+- If clients pay for a year of different services, such as a health plan for a pet: **Yearly plan: used and left** (`yearly-plan-used-and-left`). Each service has its own count, so nothing is forgotten before the year ends.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Health questions and patch test before a treatment | The treatment and its skin test | Four yes or no answers | One person | To pay after | Answers given without thinking |
 | Treatments at once or in a row | Same services, three ways | How they fit together | One person | To pay after | Two people at once feels rushed |
 | Book for two | One visit, two people | Each person’s treatment | Two | One sum, split later | Few times with two free |
+| Yearly plan: used and left | The next service of the plan | Nothing, it is a balance | One person or animal | Paid monthly, extras cost more | Services left when it ends |
 | Monthly membership with credits | A visit from a month | Nothing, it is a balance | One person | Paid each month | Rules of saving are unclear |
 | Group booking with a ready-by time | A start for each person | When all are ready | 3 to about 12 | One sum for the group | One late person delays all |
 
@@ -70,12 +72,17 @@ The same treatments drawn in three ways: at the same time, in the waiting time, 
 Two columns, you and a second person. Each picks a treatment, and only times for both are shown. Best for: Couples, friends, or a parent and child who want to be treated together. Avoid when: More than two people, or people who do not mind different times.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings/book-for-two.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/previews/book-for-two.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/previews/book-for-two-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/book-for-two.html)
 
-### 8. Monthly membership with credits (`monthly-membership-credits`)
+### 8. Yearly plan: used and left (`yearly-plan-used-and-left`)
+
+Each service of the year with its own count: used, booked, left, and when the next one is due. Best for: Vets, dentists, skin clinics and salons that sell a year of different services for a monthly price. Avoid when: All visits are the same. A pack with one number is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings/yearly-plan-used-and-left.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/previews/yearly-plan-used-and-left.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/previews/yearly-plan-used-and-left-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/yearly-plan-used-and-left.html)
+
+### 9. Monthly membership with credits (`monthly-membership-credits`)
 
 A box for each month: used, still yours until a date, or coming. Skip a month with one press. Best for: Memberships such as one facial, wash or class a month, where unused ones wait for a while. Avoid when: Unlimited visits, or credits that are money. Then show a plain balance.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings/monthly-membership-credits.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/previews/monthly-membership-credits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/previews/monthly-membership-credits-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/monthly-membership-credits.html)
 
-### 9. Group booking with a ready-by time (`group-ready-by-a-time`)
+### 10. Group booking with a ready-by time (`group-ready-by-a-time`)
 
 Say when everybody has to be ready. Each person gets their own start, counted back from that. Best for: Wedding parties, school balls, photo days and teams before an event. Avoid when: Everybody should begin at the same time. Then book places in a class or a room.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings/group-ready-by-a-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/previews/group-ready-by-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/previews/group-ready-by-a-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/treatment-bookings/group-ready-by-a-time.html)
@@ -97,6 +104,7 @@ Say when everybody has to be ready. Each person gets their own start, counted ba
 - A health form by email after the booking. Half of the clients come without an answer or a test.
 - Asking everything again at every visit. Show the old answers and ask what has changed.
 - “Patch test required” without a time to book it.
+- A yearly plan that shows one total. Eight left can mean six nail trims and no health check, so count each service.
 
 ## Often used with it
 

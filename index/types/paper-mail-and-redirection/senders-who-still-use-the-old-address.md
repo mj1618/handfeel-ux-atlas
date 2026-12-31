@@ -72,5 +72,5 @@ Same list; the message opens as a sheet from below.
 
 ## Also consider
 
-- [Changing, joining and moving accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md): Make two accounts one, change what kind an account is, or take it along to another number or place.
+- [Changing, joining and moving accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md): Make two accounts one, change what kind an account is, or take it along to another number, device, network or place.
 - [Mail redirection form](https://mj1618.github.io/handfeel-ux-atlas/index/types/paper-mail-and-redirection/redirect-mail-to-a-new-address.md): Old address, new address, names and dates; an envelope shows what will happen.

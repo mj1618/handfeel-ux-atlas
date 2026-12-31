@@ -4,7 +4,7 @@
 Look after phones and computers that are somewhere else: help, lock, set up or wipe them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: MDM, mobile device management, endpoint management, remote wipe, remote lock, restart from afar, remote desktop, screen control, support session, remote control bar, company app store, self-service software, apps and features, uninstall, kiosk mode, assigned access, guided access, screen pinning, factory reset, erase device, reset and recovery, remote desktop view, remote access to my computer, VNC in the browser, RDP web client, trackpad mode, transfer device ownership, release a device from my account, claim a device, second-hand device still registered, SIM management, SIM and plan manager, phone lines, eSIM, mobile fleet, line list.
+12 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: MDM, mobile device management, endpoint management, remote wipe, remote lock, restart from afar, remote desktop, screen control, support session, remote control bar, company app store, self-service software, apps and features, uninstall, kiosk mode, assigned access, guided access, screen pinning, factory reset, erase device, reset and recovery, remote desktop view, remote access to my computer, VNC in the browser, RDP web client, trackpad mode, transfer device ownership, release a device from my account, claim a device, second-hand device still registered, SIM management, SIM and plan manager, phone lines, eSIM, mobile fleet, line list, run script, remote script, bulk script, script library, remote command, PowerShell on many computers, RMM, patch management, patch compliance, patch status, updates status, missing updates, update rings, software updates by device.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you want to work on your own computer that stands somewhere else: **Remote desktop in the browser** (`your-other-computer-in-the-page`). Its screen fills the page, with special keys, two finger modes and a way through a slow line.
 - If you pay for the phone numbers and data of staff: **Phone numbers and SIM cards of staff** (`numbers-and-sim-cards`). Unused lines come first with what they cost, and the SIM or plan changes in the row.
 - If a device is sold or given away, or the new owner is locked out: **Transfer device ownership** (`hand-to-the-next-owner`). Either side can start, and no answer by the date releases it.
+- If the same small repair or question goes to many computers, and no ready button does it: **Run a script on many computers** (`one-script-on-many-computers`). It has to work on one computer first, and each answer can be read by itself.
+- If somebody asks which devices are missing a security update: **Missing updates by device (patch compliance)** (`which-devices-lack-updates`). It starts from the updates, by risk and days late, and tries each on a small group.
 
 ## Compare
 
@@ -34,6 +36,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Remote desktop in the browser | You, away from your desk | Your own far computer | Yes, disconnect any time | Says so, or wakes it |
 | Phone numbers and SIM cards of staff | Whoever pays the phone bill | Numbers, not devices | All but ending a number | Does not matter |
 | Transfer device ownership | Old and new owner | Devices that change hands | Until the other side takes it | Released all the same |
+| Run a script on many computers | IT, with some practice | Up to all computers | Only if the script can | Waits, for 7 days |
+| Missing updates by device (patch compliance) | IT | Every device, by update | No, updates stay | Counted as not known after a week |
 
 ## Options
 
@@ -87,6 +91,16 @@ Every number with its person, plan, data and SIM in a row. Unused ones stand on 
 The old owner releases a device, or the new one asks for it. No answer by the date frees it. Best for: Anything tied to an account that is sold on: laptops, phones, cameras, card readers, bikes, cars. Avoid when: The device stays in the company and only changes desks: reset it and give it a new name.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/hand-to-the-next-owner.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/remote-device-management/previews/hand-to-the-next-owner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/remote-device-management/previews/hand-to-the-next-owner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/remote-device-management/hand-to-the-next-owner.html)
 
+### 11. Run a script on many computers (`one-script-on-many-computers`)
+
+Pick or write a script, try it on one computer, run it on the rest and read what each answered. Best for: IT with ten or more computers: check free space, clean up, restart a service, ask for a version. Avoid when: A ready action does it, such as restart or lock, or nobody can read a script.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/one-script-on-many-computers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/remote-device-management/previews/one-script-on-many-computers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/remote-device-management/previews/one-script-on-many-computers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/remote-device-management/one-script-on-many-computers.html)
+
+### 12. Missing updates by device (patch compliance) (`which-devices-lack-updates`)
+
+Every update with the devices that lack it, by risk or days late. A small group gets it first. Best for: Companies with ten or more devices, and anyone who has to show that security updates are in. Avoid when: Devices update themselves and nobody has to prove it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/which-devices-lack-updates.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/remote-device-management/previews/which-devices-lack-updates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/remote-device-management/previews/which-devices-lack-updates-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/remote-device-management/which-devices-lack-updates.html)
+
 ## Pitfalls
 
 - Saying "Locked" when the command was only sent: say "waits until it is online"
@@ -99,9 +113,13 @@ The old owner releases a device, or the new one asks for it. No answer by the da
 - Turning many devices off at once in the middle of opening hours
 - An erased device that still belongs to the old account: the buyer cannot set it up. Release it in the same step
 - A remote desktop on a phone that only offers touch: small buttons of a computer cannot be hit with a finger
+- A script that goes to every computer at the first press. Make it work on one first.
+- “Failed” without the words the computer answered.
+- Counting a device that has been silent for weeks as up to date. Say that it is not known.
+- One share of “98 percent patched” that hides the one critical update.
 
 ## Often used with it
 
-[Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Company devices and access rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules.md), [Let a helper into your account or screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-access.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Storage, backups and deletion](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md), [Wi-Fi, VPN and mobile plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn.md), [Asset registers](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md), [Offboarding](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding.md), [Check a slow or faulty device](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-check-ups.md), [Devices on a network](https://mj1618.github.io/handfeel-ux-atlas/index/types/devices-on-a-network.md)
+[Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Company devices and access rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules.md), [Let a helper into your account, screen or camera](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-access.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Storage, backups and deletion](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md), [Wi-Fi, VPN and mobile plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn.md), [Asset registers](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md), [Offboarding](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding.md), [Check a slow or faulty device](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-check-ups.md), [Devices on a network](https://mj1618.github.io/handfeel-ux-atlas/index/types/devices-on-a-network.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=remote-device-management. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management.json

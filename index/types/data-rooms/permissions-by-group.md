@@ -3,7 +3,7 @@
 
 Folders down, groups across; each cell is Hidden, Read only, Print or Download.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-rooms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-rooms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Rooms with two or more outside groups, and stages where a group gets more over time.

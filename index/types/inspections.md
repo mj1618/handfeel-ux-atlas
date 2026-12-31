@@ -4,7 +4,7 @@
 Go through the same checks on the spot, record what is wrong with proof, and get it put right.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: inspection checklist, safety inspection, audit form, site inspection, pass fail checklist, digital checklist, room by room inspection, property inspection, vehicle check, DVIR, corrective action, CAPA, non-conformance, inspection report, inspection schedule, rounds, walkthrough, punch list, snag list, checklist template, process template, repeat procedure, recurring checklist, standard operating procedure, SOP checklist, reusable checklist, move-in checklist, onboarding checklist template, photo report, photo documentation, progress photos, site photo log, before and after photos, snag list on a plan, punch list on a plan, defects on drawing, plan markup, pins on a floor plan, permit inspection, inspection request, schedule a building inspection, council inspection.
+12 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: inspection checklist, safety inspection, audit form, site inspection, pass fail checklist, digital checklist, room by room inspection, property inspection, vehicle check, DVIR, corrective action, CAPA, non-conformance, inspection report, inspection schedule, rounds, walkthrough, punch list, snag list, checklist template, process template, repeat procedure, recurring checklist, standard operating procedure, SOP checklist, reusable checklist, move-in checklist, onboarding checklist template, photo report, photo documentation, progress photos, site photo log, before and after photos, snag list on a plan, punch list on a plan, defects on drawing, plan markup, pins on a floor plan, permit inspection, inspection request, schedule a building inspection, council inspection, hold point, hold point sign-off, hold point release, witness point, inspection and test plan, ITP, stop and check, quality gate, permit to proceed.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If rounds are long and nearly everything is fine every time: **Problems only, confirmed by area** (`problems-only`). People write only what is wrong, but still confirm each area.
 - If there is no list of checks, only things to show: **Photo report from site** (`photo-report`). People photograph while they walk and sort and write afterwards.
 - If somebody from an office has to come and look: **Book an official inspection** (`book-an-official-inspection`). It says which check is next, what must be ready and which days are free.
+- If work gets covered up or cannot be undone, and somebody must see it first: **Hold point: work stops until signed** (`work-stops-until-signed`). The next step is locked until the named person has signed, and everybody sees who waits.
 
 ## Compare
 
@@ -35,6 +36,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Inspection schedule with done, due and missed | Does not apply | Shows missed inspections | By place and week | Poor: for a desk | The manager | Medium: rules for late |
 | Room by room, compared with last time | About 14 with copying | No | By room, any order | Fair | The inspector | High: plan, history |
 | Problems only, confirmed by area | 7 | Yes, within an area | By area, any order | Good | Drivers, cleaners, guards | Medium |
+| Hold point: work stops until signed | One stop, four ticks | No, signing asks for it | Fixed, step by step | Good | Crew and who signs | Medium |
 | Book an official inspection | Does not apply | No, all ticks are needed | Set by the permit | Fair | Builder or owner | High: rules, free days |
 
 ## Options
@@ -89,7 +91,12 @@ Pick a room on the plan; each check shows last time's answer and photo beside to
 Everything counts as fine until you report a problem; then confirm each area with one press. Best for: Daily rounds, vehicle checks and cleaning, where 19 of 20 things are fine every day. Avoid when: The law asks for an answer to each check, or people are new.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/problems-only.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/problems-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/problems-only-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/problems-only.html)
 
-### 11. Book an official inspection (`book-an-official-inspection`)
+### 11. Hold point: work stops until signed (`work-stops-until-signed`)
+
+The next step stays locked until a named person has looked and signed on the spot. Best for: Work that gets covered up or cannot be undone: cables in walls, steel before concrete, lifting. Avoid when: A mistake can still be seen and put right later. Then a normal check is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/work-stops-until-signed.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/work-stops-until-signed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/work-stops-until-signed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/work-stops-until-signed.html)
+
+### 12. Book an official inspection (`book-an-official-inspection`)
 
 Start from the permit, see which check comes next and what must be ready, pick a day, read the result there. Best for: Builders and owners who wait for a council, a fire service or a grid company, and the portals of these. Avoid when: You inspect yourself: then you need the checklist and the schedule.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/book-an-official-inspection.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/book-an-official-inspection.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/book-an-official-inspection-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/book-an-official-inspection.html)
@@ -111,6 +118,7 @@ Start from the permit, see which check comes next and what must be ready, pick a
 - Changing a template and saying nothing about the copies that are running. Ask, and never touch ticked steps
 - Asking for a note and an area before the next photo can be taken. Take first, sort later
 - Booking an inspector before asking whether the work is ready. The visit is wasted and the next free day is weeks away.
+- A stop that one person can release and nobody stands in for. The site waits, or works around it
 
 ## Often used with it
 

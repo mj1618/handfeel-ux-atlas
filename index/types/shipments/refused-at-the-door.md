@@ -3,7 +3,7 @@
 
 Count what the customer takes at the door; the rest gets a reason, a photo and a credit.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Own drivers and deliveries that are checked at the door: furniture, food, building supplies, wholesale.

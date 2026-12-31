@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missing updates by device</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pg { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) clamp(16px, 4vw, 40px) var(--sp-16); display: grid; gap: var(--sp-6); align-content: start; } .pg > * { min-width: 0; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; } h2, h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } p { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+.share { display: grid; gap: 10px; } .share .ui-legend { margin: 0; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; } .bar > div { display: flex; align-items: center; gap: 10px; } .bar .lab { color: var(--text-muted); font-size: var(--fs-13); }
+.ui-table .ui-link { text-align: left; min-height: 24px; font-weight: var(--fw-medium); } .lack { display: grid; gap: 4px; min-width: 130px; } .lack i { display: block; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; } .lack i::after { content: ""; display: block; height: 100%; width: var(--v); background: var(--text-muted); border-radius: 3px; }
+td[data-m="status"] > span, td[data-m="meta-end"] { white-space: nowrap; } .late { font-weight: var(--fw-strong); } tr td { vertical-align: middle; }
+.part { display: grid; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line-press); } .part ul { list-style: none; margin: 0; padding: 0; } .part li { display: flex; gap: 12px; align-items: center; justify-content: space-between; min-height: 52px; padding: 6px 0; border-bottom: 1px solid var(--line); } .part li:last-child { border: 0; } .part li > :last-child { flex: none; } .st { display: flex; gap: 6px; align-items: center; color: var(--text-muted); font-size: var(--fs-13); } .st.is-bad { color: var(--bad); }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } .bar > div { flex: 1 1 100%; } .bar .lab { min-width: 48px; } .btns .ui-btn { flex: 1 1 100%; } .lack i { display: none; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <header><h1 id="h" tabindex="-1"></h1></header>
+  <div class="share"><div class="ui-shares" id="share" role="img"></div><ul class="ui-legend" id="leg"></ul></div>
+  <div class="bar" id="bar"><div><span class="lab" id="l1">Show</span><span class="ui-segment" role="group" aria-labelledby="l1" id="by"><button data-value="updates" aria-pressed="true">By update</button><button data-value="devices" aria-pressed="false">By device</button></span></div><div><span class="lab" id="l2">First</span><span class="ui-segment" role="group" aria-labelledby="l2" id="sort"><button data-value="risk" aria-pressed="true">Highest risk</button><button data-value="late" aria-pressed="false">Longest late</button></span></div></div>
+  <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow"><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3>Every device has every update</h3><p>New updates turn up here on the day they come out.</p></div>
+  <p class="ui-small ui-muted" id="rule">Late counts from your own limits: critical 3 days, important 14 days, normal 30 days after an update came out.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="one-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--lg" id="one-b"></div></dialog>
+<script>
+{
+  const $ = (id) => document.getElementById(id), I = ui.icon, esc = ui.escape, n = (c, a = 'device') => `${c} ${a}${c === 1 ? '' : 's'}`, ICON = { TB: 'tablet', LT: 'laptop', PH: 'mobile' };
+  let jobs = []; const later = (ms, f) => jobs.push(setTimeout(f, ms));
+  const D = [['TB-001', 'Shop floor', 'Fitzroy'], ['TB-002', 'Front counter', 'Fitzroy'], ['TB-003', 'Shop floor', 'Brunswick'], ['TB-004', 'Front counter', 'Brunswick'], ['TB-005', 'Shop floor', 'Geelong'], ['TB-006', 'Front counter', 'Geelong', 12], ['TB-007', 'Packing bench', 'Warehouse'], ['TB-008', 'Goods in', 'Warehouse'], ['LT-014', 'Priya Raman', 'Fitzroy'], ['LT-022', 'Daniel Osei', 'Warehouse'], ['LT-009', 'Wilhelmina van der Straaten-Okonkwo', 'Fitzroy', 1], ['PH-031', 'Omar Haddad', 'Geelong'], ['PH-018', 'Tom Baker', 'Brunswick'], ['PH-040', 'Lena Vogel', 'Fitzroy']].map(([id, who, place, off = 0]) => ({ id, who, place, off })), dev = (id) => D.find((d) => d.id === id);
+  const LIMIT = [3, 14, 30], RISK = ['Critical', 'Important', 'Normal'];
+  const U = [
+    ['sys', 'Laptop system, December', 0, 13, 'Closes a hole that is already used in attacks', '20 minutes, one restart', 3, 'LT-014 LT-022 LT-009'],
+    ['web', 'Web browser 131', 0, 4, 'Closes a hole that opens with a bad link', '1 minute, no restart', 11, 'LT-014 TB-003 TB-005 LT-022 LT-009 TB-006 TB-007'],
+    ['pay', 'Card payment app 4.6', 1, 27, 'Needed for new cards from January', '2 minutes, no restart', 8, 'TB-004 TB-006 TB-008'],
+    ['tab', 'Tablet system 18.2', 1, 18, 'Mends 14 faults, some about safety', '25 minutes, one restart', 8, 'TB-003 TB-005 TB-007 TB-004 TB-006 TB-008'],
+    ['pho', 'Phone system 18.2', 1, 7, 'Mends 14 faults, some about safety', '25 minutes, one restart', 3, 'PH-031 PH-018'],
+    ['pdf', 'PDF reader 24.5', 2, 40, 'Opens large files faster', '1 minute, no restart', 3, 'LT-022'],
+    ['off', 'Office apps, December', 2, 8, 'New buttons and small repairs', '10 minutes, no restart', 3, 'LT-014 LT-022 LT-009']].map(([id, t, r, out, why, time, of, l]) => ({ id, t, r, out, why, time, of, all: l.split(' ') }));
+  let st, by, sort, open, failing;
+  const has = (u, id) => st[u.id]?.[id] === 'ok', lack = (u) => u.all.filter((id) => !has(u, id)), late = (u) => u.out - LIMIT[u.r], days = (u) => late(u) > 0 ? `<span class="${u.r ? '' : 'late'}">${n(late(u), 'day')} late</span>` : `<span class="ui-muted">${n(-late(u), 'day')} left</span>`;
+  const small = (u) => u.all.length < 3 ? [] : u.all.slice(0, u.all.length > 4 ? 3 : 1), rest = (u) => u.all.filter((id) => !small(u).includes(id));
+  const cmp = (a, b) => sort === 'risk' ? a.r - b.r || late(b) - late(a) : late(b) - late(a);
+  const next = (u) => { const m = st[u.id] || {}, v = Object.values(m), c = (k) => v.filter((x) => x === k).length; if (!v.length) return '<span class="ui-status">Not sent</span>'; if (c('bad')) return `<span class="ui-status ui-status--part ui-status--bad">${c('bad')} failed</span>`; if (c('plan')) return '<span class="ui-status ui-status--part">Tomorrow, 7 pm</span>'; if (c('go')) return '<span class="ui-status ui-status--part">Installing</span>'; const sm = small(u); if (rest(u).every((id) => !m[id]) && sm.length) return `<span class="ui-status ui-status--part">Small group has it</span>`; return '<span class="ui-status ui-status--part">Waits, offline</span>'; };
+  function draw() {
+    const l = U.filter((u) => lack(u).length).sort(cmp), silent = D.filter((d) => d.off > 7), miss = D.filter((d) => d.off <= 7 && l.some((u) => lack(u).includes(d.id))), ok = l.length ? D.length - silent.length - miss.length : D.length, si = l.length ? silent.length : 0;
+    $('h').textContent = l.length ? `${miss.length} of ${D.length} devices lack an update` : 'Updates'; const s = [['Up to date', ok, 0], ['Lack an update', miss.length, 1], ['Not heard from for a week, so not known', si, 0]].filter((x) => x[1]);
+    $('share').innerHTML = s.map(([, c], i) => `<span class="${['ui-s1', 'ui-s2', 'ui-s0'][s.length === 1 ? 0 : i]}" style="--v:${c / D.length * 100}"></span>`).join(''); $('share').setAttribute('aria-label', s.map(([t, c]) => `${t}: ${c}`).join(', ')); $('leg').innerHTML = s.map(([t, c], i) => `<li class="${['ui-s1', 'ui-s2', 'ui-s0'][i]}">${t} <b>${c}</b></li>`).join('');
+    ['wrap', 'bar', 'rule'].forEach((x) => { $(x).hidden = !l.length; }); $('none').hidden = !!l.length;
+    if (by === 'updates') { $('head').innerHTML = '<tr><th>Update</th><th>Risk</th><th>Devices that lack it</th><th>Against your limit</th><th>Where it stands</th></tr>';
+      $('rows').innerHTML = l.map((u) => `<tr><td data-m="title"><span class="ui-two ui-two--wrap"><button class="ui-link" data-u="${u.id}">${u.t}</button><small>${u.why}</small></span></td><td data-m="end"><span class="ui-badge ${u.r ? '' : 'ui-badge--bad'}">${RISK[u.r]}</span></td><td data-m="meta"><span class="lack"><span>${lack(u).length} of ${u.of}</span><i style="--v:${lack(u).length / u.of * 100}%"></i></span></td><td data-m="meta-end">${days(u)}</td><td data-m="status">${next(u)}</td></tr>`).join(''); }
+    else { $('head').innerHTML = '<tr><th>Device</th><th>Highest risk</th><th>Updates it lacks</th><th>Longest late</th><th></th></tr>';
+      $('rows').innerHTML = D.map((d) => ({ d, m: l.filter((u) => lack(u).includes(d.id)) })).filter((x) => x.m.length).map((x) => ({ ...x, r: Math.min(...x.m.map((u) => u.r)), w: x.m.reduce((a, b) => late(b) > late(a) ? b : a) })).sort((a, b) => sort === 'risk' ? a.r - b.r || late(b.w) - late(a.w) : late(b.w) - late(a.w)).map(({ d, m, r, w }) => { const go = m.every((u) => st[u.id]?.[d.id] === 'go'); return `<tr><td data-m="title"><span class="ui-row">${I(ICON[d.id.slice(0, 2)])}<span class="ui-two ui-two--wrap"><span>${esc(d.who)}</span><small>${d.id}, ${d.place}${d.off ? `. Last seen ${d.off === 1 ? 'yesterday' : d.off + ' days ago'}` : ''}</small></span></span></td><td data-m="end"><span class="ui-badge ${r ? '' : 'ui-badge--bad'}">${RISK[r]}</span></td><td data-m="meta">${m.map((u) => u.t).join('; ')}</td><td data-m="status">${days(w)}</td><td class="is-num" data-m="status-end"><button class="ui-btn ui-btn--sm" data-d="${d.id}" ${go ? 'disabled' : ''} aria-label="${go ? 'Sent' : `Send ${m.length}`} to ${d.id}">${go ? 'Sent' : `Send ${m.length === 1 ? 'it' : 'all ' + m.length}`}</button></td></tr>`; }).join(''); }
+  }
+  const STATE = { go: `<span class="st"><span class="ui-spinner ui-spinner--sm"></span>Installing</span>`, ok: `<span class="st">${I('check', 'sm')}Has it</span>`, wait: `<span class="st">${I('clock', 'sm')}When it is online</span>`, bad: `<span class="st is-bad">${I('alert', 'sm')}Not enough space</span>`, plan: `<span class="st">${I('clock', 'sm')}Tomorrow, 7 pm</span>` };
+  const list = (u, ids) => `<ul>${ids.map((id) => { const d = dev(id), s = st[u.id]?.[id]; return `<li><span class="ui-two ui-two--wrap"><span>${esc(d.who)}</span><small>${id}, ${d.place}</small></span>${STATE[s] || `<span class="st">${d.off ? 'Offline' : 'Lacks it'}</span>`}</li>`; }).join('')}</ul>`;
+  function drawer(focus) {
+    const u = U.find((x) => x.id === open), m = st[u.id] || {}, a = small(u), b = rest(u), sent = a.some((id) => m[id]), busy = a.some((id) => m[id] === 'go'), bad = a.filter((id) => m[id] === 'bad').length, done = sent && !busy && !bad, all = b.some((id) => m[id]);
+    $('one-t').textContent = u.t; $('one-b').innerHTML = `<div class="ui-stack ui-stack--sm"><p>${u.why}. Takes ${u.time}.</p><p class="ui-row ui-row--wrap"><span class="ui-badge ${u.r ? '' : 'ui-badge--bad'}">${RISK[u.r]}</span>${days(u)}</p></div>
+      ${a.length ? `<section class="part"><h3 id="p1" tabindex="-1">1. A small group first</h3><p class="ui-small ui-muted" role="status">${busy ? 'Installing now.' : bad ? `<b>${bad} of ${a.length} failed.</b> Look at it before the others get it.` : done ? `${a.length === 1 ? 'It has' : `All ${a.length} have`} it and ${a.length === 1 ? 'started' : 'they started'} again.` : 'If something breaks, it breaks here and not in every shop.'}</p>${list(u, a)}${sent && !bad ? '' : `<div class="btns"><button class="ui-btn ui-btn--primary" id="s1">${bad ? `Try ${n(bad)} again` : `Send to ${n(a.length)}`}</button></div>`}</section>` : ''}
+      <section class="part"><h3 id="p2" tabindex="-1">${a.length ? '2. Then the rest' : 'Devices'}</h3>${list(u, b)}${all ? '' : `<div class="btns"><button class="ui-btn ${done || !a.length ? 'ui-btn--primary' : ''}" id="s2" ${done || !a.length ? '' : 'disabled'}>Send to ${n(b.length)} now</button><button class="ui-btn" id="s3" ${done || !a.length ? '' : 'disabled'}>Tomorrow at 7 pm</button></div>${done || !a.length ? '' : '<p class="ui-small ui-muted">Opens when the small group has it.</p>'}`}</section>`;
+    if (focus) $(focus)?.focus({ preventScroll: true });
+  }
+  const again = () => { draw(); if ($('one').open) { const f = document.activeElement?.id; drawer(f); } };
+  function send(u, ids) { st[u.id] ||= {}; ids.forEach((id, i) => { st[u.id][id] = 'go'; later(900 + i * 500, () => { st[u.id][id] = dev(id).off ? 'wait' : failing === u.id + id ? 'bad' : 'ok'; again(); if (i === ids.length - 1) ui.say(`${u.t}: ${ids.filter((x) => st[u.id][x] === 'ok').length} of ${ids.length} have it`); }); }); again(); }
+  const show = (id, from) => { open = id; drawer(); ui.open('one', from); };
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const u = U.find((x) => x.id === open);
+    if (b.dataset.u) return show(b.dataset.u, b); if (b.id === 's1') { const bad = small(u).filter((id) => st[u.id]?.[id] === 'bad'); if (bad.length) failing = ''; send(u, bad.length ? bad : small(u)); $('p1').focus({ preventScroll: true }); }
+    if (b.id === 's2') { send(u, rest(u)); $('p2').focus({ preventScroll: true }); } if (b.id === 's3') { st[u.id] ||= {}; rest(u).forEach((id) => { st[u.id][id] = 'plan'; }); again(); $('p2').focus({ preventScroll: true }); ui.toast('Planned for tomorrow at 7 pm', { action: 'Undo', onAction() { rest(u).forEach((id) => { delete st[u.id][id]; }); again(); } }); }
+    if (b.dataset.d) { const d = b.dataset.d, i = [...document.querySelectorAll('[data-d]')].indexOf(b); U.filter((x) => lack(x).includes(d)).forEach((x) => send(x, [d])); ui.toast(`Sent to ${d}${dev(d).off ? '. It installs when it is online' : ''}`); const l = document.querySelectorAll('[data-d]:not([disabled])'); (l[Math.min(i, l.length - 1)] || $('h')).focus({ preventScroll: true }); } });
+  $('by').addEventListener('ui:change', (e) => { by = e.detail.value; draw(); }); $('sort').addEventListener('ui:change', (e) => { sort = e.detail.value; draw(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; jobs.forEach(clearTimeout); jobs = []; ui.toast.clear(); if ($('one').open) ui.close('one'); st = {}; failing = 'tabTB-007'; by = s === 'by-device' ? 'devices' : 'updates'; sort = s === 'longest-late' ? 'late' : 'risk'; [['by', by], ['sort', sort]].forEach(([k, v]) => $(k).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === v))));
+    if (s === 'small-group-has-it') st.web = { 'LT-014': 'ok', 'TB-003': 'ok', 'TB-005': 'ok' }; if (s === 'one-failed') st.tab = { 'TB-003': 'ok', 'TB-005': 'ok', 'TB-007': 'bad' }; if (s === 'all-up-to-date') U.forEach((u) => { st[u.id] = Object.fromEntries(u.all.map((id) => [id, 'ok'])); }); draw();
+    const w = { 'update-open': 'web', 'small-group-has-it': 'web', 'one-failed': 'tab' }[s]; if (w) { const f = () => setTimeout(() => show(w), 60); document.readyState === 'complete' ? f() : addEventListener('load', f, { once: true }); } });
+}
+</script>
+</body>
+</html>

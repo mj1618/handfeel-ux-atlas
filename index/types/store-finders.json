@@ -2,8 +2,8 @@
  "id": "store-finders",
  "name": "Store finders",
  "section": "storefront",
- "job": "Find a shop that sells it within reach, and keep one as your own shop.",
- "summary": "My store in the header, stock near you with a hold, where to buy, and filters by distance, circle or minutes.",
+ "job": "Find a place within reach that has or does what you need, and keep one as your own.",
+ "summary": "My store in the header, stock near you, where to buy, cash machines, filters by distance, circle or minutes.",
  "usefulness": 37,
  "aka": [
   "store locator",
@@ -25,14 +25,26 @@
   "near me",
   "location filter",
   "isochrone filter",
-  "drive time"
+  "drive time",
+  "ATM locator",
+  "ATM finder",
+  "cash machine finder",
+  "bank branch finder",
+  "branch locator",
+  "cashpoint near me",
+  "find a branch"
  ],
  "tags": [
   "shop",
   "map",
   "location",
   "filter",
-  "stock"
+  "stock",
+  "bank",
+  "cash",
+  "fees",
+  "opening hours",
+  "accessibility"
  ],
  "decide": [
   {
@@ -69,6 +81,11 @@
    "if": "Water, traffic or trains make near things far",
    "use": "travel-time-filter",
    "because": "Minutes put a shop across the river where it belongs."
+  },
+  {
+   "if": "Places differ in what they can do and when: cash machines, branches, parcel points",
+   "because": "The need comes first, and only places that can meet it now are counted.",
+   "use": "cash-machines-near-me"
   }
  ],
  "compare": {
@@ -136,6 +153,14 @@
     "A wide list",
     "A travel-time service",
     "Good"
+   ],
+   "cash-machines-near-me": [
+    "Banks and service points",
+    "Who can do it now?",
+    "Straight line",
+    "A page with a map",
+    "Live hours, faults, fees",
+    "Very good"
    ]
   }
  },
@@ -145,7 +170,8 @@
   "A photo of the shop front",
   "Opening hours for the week behind a press",
   "Ratings, parking or wheelchair access in a row",
-  "Letters, numbers or logos on the pins"
+  "Letters, numbers or logos on the pins",
+  "Notes on offer, a drive-up machine, or a queue length in a row"
  ],
  "pitfalls": [
   "Asking for the exact location as the page opens. People refuse, and then the button is dead for good. Ask when they press Near me.",
@@ -156,7 +182,8 @@
   "Letting the store change by itself when somebody travels. Offer it, and keep the old one.",
   "Emptying the basket when the store changes.",
   "Closing times without today’s holiday.",
-  "Straight-line distance across a river or a bay, sold as near."
+  "Straight-line distance across a river or a bay, sold as near.",
+  "Showing a branch as open because its machine is. Give the desk and the machine their own hours."
  ],
  "usedIn": [
   "shop-home-pages",
@@ -273,6 +300,14 @@
    "product": "TravelTime",
    "publisher": "TravelTime",
    "howUsed": "Which places can be reached within so many minutes by car, transit, bike or on foot. Basis for travel-time-filter.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Cash Locator",
+   "url": "https://www.link.co.uk/cash-locator",
+   "publisher": "LINK",
+   "howUsed": "Search by place, then by what you want to do (withdraw, deposit, coins), by features such as step-free or free to use, and by kind of service. Basis for cash-machines-near-me.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -491,7 +526,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "store-finders/cash-machines-near-me",
+     "as": "alternative"
+    }
+   ],
    "path": "web/storefront/store-finders/place-and-distance-filter.html",
    "preview": "web/storefront/store-finders/previews/place-and-distance-filter.jpg",
    "previewSize": [
@@ -609,6 +649,10 @@
     {
      "ref": "medicines-and-interactions/price-and-stock-by-pharmacy",
      "as": "alternative"
+    },
+    {
+     "ref": "store-finders/cash-machines-near-me",
+     "as": "alternative"
     }
    ],
    "path": "web/storefront/store-finders/check-stock-and-hold.html",
@@ -718,7 +762,12 @@
    "apps": [
     "commerce"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "store-finders/cash-machines-near-me",
+     "as": "alternative"
+    }
+   ],
    "path": "web/storefront/store-finders/where-to-buy-near-me.html",
    "preview": "web/storefront/store-finders/previews/where-to-buy-near-me.jpg",
    "previewSize": [
@@ -1051,6 +1100,127 @@
     774
    ],
    "previewPhone": "web/storefront/store-finders/previews/travel-time-filter-phone.jpg"
+  },
+  {
+   "id": "cash-machines-near-me",
+   "name": "Cash machine and bank branch finder",
+   "usefulness": 28,
+   "idea": "Choose what you need to do. The list shows who can do it now, how far, and what your card costs there.",
+   "bestFor": "Banks, post offices, parcel points and any network where places can do different things at different hours",
+   "avoidWhen": "Every place does the same and keeps the same hours: a plain list by distance is enough",
+   "tradeoffs": {
+    "gains": [
+     "Nobody walks to a closed desk or an empty machine",
+     "The fee is known before the card goes in",
+     "What is shut now stays in view, with the time it opens"
+    ],
+    "costs": [
+     "Needs live news from every machine",
+     "Five buttons and a card choice before the list"
+    ]
+   },
+   "seenIn": [
+    "LINK Cash Locator",
+    "Bank branch finders"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Near: suburb or postcode. Your card: own bank, another bank, a bank abroad",
+     "Buttons for what you need: Get cash, Pay cash in, Talk to someone, Step-free, No fee",
+     "Heading with the answer: \"6 places to get cash now\"",
+     "List, nearest first: number, name, kind, until when, at the right the fee with your card and the distance",
+     "Under it \"Not now\": closed or out of order, with the reason or the time it opens",
+     "Map with the same numbers, grey crosses for what does not work now, and a dot for you",
+     "An open row: what this place does and does not do, notes and limits, address"
+    ],
+    "flow": [
+     "Opens with Get cash and the own bank’s card",
+     "Press what you need. Several count together",
+     "Change the card: the fees change in the list",
+     "Press a row or a pin: the details open in the list",
+     "Copy the address"
+    ],
+    "behaviour": [
+     "A place counts as \"now\" if it is open, works, and takes this card",
+     "A closing within the hour is shown in minutes: \"Closes in 40 minutes\"",
+     "A branch and the machine outside it are two entries, because their hours differ",
+     "No fee leaves out machines that charge this card",
+     "The fee is shown only while getting cash matters",
+     "Out of order is said with the reason and since when",
+     "Places over 30 km away are left out. Then the nearest one is named with its distance"
+    ],
+    "states": [
+     "Default: get cash, six places now, one empty",
+     "place-open: details of one machine",
+     "pay-cash-in",
+     "talk-to-someone: a desk, step-free",
+     "card-from-abroad: fees, and one that does not take it",
+     "nothing-open: all closed, with opening times",
+     "nothing-near: the nearest is far away"
+    ],
+    "keyboard": [
+     "Enter in Near: search",
+     "Tab: buttons, rows, then the pins",
+     "Enter on a row: opens and closes it"
+    ],
+    "phone": "The buttons are one row to push sideways. The map is a strip above the list.",
+    "a11y": [
+     "Buttons say if they are pressed",
+     "The number of places is read out after each change",
+     "What a place cannot do is written, not only crossed",
+     "The list holds everything the map shows"
+    ],
+    "copy": [
+     "\"No fee\", not \"free of charge transactions\"",
+     "\"Out of cash since 2:10 pm\"",
+     "\"Closed, opens tomorrow, 9:30 am\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same list, with the own position"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "The nearest one that works, with an arrow and the metres"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"The nearest one without a fee is 400 metres away and always open\""
+    }
+   ],
+   "alternatives": [
+    "where-to-buy-near-me",
+    "check-stock-and-hold",
+    "place-and-distance-filter"
+   ],
+   "states": [
+    "default",
+    "place-open",
+    "pay-cash-in",
+    "talk-to-someone",
+    "card-from-abroad",
+    "nothing-open",
+    "nothing-near"
+   ],
+   "height": 780,
+   "width": "full",
+   "apps": [
+    "banking"
+   ],
+   "linkedFrom": [],
+   "path": "web/storefront/store-finders/cash-machines-near-me.html",
+   "preview": "web/storefront/store-finders/previews/cash-machines-near-me.jpg",
+   "previewSize": [
+    1200,
+    780
+   ],
+   "previewPhone": "web/storefront/store-finders/previews/cash-machines-near-me-phone.jpg"
   }
  ],
  "created": "2026-12-31",

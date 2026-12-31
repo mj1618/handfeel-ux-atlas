@@ -87,4 +87,4 @@ Form and list are two views behind a switch. The handle is 44 px high, up and do
 
 - [Drag-and-drop form builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/drag-and-drop-builder.md): Drag questions from the left onto the real form, and set the chosen one at the right.
 - [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
-- [Focus rings and keyboard focus](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md): Always see where the keyboard or remote is, and never lose it.
+- [Focus rings and keyboard focus](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md): Always see where the keyboard, the remote or the mouse is, and never lose it.

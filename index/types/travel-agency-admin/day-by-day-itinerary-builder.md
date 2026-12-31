@@ -3,7 +3,7 @@
 
 Flights, stays and tours by day; drag them, and price and margin change beside them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-agency-admin.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-agency-admin.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Made-to-measure trips of 3 to 20 days

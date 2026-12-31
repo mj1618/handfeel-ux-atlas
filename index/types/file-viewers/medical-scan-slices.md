@@ -3,7 +3,7 @@
 
 Scroll through the layers of a body, drag to change contrast, measure, and compare an older scan.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, hospitals, radiology, animal clinics, and portals where doctors look at CT and MRI

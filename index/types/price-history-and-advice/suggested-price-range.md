@@ -3,7 +3,7 @@
 
 Type your price and a marker shows where it lies among what others really got.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The price step of a selling form, where people already have a figure in mind

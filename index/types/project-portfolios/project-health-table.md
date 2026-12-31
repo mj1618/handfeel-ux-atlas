@@ -3,7 +3,7 @@
 
 One row per project with health, finish, money and lead; the ones in trouble come first.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Heads of delivery, programme managers and owners who look over ten to two hundred projects.

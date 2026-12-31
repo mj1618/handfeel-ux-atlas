@@ -1,9 +1,9 @@
 {
  "id": "credit-limits-and-instalments",
- "name": "Higher credit limit and card instalments",
+ "name": "Credit limits, overdrafts and card instalments",
  "section": "accounting",
- "job": "Get more room on a credit card, or pay one purchase off over months, and know what it costs.",
- "summary": "Ask for a higher limit, answer an offer, split card payments into months, and end a plan early.",
+ "job": "Get more room on a card or account, or pay a purchase off over months, and know what it costs.",
+ "summary": "Ask for a higher limit, answer an offer, set an overdraft, split card payments into months, end a plan early.",
  "usefulness": 20,
  "aka": [
   "credit limit increase",
@@ -19,7 +19,15 @@
   "split a past payment",
   "pay over time",
   "pay monthly",
-  "buy now pay later on a card"
+  "buy now pay later on a card",
+  "overdraft settings",
+  "overdraft limit",
+  "arranged overdraft",
+  "overdraft calculator",
+  "overdraft protection",
+  "overdraft buffer",
+  "low balance alert",
+  "turn off overdraft"
  ],
  "tags": [
   "banking",
@@ -27,7 +35,8 @@
   "limit",
   "instalments",
   "fee",
-  "borrowing"
+  "borrowing",
+  "overdraft"
  ],
  "decide": [
   {
@@ -59,6 +68,11 @@
    "if": "People already have a plan",
    "use": "instalment-plan-page",
    "because": "It shows what is left and ends the plan early or after a refund. Build it with any of the plan options."
+  },
+  {
+   "if": "A current account may go below zero for a few days",
+   "use": "overdraft-limit-with-cost",
+   "because": "People choose the sum themselves, see what a week of it costs, and are warned before they use it."
   }
  ],
  "compare": {
@@ -111,6 +125,13 @@
     "Nothing, or how to end",
     "What is left",
     "Forgotten after a refund"
+   ],
+   "overdraft-limit-with-cost": [
+    "How far below zero, what cost?",
+    "Today’s overdraft",
+    "A sum on a slider",
+    "Limit, and 7 days’ cost",
+    "Living below zero every month"
    ]
   }
  },
@@ -120,7 +141,8 @@
   "A first length at no cost",
   "Limit for a while only, for example for a trip",
   "Income before or after tax, by the year or by the month",
-  "Plans from the statement balance instead of from single payments"
+  "Plans from the statement balance instead of from single payments",
+  "Overdraft: a first sum that costs nothing, or no cost when it is paid back the same day"
  ],
  "pitfalls": [
   "Showing the sum a month without the fee in all and the last day.",
@@ -131,7 +153,8 @@
   "A refusal without a reason or a day to ask again.",
   "Letting a plan run on after the goods were returned. In most systems the refund does not touch the plan.",
   "Hiding that ending a plan moves the rest back to normal interest, and that it cannot be planned again.",
-  "Leaving out payments that cannot be split without saying why."
+  "Leaving out payments that cannot be split without saying why.",
+  "Counting the overdraft as the person’s own money. Say what is theirs and what is borrowed."
  ],
  "usedIn": [
   "banking-screen",
@@ -143,7 +166,8 @@
   "bank-card-help",
   "transaction-history-pages",
   "payment-fields",
-  "sliders-and-pads"
+  "sliders-and-pads",
+  "send-money"
  ],
  "sources": [
   {
@@ -223,6 +247,30 @@
    "url": "https://uk.virginmoney.com/service/credit-card/messages/a-guide-to-unsolicited-credit-limit-offers",
    "publisher": "Virgin Money",
    "howUsed": "30 days to answer, saying no to one offer or to all of them, and the automatic increase that credit-limit-offer leaves out on purpose",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Overdrafts",
+   "url": "https://monzo.com/overdrafts",
+   "publisher": "Monzo",
+   "howUsed": "A cost for a sum and a number of days, changing or cancelling at any time once it is paid back, and a message on going below zero. Basis for overdraft-limit-with-cost",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Overdraft",
+   "url": "https://www.starlingbank.com/current-account/overdraft/",
+   "publisher": "Starling Bank",
+   "howUsed": "Calculator with sum and days, and a cap that people set themselves",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Overdrafts",
+   "url": "https://www.natwest.com/current-accounts/overdrafts.html",
+   "publisher": "NatWest",
+   "howUsed": "Say the new limit, not the increase; an account must be in credit before the overdraft is removed",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -861,6 +909,120 @@
     "started"
    ],
    "height": 760,
+   "width": "full",
+   "apps": [
+    "banking"
+   ]
+  },
+  {
+   "id": "overdraft-limit-with-cost",
+   "name": "Overdraft limit with its cost",
+   "usefulness": 21,
+   "idea": "Slide the limit and see what 7 days at that sum cost. Set warnings, or turn it off.",
+   "bestFor": "Current accounts: people who go below zero for a few days before pay day.",
+   "avoidWhen": "Somebody is below zero all month long: offer a plan to pay it back instead.",
+   "tradeoffs": {
+    "gains": [
+     "The cost is a sum for a few days, not a yearly rate",
+     "Own money and borrowed money are told apart",
+     "Turning it off is as easy as raising it"
+    ],
+    "costs": [
+     "A slider makes borrowing more feel light",
+     "People must be checked before the slider can show their highest limit"
+    ]
+   },
+   "seenIn": [
+    "Monzo",
+    "Starling Bank",
+    "NatWest"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title, and one line with today’s limit",
+     "Limit as a large field, and a slider from $50 to the most this person can have",
+     "Box: what 7 days cost at the full limit, large. Under it 1 day and 30 days, then the price in one sentence",
+     "Only after a change: Raise it to $800, and Keep $500",
+     "What can be spent, as a bar: what is yours, what is borrowed",
+     "Warn me: before a payment goes below zero, and when little is left, with the sum",
+     "Turn the overdraft off, with what happens then"
+    ],
+    "flow": [
+     "Open: today’s limit and its cost",
+     "Slide or type. The cost and the bar move along, and two buttons appear",
+     "Raise or lower it: it holds at once, with Undo",
+     "See the warning shows how it looks: how far below zero, the cost until pay day, Do not pay and Pay anyway",
+     "Turn off: a question names the payments that would be refused. Then a page says it is off, with Turn on again"
+    ],
+    "behaviour": [
+     "The slider ends at what the bank has already checked, so nobody is refused after choosing",
+     "Cost = sum × days × 0.1% in the demo. The first $25 cost nothing",
+     "Steps of $50 on the slider, any whole sum in the field",
+     "Below zero: the limit cannot go under what is owed, and it cannot be turned off until that is paid back. The page names the missing sum",
+     "Below zero: a line on top with what it costs a day, what it has cost so far and when it is taken",
+     "Both warnings are on from the start. The switches work at once",
+     "In the warning the focus is on Do not pay"
+    ],
+    "states": [
+     "default: limit $500, nothing changed",
+     "changed: $800 chosen, not saved",
+     "too-low: less than what is owed",
+     "below-zero: the cost so far, and turning off is closed",
+     "warning: before a payment",
+     "turn-off: the question",
+     "off: what happens now, and the way back"
+    ],
+    "keyboard": [
+     "Left and Right on the slider: $50",
+     "Enter in the field: raise or lower",
+     "Space: a switch"
+    ],
+    "phone": "The same order in one column. Buttons take the full width, questions come up as sheets.",
+    "a11y": [
+     "The slider reads out limit and cost: $800, $5.60 for 7 days",
+     "The cost is read out when it changes",
+     "Errors are tied to the field"
+    ],
+    "copy": [
+     "\"$5.60 for 7 days, if you use all $800\"",
+     "\"10 cents a day for each $100 you are below zero\"",
+     "\"$184.20 is yours, $500.00 is borrowed\"",
+     "Never \"available balance\" for a sum that holds borrowed money"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "send-money/balance-card",
+     "how": "The same page in the banking app, under the account"
+    },
+    {
+     "formFactor": "notification",
+     "ref": "",
+     "how": "\"This takes you $65.80 below zero\", with Pay and Do not pay"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "A tap on the wrist when less than $50 is left"
+    }
+   ],
+   "alternatives": [
+    "credit-limits-and-instalments/credit-limit-request",
+    "business-funding/draw-from-a-credit-line",
+    "send-money/balance-card"
+   ],
+   "states": [
+    "default",
+    "changed",
+    "too-low",
+    "below-zero",
+    "warning",
+    "turn-off",
+    "off"
+   ],
+   "height": 820,
    "width": "full",
    "apps": [
     "banking"

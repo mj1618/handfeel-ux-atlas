@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repository insights: contributors and visitors</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, p, ul, figure { margin: 0; } ul { padding: 0; list-style: none; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1 span { font-weight: var(--fw-regular); color: var(--text-muted); } h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 24px 32px 48px; display: grid; gap: 28px; } .wrap > *, .two > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: start; }
+.half { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; } .half .say { min-height: 76px; display: grid; gap: 4px; align-content: start; } .kind { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .down { color: var(--warn); font-weight: var(--fw-medium); }
+.half .ui-legend { margin: 0 0 8px; min-height: 24px; } .half .ui-chart:not(:has(.ui-legend)) { padding-top: 32px; }
+.by { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; }
+.row { display: grid; grid-template-columns: 32px minmax(0, 1fr) 72px 88px; gap: 12px; align-items: center; width: 100%; min-height: 52px; padding: 6px 10px; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .row.v { grid-template-columns: minmax(0, 1fr) 72px 88px; } li:first-child .row { border-top-color: transparent; } .row:hover { background: var(--wash-1); } .row[aria-pressed=true] { background: var(--wash-accent); border-radius: var(--r-md); border-top-color: transparent; } .row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.row .n { text-align: right; font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); } .row .b { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .row .b i { display: block; height: 100%; background: color-mix(in oklab, var(--c1) 70%, var(--surface)); } .row[aria-pressed=true] .b i { background: var(--c1); }
+@media (max-width: 860px) { .wrap { padding: 16px 16px 40px; gap: 20px; } .two { grid-template-columns: minmax(0, 1fr); gap: 36px; } .half + .half { padding-top: 24px; border-top: 1px solid var(--line); } .half .say { min-height: 0; } .row { grid-template-columns: 32px minmax(0, 1fr) 48px 56px; margin-inline: -8px; width: calc(100% + 16px); padding-inline: 8px; } .row.v { grid-template-columns: minmax(0, 1fr) 56px 56px; } .top .ui-segment { width: 100%; } .top .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><h1><span>harrow-street / invoice-pdf /</span> Insights</h1><span class="ui-segment" role="group" aria-label="Period" id="per"><button aria-pressed="false" data-value="4">4 weeks</button><button aria-pressed="true" data-value="13">3 months</button><button aria-pressed="false" data-value="52">12 months</button></span></header>
+  <div id="note" hidden></div>
+  <div class="two" id="two">
+    <section class="half" aria-labelledby="h-p"><div class="say"><span class="kind">Who works on it</span><h2 id="h-p"></h2><p class="ui-muted" id="s-p"></p></div><figure class="ui-chart" id="c-p"></figure>
+      <div class="by"><span class="ui-segment" role="group" aria-label="Kind of work" id="m-p"><button aria-pressed="true" data-value="0">Changes</button><button aria-pressed="false" data-value="1">Reviews</button><button aria-pressed="false" data-value="2">Answers</button></span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="x-p" hidden>Show everybody</button></div><ul id="l-p"></ul></section>
+    <section class="half" aria-labelledby="h-v" id="visits"><div class="say"><span class="kind">Who visits</span><h2 id="h-v"></h2><p class="ui-muted" id="s-v"></p></div><figure class="ui-chart" id="c-v"></figure>
+      <div class="by"><span class="ui-segment" role="group" aria-label="What to list" id="m-v"><button aria-pressed="true" data-value="0">Came from</button><button aria-pressed="false" data-value="1">Read</button></span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="x-v" hidden>Show all visits</button></div><ul id="l-v"></ul></section>
+  </div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), num = (n) => n.toLocaleString('en-AU'), sum = (a) => a.reduce((x, y) => x + y, 0);
+/* 104 weeks for each person and each source, made once from a fixed sequence: the older half is what we compare with */
+const rnd = (i, s) => { const x = Math.sin(i * 12.9898 + s * 78.233) * 43758.5453; return x - Math.floor(x); }, WEEKS = 104;
+const PEOPLE = [ /* name, letters, colour, changes / reviews / answers a week, first week, last week, last seen */
+  ['Malik Osei', 'MO', 2, [6.4, 2.2, 1.4], 0, 104, 'yesterday'], ['Imogen Kerr', 'IK', 1, [2.6, 3.8, 1.1], 0, 104, '4 days ago'], ['Priya Raghunathan', 'PR', 5, [1.7, 0.8, 3.6], 30, 104, 'today'], ['Mateus Albuquerque de Andrade', 'MA', 4, [1.5, 0.3, 0.2], 84, 104, '12 days ago'], ['Hana Sato', 'HS', 3, [1.9, 1.1, 0.7], 0, 90, '3 months ago'], ['8 people with one or two changes', '', 0, [0.6, 0, 0.5], 0, 104, '3 weeks ago']];
+const KIND = [['change', 'changes'], ['review', 'reviews'], ['answer', 'answers']];
+const FROM = [['Search engines', 'invoice pdf, make pdf invoice', 212], ['Package registry', 'The page of invoice-pdf', 148], ['Typed or no source', '', 61], ['forum.example', '“Best way to print an invoice?”', 44, 96], ['Other projects', '31 projects that use it', 27], ['Sources with fewer than 5 visitors', 'Not listed one by one', 9]];
+const READ = [['Readme', 'Left after 40 seconds in the middle', 318], ['examples/first-invoice.ts', '', 131], ['CHANGES.md', '', 74, 101], ['src/tax.ts', '', 52], ['Problem 214: Logo is cut off on page 2', '', 38, 98]];
+const work = (p, k) => { const q = PEOPLE[p]; return Array.from({ length: WEEKS }, (_, i) => i < q[4] || i >= q[5] ? 0 : Math.round(q[3][k] * (0.35 + 1.3 * rnd(i, p * 7 + k)) * (p === 0 && i > 94 ? 0.55 : 1) * (i > 102 ? 0.7 : 1))); };
+const came = (list, p) => Array.from({ length: WEEKS }, (_, i) => { const [, , n, start] = list[p]; return start && i < start ? Math.round(n * 0.1) : Math.round(n * (0.62 + i / 240) * (0.85 + 0.3 * rnd(i, p + 50)) * (start && i === start ? 3.2 : 1)); });
+let per = 13, kind = 0, tab = 0, who = -1, src = -1, st = 'default';
+const quiet = () => st === 'quiet', cut = (a) => quiet() ? a.map((v, i) => i > 96 ? 0 : v) : a, now = (a) => a.slice(-per), before = (a) => a.slice(-2 * per, -per), add = (rows) => rows[0].map((_, i) => sum(rows.map((r) => r[i])));
+const monday = ui.date.today(); monday.setDate(monday.getDate() - (monday.getDay() + 6) % 7 - 7); /* the last full week: a week that has just begun would look like a fall */
+const labels = () => Array.from({ length: per }, (_, i) => { const d = ui.date.addDays(monday, (i - per + 1) * 7); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; });
+const span = () => ({ 4: '4 weeks', 13: '3 months', 52: '12 months' })[per];
+const versus = (a, b) => { if (!b) return ''; const p = Math.round((a / b - 1) * 100); return p === 0 ? `, as many as in the ${span()} before` : p < -15 ? `, <span class="down">${-p}% fewer</span> than in the ${span()} before` : `, ${Math.abs(p)}% ${p > 0 ? 'more' : 'fewer'} than in the ${span()} before`; };
+const bars = (el, all, one, name, rest, title) => ui.chart(el, { type: 'bar', stacked: true, height: 190, title, labels: labels(), series: one ? [{ name, values: one, colour: 1 }, { name: rest, values: all.map((v, i) => v - one[i]), colour: 0 }] : [{ name: title, values: all, colour: 1 }] });
+const row = (on, i, first, name, small, n, share, v) => `<li><button class="row${v ? ' v' : ''}" aria-pressed="${on}" data-i="${i}" aria-label="${ui.escape(name)}: ${num(n)}, ${share}%">${first}<span class="ui-two ui-two--wrap"><span>${ui.escape(name)}</span>${small ? `<small>${ui.escape(small)}</small>` : ''}</span><span class="n">${num(n)}</span><span class="b"><i style="width:${share}%"></i></span></button></li>`;
+const list = (el, html) => { const f = el.contains(document.activeElement) ? document.activeElement.dataset.i : null; el.innerHTML = html; if (f != null) el.querySelector(`[data-i="${f}"]`)?.focus(); };
+function people() {
+  const all = PEOPLE.map((_, p) => cut(work(p, kind))), rows = all.map((a, p) => [p, sum(now(a))]).filter((r) => r[1]).sort((a, b) => (a[0] === 5) - (b[0] === 5) || b[1] - a[1]), t = add(all), n = sum(now(t)), b = sum(before(t)); if (who >= 0 && !rows.some((r) => r[0] === who)) who = -1;
+  const w = KIND[kind][1], share = (x) => n ? Math.round(x / n * 100) : 0, first = PEOPLE[rows[0]?.[0]]?.[0], lead = share(rows[0]?.[1] || 0), names = rows.filter((r) => r[0] !== 5).length;
+  if (who >= 0) { const p = PEOPLE[who], a = sum(now(all[who])); $('#h-p').textContent = `${p[0]}: ${num(a)} of ${num(n)} ${w}`; $('#s-p').innerHTML = `Last seen ${quiet() ? '7 weeks ago' : p[6]}${versus(a, sum(before(all[who])))}`; }
+  else { $('#h-p').textContent = !n ? `No ${w} in ${span()}` : lead >= 40 ? `${first} ${['makes', 'does', 'writes'][kind]} ${lead}% of all ${w}` : `${names} people share the ${w}`; $('#s-p').innerHTML = `${num(n)} ${n === 1 ? KIND[kind][0] : w} in ${span()}${versus(n, b)}`; }
+  bars($('#c-p'), now(t), who >= 0 ? now(all[who]) : null, PEOPLE[who]?.[0], 'Everybody else', `${w[0].toUpperCase() + w.slice(1)} a week`); $('#x-p').hidden = who < 0;
+  list($('#l-p'), rows.map(([p, v]) => row(p === who, p, `<span class="ui-avatar ${PEOPLE[p][2] ? `ui-avatar--${PEOPLE[p][2]}` : ''}">${PEOPLE[p][1] || ui.icon('users', 'sm')}</span>`, PEOPLE[p][0], `Last seen ${quiet() ? '7 weeks ago' : PEOPLE[p][6]}${per === 52 && PEOPLE[p][4] > 52 ? ', new this year' : ''}`, v, share(v))).join('') || '<li class="ui-muted">Choose a longer period to see who worked on it before.</li>');
+}
+function visits() {
+  const L = tab ? READ : FROM, all = L.map((_, p) => came(L, p)), rows = all.map((a, p) => [p, sum(now(a))]).sort((a, b) => (!tab && (a[0] === 5) - (b[0] === 5)) || b[1] - a[1]), t = add(FROM.map((_, p) => came(FROM, p))), n = sum(now(t));
+  if (src >= 0) { const a = sum(now(all[src])); $('#h-v').textContent = tab ? `${num(a)} people read ${L[src][0]}` : `${num(a)} of ${num(n)} came from ${L[src][0].replace(/^[STO](?=[a-z])/, (c) => c.toLowerCase())}`; const peak = now(all[src]).indexOf(Math.max(...now(all[src]))); $('#s-v').textContent = `${L[src][1] ? L[src][1] + '. ' : ''}Most in the week of ${labels()[peak]}`; }
+  else { $('#h-v').textContent = tab ? `${L[rows[0][0]][0]} is read most` : `${Math.round(rows[0][1] / n * 100)}% of visitors come from ${L[rows[0][0]][0].toLowerCase()}`; $('#s-v').innerHTML = `${num(n)} visitors in ${span()}${versus(n, sum(before(t)))}`; }
+  bars($('#c-v'), now(t), src >= 0 ? now(all[src]).map((v, i) => Math.min(v, now(t)[i])) : null, L[src]?.[0], 'All other visitors', 'Visitors a week'); $('#x-v').hidden = src < 0;
+  list($('#l-v'), rows.map(([p, v]) => row(p === src, p, '', L[p][0], L[p][1], v, Math.round(v / n * 100), 1)).join(''));
+}
+$('#per').addEventListener('ui:change', (e) => { per = +e.detail.value; people(); if ($('#c-v')) visits(); });
+$('#m-p').addEventListener('ui:change', (e) => { kind = +e.detail.value; people(); }); $('#visits').addEventListener('ui:change', (e) => { if (!e.target.closest('#m-v')) return; tab = +e.detail.value; src = -1; visits(); });
+$('#l-p').addEventListener('click', (e) => { const b = e.target.closest('.row'); if (b) { who = who === +b.dataset.i ? -1 : +b.dataset.i; people(); ui.say($('#h-p').textContent); } });
+$('#visits').addEventListener('click', (e) => { const b = e.target.closest('#l-v .row'); if (b) { src = src === +b.dataset.i ? -1 : +b.dataset.i; visits(); ui.say($('#h-v').textContent); } if (e.target.closest('#x-v')) { const i = src; src = -1; visits(); $(`#l-v [data-i="${i}"]`)?.focus(); } });
+$('#x-p').addEventListener('click', () => { const i = who; who = -1; people(); $(`#l-p [data-i="${i}"]`)?.focus(); });
+const HALF = $('#visits').innerHTML;
+document.addEventListener('ui:state', () => { st = ui.state; per = 13; kind = tab = 0; who = src = -1; $('#two').hidden = false; $('#note').hidden = true; $('#per').hidden = false; $('#visits').innerHTML = HALF;
+  if (st === 'one-person') who = 0; if (st === 'one-source') src = 3;
+  if (st === 'new-project') { $('#two').hidden = $('#per').hidden = true; $('#note').hidden = false; $('#note').innerHTML = `<div class="ui-empty"><i data-ui-art="people"></i><h3>Nothing to count yet</h3><p>The project is 2 days old. The first full week shows here on Monday 4 January.</p><div class="ui-empty__actions"><button class="ui-btn">Invite somebody to work on it</button></div></div>`; return; }
+  if (quiet()) { $('#note').hidden = false; $('#note').innerHTML = `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Nobody has changed anything for 7 weeks</p><p>Visitors still come, and 5 questions wait for an answer.</p></div><button class="ui-btn ui-btn--sm" id="ask">See the 5 questions</button></div>`; $('#ask').onclick = () => ui.toast('Opening 5 questions without an answer'); }
+  people(); if (st === 'not-a-maintainer') { $('#visits').innerHTML = `<div class="say"><span class="kind">Who visits</span><h2 id="h-v">Only the people who look after it see visits</h2><p class="ui-muted">That is Malik, Imogen and Priya. Who works on it is open to everybody.</p></div><div><button class="ui-btn" id="req">Ask Malik for access</button></div>`; $('#req').onclick = (e) => { e.target.className = 'ui-btn ui-btn--done'; e.target.setAttribute('aria-disabled', 'true'); e.target.innerHTML = ui.icon('check') + 'Asked Malik'; }; } else visits(); });
+</script>
+</body>
+</html>

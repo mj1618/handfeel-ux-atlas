@@ -3,7 +3,7 @@
 
 Set bedrooms, bathrooms, how often and extras. The price changes with each press, then pick a day.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Home cleaning, window cleaning, carpet cleaning, ironing and other work with a size
@@ -84,4 +84,4 @@ One column. Price and button stay in a bar at the bottom; the sum stands after t
 - [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, does it fit, how much, what if.
 - Alternative to [Handyman website: small jobs by the hour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/small-jobs-by-the-hour.md): Tick several small jobs and see the hours fill one visit with its price. Then pick a day.
 - Alternative to [Pool and tree care by regular visits](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/care-plan-by-visits.md): Choose how often they come, see each visit of the year, and pay one price a month.
-- Alternative to [Solar website with systems and prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/energy-and-solar-websites/solar-packages-with-prices.md) in Energy supplier and solar websites: Three systems with the full price on the card. Four questions then make the price final.
+- Alternative to [Alarm and security website: build your package](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/alarm-by-doors-and-windows.md): Count floors, doors and windows. A plan fills with sensors, with one price now and one per month.

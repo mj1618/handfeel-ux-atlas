@@ -3,7 +3,7 @@
 
 Say why, when and what it will cost; the travel rules answer beside it before anybody books.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies where staff travel now and then, somebody has to agree first, and there are limits for hotels and notice.

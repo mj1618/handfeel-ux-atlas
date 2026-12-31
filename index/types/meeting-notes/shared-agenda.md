@@ -3,7 +3,7 @@
 
 The agenda is the page. Everybody writes notes, decisions and tasks under the topic at hand.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team meetings with several topics, and companies where recording is not allowed.

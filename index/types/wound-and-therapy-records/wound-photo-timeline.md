@@ -3,7 +3,7 @@
 
 First and latest photo side by side, every check in a strip below, and the size as a line.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wound-and-therapy-records.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wound-and-therapy-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anybody who has to judge a wound over weeks: wound nurse, doctor, home care. Start here.

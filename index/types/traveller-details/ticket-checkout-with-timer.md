@@ -3,7 +3,7 @@
 
 Date, seats, names, pay. The summary shows how long your seats are kept.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Concerts, theatre, sport and trips where places run out while people type.

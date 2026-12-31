@@ -3,7 +3,7 @@
 
 Order, delivery and bill are compared; only the line that differs is open.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
 Rebuild it with the product's own components. 
 
 - Best for: Goods bought on purchase orders and booked in on arrival: shops, builders, warehouses.
@@ -84,6 +84,7 @@ The three papers are rows. Each line is a block with ordered, received and bille
 - [Bill capture with document view](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/bill-capture-beside-document.md): The bill is on the left, the fields read from it are on the right, ready to check.
 - [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md): Say what each bank line was, and prove that the books and the bank agree.
 - [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+- Alternative to [Hold a bill from payment](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/hold-one-bill.md): Stop one bill, a part of it or a whole supplier, with a reason, a person who clears it and a day.
 - Alternative to [Claim from a three-way bill check](https://mj1618.github.io/handfeel-ux-atlas/index/types/supplier-returns/claim-from-bill-check.md) in Returns and claims to suppliers: Ordered, received and billed stand side by side. Each mistake is a claim you can tick.
 
 ## Tested by agents, not by people

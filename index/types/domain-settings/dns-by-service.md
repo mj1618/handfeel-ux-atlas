@@ -3,7 +3,7 @@
 
 Website, email, shop: each service is one line that says if it works and holds its records.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Website builders, shops and registrars whose customers are not technical.
@@ -81,3 +81,4 @@ The state moves under the name. Records are stacked: type at the left, name and 
 - [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md): Connect other systems, see that they work, and repair them when they do not.
 - Alternative to [Find a domain name](https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings/find-a-domain-name.md): Type a name or describe the business. See which endings are free and what they cost now and later.
 - Alternative to [Certificates by days left (SSL expiry list)](https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings/certificates-by-days-left.md): Every address with the days its certificate has left. What failed to renew stands on top, with the reason.
+- Alternative to [Transfer a domain, step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings/move-a-domain-to-another-provider.md): Unlock, get the code, approve, wait: five steps with state and date, and a button to stop.

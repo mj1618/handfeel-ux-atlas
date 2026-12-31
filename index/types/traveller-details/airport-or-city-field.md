@@ -3,7 +3,7 @@
 
 Type a city, airport, station or code. Cities with several airports come as one group.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every flight, train, bus or transfer search.

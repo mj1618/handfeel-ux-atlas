@@ -3,7 +3,7 @@
 
 Runners you follow are dots on the course, each with the last measured time and when they pass you.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marathons, cycling, triathlon, regattas: many people on one long way, and families beside it.
@@ -80,3 +80,4 @@ Map on top and always in view, list below. Only the chosen runner has a name on 
 - [Live scores by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/live-scores.md): Games being played stand on top with minute and score, then later today, then finished.
 - [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
 - [Start, follow and finish a workout](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md): Choose a run or workout, read your figures while you move, and see how it went against earlier ones.
+- Alternative to [Race results with splits and gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/results-with-gaps.md): One row for each runner: place, time at each point, finish, gap to the first. Your own line stays in view.

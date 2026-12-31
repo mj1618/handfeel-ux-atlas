@@ -3,7 +3,7 @@
 
 One leak on one page: what leaked, and three steps to do now, one open at a time.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-leak-alerts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-leak-alerts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product that finds one leak and wants the person to act the same day.

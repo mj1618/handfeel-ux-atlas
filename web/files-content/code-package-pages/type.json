@@ -3,7 +3,7 @@
   "name": "Code package and project pages",
   "section": "files-content",
   "job": "Judge whether a ready-made piece of code is worth using, and get the right version.",
-  "summary": "Package and repository page, card, star button, release page, version list, comparison and safe updates.",
+  "summary": "Package and repository page, card, star button, releases, versions, comparison, safe updates and insights.",
   "usefulness": 28,
   "aka": [
     "npm page",
@@ -31,7 +31,14 @@
     "outdated packages",
     "upgrade assistant",
     "version bump",
-    "grouped updates"
+    "grouped updates",
+    "repository insights",
+    "contributors page",
+    "contributor graph",
+    "project traffic",
+    "referring sites",
+    "commit activity",
+    "bus factor"
   ],
   "tags": [
     "developer tools",
@@ -39,7 +46,9 @@
     "install command",
     "versions",
     "downloads",
-    "readme"
+    "readme",
+    "contributors",
+    "traffic"
   ],
   "decide": [
     {
@@ -81,6 +90,11 @@
       "if": "A project already uses packages, and new versions keep coming",
       "use": "update-with-what-may-break",
       "because": "It names the lines that would break and takes harmless updates together. Not tested yet."
+    },
+    {
+      "if": "You look after the project and ask who does the work and where people come from",
+      "use": "who-works-on-it-and-who-visits",
+      "because": "People and sources can be pressed, and the weeks show their part. Not tested yet."
     }
   ],
   "compare": {
@@ -147,6 +161,13 @@
         "A page",
         "One button updates the project",
         "High: reads your code"
+      ],
+      "who-works-on-it-and-who-visits": [
+        "Who works on it, who comes?",
+        "Two findings over weekly bars",
+        "A page",
+        "None: for the owner",
+        "Medium: count and keep visits"
       ]
     }
   },
@@ -169,7 +190,8 @@
     "Guessing the visitor’s system without showing the other files.",
     "A star number that shows 0 because it could not be loaded. Leave the number out.",
     "The dollar sign or line breaks inside a command that gets copied.",
-    "An update that only says “major version”. Say which of its changes touch this project."
+    "An update that only says “major version”. Say which of its changes touch this project.",
+    "A ranking of people by number of changes only. Show reviews and answers too, or those who help most look idle."
   ],
   "usedIn": [
     "docs-pages",
@@ -183,7 +205,8 @@
     "security-vulnerabilities",
     "tabs",
     "docs-pages",
-    "pull-requests"
+    "pull-requests",
+    "analytics-screen"
   ],
   "sources": [
     {
@@ -303,6 +326,22 @@
       "url": "https://docs.renovatebot.com/merge-confidence/",
       "publisher": "Renovate",
       "howUsed": "Age, spread and passed tests as signs that an update is safe.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Viewing traffic to a repository",
+      "url": "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository",
+      "publisher": "GitHub",
+      "howUsed": "Visitors, referring sites and popular content, seen only by people who can change the project. Basis for who-works-on-it-and-who-visits.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Viewing a project’s contributors",
+      "url": "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-a-projects-contributors",
+      "publisher": "GitHub",
+      "howUsed": "Contributors in a graph, with a period to choose. Basis for who-works-on-it-and-who-visits.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1081,6 +1120,106 @@
         "up-to-date"
       ],
       "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "who-works-on-it-and-who-visits",
+      "name": "Repository insights: contributors and traffic",
+      "usefulness": 25,
+      "idea": "Two halves: who made the changes, week by week, and how many people visit and from where.",
+      "bestFor": "Owners who want to know if the work hangs on one person, if it slows down, and which mention brought people.",
+      "avoidWhen": "Strangers choosing a package. Give them the signs of health on the package page.",
+      "tradeoffs": {
+        "gains": [
+          "Work and visitors stand on the same weeks, so a cause is easy to see",
+          "The heading says the finding, such as “Malik Osei makes 42% of all changes”",
+          "Reviews and answers count as work too, not only changes to the code"
+        ],
+        "costs": [
+          "Counts say nothing about how hard the work was",
+          "Visits have to be measured and kept"
+        ]
+      },
+      "seenIn": [
+        "GitHub"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Path of the project and the word Insights; period at the right: 4 weeks, 3 months, 12 months",
+          "Left half “Who works on it”: a finding as heading, total and change against the period before, bars per week",
+          "Below: Changes, Reviews or Answers, then people with number, share as a small bar and when they were last seen",
+          "Right half “Who visits”: the same order with visitors per week, then Came from or Read"
+        ],
+        "flow": [
+          "Open: the last 3 months, changes and sources",
+          "Press a person: the bars split into this person and everybody else, the heading gives “54 of 129 changes”",
+          "Press a source or a page: the same on the right, with the week that had most",
+          "Press it again, or Show everybody: back to all",
+          "Change the period: both halves change together"
+        ],
+        "behaviour": [
+          "Only full weeks are drawn. A week that has just begun would look like a fall",
+          "The heading names the first person from 40% of the work on; below that it says how many people share it",
+          "Comparison is with the same length of time just before. More than 15% fewer is marked as a warning, anything else stays plain",
+          "People are sorted by number; those with one or two changes are pooled at the end",
+          "Sources with fewer than 5 visitors are pooled and never named",
+          "Visitors are counted once a week each, without names",
+          "The two halves have their own choice; choosing a person does not filter the visitors"
+        ],
+        "states": [
+          "One person chosen",
+          "One source chosen",
+          "Nobody has changed anything for 7 weeks: a warning with the questions that wait",
+          "Not a maintainer: the left half is open, the right half says who may see visits and lets you ask",
+          "New project: nothing to count yet, and when the first week shows"
+        ],
+        "keyboard": [
+          "Tab: period, kind of work, people, sources",
+          "Left and right: inside a set of choices",
+          "Enter or Space: choose or let go of a row"
+        ],
+        "phone": "One column: work first, then visitors. The period is a full-width switch at the top.",
+        "a11y": [
+          "Rows are buttons with name, number and share in their name",
+          "The new heading is announced after a choice",
+          "Each chart has a table for screen readers"
+        ],
+        "copy": [
+          "“26% fewer than in the 3 months before”, not only an arrow",
+          "“Last seen 4 days ago”",
+          "“8 people with one or two changes”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Two numbers for the week, and one press to the people behind them"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "Once a month: who helped, what brought visitors, what waits for an answer"
+        }
+      ],
+      "alternatives": [
+        "code-package-pages/repository-page",
+        "analytics-report-pages",
+        "analytics-screen"
+      ],
+      "states": [
+        "default",
+        "one-person",
+        "one-source",
+        "quiet",
+        "not-a-maintainer",
+        "new-project"
+      ],
+      "height": 820,
       "width": "full",
       "apps": [
         "any"

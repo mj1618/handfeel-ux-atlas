@@ -3,7 +3,7 @@
 
 All shops with score, change and open points, the worst first. Press one to see what it has to repair.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Chains, franchises and care homes with the same audit in many places.

@@ -3,7 +3,7 @@
 
 Drag the line across the tray to your portion, and every figure follows.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Packs for more than one meal, bakery, snacks, recipes, meal plans and food diaries.

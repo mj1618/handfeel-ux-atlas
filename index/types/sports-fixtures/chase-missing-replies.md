@@ -3,7 +3,7 @@
 
 Only people without an answer, all ticked; one press reminds them and answers come in.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The coach or manager a few days before a game, a shift or an event with a minimum number.

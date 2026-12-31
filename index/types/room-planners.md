@@ -4,7 +4,7 @@
 See how furniture, plants, paint or flooring fits before you buy it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: room planner, room designer, furnish a room, room furnishing planner, desk planner, colour visualiser, paint visualizer, paint colour app, colour on my wall, room visualizer, floor visualizer, AR furniture, view in your room, AI room redesign, virtual staging, kitchen planner, kitchen designer, cabinet planner, wardrobe planner, unit planner, modular furniture planner, elevation view, garden planner, garden bed planner, vegetable garden planner, square foot garden planner, landscape design, landscape plan, garden or field planner, plot layout, bed planner, plant spacing.
+8 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: room planner, room designer, furnish a room, room furnishing planner, desk planner, colour visualiser, paint visualizer, paint colour app, colour on my wall, room visualizer, floor visualizer, AR furniture, view in your room, AI room redesign, virtual staging, kitchen planner, kitchen designer, cabinet planner, wardrobe planner, unit planner, modular furniture planner, elevation view, garden planner, garden bed planner, vegetable garden planner, square foot garden planner, landscape design, landscape plan, garden or field planner, plot layout, bed planner, plant spacing, material board, mood board, moodboard, sample board, flat lay, finishes board, samples and finishes, swatches side by side.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If they have no idea what they want yet: **Photo redesign by style** (`photo-makeover`). It proposes a whole look and names the products in it.
 - If you sell units of fixed widths: kitchens, wardrobes or shelving: **Kitchen planner with units and price** (`kitchen-with-units-and-price`). They snap along the walls, gaps are marked, and the parts list with its price is ready to order.
 - If you sell seeds and plants, or people plan beds for a whole year: **Garden planner with spacing** (`garden-beds-to-scale`). Each plant takes the room it needs when grown, and a month slider shows when a bed is free.
+- If several finishes have to go together: floor, paint, cloth, wood and stone: **Material board for a room** (`materials-side-by-side`). The samples lie next to each other in the same light, and the real ones are ordered from there.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Paint on your own photo | Does it suit my room? | A daylight photo | None | Close, with their light | Under a minute | High |
 | Kitchen planner with units and price | What fits, what does it cost? | The walls, door and water | Exact, in fixed widths | Roughly, in 3D | Some minutes, then an evening | Very high: rules, 3D, prices |
 | Live camera preview (AR) | How big is it here? | A phone, in the room | Real size, a few cm off | Roughly | Some seconds | Very high |
+| Material board for a room | Do these go together? | Nothing | Samples at one scale | Close, order real samples | One press | High: scans of every material |
 | Garden planner with spacing | How many plants fit, and when? | The size of the beds | Exact, in 30 cm squares | Not its job | Some minutes | High: plant data, seasons |
 | Photo redesign by style | What could it look like? | A photo | Guessed | For the mood only | Half a minute | Very high |
 
@@ -56,12 +58,17 @@ Units of fixed widths snap along the walls, and the parts list and price are alw
 Point your phone at the room: the sofa stands there at real size, or the wall takes a colour. Best for: Shoppers on a phone at home, wondering about one large piece or one wall. Avoid when: Most people shop on a computer, or several pieces have to fit together.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/live-camera-preview.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/previews/live-camera-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/previews/live-camera-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/live-camera-preview.html)
 
-### 6. Garden planner with spacing (`garden-beds-to-scale`)
+### 6. Material board for a room (`materials-side-by-side`)
+
+Real-looking samples of floor, paint, cloth, wood and stone lie side by side, each tied to its place in the room. Best for: Interior designers, kitchen and floor shops, and anybody who settles several finishes for one room. Avoid when: Only one colour is open, or the question is whether the furniture fits.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/materials-side-by-side.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/previews/materials-side-by-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/previews/materials-side-by-side-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/materials-side-by-side.html)
+
+### 7. Garden planner with spacing (`garden-beds-to-scale`)
 
 Drag plants into beds. Each takes the room it needs, and a slider shows every month of the year. Best for: Seed shops, garden centres and people with vegetable beds. Avoid when: It is about terraces, trees and slopes: that needs a landscape drawing with heights.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/garden-beds-to-scale.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/previews/garden-beds-to-scale.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/previews/garden-beds-to-scale-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/garden-beds-to-scale.html)
 
-### 7. Photo redesign by style (`photo-makeover`)
+### 8. Photo redesign by style (`photo-makeover`)
 
 Upload a photo, pick a style, and get your room redone with products you can buy. Best for: Shops with a wide range, and people who know the mood but not the pieces. Avoid when: Fit matters most, or your range is too small to fill a picture.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/photo-makeover.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/previews/photo-makeover.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/previews/photo-makeover-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/room-planners/photo-makeover.html)
@@ -79,6 +86,7 @@ Upload a photo, pick a style, and get your room redone with products you can buy
 - Offering the camera on a computer that cannot look around. Hand over to the phone.
 - Losing the room when somebody signs in or comes back the next day.
 - Drawing plants at the size of a seedling. Show the room they need when grown, or the beds are planted twice as full.
+- Samples at different scales, so that the weave of a cloth looks as coarse as a floor board. Show all at one scale, with a ruler.
 
 ## Often used with it
 

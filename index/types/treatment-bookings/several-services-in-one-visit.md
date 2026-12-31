@@ -3,7 +3,7 @@
 
 Add services like in a basket, choose who does each, and see only times where all of them fit.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Salons, spas and clinics where a visit often has two or more parts, one after another.

@@ -3,7 +3,7 @@
 
 Hand it over, ask somebody first, or add one more approver, and see who acts next.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any approval where the person asked may lack the time, the knowledge or the right to decide.

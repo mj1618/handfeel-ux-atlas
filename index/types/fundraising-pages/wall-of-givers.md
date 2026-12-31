@@ -3,7 +3,7 @@
 
 Every giver is a brick with a name, by level or newest first. Find your own and change it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clubs, schools, museums and projects that thank many people in public.

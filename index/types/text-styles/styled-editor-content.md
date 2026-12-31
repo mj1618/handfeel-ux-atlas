@@ -3,7 +3,7 @@
 
 One container that makes plain HTML from an editor look right, without classes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Text from a CMS, Markdown, an editor in the product, or imported emails
@@ -79,3 +79,4 @@ One column, 16 px. Tables scroll sideways inside their box. In the demo a switch
 - [Markdown editor with preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/markdown-with-preview.md) in Text and block editors: Type plain text with symbols such as ## on the left, and see the page on the right.
 - [Basic rich text field](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/rich-text-field.md) in Text and block editors: A text box with five buttons on top: bold, italic, two lists and link.
 - [Three-column docs](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/three-column-docs.md) in Documentation pages: All pages on the left, the text in the middle, this page's contents on the right.
+- Alternative to [Poem and verse text](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/lines-kept-as-written.md): Every line ends where the writer ended it. A line that is too long goes on below, set in.

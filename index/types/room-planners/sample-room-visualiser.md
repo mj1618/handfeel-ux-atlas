@@ -3,7 +3,7 @@
 
 Pick a ready room and press a paint, floor or fabric to see it there at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Paint, flooring, tile and fabric shops, at the start of the search
@@ -81,4 +81,4 @@ The room stays on top while the swatches scroll under it. The order button stays
 - [3D configurator with versions](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/model-versions.md) in 3D models and floor plans: Choose colour, size and extras: the model and the price change while you look.
 - Alternative to [Order samples first](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/order-samples-first.md) in Subscribe, sample, offer, bid, name a price and ask: Pick up to five samples into a small tray, get them by post, then buy in the fabric you liked.
 - Alternative to [Furniture shop by room pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/beauty-furniture-and-flower-shops/furniture-room-pictures.md) in Beauty, furniture, flower and jewellery shops: One furnished room fills the page. Press a piece in it for price, colours and delivery.
-- Alternative to [Photo redesign by style](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/photo-makeover.md): Upload a photo, pick a style, and get your room redone with products you can buy.
+- Alternative to [Material board for a room](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/materials-side-by-side.md): Real-looking samples of floor, paint, cloth, wood and stone lie side by side, each tied to its place in the room.

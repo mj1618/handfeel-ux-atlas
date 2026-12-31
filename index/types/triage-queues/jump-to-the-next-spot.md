@@ -3,7 +3,7 @@
 
 One key opens the next record that needs you, scrolled to the exact question. Another key goes back.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Managers, editors and owners who do their own work and are asked something inside bills, orders, comments and documents.

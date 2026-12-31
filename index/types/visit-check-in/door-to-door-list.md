@@ -3,7 +3,7 @@
 
 Every door of the street in a row. One press: nobody in, yes, no or come back.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Selling, fundraising, surveys and campaigns from door to door, and leaflets that need a signature.

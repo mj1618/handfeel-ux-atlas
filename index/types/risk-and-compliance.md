@@ -4,7 +4,7 @@
 Keep track of what could go wrong, which rules and laws must be met, and who does what about it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-15 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: risk matrix, risk log, risk assessment, heat map of risks, likelihood and impact, inherent and residual risk, GRC, governance risk and compliance, controls and evidence, audit checklist, audit readiness, evidence collection, ISO 27001, SOC 2, document control, controlled document library, controlled documents, SOP library, procedure library, policy management, document review date, master document list, obsolete copies, read and acknowledge, compliance dashboard, controls dashboard, audit dashboard, readiness overview, compliance overview, framework progress, legal register, compliance register, obligations register, register of laws, regulatory change, policy and compliance register, audit findings, audit finding tracker, findings and actions, corrective action plan, non-conformity, CAPA, issue remediation, risk acceptance, policy exception, security exception, risk exception, waiver register, accept a risk, exemption, deviation, register of AI in use, AI register, algorithm register, algorithm register entry, AI governance, AI governance register, AI inventory, model bias and rule audit, record of data processing, record of processing activities, ROPA, data inventory, data map, article 30 register, processing register, franchise compliance score, store audit, branch comparison, site ranking, permit to work, hot work permit, work permit, permit system.
+18 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: risk matrix, risk log, risk assessment, heat map of risks, likelihood and impact, inherent and residual risk, GRC, governance risk and compliance, controls and evidence, audit checklist, audit readiness, evidence collection, ISO 27001, SOC 2, document control, controlled document library, controlled documents, SOP library, procedure library, policy management, document review date, master document list, obsolete copies, read and acknowledge, compliance dashboard, controls dashboard, audit dashboard, readiness overview, compliance overview, framework progress, legal register, compliance register, obligations register, register of laws, regulatory change, policy and compliance register, audit findings, audit finding tracker, findings and actions, corrective action plan, non-conformity, CAPA, issue remediation, risk acceptance, policy exception, security exception, risk exception, waiver register, accept a risk, exemption, deviation, register of AI in use, AI register, algorithm register, algorithm register entry, AI governance, AI governance register, AI inventory, model bias and rule audit, record of data processing, record of processing activities, ROPA, data inventory, data map, article 30 register, processing register, franchise compliance score, store audit, branch comparison, site ranking, permit to work, hot work permit, work permit, permit system, privacy impact assessment, DPIA, PIA, data protection impact assessment, privacy assessment, threshold assessment, FMEA, FMEA worksheet, failure mode and effects analysis, risk priority number, RPN, job hazard analysis, JHA, job safety analysis, JSA, safe work method statement, SWMS, toolbox talk.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -24,6 +24,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a dangerous job may be done only for some hours and under conditions: **Permit to work for risky jobs** (`permit-to-work`). It cannot start before all is checked and signed, and it ends by the clock.
 - If many shops or franchisees are checked by the same rules: **Branches by compliance score** (`branches-by-score`). The worst one is on top, with what it still has to repair.
 - If several AI systems are in use and nobody has the whole picture: **Register of AI in use** (`ai-use-register`). Purpose, risk, last test and owner stand in one row, with a version for the public.
+- If you want to use data about people in a new way, and need a yes first: **Privacy impact assessment** (`before-data-is-used-in-a-new-way`). Five questions sort out the harmless plans, and the others get no yes without measures.
+- If a crew plans a job with several steps that could hurt somebody: **Job hazard analysis, step by step** (`job-steps-with-dangers`). Each step has its dangers and what is done, and everybody signs the same plan.
+- If a product or a process that runs every day should fail less often: **Failure mode table (FMEA)** (`failure-mode-table`). It goes step by step, and shows with numbers if an action helped.
 
 ## Compare
 
@@ -44,6 +47,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Permit to work for risky jobs | May this job start now? | One job only | Before and during the job | One job for some hours | Made for it | Medium: signatures, clock |
 | Branches by compliance score | Which shop needs help first? | Worst score | After each round of audits | Hundreds of shops | Good, list then shop | Medium: same audit everywhere |
 | Register of AI in use | Which AI do we use? | Due test, then risk | A new AI, each quarter | About 50 systems | Good, one card each | Low |
+| Privacy impact assessment | May we use data like this? | The answers | Before something new | One plan at a time | Good, one risk per card | Medium: questions raise risks |
+| Job hazard analysis, step by step | What can happen at each step? | Order of the work | The day before the job | 5 to 10 steps | Good, steps below each other | Medium: signatures, changes |
+| Failure mode table (FMEA) | Which failure do we fix first? | Step, or points | Improving a process | About 100 failures | Fair: a card each | Medium |
 
 ## Options
 
@@ -122,6 +128,21 @@ All shops with score, change and open points, the worst first. Press one to see 
 Each AI with its purpose, whom it affects, risk, last test and owner, and a plain page for the public. Best for: Companies and public offices that use several AI systems and want to know, and show, what they do. Avoid when: You use one writing helper. A line in the list of tools is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/ai-use-register.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/previews/ai-use-register.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/previews/ai-use-register-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/ai-use-register.html)
 
+### 16. Privacy impact assessment (`before-data-is-used-in-a-new-way`)
+
+Five yes or no questions decide if a full check is needed. Answers raise risks, each needs a measure. Best for: Before a new tool, camera or analysis that uses data about people, when somebody has to say yes first. Avoid when: The use is running and only has to be listed: that belongs in the record of personal data.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/before-data-is-used-in-a-new-way.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/previews/before-data-is-used-in-a-new-way.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/previews/before-data-is-used-in-a-new-way-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/before-data-is-used-in-a-new-way.html)
+
+### 17. Job hazard analysis, step by step (`job-steps-with-dangers`)
+
+The job in steps, each with its dangers, what is done against them, the risk before and after. The crew signs. Best for: Work with several steps and people that could hurt somebody, planned the day before. Avoid when: A short risky job on the day: use a permit. Office risks: use the register.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/job-steps-with-dangers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/previews/job-steps-with-dangers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/previews/job-steps-with-dangers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/job-steps-with-dangers.html)
+
+### 18. Failure mode table (FMEA) (`failure-mode-table`)
+
+For each step: how it can fail, what follows, and three scores multiplied. After the action, scored again. Best for: Improving a product or a process that runs many times, with a team that knows each step. Avoid when: A handful of business risks: a register is quicker. One dangerous job: go through its steps instead.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/failure-mode-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/previews/failure-mode-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/previews/failure-mode-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/failure-mode-table.html)
+
 ## Pitfalls
 
 - Only numbers from 1 to 5. Two people mean different things by “3”: write what each step means.
@@ -140,6 +161,8 @@ Each AI with its purpose, whom it affects, risk, last test and owner, and a plai
 - A list of personal data sorted by tool. The question is always why you have it: one row for each purpose.
 - A permit that stays open after the job. It ends by the clock, and somebody signs that the place is safe.
 - Comparing shops by a score without saying what to repair. The open points are what helps.
+- Multiplied scores alone. Harm of 10 that is rare and easy to see gets few points: severe harm always needs an action.
+- A safety plan that changes after people signed it. Take the signatures back and say which step is new.
 
 ## Often used with it
 

@@ -79,6 +79,6 @@ Pages lie on each other like cards, the last used in front. Leaf back, or swipe 
 
 ## Often used with it
 
-[Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Back, forward and history](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Favourites and pins](https://mj1618.github.io/handfeel-ux-atlas/index/types/favourites.md)
+[Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Back, forward and history](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Favourites and pins](https://mj1618.github.io/handfeel-ux-atlas/index/types/favourites.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=browser-tabs. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-tabs.json

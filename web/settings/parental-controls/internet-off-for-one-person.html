@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pause the internet for one person</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.pg { max-width: 1080px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; overflow-wrap: anywhere; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+[tabindex="-1"]:focus { outline: 0; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+.two { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; }
+.who { list-style: none; padding: 0; display: grid; gap: 2px; } .who li { position: relative; display: grid; align-items: center; } .who [data-quick] { position: absolute; right: 12px; } .who [data-p] { width: 100%; padding-right: 92px !important; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; align-items: center; padding: 10px 12px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .who [data-p]:hover { background: var(--wash-1); } .who [data-p][aria-current="true"] { background: var(--wash-accent); } .who b { font-weight: var(--fw-medium); } .who small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } 
+.main { display: grid; gap: var(--sp-6); } .main > section { display: grid; gap: var(--sp-3); }
+.now { padding: var(--sp-6); border-radius: var(--r-lg); background: var(--surface-2); gap: var(--sp-4) !important; } .now h2 { font-size: var(--fs-24); line-height: 32px; } .now.is-off { background: var(--strong); color: var(--on-strong); } .now.is-off .ui-muted { color: inherit; }
+.big { justify-self: start; min-width: 220px; } .len { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.dv { list-style: none; padding: 0; border-top: 1px solid var(--line); } .dv li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .dv .ui-icon { color: var(--text-muted); } .dv b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .dv p { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.night { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; } .night .ui-select { width: 128px; } .night .ui-segment { flex: none; }
+.child { max-width: 520px; margin: var(--sp-10) auto; text-align: center; display: grid; gap: var(--sp-4); justify-items: center; } .child .ui-icon { width: 40px; height: 40px; color: var(--text-muted); }
+#see { padding-block: 5px; } .back { display: none; justify-self: start; margin-left: -10px; }
+@media (max-width: 800px) { .two { grid-template-columns: minmax(0, 1fr); } .main, .is-in .side, .is-in .lead { display: none; } .is-in .main { display: grid; } .back { display: inline-flex; } .now { padding: var(--sp-4); } .big { width: 100%; } .len .ui-btn { flex: 1 1 calc(50% - 8px); } .who li + li { border-top: 1px solid var(--line); } .who [data-quick] { right: 0; } .who [data-p] { padding: 12px 0; border-radius: 0; } .who [data-p][aria-current="true"] { background: none; } .night .ui-select { flex: 1 1 110px; width: auto; } }
+</style>
+</head>
+<body>
+<main class="pg" id="pg"><header class="lead"><h1>Home network</h1><p class="ui-muted" id="lead"></p></header><div id="note"></div>
+  <div class="two" id="two"><nav class="side" aria-label="People"><ul class="who" id="who"></ul></nav><div class="main" id="main" tabindex="-1"></div></div><div id="child" hidden></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="to" popover aria-label="Whose is it?"></div>
+<script>
+/* The family of the other options: Leo 11, Mia 7, Ava 15. It is Monday 28 December 2026, 4:10 pm. */
+const $ = (id) => document.getElementById(id), and = (l) => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`, many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const START = () => ({ leo: { n: 'Leo', c: 1, night: ['9 pm', '7 am', 'school', true], dev: [['Tablet', 'tablet', 'Online now'], ['Game console', 'monitor', 'Online now'], ['Phone', 'mobile', 'Online now', 'cell'], ['School laptop', 'laptop', 'Last seen at 2:40 pm', 'keep']] },
+  mia: { n: 'Mia', c: 2, night: ['8 pm', '7 am', 'all', true], dev: [['Tablet', 'tablet', 'Last seen at noon']] }, ava: { n: 'Ava', c: 5, night: ['11 pm', '6 am', 'school', false], dev: [['Phone', 'mobile', 'Online now', 'cell'], ['Laptop', 'laptop', 'Online now']] },
+  house: { n: 'For everybody', none: true, night: ['11 pm', '6 am', 'all', false], dev: [['Living room TV', 'monitor', 'Online now'], ['Printer', 'printer', 'Online now', 'keep']] } });
+let P, at, fresh, dead;
+const what = (p) => p.dev.filter((d) => d[3] !== 'keep'), line = (p) => p.off ? (p.off === 'on' ? 'Paused' : `Paused until ${p.off}`) : (what(p).filter((d) => /^Online/.test(d[2])).length ? `${many(what(p).filter((d) => /^Online/.test(d[2])).length, 'device')} online` : 'Nothing online');
+const LEN = [['4:40 pm', '30 minutes'], ['5:10 pm', '1 hour'], ['6 pm', 'Until 6 pm'], ['7 am tomorrow', 'Until 7 am']];
+const face = (p) => p.none ? `<span class="ui-avatar ui-avatar--none">${ui.icon('home', 'sm')}</span>` : `<span class="ui-avatar ui-avatar--${p.c}" aria-hidden="true">${p.n[0]}</span>`;
+function draw(focus) {
+  $('lead').textContent = dead ? 'The router does not answer.' : `${many(Object.values(P).reduce((a, p) => a + p.dev.length, 0), 'device')}, sorted by who uses them.`;
+  $('note').hidden = !dead && !fresh; $('note').innerHTML = dead ? `<div class="ui-alert ui-alert--bad">${ui.icon('offline')}<div class="ui-alert__body"><p class="ui-alert__title">The router has been offline since 3:52 pm</p><p>What you press now is done as soon as it is back. Set hours go on, the router knows them.</p></div></div>` : fresh ? `<div class="ui-alert ui-alert--info">${ui.icon('mobile')}<div class="ui-alert__body"><p class="ui-alert__title">New on your Wi-Fi: a phone, “Galaxy-7F”</p><p>It belongs to nobody, so no pause stops it. Phones can also turn up again with a new address.</p></div><button class="ui-btn ui-btn--sm" id="whose" data-ui-menu="to">Whose is it?</button></div>` : '';
+  $('who').innerHTML = Object.entries(P).map(([k, p]) => `<li><button data-p="${k}" aria-current="${k === at}">${face(p)}<span><b>${p.n}</b><small>${line(p)}</small></span></button><button class="ui-btn ui-btn--sm" data-quick="${k}" aria-label="${p.off ? 'Turn on the internet for' : 'Pause'} ${p.none ? 'shared devices' : p.n}">${p.off ? 'Turn on' : 'Pause'}</button></li>`).join('');
+  const p = P[at], w = what(p), n = p.night, sel = (id, l, v, o) => `<span class="ui-select"><select id="${id}" aria-label="${l}">${o.map((x) => `<option ${x === v ? 'selected' : ''}>${x}</option>`).join('')}</select></span>`;
+  $('main').innerHTML = `<button class="ui-btn ui-btn--ghost back" id="back">${ui.icon('arrow-left')}Home network</button>
+  <section class="now ${p.off ? 'is-off' : ''}" aria-label="${p.n}: internet"><div><h2 id="st" tabindex="-1">${p.none ? 'Shared devices are' : `${p.n} is`} ${p.off ? (dead ? 'about to be paused' : 'paused') : 'online'}</h2><p class="ui-muted">${p.off ? `${p.off === 'on' ? 'Until you turn it on again' : `On again by itself at ${p.off}`}. ${and(w.map((d) => d[0]))} ${w.length > 1 ? 'have' : 'has'} no internet.` : `One press stops ${w.length > 1 ? `all ${w.length} devices: ${and(w.map((d) => d[0].toLowerCase()))}` : `the ${w[0][0].toLowerCase()}`}.`}</p></div>
+  <button class="ui-btn ${p.off ? '' : 'ui-btn--primary'} ui-btn--xl big" id="flip">${ui.icon(p.off ? 'play' : 'pause')}${p.off ? 'Turn it on now' : 'Pause now'}</button>
+  <div class="len" role="group" aria-label="For how long">${LEN.map(([t, l]) => `<button class="ui-btn ui-btn--toggle" data-t="${t}" aria-pressed="${p.off === t}">${l}</button>`).join('')}</div></section>
+  <section aria-labelledby="nh"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="nt" ${n[3] ? 'checked' : ''}><span class="ui-choice__text"><span id="nh"><b>Off each night</b></span><span class="ui-small ui-muted">${n[3] ? `Next: today at ${n[0]}` : 'Not used'}</span></span></label>${n[3] ? `<div class="night">${sel('na', 'Off from', n[0], ['7 pm', '8 pm', '8:30 pm', '9 pm', '10 pm', '11 pm'])}<span>to</span>${sel('nb', 'On again at', n[1], ['6 am', '7 am', '8 am'])}<span class="ui-segment" role="group" aria-label="Nights"><button aria-pressed="${n[2] === 'school'}" data-value="school">School nights</button><button aria-pressed="${n[2] === 'all'}" data-value="all">Every night</button></span></div>` : ''}</section>
+  <section aria-labelledby="dh"><h2 id="dh">${p.none ? 'Shared' : `${p.n}’s`} devices</h2><ul class="dv">${p.dev.map((d, i) => `<li>${ui.icon(d[1])}<div><b>${d[0]}</b><p>${d[3] === 'keep' ? 'Never paused' : p.off && !dead ? 'No internet' : d[2]}${d[3] === 'cell' ? '. Can still use its mobile data' : ''}</p></div><button class="ui-btn ui-btn--sm" data-keep="${i}" aria-pressed="${d[3] === 'keep'}" aria-label="${d[0]}: ${d[3] === 'keep' ? 'pause it too' : 'never pause it'}">${d[3] === 'keep' ? 'Pause it too' : 'Leave out'}</button></li>`).join('')}</ul></section>
+  ${p.none ? '' : `<p class="q">${p.n} sees a page that says who paused it and until when. <button class="ui-link" id="see">See it</button></p>`}`;
+  if (focus) (typeof focus === 'string' ? document.querySelector(focus) : focus)?.focus({ preventScroll: true });
+}
+function pause(t, f) { const p = P[at], was = p.off, wait = !!dead; p.off = t; draw(f); ui.toast(t ? `${p.n}: ${wait ? 'pauses when the router is back' : t === 'on' ? 'paused' : `paused until ${t}`}` : `${p.n}: internet is on`, { action: 'Undo', onAction() { p.off = was; draw('#flip'); } }); }
+function childPage() { const p = P[at], o = p.off; $('two').hidden = true; $('note').hidden = true; document.querySelector('.lead').hidden = true; $('child').hidden = false; $('child').innerHTML = `<div class="child">${ui.icon('pause')}<h1 id="ch" tabindex="-1">${o && o !== 'on' ? `The internet is back at ${o}` : 'The internet is paused'}</h1><p>Mum paused it for ${p.n}. Nothing is broken, and calls still work.</p><button class="ui-btn" id="bk">Back to your page</button><p class="q">This is what ${p.n} sees when a page is opened.</p></div>`; $('ch').focus(); }
+$('who').onclick = (e) => { const x = e.target.closest('[data-quick]'); if (x) { const k = x.dataset.quick; if (!matchMedia('(max-width: 800px)').matches || !$('pg').classList.contains('is-in')) at = k; pause(P[k].off ? '' : 'on', `[data-quick="${k}"]`); return; } const b = e.target.closest('[data-p]'); if (!b) return; at = b.dataset.p; $('pg').classList.add('is-in'); draw(`[data-p="${at}"]`); if (matchMedia('(max-width: 800px)').matches) { scrollTo(0, 0); $('st').focus(); ui.settle($('main')); } };
+$('main').addEventListener('click', (e) => { const b = e.target.closest('button'), p = P[at]; if (!b) return;
+  if (b.id === 'back') { $('pg').classList.remove('is-in'); draw(`[data-p="${at}"]`); }
+  if (b.id === 'flip') pause(p.off ? '' : 'on', '#flip'); if (b.dataset.t) pause(p.off === b.dataset.t ? '' : b.dataset.t, `[data-t="${b.dataset.t}"]`);
+  if (b.dataset.keep) { const d = p.dev[b.dataset.keep]; if (d[3] !== 'keep' && what(p).length === 1) return ui.toast('One device has to stay in, or there is nothing to pause'); d[3] = d[3] === 'keep' ? '' : 'keep'; draw(`[data-keep="${b.dataset.keep}"]`); ui.say(`${d[0]} ${d[3] ? 'is never paused' : 'is paused too'}`); }
+  if (b.id === 'see') childPage(); });
+$('main').addEventListener('change', (e) => { const n = P[at].night, t = e.target; if (t.id === 'nt') { n[3] = t.checked; draw('#nt'); } if (t.id === 'na') { n[0] = t.value; draw('#na'); } if (t.id === 'nb') n[1] = t.value; if (n[3] && t.id !== 'nt') ui.toast(`${P[at].n}: off from ${n[0]} to ${n[1]}`); });
+$('main').addEventListener('ui:change', (e) => { if (e.detail?.value) P[at].night[2] = e.detail.value; });
+$('child').onclick = (e) => { if (e.target.id !== 'bk') return; $('child').hidden = true; $('two').hidden = false; document.querySelector('.lead').hidden = false; draw('#see'); };
+$('note').onclick = () => { $('to').innerHTML = Object.entries(P).map(([k, p]) => `<button class="ui-menu__item" data-o="${k}"><span>${p.n}</span></button>`).join('') + '<div class="ui-menu__sep"></div><button class="ui-menu__item" data-o=""><span>A guest, leave it alone</span></button>'; };
+$('to').onclick = (e) => { const b = e.target.closest('[data-o]'); if (!b) return; ui.hide($('to')); fresh = false; const k = b.dataset.o; if (k) { at = k; P[k].dev.push(['Phone “Galaxy-7F”', 'mobile', 'Online now', 'cell']); } $('pg').classList.toggle('is-in', !!k); draw('#st'); ui.toast(k ? `Added to ${P[k].n}${P[k].off ? ' and paused' : ''}` : 'It stays online as a guest'); };
+document.addEventListener('ui:state', () => { const s = ui.state; P = START(); at = 'leo'; fresh = s === 'new-device'; dead = s === 'router-offline'; if (s === 'paused') P.leo.off = '6 pm'; if (s === 'what-leo-sees') { P.leo.off = '6 pm'; } if (s === 'router-offline') P.leo.off = 'on'; $('pg').classList.toggle('is-in', ['paused', 'router-offline'].includes(s)); draw(); if (s === 'what-leo-sees') childPage(); });
+</script>
+</body>
+</html>

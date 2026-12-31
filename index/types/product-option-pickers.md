@@ -4,7 +4,7 @@
 Choose the exact version of a product and see which ones can be had.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: variant picker, variant selector, option picker, size picker, size selector, colour swatches, color swatches, product options, product variants, SKU selector, size chart, size guide, fit finder, quick add, size recommendation, recommended size, your size, runs small, runs large, true to size, size from past orders, condition picker, condition grades, item condition, used condition, refurbished grade, second-hand condition, grading scale, like new very good good.
+10 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: variant picker, variant selector, option picker, size picker, size selector, colour swatches, color swatches, product options, product variants, SKU selector, size chart, size guide, fit finder, quick add, size recommendation, recommended size, your size, runs small, runs large, true to size, size from past orders, condition picker, condition grades, item condition, used condition, refurbished grade, second-hand condition, grading scale, like new very good good, ring size finder, ring sizer, ring size chart, ring size converter, online ring sizer, printable ring sizer, measure ring size.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you sell clothing, shoes or anything worn: **Size guide** (`size-guide`). People who know their measures want the table. Offer it beside every size picker.
 - If signed-in customers have bought clothes or shoes from you before: **Your likely size** (`likely-size-named`). Their kept and returned sizes answer the question, so they only confirm. Give newcomers the fit advice or the size guide.
 - If you sell used or returned goods in grades such as Like new and Good: **Condition picker for used goods** (`how-worn-it-is`). A word like Good means nothing alone. The same spot in every grade shows what it means.
+- If you sell rings, and people do not know their size: **Ring size finder** (`ring-on-the-screen`). A ring from the drawer on the screen gives it in a minute.
 
 ## Compare
 
@@ -31,6 +32,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option dropdowns | Only the chosen ones | Four | After opening | 50 per option | No |
 | Your likely size | All sizes, one named | One to confirm | At once | 10 sizes | Yes: from past orders |
 | List of versions | All combinations | One | At once, per line | 12, or 50 with search | No |
+| Ring size finder | One size, per country | Two, after measuring | Not shown | Rings only | Yes: with a ring you own |
 | Condition picker for used goods | All grades, side by side | One, for the grade | At once | 3 to 6 grades | No |
 
 ## Options
@@ -75,7 +77,12 @@ Names one size from what you kept and sent back, and says if this one runs small
 Each line is one whole version with its stock and price; choose one line. Best for: Few versions, versions with their own prices, and buyers who know what they need. Avoid when: Every combination exists: 6 sizes in 8 colours make 48 lines.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/list-of-versions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-option-pickers/previews/list-of-versions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-option-pickers/previews/list-of-versions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-option-pickers/list-of-versions.html)
 
-### 9. Condition picker for used goods (`how-worn-it-is`)
+### 9. Ring size finder (`ring-on-the-screen`)
+
+Lay a ring on a circle on the screen, make it fit, and read the size for each country. Best for: Jewellery and smart rings. Avoid when: The ring is dear and cannot be resized: send a sizer first, or measure in the shop.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/ring-on-the-screen.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-option-pickers/previews/ring-on-the-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-option-pickers/previews/ring-on-the-screen-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-option-pickers/ring-on-the-screen.html)
+
+### 10. Condition picker for used goods (`how-worn-it-is`)
 
 Grades of wear are the options, and each shows the same spot in a photo, its faults and its price. Best for: Second-hand clothes, phones, cameras, books and returned goods sold by grade. Avoid when: Every used piece is one of a kind: show that very piece with its own photos and marks.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/how-worn-it-is.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-option-pickers/previews/how-worn-it-is.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-option-pickers/previews/how-worn-it-is-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-option-pickers/how-worn-it-is.html)
@@ -93,6 +100,7 @@ Grades of wear are the options, and each shows the same spot in a photo, its fau
 - A picture that stays navy after choosing olive.
 - A chosen version that is not in the address, so a shared link opens another one.
 - Sold out shown only by a paler colour. Add a line through it, and words.
+- Drawing something in “true size” without setting the screen first. Every screen has another size of pixel.
 
 ## Often used with it
 

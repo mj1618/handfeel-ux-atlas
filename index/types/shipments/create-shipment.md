@@ -3,7 +3,7 @@
 
 Pick a box, type the weight, choose a price, and buy the label.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every shop that packs its own parcels, one order at a time.

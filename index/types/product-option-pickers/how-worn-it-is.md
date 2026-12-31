@@ -3,7 +3,7 @@
 
 Grades of wear are the options, and each shows the same spot in a photo, its faults and its price.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Second-hand clothes, phones, cameras, books and returned goods sold by grade.

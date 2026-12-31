@@ -77,5 +77,5 @@ The main use. Map on top half, the answer right under it, both buttons as wide a
 ## Also consider
 
 - [Map of allowed places: pins with times and rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/zoning-maps/pins-with-rules.md) in Land and zoning maps: Pins show where it is allowed now and until when. Press one to read its rules.
-- [Store finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders.md): Find a shop that sells it within reach, and keep one as your own shop.
+- [Store finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders.md): Find a place within reach that has or does what you need, and keep one as your own.
 - [Split list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.

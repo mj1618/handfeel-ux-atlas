@@ -4,7 +4,7 @@
  "section": "accounting",
  "usefulness": 21,
  "job": "Get paid step by step for a building job, extra work included, and have the client agree to it.",
- "summary": "Claim by percent or by stage, let the client check it, and get extra work signed on site.",
+ "summary": "Claim by percent or by stage, let the client check it, get extra work signed, and get the retention back.",
  "aka": [
   "progress claim",
   "payment application",
@@ -24,7 +24,15 @@
   "extra work ticket",
   "daywork sheet",
   "dayworks",
-  "valuation"
+  "valuation",
+  "retention tracker",
+  "retention register",
+  "retention release",
+  "retainage tracker",
+  "release retainage",
+  "money held back",
+  "defects liability period",
+  "retention money"
  ],
  "tags": [
   "construction",
@@ -34,7 +42,8 @@
   "site",
   "signature",
   "variation",
-  "subcontractor"
+  "subcontractor",
+  "defects"
  ],
  "decide": [
   {
@@ -61,6 +70,11 @@
    "if": "Extra work is done but often never billed",
    "use": "extra-work-tickets-to-claim",
    "because": "It shows the money that is signed and lying there, and what still needs a signature."
+  },
+  {
+   "if": "The job is done, but part of the money is still held back",
+   "use": "money-held-back-and-when-due",
+   "because": "It keeps both days in view for every job, says what blocks them, and claims in two presses."
   }
  ],
  "compare": {
@@ -106,6 +120,13 @@
     "Signatures from the tickets",
     "Good",
     "Jobs with much extra work"
+   ],
+   "money-held-back-and-when-due": [
+    "Office, after handover",
+    "Nothing, only ticks",
+    "Handover day, and faults fixed",
+    "Very good",
+    "Several jobs with retention"
    ]
   }
  },
@@ -127,7 +148,8 @@
   "Extra work written down at the end of the month, from memory",
   "Prices typed in front of the client while they wait to sign",
   "A signed ticket that can still be changed",
-  "Adding a ticket to two claims"
+  "Adding a ticket to two claims",
+  "Retention that nobody asks for. The second half is due long after the team has moved on, so the day needs a list of its own"
  ],
  "usedIn": [
   "job-costing",
@@ -186,6 +208,30 @@
    "url": "https://www.consumer.vic.gov.au/housing/building-and-renovating/plan-and-manage-your-building-project/deposits-and-payments",
    "publisher": "Consumer Affairs Victoria",
    "howUsed": "A set share of the price for each finished stage, what finished means, and not paying ahead. The shares in our demo are invented.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Understanding retention in construction contracts",
+   "url": "https://www.procore.com/en-au/library/retention-construction",
+   "publisher": "Procore",
+   "howUsed": "A central register of retention, and release tied to papers and faults fixed. Basis for money-held-back-and-when-due",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Defects liability period and retentions",
+   "url": "https://www.qbcc.qld.gov.au/contracts/defects-liability-period-retentions",
+   "publisher": "Queensland Building and Construction Commission",
+   "howUsed": "The fault period after handover, and that retention has to be released when it ends",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Retainage",
+   "url": "https://en.wikipedia.org/wiki/Retainage",
+   "publisher": "Wikipedia",
+   "howUsed": "Two halves: at completion and after the defects period; who holds money from whom",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -717,6 +763,122 @@
     "all-claimed"
    ],
    "height": 760,
+   "width": "container",
+   "apps": [
+    "accounting"
+   ]
+  },
+  {
+   "id": "money-held-back-and-when-due",
+   "name": "Retention held and when it is due",
+   "usefulness": 21,
+   "idea": "Each job with its two halves of retention: due at handover, due after the fault period, or blocked.",
+   "bestFor": "Builders and trades with several jobs, where retention falls due months after the last claim.",
+   "avoidWhen": "Contracts without retention, or one job with one date: a reminder in the calendar does it.",
+   "tradeoffs": {
+    "gains": [
+     "Money that is due is not forgotten a year later",
+     "What blocks a half stands beside it, with the faults to tick off",
+     "Shows both sides: held from us and held by us"
+    ],
+    "costs": [
+     "Needs the handover day and the fault period of each contract",
+     "The faults have to be kept up to date"
+    ]
+   },
+   "seenIn": [
+    "Procore (advice on a central retention register)",
+    "Retention terms in building contracts"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Large: what can be claimed now. Under it all that is held, and what waits for faults",
+     "Held from us, or Held by us",
+     "A row per job: name, client and how the sum comes about. Then two halves side by side: at handover, and after the fault period",
+     "Each half: sum, its state (due on a day, nothing in the way, faults open, claimed, paid) and at most one button",
+     "The faults open under the row, with ticks"
+    ],
+    "flow": [
+     "Open: the job with money to claim stands first",
+     "Claim $4,600.00: a short claim with the contract day, the half, GST and the total. Send it, with Undo",
+     "The half says when it was claimed and until when they pay",
+     "2 faults open: open the list, tick what is fixed. After the last tick the Claim button appears in the half",
+     "Held by us: the same list for the firms that work for us, with Release in place of Claim"
+    ],
+    "behaviour": [
+     "Both halves are made by themselves from the claims. During the job the sum grows with each claim",
+     "First half: due on the day of handover. Second half: the handover day plus the fault period of the contract",
+     "Can be claimed = day reached and no fault open",
+     "Order: can be claimed, blocked, claimed, not due yet",
+     "A half that is due counts its days in the row",
+     "Planned handover: the day says it depends on it",
+     "A paid half stays in the row, without weight, until both are paid. Then the job leaves the list",
+     "A released half goes out with the next payment, and the firm is told"
+    ],
+    "states": [
+     "default: one half to claim, one blocked, one claimed, one job still running",
+     "faults-open: the list under the row",
+     "faults-fixed: the last tick is set, Claim is there",
+     "claim: the paper before it goes",
+     "claimed: with the day they pay",
+     "held-by-us: the firms",
+     "nothing-held: one sentence on what turns up here"
+    ],
+    "keyboard": [
+     "Tab: one button per job, then its faults",
+     "Space: tick a fault",
+     "Escape: close the claim"
+    ],
+    "phone": "Each job is a block with the two halves under each other, named, sum at the right. Buttons take the full width.",
+    "a11y": [
+     "Each job is an article with its name as heading",
+     "The button that opens faults says if it is open",
+     "\"All fixed. $3,150.00 is ready\" is read out after the last tick"
+    ],
+    "copy": [
+     "\"Nothing in the way\", \"2 faults open\", not \"Eligible\" and \"Ineligible\"",
+     "\"Due since 11 December, 17 days\"",
+     "\"If handover is on 26 February\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same blocks, and a photo to go with each fixed fault"
+    },
+    {
+     "formFactor": "calendar",
+     "ref": "",
+     "how": "Both days of each job as entries, with the sum"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "A note on the day a half falls due, with Claim in it"
+    },
+    {
+     "formFactor": "spreadsheet",
+     "ref": "",
+     "how": "One line per job with both sums, days and states"
+    }
+   ],
+   "alternatives": [
+    "progress-claims/claim-by-percent-done",
+    "work-requests",
+    "getting-paid"
+   ],
+   "states": [
+    "default",
+    "faults-open",
+    "faults-fixed",
+    "claim",
+    "claimed",
+    "held-by-us",
+    "nothing-held"
+   ],
+   "height": 800,
    "width": "container",
    "apps": [
     "accounting"

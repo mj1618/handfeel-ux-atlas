@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirm that we work together</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; text-wrap: pretty; } h1:focus, h2:focus { outline: 0; } ul { margin: 0; padding: 0; list-style: none; }
+  .pg { max-width: 1160px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: var(--sp-10); align-items: start; } .pg > * { min-width: 0; }
+  .side { display: none; } .hd { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: space-between; align-items: center; margin-bottom: var(--sp-4); } .hd h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+  .r { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-4); align-items: center; padding: var(--sp-3) 12px; margin-inline: -12px; border-bottom: 1px solid var(--line); } .r.is-on { background: var(--wash-accent); } .nm { min-height: 24px; padding: 2px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; overflow-wrap: anywhere; } .nm:hover { text-decoration: underline; } .r small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .r .ui-row { justify-content: flex-end; }
+  .cl { background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-4); } .cl .hd { margin-bottom: var(--sp-3); } .cl .hd h2 { font-size: var(--fs-14); } .msg { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-6); display: grid; gap: var(--sp-5); } .from { display: flex; gap: 12px; align-items: center; padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); } .msg h2 { font-size: var(--fs-20); line-height: var(--lh-20); } .msg h3 { font-size: var(--fs-14); margin-bottom: 4px; }
+  .can li { display: flex; gap: 8px; padding: 3px 0; } .can svg { flex: none; margin-top: 2px; } .can .no { color: var(--text-muted); } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  @media (max-width: 860px) { .pg { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4) var(--sp-4) var(--sp-10); gap: var(--sp-5); } .side { display: flex; } .side button { flex: 1; } .pg[data-side="me"] .cl, .pg[data-side="them"] .me { display: none; } .nm { min-height: 32px; } .cl { padding: var(--sp-3); } }
+  @media (max-width: 480px) { .r { grid-template-columns: minmax(0, 1fr); } .r .ui-row { justify-content: space-between; } .msg { padding: var(--sp-4); } .acts .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="pg" id="pg" data-side="me">
+  <span class="ui-segment side" role="group" aria-label="Whose screen" id="side"><button aria-pressed="true" data-value="me">You</button><button aria-pressed="false" data-value="them">Your client</button></span>
+  <section class="me" aria-labelledby="t"><div class="hd"><h1 id="t" tabindex="-1">Clients</h1><button class="ui-btn ui-btn--primary" type="button" data-ui-dialog="ask">Ask to link a client</button></div><ul id="rows"></ul></section>
+  <section class="cl" aria-labelledby="ct"><div class="hd"><h2 id="ct"></h2><span class="ui-segment" role="group" aria-label="Where it arrives" id="where"><button aria-pressed="true" data-value="mail">Email</button><button aria-pressed="false" data-value="app">In the app</button></span></div><div class="msg" id="msg"></div></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-labelledby="at"><button class="ui-sheet__grip" type="button"></button><form id="af" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="at">Ask to link a client</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg"><div class="ui-field"><label class="ui-label" for="an">Client</label><input class="ui-input" id="an" autocomplete="off" placeholder="Juniper Street Hair" autofocus></div><div class="ui-field"><label class="ui-label" for="am">Email of the owner</label><input class="ui-input" id="am" type="email" autocomplete="off"><p class="ui-error" id="ae" hidden></p></div>
+  <fieldset class="ui-choices"><legend>What you do for them</legend><div id="can" class="ui-choices"></div></fieldset><p class="ui-muted ui-small">You see nothing of their account until they say yes. They have 21 days.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send request</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="end" aria-labelledby="et"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="et"></h2></div><div class="ui-dialog__body"><p id="eb"></p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close autofocus>Keep working together</button><button class="ui-btn ui-btn--danger" type="button" data-ui-close="yes">End it</button></div></dialog>
+<script>
+{
+  const $ = (id) => document.getElementById(id), icon = ui.icon, h = ui.escape, ME = 'Fieldhouse Studio';
+  const DO = { web: 'Change the website', inv: 'See invoices', msg: 'Answer booking requests', pay: 'Pay bills and change the card' };
+  const C = () => [
+    { id: 'okafor', n: 'Okafor Dental', p: 'Ifeoma', s: 'wait', can: ['web', 'inv'], d: 'Asked on 26 December, open until 16 January' },
+    { id: 'ashby', n: 'Ashby Electrical', p: 'Joan', s: 'late', can: ['web'], d: 'Asked on 4 December, ran out on 25 December' },
+    { id: 'duarte', n: 'Duarte Bakery', p: 'Rui', s: 'no', can: ['web', 'inv'], d: 'Said no on 18 December' },
+    { id: 'harlow', n: 'Harlow Florists', p: 'Tess', s: 'yes', can: ['web', 'inv', 'msg'], d: 'Linked since 3 March' },
+    { id: 'marsh', n: 'Marsh Road Medical Centre and Day Surgery', p: 'Dr Lang', s: 'yes', can: ['web'], d: 'Linked since 12 August' },
+    { id: 'northside', n: 'Northside Physio', p: 'Karim', s: 'yes', can: ['web', 'msg'], d: 'Linked since 9 September' }];
+  let all, cur, way, ending, mine, why;
+  const x = () => all.find((c) => c.id === cur), ST = { wait: ['Waiting for their yes', ''], late: ['No answer', 'ui-status--stopped'], no: ['Said no', 'ui-status--stopped'], yes: ['Linked', 'ui-status--done'], over: ['Ended', 'ui-status--stopped'] };
+  const ORDER = ['wait', 'late', 'no', 'over', 'yes'], BTN = { wait: ['remind', 'Remind'], late: ['again', 'Ask again'], yes: ['open', 'Open'], over: ['again', 'Ask again'] };
+  const rows = () => { $('rows').innerHTML = [...all].sort((a, b) => ORDER.indexOf(a.s) - ORDER.indexOf(b.s)).map((c) => `<li class="r${c.id === cur ? ' is-on' : ''}"><div><button class="nm" type="button" data-p="${c.id}"${c.id === cur ? ' aria-current="true"' : ''}>${h(c.n)}</button><small>${c.d}</small></div><div class="ui-row"><span class="ui-status ${ST[c.s][1]}">${ST[c.s][0]}</span>${c.s === 'yes' && c.id === cur ? `<button class="ui-btn ui-btn--sm ui-btn--danger-quiet" type="button" data-b="stop" data-id="${c.id}" aria-label="End: ${h(c.n)}">End</button>` : ''}${BTN[c.s] ? `<button class="ui-btn ui-btn--sm" type="button" data-b="${BTN[c.s][0]}" data-id="${c.id}" aria-label="${BTN[c.s][1]}: ${h(c.n)}">${BTN[c.s][1]}</button>` : ''}</div></li>`).join(''); };
+  const can = (c, pick) => pick ? `<div class="ui-choices">${c.can.map((k) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-k="${k}" checked><span>${DO[k]}</span></label>`).join('')}</div>` : `<ul class="can">${c.can.map((k) => `<li>${icon('check', 'sm')}<span>${DO[k]}</span></li>`).join('')}</ul>`;
+  const cannot = (c) => `<ul class="can">${Object.keys(DO).filter((k) => !c.can.includes(k)).map((k) => `<li class="no">${icon('x', 'sm')}<span>${DO[k]}</span></li>`).join('')}</ul>`;
+  function msg() { const c = x(), app = way === 'app'; $('ct').textContent = `What ${c.p} at ${c.n} sees`; $('where').hidden = c.s !== 'wait';
+    const from = `<div class="from"><span class="ui-avatar ui-avatar--square">FS</span><span class="ui-two ui-two--wrap"><span>${app ? 'Request' : ME}</span><small>${app ? 'Today, in Settings, People who help you' : `To ${h(c.m || `${c.p.toLowerCase().replace(/[^a-z]/g, '')}@${c.id}.example`)}`}</small></span></div>`;
+    $('msg').innerHTML = c.s === 'wait' ? `${from}<div><h2 tabindex="-1">Do you work with ${ME}?</h2><p style="margin-top:8px">Priya Raghunathan says that they look after ${h(c.n)}.</p></div><div><h3>If you say yes, they may</h3>${can(c, app)}</div>${c.can.length < 4 ? `<div><h3>They may not</h3>${cannot(c)}</div>` : ''}<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-a="yes">Yes, we work together</button><button class="ui-btn ui-btn--lg" type="button" data-a="no">No</button></div><p class="ui-small ui-muted">${app ? 'Take off what they should not do.' : 'If you do nothing, nothing is shared.'} You can end it at any time.</p>`
+      : c.s === 'yes' ? `<div><h2 tabindex="-1">You work with ${ME}</h2><p class="ui-muted" style="margin-top:8px">${c.d}. You see everything they change.</p></div><div><h3>They may</h3>${can(c, true)}</div><div class="acts"><button class="ui-btn ui-btn--danger-quiet" type="button" data-a="end">End it</button></div>`
+      : c.s === 'no' ? `<div><h2 tabindex="-1">You said no</h2><p class="ui-muted" style="margin-top:8px">${ME} sees nothing of your account. They read only “Said no”.</p></div>${why ? `<p>Thank you. ${why === 'dont' ? `We look at ${ME} and tell you what we find.` : 'They cannot ask again for 90 days.'}</p>` : `<div class="ui-field"><span class="ui-label">Why? Only we read this</span><div class="acts"><button class="ui-btn" type="button" data-y="dont">I do not know them</button><button class="ui-btn" type="button" data-y="stop">We stopped working together</button></div></div>`}<button class="ui-btn ui-btn--link" type="button" data-a="wait" style="justify-self:start">It was a mistake, ask me again</button>`
+      : c.s === 'late' ? `<div><h2 tabindex="-1">This request has run out</h2><p class="ui-muted" style="margin-top:8px">Nothing was shared. If you work with ${ME}, tell them to ask again.</p></div>`
+      : `<div><h2 tabindex="-1">You no longer work with ${ME}</h2><p class="ui-muted" style="margin-top:8px">${c.d.replace('by you', `by ${ME}`).replace('by the client', 'by you')}. They were signed out at once. What they made for you stays in your account.</p></div>`; }
+  const draw = () => { rows(); msg(); };
+  function side(v) { $('pg').dataset.side = v; $('side').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); }
+  function set(c, s, d) { const old = { s: c.s, d: c.d }; c.s = s; c.d = d; draw(); return () => { Object.assign(c, old); draw(); }; }
+  const focusMsg = () => { $('msg').querySelector('h2').focus({ preventScroll: true }); ui.settle($('msg')); };
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset, c = d.id ? all.find((y) => y.id === d.id) : x();
+    if (d.p) { cur = d.p; why = ''; draw(); if (getComputedStyle($('side')).display !== 'none') { side('them'); focusMsg(); scrollTo(0, 0); } else document.querySelector(`[data-p="${cur}"]`).focus(); }
+    if (d.b === 'remind') { b.className = 'ui-btn ui-btn--sm ui-btn--done'; b.textContent = 'Reminded'; b.disabled = true; ui.toast(`${c.p} gets one more message. After that you can write yourself`); }
+    if (d.b === 'again') { cur = c.id; why = ''; set(c, 'wait', 'Asked today, open until 18 January'); document.querySelector(`[data-p="${cur}"]`).focus(); ui.toast(`Asked ${c.n} again`); }
+    if (d.b === 'stop') { ending = c; mine = true; $('et').textContent = `Stop working with ${c.n}?`; $('eb').textContent = `You lose access at once, and ${c.p} is told. What you made stays with them. To start again, one of you asks and the other says yes.`; ui.open('end', b); }
+    if (d.b === 'open') ui.toast(`This opens the account of ${c.n}`);
+    if (d.a === 'yes') { if (way === 'app') { const k = [...$('msg').querySelectorAll('[data-k]:checked')].map((i) => i.dataset.k); if (!k.length) return ui.toast('Leave at least one thing, or say no', { kind: 'warn' }); c.can = k; } set(c, 'yes', 'Linked since today'); focusMsg(); ui.toast(`${ME} is told. You both see the link now`, { kind: 'good' }); }
+    if (d.a === 'no') { why = ''; set(c, 'no', 'Said no today'); focusMsg(); } if (d.a === 'wait') { set(c, 'wait', 'Asked on 26 December, open until 16 January'); focusMsg(); } if (d.y) { why = d.y; msg(); focusMsg(); }
+    if (d.a === 'end') { ending = c; mine = false; $('et').textContent = `Stop working with ${ME}?`; $('eb').textContent = `They lose access to ${c.n} at once. Their work stays with you. To start again, one of you asks and the other says yes.`; ui.open('end', b); } });
+  $('end').addEventListener('close', () => { if ($('end').returnValue !== 'yes') return; set(ending, 'over', `Ended today by ${mine ? 'you' : 'the client'}`); mine ? document.querySelector(`[data-p="${ending.id}"]`).focus() : focusMsg(); });
+  document.addEventListener('ui:change', (e) => { if (e.target.closest('#side')) side(e.detail.value); if (e.target.closest('#where')) { way = e.detail.value; msg(); } });
+  document.addEventListener('change', (e) => { const k = e.target.dataset.k; if (!k || x().s !== 'yes') return; ui.toast(e.target.checked ? `They may again: ${DO[k].toLowerCase()}` : `They may no longer: ${DO[k].toLowerCase()}`); });
+  $('ask').addEventListener('ui:open', () => { $('an').value = $('am').value = ''; $('ae').hidden = true; $('am').removeAttribute('aria-invalid'); $('can').innerHTML = Object.entries(DO).map(([k, t]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${k}"${k === 'web' ? ' checked' : ''}><span class="ui-choice__text"><span>${t}</span>${k === 'pay' ? '<span class="ui-small ui-muted">Clients often say no to this</span>' : ''}</span></label>`).join(''); });
+  $('af').onsubmit = (e) => { e.preventDefault(); const m = $('am').value.trim(), n = $('an').value.trim(), k = [...$('can').querySelectorAll(':checked')].map((i) => i.value), t = !n ? 'Write the name of the client above' : !/^\S+@\S+\.\S+$/.test(m) ? 'Write the whole address, such as name@client.example' : !k.length ? 'Tick what you do for them' : ''; if (t) { $('ae').hidden = false; $('ae').innerHTML = `${icon('alert', 'sm')}<span>${t}</span>`; const f = n ? $('am') : $('an'); return f.focus(); } cur = `n${all.length}`; way = 'mail'; all.push({ id: cur, n, m, p: 'the owner', s: 'wait', can: k, d: 'Asked today, open until 18 January' }); ui.close('ask'); draw(); ui.toast(`Asked ${n}. You are told when they answer`, { kind: 'good' }); };
+  document.addEventListener('ui:state', () => { const s = ui.state; all = C(); cur = 'okafor'; way = s === 'in-the-app' ? 'app' : 'mail'; why = ''; side('me'); $('where').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === way));
+    if (s === 'linked') Object.assign(all[0], { s: 'yes', d: 'Linked since today' }); if (s === 'said-no') cur = 'duarte'; if (s === 'no-answer') cur = 'ashby'; if (s === 'ended') { cur = 'northside'; Object.assign(all[5], { s: 'over', d: 'Ended today by the client' }); } if (s !== 'default' && s !== 'ask') side('them'); draw(); if (s === 'ask') queueMicrotask(() => ui.open('ask')); });
+}
+</script>
+</body>
+</html>

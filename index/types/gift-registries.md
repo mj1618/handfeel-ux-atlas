@@ -4,7 +4,7 @@
 Let others buy from a list without doubles.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: gift registry, wedding registry, wedding list, bridal registry, baby registry, gift list, birthday list, wish list to share, honeymoon fund, cash registry, group gifting, registry checklist.
+6 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: gift registry, wedding registry, wedding list, bridal registry, baby registry, gift list, birthday list, wish list to share, honeymoon fund, cash registry, group gifting, registry checklist, gift tracker, thank you note tracker, thank-you list, gifts received list, registry owner view, delayed gift shipping, exchange a gift for credit.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one wish costs more than one guest spends: **Group gift** (`group-gift`). Ten people give a part, and it cannot be paid twice.
 - If they have a home and wish for a trip, a deposit or a course: **Cash fund** (`cash-fund`). A dinner in Hobart is nicer to give than $140.
 - If people are making the list and do not know what to ask for: **Registry checklist** (`registry-checklist`). It shows what is usual, how many, and what is still open.
+- If gifts have been bought, and the couple has to receive them and say thank you: **Gifts received and thank-you list** (`received-and-thanked`). It ties each gift to a person, a parcel and a thank-you.
 
 ## Compare
 
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Gift registry by category | Guests | Held in the basket, then paid | Your shop | Pictures of gifts | High: a shop behind it |
 | Reserve a gift, buy it anywhere | Guests | A name for seven days | Any shop | The free gifts | Low |
 | Group gift | Guests | Stops at the price | Your shop | The gift and what is missing | Medium |
+| Gifts received and thank-you list | Couple or parents | Already bought | Shop, as gift or credit | Who is still to thank | Medium: holding, credit |
 | Cash fund | Guests | Each piece has a number | The couple’s bank | The trip and its pieces | Medium: payouts |
 | Registry checklist | Couple or parents | Usual numbers for each thing | Nowhere yet | How many are open | Medium: good lists |
 
@@ -42,12 +44,17 @@ Put your name on a gift so nobody else buys it, then buy it in any shop. Best fo
 One big gift. Many people give a part, until nothing is missing. Best for: A gift above $300, a leaving present, a pram from the whole office. Avoid when: There are twenty large gifts and few guests: none gets complete.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries/group-gift.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/gift-registries/previews/group-gift.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/gift-registries/previews/group-gift-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/gift-registries/group-gift.html)
 
-### 4. Cash fund (`cash-fund`)
+### 4. Gifts received and thank-you list (`received-and-thanked`)
+
+Who gave what: send it now, later or swap it for credit, write a thank-you, and tick it off. Best for: Shops and registry services, for the couple or parents once gifts come in. Avoid when: Guests bring gifts on the day and nobody records them online: a plain list of names is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries/received-and-thanked.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/gift-registries/previews/received-and-thanked.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/gift-registries/previews/received-and-thanked-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/gift-registries/received-and-thanked.html)
+
+### 5. Cash fund (`cash-fund`)
 
 Give money as pieces of a trip: a night, a dinner, a boat ride, or any amount. Best for: Honeymoons, house deposits, courses, and couples who have everything. Avoid when: The family finds money rude; put it beside real gifts then.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries/cash-fund.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/gift-registries/previews/cash-fund.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/gift-registries/previews/cash-fund-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/gift-registries/cash-fund.html)
 
-### 5. Registry checklist (`registry-checklist`)
+### 6. Registry checklist (`registry-checklist`)
 
 What couples and parents usually ask for, how many, and what you have not decided yet. Best for: People who make a wedding or baby list for the first time. Avoid when: A birthday list with six wishes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries/registry-checklist.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/gift-registries/previews/registry-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/gift-registries/previews/registry-checklist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/gift-registries/registry-checklist.html)
@@ -62,9 +69,11 @@ What couples and parents usually ask for, how many, and what you have not decide
 - Letting a group gift go over its price.
 - Only expensive gifts left two weeks before the day. Tell the couple when few small ones remain.
 - A card fee that nobody mentions until the money arrives.
+- Sending every gift the day it is bought. Ask first: people move, travel and have no room.
+- Telling a guest that their gift was swapped.
 
 ## Often used with it
 
-[Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Gift cards and vouchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md), [Gifts, tips and other basket choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras.md), [Shop categories: menu and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.md), [Classes, guest lists and helpers](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md), [Personalised products](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers.md), [Book, toy and sports shop websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-toy-and-sports-shops.md)
+[Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Gift cards and vouchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md), [Gifts, tips and other basket choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras.md), [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Shop categories: menu and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Classes, guest lists and helpers](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md), [Personalised products](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers.md), [Book, toy and sports shop websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-toy-and-sports-shops.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=gift-registries. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries.json

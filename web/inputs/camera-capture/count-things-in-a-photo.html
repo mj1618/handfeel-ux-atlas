@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Count things in a photo</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); padding: 32px 24px; } [hidden] { display: none !important; }
+  .two { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px 40px; align-items: start; max-width: 1080px; margin: 0 auto; } .two > * { min-width: 0; }
+  .photo { --lens: #fff; --dark: #14181a; --hit: #ffd84d; position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-lg); overflow: hidden; background: var(--dark); }
+  .photo svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: pointer; user-select: none; -webkit-user-select: none; } .photo svg:focus { outline: none; } .photo:has(svg:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .dot { fill: var(--hit); stroke: var(--dark); stroke-width: 1.4; } .dot.new { animation: pop .22s ease-out; transform-box: fill-box; transform-origin: center; } @keyframes pop { from { transform: scale(2.2); } }
+  .aim { fill: none; stroke: var(--lens); stroke-width: 1.6; visibility: hidden; } svg:focus-visible .aim { visibility: visible; } .is-blur .scene { filter: blur(5px); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; } .tools .zoom { margin-left: auto; display: flex; gap: 8px; }
+  .form { display: grid; gap: 16px; } .form p { margin: 0; } .count .ui-control { height: 68px; } .count .ui-input { height: 64px; font-size: 40px !important; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .count .ui-control { max-width: 240px; }
+  .say { min-height: 44px; font-size: var(--fs-16); line-height: 24px; } .say.is-warn b { color: var(--warn); } .say.is-good b { color: var(--good); } .say .ui-icon { display: inline-block; vertical-align: -5px; }
+  @media (max-width: 859px) { .two { grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 560px; } } @media (max-width: 639px) { body { padding: 16px; } .count .ui-control { max-width: none; } .send { width: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .dot.new { animation: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="two">
+  <h1 class="ui-sr">Count things in a photo</h1>
+  <section aria-label="Photo"><div class="photo" id="photo"></div>
+    <div class="tools"><button class="ui-btn" type="button" id="undo" disabled><i data-ui-icon="undo"></i>Undo</button><button class="ui-btn ui-btn--ghost" type="button" id="again">Take again</button><span class="zoom"><button class="ui-btn ui-btn--icon" type="button" id="out" aria-label="Smaller" disabled><i data-ui-icon="minus"></i></button><button class="ui-btn ui-btn--icon" type="button" id="in" aria-label="Larger"><i data-ui-icon="plus"></i></button></span></div></section>
+  <form class="form" id="form" novalidate>
+    <div class="ui-field count"><label class="ui-label" for="val">Steel pipes counted</label><div class="ui-control"><input class="ui-input" id="val" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="say"></div></div>
+    <p class="say" id="say" role="status"></p>
+    <p class="ui-muted" id="tip">Press a pipe without a dot to add it. Press a dot to take it away.</p>
+    <div><button class="ui-btn ui-btn--primary ui-btn--lg send" id="send">Save count</button></div>
+  </form>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (id) => document.getElementById(id), photo = $('photo'), val = $('val'), sayEl = $('say'), NOTE = 48, R = 18.5, s = ui.state;
+/* ---- the photo: 48 pipe ends in a rack, a round lamp on the wall. In your product this is the picture from the camera ---- */
+const rnd = (n) => { const v = Math.sin(n * 91.7) * 4371.3; return v - Math.floor(v); }, PIPES = []; [9, 8, 9, 8, 9, 5].forEach((n, row) => { for (let i = 0; i < n; i++) PIPES.push({ x: 48 + (row % 2 ? 19 : 0) + i * 38 + rnd(PIPES.length) * 1.6 - .8, y: 262 - row * 32.6 + rnd(PIPES.length + 99) * 1.2, k: rnd(PIPES.length + 7) }); });
+const LAMP = { x: 350, y: 42 }, SHADE = 41, EDGE = 26; /* the count misses the pipe in the dark corner and one with a wet label, and takes the lamp for a pipe */
+const pipe = (p, i) => `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"><circle r="${R}" fill="url(#st)"/><circle r="${R}" fill="#6d5a44" opacity="${(p.k * .28).toFixed(2)}"/><circle r="13.200" fill="#20282b"/><path d="M-9.500 9.200A13.200 13.200 0 0 0 9.500 9.200" fill="none" stroke="#70808a" stroke-width="1.600"/><circle r="${R}" fill="none" stroke="#2c363a" stroke-width=".9"/>${i === EDGE ? '<path d="M-15-9 11-15 16 7-10 13z" fill="#ece7d8"/><path d="M-9-6 9-10M-7-1 11-5M-6 4 6 1" stroke="#6b675c" stroke-width="1.800"/>' : ''}</g>`;
+const SCENE = `<defs><linearGradient id="st" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#d5dde0"/><stop offset=".5" stop-color="#93a1a7"/><stop offset="1" stop-color="#5d6a70"/></linearGradient><linearGradient id="wl" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7a596"/><stop offset="1" stop-color="#65675f"/></linearGradient><radialGradient id="dk" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0c1012" stop-opacity=".84"/><stop offset=".6" stop-color="#0c1012" stop-opacity=".6"/><stop offset="1" stop-color="#0c1012" stop-opacity="0"/></radialGradient></defs>
+<rect x="-10" y="-10" width="420" height="320" fill="url(#wl)"/><path d="M0 20h400M0 50h400M0 80h400M0 110h400M0 140h400" stroke="#4f514a" stroke-width="1" opacity=".5"/><rect x="-10" y="282" width="420" height="30" fill="#4a4036"/><rect x="12" y="281" width="376" height="9" fill="#a57c4c"/>
+<circle cx="${LAMP.x}" cy="${LAMP.y}" r="17" fill="#3a4144"/><circle cx="${LAMP.x}" cy="${LAMP.y}" r="13" fill="#e9e3c8"/><path d="M${LAMP.x} 0v25" stroke="#3a4144" stroke-width="3"/>
+${PIPES.map(pipe).join('')}<rect x="14" y="58" width="13" height="224" fill="#c8641e"/><rect x="374" y="58" width="13" height="224" fill="#c8641e"/><ellipse cx="${PIPES[SHADE].x + 8}" cy="${PIPES[SHADE].y}" rx="40" ry="27" fill="url(#dk)"/>`;
+const EMPTY = '<rect x="-10" y="-10" width="420" height="320" fill="#77786f"/><path d="M0 60h400M0 120h400M0 180h400" stroke="#5c5d56"/><rect x="-10" y="240" width="420" height="80" fill="#4a4036"/><rect x="40" y="150" width="150" height="96" fill="#b48a58"/><path d="M40 150h150M115 150v96" stroke="#8a6638" stroke-width="3"/>';
+photo.innerHTML = `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" tabindex="0" role="application" aria-label="Photo of the pipes. Arrow keys move the ring, Enter adds or takes away a dot." id="pic"><g class="scene">${SCENE}</g><g id="dots"></g><circle class="aim" id="aim" r="16"/></svg>`;
+const pic = $('pic'), layer = $('dots');
+let dots = [...PIPES.filter((p, i) => i !== SHADE && i !== EDGE), LAMP].map(({ x, y }) => ({ x, y })), past = [], typed = false, sent = false, bad = '';
+const near = (list, x, y, d) => list.map((p) => ({ p, d: Math.hypot(p.x - x, p.y - y) })).filter((q) => q.d <= d).sort((a, b) => a.d - b.d)[0]?.p;
+const text = (t, kind = '') => { const c = `say${kind && ' is-' + kind}`; if (sayEl.innerHTML !== t) sayEl.innerHTML = t; sayEl.className = c; };
+function compare() {
+  $('undo').disabled = !past.length; $('tip').hidden = !!bad || sent; if (bad) return;
+  const n = val.value.trim() === '' ? NaN : +val.value, d = n - NOTE;
+  if (typed && n !== dots.length) text(`<b>You typed ${ui.escape(val.value) || 'nothing'}.</b> The photo has ${dots.length} dots. <button class="ui-link" type="button" id="use">Use ${dots.length}</button>`, 'warn');
+  else if (!d) text(`<b>${ui.icon('check')} The same as on the delivery note.</b>`, 'good'); else text(`<b>${Math.abs(d)} ${d < 0 ? 'fewer' : 'more'}</b> than on the delivery note, which says ${NOTE}.`, 'warn');
+}
+function draw(fresh) { layer.innerHTML = dots.map((d) => `<circle class="dot${d === fresh ? ' new' : ''}" cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="6.500"/>`).join(''); if (!typed) val.value = bad ? '' : dots.length; compare(); }
+/* one press does both: on a dot it goes, anywhere else one comes, in the middle of the round thing that is there */
+function press(x, y, reach) { if (sent || bad) return; const old = near(dots, x, y, Math.max(12, reach)); past.push(dots); typed = false; if (old) { dots = dots.filter((d) => d !== old); draw(); ui.say(`Taken away, ${dots.length}`); return; } const c = near(PIPES, x, y, R) || { x, y }, d = { x: c.x, y: c.y }; dots = [...dots, d]; draw(d); ui.say(`Added, ${dots.length}`); if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(8); }
+$('undo').onclick = () => { const p = past.pop(); if (!p) return; dots = p; typed = false; draw(); if (!past.length) pic.focus({ preventScroll: true }); };
+/* ---- larger and smaller, and moving about ---- */
+let z = 1, cx = 200, cy = 150; const lim = (v, a, b) => Math.min(b, Math.max(a, v));
+function view(nz = z, x = cx, y = cy) { z = lim(nz, 1, 4); const w = 400 / z, h = 300 / z; cx = lim(x, w / 2, 400 - w / 2); cy = lim(y, h / 2, 300 - h / 2); pic.setAttribute('viewBox', `${cx - w / 2} ${cy - h / 2} ${w} ${h}`); $('out').disabled = z <= 1; $('in').disabled = z >= 4; }
+const at = (e) => { const b = pic.getBoundingClientRect(); return { x: cx + ((e.clientX - b.left) / b.width - .5) * 400 / z, y: cy + ((e.clientY - b.top) / b.height - .5) * 300 / z, u: 400 / z / b.width }; };
+$('in').onclick = () => view(z * 1.6); $('out').onclick = () => view(z / 1.6 < 1.1 ? 1 : z / 1.6);
+const f = new Map(); let g = null;
+pic.addEventListener('pointerdown', (e) => { if (e.button) return; pic.setPointerCapture(e.pointerId); f.set(e.pointerId, e); if (f.size === 1) g = { x: e.clientX, y: e.clientY, cx, cy, far: false }; if (f.size === 2) { const [a, b] = [...f.values()]; g = { two: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), z, far: true }; } });
+pic.addEventListener('pointermove', (e) => { if (!f.has(e.pointerId) || !g) return; f.set(e.pointerId, e); if (g.two) { if (f.size < 2) return; const [a, b] = [...f.values()]; return view(g.z * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / g.two); } const dx = e.clientX - g.x, dy = e.clientY - g.y; if (Math.hypot(dx, dy) > 8) g.far = true; if (g.far && z > 1) { const u = at(e).u; view(z, g.cx - dx * u, g.cy - dy * u); } });
+pic.addEventListener('pointerup', (e) => { if (!f.delete(e.pointerId)) return; if (g && !g.far) { const p = at(e); press(p.x, p.y, e.pointerType === 'mouse' ? 0 : 16 * p.u); aim.x = p.x; aim.y = p.y; ring(); } if (!f.size) g = null; }); pic.addEventListener('pointercancel', (e) => { f.delete(e.pointerId); g = null; });
+pic.addEventListener('wheel', (e) => { if (!e.ctrlKey) return; e.preventDefault(); const p = at(e), k = Math.exp(-e.deltaY / 200); view(z * k, p.x + (cx - p.x) / k, p.y + (cy - p.y) / k); }, { passive: false });
+const aim = { x: PIPES[20].x, y: PIPES[20].y }, ring = () => { $('aim').setAttribute('cx', aim.x); $('aim').setAttribute('cy', aim.y); }; ring();
+pic.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); const k = e.shiftKey ? 3 : 19; aim.x = lim(aim.x + d[0] * k, 6, 394); aim.y = lim(aim.y + d[1] * (e.shiftKey ? 3 : 16.300), 6, 294); ring(); if (z > 1) view(z, aim.x, aim.y); ui.say(near(dots, aim.x, aim.y, 12) ? 'On a dot' : 'No dot here'); } if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) press(aim.x, aim.y, 0); } if (e.key === '+' || e.key === '=') view(z * 1.6, aim.x, aim.y); if (e.key === '-') $('out').click(); });
+addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z') && e.target !== val && !$('undo').disabled) { e.preventDefault(); $('undo').click(); } });
+/* ---- the field ---- */
+val.addEventListener('input', () => { const v = val.value.replace(/\D/g, ''); if (v !== val.value) val.value = v; typed = true; if (!bad) compare(); }); sayEl.onclick = (e) => { if (e.target.id !== 'use') return; typed = false; draw(); val.focus({ preventScroll: true }); };
+$('form').onsubmit = (e) => { e.preventDefault(); if (sent) return; if (!val.value) { val.setAttribute('aria-invalid', 'true'); text('<b>Type how many there are.</b>', 'warn'); return val.focus(); } done(); };
+val.addEventListener('change', () => val.removeAttribute('aria-invalid'));
+function done() { sent = true; const n = +val.value, d = n - NOTE; val.readOnly = true; $('send').className = 'ui-btn ui-btn--lg ui-btn--done send'; $('send').innerHTML = `${ui.icon('check')}Count saved`; $('send').setAttribute('aria-disabled', 'true'); past = []; compare(); text(d ? `The delivery is marked <b>${Math.abs(d)} ${d < 0 ? 'short' : 'over'}</b>. The photo with its dots is kept as proof.` : 'The delivery is complete. The photo with its dots is kept as proof.'); }
+$('again').onclick = () => { location.search = ''; };
+function trouble(kind) { bad = kind; dots = []; if (kind === 'empty') photo.querySelector('.scene').innerHTML = EMPTY; else photo.classList.add('is-blur'); draw(); $('send').classList.remove('ui-btn--primary'); $('again').classList.remove('ui-btn--ghost'); text(kind === 'empty' ? '<b>No pipes found in this photo.</b> Stand in front of the ends, so that all of them are in the picture, or type the number.' : '<b>The photo is blurred.</b> Hold the phone still and take it again, or type the number.'); }
+draw(); view();
+if (s === 'corrected') { dots = PIPES.map(({ x, y }) => ({ x, y })); past = [[]]; draw(); } if (s === 'larger') view(2.500, PIPES[SHADE].x, PIPES[SHADE].y + 20);
+if (s === 'typed-another-number') { val.value = '50'; typed = true; compare(); } if (s === 'nothing-found') trouble('empty'); if (s === 'blurred') trouble('blur');
+if (s === 'saved') { dots = PIPES.map(({ x, y }) => ({ x, y })); draw(); done(); }
+</script>
+</body>
+</html>

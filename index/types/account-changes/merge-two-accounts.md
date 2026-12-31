@@ -3,7 +3,7 @@
 
 Both accounts side by side: pick which detail stays, and see what adds up and what ends.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People or firms who really used both accounts, and support staff who clean up

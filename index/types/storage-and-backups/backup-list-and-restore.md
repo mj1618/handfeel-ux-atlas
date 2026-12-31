@@ -3,7 +3,7 @@
 
 When the last good backup was made and tried out, and every earlier one to restore.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product that keeps a company’s data and lets its owner get a copy back.
@@ -82,4 +82,4 @@ Rows become cards with date and Restore on top, the reason and the trial below. 
 - [Restore previous version](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/restore-previous-version.md) in Change history and audit logs: Pick a version from a list, see the record as it was, and restore all or some fields.
 - Alternative to [Automatic photo backup](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/automatic-photo-backup.md): One switch sends new photos from the phone by itself, and shows how many are left.
 - Alternative to [Back up chosen parts](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/choose-parts-and-format.md): Tick the parts, with or without their records, choose format and place, and see the size.
-- Alternative to [Export and import settings file](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes/export-and-import-settings-file.md) in Changing, joining and moving accounts: Save your settings as a file; when you bring one in, see each change before it is made.
+- Alternative to [Backup jobs of all systems](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/last-good-copy-of-every-system.md): A row for every system with a square per day, failures first, and those without a backup named.

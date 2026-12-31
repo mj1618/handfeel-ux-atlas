@@ -3,7 +3,7 @@
 
 When something was just finished, offer the app for what comes next.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps with a clear next moment: an alert was set, an order placed, a booking made.
@@ -74,4 +74,5 @@ The same order. Both answers have full width, Install on top.
 - [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md): Know that the order worked, what happens next, and keep proof of it.
 - [Pre-permission prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/pre-permission-prompt.md) in Device permission prompts: Your own panel says what for, with Not now. Only a yes brings the browser’s question.
 - Alternative to [Add to Home Screen steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings/add-to-home-screen-steps.md): Three pictures show where to press when the browser has no install button of its own.
+- Alternative to [App card from a code, without installing](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings/small-part-without-installing.md): Scan a code and a card from below opens just that one task; the whole app is offered afterwards.
 - Alternative to [Open with this app](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-file-access/open-with-this-app.md) in Open and save files on your own computer: Double-click or right-click a file on your computer and it opens in your installed web app.

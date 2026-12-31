@@ -3,7 +3,7 @@
 
 Pick business, shared or organisation; read what you get, lose and keep, then fill in only what is missing.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with personal and business accounts, mailboxes, code hosts, shops, social profiles.

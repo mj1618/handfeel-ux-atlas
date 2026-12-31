@@ -3,8 +3,8 @@
 
 Let a customer see what they owe, trust it, and pay it from a link.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: pay-invoice-pages/code-on-the-paper-bill, pay-invoice-pages/fees-for-each-child, pay-invoice-pages/pay-or-contest-a-fine.
-10 options, most useful first. Usefulness 67 of 100, which is how likely a normal product needs this. Also called: pay now page, invoice payment page, payment link, hosted invoice, hosted invoice page, online invoice, bill payment, pay by link, payment page, payment request, pay a bill online, customer payment portal, short payment, short pay, invoice dispute, dispute a charge, pay the undisputed amount, QR bill, QR-bill, GiroCode, payment slip, scan to pay, QR code on an invoice, code on a paper bill, EPC QR code, school fees, tuition fees, fee schedule, tuition plan, fee collection, fee statement, sibling discount, family account, childcare fees, pay a parking fine, pay or challenge a parking fine, fine lookup and pay, parking ticket, penalty charge notice, penalty charge, traffic ticket, contest a ticket, appeal a fine.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: pay-invoice-pages/code-on-the-paper-bill, pay-invoice-pages/fees-for-each-child, pay-invoice-pages/pay-or-contest-a-fine, pay-invoice-pages/ask-to-pay-less.
+11 options, most useful first. Usefulness 67 of 100, which is how likely a normal product needs this. Also called: pay now page, invoice payment page, payment link, hosted invoice, hosted invoice page, online invoice, bill payment, pay by link, payment page, payment request, pay a bill online, customer payment portal, short payment, short pay, invoice dispute, dispute a charge, pay the undisputed amount, QR bill, QR-bill, GiroCode, payment slip, scan to pay, QR code on an invoice, code on a paper bill, EPC QR code, school fees, tuition fees, fee schedule, tuition plan, fee collection, fee statement, sibling discount, family account, childcare fees, pay a parking fine, pay or challenge a parking fine, fine lookup and pay, parking ticket, penalty charge notice, penalty charge, traffic ticket, contest a ticket, appeal a fine, fee waiver, fee waiver request, help with fees, waive a fee, fee remission, hardship request, financial hardship, reduced fee, low income discount.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If bills go out on paper, or as a PDF that people print: **QR code on a paper bill** (`code-on-the-paper-bill`). The code fills in the customer’s own bank app. There is no page to build, and nothing to type.
 - If a family pays for several children over the year: **School fees for each child** (`fees-for-each-child`). It adds the children up by term, shows the discount, and lets the parents choose the parts.
 - If people either pay the whole sum or say it is wrong, as with a fine: **Pay or contest a fine** (`pay-or-contest-a-fine`). The photo is the proof, and both ways stand side by side with their last day.
+- If the bill is right, but some people cannot afford it: **Ask for a fee to be waived** (`ask-to-pay-less`). One benefit or three figures show what they would pay, and the matter goes on meanwhile.
 
 ## Compare
 
@@ -34,6 +35,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | QR code on a paper bill | The printed bill | On the same sheet | None: scan, then approve | Best: the phone reads the code | In 1 to 2 days | Low: print a code |
 | School fees for each child | What the family still owes | Good: open a child | One, with the saved card | Good, sum due comes first | In parts, over the year | High: fees, discounts, plans |
 | Pay or contest a fine | The photos of the car | Photo, place and time | Two, and three card fields | Good, pay stands above object | At once, or after the answer | High: photos, objections, deadlines |
+| Ask for a fee to be waived | One question, and the fee | Number and sum only | None: it asks not to pay | Good, sum follows the questions | Never, in part, or after answer | High: rules, papers, decisions |
 
 ## Options
 
@@ -87,6 +89,11 @@ One page for the family: each child by term, the family discount, and the parts 
 Notice number and plate open the photos. Pay the lower sum, or object and have it held. Best for: Councils, car parks, toll roads, libraries and transport firms that send fines. Avoid when: Only one line of a bill is in doubt: let people pay the rest.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/pay-or-contest-a-fine.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/previews/pay-or-contest-a-fine.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/previews/pay-or-contest-a-fine-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/pay-or-contest-a-fine.html)
 
+### 11. Ask for a fee to be waived (`ask-to-pay-less`)
+
+The bill is right but too much. A few questions show at once what you would pay instead. Best for: Courts, councils, schools, clinics and clubs with a fee that some people cannot afford. Avoid when: People can pay, only not today: offer parts. The bill is wrong: let them object.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/ask-to-pay-less.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/previews/ask-to-pay-less.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/previews/ask-to-pay-less-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/ask-to-pay-less.html)
+
 ## Pitfalls
 
 - Card fields before it is clear who asks for the money, for what and by when. That is what a fraud looks like.
@@ -102,6 +109,7 @@ Notice number and plate open the photos. Pay the lower sum, or object and have i
 - Pay all or nothing when one line is wrong. People put the whole invoice aside, or pay an odd amount that nobody can explain.
 - A code on paper without the same details in words beside it. Folded or damp paper cannot be read, and nobody can check where the money goes.
 - Hiding that paying ends the right to object, or that objecting may cost the lower sum. Say both before the first press.
+- Asking for a pile of papers before saying whether it can work. Show the likely answer first, then ask for one paper.
 
 ## Test results
 

@@ -3,7 +3,7 @@
 
 Upload one picture and see it on prints, shirts and mugs. Tick products, correct the crop, set your share.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Illustrators, photographers, clubs and bands who sell prints and goods that are made only when ordered

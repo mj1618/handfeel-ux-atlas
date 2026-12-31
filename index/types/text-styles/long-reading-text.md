@@ -3,7 +3,7 @@
 
 Larger text, more space between lines and a narrow column for reading.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Articles, guides, help pages, reports and terms
@@ -85,3 +85,4 @@ Rebuild it with the product's own components. Not tested yet.
 - [Interface text styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/interface-text.md): Seven sizes and weights for a whole product, each with one job.
 - Alternative to [Eyebrow and lead paragraph](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text/eyebrow-and-lead-paragraph.md) in Names, IDs and terms in text: A few words above the title say what it is; a larger first paragraph gives the answer.
 - Alternative to [Formula in the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks/formula-in-the-text.md) in Marks on text and rows: An equation in the sentence or on its own line, as text you can hear, copy and make larger.
+- Alternative to [Poem and verse text](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/lines-kept-as-written.md): Every line ends where the writer ended it. A line that is too long goes on below, set in.

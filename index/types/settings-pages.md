@@ -3,8 +3,8 @@
 
 Let someone find a setting, change it, and see that it was saved.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: settings-pages/accessibility-settings, settings-pages/keyboard-shortcuts, settings-pages/ready-sets-to-start-from, settings-pages/simple-or-advanced.
-10 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: preferences, account settings, configuration page, options page, admin settings, control panel, workspace settings, settings modal, settings search, inherited settings, visual settings editor, live preview settings, invoice template settings, accessibility settings, accessibility preferences, text size setting, high contrast mode, reduce motion setting, captions setting, keyboard shortcut settings, keybindings, hotkeys, key map, shortcut editor, customize keyboard shortcuts, settings presets, settings profiles, recommended setup, expert mode, basic mode, beginner mode, interface level, advanced settings toggle, profiles, settings templates, pro mode.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: settings-pages/accessibility-settings, settings-pages/keyboard-shortcuts, settings-pages/ready-sets-to-start-from, settings-pages/simple-or-advanced, settings-pages/hidden-test-switches.
+11 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: preferences, account settings, configuration page, options page, admin settings, control panel, workspace settings, settings modal, settings search, inherited settings, visual settings editor, live preview settings, invoice template settings, accessibility settings, accessibility preferences, text size setting, high contrast mode, reduce motion setting, captions setting, keyboard shortcut settings, keybindings, hotkeys, key map, shortcut editor, customize keyboard shortcuts, settings presets, settings profiles, recommended setup, expert mode, basic mode, beginner mode, interface level, advanced settings toggle, profiles, settings templates, pro mode, developer options, developer mode, debug menu, hidden settings, tap build number, for developers page, test settings.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people work by keyboard all day, or come from a product with other keys: **Keyboard shortcut settings** (`keyboard-shortcuts`). Every action is in one list, and a clash is settled where it happens.
 - If new customers face many settings and do not know what is usual for them: **Settings presets: ready sets to start from** (`ready-sets-to-start-from`). They choose what sounds like them, see what it changes, and adjust a few.
 - If beginners and experts use the same product: **Simple or advanced view** (`simple-or-advanced`). One switch keeps the beginner’s page short, and takes nothing from the expert.
+- If testers and developers need switches that could confuse everybody else: **Hidden developer options** (`hidden-test-switches`). Nobody meets them by chance, a mark shows they are on, and one switch puts all back.
 
 ## Compare
 
@@ -34,6 +35,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Keyboard shortcut settings | Keys beside every action | Fine: each counts at once | By word, or by pressing keys | Automatically, with Undo | Read it, needs a keyboard |
 | Settings presets: ready sets to start from | Beside each new value | Best: one press for all | One short page | On Use this set, with Undo | Set in a list, settings below |
 | Simple or advanced view | In the controls | Fine within what is shown | Short page, rest one press away | Automatically, with Undo | Good: a shorter page |
+| Hidden developer options | In the controls, with a count | Fine: each counts at once | Not found, and that is meant | Automatically; one switch resets all | Good: the usual place for it |
 
 ## Options
 
@@ -87,6 +89,11 @@ Choose a ready set, see which settings it changes, adjust a few, and keep it as 
 One switch for the whole product: a few settings with safe values, or everything. Best for: Products with many settings that are used by beginners and by experts, such as routers, shops, printers and accounting. Avoid when: There are fewer than about 15 settings, or everybody needs a different few of them. Search helps more then.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/simple-or-advanced.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/previews/simple-or-advanced.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/previews/simple-or-advanced-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/simple-or-advanced.html)
 
+### 11. Hidden developer options (`hidden-test-switches`)
+
+Press the version seven times, or accept a warning, and a page of test switches appears. Best for: Apps and devices with testers, outside developers or a help desk: test payments, slow connection, logs. Avoid when: Ordinary customers need the setting. Then it belongs in the advanced view, where they can find it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/hidden-test-switches.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/previews/hidden-test-switches.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/previews/hidden-test-switches-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/settings-pages/hidden-test-switches.html)
+
 ## Pitfalls
 
 - Names that only make sense under their heading, such as “Until”. Write “Same-day cut-off”, so it also works in search and in the save bar.
@@ -104,6 +111,7 @@ One switch for the whole product: a few settings with safe values, or everything
 - Single-letter shortcuts that cannot be turned off. Somebody who dictates sets off one after the other.
 - A simple view that hides a setting somebody changed. It still counts, so say what it is and where.
 - A ready set that is applied without showing what it changes, or that cannot be taken back.
+- Test switches that stay on unseen. Show a mark on every page while they are on, and one switch that puts all back.
 
 ## Test results
 

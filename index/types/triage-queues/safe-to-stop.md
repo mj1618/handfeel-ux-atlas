@@ -3,7 +3,7 @@
 
 Say when you are back. A line in the list shows how far you must get before you can stop.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Queues count to zero, which never comes, so people stay late or leave with a bad feeling. This one asks when you are back and draws the line where nothing goes late before then. Closest: deadline sorting in help desks, and UiPath, which predicts missed deadlines for a manager. None found shows the worker where to stop. It could fail if due times are wrong, if minutes are guessed, or if new urgent work keeps moving the line.
@@ -89,6 +89,7 @@ Title, day and list in one column. The title carries the answer, because the lin
 - [My work today](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
 - Alternative to [Data request desk](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/data-request-desk.md) in Privacy settings and data requests: Staff side: requests sorted by legal date, each with identity check, search and reply.
 - Alternative to [Test results inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/test-results-inbox.md) in Health app screens: Results sorted by how unusual they are; none can be signed without saying what happens next.
+- Alternative to [Work by bench with due times (lab worklist)](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/by-bench-rush-first.md): Work is split by bench or machine. Rush comes first, and what goes together fills one load.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Five tiles for energy, fat, sugar and salt, in red, amber or green, with the word.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Food shops where people compare similar products, on the product page and in small on cards.

@@ -4,7 +4,7 @@
 Decide what goes into the next version, how big it is, when it comes out and whether it is ready.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: story mapping, user story map, release slices, planning poker, story point poker, scrum poker, story estimate, team estimation, async estimation, T-shirt sizing, relative sizing, release plan, release roadmap, version schedule, release train, release calendar, go/no-go, release readiness, launch review, launch checklist, stage gate, phase gate, gate review.
+9 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: story mapping, user story map, release slices, planning poker, story point poker, scrum poker, story estimate, team estimation, async estimation, T-shirt sizing, relative sizing, release plan, release roadmap, version schedule, release train, release calendar, go/no-go, release readiness, launch review, launch checklist, stage gate, phase gate, gate review, release freeze, code freeze, deploy freeze, change freeze, freeze days, change calendar, change window, blackout window, freeze banner, emergency change.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If versions leave on fixed days, whatever is ready: **Release train calendar** (`release-train`). The date is never discussed. Only what is on board changes.
 - If a version is finished and somebody has to say yes to the release: **Go or no-go checklist** (`go-no-go-checklist`). One missing yes is visible, has a name beside it, and stops the button.
 - If you decide whether an idea gets money for its next stage: **Stage gate scorecard** (`stage-gate-scorecard`). Must-haves stop it at once, points compare the rest, and the line was set before.
+- If there are days when nothing may go out, such as a sale or the holidays: **Release calendar with freeze days** (`days-when-nothing-goes-out`). The stop, its reason and the way to an exception stand where the dates are planned.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Release timeline | When does it come out? | One planner | A look each week | Dates and stories | Dates that nobody believes |
 | User story map | What is in each version? | Whole team, once | An hour or two | Stories between versions | Map is never opened again |
 | Planning poker | How big is one story? | Team, at the same time | 2 to 5 minutes each | Nothing, numbers are saved | Long talks about small stories |
+| Release calendar with freeze days | May it go out that day? | Release lead, one decider | Seconds | Dates around stopped days | Exceptions become the rule |
 | T-shirt sizing | Roughly how big are they all? | One person or a few | Seconds for each | Stories between sizes | Letters are read as promises |
 | Async planning poker | How big is each story? | Team, each alone | A day or two | Nothing, numbers are saved | Somebody never answers |
 | Release train calendar | What leaves on Wednesday? | Release lead | A look before closing | Only stories, never dates | Half-finished work gets rushed on |
@@ -53,22 +55,27 @@ Steps of a customer across, stories below them, and a line for each version. Dra
 Everybody picks a hidden card. All cards turn at once, and the highest and lowest say why. Best for: Teams of 3 to 9 that size stories together before they start, in a room or on a call. Avoid when: Most stories are alike or the team is spread over the world. Then let people guess in their own time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning/planning-poker.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/release-planning/previews/planning-poker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/release-planning/previews/planning-poker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/release-planning/planning-poker.html)
 
-### 5. T-shirt sizing (`t-shirt-sizes`)
+### 5. Release calendar with freeze days (`days-when-nothing-goes-out`)
+
+A month with the days when nothing may go out. A release on such a day needs another date or a yes. Best for: Teams that stop releases before a sale, at the end of the year or during holidays, and have several planned. Avoid when: You release many times a day with a quick way back, and nobody minds the calendar.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning/days-when-nothing-goes-out.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/release-planning/previews/days-when-nothing-goes-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/release-planning/previews/days-when-nothing-goes-out-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/release-planning/days-when-nothing-goes-out.html)
+
+### 6. T-shirt sizing (`t-shirt-sizes`)
 
 One story at a time: is it an XS, S, M, L or XL? Each size shows something you built before. Best for: A long list of rough ideas, early planning, and people who do not build software. Avoid when: You need to fill a sprint exactly. Then use points.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning/t-shirt-sizes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/release-planning/previews/t-shirt-sizes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/release-planning/previews/t-shirt-sizes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/release-planning/t-shirt-sizes.html)
 
-### 6. Async planning poker (`estimate-without-a-meeting`)
+### 7. Async planning poker (`estimate-without-a-meeting`)
 
 Everybody guesses alone by a set hour. Only stories with guesses far apart need a talk. Best for: Teams in several time zones, or with many stories that are easy to agree on. Avoid when: The stories are new and unclear. Then people need to ask questions first.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning/estimate-without-a-meeting.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/release-planning/previews/estimate-without-a-meeting.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/release-planning/previews/estimate-without-a-meeting-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/release-planning/estimate-without-a-meeting.html)
 
-### 7. Release train calendar (`release-train`)
+### 8. Release train calendar (`release-train`)
 
 Versions leave on fixed days. What is not ready by closing time goes with the next one. Best for: Teams that release every one to four weeks, and several teams that share one release. Avoid when: A version only makes sense when all of it is there, such as a law that changes on one day.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning/release-train.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/release-planning/previews/release-train.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/release-planning/previews/release-train-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/release-planning/release-train.html)
 
-### 8. Stage gate scorecard (`stage-gate-scorecard`)
+### 9. Stage gate scorecard (`stage-gate-scorecard`)
 
 Must-haves are yes or no. The rest gets points, and a line shows if it is enough to go on. Best for: Ideas and projects that ask for money or people at each stage. Avoid when: The question is only whether something is finished. Then use a checklist.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning/stage-gate-scorecard.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/release-planning/previews/stage-gate-scorecard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/release-planning/previews/stage-gate-scorecard-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/release-planning/stage-gate-scorecard.html)
@@ -86,9 +93,10 @@ Must-haves are yes or no. The rest gets points, and a line shows if it is enough
 - "Go with conditions" without a date and a person for each condition.
 - A scorecard where high points make up for a failed must-have.
 - A decision that is recorded nowhere: who, when and why.
+- A freeze that stands only in a message from last month. Show it in the calendar and beside the release button, with its end.
 
 ## Often used with it
 
-[Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Project portfolios](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios.md), [Putting ideas and tasks in order of importance](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Risk registers and compliance checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md), [Releases, rollbacks and test versions](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md)
+[Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Project portfolios](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios.md), [Putting ideas and tasks in order of importance](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Risk registers and compliance checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md), [Releases, rollbacks and test versions](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=release-planning. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning.json

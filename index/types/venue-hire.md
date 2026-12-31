@@ -4,7 +4,7 @@
 Book several things for one time and know the price.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-13 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: venue hire request, hall booking, room hire, space hire, building hire, function room enquiry, multi-resource booking, linked resources, ticket type editor, ticket tiers, allocation, sales window, organiser tools, group booking, private dining, party booking, group menu, price per person, hire our space, school visits, venue page, venue information, hall page, room capacity chart, capacity table, seating plans, room layouts, floor plan, conference rooms, event floor plan, room layout planner, table layout, event diagram, seating chart, table plan, floor plan editor, seating plan editor, seat map editor, seat map builder, seating chart maker, seat chart designer, venue designer, venue map builder, seating map designer, numbered seating, row numbering.
+16 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: venue hire request, hall booking, room hire, space hire, building hire, function room enquiry, multi-resource booking, linked resources, ticket type editor, ticket tiers, allocation, sales window, organiser tools, group booking, private dining, party booking, group menu, price per person, hire our space, school visits, venue page, venue information, hall page, room capacity chart, capacity table, seating plans, room layouts, floor plan, conference rooms, event floor plan, room layout planner, table layout, event diagram, seating chart, table plan, floor plan editor, seating plan editor, seat map editor, seat map builder, seating chart maker, seat chart designer, venue designer, venue map builder, seating map designer, numbered seating, row numbering, function diary, function space diary, banquet diary, event space calendar, tentative and confirmed bookings, second option on a date, date hold, booth sales, booth floor plan, exhibitor map, stand booking, trade show floor plan, seat holds, house seats, held seats, complimentary tickets.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -22,6 +22,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If seats are numbered and the front costs more: **Seat plan with price colours** (`seat-plan-with-prices`). You paint prices where people will sit, and see the income.
 - If the set-up is special, and tables, stage and buffet have to fit together: **Event floor plan with tables and chairs** (`place-tables-and-chairs`). You place each table yourself and see seats and walking room change.
 - If the hall has numbered rows and no plan yet: **Draw a hall with numbered rows** (`number-rows-and-seats`). You draw rows in one stroke, and double numbers are found for you.
+- If several clients want the same room and nobody has signed yet: **Function diary with held and firm rooms** (`held-or-firm`). Firm and held look different, each hold has a last day, and the next in line is known.
+- If you sell stands at a fair or market: **Stand on a hall plan** (`stand-on-a-hall-plan`). Firms buy the place: corner, entrance and who is next door.
+- If some seats must stay off sale for guests, press or crew: **Seats held back from sale** (`seats-held-back`). Each held seat has a reason and a day when it goes back on sale.
 
 ## Compare
 
@@ -40,6 +43,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Event floor plan with tables and chairs | Hirer, planner or venue staff | The room with its tables | Venue has the plan | No | Fair, better on a tablet | High |
 | Seat plan with price colours | Organiser | The hall in price colours | Saved | Per zone, and in total | Fair, row by row | High |
 | Draw a hall with numbered rows | Organiser | The hall from above | You save the plan | No, only numbers | Fair: finger and panel | High: drawing and numbering |
+| Function diary with held and firm rooms | Venue staff | A day, room by room | Signed and deposit paid | Only the deposit | Good, a list by room | High: queue and last days |
+| Stand on a hall plan | Firm that exhibits | The hall with free stands | Deposit is paid | On each stand | Fair, prices in the panel | High: plan and trade rules |
+| Seats held back from sale | Organiser or box office | Seats with a letter | Guest gets the ticket | No, given seats are free | Fair, narrow seats | High: seats and end dates |
 
 ## Options
 
@@ -108,6 +114,21 @@ Choose a price and paint seats or whole rows with it. The income adds up beside 
 Drag out rows of seats, bend them, set how rows and seats are numbered, and be told of double numbers. Best for: Theatres, schools and organisers who sell numbered seats in their own hall. Avoid when: Seats are not numbered, or the plan already exists elsewhere.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/number-rows-and-seats.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/number-rows-and-seats.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/number-rows-and-seats-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/number-rows-and-seats.html)
 
+### 14. Function diary with held and firm rooms (`held-or-firm`)
+
+Rooms by hour: firm is solid, held is dashed with a last day, and the second in line waits below. Best for: Hotels, halls and clubs where several clients ask for the same evening before one signs. Avoid when: People book and pay at once. A live calendar is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/held-or-firm.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/held-or-firm.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/held-or-firm-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/held-or-firm.html)
+
+### 15. Stand on a hall plan (`stand-on-a-hall-plan`)
+
+Firms choose a stand by place and neighbours, compare three, hold one for days and pay a deposit. Best for: Fairs, markets and conferences that sell places to firms. Avoid when: All places are alike, or the organiser gives them out.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/stand-on-a-hall-plan.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/stand-on-a-hall-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/stand-on-a-hall-plan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/stand-on-a-hall-plan.html)
+
+### 16. Seats held back from sale (`seats-held-back`)
+
+Mark seats for house, press, crew or sponsor, give them to guests, and say when the rest goes on sale. Best for: Theatres, schools and clubs with numbered seats and guests who do not pay. Avoid when: Seats are not numbered. Keep back a number of tickets instead.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/seats-held-back.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/seats-held-back.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/seats-held-back-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/seats-held-back.html)
+
 ## Pitfalls
 
 - Leaving out set-up and clearing away. The room is then double-booked for an hour, and the price is wrong.
@@ -123,9 +144,11 @@ Drag out rows of seats, bend them, set how rows and seats are numbered, and be t
 - A price per person without the room in it, or a total nobody can divide in their head. Show both.
 - One capacity per room. A hall for 180 in rows holds 108 at tables, and that is what a dinner needs.
 - A floor plan that measures from table to table. People sit on chairs, so measure between the chairs.
+- A hold without a last day. The room or seat stays empty, and nobody dares to sell it.
+- Letting go of a first hold without telling the second. Move them up at once, and say until when.
 
 ## Often used with it
 
-[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md), [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Form sent and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md), [Restaurant menus and dish options](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Booking and ticket sales reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports.md), [Wedding, party and catering websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/wedding-and-catering-websites.md), [Panoramas and street view](https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view.md), [Event programme planning](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md), [Exhibiting at fairs and markets](https://mj1618.github.io/handfeel-ux-atlas/index/types/exhibiting-at-fairs.md)
+[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md), [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Form sent and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md), [Restaurant menus and dish options](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Booking and ticket sales reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports.md), [Wedding, party and catering websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/wedding-and-catering-websites.md), [Panoramas and street view](https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view.md), [Event programme planning](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md), [Exhibiting at fairs and markets](https://mj1618.github.io/handfeel-ux-atlas/index/types/exhibiting-at-fairs.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=venue-hire. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.json

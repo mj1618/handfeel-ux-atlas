@@ -3,7 +3,7 @@
  "name": "Shipments and transfers",
  "section": "commerce-admin",
  "job": "Send goods to a customer or to another shop, in one or more parcels.",
- "summary": "Shipping labels and cancelling them, part shipments, parcels, transfers, duties, refusals and an outside warehouse.",
+ "summary": "Labels and cancelling them, box size, part shipments, parcels, transfers, duties, refusals and an outside warehouse.",
  "usefulness": 37,
  "aka": [
   "create shipment",
@@ -38,7 +38,14 @@
   "cancel shipping label",
   "label refund",
   "unused labels",
-  "refund a label"
+  "refund a label",
+  "cartonization",
+  "box size suggestion",
+  "recommended packaging",
+  "box packing",
+  "which box fits",
+  "bin packing",
+  "dimensional weight"
  ],
  "tags": [
   "shipping",
@@ -49,7 +56,9 @@
   "customs",
   "checkout",
   "labels",
-  "refund"
+  "refund",
+  "packing",
+  "boxes"
  ],
  "decide": [
   {
@@ -111,6 +120,11 @@
    "if": "Labels are bought and then not used",
    "use": "cancel-a-label",
    "because": "It shows the days left for each, and makes the right one in the same step."
+  },
+  {
+   "if": "Packers guess the box, and parcels go out half empty",
+   "use": "best-box-for-these-items",
+   "because": "It takes the smallest box that works, and shows what the next size up would cost."
   }
  ],
  "compare": {
@@ -205,6 +219,13 @@
     "Two",
     "A courier that takes labels back",
     "Good"
+   ],
+   "best-box-for-these-items": [
+    "Yes, or another box",
+    "Sizes of goods and boxes",
+    "One",
+    "Three measurements per product",
+    "Good, drawing first"
    ]
   }
  },
@@ -217,7 +238,8 @@
   "A map line between the two places",
   "Items with or without a photo",
   "The duties line called \"Import duties and taxes\" or \"Customs charges\"",
-  "Days left as a number, a date or both"
+  "Days left as a number, a date or both",
+  "Fill of the box as a number, a bar or not at all"
  ],
  "pitfalls": [
   "Closing the order when one parcel has gone. What is left must stay on a list with a date.",
@@ -235,7 +257,9 @@
   "Comparing your count with the partner's from another hour. Compare both at the same time of day.",
   "\"Handed over\" shown as \"sent\". The partner can still refuse.",
   "Cancelling a label and sending the parcel with it anyway. Say that the printed one has to go.",
-  "Paying for labels that nobody used, because the last day to cancel is shown nowhere."
+  "Paying for labels that nobody used, because the last day to cancel is shown nowhere.",
+  "Suggesting a box when a size is missing or nought. Ask for the measurements instead.",
+  "Asking “does it fit?” without using the answer. A wrong size has to be corrected at the product."
  ],
  "usedIn": [
   "shop-orders-screen",
@@ -372,6 +396,22 @@
    "url": "https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/shipping-labels/managing-labels",
    "publisher": "Shopify",
    "howUsed": "Unused labels can be voided for a refund.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Cartonization",
+   "url": "https://docs.kibocommerce.com/pages/cartonization",
+   "publisher": "Kibo Commerce",
+   "howUsed": "A drawing of the packed box with sizes, share of the space used and weight; a suggestion can be turned down; without sizes people pack by hand. Basis for best-box-for-these-items.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Configure recommended packaging from item dimensions",
+   "url": "https://support.starshipit.com/hc/en-us/articles/8753012178447",
+   "publisher": "Starshipit",
+   "howUsed": "One package with the least empty space first, then several one after another, with the contents of each. Basis for best-box-for-these-items.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -964,6 +1004,10 @@
    "linkedFrom": [
     {
      "ref": "order-handling/same-buyer-one-parcel",
+     "as": "alternative"
+    },
+    {
+     "ref": "shipments/best-box-for-these-items",
      "as": "alternative"
     }
    ],
@@ -1769,6 +1813,123 @@
     760
    ],
    "previewPhone": "web/commerce-admin/shipments/previews/refused-at-the-door-phone.jpg"
+  },
+  {
+   "id": "best-box-for-these-items",
+   "name": "Box size suggestion",
+   "usefulness": 25,
+   "idea": "It picks the smallest of your boxes that holds the items, and draws how they lie in it.",
+   "bestFor": "Shops that pack different mixes of goods into a handful of box sizes, above all when couriers charge for space.",
+   "avoidWhen": "Nearly every order goes in the same box, or nobody will ever measure the goods.",
+   "tradeoffs": {
+    "gains": [
+     "No guessing, and no paying to send air",
+     "New packers pack like old ones",
+     "One correction helps every later order"
+    ],
+    "costs": [
+     "Needs length, width and height for every product",
+     "Soft goods squeeze, and the sums do not know it"
+    ]
+   },
+   "seenIn": [
+    "Kibo Commerce",
+    "Starshipit"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title: “Choose a box for order #4179”, below it who gets it and what is in it",
+     "Suggested box as a heading with its name and inside size; below it the price to send, how full it is, and why this one",
+     "A drawing of the open box seen from a corner, with the items in it as numbered blocks, one colour per product, and the three sizes at the edges",
+     "Beside it “Pack in this order”: number, product, and how it lies (“On its side, at the front”)",
+     "Two buttons: “Use the medium box” (filled) and “It does not fit”",
+     "“Your boxes”: every box from small to large with size, price and the difference to the suggestion. Those that are too small are switched off with the reason"
+    ],
+    "flow": [
+     "The order opens with the suggestion ready. Nothing has to be pressed to get it",
+     "Press an item in the list: the drawing shows the box up to that item. Press it again: everything is back",
+     "Choose another box to compare: drawing, packing order, price and “$2.75 more than the medium box” change at once",
+     "Press “Use the medium box”. The list stays for packing, and “Create label” opens the label page with size and weight filled in",
+     "Or press “It does not fit” and say why: an item is bigger than written (which one, and its real size), it needs padding, or the box has run out. A new suggestion follows at once"
+    ],
+    "behaviour": [
+     "Suggested is the smallest box by volume in which everything finds a place and the weight stays under the limit (20 kg here)",
+     "A place is searched by putting the items one after another into the lowest free corner, in all turns that are allowed, with several orders tried. An item needs at least 70% of its base held up. Goods marked “upright” are only turned on the spot",
+     "The price counts the higher of real weight and the weight the courier charges for the space (here volume in cm³ by 4000), so a box that is too big shows its cost",
+     "A box that is too small says the first thing that is wrong: “Desk lamp is 2 cm too thick”",
+     "A corrected size is saved with the product and used for all later orders. Padding (2 cm on each side) counts for this order only. A box that has run out is not suggested again today",
+     "When one box is not enough, the largest is filled first and the rest gets the smallest box that holds it, one tab per parcel",
+     "Undo for every correction"
+    ],
+    "states": [
+     "Suggestion ready",
+     "A larger box chosen: how much more it costs",
+     "Does not fit: the question why",
+     "Size corrected: new suggestion and one line saying what was changed",
+     "A product without a size: three fields to measure it once, or choose the box yourself",
+     "Two boxes needed: a tab for each parcel",
+     "Box chosen",
+     "No box large enough: use a pallet or add a box"
+    ],
+    "keyboard": [
+     "Tab: tabs, boxes, items, then the two buttons",
+     "Up and Down: next box that is large enough",
+     "Enter on an item: show the box up to there",
+     "Enter in the size fields: suggest again",
+     "Escape: close the question"
+    ],
+    "phone": "One column: heading and drawing first, then the boxes, then the packing order with the two buttons. The question why comes as a sheet from below.",
+    "a11y": [
+     "The drawing is a picture with a name; the packing order says the same in words",
+     "Boxes are radio buttons, and the reason of a box that is too small is part of its label",
+     "A new suggestion is read out, and the focus goes to the title"
+    ],
+    "copy": [
+     "Name the box and its size, never a code",
+     "“Desk lamp is 11 cm too long”, not “Does not fit”",
+     "“$2.75 more than the medium box”, not only the price"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Scan the order; the box name fills the screen, the drawing is one swipe away"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "A screen above the packing table shows box and next item while both hands pack"
+    }
+   ],
+   "alternatives": [
+    "create-shipment",
+    "split-into-parcels",
+    "order-handling/scan-to-pack"
+   ],
+   "states": [
+    "default",
+    "next-size-up",
+    "does-not-fit",
+    "corrected",
+    "size-missing",
+    "two-boxes",
+    "chosen"
+   ],
+   "height": 900,
+   "width": "container",
+   "apps": [
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/shipments/best-box-for-these-items.html",
+   "preview": "web/commerce-admin/shipments/previews/best-box-for-these-items.jpg",
+   "previewSize": [
+    1064,
+    922
+   ],
+   "previewPhone": "web/commerce-admin/shipments/previews/best-box-for-these-items-phone.jpg"
   }
  ],
  "created": "2026-12-31",

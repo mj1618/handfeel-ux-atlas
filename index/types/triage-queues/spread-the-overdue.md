@@ -3,7 +3,7 @@
 
 Late work is laid over the coming days that have room. You see every new date first.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
 Rebuild it with the product's own components. 
 
 - Best for: The first morning after a holiday or an illness, or after a week that went wrong.

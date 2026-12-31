@@ -4,7 +4,7 @@
 Get paid step by step for a building job, extra work included, and have the client agree to it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 21 of 100, which is how likely a normal product needs this. Also called: progress claim, payment application, pay application, progress billing, progress invoice, schedule of values, payment schedule, stage payments, milestone billing, draw schedule, retention, retainage, T&M ticket, T&M sheet, time and materials, extra work ticket, daywork sheet, dayworks, valuation.
+6 options, most useful first. Usefulness 21 of 100, which is how likely a normal product needs this. Also called: progress claim, payment application, pay application, progress billing, progress invoice, schedule of values, payment schedule, stage payments, milestone billing, draw schedule, retention, retainage, T&M ticket, T&M sheet, time and materials, extra work ticket, daywork sheet, dayworks, valuation, retention tracker, retention register, retention release, retainage tracker, release retainage, money held back, defects liability period, retention money.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the client is a home owner or the job has a few clear stages: **Stage payments** (`claim-by-stage`). Finished or not is easier to agree on than 65 or 70 percent.
 - If you are the one who gets the claim and has to answer it: **Client checks the claim line by line** (`client-checks-claim`). One doubtful line does not hold up the rest, and each reason is on record.
 - If extra work is done but often never billed: **Extra work tickets to claim** (`extra-work-tickets-to-claim`). It shows the money that is signed and lying there, and what still needs a signature.
+- If the job is done, but part of the money is still held back: **Retention held and when it is due** (`money-held-back-and-when-due`). It keeps both days in view for every job, says what blocks them, and claims in two presses.
 
 ## Compare
 
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Progress claim by percent done | Builder, every month | One percent per line | Client answers afterwards | Good, one card per line | Many lines, many months |
 | Time and materials ticket | Crew, the same day | Hours, items, prices | Signature on site | Best there | Any |
 | Stage payments | Builder, at each stage | Nothing, only ticks and proof | Stage is finished | Very good | Small, about five stages |
+| Retention held and when it is due | Office, after handover | Nothing, only ticks | Handover day, and faults fixed | Very good | Several jobs with retention |
 | Client checks the claim line by line | Client or main contractor | Only what is lowered | The answer itself | Good, two buttons per line | Any claim with lines |
 | Extra work tickets to claim | Office, before each claim | Nothing | Signatures from the tickets | Good | Jobs with much extra work |
 
@@ -42,12 +44,17 @@ Write down hours and materials for extra work, then hand over the phone to sign.
 The price is split into stages. Prove that a stage is finished, and claim its fixed sum. Best for: Homes, small fit-outs and projects with about four to seven clear stages. Avoid when: Work on many things goes on at the same time for months: claim-by-percent-done.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/progress-claims/claim-by-stage.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/progress-claims/previews/claim-by-stage.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/progress-claims/previews/claim-by-stage-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/progress-claims/claim-by-stage.html)
 
-### 4. Client checks the claim line by line (`client-checks-claim`)
+### 4. Retention held and when it is due (`money-held-back-and-when-due`)
+
+Each job with its two halves of retention: due at handover, due after the fault period, or blocked. Best for: Builders and trades with several jobs, where retention falls due months after the last claim. Avoid when: Contracts without retention, or one job with one date: a reminder in the calendar does it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/progress-claims/money-held-back-and-when-due.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/progress-claims/previews/money-held-back-and-when-due.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/progress-claims/previews/money-held-back-and-when-due-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/progress-claims/money-held-back-and-when-due.html)
+
+### 5. Client checks the claim line by line (`client-checks-claim`)
 
 Agree to each line, or pay less for it with a reason. The rest is not held up. Best for: Clients, main contractors and site managers who answer a claim with several lines. Avoid when: The claim is one fixed sum for a finished stage: a plain yes or a message is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/progress-claims/client-checks-claim.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/progress-claims/previews/client-checks-claim.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/progress-claims/previews/client-checks-claim-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/progress-claims/client-checks-claim.html)
 
-### 5. Extra work tickets to claim (`extra-work-tickets-to-claim`)
+### 6. Extra work tickets to claim (`extra-work-tickets-to-claim`)
 
 Signed tickets that are not billed yet stand on top, ready to add to the next claim. Best for: Offices that collect tickets from several crews before the monthly claim. Avoid when: There are one or two tickets a year: add them as a line in the claim.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/progress-claims/extra-work-tickets-to-claim.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/progress-claims/previews/extra-work-tickets-to-claim.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/progress-claims/previews/extra-work-tickets-to-claim-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/progress-claims/extra-work-tickets-to-claim.html)
@@ -63,6 +70,7 @@ Signed tickets that are not billed yet stand on top, ready to add to the next cl
 - Prices typed in front of the client while they wait to sign
 - A signed ticket that can still be changed
 - Adding a ticket to two claims
+- Retention that nobody asks for. The second half is due long after the team has moved on, so the day needs a list of its own
 
 ## Often used with it
 

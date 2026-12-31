@@ -3,7 +3,7 @@
 
 A few yes or no answers decide: come as planned, a skin test first, or talk to us.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hair colour, lash and brow tint, peels, laser and massage, where the salon must ask first.

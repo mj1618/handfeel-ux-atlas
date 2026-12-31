@@ -3,7 +3,7 @@
 
 Drag out rows of seats, bend them, set how rows and seats are numbered, and be told of double numbers.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Theatres, schools and organisers who sell numbered seats in their own hall.
@@ -85,3 +85,4 @@ The plan on top shows only the first and last number of a row. Rows are drawn wi
 - [Event floor plan with tables and chairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/place-tables-and-chairs.md): Drag tables, rows and a stage into the room. Seats and the way between them are counted.
 - [Seat plan with price colours](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/seat-plan-with-prices.md): Choose a price and paint seats or whole rows with it. The income adds up beside it.
 - [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk, cabin or room and hold it, or plan who sits where.
+- Alternative to [Seats held back from sale](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/seats-held-back.md): Mark seats for house, press, crew or sponsor, give them to guests, and say when the rest goes on sale.

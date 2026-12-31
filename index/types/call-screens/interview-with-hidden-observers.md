@@ -82,4 +82,4 @@ The picture on top, questions or notes below it. Observers follow well on a phon
 
 - [Video call with control bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/video-call-with-control-bar.md): Faces above, and one row of labelled buttons at the foot that never moves.
 - [Live transcript beside the call](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/live-transcript-beside-the-call.md): A scrolling record of everything said, with names, times, search and marks.
-- [Meeting notes and action items](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md): Know what was decided and who does what by when, without listening to the meeting again.
+- [Meeting notes and action items](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md): Prepare a meeting, and know what was decided and who does what by when without listening to it again.

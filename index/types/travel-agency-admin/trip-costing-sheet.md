@@ -3,7 +3,7 @@
 
 One line per service: net price, number, markup and price. Type the final price to round it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-agency-admin.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-agency-admin.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Groups, several currencies, and owners who check the margin before an offer goes out

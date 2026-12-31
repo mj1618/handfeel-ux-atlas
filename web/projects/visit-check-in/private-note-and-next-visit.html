@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support visit note</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; text-wrap: pretty; } h1:focus { outline: 0; } ul { margin: 0; padding: 0; list-style: none; }
+  .pg { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-16); display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+  .list h2 { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); padding: var(--sp-4) 12px 6px; } .list section:first-child h2 { padding-top: 0; }
+  .row { display: block; width: 100%; padding: 10px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; min-height: 44px; } .row:hover { background: var(--wash-1); } .row[aria-current] { background: var(--wash-accent); }
+  .row span { display: block; font-weight: var(--fw-medium); } .row small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .row .long { color: var(--text); font-weight: var(--fw-strong); }
+  .one { min-width: 0; max-width: 600px; } .one h1 { font-size: var(--fs-24); line-height: var(--lh-24); } .one h1 + p { color: var(--text-muted); margin-top: 4px; }
+  .form { display: grid; gap: var(--sp-6); margin-top: var(--sp-6); } .form > * { min-width: 0; } .promise { display: flex; gap: var(--sp-2); } .promise input { flex: 1; min-width: 0; }
+  .had { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); } .had h2 { font-size: var(--fs-14); margin-bottom: 4px; }
+  .proms li { display: flex; align-items: center; gap: 8px; padding: 2px 0; min-height: 36px; } .proms li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .days { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .other { max-width: 240px; margin-top: var(--sp-3); }
+  .hist { margin-top: var(--sp-8); } .hist h2, .next h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: var(--sp-2); } .hist li { padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .hist li p { margin-top: 4px; overflow-wrap: anywhere; } .who { display: flex; gap: 6px; align-items: center; } .who svg { flex: none; }
+  .next { margin-top: var(--sp-6); } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-5); } .back, .list h1 { display: none; } .next .ui-help { margin-top: 8px; }
+  @media (max-width: 860px) { .pg { grid-template-columns: minmax(0, 1fr); padding: var(--sp-5) var(--sp-4) var(--sp-12); } .pg.is-one .list, .pg:not(.is-one) .one { display: none; } .back { display: inline-flex; margin: 0 0 var(--sp-3) -8px; } .list { margin-inline: -12px; } .list h1 { display: block; font-size: var(--fs-24); padding: 0 12px var(--sp-5); } .one { max-width: none; } .save { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="pg" id="pg"><nav class="list" id="list" aria-label="People you visit"></nav><div class="one" id="one"></div></main>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), icon = ui.icon, h = ui.escape, D = ui.date, now = D.today();
+  const M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], W = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const day = (d) => `${d.getDate()} ${M[d.getMonth()]}`, wday = (d) => `${W[d.getDay()]} ${day(d)}`, ago = (n) => D.addDays(now, -n);
+  const READ = { team: ['Everybody who visits', '5 people can read it'], two: ['Grace Lin and me', 'She visits too. The others see only that you were there'], me: ['Only me', 'Nobody else sees that you were there'] };
+  const HOW = ['Well', 'Up and down', 'Needs help'];
+  const PEOPLE = () => [
+    { id: 'rose', n: 'Rose Whitcombe', last: 28, next: 0, today: '10:00 am, 14 Alder Street, flat 3', asked: ['Bring the large-print crosswords'], hist: [{ d: 28, by: 'You', how: 'Up and down', t: 'Sleeps badly since her sister moved away. Glad of the company. Did not want to talk about the hospital.', r: 'two' }, { d: 49, by: 'Grace Lin', how: 'Well', t: 'We walked to the letterbox and back.', r: 'team' }] },
+    { id: 'walter', n: 'Walter Brandt', last: 63, next: null, asked: ['Ask his son about the garden'], hist: [{ d: 63, by: 'You', how: 'Up and down', t: 'First winter alone. He asked that we do not come on Sundays.', r: 'team' }] },
+    { id: 'edith', n: 'Edith Crane', last: 41, next: null, asked: [], hist: [{ d: 41, by: 'Grace Lin', how: '', t: '', r: 'lock' }, { d: 70, by: 'You', how: 'Well', t: 'Showed me the photos of the new great-grandchild.', r: 'team' }] },
+    { id: 'harold', n: 'Harold Pym', last: 12, next: 9, asked: [], hist: [{ d: 12, by: 'You', how: 'Well', t: 'Back home from hospital. Neighbours bring dinner until New Year.', r: 'team' }] },
+    { id: 'max', n: 'Maximiliane Featherstone-Achterberg', last: 5, next: 23, asked: [], hist: [{ d: 5, by: 'Omar Reyes', how: 'Well', t: 'Has started to sing in the choir again.', r: 'team' }] },
+    { id: 'noor', n: 'Noor Haddad', last: null, next: 3, asked: [], hist: [] }];
+  let all, cur, view, note;
+  const p = () => all.find((x) => x.id === cur), since = (n) => n === 0 ? 'Seen today' : n === 1 ? 'Seen yesterday' : n < 14 ? `Seen ${n} days ago` : `Seen ${Math.floor(n / 7)} weeks ago`;
+  const long = (x) => !x.today && x.last > 27 && x.next == null;
+  function list() {
+    const g = [['Today', all.filter((x) => x.today)], ['Not seen for a long time', all.filter(long).sort((a, b) => b.last - a.last)], ['Others', all.filter((x) => !x.today && !long(x)).sort((a, b) => (a.next ?? 999) - (b.next ?? 999))]];
+    $('#list').innerHTML = '<h1>Visits</h1>' + g.filter((x) => x[1].length).map(([t, l]) => `<section><h2>${t}</h2>${l.map((x) => `<button class="row" type="button" data-p="${x.id}"${x.id === cur ? ' aria-current="true"' : ''}><span>${x.n}</span><small>${x.today ? `${x.today.split(',')[0]}, no note yet` : long(x) ? `<b class="long">${Math.floor(x.last / 7)} weeks</b>, no visit planned` : `${x.last == null ? 'First visit on ' : since(x.last)}${x.next == null ? ', no visit planned' : `${x.last == null ? '' : ', next '}${day(D.addDays(now, x.next))}`}`}</small></button>`).join('')}</section>`).join('');
+  }
+  const top = (x, t) => `<button class="ui-btn ui-btn--ghost back" type="button" data-back>${icon('chevron-left', 'sm')}All people</button><h1 tabindex="-1">${x.n}</h1><p>${t}</p>`;
+  const DAYS = [[7, 'In 1 week'], [14, 'In 2 weeks'], [28, 'In 4 weeks']];
+  const days = (sel) => `<div class="days" role="group" aria-label="Next visit">${DAYS.map(([n, t]) => `<button class="ui-btn ui-btn--toggle" type="button" data-n="${n}" aria-pressed="${sel === n}">${t}</button>`).join('')}<button class="ui-btn ui-btn--toggle" type="button" data-n="other" aria-pressed="${sel != null && !DAYS.some((d) => d[0] === sel)}">Other day</button></div><p class="ui-help" id="nx"></p><div class="ui-field other" id="other" hidden><label class="ui-label" for="od">Day</label><div class="ui-control" data-ui-date><input class="ui-input" id="od" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>`;
+  const nx = (n) => { $('#nx').textContent = n == null ? 'No day chosen. The name goes to the top of the list after 4 weeks.' : `${wday(D.addDays(now, n))}. You get a reminder the day before.`; };
+  function form() {
+    const x = p(); note = { how: '', proms: [], read: 'two', next: 14 }; const was = x.last === 0 && x.hist[0]?.by === 'You' && !x.hist[0].d ? x.hist[0] : null; if (was) note = { how: was.how, proms: [...x.asked], read: was.r, next: x.next };
+    $('#one').innerHTML = `${top(x, x.today ? `Visit today, ${x.today}` : 'Visit today')}
+      <form class="form" id="f" novalidate>${x.asked.length && !was ? `<div class="had"><h2>You promised last time</h2>${x.asked.map((a, i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-kept="${i}" checked><span>${h(a)}</span></label>`).join('')}</div>` : ''}
+      <div class="ui-field"><span class="ui-label" id="hl">How is ${x.n.split(' ')[0]}?</span><span class="ui-segment" role="group" aria-labelledby="hl" id="how" style="justify-self:start">${HOW.map((t) => `<button type="button" aria-pressed="${note.how === t}">${t}</button>`).join('')}</span></div>
+      <label class="ui-choice" id="helpbox" hidden><input class="ui-check" type="checkbox" id="help" checked><span class="ui-choice__text"><span>Ask Omar Reyes, who plans the visits, to call you</span><span class="ui-small ui-muted">He does not get the note</span></span></label>
+      <div class="ui-field"><label class="ui-label" for="t">Note</label><textarea class="ui-textarea" id="t" rows="4" placeholder="What you talked about, what to ask next time">${was ? h(was.t) : ''}</textarea><p class="ui-error" id="t-e" hidden>${icon('alert', 'sm')}<span>Say how ${x.n.split(' ')[0]} is, or write a line</span></p></div>
+      <fieldset class="ui-choices"><legend>Who may read it?</legend>${Object.entries(READ).map(([k, r]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="${k}"${note.read === k ? ' checked' : ''}><span class="ui-choice__text"><span>${r[0]}</span><span class="ui-small ui-muted">${r[1]}</span></span></label>`).join('')}</fieldset>
+      <div class="ui-field"><label class="ui-label" for="pr">I promised <span class="ui-label__hint">Optional</span></label><ul class="proms" id="proms"></ul><div class="promise"><input class="ui-input" id="pr" autocomplete="off" placeholder="Call her sister"><button class="ui-btn ui-btn--lg" type="button" id="addp">Add</button></div></div>
+      <div class="ui-field"><span class="ui-label">Next visit</span>${days(note.next)}</div>
+      <div><button class="ui-btn ui-btn--primary ui-btn--lg save">Save visit</button></div></form>`;
+    nx(note.next); proms(); $('#helpbox').hidden = note.how !== 'Needs help';
+  }
+  const proms = () => { $('#proms').innerHTML = note.proms.map((t, i) => `<li>${icon('check', 'sm')}<span>${h(t)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-off="${i}" aria-label="Remove: ${h(t)}">${icon('x', 'sm')}</button></li>`).join(''); };
+  function record() {
+    const x = p();
+    $('#one').innerHTML = `${top(x, x.last == null ? `First visit on ${wday(D.addDays(now, x.next))}` : since(x.last))}
+      <div class="acts"><button class="ui-btn ${x.last === 0 ? '' : 'ui-btn--primary'}" type="button" data-write>${x.last === 0 ? 'Change the note' : 'Write about a visit'}</button></div>
+      ${x.asked.length ? `<div class="had" style="margin-top:20px"><h2>You promised</h2><ul>${x.asked.map((a) => `<li>${h(a)}</li>`).join('')}</ul></div>` : ''}
+      <section class="next"><h2>Next visit</h2>${days(x.next)}</section>
+      <section class="hist"><h2>Visits</h2>${x.hist.length ? `<ul>${x.hist.map((v) => `<li><div class="ui-spread"><b>${v.d ? day(ago(v.d)) : 'Today'}, ${v.by}</b><span class="ui-small ui-muted who">${v.r === 'team' ? '' : icon('lock', 'sm')}${v.r === 'lock' ? 'Private note' : v.r === 'team' ? 'Everybody who visits' : READ[v.r][0]}</span></div>${v.r === 'lock' ? `<p class="ui-muted">Only ${v.by} can read this. <button class="ui-link" type="button" data-ask>Ask ${v.by.split(' ')[0]} to call you</button></p>` : `<p>${v.how ? `${v.how}. ` : ''}${h(v.t)}</p>`}</li>`).join('')}</ul>` : '<p class="ui-muted">No visits yet. After the first one your note stands here.</p>'}</section>`;
+    nx(x.next); if (x.next != null) $('#nx').textContent = `${wday(D.addDays(now, x.next))}. You get a reminder the day before.`;
+  }
+  function show(focus) { $('#pg').classList.toggle('is-one', view !== 'list'); list(); if (cur) view === 'form' || (view === 'list' && p().today) ? form() : record(); if (focus) { scrollTo(0, 0); $('#one h1').focus({ preventScroll: true }); ui.settle($('#one')); } }
+  function setNext(n) { note && view !== 'record' && $('#f') ? note.next = n : (p().next = n, list(), ui.say('Next visit changed')); nx(n); }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.p) { cur = d.p; view = p().today ? 'form' : 'record'; show(true); }
+    if ('back' in d) { view = 'list'; $('#pg').classList.remove('is-one'); $(`[data-p="${cur}"]`).focus(); }
+    if ('write' in d) { view = 'form'; show(true); }
+    if (d.n) { const on = b.getAttribute('aria-pressed') === 'true' && d.n !== 'other'; document.querySelectorAll('[data-n]').forEach((o) => o.setAttribute('aria-pressed', o === b && !on)); $('#other').hidden = d.n !== 'other'; if (d.n === 'other') $('#od').focus(); else setNext(on ? null : +d.n); }
+    if (b.id === 'addp') { const i = $('#pr'), t = i.value.trim(); if (t) { note.proms.push(t); ui.write(i, ''); proms(); } i.focus(); }
+    if (d.off) { note.proms.splice(d.off, 1); proms(); $('#pr').focus(); }
+    if ('ask' in d) { b.disabled = true; ui.toast('Grace sees that you would like to talk about Edith'); }
+  });
+  document.addEventListener('ui:change', (e) => { if (e.target.closest('#how')) { note.how = e.detail.value; $('#helpbox').hidden = note.how !== 'Needs help'; clear(); } if (e.target.closest('#other') && e.detail.value) setNext(Math.round((D.fromIso(e.detail.value) - now) / 864e5)); });
+  const clear = () => { $('#t-e').hidden = true; $('#t').removeAttribute('aria-invalid'); };
+  document.addEventListener('input', (e) => { if (e.target.id === 't') clear(); }); document.addEventListener('keydown', (e) => { if (e.target.id === 'pr' && e.key === 'Enter') { e.preventDefault(); $('#addp').click(); } });
+  document.addEventListener('submit', (e) => {
+    e.preventDefault(); const x = p(), t = $('#t').value.trim(); if (!t && !note.how) { $('#t-e').hidden = false; $('#t').setAttribute('aria-invalid', 'true'); return $('#t').focus(); }
+    if ($('#pr').value.trim()) note.proms.push($('#pr').value.trim());
+    const kept = [...document.querySelectorAll('[data-kept]')].map((c) => c.checked), help = note.how === 'Needs help' && $('#help').checked; x.asked = [...x.asked.filter((a, i) => kept.length && !kept[i]), ...note.proms];
+    const read = $('[name=r]:checked').value; if (x.last === 0 && x.hist[0]?.by === 'You' && !x.hist[0].d) x.hist.shift(); x.hist.unshift({ d: 0, by: 'You', how: note.how, t, r: read }); x.last = 0; x.today = ''; x.next = note.next; note = null; view = 'record'; show(true);
+    ui.toast(help ? 'Saved. Omar is asked to call you' : read === 'team' ? 'Saved. 5 people can read it' : read === 'two' ? 'Saved. Grace and you can read it' : 'Saved. Only you can see it', { kind: 'good' });
+  });
+  document.addEventListener('ui:state', () => { const s = ui.state; all = PEOPLE(); cur = 'rose'; view = 'list';
+    if (s === 'saved' || s === 'nobody-waiting') { const r = all[0]; r.hist.unshift({ d: 0, by: 'You', how: 'Up and down', t: 'She laughed about the crosswords. Still sleeps badly, and would like to see her sister in January.', r: 'two' }); r.last = 0; r.today = ''; r.next = 14; r.asked = ['Call her sister about a visit']; view = 'record'; }
+    if (s === 'nobody-waiting') { all[1].next = 4; all[2].next = 8; view = 'list'; } if (s === 'note-of-somebody-else') { cur = 'edith'; view = 'record'; } if (s === 'first-visit') { cur = 'noor'; view = 'form'; all[5].today = '2:00 pm, 6 Harbour Lane'; all[5].next = 0; all[0].today = ''; all[0].next = 7; } show(); });
+}
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 Make questions, cards or a sheet of tasks with the right answers, and see who still has to do the training.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: quiz builder, quiz maker, quiz editor, test editor, exam builder, question editor, question bank, item bank, random questions, answer key, AI quiz generator, quiz from PDF, course quiz, compulsory training, mandatory training, compliance training, training assignments, training matrix, skills matrix, training tracker, LMS, flashcard maker, flashcard deck maker, make a card deck, flashcards, study cards, cloze cards, card set editor, import flashcards, worksheet generator, worksheet maker, printable exercises, handout maker, answer key generator, maths worksheet, gap text maker, cloze worksheet.
+8 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: quiz builder, quiz maker, quiz editor, test editor, exam builder, question editor, question bank, item bank, random questions, answer key, AI quiz generator, quiz from PDF, course quiz, compulsory training, mandatory training, compliance training, training assignments, training matrix, skills matrix, training tracker, LMS, flashcard maker, flashcard deck maker, make a card deck, flashcards, study cards, cloze cards, card set editor, import flashcards, worksheet generator, worksheet maker, printable exercises, handout maker, answer key generator, maths worksheet, gap text maker, cloze worksheet, exam accommodations, test accommodations, extra time, time multiplier, quiz overrides, special arrangements, access arrangements, extended time.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If an inspector or a manager asks if a whole team is covered: **Training matrix** (`training-matrix`). People down the side and trainings across the top show every gap at once.
 - If people have to know words, terms or facts by heart: **Flashcards from your notes** (`cards-from-notes`). A front and a back are enough, and a list or text you already have becomes the deck.
 - If people practise on paper, and nobody wants to write the tasks: **Worksheet maker with answer sheet** (`worksheet-with-answer-sheet`). Kind, level and number are enough. Each sheet is different, and its answers are ready.
+- If a student has a right to more time, breaks or large text: **Exam accommodations by student** (`more-time-for-one-student`). It is set once for the person, not again in every test, and nobody forgets it.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Flashcards from your notes | Notes, a list or a text | The cards, and one to turn | 10 to 200 cards | Low: paste or mark | Good, one column | Low to medium |
 | Question bank with random draw | A stock of questions | How many are drawn | 40 to 2,000 questions | High once, then low | Good for changing numbers | Medium |
 | Quiz from a document | A text | One suggestion to judge | 5 to 20 questions | Low: keep, edit or skip | Good, source under the question | High: good suggestions |
+| Exam accommodations by student | One student | What this student gets | A few students per course | Very low: set once | Good, one column | Medium: clocks per person |
 | Training matrix | People and trainings | The coloured gaps | Up to 60 people | Low: mostly for reading | Fair: becomes a gap list | Medium |
 | Worksheet maker with answer sheet | A kind and a level | The finished sheet | 5 to 60 tasks | Very low: choose and print | Good, sheet below the settings | Medium: a rule per kind |
 
@@ -57,12 +59,17 @@ All questions by topic. Say how many each person gets from each topic. Best for:
 Paste a text. Keep, edit or skip each suggested question, with its source marked beside it. Best for: Policies, manuals and lessons that are already written, and people who seldom write quizzes. Avoid when: There is no text, or every question must be worded by an expert.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/quiz-from-a-document.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/previews/quiz-from-a-document.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/previews/quiz-from-a-document-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/quiz-from-a-document.html)
 
-### 6. Training matrix (`training-matrix`)
+### 6. Exam accommodations by student (`more-time-for-one-student`)
+
+Give one student more time, large text or breaks once. Every test follows, and you see it as they will. Best for: Schools, courses and exams where some people have a right to more time or another form. Avoid when: One test, one time: change the time for that person in the test itself. Or your quizzes have no clock.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/more-time-for-one-student.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/previews/more-time-for-one-student.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/previews/more-time-for-one-student-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/more-time-for-one-student.html)
+
+### 7. Training matrix (`training-matrix`)
 
 People down the side, trainings across the top. Colour and words show late, soon and passed. Best for: Audits, shift planning and team leaders who ask if everybody is covered. Avoid when: Hundreds of people, or you only want to chase the late ones: use the list.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/training-matrix.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/previews/training-matrix.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/previews/training-matrix-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/training-matrix.html)
 
-### 7. Worksheet maker with answer sheet (`worksheet-with-answer-sheet`)
+### 8. Worksheet maker with answer sheet (`worksheet-with-answer-sheet`)
 
 Choose kind, level and number. A sheet of fresh tasks appears, and the answers print on their own page. Best for: Practice on paper: school maths, till training, a gap text at the end of a course day. Avoid when: You need marks and names afterwards. Paper reports nothing back; use a quiz on the screen.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/worksheet-with-answer-sheet.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/previews/worksheet-with-answer-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/previews/worksheet-with-answer-sheet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/worksheet-with-answer-sheet.html)
@@ -81,9 +88,10 @@ Choose kind, level and number. A sheet of fresh tasks appears, and the answers p
 - Reminding the same person five times in one day. Show that a reminder has gone out.
 - Importing a pasted list without showing how it was split. Show the table first and mark lines without a back.
 - Answers on the same page as the tasks, or without a number that says which sheet they belong to.
+- More time in a test that closes for everyone at the same hour. The extra minutes are cut off: check the closing time too.
 
 ## Often used with it
 
-[Course builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md), [AI tutors and practice partners](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-tutors.md), [Staff training](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training.md)
+[Course builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Student lists and records](https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records.md), [Performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md), [AI tutors and practice partners](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-tutors.md), [Staff training](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=quiz-builders. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders.json

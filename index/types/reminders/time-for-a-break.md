@@ -3,7 +3,7 @@
 
 After a time you set, it waits until you stop typing, dims the page and offers a short break.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products people sit in for hours: work tools, players, games, feeds, and accounts for children.

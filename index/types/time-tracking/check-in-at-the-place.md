@@ -3,7 +3,7 @@
 
 On your own phone: near enough, one press checks you in. Otherwise scan the code at the door.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trades, cleaning, care and sales visits: people who work at several customers a day.

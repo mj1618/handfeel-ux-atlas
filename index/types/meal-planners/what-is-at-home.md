@@ -84,4 +84,4 @@ One column: Use soon, Cook with it, then the places. Food, adding and dishes ope
 - [Recipe finder by ingredients](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners/recipe-finder-by-ingredients.md): Say what is in the fridge. Dishes you can cook now come first, then those missing one thing.
 - [Meal planner with leftovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners/meal-planner-with-leftovers.md): Cook for more than one meal, and the rest takes the next free ones until its last day.
 - [Categories, tags and statuses](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-lists.md): Keep the words that everybody sorts and works by few, clear and in order.
-- [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something printed and have the form filled in.
+- [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something and have the form filled in.

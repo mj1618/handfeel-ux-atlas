@@ -3,7 +3,7 @@
 
 Drag price, sales or cost; each slider marks the point where the month turns into a loss.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/business-plans.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/business-plans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Prices and sales that are still guesses, and talks about "what if we charge less?".

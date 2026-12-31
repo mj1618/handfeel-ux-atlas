@@ -3,7 +3,7 @@
 
 Look through a finished set-up with your own name in it, then press Use this set-up.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One clear use that ships as a template: service contracts, onboarding, a content calendar

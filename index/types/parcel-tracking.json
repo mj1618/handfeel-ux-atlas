@@ -3,7 +3,7 @@
  "name": "Parcel tracking and missing parcels",
  "section": "storefront",
  "job": "See where all your parcels are, and get hold of one that did not reach you.",
- "summary": "All parcels by arrival or on a map, adding them, missed deliveries, and parcels marked delivered but not here.",
+ "summary": "All parcels by arrival or on a map, a delivery range, adding them, missed deliveries, delivered but not here.",
  "usefulness": 33,
  "aka": [
   "package tracker app",
@@ -19,7 +19,14 @@
   "stolen parcel",
   "porch theft claim",
   "missing mail search",
-  "lost parcel"
+  "lost parcel",
+  "arrival forecast",
+  "arrival prediction",
+  "estimated delivery date",
+  "delivery estimate",
+  "delivery window",
+  "ETA",
+  "delivery confidence"
  ],
  "tags": [
   "delivery",
@@ -28,7 +35,9 @@
   "redelivery",
   "pick-up code",
   "map",
-  "claims"
+  "claims",
+  "estimate",
+  "forecast"
  ],
  "decide": [
   {
@@ -65,6 +74,11 @@
    "if": "The carrier takes claims only from whoever paid for sending",
    "use": "only-the-sender-can-search",
    "because": "Says so at once and hands over a message with every fact in it."
+  },
+  {
+   "if": "The arrival day is uncertain, and people plan around it",
+   "use": "day-range-and-how-sure",
+   "because": "A range with its chance is honest, and it narrows as the parcel moves."
   }
  ],
  "compare": {
@@ -124,6 +138,13 @@
     "1",
     "Order data, shop’s address",
     "Shop does not answer"
+   ],
+   "day-range-and-how-sure": [
+    "How sure is the day?",
+    "The range of days",
+    "0",
+    "History of many parcels",
+    "Looks less certain than rivals"
    ]
   }
  },
@@ -147,7 +168,8 @@
   "Letting people report a parcel before showing the driver’s photo and where to look.",
   "Sending people to the carrier when only the shop can start a search.",
   "A report that ends in silence. Say by which day they hear from you.",
-  "Asking people to pick the carrier when the number already tells it."
+  "Asking people to pick the carrier when the number already tells it.",
+  "One day, shown as certain, that moves every morning. Show a range until it is certain."
  ],
  "usedIn": [
   "order-history-pages",
@@ -160,7 +182,8 @@
   "pickup-dropoff",
   "returns-refunds",
   "maps",
-  "stock-delivery-messages"
+  "stock-delivery-messages",
+  "trend-charts"
  ],
  "sources": [
   {
@@ -208,6 +231,22 @@
    "url": "https://www.shipstation.com/en-gb/blog/lost-or-stolen-parcels-uk/",
    "publisher": "ShipStation",
    "howUsed": "Photo and drop note first, neighbours and safe places, a clear next date for the customer, then replace or refund.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Estimated delivery date accuracy",
+   "url": "https://www.17track.net/en/blog/estimated-delivery-date-accuracy-why-edds-miss-how-to-improve-them",
+   "publisher": "17TRACK",
+   "howUsed": "Keep the first promise and store later forecasts with time and source; count how many arrive inside the window, and how wide it is.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Shippo Estimate API",
+   "url": "https://goshippo.com/blog/introducing-shippo-estimate-api-accurate-delivery-dates",
+   "publisher": "Shippo",
+   "howUsed": "A chosen level of confidence, one date or a range, and a fallback when a route has little history.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -319,6 +358,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "parcel-tracking/day-range-and-how-sure",
+     "as": "alternative"
+    },
+    {
      "ref": "parcel-tracking/add-from-mail-scan-or-paste",
      "as": "alternative"
     },
@@ -334,6 +377,127 @@
     832
    ],
    "previewPhone": "web/storefront/parcel-tracking/previews/all-my-parcels-phone.jpg"
+  },
+  {
+   "id": "day-range-and-how-sure",
+   "name": "Delivery estimate with a range of days",
+   "usefulness": 41,
+   "idea": "A range of days in place of one, how sure it is, and how it gets narrower with every scan.",
+   "bestFor": "Parcels from abroad, shops with many carriers, and anything needed by a certain day",
+   "avoidWhen": "The van is on its way: show the hour. Or you have too few parcels to know",
+   "tradeoffs": {
+    "gains": [
+     "Does not promise a day nobody knows",
+     "People see whether it comes in time and can act",
+     "A changed date is explained"
+    ],
+    "costs": [
+     "Needs the history of many parcels",
+     "A range looks weaker than the one day others show"
+    ]
+   },
+   "seenIn": [
+    "AfterShip",
+    "Shippo",
+    "17TRACK"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "What it is and from whom, then the range as heading: “Wednesday 6 to Saturday 9 January”",
+     "How sure, in words and as a count: “9 in 10 parcels like yours came on these days”",
+     "A bar per day, the range filled, the rest grey",
+     "Most likely day, and the date of the carrier with what it is worth",
+     "I need it by: a date, then the chance that it is there",
+     "How the estimate has changed: one line per scan, each with its range on the same days",
+     "How many parcels it was worked out from"
+    ],
+    "flow": [
+     "Read the range",
+     "Compare with the date of the carrier",
+     "Put in the day you need it and read the chance",
+     "Press an earlier scan to see what was said then"
+    ],
+    "behaviour": [
+     "The range is the fewest days in a row in which at least 9 of 10 like parcels came",
+     "Like means: same way, same carrier, same stage, last 90 days",
+     "It is worked out again at each scan. It usually narrows; when something goes wrong it widens, and the line says why",
+     "Days without delivery stay in the picture as gaps",
+     "One day is named only when 9 of 10 came on it; on the van it becomes hours",
+     "Under 50 like parcels it says “A rough guess”",
+     "The carrier’s date is always shown, also when it differs, and never mixed into ours",
+     "Chances are rounded down"
+    ],
+    "states": [
+     "default: at customs, four days",
+     "just-sent: two weeks wide, one line of history",
+     "few-parcels: a rough guess, and why",
+     "customs-asks: wider again, the carrier has no date",
+     "nearly-there: through customs, one day named",
+     "on-the-van: hours, no chart",
+     "delivered: whether the estimate was right"
+    ],
+    "keyboard": [
+     "Tab: the date, then the scans",
+     "Enter on a scan: shows the estimate of that day"
+    ],
+    "phone": "Same order. Seventeen days fit as narrow bars; the scans have their range under their name.",
+    "a11y": [
+     "The chart is described as days with their chance",
+     "Chances are written as “9 in 10”, not only drawn",
+     "The chance is read out when the date changes"
+    ],
+    "copy": [
+     "“9 in 10”, not “90% confidence”",
+     "“Hardly any parcel like yours came that early”",
+     "“City Post says” and never “expected”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "status-trackers-on-phone",
+     "how": "A notification only when the range moves by more than a day, or becomes one day"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "status-trackers-on-watch",
+     "how": "“6 to 9 Jan, most likely Thu”"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "The range in the first line, with “Tell me when it is certain”"
+    }
+   ],
+   "alternatives": [
+    "parcel-tracking/all-my-parcels",
+    "status-trackers",
+    "stock-delivery-messages"
+   ],
+   "states": [
+    "default",
+    "just-sent",
+    "few-parcels",
+    "customs-asks",
+    "nearly-there",
+    "on-the-van",
+    "delivered"
+   ],
+   "height": 900,
+   "width": "container",
+   "apps": [
+    "commerce",
+    "logistics"
+   ],
+   "linkedFrom": [],
+   "path": "web/storefront/parcel-tracking/day-range-and-how-sure.html",
+   "preview": "web/storefront/parcel-tracking/previews/day-range-and-how-sure.jpg",
+   "previewSize": [
+    1104,
+    871
+   ],
+   "previewPhone": "web/storefront/parcel-tracking/previews/day-range-and-how-sure-phone.jpg"
   },
   {
    "id": "missed-delivery-new-day",

@@ -3,7 +3,7 @@
 
 Tick pictures, facts and quotes, fix what is missing or out of date, and publish them as one kit.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The person who looks after press pages, among other work, a few times a year

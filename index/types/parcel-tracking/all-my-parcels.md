@@ -3,7 +3,7 @@
 
 Parcels from every carrier in one list, in the order you get them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tracker apps, shop accounts, and offices that receive many parcels
@@ -77,5 +77,6 @@ The same list. Time and day stay at the right and wrap when long.
 - [Order list with progress bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/progress-in-a-list.md) in Progress and status trackers: Many orders in one list, a small progress bar in each row, late ones first.
 - [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
 - [Parcels on a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking/parcels-on-a-map.md): Every parcel is a numbered pin; press a pin or its row to see where it is and how far.
+- Alternative to [Delivery estimate with a range of days](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking/day-range-and-how-sure.md): A range of days in place of one, how sure it is, and how it gets narrower with every scan.
 - Alternative to [Add parcels from mail, a scan or a paste](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking/add-from-mail-scan-or-paste.md): Paste any text with a number, scan the label, or add what was found in your mail.
 - Alternative to [Mailroom parcel log](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/parcels-for-people-here.md) in Checking people in at the door: Scan the label, the person gets a message, and the parcel leaves with a code or signature.

@@ -3,7 +3,7 @@
  "name": "Search and results",
  "section": "inputs",
  "job": "Let someone type a few words and get to the right thing.",
- "summary": "Search field, filter, results page, suggestions, examples, full screen, scope, form, tokens, find, find or filter.",
+ "summary": "Search field, filter, results page, suggestions, scope, form, tokens, find in page, and an address bar.",
  "usefulness": 90,
  "aka": [
   "search bar",
@@ -55,7 +55,14 @@
   "highlight or filter",
   "calendar search",
   "search beside the view",
-  "filter toggle"
+  "filter toggle",
+  "address bar",
+  "omnibox",
+  "URL bar",
+  "browser address bar",
+  "location bar",
+  "search or enter address",
+  "smart address field"
  ],
  "decide": [
   {
@@ -122,6 +129,11 @@
    "if": "The place of a match matters, as in a calendar, a plan or a tree, and at times people want only the matches",
    "use": "finds-or-filters",
    "because": "Find lists matches from every month beside the unchanged calendar. Filter hides the rest. One switch, the same words."
+  },
+  {
+   "if": "People paste or type addresses as often as words",
+   "use": "address-or-search",
+   "because": "One field takes both, and its first row says which of the two Enter will do."
   }
  ],
  "compare": {
@@ -237,6 +249,14 @@
     "Find yes, Filter hides the rest",
     "A little: two ways",
     "List above the days"
+   ],
+   "address-or-search": [
+    "On the page it opens",
+    "After Enter, guesses before",
+    "The web, or any address",
+    "Yes, through Back",
+    "None: every browser has it",
+    "Bar at the bottom"
    ]
   }
  },
@@ -247,7 +267,8 @@
   "The place to look as a menu, or as tabs above the field when there are only two or three",
   "On a wide screen, the last searches in a small panel under the field instead of a full screen",
   "Voice, camera or barcode button at the end of the field",
-  "Marking the matched words with bold, underline or colour"
+  "Marking the matched words with bold, underline or colour",
+  "In an address bar: jumping to a tab that is already open, or bookmarks among the rows"
  ],
  "pitfalls": [
   "Matching a number inside another number: \"stapler 100\" must not bring back every item whose code starts with 100",
@@ -267,7 +288,8 @@
   "A long pasted word in the message for no results that pushes the page sideways on a phone",
   "A search that is limited to one place without saying so, next to the field and above the results",
   "Recent searches that cannot be removed one by one, on a phone other people see",
-  "Example searches that find nothing. Test each one against the data of the person who sees it."
+  "Example searches that find nothing. Test each one against the data of the person who sees it.",
+  "An address bar that searches when an address was meant, without saying so before Enter"
  ],
  "usedIn": [
   "page-examples/shop-orders-screen",
@@ -286,7 +308,9 @@
   "comboboxes",
   "saved-views",
   "toolbars",
-  "calendars"
+  "calendars",
+  "browser-tabs",
+  "back-and-history"
  ],
  "sources": [
   {
@@ -494,6 +518,30 @@
    "url": "https://code.visualstudio.com/docs/getstarted/userinterface",
    "publisher": "Visual Studio Code",
    "howUsed": "Find in the file tree with a button that changes between highlighting and filtering.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Search the web in Chrome",
+   "url": "https://support.google.com/chrome/answer/95440?hl=en",
+   "publisher": "Google",
+   "howUsed": "One field for words and addresses; suggestions from history can be removed one by one.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Address bar: nontechnical overview",
+   "url": "https://firefox-source-docs.mozilla.org/browser/urlbar/nontechnical-overview.html",
+   "publisher": "Mozilla",
+   "howUsed": "The first row shows what Enter will do; how text is read as an address or a search; completing addresses.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "A guide to the address field drop-down",
+   "url": "https://vivaldi.com/blog/address-field-drop-down-guide/",
+   "publisher": "Vivaldi",
+   "howUsed": "The drop-down in groups: typed before, history, bookmarks, search suggestions.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -2269,9 +2317,144 @@
     612
    ],
    "previewPhone": "web/inputs/search-boxes/previews/finds-or-filters-phone.jpg"
+  },
+  {
+   "id": "address-or-search",
+   "name": "Address and search in one field (address bar)",
+   "usefulness": 34,
+   "idea": "Type an address or words in one field. The first row says if Enter opens a site or searches.",
+   "bestFor": "Browsers, web views inside an app, start pages and any field where people paste a link as often as they type words.",
+   "avoidWhen": "Nobody has addresses to type. A plain search field with suggestions does the same with less.",
+   "tradeoffs": {
+    "gains": [
+     "One field for everything, so nobody has to choose first",
+     "Two letters are enough for a page opened before",
+     "Shows where you are when it is not in use"
+    ],
+    "costs": [
+     "It has to guess between address and words, and must show the guess",
+     "Completing the text is hard to build well",
+     "Past pages can embarrass somebody who shares the screen"
+    ]
+   },
+   "seenIn": [
+    "Chrome (address bar)",
+    "Firefox (first row says what Enter does)",
+    "Vivaldi (rows in groups: typed, history, bookmarks, search)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Back and forward, then the field. The field takes the rest of the bar, at most 720 px",
+     "Left in the field: a lock, the words \"Not secure\", or a magnifier after a search",
+     "The field at rest: only the name of the site, such as harlowpaper.example",
+     "Right in the field: load again. While typing: clear",
+     "List below. First row: what Enter does, with the word Open or Search and the key",
+     "Second row: the other reading of the same text",
+     "Then \"You were here before\": up to 5 pages with title and address, each with a cross to forget it"
+    ],
+    "flow": [
+     "Press the field. The whole address appears and is marked, and the pages you open most stand below",
+     "Type harl. The field completes it to harlowpaper.example, the added part is marked",
+     "Enter opens it. Backspace takes the added part away, and Enter then searches for harl",
+     "Arrow down goes through the rows and writes each one into the field",
+     "After opening, the field shows only the name of the site again"
+    ],
+    "behaviour": [
+     "Address: no space, and http in front or a known ending such as .com or .example. Everything else is a search",
+     "A dot without a known ending (node.js) searches first and offers the address second",
+     "Only pages opened before are completed, the most visited first. A slash goes on to the pages of that site",
+     "Completes only when a letter was added at the end, never after deleting, pasting in the middle or while an input method is composing",
+     "The added part can be undone and is replaced by the next letter",
+     "The guesses come from the pages on this device. Nothing that is typed leaves it before Enter",
+     "First press marks everything, the second sets the cursor",
+     "Leaving the field puts the address of the page back",
+     "An address that does not exist: a near one that was opened before is offered, and a search for the text",
+     "Forgetting a page takes it out of the list, with Undo"
+    ],
+    "states": [
+     "Typing an address you know: completed, Open",
+     "Words: Search",
+     "New address: Open, search second",
+     "Before typing: pages you open most",
+     "At rest: the name of the site",
+     "Not secure: the words in red, with what it means",
+     "Not found: did you mean, search, correct"
+    ],
+    "keyboard": [
+     "Ctrl or Command L: to the field (the demo takes /, because the browser around it keeps Ctrl L)",
+     "Enter: does what the marked row says",
+     "Arrows: through the rows, the text goes into the field",
+     "Escape: takes the typing back; once more closes and goes to the page",
+     "Shift Delete: forgets the marked page"
+    ],
+    "phone": "The bar moves to the bottom, under the thumb. The list opens upwards from it, in the same order, with rows of 48 px. The keyboard shows Go.",
+    "a11y": [
+     "Combobox with a list; the marked row is announced with Open or Search",
+     "The added letters are selected text, so a screen reader can tell them from typed ones",
+     "\"Not secure\" is written, not only a colour",
+     "After opening, the heading of the new page is announced"
+    ],
+    "copy": [
+     "Open and Search, one word at the end of the row",
+     "\"This address does not exist. Did you mean harlowpaper.example?\"",
+     "\"Search or type an address\" as the example text"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The bar stands at the bottom and the list opens upwards."
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "Pages you open most as large tiles first, then a keyboard on the screen or speaking."
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "The same field in the title bar of the window."
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"Open Harlow Paper\" or \"Search for A4 paper\": the verb decides."
+    }
+   ],
+   "alternatives": [
+    "suggests-as-you-type",
+    "launchers/command-palette",
+    "launchers/jump-box",
+    "everything-by-kind"
+   ],
+   "states": [
+    "default",
+    "words",
+    "new-address",
+    "before-typing",
+    "at-rest",
+    "not-secure",
+    "not-found"
+   ],
+   "height": 720,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/inputs/search-boxes/address-or-search.html",
+   "preview": "web/inputs/search-boxes/previews/address-or-search.jpg",
+   "previewSize": [
+    1128,
+    720
+   ],
+   "previewPhone": "web/inputs/search-boxes/previews/address-or-search-phone.jpg"
   }
  ],
  "created": "2026-12-28",
+ "tags": [],
  "linkedFrom": [
   "text-fields",
   "settings-pages",

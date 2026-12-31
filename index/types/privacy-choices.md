@@ -3,8 +3,8 @@
 
 See what is kept about me, change what it is used for, and get a copy or have it deleted.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: privacy-choices/levels-with-exceptions, privacy-choices/what-leaves-your-device, privacy-choices/blank-out-a-person, privacy-choices/proof-of-consent, privacy-choices/how-many-said-yes.
-13 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: privacy settings, privacy center, privacy dashboard, data and privacy page, your data, cookie settings page, consent management, preference center, GDPR page, CCPA, do not sell or share, right to be forgotten, right of access, data portability, DSAR, subject access request, withdraw consent, data disclosure table, app privacy label, privacy nutrition label, data safety section, what we send, on-device data, stays on your device, data flow, privacy level, protection level, tracking protection, strict mode, balanced or strict, site exceptions, exception per website, allow list, consent record, consent log, proof of consent, consent receipt, anonymise user, anonymize contact, anonymise a person, pseudonymise, erase a person, personal data removal, erasure, redact personal data, former user, consent statistics, consent analytics, opt-in rate, cookie acceptance rate, cookie banner statistics, consent rate report.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: privacy-choices/levels-with-exceptions, privacy-choices/what-leaves-your-device, privacy-choices/blank-out-a-person, privacy-choices/session-without-history, privacy-choices/proof-of-consent, privacy-choices/how-many-said-yes.
+14 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: privacy settings, privacy center, privacy dashboard, data and privacy page, your data, cookie settings page, consent management, preference center, GDPR page, CCPA, do not sell or share, right to be forgotten, right of access, data portability, DSAR, subject access request, withdraw consent, data disclosure table, app privacy label, privacy nutrition label, data safety section, what we send, on-device data, stays on your device, data flow, privacy level, protection level, tracking protection, strict mode, balanced or strict, site exceptions, exception per website, allow list, consent record, consent log, proof of consent, consent receipt, anonymise user, anonymize contact, anonymise a person, pseudonymise, erase a person, personal data removal, erasure, redact personal data, former user, consent statistics, consent analytics, opt-in rate, cookie acceptance rate, cookie banner statistics, consent rate report, private browsing, private browsing mode, incognito, incognito mode, private window, private session, browse without history.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -22,6 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody asks “when did I agree to that?”, or you have changed the wording: **Consent record (proof of consent)** (`proof-of-consent`). Each yes and no is kept with its date, place and exact text, and shows who has not answered the new one.
 - If somebody has to be forgotten, but the orders and totals they are part of must stay: **Blank out a person but keep the records** (`blank-out-a-person`). It shows what goes, what stays and who takes over, before the step that nobody can undo.
 - If your team runs the cookie notice and wants to know how many say yes, and what a change did: **Cookie consent statistics** (`how-many-said-yes`). Yes, some, no and no answer add up to everybody, with a mark on the day the notice changed.
+- If people look for something that nobody should find in their history: a present, a health question, a shared computer: **Private session that leaves no history** (`session-without-history`). It is private from the first search. Nothing has to be found and deleted afterwards.
 
 ## Compare
 
@@ -36,6 +37,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Auto-delete settings | How long do you keep it? | Customers, or an administrator | Once | One kind of data | Good | Medium: nightly job, exact counts |
 | Blank out a person but keep the records | Can we forget this person? | Your own staff | When someone leaves or asks | One person, everywhere | Works: read, choose, confirm | High: every place with the name |
 | Privacy checkup | Is all of this still right? | Everybody with an account | Once a year | One setting per question | Made for it | Low, if the settings exist |
+| Private session that leaves no history | Can I look without a trace? | Anyone, above all on shared devices | Now and then, for minutes | One session | Good: a bar on top | Medium: nothing may slip through |
 | Who viewed my record | Who looked at my record? | Patients, clients, parents | After a worry | One person or app | Good | High: log every opening |
 | Consent record (proof of consent) | Who agreed to what, and when? | Your own staff | When asked, or new wording | One answer is added, never changed | Works; list, then person | Medium: keep every version |
 | Data request desk | What must I answer next? | Your own staff | Every week | One step of a request | Works; a desktop job | High: deadlines, tasks, log |
@@ -88,22 +90,27 @@ See what is blanked out, what stays and who takes over. Then the name becomes a 
 One question per screen about your settings. Keep each answer or change it. Best for: Products with several privacy settings that people never open. Once a year, after a big change, or for new customers. Avoid when: There are only one or two choices, or somebody wants one certain setting. A settings page is quicker. In the test: Somebody walks you through it. Each question is small and the button says whether you keep or change, so you simply go on.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/privacy-checkup.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/privacy-checkup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/privacy-checkup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/privacy-checkup.html)
 
-### 10. Who viewed my record (`access-log`)
+### 10. Private session that leaves no history (`session-without-history`)
+
+Start a private session. The page looks different, and all you did is forgotten when you end it. Best for: Shops, video, search, maps, libraries and assistants that remember what people do, and devices that a family or a shop shares. Avoid when: The product keeps no history, or has to keep a record of each step, as in banking and health records.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/session-without-history.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/session-without-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/session-without-history-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/session-without-history.html)
+
+### 11. Who viewed my record (`access-log`)
 
 A list of people and apps that opened your record, when and why. Ask, or stop them. Best for: Health, schools, banks, insurance, HR and government: records that many people may open and few should. Avoid when: Only software reads the data, or names would put staff at risk. Then show roles, or answer on request. In the test: Calm until one row has no reason. Then the question is already written, and it goes to somebody other than the person you ask about.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/access-log.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/access-log.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/access-log-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/access-log.html)
 
-### 11. Consent record (proof of consent) (`proof-of-consent`)
+### 12. Consent record (proof of consent) (`proof-of-consent`)
 
 Staff side: every yes and no of a person with date, place and the exact text they saw. Best for: Shops, clinics, schools and newsletters that need consent and may have to show it. Avoid when: You only use what is needed to deliver, so nobody has to agree to anything.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/proof-of-consent.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/proof-of-consent.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/proof-of-consent-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/proof-of-consent.html)
 
-### 12. Data request desk (`data-request-desk`)
+### 13. Data request desk (`data-request-desk`)
 
 Staff side: requests sorted by legal date, each with identity check, search and reply. Best for: Teams that get more than a few requests a month, or whose data lies in several systems and on paper. Avoid when: There is one system and one request a year. A checklist and a calendar entry do it. In the test: A checklist that knows the date. The next button is the only one that is lit, and it will not send while somebody else’s name is still in it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/data-request-desk.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/data-request-desk.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/data-request-desk-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/data-request-desk.html)
 
-### 13. Cookie consent statistics (`how-many-said-yes`)
+### 14. Cookie consent statistics (`how-many-said-yes`)
 
 The share of yes, some, no and no answer over time, by purpose, country and site. Best for: Marketing, privacy and web teams that run a cookie notice on one or more sites. Avoid when: You need to prove what one person chose: that is the consent record.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/how-many-said-yes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/how-many-said-yes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/how-many-said-yes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/how-many-said-yes.html)
@@ -127,6 +134,8 @@ The share of yes, some, no and no answer over time, by purpose, country and site
 - Blanking out the fields and forgetting the name in other people’s notes and messages.
 - A share of yes that leaves out those who never answered. Say of whom it is a share.
 - Using the statistics to make No harder to find until the yes goes up.
+- Calling a session private and not saying who still sees it: the network at work or school, the shop itself, somebody beside you.
+- A private session that looks like an ordinary one. People forget to end it, or believe they are in one.
 
 ## Test results
 

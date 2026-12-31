@@ -3,7 +3,7 @@
 
 Every point is a note you drag between the nine boxes; its colour says which customers it is about.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/business-plans.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/business-plans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A team working out an idea, and a business with two or three kinds of customers.

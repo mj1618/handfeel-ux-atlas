@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work by bench with due times</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; } h1, h2, h3, p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .lab { max-width: 1080px; margin-inline: auto; width: 100%; } .top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .top h1 { margin: 0; } .top .ui-field { width: 280px; }
+  .ui-fig { flex: 1 0 168px; } .ui-fig > span + span { min-height: 18px; } .ui-figs .ui-fig > span.is-rush { color: var(--bad); font-weight: var(--fw-medium); }
+  .run { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 20px; align-items: center; padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface-2); } .run p { margin: 0; }
+  .load > header { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--line-press); } .load h2 { margin: 0; font-size: var(--fs-16); } .load header .ui-two { flex: 1 1 220px; } .load header small { white-space: normal; }
+  .rows { margin: 0; padding: 0; list-style: none; } .row { display: grid; grid-template-columns: 24px 72px minmax(0, 1.1fr) minmax(0, 1fr) 128px 40px; gap: 14px; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); } .row b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .row label { display: grid; place-items: center; min-height: 44px; margin: 0 -10px; cursor: pointer; }
+  .row.is-out { color: var(--text-muted); } .row.is-hit { background: var(--wash-accent); } .due { text-align: right; } .due small { white-space: normal; } .is-late { color: var(--bad); font-weight: var(--fw-medium); } .row small { color: var(--text-muted); font-size: var(--fs-13); } .row small.is-late { color: var(--bad); }
+  .cant { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 14px; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); }
+  @media (max-width: 720px) { .top form, .top .ui-field { width: 100%; } .row .ui-two > span { white-space: normal; overflow-wrap: anywhere; } .row { grid-template-columns: 24px 60px minmax(0, 1fr) auto 40px; gap: 0 10px; padding: 8px 0; } .row > :nth-child(1) { grid-area: 1 / 1 / 3 / 2; } .row > :nth-child(2) { grid-area: 1 / 2 / 3 / 3; } .row > :nth-child(3) { grid-area: 1 / 3; } .row > :nth-child(4) { grid-area: 2 / 3; font-size: var(--fs-13); color: var(--text-muted); } .row > :nth-child(5) { grid-area: 1 / 4 / 3 / 5; max-width: 104px; } .row > :nth-child(6) { grid-area: 1 / 5 / 3 / 6; } .load header .ui-btn { width: 100%; } .cant { grid-template-columns: 60px minmax(0, 1fr) auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page lab">
+  <header class="top"><div><h1 class="ui-title" style="font-size:var(--fs-24);line-height:32px">Samples to run</h1><p class="ui-muted" style="margin:0" id="now"></p></div>
+    <form id="scan" novalidate><div class="ui-field"><label class="ui-label" for="no">Scan or type a sample number</label><div class="ui-control"><i data-ui-icon="barcode"></i><input class="ui-input" id="no" inputmode="numeric" autocomplete="off" data-ui-key="/"></div><p class="ui-error" id="no-e" hidden></p></div></form></header>
+  <div id="alarm" hidden></div>
+  <div class="ui-figs" role="tablist" aria-label="Benches" id="tabs"></div>
+  <div id="bench" class="ui-stack ui-stack--lg"></div>
+  <p class="ui-small ui-muted">Example data, not medical advice.</p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="bad" popover><div class="ui-menu__label">Cannot be run</div><button class="ui-menu__item" data-why="Not enough in the tube"><span>Not enough in the tube</span></button><button class="ui-menu__item" data-why="Clotted"><span>Clotted</span></button><button class="ui-menu__item" data-why="Label does not match the order"><span>Label does not match the order</span></button></div>
+<script>
+{
+  const $ = (id) => document.getElementById(id), esc = ui.escape, many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`, hm = (h, m) => h * 60 + m;
+  /* bench: name, machine, places, tests with their minutes */
+  const BENCH = { chem: ['Chemistry', 'Analyser A', 10, { 'Metabolic panel': 18, Thyroid: 24 }], blood: ['Blood counts', 'Counter 1', 8, { 'Full blood count': 6 }], clot: ['Clotting', 'Analyser C', 6, { 'Clotting time': 12, 'D-dimer': 15 }], urine: ['Urine', 'Strip reader', 10, { 'Strip test': 5 }] };
+  const RAW = { chem: { 'Metabolic panel': [[2284, 'Rosa Delgado', 'Emergency', 650, 1], [2287, 'Pavel Novotny', 'Intensive care', 672, 1], [2241, 'Greta Lindholm', 'Ward 3', 655], [2243, 'Owen Achterberg', 'Ward 3', 660], [2248, 'Hye-jin Park', 'Ward 5', 675], [2252, 'Samira Voss', 'Day clinic', 690], [2255, 'Joel Whitcombe', 'Ward 2', 705], [2259, 'Nadia Haddad', 'Ward 2', 720], [2263, 'Lucas Ferreira', 'Day clinic', 735], [2266, 'Ingrid Solheim', 'Ward 5', 750], [2270, 'Ben Castellanos', 'Family doctor', 870]], Thyroid: [[2239, 'Anneliese Vandersloot-Papadimitriou', 'Day clinic', 660], [2246, 'Clementine Achebe', 'Family doctor', 780], [2258, 'Yusuf Demir', 'Family doctor', 840], [2264, 'Moana Tuhoe', 'Day clinic', 870]] },
+    blood: { 'Full blood count': [[2284, 'Rosa Delgado', 'Emergency', 650, 1], [2289, 'Callum Reid', 'Emergency', 678, 1], [2243, 'Owen Achterberg', 'Ward 3', 660], [2252, 'Samira Voss', 'Day clinic', 690], [2259, 'Nadia Haddad', 'Ward 2', 720], [2261, 'Tomasz Wierzbicki', 'Ward 2', 730]] },
+    clot: { 'Clotting time': [[2287, 'Pavel Novotny', 'Intensive care', 672, 1], [2250, 'Harriet Blackwood', 'Ward 4', 700], [2256, 'Derek Mbeki', 'Ward 4', 715], [2268, 'Fatima El-Amin', 'Day clinic', 780]], 'D-dimer': [[2262, 'Zoe Hartnett', 'Ward 4', 740], [2269, 'Marcus Adeyemi', 'Family doctor', 840]] },
+    urine: { 'Strip test': [[2242, 'Priyanka Nair', 'Ward 3', 690], [2254, 'Joel Whitcombe', 'Ward 2', 720], [2260, 'Anya Petrova', 'Day clinic', 750], [2271, 'Hollis Green', 'Family doctor', 870]] } };
+  let now, list, bench, running, hit, done, fault = null;
+  const reset = () => { now = hm(10, 25); running = {}; hit = null; done = 0; bench = 'chem'; list = Object.entries(RAW).flatMap(([b, t]) => Object.entries(t).flatMap(([test, l]) => l.map(([no, who, from, due, rush]) => ({ id: `${b}${no}`, b, test, no, who, from, due, rush: !!rush, at: 'wait', out: false, why: '' })))); };
+  const wait = (b) => list.filter((x) => x.b === b && x.at === 'wait'), urgent = (a, b) => b.rush - a.rush || a.due - b.due;
+  /* The loads of a bench: one kind of test each, the most urgent one first; rush, then due time, until the machine is full */
+  const loads = (b) => { const [, , places, tests] = BENCH[b]; let free = running[b]?.end ?? now;
+    return Object.keys(tests).map((test) => ({ test, all: wait(b).filter((x) => x.test === test).sort(urgent) })).filter((l) => l.all.length).sort((p, q) => urgent(p.all[0], q.all[0])).map((l) => { const inn = l.all.filter((x) => !x.out).slice(0, places); free += inn.length ? tests[l.test] : 0; return { ...l, inn, places, mins: tests[l.test], end: free }; }); };
+  const dueText = (x, end, inn) => { const d = x.due - now, late = d < 0, miss = inn && end > x.due; return `<span class="due ui-two"><span class="${late || miss ? 'is-late' : ''}">${clock(x.due)}</span><small class="${late || miss ? 'is-late' : ''}">${late ? `${-d} min late` : miss ? `ready ${end - x.due} min late` : d < 60 ? `in ${d} min` : `in ${Math.floor(d / 60)} h${d % 60 ? ` ${d % 60} min` : ''}`}</small></span>`; };
+  const row = (x, l) => { const inn = l.inn.includes(x), full = !inn && !x.out, also = list.find((y) => y.no === x.no && y.b !== x.b && y.at === 'wait');
+    return `<li class="row ${inn ? '' : 'is-out'} ${hit === x.id ? 'is-hit' : ''}" id="${x.id}"><label><input class="ui-check" type="checkbox" data-tick="${x.id}" ${inn ? 'checked' : ''} aria-label="Sample ${x.no} in this load"></label><b>${x.no}</b><span class="ui-two"><span>${esc(x.who)}</span><small>${esc(x.from)}</small></span><span>${x.rush ? '<span class="ui-badge ui-badge--bad">Rush</span> ' : ''}${full ? '<small>Next load, this one is full</small>' : also ? `<small>Also at ${BENCH[also.b][0].toLowerCase()}</small>` : ''}</span>${dueText(x, l.end, inn)}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="bad" data-ui-align="end" data-bad="${x.id}" aria-label="Sample ${x.no} cannot be run">${ui.icon('more')}</button></li>`; };
+  const tabs = () => { const el = $('tabs'), html = (b) => { const w = wait(b), r = w.filter((x) => x.rush).sort(urgent), first = [...w].sort((p, q) => p.due - q.due)[0]; return `<b>${w.length}</b><span>${BENCH[b][0]}</span>${r.length ? `<span class="is-rush">${r.length} rush, due ${clock(r[0].due)}</span>` : `<span>${first ? `First due ${clock(first.due)}` : 'Nothing waiting'}</span>`}`; };
+    if (!el.children.length) el.innerHTML = Object.keys(BENCH).map((b) => `<button class="ui-fig" role="tab" data-value="${b}" aria-controls="bench" aria-selected="${b === bench}" tabindex="${b === bench ? 0 : -1}"></button>`).join('');
+    [...el.children].forEach((t) => { const h = html(t.dataset.value); if (t.dataset.h !== h) { t.dataset.h = h; t.innerHTML = h; } t.setAttribute('aria-selected', t.dataset.value === bench); t.tabIndex = t.dataset.value === bench ? 0 : -1; }); };
+  const draw = () => {
+    $('now').textContent = `Monday 28 December, ${clock(now)}`; tabs(); const [name, machine] = BENCH[bench], r = running[bench], ls = loads(bench), cant = list.filter((x) => x.b === bench && x.at === 'cant');
+    $('bench').innerHTML = `${r ? `<section class="run" aria-label="Running"><p><b>${machine} is running: ${r.test}</b><br><span class="ui-muted">${many(r.ids.length, 'sample')}, ready at ${clock(r.end)}</span></p><button class="ui-btn" id="unload">Unload at ${clock(r.end)}</button></section>` : ''}
+      ${ls.map((l, i) => `<section class="load" aria-labelledby="l${i}"><header><span class="ui-two"><h2 id="l${i}">${l.test}</h2><small>${l.inn.length} of ${l.places} places, ${l.mins} minutes, ready at ${clock(l.end)}</small></span>${r ? `<span class="ui-muted">${i ? 'After that' : `When ${machine} is free`}</span>` : `<button class="ui-btn ${i ? '' : 'ui-btn--primary'}" data-start="${esc(l.test)}" ${l.inn.length ? '' : 'disabled'}>Start ${many(l.inn.length, 'sample')}</button>`}</header><ul class="rows">${l.all.map((x) => row(x, l)).join('')}</ul></section>`).join('') || (r ? '' : `<div class="ui-empty"><i data-ui-art="done"></i><h2 class="ui-title">Nothing waits for ${name.toLowerCase()}</h2><p>New samples turn up here by themselves.</p></div>`)}
+      ${cant.length ? `<section class="load" aria-labelledby="lc"><header><h2 id="lc">Cannot be run</h2></header><ul class="rows">${cant.map((x) => `<li class="cant"><b>${x.no}</b><span class="ui-two ui-two--wrap"><span>${esc(x.why)}</span><small>${esc(x.from)} is asked for a new sample</small></span><button class="ui-btn ui-btn--sm" data-back="${x.id}">Put back</button></li>`).join('')}</ul></section>` : ''}`;
+  };
+  const go = (b) => { bench = b; draw(); }, find = (id) => list.find((x) => x.id === id);
+  $('tabs').addEventListener('ui:change', (e) => { hit = null; go(e.detail.value); });
+  $('bench').addEventListener('change', (e) => { const t = e.target.closest('[data-tick]'); if (!t) return; const x = find(t.dataset.tick), l = loads(bench).find((k) => k.test === x.test);
+    if (t.checked) { if (l.inn.length >= l.places) { const last = l.inn.at(-1); last.out = true; ui.toast(`The load is full, so ${last.no} waits for the next one`); } x.out = false; const k = loads(bench).find((m) => m.test === x.test); if (!k.inn.includes(x)) k.inn.at(-1).out = true; } else x.out = true;
+    draw(); document.querySelector(`[data-tick="${x.id}"]`)?.focus({ preventScroll: true }); });
+  $('bench').addEventListener('click', (e) => { const s = e.target.closest('[data-start]'), b = e.target.closest('[data-bad]'), k = e.target.closest('[data-back]');
+    if (b) fault = find(b.dataset.bad);
+    else if (k) { const x = find(k.dataset.back); x.at = 'wait'; draw(); ui.toast(`${x.no} is back in the list`); }
+    else if (s) { const l = loads(bench).find((m) => m.test === s.dataset.start), here = bench; l.inn.forEach((x) => { x.at = 'run'; }); l.all.forEach((x) => { x.out = false; }); running[here] = { test: l.test, ids: l.inn.map((x) => x.id), end: now + l.mins }; hit = null; draw(); $('unload').focus({ preventScroll: true }); ui.settle($('bench')); scrollTo({ top: 0 });
+      ui.toast(`${BENCH[here][1]} started, ready at ${clock(now + l.mins)}`, { kind: 'good', action: 'Stop', onAction() { if (!running[here]) return; running[here].ids.forEach((id) => { find(id).at = 'wait'; }); delete running[here]; draw(); } }); }
+    else if (e.target.closest('#unload')) { const r = running[bench]; now = Math.max(now, r.end); r.ids.forEach((id) => { find(id).at = 'done'; }); delete running[bench]; ui.toast.clear(); draw(); ui.settle($('bench')); (document.querySelector('[data-start]') ?? $('tabs').querySelector('[aria-selected="true"]')).focus({ preventScroll: true }); ui.toast(`${many(r.ids.length, 'result')} sent to be checked`, { kind: 'good' }); } }, true);
+  $('bad').onclick = (e) => { const b = e.target.closest('[data-why]'); if (!b) return; ui.hide($('bad')); const x = fault; x.at = 'cant'; x.why = b.dataset.why; draw(); ui.toast(`${x.from} is asked for a new sample of ${x.no}`, { action: 'Undo', onAction() { x.at = 'wait'; draw(); } }); };
+  /* a scanned number: to its bench, into the load, and marked */
+  const say = (t) => { $('no-e').hidden = !t; $('no-e').innerHTML = t ? `${ui.icon('alert', 'sm')}<span>${esc(t)}</span>` : ''; t ? $('no').setAttribute('aria-invalid', 'true') : $('no').removeAttribute('aria-invalid'); }; $('no').setAttribute('aria-describedby', 'no-e'); $('no').oninput = () => say('');
+  $('scan').onsubmit = (e) => { e.preventDefault(); const t = $('no').value.trim(); if (!t) return; const all = list.filter((x) => String(x.no) === t), x = all.find((y) => y.at === 'wait' && y.b === bench) ?? all.find((y) => y.at === 'wait') ?? all[0];
+    if (!x) say(`No sample ${t} here. Check the label.`); else if (x.at !== 'wait') say(`${t} ${x.at === 'run' ? `is running on ${BENCH[x.b][1]}` : x.at === 'done' ? 'is done' : 'cannot be run, a new one is on its way'}.`); else { say(''); hit = x.id; if (x.out) x.out = false; go(x.b); $(x.id).scrollIntoView({ block: 'center' }); $('no').select(); ui.say(`${t}, ${x.who}, ${BENCH[x.b][0]}, due ${clock(x.due)}`); } };
+  /* a rush sample comes in while you work */
+  const rush = () => { const x = { id: 'chem2291', b: 'chem', test: 'Metabolic panel', no: 2291, who: 'Leila Haddon', from: 'Emergency', due: now + 60, rush: true, at: 'wait', out: false, why: '' }; list.push(x); bench = 'blood'; draw(); $('alarm').hidden = false; $('alarm').innerHTML = `<div class="ui-alert ui-alert--bad" role="alert">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Rush for chemistry: 2291 from Emergency</p><p>Due ${clock(x.due)}. It has a place in the next load.</p></div><button class="ui-btn ui-btn--sm" id="see">Go to it</button></div>`; $('see').onclick = () => { $('alarm').hidden = true; hit = x.id; go('chem'); document.querySelector(`[data-tick="${x.id}"]`).focus(); }; };
+  document.addEventListener('ui:state', () => { reset(); $('alarm').hidden = true; draw(); queueMicrotask(() => ({
+    running: () => document.querySelector('[data-start]').click(), 'rush-arrives': rush, scanned: () => { $('no').value = '2250'; $('scan').requestSubmit(); }, 'cannot-be-run': () => { fault = find('chem2248'); $('bad').querySelector('[data-why]').click(); ui.toast.clear(); $('lc').scrollIntoView({ block: 'end' }); }, 'nothing-waiting': () => { list.filter((x) => x.b === 'urine').forEach((x) => { x.at = 'done'; }); go('urine'); },
+  })[ui.state]?.()); });
+  reset(); draw();
+}
+</script>
+</body>
+</html>

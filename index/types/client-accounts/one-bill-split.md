@@ -3,7 +3,7 @@
 
 The one bill you pay, shared out: what each client costs you and what they pay.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agencies and head offices that pay for all accounts and pass the cost on.

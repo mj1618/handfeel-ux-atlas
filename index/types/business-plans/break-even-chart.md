@@ -3,7 +3,7 @@
 
 Type four figures and see where the income line crosses the cost line.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/business-plans.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/business-plans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A business with one main product and steady costs: a cafe, a shop, a course, a new product.
@@ -74,3 +74,4 @@ Headline, chart, then the four fields two by two. The names of the lines go into
 - [What-if sliders with break-even marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-plans/break-even-sliders.md): Drag price, sales or cost; each slider marks the point where the month turns into a loss.
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
 - [Line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
+- Alternative to [Business plan writer](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-plans/plan-written-section-by-section.md): Answer one question per section. Figures in the text come from one table, so they always agree.

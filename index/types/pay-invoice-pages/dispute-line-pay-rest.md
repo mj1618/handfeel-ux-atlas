@@ -3,7 +3,7 @@
 
 Mark the line that is wrong, say why, and pay the rest now.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Wholesale, trades and services with several lines on an invoice, where a missing item or a wrong price holds up the whole payment.
@@ -113,7 +113,7 @@ One column: the invoice, then the payment. The form opens under its line at full
 - [Self-service return request](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/self-service-return-request.md) in Returns and refunds: The customer picks items, a reason and what they want, and gets a return code at once.
 - Alternative to [Short payment case: why a customer paid less](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/customer-paid-less.md) in Payments in and reminders: The missing sum becomes a case: their reason, the proof, then credit it, ask again or write it off.
 - Alternative to [Forward to the person who pays](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/approve-then-pay.md): Check the invoice, add a note, and send it to a colleague who pays.
-- Alternative to [Patient statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/patient-statement.md) in Medical bills and insurance claims: What you owe on top, then charge, discount, insurer and copay as steps down to it.
+- Alternative to [Hold a bill from payment](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/hold-one-bill.md) in Bills, receipts and expense claims: Stop one bill, a part of it or a whole supplier, with a reason, a person who clears it and a day.
 
 ## Tested by agents, not by people
 

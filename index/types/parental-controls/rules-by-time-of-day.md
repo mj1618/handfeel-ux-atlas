@@ -3,7 +3,7 @@
 
 School, homework, dinner and bedtime each have their own rules, and switch by themselves through the week.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Families where the hour matters more than the minutes: homework before games, no tablet at dinner, sleep at 8:30.
@@ -86,3 +86,4 @@ The same week, with signs instead of names in narrow blocks. The list below has 
 - [Time limits per app](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/app-time-limits.md): All apps with today’s use; for each one choose minutes a day, always allowed or blocked.
 - [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md): Let a business say when it is open and when people can book.
 - Alternative to [If-then access rule](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules/conditional-access-rule.md) in Company devices and access rules: A form that reads as a sentence: if this person, device and place, then ask, limit or block.
+- Alternative to [Pause the internet for one person](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/internet-off-for-one-person.md): All devices of one person are a group. One press stops them now, until a time, or each night.

@@ -3,7 +3,7 @@
 
 Notice number and plate open the photos. Pay the lower sum, or object and have it held.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Councils, car parks, toll roads, libraries and transport firms that send fines.
@@ -88,4 +88,5 @@ Photos stay side by side and small, then the facts, then Pay above Object. The f
 - [Dispute a line and pay the rest](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/dispute-line-pay-rest.md): Mark the line that is wrong, say why, and pay the rest now.
 - [Payment link page](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/amount-first-payment-link.md): The amount in large figures, who asks for it, and one button to pay. Details are folded.
 - [Credit report with a way to fix errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/credit-report-dispute.md) in Loans, card debt and credit scores: Every account with its months, late marks in red, and a button to say it is wrong.
+- Alternative to [Ask for a fee to be waived](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/ask-to-pay-less.md): The bill is right but too much. A few questions show at once what you would pay instead.
 - Alternative to [Accept or contest a claim or fine](https://mj1618.github.io/handfeel-ux-atlas/index/types/appeals-and-court-claims/accept-or-contest-claim.md) in Appeal a decision or answer a claim: Pay all of it, accept a part, or contest it. Each answer says what happens then.

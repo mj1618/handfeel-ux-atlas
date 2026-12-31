@@ -3,7 +3,7 @@
 
 Type your new address once, tick who should know, and see what each place did with it.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Public services, banks, insurers and staff systems that pass a change on
@@ -80,4 +80,5 @@ One column, the button over the whole width. Add photo offers the camera.
 - [Address autocomplete](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/search-then-check.md) in Address and place fields: Start typing the street, pick a suggestion, and all the fields fill in.
 - [Bulk edit branches](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings/bulk-edit-branches.md) in Organisation and branch settings: Pick a setting, tick branches, and see now and after before you apply.
 - Alternative to [Move to a new phone number](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes/move-to-a-new-number.md): Old and new number, who is told, and a code; chats, groups and profile stay.
+- Alternative to [Bring posts and followers to another network](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes/bring-followers-to-another-network.md): See which people you follow are already here, follow them in one go, and let your old profile point to the new one.
 - Alternative to [Account of someone who died](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes/account-of-someone-who-died.md): A relative reports the death once, adds papers, says what should happen, and follows it with one named person.

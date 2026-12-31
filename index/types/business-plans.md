@@ -4,7 +4,7 @@
 Work out whether a new business can pay for itself, and how long its money lasts.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 20 of 100, which is how likely a normal product needs this. Also called: business model canvas, lean canvas, business canvas, one-page business plan, break-even chart, break-even analysis, break-even point graph, break-even calculator, cash runway, runway calculator, burn rate, burn chart of cash, startup runway.
+7 options, most useful first. Usefulness 20 of 100, which is how likely a normal product needs this. Also called: business model canvas, lean canvas, business canvas, one-page business plan, break-even chart, break-even analysis, break-even point graph, break-even calculator, cash runway, runway calculator, burn rate, burn chart of cash, startup runway, business plan writer, business plan builder, plan builder, business plan template, business plan generator, written business plan, plan for the bank.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,11 +15,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the price or the sales are only a guess: **What-if sliders with break-even marks** (`break-even-sliders`). Each slider marks how far the guess may drop before the month makes a loss.
 - If the question is when the money is gone: **Cash runway chart** (`cash-runway-chart`). The headline is a number of months, with the date to act before it.
 - If a decision, such as a new cook, changes how long the money lasts: **Cash runway with cases** (`runway-with-cases`). Each case has its own date, so the choices can be compared.
+- If a bank or an investor wants a written plan: **Business plan writer** (`plan-written-section-by-section`). One question at a time gives a full document, and its text and figures cannot disagree.
 
 ## Compare
 
 | Option | Answers | You put in | Trying things out | For a print or a meeting | On a phone | Work to build |
 |---|---|---|---|---|---|---|
+| Business plan writer | Is the whole plan convincing? | A few sentences per section | Change a figure, text follows | Best: a document to hand over | Good, one section at a time | High: text with live figures |
 | Break-even chart | How much must we sell? | Four figures | Type another figure | Good: chart and one sentence | Good | Low |
 | Cash runway chart | When is the money gone? | Three figures | Type another figure | Good: chart and a date | Good | Low |
 | Business model canvas | What is the idea? | Short points in nine boxes | Rewrite the text | Best: one printed page | Boxes below each other | Low |
@@ -29,32 +31,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Options
 
-### 1. Break-even chart (`break-even-chart`)
+### 1. Business plan writer (`plan-written-section-by-section`)
+
+Answer one question per section. Figures in the text come from one table, so they always agree. Best for: Somebody who needs a written plan for a bank, a landlord or a grant, and has never written one. Avoid when: The idea still changes every day: start with the canvas and write the plan afterwards.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-plans/plan-written-section-by-section.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-plans/previews/plan-written-section-by-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-plans/previews/plan-written-section-by-section-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-plans/plan-written-section-by-section.html)
+
+### 2. Break-even chart (`break-even-chart`)
 
 Type four figures and see where the income line crosses the cost line. Best for: A business with one main product and steady costs: a cafe, a shop, a course, a new product. Avoid when: Prices or sales are only a guess and people want to play with them. Use the sliders.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-plans/break-even-chart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-plans/previews/break-even-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-plans/previews/break-even-chart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-plans/break-even-chart.html)
 
-### 2. Cash runway chart (`cash-runway-chart`)
+### 3. Cash runway chart (`cash-runway-chart`)
 
 Type what is in the bank, in and out; a line shows the month the money is gone. Best for: Young companies, projects and clubs that spend more than they earn. Avoid when: Money in and out differ a lot by month. Then plan week by week or month by month.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-plans/cash-runway-chart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-plans/previews/cash-runway-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-plans/previews/cash-runway-chart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-plans/cash-runway-chart.html)
 
-### 3. Business model canvas (`business-model-canvas`)
+### 4. Business model canvas (`business-model-canvas`)
 
 Type short points into nine fixed boxes on one page, then print it. Best for: A first plan, a class, a talk with a bank or a partner: anybody who needs the whole idea on one page. Avoid when: A group is still sorting ideas. Notes that move are quicker than text that has to be cut and pasted.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-plans/business-model-canvas.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-plans/previews/business-model-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-plans/previews/business-model-canvas-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-plans/business-model-canvas.html)
 
-### 4. What-if sliders with break-even marks (`break-even-sliders`)
+### 5. What-if sliders with break-even marks (`break-even-sliders`)
 
 Drag price, sales or cost; each slider marks the point where the month turns into a loss. Best for: Prices and sales that are still guesses, and talks about "what if we charge less?". Avoid when: Exact figures are known, or the result goes on paper.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-plans/break-even-sliders.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-plans/previews/break-even-sliders.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-plans/previews/break-even-sliders-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-plans/break-even-sliders.html)
 
-### 5. Canvas with sticky notes (`canvas-with-sticky-notes`)
+### 6. Canvas with sticky notes (`canvas-with-sticky-notes`)
 
 Every point is a note you drag between the nine boxes; its colour says which customers it is about. Best for: A team working out an idea, and a business with two or three kinds of customers. Avoid when: One person writes the plan down once. Plain text in boxes is quicker then.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-plans/canvas-with-sticky-notes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-plans/previews/canvas-with-sticky-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-plans/previews/canvas-with-sticky-notes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-plans/canvas-with-sticky-notes.html)
 
-### 6. Cash runway with cases (`runway-with-cases`)
+### 7. Cash runway with cases (`runway-with-cases`)
 
 Compare cases such as "Slow sales" as lines, each with the date its money runs out. Best for: Before hiring, renting or raising money: choices that change how long the money lasts. Avoid when: Nobody will keep the cases up to date. Then one line is more honest.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-plans/runway-with-cases.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-plans/previews/runway-with-cases.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-plans/previews/runway-with-cases-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-plans/runway-with-cases.html)
@@ -68,6 +75,7 @@ Compare cases such as "Slow sales" as lines, each with the date its money runs o
 - Drawing guesses like facts. Real months are a solid line, expected months a dashed one
 - Naming only the day the money is gone. The day to act is months before it
 - A canvas squeezed on to a phone. Put the boxes below each other, in the order they are filled in
+- A plan whose text says one price and whose table says another. Let the text take its figures from the table
 
 ## Often used with it
 

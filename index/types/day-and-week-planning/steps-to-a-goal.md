@@ -3,7 +3,7 @@
 
 A goal as a line of steps. The next one stands on top, with a way to make it easier.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One larger aim with an end: an exam, a move, a first marathon, a website of your own.

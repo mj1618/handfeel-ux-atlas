@@ -3,7 +3,7 @@
 
 Clients down, jobs across. Each cell has the due date and what holds it up. Tick several, run one job.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accountants, bookkeepers, payroll and any firm that does the same jobs for many clients.

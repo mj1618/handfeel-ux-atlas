@@ -3,7 +3,7 @@
 
 Scan the tag inside the door when you come and when you leave.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Thick walls, shared houses, and teams that do not want phones to report a location.

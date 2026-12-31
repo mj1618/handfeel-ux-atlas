@@ -3,7 +3,7 @@
 
 Tick the bills to pay and see what is left in the account before you send.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
 Rebuild it with the product's own components. 
 
 - Best for: The weekly or monthly payment run of a business, with a second person who releases it.

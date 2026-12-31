@@ -3,7 +3,7 @@
 
 What needs doing this month, each job with its price and last sensible date. Add some and pick a day.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Gardeners, pool and roof care, chimney sweeps, tyre shops: work that has its time of the year

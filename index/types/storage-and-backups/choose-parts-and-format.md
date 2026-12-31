@@ -3,7 +3,7 @@
 
 Tick the parts, with or without their records, choose format and place, and see the size.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Before a move, a test copy or a risky change, and for people who hand data to another system.

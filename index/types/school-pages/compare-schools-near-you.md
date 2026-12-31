@@ -3,7 +3,7 @@
 
 Write your address, see which schools you live inside the area of, and compare up to four.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: School authorities, cities and property sites, wherever the address decides about a place.

@@ -3,7 +3,7 @@
 
 Find lists every match beside the unchanged view. Filter hides everything else. One switch.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Calendars, rosters, plans and trees, where what stands around a match tells something

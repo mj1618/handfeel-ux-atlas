@@ -4,7 +4,7 @@
 Judge a course or a school and find out if and how you can get in.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: online course website, online course platform, e-learning website, LMS website, academy page, customer training, how to apply page, admissions page, college website, school website, entry requirements, admission requirements, grade requirements, country requirements, entry requirements by qualification, international qualifications, grade equivalents, equivalent qualifications, ask a student, ask a current student, student ambassador chat, chat to our students, chat with somebody like you, peer chat, talk to a member, ask a real customer, ask a member, match me with a student, school finder, school comparison, compare schools, school performance, school catchment, school zone finder, schools near me.
+10 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: online course website, online course platform, e-learning website, LMS website, academy page, customer training, how to apply page, admissions page, college website, school website, entry requirements, admission requirements, grade requirements, country requirements, entry requirements by qualification, international qualifications, grade equivalents, equivalent qualifications, ask a student, ask a current student, student ambassador chat, chat to our students, chat with somebody like you, peer chat, talk to a member, ask a real customer, ask a member, match me with a student, school finder, school comparison, compare schools, school performance, school catchment, school zone finder, schools near me, late places, late admission places, remaining places, clearing vacancies, university clearing, vacancies after results.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If applicants come with school certificates from many countries: **Entry requirements by country and exam** (`entry-grades-for-your-country`). Every course shows its grade in their own scale, so nobody has to translate.
 - If people ask “what is it really like?”, or come from far away: **Ask a student (student ambassador chat)** (`ask-a-student`). They hear it from somebody who took the same course or made the same way. Only if answers come within a day or two.
 - If a parent looks for a school and the address decides: **School finder and comparison** (`compare-schools-near-you`). It says for each school whether they live inside its area, and puts two to four side by side in words.
+- If results are out and some courses still have places: **Late places after results** (`places-still-free-after-results`). A score sorts the list, a place is held for two days, and the phone number is in view.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Apply by deadline | Starts, and days left | Pick a start | What must I do by when? | If they know the course | Dates for every start |
 | Ask a student (student ambassador chat) | Faces of current students | Pick a face or a filter | What is it really like? | Yes, no words to know | Students who answer every day |
 | School finder and comparison | A map with your address | Write your address | Which school can we get into? | Yes, needs only an address | Areas and results, once a year |
+| Late places after results | Your score, then places left | Type your score | What can I still get today? | Yes, on the one day | High: true to the minute |
 
 ## Options
 
@@ -80,6 +82,11 @@ Faces of current students. Filter by course or country, choose one and send your
 Write your address, see which schools you live inside the area of, and compare up to four. Best for: School authorities, cities and property sites, wherever the address decides about a place. Avoid when: There is one school, or places are given by exam or by lot and the address does not count.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages/compare-schools-near-you.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-pages/previews/compare-schools-near-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-pages/previews/compare-schools-near-you-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-pages/compare-schools-near-you.html)
 
+### 10. Late places after results (`places-still-free-after-results`)
+
+Type your score, see which courses still have places, and hold one until a set hour. Best for: The days after results, when courses fill by the hour. Avoid when: Applications are open for months. Show the ways to apply instead.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages/places-still-free-after-results.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-pages/previews/places-still-free-after-results.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-pages/previews/places-still-free-after-results-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-pages/places-still-free-after-results.html)
+
 ## Pitfalls
 
 - Hundreds of courses and no word on where to begin.
@@ -95,9 +102,10 @@ Write your address, see which schools you live inside the area of, and compare u
 - Students who answer after a week, or only say nice things.
 - A school shown as near, without saying that your street is outside its area.
 - One total mark for a school. Show what it is made of, and how it compares with the average.
+- A list of late places from this morning. People ring for a course that filled up hours ago.
 
 ## Often used with it
 
-[Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Course sales pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-sales-pages.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Staff profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [More sections for a website](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-sections.md), [School forms for parents](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md)
+[Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Course sales pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-sales-pages.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Staff profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Closed, full or not eligible](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages.md), [More sections for a website](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-sections.md), [School forms for parents](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=school-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages.json

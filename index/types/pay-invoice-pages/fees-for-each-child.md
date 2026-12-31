@@ -3,7 +3,7 @@
 
 One page for the family: each child by term, the family discount, and the parts to pay by date.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Schools, childcare and clubs that bill one family for several children over a year.

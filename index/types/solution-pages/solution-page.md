@@ -3,7 +3,7 @@
 
 One trade in its own words: a normal day before and after, a firm like theirs, their price.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trades, teams or roles that make up a good part of your sales

@@ -3,7 +3,7 @@
 
 The weeks ahead with what falls due in each, and a table of what you owe per supplier by age.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The weekly look before paying, the month end, and owners who ask whether the money will last.
@@ -88,5 +88,6 @@ The weeks stand below each other as five lines, with the sum and what is left at
 - [Aged receivables table](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/who-owes-by-age.md) in Payments in and reminders: One row per customer, one column per age of the debt. Press a figure to see its invoices.
 - [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
 - [Reports by category](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/reports-by-category.md) in Report library pages: Every report is a line of text under a heading such as Sales or Money.
+- Alternative to [Hold a bill from payment](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/hold-one-bill.md): Stop one bill, a part of it or a whole supplier, with a reason, a person who clears it and a day.
 - Alternative to [Suppliers list](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/suppliers-list.md) in Purchase requests and suppliers: A table of who you buy from, with spending, open orders and share on time.
 - Alternative to [Purchase returns list](https://mj1618.github.io/handfeel-ux-atlas/index/types/supplier-returns/purchase-returns-list.md) in Returns and claims to suppliers: Every return and claim with its amount, where it stands and the next step. Late answers on top.

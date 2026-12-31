@@ -3,7 +3,7 @@
 
 Choose the sample in which you can tell the colours apart. Charts and labels change to match.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dashboards, calendars, maps, trackers and games in which a colour has a meaning.

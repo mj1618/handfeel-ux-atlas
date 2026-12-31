@@ -3,7 +3,7 @@
 
 Marks the words that match a search, or what a reader selected to keep.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Search results, long documents, study and research, reviews
@@ -83,3 +83,4 @@ Search field on its own line, count and arrows below it. Hold a word to select, 
 - [Matching passages inside each document](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/matching-passages-inside-documents.md) in Search results pages: Each document lists the places where your words stand. Press one to open it there.
 - [Article with margin notes (sidenotes)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/article-with-margin-notes.md) in Article and blog post pages: Footnotes stand in the margin, next to the line they belong to.
 - [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/paper-with-pages.md) in File viewers, galleries and players: Pages scroll one under another; small pages, contents and search results sit at the side.
+- Alternative to [Reading aid above characters (ruby, furigana, pinyin)](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/reading-aid-above-characters.md): Small signs above each character say how it sounds: for all words, hard ones, or on a press.

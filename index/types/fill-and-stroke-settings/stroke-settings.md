@@ -3,7 +3,7 @@
 
 Width, dashes, ends, corners and arrows, each shown as a small picture of the line.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Diagrams, maps, icons, floor plans and signs, where the line carries meaning.
@@ -78,4 +78,5 @@ The drawing stays on top. Ends and Corners share a row, everything else is as wi
 
 - [Style bar at the shape](https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings/style-bar-at-the-shape.md): Select a shape and a small bar appears beside it: fill, line and width.
 - [Pen tool](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/pen-tool.md) in Pen and brush tools: Click for a corner, drag for a curve, and press the first point to close the outline.
+- Alternative to [Width tool: line thicker and thinner along its length](https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings/thicker-along-the-line.md): Pull the line wider or narrower at any point; save the shape as a profile for other lines.
 - Alternative to [Laser cutter job setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/laser-cnc-and-embroidery-jobs/laser-cutter-job-setup.md) in Laser, CNC and embroidery jobs: Each line colour in the drawing gets a job: cut, score or engrave.

@@ -4,7 +4,7 @@
 Show that you arrived or are safe, do the tasks of this visit, and leave a record when you go.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: home care visit, caregiver visit, customer visit check-in, store visit, electronic visit verification, EVV, clock in by location, geofence clock in, field rep visit, retail execution, mobile care worker app, visit check-out, lone worker check-in, lone worker app, safety check-in, safety timer, man down, daily I am OK check, daily check-in for people living alone, proof of life button, door-to-door canvassing, canvassing app, walk list, door knock list, voter contact list, offline canvassing sheet, field sales pins.
+8 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: home care visit, caregiver visit, customer visit check-in, store visit, electronic visit verification, EVV, clock in by location, geofence clock in, field rep visit, retail execution, mobile care worker app, visit check-out, lone worker check-in, lone worker app, safety check-in, safety timer, man down, daily I am OK check, daily check-in for people living alone, proof of life button, door-to-door canvassing, canvassing app, walk list, door knock list, voter contact list, offline canvassing sheet, field sales pins, pastoral care log, pastoral visit notes, visit notes, support visit note, befriending visit, volunteer visit log, congregation visits, private visit note, people not visited lately.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If an office must send clean times to billing or pay: **Visits to fix** (`visits-to-fix`). It shows only the visits with a problem, with a suggested fix.
 - If people are alone with a risk, at work or at home: **Lone worker timer: safe, or an alarm goes** (`safe-or-alarm-timer`). If they do not answer in time, somebody is called with their place.
 - If teams ring at every door of a street: **Door-to-door list by street (walk list)** (`door-to-door-list`). One press per door, and the list says where to go back.
+- If a visit has no tasks to prove, only how somebody is and when to come again: **Support visit note, private, with next visit** (`private-note-and-next-visit`). The note says who may read it, and people not seen for long stand on top.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Visits to fix | Office | Shows what was recorded | Corrected times with a reason | This is where it is fixed | Medium: rules, history |
 | Door-to-door list by street (walk list) | Seller, fundraiser, campaigner | The door number, no location | One answer per door | Doors to go back to | Medium: works without internet |
 | Scan a code to clock in | Carer, at the door | Tag or home phone | Times only | Nothing is suggested | Low, plus printed tags |
+| Support visit note, private, with next visit | Volunteer or pastoral visitor | None, on purpose | Note, readers, promise, next visit | Name rises after 4 weeks | Low: a list and a form |
 
 ## Options
 
@@ -66,6 +68,11 @@ Every door of the street in a row. One press: nobody in, yes, no or come back. B
 Scan the tag inside the door when you come and when you leave. Best for: Thick walls, shared houses, and teams that do not want phones to report a location. Avoid when: People visit new addresses every day: no tag is there yet.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in/scan-code-at-the-address.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/visit-check-in/previews/scan-code-at-the-address.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/visit-check-in/previews/scan-code-at-the-address-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/visit-check-in/scan-code-at-the-address.html)
 
+### 8. Support visit note, private, with next visit (`private-note-and-next-visit`)
+
+Write how the person is, choose who may read it, and set the next visit. Those not seen for long are on top. Best for: Pastoral care, befriending, hospital visits and support work without billed tasks. Avoid when: Visits that are billed or have to be proven. They need times, tasks and a signature.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in/private-note-and-next-visit.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/visit-check-in/previews/private-note-and-next-visit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/visit-check-in/previews/private-note-and-next-visit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/visit-check-in/private-note-and-next-visit.html)
+
 ## Pitfalls
 
 - Refusing to clock in when the location is wrong by a street. Let people in, note the place, and check later
@@ -79,9 +86,11 @@ Scan the tag inside the door when you come and when you leave. Best for: Thick w
 - A safety timer that runs only on the phone. When the battery dies nobody is called: run it on the server too.
 - Calling for help without a moment to cancel, or without saying who is called and what they see.
 - Notes about people at their door that they would not want to read. Keep the answer, not opinions.
+- A private note that others can still see in a report, a search or an export
+- “Private” without saying who can still read it. Name the people
 
 ## Often used with it
 
-[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Order entry by staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Medical bills and insurance claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md), [Sharing your location](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md), [Territory and region maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/territory-maps.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md)
+[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Order entry by staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Medical bills and insurance claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md), [Sharing your location](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md), [Territory and region maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/territory-maps.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Travel agency trips and enquiries](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-agency-admin.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=visit-check-in. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in.json

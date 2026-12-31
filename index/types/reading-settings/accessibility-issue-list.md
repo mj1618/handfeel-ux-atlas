@@ -3,7 +3,7 @@
 
 Problems with the worst first. Each opens to show the place, who it affects and the fix.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that look after a site and work through the problems over weeks.

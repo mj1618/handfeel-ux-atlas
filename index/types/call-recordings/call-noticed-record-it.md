@@ -83,4 +83,4 @@ On a phone an app cannot see the calls of others: ask when your own call begins,
 
 - [Recording notice with a red mark](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/recording-notice.md): A notice says who records and why. Then a red "Recording" mark stays until it stops.
 - [Ask everyone before recording](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/ask-before-recording.md): Everybody gets a question: yes or no. Recording starts only after the last yes.
-- [Meeting notes and action items](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md): Know what was decided and who does what by when, without listening to the meeting again.
+- [Meeting notes and action items](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md): Prepare a meeting, and know what was decided and who does what by when without listening to it again.

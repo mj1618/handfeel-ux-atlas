@@ -3,7 +3,7 @@
 
 One piece of news: three key points, quotes to copy, a picture and whom to call.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every single announcement, reached from the newsroom, an email or a search.
@@ -79,4 +79,5 @@ Call the press contact stands right under the points. The full contact with copy
 - [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
 - [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
 - Alternative to [Ministry or department website](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/ministry-website.md) in Council and government websites: The latest decision first, then news, the minister, open plans and contacts.
+- Alternative to [Embargo until a set day and hour](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages/embargo-until-a-set-hour.md): Chosen journalists promise to wait, then read early. A bar counts to the hour, and it opens for all.
 - Alternative to [Press contacts and pitch](https://mj1618.github.io/handfeel-ux-atlas/index/types/influencer-and-press-outreach/press-list-and-pitch.md) in Influencer and press outreach: Tick journalists, write one email with a personal line for each, then see who answers.

@@ -3,7 +3,7 @@
 
 Each gap goes from cause and plan to proof, and only the auditor can close it.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The weeks after an audit, inspection or customer visit, with several people who put things right.

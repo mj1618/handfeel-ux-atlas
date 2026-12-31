@@ -2,8 +2,8 @@
   "id": "door-access-control",
   "name": "Door access control",
   "section": "settings",
-  "job": "Say who may open which doors and when, and see why somebody was let in or kept out.",
-  "summary": "Access groups, a group and door grid, door schedules, a late payment block, and the reason for each refusal.",
+  "job": "Say who may open which doors and when, open or lock one from your desk, and see why somebody was kept out.",
+  "summary": "All doors live with let in, hold and lock, access groups, a grid, door schedules, late payment, refusals.",
   "usefulness": 20,
   "aka": [
     "access levels",
@@ -19,12 +19,24 @@
     "building access",
     "access denied reason",
     "holiday schedule",
-    "smart lock admin"
+    "smart lock admin",
+    "remote unlock",
+    "unlock a door remotely",
+    "door status",
+    "door monitoring",
+    "lockdown",
+    "lock all doors",
+    "door held open alarm",
+    "door events",
+    "access control door list",
+    "access control dashboard"
   ],
   "tags": [
     "security",
     "admin",
-    "doors"
+    "doors",
+    "live",
+    "lockdown"
   ],
   "decide": [
     {
@@ -51,6 +63,11 @@
       "if": "The front desk gets calls from people standing outside",
       "use": "why-kept-out",
       "because": "It names the one reason and has the fix beside it."
+    },
+    {
+      "if": "Somebody at a desk lets people in, or has to see which door stands open",
+      "use": "all-doors-live",
+      "because": "Every door has its state now, the last person and the three buttons in one row."
     }
   ],
   "compare": {
@@ -96,6 +113,13 @@
         "One reason, one fix",
         "Any",
         "Works best of all"
+      ],
+      "all-doors-live": [
+        "What is each door doing now?",
+        "Nothing that lasts",
+        "All doors, and the latest events",
+        "Up to about 20 doors",
+        "Good: three wide buttons"
       ]
     }
   },
@@ -108,7 +132,9 @@
     "Export of the grid for an audit",
     "Holidays filled in from a calendar of the region",
     "Reasons beyond payment: contract ended, waiver not signed, visits used up",
-    "A photo beside the name at the front desk"
+    "A photo beside the name at the front desk",
+    "Doors on a floor plan in place of a list",
+    "A picture from the camera at the door beside its row"
   ],
   "pitfalls": [
     "Saving fewer doors without saying how many people lose them.",
@@ -119,7 +145,10 @@
     "\"Access denied\" as the only reason. Name what stopped the person: card, payment, door or hours.",
     "Public holidays that open the front door by themselves, because the week says Friday, 8 am.",
     "A door that opens on time on a day when nobody has come to work.",
-    "Promising that a change works at once when the door takes a minute to hear of it."
+    "Promising that a change works at once when the door takes a minute to hear of it.",
+    "A door held open from the desk with no end. Always ask until when.",
+    "A lockdown that also keeps people in. The way out has to stay free, and the page should say so.",
+    "Showing the last known state of a door that no longer answers as if it were now."
   ],
   "usedIn": [
     "settings-pages"
@@ -128,7 +157,8 @@
     "door-check-in",
     "phone-keys",
     "permissions",
-    "working-hours"
+    "working-hours",
+    "timelines"
   ],
   "sources": [
     {
@@ -208,6 +238,30 @@
       "url": "https://www.glofox.com/features/access-control-check-in/",
       "publisher": "Glofox",
       "howUsed": "Entry blocked by itself when a payment fails or a membership is on hold.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Check status",
+      "url": "https://docs.supremainc.com/en/platform/biostar_x/check-door-status",
+      "publisher": "Suprema",
+      "howUsed": "Doors in a list with their state in real time, and unusual ones marked.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Control doors",
+      "url": "https://docs.supremainc.com/en/platform/biostar_x/control-door",
+      "publisher": "Suprema",
+      "howUsed": "Unlock once, for a time or for good, lock, and back to normal.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "AXIS Camera Station Pro Secure Entry",
+      "url": "https://help.axis.com/en/axis-camera-station-secure-entry",
+      "publisher": "Axis Communications",
+      "howUsed": "Grant access for 7 seconds, unlock, lock and lockdown as four different things.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -730,6 +784,120 @@
       "apps": [
         "booking",
         "property",
+        "any"
+      ]
+    },
+    {
+      "id": "all-doors-live",
+      "name": "All doors live, with let in, hold open and lock",
+      "usefulness": 25,
+      "idea": "Every door in a row: its state now, who last went in, and buttons to let in, hold open or lock.",
+      "bestFor": "Reception desks, offices, gyms and schools where somebody opens doors for others.",
+      "avoidWhen": "Nobody sits at a desk, and doors only follow their rules. Then a schedule and groups are enough.",
+      "tradeoffs": {
+        "gains": [
+          "Somebody is let in with one press, without leaving the desk",
+          "A door that stands open is seen at once",
+          "All doors can be locked in an emergency"
+        ],
+        "costs": [
+          "Needs locks that report all the time",
+          "Who presses cannot see who stands there, without a camera or a call"
+        ]
+      },
+      "seenIn": [
+        "Suprema BioStar",
+        "AXIS Camera Station"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title Doors, one sentence about what is not in order, and Lock all doors",
+          "One row for each door: sign, name, state in words with its end, last person and time, buttons",
+          "Buttons on a door that needs a card: Let in, Hold open, Lock. On an open one: only Lock",
+          "Just now: the latest events of all doors, newest on top, with Pause"
+        ],
+        "flow": [
+          "Let in: the door unlocks for 8 seconds and the row counts down, then it locks by itself",
+          "Hold open: a menu asks until when: 30 minutes, noon, 6 pm",
+          "Lock: only with a card, or nobody, until 6 pm or until you end it",
+          "The row says “by you”, and its one button takes it back",
+          "Lock all doors: a question says what happens, then every row is locked and the button turns into End the lockdown"
+        ],
+        "behaviour": [
+          "Doors keep their order, so people find them by place. What is wrong is said in the sentence on top and in red in the row",
+          "Three things that sound alike are kept apart: Let in (once), Hold open (until a time), Open to everyone (the schedule)",
+          "A change by hand counts more than the schedule and ends at its time. Then the schedule counts again",
+          "Standing open for more than 30 seconds is a fault, with the minutes",
+          "A lockdown stops all cards from outside. Getting out always works, and Let in still works for one person",
+          "A door that does not answer says since when, and its buttons are off",
+          "New events come in by themselves. Nothing moves while a menu is open, and Pause stops the list",
+          "Everything done from here is an event with a name"
+        ],
+        "states": [
+          "default: one door stands open too long",
+          "quiet: all in order",
+          "letting-in: counting down",
+          "held-open: by you, until a time",
+          "locked-by-hand",
+          "all-locked: the lockdown",
+          "not-answering: one door is off the network"
+        ],
+        "keyboard": [
+          "Tab: row by row, Let in first",
+          "Enter: press. Arrow keys in the menus, Escape closes them",
+          "The focus stays on the same button when the row changes"
+        ],
+        "phone": "Each door is a block: state, last person, and its buttons at equal width. Lock all doors stands at the top, the events at the end.",
+        "a11y": [
+          "Buttons name the door: “Let somebody in: Studio floor”",
+          "The countdown is not read out each second, only that the door was unlocked",
+          "Only the sentence on top is a status. The list of events is not live, so it does not talk all day",
+          "The list that updates by itself can be paused"
+        ],
+        "copy": [
+          "“Let in”, “Hold open”, “Lock”, not Pulse, Unlock and Secure",
+          "“Standing open for 4 min”, not “DHO alarm”",
+          "Say in the lockdown question that people inside can get out"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "phone-keys/unlock-button",
+          "how": "The door of the last call first, with one large button, then the others"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "“Front door: somebody rings”, with Let in"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Let them in at the front door”, answered with the name of the door"
+        }
+      ],
+      "alternatives": [
+        "door-unlock-schedule",
+        "why-kept-out",
+        "phone-keys/unlock-button"
+      ],
+      "states": [
+        "default",
+        "quiet",
+        "letting-in",
+        "held-open",
+        "locked-by-hand",
+        "all-locked",
+        "not-answering"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "booking",
+        "property",
+        "education",
         "any"
       ]
     }

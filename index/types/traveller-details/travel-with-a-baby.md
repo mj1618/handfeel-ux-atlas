@@ -3,7 +3,7 @@
 
 The birth date says for each flight: lap or own seat. Then cot, pram and food, and what is confirmed.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Airlines, coaches and trains where the smallest travel without a seat.
@@ -89,3 +89,4 @@ One column. The two cards lose their drawing and become rows with the price at t
 - [Passenger details form](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/passenger-details-form.md): One traveller at a time. Under the names you see how they will stand on the ticket.
 - [Take an animal along](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/take-an-animal-along.md): Weight and carrier size decide between cabin, hold or not at all; then price, papers and an answer from staff.
 - [Booking payment, extras and rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.md): Add what a booking needs beside the time: how, with what, what it costs and what a late change costs.
+- Alternative to [Child travelling alone](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/child-travelling-alone.md): Age decides if a child may fly alone; then who brings, who collects, the fee and a paper to sign.

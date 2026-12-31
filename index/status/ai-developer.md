@@ -462,7 +462,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Web scraper set-up `web-scraper-setup` | flow | 19 | built | `imports-exports` | 1 of 3 | Point at a page and say what to collect |
 | Trust this project `workspace-trust-prompt` | component | 19 | built | `dangerous-command-warnings` | 2 of 2 | Open strange files safely until trusted |
 | Talking avatar video maker `avatar-video-maker` | screen | 18 | built | `ai-video-and-music` | 1 of 2 | A made-up speaker reads a script |
-| Certificate details `certificate-viewer` | component | 18 | mapped |  | 0 of 2 | Who signed, for whom and until when |
+| Certificate details `certificate-viewer` | component | 18 | built | `domain-settings` | 1 of 2 | Who signed, for whom and until when |
 | Needed command tools and their state `command-tools-status` | component | 18 | built | `local-development-setup` | 3 of 3 | Which outside command programs are found on this machine, their version, and how to install or update |
 | Timeline of my computer work for an AI `computer-work-timeline-for-ai` | screen | 18 | built | `back-and-history` | 1 of 4 | Private record of apps and steps used, so an AI can find things again or say where you stopped |
 | Copy live data to a test environment `copy-environment` | flow | 18 | built | `test-and-live-mode` | 1 of 4 | Refresh a test copy from the real one, choosing what comes along and what is masked |
@@ -472,11 +472,11 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Operations notebook `operations-notebook` | component | 18 | built | `work-handovers` | 1 of 1 | Timed notes with pictures of what the screen showed |
 | Open ports and tunnels `port-forwarding` | component | 18 | built | `local-development-setup` | 2 of 2 | Reach something that runs on another machine, or show yours |
 | Query plan `query-plan` | component | 18 | built | `performance-profiling` | 1 of 4 | Why a query is slow |
-| Release calendar and freeze `release-calendar` | screen | 18 | mapped |  | 0 of 2 | When releases may go out and when not |
-| Repository insights `repository-insights` | screen | 18 | mapped |  | 0 of 1 | Who works on it, how much, and who visits |
+| Release calendar and freeze `release-calendar` | screen | 18 | built | `release-planning` | 1 of 2 | When releases may go out and when not |
+| Repository insights `repository-insights` | screen | 18 | built | `code-package-pages` | 1 of 1 | Who works on it, how much, and who visits |
 | Database change review `schema-migration` | component | 18 | built | `database-schema` | 1 of 3 | What a change does to real data before it runs |
-| Script library and run `script-library` | screen | 18 | mapped |  | 0 of 0 | Pick a script and machines, see results |
-| App store listing editor `store-listing-editor` | screen | 18 | mapped |  | 0 of 2 | Texts, pictures and languages of an app page |
+| Script library and run `script-library` | screen | 18 | built | `remote-device-management` | 1 of 1 | Pick a script and machines, see results |
+| App store listing editor `store-listing-editor` | screen | 18 | built | `app-listings` | 1 of 3 | Texts, pictures and languages of an app page |
 | Change that may have caused it `suspect-change` | component | 18 | built | `error-tracking` | 1 of 3 | Point from a fault to the likely change |
 | Variables list `variables-explorer` | component | 18 | built | `data-notebooks` | 2 of 2 | Names, kinds and values right now |
 | AI pointer on a shared page `ai-pointer-presence` | component | 17 | built | `agent-controls` | 1 of 3 | Show where an AI is working among people |
@@ -503,7 +503,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Queries of an app `query-panel` | component | 17 | built | `code-editors` | 1 of 1 | Data calls an app makes, with test and result |
 | Resources of an app `resource-tree` | component | 17 | mapped |  | 0 of 1 | What belongs to an app and what is ill |
 | Robot episode replay `robot-episode-replay` | screen | 17 | built | `media-players` | 1 of 3 | Plays one robot run: camera views, joints and commands on one time line, to find the fault |
-| Install a shared set-up `shared-setup-install` | flow | 17 | mapped |  | 0 of 3 | Read what a bundle of agents, skills and connections holds, approve risky parts, fill in secrets |
+| Install a shared set-up `shared-setup-install` | flow | 17 | built | `plugin-managers` | 1 of 3 | Read what a bundle of agents, skills and connections holds, approve risky parts, fill in secrets |
 | Sketch to picture `sketch-to-picture` | component | 17 | built | `ai-generators` | 1 of 2 | Turn a rough drawing into finished art |
 | Sub-flow `sub-flow` | component | 17 | built | `large-flowchart-tools` | 2 of 2 | Fold steps into one reusable box |
 | Test playback `test-trace-player` | screen | 17 | built | `automated-tests` | 1 of 2 | Step through a failed test with pictures |

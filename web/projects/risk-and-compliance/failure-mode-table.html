@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Failure mode table (FMEA)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; } [tabindex="-1"]:focus-visible { outline: 0; }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; } .pg p, .ui-dialog p, .ui-popover p { margin: 0; text-wrap: pretty; } .pg ul, .pg ol, .ui-dialog ul { margin: 0; padding: 0; list-style: none; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); } .head > div:first-child { flex: 1 1 260px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; } .head p { color: var(--text-muted); }
+.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; } .is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; padding-top: 6px; } .ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+/* this option */
+.bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.fm { width: 100%; border-collapse: collapse; } .fm th { text-align: left; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); color: var(--text-muted); padding: 0 10px 8px; vertical-align: bottom; } .fm td { padding: 12px 10px; vertical-align: top; border-top: 1px solid var(--line); } .fm .st th { padding: 20px 10px 8px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); color: var(--text); border-top: 0; } .fm .st + tr td { border-top-color: var(--line-press); } .fm .c { text-align: center; padding-inline: 4px; }
+.fm small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .sc { width: 40px; height: 32px; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface); color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; } .sc:hover { background: var(--wash-1); } .sc.top { border-color: var(--bad); color: var(--bad); font-weight: var(--fw-strong); }
+.pt { display: inline-block; min-width: 44px; padding: 6px; border-radius: var(--r-sm); text-align: center; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .pt.hot { background: color-mix(in oklab, var(--bad) 20%, var(--surface)); } .aft { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.act { border: 0; background: none; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; min-height: 24px; border-radius: 3px; } .act:hover > span { text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 641px) { #sm { width: 320px; max-height: min(430px, 90vh); overflow: auto; } } #sm b { display: inline-block; width: 24px; font-variant-numeric: tabular-nums; } .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .calc { padding: 12px 16px; border-radius: var(--r-md); background: var(--surface-2); font-variant-numeric: tabular-nums; } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lbl { display: none; }
+@media (max-width: 860px) { .fm, .fm tbody { display: block; } .fm thead { display: none; } .fm .st, .fm .st th { display: block; } .fm .st th { padding-inline: 0; } .fm tr.r { display: grid; grid-template-columns: 1fr 1fr 1fr 72px; gap: 10px 8px; padding: 14px 0; border-top: 1px solid var(--line); } .fm tr.r td { padding: 0; border: 0; } .fm .w { grid-column: 1 / -1; } .fm .c { text-align: left; } .sc { width: 100%; height: 40px; } .pt { width: 100%; line-height: 28px; } .lbl { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .aft:empty { display: none; } .bar .ui-segment, .bar .ui-btn { flex: 1 1 100%; } .bar .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg">
+  <header class="head"><div><h1 id="t"></h1><p>From the order to the courier. 100 points or more need an action, and so does a harm of 9 or 10.</p></div></header>
+  <div class="bar" id="bar"><span class="ui-segment" role="group" aria-label="Order" id="sort"><button aria-pressed="true" data-value="step">Step by step</button><button aria-pressed="false" data-value="pts">Most points first</button></span><button class="ui-btn" data-new><i data-ui-icon="plus"></i>Add a failure</button></div>
+  <table class="fm" id="tb"><thead><tr><th scope="col" style="width:23%">How it can fail</th><th scope="col" style="width:19%">What follows</th><th scope="col" class="c">Harm</th><th scope="col" class="c">How often</th><th scope="col" class="c">Hard to notice</th><th scope="col" class="c">Points</th><th scope="col" style="width:22%">Action</th><th scope="col">Points after</th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="ui-empty" id="none" hidden><h3>No failures written down yet</h3><p>Take the first step of the work and ask: how can this go wrong?</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-new>Add a failure</button></div></div>
+  <p class="fine">Example data. The words for the numbers 1 to 10 and the line of 100 are ours: write your own.</p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="sm" popover></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="ed" data-ui-strict aria-labelledby="et"><form id="ef" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="et"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="eb"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="es"></button></div></form></dialog>
+<script>
+{
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = ui.date, TODAY = D.iso(D.today()), at = (s) => D.fromIso(s);
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, gap = (a, b) => Math.round((at(b) - at(a)) / 864e5), plus = (s, n) => D.iso(D.addDays(at(s), n));
+const day = (s) => `${at(s).getDate()} ${D.MONTHS[at(s).getMonth()].slice(0, 3)}`, wday = (s) => `${D.DAYS[at(s).getDay()].slice(0, 3)} ${day(s)}`, long = (s) => `${D.DAYS[at(s).getDay()]} ${at(s).getDate()} ${D.MONTHS[at(s).getMonth()]}`;
+// draw again and keep the focus on the same control
+const put = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.dataset.k; el.innerHTML = html; if (k) $(`[data-k="${CSS.escape(k)}"]`, el)?.focus({ preventScroll: true }); };
+
+const K = [['Harm', ['Nobody notices', 'A small mark', 'A question to the shop', 'An hour of extra work', 'Customer sends it back', 'Customer waits a week', 'Customer is lost', 'Data or money goes to a stranger', 'Somebody is hurt', 'Somebody is badly hurt']], ['How often', ['Almost never', 'Once in some years', 'Once a year', 'A few times a year', 'Every month', 'Every week', 'Several times a week', 'Every day', 'Several times a day', 'In every tenth parcel']], ['Hard to notice', ['A machine stops it', 'Checked twice', 'Checked every time', 'Seen by most people', 'Seen at the packing table', 'Seen if somebody looks', 'Found by chance', 'Found by the courier', 'The customer finds it', 'Nobody finds it']]];
+const STEPS = ['Pick', 'Pack', 'Label', 'Hand over'];
+/* s: scores now; a: action, who, by; z: scores after it is done */
+const pts = (s) => s[0] * s[1] * s[2];
+let X = [
+  { p: 0, f: 'The wrong size is taken', e: 'The customer sends it back', c: 'Sizes lie side by side', s: [5, 6, 4], a: ['Scan the label at the shelf', 'Malik Osei', '2026-12-11'], z: [5, 2, 2] },
+  { p: 0, f: 'The shelf is empty', e: 'The order leaves a day late', c: 'Stock figures are old', s: [4, 5, 2] },
+  { p: 1, f: 'Glass without padding', e: 'It breaks, and somebody is cut', c: 'Padding is at one table only', s: [9, 3, 5], a: ['Padding for glass at every table', 'Rosa Lindqvist', '2027-01-22'] },
+  { p: 1, f: 'One item is left out', e: 'We send a second parcel', c: 'The list is read from memory', s: [6, 5, 6], a: ['Weigh the parcel, compare with the order', 'Jonah Weiss', '2027-01-29'] },
+  { p: 2, f: 'It gets the label of another customer', e: 'A stranger sees name and address', c: 'Two parcels on one table', s: [8, 3, 7] },
+  { p: 2, f: 'The label comes off', e: 'The courier brings it back', c: 'Damp boxes in winter', s: [4, 3, 3] },
+  { p: 3, f: 'Batteries without the warning sign', e: 'Fire in the van', c: 'New staff do not know the sign', s: [10, 2, 4] },
+  { p: 3, f: 'The courier comes early', e: 'Parcels wait until tomorrow', c: 'Traffic', s: [3, 4, 1] }];
+if (state === 'empty') X = []; if (state === 'all-low') X.forEach((x) => { if (need(x)) { x.a = x.a || ['Check it with a second person', 'Malik Osei', '2026-12-18']; if (x.a[2] > TODAY) x.a[2] = '2026-12-18'; x.z = [x.s[0], 2, 2]; } });
+let sort = state === 'most-points' ? 'pts' : 'step', cur = null; function need(x) { return pts(x.s) >= 100 || x.s[0] >= 9; }
+const open = (x) => need(x) && !x.a, sc = (x, j) => `<button class="sc${!j && x.s[0] >= 9 ? ' top' : ''}" data-k="s${X.indexOf(x)}-${j}" data-x="${X.indexOf(x)}" data-j="${j}" data-ui-menu="sm" aria-label="${K[j][0]}: ${x.s[j]}, ${K[j][1][x.s[j] - 1]}">${x.s[j]}</button>`;
+const row = (x) => { const i = X.indexOf(x); return `<tr class="r"><td class="w"><b style="font-weight:var(--fw-strong)">${h(x.f)}</b><small>${sort === 'pts' ? `${STEPS[x.p]}. ` : ''}${h(x.c)}</small></td><td class="w">${h(x.e)}</td>${[0, 1, 2].map((j) => `<td class="c"><span class="lbl" aria-hidden="true">${['Harm', 'Often', 'Hidden'][j]}</span>${sc(x, j)}</td>`).join('')}<td class="c"><span class="lbl">Points</span><span class="pt${need(x) && !x.z ? ' hot' : ''}">${pts(x.s)}</span></td><td class="w">${x.a ? `<button class="act" data-k="a${i}" data-act="${i}"><span>${h(x.a[0])}</span><small>${h(x.a[1])}, ${x.z ? `done ${day(x.a[2])}` : `by ${day(x.a[2])}`}</small></button>` : need(x) ? `<button class="ui-btn ui-btn--sm" data-k="a${i}" data-act="${i}">Add an action</button><small class="is-bad" style="margin-top:4px">${x.s[0] >= 9 && pts(x.s) < 100 ? `Few points, but harm of ${x.s[0]}` : 'Nobody is on it'}</small>` : '<span class="ui-muted">Not needed</span>'}</td><td class="w aft">${x.z ? `<span class="lbl">Points after</span><b style="font-weight:var(--fw-strong)">${pts(x.z)}</b><small>${x.z.join(' × ')}</small>` : ''}</td></tr>`; };
+function draw() {
+  const n = X.filter(open).length; $('#t').textContent = !X.length ? 'How can sending a parcel fail?' : n ? `${many(n, 'failure needs', 'failures need')} an action` : X.some((x) => need(x) && !x.z) ? 'Every big failure has an action' : 'All big failures are dealt with';
+  $('#tb').hidden = $('#bar').hidden = !X.length; $('#none').hidden = !!X.length; $$('#sort button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === sort));
+  put($('#rows'), sort === 'pts' ? [...X].sort((a, b) => pts(b.z || b.s) - pts(a.z || a.s)).map(row).join('') : STEPS.map((s, p) => { const r = X.filter((x) => x.p === p); return r.length ? `<tr class="st"><th colspan="8" scope="colgroup">${p + 1}. ${s}</th></tr>${r.map(row).join('')}` : ''; }).join(''));
+}
+$('#sort').addEventListener('ui:change', (e) => { sort = e.detail.value; draw(); });
+$('#rows').addEventListener('click', (e) => { const b = e.target.closest('.sc'); if (!b) return; const x = X[b.dataset.x], j = +b.dataset.j; cur = [x, j]; $('#sm').setAttribute('aria-label', K[j][0]); $('#sm').innerHTML = `<div class="ui-menu__label">${K[j][0]}: ${h(x.f)}</div>${K[j][1].map((t, i) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${x.s[j] === i + 1}" data-v="${i + 1}"><span><b>${i + 1}</b>${t}</span></button>`).join('')}`; }, true);
+$('#sm').onclick = (e) => { const b = e.target.closest('[data-v]'); if (!b) return; const [x, j] = cur; x.s[j] = +b.dataset.v; ui.hide($('#sm')); draw(); $(`[data-k="s${X.indexOf(x)}-${j}"]`).focus({ preventScroll: true }); ui.say(`${pts(x.s)} points${open(x) ? ', needs an action' : ''}`); };
+const sel = (id, j, v) => `<div class="ui-field"><label class="ui-label" for="${id}${j}">${K[j][0]}</label><span class="ui-select"><select id="${id}${j}" data-sc>${K[j][1].map((t, i) => `<option value="${i + 1}"${v === i + 1 ? ' selected' : ''}>${i + 1}: ${t}</option>`).join('')}</select></span></div>`;
+const field = (id, l, v = '', ph = '') => `<div class="ui-field"><label class="ui-label" for="${id}">${l}</label><input class="ui-input" id="${id}" value="${h(v)}" placeholder="${ph}"></div>`;
+let mode, it; const calc = () => { const el = $('#calc'); if (!el) return; const v = [0, 1, 2].map((j) => +$(`#eb [data-sc][id$="${j}"]`).value); el.innerHTML = `${v.join(' × ')} = <b>${pts(v)} points</b>${mode === 'act' ? `, was ${pts(it.s)}` : ''}`; };
+function edit(m, x) {
+  mode = m; it = x; $('#et').textContent = m === 'act' ? (x.a ? 'Action' : 'Add an action') : 'Add a failure'; $('#es').textContent = m === 'act' ? 'Save action' : 'Add failure';
+  $('#eb').innerHTML = m === 'act' ? `<p>${h(x.f)}. ${h(x.e)}. <span class="ui-muted">${pts(x.s)} points</span></p>${field('w', 'What do you do?', x.a?.[0], 'Such as: a second person checks')}<div class="pair"><div class="ui-field"><label class="ui-label" for="o">Who</label><span class="ui-select"><select id="o">${['Malik Osei', 'Rosa Lindqvist', 'Jonah Weiss', 'Imogen Kerr'].map((p) => `<option${x.a?.[1] === p ? ' selected' : ''}>${p}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label" for="b">By</label><div class="ui-control" data-ui-date id="bb"><input class="ui-input" id="b" data-value="${x.a?.[2] || '2027-01-22'}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div></div></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="dn"${x.z ? ' checked' : ''}><span class="ui-choice__text"><span>It is done</span><span class="ui-small ui-muted">Then score the same failure again</span></span></label><div id="again"${x.z ? '' : ' hidden'} class="ui-stack"><div class="three">${[0, 1, 2].map((j) => sel('z', j, (x.z || x.s)[j])).join('')}</div><p class="calc" id="calc" aria-live="polite"></p></div>`
+    : `<div class="ui-field"><label class="ui-label" for="p">Step</label><span class="ui-select"><select id="p">${STEPS.map((s, i) => `<option value="${i}">${i + 1}. ${s}</option>`).join('')}</select></span></div>${field('f', 'How can it fail?')}${field('e', 'What follows?')}${field('c', 'Why does it happen?')}<div class="three">${[0, 1, 2].map((j) => sel('z', j, 5)).join('')}</div><p class="calc" id="calc" aria-live="polite"></p>`;
+  calc(); ui.open('ed'); (m === 'act' ? $('#w') : $('#f')).focus();
+}
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-act]'); if (a) edit('act', X[a.dataset.act]); if (e.target.closest('[data-new]')) edit('new'); });
+$('#eb').addEventListener('change', (e) => { if (e.target.id === 'dn') $('#again').hidden = !e.target.checked; calc(); });
+$('#ef').onsubmit = (e) => { e.preventDefault(); const v = () => [0, 1, 2].map((j) => +$('#z' + j).value), must = (el) => { el.setAttribute('aria-invalid', 'true'); el.focus(); ui.say('Fill this in'); };
+  if (mode === 'act') { if (!$('#w').value.trim()) return must($('#w')); if (!$('#bb').uiValue) return $('#b').focus(); it.a = [$('#w').value.trim(), $('#o').value, $('#bb').uiValue]; if ($('#dn').checked) { it.z = v(); if (!gap(TODAY, it.a[2]) || it.a[2] > TODAY) it.a[2] = TODAY; } else delete it.z; ui.close('ed'); draw(); $(`[data-k="a${X.indexOf(it)}"]`)?.focus({ preventScroll: true }); ui.toast(it.z ? `${pts(it.s)} points before, ${pts(it.z)} after` : `${it.a[1]} has it until ${day(it.a[2])}`); return; }
+  if (!$('#f').value.trim()) return must($('#f')); if (!$('#e').value.trim()) return must($('#e')); const x = { p: +$('#p').value, f: $('#f').value.trim(), e: $('#e').value.trim(), c: $('#c').value.trim(), s: v() }; X.push(x); ui.close('ed'); draw(); $(`[data-k="s${X.indexOf(x)}-0"]`)?.focus(); ui.toast(`Added with ${pts(x.s)} points`); };
+draw(); if (state === 'action-open') addEventListener('load', () => { X[2].z = [9, 1, 2]; edit('act', X[2]); });
+}
+</script>
+</body>
+</html>

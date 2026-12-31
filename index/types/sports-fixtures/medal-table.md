@@ -3,7 +3,7 @@
 
 Countries by gold, or by all medals: the order changes with the rule, and a country opens to show who won.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Games with many sports: Olympic style events, school sports days, company games.

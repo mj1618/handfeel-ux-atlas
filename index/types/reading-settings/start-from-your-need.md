@@ -3,7 +3,7 @@
 
 Tick what is hard for you, such as motion or small text, and several settings change together.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Public sites with many kinds of visitors: councils, health, shops, schools, transport.

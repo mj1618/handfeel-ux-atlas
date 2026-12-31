@@ -80,5 +80,5 @@ One column; the choices for homework go under each task; Save and send stays at 
 
 - [Running lesson log](https://mj1618.github.io/handfeel-ux-atlas/index/types/tutor-lesson-records/running-lesson-log.md): All lessons with one person on one page. Write today’s on top, with the hours left beside it.
 - [Lesson note written from ticked skills](https://mj1618.github.io/handfeel-ux-atlas/index/types/tutor-lesson-records/note-from-ticked-skills.md): Press what you worked on and how it went. The email to the family writes itself beside it.
-- [Meeting notes and action items](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md): Know what was decided and who does what by when, without listening to the meeting again.
+- [Meeting notes and action items](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md): Prepare a meeting, and know what was decided and who does what by when without listening to it again.
 - [Medical notes and discharge letters](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.md): Write down what was found and done, sign it, and pass it on.

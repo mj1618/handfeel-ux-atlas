@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private session that leaves no history</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); min-height: 100dvh; } h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; }
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px 12px; min-height: 64px; padding: 8px clamp(16px, 4vw, 40px); background: var(--surface); border-bottom: 1px solid var(--line); } .top b { font-size: var(--fs-16); display: flex; align-items: center; gap: 10px; min-width: 0; } .top .gap { flex: 1; }
+/* The session has to look different at any moment: an inverted bar and a frame around the window. */
+.is-private .top { background: var(--strong); color: var(--on-strong); border-color: var(--strong); } .is-private::after { content: ""; position: fixed; inset: 0; border: 6px solid var(--strong); pointer-events: none; z-index: 6; }
+.is-private .top .bare { color: inherit; background: none; border-color: color-mix(in oklab, var(--on-strong) 45%, transparent); } .is-private .top .bare:hover, .is-private .top .bare[aria-expanded="true"] { background: color-mix(in oklab, var(--on-strong) 16%, transparent); }
+.is-private .top :focus-visible { outline-color: var(--on-strong); }
+.pg { max-width: 1000px; margin: 0 auto; padding: 32px clamp(20px, 4vw, 40px) 64px; display: grid; gap: 28px; } .pg > * { min-width: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; } .lead { color: var(--text-muted); margin-top: 4px; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } .three h2 { display: flex; gap: 8px; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--line-press); } .three h2 .ui-icon { color: var(--text-muted); } .three li { padding: 10px 0; border-bottom: 1px solid var(--line); } .three small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.goods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin-top: 8px; } .goods li { display: flex; align-items: center; gap: 12px; justify-content: space-between; min-height: 64px; padding: 10px 0; border-bottom: 1px solid var(--line); } .goods.is-list { grid-template-columns: minmax(0, 1fr); } .goods button.ui-link { text-align: left; } .goods span { min-width: 0; } .goods small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.log { max-width: 340px; } .log ul { max-height: 220px; overflow: auto; } .log li { display: flex; gap: 10px; padding: 6px 0; } .log .ui-icon { flex: none; color: var(--text-muted); margin-top: 2px; }
+.buy { display: grid; gap: 16px; justify-items: start; } .buy .price { font-size: var(--fs-20); font-weight: var(--fw-strong); }
+@media (max-width: 760px) { .three, .goods { grid-template-columns: minmax(0, 1fr); } .three { gap: 24px; } .pg { padding-top: 24px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } .top { flex-wrap: wrap; } .is-private .top .gap { display: none; } .is-private .top b { flex: 1 0 100%; padding-top: 4px; } .is-private .top .end { flex: 1; } .is-private .top .bare { flex: 1; } }
+</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+<main class="pg" id="pg"></main>
+<div class="ui-menu" id="me" popover><button class="ui-menu__item"><i data-ui-icon="box"></i><span>My orders</span></button><button class="ui-menu__item"><i data-ui-icon="history"></i><span>Your activity</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" id="start"><i data-ui-icon="eye-off"></i><span>Start a private session</span></button></div>
+<div class="ui-popover log" id="log" popover><h2>Forgotten when you end it</h2><ul id="log-l"></ul></div>
+<dialog class="ui-dialog" id="left" aria-labelledby="left-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="left-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close autofocus aria-label="Keep the session open"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p id="left-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close="forget">Forget and end</button><button class="ui-btn" data-ui-close="move">Move to my basket and end</button></div></dialog>
+<script>
+{
+  const $ = (id) => document.getElementById(id), I = ui.icon, esc = ui.escape, n = (c, a, b = a + 's') => `${c} ${c === 1 ? a : b}`;
+  const P = [['Magnesium Glycinate, 120 tablets', 24.95, 'sleep muscles vitamins'], ['Sleep aid tablets with valerian, 60 tablets', 18.5, 'sleep'], ['Silk sleep mask', 21, 'sleep'], ['Pregnancy test, 2 tests', 12.95, 'pregnancy test'], ['Stop smoking patches, step 1, 28 patches', 39.95, 'smoking nicotine'], ['Hair loss lotion for men, 60 ml', 34.5, 'hair'], ['Cold sore cream, 2 g', 11.95, 'skin lip'], ['Vitamin D 1000 IU, 200 capsules', 16.95, 'vitamins'], ['Digital ear thermometer', 59, 'fever baby']].map(([t, p, w], i) => ({ i, t, p, w }));
+  const LATELY = [7, 8, 0]; // the ordinary history: a private session never adds to it
+  let priv, log, bag, mine, view, q, item, note;
+  const say = () => { const s = log.filter((x) => x.k === 'search').length, v = log.length - s; return [s && n(s, 'search', 'searches'), v && n(v, 'viewed product')].filter(Boolean).join(' and '); };
+  function top() {
+    document.body.classList.toggle('is-private', priv); const c = priv ? bag.length : mine;
+    $('top').innerHTML = priv ? `<b>${I('eye-off')}Private session</b><span class="gap"></span><button class="ui-btn bare" data-ui-popover="log">${log.length ? n(log.length, 'thing') + ' to forget' : 'Nothing to forget yet'}${I('chevron-down', 'sm')}</button><span class="ui-small" ${c ? '' : 'hidden'}>Basket ${c}</span><button class="ui-btn end" id="end">End session</button>`
+      : `<b><span class="ui-avatar ui-avatar--square ui-avatar--sm ui-avatar--mark">N</span><span class="ui-truncate">Northfield Pharmacy</span></b><span class="gap"></span><span class="ui-small">Basket ${c}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="who" data-ui-menu="me" data-ui-align="end" aria-label="My account, Emily Carter"><span class="ui-avatar ui-avatar--2">EC</span></button>`;
+    $('log-l').innerHTML = log.length ? log.map((x) => `<li>${I(x.k === 'search' ? 'search' : 'eye', 'sm')}<span>${x.k === 'search' ? `Searched for “${esc(x.t)}”` : esc(x.t)}</span></li>`).join('') : '<li class="ui-muted">Nothing yet. What you search for and look at is listed here.</li>';
+  }
+  const search = () => `<form role="search" id="find"><div class="ui-control ui-control--xl">${I('search')}<input class="ui-input" type="search" id="q" value="${esc(q)}" placeholder="Search the pharmacy" aria-label="Search the pharmacy" enterkeyhint="search"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear">${I('x', 'sm')}</button></div></form>`;
+  const goods = (l, list) => `<ul class="goods${list ? ' is-list' : ''}">${l.map((p) => `<li><button class="ui-link" data-p="${p.i}">${esc(p.t)}</button><span class="ui-num">${ui.money(p.p)}</span></li>`).join('')}</ul>`;
+  const three = () => `<div class="three">${[['trash', 'Forgotten when you end it', [['What you search for'], ['Products you look at'], ['Your private basket', 'You can move it to your own first.']]], ['archive', 'Kept', [['Orders you place', 'With your name, as always.'], ['Files you download', 'They stay on this device.']]], ['eye', 'Still seen by others', [['Your work, school or internet provider', 'They can see that you visit this shop.'], ['Northfield', 'Counts visits, without your name.'], ['Anyone who can see your screen']]]].map(([i, h, l]) => `<section><h2>${I(i)}${h}</h2><ul>${l.map(([a, b]) => `<li>${a}${b ? `<small>${b}</small>` : ''}</li>`).join('')}</ul></section>`).join('')}</div>`;
+  function draw(focus) {
+    top(); const pg = $('pg'), back = `<p><button class="ui-btn ui-btn--sm" id="back">${I('arrow-left', 'sm')}Back</button></p>`;
+    if (view === 'item') { const p = P[item], has = bag.includes(item); pg.innerHTML = `${back}<div class="buy"><h1 id="h" tabindex="-1">${esc(p.t)}</h1><p class="price ui-num">${ui.money(p.p)}</p><button class="ui-btn ui-btn--primary ui-btn--lg" id="add">${priv ? (has ? 'Add one more' : 'Add to the private basket') : 'Add to basket'}</button><p class="ui-muted ui-small">${priv ? 'An order is kept with your name, even from a private session.' : 'In stock. Sent today if you order before 2 pm.'}</p></div>`; }
+    else if (view === 'found') { const l = P.filter((p) => ui.matches(p.t + ' ' + p.w, q)); pg.innerHTML = `${search()}<section><h1 id="h" tabindex="-1">${l.length ? `${n(l.length, 'product')} for “${esc(q)}”` : `Nothing for “${esc(q)}”`}</h1>${l.length ? goods(l, 1) : '<p class="lead">Try “sleep”, “test” or “vitamins”.</p>'}</section>`; }
+    else pg.innerHTML = priv ? `<div><h1 id="h" tabindex="-1">You are in a private session</h1><p class="lead">Look around as usual. When you end it, this shop forgets what you did here.</p></div>${search()}${three()}`
+      : `${note ? `<div class="ui-alert">${I('eye-off')}<div class="ui-alert__body"><p class="ui-alert__title">${note[0]}</p><p>${note[1]}</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dismiss aria-label="Close">${I('x')}</button></div>` : ''}<div><h1 id="h" tabindex="-1">Hello Emily</h1><p class="lead">What can we get for you?</p></div>${search()}<section><h2>Looked at lately</h2>${goods(LATELY.map((i) => P[i]))}</section><p><button class="ui-btn" id="start2">${I('eye-off')}Start a private session</button></p>`;
+    if (focus) $('h').focus({ preventScroll: true });
+  }
+  const note1 = (k, t) => { if (priv && !log.some((x) => x.k === k && x.t === t)) log.unshift({ k, t }); };
+  const start = () => { ui.hide($('me')); priv = true; log = []; bag = []; view = 'home'; q = ''; note = null; scrollTo(0, 0); draw(1); ui.say('Private session started'); };
+  const end = (why) => { const f = say(), b = why === 'move' ? n(bag.length, 'product') + ' moved to your basket. ' : ''; if (why === 'move') mine += bag.length; note = why === 'idle' ? ['Your private session ended by itself at 1:40 pm', `Nothing was pressed for 30 minutes. ${f} forgotten.`] : ['Private session ended', `${b}${f ? `${f} forgotten.` : 'There was nothing to forget.'} From now on your activity is recorded again.`]; priv = false; log = []; bag = []; view = 'home'; q = ''; scrollTo(0, 0); draw(1); ui.settle($('pg')); ui.say(note.join('. ')); };
+  const ask = () => { if (!bag.length) return end(); $('left-t').textContent = `Your private basket has ${n(bag.length, 'product')}`; $('left-p').textContent = `${bag.length === 1 ? P[bag[0]].t + ' is' : 'They are'} forgotten with the session, unless you move ${bag.length === 1 ? 'it' : 'them'}. A product you move can be seen in your basket.`; ui.open('left', $('end')); };
+  $('left').addEventListener('close', () => { const v = $('left').returnValue; if (v === 'move' || v === 'forget') end(v); });
+  document.addEventListener('submit', (e) => { e.preventDefault(); q = $('q').value.trim(); if (!q) return; note1('search', q); note = null; view = 'found'; draw(1); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'start' || b.id === 'start2') return start(); if (b.id === 'end') return ask();
+    if (b.dataset.p) { item = +b.dataset.p; note1('view', P[item].t); view = 'item'; scrollTo(0, 0); return draw(1); }
+    if (b.id === 'back') { view = q ? 'found' : 'home'; return draw(1); }
+    if (b.id === 'add') { if (priv) bag.push(item); else mine++; top(); b.textContent = priv ? 'Add one more' : 'Add to basket'; ui.toast(priv ? 'In your private basket' : 'In your basket'); }
+  });
+  document.addEventListener('ui:state', () => { const s = ui.state; ui.toast.clear(); if ($('left').open) ui.close('left'); priv = true; log = []; bag = []; mine = 1; view = 'home'; q = ''; note = null;
+    const used = () => { log = [{ k: 'view', t: P[1].t }, { k: 'search', t: 'sleep' }, { k: 'search', t: 'stop smoking' }]; };
+    if (s === 'ordinary') priv = false; if (s === 'looking-around') { used(); q = 'sleep'; view = 'found'; } if (s === 'ended') { used(); return end(); } if (s === 'ended-by-itself') { used(); return end('idle'); }
+    if (s === 'basket-not-empty') { used(); bag = [1]; item = 1; view = 'item'; draw(); const f = () => setTimeout(ask, 60); document.readyState === 'complete' ? f() : addEventListener('load', f, { once: true }); return; }
+    draw(); });
+}
+</script>
+</body>
+</html>

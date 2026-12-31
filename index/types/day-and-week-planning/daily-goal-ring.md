@@ -3,7 +3,7 @@
 
 A ring fills up to today’s goal. Change the goal for today, every day or each weekday.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One thing a person wants to do a little of every day: focus time, reading, learning, moving.

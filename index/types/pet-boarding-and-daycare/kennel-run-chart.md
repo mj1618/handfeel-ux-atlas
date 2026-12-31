@@ -82,4 +82,4 @@ One night at a time with arrows, one line per run: who is in it until when, or F
 
 - [Kennel map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-boarding-and-daycare/kennel-map.md): The building as it is: who is in which run now, what is free, and who must not stand together.
 - [Room and resource timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/stays-across-weeks.md) in Team and resource planners: Rooms or vehicles as rows and days across. Each booking is a bar from the day it starts to the day it ends.
-- [Hotel room types, rates and channels](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms.md): Set up the rooms of a hotel, their prices and conditions, and sell the same rooms on every booking site.
+- [Hotel room types, rates and channels](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms.md): Set up the rooms of a hotel, their prices and conditions, keep prices in line, and sell the same rooms on every site.

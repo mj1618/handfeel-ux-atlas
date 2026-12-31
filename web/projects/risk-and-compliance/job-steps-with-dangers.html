@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job hazard analysis, step by step</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; } [tabindex="-1"]:focus-visible { outline: 0; }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; } .pg p, .ui-dialog p, .ui-popover p { margin: 0; text-wrap: pretty; } .pg ul, .pg ol, .ui-dialog ul { margin: 0; padding: 0; list-style: none; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); } .head > div:first-child { flex: 1 1 260px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; } .head p { color: var(--text-muted); }
+.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; } .is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; padding-top: 6px; } .ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+/* this option */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; } .steps > li { padding: 16px 0 6px; border-top: 1px solid var(--line-press); } .sh { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 12px; align-items: center; } .sh .n { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--strong); color: var(--on-strong); font-weight: var(--fw-strong); } .sh h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+.dg { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) 184px; gap: 8px 24px; margin-left: 44px; padding: 12px 0; } .dg + .dg { border-top: 1px solid var(--line); } .dg .do li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px; } .dg .do li + li { margin-top: 4px; } .dg .do span:first-child { color: var(--text-muted); font-size: var(--fs-13); }
+.name { border: 0; background: none; padding: 0; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; cursor: pointer; border-radius: 3px; min-height: 24px; } .name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lv { display: grid; grid-template-columns: 1fr 16px 1fr; gap: 6px; align-items: center; align-self: start; } .lv > span { padding: 4px; border-radius: var(--r-sm); background: var(--surface-2); text-align: center; font-weight: var(--fw-medium); } .lv > .l3 { background: color-mix(in oklab, var(--bad) 20%, var(--surface)); } .lv > .l2 { background: color-mix(in oklab, var(--warn) 15%, var(--surface)); }
+.colh { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) 184px; gap: 24px; margin-left: 44px; padding-bottom: 8px; } .colh span:last-child { display: grid; grid-template-columns: 1fr 16px 1fr; gap: 6px; text-align: center; } .colh i { font-style: normal; }
+.crew { border-top: 1px solid var(--line-press); } .crew li { display: flex; align-items: center; gap: 12px; min-height: 60px; border-bottom: 1px solid var(--line); padding: 8px 0; } .crew .ui-two { flex: 1; } .ctl li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 40px; border-bottom: 1px solid var(--line); } .newc { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; gap: 8px; margin-top: 12px; } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 1040px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+@media (max-width: 700px) { .dg { grid-template-columns: minmax(0, 1fr); margin-left: 0; } .lv { max-width: 220px; } .colh { display: none; } .newc { grid-template-columns: minmax(0, 1fr) auto; } .newc .ui-select { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg">
+  <header class="head"><div><p class="fine">Job hazard analysis. Ramp 2, Tuesday 29 December, 8:30 am</p><h1>Weld the rail at the loading ramp</h1><p id="s" role="status"></p></div></header>
+  <div class="two">
+    <section aria-label="Steps of the job"><div class="colh fine" aria-hidden="true"><span>What can happen</span><span>What we do against it</span><span><i>Before</i><i></i><i>After</i></span></div><ol class="steps" id="steps"></ol><button class="ui-btn" id="ns" style="margin-top:16px"><i data-ui-icon="plus"></i>Add a step</button></section>
+    <section aria-labelledby="ch"><h2 class="h" id="ch" style="margin-bottom:8px">Read and understood</h2><ul class="crew" id="crew"></ul><p class="fine" id="cn" style="margin-top:8px"></p></section>
+  </div>
+  <p class="fine">Example data, not safety advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ed" data-ui-strict aria-labelledby="et"><form id="ef" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="et"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="eb"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="es"></button></div></form></dialog>
+<script>
+{
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = ui.date, TODAY = D.iso(D.today()), at = (s) => D.fromIso(s);
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, gap = (a, b) => Math.round((at(b) - at(a)) / 864e5), plus = (s, n) => D.iso(D.addDays(at(s), n));
+const day = (s) => `${at(s).getDate()} ${D.MONTHS[at(s).getMonth()].slice(0, 3)}`, wday = (s) => `${D.DAYS[at(s).getDay()].slice(0, 3)} ${day(s)}`, long = (s) => `${D.DAYS[at(s).getDay()]} ${at(s).getDate()} ${D.MONTHS[at(s).getMonth()]}`;
+// draw again and keep the focus on the same control
+const put = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.dataset.k; el.innerHTML = html; if (k) $(`[data-k="${CSS.escape(k)}"]`, el)?.focus({ preventScroll: true }); };
+
+const L = ['', 'Low', 'Medium', 'High'], KIND = ['Remove it', 'Keep apart', 'Rule', 'Wear'];
+/* d: danger, b: before, c: controls [kind, text], a: after */
+const J = [
+  { t: 'Close the ramp and clear the floor', d: [{ t: 'A van drives onto the ramp', b: 3, c: [[1, 'Gate locked, key with Jonah'], [2, 'Drivers told the evening before']], a: 1 }] },
+  { t: 'Bring gas bottles and welder', d: [{ t: 'A bottle falls on a foot', b: 2, c: [[1, 'Bottles stay chained to the trolley'], [3, 'Safety shoes']], a: 1 }, { t: 'Back hurt from lifting', b: 2, c: [[0, 'Lift truck carries the welder']], a: 1 }] },
+  { t: 'Cut out the bent piece', d: [{ t: 'Sparks set cardboard on fire', b: 3, c: [[0, 'No cardboard within 10 metres'], [2, 'Rosa watches, extinguisher in hand']], a: 1 }, { t: 'The loose piece drops', b: 3, c: [[1, 'Held by a clamp before the last cut'], [3, 'Gloves and helmet']], a: 2 }] },
+  { t: 'Weld in the new rail', d: [{ t: 'The light hurts the eyes of others', b: 2, c: [[1, 'Welding screens on both sides'], [3, 'Welding mask']], a: 1 }, { t: 'Smoke in the lungs', b: 3, c: [[1, 'Fan blows it out through the gate'], [3, 'Mask with filter']], a: 1 }] },
+  { t: 'Watch for fire, then open the ramp', d: [{ t: 'Something glows and burns later', b: 3, c: [[2, 'Rosa stays 30 minutes and looks twice']], a: 1 }] }];
+const C = [['Jonah Weiss', 'JW', 2, 'Welds', '7:52 am'], ['Tom Weston', 'TW', 1, 'Weston Metalwork, welds', '7:55 am'], ['Rosa Lindqvist', 'RL', 3, 'Watches for fire', ''], ['Malik Osei', 'MO', 4, 'Drives the lift truck', '']];
+let chg = ''; const newer = new Set(); if (state === 'still-high') { J[2].d[1].c = [[3, 'Gloves and helmet']]; J[2].d[1].a = 3; C.forEach((c) => { c[4] = ''; }); } if (state === 'changed-after-signing') { chg = 'Step 3 changed at 8:04 am.'; newer.add(3); J[2].d[1].c.unshift([0, 'Two short cuts, so that the piece is light']); C.forEach((c) => { c[5] = c[4]; c[4] = ''; }); } if (state === 'all-signed') { C[2][4] = '8:01 am'; C[3][4] = '8:06 am'; }
+const all = () => J.flatMap((j, s) => j.d.map((d, i) => ({ d, s, i }))), high = () => all().filter((x) => x.d.a === 3 || !x.d.c.length), none = () => J.filter((j) => !j.d.length);
+const lv = (d) => `<div class="lv"><span class="l${d.b}"><span class="ui-sr">Before: </span>${L[d.b]}</span>${icon('arrow-right', 'sm')}<span class="l${d.a}"><span class="ui-sr">After: </span>${L[d.a]}</span></div>`;
+function draw() {
+  const H = high(), N = none(), left = C.filter((c) => !c[4]).length, stop = H.length || N.length;
+  $('#s').innerHTML = H.length ? `<b class="is-bad">Do not start: step ${H[0].s + 1} is still high.</b> ${H[0].d.t}.` : N.length ? `<b class="is-bad">Do not start:</b> step ${J.indexOf(N[0]) + 1} has no dangers written down.` : left ? `<b style="color:var(--text)">Not yet: ${left} of ${C.length} still have to read and sign.</b> ${chg}` : '<b style="color:var(--good)">The job can start.</b> All four have read it.';
+  put($('#steps'), J.map((j, s) => `<li><div class="sh"><span class="n" aria-hidden="true">${s + 1}</span><h2><span class="ui-sr">Step ${s + 1}: </span>${h(j.t)}</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" data-k="n${s}" data-s="${s}" aria-label="Add a danger to step ${s + 1}">${icon('plus', 'sm')}Danger</button></div>${j.d.map((d, i) => `<div class="dg"><div><button class="name" data-k="d${s}-${i}" data-s="${s}" data-i="${i}">${h(d.t)}</button></div><ul class="do">${d.c.length ? [...d.c].sort((a, b) => a[0] - b[0]).map(([k, t]) => `<li><span>${KIND[k]}</span><span>${h(t)}</span></li>`).join('') : '<li style="display:block" class="is-bad">Nothing yet</li>'}</ul>${lv(d)}</div>`).join('')}</li>`).join(''));
+  put($('#crew'), C.map((c, i) => `<li><span class="ui-avatar ui-avatar--${c[2]}" aria-hidden="true">${c[1]}</span><span class="ui-two ui-two--wrap"><span>${c[0]}</span><small>${c[4] ? `Signed ${c[4]}` : c[5] ? `Signed ${c[5]}, before the change` : c[3]}</small></span>${c[4] ? `<span style="color:var(--good)">${icon('check-circle')}</span>` : `<button class="ui-btn ui-btn--sm" data-k="c${i}" data-c="${i}"${stop ? ' disabled' : ''} aria-label="Sign as ${c[0]}">Sign</button>`}</li>`).join(''));
+  $('#cn').textContent = stop ? 'Nobody can sign while a danger is open.' : left ? 'If a step changes, everybody reads and signs again.' : 'Next, on the spot: the permit to work.';
+}
+let w; const lsel = (id, l, v) => `<div class="ui-field"><label class="ui-label" for="${id}">${l}</label><span class="ui-select"><select id="${id}">${[1, 2, 3].map((n) => `<option value="${n}"${n === v ? ' selected' : ''}>${L[n]}</option>`).join('')}</select></span></div>`;
+const ctl = () => put($('#cl'), w.c.map(([k, t], i) => `<li><span><span class="fine">${KIND[k]}</span><br>${h(t)}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-rm="${i}" aria-label="Remove ${h(t)}">${icon('x', 'sm')}</button></li>`).join('') || '<li class="ui-muted">Nothing yet</li>');
+function edit(s, i) { const d = i === undefined ? null : J[s].d[i]; w = { s, i, c: d ? d.c.map((c) => [...c]) : [] }; $('#et').textContent = `Step ${s + 1}: ${J[s].t}`; $('#es').textContent = d ? 'Save danger' : 'Add danger';
+  $('#eb').innerHTML = `<div class="ui-field"><label class="ui-label" for="dt">What can happen?</label><input class="ui-input" id="dt" value="${h(d?.t || '')}" autocomplete="off"></div>${lsel('lb', 'Risk if we do nothing', d?.b || 3)}<div><span class="ui-label">What we do against it</span><ul class="ctl" id="cl"></ul><div class="newc"><span class="ui-select"><select id="nk" aria-label="Kind">${KIND.map((k, i) => `<option value="${i}">${k}</option>`).join('')}</select></span><input class="ui-input" id="nt" aria-label="What we do" autocomplete="off"><button class="ui-btn ui-btn--lg" type="button" id="na">Add</button></div><p class="ui-help" style="margin-top:6px">Try them in this order. What people wear comes last.</p></div>${lsel('la', 'Risk with all this', d?.a || 3)}`; ctl(); ui.open('ed'); $('#dt').focus(); }
+const addc = () => { const t = $('#nt').value.trim(); if (!t) return; w.c.push([+$('#nk').value, t]); $('#nt').value = ''; ctl(); $('#nt').focus(); };
+$('#eb').onclick = (e) => { if (e.target.id === 'na') addc(); const b = e.target.closest('[data-rm]'); if (b) { w.c.splice(+b.dataset.rm, 1); ctl(); $('#nt').focus(); } };
+const redo = (s) => { if (C.some((c) => c[4])) newer.clear(); if (C.some((c) => c[4] || c[5])) { newer.add(s + 1); const n = [...newer].sort((a, b) => a - b); chg = `${n.length > 1 ? `Steps ${n.slice(0, -1).join(', ')} and ${n.at(-1)}` : `Step ${n[0]}`} changed, so everybody reads it again.`; } C.forEach((c) => { if (c[4]) { c[5] = c[4]; c[4] = ''; } }); };
+$('#ef').onsubmit = (e) => { e.preventDefault(); if (document.activeElement.id === 'nt' && $('#nt').value.trim()) return addc(); addcQuiet(); const st = w.st, t = $('#dt').value.trim(); if (!t) { $('#dt').setAttribute('aria-invalid', 'true'); $('#dt').focus(); return; } if (st) { J.push({ t, d: [] }); redo(J.length - 1); ui.close('ed'); draw(); $(`[data-k="n${J.length - 1}"]`).focus(); return; }
+  const d = { t, b: +$('#lb').value, a: +$('#la').value, c: w.c }, l = J[w.s].d; if (w.i === undefined) l.push(d); else l[w.i] = d; redo(w.s); ui.close('ed'); draw(); $(`[data-k="d${w.s}-${w.i ?? l.length - 1}"]`).focus({ preventScroll: true }); };
+function addcQuiet() { const n = $('#nt'); if (n?.value.trim()) w.c.push([+$('#nk').value, n.value.trim()]); }
+$('#steps').onclick = (e) => { const b = e.target.closest('[data-s]'); if (b) edit(+b.dataset.s, b.dataset.i === undefined ? undefined : +b.dataset.i); };
+$('#ns').onclick = () => { w = { st: 1, c: [] }; $('#et').textContent = 'Add a step'; $('#es').textContent = 'Add step'; $('#eb').innerHTML = '<div class="ui-field"><label class="ui-label" for="dt">What is done?</label><input class="ui-input" id="dt" placeholder="One action, such as: sweep the ramp" autocomplete="off"></div>'; ui.open('ed'); $('#dt').focus(); };
+$('#crew').onclick = (e) => { const b = e.target.closest('[data-c]'); if (!b) return; const c = C[b.dataset.c]; c[4] = '8:12 am'; draw(); ($('#crew [data-c]') || $('#ns')).focus({ preventScroll: true }); ui.toast(`${c[0]} has signed`, { action: 'Undo', onAction() { c[4] = ''; draw(); } }); };
+draw(); if (state === 'danger-open') addEventListener('load', () => edit(2, 1));
+}
+</script>
+</body>
+</html>

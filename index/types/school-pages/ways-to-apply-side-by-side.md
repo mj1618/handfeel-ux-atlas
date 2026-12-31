@@ -3,7 +3,7 @@
 
 Online, by phone or in person next to each other, each with the time it takes.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The how to apply page of a school, office, bank or insurer

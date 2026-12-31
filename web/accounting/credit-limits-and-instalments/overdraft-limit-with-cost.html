@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overdraft limit with its cost</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, fieldset { margin: 0; } p { text-wrap: pretty; } [hidden] { display: none !important; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 600px; margin-inline: auto; }
+.big { display: flex; align-items: center; } .big .ui-control { height: 68px; width: 210px; max-width: 100%; } .big .ui-control :is(.ui-control__affix, .ui-input) { font-size: 40px; font-weight: var(--fw-strong); color: var(--text); letter-spacing: -.02em; } .big #a { height: 64px; padding-left: 0; font-size: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ends { display: flex; justify-content: space-between; margin-top: var(--sp-1); }
+.cost { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); }
+.cost__top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; } .cost__top b { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; } .cost__top span { font-size: var(--fs-16); line-height: 24px; }
+.have { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--surface-2); gap: 2px; } .have i { background: var(--text-muted); } .have b { background: var(--accent); } .key { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; margin-top: var(--sp-2); font-variant-numeric: tabular-nums; }
+.act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+.warn { border-top: 1px solid var(--line-press); padding-top: var(--sp-5); display: grid; gap: var(--sp-4); } .warn .ui-choice { align-items: start; } .off { border-top: 1px solid var(--line); padding-top: var(--sp-5); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3); } .off p { flex: 1 1 260px; }
+.under { max-width: 160px; margin-top: -4px; }
+.ui-dl--rows > div { display: flex; justify-content: space-between; gap: 16px; } .ui-dl--rows dd { text-align: right; white-space: nowrap; }
+@media (max-width: 640px) { .act .ui-btn { flex: 1 1 100%; } .off .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <div class="ui-stack ui-stack--lg" id="on">
+    <header><h1 class="ui-title" id="h" tabindex="-1">Overdraft limit</h1><p class="ui-muted" id="lead"></p></header>
+    <div id="neg" hidden></div>
+    <form class="ui-stack ui-stack--lg" id="f" novalidate>
+      <div><div class="ui-field big"><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input" id="a" inputmode="numeric" autocomplete="off" aria-label="Overdraft limit in dollars" aria-describedby="a-e"></div></div><p class="ui-error" id="a-e" hidden style="margin-top:8px"></p>
+        <div style="margin-top:16px"><input class="ui-range" type="range" id="r" min="50" max="1500" step="50" aria-label="Overdraft limit"><div class="ends ui-small ui-muted"><span>$50</span><span>$1,500, the most for you</span></div></div></div>
+      <section class="cost" aria-label="What it costs"><div class="cost__top" aria-live="polite"><b id="c7"></b><span id="c7t"></span></div><p class="ui-num ui-muted" id="cx"></p>
+        <p class="ui-small">10 cents a day for each $100 you are below zero, 36.5% a year. Nothing for the first $25, and nothing while you do not use it.</p></section>
+      <div class="act" id="act"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button><button class="ui-btn ui-btn--lg" type="button" id="undo"></button></div>
+    </form>
+    <section aria-labelledby="hh"><h2 id="hh"></h2><div class="have" aria-hidden="true" style="margin-top:12px"><i id="mine"></i><b id="lent"></b></div><div class="key ui-small"><span id="k1"></span><span id="k2"></span></div></section>
+    <section class="warn" aria-labelledby="wh"><h2 id="wh">Warn me</h2>
+      <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="w1" checked><span class="ui-choice__text"><span>Before a payment takes me below zero</span><span class="ui-small ui-muted">You see what it costs and decide</span></span></label>
+      <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="w2" checked><span class="ui-choice__text"><span>When little is left</span><span class="ui-small ui-muted">A message as soon as the balance is under this sum</span></span></label>
+      <div class="ui-control under" id="lowbox"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="low" inputmode="numeric" value="50" autocomplete="off" aria-label="Warn me when less than this is left"></div>
+      <div><button class="ui-btn ui-btn--sm" type="button" id="try">See the warning</button></div></section>
+    <section class="off"><p><b>Turn the overdraft off</b><br><span class="ui-muted ui-small" id="offt"></span></p><button class="ui-btn" type="button" id="off">Turn off</button></section>
+  </div>
+  <section class="ui-stack ui-stack--lg" id="no" hidden><header><h1 class="ui-title" tabindex="-1">Your overdraft is off</h1><p class="ui-muted">Payments that would take you below zero are refused, without a fee. You can spend <b class="ui-num" style="color:var(--text)">$184.20</b>.</p></header><div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="back">Turn on again</button></div></section>
+  <p class="ui-small ui-muted">Example data, not financial advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="pay" aria-labelledby="pay-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pay-t"></h2></div><div class="ui-dialog__body ui-stack"><p id="pay-p"></p><dl class="ui-dl ui-dl--rows"><div><dt>Payment to Paperbark Furniture</dt><dd class="ui-num" id="p1"></dd></div><div><dt>Balance afterwards</dt><dd class="ui-num" id="p2"></dd></div><div><dt>Cost until pay day, Thu 31 Dec</dt><dd class="ui-num" id="p3"></dd></div></dl></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close autofocus id="notnow">Do not pay</button><button class="ui-btn ui-btn--primary" type="button" data-ui-close="pay" id="anyway">Pay anyway</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="sure" aria-labelledby="sure-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-t">Turn the overdraft off?</h2></div><div class="ui-dialog__body"><p>From now on a payment that is more than your balance is refused. These may be affected:</p><dl class="ui-dl ui-dl--rows"><div><dt>Rent, Fri 1 January</dt><dd class="ui-num">$480.00</dd></div></dl></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" type="button" data-ui-close="off">Turn off</button></div></dialog>
+<script>
+const $ = (s) => document.querySelector(s), m = (n) => ui.money(n), m0 = (n) => m(n).replace(/\.00$/, '');
+/* invented price: 0.1% a day of what is below zero; the first $25 cost nothing */
+const cost = (sum, days) => sum <= 25 ? 0 : Math.round(sum * .001 * days * 100) / 100, MIN = 50, MAX = 1500;
+let bal, now, limit;
+const good = () => limit >= MIN && limit <= MAX && limit >= -bal;
+function draw(from) {
+  const g = good(), v = g ? limit : now; if (from !== 'a') $('#a').value = limit ? m0(limit).slice(1) : ''; if (from !== 'r') $('#r').value = v; $('#r').setAttribute('aria-valuetext', `${m0(v)}, ${m(cost(v, 7))} for 7 days`);
+  $('#lead').innerHTML = `How far your account ending 4471 may go below zero. Now <b class="ui-num" style="color:var(--text)">${m0(now)}</b>.`;
+  $('#c7').textContent = m(cost(v, 7)); $('#c7t').textContent = `for 7 days, if you use all ${m0(v)}`; $('#cx').textContent = `1 day ${m(cost(v, 1))}, 30 days ${m(cost(v, 30))}`;
+  const ch = limit !== now; $('#act').hidden = !ch; $('#go').textContent = `${v > now ? 'Raise' : 'Lower'} it to ${m0(v)}`; $('#undo').textContent = `Keep ${m0(now)}`;
+  const own = Math.max(0, bal), left = v + Math.min(0, bal); $('#hh').textContent = `You ${ch && g ? 'could' : 'can'} spend ${m(own + left)}`; $('#mine').style.width = `${own / (own + left) * 100}%`; $('#mine').hidden = !own; $('#lent').style.width = `${left / (own + left) * 100}%`; $('#k1').textContent = own ? `${m(own)} is yours` : 'None of it is yours'; $('#k2').textContent = `${m(left)} is borrowed`;
+  $('#neg').innerHTML = bal < 0 ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">You are ${m(-bal)} below zero</p><p>That costs ${m(cost(-bal, 1))} a day. Since Tuesday 22 December it has cost ${m(cost(-bal, 6))}. It is taken on 1 January.</p></div></div>` : '';
+  $('#neg').hidden = bal >= 0; $('#offt').textContent = bal < 0 ? `Possible once you are back above zero: ${m(-bal)} is missing` : 'Works at once. You can turn it on again here'; $('#off').disabled = bal < 0; $('#lowbox').hidden = !$('#w2').checked; $('#try').hidden = !$('#w1').checked;
+}
+const err = (t) => { $('#a-e').hidden = !t; $('#a-e').textContent = t || ''; t ? $('#a').setAttribute('aria-invalid', 'true') : $('#a').removeAttribute('aria-invalid'); return !t; };
+const test = () => err(good() ? '' : limit > MAX ? 'The most for you today is $1,500' : limit < -bal ? `You are ${m(-bal)} below zero. Choose at least that much` : 'The smallest limit is $50. To have none, turn it off below');
+const read = () => { const s = $('#a').value.replace(/[$,\s]/g, ''); return s && !isNaN(s) ? Math.round(+s) : 0; };
+$('#a').oninput = () => { limit = read(); err(''); draw('a'); }; $('#a').onchange = () => { if (limit) ui.write($('#a'), m0(limit).slice(1)); setTimeout(test, 250); };
+$('#r').oninput = (e) => { limit = +e.target.value; draw('r'); if (good()) err(''); else test(); };
+$('#undo').onclick = () => { limit = now; err(''); draw(); $('#r').focus(); };
+$('#f').onsubmit = (e) => { e.preventDefault(); if (limit === now) return; if (!test()) return $('#a').focus(); const was = now; now = limit; draw(); $('#h').focus(); ui.toast(`Your limit is ${m0(now)}`, { kind: 'good', action: 'Undo', onAction() { now = limit = was; draw(); } }); };
+$('#w1').onchange = $('#w2').onchange = () => draw();
+$('#low').onchange = (e) => { const n = Math.max(0, parseInt(e.target.value.replace(/\D/g, ''), 10) || 0); ui.write(e.target, String(n)); ui.toast(n ? `You get a message under ${m0(n)}` : 'You get a message at zero'); };
+function warn(by) { const pay = bal > 0 ? 250 : 40, after = bal - pay; $('#pay-t').textContent = `This takes you ${m(-after)} below zero`; $('#pay-p').textContent = `You have ${m(bal)}. The rest comes from your overdraft.`; $('#p1').textContent = m(pay); $('#p2').textContent = m(after); $('#p3').textContent = m(cost(-after, 3)); ui.open('pay', by); }
+$('#try').onclick = (e) => warn(e.currentTarget); $('#pay').addEventListener('close', () => { if ($('#pay').returnValue) ui.toast($('#pay').returnValue === 'pay' ? 'This was only an example. Nothing was paid' : ''); });
+$('#off').onclick = (e) => ui.open('sure', e.currentTarget);
+const show = (off, focus) => { $('#on').hidden = off; $('#no').hidden = !off; if (focus) { scrollTo(0, 0); $(off ? '#no h1' : '#h').focus(); } };
+$('#sure').addEventListener('close', () => { if ($('#sure').returnValue === 'off') show(true, true); }); $('#back').onclick = () => { limit = now; draw(); show(false, true); };
+document.addEventListener('ui:state', () => { const s = ui.state; bal = s === 'below-zero' ? -212.4 : 184.2; now = 500; limit = { changed: 800, 'too-low': 200 }[s] ?? 500; if (s === 'too-low') bal = -212.4; draw(); show(s === 'off'); if (s === 'too-low') test(); if (s === 'warning' || s === 'turn-off') addEventListener('load', () => s === 'warning' ? warn($('#try')) : ui.open('sure', $('#off')), { once: true }); });
+</script>
+</body>
+</html>

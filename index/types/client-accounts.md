@@ -4,7 +4,7 @@
 Look after many client or branch accounts from one place.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 40 of 100, which is how likely a normal product needs this. Also called: sub-accounts, agency account, agency dashboard, multi-account, reseller console, partner center, organisations, site list, manage sites, multisite, sites dashboard, tenant management, multi-company, organisation overview, managed accounts, practice dashboard, accountant client list, accounting practice management, deadline tracker, due dates by client, compliance calendar, workload board, bookkeeper client list.
+7 options, most useful first. Usefulness 40 of 100, which is how likely a normal product needs this. Also called: sub-accounts, agency account, agency dashboard, multi-account, reseller console, partner center, organisations, site list, manage sites, multisite, sites dashboard, tenant management, multi-company, organisation overview, managed accounts, practice dashboard, accountant client list, accounting practice management, deadline tracker, due dates by client, compliance calendar, workload board, bookkeeper client list, confirm your agent, client confirmation, relationship request, link request, authorise an agent, client authorisation, manager account link, confirm you work together, partner request.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If rules should be the same everywhere, with exceptions: **Settings inherited from the parent** (`inherited-settings`). Each value says where it comes from and how many accounts a change reaches.
 - If you pay one bill and pass it on: **One bill split by client** (`one-bill-split`). Each client’s share and what you keep are worked out to the cent.
 - If you do the same jobs for every client, and each has its date: **Deadline grid by client** (`deadline-grid`). One look shows what is late, what waits for the client, and which ones can go together.
+- If the account belongs to the client, and you may only work in it with their yes: **Confirm that we work together** (`both-sides-say-yes`). They read who asks and what for, say yes or no, and can end it later.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | New account from a template | A template | Each new client | Any | No, one new account | Good | Medium |
 | Settings inherited from the parent | A setting | Now and then | 10 to thousands | Yes, all that follow | Good, one account at a time | High: rules for exceptions |
 | Same problem, many clients | A problem, clients inside | Clearing a pile | 10 to thousands | Yes, those you tick | Very good | High: safe bulk actions |
+| Confirm that we work together | A client and their answer | Each new client | Any | No, one by one | Very good, by email | Medium: two sides, rights |
 | One bill split by client | A client’s share | Once a month | 3 to a hundred | Yes, all invoices | Good | Medium |
 
 ## Options
@@ -54,7 +56,12 @@ Set it once for all accounts. Each setting says where it comes from and who has 
 One block per problem with every client that has it, and one button that fixes them all. Best for: Teams with many accounts, where cards, domains or updates fail in several at once. Avoid when: You think client by client, or each problem needs its own judgement.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts/same-problem-together.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/previews/same-problem-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/previews/same-problem-together-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/same-problem-together.html)
 
-### 6. One bill split by client (`one-bill-split`)
+### 6. Confirm that we work together (`both-sides-say-yes`)
+
+You say that you work together and what you may do. The client says yes or no, and only then the link shows. Best for: Tax agents, ad agencies, estate agents, web studios and carers who work in accounts that belong to others. Avoid when: Accounts that you create and pay for yourself. There is nobody to ask.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts/both-sides-say-yes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/previews/both-sides-say-yes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/previews/both-sides-say-yes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/both-sides-say-yes.html)
+
+### 7. One bill split by client (`one-bill-split`)
 
 The one bill you pay, shared out: what each client costs you and what they pay. Best for: Agencies and head offices that pay for all accounts and pass the cost on. Avoid when: Each client pays the product directly.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts/one-bill-split.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/previews/one-bill-split.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/previews/one-bill-split-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/client-accounts/one-bill-split.html)
@@ -71,9 +78,12 @@ The one bill you pay, shared out: what each client costs you and what they pay. 
 - Copying customers and messages with a template. Copy pages and settings only.
 - Showing one client’s name in an email to another.
 - A grid of coloured squares. Write the date and what is missing, and colour only what is late.
+- Showing anything of a client’s account before they said yes.
+- Asking a client to say yes without naming what the other side may do.
+- Telling the agency why a client said no. Some do not know them at all.
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Closing the books](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md), [Handing work over to a colleague](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers.md), [Company structure and ownership charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-ownership-charts.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Apps and people with access](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Closing the books](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md), [Handing work over to a colleague](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers.md), [Company structure and ownership charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-ownership-charts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=client-accounts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts.json

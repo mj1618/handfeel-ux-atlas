@@ -3,7 +3,7 @@
 
 Choose your country and exam. Every course then shows the grade it asks for in your own scale.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Universities and colleges with applicants from many countries or school systems
@@ -83,3 +83,4 @@ Fields one below the other. Each course is a block with the grade at the right. 
 - [Online course site with search](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages/course-site-with-search.md): One large search field, subjects under it, then the courses that start soon.
 - [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, does it fit, how much, what if.
 - Alternative to [School finder and comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages/compare-schools-near-you.md): Write your address, see which schools you live inside the area of, and compare up to four.
+- Alternative to [Late places after results](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages/places-still-free-after-results.md): Type your score, see which courses still have places, and hold one until a set hour.

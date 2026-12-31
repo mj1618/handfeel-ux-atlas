@@ -3,7 +3,7 @@
   "name": "Bills, receipts and expense claims",
   "section": "accounting",
   "job": "Get bills and receipts into the books, checked, approved and paid, with little typing.",
-  "summary": "Read bills, claim receipts and allowances, chase missing ones, ask for trips, match orders, see and pay what you owe.",
+  "summary": "Read bills, claim receipts and allowances, chase missing ones, match orders, hold doubtful bills, and pay the rest.",
   "usefulness": 63,
   "aka": [
     "accounts payable",
@@ -69,7 +69,15 @@
     "perks",
     "employee benefits wallet",
     "flexible benefits",
-    "learning budget"
+    "learning budget",
+    "payment block",
+    "invoice hold",
+    "payment hold",
+    "bill on hold",
+    "stop payment to supplier",
+    "vendor hold",
+    "supplier hold",
+    "block vendor"
   ],
   "tags": [
     "bills",
@@ -149,6 +157,11 @@
       "if": "Each person has a yearly sum for sport, learning or travel to work",
       "use": "yearly-allowance-by-kind",
       "because": "It shows what is left in each, what counts, and the day the rest is lost."
+    },
+    {
+      "if": "A bill must not go out yet, because goods, price or bank account are in doubt",
+      "use": "hold-one-bill",
+      "because": "It keeps the bill out of every payment and names who has to clear it, and by when."
     }
   ],
   "compare": {
@@ -264,6 +277,14 @@
         "Using perks before they end",
         "Very good, cards then list",
         "Medium: rules, year end"
+      ],
+      "hold-one-bill": [
+        "Bookkeeper, and who clears it",
+        "A bill in doubt",
+        "A reason, maybe a sum",
+        "Keeping doubtful bills unpaid",
+        "Good, best for releasing",
+        "Medium: rights, partial payments"
       ]
     }
   },
@@ -281,7 +302,8 @@
     "One, two or three people to release, by amount",
     "Meals taken off as a share of the day or as fixed sums",
     "Reminders by text message, email or team chat",
-    "Allowance per year, per quarter or per month, and whether the rest moves on"
+    "Allowance per year, per quarter or per month, and whether the rest moves on",
+    "Tell the supplier by email that a bill is on hold, and why"
   ],
   "pitfalls": [
     "Showing read values as certain. Mark what is doubtful and say why.",
@@ -300,7 +322,8 @@
     "A payment file corrected on screen without a trace. Show approvers every line that differs from the file.",
     "An allowance as one sum without its days. Show each day, its rule and what a given meal took off.",
     "A reminder that only links to a sign-in. Let people answer it with the photo.",
-    "Telling people after the last day that the rest of their allowance is gone. Show the day and the sum while they can still use it."
+    "Telling people after the last day that the rest of their allowance is gone. Show the day and the sum while they can still use it.",
+    "A hold without a name and a day. Nobody clears it, and the bill gets late."
   ],
   "usedIn": [
     "accounting-screen",
@@ -557,6 +580,46 @@
       "url": "https://help.league.com/ca-en/a-guide-to-submitting-spending-account-claims",
       "publisher": "League",
       "howUsed": "Claim against one account with receipt and sum. A claim above what is left is paid back up to the rest.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Hold payment for bills and vendors",
+      "url": "https://support.ramp.com/hold-payment-for-bills-and-vendors",
+      "publisher": "Ramp",
+      "howUsed": "Hold one bill or a vendor with all current and future bills, and who may place and remove holds. Basis for hold-one-bill",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Place or release an AP supplier invoice on hold",
+      "url": "https://www.intacct.com/ia/docs/en_ZA/help_action/Accounts_Payable/Bills/place-a-bill-on-hold.htm",
+      "publisher": "Sage Intacct",
+      "howUsed": "Reasons for a hold (wrong amount, dispute, goods not received), and that it leaves the list of bills to pay",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "AP invoices: payment hold",
+      "url": "https://docs.restaurant365.com/docs/ap-invoices-payment-hold",
+      "publisher": "Restaurant365",
+      "howUsed": "A held invoice does not appear in the payment run",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Block vendors",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-how-block-vendors",
+      "publisher": "Microsoft",
+      "howUsed": "Blocking a whole supplier for payments",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Supplier",
+      "url": "https://docs.frappe.io/erpnext/user/manual/en/supplier",
+      "publisher": "Frappe",
+      "howUsed": "A supplier on hold with a kind of hold and a release date",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -2041,6 +2104,125 @@
       ],
       "height": 820,
       "width": "full"
+    },
+    {
+      "id": "hold-one-bill",
+      "name": "Hold a bill from payment",
+      "usefulness": 44,
+      "idea": "Stop one bill, a part of it or a whole supplier, with a reason, a person who clears it and a day.",
+      "bestFor": "Any team that pays bills in batches and now and then has one that must not go out yet.",
+      "avoidWhen": "One person enters and pays a handful of bills: leaving the tick away is enough.",
+      "tradeoffs": {
+        "gains": [
+          "A doubtful bill cannot slip into the next payment",
+          "Everybody sees why it waits, who clears it and since when",
+          "Only the wrong part waits, the rest is paid on time"
+        ],
+        "costs": [
+          "A hold nobody clears makes a bill late",
+          "Needs rights: who may hold and who may release"
+        ]
+      },
+      "seenIn": [
+        "Ramp",
+        "Sage Intacct",
+        "Restaurant365",
+        "Dynamics 365 Business Central",
+        "ERPNext"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Head: day of the next payment, how many bills go out, how much is held back, and one button: Pay 6 bills, $13,760.50",
+          "On hold, above the rest, with its sum: supplier and bill, reason and note, who clears it with the day and how long it is held, amount, one button",
+          "Goes out, with its sum: supplier and number, due day, amount, a Hold button in each row",
+          "Hold dialog: what to hold (this bill, a part, every bill of the supplier), reason, note, who clears it, by when"
+        ],
+        "flow": [
+          "Press Hold beside a bill. The dialog starts with the whole bill",
+          "Choose a part and type the sum, or choose the whole supplier",
+          "Choose a reason. With \"Goods missing\" a tick box appears: end the hold by itself when the goods are booked in",
+          "Name who clears it and the day, then press Hold $140.80. The bill moves up to On hold, the total of the payment drops, and the person is told. Undo stands in the message",
+          "The person named presses Release and writes what was settled. The bill goes back to the payment with that note",
+          "Pay: the page then says what was paid and lists what was left out, with the reasons"
+        ],
+        "behaviour": [
+          "Held bills are never in the payment, and there is no way to pay them without releasing them",
+          "A part on hold: the rest goes out, shown as 7,515.20 of 7,656.00",
+          "A supplier on hold covers every open bill and every new one, and takes the place of holds on its single bills",
+          "Only the person named can release. The others get \"Ask Malik\", once a day",
+          "The day does not end the hold. When it has passed the row says \"5 days late\" in red",
+          "Goods missing: booking in the delivery ends the hold, and the page says so with time and delivery number",
+          "The longest hold stands first",
+          "The reason is needed, the note is not. The day starts as two working days from now"
+        ],
+        "states": [
+          "default: two holds, one of them late",
+          "holding: the dialog, a part of a bill filled in",
+          "part-held: 140.80 of a bill waits, the rest goes out",
+          "supplier-held: every bill of one supplier",
+          "you-clear-it: the page of the person who can release",
+          "goods-arrived: a hold ended by itself",
+          "paid: what was paid and what was left out",
+          "nothing-held: one line that says how to hold a bill"
+        ],
+        "keyboard": [
+          "Tab: through the rows, one button each",
+          "Arrow keys: what to hold",
+          "Enter in the dialog: hold or release",
+          "Escape: close without holding"
+        ],
+        "phone": "Each bill is a block: supplier and amount on top, reason and person below, a wide button for a hold. Pay stays at the bottom. The dialog comes up as a sheet.",
+        "a11y": [
+          "Buttons name their bill: Hold KC-5521, Kestrel Components",
+          "Errors are tied to their field and get the focus",
+          "After a hold or a release the focus goes to the head of the page, where the new sum stands"
+        ],
+        "copy": [
+          "\"Malik Osei clears it\", not \"Assigned to\"",
+          "\"5 days late, held for 18 days\"",
+          "The button names the sum: \"Hold $140.80\"",
+          "\"Ends by itself when the goods are booked in\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The approver gets \"Can KC-5521 be paid?\" with the reason, and Release under it"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "One message to the person who clears it, and one on the day it was due"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "\"Hold the Kestrel bill, four stands are missing\" sets it and names the bill"
+        }
+      ],
+      "alternatives": [
+        "bills-expenses/three-way-match",
+        "bills-expenses/batch-bill-payment",
+        "bills-expenses/owed-by-age",
+        "pay-invoice-pages/dispute-line-pay-rest"
+      ],
+      "states": [
+        "default",
+        "holding",
+        "part-held",
+        "supplier-held",
+        "you-clear-it",
+        "goods-arrived",
+        "paid",
+        "nothing-held"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "accounting"
+      ]
     }
   ],
   "created": "2026-12-28"

@@ -3,7 +3,7 @@
 
 Tick two entries to join them; press a bar to cut it there, or cut out a quiet gap.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anyone whose time is recorded by a timer, a clock or a device, and who tidies it before sending.

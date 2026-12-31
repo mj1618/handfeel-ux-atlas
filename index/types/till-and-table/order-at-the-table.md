@@ -3,7 +3,7 @@
 
 The code opens the menu for your table; send dishes to the kitchen and pay at the end.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cafes, bars and beer gardens with more tables than staff.
@@ -81,3 +81,6 @@ Made for the phone: the menu is one column, and a bar at the bottom holds “Vie
 - [Pay and split the bill at the table](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table/pay-at-the-table.md): Scan the code on the bill and pay all of it, an equal part or only what you had.
 - [Menu with a section bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/menu-with-section-bar.md) in Restaurant menus and dish options: One long page of dishes; a bar of sections stays on top, jumps, and follows your reading.
 - [Table plan with open bills](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/table-plan-with-open-bills.md) in Point of sale and till screens: Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
+- Alternative to [Call the waiter](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table/call-for-the-waiter.md): Press water, the bill or a question at your table, and see who is coming.
+- Alternative to [Number stand for table service](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table/number-stand-on-your-table.md): Order at the counter, take any number stand, type its number, and food comes to where you sit.
+- Alternative to [App card from a code, without installing](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings/small-part-without-installing.md) in App pages and install prompts: Scan a code and a card from below opens just that one task; the whole app is offered afterwards.

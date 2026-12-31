@@ -3,7 +3,7 @@
 
 Choose what to lend and see what you get back each month, before you lend it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, farms and clubs that will earn the money back.

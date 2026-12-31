@@ -3,7 +3,7 @@
 
 Everybody is asked at once and answers in any order. It goes on when enough of them said yes.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Checks that do not depend on each other: budget, safety, legal and finance each look at their own part.

@@ -3,7 +3,7 @@
 
 Four bars say how it was made: workers, climate, animals and packing, with the source and better choices.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with many makers of the same thing: food, clothes, cosmetics, cleaners. Also apps that scan a pack

@@ -476,34 +476,34 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Travel with a baby request `travel-with-baby-request` | component | 19 | built | `traveller-details` | 1 of 2 | Adds a baby to a booking: on a lap or own seat, cot, pram and meals |
 | Wine or drinks list `wine-list` | page | 19 | built | `drinks-menus` | 4 of 4 | Long list by region, grape and price |
 | Authenticity check status `authenticity-check` | component | 18 | built | `product-passports-and-authenticity` | 3 of 3 | Shows steps of proof that a costly item is real |
-| Stand booking on a floor plan `booth-sales` | flow | 18 | mapped |  | 1 of 3 | Exhibitors choose and pay for a place in a hall |
-| Weekly box planner `box-scheme` | screen | 18 | mapped |  | 0 of 2 | What goes in each box from this week's harvest |
-| Order a car and follow it to handover `car-order-to-handover` | flow | 18 | mapped |  | 0 of 3 | The weeks between order and keys: build, finance, insurance, news, handover date and walk-round |
+| Stand booking on a floor plan `booth-sales` | flow | 18 | built | `venue-hire` | 2 of 3 | Exhibitors choose and pay for a place in a hall |
+| Weekly box planner `box-scheme` | screen | 18 | built | `repeat-deliveries` | 1 of 2 | What goes in each box from this week's harvest |
+| Order a car and follow it to handover `car-order-to-handover` | flow | 18 | built | `order-detail-pages` | 1 of 3 | The weeks between order and keys: build, finance, insurance, news, handover date and walk-round |
 | Pay in cash with a voucher `cash-voucher-payment` | flow | 18 | built | `payment-fields` | 1 of 2 | Order online, pay at a counter with a code |
 | Consignment account `consignment` | screen | 18 | built | `second-hand-shop-stock` | 2 of 2 | Goods you sell for others and what you owe them |
 | Everything ready at the same time `cook-together-timeline` | screen | 18 | mapped |  | 0 of 3 | Counts back from the time to eat, so several dishes or a long dough finish together |
 | Trade-in at the counter `counter-buyback` | flow | 18 | built | `second-hand-shop-stock` | 2 of 2 | Take in used goods against a price |
 | Shop floor map `in-store-map` | component | 18 | built | `indoor-maps` | 1 of 4 | Where in the shop a thing is |
 | One-of-a-kind item record `jewellery-stock-record` | screen | 18 | built | `second-hand-shop-stock` | 2 of 2 | Stones, weight, papers and price of a single piece |
-| Parametric part search `parametric-part-search` | page | 18 | mapped |  | 0 of 3 | Narrow thousands of parts by many measured values, picked in lists side by side |
-| Price match request `price-match` | flow | 18 | mapped |  | 0 of 2 | Ask a shop to meet a lower price elsewhere |
+| Parametric part search `parametric-part-search` | page | 18 | built | `product-listings` | 1 of 3 | Narrow thousands of parts by many measured values, picked in lists side by side |
+| Price match request `price-match` | flow | 18 | built | `price-history-and-advice` | 1 of 2 | Ask a shop to meet a lower price elsewhere |
 | Digital product passport `product-passport` | page | 18 | built | `product-passports-and-authenticity` | 3 of 3 | Where a thing came from, what is in it and how to repair or resell it |
 | Supplier shop inside a buying system `punchout` | flow | 18 | built | `purchase-requests` | 1 of 3 | Shop at a supplier, then bring the cart back for approval |
 | Scan a receipt for points `receipt-scan-points` | flow | 18 | mapped |  | 0 of 2 | Photograph a paper receipt to get points or cash back |
-| Business or private seller notice `seller-trader-status` | component | 18 | mapped |  | 0 of 3 | Says if a seller is a firm or a private person, who they are and which rights follow |
+| Business or private seller notice `seller-trader-status` | component | 18 | built | `seller-shop-pages` | 1 of 3 | Says if a seller is a firm or a private person, who they are and which rights follow |
 | Shelf plan and check `shelf-planogram` | screen | 18 | mapped |  | 0 of 3 | Where each product stands on a shelf, and if it does |
-| Tip settings `tipping-settings` | component | 18 | mapped |  | 0 of 2 | Decides whether buyers are asked for a tip, and which amounts are offered |
+| Tip settings `tipping-settings` | component | 18 | built | `till-setup` | 1 of 2 | Decides whether buyers are asked for a tip, and which amounts are offered |
 | Trip emissions note `travel-footprint` | component | 18 | built | `fare-choices` | 1 of 4 | How much a flight or stay weighs on the climate |
-| When bookings open `booking-opening-dates` | component | 17 | mapped |  | 0 of 2 | Tells from which day trips for a later season can be booked, and up to which date they can be now |
+| When bookings open `booking-opening-dates` | component | 17 | built | `travel-search-forms` | 1 of 3 | Tells from which day trips for a later season can be booked, and up to which date they can be now |
 | Buy or give points `buy-points` | flow | 17 | mapped |  | 0 of 3 | Pay money for missing points, or send points to somebody as a present |
-| Call a waiter `call-waiter` | element | 17 | mapped |  | 0 of 2 | Ask for help, water or the bill from the table |
-| Gifts received, from list to thank-you `gifts-received-list` | flow | 17 | mapped |  | 0 of 3 | Who gave what; send it now or later, swap it, write thanks and mark it done |
-| How long does it keep? `how-long-does-it-keep` | component | 17 | mapped |  | 0 of 3 | Storage time of a food in cupboard, fridge and freezer, opened or not |
+| Call a waiter `call-waiter` | element | 17 | built | `till-and-table` | 1 of 2 | Ask for help, water or the bill from the table |
+| Gifts received, from list to thank-you `gifts-received-list` | flow | 17 | built | `gift-registries` | 1 of 3 | Who gave what; send it now or later, swap it, write thanks and mark it done |
+| How long does it keep? `how-long-does-it-keep` | component | 17 | built | `ingredients-and-nutrition` | 1 of 3 | Storage time of a food in cupboard, fridge and freezer, opened or not |
 | Pay at the pump `pump-pay` | flow | 17 | mapped |  | 0 of 3 | Choose the pump, let it fill, pay in the car |
-| Rented wardrobe with swaps `rental-subscription-with-swaps` | flow | 17 | mapped |  | 0 of 3 | Pay monthly, keep some things at home, choose the next ones and send others back |
-| Ring size finder `ring-size-finder` | flow | 17 | mapped |  | 0 of 3 | Lay a ring on the screen or measure a finger, and get the size per country |
-| Sell a car to the dealer who bids most `sell-car-to-bidding-dealers` | flow | 17 | mapped |  | 0 of 2 | Plate, photos, guide price, a day of dealer bids, accept, then collected and paid |
-| Child travelling alone booking `unaccompanied-minor-booking` | flow | 17 | mapped |  | 0 of 3 | Book a child who travels alone, with who drops off and who collects |
+| Rented wardrobe with swaps `rental-subscription-with-swaps` | flow | 17 | built | `trade-in-and-rental` | 1 of 3 | Pay monthly, keep some things at home, choose the next ones and send others back |
+| Ring size finder `ring-size-finder` | flow | 17 | built | `product-option-pickers` | 1 of 3 | Lay a ring on the screen or measure a finger, and get the size per country |
+| Sell a car to the dealer who bids most `sell-car-to-bidding-dealers` | flow | 17 | built | `selling-forms` | 1 of 2 | Plate, photos, guide price, a day of dealer bids, accept, then collected and paid |
+| Child travelling alone booking `unaccompanied-minor-booking` | flow | 17 | built | `traveller-details` | 1 of 3 | Book a child who travels alone, with who drops off and who collects |
 | Report a fake item `brand-protection` | flow | 16 | built | `content-moderation` | 2 of 2 | Brand owner asks for a listing to be taken down |
 | Change for a cash payment `change-for-cash-payment` | element | 16 | mapped |  | 0 of 1 | Asks at the order whether you need change, so the courier brings the right coins and notes |
 | Pay with crypto `crypto-payment` | flow | 16 | mapped |  | 0 of 3 | Send an exact amount to an address in time |

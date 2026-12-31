@@ -674,7 +674,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Green screen keyer `green-screen-keyer` | component | 18 | built | `video-effects-and-green-screen` | 3 of 3 | Take out a coloured ground |
 | Guild screen `guild-screen` | screen | 18 | built | `playing-with-friends` | 1 of 1 | Members, chat, goals |
 | Hangman `hangman` | screen | 18 | built | `guessing-games` | 1 of 1 | Guess a word letter by letter |
-| Hatch fill `hatch-fill` | component | 18 | mapped |  | 0 of 0 | Fill a closed outline with a line pattern at a scale and angle |
+| Hatch fill `hatch-fill` | component | 18 | built | `fill-and-stroke-settings` | 1 of 1 | Fill a closed outline with a line pattern at a scale and angle |
 | Hint button with recharge `hint-button-with-recharge` | component | 18 | mapped |  | 0 of 0 | Help that comes back with time |
 | Hit marker `hit-marker` | component | 18 | built | `in-game-alerts` | 1 of 1 | A tick when a shot lands |
 | How to play `how-to-play` | screen | 18 | built | `board-and-card-games` | 1 of 1 | Rules to look up |
@@ -704,7 +704,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Map guess game `map-guess-game` | screen | 18 | built | `guessing-games` | 2 of 2 | Where was this picture taken? Set a pin |
 | Map style editor `map-style-editor` | screen | 18 | built | `map-making` | 1 of 1 | Colours, words and roads of a map |
 | Match three board `match-three-board` | component | 18 | built | `jigsaw-and-tile-puzzles` | 4 of 4 | Swap, clear and count moves |
-| Material board `material-board` | component | 18 | mapped |  | 0 of 0 | Real materials beside the picture of a room |
+| Material board `material-board` | component | 18 | built | `room-planners` | 1 of 1 | Real materials beside the picture of a room |
 | Measure marquee `measure-marquee` | component | 18 | built | `rulers-and-guides` | 1 of 2 | Drag to read the size of things on screen |
 | Merchant screen `merchant-screen` | screen | 18 | built | `trading-and-loot-in-games` | 3 of 3 | Trade with a figure |
 | Mesh edit modes `mesh-edit-modes` | component | 18 | built | `3d-modelling` | 1 of 1 | Choose which part of a shape is picked |
@@ -716,7 +716,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Name entry `name-entry` | component | 18 | reviewed | `daisywheel-text-entry` | 0 of 2 | Type a name with few buttons |
 | Noise reduction preview `noise-reduction-preview` | component | 18 | built | `raw-photo-developing` | 2 of 2 | Full-size window while cleaning grain |
 | Note highway `note-highway` | component | 18 | mapped |  | 0 of 0 | Notes travel to a line; hit them in time |
-| Object counter by photo `object-counter-by-photo` | component | 18 | mapped |  | 0 of 0 | Counts the same things in a picture; correct by tapping |
+| Object counter by photo `object-counter-by-photo` | component | 18 | built | `camera-capture` | 1 of 1 | Counts the same things in a picture; correct by tapping |
 | Objective complete banner `objective-complete-banner` | component | 18 | mapped |  | 0 of 0 | Goal done, next goal |
 | Odds table and button `odds-table-and-button` | component | 18 | mapped |  | 0 of 2 | Prices of outcomes that change and lock |
 | On-picture adjustment `on-picture-adjustment` | component | 18 | built | `photo-light-and-colour` | 1 of 1 | Drag on a spot to change the slider that belongs to it |
@@ -737,7 +737,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Practice mode `practice-mode` | screen | 18 | mapped |  | 0 of 0 | Try moves with numbers shown |
 | Pressure curve editor `pressure-curve-editor` | component | 18 | built | `drawing-tablet-settings` | 3 of 3 | Bend a curve until the pen feels right |
 | Previous view `previous-view` | element | 18 | built | `pan-and-zoom` | 1 of 1 | Go back to the part and zoom of a drawing seen before |
-| Pronunciation editor `pronunciation-editor` | component | 18 | mapped |  | 0 of 0 | Tell a voice how to say a name |
+| Pronunciation editor `pronunciation-editor` | component | 18 | built | `sound-and-voice-settings` | 1 of 1 | Tell a voice how to say a name |
 | Property measure from air `property-measure-from-air` | component | 18 | built | `aerial-site-planners` | 3 of 3 | Trace a lawn or roof to get a price |
 | Quick chat `quick-chat` | component | 18 | built | `team-play-in-games` | 3 of 4 | Ready phrases while playing |
 | Raw photo developing `raw-photo-developing` | screen | 18 | built | `raw-photo-developing` | 1 of 1 | Edit full camera data with profile and noise settings |
@@ -775,7 +775,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Trading card scanner `trading-card-scanner` | component | 18 | built | `home-inventory` | 1 of 1 | A photo of a card gives its name and price |
 | Turn status banner `turn-status-banner` | component | 18 | built | `board-and-card-games` | 1 of 1 | Whose turn it is and what must be done |
 | Upgrade and enchant screen `upgrade-and-enchant-screen` | screen | 18 | built | `game-gear-and-crafting` | 1 of 1 | Make a thing better, with cost and odds |
-| Variable width stroke `variable-width-stroke` | component | 18 | mapped |  | 0 of 0 | Pull a line thicker or thinner along its length |
+| Variable width stroke `variable-width-stroke` | component | 18 | built | `fill-and-stroke-settings` | 1 of 1 | Pull a line thicker or thinner along its length |
 | Viewport shading switch `viewport-shading-switch` | component | 18 | built | `3d-view-modes` | 2 of 2 | How the space is drawn while working |
 | Virtual copies `virtual-copies` | component | 18 | built | `raw-photo-developing` | 2 of 2 | Several edits of one picture without copying the file |
 | Virtual tour editor `virtual-tour-editor` | screen | 18 | built | `panoramas-and-street-view` | 1 of 1 | Join round photos with arrows |

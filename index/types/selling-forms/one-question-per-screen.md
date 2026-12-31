@@ -3,7 +3,7 @@
 
 Six short questions, one at a time, then an overview before it goes up for sale.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who sell once a year, small phones, and services for everybody.
@@ -82,3 +82,4 @@ Back and Go on stay at the bottom, above the keyboard. Only the sign of the shop
 - [Sell an item form](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/sell-an-item-form.md): One page with photos, title, condition, price and delivery, and the buyer's view beside it.
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Review and submit step](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
+- Alternative to [Dealers bid for your car](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/dealers-bid-for-your-car.md): Give plate, photos and faults once. Dealers bid for a day, and you take the best offer or none.

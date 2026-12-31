@@ -4,7 +4,7 @@
 Make written text easy to scan and easy to read.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 81 of 100, which is how likely a normal product needs this. Also called: typography, type scale, text, paragraph, heading, body text, prose, rich text styles, bulleted list, numbered list, checklist, icon list, highlight, mark, byline, metadata line, details line, truncate, ellipsis, line clamp, read more, marquee text, scrolling text, scrolling ticker text, text that scrolls on hover, overflow marquee, auto-scroll label, long title.
+10 options, most useful first. Usefulness 81 of 100, which is how likely a normal product needs this. Also called: typography, type scale, text, paragraph, heading, body text, prose, rich text styles, bulleted list, numbered list, checklist, icon list, highlight, mark, byline, metadata line, details line, truncate, ellipsis, line clamp, read more, marquee text, scrolling text, scrolling ticker text, text that scrolls on hover, overflow marquee, auto-scroll label, long title, poem, poetry, verse, lyrics, preformatted text, line breaks kept, hanging indent, line numbers, ruby, furigana, pinyin, bopomofo, phonetic guide, pronunciation above text.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If an article, file or call needs its author, date and size: **Byline and details line** (`byline-and-details-line`). One quiet line holds the facts and gives up the least important first.
 - If text of any length has to fit a row, a card or a column: **Truncated text** (`truncated-text`). Rows stay equal, and the rest is one press away.
 - If a long title has one narrow line, nothing may cover its neighbours, and people point at it or choose it: **Text that slides to show the rest (marquee on hover)** (`text-that-slides`). The line keeps its place and its height, and the end can be read without opening anything.
+- If where a line ends is part of the text: poems, lyrics, addresses, prayers: **Poem and verse text** (`lines-kept-as-written`). The writer decides where a line ends, not the width of the screen.
+- If readers know the word but not how its characters sound: learners, children, rare names: **Reading aid above characters (ruby, furigana, pinyin)** (`reading-aid-above-characters`). The sound stands on the character itself, so nobody leaves the sentence to look it up.
 
 ## Compare
 
@@ -30,6 +32,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Rich text styles for editor content | Reading and scanning | 16 px | Any | Customers and colleagues | Tags nobody thought of |
 | Highlighted text | Jumping to a word | As the text around | Any | Search, or the reader | Too much is marked |
 | Text that slides to show the rest (marquee on hover) | A glance, then wait | As the text around | 40 to 120 letters | Anybody | Slow to read, if very long |
+| Poem and verse text | Line by line | 18 px, lines 32 px | 4 to 100 short lines | A writer | Turned lines look like new ones |
+| Reading aid above characters (ruby, furigana, pinyin) | Reading and sounding out | 28 px, signs 12 px | Short to medium | Writer, or a dictionary | Wrong sound for a character |
 
 ## Options
 
@@ -73,6 +77,16 @@ Marks the words that match a search, or what a reader selected to keep. Best for
 A cut line slides once to its end when you point at it, then goes back. Short lines stay still. Best for: Titles of songs, recordings, files and tabs, and menus on a television. Avoid when: People compare the ends of several lines, or the text is longer than about 120 letters. Then wrap it or open it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/text-that-slides.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/previews/text-that-slides.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/previews/text-that-slides-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/text-that-slides.html)
 
+### 9. Poem and verse text (`lines-kept-as-written`)
+
+Every line ends where the writer ended it. A line that is too long goes on below, set in. Best for: Poems, song lyrics, prayers, scripts, quoted letters, addresses. Avoid when: Ordinary paragraphs. Fixed line ends make them ragged on a phone.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/lines-kept-as-written.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/previews/lines-kept-as-written.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/previews/lines-kept-as-written-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/lines-kept-as-written.html)
+
+### 10. Reading aid above characters (ruby, furigana, pinyin) (`reading-aid-above-characters`)
+
+Small signs above each character say how it sounds: for all words, hard ones, or on a press. Best for: Japanese and Chinese for learners and children, names with rare characters, forms that ask for the sound of a name. Avoid when: Text for grown-up native readers: only rare words and names need it there.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/reading-aid-above-characters.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/previews/reading-aid-above-characters.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/previews/reading-aid-above-characters-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/reading-aid-above-characters.html)
+
 ## Pitfalls
 
 - Grey text that is too light to read
@@ -86,9 +100,12 @@ A cut line slides once to its end when you point at it, then goes back. Short li
 - Show more when only two words are missing
 - A highlight in the colour of an error
 - Text that slides by itself all the time, in every row: nobody can read the page beside it
+- A poem whose long lines wrap to the left edge, so each looks like two lines
+- Line numbers or pronunciation signs that are copied with the text
+- Lines that jump when the signs above characters appear: keep their room free
 
 ## Often used with it
 
-[Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md), [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md), [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md), [Parts of an article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md), [Names, IDs and terms in text](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text.md), [Font pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md), [Reading comfort and accessibility reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md), [Marks on text and rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks.md)
+[Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md), [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md), [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md), [Language and region pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md), [Parts of an article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md), [Names, IDs and terms in text](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text.md), [Font pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md), [Reading comfort and accessibility reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md), [Marks on text and rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=text-styles. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.json

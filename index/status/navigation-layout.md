@@ -253,7 +253,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Reset the panel layout `reset-panel-layout` | element | 20 | built | `windows-and-panels` | 1 of 3 | Puts moved, closed or lost panels back in their standard places |
 | Spacer `spacer` | element | 20 | built | `dividers` | 1 of 2 | Adds a set empty space between parts |
 | Tab search `tab-search` | component | 20 | built | `browser-tabs` | 1 of 3 | Finds one open page by name |
-| Address bar `address-bar` | component | 18 | mapped |  | 0 of 3 | Types an address or a search in one field, with ideas below |
+| Address bar `address-bar` | component | 18 | built | `search-boxes` | 1 of 3 | Types an address or a search in one field, with ideas below |
 | App card in system search `app-card-in-search` | component | 18 | mapped |  | 0 of 2 | Shows a small live part of an app in the phone's own search |
 | Go by code `code-navigation` | component | 18 | built | `launchers` | 2 of 4 | Experts type a short code to open a screen |
 | Home of large pictures for children `kids-home` | screen | 18 | built | `apps-for-young-children` | 3 of 3 | Pictures and voice in place of words |

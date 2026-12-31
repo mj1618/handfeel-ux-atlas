@@ -3,7 +3,7 @@
 
 Key figures of one place, each marked on a line among all other places, with its rank.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/official-statistics.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/official-statistics.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A district, school, region or shop that wants to know where it stands.

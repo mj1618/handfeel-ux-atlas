@@ -3,7 +3,7 @@
 
 Set the hours of a membership and after how many late days the door stays shut.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-access-control.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-access-control.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Gyms, shared workspaces, storage and clubs that are open day and night without staff at the door.

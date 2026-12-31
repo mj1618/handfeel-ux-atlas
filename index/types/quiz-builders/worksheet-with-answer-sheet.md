@@ -3,7 +3,7 @@
 
 Choose kind, level and number. A sheet of fresh tasks appears, and the answers print on their own page.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Practice on paper: school maths, till training, a gap text at the end of a course day.

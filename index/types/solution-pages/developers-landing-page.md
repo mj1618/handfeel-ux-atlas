@@ -3,7 +3,7 @@
 
 Install command and sample on the first screen, and a request you can send right there.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: APIs, SDKs and products that developers have to connect

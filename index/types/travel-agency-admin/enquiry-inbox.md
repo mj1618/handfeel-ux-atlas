@@ -3,7 +3,7 @@
 
 The message, what it says as place, dates, people and budget, and your trips that fit.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-agency-admin.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-agency-admin.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agencies that get enquiries as free text and sell similar trips again and again

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find the mouse pointer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1160px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-6) var(--sp-8); align-items: start; } .demo > * { min-width: 0; }
+  .list { padding: 0; overflow: hidden; } table { width: 100%; border-collapse: collapse; } th { height: 40px; padding: 0 var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); text-align: left; } td { height: 44px; padding: 6px var(--sp-4); border-top: 1px solid var(--line); overflow-wrap: break-word; } .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } td:first-child { white-space: nowrap; }
+  .set { display: grid; gap: var(--sp-5); } .set fieldset { min-width: 0; } .set .ui-btn { justify-self: start; } .set p { margin: 0; }
+  /* everything that shows the pointer lies above the page and never takes a press */
+  .over { position: fixed; inset: 0; z-index: 90; overflow: hidden; pointer-events: none; }
+  .at { position: absolute; left: 0; top: 0; width: 0; height: 0; } .at > * { position: absolute; }
+  .hole { left: -100px; top: -100px; width: 200px; height: 200px; border-radius: 50%; box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--text), 0 0 0 4000px color-mix(in oklab, CanvasText 58%, transparent); color-scheme: light; visibility: hidden; }
+  .ring { left: -100px; top: -100px; width: 200px; height: 200px; border-radius: 50%; border: 3px solid var(--surface); visibility: hidden; }
+  .find .hole { visibility: visible; animation: close .5s var(--ease-out) backwards; } .find .ring { animation: ring .75s var(--ease-out) both; } .find .ring + .ring { animation-delay: .12s; } .find .ring + .ring + .ring { animation-delay: .24s; }
+  @keyframes close { from { transform: scale(7); } } @keyframes ring { 0% { visibility: visible; transform: scale(6); } 99% { visibility: visible; transform: scale(1); } 100% { visibility: hidden; transform: scale(1); } }
+  .halo { left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--accent); box-shadow: 0 0 0 2px var(--surface), inset 0 0 0 2px var(--surface); visibility: hidden; } .is-ring .halo { visibility: visible; }
+  .bar { background: var(--accent); outline: 1px solid var(--surface); visibility: hidden; } .is-cross .bar { visibility: visible; } .h1, .h2 { height: 3px; top: -1.5px; width: 4000px; } .h1 { right: 20px; } .h2 { left: 20px; } .v1, .v2 { width: 3px; left: -1.5px; height: 4000px; } .v1 { bottom: 20px; } .v2 { top: 20px; }
+  .arrow { left: -2px; top: -2px; width: 20px; height: 28px; transform-origin: 2px 2px; transition: transform .18s var(--ease-out); color-scheme: light; visibility: hidden; } .is-drawn .arrow, .grow .arrow { visibility: visible; } .grow .arrow { transform: scale(5); } .arrow path { fill: CanvasText; stroke: Canvas; stroke-width: 1.6; stroke-linejoin: round; }
+  .grow, .grow * { cursor: none !important; }
+  @media (prefers-reduced-motion: reduce) { .find .hole, .find .ring { animation: none; } .arrow { transition: none; } }
+  @media (max-width: 860px) { .demo { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .set { order: -1; } .hide { display: none; } th, td { padding-inline: var(--sp-3); } td { height: 52px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="demo" id="page">
+  <h1 class="ui-sr">Find the mouse pointer</h1>
+  <div class="ui-card list"><table><caption class="ui-sr">Invoices</caption><thead><tr><th>Invoice</th><th>Customer</th><th class="hide">Due</th><th class="num">Amount</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="set">
+    <button class="ui-btn ui-btn--primary" id="now" type="button">Find the pointer</button>
+    <fieldset class="ui-choices"><legend>Show it when I</legend>
+      <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="key" checked><span class="ui-choice__text"><span>Press Ctrl twice</span><span class="ui-small ui-muted">Rings close in on it</span></span></label>
+      <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="shake" checked><span class="ui-choice__text"><span>Shake the mouse</span><span class="ui-small ui-muted">It grows while you shake</span></span></label></fieldset>
+    <fieldset class="ui-choices"><legend>Always around it</legend>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="on" value="none" checked><span>Nothing</span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="on" value="ring"><span>A ring</span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="on" value="cross"><span>Cross lines</span></label></fieldset>
+    <p class="ui-small ui-muted" id="touch" hidden>A finger has no pointer. The drawn one stands in for a mouse.</p>
+  </div>
+</main>
+<div class="over" id="over" aria-hidden="true"><div class="at" id="at"><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="hole"></i><i class="bar h1"></i><i class="bar h2"></i><i class="bar v1"></i><i class="bar v2"></i><i class="halo"></i><svg class="arrow" viewBox="0 0 20 28"><path d="M2 2v19l4.600-4.300 3.100 7.400 3.500-1.500-3.100-7.200H16.500z"/></svg></div></div>
+<!-- handfeel:component:end -->
+<script>
+const $ = (id) => document.getElementById(id), root = document.documentElement, over = $('over'), at = $('at');
+const C = ['Pellrowe Joinery', 'Harbour Bakery', 'Fitzgerald-Nakamura and Daughters Property Services', 'Bellbird Primary School', 'Okafor Dental', 'McKinnon Freight', 'Lindqvist Interiors', 'Whitlam Legal'], A = [420, 1260.5, 13777.61, 4290, 318.4, 2090, 760, 95.2];
+$('rows').innerHTML = Array.from({ length: 11 }, (_, i) => `<tr><td>INV-${2058 - i}</td><td>${C[i % 8]}</td><td class="hide">${['Fri 8 Jan', 'Mon 4 Jan', 'Tue 5 Jan', 'Thu 31 Dec'][i % 4]}</td><td class="num">${ui.money(A[(i * 3) % 8])}</td></tr>`).join('');
+let x = 0, y = 0, real = false, timer = 0;
+const put = (nx, ny) => { x = nx; y = ny; at.style.transform = `translate(${x}px, ${y}px)`; };
+/* until a real mouse comes in, a drawn pointer lies somewhere in the table */
+const drawn = () => { if (real) return; const b = $('rows').rows[6].getBoundingClientRect(); put(b.left + b.width * .56, b.top + b.height * .55); }; over.classList.add('is-drawn'); drawn(); addEventListener('resize', drawn); addEventListener('scroll', drawn, { passive: true });
+$('touch').hidden = !matchMedia('(hover: none)').matches;
+
+/* ---- rings that close in ---- */
+const STAY = 1500; let openedAt = 0;
+const hide = () => { clearTimeout(timer); over.classList.remove('find'); };
+function find(stay = STAY) { over.classList.remove('find'); void over.offsetWidth; over.classList.add('find'); openedAt = performance.now(); clearTimeout(timer); if (stay) timer = setTimeout(hide, stay); ui.say('Pointer shown'); }
+$('now').onclick = () => find();
+let ctrl = -1e9; // time of the last Ctrl that was pressed and let go alone
+let alone = false;
+addEventListener('keydown', (e) => { if (e.key === 'Control') { if (!e.repeat) { alone = true; if (over.classList.contains('find')) { hide(); ctrl = -1e9; alone = false; } } return; } alone = false; ctrl = -1e9; hide(); });
+addEventListener('keyup', (e) => { if (e.key !== 'Control' || !alone) return; alone = false; const t = performance.now(); if (t - ctrl < 500) { ctrl = -1e9; if ($('key').checked) find(); } else ctrl = t; });
+addEventListener('pointerdown', () => { alone = false; ctrl = -1e9; hide(); }, true);
+
+/* ---- shaking: four turns to and fro within a second, each at least 40 px, and no button held ---- */
+let turns = [], dirX = 0, run = 0, small = 0;
+function shaken(dx, t) { if (!dx) return; const d = Math.sign(dx); if (d !== dirX) { if (run >= 40) turns.push(t); dirX = d; run = 0; } run += Math.abs(dx); turns = turns.filter((k) => t - k < 1000); return turns.length >= 4; }
+const grow = () => { root.classList.add('grow'); clearTimeout(small); small = setTimeout(() => root.classList.remove('grow'), 500); };
+addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse') return; if (!real) { real = true; over.classList.remove('is-drawn'); x = e.clientX; }
+  const dx = e.clientX - x; put(e.clientX, e.clientY);
+  if (e.buttons) { turns = []; run = 0; } else if ($('shake').checked && shaken(dx, e.timeStamp)) { hide(); grow(); }
+  if (over.classList.contains('find')) { clearTimeout(timer); timer = setTimeout(hide, Math.max(700, STAY - (performance.now() - openedAt))); } // stays until the mouse has come to rest
+});
+document.addEventListener('mouseleave', () => { if (real) at.style.visibility = 'hidden'; }); document.addEventListener('mouseenter', () => { at.style.visibility = ''; });
+
+const always = (v) => { over.classList.toggle('is-ring', v === 'ring'); over.classList.toggle('is-cross', v === 'cross'); };
+for (const r of document.getElementsByName('on')) r.onchange = () => always(r.value);
+const s = ui.state, set = (v) => { document.querySelector(`[name=on][value=${v}]`).checked = true; always(v); };
+if (s === 'rings' || (s === 'default' && hf.preview)) requestAnimationFrame(() => { drawn(); find(0); });
+if (s === 'grown') root.classList.add('grow'); if (s === 'ring-always') set('ring'); if (s === 'cross-lines') set('cross');
+</script>
+</body>
+</html>

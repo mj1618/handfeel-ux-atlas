@@ -3,7 +3,7 @@
 
 Goals as boxes joined by lines, company on top; drag a loose goal onto the one it helps.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Planning meetings and all-hands talks, for up to about 20 goals.
@@ -76,3 +76,4 @@ Two buttons choose the company goal. Below, the boxes stand under each other, mo
 
 - [Goal tree from company to person](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/goal-tree.md): Goals as an indented table: open a company goal to see the teams and people below it.
 - [Org chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/tree-of-teams.md) in Staff directories and org charts: Boxes joined by lines from the top down; press a number to open one team at a time.
+- Alternative to [Strategy map: goals by cause (balanced scorecard)](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/goals-in-four-rows.md): Goals in four rows, from people up to money. Lines show what should cause what.

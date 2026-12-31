@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airport lounge finder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html { scroll-padding-top: 24px; }
+body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol, fieldset { padding: 0; list-style: none; border: 0; min-width: 0; } p { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; font-weight: var(--fw-strong); } h1, h2 { font-family: var(--font-display); }
+h1 { font-size: 40px; line-height: 46px; letter-spacing: -.024em; } h2 { font-size: 24px; line-height: 30px; letter-spacing: -.014em; } h3 { font-size: 16px; line-height: 24px; }
+.wrap { width: min(1136px, 100% - 64px); margin-inline: auto; } .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.site { border-bottom: 1px solid var(--line); background: var(--surface); } .site .wrap { display: flex; align-items: center; gap: 28px; min-height: 64px; } .site a { color: var(--text); text-decoration: none; padding-block: 10px; } .site nav { display: flex; gap: 28px; } .site nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand { font-size: 17px; font-weight: var(--fw-strong); margin-right: auto; }
+.pic { display: block; width: 100%; height: 100%; }
+.sec { padding-top: 56px; } .sec > .wrap > h2, .sec > h2 { margin-bottom: 16px; }
+.panel { background: var(--surface); border-radius: var(--r-lg); box-shadow: 0 0 0 1px var(--line), var(--shadow); }
+.price { font-size: 20px; line-height: 26px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.know { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px; } .know p { color: var(--text-muted); margin-top: 2px; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.foot { margin-top: 72px; border-top: 1px solid var(--line); padding-block: 20px 32px; } .foot .wrap { display: flex; flex-wrap: wrap; gap: 4px 40px; justify-content: space-between; align-items: center; color: var(--text-muted); } .foot a { color: inherit; padding-block: 8px; }
+@media (max-width: 860px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 30px; line-height: 36px; } h2 { font-size: 21px; line-height: 27px; } .site nav { display: none; } .site .wrap { min-height: 56px; } .sec { padding-top: 40px; } .know { grid-template-columns: minmax(0, 1fr); gap: 16px; } .foot { margin-top: 48px; } }
+.find { display: grid; grid-template-columns: 296px minmax(0, 1fr); gap: 56px; padding-top: 36px; align-items: start; } .find h1 { font-size: 32px; line-height: 38px; } .ask { position: sticky; top: 24px; display: grid; gap: 18px; } .ask .ui-segment, .ask .ui-stepper { justify-self: start; }
+.res > h2 { padding-bottom: 14px; border-bottom: 1px solid var(--line-press); } .res > h2:not(:first-child) { margin-top: 36px; font-size: 18px; line-height: 26px; }
+.lng { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 4px 14px; padding: 18px 0; border-bottom: 1px solid var(--line); } .lng > .ui-icon { margin-top: 3px; } .lng.is-in > .ui-icon { color: var(--good); } .lng h3 { font-size: 18px; line-height: 26px; } .lng__say { font-weight: var(--fw-medium); } .lng__side { text-align: right; display: grid; gap: 10px; justify-items: end; align-content: start; } .lng.is-no { padding: 12px 0; } .lng.is-no h3 { font-size: 16px; line-height: 24px; font-weight: var(--fw-medium); } .lng.is-no > .ui-icon { color: var(--text-muted); margin-top: 2px; } .walk { margin-top: 6px; } .open > small, .price + small { color: var(--text-muted); font-size: 13px; }
+.lng ul { display: flex; flex-wrap: wrap; gap: 2px 16px; color: var(--text-muted); font-size: 13px; margin-top: 4px; }
+.trip { max-width: 720px; padding-top: 36px; } .tix { margin-top: 20px; } .tix > div { padding: 20px 24px; } .tix > div + div { border-top: 1px solid var(--line); } .tix dl { display: flex; flex-wrap: wrap; gap: 12px 36px; margin-top: 14px; } .tix dt { color: var(--text-muted); font-size: 13px; } .tix dd { font-size: 18px; line-height: 26px; font-weight: var(--fw-strong); } .tix .in { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 12px; } .tix .in > .ui-icon { color: var(--good); margin-top: 2px; } .tix .btns { margin-top: 14px; }
+.site button { border: 0; background: none; padding: 10px 0; color: var(--text); cursor: pointer; font: inherit; } .site button:hover { text-decoration: underline; text-underline-offset: 3px; } .site button[aria-current] { font-weight: var(--fw-medium); box-shadow: inset 0 -2px var(--text); }
+@media (max-width: 860px) { .site nav { display: flex; gap: 18px; } .site button { min-height: 44px; } .find { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 20px; } .find h1 { font-size: 26px; line-height: 32px; } .ask { position: static; gap: 14px; } .lng { grid-template-columns: 24px minmax(0, 1fr); gap: 4px 10px; } .lng__side { grid-column: 2; text-align: left; justify-items: start; margin-top: 8px; } .trip { padding-top: 20px; } .tix > div { padding: 16px; } .pair { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: start; } }
+@media (min-width: 861px) { .pair { display: contents; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="#top">Merrow Air</a><nav aria-label="Main"><button type="button" data-view="trip">My trip</button><button type="button" data-view="find">Lounges</button></nav></div></header>
+<main id="top">
+  <div class="wrap find" id="find"><form class="ask" id="ask" novalidate><h1>Which lounge lets me in?</h1>
+    <div class="ui-field"><label class="ui-label" for="air">Airport</label><span class="ui-select"><select id="air"></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="fl">Your flight today</label><span class="ui-select"><select id="fl"></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="card">Your card</label><span class="ui-select"><select id="card"></select></span></div>
+    <div class="pair"><div class="ui-field"><span class="ui-label" id="tk">Ticket</span><div class="ui-segment" role="group" aria-labelledby="tk" id="cab"><button type="button" data-value="eco" aria-pressed="true">Economy</button><button type="button" data-value="biz" aria-pressed="false">Business</button></div></div>
+    <div class="ui-field"><label class="ui-label" for="with">People with you</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="with" type="number" min="0" max="6" value="2"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div></div>
+  </form><section class="res" id="res" aria-label="Lounges"></section></div>
+  <div class="wrap trip" id="trip" hidden tabindex="-1"></div>
+</main>
+<footer class="foot"><div class="wrap"><span>Merrow Air, Eastbank Airport</span><a href="mailto:help@merrowair.example">help@merrowair.example</a></div></footer>
+<script>
+{
+  const $ = (id) => document.getElementById(id), esc = ui.escape, NOW = 522, clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}`, cash = (n) => (n ? `$${n}` : 'Free');
+  const AIR = { ebk: 'Eastbank', syd: 'Sydney', akl: 'Auckland' }, CARD = { none: 'No card', silver: 'Merrow Silver', gold: 'Merrow Gold', pass: 'Lounge pass, any airline', coast: 'Coastal Club' }, SAYS = { gold: 'your Merrow Gold card', pass: 'your lounge pass', coast: 'your Coastal Club card' };
+  /* flight: airport, to, airline, leaves, gate, minutes from the middle of the hall, to another country */
+  const FL = { MA214: ['ebk', 'Sydney', 'MA', 670, 14, 4], TP806: ['ebk', 'Auckland', 'TP', 695, 19, 8, true], CA55: ['ebk', 'Melbourne', 'CA', 780, 6, 5], TP212: ['ebk', 'Singapore', 'TP', 905, 21, 9, true], MA222: ['ebk', 'Sydney', 'MA', 1010, 0, 0], MA225: ['syd', 'Eastbank', 'MA', 840, 32, 4], MA207: ['syd', 'Hobart', 'MA', 975, 35, 6], TP807: ['akl', 'Eastbank', 'TP', 945, 8, 5, true], MA91: ['akl', 'Eastbank', 'MA', 1080, 11, 6, true] };
+  /* lounge: airport, name, where, side of the hall (minutes, minus is west), opens, closes, inside; free(f, cab, card) gives [reason, guests who come in free]; pay for a person, or nothing; guest price; no() says why not */
+  const biz = (a) => (f, cab) => f && FL[f][2] === a && cab === 'biz' && ['your Business ticket', 0];
+  const L = [
+    { id: 'merrow', at: 'ebk', name: 'Merrow Lounge', where: 'Floor 2, beside gate 12', side: 1, open: [300, 1260], has: ['Hot breakfast', 'Showers', 'Desks'], free: (f, c, k) => (f && FL[f][2] !== 'MA' ? null : k === 'gold' ? [SAYS.gold, 1] : biz('MA')(f, c)), guest: 45, no: (f, c, k) => (f && FL[f][2] !== 'MA' ? 'Only before a Merrow Air flight' : k === 'silver' ? 'Merrow Silver is not enough. Gold or a Business ticket opens it' : 'Needs Merrow Gold or a Business ticket') },
+    { id: 'east', at: 'ebk', name: 'Eastbank Lounge', where: 'Floor 2, beside gate 9', side: -3, open: [300, 1320], has: ['Cold food', 'Drinks', 'Play corner'], free: (f, c, k) => k === 'pass' && [SAYS.pass, 0], pay: 49, guest: 49 },
+    { id: 'land', at: 'ebk', name: 'The Landing', where: 'Floor 0, before security', side: -14, open: [360, 720], has: ['Coffee', 'Showers'], note: 'Leave time for security, 8 minutes now', free: (f, c, k) => k === 'pass' && [SAYS.pass, 0], pay: 25, guest: 25 },
+    { id: 'tp', at: 'ebk', name: 'Trans Pacific Lounge', where: 'Floor 2, beside gate 20', side: 7, open: [360, 1380], has: ['Hot food', 'Showers', 'Beds'], free: (f, c, k) => (f && !FL[f][6] ? null : k === 'gold' ? [SAYS.gold, 1] : biz('TP')(f, c)), guest: 0, no: (f) => (f && !FL[f][6] ? 'Only before a flight to another country' : 'Needs Merrow Gold or a Trans Pacific Business ticket') },
+    { id: 'coast', at: 'ebk', name: 'Coastal Club', where: 'Floor 2, beside gate 5', side: -6, open: [330, 1200], has: ['Coffee', 'Desks'], free: (f, c, k) => (f && FL[f][2] !== 'CA' ? null : k === 'coast' ? [SAYS.coast, 1] : null), guest: 30, no: (f) => (f && FL[f][2] !== 'CA' ? 'Only before a Coastal flight, with a Coastal Club card' : 'Needs a Coastal Club card') },
+    { id: 'msyd', at: 'syd', name: 'Merrow Lounge Sydney', where: 'Floor 1, beside gate 31', side: 2, open: [300, 1290], has: ['Hot food', 'Showers', 'Desks'], free: (f, c, k) => (k === 'gold' ? [SAYS.gold, 1] : biz('MA')(f, c)), guest: 45, no: (f, c, k) => (k === 'silver' ? 'Merrow Silver is not enough. Gold or a Business ticket opens it' : 'Needs Merrow Gold or a Business ticket') },
+    { id: 'harb', at: 'syd', name: 'Harbour Lounge', where: 'Floor 1, beside gate 28', side: -3, open: [330, 1260], has: ['Cold food', 'Drinks'], free: (f, c, k) => k === 'pass' && [SAYS.pass, 0], pay: 55, guest: 55 },
+    { id: 'tpakl', at: 'akl', name: 'Trans Pacific Lounge Auckland', where: 'Floor 2, beside gate 9', side: 3, open: [300, 1380], has: ['Hot food', 'Showers', 'Beds'], free: (f, c, k) => (k === 'gold' ? [SAYS.gold, 1] : biz('TP')(f, c)), guest: 0, no: () => 'Needs Merrow Gold or a Trans Pacific Business ticket' },
+    { id: 'south', at: 'akl', name: 'Southern Lounge', where: 'Floor 2, beside gate 4', side: -4, open: [360, 1200], has: ['Cold food', 'Drinks'], free: (f, c, k) => k === 'pass' && [SAYS.pass, 0], pay: 52, guest: 52 },
+  ];
+  const TRIP = { air: 'ebk', fl: 'MA214', card: 'gold', cab: 'eco', n: 2 }; let q = { ...TRIP }, booked = null, full = false;
+  const same = (a) => JSON.stringify(a) === JSON.stringify(q), and = (n) => (n === 1 ? '1 guest' : `${n} guests`);
+  /* the answer for one lounge */
+  const ask = (l, a = q) => { const f = a.fl && FL[a.fl], ok = l.free(a.fl, a.cab, a.card), boards = f && f[3] - 30, from = f ? Math.max(l.open[0], f[3] - 180) : l.open[0], walk = f && f[4] ? Math.max(2, Math.abs((f[4] <= 12 && a.air === 'ebk' ? -1 : 1) * f[5] - l.side)) : null, x = { l, walk, from, leave: walk ? boards - walk : null, state: 'no', why: '' };
+    if (f && boards <= l.open[0]) return { ...x, why: `Opens at ${clock(l.open[0])}, after you board` }; if (f && from >= l.open[1]) return { ...x, why: `Closes at ${clock(l.open[1])}, before you may go in` };
+    if (ok) { const freeG = Math.min(ok[1], a.n), payG = a.n - freeG, noG = payG && !l.guest; if (noG) return { ...x, state: 'in', cost: 0, say: freeG ? `You and ${and(freeG)} get in free` : 'You get in free', but: `${payG === 1 ? `${freeG ? 'The second guest' : 'Your guest'} cannot come in` : `${payG} guests cannot come in`}`, why: `With ${ok[0]}` };
+      return { ...x, state: 'in', cost: payG * l.guest, say: freeG ? `You and ${and(freeG)} get in free` : a.n ? 'You get in free' : 'You get in free', but: payG ? `${freeG ? `${payG === 1 ? 'One more' : `${payG} more`}` : and(payG)}: $${l.guest}${payG > 1 ? ' each' : ''}` : '', why: `With ${ok[0]}` }; }
+    if (l.pay) return full && l.id === 'east' ? { ...x, why: 'Full now. People who pay can come in again from 11:00 am' } : { ...x, state: 'pay', cost: l.pay * (a.n + 1), say: 'Anybody who pays gets in', why: a.n ? `$${l.pay} for each person` : '' };
+    return { ...x, why: l.no(a.fl, a.cab, a.card) }; };
+  const time = (r, a = q) => { const f = a.fl && FL[a.fl], open = r.from <= NOW; return f ? `${open ? `Open now, until ${clock(r.l.open[1])}` : `You may go in from ${clock(r.from)}`}${r.walk ? `. Leave at ${clock(r.leave)}: ${r.walk} minutes to gate ${f[4]}` : '. No gate yet'}` : `Open ${clock(r.l.open[0])} to ${clock(r.l.open[1])}`; };
+  const item = (r) => { const b = booked?.id === r.l.id && same(booked.q), goes = /cannot/.test(r.but ?? '') ? 1 + Math.min(q.n, r.l.free(q.fl, q.cab, q.card)[1]) : q.n + 1;
+    if (r.state === 'no') return `<article class="lng is-no">${ui.icon('lock')}<div><h3>${esc(r.l.name)}</h3><p class="muted">${esc(r.why)}</p></div></article>`;
+    return `<article class="lng is-${r.state}">${ui.icon(r.state === 'in' ? 'check-circle' : 'card')}<div><h3>${esc(r.l.name)}</h3><p class="lng__say">${esc(r.say)}</p><p class="muted">${esc([r.why, r.but].filter(Boolean).join('. '))}</p><p class="walk">${esc(r.l.where)}. ${time(r)}</p>${r.l.note ? `<p>${esc(r.l.note)}</p>` : ''}<ul>${r.l.has.map((h) => `<li>${esc(h)}</li>`).join('')}</ul></div>
+      <div class="lng__side"><div><span class="price">${cash(r.cost)}</span>${q.n ? `<br><small class="muted">for ${goes === 1 ? '1 person' : `${goes} people`}</small>` : ''}</div><button type="button" class="ui-btn ${b ? 'ui-btn--done' : ''}" data-take="${r.l.id}" ${b ? 'aria-pressed="true"' : ''}>${b ? `${ui.icon('check')}In your trip` : r.cost ? `Book for ${cash(r.cost)}` : 'Add to my trip'}</button></div></article>`; };
+  const draw = () => { const all = L.filter((l) => l.at === q.air).map((l) => ask(l)), inn = all.filter((r) => r.state === 'in').sort((a, b) => a.cost - b.cost || (a.walk ?? 9) - (b.walk ?? 9)), pay = all.filter((r) => r.state === 'pay').sort((a, b) => (a.l.side < -10) - (b.l.side < -10) || a.cost - b.cost), no = all.filter((r) => r.state === 'no');
+    $('res').innerHTML = `<h2 id="sum">${inn.length ? `${inn.length} lounge${inn.length === 1 ? ' lets' : 's let'} you in${pay.length ? `, ${pay.length} more if you pay` : ''}` : pay.length ? 'You can pay to get in' : 'No lounge lets you in'}</h2>${inn.map(item).join('')}${pay.length ? `${inn.length ? '<h2>Or pay to get in</h2>' : ''}${pay.map(item).join('')}` : ''}${no.length ? `<h2>Not for you today</h2>${no.map(item).join('')}` : ''}`; };
+  const fill = () => { $('air').innerHTML = Object.entries(AIR).map(([k, n]) => `<option value="${k}" ${k === q.air ? 'selected' : ''}>${n}</option>`).join(''); $('fl').innerHTML = `${Object.entries(FL).filter(([, f]) => f[0] === q.air).map(([k, f]) => `<option value="${k}" ${k === q.fl ? 'selected' : ''}>${k.replace(/(\D+)/, '$1 ')} to ${f[1]}, ${clock(f[3])}</option>`).join('')}<option value="" ${q.fl ? '' : 'selected'}>I do not know yet</option>`; $('card').innerHTML = Object.entries(CARD).map(([k, n]) => `<option value="${k}" ${k === q.card ? 'selected' : ''}>${n}</option>`).join(''); $('with').value = q.n; [...$('cab').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === q.cab)); };
+  const say = () => { draw(); ui.say($('sum').textContent); };
+  const trip = () => { const a = booked ? { ...booked.q, fl: booked.q.fl || Object.keys(FL).find((k) => FL[k][0] === booked.q.air) } : TRIP, f = FL[a.fl], no = a.fl.replace(/(\D+)/, '$1 '), gate = f[4] || 'Not known yet', r = L.filter((l) => l.at === a.air).map((l) => ask(l, a)), mine = r.find((x) => x.l.id === booked?.id) ?? r.find((x) => x.state === 'in');
+    $('trip').innerHTML = `<h1>${f[1]}, today</h1><div class="panel tix"><div><b>${no}, ${AIR[a.air]} to ${f[1]}</b><dl><div><dt>Leaves</dt><dd>${clock(f[3])}</dd></div><div><dt>Boards</dt><dd>${clock(f[3] - 30)}</dd></div><div><dt>Gate</dt><dd>${gate}</dd></div></dl></div>
+      <div class="in">${ui.icon('check-circle')}<div><h3>${esc(mine.l.name)}: ${mine.state === 'in' ? esc(mine.say.replace('You', 'you')) : `booked for ${a.n + 1}, $${mine.cost}`}</h3><p class="muted">${esc([mine.why, mine.but].filter(Boolean).join('. '))}</p><p class="walk">${esc(mine.l.where)}. ${time(mine, a)}</p><div class="btns"><button type="button" class="ui-btn" data-view="find">All lounges at ${AIR[a.air]}</button></div></div></div></div>`; };
+  const view = (v, land) => { $('find').hidden = v !== 'find'; $('trip').hidden = v !== 'trip'; document.querySelectorAll('.site [data-view]').forEach((b) => (b.dataset.view === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'))); if (v === 'trip') { trip(); if (land) $('trip').focus({ preventScroll: true }); } else draw(); if (land) scrollTo({ top: 0 }); };
+  document.addEventListener('click', (e) => { const v = e.target.closest('[data-view]'), t = e.target.closest('[data-take]'); if (v) view(v.dataset.view, true); else if (t) { const id = t.dataset.take, old = booked; booked = old?.id === id && same(old.q) ? null : { id, q: { ...q } }; draw(); document.querySelector(`[data-take="${id}"]`).focus({ preventScroll: true }); const l = L.find((x) => x.id === id); ui.toast(booked ? `${l.name} is in your trip` : `${l.name} is out of your trip`, { action: 'Undo', onAction() { booked = old; draw(); } }); } });
+  $('ask').addEventListener('submit', (e) => e.preventDefault());
+  $('air').onchange = () => { q.air = $('air').value; q.fl = Object.keys(FL).find((k) => FL[k][0] === q.air); fill(); say(); }; $('fl').onchange = () => { q.fl = $('fl').value; say(); }; $('card').onchange = () => { q.card = $('card').value; say(); }; $('cab').addEventListener('ui:change', (e) => { q.cab = e.detail.value; say(); }); $('with').addEventListener('input', () => { const n = Math.min(6, Math.max(0, Math.round(+$('with').value || 0))); if (n !== q.n) { q.n = n; say(); } }); $('with').addEventListener('blur', () => { $('with').value = q.n; });
+  const S = { 'no-card': { card: 'none' }, 'business-ticket': { fl: 'TP806', cab: 'biz', card: 'none', n: 1 }, 'whole-airport': { fl: '', card: 'none', n: 0 }, 'too-early': { fl: 'MA222' }, 'lounge-full': { card: 'silver', n: 1 } };
+  document.addEventListener('ui:state', () => { q = { ...TRIP, ...S[ui.state] }; booked = null; full = ui.state === 'lounge-full'; fill(); view(ui.state === 'on-my-trip' ? 'trip' : 'find'); });
+  fill(); view('find');
+}
+</script>
+</body>
+</html>

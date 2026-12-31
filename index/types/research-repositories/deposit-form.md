@@ -80,6 +80,7 @@ One column. "Still needed" and Publish come at the end of the form.
 - phone: The same form in one column. Most people start it on a computer, where the files are.
 - tablet: Form with the side column when held flat.
 - terminal: A command that sends a folder and prints the address. See [Commands and flags](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/cli-commands-and-flags/component.json): How a command is put together: program, thing, action, which one, then flags. Each part is named as you type. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/cli-commands-and-flags/)
+- Equivalent to [Embargo until a set day and hour](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages/embargo-until-a-set-hour.md) in Press pages: Chosen journalists promise to wait, then read early. A bar counts to the hour, and it opens for all.
 
 ## Also consider
 

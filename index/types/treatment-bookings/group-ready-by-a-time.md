@@ -3,7 +3,7 @@
 
 Say when everybody has to be ready. Each person gets their own start, counted back from that.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Wedding parties, school balls, photo days and teams before an event.

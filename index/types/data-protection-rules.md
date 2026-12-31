@@ -4,7 +4,7 @@
 Decide which data is private and who sees it, how long papers are kept, and what your policy says.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 22 of 100, which is how likely a normal product needs this. Also called: sensitive fields, PII, PII notice, data masking, data masking preview, privacy label, data privacy controls, privacy pattern, hide personal data, data classification, sensitivity labels, records management, retention schedule, retention policy, file plan, document retention, disposition review, data loss prevention, DLP rules, redaction rules, terms builder, terms and conditions generator, privacy policy generator, privacy policy builder, policy and compliance page.
+7 options, most useful first. Usefulness 22 of 100, which is how likely a normal product needs this. Also called: sensitive fields, PII, PII notice, data masking, data masking preview, privacy label, data privacy controls, privacy pattern, hide personal data, data classification, sensitivity labels, records management, retention schedule, retention policy, file plan, document retention, disposition review, data loss prevention, DLP rules, redaction rules, terms builder, terms and conditions generator, privacy policy generator, privacy policy builder, policy and compliance page, legal hold, litigation hold, preservation hold, preserve data, stop deletion, eDiscovery hold, hold notice, custodian.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you must be able to say how long each kind of paper is kept: **Records retention schedule** (`retention-schedule`). One row per kind of record, with the next date on which something goes.
 - If the time is up, and somebody has to say yes before papers are destroyed: **Disposal review queue** (`disposal-review`). It asks per group, leaves out what is on hold, and gives a week to stop it.
 - If a small company needs a privacy policy or terms and has no lawyer at hand: **Privacy policy generator** (`policy-generator`). Plain questions write the text, and every gap stays visible until it is answered.
+- If there is a complaint, an audit or a court case, and papers must not disappear: **Legal hold: stop deletion for a case** (`stop-deletion-for-a-case`). It wins over every other rule for these people, dates and kinds, until the case ends.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Privacy policy generator | What do we tell customers? | Question | Once, then on changes | Yes, publish again | Good, text below questions | Medium: the wording is the work |
 | Data masking preview | What does this team see? | Team and field | When a team complains | Yes, at any time | Good, one team at once | Medium to high |
 | Records retention schedule | How long do we keep it? | Kind of record | Once a year | Yes, until something goes | Good for reading | Medium: dates, legal minimums |
+| Legal hold: stop deletion for a case | What must not go now? | Case, people, kinds, dates | With each case | Yes, end the hold | Good, list then case | High: must win everywhere |
 | Detection rules by pattern | What hides in free text? | Shape of a number | Once, then rarely | No: numbers are gone | Good to read, awkward to test | Medium: false hits need care |
 | Disposal review queue | May this be destroyed now? | Group of papers | Monthly or less | For 7 days | Very good | High: holds, proof, backups |
 
@@ -49,12 +51,17 @@ The full record on the left, what a team sees on the right. Change it right ther
 One row per kind of record: keep how long, counted from when, and what happens then. Best for: Companies that must show an auditor or a customer how long they keep what. Avoid when: You keep one kind of data. Then a single setting “delete after” is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules/retention-schedule.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/data-protection-rules/previews/retention-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/data-protection-rules/previews/retention-schedule-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/data-protection-rules/retention-schedule.html)
 
-### 5. Detection rules by pattern (`pattern-rules`)
+### 5. Legal hold: stop deletion for a case (`stop-deletion-for-a-case`)
+
+One entry per case: whose papers, which kinds and dates cannot be deleted, and who knows about it. Best for: Companies with rules that delete by themselves, and disputes with staff, customers or authorities. Avoid when: Keeping one file a little longer. Use “Keep longer” in the disposal review.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules/stop-deletion-for-a-case.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/data-protection-rules/previews/stop-deletion-for-a-case.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/data-protection-rules/previews/stop-deletion-for-a-case-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/data-protection-rules/stop-deletion-for-a-case.html)
+
+### 6. Detection rules by pattern (`pattern-rules`)
 
 Switch on what to look for, such as card numbers. Paste a text and see what gets covered. Best for: Notes, tickets, chats and call summaries, where people type numbers that should not be there. Avoid when: The private data sits in fields of its own. Marking the field is simpler and never guesses.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules/pattern-rules.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/data-protection-rules/previews/pattern-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/data-protection-rules/previews/pattern-rules-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/data-protection-rules/pattern-rules.html)
 
-### 6. Disposal review queue (`disposal-review`)
+### 7. Disposal review queue (`disposal-review`)
 
 Papers whose time is up wait for a yes: destroy them, or keep them longer with a reason. Best for: Contracts, invoices, staff and health records, where a wrong deletion is worse than a late one. Avoid when: Log files and camera pictures. Let the rule delete them by itself.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules/disposal-review.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/data-protection-rules/previews/disposal-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/data-protection-rules/previews/disposal-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/data-protection-rules/disposal-review.html)
@@ -70,9 +77,11 @@ Papers whose time is up wait for a yes: destroy them, or keep them longer with a
 - Destroying in the app while the backups live on, and not saying so
 - A policy that promises more than the product does
 - Asking “are you sure?” without the count, the date and what stays
+- A hold that the owner of a mailbox can get around by deleting by hand
+- Ending a hold and destroying in the same moment. What is past its time goes back to the review
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Company security settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Documents made from answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md), [Leak alerts and safety checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-leak-alerts.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Company security settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Documents made from answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md), [Leak alerts and safety checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-leak-alerts.md), [Claims, disputes and incident reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=data-protection-rules. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules.json

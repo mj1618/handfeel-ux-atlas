@@ -3,7 +3,7 @@
 
 Papers whose time is up wait for a yes: destroy them, or keep them longer with a reason.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contracts, invoices, staff and health records, where a wrong deletion is worse than a late one.
@@ -84,3 +84,4 @@ The two buttons stand below the text and share the width. Questions come up as s
 - [Records retention schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules/retention-schedule.md): One row per kind of record: keep how long, counted from when, and what happens then.
 - [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete, cancel or close something without losing the wrong thing.
 - [Data request desk](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/data-request-desk.md) in Privacy settings and data requests: Staff side: requests sorted by legal date, each with identity check, search and reply.
+- Alternative to [Legal hold: stop deletion for a case](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules/stop-deletion-for-a-case.md): One entry per case: whose papers, which kinds and dates cannot be deleted, and who knows about it.

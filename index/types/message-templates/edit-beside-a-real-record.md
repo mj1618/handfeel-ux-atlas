@@ -3,7 +3,7 @@
 
 Write on the left, and see on the right what one chosen customer gets, as you type.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Messages with many fields or two channels, and people who want to be sure before it goes to everybody.
@@ -83,4 +83,4 @@ Write and See it are two halves behind a switch at the top. The place in the tex
 - [Reply with pre-send checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
 - Alternative to [Block email builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/block-email-builder.md): Build the email from a list of blocks: drag them, open one to change it, see it on computer or phone.
 - Alternative to [Locked layout with editable parts](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/only-the-changeable-parts.md): Shows the finished email; only the three parts with a dashed line can be typed in.
-- Alternative to [Mail merge with a preview per person](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets/mail-merge.md) in Text snippets and quick notes: Write once with fields; step through the customers and see each finished email.
+- Alternative to [Letter with parts shown by rule, and test letters](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/parts-shown-by-rule.md): Each part says who gets it. Test letters stand side by side and are approved before sending.

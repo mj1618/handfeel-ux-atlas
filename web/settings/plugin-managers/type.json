@@ -3,7 +3,7 @@
   "name": "Plugins, modules and beta features",
   "section": "settings",
   "job": "Turn parts of a product on and off, and know what each one changes.",
-  "summary": "Plugin list, updates, repair or removal, plugin settings, feature switches, dependencies and labs, side by side.",
+  "summary": "Plugin list, shared set-ups part by part, updates, repair or removal, settings, switches, dependencies and labs.",
   "usefulness": 48,
   "aka": [
     "plugin manager",
@@ -33,7 +33,16 @@
     "repair or remove",
     "keep my data on uninstall",
     "modify, repair, remove",
-    "clean uninstall"
+    "clean uninstall",
+    "bundle install",
+    "install wizard for a bundle",
+    "workspace bundle import",
+    "agent plug-in import",
+    "import a template with credentials",
+    "starter kit",
+    "set-up package",
+    "review permissions before install",
+    "missing API key"
   ],
   "tags": [
     "plugins",
@@ -45,7 +54,10 @@
     "beta",
     "updates",
     "uninstall",
-    "repair"
+    "repair",
+    "bundle",
+    "install",
+    "keys"
   ],
   "decide": [
     {
@@ -87,6 +99,11 @@
       "if": "A plugin or program has data that somebody may want back, or it is broken",
       "use": "remove-and-choose-what-stays",
       "because": "Repair stands beside Remove, each kind of data gets its own tick, and the end says what is still there."
+    },
+    {
+      "if": "One download brings several things at once: connections, automations, an assistant",
+      "use": "check-a-bundle-part-by-part",
+      "because": "The risky parts each need a yes, the harmless ones do not, and missing keys are asked for before anything is added."
     }
   ],
   "compare": {
@@ -162,6 +179,14 @@
         "What stays, by tick",
         "Good",
         "High: must find everything"
+      ],
+      "check-a-bundle-part-by-part": [
+        "One part of a bundle",
+        "3 to 20 parts",
+        "Before, for each risky part",
+        "Keys and folder, before installing",
+        "Good, summary at the end",
+        "High: must read every part"
       ]
     }
   },
@@ -173,7 +198,9 @@
     "Auto-update per plugin, or one rule for all",
     "The word: plugin, app, extension, add-on, module, feature. Use one of them everywhere",
     "“Beta”, “Early” or “Preview”, with one line that says what it means here",
-    "A tour or a note the first time a new feature is opened"
+    "A tour or a note the first time a new feature is opened",
+    "Parts sorted by kind in place of by risk",
+    "A dry run that shows what would be added"
   ],
   "pitfalls": [
     "A switch that says nothing about its effect. Name what appears, and what stops.",
@@ -185,7 +212,9 @@
     "A row of locked features that turns a settings page into an advertisement. Keep them in their place and quiet.",
     "Beta features that vanish. Say what became of them: finished, or dropped and why.",
     "Settings of a plugin that are lost when it is switched off for a day.",
-    "A plugin that failed and just looks “off”. Say when, why and what to do."
+    "A plugin that failed and just looks “off”. Say when, why and what to do.",
+    "One Accept for everything in a bundle. People then allow an automation that pays out money without having seen it.",
+    "Asking for a key and not saying where to find it."
   ],
   "usedIn": [
     "settings-pages",
@@ -202,7 +231,8 @@
     "confirmations",
     "plan-pickers",
     "experiments-rollouts",
-    "offboarding"
+    "offboarding",
+    "ai-permissions"
   ],
   "sources": [
     {
@@ -282,6 +312,46 @@
       "url": "https://support.apple.com/en-us/102610",
       "publisher": "Apple",
       "howUsed": "Documents made with an app stay when it goes, and leftovers go only with the maker’s own uninstaller. Reason for the list of what is still there.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Install and manage plugins",
+      "url": "https://code.claude.com/docs/en/discover-plugins",
+      "publisher": "Anthropic",
+      "howUsed": "One plugin that adds skills, agents, hooks and connections, and choosing where it counts.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Plugin manifest reference",
+      "url": "https://code.claude.com/docs/en/plugins-reference",
+      "publisher": "Anthropic",
+      "howUsed": "Values a plugin asks for when it is added, with secret ones hidden and stored apart.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Using automation blueprints",
+      "url": "https://www.home-assistant.io/docs/automation/using_blueprints/",
+      "publisher": "Home Assistant",
+      "howUsed": "A shared automation from another person, a warning about its source, and your own devices filled in.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Export and import workflows",
+      "url": "https://docs.n8n.io/workflows/export-import/",
+      "publisher": "n8n",
+      "howUsed": "What a shared workflow holds, and that keys should not travel with it.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Workspace trust",
+      "url": "https://code.visualstudio.com/docs/editing/workspaces/workspace-trust",
+      "publisher": "Microsoft",
+      "howUsed": "Asking about the source first, and doing nothing by itself until then.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1143,6 +1213,120 @@
       "width": "container",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "check-a-bundle-part-by-part",
+      "name": "Install a shared set-up part by part",
+      "usefulness": 38,
+      "idea": "See all parts of a bundle, allow the risky ones one by one, and fill in missing keys first.",
+      "bestFor": "Automation tools, AI workspaces and shop systems where people share finished set-ups.",
+      "avoidWhen": "A plugin is one thing with one list of permissions. Then one page and one button will do.",
+      "tradeoffs": {
+        "gains": [
+          "People see what will act by itself before it does",
+          "One doubtful part does not stop the rest",
+          "No half-working set-up because of a missing key"
+        ],
+        "costs": [
+          "More to read than one Install button",
+          "The system has to know what each part can do"
+        ]
+      },
+      "seenIn": [
+        "Claude Code",
+        "Home Assistant",
+        "n8n",
+        "Eigent"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Name, maker, version and who sent it",
+          "Needs your yes: what can send, pay, delete or run by itself. Each with what it does in one or two lines, Allow and Leave out",
+          "Needs a key of yours: a tick, the field, where to find the key, and Later",
+          "Only adds something: ticked already, can be unticked. What you have already says so",
+          "Beside it the summary: how many parts, what is still open, Put it in (folder or only for me), Install 7 parts",
+          "Read it, on every part: the real text or steps"
+        ],
+        "flow": [
+          "Read the risky parts, choose Allow or Leave out for each",
+          "Fill in the keys, or choose Later",
+          "Choose where it goes. Install works when nothing is open",
+          "The parts are added one after the other, each with its own state",
+          "If a key is refused, that part alone says so, with the field and Try again. The rest works"
+        ],
+        "behaviour": [
+          "Nothing is chosen for a risky part, neither yes nor no",
+          "Leaving out a part takes along what needs it: “Left out too: it needs Returns mailbox”",
+          "Install, pressed too early, goes to the first open point and says what it is",
+          "A key is checked for its form on leaving the field, and for real while installing. It is hidden, stored for the shop, and never sent to the maker",
+          "Later adds the part switched off",
+          "Nothing is added before Install. Remove all of it takes out everything it brought, with Undo",
+          "No known maker: a warning on top, and nothing is ticked",
+          "A new version later shows only what has changed, and asks again only when a part can do more than before"
+        ],
+        "states": [
+          "default: nothing decided yet",
+          "reading-a-part: the steps of an automation open",
+          "part-needs-another: left out together",
+          "ready: Install works",
+          "installing",
+          "key-refused: six of seven added",
+          "installed",
+          "unknown-maker: a file from somewhere"
+        ],
+        "keyboard": [
+          "Tab: Read it, Allow, Leave out, part by part, then the summary",
+          "Space: tick or untick",
+          "The focus stays on the button that was pressed"
+        ],
+        "phone": "One column in the same order, with Allow and Leave out at equal width. The summary with Install comes last, when everything has been seen.",
+        "a11y": [
+          "Allow and Leave out are a group named after the part, with aria-pressed",
+          "Open points are a list in words, not only empty circles",
+          "The end of the installation is read out"
+        ],
+        "copy": [
+          "Say what it does: “Pays money back without asking anybody”, not “payments:write”",
+          "“Leave out”, not “Deny”",
+          "“Find it: Northpost, under Account, Keys. It starts with np_”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Reading and allowing the parts. Keys are easier to paste at a desk"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "Lists the parts, asks yes or no for each risky one, then for the keys"
+        }
+      ],
+      "alternatives": [
+        "modules-with-dependencies",
+        "installed-plugins-list",
+        "ai-permissions",
+        "integrations"
+      ],
+      "states": [
+        "default",
+        "reading-a-part",
+        "part-needs-another",
+        "ready",
+        "installing",
+        "key-refused",
+        "installed",
+        "unknown-maker"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "any",
+        "projects",
+        "commerce"
       ]
     }
   ],

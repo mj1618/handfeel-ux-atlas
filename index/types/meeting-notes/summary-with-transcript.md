@@ -3,7 +3,7 @@
 
 Press any line of the summary and the transcript beside it shows the words behind it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Recorded calls and meetings: sales, support, projects, interviews, classes.

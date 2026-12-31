@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency access with a reason (break glass)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.pg { max-width: 1040px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; overflow-wrap: anywhere; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+[tabindex="-1"]:focus { outline: 0; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+.bar1 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2) var(--sp-4); align-items: center; padding: var(--sp-3) var(--sp-5); background: var(--strong); color: var(--on-strong); border-radius: var(--r-lg); position: sticky; top: var(--sp-3); z-index: 2; } .bar1 b { font-variant-numeric: tabular-nums; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; display: grid; gap: var(--sp-4); }
+.gate { max-width: 600px; display: grid; gap: var(--sp-5); } .two aside .usual { grid-template-columns: auto minmax(0, 1fr); } .two aside .usual .ui-btn { grid-column: 2; justify-self: start; } .usual { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; border-bottom: 1px solid var(--line); padding: 12px 0; } .usual p { font-size: var(--fs-13); color: var(--text-muted); }
+.glass { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5) var(--sp-6); display: grid; gap: var(--sp-5); } .glass h2 { font-size: var(--fs-20); line-height: 28px; } .glass ul { padding-left: 18px; display: grid; gap: 4px; } .glass .ui-choices { gap: 2px; } .glass .ui-choice { min-height: 28px; padding-block: 3px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } .rows { border-top: 1px solid var(--line); }
+.log { list-style: none; padding: 0; } .log li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; } .log time { color: var(--text-muted); white-space: nowrap; } .log.is-rev li { grid-template-columns: 72px minmax(0, 1fr) auto; font-size: var(--fs-14); line-height: 20px; align-items: center; } .log .ch { font-weight: var(--fw-strong); }
+.try { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; border-top: 1px solid var(--line); padding-top: var(--sp-4); } blockquote { margin: 0; padding: var(--sp-4) var(--sp-5); background: var(--surface-2); border-radius: var(--r-md); font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } } @media (max-width: 640px) { .glass { padding: var(--sp-4); } .usual { grid-template-columns: auto minmax(0, 1fr); } .usual .ui-btn { grid-column: 1 / -1; } .row { grid-template-columns: minmax(0, 1fr); } .row .ui-btn { justify-self: stretch; } .row .ui-switch { justify-self: start; } .log.is-rev li { grid-template-columns: 64px minmax(0, 1fr); } .log.is-rev li .ui-btn { grid-column: 2; justify-self: start; } .rev .ui-btn { flex: 1 1 100%; } .bar1 { padding: var(--sp-3) var(--sp-4); } .glass .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="pg" id="pg"></main>
+<script>
+/* Larkfield Supplies, the company of the other options. It is Monday 28 December 2026, 2:10 pm. Both owners are away. */
+const $ = (id) => document.getElementById(id), esc = ui.escape, MIN = 60000; let s, T0, timer;
+const now = () => 850 + (performance.now() - T0) / MIN, clock = (m) => { m = Math.floor(m); const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const left = () => { const x = Math.max(0, Math.ceil((s.end - now()) * 60)); return `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`; };
+const WHAT = [['pay', 'Customers cannot pay'], ['money', 'Money is going to the wrong place'], ['data', 'Somebody is seeing what they must not'], ['other', 'Something else']];
+const face = (n, i, c) => `<span class="ui-avatar ui-avatar--${c}" aria-hidden="true">${i}</span>`;
+const log = (t, ch, id) => s.log.push({ t: now(), text: t, ch, id });
+const crumb = '<nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Settings</a></li></ol></nav>';
+const logList = () => `<ol class="log" id="log">${s.log.slice().reverse().map((l) => `<li><time>${clock(l.t)}</time><span class="${l.ch ? 'ch' : ''}">${esc(l.text)}</span></li>`).join('')}</ol>`;
+const usual = () => `<div><div class="usual">${face('', 'IT', 3)}<div><b>Isobel Tan</b><p>Owner. On leave until 6 January</p></div><button class="ui-btn" data-ask="Isobel Tan">Ask Isobel</button></div><div class="usual">${face('', 'MW', 2)}<div><b>Marcus Webb</b><p>Owner. In the air, lands about 6 pm</p></div><button class="ui-btn" data-ask="Marcus Webb">Ask Marcus</button></div></div>`;
+const V = {
+  locked: () => `<header>${crumb}<h1 tabindex="-1" id="h">Payment settings</h1><p class="ui-muted">Only the owners can open this page.</p></header><div class="gate">${usual()}<div class="acts"><button class="ui-btn" data-go="form">${ui.icon('alert')}This cannot wait</button></div></div>`,
+  form: () => `<header>${crumb}<h1 tabindex="-1" id="h">Payment settings</h1><p class="ui-muted">Only the owners can open this page, and both are away.</p></header><div class="two"><form class="glass" id="f" novalidate><div><h2>Emergency access</h2><p>You are in at once, for 30 minutes.</p></div>
+    <fieldset class="ui-choices"><legend>What is happening?</legend>${WHAT.map(([v, t]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${v}" ${s.kind === v ? 'checked' : ''}><span>${t}</span></label>`).join('')}</fieldset>
+    <div class="ui-field"><label class="ui-label" for="why">Reason</label><textarea class="ui-textarea" id="why" rows="3" maxlength="300" aria-describedby="why-e why-h">${esc(s.why)}</textarea><p class="ui-help" id="why-h">What you see, and what you want to do about it.</p><p class="ui-error" id="why-e" hidden><i data-ui-icon="alert sm"></i><span>Choose what is happening and write one sentence. The owners read it now.</span></p></div>
+    <ul class="ui-small"><li>Isobel and Marcus get your reason <b>now</b>, by text message</li><li>Everything you open and change is written down</li><li>An owner looks at it on the next working day</li></ul>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Open for 30 minutes</button><button class="ui-btn ui-btn--lg" type="button" data-go="locked">Cancel</button></div></form><aside><h2>If it can wait, ask</h2>${usual()}</aside></div>`,
+  in: () => `<div class="bar1" role="region" aria-label="Emergency access"><span>Emergency access, <b id="left">${left()}</b> left</span><button class="ui-btn ui-btn--sm" data-go="ended">I am done</button></div><header>${crumb}<h1 tabindex="-1" id="h">Payment settings</h1></header>
+    <div class="two"><section aria-label="Settings"><div class="rows"><div class="row"><div><h3>Card payments</h3><p class="q">${s.card ? 'Customers can pay by card' : 'Off. The shop shows “Card payments are down”'}</p></div><input class="ui-switch" type="checkbox" role="switch" aria-label="Card payments" id="card" ${s.card ? 'checked' : ''}></div>
+      <div class="row"><div><h3>Payment service</h3><p class="q">${s.svc ? 'Paylane, the spare one' : 'Cardhouse. Not answering since 1:48 pm'}</p></div><button class="ui-btn" id="svc">${s.svc ? 'Back to Cardhouse' : 'Use the spare service'}</button></div>
+      <div class="row"><div><h3>Bank account for payouts</h3><p class="q">${s.second === 'yes' ? 'Ending 4471. Ben Carter agreed, you can change it' : s.second === 'wait' ? `Asked Ben Carter and Grace Whitlock at ${clock(s.asked)}. One yes is enough` : 'Ending 4471. A second person must agree first'}</p></div>${s.second === 'yes' ? '<button class="ui-btn" id="bank">Change account</button>' : s.second === 'wait' ? '<button class="ui-btn" id="take">Take it back</button>' : '<button class="ui-btn" id="ask2">Ask a second person</button>'}</div></div></section>
+    <aside><h2>Written down</h2><p class="q">Isobel and Marcus were told at ${clock(s.log[0].t)}.</p>${logList()}</aside></div><div class="try" id="try" ${s.second === 'wait' ? '' : 'hidden'}><span class="q">To try the demo:</span><button class="ui-btn ui-btn--sm" id="ben">Ben says yes</button></div>`,
+  ended: () => `<header>${crumb}<h1 tabindex="-1" id="h">Payment settings are closed again</h1><p class="ui-muted">${s.auto ? 'The 30 minutes are over. What you changed stays.' : `You were in for ${Math.max(1, Math.round(s.stop - s.log[0].t))} min. What you changed stays.`}</p></header><div class="gate"><form class="ui-stack" id="af"><div class="ui-field"><label class="ui-label" for="after">What did you do, and what is left? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="after" rows="3">${esc(s.after)}</textarea><p class="ui-help">Goes to the owners with the list below.</p></div><div class="acts"><button class="ui-btn ${s.sent ? 'ui-btn--done' : 'ui-btn--primary'}" ${s.sent ? 'aria-disabled="true"' : ''}>${s.sent ? 'Added' : 'Add to the record'}</button></div></form><section><h2>Written down</h2>${logList()}</section></div><div class="try"><span class="q">To try the demo:</span><button class="ui-btn ui-btn--sm" data-go="review">Look at it as Isobel</button></div>`,
+  review: () => `<header><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Emergency access</a></li></ol></nav><h1 tabindex="-1" id="h">Daniel Kim opened Payment settings</h1><p class="ui-muted">Today, ${clock(s.log[0].t)} to ${clock(s.stop)}. ${s.done ? '' : 'Look at it by Tue 29 December.'}</p></header><div class="gate rev">${s.done ? `<div class="ui-alert ${s.done === 'fine' ? 'ui-alert--good' : 'ui-alert--warn'}">${ui.icon(s.done === 'fine' ? 'check-circle' : 'chat')}<div class="ui-alert__body"><p class="ui-alert__title">${s.done === 'fine' ? 'Closed: it was needed' : 'Open: you want to talk about it'}</p><p>Isobel Tan, today. Daniel sees this too.</p></div><button class="ui-btn ui-btn--sm" id="re">Change</button></div>` : ''}<section class="ui-stack ui-stack--sm"><h2>${WHAT.find((w) => w[0] === s.kind)[1]}</h2><blockquote>${esc(s.why)}</blockquote>${s.after ? `<p><b>Afterwards:</b> ${esc(s.after)}</p>` : ''}</section>
+    <section class="ui-stack ui-stack--sm"><h2>What Daniel did</h2><ol class="log is-rev">${s.log.map((l, i) => `<li><time>${clock(l.t)}</time><span class="${l.ch ? 'ch' : ''}">${esc(l.text)}</span>${l.ch ? `<button class="ui-btn ui-btn--sm" data-back="${i}" ${l.undone ? 'aria-disabled="true"' : ''}>${l.undone ? 'Put back' : 'Put it back'}</button>` : ''}</li>`).join('')}</ol></section>${s.done ? '' : `<div class="acts"><button class="ui-btn ui-btn--primary" data-done="fine">It was needed</button><button class="ui-btn" data-done="talk">Talk to Daniel about it</button></div>`}</div>` };
+function draw(focus) { $('pg').innerHTML = V[s.at](); if (focus) { $(focus === true ? 'h' : focus)?.focus({ preventScroll: focus !== true }); if (focus === true) { ui.toast.clear(); scrollTo(0, 0); ui.settle($('pg')); } } }
+function enter() { s.end = now() + 30; s.log = []; log('Opened Payment settings with emergency access'); s.at = 'in'; }
+$('pg').addEventListener('submit', (e) => { e.preventDefault(); if (e.target.id === 'af') { s.after = $('after').value.trim(); s.sent = true; draw(); ui.toast('Added. The owners can read it'); return; }
+  s.kind = $('f').elements.w.value; s.why = $('why').value.trim(); const ok = s.kind && s.why.split(/\s+/).length >= 3; $('why-e').hidden = ok; $('why').setAttribute('aria-invalid', !ok); if (!ok) { (s.kind ? $('why') : $('f').querySelector('[name=w]')).focus(); return; } enter(); draw(true); ui.toast('Isobel and Marcus have been told', { ms: 4000 }); });
+$('pg').addEventListener('input', (e) => { if (e.target.id === 'why') s.why = e.target.value; if (e.target.name === 'w') s.kind = e.target.value; if (e.target.id === 'after') s.after = e.target.value; });
+$('pg').addEventListener('change', (e) => { if (e.target.id === 'card') { s.card = e.target.checked; log(`Turned card payments ${s.card ? 'on' : 'off'}`, 1, 'card'); draw('card'); } });
+$('pg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const g = b.dataset.go;
+  if (g) { if (g === 'ended') { log('Left. Access ended'); s.stop = now(); s.auto = false; } s.at = g; draw(true); }
+  if (b.dataset.ask) { b.className = 'ui-btn ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${ui.icon('check')}Asked at ${clock(now())}`; delete b.dataset.ask; }
+  if (b.id === 'svc') { s.svc = !s.svc; log(s.svc ? 'Changed the payment service from Cardhouse to Paylane' : 'Changed the payment service back to Cardhouse', 1, 'svc'); draw('svc'); }
+  if (b.id === 'ask2') { s.second = 'wait'; s.asked = now(); log('Asked for a second person to change the bank account'); draw('take'); } if (b.id === 'take') { s.second = ''; log('Took the question back'); draw('ask2'); }
+  if (b.id === 'ben') { s.second = 'yes'; log('Ben Carter agreed to a change of the bank account'); draw('bank'); ui.say('Ben Carter agreed'); } if (b.id === 'bank') ui.toast('The form for the new account opens here');
+  if (b.dataset.back && b.getAttribute('aria-disabled') !== 'true') { const l = s.log[b.dataset.back]; l.undone = true; b.textContent = 'Put back'; b.setAttribute('aria-disabled', 'true'); ui.toast('Put back to how it was before', { action: 'Undo', onAction() { l.undone = false; draw(); } }); }
+  if (b.dataset.done) { s.done = b.dataset.done; draw(true); } if (b.id === 're') { s.done = ''; draw(true); } });
+setInterval(() => { if (s?.at !== 'in') return; const l = $('left'); if (now() >= s.end) { log('Time was over. Access ended'); s.stop = now(); s.auto = true; s.at = 'ended'; draw(true); return; } const t = left(); if (l && l.textContent !== t) l.textContent = t; }, 500);
+document.addEventListener('ui:state', () => { const v = ui.state, W = 'Cardhouse has been down since 1:48 pm and nobody can pay. I want to switch the shop to the spare payment service.'; T0 = performance.now(); s = { at: 'form', kind: 'pay', why: v === 'nothing-written' ? '' : W, log: [], card: true, svc: false, second: '', after: '' };
+  if (v === 'nothing-written') s.kind = ''; if (v === 'locked') s.at = v; if (['you-are-in', 'second-person'].includes(v)) enter(); if (v === 'second-person') { s.second = 'wait'; s.asked = now(); log('Asked for a second person to change the bank account'); }
+  if (['ended', 'review', 'reviewed'].includes(v)) { s.svc = true; s.log = [[850, 'Opened Payment settings with emergency access'], [851, 'Turned card payments off', 1], [853, 'Changed the payment service from Cardhouse to Paylane', 1], [854, 'Turned card payments on', 1], [862, 'Left. Access ended']].map(([t, text, ch]) => ({ t, text, ch })); s.stop = 862; s.after = v === 'ended' ? '' : 'Paylane works, first order paid at 2:15 pm. Cardhouse has to be switched back once it is up.'; s.at = v === 'ended' ? 'ended' : 'review'; if (v === 'reviewed') s.done = 'fine'; } draw(); });
+</script>
+</body>
+</html>

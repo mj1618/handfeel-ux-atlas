@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behaviour log: before, behaviour, after</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul { margin: 0; } h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1160px; margin-inline: auto; padding: 24px 32px 40px; display: grid; gap: 24px; overflow-wrap: anywhere; } .wrap > * { min-width: 0; }
+.h1 { font: 600 var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } .h2 { font-size: var(--fs-16); line-height: 24px; font-weight: 600; } .quiet { color: var(--text-muted); } .foot { color: var(--text-muted); font-size: var(--fs-13); }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.three fieldset { border: 0; margin: 0; padding: 16px 20px 20px; min-width: 0; display: grid; gap: 8px; align-content: start; } .three fieldset + fieldset { border-left: 1px solid var(--line); }
+.three legend { float: left; width: 100%; padding: 0; font-size: var(--fs-16); line-height: 24px; font-weight: 600; } .three legend small { display: block; font-weight: 400; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.pick { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 36px; padding: 7px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .pick:hover { background: var(--wash-1); } .pick svg { flex: none; visibility: hidden; color: var(--accent); }
+.pick[aria-pressed=true] { border-color: var(--accent); background: var(--wash-accent); font-weight: 500; } .pick[aria-pressed=true] svg { visibility: visible; }
+.end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; padding: 16px 20px; border-top: 1px solid var(--line); } .end .ui-field { min-width: 0; } .end .note { flex: 1 1 200px; } .end .go { margin-left: auto; display: flex; gap: 8px; }
+.err { grid-column: 1 / -1; padding: 0 20px 16px; margin-top: -4px; }
+.low { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; } .low section { display: grid; gap: 12px; min-width: 0; } .hd { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; min-height: 36px; }
+.bars { list-style: none; padding: 0; display: grid; gap: 4px; margin-inline: -8px; } .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; width: 100%; padding: 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .bar:hover { background: var(--wash-1); } .bar[aria-pressed=true] { background: var(--wash-2); } .bar i { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--surface-2); } .bar i::before { content: ""; display: block; height: 100%; width: var(--v); border-radius: 4px; background: var(--line-field); } li:first-child > .bar { font-weight: 600; } li:first-child > .bar i::before { background: var(--primary); }
+.say { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; }
+.log { list-style: none; padding: 0; } .log li { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 0; border-top: 1px solid var(--line); align-items: start; } .log li:first-child { border-top-color: var(--line-press); } .log time { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .chain { display: grid; gap: 2px; } .chain b { font-weight: 600; } .chain span { color: var(--text-muted); } .chain .n { font-size: var(--fs-13); }
+.log .new { background: var(--wash-accent); }
+@media (max-width: 760px) {
+  .wrap { padding: 16px 16px 32px; gap: 20px; } .h1 { font-size: 22px; line-height: 28px; } .three { grid-template-columns: minmax(0, 1fr); border-width: 1px 0; border-radius: 0; margin-inline: -16px; } .three fieldset { padding: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .three fieldset + fieldset { border-left: 0; border-top: 1px solid var(--line); } .three legend, .three .other { grid-column: 1 / -1; } .pick { min-height: 48px; padding: 6px 10px; }
+  .end { padding: 16px; } .end .ui-field { flex: 1 1 100%; } .end .go { width: 100%; } .end .go .ui-btn { flex: 1; } .err { padding: 0 16px 16px; } .low { grid-template-columns: minmax(0, 1fr); gap: 28px; } .log li { grid-template-columns: minmax(0, 1fr) auto; } .log time { grid-column: 1; } .chain { grid-column: 1; } .log .ui-btn { grid-row: 1 / 3; grid-column: 2; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><p class="quiet">George Tran, at home</p><h1 class="h1" id="h" tabindex="-1">What happened?</h1></header>
+  <form class="three" id="f" novalidate></form>
+  <div class="low" id="low"></div>
+  <p class="foot">Example data, not medical advice.</p>
+</main>
+<script>
+/* George Tran is the same patient as in the other options of this type. Here his carers note the moments when care goes wrong. */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, S = ui.state, I = ui.icon;
+const SETS = {
+  before: ['Before', 'What was going on? Press all that fit.', ['Dressing change', 'Just woken up', 'In pain', 'Asked to exercise', 'Loud room', 'Alone for a while']],
+  did: ['What he did', 'One thing. What you saw or heard.', ['Shouted', 'Pushed us away', 'Pulled the dressing off', 'Refused to stand up', 'Cried']],
+  after: ['After', 'What did you do, or what followed?', ['Stopped and waited', 'Talked quietly', 'Did it later', 'Somebody else took over', 'Carried on']] };
+const LONG = [[1, 'Under 1 min'], [3, '1 to 5 min'], [10, '5 to 15 min'], [20, 'Longer']];
+const e = (d, t, before, did, after, m, by, note = '') => ({ d, t, before: before.split('+'), did, after: after.split('+'), m, by, note });
+let LOG = [
+  e('2026-12-27', '6:40 pm', 'Dressing change', 'Shouted', 'Stopped and waited', 3, 'Tomas Reyes'),
+  e('2026-12-27', '8:15 am', 'Just woken up+Dressing change', 'Pushed us away', 'Carried on', 20, 'Bea Lindholm', 'He had not had breakfast.'),
+  e('2026-12-25', '3:20 pm', 'Loud room', 'Shouted', 'Talked quietly', 3, 'Bea Lindholm', 'Six visitors and the television.'),
+  e('2026-12-24', '6:35 pm', 'Dressing change+In pain', 'Shouted', 'Stopped and waited+Did it later', 3, 'Tomas Reyes'),
+  e('2026-12-23', '10:05 am', 'Asked to exercise+In pain', 'Refused to stand up', 'Did it later', 3, 'Ines Carvalho'),
+  e('2026-12-22', '8:10 am', 'Just woken up+Dressing change', 'Pushed us away', 'Carried on', 10, 'Bea Lindholm'),
+  e('2026-12-21', '6:50 pm', 'Dressing change', 'Shouted', 'Carried on', 20, 'Bea Lindholm'),
+  e('2026-12-20', '2:30 pm', 'Alone for a while', 'Pulled the dressing off', 'Talked quietly', 3, 'Tomas Reyes', 'The edge had come loose.'),
+  e('2026-12-19', '10:15 am', 'Asked to exercise', 'Refused to stand up', 'Talked quietly', 3, 'Ines Carvalho'),
+  e('2026-12-18', '6:30 pm', 'Dressing change', 'Pushed us away', 'Stopped and waited', 1, 'Tomas Reyes'),
+  e('2026-12-16', '8:20 am', 'Just woken up', 'Shouted', 'Stopped and waited', 3, 'Bea Lindholm'),
+  e('2026-12-15', '6:45 pm', 'Dressing change', 'Shouted', 'Somebody else took over', 10, 'Bea Lindholm')];
+if (S === 'empty') LOG = []; if (S === 'too-few') LOG = LOG.slice(0, 3);
+const blank = () => ({ d: D.iso(D.today()), t: '10:42 am', before: [], did: '', after: [], m: 3, note: '', by: 'Tomas Reyes' });
+let now = blank(), edit = null, only = '', trig = S === 'one-trigger' ? 'Dressing change' : '', fresh = null, own = { before: [], did: [], after: [] }, all = false;
+const has = (k, v) => k === 'did' ? now.did === v : now[k].includes(v), short = (s) => { const d = D.fromIso(s); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const some = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+function group(k) { const [t, s, l] = SETS[k], list = [...l, ...own[k], ...(k === 'did' ? [now.did] : now[k])].filter((v, i, a) => v && a.indexOf(v) === i);
+  return `<legend>${t}<small>${s}</small></legend>${list.map((v) => `<button class="pick" type="button" data-k="${k}" data-v="${esc(v)}" aria-pressed="${has(k, v)}"><span>${esc(v)}</span>${I('check', 'sm')}</button>`).join('')}<div class="other"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-other="${k}">${I('plus', 'sm')}Something else</button><input class="ui-input" data-own="${k}" aria-label="${t}: something else" placeholder="Write it and press Enter" maxlength="60" hidden></div>`; }
+function form() {
+  $('f').innerHTML = `${Object.keys(SETS).map((k) => `<fieldset id="g-${k}">${group(k)}</fieldset>`).join('')}
+    <div class="end"><div class="ui-field"><label class="ui-label" for="day">Day</label><div class="ui-control" data-ui-date><input class="ui-input" id="day" data-value="${now.d}" data-max="${D.iso(D.today())}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${I('calendar')}</button></div></div>
+    <div class="ui-field"><label class="ui-label" for="at">Time</label><div class="ui-combo" data-ui-time="15"><div class="ui-control">${I('clock')}<input class="ui-input" id="at" data-value="${now.t}" size="8"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div>
+    <div class="ui-field"><label class="ui-label" for="len">How long</label><span class="ui-select"><select id="len">${LONG.map(([m, t]) => `<option value="${m}" ${m === now.m ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>
+    <div class="ui-field note"><label class="ui-label" for="note">Note <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="note" value="${esc(now.note)}" maxlength="160"></div>
+    <div class="go">${edit ? '<button class="ui-btn ui-btn--lg" type="button" id="stop">Cancel</button>' : ''}<button class="ui-btn ui-btn--primary ui-btn--lg" id="save">${edit ? 'Save changes' : 'Save'}</button></div></div>
+    <p class="ui-error err" id="err" hidden>${I('alert', 'sm')}<span></span></p>`;
+  $('h').textContent = edit ? `Change ${short(edit.d)}, ${edit.t}` : 'What happened?';
+}
+function regroup(k, focus) { $(`g-${k}`).innerHTML = group(k); if (focus) [...$(`g-${k}`).querySelectorAll('.pick')].find((b) => b.dataset.v === focus)?.focus(); }
+function low() {
+  const el = $('low'), key = el.contains(document.activeElement) ? document.activeElement.dataset.f : '';
+  if (!LOG.length) { el.style.display = 'block'; el.innerHTML = '<div class="ui-empty"><h3>Nothing noted yet</h3><p>After five times you see here what usually comes before.</p></div>'; return; } el.style.display = '';
+  const set = LOG.filter((x) => !only || x.did === only), n = {}; set.forEach((x) => x.before.forEach((b) => { n[b] = (n[b] || 0) + 1; }));
+  const rank = Object.entries(n).sort((a, b) => b[1] - a[1]); if (trig && !n[trig]) trig = '';
+  const top = trig || rank[0]?.[0], hit = set.filter((x) => x.before.includes(top)), mean = {}; hit.forEach((x) => x.after.forEach((a) => (mean[a] ||= []).push(x.m)));
+  const avg = Object.entries(mean).filter(([, l]) => l.length > 1).map(([a, l]) => [a, Math.round(l.reduce((p, c) => p + c) / l.length)]).sort((a, b) => a[1] - b[1]);
+  const seen = set.filter((x) => !trig || x.before.includes(trig)), show = all ? seen : seen.slice(0, 5);
+  const did = [...new Set(LOG.map((x) => x.did))];
+  el.innerHTML = `<section aria-labelledby="p-h"><div class="hd"><h2 class="h2" id="p-h">What usually comes before</h2>${LOG.length < 5 ? '' : `<span class="ui-select ui-select--sm"><select id="only" data-f="only" aria-label="Which behaviour"><option value="">Everything he did</option>${did.map((x) => `<option ${x === only ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></span>`}</div>
+    ${LOG.length < 5 ? `<p class="quiet">Only ${LOG.length} noted so far. From 5 on, this shows what comes up most.</p>` : `<p class="say"><b>${esc(top)}</b> came before ${n[top]} of ${set.length}.${avg.length > 1 && avg[0][1] < avg.at(-1)[1] ? ` It was over in about ${avg[0][1]} min after “${esc(avg[0][0].toLowerCase())}”, and ${avg.at(-1)[1]} min after “${esc(avg.at(-1)[0].toLowerCase())}”.` : ''}</p>
+    <ul class="bars">${rank.map(([b, c]) => `<li><button class="bar" data-f="b-${esc(b)}" data-t="${esc(b)}" aria-pressed="${b === trig}"><span>${esc(b)}</span><span class="ui-num">${c}</span><i style="--v:${c / set.length * 100}%"></i></button></li>`).join('')}</ul>`}</section>
+    <section aria-labelledby="l-h"><div class="hd"><h2 class="h2" id="l-h">${trig ? `${esc(trig)}: ${some(seen.length, 'time', 'times')}` : `Last 14 days: ${some(seen.length, 'time', 'times')}`}</h2>${trig ? '<button class="ui-btn ui-btn--ghost ui-btn--sm" id="any" data-f="any">Show all</button>' : ''}</div>
+    <ul class="log">${show.map((x) => `<li ${x === fresh ? 'class="new"' : ''}><time>${short(x.d)}<br>${x.t}</time><div class="chain"><span>${esc(x.before.join(', ')) || 'Nothing noticed before'}</span><b>${esc(x.did)}</b><span>${esc(x.after.join(', ')) || 'Nothing noted after'}, ${LONG.find((l) => l[0] === x.m)[1].toLowerCase()}</span><span class="n">${x.note ? `${esc(x.note)} ` : ''}${esc(x.by)}</span></div><button class="ui-btn ui-btn--ghost ui-btn--sm" data-f="e-${LOG.indexOf(x)}" data-edit="${LOG.indexOf(x)}" aria-label="Edit ${short(x.d)}, ${x.t}">Edit</button></li>`).join('')}</ul>${seen.length > 5 ? `<button class="ui-btn ui-btn--sm" style="justify-self:start" id="more" data-f="more">${all ? 'Show 5' : `Show all ${seen.length}`}</button>` : ''}</section>`;
+  if (key) [...el.querySelectorAll('[data-f]')].find((b) => b.dataset.f === key)?.focus({ preventScroll: true });
+}
+const fault = (t) => { $('err').hidden = !t; $('err').lastElementChild.textContent = t || ''; };
+$('f').addEventListener('click', (ev) => {
+  const p = ev.target.closest('.pick'), o = ev.target.closest('[data-other]');
+  if (p) { const { k, v } = p.dataset; if (k === 'did') now.did = now.did === v ? '' : v; else now[k] = has(k, v) ? now[k].filter((x) => x !== v) : [...now[k], v]; $(`g-${k}`).querySelectorAll('.pick').forEach((b) => b.setAttribute('aria-pressed', has(k, b.dataset.v))); if (now.did) fault(''); }
+  if (o) { const i = o.nextElementSibling; o.hidden = true; i.hidden = false; i.focus(); }
+  if (ev.target.closest('#stop')) { edit = null; now = blank(); form(); $('h').focus(); }
+});
+$('f').addEventListener('keydown', (ev) => { const k = ev.target.dataset?.own; if (!k) return; if (ev.key === 'Escape') { regroup(k); $(`g-${k}`).querySelector('[data-other]').focus(); } if (ev.key !== 'Enter') return; ev.preventDefault(); const v = ev.target.value.trim(); if (!v) return; own[k].push(v); if (k === 'did') now.did = v; else now[k].push(v); regroup(k, v); });
+$('f').addEventListener('submit', (ev) => {
+  ev.preventDefault(); if ($('day').getAttribute('aria-invalid') === 'true' || $('at').getAttribute('aria-invalid') === 'true') return;
+  document.querySelectorAll('[data-own]').forEach((i) => { const v = i.value.trim(), k = i.dataset.own; if (v && !i.hidden) { own[k].push(v); if (k === 'did') now.did = v; else now[k].push(v); } });
+  if (!now.did) { fault('Press what he did. The other two can stay empty.'); $('g-did').querySelector('.pick').focus(); return; }
+  Object.assign(now, { d: $('day').closest('[data-ui-date]').uiValue || now.d, t: $('at').value || now.t, m: +$('len').value, note: $('note').value.trim() });
+  const was = [...LOG], old = edit; if (edit) LOG = LOG.map((x) => x === old ? now : x); else LOG.unshift(now);
+  const key = (x) => { const m = x.t.match(/(\d+)(?::(\d+))?\s*(am|pm)/i) || [0, 0, 0, 'am']; return x.d + String((m[1] % 12 + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + +(m[2] || 0)).padStart(4, '0'); };
+  LOG.sort((a, b) => key(b).localeCompare(key(a))); fresh = now; edit = null; trig = ''; now = blank(); form(); low(); $('h').focus();
+  ui.toast(old ? 'Changed' : 'Saved', { action: 'Undo', onAction() { LOG = was; fresh = null; low(); } });
+});
+$('low').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.t) { trig = trig === b.dataset.t ? '' : b.dataset.t; low(); } if (b.id === 'any') { trig = ''; low(); $('l-h').tabIndex = -1; $('l-h').focus(); } if (b.id === 'more') { all = !all; low(); }
+  if (b.dataset.edit) { edit = LOG[b.dataset.edit]; now = { ...edit, before: [...edit.before], after: [...edit.after] }; form(); $('h').focus(); $('h').scrollIntoView({ block: 'start' }); }
+});
+$('low').addEventListener('change', (ev) => { if (ev.target.id === 'only') { only = ev.target.value; trig = ''; low(); } });
+if (S === 'filled-in') Object.assign(now, { before: ['Dressing change'], did: 'Shouted', after: ['Stopped and waited'] });
+form(); low(); if (S === 'nothing-chosen') fault('Press what he did. The other two can stay empty.');
+</script>
+</body>
+</html>

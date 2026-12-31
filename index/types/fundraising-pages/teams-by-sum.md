@@ -3,7 +3,7 @@
 
 Teams stand in order of what they raised. Open one to join it or give to a person in it, and both sums grow.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Runs, school and company events where groups collect together for one cause.
@@ -83,3 +83,4 @@ The list first. A press opens the team over it, with “All teams” to go back 
 - [Supporter’s own fundraising page](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages/supporter-fundraising-page.md): A person you know, what they do for the cause, their own goal, and words from friends.
 - [Wall of givers](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages/wall-of-givers.md): Every giver is a brick with a name, by level or newest first. Find your own and change it.
 - [Fundraiser page with a goal bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages/goal-bar-donation-page.md): One column: a big total with its bar, a Donate button, then the story and who gave.
+- Alternative to [Giving day page](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages/one-day-with-a-clock.md): All giving in 24 hours: a clock, a growing total, an hour of doubled gifts, and groups that compete.

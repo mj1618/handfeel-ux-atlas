@@ -3,7 +3,7 @@
 
 The menu, search and content each have a name, so people can jump between them.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every page that has more than a heading and a text, above all apps with several panels

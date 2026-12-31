@@ -3,7 +3,7 @@
 
 Copy a role, tick and untick permissions by area, and see what differs.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with more than about 20 permissions, sold to teams whose jobs do not match your roles.

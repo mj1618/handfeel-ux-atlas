@@ -2,8 +2,8 @@
   "id": "ticket-pickers",
   "name": "Ticket type and quantity pickers",
   "section": "calendar-booking",
-  "job": "Choose which tickets and how many for an event, museum or attraction.",
-  "summary": "Choosing tickets before paying: counters, entry times, levels, codes, groups, passes, names and set-menu dinners.",
+  "job": "Choose which tickets and how many: for an event, a museum, a dinner, or a bus and train ride.",
+  "summary": "Choosing tickets before paying: counters, entry times, levels, codes, groups, passes, fare zones, names, set menus.",
   "usefulness": 52,
   "aka": [
     "ticket selector",
@@ -40,7 +40,17 @@
     "tasting menu booking",
     "set menu booking",
     "chef’s table booking",
-    "wine pairing add-on"
+    "wine pairing add-on",
+    "fare zones map",
+    "zone picker",
+    "fare zones",
+    "zone ticket",
+    "travel zones",
+    "transit zones",
+    "zone map",
+    "extension ticket",
+    "add-on zones",
+    "extra zone ticket"
   ],
   "tags": [
     "tickets",
@@ -51,7 +61,10 @@
     "presale",
     "season pass",
     "restaurant",
-    "set menu"
+    "set menu",
+    "zones",
+    "public transport",
+    "map"
   ],
   "decide": [
     {
@@ -93,6 +106,11 @@
       "if": "A ticket is a seat at a dinner with a set menu, and the price depends on the evening",
       "use": "set-menu-paid-ahead",
       "because": "Evening, time, drinks and diets are settled and paid at once, so nobody waits for a bill."
+    },
+    {
+      "if": "The price depends on how many fare zones the trip goes through",
+      "use": "zones-you-travel-through",
+      "because": "People see their zones on the map, and what one more would cost before they add it."
     }
   ],
   "compare": {
@@ -159,6 +177,13 @@
         "One menu, own diets",
         "Yes, matched drinks",
         "Plans change after paying"
+      ],
+      "zones-you-travel-through": [
+        "Which zones, or two stops",
+        "4, after two stops",
+        "Easy, adults and children",
+        "One more zone, a little",
+        "People miss a zone between"
       ]
     }
   },
@@ -175,7 +200,9 @@
     "A discount from a code as its own line in the total",
     "A deposit now and the rest at the table",
     "Two set menus to choose from, such as five or eight courses",
-    "A gift or a cake for a birthday as one more row"
+    "A gift or a cake for a birthday as one more row",
+    "Rings around the centre in place of a honeycomb",
+    "A 24-hour or monthly ticket for the same zones"
   ],
   "pitfalls": [
     "Prices without the fee, and a higher total at the end. Show the price people will pay from the start.",
@@ -192,7 +219,9 @@
     "A code whose limit shows only after paying is tried.",
     "“Pays for itself after a few visits” without the number. Say from which visit.",
     "A paid dinner ticket without a word about what happens when plans change. Say until when it can move, and that it can be passed on.",
-    "Asking for diets at the table. The kitchen has to know days before."
+    "Asking for diets at the table. The kitchen has to know days before.",
+    "Zones that do not touch sold without a word. Say which one is missing and add it in one press.",
+    "Paying again for zones that a pass already covers."
   ],
   "usedIn": [
     "event-pages",
@@ -206,7 +235,10 @@
     "countdowns",
     "my-bookings-pages",
     "calendars",
-    "plan-pickers"
+    "plan-pickers",
+    "journey-planners",
+    "fare-choices",
+    "mobile-tickets"
   ],
   "sources": [
     {
@@ -318,6 +350,22 @@
       "url": "https://www.northbaybusinessjournal.com/article/industry-news/the-french-laundry-single-thread-meadowood-switch-to-tock-prepaid-reserva/",
       "publisher": "North Bay Business Journal",
       "howUsed": "Dinners prepaid like tickets",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Ticket for additional zones",
+      "url": "https://ruter.no/en/about-our-tickets/additional-zones.md",
+      "publisher": "Ruter",
+      "howUsed": "With a season ticket people pay only for the zones it does not cover, priced by how many. Used for zones-you-travel-through.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Single tickets",
+      "url": "https://www.zvv.ch/en/travelcards-and-tickets/tickets/single-tickets.html",
+      "publisher": "Zurich Transport Network",
+      "howUsed": "Prices and how long a ticket is good for by number of zones, with a last step for all zones. Used for zones-you-travel-through.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1209,6 +1257,115 @@
       "apps": [
         "booking",
         "commerce"
+      ]
+    },
+    {
+      "id": "zones-you-travel-through",
+      "name": "Fare zone picker on a map",
+      "usefulness": 33,
+      "idea": "Press zones on the map, type their numbers or give two stops. Each next zone says what it would add.",
+      "bestFor": "City and regional transport where a ticket is good in the zones people choose",
+      "avoidWhen": "One flat fare, or people should only say where they go and get the cheapest ticket",
+      "tradeoffs": {
+        "gains": [
+          "Shows where the ticket is good, not only what it costs",
+          "Three ways in: map, number, two stops",
+          "One more zone has its price before it is pressed"
+        ],
+        "costs": [
+          "People have to know that zones exist",
+          "The map takes most of a phone screen"
+        ]
+      },
+      "seenIn": [
+        "Ruter: tickets for additional zones",
+        "ZVV Zurich: tickets by number of zones"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "From and To with every stop and its zone in brackets",
+          "“3 zones”, the chosen numbers with a cross each, a small field “Number” with Add",
+          "Adult and Child with price, minus and plus",
+          "How long the ticket is good for, the total, “Buy ticket”",
+          "The map: a honeycomb of numbered zones with stop names and lines. Chosen zones are tinted, the way between two stops is a thick line, every zone next to yours says “+$1.30”"
+        ],
+        "flow": [
+          "Give two stops: all zones on the way are chosen",
+          "Or press zones on the map, or type a number and Enter",
+          "Press a next zone to add it, press a chosen one to take it out",
+          "Say how many people, buy"
+        ],
+        "behaviour": [
+          "The price depends on the number of zones. From six on the ticket is good everywhere and more zones say “free”",
+          "A zone that does not touch the others brings those in between along, and a line says which",
+          "Taking out a zone in the middle leaves a gap: the part cut off turns red, buying stops, and “Add 24” closes it",
+          "Taking out a zone on the way between the two stops empties From and To and says why",
+          "Zones of a pass are green and cost nothing. Only the others are counted, at the price for extra zones",
+          "A number that does not exist is named, and the field keeps it",
+          "Child is half price"
+        ],
+        "states": [
+          "default: two stops, three zones",
+          "nothing-chosen",
+          "one-more-zone: one added by hand",
+          "gap-between: zones that do not touch",
+          "all-zones: six or more",
+          "with-a-pass: only the extra zone is paid",
+          "unknown-number"
+        ],
+        "keyboard": [
+          "Tab goes into the map once; arrow keys go from zone to zone",
+          "Enter or space on a zone: in or out",
+          "Enter in the number field: add it"
+        ],
+        "phone": "Stops first, then the map over the full width without stop names, then numbers and people. Total and Buy stay at the foot.",
+        "a11y": [
+          "Each zone is a button: “Zone 23, Hill Road, $1.30 more”",
+          "Everything on the map can be done with the number field",
+          "The number of zones is a live region"
+        ],
+        "copy": [
+          "“Zone 37 does not touch the others.” with “Add 24”",
+          "“Zones 10, 21 and 22 are in your pass.”",
+          "“No ticket needed” when the pass covers it"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same, with where you are as the first zone."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Your last three tickets by zones; press one to buy it again."
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "At a ticket machine: large map, or the number on a keypad."
+        }
+      ],
+      "alternatives": [
+        "fare-choices/right-ticket-by-zones-and-age",
+        "rows-with-counters",
+        "mobile-tickets/tap-in-and-out"
+      ],
+      "states": [
+        "default",
+        "nothing-chosen",
+        "one-more-zone",
+        "gap-between",
+        "all-zones",
+        "with-a-pass",
+        "unknown-number"
+      ],
+      "height": 660,
+      "width": "full",
+      "apps": [
+        "booking"
       ]
     }
   ]

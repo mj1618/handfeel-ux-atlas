@@ -3,7 +3,7 @@
 
 A slim header with the seller, then all their products with kinds beside them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Sellers with twenty to several hundred ready-made things, and visitors who want to see more of the range.

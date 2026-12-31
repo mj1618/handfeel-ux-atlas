@@ -3,7 +3,7 @@
 
 Point at the meter; it reads the numbers and compares them with last time.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Energy and water suppliers, landlords, vehicle and machine hours
@@ -80,4 +80,5 @@ Same order, camera at full width, field and button below it at full width. The n
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
 - [Take a photo with the camera](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/take-a-photo.md) in Profile picture and photo fields: Opens the camera inside the field, with a frame to aim, then Retake or Use this photo.
 - Alternative to [Zoom buttons and dial](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls/zoom-buttons-and-dial.md) in Camera controls: Press .5, 1 or 3 to jump closer. Drag over them and a dial sets it exactly.
+- Alternative to [Count things in a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture/count-things-in-a-photo.md): Every pipe in the photo gets a dot. Press to add a missed one or take a wrong one away.
 - Alternative to [Supplier switch tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/switching-providers/supplier-switch-tracker.md) in Switch or move energy, internet and phone: The page says the one thing to do today, with every step and its day beside it.

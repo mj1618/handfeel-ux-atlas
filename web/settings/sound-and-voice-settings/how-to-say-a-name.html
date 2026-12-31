@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teach the voice how to say a name</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, p, ul) { margin: 0; padding: 0; } :where(ul) { list-style: none; }
+main { max-width: 760px; margin-inline: auto; padding: 32px; display: grid; gap: 28px; }
+h1.ui-title { font-size: 24px; line-height: 32px; } .lead { margin-top: 4px; color: var(--text-muted); }
+.fix { display: grid; gap: 20px; padding: 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.two .ui-input { font-size: 20px; } #like { font-weight: 600; }
+.ideas { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: -6px; } .ideas > span { color: var(--text-muted); font-size: var(--fs-13); }
+.heard { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 20px; align-items: center; padding: 18px 20px; border-radius: var(--r-md); background: var(--surface-2); } .heard p { font-size: 20px; line-height: 30px; overflow-wrap: anywhere; } .heard mark { background: var(--strong); color: var(--on-strong); border-radius: 4px; padding: 0 4px; } .heard small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.acts .ui-choice { flex: 1 1 240px; }
+.rec { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .rec p { color: var(--text-muted); font-size: var(--fs-13); } #mic[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+.words li { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; min-height: 56px; padding: 6px 0; border-top: 1px solid var(--line); } .words li:last-child { border-bottom: 1px solid var(--line); } .words b, .words span { overflow-wrap: anywhere; } .words small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-weight: 400; }
+.words .acts2 { display: flex; } .words li.is-open { background: var(--wash-accent); }
+.note { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { main { padding: 16px; gap: 20px; } h1.ui-title { font-size: 22px; } .fix { padding: 16px; gap: 16px; } .two { grid-template-columns: minmax(0, 1fr); gap: 16px; } .heard { grid-template-columns: minmax(0, 1fr); padding: 14px; } .acts .ui-btn { flex: 1; } .words li { grid-template-columns: 44px minmax(0, 1fr) auto; } .words .how { grid-column: 2; grid-row: 2; } .words .acts2 { grid-row: 1 / 3; grid-column: 3; } }
+</style>
+</head>
+<body>
+<main>
+  <header><h1 class="ui-title">How to say names</h1><p class="lead">The voice says them this way in every text.</p></header>
+  <form class="fix" id="form" novalidate aria-label="One name">
+    <div class="two">
+      <div class="ui-field"><label class="ui-label" for="word">Written</label><input class="ui-input ui-input--xl" id="word" autocomplete="off" spellcheck="false" aria-describedby="word-e"><p class="ui-error" id="word-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="ui-field"><label class="ui-label" for="like">Sounds like</label><input class="ui-input ui-input--xl" id="like" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="like-h like-e"><p class="ui-help" id="like-h">Capitals for the loud part: shi-VAWN</p><p class="ui-error" id="like-e" hidden><i data-ui-icon="alert sm"></i><span>Write how it sounds, or say it</span></p></div>
+    </div>
+    <div class="ideas" id="ideas" role="group" aria-label="Ideas"></div>
+    <div class="rec"><button class="ui-btn" type="button" id="mic" aria-pressed="false"></button><p id="mic-s" role="status"></p></div>
+    <div class="heard"><p id="line"></p><div class="ui-row"><button class="ui-btn" type="button" id="old">Before</button><button class="ui-btn" type="button" id="new"><i data-ui-icon="play"></i>Hear it</button></div></div>
+    <div class="acts"><label class="ui-choice"><input class="ui-check" type="checkbox" id="exact"><span class="ui-choice__text"><span>Only with these capitals</span><span class="ui-small ui-muted">So that Reading is the town, and reading stays reading</span></span></label><button class="ui-btn" type="button" id="cancel">Cancel</button><button class="ui-btn ui-btn--primary" id="save">Save</button></div>
+  </form>
+  <section aria-labelledby="h"><div class="ui-heading"><h2 id="h">Your names and words</h2><button class="ui-btn ui-btn--sm" type="button" id="add"><i data-ui-icon="plus sm"></i>Add</button></div><ul class="words" id="list"></ul><div class="ui-empty" id="none" hidden><h3>No names yet</h3><p>Add the ones the voice gets wrong.</p></div></section>
+  <p class="note">This demo does not use your microphone. It speaks with a voice of your computer.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, { icon } = ui;
+const START = () => [{ w: 'Nguyen', l: 'WIN', x: true }, { w: 'Reading', l: 'REDD-ing', x: true }, { w: 'Raghunathan', l: 'rah-goo-NAH-tun', x: false }, { w: 'Tallybook', l: 'TAL-ee-book', x: false }, { w: 'Wagga Wagga', l: 'WOG-uh WOG-uh', x: false }];
+const IDEAS = { siobhan: ['shi-VAWN', 'SHIV-awn', 'shiv-AWN'], nguyen: ['WIN', 'NWIN', 'noo-YEN'], reading: ['REDD-ing', 'REED-ing'], xavier: ['ZAY-vee-er', 'ex-ZAY-vee-er'], niamh: ['NEEV', 'NEE-uv'] }, SAID = { siobhan: 'shi-VAWN', nguyen: 'WIN', niamh: 'NEEV' };
+let L, cur = null, rec = 0, st;
+const key = () => $('word').value.trim().toLowerCase(), sentence = (w) => [`Hello `, w, `, your order is ready to collect.`];
+/* For the voice: no hyphens and no capitals, or it spells the letters out */
+const plain = (l) => l.replace(/-/g, '').toLowerCase();
+const say = (text) => { const s = globalThis.speechSynthesis; s?.cancel(); const v = s?.getVoices().filter((x) => x.localService && /^en/.test(x.lang)); if (v?.length) { const u = new SpeechSynthesisUtterance(text); u.voice = v.find((x) => /AU/.test(x.lang)) || v[0]; s.speak(u); } };
+const line = () => { const w = $('word').value.trim() || 'Siobhan', l = $('like').value.trim(), [a, , c] = sentence(w); $('line').innerHTML = `${a}<mark>${esc(l || w)}</mark>${c}<small>${l ? `Read out for “${esc(w)}”` : 'As the voice says it now'}</small>`; };
+const ideas = () => { const a = IDEAS[key()] || []; $('ideas').hidden = !a.length; $('ideas').innerHTML = `<span>Ideas</span>${a.map((x) => `<button class="ui-btn ui-btn--sm" type="button" data-idea="${x}" aria-label="Hear and use ${x}">${icon('play', 'sm')}${x}</button>`).join('')}`; };
+const bad = (id, t) => { const e = $(id + '-e'); e.hidden = !t; if (t) { if (t !== true) e.lastElementChild.innerHTML = t; $(id).setAttribute('aria-invalid', 'true'); } else $(id).removeAttribute('aria-invalid'); };
+const mic = (s = '') => { $('mic').setAttribute('aria-pressed', !!rec); $('mic').innerHTML = `${icon('mic')}${rec ? 'Stop' : 'Say it yourself'}`; $('mic-s').textContent = s || 'We write down what we heard'; };
+const list = () => { $('none').hidden = !!L.length; $('list').hidden = !L.length; $('list').innerHTML = L.map((e, i) => `<li class="${cur === e ? 'is-open' : ''}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-hear="${i}" aria-label="Hear ${esc(e.w)}">${icon('play')}</button><b>${esc(e.w)}${e.x ? '<small>Only with these capitals</small>' : ''}</b><span class="how">${esc(e.l)}</span><span class="acts2"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-edit="${i}" aria-label="Edit ${esc(e.w)}">${icon('edit')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-del="${i}" aria-label="Delete ${esc(e.w)}">${icon('trash')}</button></span></li>`).join(''); };
+const open = (e, w = '', l = '') => { cur = e; $('form').hidden = false; $('word').value = e ? e.w : w; $('like').value = e ? e.l : l; $('exact').checked = !!e?.x; rec = 0; bad('word'); bad('like'); mic(); ideas(); line(); list(); };
+const shut = () => { cur = null; $('form').hidden = true; list(); $('add').focus(); };
+const twin = () => L.find((x) => x !== cur && x.w.toLowerCase() === key());
+$('word').addEventListener('input', () => { bad('word'); ideas(); line(); }); $('like').addEventListener('input', () => { bad('like'); line(); });
+$('word').addEventListener('change', () => { const t = twin(); if (t) bad('word', `Already in your list as ${esc(t.l)}. <button class="ui-link" type="button" data-twin>Change that one</button>`); });
+$('new').onclick = () => { const l = $('like').value.trim(), [a, , c] = sentence(''); say(a + (l ? plain(l) : $('word').value.trim() || 'Siobhan') + c); };
+$('old').onclick = () => { const [a, w, c] = sentence($('word').value.trim() || 'Siobhan'); say(a + w + c); };
+$('mic').onclick = () => { if (!key()) { bad('word', 'Write the name first'); return $('word').focus(); } if (!rec) { rec = 1; mic('Listening. Say it once, as you would to a friend.'); clearTimeout(st); st = setTimeout(done, 2600); } else done(); };
+const done = () => { if (!rec) return; clearTimeout(st); rec = 0; const h = SAID[key()] || $('word').value.trim().toLowerCase(); ui.write($('like'), h); bad('like'); line(); mic(`We heard “${h}”. Hear it, and change it if it is not right.`); };
+$('form').addEventListener('submit', (e) => { e.preventDefault(); const w = $('word').value.trim(), l = $('like').value.trim(); if (!w) { bad('word', 'Write the name as it stands in your texts'); return $('word').focus(); } if (twin()) { $('word').dispatchEvent(new Event('change')); return $('word').focus(); } if (!l) { bad('like', true); return $('like').focus(); }
+  const o = { w, l, x: $('exact').checked }; if (cur) Object.assign(cur, o); else L.unshift(o); shut(); ui.toast(`The voice now says ${l}`, { kind: 'good' }); });
+$('cancel').onclick = shut; $('add').onclick = () => { open(null); $('word').focus(); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.idea) { ui.write($('like'), d.idea); bad('like'); line(); $('new').click(); } if (d.hear) { const x = L[d.hear], [a, , c] = sentence(''); say(a + plain(x.l) + c); } if (d.edit) { open(L[d.edit]); $('like').focus(); $('form').scrollIntoView({ block: 'nearest' }); } if ('twin' in d) { open(twin()); $('like').focus(); }
+  if (d.del) { const i = +d.del, x = L[i]; L.splice(i, 1); if (cur === x) shut(); else list(); (document.querySelectorAll('[data-del]')[Math.min(i, L.length - 1)] || $('add')).focus(); ui.toast(`${x.w} is said the old way again`, { action: 'Undo', onAction() { L.splice(i, 0, x); list(); } }); } });
+document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state; L = s === 'no-names-yet' ? [] : START(); if (s === 'no-names-yet' || s === 'list-only') { cur = null; $('form').hidden = true; list(); return; } if (s === 'already-there') { open(null, 'nguyen'); $('word').dispatchEvent(new Event('change')); return; } open(null, 'Siobhan', s === 'said-by-you' ? '' : 'shi-VAWN'); if (s === 'said-by-you') { rec = 1; done(); } }));
+addEventListener('pagehide', () => globalThis.speechSynthesis?.cancel()); globalThis.speechSynthesis?.getVoices();
+</script>
+</body>
+</html>

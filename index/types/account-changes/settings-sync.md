@@ -3,7 +3,7 @@
 
 One switch: what you change here changes on your other devices too.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Browsers, editors, mail and work tools that people use on a laptop and a phone
@@ -77,3 +77,4 @@ The switches first, the two devices below. In the first-time table the setting s
 - [Export and import settings file](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes/export-and-import-settings-file.md): Save your settings as a file; when you bring one in, see each change before it is made.
 - [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md): Let someone keep their own details, look and sign-in right and safe.
 - Alternative to [Import from another browser](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes/import-from-another-browser.md): Pick the browser you used before, tick what to bring, and start with everything in place.
+- Alternative to [Move to a new phone or computer](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes/move-to-a-new-device.md): Old and new side by side show the same code. Tick what comes along, copy, and check what is missing.

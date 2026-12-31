@@ -3,7 +3,7 @@
 
 The agenda with its papers as one book: read a page, note something, vote, sign the last minutes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Boards, committees, associations, owners’ meetings and school councils, on a tablet or laptop.
@@ -85,3 +85,4 @@ The agenda is the first screen. An item opens in full width with a way back; the
 - [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md): Ask a group one question, or find a time, and see what most of them want or think.
 - [Guided contract signing](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- Alternative to [Agenda and papers builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/put-the-papers-together.md): Put items in order, see whose paper is missing, and send each group its own pack.

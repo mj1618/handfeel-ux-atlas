@@ -3,7 +3,7 @@
 
 The same sides are photographed at pick-up and return, and only what is new is asked about.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cars, vans, bikes, boats, tools and holiday homes: anything that comes back and can be scratched.

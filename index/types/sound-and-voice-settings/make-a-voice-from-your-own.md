@@ -3,7 +3,7 @@
 
 Agree first, read eight lines aloud or upload a recording, listen, then say who may use the voice.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reading aloud, phone messages and videos in the voice of one person who wants that, and people who may lose their voice.
@@ -86,3 +86,4 @@ The line is as wide as the screen and the button is under the thumb. The eight l
 - [Voice cards by mood](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/voice-cards-by-mood.md): Six cards such as Calm, Warm and Brisk. Press one and it speaks.
 - [Speaking instead of typing](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields.md): Fill a field by talking, and correct what was misheard.
 - [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md): Get a yes from the browser for something the task needs, and carry on well after a no.
+- Alternative to [Teach the voice how to say a name](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/how-to-say-a-name.md): Type a name as it sounds, or say it yourself; the voice then says it so in every text.

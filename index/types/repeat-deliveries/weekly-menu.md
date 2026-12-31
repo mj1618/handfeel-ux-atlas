@@ -3,7 +3,7 @@
 
 This week’s choice as pictures. Fill your box, change it until the cut-off, or skip the week.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Meal kits and food boxes where the choice changes each week
@@ -79,4 +79,6 @@ Weeks scroll sideways, things stand in two columns. The bar at the bottom shows 
 
 - [Subscription management page](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages/subscription-control-page.md) in My account pages: Opens on the next delivery: swap, skip, reschedule or pause it, and see the price.
 - [Picture menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/picture-menu.md) in Restaurant menus and dish options: Large pictures with name and price, one course at a time; press one to see it full size.
+- Alternative to [Rent and swap: a few things at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/swap-what-you-have-at-home.md) in Trade-in and rental: Pay monthly for five places. Choose the next pieces, and send back, keep or buy what you have.
 - Alternative to [Weekly farm box website](https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-and-winery-websites/weekly-farm-box.md) in Farm, brewery and winery websites: Pick a box size, type your postcode, and see the delivery day. Swap two things you don’t like.
+- Alternative to [Weekly box planner: share out the harvest](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/share-out-the-harvest.md): Crops down, box sizes across. Each amount you type is taken off the harvest at once.

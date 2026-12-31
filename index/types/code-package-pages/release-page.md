@@ -3,7 +3,7 @@
 
 One version: what it brings in plain words, and the right file for your computer.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Projects with files to download, and versions people should read about.

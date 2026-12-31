@@ -3,7 +3,7 @@
 
 A tree of numbered folders beside the papers; type 3.1.2 to go straight to one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-rooms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-rooms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Company sales, audits, tenders and property deals with 30 to thousands of papers.

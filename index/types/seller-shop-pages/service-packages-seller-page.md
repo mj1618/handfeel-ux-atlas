@@ -3,7 +3,7 @@
 
 Two or three services as cards with price and days, and one request form.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Repairs, lessons, custom work and anything where the customer has to describe something first.

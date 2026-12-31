@@ -3,7 +3,7 @@
 
 Early bird, standard, last chance: when one is sold out or over, the next opens by itself.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Conferences, festivals and courses that reward people who buy early.

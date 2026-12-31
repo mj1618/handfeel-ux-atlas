@@ -3,7 +3,7 @@
 
 Browse the homes of people who bought, narrow to one like yours, and buy what is in the picture.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Furniture, lamps, clothes and make-up, where people ask how it looks in real life.

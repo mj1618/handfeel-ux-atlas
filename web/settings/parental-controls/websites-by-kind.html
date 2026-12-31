@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web filter with a page to ask</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.pg { max-width: 1160px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; overflow-wrap: anywhere; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+[tabindex="-1"]:focus { outline: 0; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; } .set { display: grid; gap: var(--sp-6); } .set > section { display: grid; gap: var(--sp-3); }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); } .rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .rows b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .rows .ui-choice { grid-column: 1 / -1; }
+.ask { padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: var(--wash-accent); gap: var(--sp-3) !important; }
+.add { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--sp-2); align-items: end; }
+.dev { border: 1px solid var(--line-press); border-radius: 18px; padding: var(--sp-3); display: grid; gap: var(--sp-3); position: sticky; top: var(--sp-6); background: var(--surface-2); } .scr { background: var(--surface); border-radius: 10px; min-height: 380px; padding: var(--sp-6) var(--sp-5); display: grid; align-content: center; justify-items: center; gap: var(--sp-4); text-align: center; } .scr h2 { font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; } .scr > .ui-icon { width: 36px; height: 36px; color: var(--text-muted); } .scr form { width: 100%; display: grid; gap: var(--sp-3); text-align: left; }
+.bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } .links { display: flex; flex-wrap: wrap; gap: 6px; } .side { display: grid; gap: var(--sp-3); } .page { width: 100%; text-align: left; display: grid; gap: var(--sp-3); } .page i { display: block; height: 10px; border-radius: 5px; background: var(--surface-2); }
+.sw { display: none; justify-self: start; }
+@media (max-width: 960px) { .two { grid-template-columns: minmax(0, 1fr); } .sw { display: inline-flex; } .side { display: none; } .is-kid .side { display: grid; } .is-kid .set { display: none; } .dev { position: static; } }
+@media (max-width: 640px) { .add { grid-template-columns: 1fr 1fr; } .add .ui-field { grid-column: 1 / -1; } .ask .acts .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="pg" id="pg"><header><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Limits for Leo</a></li></ol></nav><h1>Websites</h1></header>
+  <span class="ui-segment sw" role="group" aria-label="View" id="sw"><button aria-pressed="true" data-value="me">Your rules</button><button aria-pressed="false" data-value="kid">Leo’s screen</button></span>
+  <div class="two"><div class="set" id="set"><section class="ask" id="ask" aria-live="polite" hidden></section>
+    <section><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="What Leo can open" id="mode"><label class="ui-choice"><input class="ui-radio" type="radio" name="m" value="kinds"><span class="ui-choice__text"><span>Everything except some kinds</span><span class="ui-small ui-muted">For children who look things up by themselves</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="m" value="list"><span class="ui-choice__text"><span>Only sites on your list</span><span class="ui-small ui-muted">For younger children</span></span></label></div></section>
+    <section id="kinds" aria-labelledby="kh"><h2 id="kh">Kinds to block</h2><ul class="rows" id="kl"></ul></section>
+    <section aria-labelledby="sh"><div><h2 id="sh"></h2><p class="q" id="sq"></p></div><form class="add" id="add" novalidate><div class="ui-field"><label class="ui-label" for="site">Web address</label><input class="ui-input" id="site" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="chess-club.example" aria-describedby="se"></div><button class="ui-btn ui-btn--lg" value="yes">Allow</button><button class="ui-btn ui-btn--lg" value="no" id="blockb" type="button">Block</button></form><p class="ui-error" id="se" hidden><i data-ui-icon="alert sm"></i><span>Write an address, such as chess-club.example</span></p><ul class="rows" id="sl"></ul></section></div>
+  <section class="side" aria-labelledby="lh"><h2 id="lh">Leo’s screen</h2><div class="dev"><form class="bar" id="go"><input class="ui-input" id="url" aria-label="Address on Leo’s tablet" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="ui-btn ui-btn--lg">Open</button></form><div class="scr" id="scr" tabindex="-1" aria-live="polite"></div></div><div class="links" id="try" role="group" aria-label="Try a site"></div></section></div>
+</main>
+<script>
+/* Leo, 11, as in the other options. Every site is invented. The kind of a site comes from a list that is kept up by a service. */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const KINDS = [['adult', 'Adult', 'Always blocked under 18', true], ['bet', 'Betting and gambling', 'Bets, casinos, loot boxes', true], ['hate', 'Violence and hate', 'Gore, weapons, hate', true], ['chat', 'Chat with strangers', 'Open chat rooms, random video calls', true], ['social', 'Social networks', 'Feeds, comments, followers', true], ['games', 'Games', 'Games in the browser', true], ['video', 'Videos', 'Video sites, streaming', false], ['shop', 'Shops', 'Online shops, auctions', false]];
+const SITES = { 'chess-club.example': 'games', 'blockworld.example': 'games', 'school-library.example': '', 'encyclopedia.example': '', 'clipstream.example': 'video', 'luckyspin.example': 'bet', 'friendsfeed.example': 'social', 'sneakershop.example': 'shop' };
+let mode, on, sites, req, url, sent, today;
+const clean = (v) => v.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/[/?#].*$/, ''), good = (v) => /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(v), kindOf = (u) => KINDS.find((k) => k[0] === SITES[u]);
+/* A single site always wins over its kind. */
+function verdict(u) { if (sites[u] === 'yes') return { ok: true, why: today[u] ? 'Allowed for today' : 'On your list' }; if (sites[u] === 'no') return { ok: false, why: 'Your parents blocked this site' }; if (mode === 'list') return { ok: false, why: 'It is not on the list of sites for you yet' }; const k = kindOf(u); return k && on[k[0]] ? { ok: false, why: `It belongs to “${k[1]}”`, kind: k } : { ok: true }; }
+function rules() {
+  document.querySelector(`#mode [value="${mode}"]`).checked = true; $('kinds').hidden = mode === 'list'; $('blockb').hidden = mode === 'list';
+  $('kl').innerHTML = KINDS.map(([k, n, d]) => `<li><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-k="${k}" ${on[k] ? 'checked' : ''} ${k === 'adult' ? 'disabled' : ''}><span class="ui-choice__text"><span>${n}</span><span class="ui-small ui-muted">${d}</span></span></label></li>`).join('');
+  $('sh').textContent = mode === 'list' ? 'Sites Leo can open' : 'Single sites'; $('sq').textContent = mode === 'list' ? 'Everything else is blocked. Leo can ask for more.' : 'These count more than the kinds above.';
+  const L = Object.entries(sites).filter(([, v]) => mode === 'kinds' || v === 'yes'); $('sl').hidden = !L.length; $('sl').innerHTML = L.map(([u, v]) => `<li><div><b>${esc(u)}</b><p class="q">${v === 'yes' ? (today[u] ? 'Allowed until midnight' : 'Allowed') : 'Blocked'}</p></div><button class="ui-btn ui-btn--sm" data-rm="${esc(u)}" aria-label="Remove ${esc(u)}">Remove</button></li>`).join('');
+  $('ask').hidden = !req; $('ask').innerHTML = req ? `<div><h2>Leo asks for ${esc(req.u)}</h2><p>${req.why ? `“${esc(req.why)}” ` : ''}<span class="ui-muted">${kindOf(req.u) ? `Kind: ${kindOf(req.u)[1]}. ` : ''}Asked at ${req.at}.</span></p></div><div class="acts"><button class="ui-btn ui-btn--primary" data-a="yes">Allow this site</button><button class="ui-btn" data-a="today">Only today</button><button class="ui-btn" data-a="no">Not now</button></div>` : '';
+}
+function screen(focus) { const v = verdict(url), s = sent[url]; if ($('url') !== document.activeElement) $('url').value = url;
+  $('scr').innerHTML = v.ok ? `<div class="page"><h2>${esc(url)}</h2><p class="ui-muted">${v.why ? `${v.why}. ` : ''}The page opens as always.</p><i style="width:92%"></i><i style="width:80%"></i><i style="width:86%"></i><i style="width:44%"></i></div>` : s === 'asked' ? `${ui.icon('clock')}<h2>You asked for ${esc(url)}</h2><p>Mum and Dad have your question. The page opens by itself when one of them says yes.</p><button class="ui-btn" data-back>Go to the school library</button>` : `${ui.icon('lock')}<h2>${esc(url)} is blocked</h2><p>${v.why}.${s === 'no' ? ' Mum said not now. Talk to her about it.' : ''}</p>${s === 'no' || v.kind?.[0] === 'adult' ? '' : `<form id="q"><div class="ui-field"><label class="ui-label" for="why">What do you need it for? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="why" maxlength="80"></div><button class="ui-btn ui-btn--primary ui-btn--block">Ask Mum and Dad</button></form>`}<button class="ui-btn ui-btn--ghost" data-back>Go back</button>`;
+  $('try').innerHTML = `<span class="q">Try:</span>${['chess-club.example', 'school-library.example', 'clipstream.example', 'luckyspin.example'].map((u) => `<button class="ui-btn ui-btn--sm" data-u="${u}" aria-pressed="${u === url}">${u}</button>`).join('')}`; if (focus) $('scr').focus({ preventScroll: true }); }
+const all = (f) => { rules(); screen(f); }, open = (u, f) => { url = u; screen(f); };
+function set(u, v, words, extra) { const was = sites[u], t = today[u], q = req, a = sent[u]; const o = {}; sites = { [u]: v, ...Object.fromEntries(Object.entries(sites).filter(([k]) => k !== u)) }; delete today[u]; extra?.(o); all(); ui.toast(words, { action: 'Undo', onAction() { if (was) sites[u] = was; else delete sites[u]; if (t) today[u] = t; req = q; sent[u] = a; all(); } }); }
+$('mode').onchange = (e) => { mode = e.target.value; all(); ui.say(mode === 'list' ? 'Only sites on your list open now' : 'Everything opens except the kinds you block'); };
+$('kl').onchange = (e) => { on[e.target.dataset.k] = e.target.checked; screen(); };
+function add(v) { const u = clean($('site').value), ok = good(u); $('se').hidden = ok; $('site').setAttribute('aria-invalid', !ok); if (!ok) return $('site').focus(); $('site').value = ''; $('site').focus(); set(u, v, `${u} is ${v === 'yes' ? 'allowed' : 'blocked'}`); }
+$('add').onsubmit = (e) => { e.preventDefault(); add('yes'); }; $('blockb').onclick = () => add('no');
+$('sl').onclick = (e) => { const b = e.target.closest('[data-rm]'); if (!b) return; const u = b.dataset.rm, was = { ...sites }; delete sites[u]; all(); ($('sl').querySelector('button') || $('site')).focus(); ui.toast(`${u} removed`, { action: 'Undo', onAction() { sites = was; all(); } }); };
+$('ask').onclick = (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; const u = req.u; $('site').focus({ preventScroll: true });
+  if (a === 'no') { const q = req; req = null; sent[u] = 'no'; url = u; all(); ui.toast(`Leo is told: not now`, { action: 'Undo', onAction() { req = q; sent[u] = 'asked'; all(); } }); return; }
+  url = u; set(u, 'yes', a === 'today' ? `${u} is open until midnight` : `${u} is allowed. Leo’s page opens`, () => { req = null; delete sent[u]; if (a === 'today') today[u] = 1; }); };
+$('scr').addEventListener('submit', (e) => { e.preventDefault(); sent[url] = 'asked'; req = { u: url, why: $('why').value.trim(), at: '4:10 pm' }; all(true); ui.toast('You get Leo’s question', { ms: 3000 }); });
+$('scr').onclick = (e) => { if (e.target.closest('[data-back]')) open('school-library.example', true); };
+$('try').onclick = (e) => { const u = e.target.closest('[data-u]')?.dataset.u; if (u) { open(u); document.querySelector(`[data-u="${u}"]`).focus(); } };
+$('go').onsubmit = (e) => { e.preventDefault(); const u = clean($('url').value); if (!good(u)) return ui.toast('Write a whole address'); $('url').blur(); open(u, true); };
+$('sw').addEventListener('ui:change', (e) => $('pg').classList.toggle('is-kid', e.detail.value === 'kid'));
+document.addEventListener('ui:state', () => { const s = ui.state; mode = s === 'only-a-list' ? 'list' : 'kinds'; on = Object.fromEntries(KINDS.map((k) => [k[0], k[3]])); sites = s === 'only-a-list' ? { 'school-library.example': 'yes', 'encyclopedia.example': 'yes' } : { 'school-library.example': 'yes', 'sneakershop.example': 'no' }; today = {}; sent = {}; req = null; url = 'chess-club.example';
+  if (['leo-asks', 'waiting'].includes(s)) { req = { u: url, why: 'For the school tournament', at: '3:52 pm' }; sent[url] = 'asked'; } if (s === 'said-no') sent[url] = 'no'; if (s === 'allowed') sites = { [url]: 'yes', ...sites };
+  const kid = ['waiting', 'said-no', 'blocked-page'].includes(s); $('pg').classList.toggle('is-kid', kid); document.querySelectorAll('#sw button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.value === 'kid') === kid)); all(); });
+</script>
+</body>
+</html>

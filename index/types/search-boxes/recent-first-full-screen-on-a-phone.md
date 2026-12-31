@@ -3,7 +3,7 @@
 
 Press the field and search fills the phone screen, with your last searches ready to press.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones, in shops and business tools, where typing is slow and people look for the same things again.

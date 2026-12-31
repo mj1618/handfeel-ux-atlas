@@ -3,7 +3,7 @@
 
 Weekly pocket money, chores that earn more, what the card may do, and what is saved, on one page.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Family banking, children’s cards, and shops or games where a child spends from its own balance.

@@ -3,7 +3,7 @@
 
 Choose per task whether the assistant acts alone, tells you, asks first or never does it.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with an AI assistant or automation that does real work. Also for new staff whose work is checked at first.

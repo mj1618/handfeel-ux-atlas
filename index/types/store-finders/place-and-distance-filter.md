@@ -3,7 +3,7 @@
 
 Type where you are and slide how far you would go. The list and its count follow.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any list of things with an address: shops, jobs, classes, second-hand goods, workshops.
@@ -78,3 +78,4 @@ The filter stands on top of the list in one box; the steps are 44 px high.
 - [Radius drawn on a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders/radius-on-a-map.md): Pull the edge of a circle on the map. The shops inside are listed beside it.
 - [Travel time filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders/travel-time-filter.md): Say how you travel and how long. Each shop has a bar for its minutes; pull the limit across.
 - [List first with map toggle](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/list-first-with-map-toggle.md) in Map and list search pages: A full-width list sorted by distance. One button swaps it for the map.
+- Alternative to [Cash machine and bank branch finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders/cash-machines-near-me.md): Choose what you need to do. The list shows who can do it now, how far, and what your card costs there.

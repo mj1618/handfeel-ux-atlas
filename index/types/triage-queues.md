@@ -3,8 +3,8 @@
 
 Work through what is waiting, in the right order, without losing any of it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: triage-queues/next-opens-by-itself, triage-queues/jump-to-the-next-spot.
-9 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: inbox, review queue, triage, worklist, to-do queue, moderation queue, approval queue, needs attention, action items, play mode, snooze, claim queue, shared inbox queue, remind me later, defer, reschedule all, recommendations list, save and next, open next after saving, next in overview, auto-advance, next ticket, after saving, next waiting request, next needs attention, jump to next pending, go to next unread, next unresolved, jump to next comment, waiting for me, F8 next.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: triage-queues/next-opens-by-itself, triage-queues/jump-to-the-next-spot, triage-queues/many-reports-of-one-thing, triage-queues/shared-out-in-sets, triage-queues/by-bench-rush-first.
+12 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: inbox, review queue, triage, worklist, to-do queue, moderation queue, approval queue, needs attention, action items, play mode, snooze, claim queue, shared inbox queue, remind me later, defer, reschedule all, recommendations list, save and next, open next after saving, next in overview, auto-advance, next ticket, after saving, next waiting request, next needs attention, jump to next pending, go to next unread, next unresolved, jump to next comment, waiting for me, F8 next, duplicate reports, merge duplicate reports, service request triage, inspect a report, council desk queue, officer triage form, 311 requests, fault reports, review batches, document review assignment, batch assignment, reviewer batches, e-discovery review, second look, inter-reviewer agreement, work packages, lab worklist, laboratory worklist, bench queue, test worklist, STAT samples, rush orders, work by station, batch run, machine load.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody returns to a pile of late work: **Reschedule overdue items** (`spread-the-overdue`). One plan replaces changing dates one by one.
 - If the list holds suggestions people often refuse: **Dismiss with scope** (`no-with-a-scope`). The same unwanted suggestion stops coming back.
 - If questions for one person are scattered inside many records, and they work elsewhere: **Jump to the next spot that waits for me** (`jump-to-the-next-spot`). One key goes to the exact place and back again, so nobody has to open the queue.
+- If many people report the same fault from the same place: **Many reports of one thing** (`many-reports-of-one-thing`). Joined, they are one job for the crew and one answer to everybody who wrote.
+- If thousands of alike documents must be judged by a date, by several people: **Review sets shared out between people** (`shared-out-in-sets`). Each person has their own sets, and the lead sees pace and different answers in time.
+- If work goes to different machines, and each takes several pieces at once: **Work by bench with due times (lab worklist)** (`by-bench-rush-first`). Each bench gets a full load with rush on board, and sees what would be late before it starts.
 
 ## Compare
 
@@ -32,6 +35,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Queue with a stop line | Today, a line, the rest | 2: open, answer | 20 to 400 with due times | Wrong due times or estimates | Good: answer on top | Medium: due times, minutes |
 | Reschedule overdue items | Five days side by side | None, it only plans | 5 to 50 late | New dates that slip too | Fair: days stacked | Medium: needs planned hours |
 | Dismiss with scope | Suggestions, how far no goes | 1 | 3 to 30 | Silencing too much | Good: choices stacked | Low |
+| Many reports of one thing | Things, each with its reports | 2: check, join and send | 2 to 50 per thing | Joining two different faults | Good: list, then the thing | High: places, kinds, messages |
+| Review sets shared out between people | Sets under each person | 1 for reviewers | 500 to 100,000 alike | Sets that stand still | Good for reviewers, fair for leads | High: sets, second reading, pace |
+| Work by bench with due times (lab worklist) | One bench, ready-made loads | 1: start the load | 5 to 200 per bench | Wrong minutes, too much rush | Good: benches slide sideways | High: machines, minutes, scanner |
 
 ## Options
 
@@ -80,6 +86,21 @@ Late work is laid over the coming days that have room. You see every new date fi
 Press No thanks, then choose how far it goes: this time, until October, or always. Best for: Suggestions, tips and automatic warnings that come back again and again. Avoid when: Each item is a real decision about one person or one payment. There a no is just a no. In the test: A plain no is still one press, and the wider choices are there without asking for attention.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/no-with-a-scope.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/no-with-a-scope.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/no-with-a-scope-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/no-with-a-scope.html)
 
+### 10. Many reports of one thing (`many-reports-of-one-thing`)
+
+Reports from one place lie together on a map. Join them, send one job, answer everybody at once. Best for: Councils, landlords, networks, campuses and shops where many people report the same fault: a hole, an outage, a broken lift. Avoid when: Each request is about one person's own matter, such as a refund. Then joining would mix up private things.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/many-reports-of-one-thing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/many-reports-of-one-thing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/many-reports-of-one-thing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/many-reports-of-one-thing.html)
+
+### 11. Review sets shared out between people (`shared-out-in-sets`)
+
+A lead cuts thousands of documents into sets, gives them out, and sees how far each person is. Best for: Large one-time reviews with a date: documents for a court case, a content check, old records, marking, labelling pictures. Avoid when: Work arrives all day, or is a few dozen cases. Let people take the next one from a shared queue.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/shared-out-in-sets.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/shared-out-in-sets.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/shared-out-in-sets-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/shared-out-in-sets.html)
+
+### 12. Work by bench with due times (lab worklist) (`by-bench-rush-first`)
+
+Work is split by bench or machine. Rush comes first, and what goes together fills one load. Best for: Laboratories, print shops, kilns, laundries, bakeries: machines that take several pieces at once, with times promised. Avoid when: Each piece is done alone by a person. Then one list with due times is simpler.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/by-bench-rush-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/by-bench-rush-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/by-bench-rush-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/by-bench-rush-first.html)
+
 ## Pitfalls
 
 - The next case slides its buttons under the pointer, and the second press of a double click answers it. Keep the buttons in one place and ignore presses for about half a second.
@@ -95,6 +116,9 @@ Press No thanks, then choose how far it goes: this time, until October, or alway
 - Opening the next record without saying what happened to the last one. Name what was saved, with Undo.
 - A link that opens the record at its top, and the person searches for the question again. Go to the exact place.
 - No way back after a jump. Bring back the page, the scroll position and the cursor.
+- Joining reports without a way to take one out again, or without telling those who wrote
+- Showing how many each person did, but not how often others would have decided differently
+- Holding back a rush until the machine is full
 
 ## Test results
 
@@ -127,6 +151,6 @@ Goals:
 
 ## Often used with it
 
-[Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Sorting a list](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Focus rings and keyboard focus](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md)
+[Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Work and change requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Kitchen pass and recipe screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/kitchen-stations.md), [Sorting a list](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Focus rings and keyboard focus](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=triage-queues. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.json

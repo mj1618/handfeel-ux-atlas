@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surroundings read aloud</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; overflow: hidden; } [hidden] { display: none !important; }
+.stage { position: fixed; inset: 0; overflow: hidden; background: var(--strong); }
+.cam { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; } .cam:active { cursor: grabbing; } .cam:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; } .is-off .cam { visibility: hidden; }
+.sign { position: absolute; left: 0; top: 0; transform-origin: 0 0; width: 200px; text-align: center; font-size: 40px; line-height: 1; font-weight: 700; color: CanvasText; color-scheme: light; white-space: nowrap; pointer-events: none; }
+#box { position: absolute; border: 4px solid var(--surface); outline: 3px solid var(--text); border-radius: var(--r-md); pointer-events: none; } .is-off .sign, .is-off #box { display: none; }
+.dock { position: absolute; left: 0; right: 0; bottom: calc(var(--sp-5) + env(safe-area-inset-bottom)); margin: 0 auto; width: min(640px, calc(100% - 32px)); display: grid; gap: var(--sp-3); }
+.said { padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: var(--strong); color: var(--on-strong); min-height: 108px; box-sizing: border-box; display: flex; gap: var(--sp-4); align-items: center; } .said > svg { flex: none; width: 28px; height: 28px; } .said p { margin: 0; } #now { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } #before { font-size: var(--fs-14); line-height: 20px; } #before:empty { display: none; }
+.keys { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: var(--sp-3); } .keys .ui-btn { min-height: 56px; min-width: 0; box-shadow: var(--shadow); } .keys .ui-btn:not(.ui-btn--primary) { background: var(--surface-float); }
+#walk { position: absolute; right: var(--sp-4); top: var(--sp-4); background: var(--surface-float); box-shadow: var(--shadow); touch-action: none; user-select: none; -webkit-user-select: none; }
+.pick { display: grid; gap: var(--sp-5); min-width: 260px; } .pick p { margin: 0; }
+.nogl { position: absolute; inset: 0; display: grid; place-content: center; padding: var(--sp-6); color: var(--on-strong); text-align: center; }
+@media (max-width: 639px) { .keys { grid-template-columns: 1fr 1fr; } #pause { grid-column: 1 / -1; min-height: 72px; } #now { font-size: var(--fs-20); line-height: 28px; } .said { padding: var(--sp-3) var(--sp-4); min-height: 112px; } }
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><h1 class="ui-sr">Surroundings read aloud</h1>
+  <canvas class="cam" id="cv" tabindex="0" role="application" aria-label="Camera picture. Left and right turn, up walks on, down goes back."></canvas><div id="signs" aria-hidden="true"></div><div id="box" aria-hidden="true" hidden></div>
+  <button class="ui-btn" id="walk" type="button">Hold to walk</button>
+  <div class="dock"><div class="said"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.500h3L10 4v12l-4-3.500H3zM13 7.500a3.500 3.500 0 0 1 0 5M15.300 5.200a6.800 6.800 0 0 1 0 9.600"/></svg><div><p id="now"></p><p id="before"></p></div></div>
+    <div class="keys"><button class="ui-btn ui-btn--primary ui-btn--lg" id="pause" type="button"><i data-ui-icon="pause"></i><span>Pause</span></button><button class="ui-btn ui-btn--lg" id="voice" type="button">Turn voice on</button><button class="ui-btn ui-btn--lg" id="what" type="button" aria-haspopup="dialog" aria-expanded="false">What to name</button></div></div>
+</div>
+<div class="ui-popover" id="pick" popover role="dialog" aria-label="What to name"><div class="pick">
+  <fieldset class="ui-choices" id="kinds"><legend>Name these</legend>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" value="door" checked><span>Doors</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" value="person" checked><span>People</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" value="sign" checked><span>Signs and text</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" value="seat"><span>Seats</span></label></fieldset>
+  <fieldset class="ui-choices" id="often"><legend>Speak</legend>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="o" value="new" checked><span>When something is new or nearer</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="o" value="all"><span>All the time, nearest first</span></label></fieldset>
+  <fieldset class="ui-choices" id="unit"><legend>Distance in</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="u" value="m" checked><span>Metres</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="u" value="s"><span>Steps</span></label></fieldset>
+  <p class="ui-small ui-muted">Keep using your cane or dog. It can miss things.</p></div></div>
+<script>
+/* ---- a small 3D engine: rounded boxes and cylinders in metres, one sun with soft shadows. Your product would load a glTF file instead ---- */
+function space3d(canvas) {
+  const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, preserveDrawingBuffer: true }); if (!gl) return null;
+  const VS = `#version 300 es
+  in vec3 p; in vec3 n; uniform mat4 M, V, S; out vec3 vN, vP, vL; out vec4 vS;
+  void main(){ vec4 w = M * vec4(p, 1.); vP = w.xyz; vL = p; vN = mat3(M) * n; vS = S * w; gl_Position = V * w; }`;
+  const FS = `#version 300 es
+  precision highp float; precision highp sampler2DShadow; in vec3 vN, vP, vL; in vec4 vS; uniform vec3 C, L, E, sky, low, sun, G; uniform float A, grain, gloss, glow, soft; uniform int mode, R; uniform sampler2DShadow D; out vec4 o;
+  float h(vec2 q){ return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }
+  float nz(vec2 q){ vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+  float lit(vec3 N){ vec3 q = vS.xyz / vS.w * .5 + .5; if (q.x < 0. || q.x > 1. || q.y < 0. || q.y > 1. || q.z > 1.) return 1.; float b = (.0004 + .0016 * (1. - max(dot(N, L), 0.))) * max(1., soft * .5), s = 0.; for (int x = -R; x <= R; x++) for (int y = -R; y <= R; y++) s += texture(D, vec3(q.xy + vec2(x, y) * soft * 3. / float(R) / 2048., q.z - b)); return s / float((2 * R + 1) * (2 * R + 1)); }
+  void main(){ vec3 N = normalize(vN); if (mode == 1) { o = vec4(1); return; }
+    if (mode == 2) { float a = (1. - lit(N)) * A * smoothstep(3.2, .8, length(vP.xz)); o = vec4(0, 0, 0, a); return; }
+    vec3 c = C; if (grain > 0.) { float g = nz(vec2(vL.x * 1.6, vL.z * 34. + nz(vL.xz * vec2(1.4, 5.)) * 5.)) * .65 + nz(vec2(vL.x * 9., vL.z * 160.)) * .35; c *= 1. - grain * g; }
+    float d = max(dot(N, L), 0.) * lit(N); vec3 H = normalize(L + normalize(E - vP)); vec3 k = c * (mix(low, sky, N.y * .5 + .5) * (1. + .09 * N.x - .06 * N.z) + sun * d) + gloss * pow(max(dot(N, H), 0.), 40.) * d;
+    k = mix(pow(k, vec3(1. / 2.2)), G, glow); o = vec4(k * A, A); }`;
+  const prog = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(x)); gl.attachShader(prog, x); }
+  gl.bindAttribLocation(prog, 0, 'p'); gl.bindAttribLocation(prog, 1, 'n'); gl.linkProgram(prog); gl.useProgram(prog);
+  const U = {}; for (let i = 0; i < gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS); i++) { const a = gl.getActiveUniform(prog, i); U[a.name] = gl.getUniformLocation(prog, a.name); }
+  const SM = 2048, tex = gl.createTexture(), fb = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, SM, SM, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  const info = gl.getExtension('WEBGL_debug_renderer_info'), slow = /swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); /* no graphics chip: fewer samples */
+  /* shapes */
+  const cache = new Map(), sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a) => { const l = Math.hypot(...a) || 1; return a.map((v) => v / l); };
+  function box([w, h, d], r) {
+    const H = [w / 2, h / 2, d / 2], v = [], n = [], ix = []; r = Math.min(r, ...H); const st = [0, 0.29, 0.62, 1];
+    for (let a = 0; a < 3; a++) for (const s of [-1, 1]) { const u = (a + 1) % 3, q = (a + 2) % 3, t = (m) => r < 0.0006 ? [-H[m], H[m]] : [...st.map((k) => -H[m] + r * k), ...st.map((k) => H[m] - r * (1 - k))], tu = t(u), tq = t(q), at = v.length / 3;
+      for (const x of tu) for (const y of tq) { const p = []; p[a] = s * H[a]; p[u] = x; p[q] = y; if (r < 0.0006) { const m = [0, 0, 0]; m[a] = s; v.push(...p); n.push(...m); } else { const c = p.map((k, i) => Math.max(-(H[i] - r), Math.min(H[i] - r, k))), m = unit(sub(p, c)); v.push(...c.map((k, i) => k + m[i] * r)); n.push(...m); } }
+      const Q = tq.length; for (let i = 0; i < tu.length - 1; i++) for (let j = 0; j < Q - 1; j++) { const k = at + i * Q + j, f = s > 0 ? [k, k + Q, k + 1, k + 1, k + Q, k + Q + 1] : [k, k + 1, k + Q, k + 1, k + Q + 1, k + Q]; ix.push(...f); } }
+    return { v, n, ix };
+  }
+  function cyl([d1, h, d2], ax) {
+    const v = [], n = [], ix = [], N = 40, a = d1 / 2, b = (d2 || d1) / 2, turn = (p) => ax === 'x' ? [p[1], -p[0], p[2]] : ax === 'z' ? [p[0], -p[2], p[1]] : p, sl = (b - a) / h;
+    for (let i = 0; i <= N; i++) { const t = i / N * Math.PI * 2, c = Math.cos(t), s = Math.sin(t), m = unit([c, sl, s]); v.push(...turn([a * c, h / 2, a * s]), ...turn([b * c, -h / 2, b * s])); n.push(...turn(m), ...turn(m)); if (i < N) { const k = i * 2; ix.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); } }
+    for (const [y, r, m] of [[h / 2, a, 1], [-h / 2, b, -1]]) { const at = v.length / 3; v.push(...turn([0, y, 0])); n.push(...turn([0, m, 0])); for (let i = 0; i <= N; i++) { const t = i / N * Math.PI * 2; v.push(...turn([r * Math.cos(t), y, r * Math.sin(t)])); n.push(...turn([0, m, 0])); if (i < N) ix.push(at, ...(m > 0 ? [at + i + 2, at + i + 1] : [at + i + 1, at + i + 2])); } }
+    return { v, n, ix };
+  }
+  function mesh(o) {
+    const key = [o.cyl ? 'c' + (o.ax || 'y') : 'b', ...o.size.map((v) => v.toFixed(4)), o.r ?? 0.006].join(); if (cache.has(key)) return cache.get(key);
+    if (cache.size > 400) { for (const m of cache.values()) { gl.deleteVertexArray(m.vao); m.b.forEach((b) => gl.deleteBuffer(b)); } cache.clear(); }
+    const g = o.cyl ? cyl(o.size, o.ax) : box(o.size, o.r ?? 0.006), vao = gl.createVertexArray(); gl.bindVertexArray(vao); const b = [gl.createBuffer(), gl.createBuffer(), gl.createBuffer()];
+    [g.v, g.n].forEach((a, i) => { gl.bindBuffer(gl.ARRAY_BUFFER, b[i]); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a), gl.STATIC_DRAW); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 0, 0); }); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b[2]); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(g.ix), gl.STATIC_DRAW);
+    const m = { vao, b, count: g.ix.length }; cache.set(key, m); return m;
+  }
+  /* cameras */
+  const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; };
+  const look = (e, t, up = [0, 1, 0]) => { const z = unit(sub(e, t)), x = unit(cross(up, z)), y = cross(z, x); return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]); };
+  const persp = (f, a, n, r) => { const t = 1 / Math.tan(f / 2); return new Float32Array([t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (r + n) / (n - r), -1, 0, 0, 2 * r * n / (n - r), 0]); };
+  const ortho = (s, n, f) => new Float32Array([1 / s, 0, 0, 0, 0, 1 / s, 0, 0, 0, 0, -2 / (f - n), 0, 0, 0, -(f + n) / (f - n), 1]);
+  const place = (o) => { const c = Math.cos(o.turn || 0), s = Math.sin(o.turn || 0), ct = Math.cos(o.tilt || 0), st = Math.sin(o.tilt || 0); return new Float32Array([c, 0, -s, 0, s * st, ct, c * st, 0, s * ct, -st, c * ct, 0, ...o.at, 1]); };
+  const T = { gl, eye: [0, 0, 0], vp: null, items: [] };
+  /* o: { items, eye, target, fov, light, span (half the width the shadows cover), ground (0 to 1), sky, low, sun, accent, soft } */
+  T.draw = (o) => {
+    const dpr = Math.min(slow ? 1 : 2, devicePixelRatio || 1), cw = o.w || canvas.clientWidth, ch = o.h || canvas.clientHeight, W = Math.max(1, Math.round(cw * dpr)), H = Math.max(1, Math.round(ch * dpr)); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    const L = unit(o.light || [0.45, 1, 0.55]), t = o.shadowAt || [0, 0.3, 0], sp = o.span || 2, S = mul(ortho(sp, 0.1, 24), look(t.map((v, i) => v + L[i] * 10), t, Math.abs(L[1]) > 0.98 ? [0, 0, 1] : [0, 1, 0]));
+    T.vp = mul(persp((o.fov || 32) * Math.PI / 180, W / H, o.near || 0.05, o.far || 60), look(o.eye, o.target)); T.eye = o.eye; T.target = o.target; T.cw = cw; T.ch = ch; T.items = o.items;
+    gl.useProgram(prog); gl.enable(gl.DEPTH_TEST); gl.uniformMatrix4fv(U.S, false, S); const draw = (it) => { const m = mesh(it); gl.uniformMatrix4fv(U.M, false, place(it)); gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0); };
+    if (T.shadowOf !== o.items || T.shadowKey !== S.join()) { T.shadowOf = o.items; T.shadowKey = S.join(); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, SM, SM); gl.clear(gl.DEPTH_BUFFER_BIT); gl.uniform1i(U.mode, 1); gl.uniformMatrix4fv(U.V, false, S); gl.disable(gl.BLEND); for (const it of o.items) if (!it.noShadow && (it.a ?? 1) > 0.5) draw(it); }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindTexture(gl.TEXTURE_2D, tex); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.uniformMatrix4fv(U.V, false, T.vp);
+    gl.uniform3fv(U.L, L); gl.uniform3fv(U.E, o.eye); gl.uniform3fv(U.sky, o.sky || [0.62, 0.64, 0.68]); gl.uniform3fv(U.low, o.low || [0.3, 0.29, 0.28]); gl.uniform3fv(U.sun, o.sun || [0.62, 0.6, 0.56]); gl.uniform3fv(U.G, o.accent || [0, 0.4, 0.6]); gl.uniform1f(U.soft, o.soft || 1.6); gl.uniform1i(U.R, slow ? 2 : 3); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    const mid = (it) => Math.hypot(...sub(it.at, o.eye)), solid = o.items.filter((i) => (i.a ?? 1) >= 1).sort((a, b) => mid(a) - mid(b)), glass = o.items.filter((i) => (i.a ?? 1) < 1 && (i.a ?? 1) > 0.01).sort((a, b) => mid(b) - mid(a));
+    const paint = (it) => { gl.uniform1i(U.mode, 0); gl.uniform3fv(U.C, it.c); gl.uniform1f(U.A, it.a ?? 1); gl.uniform1f(U.grain, it.grain || 0); gl.uniform1f(U.gloss, it.gloss || 0); gl.uniform1f(U.glow, it.glow || 0); draw(it); };
+    solid.forEach(paint); if (o.ground) { gl.uniform1i(U.mode, 2); gl.uniform1f(U.A, o.ground); gl.depthMask(false); draw({ at: [0, -0.001, 0], size: [8, 0.0002, 8], r: 0 }); gl.depthMask(true); } gl.depthMask(false); glass.forEach(paint); gl.depthMask(true);
+  };
+  /* a point in the room to a point on the screen, and back to the thing under the pointer */
+  T.project = ([x, y, z]) => { const m = T.vp, w = m[3] * x + m[7] * y + m[11] * z + m[15]; return { x: ((m[0] * x + m[4] * y + m[8] * z + m[12]) / w * 0.5 + 0.5) * T.cw, y: (0.5 - (m[1] * x + m[5] * y + m[9] * z + m[13]) / w * 0.5) * T.ch, front: w > 0 }; };
+  T.hit = (from, dir, skip) => { let best = null; for (const it of T.items) { if (skip && skip(it) || (it.a ?? 1) < 0.3) continue; const c = Math.cos(-(it.turn || 0)), s = Math.sin(-(it.turn || 0)), r = (v) => [c * v[0] + s * v[2], v[1], -s * v[0] + c * v[2]], e = r(sub(from, it.at)), d = r(dir), sz = it.cyl ? (it.ax === 'x' ? [it.size[1], it.size[0], it.size[0]] : it.ax === 'z' ? [it.size[0], it.size[0], it.size[1]] : [it.size[0], it.size[1], it.size[0]]) : it.size; let a = -1e9, b = 1e9; for (let i = 0; i < 3; i++) { const p = (-sz[i] / 2 - e[i]) / d[i], q = (sz[i] / 2 - e[i]) / d[i]; a = Math.max(a, Math.min(p, q)); b = Math.min(b, Math.max(p, q)); } if (a <= b && b > 0 && a > 0.0001 && (!best || a < best.t)) best = { t: a, it }; } return best; };
+  T.ray = (px, py, fov) => { const f = unit(sub(T.target, T.eye)), x = unit(cross(f, [0, 1, 0])), y = cross(x, f), k = Math.tan((fov || 32) * Math.PI / 360), u = (px / T.cw * 2 - 1) * k * T.cw / T.ch, v = (1 - py / T.ch * 2) * k; return unit(f.map((q, i) => q + x[i] * u + y[i] * v)); };
+  return T;
+}
+const $ = (id) => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), stage = $('stage'), cv = $('cv'), T = space3d(cv);
+/* ---- the entrance hall of an office, in metres. It stands in for the camera picture ---- */
+const THINGS = []; // what can be named: kind, place, half its size, words
+function hall() {
+  const P = [], add = (at, size, c, m) => P.push({ at, size, c, r: 0, ...m }), wall = [0.76, 0.75, 0.71], white = [0.88, 0.88, 0.86], frame = [0.22, 0.25, 0.27], wood = [0.56, 0.38, 0.22], steel = [0.6, 0.62, 0.63], END = -6;
+  const thing = (kind, at, half, words, more) => THINGS.push({ kind, at, half, words, told: null, when: -1e9, ...more });
+  add([0, -0.03, -1], [5, 0.06, 12], [0.55, 0.54, 0.51], { gloss: 0.1 }); for (let i = 0; i < 12; i++) add([0, 0.001, 4.4 - i], [5, 0.002, 0.012], [0.42, 0.41, 0.39], { noShadow: true }); add([0, 2.83, -1], [5, 0.06, 12], [0.9, 0.9, 0.88]); for (const z of [2, -0.8, -3.6]) add([0, 2.79, z], [1.4, 0.03, 0.3], [1, 1, 0.97], { noShadow: true, glow: 0 });
+  add([2.55, 1.4, -1], [0.1, 2.8, 12], wall); add([0, 1.4, END - 0.05], [5, 2.8, 0.1], wall); add([0, 1.4, 5.05], [5, 2.8, 0.1], wall); add([-2.55, 1.4, 2.35], [0.1, 2.8, 5.3], wall); add([-2.55, 1.4, -3.9], [0.1, 2.8, 5.2], wall); add([-2.55, 2.5, -0.8], [0.1, 0.6, 1.1], wall); for (const x of [-2.49, 2.49]) add([x, 0.06, -1], [0.02, 0.12, 12], white, { noShadow: true });
+  /* glass door at the end, closed */
+  const door = (x) => { add([x, 1.08, END + 0.03], [1.16, 2.16, 0.08], frame); for (const y of [0.55, 1.6]) add([x, y, END + 0.08], [0.94, 0.86, 0.02], [0.66, 0.80, 0.86]); add([x + 0.42, 1.05, END + 0.13], [0.03, 0.34, 0.05], steel, { r: 0.01 }); }; door(0.9); thing('door', [0.9, 1.08, END], [0.58, 1.08, 0.05], 'closed, pull the handle');
+  /* open door on the left with a room behind it */
+  add([-3.6, 1.2, -0.8], [0.1, 2.4, 3], [0.60, 0.68, 0.70]); for (const z of [-1.85, 0.6]) add([-3.05, 1.2, z], [1.1, 2.4, 0.1], [0.62, 0.70, 0.72]); add([-3.05, -0.03, -0.6], [1.2, 0.06, 2.6], [0.50, 0.49, 0.46]); add([-3.05, 2.43, -0.6], [1.2, 0.06, 2.6], [0.9, 0.9, 0.88]); for (const z of [-1.32, -0.28]) add([-2.5, 1.1, z], [0.14, 2.2, 0.08], white); add([-2.5, 2.2, -0.8], [0.14, 0.08, 1.12], white); add([-2.05, 1.06, -1.32], [0.9, 2.1, 0.05], wood, { grain: 0.35 }); add([-1.7, 1.02, -1.27], [0.12, 0.024, 0.04], steel, { r: 0.008 }); thing('door', [-2.3, 1.1, -0.9], [0.28, 1.1, 0.5], 'open');
+  /* reception desk with somebody behind it */
+  add([1.75, 0.52, -2.6], [1.3, 1.04, 0.6], wood, { grain: 0.35 }); add([1.75, 1.06, -2.6], [1.4, 0.04, 0.72], white); add([1.35, 1.2, -2.7], [0.42, 0.28, 0.03], frame, { r: 0.008 });
+  const person = (x, z, shirt, hair, sit) => { const y = sit ? -0.42 : 0; add([x, 1.2 + y, z], [0.42, 0.6, 0.24], shirt, { r: 0.1 }); for (const s of [-1, 1]) add([x + s * 0.25, 1.14 + y, z + 0.02], [0.1, 0.56, 0.12], shirt.map((c) => c * 0.88), { r: 0.045 }); add([x, 1.53 + y, z], [0.1, 0.1, 0.1], [0.66, 0.45, 0.33], { cyl: true }); add([x, 1.67 + y, z], [0.19, 0.25, 0.21], [0.70, 0.48, 0.36], { r: 0.09 }); add([x, 1.75 + y, z - 0.03], [0.21, 0.15, 0.22], hair, { r: 0.07 }); if (sit) { for (const s of [-0.1, 0.1]) { add([x + s, 0.5, z + 0.22], [0.15, 0.15, 0.5], [0.13, 0.16, 0.21], { r: 0.05 }); add([x + s, 0.22, z + 0.42], [0.12, 0.44, 0.13], [0.13, 0.16, 0.21], { r: 0.04 }); } } else for (const s of [-0.1, 0.1]) add([x + s, 0.46, z], [0.16, 0.92, 0.18], [0.14, 0.16, 0.2], { r: 0.05 }); };
+  person(1.95, -3.2, [0.16, 0.36, 0.42], [0.08, 0.06, 0.05]); thing('person', [1.95, 1.4, -3.2], [0.3, 0.42, 0.15], 'behind a desk');
+  /* two chairs against the left wall, one is taken */
+  const chair = (z) => { add([-2.1, 0.43, z], [0.5, 0.06, 0.5], [0.30, 0.40, 0.44], { r: 0.02 }); add([-2.35, 0.72, z], [0.05, 0.5, 0.5], [0.30, 0.40, 0.44], { r: 0.02 }); for (const x of [-2.32, -1.88]) for (const q of [-0.22, 0.22]) add([x, 0.2, z + q], [0.03, 0.4, 0.03], frame); }; chair(-2.6); chair(-3.3); person(-2.05, -3.45, [0.62, 0.42, 0.18], [0.30, 0.20, 0.12], true); thing('person', [-2.05, 0.95, -3.3], [0.3, 0.5, 0.35], 'sitting'); thing('seat', [-2.1, 0.6, -2.6], [0.3, 0.4, 0.28], 'free', { name: 'Chair' });
+  /* signs hang so that they face whoever comes in */
+  const sign = (x, y, z, w, words, col = white) => { add([x, y, z], [w, 0.26, 0.03], col, { r: 0.01 }); add([x, y + 0.13 + (2.8 - y - 0.13) / 2, z], [0.015, 2.8 - y - 0.13, 0.015], frame); thing('sign', [x, y, z + 0.02], [w / 2, 0.13, 0.02], words, { w }); }; sign(1.5, 2.25, -2.3, 1.1, 'Reception'); sign(-1.95, 2.42, -0.7, 0.9, 'Room 2'); sign(0.9, 2.45, END + 0.25, 1, 'Stairs');
+  return P;
+}
+const scene = hall(), LIGHT = { light: [0.15, 1, 0.5], shadowAt: [0, 0.6, -1.6], span: 5.5, sky: [1.02, 1.01, 0.99], low: [0.84, 0.82, 0.79], sun: [0.34, 0.33, 0.30], soft: 1.6 }, NAME = { door: 'Door', person: 'Person', sign: 'Sign', seat: 'Chair' };
+const cam = { x: 0, z: 2.4, yaw: 0 }, EYE = 1.42; let raf = 0, paused = false, voice = false, now = null, busy = 0, tick = 0; const on = new Set(['door', 'person', 'sign']); let often = 'new', unit = 'm';
+$('signs').innerHTML = THINGS.filter((t) => t.kind === 'sign').map((t) => `<div class="sign">${t.words}</div>`).join('');
+const fov = () => innerWidth < innerHeight ? 68 : 52, dir = () => [Math.sin(cam.yaw), -0.06, -Math.cos(cam.yaw)], eye = () => [cam.x, EYE, cam.z];
+function render() {
+  raf = 0; if (!T) return; const e = eye(), d = dir(); T.draw({ items: scene, eye: e, target: e.map((v, i) => v + d[i]), fov: fov(), ...LIGHT });
+  const f = innerHeight / 2 / Math.tan(fov() * Math.PI / 360); THINGS.filter((t) => t.kind === 'sign').forEach((t, i) => { const el = $('signs').children[i], q = T.project(t.at), z = t.at.reduce((s, v, k) => s + (v - e[k]) * d[k], 0), k = f / z / 1000 * 4.4; el.hidden = !q.front || z < 0.4; if (!el.hidden) el.style.transform = `translate(${q.x.toFixed(1)}px, ${q.y.toFixed(1)}px) scale(${k.toFixed(3)}) translate(-50%, -50%)`; });
+  const b = $('box'); b.hidden = !now || paused; if (now) { const c = []; for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) c.push(T.project([now.at[0] + x * now.half[0], now.at[1] + y * now.half[1], now.at[2] + z * now.half[2]])); if (c.some((p) => !p.front)) b.hidden = true; else { const l = Math.min(...c.map((p) => p.x)) - 8, t = Math.min(...c.map((p) => p.y)) - 8; b.style.cssText = `left:${l}px;top:${t}px;width:${Math.max(...c.map((p) => p.x)) + 8 - l}px;height:${Math.max(...c.map((p) => p.y)) + 8 - t}px`; } }
+}
+const paint = () => { if (!raf) raf = requestAnimationFrame(render); };
+/* ---- what is in view, and how it is said: thing, distance, side, how it is ---- */
+const seen = () => { const e = eye(), half = Math.atan(Math.tan(fov() * Math.PI / 360) * innerWidth / innerHeight); return THINGS.map((t) => { const x = t.at[0] - e[0], z = t.at[2] - e[2], far = Math.hypot(x, z); let a = Math.atan2(x, -z) - cam.yaw; a = Math.atan2(Math.sin(a), Math.cos(a)); return { t, far, a }; }).filter((s) => on.has(s.t.kind) && s.far < 9 && s.far > 0.5 && Math.abs(s.a) < half * .96).sort((p, q) => p.far - q.far); };
+const round = (m) => m < 2 ? Math.round(m * 2) / 2 : Math.round(m), length = (m) => { if (unit === 's') { const n = Math.max(1, Math.round(m / 0.7)); return `${n} ${n === 1 ? 'step' : 'steps'}`; } const n = Math.max(.5, round(m)); return n === .5 ? 'half a metre' : `${n} ${n === 1 ? 'metre' : 'metres'}`; };
+const side = (a) => Math.abs(a) < .14 ? 'ahead' : a < 0 ? 'on the left' : 'on the right', words = ({ t, far, a }) => t.kind === 'sign' ? `Sign: ${t.words}, ${length(far)}, ${side(a)}` : `${t.name || NAME[t.kind]}, ${length(far)}, ${side(a)}, ${t.words}`;
+const text = (id, t) => { if ($(id).textContent !== t) $(id).textContent = t; };
+function speak(t, thing, after) { if ($('now').textContent && !/^(Nothing|Paused|Looking)/.test($('now').textContent)) text('before', $('now').textContent); text('now', t); now = thing || null; paint(); clearTimeout(tick); busy = 1; const end = () => { busy = 0; clearTimeout(tick); tick = setTimeout(look, after ?? 500); };
+  if (voice) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-AU'; u.rate = 1.1; let over = false; u.onend = u.onerror = () => { if (!over && !paused) { over = true; end(); } }; speechSynthesis.speak(u); tick = setTimeout(() => u.onend(), 6000); } else { ui.say(t); tick = setTimeout(end, 900 + t.length * 38); } }
+/* one thing at a time: first what was never named, nearest first; then what has come a metre nearer. All the time: round and round, nearest first */
+function look() {
+  if (paused || hf.paused) return; if (document.hidden || pop.matches(':popover-open')) { tick = setTimeout(look, 600); return; } const list = seen(), t = performance.now();
+  const s = often === 'all' ? [...list].sort((p, q) => p.t.when - q.t.when || p.far - q.far)[0] : list.find((q) => q.t.told === null) || list.find((q) => q.t.told - q.far >= (q.far < 2.5 ? .8 : 1.6));
+  if (s) { s.t.told = s.far; s.t.when = t; speak(words(s), s.t); } else { if (!list.length && !/^Nothing/.test($('now').textContent)) return speak('Nothing to name here', null, 600); if (!list.includes(list.find((q) => q.t === now)) && now) { now = null; paint(); } tick = setTimeout(look, 400); }
+}
+/* what has been behind you for five seconds counts as new when it comes back */
+const lost = new Map(); setInterval(() => { const v = new Set(seen().map((s) => s.t)), n = performance.now(); for (const t of THINGS) { if (v.has(t)) lost.delete(t); else if (!lost.has(t)) lost.set(t, n); else if (n - lost.get(t) > 5000) t.told = null; } }, 500);
+/* ---- moving: a drag or the arrow keys stand in for the phone in your hand ---- */
+const move = (m) => { const x = cam.x + Math.sin(cam.yaw) * m, z = cam.z - Math.cos(cam.yaw) * m; const nx = clamp(x, -1.4, z < -1.6 ? .85 : 1.9), nz = clamp(z, -5, 3.4); cam.x = nx; cam.z = nz; paint(); }, turn = (a) => { cam.yaw += a; paint(); };
+let g = null; cv.addEventListener('pointerdown', (e) => { if (e.button) return; cv.setPointerCapture(e.pointerId); g = e.clientX; }); cv.addEventListener('pointermove', (e) => { if (g === null) return; turn(-(e.clientX - g) / 500); g = e.clientX; }); for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, () => { g = null; });
+cv.addEventListener('dblclick', () => $('pause').click());
+let walking = 0, last = 0; const go = (d) => { if (walking === d) return; walking = d; last = performance.now(); if (d) requestAnimationFrame(function f(t) { if (!walking) return; move(walking * Math.min(.05, (t - last) / 1000) * 1.1); last = t; requestAnimationFrame(f); }); };
+const w = $('walk'); w.addEventListener('pointerdown', (e) => { if (!e.button) { w.setPointerCapture(e.pointerId); go(1); } }); for (const t of ['pointerup', 'pointercancel', 'blur']) w.addEventListener(t, () => go(0)); w.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(1); } }); w.addEventListener('keyup', () => go(0)); w.addEventListener('contextmenu', (e) => e.preventDefault());
+cv.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); turn(e.key === 'ArrowLeft' ? -.1 : .1); } if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); go(e.key === 'ArrowUp' ? 1 : -1); } if (e.key === ' ') { e.preventDefault(); $('pause').click(); } }); cv.addEventListener('keyup', () => go(0)); cv.addEventListener('blur', () => go(0));
+/* ---- the buttons ---- */
+function hush(v) { paused = v; clearTimeout(tick); if (voice) speechSynthesis.cancel(); stage.classList.toggle('is-off', v); $('pause').innerHTML = `${ui.icon(v ? 'play' : 'pause')}<span>${v ? 'Go on' : 'Pause'}</span>`; if (v) { now = null; text('now', 'Paused'); text('before', 'The camera is off'); ui.say('Paused, the camera is off'); } else { text('before', ''); THINGS.forEach((t) => { t.told = null; }); text('now', 'Looking round'); paint(); tick = setTimeout(look, 500); } }
+$('pause').onclick = () => hush(!paused);
+$('voice').onclick = () => { if (!('speechSynthesis' in window)) return ui.toast('This browser has no voice'); voice = !voice; $('voice').textContent = voice ? 'Turn voice off' : 'Turn voice on'; if (!voice) { speechSynthesis.cancel(); clearTimeout(tick); tick = setTimeout(look, 400); } else if (!paused && now) speak($('now').textContent, now); };
+const pop = $('pick'), open = () => ui.show(pop, $('what'), { align: 'end' }); $('what').onclick = () => { if (pop.matches(':popover-open')) ui.hide(pop); else { open(); pop.querySelector('input').focus({ preventScroll: true }); } }; pop.addEventListener('toggle', (e) => { $('what').setAttribute('aria-expanded', e.newState === 'open'); if (e.newState === 'closed' && (document.activeElement === document.body || pop.contains(document.activeElement))) $('what').focus({ preventScroll: true }); });
+$('kinds').onchange = (e) => { const k = e.target.value; e.target.checked ? on.add(k) : on.delete(k); THINGS.forEach((t) => { if (t.kind === k) t.told = null; }); }; $('often').onchange = (e) => { often = e.target.value; }; $('unit').onchange = (e) => { unit = e.target.value; };
+addEventListener('resize', paint); hf.on?.('pause', () => { clearTimeout(tick); if (!hf.paused) tick = setTimeout(look, 300); });
+/* ---- start ---- */
+const s = ui.state, kinds = (...k) => { on.clear(); k.forEach((x) => on.add(x)); $('kinds').querySelectorAll('input').forEach((i) => { i.checked = on.has(i.value); }); }; if (!T) { const n = document.createElement('p'); n.className = 'nogl'; n.textContent = 'This browser cannot show the picture. The words still work.'; stage.prepend(n); }
+if (s === 'near-the-door') { cam.x = .75; cam.z = -3.9; } if (s === 'only-doors') { kinds('door'); cam.yaw = -.45; cam.z = 1.4; } if (s === 'nothing-near') cam.yaw = Math.PI;
+const first = s === 'near-the-door' ? THINGS[0] : s === 'only-doors' ? THINGS[1] : THINGS.find((t) => t.kind === 'person'); if (s === 'default') { cam.x = .3; cam.z = 1; cam.yaw = innerWidth < innerHeight ? .22 : .06; }
+if (s === 'paused') { text('now', ''); render(); hush(true); } else { const q = seen().find((x) => x.t === first); if (q && s !== 'nothing-near') { q.t.told = q.far; speak(words(q), q.t, 1200); } else look(); render(); } if (s === 'choosing') addEventListener('load', open);
+</script>
+</body>
+</html>

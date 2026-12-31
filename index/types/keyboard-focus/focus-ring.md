@@ -3,7 +3,7 @@
 
 A 2 px ring around the control you are on, only for the keyboard.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product, on every control
@@ -78,3 +78,4 @@ Fingers do not need it, but keyboards on phones and tablets do. Keep the same ri
 - [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md): Let someone press to do something, and see that it worked.
 - Alternative to [Hover, pressed and focus states](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-feedback/hover-pressed-and-focus-states.md) in Press, hover and vibration feedback: Things get a little darker when pointed at, more when pressed, and a ring with the keyboard.
 - Alternative to [TV focus](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/tv-focus.md): The tile you are on grows, lifts and gets a thick frame.
+- Alternative to [Find the mouse pointer](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/find-the-mouse-pointer.md): Press Ctrl twice and rings close in on the pointer, or shake the mouse and it grows.

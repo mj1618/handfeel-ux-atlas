@@ -3,7 +3,7 @@
 
 A page to send or print: the result and each problem with its photo first, then every check.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners, tenants, customers and authorities who were not there.

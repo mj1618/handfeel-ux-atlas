@@ -3,7 +3,7 @@
 
 Score, star bars and newest reviews come first; products stand beside them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Used, expensive or breakable goods, and marketplaces where the seller matters more than the product.
@@ -93,6 +93,7 @@ Average and stars side by side, then the five bars with 40 px each, then the mar
 - [Seller panel on the product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/seller-panel-on-product-page.md): Press "Sold by" and the seller opens beside the product, not on a new page.
 - [Seller page with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/seller-page-with-tabs.md): Cover and name on top; shop, services, reviews and about in tabs below.
 - Alternative to [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
+- Alternative to [Business or private seller](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/business-or-private-seller.md): Says if a firm or a private person sells it, who they are, and whether you can send it back.
 
 ## Tested by agents, not by people
 

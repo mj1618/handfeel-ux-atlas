@@ -3,7 +3,7 @@
 
 Scan the item, look for the sale by card or day, and else give store credit at the lowest price.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Gift and fashion shops, where many things come back without paper.

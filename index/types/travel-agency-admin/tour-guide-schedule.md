@@ -3,7 +3,7 @@
 
 Guides down the side, two weeks across. Tours without a guide are on top; press one to see who is free.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-agency-admin.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-agency-admin.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tour companies with several guides and tours that run on fixed days
@@ -76,3 +76,5 @@ A list instead of the grid: No guide yet on top with Choose, then the coming tou
 - [Suggested staff and times](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/suggested-people-and-times.md) in Team and resource planners: Choose a job and get a short ranked list: this person, at this time, for these reasons.
 - [Room and resource timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/stays-across-weeks.md) in Team and resource planners: Rooms or vehicles as rows and days across. Each booking is a bar from the day it starts to the day it ends.
 - [Travel agent dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-agency-admin/travel-agent-dashboard.md): What cannot wait today as a list with one button each, then trips away now and guides.
+- Alternative to [Tour departure list with rooms and papers](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-agency-admin/one-departure-with-everybody.md): Everybody on one departure by room, with food and papers. Lists for hotel, bus and guide come from it.
+- Alternative to [Tour guide day sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-agency-admin/day-sheet-for-the-guide.md): One day on the guide’s phone: pick-ups in order, a tick for who is on board, tickets, food, numbers to ring.

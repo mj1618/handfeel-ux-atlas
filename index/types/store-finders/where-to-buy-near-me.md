@@ -3,7 +3,7 @@
 
 The five nearest shops that sell the brand, as a list and as numbered pins.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Makers who sell through other people’s shops, above all things people want to see first.
@@ -76,3 +76,4 @@ The map is a strip of 240 px above the list; pins open the shop in the list belo
 - [Split list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
 - [Split map and list](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
 - [Where to buy: online shops first](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders/where-to-buy-online-first.md): For one product: each online shop with its price delivered, the day it arrives, and a link.
+- Alternative to [Cash machine and bank branch finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders/cash-machines-near-me.md): Choose what you need to do. The list shows who can do it now, how far, and what your card costs there.

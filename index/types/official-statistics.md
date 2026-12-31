@@ -4,7 +4,7 @@
 Look up what official figures say about the country, your area or public spending.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 20 of 100, which is how likely a normal product needs this. Also called: statistical bulletin, data release, statistics release page, release calendar, next release date, area profile, local area profile, community statistics, community profile, census profile, budget explorer, open budget, spending transparency page, public spending, where your taxes go.
+8 options, most useful first. Usefulness 20 of 100, which is how likely a normal product needs this. Also called: statistical bulletin, data release, statistics release page, release calendar, next release date, area profile, local area profile, community statistics, community profile, census profile, budget explorer, open budget, spending transparency page, public spending, where your taxes go, open spending table, payments by supplier, payments over a limit, spending over 500, supplier payments, spend data.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If residents ask what the money is spent on: **Budget explorer with boxes (treemap)** (`budget-boxes`). Size shows the big things at once, and a press opens a box.
 - If the question is where the money comes from as well: **Budget explorer with bands (Sankey)** (`budget-bands`). Income stands at the left and spending at the right of the same picture.
 - If reporters, councillors or staff look for one line: **Budget table that opens line by line** (`budget-table`). Exact figures, a search and last year beside this year.
+- If people ask which firm got money, and for what: **Public payments by supplier** (`payments-by-supplier`). It lists the single payments, which the budget pages never reach.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Budget table that opens line by line | How much is this line? | The list of areas | Best, with last year | Best: search | Good, last year is hidden | Low |
 | Compare two places | How do two places differ? | The largest difference | Yes, for both | Order changes with the pair | Good, bars below names | Low |
 | Budget explorer with bands (Sankey) | Where from, where to? | The thickest bands | Yes, no table | Weak beyond large parts | Tight but readable | High |
+| Public payments by supplier | Who was paid, for what? | A search, then the largest firms | Best: every single payment | Best: firm or purpose | Good, a list of payments | Medium, monthly data |
 
 ## Options
 
@@ -66,6 +68,11 @@ Choose two places; their differences are listed with the largest first. Best for
 Bands run from where the money comes from to where it goes; thicker means more. Best for: Explaining the whole budget: taxes, grants and fees on one side, services on the other. Avoid when: There are more than about ten parts on a side, or money is not pooled.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/official-statistics/budget-bands.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/official-statistics/previews/budget-bands.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/official-statistics/previews/budget-bands-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/official-statistics/budget-bands.html)
 
+### 8. Public payments by supplier (`payments-by-supplier`)
+
+Search a firm or a purpose, see what it was paid in all, then every payment with date and office. Best for: Reporters, residents and rival firms who ask what one supplier got. Avoid when: People want to know what the budget is spent on as a whole.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/official-statistics/payments-by-supplier.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/official-statistics/previews/payments-by-supplier.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/official-statistics/previews/payments-by-supplier-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/official-statistics/payments-by-supplier.html)
+
 ## Pitfalls
 
 - Opening with how the survey was made. Say what was found first
@@ -76,9 +83,10 @@ Bands run from where the money comes from to where it goes; thicker means more. 
 - Percent and percentage points mixed up. From 23% to 41% is 18 points
 - Boxes or bands that do not add up to the total
 - A chart with no table or file behind it
+- A list of payments as twelve PDF files, one for each month. Nobody can add up what one firm got
 
 ## Often used with it
 
-[Council and government websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md), [Tree and sunburst charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts.md), [Radar, Sankey, Venn, diverging, state and process charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md), [Hexagon, dot, tile and flow maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-maps.md), [Data catalogues and dataset pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues.md), [Public consultations and planning notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations.md)
+[Council and government websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md), [Tree and sunburst charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts.md), [Radar, Sankey, Venn, diverging, state and process charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md), [Hexagon, dot, tile and flow maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-maps.md), [Data catalogues and dataset pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues.md), [Public consultations and planning notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=official-statistics. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/official-statistics.json

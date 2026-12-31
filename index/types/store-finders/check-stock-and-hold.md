@@ -3,7 +3,7 @@
 
 On the product: which stores near you have it, how many, and a button to hold one for you.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Product pages of chains: people want it today and fear a wasted trip.
@@ -81,3 +81,4 @@ Picture and price in one row, stores below. The form comes up from the bottom.
 - [Pick-up point list by distance](https://mj1618.github.io/handfeel-ux-atlas/index/types/pickup-dropoff/pickup-point-list.md) in Pick-up points and drop-off: Shops and lockers near your postcode, nearest first, with the one from last time on top.
 - [My store picker in the header](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders/my-store-picker.md): Your store stands in the header. Press it for a list, nearest first, and stock and prices follow.
 - Alternative to [Medicine price and stock by pharmacy](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/price-and-stock-by-pharmacy.md) in Medicines and interaction warnings: Name, strength and pack; then each pharmacy with price and stock, brand and no-brand side by side.
+- Alternative to [Cash machine and bank branch finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders/cash-machines-near-me.md): Choose what you need to do. The list shows who can do it now, how far, and what your card costs there.

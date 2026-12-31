@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project network with critical path</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, p, ul { margin: 0; } h1:focus { outline: 0; }
+.desk { padding: 24px 24px 32px; display: grid; gap: 20px; max-width: 1500px; margin-inline: auto; overflow-wrap: anywhere; } .desk > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-start; } .top__t { flex: 1 1 420px; min-width: 0; } .top h1 { font: 600 var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } .top p { color: var(--text-muted); text-wrap: pretty; } .top p b { color: var(--text); font-weight: 600; } .top p b.bad { color: var(--bad); }
+.net { overflow-x: auto; margin: -6px; padding: 6px; } .map { position: relative; min-width: calc(var(--n) * 156px - 22px); height: calc(var(--rows) * 150px - 26px); } .map svg.ln { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.ln path { fill: none; stroke: var(--line-field); stroke-width: 1.25; } .ln path.crit { stroke: var(--text); stroke-width: 3; } .ln path.dim { stroke: var(--line); } .ln .hd { fill: var(--line-field); stroke: none; } .ln .hd.crit { fill: var(--text); } .ln .hd.dim { fill: var(--line-press); }
+.bx { position: absolute; width: var(--w); height: 124px; box-sizing: border-box; display: grid; grid-template-rows: 26px 1fr 26px; padding: 0; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-12); line-height: 16px; text-align: center; cursor: pointer; overflow: hidden; }
+.bx:hover { background: var(--wash-1); } .bx span.r { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 0; } .bx .r > * { padding: 0 2px; } .bx .r b { font-weight: 600; padding: 0 5px; line-height: 26px; border-inline: 1px solid var(--line); } .bx .r:first-child { border-bottom: 1px solid var(--line); } .bx .r:last-child { border-top: 1px solid var(--line); color: var(--text-muted); } .bx .r:last-child b { color: var(--text); }
+.bx .nm { display: grid; place-items: center; padding: 2px 8px; font-size: var(--fs-13); line-height: 18px; font-weight: 500; }
+.bx.crit { border: 2px solid var(--text); } .bx.crit .nm { font-weight: 600; } .bx.crit .r:last-child b { background: var(--text); color: var(--surface); border-color: var(--text); } .bx[aria-pressed=true] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); background: var(--wash-accent); } .bx.dim .nm { color: var(--text-muted); font-weight: 400; } .bx.dim { border-color: var(--line-press); }
+.bx.key { border-style: dashed; cursor: default; color: var(--text-muted); } .bx.key:hover { background: none; } .bx.key .r { grid-template-columns: 1fr auto 1fr; white-space: normal; line-height: 13px; } .bx.key { grid-template-rows: 34px 1fr 34px; } .bx.key .r b { line-height: 13px; height: 100%; display: grid; place-items: center; font-weight: 400; } .bx.key .nm { font-weight: 400; }
+.after { display: none; }
+.dock { position: sticky; bottom: 12px; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: end; padding: 16px 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .dock[hidden] { display: none; } .dock__t { flex: 1 1 260px; min-width: 0; align-self: center; } .dock__t h2 { font-size: var(--fs-16); line-height: 24px; } .dock__t p { color: var(--text-muted); text-wrap: pretty; } .dock .ui-stepper { width: 128px; } .waits { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .three { display: flex; gap: 8px; } .three .ui-field { width: 74px; } .dock .ui-error { flex-basis: 100%; } .dock .x { align-self: start; margin: -6px -10px 0 -16px; }
+@media (max-width: 760px) {
+  .desk { padding: 16px 16px 24px; gap: 16px; } .top h1 { font-size: 22px; line-height: 28px; } .net { overflow: visible; } .map { min-width: 0; height: auto; display: grid; gap: 0; } .map svg.ln { display: none; }
+  .bx { position: relative; left: auto !important; top: auto !important; width: 100%; height: auto; min-height: 96px; grid-template-rows: 30px 1fr 30px; font-size: var(--fs-13); } .bx .nm { padding: 8px 12px; font-size: var(--fs-14); } .bx .r b { min-width: 56px; } .bx.key { order: -1; margin-bottom: 20px; min-height: 104px; }
+  .after { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); padding: 12px 0 6px 18px; position: relative; } .after::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; width: 1px; background: var(--line-field); } .after.crit::before { width: 3px; left: 5px; background: var(--text); }
+  .dock { bottom: 0; margin-inline: -16px; border-width: 1px 0 0; border-radius: 0; padding: 12px 16px; gap: 10px 16px; } .dock__t { flex: 1 1 200px; } .waits-f { flex: 1 1 100%; } .dock .x { margin: 0; position: absolute; right: 8px; top: 4px; } .dock__t { padding-right: 36px; flex-basis: 100%; }
+}
+</style>
+</head>
+<body>
+<main class="desk">
+  <header class="top"><div class="top__t"><h1 id="h" tabindex="-1">Customer portal</h1><p id="sum" role="status"></p></div>
+    <button class="ui-btn" id="undo" hidden>Undo all changes</button><span class="ui-segment" role="group" aria-label="How sure are the days" id="mode"><button aria-pressed="true" data-value="one">One guess</button><button aria-pressed="false" data-value="three">Three guesses</button></span></header>
+  <div class="net" id="net" role="region" aria-label="Project network" tabindex="0"><div class="map" id="map"></div></div>
+  <section class="dock" id="dock" data-ui-foot aria-label="The task you pressed" hidden></section>
+</main>
+<script>
+/* Larkfield’s customer portal, as in the other options of this type. Talking to customers, agreeing the scope and designing the order pages are finished and left out. Today is Monday 28 December 2026 */
+const $ = (id) => document.getElementById(id), esc = ui.escape, I = ui.icon, S = ui.state, D = ui.date;
+const OFF = new Set(['2026-12-25', '2027-01-01', '2027-01-26', '2027-03-26', '2027-03-29']), DAYS = []; for (let d = D.fromIso('2026-12-14'); DAYS.length < 260; d = D.addDays(d, 1)) if (d.getDay() % 6 && !OFF.has(D.iso(d))) DAYS.push(D.iso(d));
+const at = (iso) => DAYS.indexOf(iso), dm = (n) => { const d = D.fromIso(DAYS[Math.max(0, Math.min(DAYS.length - 1, n))]); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; }, full = (n) => `${D.DAYS[D.fromIso(DAYS[n]).getDay()].slice(0, 3)} ${dm(n)}`;
+const T = (id, name, row, likely, best, worst, needs, from) => ({ id, name, row, likely, best, worst, needs, from: from ? at(from) : 0 });
+const PLAN = () => [
+  T('d-pay', 'Design paying an invoice', 0, 10, 9, 12, [], '2026-12-17'), T('b-orders', 'Build order list and order page', 1, 15, 13, 20, [], '2026-12-17'), T('login', 'Customer sign-in', 2, 12, 11, 14, [], '2026-12-14'),
+  T('d-mail', 'Design the emails', 0, 5, 3, 7, ['d-pay']), T('b-pay', 'Build paying an invoice by card', 1, 10, 8, 18, ['d-pay', 'b-orders']), T('import', 'Move 4,200 customer accounts', 2, 10, 6, 20, ['login']), T('help', 'Write 14 help articles', 3, 13, 10, 16, ['b-orders']),
+  T('b-mail', 'Build the emails', 0, 5, 4, 7, ['d-mail', 'login']), T('test', 'Test on phones and computers', 1, 7, 6, 10, ['b-pay', 'import', 'b-mail']), T('fix', 'Fix what the test finds', 1, 4, 2, 10, ['test']), T('pilot', 'Try it with 10 customers', 1, 8, 8, 10, ['fix', 'help']),
+  T('last', 'Last corrections', 1, 3, 2, 6, ['pilot']), T('train', 'Train the support team', 3, 2, 2, 3, ['help']), T('live', 'Launch', 1, 1, 1, 1, ['last', 'train'])];
+const PROMISED = at('2027-02-26'), some = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+let list = PLAN(), mode = 'one', sel = null, fault = ''; const by = (id) => list.find((t) => t.id === id);
+if (S === 'three-guesses') mode = 'three'; if (S === 'task-open') sel = 'import'; if (S === 'too-late') { by('b-pay').likely = 15; sel = 'b-pay'; } if (S === 'path-moves') { by('import').likely = 20; sel = 'import'; } if (S === 'circle') { sel = 'b-pay'; fault = circle('test', 'b-pay'); }
+if (S === 'no-lines') list.forEach((t) => { t.needs = []; });
+const long = (t) => mode === 'one' ? t.likely : (t.best + 4 * t.likely + t.worst) / 6, len = (t) => mode === 'one' ? String(t.likely) : long(t).toFixed(1).replace('.0', '');
+function up(id, seen = new Set()) { by(id).needs.forEach((n) => { if (!seen.has(n)) { seen.add(n); up(n, seen); } }); return seen; }
+const kids = (id) => list.filter((t) => t.needs.includes(id)); function down(id, seen = new Set()) { kids(id).forEach((t) => { if (!seen.has(t.id)) { seen.add(t.id); down(t.id, seen); } }); return seen; }
+function circle(a, b) { return `“${by(a).name}” already waits for “${by(b).name}”. Neither could ever start.`; }
+function calc() { // forward for the earliest days, backward for the latest
+  const r = {}, f = (t) => { if (r[t.id]) return r[t.id]; const o = r[t.id] = { col: 0, s: t.from || (S === 'no-lines' ? at('2027-01-04') : 0) }; t.needs.forEach((n) => { const p = f(by(n)); o.s = Math.max(o.s, p.e); o.col = Math.max(o.col, p.col + 1); }); o.e = o.s + long(t); return o; };
+  list.forEach(f); const end = Math.max(...list.map((t) => r[t.id].e)), b = (t) => { const o = r[t.id]; if (o.le == null) { o.le = Math.min(end, ...kids(t.id).map((k) => b(k).ls)); o.ls = o.le - long(t); o.spare = Math.floor(o.le - o.e + 1e-6); o.crit = o.le - o.e < 1e-6; } return o; };
+  list.forEach(b); const used = {}; [...list].sort((x, y) => r[x.id].col - r[y.id].col).forEach((t) => { let k = t.row; while (used[`${r[t.id].col}-${k}`]) k = (k + 1) % 14; used[`${r[t.id].col}-${k}`] = 1; r[t.id].row = k; }); r.end = end; return r;
+}
+const first = (x) => Math.floor(x + 1e-6), lastDay = (x) => Math.ceil(x - 1e-6) - 1;
+function draw(focus) {
+  const r = calc(), n = Math.max(...list.map((t) => r[t.id].col)) + 1, rows = Math.max(3, ...list.map((t) => r[t.id].row)) + 1, near = sel ? new Set([sel, ...up(sel), ...down(sel)]) : null, m = $('map');
+  m.style.setProperty('--n', n); m.style.setProperty('--rows', rows); m.style.setProperty('--w', `min(200px, calc((100% - ${(n - 1) * 22}px) / ${n}))`); const wide = innerWidth > 760;
+  const end = lastDay(r.end), gap = PROMISED - end, sd = Math.sqrt(list.filter((t) => r[t.id].crit).reduce((a, t) => a + ((t.worst - t.best) / 6) ** 2, 0));
+  $('sum').innerHTML = !list.some((t) => t.needs.length) ? 'No task waits for another yet. Press a task and say what it waits for: then the longest path shows.' : `Earliest launch <b class="${gap < 0 ? 'bad' : ''}">${full(end)}</b>, ${gap < 0 ? `${some(-gap, 'working day', 'working days')} after` : gap ? `${some(gap, 'working day', 'working days')} before` : 'exactly on'} the promised ${dm(PROMISED)}.${mode === 'three' ? ` Two times in three it is between ${dm(lastDay(r.end - sd))} and ${dm(lastDay(r.end + sd))}.` : ' The thick path has no spare day.'}`;
+  const key = '<div class="bx key" style="left:0;top:450px" role="note" aria-label="How to read a box: on top earliest start, days, earliest end. Below latest start, spare days, latest end."><span class="r"><span>earliest start</span><b>days</b><span>earliest end</span></span><span class="nm">Task</span><span class="r"><span>latest start</span><b>spare</b><span>latest end</span></span></div>';
+  const order = [...list].sort((a, b) => wide ? r[a.id].col - r[b.id].col || r[a.id].row - r[b.id].row : r[a.id].s - r[b.id].s || r[b.id].crit - r[a.id].crit);
+  m.innerHTML = `<svg class="ln" aria-hidden="true"></svg>${rows === 4 && S !== 'no-lines' ? key : ''}${order.map((t) => { const o = r[t.id], a = t.needs.map((x) => by(x).name.toLowerCase()); return `${wide ? '' : `<p class="after ${o.crit ? 'crit' : ''}">${a.length ? `After ${esc(a.join(' and '))}` : 'Can start without waiting'}</p>`}<button class="bx ${o.crit ? 'crit' : ''} ${near && !near.has(t.id) ? 'dim' : ''}" id="b-${t.id}" data-id="${t.id}" aria-pressed="${sel === t.id}" style="left:calc((var(--w) + 22px) * ${o.col});top:${o.row * 150}px" aria-label="${esc(t.name)}. ${len(t)} days. Earliest ${dm(first(o.s))} to ${dm(lastDay(o.e))}. Latest ${dm(first(o.ls))} to ${dm(lastDay(o.le))}. ${o.crit ? 'No spare day, on the critical path' : some(o.spare, 'spare day', 'spare days')}. ${a.length ? `Waits for ${esc(a.join(', '))}` : ''}"><span class="r"><span>${dm(first(o.s))}</span><b>${len(t)}</b><span>${dm(lastDay(o.e))}</span></span><span class="nm">${esc(t.name)}</span><span class="r"><span>${dm(first(o.ls))}</span><b>${o.spare}</b><span>${dm(lastDay(o.le))}</span></span></button>`; }).join('')}`;
+  if (wide) lines(r, near); $('undo').hidden = JSON.stringify(list) === JSON.stringify(PLAN()); if (focus) $(focus)?.focus({ preventScroll: true });
+}
+function lines(r, near) {
+  const W = $('map').clientWidth, n = Math.max(...list.map((t) => r[t.id].col)) + 1, w = Math.min(200, (W - (n - 1) * 22) / n), X = (c) => c * (w + 22), Y = (k) => k * 150 + 62, P = [], H = [];
+  list.forEach((t) => t.needs.forEach((id) => { const a = r[id], b = r[t.id], x1 = X(a.col) + w, x2 = X(b.col), y1 = Y(a.row), y2 = Y(b.row), mid = x1 + 11, inn = x2 - 11;
+    const block = list.some((q) => r[q.id].row === a.row && r[q.id].col > a.col && r[q.id].col < b.col), ch = a.row * 150 - 13 + (a.row <= b.row && a.row !== b.row || !a.row ? 150 : 0);
+    const d = b.col === a.col + 1 ? `M${x1} ${y1}H${mid}V${y2}H${x2 - 5}` : !block ? `M${x1} ${y1}H${inn}V${y2}H${x2 - 5}` : `M${x1} ${y1}H${mid}V${ch}H${inn}V${y2}H${x2 - 5}`;
+    const crit = a.crit && b.crit && Math.abs(a.e - b.s) < 1e-6, cls = crit ? 'crit' : near && !(near.has(id) && near.has(t.id)) ? 'dim' : ''; (crit ? P : H).push(`<path class="${cls}" d="${d}"/><path class="hd ${cls}" d="M${x2 - 1} ${y2}l-7-4.5v9z"/>`); }));
+  document.querySelector('.ln').innerHTML = H.join('') + P.join('');
+}
+function dock(focus) {
+  const el = $('dock'); el.hidden = !sel; if (!sel) return; const t = by(sel), o = calc()[sel], can = list.filter((x) => x.id !== sel && !t.needs.includes(x.id));
+  const step = (k, l) => mode === 'three' ? `<div class="ui-field"><label class="ui-label" for="n-${k}">${l}</label><input class="ui-input ui-input--num" id="n-${k}" data-n="${k}" type="number" min="1" max="60" value="${t[k]}"></div>` : `<div class="ui-field"><label class="ui-label" for="n-${k}">${l}</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One day fewer">${I('minus', 'sm')}</button><input class="ui-input" id="n-${k}" data-n="${k}" type="number" min="1" max="60" value="${t[k]}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One day more">${I('plus', 'sm')}</button></div></div>`;
+  el.innerHTML = `<div class="dock__t"><h2>${esc(t.name)}</h2><p id="d-p"></p></div>${mode === 'three' ? `<div class="three">${step('best', 'Best')}${step('likely', 'Likely')}${step('worst', 'Worst')}</div>` : step('likely', 'Working days')}
+    <div class="ui-field waits-f"><span class="ui-label">Waits for</span><div class="waits">${t.needs.map((x) => `<span class="ui-token">${esc(by(x).name)}<button type="button" data-cut="${x}" aria-label="Does not wait for ${esc(by(x).name)}">${I('x', 'sm')}</button></span>`).join('') || '<span class="ui-muted">Nothing</span>'}<span class="ui-select ui-select--sm"><select id="add" aria-label="Also waits for"><option value="">Add</option>${can.map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></span></div></div>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon x" id="shut" aria-label="Close">${I('x')}</button><p class="ui-error" id="d-e" role="alert" ${fault ? '' : 'hidden'}>${I('alert', 'sm')}<span>${esc(fault)}</span></p>`;
+  told(o); if (focus) $(focus)?.focus({ preventScroll: true });
+}
+const told = (o = calc()[sel]) => { $('d-p').textContent = o.crit ? 'No spare day. Each day it takes longer moves the launch by one.' : `Can end ${some(o.spare, 'day', 'days')} later, by ${full(lastDay(o.le))}, and the launch stays.`; };
+$('map').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b) return; sel = sel === b.dataset.id ? null : b.dataset.id; fault = ''; draw(b.id); dock(); });
+$('dock').addEventListener('input', (e) => { const k = e.target.dataset.n, v = Math.round(+e.target.value); if (!k || !(v >= 1 && v <= 60)) return; const t = by(sel); t[k] = v; if (mode === 'three') { fault = t.best <= t.likely && t.likely <= t.worst ? '' : 'Best, likely, worst: each at least as long as the one before.'; $('d-e').hidden = !fault; $('d-e').lastElementChild.textContent = fault; if (fault) return; } else { t.best = Math.min(t.best, v); t.worst = Math.max(t.worst, v); } draw(); told(); });
+$('dock').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'shut') { const id = `b-${sel}`; sel = null; draw(id); dock(); } if (b.dataset.cut) { by(sel).needs = by(sel).needs.filter((x) => x !== b.dataset.cut); fault = ''; draw(); dock('add'); } });
+$('dock').addEventListener('change', (e) => { if (e.target.id !== 'add' || !e.target.value) return; const v = e.target.value; if (up(v).has(sel)) fault = circle(v, sel); else { fault = ''; by(sel).needs.push(v); } draw(); dock('add'); });
+$('mode').addEventListener('ui:change', (e) => { mode = e.detail.value; fault = ''; draw(); dock(); }); $('undo').onclick = () => { const was = list; list = PLAN(); fault = ''; draw(); dock(); $('h').focus(); ui.toast('Back to the plan as saved', { action: 'Undo', onAction() { list = was; draw(); dock(); } }); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sel) { const id = `b-${sel}`; sel = null; draw(id); dock(); } });
+document.querySelectorAll('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === mode)); draw(); dock(); let w = innerWidth; new ResizeObserver(() => { if (innerWidth !== w) { w = innerWidth; draw(); } }).observe(document.body);
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
   "name": "Data rooms and document bundles",
   "section": "files-content",
   "job": "Hand many confidential papers to outsiders in a fixed order, and control and see who reads what.",
-  "summary": "Data room index, document grid, rights by group, reading report, Q&A, bundle builder and protected viewer.",
+  "summary": "Data room index, grid, rights, reading reports by folder and page, Q&A, bundles, transmittals, protected viewer.",
   "usefulness": 27,
   "aka": [
     "virtual data room",
@@ -19,7 +19,18 @@
     "rights-protected viewer",
     "view-only document",
     "dynamic watermark",
-    "confidential document sharing"
+    "confidential document sharing",
+    "page heat map",
+    "page-by-page analytics",
+    "document analytics",
+    "pitch deck analytics",
+    "reader drop-off",
+    "transmittal",
+    "document transmittal",
+    "transmittal register",
+    "proof of delivery for documents",
+    "acknowledgement of receipt",
+    "document control"
   ],
   "tags": [
     "documents",
@@ -30,7 +41,12 @@
     "permissions",
     "audit",
     "watermark",
-    "pdf"
+    "pdf",
+    "analytics",
+    "heat map",
+    "versions",
+    "receipt",
+    "construction"
   ],
   "decide": [
     {
@@ -67,6 +83,16 @@
       "if": "A paper may be read but must not be kept",
       "use": "protected-document-viewer",
       "because": "The reader’s name lies across every page, and copies have to be asked for."
+    },
+    {
+      "if": "One paper matters most, and you want to know which page held or lost them",
+      "use": "time-on-each-page",
+      "because": "The report stops at folders; this shows each page. Not tested yet."
+    },
+    {
+      "if": "You must prove later who got which version, and when",
+      "use": "proof-of-what-was-sent",
+      "because": "Each sending has a number, is locked, and collects receipts. Not tested yet."
     }
   ],
   "compare": {
@@ -126,6 +152,20 @@
         "One at a time",
         "The page with their name",
         "Pages at full width"
+      ],
+      "time-on-each-page": [
+        "The owner of the room",
+        "Which page held them?",
+        "One at a time",
+        "The darkest page",
+        "Pages down, readers across"
+      ],
+      "proof-of-what-was-sent": [
+        "Sender, then receiver",
+        "Who has which version?",
+        "1 to about 50 per sending",
+        "What was sent, who confirmed",
+        "Receipts first, papers as cards"
       ]
     }
   },
@@ -143,7 +183,8 @@
     "Rights set per person: they drift apart within a week. Set them per group",
     "Hiding a folder but leaving its name in search, in the index file or in a gap of the numbers",
     "Publishing an answer with the name of the bidder who asked",
-    "Counting an open tab as reading: stop the clock after 2 minutes without a move"
+    "Counting an open tab as reading: stop the clock after 2 minutes without a move",
+    "Changing a sending after it went out. Then it proves nothing: send a new one"
   ],
   "usedIn": [
     "shared-item-pages",
@@ -156,7 +197,8 @@
     "change-history",
     "share-dialogs",
     "signature-requests",
-    "trees-reordering"
+    "trees-reordering",
+    "versions-suggestions"
   ],
   "sources": [
     {
@@ -212,6 +254,46 @@
       "url": "https://www.papermark.com/dynamic-watermarking.md",
       "publisher": "Papermark",
       "howUsed": "Name, email, date and time of the reader, repeated across each page when it is opened.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Documents performance tab",
+      "url": "https://help.dropbox.com/share/dropbox-docsend-documents-performance-tab",
+      "publisher": "Dropbox DocSend",
+      "howUsed": "Average time per page and the share of visits that reach each page. Basis for time-on-each-page.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Documents activity tab",
+      "url": "https://help.dropbox.com/share/dropbox-docsend-documents-activity-tab",
+      "publisher": "Dropbox DocSend",
+      "howUsed": "For each visitor the time on every page, with a preview of the page. Basis for time-on-each-page.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Create a transmittal",
+      "url": "https://support.procore.com/products/online/user-guide/project-level/transmittals/tutorials/create-a-transmittal",
+      "publisher": "Procore",
+      "howUsed": "A numbered record of what was sent, by whom and to whom, kept for audit. Basis for proof-of-what-was-sent.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Acknowledgements",
+      "url": "https://learn.ineight.com/Document/Content/Transmittals/Acknowledgements.htm",
+      "publisher": "InEight",
+      "howUsed": "Receipt per recipient, set by the recipient or by hand. Basis for the receipts.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Construction document control procedure",
+      "url": "https://qualityinconstruction.com/construction-document-control-procedure/",
+      "publisher": "Quality in Construction",
+      "howUsed": "What a transmittal names: sender, recipient, documents, revision, purpose, date, action.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -874,6 +956,211 @@
         "copy-asked",
         "hidden",
         "access-ended"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "time-on-each-page",
+      "name": "Page heat map by reader",
+      "usefulness": 20,
+      "idea": "Pages of one paper across, readers down, darker for longer: see what held them and where they stopped.",
+      "bestFor": "Sellers and founders who want to know which clause or slide to talk about in the next call.",
+      "avoidWhen": "You need the whole room at once, or papers of one or two pages. Use the report by group and folder.",
+      "tradeoffs": {
+        "gains": [
+          "The page that held people is found in a second",
+          "“Read to page 16” is seen as an edge, without a number",
+          "The page itself stands beside the times"
+        ],
+        "costs": [
+          "An open page is not always a read page",
+          "Needs a viewer of your own: a downloaded paper tells nothing"
+        ]
+      },
+      "seenIn": [
+        "Dropbox DocSend"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Paper chosen in a menu at the top right",
+          "Heading that is the finding: “Page 14, Price review, held people longest”, and below it time, readers and how many stopped early",
+          "Table: parts of the paper, page numbers, one row per reader with total time and last page",
+          "Cells shaded by minutes, with the number from 1 minute on; “not opened” is an outline",
+          "Key of the shades",
+          "At the right the chosen page as a picture, and the time of each reader on it"
+        ],
+        "flow": [
+          "Open: the page with most time is chosen",
+          "Press a cell or use the arrows: that column is framed, the page and its times change",
+          "Press a reader: the heading says where they stopped and on which page they stayed longest",
+          "Choose another paper: the map starts again at its longest page"
+        ],
+        "behaviour": [
+          "Readers are sorted by total time; people who never opened it stay in the list at the end",
+          "The shade grows fast at first and is full at 11 minutes, so one very long stay does not make the rest pale",
+          "Time stops after 2 minutes without a move, and while the window is in the background",
+          "Several visits to a page are added, and the number of visits is shown",
+          "A paper over about 40 pages scrolls sideways while the names stay",
+          "Only people who were told that reading is measured are shown"
+        ],
+        "states": [
+          "One reader chosen who stopped early",
+          "Long paper of 52 pages",
+          "Only one reader so far",
+          "Nobody yet: a reminder to those who may read"
+        ],
+        "keyboard": [
+          "Tab: to the names, then once into the map",
+          "Arrows: page and reader",
+          "Home, End: first and last page",
+          "Enter on a name: only this reader"
+        ],
+        "phone": "The map is turned: pages run down, readers stand across with first names. A press opens the page and its times as a sheet from below.",
+        "a11y": [
+          "A real table with row and column heads; each cell says reader, page, time and visits",
+          "Numbers are written in the cells, so colour is never the only sign"
+        ],
+        "copy": [
+          "“Stopped at page 16”, not “lost interest”",
+          "“11 min in 3 visits”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Pages down, readers across, details in a sheet"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "After a visit: who read, how long, and the page that held them"
+        }
+      ],
+      "alternatives": [
+        "data-rooms/who-saw-what-report",
+        "pattern-charts/hour-weekday-heatmap"
+      ],
+      "states": [
+        "default",
+        "stopped-early",
+        "long-paper",
+        "one-reader",
+        "nobody-yet"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "proof-of-what-was-sent",
+      "name": "Transmittal: proof of what was sent",
+      "usefulness": 19,
+      "idea": "One numbered sending: which papers in which version, to whom, why, and who confirmed receipt.",
+      "bestFor": "Building plans, contracts and tenders, where work from an old version is expensive and somebody asks later who had what.",
+      "avoidWhen": "People only need to read. A share link or the room itself is less work.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody can say later that they had only the old version",
+          "A newer version is noticed, with the people who still hold the old one",
+          "Receipt takes the other side one press"
+        ],
+        "costs": [
+          "One more step for every sending",
+          "Works only if papers are not also sent past it by email"
+        ]
+      },
+      "seenIn": [
+        "Procore",
+        "InEight Document"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Number and purpose as heading: “014 Papers for the signing on 15 January”; below it reason, day, time, sender and the date for an answer",
+          "A warning when a paper has a newer version, with “Send version 4”",
+          "What was sent: number, paper, version sent, pages, and whether it is still the newest",
+          "Who has it: each person with Sent, Opened and Confirmed, each with its time, and Remind",
+          "Cover note and proof: the same as one sheet to save as PDF",
+          "The register: all sendings, or people against papers with the version each one holds"
+        ],
+        "flow": [
+          "New transmittal: choose people, say what for, choose a reason, tick papers",
+          "Send 4 papers to 3 people: it gets the next number and is locked",
+          "The other side opens a link, sees the papers and presses Confirm receipt, or says that something is missing",
+          "A paper changes: the old sending warns and offers the new version to the same people, under a new number",
+          "Later: open the register, tab Who has which version, and press a version to see the sending that proves it"
+        ],
+        "behaviour": [
+          "Numbers run on without gaps and are never used twice",
+          "A sending can never be changed or deleted, by anybody. Mistakes are put right by a new one",
+          "Only the newest version can be ticked",
+          "Confirming means “I have it”, never “I agree with it”",
+          "Opened is recorded by itself, Confirmed only by a press",
+          "The warning goes away once everybody holds the newer version",
+          "A reminder goes to one person, at most once a day"
+        ],
+        "states": [
+          "New, with people and paper filled in from the warning",
+          "What the other side sees before and after confirming",
+          "All confirmed",
+          "Register",
+          "Who has which version: old ones as “Still has 3”",
+          "Nobody chosen or no paper ticked: the message stands at that field"
+        ],
+        "keyboard": [
+          "Tab: through papers, people and buttons",
+          "Enter in the form: send",
+          "Left and right: between the two tabs of the register",
+          "Escape: close the cover note"
+        ],
+        "phone": "Who has it comes first, then the papers as cards. The table of versions scrolls sideways with the paper pinned.",
+        "a11y": [
+          "Steps are words with times, not only filled bars",
+          "After sending, the focus goes to the heading of the new record"
+        ],
+        "copy": [
+          "“They hold version 3”, not “outdated recipients”",
+          "“You confirm that you have them, not that you agree with them.”",
+          "“Locked when it was sent. Nobody can change or delete it.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The receipt: papers, versions and one large button"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The cover note with the list of papers and a button to confirm"
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "The cover note on paper, with receipt by signature"
+        }
+      ],
+      "alternatives": [
+        "document-bundle-builder",
+        "signature-requests",
+        "change-history/log-for-everyone"
+      ],
+      "states": [
+        "default",
+        "new",
+        "recipient",
+        "all-confirmed",
+        "register",
+        "who-has-what"
       ],
       "height": 760,
       "width": "full",

@@ -3,7 +3,7 @@
 
 The page is the receipt on paper: lines, tax, address. Print, save or email it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Business buyers, wholesale, and orders that are claimed back or filed.

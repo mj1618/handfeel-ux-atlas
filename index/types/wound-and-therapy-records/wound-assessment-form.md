@@ -3,7 +3,7 @@
 
 Size, tissue, fluid and skin, with last week’s answer beside each and a score that adds up.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wound-and-therapy-records.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wound-and-therapy-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Nurses who fill in the same check at every dressing change.
@@ -82,3 +82,4 @@ Three sizes stay in one line. The score stands after the button and again on the
 - [Vital signs form](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs/vital-signs-form.md) in Vital signs and shift handover: One row per sign: type the value, see the last one and the points beside it, and the score below.
 - [Wound photo timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/wound-and-therapy-records/wound-photo-timeline.md): First and latest photo side by side, every check in a strip below, and the size as a line.
 - Alternative to [Measure the wound on the photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/wound-and-therapy-records/measure-on-photo.md): Eight dots mark the edge; drag them into place and the ruler in the photo gives the size.
+- Alternative to [Behaviour log: before, behaviour, after (ABC)](https://mj1618.github.io/handfeel-ux-atlas/index/types/wound-and-therapy-records/before-behaviour-after.md): Press what came before, what he did and what followed. Bars show what usually comes before.

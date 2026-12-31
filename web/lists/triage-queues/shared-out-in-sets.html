@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review sets shared out between people</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; } h1, h2, h3, p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .team { max-width: 1120px; margin-inline: auto; width: 100%; } .as { justify-self: start; }
+  .grp { margin: 0; padding: 0; list-style: none; } .who { display: flex; align-items: center; gap: 12px; margin-top: 28px; padding-bottom: 10px; border-bottom: 1px solid var(--line-press); } .who h2 { margin: 0; font-size: var(--fs-16); } .who .ui-two { flex: 1; } .who small { white-space: normal; } #lead > section:first-of-type .who { margin-top: 0; }
+  .set { display: grid; grid-template-columns: 64px minmax(0, 1fr) 240px 136px 104px; gap: 16px; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); } .set b { font-weight: var(--fw-medium); } .set.is-done { color: var(--text-muted); } .set > .ui-btn:last-child { justify-self: end; } .odd.ui-btn { justify-self: start; }
+  .far { display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 12px; align-items: center; } .far span { text-align: right; } .was { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .odd { justify-self: start; } .is-much { color: var(--bad); }
+  .plan { margin: 0; padding: 0; list-style: none; } .plan li { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .diff { margin: 0; padding: 0; list-style: none; } .diff li { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; gap: 8px; } .diff p { margin: 0; } .diff dl { margin: 0; display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 2px 12px; } .diff dt { color: var(--text-muted); } .diff dd { margin: 0; } .pick { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rule { padding: 12px 16px; border-radius: var(--r-md); background: var(--surface-2); margin: 0; }
+  .doc { max-width: 760px; width: 100%; margin-inline: auto; display: grid; gap: 16px; } .doc h1 { margin: 0; } .letter { padding: 28px 32px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); min-height: 260px; display: grid; gap: 14px; align-content: start; overflow-wrap: anywhere; } .letter h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .letter p { margin: 0; max-width: 62ch; line-height: 24px; }
+  .says { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .says .ui-btn { height: auto; min-height: 48px; white-space: normal; }
+  .cut { max-width: 480px; }
+  @media (max-width: 860px) { .set { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 0; } .set > b { grid-area: 1 / 1; } .set__what { grid-area: 2 / 1; } .set .far { grid-area: 3 / 1 / 4 / 3; } .set .odd { grid-area: 4 / 1; } .set > .ui-btn:last-child, .set > .ui-status { grid-area: 1 / 2 / 3 / 3; justify-self: end; } }
+  @media (max-width: 640px) { .who { flex-wrap: wrap; } .who .ui-btn--primary { width: 100%; order: 3; } .plan li { grid-template-columns: minmax(0, 1fr); gap: 4px; } .letter { padding: 20px 16px; } .says { position: sticky; bottom: 0; margin-inline: calc(var(--sp-4) * -1); padding: 12px var(--sp-4); background: var(--bg); } .says .ui-kbd { display: none; } .says .ui-btn { padding-inline: 8px; } }
+</style>
+</head>
+<body>
+<main class="ui-page team">
+  <div class="ui-segment as" role="group" aria-label="Look at it as" id="as"><button data-value="lead" aria-pressed="true">Lead</button><button data-value="reviewer" aria-pressed="false">Reviewer</button></div>
+  <div id="lead" class="ui-stack ui-stack--lg" tabindex="-1"></div>
+  <div id="rev" class="doc" tabindex="-1" hidden></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="move" popover></div>
+<dialog class="ui-dialog ui-dialog--lg" id="share" aria-labelledby="share-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="share-t">Share out the free sets</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p class="ui-muted" style="margin:0 0 8px">Each set goes to whoever has the least left. Change any of them.</p><ul class="plan" id="plan"></ul></div><div class="ui-dialog__foot"><span class="is-start ui-small" id="ends" role="status"></span><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="give"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--drawer" id="odd" aria-labelledby="odd-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="odd-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="odd-b"></div></dialog>
+<script>
+{
+  const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, n = (x) => x.toLocaleString('en-AU'), many = (x, one, more = `${one}s`) => `${n(x)} ${x === 1 ? one : more}`;
+  /* name, initials, colour, documents a day */
+  const TEAM = { malik: ['Malik Osei', 'MO', 2, 110], priya: ['Priya Raghunathan', 'PR', 5, 95], tess: ['Tess Vandermeer', 'TV', 3, 125], jonas: ['Jonas Lindqvist', 'JL', 1, 90] }, ids = Object.keys(TEAM), first = (p) => TEAM[p][0].split(' ')[0];
+  const face = (p) => p ? `<span class="ui-avatar ui-avatar--${TEAM[p][2]}" aria-hidden="true">${TEAM[p][1]}</span>` : `<span class="ui-avatar ui-avatar--none" aria-hidden="true">${ui.icon('layers', 'sm')}</span>`;
+  const TOTAL = 3564, SAY = ['Matters', 'Does not matter', 'Private'];
+  const WHAT = ['Emails, January to March 2024', 'Emails, April to June 2024', 'Emails, July to September 2024', 'Emails, October to December 2024', 'Emails, January to March 2025', 'Emails, April to June 2025', 'Emails, July to September 2025', 'Emails, October to December 2025', 'Emails, January to June 2026', 'Emails, July to December 2026', 'Orders, 2024', 'Orders, 2025 and 2026', 'Bills, 2024', 'Bills, 2025', 'Bills, 2026', 'Delivery notes, 2024 and 2025', 'Delivery notes, 2026', 'Letters and contracts'];
+  const start = () => [['malik', 200, 20, 1], ['priya', 200, 20, 3], ['tess', 200, 20, 0], ['jonas', 200, 20, 1], ['malik', 143, 14, 1], ['priya', 88, 9, 2], ['tess', 117, 12, 1], ['jonas', 61, 6, 0], ['malik', 0, 0, 0], ['priya', 0, 0, 0], ['tess', 0, 0, 0], ['jonas', 0, 0, 0], ...Array(6).fill(['', 0, 0, 0])].map(([by, done, twice, odd], i) => ({ i, name: `Set ${i + 1}`, what: WHAT[i], size: i === 17 ? 164 : 200, by, done, twice, odd, before: '' }));
+  /* documents two people judged differently: set, document, what it says, first answer, second answer */
+  const ODD = [[0, 'Glaze samples', '“The second glaze is thinner. We can live with it for this order.”', 1, 0], [1, 'Re: plates with fine cracks', '“We saw the same cracks in March and sent photos.”', 1, 0], [1, 'Kiln repair in May', '“The kiln was down for nine days, so we fired twice as fast.”', 1, 0], [1, 'Lunch on Thursday?', '“Can we move lunch? My daughter has a school play.”', 1, 2], [3, 'Pallet count', '“Two pallets short, the driver wrote it on the note.”', 0, 1], [4, 'Price for 2025', '“Same price if you take 600 pieces.”', 0, 1], [5, 'Bowls, second delivery', '“Eleven of 48 bowls broke when we stacked them.”', 1, 0], [5, 'Test results', '“The laboratory says the clay is outside our own limits.”', 1, 0], [6, 'Holiday cover', '“I am at the hospital with my father until Monday.”', 1, 2]].map(([set, t, q, a, b], i) => ({ i, set, t, q, a, b, own: null }));
+  let sets = start(), rule = 'Anything about cracks, glaze or the kiln matters, even when nobody complains.', cut = true, seeFree = false;
+  const DOCS = [['Ingrid Moe, Norrland Ceramics', 'Second firing', ['Hello Malik,', 'The side plates from the second firing look fine to us, but five of them ring dull when we tap them. We have put those aside.', 'Shall we send the rest, or wait for new ones?']], ['Tess Vandermeer', 'Parking on Friday', ['The street is closed on Friday morning. Please park behind the shop.']], ['Lars Holt, Norrland Ceramics', 'New clay from September', ['From September we buy our clay from another pit. It is a little lighter in colour. The strength should be the same.', 'We did not have time for the long test.']], ['Priya Raghunathan', 'Doctor on Wednesday', ['I have an appointment at 9:00 am on Wednesday and will be in by 11:00.']], ['Customer service', 'Third cracked jug this month', ['Another jug with a crack under the handle, order 4170. The customer sent a photo. That makes three since the first of the month.']], ['Norrland Ceramics', 'Bill 20418', ['24 side plates, $240.00. Payment in 30 days.']]];
+
+  /* working days: no weekend, no 1 January */
+  const works = (d) => ![0, 6].includes(d.getDay()) && D.iso(d) !== '2027-01-01', after = (days) => { let d = D.today(), left = Math.max(0, Math.ceil(days) - 1); while (left > 0 || !works(d)) { d = D.addDays(d, 1); if (works(d)) left--; } return d; };
+  const dayText = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+  const mine = (p) => sets.filter((s) => s.by === p), left = (p, list = sets) => list.filter((s) => s.by === p).reduce((a, s) => a + s.size - s.done, 0), free = () => sets.filter((s) => !s.by), sum = (l, k) => l.reduce((a, s) => a + s[k], 0);
+  const end = (list = sets) => after(Math.max(...ids.map((p) => left(p, list) / TEAM[p][3]))), pct = (a, b) => (b ? Math.round(a / b * 100) : 0), much = (l) => sum(l, 'twice') >= 10 && pct(sum(l, 'odd'), sum(l, 'twice')) > 10;
+
+  const readBy = (s) => s.reader ?? s.by, read = (p) => sets.filter((s) => readBy(s) === p);   // who gave the answers, also after a move
+  const row = (s) => { const full = s.done === s.size;
+    return `<li class="set ${full ? 'is-done' : ''}"><b>${s.name}</b><span class="set__what">${esc(s.what)}${s.before ? `<span class="was">${esc(s.before)}</span>` : ''}</span><span class="far"><progress class="ui-progress" max="${s.size}" value="${s.done}" aria-label="${s.name}: reviewed"></progress><span class="ui-num">${s.done} of ${s.size}</span></span>${s.odd ? `<button class="ui-btn ui-btn--link odd" data-odd="${s.i}">${s.odd} of ${s.twice} differ</button>` : `<span class="odd ui-muted">${s.twice ? 'None differ' : ''}</span>`}${full ? '<span class="ui-status ui-status--done">Done</span>' : `<button class="ui-btn ui-btn--sm" data-move="${s.i}" data-ui-menu="move" data-ui-align="end">${s.by ? 'Move' : 'Give to'}${ui.icon('chevron-down', 'sm')}</button>`}</li>`; };
+  const lead = () => {
+    if (!cut) return forms(); const done = sum(sets, 'done'), f = free(), tw = sum(sets, 'twice'), od = sum(sets, 'odd'), all = done === TOTAL;
+    $('lead').innerHTML = `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Norrland Ceramics dispute</h1></div><p class="ui-pagehead__lead">${n(TOTAL)} documents in ${sets.length} sets. Which ones matter to the case?</p></header>
+      <dl class="ui-stats"><div class="ui-stat"><dt>Reviewed</dt><dd>${n(done)} <span class="ui-delta">of ${n(TOTAL)}</span></dd></div><div class="ui-stat"><dt>${all ? 'Finished' : f.length ? 'What is shared out is done by' : 'All done by'}</dt><dd>${all ? 'Today' : dayText(end())} <span class="ui-delta">due Fri 8 Jan</span></dd></div><div class="ui-stat"><dt>Two people, two answers</dt><dd>${pct(od, tw)}% <span class="ui-delta">${od} of ${tw} read twice</span></dd></div></dl>
+      ${f.length ? `<section aria-labelledby="g-free"><div class="who">${face('')}<span class="ui-two"><h2 id="g-free">Not shared out yet</h2><small>${many(f.length, 'set')}, ${n(sum(f, 'size') - sum(f, 'done'))} documents</small></span><button class="ui-btn ui-btn--ghost ui-btn--fold" id="see" aria-expanded="${seeFree}" aria-controls="frees">${seeFree ? 'Hide them' : 'Show them'}</button><button class="ui-btn ui-btn--primary" id="out">Share out ${many(f.length, 'set')}</button></div><ul class="grp" id="frees" ${seeFree ? '' : 'hidden'}>${f.map(row).join('')}</ul></section>` : ''}
+      ${ids.map((p) => { const l = mine(p), rest = left(p), k = read(p), o = sum(k, 'odd'), t = sum(k, 'twice'); return `<section aria-labelledby="g-${p}"><div class="who">${face(p)}<span class="ui-two"><h2 id="g-${p}">${TEAM[p][0]}</h2><small>${rest ? `${n(rest)} left, about ${TEAM[p][3]} a day, done ${dayText(after(rest / TEAM[p][3]))}` : 'Nothing left'}</small></span>${t ? `<button class="ui-btn ui-btn--ghost ${much(k) ? 'is-much' : ''}" data-odd="${p}">${pct(o, t)}% differ${much(k) ? ', look at them' : ''}</button>` : ''}</div><ul class="grp">${l.map(row).join('') || '<li class="set"><span class="ui-muted" style="grid-column:1/-1">No sets</span></li>'}</ul></section>`; }).join('')}`;
+  };
+  /* ---- cutting the sets ---- */
+  const forms = () => {
+    $('lead').innerHTML = `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Norrland Ceramics dispute</h1></div><p class="ui-pagehead__lead">${n(TOTAL)} documents. Cut them into sets, then share the sets out.</p></header>
+      <form class="cut ui-fields" id="cut"><div class="ui-field"><label class="ui-label" for="size">Documents in a set</label><input class="ui-input ui-input--num" id="size" inputmode="numeric" value="200" aria-describedby="size-h" style="max-width:120px"><p class="ui-help" id="size-h">About two days of work for one person.</p></div>
+      <div class="ui-field"><label class="ui-label" for="by">Keep together</label><span class="ui-select"><select id="by"><option>Same kind, by date</option><option>Same sender</option><option>As they came in</option></select></span></div>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" checked><span>Never split an email and its replies</span></label>
+      <div class="ui-field"><label class="ui-label" for="twice">Read twice</label><span class="ui-select"><select id="twice"><option>1 in 10</option><option>1 in 5</option><option>None</option></select></span><p class="ui-help">A second person answers too, without seeing the first answer. That shows how often two people differ.</p></div>
+      <p id="sum" role="status" style="margin:0"></p><div><button class="ui-btn ui-btn--primary" id="make"></button></div></form>`;
+    const count = () => { const size = +$('size').value.replace(/\D/g, ''), ok = size >= 20 && size <= 1000, k = Math.ceil(TOTAL / size); $('sum').textContent = ok ? `${n(TOTAL)} documents make ${many(k, 'set')}.${TOTAL % size ? ` The last one has ${TOTAL % size}.` : ''}` : 'Take a number from 20 to 1,000.'; $('make').textContent = ok ? `Make ${many(k, 'set')}` : 'Make sets'; return ok && { size, k }; };
+    count(); $('size').oninput = count;
+    $('cut').onsubmit = (e) => { e.preventDefault(); const c = count(); if (!c) { $('size').setAttribute('aria-invalid', 'true'); $('size').focus(); return; } sets = Array.from({ length: c.k }, (_, i) => ({ i, name: `Set ${i + 1}`, what: c.k === 18 && !$('by').selectedIndex ? WHAT[i] : `Documents ${n(i * c.size + 1)} to ${n(Math.min(TOTAL, (i + 1) * c.size))}`, size: Math.min(c.size, TOTAL - i * c.size), by: '', done: 0, twice: 0, odd: 0, before: '' })); cut = true; lead(); ui.settle($('lead')); $('out').focus(); };
+  };
+  /* ---- giving and moving ---- */
+  let moving = null, plan = {};
+  const give = (s, p) => { const old = { ...s }; if (s.done && s.by !== p) s.reader ??= s.by; if (s.done && s.by !== p) s.before = `${s.done} reviewed by ${first(s.by)}`; s.by = p; lead(); document.querySelector(`[data-move="${s.i}"]`)?.focus({ preventScroll: true }); ui.toast(p ? `${s.name} is now with ${first(p)}${s.done ? `, who starts at ${s.done + 1}` : ''}` : `${s.name} is free again`, { action: 'Undo', onAction() { delete s.reader; Object.assign(s, old); lead(); } }); };
+  $('move').onclick = (e) => { const b = e.target.closest('[data-to]'); if (b) { ui.hide($('move')); give(moving, b.dataset.to); } };
+  const spread = () => { const l = Object.fromEntries(ids.map((p) => [p, left(p) / TEAM[p][3]])); plan = {}; free().forEach((s) => { const p = ids.reduce((a, b) => (l[b] < l[a] ? b : a)); plan[s.i] = p; l[p] += (s.size - s.done) / TEAM[p][3]; }); };
+  const ends = () => { const list = sets.map((s) => ({ ...s, by: s.by || plan[s.i] })); $('ends').textContent = `All done by ${dayText(end(list))}, due Fri 8 Jan`; };
+  const share = () => { spread(); $('plan').innerHTML = free().map((s) => `<li><span class="ui-two ui-two--wrap"><span>${s.name}</span><small>${esc(s.what)}, ${s.size - s.done} documents</small></span><span class="ui-select"><select data-set="${s.i}" aria-label="${s.name} goes to">${ids.map((p) => `<option value="${p}" ${plan[s.i] === p ? 'selected' : ''}>${TEAM[p][0]}</option>`).join('')}</select></span></li>`).join(''); $('give').textContent = `Share out ${many(free().length, 'set')}`; ends(); ui.open('share'); };
+  $('plan').onchange = (e) => { plan[e.target.dataset.set] = e.target.value; ends(); };
+  $('give').onclick = () => { const list = free(); list.forEach((s) => { s.by = plan[s.i]; }); ui.close('share'); lead(); $('lead').focus({ preventScroll: true }); ui.toast(`${many(list.length, 'set')} shared out`, { kind: 'good', action: 'Undo', onAction() { list.forEach((s) => { s.by = ''; }); lead(); } }); };
+  /* ---- two people, two answers ---- */
+  const odd = (key) => {
+    const list = ODD.filter((o) => (ids.includes(key) ? readBy(sets[o.set]) === key : o.set === +key)), p = ids.includes(key) ? key : readBy(sets[+key]), miss = list.filter((o) => o.a === 1 && o.b === 0).length;
+    $('odd-t').textContent = `${ids.includes(key) ? TEAM[p][0] : sets[+key].name}: ${many(list.length, 'document')} with two answers`;
+    const li = (o) => `<li data-o="${o.i}"><b>${esc(o.t)}</b><p>${esc(o.q)}</p><dl><dt>${esc(first(p))}</dt><dd>${SAY[o.a]}</dd><dt>Second reader</dt><dd>${SAY[o.b]}</dd></dl><div class="pick" role="group" aria-label="Your answer">${SAY.map((s, i) => `<button class="ui-btn ui-btn--sm ui-btn--toggle" aria-pressed="${o.own === i}" data-pick="${i}">${s}</button>`).join('')}</div></li>`;
+    $('odd-b').innerHTML = `${miss > 1 ? `<p style="margin:0">${miss} of ${list.length} times ${first(p)} said “Does not matter” and the second reader said “Matters”.</p>` : ''}<ul class="diff">${list.map(li).join('')}</ul><form id="tell" class="ui-stack ui-stack--sm" style="margin-top:20px"><div class="ui-field"><label class="ui-label" for="rule">Rule for all reviewers</label><textarea class="ui-textarea" id="rule" rows="3">${esc(rule)}</textarea></div><div><button class="ui-btn">Show it to everybody</button></div></form>`;
+    $('odd-b').onclick = (e) => { const b = e.target.closest('[data-pick]'); if (!b) return; const o = ODD[b.closest('li').dataset.o]; o.own = o.own === +b.dataset.pick ? null : +b.dataset.pick; [...b.parentNode.children].forEach((x, i) => x.setAttribute('aria-pressed', o.own === i)); };
+    $('tell').onsubmit = (e) => { e.preventDefault(); rule = $('rule').value.trim(); ui.close('odd'); ui.toast(rule ? 'The rule now stands above every document' : 'The rule is gone', { kind: 'good' }); };
+    ui.open('odd');
+  };
+  $('lead').addEventListener('click', (e) => { const m = e.target.closest('[data-move]'), o = e.target.closest('[data-odd]');
+    if (m) { moving = sets[+m.dataset.move]; $('move').innerHTML = `<div class="ui-menu__label">${moving.name}, ${moving.size - moving.done} documents left</div>${ids.filter((p) => p !== moving.by).map((p) => `<button class="ui-menu__item" data-to="${p}"><span>${TEAM[p][0]}</span><span class="ui-menu__end">${n(left(p))} left</span></button>`).join('')}${moving.by ? '<div class="ui-menu__sep"></div><button class="ui-menu__item" data-to=""><span>Nobody, make it free</span></button>' : ''}`; }
+    else if (o) odd(o.dataset.odd); else if (e.target.closest('#see')) { seeFree = !seeFree; lead(); $('see').focus({ preventScroll: true }); } else if (e.target.closest('#out')) share(); }, true);
+
+  /* ---- what a reviewer sees ---- */
+  const ME = 'tess'; let cur = null, past = [];
+  const rev = (land) => {
+    if (!cur || cur.by !== ME) cur = mine(ME).find((s) => s.done < s.size && s.done) ?? mine(ME).find((s) => s.done < s.size) ?? null;
+    if (!cur || cur.done === cur.size) { const next = mine(ME).find((s) => s.done < s.size) ?? free()[0]; $('rev').innerHTML = `<div class="ui-empty"><i data-ui-art="done"></i><h1 class="ui-title">${cur ? `${cur.name} is done` : 'You have no set'}</h1><p>${cur ? `${cur.size} documents reviewed. The lead can see it.` : 'The lead gives you one, or you take a free one.'}</p><div class="ui-empty__actions">${next ? `<button class="ui-btn ui-btn--primary" id="next">${next.by ? 'Start' : 'Take'} ${next.name.toLowerCase()}</button>` : ''}${past.length ? '<button class="ui-btn" data-back>Back to the last document</button>' : ''}</div>${next ? `<p class="ui-small">${esc(next.what)}, ${next.size} documents</p>` : ''}</div>`; if ($('next')) $('next').onclick = () => { next.by = ME; cur = next; past = []; rev(true); }; }
+    else { const d = DOCS[cur.done % DOCS.length]; $('rev').innerHTML = `<div class="ui-spread"><span><b>${cur.name}</b> <span class="ui-muted">${esc(cur.what)}</span></span><span class="ui-num">${cur.done + 1} of ${cur.size}</span></div><progress class="ui-progress" max="${cur.size}" value="${cur.done}" aria-label="Reviewed in this set"></progress>${rule ? `<p class="rule"><b>Rule:</b> ${esc(rule)}</p>` : ''}<article class="letter"><h2 id="dt" tabindex="-1">${esc(d[1])}</h2><p class="ui-muted">From ${esc(d[0])}</p>${d[2].map((x) => `<p>${esc(x)}</p>`).join('')}</article><div class="says" id="says">${SAY.map((s, i) => `<button class="ui-btn" data-say="${i}" data-ui-key="${i + 1}">${s} <kbd class="ui-kbd">${i + 1}</kbd></button>`).join('')}</div><div><button class="ui-btn ui-btn--ghost" data-back ${past.length ? '' : 'disabled'}>${ui.icon('undo')}${past.length ? `Change the last answer: ${SAY[past.at(-1)]}` : 'Change the last answer'}</button></div>`; }
+    if (land) { ui.settle($('says') ?? $('rev')); ($('dt') ?? $('rev')).focus({ preventScroll: true }); }
+  };
+  $('rev').addEventListener('click', (e) => { const s = e.target.closest('[data-say]'); if (s) { past.push(+s.dataset.say); cur.done++; rev(true); } else if (e.target.closest('[data-back]')) { past.pop(); cur.done--; rev(true); } });
+  const as = (v) => { $('lead').hidden = v !== 'lead'; $('rev').hidden = v === 'lead'; [...$('as').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); v === 'lead' ? lead() : rev(); };
+  $('as').addEventListener('ui:change', (e) => as(e.detail.value));
+
+  document.addEventListener('ui:state', () => { sets = start(); cut = true; seeFree = false; cur = null; past = []; as('lead'); queueMicrotask(() => ({
+    'cut-into-sets': () => { cut = false; lead(); }, 'share-out': share, 'two-answers': () => odd('priya'), reviewer: () => as('reviewer'), 'set-finished': () => { sets[6].done = 199; as('reviewer'); },
+    'all-done': () => { sets.forEach((s, i) => { s.by ||= ids[i % 4]; s.done = s.size; s.twice = Math.round(s.size / 10); }); lead(); },
+  })[ui.state]?.()); });
+  lead();
+}
+</script>
+</body>
+</html>

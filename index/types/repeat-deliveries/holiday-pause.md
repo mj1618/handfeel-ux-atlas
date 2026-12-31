@@ -3,7 +3,7 @@
 
 Press the first and last day away. You see which deliveries stop and when they come back.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every standing order, milk round, box or cleaning service people keep for years

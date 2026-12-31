@@ -3,7 +3,7 @@
 
 A clock counts down 25 minutes of work on one task, then a short rest, and notes the round.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who work alone at a desk, study, or find it hard to start: writing, drawing, coding, learning.

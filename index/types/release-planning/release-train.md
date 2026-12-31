@@ -3,7 +3,7 @@
 
 Versions leave on fixed days. What is not ready by closing time goes with the next one.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that release every one to four weeks, and several teams that share one release.
@@ -74,3 +74,4 @@ Trains below each other, the next one first. The button to move all is as wide a
 - [Release timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning/release-timeline.md): Each version is a bar on a calendar. Open one to see what is in it and whether it will be late.
 - [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
 - [A/B tests and feature rollouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md): Show a change to some people first, compare, then give it to everybody or take it back.
+- Alternative to [Release calendar with freeze days](https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning/days-when-nothing-goes-out.md): A month with the days when nothing may go out. A release on such a day needs another date or a yes.

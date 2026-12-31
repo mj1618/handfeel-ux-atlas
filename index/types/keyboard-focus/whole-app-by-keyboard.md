@@ -3,7 +3,7 @@
 
 Move with J and K, act with one letter, and go anywhere with G and a letter.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Mail, tickets, invoices and other queues that the same people work through every day

@@ -71,7 +71,7 @@ Picture on top, boxes below, so both are seen together.
 
 ## Also consider
 
-- [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something printed and have the form filled in.
+- [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something and have the form filled in.
 - [Blood pressure log with a keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/keypad-log.md): Tap upper, lower and pulse on large keys; the box jumps on, then your average updates.
 - [Reading from a connected monitor](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/connected-monitor.md): Press Start on the monitor; the reading appears by itself and you only say if it is not yours.
 - Alternative to [Pulse with the phone camera](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/pulse-by-camera.md): A fingertip on the lens, a wave and a ring that fills, then one press says if you were resting.

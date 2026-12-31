@@ -77,4 +77,4 @@ Dots stand above “2 places left”, time on the left, price and Book on the ri
 - [Court grid by the hour](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/court-grid.md): Courts across, hours down; press a free hour, press a later one to make it longer, book.
 - [Open matches to join](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/open-match.md): Matches that still need players; press Join and you have a place, a court and a time.
 - [Next available slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
-- [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md): Choose which tickets and how many for an event, museum or attraction.
+- [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md): Choose which tickets and how many: for an event, a museum, a dinner, or a bus and train ride.

@@ -3,7 +3,7 @@
  "name": "Personal data rules for a company",
  "section": "settings",
  "job": "Decide which data is private and who sees it, how long papers are kept, and what your policy says.",
- "summary": "Mark private fields, mask them per team, cover numbers in text, keep and destroy records, write the policy.",
+ "summary": "Mark private fields, mask them, cover numbers in text, keep and destroy records, legal holds, write the policy.",
  "usefulness": 22,
  "aka": [
   "sensitive fields",
@@ -30,7 +30,15 @@
   "terms and conditions generator",
   "privacy policy generator",
   "privacy policy builder",
-  "policy and compliance page"
+  "policy and compliance page",
+  "legal hold",
+  "litigation hold",
+  "preservation hold",
+  "preserve data",
+  "stop deletion",
+  "eDiscovery hold",
+  "hold notice",
+  "custodian"
  ],
  "tags": [
   "privacy",
@@ -40,7 +48,8 @@
   "retention",
   "records",
   "policy",
-  "admin"
+  "admin",
+  "legal"
  ],
  "decide": [
   {
@@ -72,6 +81,11 @@
    "if": "A small company needs a privacy policy or terms and has no lawyer at hand",
    "use": "policy-generator",
    "because": "Plain questions write the text, and every gap stays visible until it is answered."
+  },
+  {
+   "if": "There is a complaint, an audit or a court case, and papers must not disappear",
+   "use": "stop-deletion-for-a-case",
+   "because": "It wins over every other rule for these people, dates and kinds, until the case ends."
   }
  ],
  "compare": {
@@ -131,6 +145,14 @@
     "Yes, publish again",
     "Good, text below questions",
     "Medium: the wording is the work"
+   ],
+   "stop-deletion-for-a-case": [
+    "What must not go now?",
+    "Case, people, kinds, dates",
+    "With each case",
+    "Yes, end the hold",
+    "Good, list then case",
+    "High: must win everywhere"
    ]
   }
  },
@@ -141,7 +163,9 @@
   "Ticking many fields and marking them together",
   "Export of the schedule as a spreadsheet",
   "Two people have to say yes before something is destroyed",
-  "More languages for the policy"
+  "More languages for the policy",
+  "A number for the case, or the lawyer in charge, in the list",
+  "A copy of the reminder to the team lead"
  ],
  "pitfalls": [
   "A mark that changes nothing. If Sensitive does not hide the field at once, people stop marking",
@@ -152,7 +176,9 @@
   "Destroying papers that belong to a complaint or a court case",
   "Destroying in the app while the backups live on, and not saying so",
   "A policy that promises more than the product does",
-  "Asking “are you sure?” without the count, the date and what stays"
+  "Asking “are you sure?” without the count, the date and what stays",
+  "A hold that the owner of a mailbox can get around by deleting by hand",
+  "Ending a hold and destroying in the same moment. What is past its time goes back to the review"
  ],
  "usedIn": [
   "settings-pages",
@@ -165,7 +191,8 @@
   "change-history",
   "policy-pages",
   "document-makers",
-  "data-leak-alerts"
+  "data-leak-alerts",
+  "claims-and-incidents"
  ],
  "sources": [
   {
@@ -245,6 +272,38 @@
    "url": "https://www.iubenda.com/en/help/159478-privacy-and-cookie-policy-generator",
    "publisher": "iubenda",
    "howUsed": "Clauses that change with the answers, and updates that reach the published text.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Create holds in eDiscovery",
+   "url": "https://learn.microsoft.com/en-us/purview/edisc-hold-create",
+   "publisher": "Microsoft Learn",
+   "howUsed": "A hold per case for people and places, all content or a date range, kept until the hold is released.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Create a legal hold notice",
+   "url": "https://learn.microsoft.com/en-us/purview/ediscovery-create-hold-notification",
+   "publisher": "Microsoft Learn",
+   "howUsed": "Notice, reminder and release messages to the people concerned.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Place Gmail messages on hold",
+   "url": "https://support.google.com/vault/answer/2473591?hl=en",
+   "publisher": "Google Vault Help",
+   "howUsed": "Holds win over retention rules and protect from deletion.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Creating legal holds",
+   "url": "https://docs.revealdata.com/logikcull/docs/creating-legal-holds",
+   "publisher": "Reveal",
+   "howUsed": "Notice with a button to acknowledge, resent until it is pressed.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -721,7 +780,12 @@
     "accounting",
     "hr"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "data-protection-rules/stop-deletion-for-a-case",
+     "as": "alternative"
+    }
+   ],
    "path": "web/settings/data-protection-rules/retention-schedule.html",
    "preview": "web/settings/data-protection-rules/previews/retention-schedule.jpg",
    "previewSize": [
@@ -729,6 +793,133 @@
     697
    ],
    "previewPhone": "web/settings/data-protection-rules/previews/retention-schedule-phone.jpg"
+  },
+  {
+   "id": "stop-deletion-for-a-case",
+   "name": "Legal hold: stop deletion for a case",
+   "usefulness": 25,
+   "idea": "One entry per case: whose papers, which kinds and dates cannot be deleted, and who knows about it.",
+   "bestFor": "Companies with rules that delete by themselves, and disputes with staff, customers or authorities.",
+   "avoidWhen": "Keeping one file a little longer. Use “Keep longer” in the disposal review.",
+   "tradeoffs": {
+    "gains": [
+     "Stops rules, reviews and deleting by hand at once",
+     "Shows how many files are only still there because of it",
+     "Proof that each person was told"
+    ],
+    "costs": [
+     "Every place with data has to obey it",
+     "A forgotten hold keeps private data for years",
+     "People have to be asked again and again"
+    ]
+   },
+   "seenIn": [
+    "Microsoft Purview",
+    "Google Vault",
+    "Logikcull"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title, New hold, and a switch: By case, By person",
+     "List of cases with files kept and how many have not confirmed; ended ones below",
+     "One case: since when, which dates, “216 files cannot be deleted. 12 of them would be gone by now.”",
+     "What is kept: kind, what of it, number, how many are past their time",
+     "Who knows: each person with the day of the yes, or Not confirmed and Remind",
+     "See what people get, and End the hold in quiet red",
+     "New hold: case, people, kinds with their normal rule, from and to, and a live count",
+     "The notice: what to keep, for which dates, “I have read it and keep everything”"
+    ],
+    "flow": [
+     "Press New hold, name the case",
+     "Add people and tick kinds; the count says how many files that keeps and how many would soon go",
+     "Start: it works at once, and the people get the notice",
+     "Watch who has confirmed, remind the others",
+     "When the case is over: End the hold, read what happens to the files, confirm"
+    ],
+    "behaviour": [
+     "A hold wins over the retention schedule, the disposal review, and deleting by hand",
+     "Two holds may cover the same file. It is free only when both have ended",
+     "Files are kept where they are. Nobody has to copy anything, and people can go on working",
+     "New files that fit are kept too, unless there is an end date",
+     "Reminders go out every 7 days, from the third on with a copy to the team lead",
+     "Ending destroys nothing. What is past its time goes to the disposal review, the rest back to its normal time",
+     "The people are told when it is over",
+     "By person shows all cases somebody is part of, before they leave the company",
+     "Once a year the owner is asked whether the case still runs"
+    ],
+    "states": [
+     "default: two cases, the first open",
+     "by-person: all cases of one person",
+     "new-hold: the form with its count",
+     "what-people-get: the notice",
+     "end: what happens to the files",
+     "view-only: who looks after it",
+     "no-hold: what a hold is for"
+    ],
+    "keyboard": [
+     "Tab: list, then the case",
+     "In People: type, Enter adds, Backspace takes the last one off",
+     "The question before ending starts on “Keep the hold”"
+    ],
+    "phone": "The list is the first screen, a case opens over the full width with “All holds” to go back. New hold comes up as a sheet.",
+    "a11y": [
+     "The count in the form is read out when it changes",
+     "Confirmed or not is written in words",
+     "After opening a case the focus goes to its title"
+    ],
+    "copy": [
+     "“216 files cannot be deleted. 12 of them would be gone by now.”",
+     "“They go to the disposal review, nothing is destroyed today.”",
+     "“Please think of paper, your phone and private chats too.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "People confirm the notice there; making a hold stays on a computer"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "The notice with one button, and the message that it is over"
+    },
+    {
+     "formFactor": "paper",
+     "ref": "",
+     "how": "A notice to sign, for people without an account"
+    }
+   ],
+   "alternatives": [
+    "data-protection-rules/disposal-review",
+    "data-protection-rules/retention-schedule",
+    "change-history"
+   ],
+   "states": [
+    "default",
+    "by-person",
+    "new-hold",
+    "what-people-get",
+    "end",
+    "view-only",
+    "no-hold"
+   ],
+   "height": 700,
+   "width": "full",
+   "apps": [
+    "any",
+    "hr",
+    "accounting"
+   ],
+   "linkedFrom": [],
+   "path": "web/settings/data-protection-rules/stop-deletion-for-a-case.html",
+   "preview": "web/settings/data-protection-rules/previews/stop-deletion-for-a-case.jpg",
+   "previewSize": [
+    1200,
+    700
+   ],
+   "previewPhone": "web/settings/data-protection-rules/previews/stop-deletion-for-a-case-phone.jpg"
   },
   {
    "id": "pattern-rules",
@@ -962,7 +1153,12 @@
     "hr",
     "health"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "data-protection-rules/stop-deletion-for-a-case",
+     "as": "alternative"
+    }
+   ],
    "path": "web/settings/data-protection-rules/disposal-review.html",
    "preview": "web/settings/data-protection-rules/previews/disposal-review.jpg",
    "previewSize": [

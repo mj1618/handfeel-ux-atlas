@@ -73,7 +73,15 @@
   "JSON policy",
   "attribute-based access control",
   "ABAC",
-  "policy tests"
+  "policy tests",
+  "break glass",
+  "break the glass",
+  "emergency access",
+  "emergency override",
+  "glass breaking",
+  "emergency admin account",
+  "urgent access",
+  "dual approval"
  ],
  "tags": [
   "roles",
@@ -93,7 +101,9 @@
   "personal data",
   "policy",
   "tests",
-  "conditions"
+  "conditions",
+  "emergency",
+  "reason"
  ],
  "decide": [
   {
@@ -175,6 +185,11 @@
    "if": "Rights depend on conditions, such as up to $200 and only own customers",
    "use": "policy-as-text-with-tests",
    "because": "A rule can say it, as form or text, and the tests stop a slip before it counts."
+  },
+  {
+   "if": "Somebody must get in now, and nobody who could give access can be reached",
+   "use": "emergency-access-with-a-reason",
+   "because": "A written reason takes the place of the yes. The owner is told at once and looks at every step afterwards."
   }
  ],
  "compare": {
@@ -331,6 +346,15 @@
     "Try one person",
     "Works, long",
     "Case without a test"
+   ],
+   "emergency-access-with-a-reason": [
+    "Getting in when nobody answers",
+    "One reason, then one review",
+    "High: says what happens",
+    "Is the exception, 30 minutes",
+    "Not shown",
+    "Good: one column",
+    "Becomes a habit"
    ]
   }
  },
@@ -348,7 +372,9 @@
   "The number code first, or the ticks first, for file rights",
   "What a part is: last 4 digits, first letter, only the year, rounded",
   "Press to see the whole value once, written into the log",
-  "JSON or another language for the text of a policy"
+  "JSON or another language for the text of a policy",
+  "Password or second factor asked again before emergency access",
+  "Length of emergency access, and how many times a month it may be used"
  ],
  "pitfalls": [
   "Naming permissions after the code, such as orders.write. Say what a person can do: Change orders before they ship.",
@@ -371,7 +397,9 @@
   "Giving many rights at once without saying who had them already. People then take back too much.",
   "Copying a colleague’s access without a look. Rights from old projects spread from person to person.",
   "Hiding a value on the page and leaving it in the export, the search or the filter.",
-  "A policy text that the form cannot read, silently thrown away. Keep it and say which line."
+  "A policy text that the form cannot read, silently thrown away. Keep it and say which line.",
+  "Emergency access that nobody looks at afterwards. It turns into the normal way in.",
+  "Making people wait for a yes in an emergency. Let them in, and ask for a second person only for what cannot be put back."
  ],
  "usedIn": [
   "settings-pages",
@@ -673,6 +701,30 @@
    "url": "https://docs.snowflake.com/en/user-guide/security-column-ddm-intro",
    "publisher": "Snowflake",
    "howUsed": "Different roles see the plain, a partly masked or a fully masked value of the same column.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Break glass procedure: granting emergency access",
+   "url": "https://hipaa.yale.edu/node/117",
+   "publisher": "Yale University",
+   "howUsed": "A quick way in for people without the right, written down for a later review, and rare by design.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Manage emergency access accounts",
+   "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
+   "publisher": "Microsoft",
+   "howUsed": "A message at each use, the log looked at afterwards, and regular tests.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "EHR Emergency",
+   "url": "https://www.opendental.com/manual243/ehremergency.html",
+   "publisher": "Open Dental",
+   "howUsed": "A button that gives some users more access for an emergency.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -2675,6 +2727,132 @@
     722
    ],
    "previewPhone": "web/settings/permissions/previews/policy-as-text-with-tests-phone.jpg"
+  },
+  {
+   "id": "emergency-access-with-a-reason",
+   "name": "Emergency access with a reason (break glass)",
+   "usefulness": 36,
+   "idea": "Write why and you are in at once for 30 minutes. The owner is told now and checks each step later.",
+   "bestFor": "Health records, payments, servers and other things that cannot wait until an owner is awake.",
+   "avoidWhen": "The need can be planned, or somebody can say yes within minutes. Use temporary access.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody is stopped in a real emergency",
+     "Shared passwords in a drawer are no longer needed",
+     "Every use has a reason, a list of steps and a review"
+    ],
+    "costs": [
+     "Trusts people first and checks later",
+     "Somebody has to do the review, every time"
+    ]
+   },
+   "seenIn": [
+    "Microsoft Entra",
+    "Open Dental"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The locked page, with who can open it and why they are not there",
+     "The form: What is happening (four choices), Reason, what will happen, and Open for 30 minutes",
+     "Beside it the usual way: ask an owner",
+     "Inside: a dark strip that stays on top with the time left and I am done. The page works. Beside it “Written down”, growing with each step",
+     "Afterwards: what did you do and what is left",
+     "For the owner: the reason, each step with its time, Put it back beside each change, and the verdict: It was needed, or Talk to Daniel about it"
+    ],
+    "flow": [
+     "Press This cannot wait on the locked page",
+     "Choose what is happening, write a sentence, press Open for 30 minutes: you are in, with no waiting",
+     "The owners get the reason as a text message in the same moment",
+     "Do what is needed. Each step appears in the list",
+     "I am done, or the time is over: the page closes, what was changed stays",
+     "The owner opens the review, puts back what was wrong and gives a verdict. The person sees it too"
+    ],
+    "behaviour": [
+     "Everybody with a sign-in can use it for the pages an owner has marked. It adds to the role and never changes it",
+     "The reason needs at least three words. Nobody checks it before, but the owners read it now",
+     "30 minutes, no extension. Whoever needs more starts again with a new reason",
+     "What cannot be put back, such as the bank account for payouts, asks a second person. One yes of two people on duty is enough, and the rest of the page goes on working",
+     "Opening counts as a step, not only changing",
+     "A review not done by the end of the next working day reminds both owners, and stays open",
+     "A person cannot review their own access",
+     "The list of steps cannot be changed or deleted by anybody"
+    ],
+    "states": [
+     "default: the form with a reason",
+     "locked: the page before",
+     "nothing-written: an empty form",
+     "you-are-in",
+     "second-person: waiting for a yes",
+     "ended: what is left",
+     "review: as the owner",
+     "reviewed: closed"
+    ],
+    "keyboard": [
+     "Tab: choices, reason, open, cancel, then asking an owner",
+     "After opening, the focus goes to the title of the page",
+     "When the time is over, the focus goes to the message that says so"
+    ],
+    "phone": "One column. The strip with the time stays at the top, the list of steps goes under the settings. In the review Put it back stands under each change.",
+    "a11y": [
+     "The strip is a region with a name. The seconds are not read out",
+     "The form error stands at the reason and says what is missing",
+     "Changes are bold and have a button, not only a colour"
+    ],
+    "copy": [
+     "“Isobel and Marcus get your reason now”: names, not “administrators will be notified”",
+     "“This cannot wait”, not “Override”",
+     "“It was needed”, not “Approve”: it has already happened"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same form with four choices and dictation. For the owner a message with the reason and the steps so far"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A command asks for the reason, opens a session for 30 minutes and writes down each command"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "For the second person: name, what for, and Yes or No"
+    }
+   ],
+   "alternatives": [
+    "temporary-access",
+    "access-review",
+    "approvals/yes-no-or-ask",
+    "error-pages/not-allowed-ask"
+   ],
+   "states": [
+    "default",
+    "locked",
+    "nothing-written",
+    "you-are-in",
+    "second-person",
+    "ended",
+    "review",
+    "reviewed"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any",
+    "health",
+    "banking"
+   ],
+   "linkedFrom": [],
+   "path": "web/settings/permissions/emergency-access-with-a-reason.html",
+   "preview": "web/settings/permissions/previews/emergency-access-with-a-reason.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/settings/permissions/previews/emergency-access-with-a-reason-phone.jpg"
   },
   {
    "id": "owner-group-everyone",

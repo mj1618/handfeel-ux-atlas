@@ -3,7 +3,7 @@
 
 One list of everything waiting. Each row says why it is here and when it is due.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
 Rebuild it with the product's own components. 
 
 - Best for: One person who gets mixed work from many places: refunds, held orders, bills, messages.

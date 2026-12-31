@@ -3,8 +3,8 @@
 
 See whether a seller can be trusted, and what else they sell.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 43 of 100, which is how likely a normal product needs this. Also called: vendor storefront, shop page, seller profile, merchant page, creator shop, store page, vendor page, about the seller, sold by, seller storefront, shop profile, seller information.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: seller-shop-pages/business-or-private-seller.
+7 options, most useful first. Usefulness 43 of 100, which is how likely a normal product needs this. Also called: vendor storefront, shop page, seller profile, merchant page, creator shop, store page, vendor page, about the seller, sold by, seller storefront, shop profile, seller information, trader information, private seller label, professional seller details, business seller information, trader or private, seller type.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If most people only want a quick check of the seller while they look at one product: **Seller panel on the product page** (`seller-panel-on-product-page`). The product and its buy button stay on the screen, and all reviews and goods open in the same panel. Keep a full shop page as well, because a panel has no address to share.
 - If the seller repairs, teaches or makes to order, and the price depends on what the customer has: **Service packages page** (`service-packages-seller-page`). Two or three packages say what it costs and how long it takes, and the request goes out from the same screen.
 - If the work explains the price: handmade, food, small series: **Maker story page** (`maker-story-page`). It shows how a thing is made next to the thing itself. Allow it only when the seller has real pictures and words.
+- If businesses and private people sell on the same marketplace: **Business or private seller** (`business-or-private-seller`). Rights differ, and in some places the law wants it said before people buy. Use it together with one of the other pages.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Seller page with tabs | Cover, name, first products | Good: tab, then Lowest first | Good: kinds and search | Good: empty tabs disappear | Best: short, last tab hidden | Low: one cover picture |
 | Reviews-first seller page | Score, spread, newest review | Best: one press | Fair: one link, then kinds | Weak: promises replace the score | Fair: score, then a long page | Low: answer the reviews |
 | Seller panel on the product page | The product and the check | Good: lowest shown, all inside | Fair: four extras, then a list | Fair: product still leads | Good: sheet over the product | None: fills itself |
+| Business or private seller | Two offers, who sells each | None: ratings stay elsewhere | Not its job | Good: rights do not need reviews | Good: box above the button | Low: one question, some details |
 | Service packages page | Packages, prices, days | Good: repairs only, Lowest first | Fair: one link, below services | Weak: nothing to show | Good: request button stays | Medium: packages and dates |
 | Maker story page | A face and a reason | Good: one low is shown | Fair: one button, below story | Fair: words, a small rating | Weak: longest scroll | High: pictures and words |
 
@@ -49,12 +51,17 @@ Score, star bars and newest reviews come first; products stand beside them. Best
 Press "Sold by" and the seller opens beside the product, not on a new page. Best for: Marketplaces where people choose a product first and only want to check who sells it. Avoid when: People come to a shop on purpose, follow makers, or arrive from a link to the shop. In the test: A quick check in passing. The product and its price stay in view on a wide screen.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/seller-panel-on-product-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-shop-pages/previews/seller-panel-on-product-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-shop-pages/previews/seller-panel-on-product-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-shop-pages/seller-panel-on-product-page.html)
 
-### 5. Service packages page (`service-packages-seller-page`)
+### 5. Business or private seller (`business-or-private-seller`)
+
+Says if a firm or a private person sells it, who they are, and whether you can send it back. Best for: Marketplaces where shops and private people sell side by side. Avoid when: Every seller is a business: then show its details once, without the comparison.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/business-or-private-seller.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-shop-pages/previews/business-or-private-seller.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-shop-pages/previews/business-or-private-seller-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-shop-pages/business-or-private-seller.html)
+
+### 6. Service packages page (`service-packages-seller-page`)
 
 Two or three services as cards with price and days, and one request form. Best for: Repairs, lessons, custom work and anything where the customer has to describe something first. Avoid when: Everything is ready-made and in stock, or no two jobs are alike. In the test: Clear about price, days and limits. What to write is asked in one plain question.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/service-packages-seller-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-shop-pages/previews/service-packages-seller-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-shop-pages/previews/service-packages-seller-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-shop-pages/service-packages-seller-page.html)
 
-### 6. Maker story page (`maker-story-page`)
+### 7. Maker story page (`maker-story-page`)
 
 The workshop and how things are made come first, with products in the story. Best for: Handmade goods, food and small series, where the way it is made explains the price. Avoid when: The seller resells goods, has no pictures of the work, or people come back often. In the test: Warm and personal. It gives a reason to pay more, and links under the name serve those in a hurry.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/maker-story-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-shop-pages/previews/maker-story-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-shop-pages/previews/maker-story-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-shop-pages/maker-story-page.html)
@@ -71,6 +78,7 @@ The workshop and how things are made come first, with products in the story. Bes
 - A question goes into a general form without the product it is about. Fill in the subject from where Ask was pressed.
 - Who is behind the shop is missing. In many countries the legal name and address of a business seller must be shown.
 - What a second thing adds to delivery stays unknown until the basket. Say it next to the goods.
+- A business that sells as a private person, so that buyers lose their rights. Ask again when the numbers look like a shop.
 
 ## Test results
 
@@ -101,6 +109,6 @@ Goals:
 
 ## Often used with it
 
-[Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md), [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md), [Reporting and moderating content](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md), [Answering the reviews you receive](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.md), [Loyalty points, referrals and delivery pass](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md), [Subscribe, sample, offer, bid, name a price and ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md)
+[Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md), [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Selling something](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md), [Reporting and moderating content](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md), [Answering the reviews you receive](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.md), [Loyalty points, referrals and delivery pass](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md), [Subscribe, sample, offer, bid, name a price and ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=seller-shop-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.json

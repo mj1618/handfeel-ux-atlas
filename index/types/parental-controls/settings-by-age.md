@@ -3,7 +3,7 @@
 
 Choose an age and every limit follows; the next age group’s limits are shown beside it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with many limits, and parents who want a good start instead of twenty decisions.
@@ -76,4 +76,5 @@ The five ages stay in one row. The table becomes a list: name, menu, and “From
 - [Child account set-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/child-account-setup.md): Four short steps: name and birth date, limits for that age, sign-in without email, a code.
 - [Parental controls with a card per child](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/card-per-child.md): One card for each child: time left today, what they ask for, Pause, and their limits.
 - Alternative to [Teen account with a family centre](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/teen-family-centre.md): Parents see who their teen talked to this week, never the words, and the teen sees the same.
+- Alternative to [Web filter with a page to ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/websites-by-kind.md): Switch off kinds of websites, allow single ones, or only a list. The blocked page lets the child ask.
 - Alternative to [Grown-up area behind a sum](https://mj1618.github.io/handfeel-ux-atlas/index/types/apps-for-young-children/grown-up-area.md) in Apps for children who cannot read yet: A small lock opens a sum only an adult can do. Behind it are time, pictures and voice.

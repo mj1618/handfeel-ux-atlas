@@ -3,7 +3,7 @@
 
 Three findings in large type first, then charts, tables, the data and the next release date.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/official-statistics.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/official-statistics.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any body that publishes figures on fixed days: a statistics office, a ministry, a trade association.

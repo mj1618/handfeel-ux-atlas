@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backup jobs of all systems</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, ul, dl, dd) { margin: 0; padding: 0; } :where(ul) { list-style: none; }
+body { background: var(--surface); }
+main { max-width: 1160px; margin-inline: auto; padding: 24px 32px 40px; display: grid; gap: 20px; }
+main > * { min-width: 0; }
+.row, .cols { display: grid; grid-template-columns: minmax(150px, 1.1fr) minmax(160px, 1fr) minmax(350px, 364px) 76px 110px; gap: 0 16px; align-items: center; }
+.cols { padding: 8px 0; font-size: var(--fs-13); color: var(--text-muted); border-bottom: 1px solid var(--line-press); } .cols span:nth-child(3) { display: flex; justify-content: space-between; } .cols span:nth-child(4) { text-align: right; }
+.row { min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.row h3 { font-size: var(--fs-14); line-height: 20px; font-weight: 600; overflow-wrap: anywhere; } .row small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.row .is-bad { color: var(--bad); font-weight: 600; } .row .is-warn b { font-weight: 600; } .row .size { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .row .do { justify-self: end; }
+.days { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 0; }
+.day { display: grid; place-items: center; height: 36px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 6px; } .day span { display: grid; place-items: center; width: calc(100% - 3px); height: 24px; border-radius: 5px; background: color-mix(in oklab, var(--good) 34%, var(--surface)); } .day:hover span { box-shadow: 0 0 0 2px var(--line-field); } .day:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+.day.f span { background: var(--bad); color: var(--surface); } .day.w span { background: var(--warn); color: var(--surface); } .day.n span { background: none; box-shadow: inset 0 0 0 1px var(--line-press); } .day.r span { background: var(--surface-2); } .day svg { width: 14px; height: 14px; stroke-width: 2.4; }
+.blank { display: grid; align-items: center; min-height: 36px; padding: 4px 10px; border: 1px dashed var(--line-field); border-radius: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.key { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: var(--fs-13); color: var(--text-muted); } .key span { display: inline-flex; align-items: center; gap: 7px; } .key i { width: 14px; height: 14px; border-radius: 4px; background: color-mix(in oklab, var(--good) 34%, var(--surface)); } .key .f { background: var(--bad); } .key .w { background: var(--warn); } .key .n { background: none; box-shadow: inset 0 0 0 1px var(--line-press); }
+@media (min-width: 641px) { #pop { width: 300px; } }
+#pop > * { max-width: 100%; } #pop h3 { font-size: var(--fs-14); } #pop p { margin-top: 6px; } #pop .ui-btn { margin-top: 12px; }
+.ui-figs { margin-top: -4px; }
+@media (max-width: 920px) { main { padding: 16px; } .cols { display: none; } .row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 14px 0; } .row .last { grid-column: 1; } .row .days { grid-column: 1 / -1; grid-row: 3; } .row .size { grid-column: 2; grid-row: 1; } .row .do { grid-column: 2; grid-row: 2; } .row .blank { grid-column: 1 / -1; grid-row: 3; } }
+@media (max-width: 640px) { .days { grid-template-columns: repeat(7, minmax(0, 1fr)); } .day:nth-child(-n+7) { display: none; } .day { height: 44px; } .day span { height: 28px; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Backups</a></li><li aria-current="page">All systems</li></ol></nav><div class="ui-pagehead__title"><h1>Backups of all systems</h1></div><p class="ui-pagehead__lead" id="lead" role="status"></p></header>
+  <div class="ui-figs" role="tablist" aria-label="Show" id="figs"></div>
+  <div id="body" role="tabpanel" aria-label="Systems"></div>
+  <p class="key" aria-hidden="true" id="key"><span><i></i>Good copy</span><span><i class="f"></i>Failed</span><span><i class="w"></i>Look at it</span><span><i class="n"></i>No run planned</span></p>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover></div>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, { icon } = ui, today = ui.date.today();
+const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const day = (n) => ui.date.addDays(today, n), name = (n) => n === 0 ? 'Today' : n === -1 ? 'Yesterday' : `${DAY[day(n).getDay()].slice(0, 3)} ${day(n).getDate()} ${M[day(n).getMonth()]}`;
+/* d: fourteen nights, oldest first. g good, f failed, w done but odd, n nothing planned */
+const ALL = () => [
+  { id: 'files', n: 'File server', s: 'Every night', at: '1:30 am', d: 'ggggggggggggff', z: 640.2, u: 'GB', why: 'The backup disk is full: 12 GB free, 640 GB needed.', fix: 'Try again' },
+  { id: 'inv', n: 'Invoices and accounts', s: 'Every night', at: '2:00 am', d: 'gggggggggggggf', z: 18.4, u: 'GB', why: 'Tallybook refused the password. It was changed yesterday at 4:12 pm.', fix: 'Try again' },
+  { id: 'crm', n: 'Customers and orders', s: 'Every night', at: '3:00 am', d: 'gggggfgggggggw', z: 2.1, u: 'GB', why: 'Finished, but only 2.1 GB. It is normally about 91 GB. Open the copy before you trust it.', fix: 'Look at it' },
+  { id: 'mail', n: 'Email and calendars', s: 'Every night', at: '12:30 am', d: 'gggggggggggggg', z: 212.7, u: 'GB' },
+  { id: 'shop', n: 'Online shop', s: 'Every 6 hours', at: '12:00 pm', d: 'gggfgggggggggg', z: 34.9, u: 'GB' },
+  { id: 'staff', n: 'Staff records and pay', s: 'Every night', at: '2:30 am', d: 'gggggggggggggg', z: 3.8, u: 'GB' },
+  { id: 'ware', n: 'Warehouse scanners, Dandenong South', s: 'Every night', at: '4:00 am', d: 'ggggggfggggggg', z: 9.6, u: 'GB' },
+  { id: 'web', n: 'Website', s: 'Every Sunday', at: '5:00 am', d: 'nnnnnngnnnnngn', z: 6.2, u: 'GB' },
+  { id: 'art', n: 'Product photos', s: 'Weekdays', at: '1:00 am', d: 'gggggnngggggng'.slice(0, 14), z: 418, u: 'GB' }];
+const NONE = () => [{ id: 'phone', n: 'Phone system', s: 'Not planned', k: 'Added 3 December', p: 'Call recordings and opening hours' }, { id: 'till', n: 'Till in the Geelong shop', s: 'Not planned', k: 'Found on 19 December', p: 'Sales of the day until midnight' }];
+let S, N, show, open = null, busy = {};
+const last = (s) => s.d[13] === 'n' ? s.d.lastIndexOf('g') : 13, kind = (s) => busy[s.id] ? 'run' : { f: 'bad', w: 'warn', g: 'ok' }[s.d[last(s)]], good = (s) => s.d.lastIndexOf('g') - 13, times = (s) => { let i = last(s), c = 0; while (s.d[i] === 'f') { c++; i--; } return c; };
+const rank = (s) => s.d ? kind(s) : 'none', ORDER = { bad: 0, none: 1, run: 2, warn: 3, ok: 4 }, size = (s) => `${s.z.toFixed(s.z % 1 ? 1 : 0)} ${s.u}`, X = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>', Q = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v7M10 15.500v.5"/></svg>';
+const WORD = { g: 'Good copy', f: 'Failed', w: 'Finished, but look at it', n: 'No run planned', r: 'Running' };
+const hour = (s, i) => s.re && i === 13 ? '2:41 pm' : s.at; /* made again by hand this afternoon */
+const row = (s) => { const k = kind(s), g = good(s), c = times(s); return `<li class="row" data-id="${s.id}"><div><h3>${esc(s.n)}</h3><small>${s.s}</small></div><div class="last ${k === 'warn' ? 'is-warn' : ''}">${k === 'run' ? '<span>Backing up now</span>' : k === 'bad' ? `<span class="is-bad">${c > 1 ? `Failed ${c} times` : 'Failed last night'}</span>` : k === 'warn' ? '<b>Much smaller than usual</b>' : `<span>${name(g)}, ${hour(s, good(s) + 13)}</span>`}${k === 'ok' ? '' : `<small>Last good: ${name(g)}, ${hour(s, g + 13)}</small>`}</div>
+  <div class="days" role="group" aria-label="${esc(s.n)}, last 14 days">${[...s.d].map((x, i) => { const v = busy[s.id] && i === 13 ? 'r' : x; return `<button type="button" class="day ${v}" data-day="${i}" tabindex="${i === 13 ? 0 : -1}" aria-label="${name(i - 13)}: ${WORD[v]}"><span>${v === 'f' ? X : v === 'w' ? Q : v === 'r' ? '<b class="ui-spinner ui-spinner--sm"></b>' : ''}</span></button>`; }).join('')}</div>
+  <div class="size">${k === 'bad' || k === 'run' ? '–' : size(s)}</div><div class="do">${k === 'bad' || k === 'warn' ? `<button class="ui-btn ui-btn--sm" type="button" data-why="${s.id}" aria-label="${s.fix === 'Look at it' ? 'Look at' : 'Why did it fail:'} ${esc(s.n)}">${k === 'bad' ? 'Why?' : 'Look at it'}</button>` : ''}</div></li>`; };
+const bare = (s) => `<li class="row"><div><h3>${esc(s.n)}</h3><small>${s.s}</small></div><div class="last"><span class="is-bad">No backup at all</span><small>${s.k}</small></div><p class="blank">${s.p}</p><div class="size">–</div><div class="do"><button class="ui-btn ui-btn--sm" type="button" data-set="${s.id}" aria-label="Set up a backup for ${esc(s.n)}">Set up</button></div></li>`;
+const draw = () => { const by = (k) => S.filter((s) => kind(s) === k), nb = by('bad').length, nw = by('warn').length, ok = by('ok').length, none = N.length === 1 ? 'One system has no backup at all.' : `${N.length} systems have no backup at all.`, held = document.activeElement?.closest?.('.row')?.dataset.id;
+  $('lead').textContent = !S.length ? 'Nothing is backed up yet.' : nb ? `${nb} failed last night. ${N.length ? none : ''}` : N.length ? none : nw ? `${nw} to look at.` : Object.keys(busy).length ? 'Nothing failed. One is running now.' : `All ${S.length} systems have a good copy.`;
+  const F = [['all', S.length + N.length, 'All systems', ''], ['bad', nb, 'Failed', nb ? 'ui-fig--bad' : ''], ['warn', nw, 'Look at it', ''], ['none', N.length, 'No backup', N.length ? 'ui-fig--bad' : ''], ['ok', ok, 'Good', '']];
+  if (!$('figs').children.length) $('figs').innerHTML = F.map(([k]) => `<button class="ui-fig" role="tab" data-value="${k}" aria-controls="body"><b></b><span></span></button>`).join('');
+  [...$('figs').children].forEach((b, i) => { b.className = 'ui-fig ' + F[i][3]; b.children[0].textContent = F[i][1]; b.children[1].textContent = F[i][2]; b.setAttribute('aria-selected', show === F[i][0]); });
+  const L = [...S, ...N].filter((s) => show === 'all' || rank(s) === show || (show === 'bad' && rank(s) === 'run')).sort((a, b) => ORDER[rank(a)] - ORDER[rank(b)] || (rank(a) === 'bad' ? times(b) - times(a) : 0));
+  $('body').innerHTML = L.length ? `<div class="cols" aria-hidden="true"><span>System</span><span>Last good copy</span><span><span>${name(-13).slice(4)}</span><span>Today</span></span><span>Size</span><span></span></div><ul>${L.map((s) => s.d ? row(s) : bare(s)).join('')}</ul>` : `<div class="ui-empty"><h3>${{ bad: 'Nothing failed', warn: 'Nothing odd', none: 'Every system has a backup', ok: 'No good copy yet' }[show]}</h3></div>`; $('key').hidden = !L.some((s) => s.d); if (held) focus(held); };
+const get = (id) => S.find((s) => s.id === id);
+const night = (s, i, by) => { const x = busy[s.id] && i === 13 ? 'r' : s.d[i], recent = i === last(s), old = { f: 'The connection was lost halfway. It worked the night after.', g: `${size(s.d[i] === 'g' && s.id === 'crm' ? { z: 91.2 - (13 - i) * .2, u: 'GB' } : { z: s.z * (1 - (13 - i) * .003), u: s.u })}, checked by opening it.`, n: `It runs ${s.s.toLowerCase()}.`, r: 'Started a moment ago.' };
+  $('pop').innerHTML = `<h3>${esc(s.n)}</h3><p class="ui-small ui-muted">${name(i - 13)}, ${hour(s, i)}</p><p>${(x === 'f' && s.why && i >= 14 - times(s)) || (x === 'w') ? s.why : `${WORD[x]}. ${old[x]}`}</p>${recent && x === 'f' ? `<button class="ui-btn ui-btn--primary" type="button" data-again="${s.id}">Try again now</button>` : recent && x === 'w' ? `<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" type="button" data-again="${s.id}">Back up again</button><button class="ui-btn" type="button" data-fine="${s.id}">It is fine</button></div>` : ''}`; $('pop').setAttribute('aria-label', `${s.n}, ${name(i - 13)}`); ui.show($('pop'), by, { align: 'end' }); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button, a'); if (!b) return; if (b.matches('a')) return e.preventDefault(); const d = b.dataset;
+  if (d.day) { const s = get(b.closest('.row').dataset.id); night(s, +d.day, b); } if (d.why) { const s = get(d.why); night(s, last(s), b); }
+  if (d.again) { const s = get(d.again), i = last(s); ui.hide($('pop')); busy[s.id] = 1; draw(); requestAnimationFrame(() => focus(s.id)); setTimeout(() => { if (!busy[s.id]) return; delete busy[s.id]; if (s.id === 'files' && s.why.startsWith('The backup disk')) { ui.toast('File server failed again: the backup disk is still full', { kind: 'bad' }); } else { s.d = s.d.slice(0, i) + 'g' + s.d.slice(i + 1); if (s.id === 'crm') s.z = 91.3; s.re = 1; ui.toast(`${s.n}: good copy, ${size(s)}`, { kind: 'good' }); } draw(); }, 1800); }
+  if (d.fine) { const s = get(d.fine); s.d = s.d.slice(0, 13) + 'g'; ui.hide($('pop')); draw(); requestAnimationFrame(() => focus(s.id)); }
+  if (d.set) { const i = N.findIndex((x) => x.id === d.set), x = N[i], s = { id: x.id, n: x.n, s: 'Every night', at: '3:30 am', d: 'nnnnnnnnnnnnng', z: x.id === 'till' ? .4 : 5.1, u: 'GB' }; N.splice(i, 1); S.push(s); busy[s.id] = 1; draw(); ui.toast(`${x.n}: every night from now on. The first copy runs now.`); setTimeout(() => { delete busy[s.id]; s.re = 1; draw(); }, 2500); (document.querySelector('[data-set]') || $('figs').querySelector('[aria-selected=true]')).focus(); } });
+const focus = (id) => (document.querySelector(`.row[data-id="${id}"] .day[tabindex="0"]`) || document.querySelector('#figs [aria-selected="true"]')).focus();
+$('body').addEventListener('keydown', (e) => { const b = e.target.closest('.day'); if (!b) return; const a = [...b.parentNode.children].filter((x) => x.offsetParent), i = a.indexOf(b), rows = [...document.querySelectorAll('.days')], r = rows.indexOf(b.parentNode), to = { ArrowLeft: a[i - 1], ArrowRight: a[i + 1], Home: a[0], End: a.at(-1), ArrowUp: rows[r - 1]?.children[b.dataset.day], ArrowDown: rows[r + 1]?.children[b.dataset.day] }[e.key]; if (!to) return; e.preventDefault(); [...to.parentNode.children].forEach((x) => x.tabIndex = -1); to.tabIndex = 0; to.focus(); });
+$('figs').addEventListener('ui:change', (e) => { show = e.detail.value; draw(); });
+document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state; busy = {}; S = ALL(); N = NONE(); show = 'all'; if (s === 'all-good') { S.forEach((x) => { x.d = x.d.slice(0, 11) + x.d.slice(11).replace(/[fw]/g, 'g'); if (x.id === 'crm') x.z = 91.3; }); N = []; } if (s === 'nothing-yet') { S = []; N.unshift({ id: 'files', n: 'File server', s: 'Not planned', k: 'In use since 2021', p: '640 GB, 48 people work with it' }); } if (s === 'no-backup-only') show = 'none'; draw(); if (s === 'why-it-failed') requestAnimationFrame(() => document.querySelector('[data-why]').click()); }));
+</script>
+</body>
+</html>

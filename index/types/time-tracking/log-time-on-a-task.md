@@ -3,7 +3,7 @@
 
 Type "1h 30m" on the task itself and see what is left of the estimate.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
 Rebuild it with the product's own components. 
 
 - Best for: Project and support tools where work already lives in tasks or tickets, and estimates matter.

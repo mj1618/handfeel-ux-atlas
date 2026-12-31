@@ -3,7 +3,7 @@
 
 A moving phone shows how to scan the floor, and goes away the moment the floor is found.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/augmented-reality.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/augmented-reality.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first seconds of every camera view that puts something into the room, and again when the phone has lost its place.
@@ -83,4 +83,4 @@ Made for it. Text and picture stay in the middle, away from both thumbs; the but
 
 - [Place things on the floor](https://mj1618.github.io/handfeel-ux-atlas/index/types/augmented-reality/things-on-the-floor.md): Press a thing and it stands on your real floor in its real size. Drag to move it, press to turn it.
 - [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md): Take a photo that has to come out in a set way: right for a passport, in the same pose as last time, or good enough to measure.
-- [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something printed and have the form filled in.
+- [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something and have the form filled in.

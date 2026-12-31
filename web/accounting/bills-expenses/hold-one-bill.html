@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold a bill from payment</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ul { margin: 0; } ul { padding: 0; list-style: none; } [hidden] { display: none !important; } p { text-wrap: pretty; }
+  h1:focus, h2:focus { outline: 0; }
+  .pg { max-width: 1040px; margin-inline: auto; gap: 28px; }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 24px; } .top h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; }
+  .gh { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line-press); } .gh h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .gh b { font-variant-numeric: tabular-nums; }
+  .r { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.5fr) minmax(0, 1.1fr) 104px 116px; gap: 4px 20px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .r > * { min-width: 0; } .r small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .r .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .r .n small { white-space: normal; } .r .a { text-align: right; } .r .who { overflow-wrap: anywhere; }
+  .r small.late { color: var(--bad); } .held .r { align-items: start; padding-block: 14px; } .held .a { margin-top: -5px; } .late { color: var(--bad); font-weight: var(--fw-medium); } .go .r { grid-template-columns: minmax(0, 2.65fr) minmax(0, 1.1fr) 104px 116px; padding-block: 8px; }
+  .none { padding: 16px 0; color: var(--text-muted); border-bottom: 1px solid var(--line); }
+  .demo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } #part { max-width: 200px; margin: 0 0 4px 28px; } .ui-dialog__body .ui-fields { row-gap: 20px; } .bar { display: none; }
+  .log { font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 760px) { html { --bar-bottom: 72px; } .pg { gap: 24px; } .r, .go .r { grid-template-columns: minmax(0, 1fr) auto; } .r .n { grid-column: 2; grid-row: 1; } .r .who { grid-column: 1; grid-row: 1; } .held .why, .held .by { grid-column: 1 / -1; } .held .a { grid-column: 1 / -1; margin: 6px 0 0; } .held .a .ui-btn { width: 100%; } .go .by { grid-column: 1; } .go .a { grid-column: 2; }
+    .demo { padding-bottom: 72px; } .top .ui-btn { display: none; } .bar { display: block; position: sticky; bottom: 0; margin: 0 -16px; padding: 10px 16px; background: var(--surface); border-top: 1px solid var(--line-press); z-index: 3; } .bar .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page pg" id="pg"></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="hold" aria-labelledby="hold-t" data-ui-strict><button class="ui-sheet__grip" type="button"></button>
+  <form id="hf" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="hold-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-fields">
+    <div><fieldset class="ui-choices"><legend>What to hold</legend>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="what" value="bill"><span id="w-bill"></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="what" value="part"><span>Only a part of it</span></label>
+      <div id="part" hidden><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off" aria-label="Amount to hold" aria-describedby="amt-e"></div><p class="ui-error" id="amt-e" hidden></p></div>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="what" value="all"><span class="ui-choice__text"><span id="w-all"></span><span class="ui-small ui-muted" id="w-all2"></span></span></label></fieldset></div>
+    <div class="ui-field"><label class="ui-label" for="why">Reason</label><span class="ui-select"><select id="why" aria-describedby="why-e"><option value="">Choose a reason</option><option>Goods missing</option><option>Price or amount is wrong</option><option>Work not finished</option><option>New bank account, not confirmed</option><option>Something else</option></select></span><p class="ui-error" id="why-e" hidden></p></div>
+    <label class="ui-choice" id="autow" hidden><input class="ui-check" type="checkbox" id="auto" checked><span>End the hold by itself when the goods are booked in</span></label>
+    <div class="ui-field"><label class="ui-label" for="note">What is wrong <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="note" autocomplete="off" placeholder="Such as: 4 of 40 laptop stands did not come"></div>
+    <div class="ui-field is-half"><label class="ui-label" for="who">Who clears it</label><span class="ui-select"><select id="who"><option>Malik Osei</option><option>Ludmila Novak</option><option>Imogen Kerr</option></select></span></div>
+    <div class="ui-field is-half"><label class="ui-label" for="by">By</label><div class="ui-control" data-ui-date id="byw"><input class="ui-input" id="by" data-value="2026-12-30" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+  </div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="hgo">Hold</button></div></form>
+</dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="rel" aria-labelledby="rel-t"><button class="ui-sheet__grip" type="button"></button>
+  <form id="rf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rel-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p id="rel-p"></p><div class="ui-field"><label class="ui-label" for="set">What was settled?</label><input class="ui-input" id="set" autocomplete="off" autofocus aria-describedby="set-e"><p class="ui-error" id="set-e" hidden></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="rgo">Release</button></div></form>
+</dialog>
+<script>
+{
+  const by = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), esc = ui.escape, D = ui.date, TODAY = '2026-12-28', RUN = '2027-01-04';
+  const cash = (c) => ui.money(c / 100, ''), money = (c) => ui.money(c / 100), wd = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const gap = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5), days = (n) => `${n} day${n === 1 ? '' : 's'}`, bl = (n) => `${n} bill${n === 1 ? '' : 's'}`;
+  const BILLS = [['NT-87310', 'Northline Telecom', '2026-12-22', 31840], ['BI-2207', 'Bluegum Insurance', '2026-12-31', 124000], ['FP-JAN', 'Ferndale Property', '2027-01-01', 385000], ['KC-5498', 'Kestrel Components', '2027-01-02', 42000], ['VF-0093', 'Victorian Metropolitan Freight and Courier Cooperative Limited', '2027-01-03', 27610], ['KC-5521', 'Kestrel Components', '2027-01-04', 765600], ['HC-1093', 'Harbour Cleaning', '2027-01-04', 66000], ['AE-771', 'Ashgrove Electrical', '2026-12-18', 94270]].map(([id, who, due, c]) => ({ id, who, due, c }));
+  /* a hold: on one bill (id), a part of it (part), or a whole supplier (all) */
+  const START = [{ k: 1, id: 'AE-771', why: 'Work not finished', note: 'two sockets in the store room are missing', p: 'Malik Osei', by: '2026-12-23', on: '2026-12-10' }, { k: 2, all: 'Harbour Cleaning', why: 'New bank account, not confirmed', note: '', p: 'Ludmila Novak', by: '2026-12-29', on: '2026-12-21' }];
+  let holds, me, cur, rel, sent, news, asked, notes, key = 9;
+  const of = (b) => holds.find((h) => h.id === b.id || h.all === b.who), heldC = (b) => { const h = of(b); return !h ? 0 : h.part ?? b.c; }, bills = (h) => BILLS.filter((b) => h.all ? b.who === h.all : b.id === h.id), sum = (h) => h.part ?? bills(h).reduce((a, b) => a + b.c, 0);
+  const goes = () => BILLS.filter((b) => b.c > heldC(b)), total = () => goes().reduce((a, b) => a + b.c - heldC(b), 0), out = () => holds.reduce((a, h) => a + sum(h), 0);
+
+  const holdRow = (h) => { const l = gap(h.by, TODAY), age = gap(h.on, TODAY), mine = h.p === me, bs = bills(h);
+    return `<li class="r"><div class="who"><b>${esc(h.all || bs[0].who)}</b><small>${h.all ? `Every bill, new ones too: ${bs.map((b) => b.id).join(', ') || 'none open'}` : h.id}</small></div>
+      <div class="why">${h.why}${h.note ? `<small>${esc(h.note[0].toUpperCase() + h.note.slice(1))}</small>` : ''}${h.auto ? '<small>Ends by itself when the goods are booked in</small>' : ''}</div>
+      <div class="by">${mine ? 'You clear it' : `${h.p} clears it`}<small>${l > 0 ? `<span class="late">${days(l)} late</span>` : `by ${wd(h.by)}`}, held ${age ? `for ${days(age)}` : 'today'}</small></div>
+      <div class="n">${cash(sum(h))}${h.part ? `<small>of ${cash(bs[0].c)}</small>` : ''}</div>
+      <div class="a">${sent ? '' : mine ? `<button class="ui-btn ui-btn--sm" type="button" data-rel="${h.k}" aria-label="Release ${esc(h.all || h.id)}">Release</button>` : `<button class="ui-btn ui-btn--sm" type="button" data-ask="${h.k}"${asked.has(h.k) ? ' aria-disabled="true"' : ''} aria-label="${asked.has(h.k) ? 'Asked' : 'Ask'} ${h.p} about ${esc(h.all || h.id)}">${asked.has(h.k) ? 'Asked today' : `Ask ${h.p.split(' ')[0]}`}</button>`}</div></li>`; };
+  const goRow = (b) => { const part = heldC(b); return `<li class="r"><div class="who">${esc(b.who)}<small>${b.id}${notes[b.id] ? `, ${esc(notes[b.id])}` : ''}</small></div><div class="by"><small${b.due < TODAY ? ' class="late"' : ''}>${b.due < TODAY ? `Was due ${wd(b.due)}` : `Due ${wd(b.due)}`}</small></div><div class="n">${cash(b.c - part)}${part ? `<small>of ${cash(b.c)}</small>` : ''}</div><div class="a">${sent ? '<span class="ui-status ui-status--done">Sent</span>' : part ? '<small>Rest is on hold</small>' : `<button class="ui-btn ui-btn--sm" type="button" data-hold="${b.id}" aria-label="Hold ${b.id}, ${esc(b.who)}">Hold</button>`}</div></li>`; };
+  function draw() {
+    const g = goes(), hs = [...holds].sort((a, b) => a.on.localeCompare(b.on)), pay = `Pay ${bl(g.length)}, ${money(total())}`;
+    by('pg').innerHTML = `<header class="top"><div><h1 id="h" tabindex="-1">${sent ? `${bl(g.length)} paid, ${holds.length ? `${bl(holds.reduce((a, h) => a + bills(h).length, 0))} left out` : 'nothing left out'}` : `Payment on ${wd(RUN)}`}</h1><p class="ui-muted">${sent ? `${money(total())} was sent to the bank. What is on hold waits for the next payment.` : `${bl(g.length)} go out. ${holds.length ? `${money(out())} is held back.` : 'Nothing is held back.'}`}</p></div>${sent ? '<button class="ui-btn" type="button" data-unsend>Take the payment back</button>' : `<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-pay>${pay}</button>`}</header>
+      ${news ? `<div class="ui-alert ui-alert--good"><i data-ui-icon="truck"></i><div class="ui-alert__body"><p class="ui-alert__title">The hold on KC-5521 has ended</p><p>4 laptop stands were booked in at 9:40 am, delivery DN-3341. All of it goes out on ${wd(RUN)}.</p></div></div>` : ''}
+      <section class="held" aria-labelledby="hh"><div class="gh"><h2 id="hh">${sent ? 'Left out, on hold' : 'On hold'}</h2><b>${holds.length ? cash(out()) : ''}</b></div>${hs.length ? `<ul>${hs.map(holdRow).join('')}</ul>` : '<p class="none">Nothing is on hold. Press Hold beside a bill to keep it out of the payment.</p>'}</section>
+      <section class="go" aria-labelledby="gg"><div class="gh"><h2 id="gg">${sent ? 'Paid' : 'Goes out'}</h2><b>${cash(total())}</b></div><ul>${g.map(goRow).join('')}</ul></section>
+      ${sent ? '' : `<div class="demo ui-small ui-muted"><span>You are ${me}.</span><button class="ui-btn ui-btn--sm" type="button" data-me>Demo: see it as ${me === 'Malik Osei' ? 'Imogen' : 'Malik'}</button></div><div class="bar" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-pay>${pay}</button></div>`}`;
+  }
+  const err = (id, t) => { const e = by(`${id}-e`); e.hidden = !t; e.textContent = t || ''; t ? by(id).setAttribute('aria-invalid', 'true') : by(id).removeAttribute('aria-invalid'); return !t; };
+  const what = () => $('[name="what"]:checked').value, cents = () => Math.round(parseFloat(by('amt').value.replace(/[$,\s]/g, '')) * 100);
+  function label() { const w = what(), c = cents(), t = w === 'all' ? `Hold every bill` : `Hold ${money(w === 'part' && c > 0 && c < cur.c ? c : cur.c)}`; by('part').hidden = w !== 'part'; by('hgo').textContent = w === 'part' && !(c > 0 && c < cur.c) ? 'Hold a part' : t; by('autow').hidden = by('why').value !== 'Goods missing'; }
+  function openHold(id, from) { cur = BILLS.find((b) => b.id === id); const open = BILLS.filter((b) => b.who === cur.who);
+    by('hold-t').textContent = `Hold ${id} from payment`; by('w-bill').textContent = `This bill, ${money(cur.c)}`; by('w-all').textContent = `Every bill from ${cur.who}`; by('w-all2').textContent = `${bl(open.length)} open now, and new ones`; by('hf').reset(); $('[name="what"][value="bill"]').checked = true; err('why', ''); err('amt', ''); by('byw').uiSet?.('2026-12-30'); label(); ui.open('hold', from); }
+  by('hf').addEventListener('change', (e) => { if (e.target.name === 'what') { label(); if (what() === 'part') by('amt').focus(); } if (e.target === by('why')) { err('why', ''); label(); } if (e.target === by('amt') && cents() > 0) { ui.write(by('amt'), cash(cents())); label(); } });
+  by('amt').addEventListener('input', () => { err('amt', ''); label(); });
+  by('hf').addEventListener('submit', (e) => { e.preventDefault(); const w = what(), c = cents(), a = w !== 'part' || err('amt', c > 0 && c < cur.c ? '' : `Write an amount under ${cash(cur.c)}`), b = err('why', by('why').value ? '' : 'Choose a reason. It stands beside the bill'); if (!a) return by('amt').focus(); if (!b) return by('why').focus(); if (by('by').getAttribute('aria-invalid') === 'true' || !by('byw').uiValue) return by('by').focus();
+    const before = [...holds], h = { k: ++key, why: by('why').value, note: by('note').value.trim(), p: by('who').value, by: by('byw').uiValue, on: TODAY, auto: by('why').value === 'Goods missing' && by('auto').checked };
+    if (w === 'all') { h.all = cur.who; holds = holds.filter((x) => !x.id || BILLS.find((z) => z.id === x.id).who !== cur.who); } else { h.id = cur.id; if (w === 'part') h.part = c; } holds = [...holds, h]; news = false; ui.close('hold'); draw(); by('h').focus({ preventScroll: true }); by('hh').scrollIntoView({ block: 'nearest' });
+    ui.toast(`${w === 'all' ? cur.who : cur.id} is on hold. ${h.p === me ? 'You clear it' : `${h.p} was told`}`, { action: 'Undo', onAction() { holds = before; draw(); } }); });
+  by('rf').addEventListener('submit', (e) => { e.preventDefault(); if (!err('set', by('set').value.trim() ? '' : 'Write a few words. They stay with the bill')) return by('set').focus(); const before = [...holds], t = by('set').value.trim(); bills(rel).forEach((b) => { notes[b.id] = `released today by ${me}: ${t}`; }); holds = holds.filter((h) => h !== rel); ui.close('rel'); draw(); by('h').focus({ preventScroll: true }); ui.toast(`${rel.all || rel.id} goes out on ${wd(RUN)}`, { action: 'Undo', onAction() { holds = before; bills(rel).forEach((b) => delete notes[b.id]); draw(); } }); });
+  by('set').addEventListener('input', () => err('set', ''));
+  by('pg').addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+    if (d.hold) openHold(d.hold, t);
+    if (d.rel) { rel = holds.find((h) => h.k === +d.rel); by('rel-t').textContent = `Release ${rel.all || rel.id}`; const late = bills(rel).some((b) => b.due < TODAY); by('rel-p').textContent = `Held for: ${rel.why.toLowerCase()}${rel.note ? `, ${rel.note}` : ''}. ${money(sum(rel))} then goes out on ${wd(RUN)}${late ? ', after its due date' : ''}.`; by('set').value = ''; err('set', ''); ui.open('rel', t); }
+    if (d.ask && !asked.has(+d.ask)) { const h = holds.find((x) => x.k === +d.ask); asked.add(h.k); draw(); $(`[data-ask="${h.k}"]`).focus(); ui.toast(`${h.p} got a message with the bill and the reason`); }
+    if ('me' in d) { me = me === 'Malik Osei' ? 'Imogen Kerr' : 'Malik Osei'; draw(); $('[data-me]').focus(); }
+    if ('pay' in d) { sent = true; news = false; ui.toast.clear(); draw(); scrollTo(0, 0); by('h').focus({ preventScroll: true }); ui.settle(by('pg')); }
+    if ('unsend' in d) { sent = false; draw(); by('h').focus(); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; me = s === 'you-clear-it' ? 'Malik Osei' : 'Imogen Kerr'; holds = START.map((h) => ({ ...h })); sent = s === 'paid'; news = s === 'goods-arrived'; asked = new Set(); notes = news ? { 'KC-5521': 'hold ended by itself today' } : {};
+    if (s === 'part-held' || s === 'paid') holds.push({ k: 3, id: 'KC-5521', part: 14080, why: 'Goods missing', note: '4 of 40 laptop stands did not come', p: 'Malik Osei', by: '2026-12-30', on: TODAY, auto: true }); if (s === 'supplier-held') holds.push({ k: 3, all: 'Kestrel Components', why: 'Price or amount is wrong', note: 'three bills with the old price list', p: 'Imogen Kerr', by: '2027-01-08', on: TODAY }); if (s === 'nothing-held') holds = [];
+    draw(); if (s === 'holding') addEventListener('load', () => { openHold('KC-5521'); $('[name="what"][value="part"]').checked = true; by('amt').value = '140.80'; by('why').value = 'Goods missing'; by('note').value = '4 of 40 laptop stands did not come'; label(); }, { once: true }); });
+}
+</script>
+</body>
+</html>

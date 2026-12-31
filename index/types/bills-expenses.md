@@ -3,8 +3,8 @@
 
 Get bills and receipts into the books, checked, approved and paid, with little typing.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: bills-expenses/owed-by-age, bills-expenses/ask-before-a-trip, bills-expenses/daily-allowance, bills-expenses/chase-missing-receipts, bills-expenses/payment-file-two-approve, bills-expenses/yearly-allowance-by-kind.
-13 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: accounts payable, AP automation, bill capture, invoice capture, invoice processing, OCR review, receipt scanning, receipt capture, expense claim, expense report, reimbursement, travel expenses, mileage, per diem, pay bills, payment run, batch payment, purchase order matching, 3-way match, missing receipts, corporate card, auto-approve, aged payables, AP aging, accounts payable aging report, aged creditors, what we owe, bills due, cash requirements, upcoming bills, travel request, business trip approval, corporate trip approval, pre-trip approval, trip request, travel policy check, bulk payment file, payroll upload, ABA file, ABA upload, payment file upload, dual authorisation, dual approval, two to sign, maker-checker, four eyes, daily allowance, per diem calculator, travel allowance, meal allowance, receipt reminder, chase receipts, missing receipt declaration, missing receipt affidavit, unmatched card payments, staff allowance, allowance wallet, lifestyle spending account, lifestyle account, wellness allowance, perks, employee benefits wallet, flexible benefits, learning budget.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: bills-expenses/owed-by-age, bills-expenses/ask-before-a-trip, bills-expenses/daily-allowance, bills-expenses/chase-missing-receipts, bills-expenses/hold-one-bill, bills-expenses/payment-file-two-approve, bills-expenses/yearly-allowance-by-kind.
+14 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: accounts payable, AP automation, bill capture, invoice capture, invoice processing, OCR review, receipt scanning, receipt capture, expense claim, expense report, reimbursement, travel expenses, mileage, per diem, pay bills, payment run, batch payment, purchase order matching, 3-way match, missing receipts, corporate card, auto-approve, aged payables, AP aging, accounts payable aging report, aged creditors, what we owe, bills due, cash requirements, upcoming bills, travel request, business trip approval, corporate trip approval, pre-trip approval, trip request, travel policy check, bulk payment file, payroll upload, ABA file, ABA upload, payment file upload, dual authorisation, dual approval, two to sign, maker-checker, four eyes, daily allowance, per diem calculator, travel allowance, meal allowance, receipt reminder, chase receipts, missing receipt declaration, missing receipt affidavit, unmatched card payments, staff allowance, allowance wallet, lifestyle spending account, lifestyle account, wellness allowance, perks, employee benefits wallet, flexible benefits, learning budget, payment block, invoice hold, payment hold, bill on hold, stop payment to supplier, vendor hold, supplier hold, block vendor.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -22,6 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If travellers get a fixed sum a day in place of paying back meals: **Daily allowance (per diem) calculator** (`daily-allowance`). Place, days and given meals are enough. The sum is worked out day by day, without receipts.
 - If the bookkeeper is still waiting for receipts at the end of the month: **Chase missing receipts** (`chase-missing-receipts`). It shows who owes which, and the reminder itself can be answered with a photo.
 - If each person has a yearly sum for sport, learning or travel to work: **Staff allowance by category (allowance wallet)** (`yearly-allowance-by-kind`). It shows what is left in each, what counts, and the day the rest is lost.
+- If a bill must not go out yet, because goods, price or bank account are in doubt: **Hold a bill from payment** (`hold-one-bill`). It keeps the bill out of every payment and names who has to clear it, and by when.
 
 ## Compare
 
@@ -37,6 +38,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Three-way match | Bookkeeper or buyer | Order, delivery, bill | A reason at most | Catching wrong bills | Works, line by line | High: needs orders, deliveries |
 | Daily allowance (per diem) calculator | Any employee | A trip that is over | None: place, days, ticks | Meals without any receipts | Good, day by day | Medium: rates, rules, places |
 | Chase missing receipts | Bookkeeper | Card purchases without a receipt | None | Getting the last receipts in | Good: list, then person | High: messages, matching, card feed |
+| Hold a bill from payment | Bookkeeper, and who clears it | A bill in doubt | A reason, maybe a sum | Keeping doubtful bills unpaid | Good, best for releasing | Medium: rights, partial payments |
 | Payment file with two approvals (bulk upload) | Bookkeeper and two approvers | A file from another program | Only wrong numbers | Hundreds of payments, safely | Good for approving | High: bank formats, codes |
 | Auto-approval rules | Approver | Past bills | One limit | Fewer routine approvals | Good | Medium, on top of approval |
 | Staff allowance by category (allowance wallet) | Any employee | A yearly sum per category | Sum and a few words | Using perks before they end | Very good, cards then list | Medium: rules, year end |
@@ -93,17 +95,22 @@ Give place, days and hours, tick the meals you were given, and see the sum for e
 Who owes which receipts, one button to remind them all, and answers that come back as a photo. Best for: Bookkeepers who close the month with many company cards. Avoid when: Two people have a card. Then ask them, and let them use receipt matching.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/chase-missing-receipts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/chase-missing-receipts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/chase-missing-receipts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/chase-missing-receipts.html)
 
-### 11. Payment file with two approvals (bulk upload) (`payment-file-two-approve`)
+### 11. Hold a bill from payment (`hold-one-bill`)
+
+Stop one bill, a part of it or a whole supplier, with a reason, a person who clears it and a day. Best for: Any team that pays bills in batches and now and then has one that must not go out yet. Avoid when: One person enters and pays a handful of bills: leaving the tick away is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/hold-one-bill.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/hold-one-bill.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/hold-one-bill-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/hold-one-bill.html)
+
+### 12. Payment file with two approvals (bulk upload) (`payment-file-two-approve`)
 
 Drop a file with many payments, settle the lines with errors, and two people release it. Best for: Wages, refunds and supplier runs made in another program and paid through the bank as one file (ABA, CSV, ISO XML). Avoid when: The bills are in the same product. Then tick them there. For five payments, typing them is quicker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/payment-file-two-approve.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/payment-file-two-approve.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/payment-file-two-approve-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/payment-file-two-approve.html)
 
-### 12. Auto-approval rules (`auto-approval-rules`)
+### 13. Auto-approval rules (`auto-approval-rules`)
 
 Set a limit for a supplier and see which past bills it would have approved. Best for: Bills that repeat with small changes: water, phone, software, cleaning. Avoid when: New suppliers, irregular amounts, or rules that demand a person for every bill. In the test: Seeing old bills pass or stop makes the limit easy to trust.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/auto-approval-rules.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/auto-approval-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/auto-approval-rules-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/auto-approval-rules.html)
 
-### 13. Staff allowance by category (allowance wallet) (`yearly-allowance-by-kind`)
+### 14. Staff allowance by category (allowance wallet) (`yearly-allowance-by-kind`)
 
 What you have left for sport, learning and travel to work, and a claim that takes from it. Best for: Companies that give each person a fixed sum a year for some kinds of private spending. Avoid when: Costs of the job itself, such as a trip or tools. Those are paid back in full: use a receipt claim or an expense report.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/yearly-allowance-by-kind.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/yearly-allowance-by-kind.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/yearly-allowance-by-kind-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/yearly-allowance-by-kind.html)
@@ -127,6 +134,7 @@ What you have left for sport, learning and travel to work, and a claim that take
 - An allowance as one sum without its days. Show each day, its rule and what a given meal took off.
 - A reminder that only links to a sign-in. Let people answer it with the photo.
 - Telling people after the last day that the rest of their allowance is gone. Show the day and the sum while they can still use it.
+- A hold without a name and a day. Nobody clears it, and the bill gets late.
 
 ## Test results
 

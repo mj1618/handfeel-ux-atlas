@@ -3,7 +3,7 @@
 
 Give your height and usual size; one size is marked "For you", with the reason.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clothing and shoes that run small or large, and shops with many returns.
@@ -83,5 +83,5 @@ Same order below the picture. Height and usual size side by side, bars 84 px hig
 - [Size guide](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/size-guide.md): A table in a drawer, in cm or inches; type your measures and your row is marked.
 - [Size comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/size-comparison.md) in Product image zoom and size views: Shows the product to scale on a person of your height or beside things you know.
 - Alternative to [Your likely size](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/likely-size-named.md): Names one size from what you kept and sent back, and says if this one runs small.
+- Alternative to [Ring size finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/ring-on-the-screen.md): Lay a ring on a circle on the screen, make it fit, and read the size for each country.
 - Alternative to [My sizes profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-try-on/my-sizes-profile.md) in Virtual try-on and saved sizes: Say which brands and sizes fit you, and the shop shows your size everywhere.
-- Alternative to [Models like you](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-try-on/models-like-you.md) in Virtual try-on and saved sizes: Type your height and size: the model closest to you comes first, wearing it.

@@ -3,7 +3,7 @@
 
 Save a record, and the next one from the list opens in its place. You choose what happens after saving.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tickets, orders, bills and applications that already have their own full page and are worked through from a list.

@@ -3,7 +3,7 @@
 
 Finished tasks as bars by day or week. Below, the list, and a text ready to copy into a report.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Weekly reports, talks with a manager, bills by effort, and people who feel they got nothing done.

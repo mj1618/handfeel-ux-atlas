@@ -3,7 +3,7 @@
 
 Count the shelf and the order fills itself, take the photo, then check out.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales reps and merchandisers who visit the same shops every few weeks.

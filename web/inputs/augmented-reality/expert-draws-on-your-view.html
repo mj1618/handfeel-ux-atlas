@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expert draws on what your camera sees</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; } body { background: var(--bg); } [hidden] { display: none !important; }
+.demo { height: 100%; min-height: 560px; padding: var(--sp-5) var(--sp-6); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr); gap: var(--sp-3) var(--sp-6); max-width: 1500px; margin: 0 auto; }
+.who { display: none; } .side { min-width: 0; min-height: 0; grid-row: 1 / -1; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--sp-3); } .side h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .side h2 span { color: var(--text-muted); font-weight: var(--fw-regular); }
+.view { position: relative; min-height: 0; border-radius: var(--r-lg); overflow: hidden; background: var(--strong); color: var(--on-strong); }
+.view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; } #you { cursor: grab; } #you:active { cursor: grabbing; } #far { cursor: crosshair; } .view canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.view > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .rim { stroke: var(--surface); fill: none; stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; } .ink { stroke: var(--bad); fill: none; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; } .cross { stroke: var(--on-strong); stroke-width: 3; fill: none; visibility: hidden; } #far:focus-visible ~ svg .cross { visibility: visible; }
+.pill { position: absolute; top: var(--sp-3); left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; margin: 0; padding: 6px 14px; border-radius: 20px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); text-align: center; pointer-events: none; }
+.edge { position: absolute; display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); background: var(--primary); color: var(--on-primary); border-radius: var(--r-lg); font-weight: var(--fw-strong); box-shadow: var(--shadow); pointer-events: none; } .edge.left { left: var(--sp-3); top: 45%; } .edge.right { right: var(--sp-3); top: 45%; } .edge.up { top: 60px; left: 50%; translate: -50%; } .edge.down { bottom: var(--sp-3); left: 50%; translate: -50%; }
+.paused { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--sp-2); padding: var(--sp-4); background: var(--strong); color: var(--on-strong); text-align: center; } .paused p { margin: 0; }
+.small { position: absolute !important; inset: auto var(--sp-3) var(--sp-3) auto !important; width: 26% !important; height: 26% !important; border: 2px solid var(--surface); border-radius: var(--r-md); pointer-events: none; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); min-height: 40px; } .bar .push { margin-left: auto; }
+@media (max-width: 859px) { .demo { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .who { display: inline-flex; justify-self: start; } .side { grid-row: 2; } .side h2 { display: none; } .side { grid-template-rows: minmax(0, 1fr) auto; } [data-on=you] .side--far, [data-on=far] .side--you { display: none; } }
+</style>
+</head>
+<body>
+<main class="demo" id="demo" data-on="you"><h1 class="ui-sr">Expert draws on what your camera sees</h1>
+  <span class="ui-segment who" role="group" aria-label="Whose screen" id="who"><button aria-pressed="true" data-value="you">Your phone</button><button aria-pressed="false" data-value="far">Expert’s screen</button></span>
+  <section class="side side--you" aria-label="Your phone"><h2>Your phone <span>with the heating</span></h2>
+    <div class="view" id="v1"><canvas id="you" tabindex="0" role="application" aria-label="Your camera picture. Arrow keys move the phone."></canvas><svg id="m1" aria-hidden="true"></svg><div class="edge" id="edge" hidden></div><div class="paused" id="off" hidden><i data-ui-icon="eye-off"></i><b>Camera paused</b><p>Greta can hear you but sees nothing.</p></div><p class="pill" id="say" role="status"></p></div>
+    <div class="bar"><button class="ui-btn ui-btn--lg" type="button" id="stop"><i data-ui-icon="pause"></i><span>Pause camera</span></button><button class="ui-btn ui-btn--lg ui-btn--primary push" type="button" id="done">Done</button></div></section>
+  <section class="side side--far" aria-label="Expert’s screen"><h2>Expert’s screen <span>Greta Hollis, heating support</span></h2>
+    <div class="view" id="v2"><canvas id="far" tabindex="0" role="application" aria-label="Picture from the customer. Arrow keys move the cross, Enter puts an arrow there."></canvas><canvas class="small" id="live" aria-label="Live picture" role="img" hidden></canvas><svg id="m2" aria-hidden="true"></svg><div class="paused" id="off2" hidden><i data-ui-icon="eye-off"></i><b>Daniel paused his camera</b></div><p class="pill" id="say2" role="status"></p></div>
+    <div class="bar"><span class="ui-segment" role="group" aria-label="Tool" id="tool"><button aria-pressed="true" data-value="arrow">Arrow</button><button aria-pressed="false" data-value="draw">Draw</button></span><button class="ui-btn ui-btn--icon" type="button" id="undo" data-ui-tip="Undo"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost" type="button" id="clear">Clear</button><button class="ui-btn push" type="button" id="freeze">Freeze picture</button></div></section>
+</main>
+<script>
+/* ---- a small 3D engine: rounded boxes and cylinders in metres, one sun with soft shadows. Your product would load a glTF file instead ---- */
+function space3d(canvas) {
+  const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, preserveDrawingBuffer: true }); if (!gl) return null;
+  const VS = `#version 300 es
+  in vec3 p; in vec3 n; uniform mat4 M, V, S; out vec3 vN, vP, vL; out vec4 vS;
+  void main(){ vec4 w = M * vec4(p, 1.); vP = w.xyz; vL = p; vN = mat3(M) * n; vS = S * w; gl_Position = V * w; }`;
+  const FS = `#version 300 es
+  precision highp float; precision highp sampler2DShadow; in vec3 vN, vP, vL; in vec4 vS; uniform vec3 C, L, E, sky, low, sun, G; uniform float A, grain, gloss, glow, soft; uniform int mode, R; uniform sampler2DShadow D; out vec4 o;
+  float h(vec2 q){ return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }
+  float nz(vec2 q){ vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+  float lit(vec3 N){ vec3 q = vS.xyz / vS.w * .5 + .5; if (q.x < 0. || q.x > 1. || q.y < 0. || q.y > 1. || q.z > 1.) return 1.; float b = (.0004 + .0016 * (1. - max(dot(N, L), 0.))) * max(1., soft * .5), s = 0.; for (int x = -R; x <= R; x++) for (int y = -R; y <= R; y++) s += texture(D, vec3(q.xy + vec2(x, y) * soft * 3. / float(R) / 2048., q.z - b)); return s / float((2 * R + 1) * (2 * R + 1)); }
+  void main(){ vec3 N = normalize(vN); if (mode == 1) { o = vec4(1); return; }
+    if (mode == 2) { float a = (1. - lit(N)) * A * smoothstep(3.2, .8, length(vP.xz)); o = vec4(0, 0, 0, a); return; }
+    vec3 c = C; if (grain > 0.) { float g = nz(vec2(vL.x * 1.6, vL.z * 34. + nz(vL.xz * vec2(1.4, 5.)) * 5.)) * .65 + nz(vec2(vL.x * 9., vL.z * 160.)) * .35; c *= 1. - grain * g; }
+    float d = max(dot(N, L), 0.) * lit(N); vec3 H = normalize(L + normalize(E - vP)); vec3 k = c * (mix(low, sky, N.y * .5 + .5) * (1. + .09 * N.x - .06 * N.z) + sun * d) + gloss * pow(max(dot(N, H), 0.), 40.) * d;
+    k = mix(pow(k, vec3(1. / 2.2)), G, glow); o = vec4(k * A, A); }`;
+  const prog = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(x)); gl.attachShader(prog, x); }
+  gl.bindAttribLocation(prog, 0, 'p'); gl.bindAttribLocation(prog, 1, 'n'); gl.linkProgram(prog); gl.useProgram(prog);
+  const U = {}; for (let i = 0; i < gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS); i++) { const a = gl.getActiveUniform(prog, i); U[a.name] = gl.getUniformLocation(prog, a.name); }
+  const SM = 2048, tex = gl.createTexture(), fb = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, SM, SM, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  const info = gl.getExtension('WEBGL_debug_renderer_info'), slow = /swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); /* no graphics chip: fewer samples */
+  /* shapes */
+  const cache = new Map(), sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a) => { const l = Math.hypot(...a) || 1; return a.map((v) => v / l); };
+  function box([w, h, d], r) {
+    const H = [w / 2, h / 2, d / 2], v = [], n = [], ix = []; r = Math.min(r, ...H); const st = [0, 0.29, 0.62, 1];
+    for (let a = 0; a < 3; a++) for (const s of [-1, 1]) { const u = (a + 1) % 3, q = (a + 2) % 3, t = (m) => r < 0.0006 ? [-H[m], H[m]] : [...st.map((k) => -H[m] + r * k), ...st.map((k) => H[m] - r * (1 - k))], tu = t(u), tq = t(q), at = v.length / 3;
+      for (const x of tu) for (const y of tq) { const p = []; p[a] = s * H[a]; p[u] = x; p[q] = y; if (r < 0.0006) { const m = [0, 0, 0]; m[a] = s; v.push(...p); n.push(...m); } else { const c = p.map((k, i) => Math.max(-(H[i] - r), Math.min(H[i] - r, k))), m = unit(sub(p, c)); v.push(...c.map((k, i) => k + m[i] * r)); n.push(...m); } }
+      const Q = tq.length; for (let i = 0; i < tu.length - 1; i++) for (let j = 0; j < Q - 1; j++) { const k = at + i * Q + j, f = s > 0 ? [k, k + Q, k + 1, k + 1, k + Q, k + Q + 1] : [k, k + 1, k + Q, k + 1, k + Q + 1, k + Q]; ix.push(...f); } }
+    return { v, n, ix };
+  }
+  function cyl([d1, h, d2], ax) {
+    const v = [], n = [], ix = [], N = 40, a = d1 / 2, b = (d2 || d1) / 2, turn = (p) => ax === 'x' ? [p[1], -p[0], p[2]] : ax === 'z' ? [p[0], -p[2], p[1]] : p, sl = (b - a) / h;
+    for (let i = 0; i <= N; i++) { const t = i / N * Math.PI * 2, c = Math.cos(t), s = Math.sin(t), m = unit([c, sl, s]); v.push(...turn([a * c, h / 2, a * s]), ...turn([b * c, -h / 2, b * s])); n.push(...turn(m), ...turn(m)); if (i < N) { const k = i * 2; ix.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); } }
+    for (const [y, r, m] of [[h / 2, a, 1], [-h / 2, b, -1]]) { const at = v.length / 3; v.push(...turn([0, y, 0])); n.push(...turn([0, m, 0])); for (let i = 0; i <= N; i++) { const t = i / N * Math.PI * 2; v.push(...turn([r * Math.cos(t), y, r * Math.sin(t)])); n.push(...turn([0, m, 0])); if (i < N) ix.push(at, ...(m > 0 ? [at + i + 2, at + i + 1] : [at + i + 1, at + i + 2])); } }
+    return { v, n, ix };
+  }
+  function mesh(o) {
+    const key = [o.cyl ? 'c' + (o.ax || 'y') : 'b', ...o.size.map((v) => v.toFixed(4)), o.r ?? 0.006].join(); if (cache.has(key)) return cache.get(key);
+    if (cache.size > 400) { for (const m of cache.values()) { gl.deleteVertexArray(m.vao); m.b.forEach((b) => gl.deleteBuffer(b)); } cache.clear(); }
+    const g = o.cyl ? cyl(o.size, o.ax) : box(o.size, o.r ?? 0.006), vao = gl.createVertexArray(); gl.bindVertexArray(vao); const b = [gl.createBuffer(), gl.createBuffer(), gl.createBuffer()];
+    [g.v, g.n].forEach((a, i) => { gl.bindBuffer(gl.ARRAY_BUFFER, b[i]); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a), gl.STATIC_DRAW); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 0, 0); }); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b[2]); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(g.ix), gl.STATIC_DRAW);
+    const m = { vao, b, count: g.ix.length }; cache.set(key, m); return m;
+  }
+  /* cameras */
+  const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; };
+  const look = (e, t, up = [0, 1, 0]) => { const z = unit(sub(e, t)), x = unit(cross(up, z)), y = cross(z, x); return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]); };
+  const persp = (f, a, n, r) => { const t = 1 / Math.tan(f / 2); return new Float32Array([t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (r + n) / (n - r), -1, 0, 0, 2 * r * n / (n - r), 0]); };
+  const ortho = (s, n, f) => new Float32Array([1 / s, 0, 0, 0, 0, 1 / s, 0, 0, 0, 0, -2 / (f - n), 0, 0, 0, -(f + n) / (f - n), 1]);
+  const place = (o) => { const c = Math.cos(o.turn || 0), s = Math.sin(o.turn || 0), ct = Math.cos(o.tilt || 0), st = Math.sin(o.tilt || 0); return new Float32Array([c, 0, -s, 0, s * st, ct, c * st, 0, s * ct, -st, c * ct, 0, ...o.at, 1]); };
+  const T = { gl, eye: [0, 0, 0], vp: null, items: [] };
+  /* o: { items, eye, target, fov, light, span (half the width the shadows cover), ground (0 to 1), sky, low, sun, accent, soft } */
+  T.draw = (o) => {
+    const dpr = Math.min(slow ? 1 : 2, devicePixelRatio || 1), cw = o.w || canvas.clientWidth, ch = o.h || canvas.clientHeight, W = Math.max(1, Math.round(cw * dpr)), H = Math.max(1, Math.round(ch * dpr)); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    const L = unit(o.light || [0.45, 1, 0.55]), t = o.shadowAt || [0, 0.3, 0], sp = o.span || 2, S = mul(ortho(sp, 0.1, 24), look(t.map((v, i) => v + L[i] * 10), t, Math.abs(L[1]) > 0.98 ? [0, 0, 1] : [0, 1, 0]));
+    T.vp = mul(persp((o.fov || 32) * Math.PI / 180, W / H, o.near || 0.05, o.far || 60), look(o.eye, o.target)); T.eye = o.eye; T.target = o.target; T.cw = cw; T.ch = ch; T.items = o.items;
+    gl.useProgram(prog); gl.enable(gl.DEPTH_TEST); gl.uniformMatrix4fv(U.S, false, S); const draw = (it) => { const m = mesh(it); gl.uniformMatrix4fv(U.M, false, place(it)); gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0); };
+    if (T.shadowOf !== o.items || T.shadowKey !== S.join()) { T.shadowOf = o.items; T.shadowKey = S.join(); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, SM, SM); gl.clear(gl.DEPTH_BUFFER_BIT); gl.uniform1i(U.mode, 1); gl.uniformMatrix4fv(U.V, false, S); gl.disable(gl.BLEND); for (const it of o.items) if (!it.noShadow && (it.a ?? 1) > 0.5) draw(it); }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindTexture(gl.TEXTURE_2D, tex); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.uniformMatrix4fv(U.V, false, T.vp);
+    gl.uniform3fv(U.L, L); gl.uniform3fv(U.E, o.eye); gl.uniform3fv(U.sky, o.sky || [0.62, 0.64, 0.68]); gl.uniform3fv(U.low, o.low || [0.3, 0.29, 0.28]); gl.uniform3fv(U.sun, o.sun || [0.62, 0.6, 0.56]); gl.uniform3fv(U.G, o.accent || [0, 0.4, 0.6]); gl.uniform1f(U.soft, o.soft || 1.6); gl.uniform1i(U.R, slow ? 2 : 3); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    const mid = (it) => Math.hypot(...sub(it.at, o.eye)), solid = o.items.filter((i) => (i.a ?? 1) >= 1).sort((a, b) => mid(a) - mid(b)), glass = o.items.filter((i) => (i.a ?? 1) < 1 && (i.a ?? 1) > 0.01).sort((a, b) => mid(b) - mid(a));
+    const paint = (it) => { gl.uniform1i(U.mode, 0); gl.uniform3fv(U.C, it.c); gl.uniform1f(U.A, it.a ?? 1); gl.uniform1f(U.grain, it.grain || 0); gl.uniform1f(U.gloss, it.gloss || 0); gl.uniform1f(U.glow, it.glow || 0); draw(it); };
+    solid.forEach(paint); if (o.ground) { gl.uniform1i(U.mode, 2); gl.uniform1f(U.A, o.ground); gl.depthMask(false); draw({ at: [0, -0.001, 0], size: [8, 0.0002, 8], r: 0 }); gl.depthMask(true); } gl.depthMask(false); glass.forEach(paint); gl.depthMask(true);
+  };
+  /* a point in the room to a point on the screen, and back to the thing under the pointer */
+  T.project = ([x, y, z]) => { const m = T.vp, w = m[3] * x + m[7] * y + m[11] * z + m[15]; return { x: ((m[0] * x + m[4] * y + m[8] * z + m[12]) / w * 0.5 + 0.5) * T.cw, y: (0.5 - (m[1] * x + m[5] * y + m[9] * z + m[13]) / w * 0.5) * T.ch, front: w > 0 }; };
+  T.hit = (from, dir, skip) => { let best = null; for (const it of T.items) { if (skip && skip(it) || (it.a ?? 1) < 0.3) continue; const c = Math.cos(-(it.turn || 0)), s = Math.sin(-(it.turn || 0)), r = (v) => [c * v[0] + s * v[2], v[1], -s * v[0] + c * v[2]], e = r(sub(from, it.at)), d = r(dir), sz = it.cyl ? (it.ax === 'x' ? [it.size[1], it.size[0], it.size[0]] : it.ax === 'z' ? [it.size[0], it.size[0], it.size[1]] : [it.size[0], it.size[1], it.size[0]]) : it.size; let a = -1e9, b = 1e9; for (let i = 0; i < 3; i++) { const p = (-sz[i] / 2 - e[i]) / d[i], q = (sz[i] / 2 - e[i]) / d[i]; a = Math.max(a, Math.min(p, q)); b = Math.min(b, Math.max(p, q)); } if (a <= b && b > 0 && a > 0.0001 && (!best || a < best.t)) best = { t: a, it }; } return best; };
+  T.ray = (px, py, fov) => { const f = unit(sub(T.target, T.eye)), x = unit(cross(f, [0, 1, 0])), y = cross(x, f), k = Math.tan((fov || 32) * Math.PI / 360), u = (px / T.cw * 2 - 1) * k * T.cw / T.ch, v = (1 - py / T.ch * 2) * k; return unit(f.map((q, i) => q + x[i] * u + y[i] * v)); };
+  return T;
+}
+const $ = (id) => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), demo = $('demo');
+/* ---- a wall with a boiler that stands in for the camera picture, in metres. In your product this is the real camera ---- */
+function wall() {
+  const P = [], add = (at, size, c, m) => P.push({ at, size, c, r: 0, ...m }), white = [0.88, 0.88, 0.87], cu = [0.62, 0.32, 0.19], dark = [0.06, 0.065, 0.07], steel = [0.55, 0.57, 0.58];
+  add([0, 2, -0.08], [9, 4.2, 0.16], [0.66, 0.69, 0.66]); add([0, 0.6, 0.004], [9, 1.2, 0.012], [0.80, 0.82, 0.80]); for (let i = 0; i <= 45; i++) add([-4.5 + i * 0.2, 0.6, 0.011], [0.004, 1.2, 0.002], [0.55, 0.57, 0.55], { noShadow: true }); for (let i = 1; i <= 6; i++) add([0, i * 0.2, 0.011], [9, 0.004, 0.002], [0.55, 0.57, 0.55], { noShadow: true });
+  add([0, -0.03, 1.5], [9, 0.06, 3.2], [0.42, 0.40, 0.37], { grain: 0.1 });
+  add([0, 1.72, 0.17], [0.62, 0.84, 0.32], white, { r: 0.03, gloss: 0.12 }); add([0, 1.385, 0.333], [0.56, 0.1, 0.012], [0.2, 0.22, 0.23], { r: 0.005 }); add([0.14, 1.385, 0.341], [0.13, 0.055, 0.006], [0.55, 0.72, 0.60], { r: 0.003 }); for (const x of [-0.18, -0.08]) add([x, 1.385, 0.348], [0.05, 0.022, 0.05], steel, { cyl: true, ax: 'z' });
+  add([0, 2.3, 0.17], [0.12, 0.36, 0.12], steel, { cyl: true });
+  /* five pipes down, a gauge, and under it the loop with two small taps */
+  for (const [i, x] of [-0.24, -0.12, 0, 0.12, 0.24].entries()) { const long = i !== 1 && i !== 2; add([x, long ? 0.65 : 1.1, 0.12], [0.024, long ? 1.3 : 0.4, 0.024], cu, { cyl: true, gloss: 0.4 }); add([x, 1.2, 0.12], [0.044, 0.05, 0.044], steel, { cyl: true, gloss: 0.3 }); }
+  for (const x of [-0.24, 0.24]) { add([x, 1.02, 0.12], [0.046, 0.07, 0.046], steel, { cyl: true, gloss: 0.3 }); add([x, 1.02, 0.155], [0.024, 0.02, 0.05], [0.16, 0.32, 0.52], { r: 0.004 }); add([x + 0.035, 1.02, 0.175], [0.1, 0.022, 0.014], [0.16, 0.32, 0.52], { r: 0.005 }); }
+  for (const x of [-0.12, 0]) { add([x, 0.93, 0.12], [0.05, 0.08, 0.05], steel, { cyl: true, gloss: 0.3 }); add([x, 0.93, 0.165], [0.02, 0.05, 0.02], steel, { cyl: true, ax: 'z' }); add([x, 0.93, 0.195], [0.024, 0.085, 0.018], dark, { r: 0.006 }); } add([-0.06, 0.87, 0.12], [0.026, 0.14, 0.026], [0.72, 0.73, 0.74], { cyl: true, ax: 'x', gloss: 0.5 }); add([-0.06, 0.87, 0.12], [0.04, 0.045, 0.04], steel, { cyl: true, ax: 'x' });
+  add([0.42, 1.12, 0.05], [0.17, 0.05, 0.17], dark, { cyl: true, ax: 'z' }); add([0.42, 1.12, 0.077], [0.146, 0.006, 0.146], white, { cyl: true, ax: 'z' }); for (let i = 0; i < 9; i++) { const a = -2.2 + i * 0.55; add([0.42 + Math.sin(a) * 0.058, 1.12 + Math.cos(a) * 0.058, 0.082], [0.008, 0.008, 0.002], i > 5 ? [0.62, 0.08, 0.06] : dark, { r: 0, noShadow: true }); } add([0.40, 1.1, 0.084], [0.008, 0.05, 0.003], [0.62, 0.08, 0.06], { r: 0, noShadow: true }); add([0.42, 1.12, 0.086], [0.016, 0.006, 0.016], dark, { cyl: true, ax: 'z' }); add([0.33, 1.02, 0.12], [0.02, 0.18, 0.02], cu, { cyl: true, ax: 'x' }); add([0.42, 1.03, 0.09], [0.02, 0.04, 0.02], cu, { cyl: true });
+  for (const x of [-2.4, 2.4]) add([x, 2, 1.5], [0.1, 4.2, 3.4], [0.72, 0.74, 0.71]);
+  /* things around it: a shelf with tins, a broom, a bucket, a socket */
+  add([-1.15, 1.5, 0.14], [0.9, 0.03, 0.26], [0.55, 0.40, 0.25], { grain: 0.4 }); [[-1.45, 0.16, [0.70, 0.56, 0.20]], [-1.27, 0.12, [0.20, 0.38, 0.42]], [-1.1, 0.19, [0.80, 0.79, 0.76]], [-0.9, 0.13, [0.52, 0.20, 0.14]]].forEach(([x, h, c]) => add([x, 1.515 + h / 2, 0.14], [0.13, h, 0.13], c, { cyl: true })); add([-1.2, 0.17, 0.32], [0.34, 0.34, 0.26], [0.18, 0.36, 0.50], { cyl: true }); add([1.05, 0.8, 0.1], [0.026, 1.5, 0.026], [0.62, 0.46, 0.28], { cyl: true }); add([1.05, 0.06, 0.12], [0.34, 0.12, 0.07], [0.30, 0.16, 0.10], { r: 0.01 }); add([0.78, 1.42, 0.014], [0.09, 0.09, 0.02], white, { r: 0.008 });
+  return P;
+}
+/* one drawing surface out of sight paints both screens */
+const sheet = document.createElement('canvas'), T = space3d(sheet), scene = wall(), LIGHT = { light: [-0.5, 0.8, 0.75], shadowAt: [0, 1.1, 0.1], span: 2.2, sky: [0.74, 0.76, 0.78], low: [0.44, 0.43, 0.42], sun: [0.78, 0.75, 0.68], soft: 1.4 };
+const you = $('you'), far = $('far'), live = $('live'), cam = { yaw: 0.16, pitch: -0.12 }; let frozen = null, marks = [], drawing = null, paused = false, tool = 'arrow', raf = 0, cross = { x: .46, y: .56 };
+/* moving the phone also carries it a little to the side, as an arm does */
+const pose = (c = cam) => { const eye = [-c.yaw * 0.75, 1.32 + c.pitch * 0.5, 1.55], d = [Math.sin(c.yaw) * Math.cos(c.pitch), Math.sin(c.pitch), -Math.cos(c.yaw) * Math.cos(c.pitch)]; return { eye, d, target: eye.map((v, i) => v + d[i]) }; }, size = () => { const b = (you.clientWidth ? you : far); return [b.clientWidth, b.clientHeight]; }, fov = () => { const [w, h] = size(); return w < h * .8 ? 58 : 50; };
+function snap(c, cv, w, h) { T.draw({ items: scene, eye: c.eye, target: c.target, fov: fov(), w, h, ...LIGHT }); if (cv) { cv.width = sheet.width; cv.height = sheet.height; cv.getContext('2d').drawImage(sheet, 0, 0); } }
+/* a mark is a line of points in the room, so it can be drawn from wherever the camera stands */
+const flat = (m) => m.pts.map((p) => T.project(p));
+function shapes(list) { let rim = '', ink = ''; for (const m of list) { const q = flat(m); if (q.some((p) => !p.front)) continue; let d = q.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(''); if (m.kind === 'arrow') { const [a, b] = q, t = Math.atan2(b.y - a.y, b.x - a.x), w = (k) => `${(b.x - Math.cos(t + k) * 30).toFixed(1)} ${(b.y - Math.sin(t + k) * 30).toFixed(1)}`; d += `M${w(.6)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}L${w(-.6)}`; } rim += `<path class="rim" d="${d}"/>`; ink += `<path class="ink" d="${d}"/>`; } return rim + ink; }
+const text = (el, t) => { if (el.textContent !== t) el.textContent = t; el.hidden = !t; };
+function render() {
+  raf = 0; const [w, h] = size(); if (!T || !w) return; const all = drawing ? [...marks, drawing] : marks, now = pose();
+  if (frozen && far.clientWidth && (frozen.dirty || frozen.w !== w || frozen.h !== h)) { snap(frozen.c, far, w, h); frozen.w = w; frozen.h = h; frozen.dirty = false; }
+  if (frozen) { snap(frozen.c, null, w, h); $('m2').innerHTML = shapes(all) + aim(w, h); }
+  snap(now, you.clientWidth ? you : null, w, h); $('m1').innerHTML = shapes(marks); if (frozen && far.clientWidth && !paused) { live.width = 320; live.height = 320 * h / w; live.getContext('2d').drawImage(sheet, 0, 0, live.width, live.height); }
+  if (!frozen) { if (far.clientWidth) { far.width = sheet.width; far.height = sheet.height; far.getContext('2d').drawImage(sheet, 0, 0); } $('m2').innerHTML = shapes(all) + aim(w, h); }
+  /* the last mark is out of your picture: which way to move */
+  const last = marks.at(-1), e = $('edge'); let way = ''; if (last && !paused) { const tip = flat(last).at(last.kind === 'arrow' ? -1 : 0); if (tip.x < 10) way = 'left'; else if (tip.x > w - 10) way = 'right'; else if (tip.y < 10) way = 'up'; else if (tip.y > h - 10) way = 'down'; }
+  if (e.dataset.way !== way) { e.dataset.way = way; e.hidden = !way; e.className = `edge ${way}`; e.innerHTML = way ? `${ui.icon('arrow-' + way)}<span>The mark is ${{ left: 'on the left', right: 'on the right', up: 'higher up', down: 'further down' }[way]}</span>` : ''; if (way) ui.say(e.textContent); }
+  $('undo').disabled = $('clear').disabled = !marks.length; $('done').hidden = !marks.length; live.hidden = !frozen || paused; $('off').hidden = $('off2').hidden = !paused;
+  text($('say'), paused || way ? '' : marks.length ? 'Greta marked something for you' : 'Greta sees what you see'); text($('say2'), paused ? '' : frozen ? 'Picture frozen' : 'Live picture');
+  text($('freeze'), frozen ? 'Back to live' : 'Freeze picture');
+}
+const aim = (w, h) => `<path class="cross" d="M${cross.x * w - 16} ${cross.y * h}h32M${cross.x * w} ${cross.y * h - 16}v32"/>`, paint = () => { if (!raf) raf = requestAnimationFrame(render); };
+/* ---- your side: drag or arrow keys stand in for moving the phone ---- */
+const turn = (x, y) => { cam.yaw = clamp(cam.yaw + x, -1, 1); cam.pitch = clamp(cam.pitch + y, -0.6, 0.45); paint(); }; let g = null;
+you.addEventListener('pointerdown', (e) => { if (e.button) return; you.setPointerCapture(e.pointerId); g = [e.clientX, e.clientY]; }); you.addEventListener('pointermove', (e) => { if (!g) return; turn(-(e.clientX - g[0]) / 620, (e.clientY - g[1]) / 620); g = [e.clientX, e.clientY]; }); for (const t of ['pointerup', 'pointercancel']) you.addEventListener(t, () => { g = null; });
+you.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (d) { e.preventDefault(); turn(d[0] * .05, d[1] * .05); } });
+$('stop').onclick = () => pause(!paused); const pause = (v) => { paused = v; $('stop').querySelector('span').textContent = v ? 'Show camera' : 'Pause camera'; paint(); };
+$('done').onclick = () => { const was = marks, f = frozen; marks = []; frozen = null; paint(); (you.clientWidth ? you : far).focus({ preventScroll: true }); ui.toast('Greta knows that you are done', { action: 'Undo', onAction() { marks = was; frozen = f; if (f) f.dirty = true; paint(); } }); };
+/* ---- the expert's side. The first touch on a live picture freezes it, because nobody can draw on one that moves ---- */
+const freeze = () => { if (!frozen) { frozen = { c: pose(), dirty: true }; render(); } };
+$('freeze').onclick = () => { if (frozen) frozen = null; else frozen = { c: pose(), dirty: true }; paint(); };
+/* where a press meets the wall or the boiler; the rest of the mark lies in a flat sheet through that place, facing the camera */
+function deep(px, py) { const c = frozen.c; T.eye = c.eye; T.target = c.target; const ray = T.ray(px, py, fov()), hit = T.hit(c.eye, ray); return { c, d: (hit ? hit.t : 1.5) * ray.reduce((s, v, i) => s + v * c.d[i], 0) }; }
+const lay = (o, px, py) => { T.eye = o.c.eye; T.target = o.c.target; const r = T.ray(px, py, fov()), t = o.d / r.reduce((s, v, i) => s + v * o.c.d[i], 0); return o.c.eye.map((v, i) => v + r[i] * t); };
+const point = (px, py, tx, ty) => { const o = deep(px, py), n = Math.hypot(tx, ty) || 1, l = clamp(n, 90, 240); return { kind: 'arrow', pts: [lay(o, px + tx / n * l, py + ty / n * l), lay(o, px, py)] }; };
+const put = (m) => { marks = [...marks, m].slice(-6); drawing = null; navigator.userActivation?.hasBeenActive && navigator.vibrate?.(10); ui.say(m.kind === 'arrow' ? 'Arrow placed' : 'Drawing placed'); paint(); };
+let k = null; const at = (e) => { const b = far.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+far.addEventListener('pointerdown', (e) => { if (e.button || paused) return; far.setPointerCapture(e.pointerId); freeze(); const [x, y] = at(e); k = { x, y, far: false }; if (tool === 'draw') { k.o = deep(x, y); drawing = { kind: 'draw', pts: [lay(k.o, x, y)] }; k.lx = x; k.ly = y; } else drawing = point(x, y, 70, -90); paint(); });
+far.addEventListener('pointermove', (e) => { if (!k) return; const [x, y] = at(e); if (tool === 'draw') { if (Math.hypot(x - k.lx, y - k.ly) < 5) return; drawing.pts.push(lay(k.o, x, y)); k.lx = x; k.ly = y; } else if (Math.hypot(x - k.x, y - k.y) > 14) drawing = point(k.x, k.y, x - k.x, y - k.y); paint(); });
+far.addEventListener('pointerup', () => { if (!k) return; k = null; if (drawing.kind === 'draw' && drawing.pts.length < 3) { drawing = null; return paint(); } put(drawing); }); far.addEventListener('pointercancel', () => { k = null; drawing = null; paint(); });
+far.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); const s = e.shiftKey ? .008 : .03; cross.x = clamp(cross.x + d[0] * s, .02, .98); cross.y = clamp(cross.y + d[1] * s, .02, .98); paint(); } if ((e.key === 'Enter' || e.key === ' ') && !paused) { e.preventDefault(); if (e.repeat) return; const [w, h] = size(); freeze(); put(point(cross.x * w, cross.y * h, 70, -90)); } });
+$('tool').addEventListener('ui:change', (e) => { tool = e.detail.value; }); const undo = () => { marks = marks.slice(0, -1); paint(); if (!marks.length) far.focus({ preventScroll: true }); }; $('undo').onclick = undo; $('clear').onclick = () => { const was = marks; marks = []; paint(); far.focus({ preventScroll: true }); ui.toast('All marks cleared', { action: 'Undo', onAction() { marks = was; paint(); } }); };
+addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z') && marks.length) { e.preventDefault(); undo(); } });
+$('who').addEventListener('ui:change', (e) => { demo.dataset.on = e.detail.value; if (frozen) frozen.dirty = true; paint(); }); new ResizeObserver(() => { if (frozen) frozen.dirty = true; paint(); }).observe(demo);
+/* the start: the picture was frozen a little further left, and the arrow stands on the left one of the two small taps */
+function start() {
+  const s = ui.state; if (!T) { $('say').textContent = 'This browser cannot show the picture'; return; }
+  if (s === 'nothing-marked') return render();
+  frozen = { c: pose({ yaw: 0.02, pitch: -0.2 }), dirty: true }; const [w, h] = size(); snap(frozen.c, null, w, h); const tap = [-0.12, 0.945, 0.2], p = T.project(tap); marks = [point(p.x, p.y, -90, 70)];
+  cam.yaw = -0.14; cam.pitch = -0.24; if (s === 'out-of-sight') { cam.yaw = 0.98; cam.pitch = 0; } if (s === 'camera-paused') pause(true); if (s === 'circle-drawn') { marks = [{ kind: 'draw', pts: Array.from({ length: 30 }, (_, i) => { const a = i / 28 * 6.3; return lay(deep(p.x, p.y), p.x + 50 + Math.cos(a) * (90 + i / 3), p.y + 10 + Math.sin(a) * 54); }) }]; } render();
+}
+start();
+</script>
+</body>
+</html>

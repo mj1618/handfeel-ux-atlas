@@ -72,5 +72,5 @@ The list, then the picture and the form. While they are out of view a bar at the
 
 - [Sponsors by level](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/sponsors-by-level.md): Sponsor logos in rows by level: the more a firm gave, the larger its logo.
 - [Ways to give page](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/ways-to-give-page.md) in Donation pages and forms: Five ways on top: money, time, goods, a will, your work. Each one starts on this page.
-- [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md): Choose which tickets and how many for an event, museum or attraction.
+- [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md): Choose which tickets and how many: for an event, a museum, a dinner, or a bus and train ride.
 - Alternative to [Advertise with us page (media kit)](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/advertise-with-us.md): Who reads it and how many, each kind of advert at real size with its price, then an enquiry.

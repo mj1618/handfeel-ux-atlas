@@ -3,7 +3,7 @@
 
 Give money as pieces of a trip: a night, a dinner, a boat ride, or any amount.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Honeymoons, house deposits, courses, and couples who have everything.

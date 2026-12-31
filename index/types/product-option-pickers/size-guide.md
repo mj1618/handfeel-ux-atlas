@@ -3,7 +3,7 @@
 
 A table in a drawer, in cm or inches; type your measures and your row is marked.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Everything that is worn. Link it right beside the sizes.
@@ -87,5 +87,5 @@ The drawer fills the screen. The US number moves under the size, so the table fi
 - [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
 - [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md): View or edit one record without leaving the page.
 - Alternative to [Your likely size](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/likely-size-named.md): Names one size from what you kept and sent back, and says if this one runs small.
+- Alternative to [Ring size finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/ring-on-the-screen.md): Lay a ring on a circle on the screen, make it fit, and read the size for each country.
 - Alternative to [Made to measure, one measure at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers/made-to-my-measures.md) in Personalised products: A picture shows where the tape goes. Type one measure, then the next. Odd numbers are questioned.
-- Alternative to [Two sizes on your figure](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-try-on/two-sizes-on-your-figure.md) in Virtual try-on and saved sizes: Two sizes next to each other on a figure with your measures: tight or loose at each place.

@@ -231,7 +231,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Take data offline and sync back `offline-editing-checkout` | flow | 18 | built | `sync-presence` | 1 of 2 | Copy a part of shared data to work without a connection, then send the changes back |
 | Paste options `paste-special` | component | 18 | mapped |  | 0 of 2 | Choose what of the copied cells to keep |
 | Print area of a table `print-area` | screen | 18 | mapped |  | 0 of 2 | Set where pages end when a wide table is printed |
-| Race results `race-results` | component | 18 | mapped |  | 0 of 3 | Place, gap and lap times, live or final |
+| Race results `race-results` | component | 18 | built | `sports-fixtures` | 1 of 4 | Place, gap and lap times, live or final |
 | Recode values `recode-values` | component | 18 | mapped |  | 0 of 3 | Merge or rename categories, or cut a number into groups, as a new column |
 | Several recordings of one event `two-recordings-of-one-event` | component | 18 | mapped |  | 0 of 2 | Keeps readings from more than one device in one record and picks the main one |
 | Table of word forms `word-forms-table` | component | 18 | built | `vocabulary-and-pronunciation` | 1 of 4 | All forms of a verb or noun by person, tense or case, odd ones marked |

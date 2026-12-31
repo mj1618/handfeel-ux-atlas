@@ -3,7 +3,7 @@
 
 Every check has an owner and a yes or no. The release button works when all say yes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The last meeting before a release, an opening, a move of systems or an event.

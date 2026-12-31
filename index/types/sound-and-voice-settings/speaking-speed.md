@@ -3,7 +3,7 @@
 
 Move the slider while a sentence is read. The word being said is marked.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Read aloud, screen readers, assistants, navigation and language learning.
@@ -74,3 +74,4 @@ The same, sentence on top. The sliders are near the thumb.
 - [Playback speed control](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players/playback-speed.md) in Music and podcast players: Set the speed with buttons or a slider, skip the silence, and it is remembered for each show.
 - [Voice list with samples to play](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/voice-list-with-samples.md): Every voice has a play button. Find one by language, name or tone.
 - [Reading menu with sliders (Aa)](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/reading-menu.md) in Reading comfort and accessibility reports: One Aa button opens size, line spacing, line length, letters and page colour.
+- Alternative to [Teach the voice how to say a name](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/how-to-say-a-name.md): Type a name as it sounds, or say it yourself; the voice then says it so in every text.

@@ -3,7 +3,7 @@
 
 Two columns, you and a second person. Each picks a treatment, and only times for both are shown.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Couples, friends, or a parent and child who want to be treated together.
@@ -72,4 +72,4 @@ The columns stand below each other. The button appears below the times once one 
 
 - [Group booking with a ready-by time](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings/group-ready-by-a-time.md): Say when everybody has to be ready. Each person gets their own start, counted back from that.
 - [Booking for someone else](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms/for-somebody-else.md) in Booking details forms and widgets: Who comes and who books are asked apart, and you choose who gets the reminder.
-- [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md): Choose which tickets and how many for an event, museum or attraction.
+- [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md): Choose which tickets and how many: for an event, a museum, a dinner, or a bus and train ride.

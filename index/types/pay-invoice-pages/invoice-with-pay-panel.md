@@ -3,7 +3,7 @@
 
 The whole invoice on the left, the amount and the ways to pay on the right.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Most invoices to businesses. The person can check every line and pay without leaving the page.

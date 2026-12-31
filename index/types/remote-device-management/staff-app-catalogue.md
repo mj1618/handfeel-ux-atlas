@@ -3,7 +3,7 @@
 
 Apps the company allows. Free ones install at once, paid ones ask what you need them for.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies where people need different software and IT should not install by hand

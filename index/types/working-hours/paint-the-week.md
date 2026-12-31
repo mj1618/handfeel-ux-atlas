@@ -3,7 +3,7 @@
 
 Drag over a grid of the week to open hours, and drag over open hours to close them.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md
 Rebuild it with the product's own components. 
 
 - Best for: Patchy weeks: tutors, volunteers, part-time staff, support cover.

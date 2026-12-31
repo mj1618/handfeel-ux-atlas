@@ -626,7 +626,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Gym check-in kiosk `gym-check-in-kiosk` | flow | 18 | built | `door-check-in` | 1 of 1 | Code, photo, green or red |
 | Hand menu `hand-menu` | component | 18 | reviewed | `palm-up-hand-menu` | 0 of 2 | Menu that appears when you show your palm |
 | Handheld quick settings `handheld-quick-settings` | component | 18 | mapped |  | 0 of 0 | Speed, battery, brightness in game |
-| Hearing aid app control `hearing-aid-app-control` | screen | 18 | mapped |  | 0 of 1 | Left, right, both, noise setting |
+| Hearing aid app control `hearing-aid-app-control` | screen | 18 | built | `sound-and-voice-settings` | 1 of 1 | Left, right, both, noise setting |
 | Share a library to TVs at home `home-media-server` | component | 18 | built | `share-dialogs` | 1 of 1 | Offer chosen albums to TVs and players on the home network |
 | Indicator lamp `indicator-lamp` | element | 18 | reviewed | `status-labels` | 1 of 1 | On, off or fault light with word |
 | Ink and toner levels `ink-and-toner-levels` | component | 18 | built | `office-printing-and-scanning` | 1 of 1 | Bars by colour with order link |
@@ -638,16 +638,16 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Limited contacts access `limited-contacts-access` | component | 18 | built | `people-and-gif-pickers` | 1 of 4 | Let an app see only certain people or groups from the address book, and nothing of the rest |
 | Microwave keypad `microwave-keypad` | screen | 18 | mapped |  | 0 of 3 | Time, power and quick keys |
 | Museum audio guide `museum-audio-guide` | screen | 18 | built | `music-podcast-players` | 1 of 1 | Type number, play |
-| Night sound and clear speech `night-sound-and-clear-speech` | component | 18 | mapped |  | 0 of 3 | Softens loud scenes and lifts voices when watching TV |
+| Night sound and clear speech `night-sound-and-clear-speech` | component | 18 | built | `sound-and-voice-settings` | 1 of 4 | Softens loud scenes and lifts voices when watching TV |
 | Operator messages `operator-messages` | component | 18 | reviewed | `mail-inbox-on-panel` | 0 of 0 | Notes for this machine, open until answered with one large key |
 | Operator work step screen `operator-work-step-screen` | screen | 18 | built | `production-orders` | 1 of 1 | Picture, step, check, next at the bench |
 | Pace guide on the wrist `pace-guide-on-the-wrist` | component | 18 | mapped |  | 0 of 0 | Seconds ahead of or behind the planned pace or a past run |
-| Pause the internet for a person `pause-internet-for-person` | component | 18 | mapped |  | 0 of 3 | Groups the devices of one person on the home network to pause or limit them at once |
+| Pause the internet for a person `pause-internet-for-person` | component | 18 | built | `parental-controls` | 1 of 3 | Groups the devices of one person on the home network to pause or limit them at once |
 | Photo print kiosk `photo-print-kiosk` | flow | 18 | built | `self-service-kiosks` | 1 of 1 | Connect phone, choose, size, pay, wait |
-| Picture schedule `picture-schedule` | component | 18 | mapped |  | 0 of 6 | The day in pictures in order, each taken off or ticked when done |
+| Picture schedule `picture-schedule` | component | 18 | built | `day-and-week-planning` | 1 of 7 | The day in pictures in order, each taken off or ticked when done |
 | Power and regeneration meter `power-and-regeneration-meter` | component | 18 | mapped |  | 0 of 2 | Shows power used or put back when slowing |
 | Power bank rental station `power-bank-rental-station` | flow | 18 | built | `self-service-kiosks` | 1 of 1 | Scan, take one from the lit slot, return at any station |
-| Remote expert view `remote-expert-view` | screen | 18 | mapped |  | 0 of 0 | Expert marks your live view |
+| Remote expert view `remote-expert-view` | screen | 18 | built | `augmented-reality` | 1 of 1 | Expert marks your live view |
 | Remote finder `remote-finder` | component | 18 | mapped |  | 0 of 0 | Makes a lost remote beep |
 | Rotary encoder menu `rotary-encoder-menu` | component | 18 | mapped |  | 0 of 0 | Turn to move, push to go in or change |
 | Run now for a set time `run-now-for-a-set-time` | component | 18 | built | `machine-controls` | 1 of 2 | Starts a machine by hand for some minutes, shows how long it has run, then it stops by itself |
@@ -660,7 +660,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Smart shopping cart screen `smart-shopping-cart-screen` | screen | 18 | built | `self-checkout` | 1 of 1 | Screen on the trolley: items, total, offers, pay and leave |
 | Staff assist screen `staff-assist-screen` | screen | 18 | built | `self-checkout` | 1 of 1 | Staff mode to approve, void or fix at the machine |
 | Start and stop control `start-and-stop-control` | component | 18 | built | `machine-controls` | 2 of 3 | Start, stop, state and interlock |
-| Table tent number entry `table-tent-number-entry` | screen | 18 | mapped |  | 0 of 0 | Type the number on the marker you took |
+| Table tent number entry `table-tent-number-entry` | screen | 18 | built | `till-and-table` | 1 of 1 | Type the number on the marker you took |
 | Tank level `tank-level` | component | 18 | built | `meters-gauges` | 1 of 4 | Filled shape with level and limits |
 | Terminal link `terminal-link` | element | 18 | mapped |  | 0 of 0 | Clickable words in a terminal |
 | Terminal question screen `terminal-question-screen` | screen | 18 | mapped |  | 0 of 4 | One question shown on the payment device |
@@ -675,8 +675,8 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Watch tile manager `watch-tile-manager` | screen | 18 | mapped |  | 0 of 2 | Add, remove and reorder tiles |
 | Weigh item screen `weigh-item-screen` | screen | 18 | built | `self-checkout` | 1 of 1 | Place item, see weight and price live |
 | Wind direction control `wind-direction-control` | component | 18 | reviewed | `airflow-drag-field` | 0 of 2 | Choose face, feet or window airflow |
-| Zone picker `zone-picker` | component | 18 | mapped |  | 0 of 0 | Choose zones by map or number |
-| Access control door screen `access-control-door-screen` | screen | 17 | mapped |  | 0 of 0 | Doors state and who passed |
+| Zone picker `zone-picker` | component | 18 | built | `ticket-pickers` | 1 of 1 | Choose zones by map or number |
+| Access control door screen `access-control-door-screen` | screen | 17 | built | `door-access-control` | 1 of 1 | Doors state and who passed |
 | App pairs on a wide canvas `app-pairs-on-a-wide-canvas` | layout | 17 | reviewed | `offscreen-app-canvas` | 0 of 0 | Two or three apps side by side, partly off the screen, slid into view |
 | Automatic cooking programme `automatic-cooking-programme` | flow | 17 | mapped |  | 0 of 0 | Food, weight, how done, start |
 | Automatic rep and lap count `automatic-rep-and-lap-count` | component | 17 | mapped |  | 0 of 0 | Counts swim lengths or lifts by movement and lets you correct it |
@@ -698,7 +698,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | E-ink wall calendar `e-ink-wall-calendar` | screen | 17 | built | `home-wall-and-bedside-screens` | 2 of 2 | Day's events updated few times a day |
 | Emergency stop state `emergency-stop-state` | screen | 17 | built | `machine-controls` | 1 of 1 | What is stopped and how to reset |
 | Faceplate `faceplate` | component | 17 | built | `machine-controls` | 1 of 4 | Small panel to set mode, set point and output of one device |
-| Furthest page sync `furthest-page-sync` | component | 17 | mapped |  | 0 of 0 | Asks to jump to where another device is |
+| Furthest page sync `furthest-page-sync` | component | 17 | built | `file-viewers` | 2 of 2 | Asks to jump to where another device is |
 | Gear indicator `gear-indicator` | element | 17 | mapped |  | 0 of 0 | Which gear is selected |
 | Hardware action button `hardware-action-button` | component | 17 | mapped |  | 0 of 0 | A real button given one job of your choice |
 | Held print jobs `held-print-jobs` | screen | 17 | built | `office-printing-and-scanning` | 2 of 4 | Jobs waiting for the owner at the machine |
@@ -724,7 +724,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Robotaxi passenger screen `robotaxi-passenger-screen` | screen | 17 | mapped |  | 0 of 0 | Start the ride, see what the car sees, change stop, pull over, get help |
 | Scribble input on a watch `scribble-input-on-a-watch` | component | 17 | mapped |  | 0 of 0 | Draw letters one at a time on a small screen |
 | Seatback screen `seatback-screen` | page | 17 | mapped |  | 0 of 0 | Films, map, order, call crew |
-| Shake or tilt to act `shake-tilt-input` | element | 17 | mapped |  | 0 of 0 | Moving the phone undoes, reports or steers |
+| Shake or tilt to act `shake-tilt-input` | element | 17 | built | `touch-gestures` | 1 of 1 | Moving the phone undoes, reports or steers |
 | Soft keys beside a screen `soft-keys-beside-a-screen` | component | 17 | mapped |  | 0 of 0 | Screen labels change what fixed keys do |
 | Spatial tab bar `spatial-tab-bar` | component | 17 | reviewed | `gaze-expand-tab-rail` | 0 of 0 | Icons outside the window that widen when looked at |
 | Switchboard console `switchboard-console` | screen | 17 | mapped |  | 0 of 2 | Calls waiting, who is free, and passing on by keys with search as you type |

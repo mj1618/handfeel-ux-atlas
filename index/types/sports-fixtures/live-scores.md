@@ -3,7 +3,7 @@
 
 Games being played stand on top with minute and score, then later today, then finished.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Score apps, sports news, clubs with many teams, and tournaments.
@@ -80,4 +80,4 @@ The same list; the days fill the width.
 - [Fixtures by round with table](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/fixtures-by-round.md): One round at a time with all its games; the league table beside it follows the round.
 - Alternative to [My teams: scores and news in one place](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/teams-you-follow.md): Choose teams across sports once; their scores, next games and news come together on one page.
 - Alternative to [Esports team website, live match first](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites/esports-team-live-match-first.md) in Band, video game and esports websites: The match being played stands on top with score, stream and line-up; else the next match does.
-- Alternative to [Jump to key moments (goals and highlights)](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/jump-to-key-moments.md) in Video and audio pages: The whole match, with goals, saves and cards marked on the time line. Press Next to jump to one.
+- Alternative to [Race results with splits and gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/results-with-gaps.md): One row for each runner: place, time at each point, finish, gap to the first. Your own line stays in view.

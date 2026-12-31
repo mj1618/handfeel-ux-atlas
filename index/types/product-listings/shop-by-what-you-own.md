@@ -3,7 +3,7 @@
 
 Say once which lamp, car or printer you have. Every list then shows what fits it.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md
 Rebuild it with the product's own components. 
 
 - Best for: Car and bike parts, ink, phone cases, filters, batteries, bulbs: anything that has to fit something else.

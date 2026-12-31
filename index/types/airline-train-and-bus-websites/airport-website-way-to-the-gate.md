@@ -3,7 +3,7 @@
 
 Give your flight number: when to be at the airport, then each step to the gate with its time.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Airports with many people who fly once a year
@@ -86,3 +86,4 @@ One column. The time stands above each step, the plan below it. The choices come
 - [Step-by-step directions](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/step-by-step-directions.md) in Journey and trip planners: One journey as a vertical line: each stop, platform, walk and change in order.
 - [Getting here, by train, car or bike](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/getting-here-page.md) in Plan your visit pages: Pick how you come and get the last steps to the right door, with the walk drawn on a map.
 - Alternative to [Airport website with departures first](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites/airport-website-departures-first.md): The page is the departures board: time, city, gate and status, with one search field.
+- Alternative to [Airport lounge finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites/lounges-i-may-enter.md): Give your flight, ticket and card: which lounges let you and your guests in, and at what price.

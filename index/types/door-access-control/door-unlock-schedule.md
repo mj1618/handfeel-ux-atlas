@@ -3,7 +3,7 @@
 
 A week of bars shows when a door stands open to all and when it needs a card.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-access-control.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-access-control.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Front doors, shops, clinics, libraries and lobbies that are open to the public in the day.
@@ -79,3 +79,4 @@ Name and hours on one line, the bar below at full width. Forms come up from the 
 - [Weekly hours form](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/rows-per-day.md) in Opening hours and booking rules: Seven rows with opening and closing times, breaks, and copy to other days.
 - [Special hours and holidays](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/days-that-differ.md) in Opening hours and booking rules: A list of single days that differ from the week, with the visits already booked on them.
 - [Access groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-access-control/access-groups.md): Pick a group, tick its doors, set its hours, add its people.
+- Alternative to [All doors live, with let in, hold open and lock](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-access-control/all-doors-live.md): Every door in a row: its state now, who last went in, and buttons to let in, hold open or lock.

@@ -4,7 +4,7 @@
 Look up one past order: where it is, what it cost, and what can still be done.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: order details, order page, view order, order status page, track my order, single order view, order summary, purchase details, order tracking page.
+7 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: order details, order page, view order, order status page, track my order, single order view, order summary, purchase details, order tracking page, vehicle order tracker, car order tracking, new car order, car delivery appointment, handover checklist, pre-delivery inspection, pre-delivery tasks, made to order tracking.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If buyers are businesses that file or claim the order: **Receipt-style order page** (`order-as-receipt`). The page is the document. It prints as it looks, and the reference can be corrected.
 - If an order takes weeks, or shop and buyer talk about it: **Order timeline with messages** (`order-timeline-with-messages`). Parcels, refunds and messages are on one list, so nobody has to search email.
 - If people can order without an account: **Guest order lookup** (`guest-order-lookup`). Order number, email and a code open the order, with private details hidden.
+- If buyers wait weeks for a large thing and have to do things meanwhile: **Car order tracker, up to the handover** (`from-order-to-handover`). It shows stage, tasks with dates and the handover on one page.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Guest order lookup | Two fields | After a code | One card each | Two steps | Hidden until signed in | High: codes and limits |
 | Receipt-style order page | The paper | One quiet line | Weak | In a menu | Made for it | Low |
 | Order timeline with messages | What happened last, what comes next | Good, among other news | Good, one entry each | From the delivery entry | Money filter, invoice button | High: every event is stored |
+| Car order tracker, up to the handover | Weeks left and the stage | A stage, then a day | Not made for it | No | Invoice at the end | High: factory, ship, dealer |
 
 ## Options
 
@@ -59,6 +61,11 @@ The page is the receipt on paper: lines, tax, address. Print, save or email it. 
 Parcels, payments, refunds and messages on one dated list, with a box to write. Best for: Made to order goods, furniture, marketplaces, and business orders that run for weeks. Avoid when: Orders arrive in two days and nobody writes about them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages/order-timeline-with-messages.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-detail-pages/previews/order-timeline-with-messages.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-detail-pages/previews/order-timeline-with-messages-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-detail-pages/order-timeline-with-messages.html)
 
+### 7. Car order tracker, up to the handover (`from-order-to-handover`)
+
+Weeks from order to keys: the stage, what you still have to do, news, then booking the handover. Best for: Cars, kitchens, caravans, boats and other large things that are made after the order. Avoid when: The thing leaves a warehouse within days: people only want the arrival day.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages/from-order-to-handover.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-detail-pages/previews/from-order-to-handover.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-detail-pages/previews/from-order-to-handover-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/order-detail-pages/from-order-to-handover.html)
+
 ## Pitfalls
 
 - One status for the whole order when it left in three parcels. "Shipped" is then a lie for one of them.
@@ -71,9 +78,10 @@ Parcels, payments, refunds and messages on one dated list, with a box to write. 
 - Showing "no tracking" as if nothing was sent when the courier's service did not answer.
 - Buying again at an old price or a product that is gone without saying so.
 - Showing a full address to anybody who has an order number.
+- A firm day for something that is still on a ship. Give a week, and the day when it has arrived.
 
 ## Often used with it
 
-[My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [Pick-up points and drop-off](https://mj1618.github.io/handfeel-ux-atlas/index/types/pickup-dropoff.md), [Shipments and transfers](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md), [Trade-in and rental](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md), [Parcel tracking and missing parcels](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking.md), [Sending and redirecting parcels](https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels.md), [Complaints, disputes and warranty cases](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.md)
+[My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [Vehicle listings](https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings.md), [Pick-up points and drop-off](https://mj1618.github.io/handfeel-ux-atlas/index/types/pickup-dropoff.md), [Shipments and transfers](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md), [Trade-in and rental](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md), [Parcel tracking and missing parcels](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking.md), [Sending and redirecting parcels](https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels.md), [Complaints, disputes and warranty cases](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=order-detail-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.json

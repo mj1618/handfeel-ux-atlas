@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly box planner: share out the harvest</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+* { box-sizing: border-box; } h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; } [hidden] { display: none !important; }
+body { background: var(--surface); } [tabindex="-1"]:focus { outline: none; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; } h2, legend { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+main { max-width: 1120px; margin-inline: auto; padding: 32px 32px 48px; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; margin-bottom: 16px; } .head > div { min-width: 0; }
+.g { width: 100%; border-collapse: collapse; table-layout: fixed; } .g th, .g td { padding: 0 8px; border-bottom: 1px solid var(--line); font-weight: 400; text-align: right; } .g th:first-child { width: 31%; text-align: left; padding-left: 0; } .g .lf { width: 23%; padding-right: 0; }
+.g thead th { height: 60px; vertical-align: bottom; padding-bottom: 8px; } .g thead b { display: block; font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; } .g tbody th, .g tbody td { height: 60px; }
+.crop { display: flex; align-items: center; gap: 12px; } .crop svg { flex: none; width: 40px; height: 40px; border-radius: var(--r-md); background: color-mix(in oklab, var(--c4) 14%, var(--surface)); } .crop > span { min-width: 0; } .crop b { display: block; font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+.pick { display: inline-flex; align-items: center; gap: 4px; } .pick input { width: 52px; height: 24px; padding: 0 4px; border: 1px solid transparent; border-bottom-color: var(--line-field); background: none; color: inherit; font: inherit; font-variant-numeric: tabular-nums; text-align: right; border-radius: 4px 4px 0 0; }
+.pick input:hover { background: var(--wash-1); } .pick input:focus { outline: 2px solid var(--accent); outline-offset: 0; color: var(--text); }
+.cell { display: flex; align-items: center; width: 100%; height: 40px; border: 1px solid var(--line-press); border-radius: var(--r-md); padding-right: 8px; gap: 4px; } .cell:hover { border-color: var(--line-field); } .cell:focus-within { border-color: var(--accent); outline: 1px solid var(--accent); }
+.cell input { flex: 1; min-width: 0; width: 100%; height: 100%; border: 0; background: none; outline: none; color: var(--text); font: 16px/24px var(--font-ui); font-variant-numeric: tabular-nums; text-align: right; padding: 0 0 0 6px; } .cell input::placeholder { color: var(--text-muted); } .cell span { color: var(--text-muted); font-size: 12px; min-width: 14px; text-align: left; }
+.left { display: flex; align-items: center; justify-content: flex-end; gap: 10px; } .left b { font-weight: var(--fw-medium); } .left.bad b { color: var(--bad); font-weight: var(--fw-strong); } .left .ui-btn { flex: none; }
+.sw td { height: auto !important; padding: 0 0 10px 52px !important; text-align: left !important; } tr.has > * { border-bottom: 0 !important; } .sw .ui-token { max-width: 100%; }
+.g tfoot th, .g tfoot td { height: 76px; border-bottom: 0; vertical-align: top; padding-top: 14px; } .g tfoot b { display: block; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .g tfoot .lowv { color: var(--bad); font-weight: var(--fw-medium); }
+.g tfoot .kg { display: block; } .done { margin-bottom: 16px; } .is-sent .cell, .is-sent .pick input { border-color: transparent; } .sz { display: none; }
+@media (max-width: 760px) {
+  main { padding: 20px 16px 32px; } .head .ui-btn--primary { width: 100%; } .g, .g tbody, .g tfoot { display: block; } .g thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .g tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 8px; padding: 12px 0; border-bottom: 1px solid var(--line); } .g tbody th, .g tbody td, .g tfoot th, .g tfoot td { display: block; width: auto; height: auto; padding: 0; border: 0; } .g tr th:first-child { width: auto; } .g tbody th { grid-column: 1 / 3; grid-row: 1; } .g .lf { width: auto; grid-column: 3; grid-row: 1; align-self: center; } .left { flex-direction: column; align-items: flex-end; gap: 4px; }
+  .sz { display: block; font-size: 12px; line-height: 18px; color: var(--text-muted); text-align: left; } .g tr.sw { display: block; padding: 0 0 12px; } .g tr.has { border-bottom: 0; } .sw td { padding: 0 !important; } .pick input { height: 32px; width: 56px; font-size: 16px; }
+  .g tfoot { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line-press); } .g tfoot tr { border: 0; padding: 8px 0 10px; } .g tfoot th, .g tfoot .lf { display: none; } .g tfoot td { text-align: left; } .g tfoot b { font-size: 16px; line-height: 22px; } .g tfoot .kg { display: none; } .cell { height: 44px; }
+}
+</style>
+</head>
+<body>
+<main><div class="ui-alert ui-alert--good done" id="done" hidden><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The shed has the packing list</p><p id="told"></p></div><button class="ui-btn ui-btn--sm" id="again">Change it</button></div>
+<div class="head"><div><h1>Boxes for Friday 8 January</h1><p class="q" id="lead"></p></div><button class="ui-btn ui-btn--primary" id="send">Send packing list</button></div>
+<p class="ui-error" id="bad" role="alert" hidden style="margin-bottom:8px"><i data-ui-icon="alert sm"></i><span></span></p>
+<table class="g" id="g"><thead><tr><th scope="col" class="q">Harvest</th><th scope="col"><b>Small</b><span class="q n">48 boxes</span></th><th scope="col"><b>Medium</b><span class="q n">36 boxes</span></th><th scope="col"><b>Large</b><span class="q n">14 boxes</span></th><th scope="col" class="q lf">Left over</th></tr></thead><tbody id="tb"></tbody><tfoot><tr id="ft"></tr></tfoot></table>
+<div class="ui-empty" id="none" hidden><i data-ui-art="box"></i><h3>Nothing picked yet</h3><p>Enter what is ripe this week, or start from last week’s list.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="last">Use last week’s list</button></div></div></main>
+<div class="ui-popover ui-popover--sheet" id="fix" popover></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="v-tom" viewBox="0 0 40 40"><circle cx="20" cy="22" r="11" fill="oklch(.6 .19 30)"/><path d="M20 13l-6-2 5 .5L20 7l1.500 4.500L26 11z" fill="oklch(.5 .11 140)"/></symbol>
+<symbol id="v-pot" viewBox="0 0 40 40"><ellipse cx="16" cy="18" rx="8" ry="6" fill="oklch(.72 .07 78)"/><ellipse cx="24" cy="25" rx="9" ry="7" fill="oklch(.78 .07 80)"/><g fill="oklch(.6 .06 70)"><circle cx="21" cy="24" r="1"/><circle cx="27" cy="27" r="1"/><circle cx="14" cy="17" r="1"/></g></symbol>
+<symbol id="v-car" viewBox="0 0 40 40"><path d="M12 14q8-3 13 0L15 34q-2 1-3-2z" fill="oklch(.7 .16 55)"/><path d="M27 14q-5-2-9 0l4 19q2 2 3-1z" fill="oklch(.74 .16 58)"/><path d="M19 13Q14 8 15 5q3 3 4 7 1-6 4-7 0 4-2 8 4-3 7-3-3 4-8 5z" fill="oklch(.55 .12 140)"/></symbol>
+<symbol id="v-let" viewBox="0 0 40 40"><path d="M20 33C9 33 6 25 8 18c2-6 6-6 8-9 3-3 6-3 9 0 2 3 6 3 8 9 2 7-2 15-13 15z" fill="oklch(.66 .14 135)"/><path d="M20 32c-6-1-8-6-7-11 2-4 4-4 7-8 3 4 5 4 7 8 1 5-1 10-7 11z" fill="oklch(.8 .12 128)"/><path d="M20 31V18" stroke="oklch(.92 .05 125)" stroke-width="2"/></symbol>
+<symbol id="v-bea" viewBox="0 0 40 40"><g fill="none" stroke-width="4" stroke-linecap="round"><path d="M9 26C15 30 24 26 28 12" stroke="oklch(.58 .13 140)"/><path d="M14 31c8 1 16-6 18-15" stroke="oklch(.65 .14 138)"/><path d="M8 19c5 2 11-1 13-9" stroke="oklch(.62 .13 138)"/></g></symbol>
+<symbol id="v-zuc" viewBox="0 0 40 40"><path d="M10 31c-4-3 0-8 5-12l9-8 5 5-7 9c-4 6-9 8-12 6z" fill="oklch(.48 .1 145)"/><path d="M13 29c-1-2 4-7 12-14" stroke="oklch(.66 .1 138)" stroke-width="1.600" fill="none"/><path d="M25 12l5-5 4 4-5 5z" fill="oklch(.66 .1 125)"/></symbol>
+<symbol id="v-cor" viewBox="0 0 40 40"><path d="M20 5c6 4 7 15 5 26H15C13 20 14 9 20 5z" fill="oklch(.84 .15 90)"/><path d="M20 7v24M16 13h9M15 18h10M15 23h10" stroke="oklch(.72 .14 82)" stroke-width="1"/><path d="M20 35c-8 0-10-8-10-15 5 3 8 7 10 15zM20 35c8 0 10-8 10-15-5 3-8 7-10 15z" fill="oklch(.62 .13 138)"/></symbol>
+<symbol id="v-bas" viewBox="0 0 40 40"><path d="M20 35V18" stroke="oklch(.5 .1 140)" stroke-width="2"/><g fill="oklch(.58 .14 142)"><path d="M20 20C11 22 7 16 7 11c7-1 12 2 13 9zM20 20c9 2 13-4 13-9-7-1-12 2-13 9z"/><path d="M20 15c-5-3-4-8 0-11 4 3 5 8 0 11zM20 28c-6 1-9-2-10-5 5-1 9 1 10 5zM20 28c6 1 9-2 10-5-5-1-9 1-10 5z"/></g></symbol></defs></svg>
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], M = (n) => ui.money(n), M0 = (n) => ui.money(n).replace('.00', '');
+// id: name, picked, unit in the box, step, kilos of one, price of one, usual amounts in Small, Medium, Large
+const CROPS = { tom: ['Tomatoes', 134, 'kg', .25, 1, 7, [1, 1.5, 2]], pot: ['Potatoes', 160, 'kg', .5, 1, 3.5, [1, 2, 2.5]], car: ['Carrots', 130, 'bunch', 1, .5, 4, [1, 1, 2]], let: ['Lettuce', 104, '', 1, .35, 3.5, [1, 1, 1]], bea: ['Green beans', 32, 'kg', .1, 1, 9, [.3, .4, .5]], zuc: ['Zucchini', 210, '', 1, .25, 1.2, [1, 2, 3]], cor: ['Sweet corn', 220, '', 1, .3, 1.6, [2, 2, 3]], bas: ['Basil', 60, 'bunch', 1, .08, 3.5, [0, 1, 1]] };
+const SIZE = ['Small', 'Medium', 'Large'], BOX = [48, 36, 14], PRICE = [25, 36, 48], IDS = Object.keys(CROPS);
+let picked, inBox, swaps, sent = false, open = null;
+const round = (n) => Math.round(n * 100) / 100, say = (n) => String(round(n)), amount = (id, n) => { const u = CROPS[id][2]; return u === 'kg' ? `${say(n)} kg` : u ? `${say(n)} ${n === 1 ? 'bunch' : 'bunches'}` : say(n); };
+const used = (id) => round(BOX.reduce((a, b, s) => a + (b - swaps.filter((w) => w.from === id && w.s === s).reduce((x, w) => x + w.boxes, 0)) * inBox[id][s], 0) + swaps.filter((w) => w.to === id).reduce((a, w) => a + w.boxes * w.n, 0));
+const left = (id) => round(picked[id] - used(id)), short = () => IDS.filter((id) => left(id) < 0);
+const value = (s) => IDS.reduce((a, id) => a + inBox[id][s] * CROPS[id][5], 0), kilos = (s) => IDS.reduce((a, id) => a + inBox[id][s] * CROPS[id][4], 0);
+const read = (t) => { const n = parseFloat(t.replace(',', '.')); return n >= 0 ? Math.min(9999, round(n)) : 0; };
+function draw() {
+  $('#tb').innerHTML = IDS.map((id, r) => { const c = CROPS[id], u = c[2]; return `<tr data-row="${id}"><th scope="row"><span class="crop"><svg aria-hidden="true"><use href="#v-${id}"/></svg><span><b>${c[0]}</b><span class="q pick"><input inputmode="decimal" data-p="${id}" data-r="${r}" data-c="0" value="${say(picked[id])}" aria-label="${c[0]}, picked${u ? `, in ${u === 'kg' ? 'kilos' : 'bunches'}` : ''}"${sent ? ' readonly' : ''}>${u === 'kg' ? 'kg' : u ? 'bunches' : ''} picked</span></span></span></th>${SIZE.map((z, s) => `<td><span class="sz">${z}</span><label class="cell"><input inputmode="decimal" maxlength="5" data-k="${id}" data-s="${s}" data-r="${r}" data-c="${s + 1}" value="${inBox[id][s] ? say(inBox[id][s]) : ''}" placeholder="0" aria-label="${c[0]} in a ${z.toLowerCase()} box"${sent ? ' readonly' : ''}><span aria-hidden="true">${u === 'kg' ? 'kg' : u ? 'bun.' : ''}</span></label></td>`).join('')}<td class="lf"><div class="left" id="l-${id}"></div></td></tr>`; }).join('');
+  sums(); }
+function sums() {
+  IDS.forEach((id) => { const n = left(id), el = $('#l-' + id), row = el.closest('tr'); el.classList.toggle('bad', n < 0);
+    const html = n < 0 ? `<b class="n">${amount(id, -n)} short</b>${sent ? '' : `<button class="ui-btn ui-btn--sm" data-fix="${id}" data-ui-popover="fix" data-ui-align="end" aria-label="Fix ${CROPS[id][0]}">Fix</button>`}` : `<b class="n">${n ? amount(id, n) : 'None'}</b>${n && !sent && BOX.some((b) => b * CROPS[id][3] <= n) ? `<button class="ui-btn ui-btn--sm ui-btn--ghost" data-fix="${id}" data-ui-popover="fix" data-ui-align="end" aria-label="Share out the rest of ${CROPS[id][0]}">Share out</button>` : ''}`;
+    if (el._h !== html) { el.innerHTML = html; el._h = html; }
+    row.nextElementSibling?.classList.contains('sw') && row.nextElementSibling.remove(); const w = swaps.map((x, i) => [x, i]).filter(([x]) => x.from === id); row.classList.toggle('has', w.length > 0);
+    if (w.length) row.insertAdjacentHTML('afterend', `<tr class="sw"><td colspan="5">${w.map(([x, i]) => `<span class="ui-token">${x.boxes} ${SIZE[x.s].toLowerCase()} boxes get ${amount(x.to, x.n)} ${x.n === 1 && !CROPS[x.to][2] ? CROPS[x.to][0].toLowerCase().replace(/s$/, '') : CROPS[x.to][0].toLowerCase()} instead${sent ? '' : `<button type="button" data-un="${i}" aria-label="Take this swap back">${ui.icon('x', 'sm')}</button>`}</span>`).join(' ')}</td></tr>`); });
+  const ft = `<th scope="row"><b>In each box</b><span class="q">Price in the shop, against what they pay</span></th>${SIZE.map((z, s) => { const v = value(s), d = v - PRICE[s]; return `<td><span class="sz">${z}</span><b>${M(v)}</b><span class="q n ${d < 0 ? 'lowv' : ''}">${d < 0 ? `${M(-d)} under ${M0(PRICE[s])}` : `for ${M0(PRICE[s])}`}</span><span class="q n kg">${kilos(s).toFixed(1)} kg</span></td>`; }).join('')}<td class="lf"></td>`; if ($('#ft')._h !== ft) { $('#ft').innerHTML = ft; $('#ft')._h = ft; }
+  const kg = IDS.reduce((a, id) => a + Math.max(0, left(id)) * CROPS[id][4], 0); $('#lead').textContent = `98 boxes. ${Math.round(kg)} kg of the harvest is left for the market stall.`; if (!short().length) bad('');
+}
+const bad = (t) => { $('#bad').hidden = !t; $('#bad span').textContent = t; };
+const keep = () => JSON.stringify([picked, inBox, swaps]), back = (t) => { [picked, inBox, swaps] = JSON.parse(t); draw(); };
+$('#tb').addEventListener('input', (e) => { const d = e.target.dataset; if (/[^\d.,]/.test(e.target.value)) e.target.value = e.target.value.replace(/[^\d.,]/g, ''); if (d.p) picked[d.p] = read(e.target.value); if (d.k) { inBox[d.k][d.s] = read(e.target.value); if (!inBox[d.k][d.s]) swaps = swaps.filter((w) => !(w.from === d.k && w.s === +d.s)); } sums(); });
+$('#tb').addEventListener('focusin', (e) => { if (e.target.select) e.target.select(); });
+$('#tb').addEventListener('keydown', (e) => { const n = e.target, d = n.dataset, m = { ArrowUp: [-1, 0], ArrowDown: [1, 0], Enter: [e.shiftKey ? -1 : 1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key]; if (!m || !d.r) return; const all = n.selectionStart === 0 && n.selectionEnd === n.value.length; if (m[1] && !all && !(m[1] < 0 ? n.selectionEnd === 0 : n.selectionStart === n.value.length)) return; const t = $(`#tb [data-r="${+d.r + m[0]}"][data-c="${+d.c + m[1]}"]`); if (t) { e.preventDefault(); t.focus(); } });
+/** Ways out when a crop is short: a little less in one size, or another crop for the boxes that go without. */
+function ways(id) { const need = -left(id), c = CROPS[id], out = [];
+  const order = [2, 1, 0].filter((s) => inBox[id][s] > 0);
+  const cut = order.map((s) => ({ s, per: round(Math.ceil(need / BOX[s] / c[3] - 1e-9) * c[3]) })).filter((x) => x.per < inBox[id][x.s]).sort((a, b) => a.per / inBox[id][a.s] - b.per / inBox[id][b.s])[0];
+  if (cut) { const { s, per } = cut; out.push({ t: `${amount(id, round(inBox[id][s] - per))} in each ${SIZE[s].toLowerCase()} box`, d: `In place of ${amount(id, inBox[id][s])}`, go() { inBox[id][s] = round(inBox[id][s] - per); } }); }
+  const s = order.at(-1); if (s !== undefined) { const boxes = Math.ceil(need / inBox[id][s] - 1e-9), worth = inBox[id][s] * c[5]; IDS.filter((o) => o !== id && left(o) > 0).map((o) => { const n = Math.max(CROPS[o][3], Math.ceil(worth / CROPS[o][5] / CROPS[o][3] - .3) * CROPS[o][3]); return { o, n: round(n) }; }).filter(({ o, n }) => boxes <= BOX[s] && left(o) >= n * boxes).sort((a, b) => left(b.o) * CROPS[b.o][5] - left(a.o) * CROPS[a.o][5]).slice(0, 2).forEach(({ o, n }) => out.push({ t: `${CROPS[o][0]} for ${boxes} ${SIZE[s].toLowerCase()} boxes`, d: `${amount(o, n)} each. ${amount(o, left(o))} left over now`, go() { swaps.push({ from: id, s, boxes, to: o, n }); } })); }
+  out.push({ t: 'Leave it out this week', d: `${amount(id, picked[id])} go to the stall`, go() { inBox[id] = [0, 0, 0]; swaps = swaps.filter((w) => w.from !== id); } }); return out; }
+/** What is left goes round again: one step more in a size, as long as it reaches every box of that size. */
+function more(id) { const c = CROPS[id], n = left(id), out = [];
+  [0, 1, 2].forEach((s) => { const per = Math.floor(n / BOX[s] / c[3] + 1e-9) * c[3]; if (per > 0) out.push({ t: `${amount(id, round(inBox[id][s] + c[3]))} in each ${SIZE[s].toLowerCase()} box`, d: `${amount(id, round(n - BOX[s] * c[3]))} left after that`, go() { inBox[id][s] = round(inBox[id][s] + c[3]); } }); }); return out; }
+let list = [];
+document.addEventListener('click', (e) => { const f = e.target.closest('[data-fix]'); if (!f) return; open = f.dataset.fix; const s = left(open) < 0; list = s ? ways(open) : more(open); $('#fix').innerHTML = `<h2>${s ? `${CROPS[open][0]}: ${amount(open, -left(open))} short` : `Share out ${amount(open, left(open))} of ${CROPS[open][0].toLowerCase()}`}</h2><div class="ui-stack ui-stack--sm" style="margin-top:12px">${list.map((w, i) => `<button class="ui-btn ui-btn--block" data-way="${i}" style="height:auto;padding-block:8px;justify-content:flex-start;text-align:left"><span><span style="display:block">${w.t}</span><span class="q" style="font-weight:400">${w.d}</span></span></button>`).join('')}</div>`; $('#fix').setAttribute('aria-label', 'Ways to share it out'); }, true);
+$('#fix').addEventListener('click', (e) => { const b = e.target.closest('[data-way]'); if (!b) return; const was = keep(), id = open; list[+b.dataset.way].go(); ui.hide($('#fix')); draw(); $(`[data-k="${id}"][data-s="0"]`).focus(); ui.toast(`${CROPS[id][0]} shared out`, { action: 'Undo', onAction: () => back(was) }); });
+$('#tb').addEventListener('click', (e) => { const u = e.target.closest('[data-un]'); if (u) { const from = swaps[+u.dataset.un].from; swaps.splice(+u.dataset.un, 1); sums(); $(`[data-k="${from}"][data-s="0"]`).focus(); } });
+function show() { $('#g').classList.toggle('is-sent', sent); $('#done').hidden = !sent; $('#send').hidden = sent; $('#told').textContent = 'Customers see what is in their box from Wednesday 6 January, 6 pm.'; draw(); }
+$('#send').onclick = () => { const s = short(); if (s.length) { bad(`${CROPS[s[0]][0]} are ${amount(s[0], -left(s[0]))} short. Fix that first, then send the list.`); return $(`[data-fix="${s[0]}"]`).focus(); } sent = true; show(); $('#again').focus(); ui.say('Packing list sent'); };
+$('#again').onclick = () => { sent = false; show(); $('#tb [data-k]').focus(); };
+$('#last').onclick = () => { begin(); $('#none').hidden = true; $('#g').hidden = false; $('.head').hidden = false; show(); $('#tb input').focus(); };
+const begin = () => { picked = Object.fromEntries(IDS.map((k) => [k, CROPS[k][1]])); inBox = Object.fromEntries(IDS.map((k) => [k, [...CROPS[k][6]]])); swaps = []; sent = false; };
+document.addEventListener('ui:state', () => { const s = ui.state; begin(); bad('');
+  if (s === 'swapped' || s === 'sent') { swaps = [{ from: 'bea', s: 0, boxes: 13, to: 'zuc', n: 2 }]; }
+  if (s === 'value-too-low') { inBox.tom = [.5, 1, 1.5]; inBox.bea = [0, .4, .5]; } sent = s === 'sent'; $('#none').hidden = s !== 'nothing-picked'; $('#g').hidden = $('.head').hidden = s === 'nothing-picked'; show(); });
+})();
+</script>
+</body>
+</html>

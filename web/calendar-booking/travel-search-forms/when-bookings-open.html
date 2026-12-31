@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When bookings open: how far ahead you can book today, and a reminder for the rest</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ul { margin: 0; } h1, h2 { text-wrap: balance; } [hidden] { display: none !important; }
+  .site { display: flex; align-items: center; gap: 8px 24px; min-height: 60px; width: min(980px, 100% - 48px); margin-inline: auto; } .site b { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); font-size: 15px; } .site .ui-avatar:last-child { margin-left: auto; } .sitebar { border-bottom: 1px solid var(--line); }
+  .wrap { width: min(980px, 100% - 48px); margin-inline: auto; padding-block: 32px 56px; } h1 { font: var(--fw-strong) 30px/38px var(--font-display); letter-spacing: -.02em; } h2 { font: var(--fw-strong) 20px/28px var(--font-display); } h2:focus { outline: 0; }
+  .ask { display: grid; grid-template-columns: auto 220px; gap: 16px 24px; align-items: end; justify-content: start; margin-top: 20px; } .ask .ui-segment { height: var(--h-lg); }
+  .ans { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 32px; align-items: center; margin-top: 20px; padding: 20px; border-radius: var(--r-lg); background: var(--bg); min-height: 116px; } .ans p { margin-top: 4px; } .ans form { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; } .ans form .ui-field { width: 232px; } .ans .ui-error { width: 100%; }
+  .tl { margin-top: 32px; } .tl__a { position: relative; height: 24px; margin-top: 12px; font-size: var(--fs-13); color: var(--text-muted); } .tl__a span { position: absolute; white-space: nowrap; } .tl__a span.y { font-weight: var(--fw-strong); color: var(--text); }
+  .tl__b { position: relative; display: flex; height: 44px; border-radius: var(--r-md); overflow: hidden; background: var(--surface-2); } .tl__b i { position: absolute; top: 0; bottom: 0; } .tl__b .o { left: 0; background: var(--primary); } .tl__b .s { border-left: 2px solid var(--surface); } .tl__b b { position: absolute; top: 17px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); white-space: nowrap; padding: 0 12px; } .tl__b .on { color: var(--on-primary); } .pin { position: absolute; top: -8px; height: 22px; width: 3px; border-radius: 2px; background: var(--text); box-shadow: 0 0 0 2px var(--surface); } .bx { position: relative; }
+  .ses { margin-top: 24px; padding: 0; list-style: none; } .ses li { display: grid; grid-template-columns: minmax(0, 1fr) 270px 150px; gap: 4px 24px; align-items: center; min-height: 68px; padding: 10px 0; border-top: 1px solid var(--line); } .ses li.is-mine { background: linear-gradient(var(--wash-accent), var(--wash-accent)) no-repeat; margin-inline: -12px; padding-inline: 12px; border-radius: var(--r-md); } .ses b { font-weight: var(--fw-medium); font-size: var(--fs-16); line-height: 24px; } .ses small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .ses .ui-btn { justify-self: end; }
+  .fine { margin-top: 12px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  @media (max-width: 760px) { .wrap, .site { width: calc(100% - 32px); } .wrap { padding-block: 20px 40px; } h1 { font-size: 24px; line-height: 32px; } .ask { grid-template-columns: minmax(0, 1fr); gap: 12px; } .ask .ui-segment { display: flex; } .ask .ui-segment button { flex: 1; } .ans { grid-template-columns: minmax(0, 1fr); padding: 16px; margin-inline: -4px; } .ans form .ui-field { flex: 1 1 100%; } .ans .ui-btn { flex: 1 1 100%; width: 100%; } .ses li { grid-template-columns: minmax(0, 1fr) auto; } .ses li > .w { grid-column: 1; } .ses .ui-btn { grid-area: 1 / 2 / 3; } .tl { margin-top: 24px; } }
+</style>
+</head>
+<body>
+<header class="sitebar"><div class="site"><b><span class="ui-avatar ui-avatar--square ui-avatar--mark">N</span>Northgate Travel</b><span class="ui-avatar ui-avatar--3" aria-label="Signed in as Dana Whitlock" role="img">DW</span></div></header>
+<main class="wrap">
+  <h1 id="h"></h1>
+  <div class="ask"><span class="ui-segment" role="group" aria-label="What" id="what"><button type="button" data-value="flights">Flights</button><button type="button" data-value="trains">Trains</button><button type="button" data-value="stays">Stays</button></span><div class="ui-field"><label class="ui-label" for="d">When do you want to leave?</label><div class="ui-control" data-ui-date id="db"><input class="ui-input" id="d" data-min="2026-12-28" placeholder="Such as 14 December 2027"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>
+  <section class="ans" id="ans" aria-live="polite"></section>
+  <section class="tl" aria-labelledby="th"><h2 id="th">What you can book today</h2><div class="tl__a" id="ax"></div><div class="bx"><div class="tl__b" id="bar" role="img"></div><span class="pin" id="pin" hidden></span></div><ul class="ses" id="ses"></ul><p class="fine" id="fine"></p></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), D = ui.date, TODAY = '2026-12-28', plus = (a, n) => D.iso(D.addDays(D.fromIso(a), n)), long = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; }, wd = (s) => D.DAYS[D.fromIso(s).getDay()], days = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5);
+/* flights come out one season at a time, trains one day at a time, stays are always open a long way ahead */
+const SEASON = [['Now to autumn', TODAY, '2027-03-27', TODAY], ['Winter and spring 2027', '2027-03-28', '2027-10-30', TODAY], ['Summer 2027 to 2028', '2027-10-31', '2028-03-25', '2027-02-23'], ['Winter and spring 2028', '2028-03-26', '2028-10-28', '']];
+const END = '2028-10-28', EXPECT = 'September 2027', KIND = { flights: { until: '2027-10-30', one: 'flight', fine: 'Airlines open a whole season on one day, at 9 am Sydney time. Later dates than these are not planned yet.' }, trains: { until: '2027-03-27', ahead: 89, one: 'train', fine: 'One more day opens every morning at 7 am. Days with work on the line can open later.' }, stays: { until: '2028-04-20', ahead: 479, one: 'stay', fine: 'Hotels open one more day every day. Some open earlier or later than others.' } };
+let S; const K = () => KIND[S.k], opens = (d) => d <= K().until ? TODAY : S.k === 'flights' ? SEASON.find((x) => d <= x[2])?.[3] ?? '' : plus(d, -K().ahead), hour = () => S.k === 'flights' ? '9 am' : '7 am';
+/* a reminder is kept for a season (flights) or for a day (trains, stays) */
+const key = (d) => `${S.k}|${S.k === 'flights' ? SEASON.find((x) => d <= x[2])?.[0] ?? 'later' : d}`, set = (d) => S.on[key(d)];
+function answer() {
+  const d = S.d, a = $('ans'); let h;
+  if (S.bad) h = '<div><h2>Write a day, such as 14 Dec 2027</h2><p class="ui-muted">Or choose it in the calendar.</p></div>';
+  else if (!d) h = `<div><h2>Give a day to see if it is open</h2><p class="ui-muted">Or look at the seasons below.</p></div>`;
+  else { const o = opens(d), what = K().one, on = set(d), form = `<form id="rem" novalidate><div class="ui-field"><label class="ui-label" for="m">Email</label><input class="ui-input" id="m" type="email" autocomplete="email" value="${ui.escape(S.mail)}"></div><button class="ui-btn ui-btn--primary ui-btn--lg">Remind me</button><p class="ui-error" id="me" hidden>${ui.icon('alert', 'sm')}<span>Write your whole address, such as dana@whitlock.example</span></p></form>`, done = `<div class="ui-row ui-row--wrap"><span class="ui-status ui-status--done ui-status--good">Reminder set</span><button class="ui-btn" type="button" id="off">Take it back</button></div>`;
+    h = o === TODAY ? `<div><h2>${long(d)} is open</h2><p class="ui-muted">You can book ${what}s up to ${long(K().until)}.</p></div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="find">Find ${what}s</button>`
+      : o ? `<div><h2>${long(d)} opens on ${wd(o)} ${long(o)}</h2><p class="ui-muted">${on ? `We write to ${ui.escape(on)} that morning, ${hour()}, with the search ready.` : `At ${hour()}, in ${days(TODAY, o)} days. Until then no search finds a ${what}.`}</p></div>${on ? done : form}`
+      : `<div><h2>${long(d)} has no opening day yet</h2><p class="ui-muted">${on ? `We write to ${ui.escape(on)} twice: when the day is known, and that morning.` : `We expect it in ${EXPECT}. We write when the day is known.`}</p></div>${on ? done : form}`; }
+  a.innerHTML = h;
+}
+function line() {
+  const x = (s) => Math.min(100, Math.max(0, days(TODAY, s) / days(TODAY, END) * 100)), u = K().until, w = innerWidth < 760, ticks = [['2027-01-01', '2027', 1], ['2027-04-01', 'Apr'], ['2027-07-01', 'Jul'], ['2027-10-01', 'Oct'], ['2028-01-01', '2028', 1], ['2028-04-01', 'Apr'], ['2028-07-01', 'Jul']];
+  $('ax').innerHTML = ticks.filter((t) => !w || t[2] || t[1] === 'Jul').map(([s, t, y]) => `<span class="${y ? 'y' : ''}" style="left:${x(s)}%">${t}</span>`).join(''); const p = x(u), nxt = S.k === 'flights';
+  $('bar').innerHTML = `<i class="o" style="width:${p}%"></i>${p > 25 ? `<b class="on" style="left:0">${w ? 'Open' : `Open until ${D.text(D.fromIso(u))}`}</b>` : ''}${nxt ? `<i class="s" style="left:${x('2028-03-26')}%"></i><b style="left:${p}%">${w ? 'Feb' : 'Opens 23 Feb'}</b><b style="left:${x('2028-03-26')}%">${w ? 'Later' : 'Not known yet'}</b>` : `<b style="left:${p}%">${w && p > 60 ? '' : 'Opens day by day'}</b>`}`; $('bar').setAttribute('aria-label', `Open until ${long(u)}`); $('pin').hidden = !S.d || S.bad; if (S.d) $('pin').style.left = `calc(${x(S.d)}% - 1px)`;
+}
+function rows() {
+  const list = S.k === 'flights' ? SEASON.map(([n, a, b, o]) => ({ n, a, b, o })) : [{ n: 'Open now', a: TODAY, b: K().until, o: TODAY }, ...[1, 7, 31].map((n) => { const d = plus(K().until, n); return { n: n === 1 ? 'The next day' : n === 7 ? 'A week later' : 'A month later', a: d, b: d, o: plus(TODAY, n) }; })];
+  $('ses').innerHTML = list.map(({ n, a, b, o }, i) => { const mine = S.d && S.d >= a && S.d <= b, on = S.on[key(a)]; return `<li class="${mine ? 'is-mine' : ''}"><div><b>${n}</b><small>${a === b ? `${wd(a)} ${long(a)}` : `${a === TODAY ? 'Today' : long(a)} to ${long(b)}`}</small></div><div class="w"><span class="ui-status ${o === TODAY ? 'ui-status--done ui-status--good' : o ? 'ui-status--part' : ''}">${o === TODAY ? 'Open now' : o ? `Opens ${wd(o).slice(0, 3)} ${D.text(D.fromIso(o))}, ${hour()}` : `Expected in ${EXPECT}`}</span></div>${o === TODAY ? `<button class="ui-btn" type="button" data-find="${i}" aria-label="Find ${K().one}s, ${n}">Find ${K().one}s</button>` : `<button class="ui-btn ${on ? 'ui-btn--done' : ''}" type="button" data-rem="${a}" aria-pressed="${!!on}" aria-label="${on ? 'Reminder set' : 'Remind me'}, ${n}">${on ? `${ui.icon('check', 'sm')}Reminder set` : 'Remind me'}</button>`}</li>`; }).join('');
+}
+function draw() { $('h').textContent = `${K().one[0].toUpperCase() + K().one.slice(1)}s are open until ${long(K().until)}`; $('what').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === S.k)); $('fine').textContent = K().fine; const f = document.activeElement?.dataset?.rem; answer(); line(); rows(); if (f) $('ses').querySelector(`[data-rem="${f}"]`)?.focus(); }
+const go = (d) => ui.toast(`This opens the ${K().one} search${d ? ` with ${long(d)}` : ''}`);
+function remind(d, mail) { const k = key(d); S.mail = mail; S.on[k] = mail; draw(); const o = opens(d); ui.toast(o ? `We write to you on ${wd(o)} ${D.text(D.fromIso(o))}` : 'We write when the day is known', { kind: 'good', ms: 10000, action: 'Undo', onAction() { delete S.on[k]; draw(); } }); }
+$('what').addEventListener('ui:change', (e) => { S.k = e.detail.value; draw(); });
+$('db').addEventListener('ui:change', (e) => { S.bad = !!e.detail.bad; S.d = e.detail.bad ? '' : e.detail.value; draw(); });
+$('ans').addEventListener('submit', (e) => { e.preventDefault(); const v = $('m').value.trim(), ok = /^\S+@\S+\.\S+$/.test(v); $('me').hidden = ok; $('m').setAttribute('aria-invalid', !ok); if (!ok) return $('m').focus(); remind(S.d, v); $('off')?.focus(); });
+$('ans').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b?.id === 'find') go(S.d); if (b?.id === 'off') { delete S.on[key(S.d)]; draw(); $('m')?.focus(); } });
+$('ses').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.find) return go(); const d = b.dataset.rem; if (S.on[key(d)]) { delete S.on[key(d)]; draw(); ui.toast('Reminder taken back'); } else remind(d, S.mail); });
+let w = innerWidth; addEventListener('resize', () => { if (w !== innerWidth) { w = innerWidth; line(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; S = { k: { trains: 'trains', stays: 'stays' }[s] || 'flights', d: { 'open-now': '2027-05-14', 'day-not-known': '2028-06-03', trains: '2027-04-16', stays: '2028-05-06', 'no-day-given': '' }[s] ?? '2027-12-14', bad: false, mail: 'dana@whitlock.example', on: {} }; if (s === 'reminder-set') S.on['flights|Summer 2027 to 2028'] = S.mail; draw(); queueMicrotask(() => $('db').uiSet?.(S.d)); });
+</script>
+</body>
+</html>

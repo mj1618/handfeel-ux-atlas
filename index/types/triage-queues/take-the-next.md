@@ -3,7 +3,7 @@
 
 A team works from one list. Take one, and your name on it tells the others.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to thirty people who answer the same customers, orders or tickets.

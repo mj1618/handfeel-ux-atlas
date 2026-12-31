@@ -3,7 +3,7 @@
 
 A box for each month: used, still yours until a date, or coming. Skip a month with one press.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Memberships such as one facial, wash or class a month, where unused ones wait for a while.
@@ -77,3 +77,4 @@ Months in two rows of three. The book button is as wide as the screen.
 - [Subscription changes: pause, renew, restore, refund](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes.md): Pause, renew, come back to or start a plan, get money back, and know what is paid and when.
 - [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md): See what you pay, fix a failed payment, get the invoice right, or leave.
 - [Book several classes with a class pack](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/class-pack-credits.md) in Classes, guest lists and helpers: Credits left as a bar on top. Tick the classes you want and book them together.
+- Alternative to [Yearly plan: used and left](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings/yearly-plan-used-and-left.md): Each service of the year with its own count: used, booked, left, and when the next one is due.

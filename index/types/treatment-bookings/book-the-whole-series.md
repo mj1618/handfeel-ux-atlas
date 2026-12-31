@@ -3,7 +3,7 @@
 
 Choose the first visit and the rhythm. All dates appear, and only those that clash need a change.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Packs and courses of 4 to 12 visits that work best at regular times.
@@ -76,3 +76,4 @@ First visit in one row, time and rhythm beside each other. The sum and the butto
 - [Visit pack balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings/visit-pack-balance.md): How many visits are left and until when, with a mark for each visit used, booked and left.
 - [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md): Say how often something happens, when it stops, and which dates a change touches.
 - [Preferred days and times first](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/your-times-first.md) in Booking pages and time slots: Tick the days and hours that suit you; only free times that fit are listed, soonest first.
+- Alternative to [Yearly plan: used and left](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings/yearly-plan-used-and-left.md): Each service of the year with its own count: used, booked, left, and when the next one is due.

@@ -3,7 +3,7 @@
 
 Type or scan the serial number, and the exact model is filled in for you.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things with a number or a plate: laptops, cameras, phones, power tools, cars
@@ -70,7 +70,7 @@ The button goes under the field. Scanning is the first way there, because the ca
 
 ## The same job elsewhere
 
-- phone: Point the camera at the barcode. See [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something printed and have the form filled in.
+- phone: Point the camera at the barcode. See [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something and have the form filled in.
 - tablet: At the counter: staff scan the label and turn the screen to the customer.
 
 ## Also consider

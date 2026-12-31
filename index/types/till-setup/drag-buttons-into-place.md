@@ -3,7 +3,7 @@
 
 Drag product buttons into place, set colour and size, and let another page open by the hour.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cafes, bakeries, kiosks and shops where most sales come from about twenty products without a barcode.

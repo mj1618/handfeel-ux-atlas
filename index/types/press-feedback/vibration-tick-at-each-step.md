@@ -73,4 +73,4 @@ Same layout. Handle 40 px, buttons 64 px. The page still scrolls when the finger
 
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
 - [Success and error vibration](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-feedback/success-and-error-vibration.md): Two light taps for done, three hard ones for failed, one long buzz for careful.
-- [Touch gestures](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures.md): Do something by moving a finger, and find out that this is possible.
+- [Touch gestures](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures.md): Do something by moving a finger or the phone itself, and find out that this is possible.

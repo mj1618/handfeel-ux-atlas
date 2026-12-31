@@ -3,7 +3,7 @@
 
 Leave and holidays are hatched in the planning grid, and giving work to somebody who is away asks first.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that plan jobs of one or more whole days, where people take leave: workshops, agencies, building, care, projects.

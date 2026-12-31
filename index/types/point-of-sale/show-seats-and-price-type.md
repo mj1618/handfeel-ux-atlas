@@ -88,5 +88,5 @@ Shows, plan and seats in one column, with the total and Card at the bottom of th
 ## Also consider
 
 - [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk, cabin or room and hold it, or plan who sits where.
-- [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md): Choose which tickets and how many for an event, museum or attraction.
+- [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md): Choose which tickets and how many: for an event, a museum, a dinner, or a bus and train ride.
 - [Table plan with open bills](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/table-plan-with-open-bills.md): Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.

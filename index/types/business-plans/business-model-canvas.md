@@ -3,7 +3,7 @@
 
 Type short points into nine fixed boxes on one page, then print it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/business-plans.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/business-plans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A first plan, a class, a talk with a bank or a partner: anybody who needs the whole idea on one page.
@@ -77,3 +77,4 @@ Boxes stand below each other in fill order. A small map of the sheet stays at th
 
 - [Canvas with sticky notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-plans/canvas-with-sticky-notes.md): Every point is a note you drag between the nine boxes; its colour says which customers it is about.
 - [Whiteboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/whiteboard.md) in Canvas, whiteboard and drawing editors: An open surface for sticky notes, boxes and arrows that several people move at once.
+- Alternative to [Business plan writer](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-plans/plan-written-section-by-section.md): Answer one question per section. Figures in the text come from one table, so they always agree.

@@ -3,7 +3,7 @@
 
 Each kind of meeting has its own parts and things to listen for; the calendar title picks the kind.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People whose week mixes customer calls, interviews, one-on-ones and team meetings, with notes written by AI or into a template.

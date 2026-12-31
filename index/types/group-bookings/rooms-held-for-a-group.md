@@ -76,11 +76,12 @@ The table keeps its three nights side by side; the list turns into two lines per
 ## The same job elsewhere
 
 - phone: Same table, list in two lines per room.
-- guest phone: The booking link of the group: only its rooms, nights and price. See [Hotel room types, rates and channels](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms.md): Set up the rooms of a hotel, their prices and conditions, and sell the same rooms on every booking site.
+- guest phone: The booking link of the group: only its rooms, nights and price. See [Hotel room types, rates and channels](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms.md): Set up the rooms of a hotel, their prices and conditions, keep prices in line, and sell the same rooms on every site.
 - paper: Rooming list for reception, sorted by name.
 
 ## Also consider
 
 - [Guest list with RSVP counts](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/guest-list-with-counts.md): Large counts for coming, maybe, no answer and not coming. Press one to see and write to them.
-- [Hotel room types, rates and channels](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms.md): Set up the rooms of a hotel, their prices and conditions, and sell the same rooms on every booking site.
+- [Hotel room types, rates and channels](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms.md): Set up the rooms of a hotel, their prices and conditions, keep prices in line, and sell the same rooms on every site.
 - [Guest list by table, with plus ones](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/guests-by-table.md): Parties without a seat on the left, tables with free seats on the right. Press one, then the other.
+- Alternative to [Tour departure list with rooms and papers](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-agency-admin/one-departure-with-everybody.md) in Travel agency trips and enquiries: Everybody on one departure by room, with food and papers. Lists for hotel, bus and guide come from it.

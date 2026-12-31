@@ -3,7 +3,7 @@
 
 Say a weekend in March or a week in May. You get the cheapest dates, not a calendar.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Leisure trips where the price decides: holidays, city breaks, visits to family.

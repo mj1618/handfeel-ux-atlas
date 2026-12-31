@@ -3,7 +3,7 @@
 
 Put a row away until a day you choose. It comes back sooner if the person writes.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
 Rebuild it with the product's own components. 
 
 - Best for: Work that waits for a photo, an answer or a delivery, in any inbox or task list.

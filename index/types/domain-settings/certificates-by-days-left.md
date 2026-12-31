@@ -3,7 +3,7 @@
 
 Every address with the days its certificate has left. What failed to renew stands on top, with the reason.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anybody with more than two or three addresses, some of them run by other services.
@@ -80,3 +80,4 @@ The days stay at the left of each row, the repair buttons go under the reason at
 - [DNS records grouped by service](https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings/dns-by-service.md): Website, email, shop: each service is one line that says if it works and holds its records.
 - [DNS records table](https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings/dns-records-table.md): Every record is a row. Press the pencil and it opens into fields in the same place.
 - [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, or get a new number, and get it working.
+- Alternative to [Certificate details and chain](https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings/one-certificate-in-full.md): Who one certificate is for, who signed it and until when, with the broken link of its chain marked.

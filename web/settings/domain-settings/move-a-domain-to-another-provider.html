@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfer a domain, step by step</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.pg { max-width: 1040px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; overflow-wrap: anywhere; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+[tabindex="-1"]:focus { outline: 0; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; }
+.st { list-style: none; padding: 0; } .st > li { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 2px var(--sp-4); padding-bottom: var(--sp-6); } .st > li:not(:last-child)::before { content: ""; position: absolute; left: 15px; top: 36px; bottom: 4px; border-left: 2px solid var(--line-press); }
+.n { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-press); font-variant-numeric: tabular-nums; color: var(--text-muted); background: var(--surface); } .is-now .n { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); } .is-done .n { color: var(--text); background: var(--surface-2); border-color: transparent; }
+.st h2 { padding-top: 4px; } .is-next h2 { font-weight: var(--fw-regular); color: var(--text-muted); } .st time { padding-top: 6px; font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; } .in { grid-column: 2 / -1; display: grid; gap: var(--sp-3); } .is-now .in { padding-top: var(--sp-1); }
+.code { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; padding: var(--sp-3) var(--sp-4); background: var(--surface-2); border-radius: var(--r-md); } .code output { flex: 1 1 190px; min-width: 0; font-family: var(--font-mono); font-size: var(--fs-16); letter-spacing: .04em; overflow-wrap: anywhere; }
+.side { display: grid; gap: var(--sp-5); } .side ul { list-style: none; padding: 0; display: grid; gap: var(--sp-3); } .side li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; } .side li .ui-icon { color: var(--text-muted); margin-top: 1px; } .side section { display: grid; gap: var(--sp-3); }
+#fresh { padding-block: 5px; } .stop { border-top: 1px solid var(--line); padding-top: var(--sp-4); display: grid; gap: var(--sp-2); justify-items: start; } .try { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; border-top: 1px solid var(--line); padding-top: var(--sp-4); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } } @media (max-width: 640px) { .st > li { grid-template-columns: 32px minmax(0, 1fr); gap: 2px var(--sp-3); } .st time { grid-column: 2; padding: 0; white-space: normal; } .in .acts .ui-btn, .stop .ui-btn { flex: 1 1 100%; width: 100%; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <header><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Domains</a></li></ol></nav><h1 id="t" tabindex="-1">Move harrowstreet.example to another provider</h1><p class="ui-muted" id="lead" role="status" style="margin-top:4px"></p></header>
+  <div id="note"></div>
+  <div class="two"><ol class="st" id="st" aria-label="Steps"></ol>
+    <aside class="side"><section aria-labelledby="k"><h2 id="k">Meanwhile</h2><ul id="mean"></ul></section><div class="stop" id="stop"></div></aside></div>
+  <div class="try" id="try"></div>
+</main>
+<script>
+/* harrowstreet.example, as in the other options. It is Monday 28 December 2026, 10:24 am. The new provider, Northline, is invented. */
+const $ = (id) => document.getElementById(id), D = ui.date, today = D.today(), day = (n) => { const d = D.addDays(today, n); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const CODE = 'k7Rm-29tQ-Vx4b-Pz8e', full = (n) => { const d = D.addDays(today, n); return `${d.getDate()} ${D.MONTHS[d.getMonth()]}${d.getFullYear() > 2026 ? ` ${d.getFullYear()}` : ''}`; };
+/* step: 0 unlock, 1 code, 2 asked elsewhere, 3 approve, 4 on the way, 5 moved */
+let s, busy, timer;
+const NAME = ['Unlock the domain', 'Get the transfer code', 'Order the move at the new provider', 'Approve it here', 'Wait for the handover'];
+const body = [
+  () => `<p>The lock stops anybody from taking the domain away. It goes back on if you stop.</p><div class="acts"><button class="ui-btn ui-btn--primary" id="unlock" ${busy ? 'aria-busy="true"' : ''}>Unlock harrowstreet.example</button></div>`,
+  () => `<p>Whoever has this code can order the move. Give it only to your new provider.</p><div class="code"><output id="code" aria-label="Transfer code">${s.shown ? CODE : '••••-••••-••••-••••'}</output><button class="ui-btn" id="show" aria-pressed="${s.shown}">${ui.icon(s.shown ? 'eye-off' : 'eye')}${s.shown ? 'Hide' : 'Show'}</button><button class="ui-btn ui-btn--primary" id="copy">${ui.icon('copy')}Copy code</button></div><p class="q">Works until ${full(14)}. <button class="ui-link" id="fresh">Make a new code</button></p>`,
+  () => `<p>Order a transfer at the new provider and paste the code there. They charge for one more year. We see it as soon as they ask, usually within an hour, and email you.</p><div class="acts"><button class="ui-btn" id="copy">${ui.icon('copy')}Copy code again</button></div>`,
+  () => `<p><b>Northline Domains</b> asked for harrowstreet.example today at 11:02 am. Is that where you want it to go?</p><div class="acts"><button class="ui-btn ui-btn--primary" id="yes">Approve the move</button><button class="ui-btn" id="no">That was not me</button></div><p class="q">If you do nothing, it goes ahead by itself on ${full(5)}.</p>`,
+  () => `<p>Nothing for you to do. The registry hands the domain over to Northline Domains, by ${full(1)} at the latest. We email you when it is done.</p>`];
+const WHEN = () => ['Sun 27 Dec, 4:10 pm', 'Today, 10:26 am', 'Today, 11:02 am', 'Today, 11:05 am', day(1)];
+const soon = ['', '', 'About an hour', `By ${day(5)}`, '1 day'];
+function draw(to) {
+  const n = s.step, moved = n === 5, blocked = s.new || s.stopped;
+  $('t').textContent = moved ? 'harrowstreet.example has moved' : 'Move harrowstreet.example to another provider';
+  $('lead').textContent = s.new ? 'Not possible yet.' : s.stopped ? 'Stopped. The domain stays here.' : moved ? `Northline Domains looks after it since ${full(1)}.` : n === 3 ? `Your answer is needed by ${full(5)}.` : `Step ${n + 1} of 5. Usually done by ${full(6)}.`;
+  $('note').hidden = !blocked && !moved;
+  $('note').innerHTML = s.new ? `<div class="ui-alert ui-alert--warn">${ui.icon('calendar')}<div class="ui-alert__body"><p class="ui-alert__title">It can move from 14 February 2027</p><p>You registered it on 16 December. For the first 60 days a provider may refuse to let a new domain go, and we do. You can already get your records ready.</p></div><button class="ui-btn ui-btn--sm" id="remind">Remind me</button></div>` : s.stopped ? `<div class="ui-alert">${ui.icon('lock')}<div class="ui-alert__body"><p class="ui-alert__title">Locked again, and the code no longer works</p><p>${s.stopped === 'notme' ? 'Northline Domains was told no. Somebody had your code, so change your password too.' : 'Nothing has changed for your visitors or your mail.'}</p></div><button class="ui-btn ui-btn--sm" id="start">Start again</button></div>` : moved ? `<div class="ui-alert ui-alert--good">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">All done</p><p>Copy your 9 DNS records to Northline within 30 days. Until then we go on answering for them.</p></div><button class="ui-btn ui-btn--sm" id="zone">Download DNS records</button></div>` : '';
+  $('st').innerHTML = NAME.map((t, i) => { const c = blocked ? 'is-next' : i < n ? 'is-done' : i === n ? 'is-now' : 'is-next'; return `<li class="${c}" ${c === 'is-now' ? 'aria-current="step"' : ''}><span class="n" aria-hidden="true">${c === 'is-done' ? ui.icon('check', 'sm') : i + 1}</span><h2>${t}${c === 'is-done' ? '<span class="ui-sr">, done</span>' : ''}</h2><time>${c === 'is-done' ? (i === 0 && s.just ? 'Today, 10:24 am' : WHEN()[i]) : c === 'is-next' && !blocked ? soon[i] : ''}</time>${c === 'is-now' ? `<div class="in">${body[i]()}</div>` : ''}</li>`; }).join('');
+  $('mean').innerHTML = (moved ? [['check', '<b>Website and email</b> work as before'], ['refresh', '<b>Renewal</b> is now at Northline, until 3 June 2028'], ['mail', '<b>Mailboxes</b> are still here. Cancel them once you have others']] : [['check', '<b>Website and email</b> go on working'], ['check', '<b>DNS records</b> stay as they are'], ['pause', '<b>Changes to the owner</b> wait until the move is over'], ['refresh', '<b>Renewal here</b> ends when it has moved. The days you paid for go along']]).map(([i, t]) => `<li>${ui.icon(i)}<span>${t}</span></li>`).join('');
+  $('stop').hidden = blocked || moved || n === 0 || n === 4; $('stop').innerHTML = `<button class="ui-btn" id="halt">Stop the move</button><p class="q">Possible until you approve. Locks the domain again and kills the code.</p>`;
+  $('try').hidden = blocked || moved || ![1, 2, 4].includes(n); $('try').innerHTML = `<span class="q">To try the demo:</span><button class="ui-btn ui-btn--sm" id="next">${n === 4 ? 'Go to tomorrow' : 'Northline asks for the domain'}</button>`;
+  if (to) document.getElementById(to)?.focus();
+}
+const go = (n, to = 't') => { s.step = n; draw(to); ui.settle($('st')); };
+document.addEventListener('click', async (e) => { const b = e.target.closest('button'); if (!b?.id || busy) return; const was = { ...s };
+  const back = { action: 'Undo', ms: 10000, onAction() { s = was; draw('t'); } };
+  if (b.id === 'unlock') { busy = true; draw(); timer = setTimeout(() => { busy = false; s.just = true; go(1, 'show'); ui.say('Unlocked'); }, 900); }
+  if (b.id === 'show') { s.shown = !s.shown; draw('show'); }
+  if (b.id === 'copy') { navigator.clipboard?.writeText(CODE).catch(() => {}); if (s.step === 1) go(2, 'copy'); ui.toast('Code copied. Paste it at your new provider'); }
+  if (b.id === 'fresh') { s.shown = false; draw('fresh'); ui.toast('New code made. The old one no longer works'); }
+  if (b.id === 'next') go(s.step === 4 ? 5 : 3);
+  if (b.id === 'yes') go(4);
+  if (b.id === 'no') { s.stopped = 'notme'; draw('t'); }
+  if (b.id === 'halt') { s.stopped = 'you'; draw('start'); ui.toast('The move is stopped', back); }
+  if (b.id === 'start') { s = { step: 0 }; draw('unlock'); }
+  if (b.id === 'remind') { b.className = 'ui-btn ui-btn--sm ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.textContent = 'We email you on 14 February'; b.id = ''; }
+  if (b.id === 'zone') ui.toast('harrowstreet.example.zone downloaded, 9 records'); });
+document.addEventListener('ui:state', () => { clearTimeout(timer); busy = false; const v = ui.state; s = { step: { locked: 0, approve: 3, waiting: 4, moved: 5 }[v] ?? 1, shown: v === 'code-shown', new: v === 'too-new', stopped: v === 'stopped' ? 'you' : '' }; draw(); });
+</script>
+</body>
+</html>

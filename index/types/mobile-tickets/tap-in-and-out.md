@@ -76,4 +76,5 @@ Card on top, the line and the rides below. The correction comes up as a sheet.
 
 - [Transit ticket with time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets/time-left-ticket.md): A ring shows the time left on your ticket. The code for the inspector is beside it.
 - [Moving ticket to show the driver](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets/moving-ticket.md): A running clock and a moving tram prove the ticket is live. No scanner needed.
+- Alternative to [Fare zone picker on a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/zones-you-travel-through.md) in Ticket type and quantity pickers: Press zones on the map, type their numbers or give two stops. Each next zone says what it would add.
 - Alternative to [Fare finder by zones and age](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/right-ticket-by-zones-and-age.md) in Fares, tickets and baggage: From, to, age and how often: you get the one ticket that costs least, with its zones on a map.

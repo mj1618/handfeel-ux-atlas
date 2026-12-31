@@ -3,7 +3,7 @@
 
 Products down, days across. Type how many you need on each day, and it comes every week.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cafés, shops, canteens and offices that order nearly the same each week
@@ -77,3 +77,4 @@ One day at a time: seven day buttons on top, then products with − number +. Be
 
 - [Order sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/order-sheet.md) in Order entry by staff: All products in one list with an amount box beside each; fill in what you need.
 - [Change one delivery only](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/change-one-delivery.md): Pick a date, change the amounts, and choose: only this day, or every week from now on.
+- Alternative to [Weekly box planner: share out the harvest](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/share-out-the-harvest.md): Crops down, box sizes across. Each amount you type is taken off the harvest at once.

@@ -3,7 +3,7 @@
 
 Type a name or describe the business. See which endings are free and what they cost now and later.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Website builders, shops, mail and hosting products whose customers start without a domain.
@@ -92,3 +92,4 @@ Each ending is a block: ending, first year, then each year, Choose at the right.
 - [Automatic DNS setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/automatic-dns.md) in Connecting and verifying domains, banks and email: We find your domain host. You approve the changes there once, and nothing is copied.
 - [DNS records grouped by service](https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings/dns-by-service.md): Website, email, shop: each service is one line that says if it works and holds its records.
 - [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md): Pay for an order with as few questions as possible, and be sure it worked.
+- Alternative to [Transfer a domain, step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings/move-a-domain-to-another-provider.md): Unlock, get the code, approve, wait: five steps with state and date, and a button to stop.

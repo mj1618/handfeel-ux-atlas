@@ -3,7 +3,7 @@
 
 One traveller at a time. Under the names you see how they will stand on the ticket.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Flights, ferries and tours that need full names, birth dates and passports.

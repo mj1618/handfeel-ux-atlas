@@ -3,7 +3,7 @@
 
 Each goal lists its measured results: from, to, now, and whether it is on track.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A company or team with three to seven goals for a quarter or half-year, looked at every two weeks.
@@ -89,4 +89,4 @@ One column. Name and number share the first line, the bar runs over the full wid
 - [Goals scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
 - Alternative to [Set a goal from the figure](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/goal-from-a-figure.md): See last year month by month, add a percent, and get a goal for each month with a date and an owner.
 - Alternative to [Target list with pace mark](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets/target-list.md) in Sales targets: One bar per person, with a mark where they should be today. Furthest behind is first.
-- Alternative to [Client file with needs, plan and outcomes](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/needs-plan-and-outcomes.md) in Case files and case intake: Each need on a scale from 1 to 5: where it started, where it is now, and the goal.
+- Alternative to [Strategy map: goals by cause (balanced scorecard)](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/goals-in-four-rows.md): Goals in four rows, from people up to money. Lines show what should cause what.

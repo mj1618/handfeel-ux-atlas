@@ -84,4 +84,4 @@ Camera on top in 4:3, then the purpose, the verdict, the number and the scale. T
 - [Exposure meter](https://mj1618.github.io/handfeel-ux-atlas/index/types/compass-light-and-noise-meters/exposure-meter.md): Press a spot in the picture; it works out the shutter time or the aperture.
 - [Garden watering and plant health](https://mj1618.github.io/handfeel-ux-atlas/index/types/garden-watering-and-plant-health.md): Water each part of the garden at the right time, and find out what is wrong with a sick plant.
 - [Gauge with zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/gauge-with-zones.md) in Meters and gauges: A needle points into a named zone such as fast, on target or slow.
-- [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something printed and have the form filled in.
+- [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something and have the form filled in.

@@ -3,7 +3,7 @@
 
 Read text beside its picture. Go from one doubtful word to the next, or press any line.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Letters, contracts, old records and price lists that are kept or searched as text

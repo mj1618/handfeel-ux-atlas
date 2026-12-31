@@ -3,7 +3,7 @@
 
 A few words stand where the gesture starts, and go once you have done it twice.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The safest first choice for any hidden gesture, also with a mouse and with reduced motion

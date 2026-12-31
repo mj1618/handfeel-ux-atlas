@@ -3,7 +3,7 @@
 
 The next game for families: when to be there, which shirt, who brings what, and free seats in cars.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Children’s teams, school trips and clubs where parents drive and help.

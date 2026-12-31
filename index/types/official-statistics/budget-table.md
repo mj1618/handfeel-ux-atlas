@@ -3,7 +3,7 @@
 
 A list of areas that opens to services and single lines, with last year and the change.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/official-statistics.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/official-statistics.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reporters, councillors and staff who need the exact figure of one line.
@@ -76,3 +76,4 @@ Last year is left out; this year and the change stay. Rows are 44 pixels high.
 - [Expandable financial statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/expandable-financial-statement.md) in Financial reports and ledgers: A profit and loss where every line opens in place, down to its entries and the document.
 - [Data catalogues and dataset pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues.md): Find the right data, see what it means and if it can be trusted, and ask to use it.
 - Alternative to [Budget explorer with bands (Sankey)](https://mj1618.github.io/handfeel-ux-atlas/index/types/official-statistics/budget-bands.md): Bands run from where the money comes from to where it goes; thicker means more.
+- Alternative to [Public payments by supplier](https://mj1618.github.io/handfeel-ux-atlas/index/types/official-statistics/payments-by-supplier.md): Search a firm or a purpose, see what it was paid in all, then every payment with date and office.

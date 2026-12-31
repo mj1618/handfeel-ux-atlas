@@ -2,8 +2,8 @@
   "id": "project-portfolios",
   "name": "Project portfolios",
   "section": "projects",
-  "job": "See many projects by health, date, cost and owner, and find the ones that need you.",
-  "summary": "Health table, rolled-up updates, clients with projects, budget against progress, timeline with moved dates.",
+  "job": "See many projects by health, date, cost and owner, find the ones that need you, and choose which to start.",
+  "summary": "Health table, rolled-up updates, clients, budget against progress, timeline, and value against risk to choose.",
   "usefulness": 38,
   "aka": [
     "portfolio of projects",
@@ -18,7 +18,14 @@
     "status roll-up",
     "client list with projects",
     "accounts overview",
-    "multi-project view"
+    "multi-project view",
+    "portfolio bubble chart",
+    "project bubble chart",
+    "risk reward chart",
+    "risk vs reward matrix",
+    "value risk matrix",
+    "project selection",
+    "project prioritisation chart"
   ],
   "tags": [
     "projects",
@@ -54,6 +61,11 @@
       "if": "The promised date matters most, and you must explain what moved",
       "use": "portfolio-timeline",
       "because": "The old and the new finish are on the same bar."
+    },
+    {
+      "if": "There is money for only some projects, and you have to choose",
+      "use": "value-against-risk",
+      "because": "Value, risk and cost stand in one picture, and the total changes when you leave one out."
     }
   ],
   "compare": {
@@ -105,6 +117,14 @@
         "About 30 projects",
         "Fair: small bars",
         "Medium"
+      ],
+      "value-against-risk": [
+        "Which ones should we start?",
+        "Circles on value and risk",
+        "Value, risk and cost guessed",
+        "About 20 projects",
+        "Good, numbers and a list",
+        "Medium"
       ]
     }
   },
@@ -127,7 +147,8 @@
     "Percent spent without percent done. 85% spent is fine at 90% done and bad at 70%.",
     "Colour on every row. If on-track projects are green, the two red ones do not stand out.",
     "Forecasts from a few hours of work. Under a fifth done, say that it is too early.",
-    "Money shown to everybody who can see the project. Check who may see budgets."
+    "Money shown to everybody who can see the project. Check who may see budgets.",
+    "Circles whose width follows the cost. Twice the cost then looks four times as big: use the area."
   ],
   "usedIn": [
     "projects-screen",
@@ -140,7 +161,9 @@
     "goals-pages",
     "hours-reports",
     "customer-lists",
-    "table-filters"
+    "table-filters",
+    "prioritise-ideas",
+    "proportional-area-charts"
   ],
   "sources": [
     {
@@ -188,6 +211,14 @@
       "url": "https://en.wikipedia.org/wiki/Earned_value_management",
       "publisher": "Wikipedia",
       "howUsed": "Compares cost so far with the value of the work done and forecasts the final cost from it. Basis for the forecast in budget-against-progress.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Risk vs. Reward Section",
+      "url": "https://docs.oracle.com/cd/F51444_01/English/user/analytics_ref/81926.htm",
+      "publisher": "Oracle",
+      "howUsed": "A bubble chart with risk on one axis, financial rating on the other and the budget as size; corners for low risk with high reward and the opposite. Basis for value-against-risk.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -721,6 +752,116 @@
         "nothing-moved"
       ],
       "height": 860,
+      "width": "full",
+      "apps": [
+        "projects",
+        "any"
+      ]
+    },
+    {
+      "id": "value-against-risk",
+      "name": "Portfolio bubble chart: value, risk and cost",
+      "usefulness": 36,
+      "idea": "Each possible project is a circle on value and risk, as large as its cost. Leave one out and see the total.",
+      "bestFor": "Choosing once or twice a year which projects to start, when there is money for only some of them.",
+      "avoidWhen": "The projects are running already, or nobody can say what a project will bring in.",
+      "tradeoffs": {
+        "gains": [
+          "Value, risk and cost are seen together",
+          "The total answers at once when a project goes",
+          "Large risky projects cannot hide in a list"
+        ],
+        "costs": [
+          "Every project needs three honest estimates",
+          "Crowded above about 20 projects",
+          "Exact figures need a press or the list"
+        ]
+      },
+      "seenIn": [
+        "Oracle Primavera P6",
+        "Oracle Primavera Analytics"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Headline that says if the chosen projects fit: “All 9 projects together cost $60,000 too much”",
+          "One line: sum of the budget, and what they bring in",
+          "Budget bar: grey up to the budget, red for what is above it",
+          "Chart: risk from left to right (1 to 10), value from bottom to top, four named corners: Start with these, Worth a careful plan, Small and easy, Think twice",
+          "A circle per project with its number, the name beside it on a wide screen; its area is the cost",
+          "List with tick box, number, name and cost, the most value for each dollar first",
+          "Projects without a rating stand under the chart, not in it"
+        ],
+        "flow": [
+          "Read the headline: too much or fits",
+          "Look at the corners, large circles low on the right first",
+          "Press a circle: a card shows client, value, cost, risk with its reason, and what the total would be without it",
+          "Press “Leave it out”, or take the tick away in the list",
+          "Headline, sum and bar change at once, and the circle becomes a dashed outline in its place"
+        ],
+        "behaviour": [
+          "Circle area, not width, follows the cost: 4 times the cost is twice the width",
+          "Large circles are drawn first, so small ones lie on top",
+          "A project that is left out stays in the chart and in the list, so it can come back",
+          "The list keeps its order when something is left out",
+          "The axes never rescale while people try things",
+          "The number is the place in the list, and is the same in both",
+          "Without a risk a project counts in the sum but is not drawn; rate it and it appears"
+        ],
+        "states": [
+          "Default: all chosen, over the budget",
+          "Project open: the card beside its circle",
+          "Fits: two left out, the headline says what is left",
+          "Not rated: a line under the chart with a rating to choose",
+          "Nothing chosen: “No project chosen yet”"
+        ],
+        "keyboard": [
+          "Tab: from circle to circle, then through the list",
+          "Enter or Space on a circle: open its card",
+          "Space in the list: in or out",
+          "Escape: close the card"
+        ],
+        "phone": "The chart takes the full width with numbers only, the list with the names follows below, and the card comes up from the bottom.",
+        "a11y": [
+          "Each circle is a button named with number, name, value, risk and cost",
+          "The list says the same as the chart, for people who do not see it",
+          "The new headline is read out after each change",
+          "Left out is a dashed outline and a crossed-out name, not only a colour"
+        ],
+        "copy": [
+          "Corners say what to do, not “Quadrant 2”",
+          "“$20,000 left”, “$60,000 too much”, never a minus"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Chart with numbers, the list with names under it"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The chart alone in the meeting, one person leaves projects out"
+        },
+        {
+          "formFactor": "eink",
+          "ref": "",
+          "how": "Printed page: chart, list, and the sum of the chosen ones"
+        }
+      ],
+      "alternatives": [
+        "project-portfolios/project-health-table",
+        "risk-and-compliance/risk-heat-map",
+        "prioritise-ideas"
+      ],
+      "states": [
+        "default",
+        "project-open",
+        "fits",
+        "not-rated"
+      ],
+      "height": 660,
       "width": "full",
       "apps": [
         "projects",

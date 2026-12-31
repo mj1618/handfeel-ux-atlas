@@ -3,7 +3,7 @@
 
 All checks on one page with Pass, Fail and N/A; a fail opens a note and a photo right there.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any list of 5 to 60 checks that one person does in one go.

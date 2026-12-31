@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call the waiter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 220px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.okhead { display: flex; gap: 10px; } .okhead .ui-icon { color: var(--good); flex: none; margin-top: 6px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.both { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: var(--sp-10) var(--sp-12); align-items: start; } .both > * { min-width: 0; } .who { display: none; }
+.bar { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); } .bar b { font-size: var(--fs-20); line-height: 26px; }
+.needs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); } .need { min-height: 148px; padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: var(--sp-3); } .need .ui-icon { width: 32px; height: 32px; } .need b { font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } button.need:hover { background: var(--wash-1); } button.need:active { background: var(--wash-3); } .need[aria-disabled=true] { background: var(--wash-accent); border-color: var(--accent); cursor: default; } .need small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.need.how { cursor: default; } .how .acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+.say { min-height: 84px; display: grid; align-content: start; } .say ul { list-style: none; margin: 0; padding: 0; } .say li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); min-height: 68px; } .say li:last-child { border-bottom: 1px solid var(--line); } .say li b { font-size: var(--fs-16); line-height: 22px; }
+.seen { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); padding: var(--sp-5); display: grid; gap: var(--sp-3); }
+.calls { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); } .calls li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-3); min-height: 72px; } .calls .n { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .calls .late { border-color: var(--bad); } .calls .late .t { color: var(--bad); font-weight: var(--fw-strong); } .calls .taken .n { color: var(--text-muted); font-weight: var(--fw-regular); }
+@media (max-width: 1000px) { .both { grid-template-columns: minmax(0, 1fr); } .who { display: flex; justify-self: start; } .both > .is-away { display: none; } }
+@media (max-width: 640px) { .need { min-height: 124px; padding: var(--sp-3); } .need b { font-size: var(--fs-16); line-height: 22px; } .calls .ui-btn { min-height: 44px; } .say .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="ui-segment who" role="group" aria-label="Whose screen" id="who"><button type="button" aria-pressed="true" data-value="guest">Guest</button><button type="button" aria-pressed="false" data-value="staff">Staff</button></span>
+  <div class="both"><section class="ui-stack ui-stack--lg" id="guest" aria-label="The guest’s phone"><header class="bar"><b>Table 12</b><span class="quiet">Harrow Street Cafe</span></header><h1 class="h1">What do you need?</h1><div class="needs" id="needs"></div><div class="say" id="say" role="status"></div></section>
+  <aside class="seen is-away" id="staff" aria-labelledby="sh"><div><h2 class="h2" id="sh"></h2><p class="quiet">What the staff see, longest wait first. You are Jonas.</p></div><ul class="calls" id="calls"></ul></aside></div>
+</main>
+<script>
+/* ---- the same people and data in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state, money = ui.money;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`, sum = (a, f) => a.reduce((t, x) => t + f(x), 0), cents = (n) => Math.round(n * 100) / 100;
+/* Harrow Street: a homeware shop with a cafe. The till, the tables and the counter belong to the same place. */
+const SHOP = 'Harrow Street', TABLE = 12;
+/* Draw again without losing the keyboard's place: pressable things carry data-k. */
+function paint(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) (el.querySelector(`[data-k="${CSS.escape(k)}"]:not(:disabled)`) || el.querySelector(`[data-k="${CSS.escape(k)}"]`)?.parentElement.querySelector('button:not(:disabled)'))?.focus({ preventScroll: true });
+}
+/* ---- this option ---- */
+const GLASS = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4.5 3h11l-1.3 14H5.8zM5.1 9c1.6-1.2 3.3 1 5 0s3.2-1 4.7 0"/></svg>';
+const NEED = { water: ['Water', GLASS], bill: ['The bill', icon('receipt')], help: ['A question', icon('help')], wrong: ['Something is wrong', icon('alert')] }, LATE = 5, ME = 'Jonas';
+/* One line per wish: table, what, minutes waited, who goes */
+let C = S === 'nobody-waiting' ? [] : [{ t: 5, k: 'bill', how: 'card', m: 6 }, { t: 3, k: 'water', m: 4 }, { t: 3, k: 'help', m: 2 }, { t: 9, k: 'help', m: 3, who: 'Mai' }, { t: 14, k: 'water', m: 1 }], asking = S === 'card-or-cash', thanks = '';
+const mine = (k) => C.find((c) => c.t === TABLE && c.k === k), label = (c) => NEED[c.k][0] + (c.how ? ` (${c.how})` : ''), ago = (m) => (m ? `${m} min` : 'just now');
+if (S === 'asked') C.push({ t: 12, k: 'water', m: 0 }); if (S === 'coming') C.push({ t: 12, k: 'water', m: 1, who: ME }, { t: 12, k: 'bill', how: 'card', m: 0 }); if (S === 'long-wait') C.push({ t: 12, k: 'water', m: 7 });
+function draw() {
+  paint($('needs'), Object.entries(NEED).map(([k, [n, ic]]) => { const c = mine(k); return c ? `<button type="button" class="need" aria-disabled="true" data-k="n${k}">${ic}<span><b>${n}</b><small>${c.who ? `${c.who} is coming` : 'Asked'}</small></span></button>` : k === 'bill' && asking ? `<div class="need how" role="group" aria-label="How do you pay?"><b>How do you pay?</b><span class="acts"><button type="button" class="ui-btn ui-btn--lg" data-how="card" data-k="hc">Card</button><button type="button" class="ui-btn ui-btn--lg" data-how="cash" data-k="hh">Cash</button></span></div>` : `<button type="button" class="need" data-need="${k}" data-k="n${k}">${ic}<b>${n}</b></button>`; }).join(''));
+  const L = C.filter((c) => c.t === TABLE);
+  paint($('say'), L.length ? `<ul>${L.map((c) => `<li>${c.who ? `<span class="ui-avatar ui-avatar--2">${c.who.slice(0, 2).toUpperCase()}</span>` : icon('bell')}<span class="ui-two ui-two--wrap"><b>${c.who ? `${c.who} is coming` : c.m >= LATE ? 'This takes longer than it should' : 'It rings with the staff now'}</b><small>${label(c)}, asked ${c.m ? c.m + ' min ago' : 'just now'}${!c.who && c.m >= LATE ? '. The manager knows too.' : ''}</small></span><button type="button" class="ui-btn" data-off="${c.k}" data-k="o${c.k}">Not needed now</button></li>`).join('')}</ul>` : `<p class="p ui-muted">${thanks || 'Press once. Somebody comes to table 12.'}</p>`);
+  /* staff: one row per table, waiting tables first, longest wait on top */
+  const T = Object.values(C.reduce((o, c) => { (o[c.t] ||= []).push(c); return o; }, {})).map((a) => { const open = a.filter((c) => !c.who); return { t: a[0].t, a: open.length ? open : a, open: open.length, m: Math.max(...(open.length ? open : a).map((c) => c.m)), who: open.length ? '' : a[0].who }; }).sort((a, b) => !a.open - !b.open || b.m - a.m);
+  const w = T.filter((t) => t.open).length; $('sh').textContent = w ? `${count(w, 'table')} waiting` : 'Nobody is waiting';
+  paint($('calls'), T.map((r) => `<li class="${r.open ? r.m >= LATE ? 'late' : '' : 'taken'}"><span class="n">${r.t}</span><span class="ui-two ui-two--wrap"><b>${r.a.map(label).map((x, i) => (i ? x[0].toLowerCase() + x.slice(1) : x)).join(' and ')}</b><small class="t">${r.open ? `Waiting ${ago(r.m)}` : r.who === ME ? 'You are going' : `${r.who} is going`}</small></span>${r.open ? `<button type="button" class="ui-btn" data-take="${r.t}" data-k="r${r.t}" aria-label="I am going to table ${r.t}">I am going</button>` : r.who === ME ? `<button type="button" class="ui-btn" data-done="${r.t}" data-k="r${r.t}" aria-label="Table ${r.t} done">Done</button>` : '<span></span>'}</li>`).join('') || '<li style="display:block" class="ui-muted">When a table calls, it rings here and on every waiter’s phone.</li>');
+}
+const ask = (k, how) => { thanks = ''; asking = false; C.push({ t: TABLE, k, how, m: 0 }); draw(); ui.say(`${NEED[k][0]} asked for`); };
+$('needs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.how) { ask('bill', b.dataset.how); $('needs').querySelector('[data-k=nbill]').focus({ focusVisible: false }); return; } const k = b.dataset.need; if (!k) return; if (k === 'bill') { asking = true; draw(); const h = $('needs').querySelector('.how'); h.querySelector('button').focus({ focusVisible: false }); return ui.settle(h); } ask(k); };
+$('needs').onkeydown = (e) => { if (e.key === 'Escape' && asking) { asking = false; draw(); $('needs').querySelector('[data-k=nbill]').focus(); } };
+$('say').onclick = (e) => { const b = e.target.closest('[data-off]'); if (!b) return; const k = b.dataset.off; C = C.filter((c) => c.t !== TABLE || c.k !== k); thanks = 'Taken back. The staff do not come for it.'; draw(); $('needs').querySelector(`[data-k=n${k}]`).focus({ focusVisible: false }); };
+$('calls').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const was = C.map((c) => ({ ...c })), back = () => { C = was; thanks = ''; draw(); }, t = +(b.dataset.take || b.dataset.done);
+  if (b.dataset.take) { C.forEach((c) => { if (c.t === t && !c.who) c.who = ME; }); draw(); $('calls').querySelector(`[data-done="${t}"]`)?.focus({ focusVisible: false }); ui.settle($('calls')); ui.toast(`Table ${t} sees that you are coming`, { action: 'Undo', onAction: back }); }
+  else { C = C.filter((c) => c.t !== t); if (t === TABLE) thanks = 'Done. Press again whenever you need something.'; draw(); ui.settle($('calls')); ui.toast(`Table ${t} is done`, { action: 'Undo', onAction: back }); } };
+$('who').addEventListener('ui:change', (e) => { const g = e.detail.value === 'guest'; $('guest').classList.toggle('is-away', !g); $('staff').classList.toggle('is-away', g); });
+setInterval(() => { C.forEach((c) => c.m++); draw(); }, 60000);
+draw();
+</script>
+</body>
+</html>

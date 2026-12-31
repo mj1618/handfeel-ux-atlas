@@ -4,7 +4,7 @@
 Book a trip by plane, train or bus, see if it leaves on time, and find the gate or stop.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: airline website, airport website, flight website, flight departures board, public transport website, transit website, bus website, coach line website, train website, railway website, ferry website, service status page, terminal map, indoor map, airport map, station map, wayfinding.
+8 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: airline website, airport website, flight website, flight departures board, public transport website, transit website, bus website, coach line website, train website, railway website, ferry website, service status page, terminal map, indoor map, airport map, station map, wayfinding, airport lounge finder, lounge finder, airport lounge list, lounge access checker, lounge access, airport lounges, business lounge.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If buses come often, and people stand in the street with a phone: **Bus website with next buses near me** (`bus-website-next-buses-near-me`). No typing: the nearest stops, and whether you still catch the bus.
 - If large terminal or station with shops, floors and long walks: **Airport or station map with floors and search** (`airport-map-with-floors-and-search`). People search a place and see how far it is.
 - If travellers are nervous about time: rare flyers, families, holidays: **Airport website, step by step to the gate** (`airport-website-way-to-the-gate`). One flight number becomes a list of times and places.
+- If frequent flyers, card holders and guests ask if they may use a lounge: **Airport lounge finder** (`lounges-i-may-enter`). Their flight, card and guests give a yes, a price or the reason, before they walk there.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Bus website with next buses near me | None, or where? | Minutes for each stop | No | Live positions of buses | City buses and trams |
 | Airport or station map with floors and search | Which place? | Plan of the floor | No | Drawn plans, kept up to date | Large terminals, stations |
 | Airport website, step by step to the gate | Which flight? | Waiting times now | No | Flights and waiting times | Rare flyers |
+| Airport lounge finder | May I come in? | Lounges for your flight | Yes, entry for a price | Rules of cards and airlines | Airlines, airports, card companies |
 
 ## Options
 
@@ -66,6 +68,11 @@ Search a gate, shop or toilet; see it on its floor with the minutes to walk ther
 Give your flight number: when to be at the airport, then each step to the gate with its time. Best for: Airports with many people who fly once a year. Avoid when: Regular flyers. They want the gate and nothing else.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites/airport-website-way-to-the-gate.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/airline-train-and-bus-websites/previews/airport-website-way-to-the-gate.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/airline-train-and-bus-websites/previews/airport-website-way-to-the-gate-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/airline-train-and-bus-websites/airport-website-way-to-the-gate.html)
 
+### 8. Airport lounge finder (`lounges-i-may-enter`)
+
+Give your flight, ticket and card: which lounges let you and your guests in, and at what price. Best for: Airlines, card companies and airports with several lounges and rules people cannot remember. Avoid when: One lounge with one price. A line on the airport page is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites/lounges-i-may-enter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/airline-train-and-bus-websites/previews/lounges-i-may-enter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/airline-train-and-bus-websites/previews/lounges-i-may-enter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/airline-train-and-bus-websites/lounges-i-may-enter.html)
+
 ## Pitfalls
 
 - A large advert above the flight search. People came to book, check in or look.
@@ -80,6 +87,7 @@ Give your flight number: when to be at the airport, then each step to the gate w
 - Walking times without security. That is where the time goes.
 - Only colour for late and cancelled. Write the word.
 - A map that cannot be used with the keyboard. A list beside it does the same job.
+- A list of lounges without saying who gets in, so people are turned away at the door with their family
 
 ## Often used with it
 

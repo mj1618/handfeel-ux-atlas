@@ -356,26 +356,26 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Startup apps `startup-apps` | page | 19 | built | `device-check-ups` | 2 of 2 | What opens by itself |
 | Plan that moves up by itself `auto-plan-upgrade` | component | 18 | built | `usage-limits` | 1 of 3 | Says that the plan goes up when a count passes its limit, with the new price and from when |
 | Game controller settings `controller-settings` | page | 18 | mapped |  | 0 of 1 | Test buttons and sticks, and set dead zones |
-| Transfer a domain name `domain-transfer` | flow | 18 | mapped |  | 0 of 3 | Move a web address to another provider: unlock, code, approve, wait |
-| Legal hold `legal-hold` | page | 18 | mapped |  | 0 of 2 | Stop deletion for a case, for chosen people and kinds |
+| Transfer a domain name `domain-transfer` | flow | 18 | built | `domain-settings` | 1 of 3 | Move a web address to another provider: unlock, code, approve, wait |
+| Legal hold `legal-hold` | page | 18 | built | `data-protection-rules` | 1 of 2 | Stop deletion for a case, for chosen people and kinds |
 | Language packs `offline-language-packs` | page | 18 | built | `translators` | 1 of 3 | Load languages, voices or dictionaries for use without a net, with size and removal |
 | Pause billing for all customers `pause-billing-for-all-members` | flow | 18 | built | `price-setup` | 1 of 3 | A seller stops charging every subscriber for a while and says why and until when |
 | Payment routing rules `payment-routing` | page | 18 | built | `checkout-and-return-rules` | 1 of 2 | Which provider takes a payment, and which is next if it fails |
-| Privacy impact assessment `privacy-assessment` | flow | 18 | mapped |  | 0 of 2 | Questions, risks and measures before a new use of data |
-| Private browsing `private-browsing` | screen | 18 | mapped |  | 0 of 0 | Browse without leaving a history on this device |
+| Privacy impact assessment `privacy-assessment` | flow | 18 | built | `risk-and-compliance` | 1 of 2 | Questions, risks and measures before a new use of data |
+| Private browsing `private-browsing` | screen | 18 | built | `privacy-choices` | 1 of 1 | Browse without leaving a history on this device |
 | Rules check-up `rule-check-up` | screen | 18 | built | `rule-builders` | 1 of 4 | Finds rules that never fire, hide behind another or contradict each other |
 | Screen saver settings `screen-saver-settings` | component | 18 | mapped |  | 0 of 3 | What shows when nobody uses the screen, and after how long |
 | Search scope settings `search-indexing` | page | 18 | mapped |  | 0 of 1 | What search looks in and what it leaves out |
 | Switch port view `switch-port-view` | component | 18 | built | `devices-on-a-network` | 2 of 3 | Front of a network switch with each socket's state, speed and use |
 | Network access per app `app-firewall` | page | 17 | built | `devices-on-a-network` | 3 of 3 | Which apps or devices may reach the net |
-| Backup status board `backup-jobs-board` | screen | 17 | mapped |  | 0 of 2 | Every protected thing with last good copy, size, failures and what has none |
-| Data breach assistant `breach-assistant` | flow | 17 | mapped |  | 0 of 2 | Facts, whom to tell and the time left |
+| Backup status board `backup-jobs-board` | screen | 17 | built | `storage-and-backups` | 1 of 3 | Every protected thing with last good copy, size, failures and what has none |
+| Data breach assistant `breach-assistant` | flow | 17 | built | `data-leak-alerts` | 1 of 2 | Facts, whom to tell and the time left |
 | Right-click menu settings `context-menu-settings` | screen | 17 | built | `menus` | 1 of 1 | Choose which actions show in the right-click menu |
-| Hidden developer options `developer-options` | page | 17 | mapped |  | 0 of 3 | Switches for testing that most people should not see |
-| Legacy contact `legacy-contact` | flow | 17 | mapped |  | 0 of 2 | Who gets my account or data if I die or stay away |
-| Missing updates by device `patch-compliance` | page | 17 | mapped |  | 0 of 2 | Which devices lack updates, by risk |
+| Hidden developer options `developer-options` | page | 17 | built | `settings-pages` | 1 of 3 | Switches for testing that most people should not see |
+| Legacy contact `legacy-contact` | flow | 17 | built | `account-changes` | 1 of 2 | Who gets my account or data if I die or stay away |
+| Missing updates by device `patch-compliance` | page | 17 | built | `remote-device-management` | 1 of 2 | Which devices lack updates, by risk |
 | SIM activation `sim-activation` | flow | 17 | built | `wifi-and-vpn` | 1 of 1 | Scan, keep number, done |
-| Web filter for children `web-filter-for-children` | screen | 17 | mapped |  | 0 of 3 | Block sites by kind, allow single ones and answer a child's request for a page |
+| Web filter for children `web-filter-for-children` | screen | 17 | built | `parental-controls` | 1 of 3 | Block sites by kind, allow single ones and answer a child's request for a page |
 | Clients on the Wi-Fi `wifi-clients-list` | screen | 17 | built | `devices-on-a-network` | 1 of 1 | Every joined device with signal, access point, speed, history and block |
 | DHCP leases and fixed addresses `address-leases-list` | screen | 16 | mapped |  | 0 of 0 | Devices with their network address, until when, and a button to keep it fixed |
 | Move a plan from an app store to direct billing `app-store-to-direct-billing` | flow | 16 | mapped |  | 0 of 2 | Pay the maker instead of the app store, and end the old plan so that nothing is charged twice |

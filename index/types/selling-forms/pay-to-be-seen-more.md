@@ -3,7 +3,7 @@
 
 Choose days and budget, see how many more people to expect, and later what it really brought.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketplaces with enough visitors that a paid place makes a real difference.

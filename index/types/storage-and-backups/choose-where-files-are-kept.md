@@ -3,7 +3,7 @@
 
 Our storage, your bucket or your server. A real file tests it before anything changes.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products for larger companies, and self-hosted ones, where files are many or must stay in a certain place.
@@ -82,4 +82,4 @@ Cards, fields and test below each other. Good for a look at the progress or an e
 
 - [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md): Connect other systems, see that they work, and repair them when they do not.
 - [Folder size map (treemap)](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/folder-size-map.md): Folders as blocks: the larger, the more space. Press one to look inside.
-- [Domain and network settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings.md): Find a domain name, point it at the right place, keep its certificates valid and strangers out.
+- [Domain and network settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings.md): Find or move a domain name, point it at the right place, keep its certificates valid and strangers out.

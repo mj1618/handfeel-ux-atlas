@@ -3,7 +3,7 @@
 
 The driver’s photo and four places to look, then one button to report it missing.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Carriers and shops with their own delivery that can search and pay

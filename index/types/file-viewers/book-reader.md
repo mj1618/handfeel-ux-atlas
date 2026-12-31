@@ -3,7 +3,7 @@
 
 Text set in pages that fit the screen, with your own letter size and your place kept.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Books, manuals, course texts, long leaflets such as those for medicines
@@ -91,5 +91,5 @@ One page, bars that go away with a tap in the middle, and the left and right thi
 - [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
 - [Reading comfort and accessibility reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md): Make text and colours easier to read, keep it that way, and fix what stops people.
 - Alternative to [Issue with pages as printed](https://mj1618.github.io/handfeel-ux-atlas/index/types/magazine-and-member-websites/pages-as-printed.md) in Magazine and membership websites: Turn the printed pages, jump with the strip of all pages, and press a story to read it as text.
+- Alternative to [Go to the furthest page read on another device](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/further-on-another-device.md): Two devices are on different pages: both places are shown side by side, and you go there or stay.
 - Alternative to [Comic reader, page by page](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-comic-readers/comic-page-by-page.md) in Readers for comics, scripture and short books: Whole pages, one or two at a time; press the side to turn, also right to left for manga.
-- Alternative to [Book summary in cards, read or listen](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-comic-readers/book-summary-in-cards.md) in Readers for comics, scripture and short books: One idea of the book per card; press Next, or switch to Listen and it reads itself.

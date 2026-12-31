@@ -3,7 +3,7 @@
  "name": "Time tracking and timesheets",
  "section": "projects",
  "job": "Record how long work took, correct it easily, and get it approved.",
- "summary": "Type a week, run a timer, clock in, check in at a place, confirm the plan, repair entries, approve the odd.",
+ "summary": "Type a week, run a timer, clock in, check in, confirm the plan, volunteer hours, repair and approve entries.",
  "usefulness": 58,
  "aka": [
   "timesheet",
@@ -38,7 +38,15 @@
   "location check-in",
   "geofence clock-in",
   "QR code check-in",
-  "I am here"
+  "I am here",
+  "volunteer hours",
+  "volunteer hours log",
+  "service hours",
+  "community service hours",
+  "hours served",
+  "volunteer log",
+  "proof of hours",
+  "verification letter"
  ],
  "tags": [
   "hours",
@@ -106,6 +114,11 @@
    "if": "People work at customers or on sites, and are paid or billed per visit",
    "use": "check-in-at-the-place",
    "because": "One press at the place saves time and proof, on the phone they already have."
+  },
+  {
+   "if": "People give time without pay and need proof of it",
+   "use": "volunteer-hours-to-confirm",
+   "because": "Somebody who was there says yes, and the letter for school or work is ready."
   }
  ],
  "compare": {
@@ -208,6 +221,15 @@
     "Yes, with the place",
     "Not here, it feeds the approver",
     "Made for it"
+   ],
+   "volunteer-hours-to-confirm": [
+    "Volunteer and lead",
+    "Typed after the visit",
+    "One line per visit",
+    "The hours are missing",
+    "No, only lengths",
+    "A named person says yes",
+    "Good, one card each"
    ]
   }
  },
@@ -233,7 +255,8 @@
   "Approve all without saying what it leaves out.",
   "Locked weeks that give no name to ask.",
   "Joining two entries and counting the gap between them without asking.",
-  "Drawing the ring too small. Location is often off by more than 50 m, and people at the door are refused."
+  "Drawing the ring too small. Location is often off by more than 50 m, and people at the door are refused.",
+  "A letter with hours that nobody has confirmed. Count only the confirmed ones, and say how many are missing."
  ],
  "usedIn": [
   "projects-screen",
@@ -253,7 +276,9 @@
   "invoice-editors",
   "task-lists",
   "notification-preferences",
-  "location-sharing"
+  "location-sharing",
+  "group-bookings",
+  "printed-documents"
  ],
  "sources": [
   {
@@ -448,6 +473,14 @@
    "url": "https://web.archive.org/web/2012/http://www.designingsocialinterfaces.com/patterns/Check_In",
    "publisher": "Designing Social Interfaces",
    "howUsed": "The pattern in one sentence: record a visit to a place.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How to show proof of community service hours",
+   "url": "https://www.trackitforward.com/content/how-to-show-proof-of-community-service-hours-a-guide-for-schools-and-students",
+   "publisher": "Track it Forward",
+   "howUsed": "The student enters the hours and the address of the person in charge, who approves or denies them from a message; a letter from the organisation is the usual proof. Basis for volunteer-hours-to-confirm.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1698,6 +1731,116 @@
     "accounting",
     "hr",
     "logistics"
+   ]
+  },
+  {
+   "id": "volunteer-hours-to-confirm",
+   "name": "Volunteer hours, confirmed by the lead",
+   "usefulness": 33,
+   "idea": "Volunteers add hours afterwards and name who saw it. That person says yes, and the total becomes a letter.",
+   "bestFor": "Clubs, charities and schools, where people give time and need proof of it for school or work.",
+   "avoidWhen": "Hours lead to pay or an invoice: use a timesheet with approval.",
+   "tradeoffs": {
+    "gains": [
+     "No clock and no project codes",
+     "Confirmed by somebody who was there",
+     "The letter writes itself"
+    ],
+    "costs": [
+     "Hours come from memory",
+     "Waits for a lead who may forget",
+     "No start and end times"
+    ]
+   },
+   "seenIn": [
+    "Track it Forward"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Two views: the volunteer, and the lead",
+     "Headline and “Add hours”",
+     "Two figures: confirmed since July, waiting for a yes; beside them “Letter for school or work”",
+     "List, the newest first: day, what was done, hours, state (“Malik said yes, 14 Dec”, “Waiting for Malik”)",
+     "Hours that are not right stand on top, with the note of the lead and “Correct it”",
+     "Lead: the visits that name him, each with Yes and Not right",
+     "Letter: organisation, name, total, table of visits, name of the lead"
+    ],
+    "flow": [
+     "After a visit press Add hours: what, day, hours, who saw it",
+     "The named person gets a message and says yes, or sends it back with a note",
+     "The volunteer corrects the hours and sends them again",
+     "For a school or an employer open the letter, choose the period, print it or save it as PDF"
+    ],
+    "behaviour": [
+     "Accepts 2:30, 2.5, 2,5, 2h 30m and 90m",
+     "A day in the future is refused",
+     "Only the person who was named can say yes",
+     "Only confirmed hours are in the total and in the letter; the letter says on screen how many are missing",
+     "Sent back needs a note, so that nobody has to ask why",
+     "Confirmed hours can no longer be changed by the volunteer",
+     "Yes and Add can be undone for some seconds",
+     "After a week without an answer the lead is reminded once"
+    ],
+    "states": [
+     "Default: two waiting, one sent back",
+     "Add: the form open above the list",
+     "Lead: what to confirm",
+     "Letter: the page to print",
+     "All confirmed: one figure only",
+     "Empty: what to write down after the next visit"
+    ],
+    "keyboard": [
+     "Tab: through the form, Enter: send",
+     "Lead: Tab to Yes, Enter; the focus goes to the next Yes",
+     "Escape: close the letter"
+    ],
+    "phone": "Each visit is a card with the hours on the right; the lead’s two buttons stand under it. The form takes two columns.",
+    "a11y": [
+     "The state is words with a mark, not a colour",
+     "Each Yes button names the visit and the hours",
+     "Errors stand in the form and are read out"
+    ],
+    "copy": [
+     "“Who saw it?” instead of supervisor",
+     "“Malik said yes” instead of approved",
+     "The letter names no reason and no opinion, only days, work and hours"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Cards; the lead answers from a message with Yes or Not right"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "At the door: the lead signs for everybody who was there"
+    },
+    {
+     "formFactor": "eink",
+     "ref": "",
+     "how": "The printed letter"
+    }
+   ],
+   "alternatives": [
+    "time-tracking/confirm-planned-hours",
+    "time-tracking/only-the-odd-ones",
+    "approvals"
+   ],
+   "states": [
+    "default",
+    "add",
+    "lead",
+    "letter",
+    "all-confirmed",
+    "empty"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any"
    ]
   }
  ],

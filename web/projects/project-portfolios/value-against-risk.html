@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio bubble chart: value, risk and cost</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; } [tabindex="-1"]:focus-visible { outline: 0; }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; } .pg p, .ui-dialog p, .ui-popover p { margin: 0; text-wrap: pretty; } .pg ul, .pg ol, .ui-dialog ul { margin: 0; padding: 0; list-style: none; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); } .head > div:first-child { flex: 1 1 260px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; } .head p { color: var(--text-muted); }
+.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; } .is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; padding-top: 6px; } .ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+/* this option */
+.sum { display: grid; gap: 6px; } .sum .bar { position: relative; height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; } .sum .bar i { position: absolute; inset: 0 auto 0 0; background: var(--text-muted); } .sum .bar i.over { background: var(--bad); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; align-items: start; }
+.chart { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 6px 8px; margin: 0; } .ylab { position: relative; } .ylab span { position: absolute; right: 0; transform: translateY(50%); } .plot { position: relative; height: 440px; border-left: 1px solid var(--line-press); border-bottom: 1px solid var(--line-press); }
+.plot .g { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); } .plot .mid { position: absolute; border: 0 dashed var(--line-press); } .plot .mid.v { top: 0; bottom: 0; border-left-width: 1px; } .plot .mid.z { left: 0; right: 0; border-top-width: 1px; }
+.q { position: absolute; padding: 6px 8px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); color: var(--text-muted); } .q.r { right: 0; text-align: right; } .q.b { bottom: 0; }
+.dot { position: absolute; transform: translate(-50%, 50%); width: calc(var(--d) * 1px); height: calc(var(--d) * 1px); padding: 0; border: 1.5px solid var(--accent); border-radius: 50%; background: color-mix(in oklab, var(--accent) 24%, var(--surface)); color: var(--text); font: var(--fw-strong) var(--fs-14)/1 var(--font-ui); cursor: pointer; } .dot::after { content: ''; position: absolute; inset: 50%; width: 44px; height: 44px; margin: -22px; border-radius: 50%; }
+.dot:hover, .dot[aria-expanded="true"] { background: color-mix(in oklab, var(--accent) 42%, var(--surface)); } .dot.out { background: var(--surface); border: 1.5px dashed var(--line-field); color: var(--text-muted); }
+.nm { position: absolute; transform: translateY(50%); font-size: var(--fs-13); line-height: 16px; pointer-events: none; white-space: nowrap; } .nm.out { color: var(--text-muted); text-decoration: line-through; }
+.xlab { grid-column: 2; display: flex; justify-content: space-between; }
+.li { display: grid; grid-template-columns: 24px 24px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 44px; padding: 6px 0; border-bottom: 1px solid var(--line); cursor: pointer; } .li .n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: var(--fs-13); font-weight: var(--fw-strong); background: color-mix(in oklab, var(--accent) 24%, var(--surface)); } .li.out { color: var(--text-muted); } .li.out .n { background: var(--surface); outline: 1px dashed var(--line-field); }
+@media (min-width: 641px) { #pop { width: 320px; } } #pop h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; } #pop .ui-dl { margin: 12px 0; } #pop .then { margin: 0 0 12px; }
+.norate { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 0 0 52px; } .norate p { flex: 1 1 200px; }
+@media (max-width: 980px) { .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } } @media (max-width: 760px) { .plot { height: 340px; } .nm { display: none; } .norate { padding-left: 0; } .dot { width: max(26px, calc(var(--d) * .66px)); height: max(26px, calc(var(--d) * .66px)); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg">
+  <header class="head"><div><h1 id="t"></h1><p id="s"></p></div></header>
+  <div class="sum"><div class="bar" id="bar" aria-hidden="true"></div></div>
+  <div class="two">
+    <section aria-label="Projects by value and risk"><figure class="chart"><div class="ylab fine num" id="yl" aria-hidden="true"></div><div class="plot" id="plot"></div><div class="xlab fine" aria-hidden="true"><span>Safe</span><span>Risk</span><span>Risky</span></div></figure><div class="norate" id="norate" hidden></div><p class="fine" style="padding-top:12px">Up: what it brings in over three years, as its lead expects. Size of the circle: cost.</p></section>
+    <section><h2 class="h" id="lh">Which do we start in 2027?</h2><p class="fine" style="margin:2px 0 8px">Most back for each dollar first</p><ul id="list"></ul></section>
+  </div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-label="Project"></div>
+<script>
+{
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = ui.date, TODAY = D.iso(D.today()), at = (s) => D.fromIso(s);
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, gap = (a, b) => Math.round((at(b) - at(a)) / 864e5), plus = (s, n) => D.iso(D.addDays(at(s), n));
+const day = (s) => `${at(s).getDate()} ${D.MONTHS[at(s).getMonth()].slice(0, 3)}`, wday = (s) => `${D.DAYS[at(s).getDay()].slice(0, 3)} ${day(s)}`, long = (s) => `${D.DAYS[at(s).getDay()]} ${at(s).getDate()} ${D.MONTHS[at(s).getMonth()]}`;
+// draw again and keep the focus on the same control
+const put = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.dataset.k; el.innerHTML = html; if (k) $(`[data-k="${CSS.escape(k)}"]`, el)?.focus({ preventScroll: true }); };
+
+const HAVE = 180;
+/* v: brings in over three years, r: risk 1 to 10, c: cost; all money in thousands */
+const P = [
+  { id: 'don', n: 'Donation pages', c: 12, v: 46, r: 2, w: 'Western Suburbs Community Legal Centre', y: 'We have built three of these.' },
+  { id: 'lan', n: 'Shop in three languages', c: 18, v: 64, r: 4, w: 'Okafor and Daughters', y: 'The translations come from the client.' },
+  { id: 'rep', n: 'Report templates', c: 10, v: 34, r: 5, w: 'Pell and Rowe Architects', y: 'Nobody has agreed on the layout yet.' },
+  { id: 'boo', n: 'Booking for two clinics', c: 26, v: 88, r: 3, w: 'Northside Dental Group', y: 'It is the booking site again, for two more places.' },
+  { id: 'del', n: 'Delivery in the app', c: 34, v: 105, r: 4, w: 'Harbour Bakery', y: 'The app runs. Drivers are new to us.' },
+  { id: 'sto', n: 'Stock for ten more shops', c: 62, v: 130, r: 7, w: 'Harbour Bakery', y: 'The scanners were late twice this year.' },
+  { id: 'par', n: 'Parent app', c: 40, v: 52, r: 8, w: 'Bellbird Primary School', y: 'The school may not get the money, and we would start before it knows.' },
+  { id: 'arc', n: 'Photo archive', c: 14, v: 18, r: 3, w: 'Pell and Rowe Architects', y: 'Simple, but only the archive team would use it.' },
+  { id: 'for', n: 'Member forum', c: 24, v: 22, r: 7, w: 'Western Suburbs Community Legal Centre', y: 'Somebody has to read every post, and nobody is named.' }];
+P.sort((a, b) => b.v / b.c - a.v / a.c).forEach((p, i) => { p.i = i + 1; p.on = true; });
+const of = (id) => P.find((p) => p.id === id), k = (n) => `$${n.toLocaleString('en-AU')},000`, cost = () => P.reduce((s, p) => s + (p.on ? p.c : 0), 0);
+if (state === 'fits') { of('par').on = false; of('for').on = false; } if (state === 'not-rated') of('par').r = null;
+const TOP = 160, X = (r) => (r - .25) / 10 * 100, Y = (v) => v / TOP * 100, dia = (c) => 84 * Math.sqrt(c / 62);
+const says = (n) => n > HAVE ? `${k(n - HAVE)} too much` : n === HAVE ? 'nothing left' : `${k(HAVE - n)} left`;
+$('#yl').innerHTML = [0, 50, 100, 150].map((v) => `<span style="bottom:${Y(v)}%">${v ? `$${v}k` : '$0'}</span>`).join('');
+function pop(p) { const n = cost() + (p.on ? -p.c : p.c); $('#pop').innerHTML = `<h3>${p.n}</h3><p class="fine">${p.w}</p><dl class="ui-dl"><dt>Brings in</dt><dd class="ui-num">${k(p.v)}</dd><dt>Costs</dt><dd class="ui-num">${k(p.c)}</dd><dt>Risk</dt><dd class="ui-num">${p.r} of 10</dd></dl><p class="then">${p.y}</p><button class="ui-btn ui-btn--block" data-flip="${p.id}">${p.on ? 'Leave it out' : 'Take it in'}</button><p class="fine" style="margin-top:8px">Then: ${k(n)}, ${says(n)}</p>`; }
+function draw() {
+  const sum = cost(), on = P.filter((p) => p.on), v = on.reduce((s, p) => s + p.v, 0), over = sum > HAVE;
+  $('#t').textContent = !on.length ? 'No project chosen yet' : over ? `${on.length === P.length ? 'All ' : 'These '}${many(on.length, 'project')}${on.length > 1 ? ' together cost' : ' costs'} ${k(sum - HAVE)} too much` : `These ${many(on.length, 'project')} fit, ${sum === HAVE ? 'to the last dollar' : `with ${k(HAVE - sum)} left`}`;
+  $('#s').textContent = `They cost ${k(sum)}, and there is ${k(HAVE)} for 2027. They would bring in ${k(v)}.${over ? ' Leave one out to see what changes.' : ''}`;
+  const w = Math.max(sum, HAVE); $('#bar').innerHTML = `<i style="width:${Math.min(sum, HAVE) / w * 100}%"></i>${over ? `<i class="over" style="left:${HAVE / w * 100}%;width:${(sum - HAVE) / w * 100}%"></i>` : ''}`;
+  put($('#plot'), `${[50, 100, 150].map((v) => `<span class="g" style="bottom:${Y(v)}%"></span>`).join('')}<span class="mid v" style="left:${X(5.75)}%"></span><span class="mid z" style="bottom:${Y(70)}%"></span><span class="q">Start with these</span><span class="q r">Worth a careful plan</span><span class="q b">Small and easy</span><span class="q r b">Think twice</span>` +
+    P.filter((p) => p.r).sort((a, b) => b.c - a.c).map((p) => `<span class="nm${p.on ? '' : ' out'}" aria-hidden="true" style="left:calc(${X(p.r)}% + ${dia(p.c) / 2 + 6}px);bottom:${Y(p.v)}%">${p.n}</span><button class="dot${p.on ? '' : ' out'}" data-k="d${p.id}" data-id="${p.id}" data-ui-popover="pop" style="--d:${dia(p.c)};left:${X(p.r)}%;bottom:${Y(p.v)}%" aria-label="${p.i}, ${p.n}: brings in ${k(p.v)}, risk ${p.r} of 10, costs ${k(p.c)}${p.on ? '' : ', left out'}">${p.i}</button>`).join(''));
+  put($('#list'), P.map((p) => `<li><label class="li${p.on ? '' : ' out'}"><input class="ui-check" type="checkbox" data-k="c${p.id}" data-c="${p.id}"${p.on ? ' checked' : ''}><span class="n num">${p.i}</span><span>${p.n}</span><span class="ui-num">${k(p.c)}</span></label></li>`).join(''));
+  const no = P.filter((p) => !p.r); $('#norate').hidden = !no.length; if (no.length) put($('#norate'), no.map((p) => `<p><b>${p.n}</b> is not on the chart: nobody has rated its risk.</p><span class="ui-select"><select data-rate="${p.id}" aria-label="Risk of ${p.n}"><option value="">Rate the risk</option>${Array.from({ length: 10 }, (_, i) => `<option value="${i + 1}">${i + 1}${i ? i === 9 ? ', very risky' : '' : ', very safe'}</option>`).join('')}</select></span>`).join(''));
+}
+$('#plot').addEventListener('click', (e) => { const b = e.target.closest('.dot'); if (b) pop(of(b.dataset.id)); }, true);
+$('#pop').onclick = (e) => { const b = e.target.closest('[data-flip]'); if (!b) return; const p = of(b.dataset.flip); p.on = !p.on; ui.hide($('#pop')); draw(); $(`[data-k="d${p.id}"]`).focus({ preventScroll: true }); ui.say($('#t').textContent); };
+$('#list').onchange = (e) => { of(e.target.dataset.c).on = e.target.checked; draw(); ui.say($('#t').textContent); };
+$('#norate').onchange = (e) => { const p = of(e.target.dataset.rate); p.r = +e.target.value || null; draw(); $(`[data-k="d${p.id}"]`)?.focus({ preventScroll: true }); };
+draw(); if (state === 'project-open') addEventListener('load', () => setTimeout(() => $('[data-id="par"]').click(), 60));
+}
+</script>
+</body>
+</html>

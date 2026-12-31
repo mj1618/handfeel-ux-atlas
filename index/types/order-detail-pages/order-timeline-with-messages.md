@@ -3,7 +3,7 @@
 
 Parcels, payments, refunds and messages on one dated list, with a box to write.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Made to order goods, furniture, marketplaces, and business orders that run for weeks.
@@ -82,3 +82,4 @@ The items fold to one line with the total. The filter fills the width. The box s
 - [Activity timeline with notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
 - [Status-first order page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages/status-first-order.md): The arrival day is the page title, with the steps under it. Items and sums come below.
+- Alternative to [Car order tracker, up to the handover](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages/from-order-to-handover.md): Weeks from order to keys: the stage, what you still have to do, news, then booking the handover.

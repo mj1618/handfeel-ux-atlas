@@ -3,8 +3,8 @@
 
 Let a business say when it is open and when people can book.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: working-hours/bookable-services, working-hours/slots-by-visit-type.
-9 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: availability settings, business hours, working hours, store hours, weekly schedule, special hours, holiday closures, date overrides, booking rules, buffer time, minimum notice, staff shifts, rota, availability troubleshooter, services list, service menu setup, event types, appointment types, booking types, service duration and price, clinic session template, clinic template, scheduling template, slot release, slots by appointment type, overbooking rule, protected slots, same-day slots.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: working-hours/bookable-services, working-hours/slots-by-visit-type, working-hours/lesson-times-by-kind-of-day.
+10 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: availability settings, business hours, working hours, store hours, weekly schedule, special hours, holiday closures, date overrides, booking rules, buffer time, minimum notice, staff shifts, rota, availability troubleshooter, services list, service menu setup, event types, appointment types, booking types, service duration and price, clinic session template, clinic template, scheduling template, slot release, slots by appointment type, overbooking rule, protected slots, same-day slots, bell schedule, bell times, period times, lesson times, school day timetable, day types, class periods.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people ask why nobody can book a certain time: **Availability troubleshooter** (`why-not-this-time`). It names every rule that closes the time, and changes it on the spot.
 - If hours are already written on a website or a door: **Type or paste hours** (`typed-hours`). Paste one text instead of filling in twenty fields. Keep the form as a second way.
 - If parts of the day are kept for certain visits: **Session template with slots by visit type** (`slots-by-visit-type`). Urgent and first visits keep their place, and it opens by itself.
+- If a whole school or course follows the same bells, and some days are shorter: **Lesson times by kind of day** (`lesson-times-by-kind-of-day`). You set each kind of day once and give it to dates. Later bells move along.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Availability troubleshooter | One time and its reasons | Not for this | Yes | One person at a time | Good | High: a reason per rule |
 | Session template with slots by visit type | Parts of one half day | Not for this | In steps of 5 minutes | One person at a time | Good: day, then settings | High: types, opening, extra people |
 | Type or paste hours | One text | Six to ten characters | Yes | One schedule at a time | Good for pasting | Medium: reading the text |
+| Lesson times by kind of day | Kinds of day and a calendar | One kind for all | In steps of 5 minutes | One plan for the school | Good: bells, then calendar | Medium: moving bells, single dates |
 
 ## Options
 
@@ -80,6 +82,11 @@ Say what each part of a half day is for: which visit, from when it opens, and ho
 Write the hours in one text, as on a door sign, and check the week it makes. Best for: First set-up, when the hours already stand on a website, a map or a sign. Avoid when: People change one day now and then. A form is safer for that. In the test: Fast when you know what to write. The week beside the text shows how it was understood.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/typed-hours.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/previews/typed-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/previews/typed-hours-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/typed-hours.html)
 
+### 10. Lesson times by kind of day (`lesson-times-by-kind-of-day`)
+
+Set the bells once for a normal, short or exam day, then give each date in the calendar one kind. Best for: Schools, courses and camps where everybody follows the same bells. Avoid when: Each person has their own hours. Use weekly hours or shifts.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/lesson-times-by-kind-of-day.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/previews/lesson-times-by-kind-of-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/previews/lesson-times-by-kind-of-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/lesson-times-by-kind-of-day.html)
+
 ## Pitfalls
 
 - Moving or cancelling visits without a word when hours get shorter. Name them, and say that they stay booked.
@@ -93,6 +100,7 @@ Write the hours in one text, as on a door sign, and check the week it makes. Bes
 - A drag grid as the only way. Keys and typed times have to do the same.
 - Opening hours that do not reach the booking page, the website footer or the reminder emails.
 - A longer service that also stretches the visits already booked, so that they run into each other. Keep them as they were booked, and say so.
+- Making one lesson longer without moving the ones after it, or without saying that school now ends after the bus.
 
 ## Test results
 

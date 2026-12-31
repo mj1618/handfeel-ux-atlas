@@ -4,7 +4,7 @@
 Set up a delivery that comes again and again, and change single weeks.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: subscription box, box club, meal kit chooser, meal kit week choice, wine club, coffee subscription, gift subscription, give a subscription, standing order, standing order for wholesale, recurring wholesale order, repeat order, recurring delivery, skip a week, vacation hold, holiday pause, subscription plan setup, selling plan, subscribe and save settings, subscription rules, frequency and discount setup, subscription app settings.
+9 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: subscription box, box club, meal kit chooser, meal kit week choice, wine club, coffee subscription, gift subscription, give a subscription, standing order, standing order for wholesale, recurring wholesale order, repeat order, recurring delivery, skip a week, vacation hold, holiday pause, subscription plan setup, selling plan, subscribe and save settings, subscription rules, frequency and discount setup, subscription app settings, box scheme, CSA share planner, veg box planner, box packing plan, box scheme builder, harvest allocation, share a harvest across boxes.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If single days often differ from the usual order: **Change one delivery only** (`change-one-delivery`). The date comes first, and the button says whether it is once or always.
 - If customers close or travel for days or weeks: **Pause for holidays** (`holiday-pause`). Two dates stop every delivery between them, and the usual order stays untouched.
 - If you are building the side where staff decide what can repeat: **Subscription plan setup (for shop staff)** (`rule-for-staff`). Products, rhythms and discounts stand in one rule, with the product page beside it.
+- If a grower fills the boxes from what is ripe this week: **Weekly box planner: share out the harvest** (`share-out-the-harvest`). What is short, left over or worth too little shows while the amounts are typed.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Pause for holidays | Anybody with a standing order | From when to when? | A few times a year | Deliveries go on | Low |
 | Taste quiz | New customers who are unsure | What do you like? | Once | Nothing is ordered | Medium: rules for matching |
 | Gift subscription | Somebody who gives it | How many boxes, for whom? | Once per gift | It ends by itself | Medium: codes, card, dates |
+| Weekly box planner: share out the harvest | The grower or packer | What goes in each size? | Every week | Last week’s amounts stay | High: units, swaps, values |
 
 ## Options
 
@@ -73,6 +75,11 @@ Four easy questions with pictures, then a box made for you with a reason for eac
 Choose how many boxes, write the card, pay once. The other person does the rest. Best for: Shops whose boxes are often given: coffee, wine, flowers, books, bread. Avoid when: Nobody can use it without a size, a taste or an address you must know now.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/gift-subscription.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/repeat-deliveries/previews/gift-subscription.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/repeat-deliveries/previews/gift-subscription-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/repeat-deliveries/gift-subscription.html)
 
+### 9. Weekly box planner: share out the harvest (`share-out-the-harvest`)
+
+Crops down, box sizes across. Each amount you type is taken off the harvest at once. Best for: Farms, box schemes and buying groups that decide each week what goes into every box size. Avoid when: The content is fixed for months, or customers choose every item themselves.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/share-out-the-harvest.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/repeat-deliveries/previews/share-out-the-harvest.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/repeat-deliveries/previews/share-out-the-harvest-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/repeat-deliveries/share-out-the-harvest.html)
+
 ## Pitfalls
 
 - A page that hides that it repeats. The button says “a week”, and the line below says when the first payment is.
@@ -84,9 +91,10 @@ Choose how many boxes, write the card, pay once. The other person does the rest.
 - Quiz questions that change nothing. Every answer must show up as a reason in the result.
 - Public holidays that arrive as a surprise. Mark closed days in the list weeks before.
 - A pause without the date of the next delivery.
+- A crop shared out twice as often as it was picked. Take every amount off the harvest at once, and say how much is short.
 
 ## Often used with it
 
-[Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Subscribe, sample, offer, bid, name a price and ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Order entry by staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Farm, brewery and winery websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-and-winery-websites.md), [Garden centre and pet shop websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/garden-and-pet-shops.md)
+[Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Subscribe, sample, offer, bid, name a price and ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Order entry by staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Farm and field records](https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-records.md), [Trade-in and rental](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md), [Farm, brewery and winery websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-and-winery-websites.md), [Garden centre and pet shop websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/garden-and-pet-shops.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=repeat-deliveries. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries.json

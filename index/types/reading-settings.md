@@ -4,7 +4,7 @@
 Make text and colours easier to read, keep it that way, and fix what stops people.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: reading comfort settings, text size control, font size buttons, Aa menu, reader settings, reading mode settings, line spacing, accessibility report, accessibility issue report, WCAG check, accessibility audit, a11y issues, accessibility toolbar, accessibility widget, accessibility menu, accessibility options panel, accessibility settings panel, accessibility profiles, reduce motion switch, calm mode, colour-blind mode, color blind mode, colour filters, high contrast, colour vision settings, screen magnifier, magnifying glass, zoom lens, loupe, zoom in on a page, picture-in-picture zoom.
+10 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: reading comfort settings, text size control, font size buttons, Aa menu, reader settings, reading mode settings, line spacing, accessibility report, accessibility issue report, WCAG check, accessibility audit, a11y issues, accessibility toolbar, accessibility widget, accessibility menu, accessibility options panel, accessibility settings panel, accessibility profiles, reduce motion switch, calm mode, colour-blind mode, color blind mode, colour filters, high contrast, colour vision settings, screen magnifier, magnifying glass, zoom lens, loupe, zoom in on a page, picture-in-picture zoom, line reader, reading ruler, reading guide, reading mask, screen mask, coloured overlay, colored overlay, line focus, tinted overlay.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If visitors have very different needs, and do not know which setting would help: **Accessibility toolbar with profiles** (`start-from-your-need`). They tick what is hard for them, and several settings change together.
 - If colours carry meaning: charts, labels, maps, calendars: **Colour-blind mode with samples** (`colours-i-can-tell-apart`). People choose the sample they can read, and their own charts change, with patterns if they like.
 - If people need to see one detail much larger: small print, a label, a chart, a scan: **Screen magnifier (lens, strip or whole page)** (`magnifier-over-the-page`). The part under the pointer gets larger, pictures too, and the page keeps its layout.
+- If people lose their line, jump back or get distracted by the text around it: **Reading mask and line guide** (`one-line-at-a-time`). A line, a window or a tint marks where they are, and moves with the mouse, a finger or the arrow keys.
 
 ## Compare
 
@@ -31,6 +32,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Accessibility issues marked on the page | Whoever fixes one page | The page itself | None, first is open | Explained in plain words | Good, picture stays on top | High with the checker |
 | Colour-blind mode with samples | People who mix up colours | Colours, patterns and lines | One | None: you look | Good, samples in pairs | Medium: colours in one place |
 | “Which is easier to read?” test | People who find reading hard | Five settings, step by step | Seven | None | Good, samples stacked | Medium |
+| Reading mask and line guide | People who lose their line | Nothing: it lies on top | One, then move | None | Good, two buttons below | Medium: find each line |
 | Screen magnifier (lens, strip or whole page) | People with weak sight, small print | Nothing: it lies on top | One, then move | None | Good, with a handle | Medium: a live copy |
 
 ## Options
@@ -75,7 +77,12 @@ Choose the sample in which you can tell the colours apart. Charts and labels cha
 New idea, not seen in a product yet. Two versions of the same text, six times. Choose the easier one and get your settings. Best for: People with weak sight or dyslexia, older readers, schools, and first use of a reading app. Avoid when: People only want larger text right now.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/which-is-easier-to-read.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/reading-settings/previews/which-is-easier-to-read.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/reading-settings/previews/which-is-easier-to-read-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/reading-settings/which-is-easier-to-read.html)
 
-### 9. Screen magnifier (lens, strip or whole page) (`magnifier-over-the-page`)
+### 9. Reading mask and line guide (`one-line-at-a-time`)
+
+A line under the text, a window with dark around it, or a tint keeps your eye on its line. Best for: Long texts, exams, school and forms, and readers with dyslexia, attention problems or tired eyes. Avoid when: The page is tables, cards or pictures: there are no lines to follow. Small print needs a magnifier.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/one-line-at-a-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/reading-settings/previews/one-line-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/reading-settings/previews/one-line-at-a-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/reading-settings/one-line-at-a-time.html)
+
+### 10. Screen magnifier (lens, strip or whole page) (`magnifier-over-the-page`)
 
 A lens follows the pointer and enlarges what is under it, pictures too. The page stays as it is. Best for: Scans, labels, maps, plans, old documents and dense tables, and readers with weak sight. Avoid when: The text itself is too small. Then make it larger for everybody, and keep the browser’s zoom working.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/magnifier-over-the-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/reading-settings/previews/magnifier-over-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/reading-settings/previews/magnifier-over-the-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/reading-settings/magnifier-over-the-page.html)
@@ -95,6 +102,8 @@ A lens follows the pointer and enlarges what is under it, pictures too. The page
 - An accessibility panel in place of an accessible page. It does not mend missing names, order or keyboard access. Mend the page first.
 - Telling things apart by colour alone. A word, a shape or a pattern has to say the same.
 - A lens under the finger, so that the hand covers what it enlarges. Give it a handle below.
+- A line guide that stands between two lines. Lock it to the real lines of the text.
+- A guide that runs away with every move of the mouse. Let one press hold it.
 
 ## Often used with it
 

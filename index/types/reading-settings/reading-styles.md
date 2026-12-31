@@ -3,7 +3,7 @@
 
 Cards that each show their own look. One press sets size, spacing, letters and colour.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Readers who want it better without learning what line spacing is.
@@ -74,3 +74,4 @@ Cards in one row above the text that scrolls sideways, the next one half in view
 - [“Which is easier to read?” test](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/which-is-easier-to-read.md): Two versions of the same text, six times. Choose the easier one and get your settings.
 - [Light and dark mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md): Let someone read the product in light or dark, whichever suits them.
 - Alternative to [Accessibility toolbar with profiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/start-from-your-need.md): Tick what is hard for you, such as motion or small text, and several settings change together.
+- Alternative to [Reading mask and line guide](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/one-line-at-a-time.md): A line under the text, a window with dark around it, or a tint keeps your eye on its line.

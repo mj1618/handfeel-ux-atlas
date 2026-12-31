@@ -3,7 +3,7 @@
 
 Find the company in the register, check what it says, and add who owns 25% or more.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, payment and business accounts, wholesale: registered companies only.
@@ -83,4 +83,5 @@ The steps are a row at the top, with words only for the current one. Name, share
 - [Business verification checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/business-verification-checklist.md): What is due now and by when, what can wait, and what you can already do.
 - [Stepper wizard](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
 - [ID, tax, PIN, expiry date and number plate fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields.md): Take a number from a paper or from memory without mistakes, and keep it private.
+- Alternative to [Business or private seller](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/business-or-private-seller.md) in Seller pages in a marketplace: Says if a firm or a private person sells it, who they are, and whether you can send it back.
 - Alternative to [Seller registration in steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-onboarding/seller-registration-steps.md) in Becoming a seller: Five short steps, from business to papers, then a date for the answer.

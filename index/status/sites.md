@@ -516,19 +516,19 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Recording studio website `music-studio-website` | page | 19 | reviewed | `local-business-pages` | 2 of 2 | Rooms, gear, people, free hours |
 | Accessibility conformance report `accessibility-conformance-report` | page | 18 | built | `policy-pages` | 1 of 3 | For buyers: how far a product meets each accessibility rule, with remarks |
 | List of official apps or accounts `app-catalogue-page` | page | 18 | built | `council-websites` | 1 of 2 | Which apps and social accounts really belong to a body |
-| App clip card `app-clip-card` | component | 18 | mapped |  | 0 of 3 | Small part of an app opened from a code |
+| App clip card `app-clip-card` | component | 18 | built | `app-listings` | 1 of 4 | Small part of an app opened from a code |
 | Couple and love story section `couple-section` | section | 18 | built | `wedding-websites` | 3 of 3 | The two people of a wedding and how they met |
-| Crypto project website `crypto-website` | page | 18 | mapped |  | 0 of 2 | What it is, supply, plan, papers |
+| Crypto project website `crypto-website` | page | 18 | built | `solution-pages` | 1 of 2 | What it is, supply, plan, papers |
 | Food safety grade `food-safety-grade` | element | 18 | built | `official-ratings` | 1 of 3 | Inspection score of a kitchen, with date |
-| Live giving day page `giving-day-page` | page | 18 | mapped |  | 0 of 2 | One day of giving with totals, matches and clock |
+| Live giving day page `giving-day-page` | page | 18 | built | `fundraising-pages` | 1 of 2 | One day of giving with totals, matches and clock |
 | Guestbook `guestbook` | page | 18 | built | `wedding-websites` | 2 of 2 | Visitors leave a short message on a site |
 | Moving type hero `kinetic-type-hero` (for show) | section | 18 | mapped |  | 0 of 3 | A huge headline that moves with time or scroll |
-| Late admission places list `late-admission-places` | page | 18 | mapped |  | 0 of 3 | Courses that still have places after results, and how to claim one now |
+| Late admission places list `late-admission-places` | page | 18 | built | `school-pages` | 1 of 3 | Courses that still have places after results, and how to claim one now |
 | Missing person page `missing-person-page` | page | 18 | built | `emergency-and-public-works-pages` | 1 of 2 | Photo, last place, features and whom to call |
-| Residents and owners association website `residents-association-website` | page | 18 | mapped |  | 0 of 2 | Notices, papers, dues, repairs of a building |
-| Sound switch for a site `sound-switch` | component | 18 | mapped |  | 0 of 2 | Turns a site's sound on or off |
+| Residents and owners association website `residents-association-website` | page | 18 | built | `school-and-club-websites` | 1 of 2 | Notices, papers, dues, repairs of a building |
+| Sound switch for a site `sound-switch` | component | 18 | built | `sound-and-voice-settings` | 1 of 3 | Turns a site's sound on or off |
 | Embassy website `embassy-website` | page | 17 | built | `council-websites` | 1 of 2 | Visas, passports, help abroad, dates |
-| Lounge finder and access check `lounge-finder` | page | 17 | mapped |  | 0 of 3 | Which lounges are at an airport, when they open and if I may enter |
+| Lounge finder and access check `lounge-finder` | page | 17 | built | `airline-train-and-bus-websites` | 1 of 3 | Which lounges are at an airport, when they open and if I may enter |
 | Fact-check website `political-news-factcheck` | page | 17 | built | `article-pages` | 1 of 2 | Claims, verdicts and sources |
 | Which rides can we go on `ride-height-check` | component | 17 | built | `leisure-and-attraction-websites` | 1 of 2 | Child's height and age show rides allowed alone, with an adult or not yet |
 | Consent or pay choice `consent-or-pay` | component | 16 | mapped |  | 0 of 3 | Read on with tracking adverts or pay to go without them |

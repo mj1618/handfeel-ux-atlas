@@ -3,7 +3,7 @@
 
 Shows the day the money runs out and lists the ways to cover it, free ones first.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/business-funding.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/business-funding.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. Funding pages start from the lender’s offer, and forecasts only show the dip. This starts from the dip, puts asking a customer or a supplier beside borrowing, and draws each one into the forecast. Closest: bank guides that list the ways as advice. It fails when the forecast is wrong or bills are missing.
@@ -76,3 +76,4 @@ Title, line, then the ways with the cost at the right. Total and button stay at 
 - [Get one invoice paid now](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-funding/get-one-invoice-paid-now.md): On the invoice: wait for the full sum, or get a little less today.
 - [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
 - [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md): See what leaves the account next, stop or move it, and choose who gets paid.
+- Alternative to [Draw on a line of credit](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-funding/draw-from-a-credit-line.md): A limit stays open. Take any part of it, see what a day costs, pay back, and draw again.

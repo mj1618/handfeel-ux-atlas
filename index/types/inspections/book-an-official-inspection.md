@@ -3,7 +3,7 @@
 
 Start from the permit, see which check comes next and what must be ready, pick a day, read the result there.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Builders and owners who wait for a council, a fire service or a grid company, and the portals of these.
@@ -82,3 +82,4 @@ The inspections stand on top as a list, the form below. Pressing one scrolls to 
 - [Inspection schedule with done, due and missed](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/inspection-schedule.md): Places down, weeks across: each mark says done, due or missed, and opens to act on it.
 - [Corrective action from a failed check](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/corrective-action.md): Beside the failed check: who repairs it and by when; it closes only after a photo and your yes.
 - [Permit application](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers/permit-application.md) in Documents made from answers: Kind, place, plans, fee: four steps with the price and the decision date beside them.
+- Alternative to [Hold point: work stops until signed](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/work-stops-until-signed.md): The next step stays locked until a named person has looked and signed on the spot.

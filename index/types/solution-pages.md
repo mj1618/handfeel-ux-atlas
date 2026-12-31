@@ -4,7 +4,7 @@
 Tell one kind of customer what the offer does for them and lead them to the next step.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: industry page, use case page, solutions page, by role, enterprise page, developer landing page, API product page, city page, local SEO page, service area page, AI product website, AI startup website.
+8 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: industry page, use case page, solutions page, by role, enterprise page, developer landing page, API product page, city page, local SEO page, service area page, AI product website, AI startup website, crypto website, cryptocurrency website, crypto project website, token website, blockchain website, tokenomics page, coin website.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If developers decide, or have to build something before it is worth buying: **Developer landing page** (`developers-landing-page`). They want to install, copy and try. A request that works says more than a promise.
 - If you go to people’s homes, or have branches, in several towns: **Service in one town page** (`local-landing-page`). Somebody searching “blocked drain Geelong” wants a price, a time and proof from there.
 - If the product is an AI that people have to see to believe: **AI product website** (`ai-product-website`). A try without an account, real examples and honest limits answer the first doubt.
+- If you run a coin or token, and people check it before they trust it: **Crypto project website** (`coin-or-token-website`). Supply, releases, broken promises and audits stand open on one page.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Enterprise page | Purchasing, IT and lawyers | Look for your question | Certificates, contract, uptime | Talk to a named person | High, with dates |
 | Service in one town page | People in one town | Check that you come | Jobs and reviews from there | Book or call | Needs new jobs monthly |
 | Solutions index by trade and problem | Everybody, before they choose | Pick trade and problem | One figure per page | Open the right page | Low, a list |
+| Crypto project website | People who check a coin | Read figures, then the paper | Releases, audits, kept promises | Read the paper | Price live, releases by rule |
 
 ## Options
 
@@ -66,6 +68,11 @@ One service in one town: price, next free time, jobs done there and who comes. B
 Pick your trade and what you want to fix; the page that fits both appears beside it. Best for: Six or more solution pages, or many trades that share the same problems. Avoid when: You have three pages: link them from the menu.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages/solutions-index.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/solution-pages/previews/solutions-index.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/solution-pages/previews/solutions-index-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/solution-pages/solutions-index.html)
 
+### 8. Crypto project website (`coin-or-token-website`)
+
+What the coin is for, live price and supply, who holds it, the plan with what was kept, paper and audits. Best for: Coins and tokens with a real use, before and after their start. Avoid when: The coin has no use yet but hope. No page can repair that.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages/coin-or-token-website.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/solution-pages/previews/coin-or-token-website.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/solution-pages/previews/coin-or-token-website-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/solution-pages/coin-or-token-website.html)
+
 ## Pitfalls
 
 - The same page fourteen times with another trade in the headline. Readers and search engines both notice.
@@ -79,9 +86,10 @@ Pick your trade and what you want to fix; the page that fits both appears beside
 - AI examples that were picked and polished. Show them unchanged and say so.
 - No word about what the AI gets wrong, who sees the data and what it costs after the trial.
 - A “by industry” menu with 30 entries and no search.
+- A coin page that promises a rising price and hides when the team may sell. Show every release before it happens.
 
 ## Often used with it
 
-[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Pricing page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/pricing-page-designs.md), [Hero sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Feature sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md), [Services sections and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md), [Template gallery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md)
+[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Pricing page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/pricing-page-designs.md), [Hero sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Feature sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md), [Services sections and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md), [Template gallery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md), [Live charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts.md), [Investor and annual report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=solution-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages.json

@@ -3,7 +3,7 @@
 
 What is due now and by when, what can wait, and what you can already do.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketplaces and payment services where sellers start first and prove it step by step.
@@ -84,4 +84,5 @@ The box is one column. The date goes under the name of the row. The camera opens
 - [Required steps, then optional ones](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/musts-then-extras.md) in Setup checklists: Three required steps, then “You can start now”, with the optional ones kept quiet below.
 - [Document checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/document-checklist.md) in File uploads: A list of the documents you need, each with its own upload button and status.
 - [ID rejected, try again](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/id-rejected-retry.md) in Identity verification (ID and selfie): Shows on your own photo what was wrong, what to change, and another way.
+- Alternative to [Business or private seller](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/business-or-private-seller.md) in Seller pages in a marketplace: Says if a firm or a private person sells it, who they are, and whether you can send it back.
 - Alternative to [Seller setup checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-onboarding/seller-setup-checklist.md) in Becoming a seller: Three tasks before you can sell, two before you get paid, in any order.

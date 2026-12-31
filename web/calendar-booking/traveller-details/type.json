@@ -3,7 +3,7 @@
   "name": "Traveller details and places",
   "section": "calendar-booking",
   "job": "Name places and people the way a carrier needs them, without mistakes that cost money.",
-  "summary": "Airport fields, passenger forms, passport scan, saved travellers, help, babies, animals, and ticket checkouts.",
+  "summary": "Airports, passenger forms, passport scan, saved people, help, babies, children alone, animals, arrival card, tickets.",
   "usefulness": 46,
   "aka": [
     "airport picker",
@@ -43,7 +43,19 @@
     "travel with a baby",
     "add an infant to a booking",
     "baby cot request",
-    "flying with a baby"
+    "flying with a baby",
+    "unaccompanied minor",
+    "unaccompanied minor form",
+    "child flying alone",
+    "solo child travel",
+    "minor travelling alone",
+    "handover form",
+    "arrival card",
+    "landing card",
+    "traveller declaration",
+    "border declaration",
+    "customs declaration for travellers",
+    "entry form"
   ],
   "tags": [
     "travel",
@@ -56,7 +68,10 @@
     "assistance",
     "pets",
     "baby",
-    "infant"
+    "infant",
+    "children",
+    "border",
+    "customs"
   ],
   "decide": [
     {
@@ -123,6 +138,16 @@
       "if": "Somebody travels with a baby under 2",
       "use": "travel-with-a-baby",
       "because": "The age on the day of each flight decides between lap and seat, and the cot is shown as a request."
+    },
+    {
+      "if": "A child flies without an adult",
+      "use": "child-travelling-alone",
+      "because": "The age decides at once, and nobody can book before it is clear who brings and who collects."
+    },
+    {
+      "if": "People need an entry form for the country they fly to",
+      "use": "arrival-card-for-the-border",
+      "because": "The booking fills in most of it. What is left is where they stay and what is in the bags."
     }
   ],
   "smallVariations": [
@@ -137,7 +162,10 @@
     "Seats named by letter or number",
     "Two babies: one row for each, each with its own adult",
     "A child meal in place of baby food",
-    "A row for a pram in the hire car or hotel"
+    "A row for a pram in the hire car or hotel",
+    "Children from 12 to 16: a choice, not a must",
+    "A second person who may collect",
+    "One arrival card for the family, or one for each person"
   ],
   "pitfalls": [
     "A place that was typed but not chosen, and is taken for something else. Choose the only match, or ask.",
@@ -154,7 +182,9 @@
     "Fees that appear on the last page.",
     "One field “Special needs” at the end. Nobody knows what to write, and nobody confirms it.",
     "Asking “Is it a baby?” instead of the birth date. Who is 1 on the way out can be 2 on the way back.",
-    "A cot shown as booked while it is only asked for."
+    "A cot shown as booked while it is only asked for.",
+    "Letting somebody pay for a child alone before it is known who collects, with a phone number.",
+    "An arrival card that is only found at the airport. Say when it opens, and send a reminder then."
   ],
   "usedIn": [
     "travel-search-forms",
@@ -354,6 +384,30 @@
       "howUsed": "Which of pram, car seat and cot goes on board or in the hold",
       "accessed": "2026-12-31",
       "verified": true
+    },
+    {
+      "title": "Children travelling alone",
+      "url": "https://www.airnewzealand.com/en-nz/travel-info/children-travelling/travelling-alone",
+      "publisher": "Air New Zealand",
+      "howUsed": "Age groups for flying alone, who brings and who collects with an ID, a fee for each direction and which flights are possible. Basis for child-travelling-alone; the prices in the demo are invented.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "New Zealand Traveller Declaration",
+      "url": "https://www.travellerdeclaration.govt.nz/",
+      "publisher": "New Zealand Government",
+      "howUsed": "Free, one for each traveller, from 24 hours before the trip, with passport, contact and what people bring. Basis for arrival-card-for-the-border.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "SG Arrival Card",
+      "url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/sg-arrival-card",
+      "publisher": "Immigration and Checkpoints Authority, Singapore",
+      "howUsed": "A card sent shortly before arrival, alone or as a group, that can be changed afterwards. Basis for one card for the family and for changing an answer.",
+      "accessed": "2026-12-31",
+      "verified": true
     }
   ],
   "compare": {
@@ -455,6 +509,20 @@
         "Lap or seat, flight by flight",
         "Yes",
         "Second birthday during the trip"
+      ],
+      "child-travelling-alone": [
+        "Birth date, two adults, flights",
+        "About 6",
+        "Clear handover of a child",
+        "Yes, long",
+        "Nobody there to collect"
+      ],
+      "arrival-card-for-the-border": [
+        "Stay, and what is in bags",
+        "2, then yes or no",
+        "One card for the family",
+        "Best there",
+        "Sent too early or forgotten"
       ]
     }
   },
@@ -1913,6 +1981,227 @@
       "apps": [
         "booking",
         "logistics"
+      ]
+    },
+    {
+      "id": "child-travelling-alone",
+      "name": "Child travelling alone",
+      "usefulness": 30,
+      "origin": "sourced",
+      "idea": "Age decides if a child may fly alone; then who brings, who collects, the fee and a paper to sign.",
+      "bestFor": "Airlines, trains and coaches that look after children between two adults.",
+      "avoidWhen": "An adult or an older brother or sister sits beside the child.",
+      "tradeoffs": {
+        "gains": [
+          "Says at once if the child may go, and why",
+          "Who may collect is written down with a phone number",
+          "Both adults see each handover on the day"
+        ],
+        "costs": [
+          "Many details about other people",
+          "Needs staff at both ends",
+          "Fewer flights to choose from"
+        ]
+      },
+      "seenIn": [
+        "Air New Zealand"
+      ],
+      "spec": {
+        "anatomy": [
+          "Name and birth date of the child, with the answer beside it",
+          "Flights, the ones that are not possible in grey with the reason",
+          "Who brings, who collects, and a second person who may collect",
+          "The way back, with the same two people the other way round",
+          "Price: child fare and fee for each direction",
+          "Paper with everything and four places to sign",
+          "Day of travel: each handover with time and name"
+        ],
+        "flow": [
+          "Give the birth date. The page says must, may choose, too young or no need.",
+          "Choose a flight that can take a child alone.",
+          "Name who brings and who collects.",
+          "Pay, then print and sign the paper.",
+          "On the day, follow the handovers and change who collects if needed."
+        ],
+        "behaviour": [
+          "The age counts on the day of the flight, not today.",
+          "Between the two age limits the family chooses; the fee goes when they say no.",
+          "The way back copies both people the other way round, until it is unticked.",
+          "Booking stops at the first missing person and says who is missing.",
+          "Changing who collects tells the first person too, and can be undone.",
+          "Payment, texts and printing are only shown; nothing is sent."
+        ],
+        "states": [
+          "Default: Mia, 7, with both adults named",
+          "Start: nothing filled in",
+          "Too young: no flights, and what to do instead",
+          "You choose: 13 years, service on or off",
+          "Nobody to collect: the missing person is marked",
+          "Paper: to print, with four signatures",
+          "In the air: handed over, on board",
+          "Collected: everything done"
+        ],
+        "keyboard": [
+          "Tab goes through the form in order",
+          "Enter on the button goes to the first missing field",
+          "Escape closes the sheet for another collector and returns to its button"
+        ],
+        "phone": "One column. The price stands above the button, and the paper keeps its order so it can be shown on the screen.",
+        "a11y": [
+          "The answer to the age is read out when it changes",
+          "Flights that are not possible say why in words",
+          "Handover steps say done, now or to come in words"
+        ],
+        "copy": [
+          "\"7 years old on the day: may fly alone, with our help\"",
+          "\"Whoever collects brings an ID\"",
+          "\"Somebody else collects\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "counter",
+          "ref": "",
+          "how": "Staff fill in the same questions and print the paper"
+        },
+        {
+          "formFactor": "phone call",
+          "ref": "",
+          "how": "An agent asks age first, then the two names"
+        },
+        {
+          "formFactor": "wristband or lanyard",
+          "ref": "",
+          "how": "The paper goes with the child, with both phone numbers"
+        }
+      ],
+      "alternatives": [
+        "travel-with-a-baby",
+        "passenger-details-form",
+        "say-what-help-you-need"
+      ],
+      "states": [
+        "default",
+        "start",
+        "too-young",
+        "you-choose",
+        "nobody-to-collect",
+        "paper",
+        "in-the-air",
+        "collected"
+      ],
+      "height": 1420,
+      "width": "full",
+      "apps": [
+        "booking"
+      ]
+    },
+    {
+      "id": "arrival-card-for-the-border",
+      "name": "Arrival card for the border",
+      "usefulness": 29,
+      "origin": "sourced",
+      "idea": "One card for all in the booking: where you stay, yes or no to what you bring, then a code to show.",
+      "bestFor": "Airlines, ferries, travel apps and border offices, in the last days before a trip.",
+      "avoidWhen": "The country asks for a visa or for papers that somebody has to check first.",
+      "tradeoffs": {
+        "gains": [
+          "Names, passports and flight are already there",
+          "Each yes asks only what it is and whose bag",
+          "Says where to go after the bags"
+        ],
+        "costs": [
+          "Rules differ by country and change",
+          "A wrong no can cost the traveller money"
+        ]
+      },
+      "seenIn": [
+        "New Zealand Traveller Declaration",
+        "SG Arrival Card"
+      ],
+      "spec": {
+        "anatomy": [
+          "Travellers from the booking",
+          "Address of the first night, phone, reason",
+          "Six yes or no questions with examples",
+          "For each yes: what it is and whose bag",
+          "One line to say that it is true",
+          "Code for all, with who has something to show",
+          "Which way to go after the bags"
+        ],
+        "flow": [
+          "Before the card opens, set a reminder and see what to have ready.",
+          "Check the travellers and give the first address.",
+          "Answer yes or no to each question.",
+          "Say that it is true and send.",
+          "Show the code, or change an answer until the border."
+        ],
+        "behaviour": [
+          "No answer is chosen beforehand; an empty question is not a no.",
+          "The button says how many things there are to show.",
+          "Missing answers are counted, marked and the first one gets the focus.",
+          "A change keeps the same code and replaces the old answers.",
+          "The code in the demo is a drawing; nothing is sent."
+        ],
+        "states": [
+          "Default: some answers still open",
+          "Too early: when it opens, and a reminder",
+          "Answers missing: five are marked",
+          "Nothing to show: the short way out",
+          "Something to show: boots in one bag",
+          "Changed: an apple added on the plane"
+        ],
+        "keyboard": [
+          "Arrow keys change between No and Yes",
+          "Space ticks whose bag",
+          "Enter on Send jumps to the first missing answer"
+        ],
+        "phone": "Made for a phone at the airport: big No and Yes, and the code at full width that works without internet.",
+        "a11y": [
+          "Each question is a group with its examples read out",
+          "Missing answers are marked in words, not only in red",
+          "The code also has letters that can be read aloud"
+        ],
+        "copy": [
+          "\"Not sure? Say yes: an officer looks at it, and that costs nothing\"",
+          "\"Go to Goods to declare\"",
+          "\"One code for all 3 of you\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "paper card",
+          "ref": "",
+          "how": "The same questions on one side, handed out on the plane"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "Scan the passport, then answer yes or no"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "One question at a time, answered with yes or no"
+        }
+      ],
+      "alternatives": [
+        "passenger-details-form",
+        "scan-passport-to-fill",
+        "saved-travellers"
+      ],
+      "states": [
+        "default",
+        "too-early",
+        "answers-missing",
+        "nothing-to-show",
+        "something-to-show",
+        "changed"
+      ],
+      "height": 1360,
+      "width": "full",
+      "apps": [
+        "booking"
       ]
     }
   ]

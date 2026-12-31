@@ -3,7 +3,7 @@
 
 Arrows lie on the pavement and stand at the corner where you turn, with a small map beside them.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/augmented-reality.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/augmented-reality.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The hard moments on foot: which way to start, which corner, which door. Stations, hospitals, fairs, old towns.
@@ -83,3 +83,4 @@ Made for it. Card at the top, walking and map at the bottom, nothing in the midd
 
 - [Labels on the camera picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/augmented-reality/labels-in-the-distance.md): Hold the phone up and every mountain has its name on it. Press one to read more, or search for one.
 - [Street view beside a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view/street-view-with-map.md) in Panoramas and street view: Drag yourself along the map, and the street photo beside it follows.
+- Alternative to [Surroundings read aloud](https://mj1618.github.io/handfeel-ux-atlas/index/types/augmented-reality/surroundings-read-aloud.md): Hold the phone up and it says what is there: a door, 3 metres, on the left, open.

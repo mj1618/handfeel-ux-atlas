@@ -3,7 +3,7 @@
 
 Say why, clear what blocks the move, see what stays behind, then enter a new address and card.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops for apps, music, films and games, banks and marketplaces with a shop for each country

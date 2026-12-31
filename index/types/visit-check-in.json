@@ -3,7 +3,7 @@
  "name": "Checking in at a customer or patient visit",
  "section": "projects",
  "job": "Show that you arrived or are safe, do the tasks of this visit, and leave a record when you go.",
- "summary": "Home care visit, store visit, arrival reminder, code by the door, visits to fix, safety timer, door-to-door list.",
+ "summary": "Home care visit, store visit, visit note, arrival reminder, code by the door, visits to fix, safety timer, walk list.",
  "usefulness": 26,
  "aka": [
   "home care visit",
@@ -32,7 +32,16 @@
   "door knock list",
   "voter contact list",
   "offline canvassing sheet",
-  "field sales pins"
+  "field sales pins",
+  "pastoral care log",
+  "pastoral visit notes",
+  "visit notes",
+  "support visit note",
+  "befriending visit",
+  "volunteer visit log",
+  "congregation visits",
+  "private visit note",
+  "people not visited lately"
  ],
  "tags": [
   "field work",
@@ -45,7 +54,10 @@
   "offline",
   "safety",
   "sales",
-  "canvassing"
+  "canvassing",
+  "notes",
+  "privacy",
+  "volunteers"
  ],
  "decide": [
   {
@@ -82,6 +94,11 @@
    "if": "Teams ring at every door of a street",
    "use": "door-to-door-list",
    "because": "One press per door, and the list says where to go back."
+  },
+  {
+   "if": "A visit has no tasks to prove, only how somebody is and when to come again",
+   "use": "private-note-and-next-visit",
+   "because": "The note says who may read it, and people not seen for long stand on top."
   }
  ],
  "compare": {
@@ -141,6 +158,13 @@
     "One answer per door",
     "Doors to go back to",
     "Medium: works without internet"
+   ],
+   "private-note-and-next-visit": [
+    "Volunteer or pastoral visitor",
+    "None, on purpose",
+    "Note, readers, promise, next visit",
+    "Name rises after 4 weeks",
+    "Low: a list and a form"
    ]
   }
  },
@@ -155,7 +179,9 @@
   "Signature by the client on paper, photographed",
   "A second code that looks like “safe” but calls for help, for somebody who is threatened",
   "An alarm when the phone falls or does not move",
-  "Other answers at the door: Moved away, Speaks another language, Do not come again"
+  "Other answers at the door: Moved away, Speaks another language, Do not come again",
+  "A reason for the visit: home, hospital, bereavement",
+  "A photo or a voice note with the visit"
  ],
  "pitfalls": [
   "Refusing to clock in when the location is wrong by a street. Let people in, note the place, and check later",
@@ -168,7 +194,9 @@
   "The key code or address below the fold while somebody stands at the door",
   "A safety timer that runs only on the phone. When the battery dies nobody is called: run it on the server too.",
   "Calling for help without a moment to cancel, or without saying who is called and what they see.",
-  "Notes about people at their door that they would not want to read. Keep the answer, not opinions."
+  "Notes about people at their door that they would not want to read. Keep the answer, not opinions.",
+  "A private note that others can still see in a report, a search or an export",
+  "“Private” without saying who can still read it. Name the people"
  ],
  "usedIn": [
   "health-screen",
@@ -184,7 +212,9 @@
   "sync-presence",
   "medical-billing",
   "location-sharing",
-  "territory-maps"
+  "territory-maps",
+  "patient-records",
+  "reminders"
  ],
  "sources": [
   {
@@ -296,6 +326,14 @@
    "url": "https://www.salesrabbit.com/",
    "publisher": "SalesRabbit",
    "howUsed": "Leads on a map with a state per door",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "New dedicated visits section",
+   "url": "https://churchsocial.com/changelog/367",
+   "publisher": "Church Social",
+   "howUsed": "Three levels per visit: default, notes only for those who were there, or the whole visit hidden. Private visits also stay out of the calendar. Reminders for visits.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -424,6 +462,10 @@
     },
     {
      "ref": "visit-check-in/safe-or-alarm-timer",
+     "as": "alternative"
+    },
+    {
+     "ref": "visit-check-in/private-note-and-next-visit",
      "as": "alternative"
     }
    ],
@@ -1148,11 +1190,141 @@
     658
    ],
    "previewPhone": "web/projects/visit-check-in/previews/scan-code-at-the-address-phone.jpg"
+  },
+  {
+   "id": "private-note-and-next-visit",
+   "name": "Support visit note, private, with next visit",
+   "usefulness": 20,
+   "idea": "Write how the person is, choose who may read it, and set the next visit. Those not seen for long are on top.",
+   "bestFor": "Pastoral care, befriending, hospital visits and support work without billed tasks.",
+   "avoidWhen": "Visits that are billed or have to be proven. They need times, tasks and a signature.",
+   "tradeoffs": {
+    "gains": [
+     "Everybody sees who has been forgotten, without reading a note",
+     "Who may read it is chosen with every note, in names",
+     "A promise comes back at the next visit"
+    ],
+    "costs": [
+     "Nothing proves that the visit took place",
+     "Somebody who may not read a note can miss something important",
+     "Works only when people write soon after the visit"
+    ]
+   },
+   "seenIn": [
+    "Church Social"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "List of people in three groups: Today, Not seen for a long time, Others. Second line: weeks since the last visit and the next one",
+     "Panel for one person: name, time and address of today’s visit",
+     "Box “You promised last time” with a tick for what was kept",
+     "How is Rose? Three buttons: Well, Up and down, Needs help",
+     "Note, four lines",
+     "Who may read it? Everybody who visits; one named colleague and me; only me. Under each what the others see",
+     "I promised: a line with Add, any number",
+     "Next visit: in 1, 2 or 4 weeks, or another day, with the date written out",
+     "Save visit. Afterwards the same place shows the visits, newest first, each with who can read it"
+    ],
+    "flow": [
+     "Open the person of today from the list",
+     "Tick what you promised and did",
+     "Press how they are, write a line or two",
+     "Change who may read it when needed",
+     "Choose the next visit and save",
+     "The person moves from Today to Others; the panel shows the saved note",
+     "For somebody not seen for long: open the name, press “In 1 week”, and the name leaves the group"
+    ],
+    "behaviour": [
+     "Not seen for a long time: 4 weeks or more since anybody’s visit and no next visit. The longest gap comes first",
+     "Others are sorted by the next visit",
+     "Reading starts on “Grace Lin and me”, the narrowest choice that still covers holidays",
+     "“Only me” hides the visit itself, also from the calendar and from reports",
+     "A note of somebody else that you may not read shows the day, the name and a lock, and offers to ask for a call",
+     "“Needs help” offers to ask the coordinator to call. The coordinator does not get the note",
+     "A promise that was not ticked stays until the next visit",
+     "A tap on the chosen next visit takes it off again",
+     "The reminder comes the day before",
+     "Either a line of text or how the person is has to be there"
+    ],
+    "states": [
+     "default: today’s visit without a note",
+     "saved: the note in the list of visits",
+     "note-of-somebody-else: a note you may not read",
+     "first-visit: nothing written so far",
+     "nobody-waiting: the group “Not seen for a long time” is gone"
+    ],
+    "keyboard": [
+     "Tab: list, then the form from top to bottom",
+     "Enter in “I promised”: adds the line and stays there",
+     "Space: ticks and chooses"
+    ],
+    "phone": "The list is the first screen. A name opens the form over the full width, with “All people” to go back. Save is as wide as the screen.",
+    "a11y": [
+     "The chosen person has aria-current",
+     "After saving the focus goes to the name and a message says who can read the note",
+     "The lock always stands beside words"
+    ],
+    "copy": [
+     "“9 weeks, no visit planned”",
+     "“She visits too. The others see only that you were there”",
+     "“Saved. Only you can see it”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The main place: write in the car after the visit, by voice if you like"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Only the reminder: “Rose tomorrow, 10 am. You promised crosswords”"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "A weekly mail with the names not seen for long, never with a note"
+    },
+    {
+     "formFactor": "paper",
+     "ref": "",
+     "how": "A card per person that stays with the visitor"
+    }
+   ],
+   "alternatives": [
+    "visit-check-in/home-care-visit",
+    "patient-records/sectioned-visit-note",
+    "customer-profiles"
+   ],
+   "states": [
+    "default",
+    "saved",
+    "note-of-somebody-else",
+    "first-visit",
+    "nobody-waiting"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "any",
+    "health",
+    "crm"
+   ],
+   "linkedFrom": [],
+   "path": "web/projects/visit-check-in/private-note-and-next-visit.html",
+   "preview": "web/projects/visit-check-in/previews/private-note-and-next-visit.jpg",
+   "previewSize": [
+    1200,
+    900
+   ],
+   "previewPhone": "web/projects/visit-check-in/previews/private-note-and-next-visit-phone.jpg"
   }
  ],
  "created": "2026-12-31",
  "linkedFrom": [
-  "patient-records"
+  "travel-agency-admin"
  ],
  "path": "web/projects/visit-check-in",
  "doc": "index/types/visit-check-in.md",

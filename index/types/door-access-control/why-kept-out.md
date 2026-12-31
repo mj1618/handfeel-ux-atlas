@@ -3,7 +3,7 @@
 
 Lists who the door refused today, with the one reason and the button that fixes it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-access-control.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-access-control.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Front desks, gym owners and building managers who get the call "the door will not open".
@@ -74,3 +74,4 @@ The list first. A press opens the reason over the full width, with a way back an
 - [Door rule with a payment block](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-access-control/late-payment-block.md): Set the hours of a membership and after how many late days the door stays shut.
 - [Access checker (can this person do this?)](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/can-this-person-do-this.md) in Roles and permissions: Choose a person, an action and a record. You get yes or no, and the path that leads there.
 - [What If test for one sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules/what-if-test.md) in Company devices and access rules: Pick a person, device and place, and see at once if they get in and which rule decides.
+- Alternative to [All doors live, with let in, hold open and lock](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-access-control/all-doors-live.md): Every door in a row: its state now, who last went in, and buttons to let in, hold open or lock.

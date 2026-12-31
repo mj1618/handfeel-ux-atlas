@@ -3,7 +3,7 @@
 
 Say what you do and get five short lessons, with a certificate at the end.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teaching customers to use your own product, free

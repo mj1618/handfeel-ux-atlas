@@ -3,7 +3,7 @@
 
 The whole day as one bar. Drag along it to see what is on at any hour.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The top of a personal planner or start page, for days with 3 to 10 fixed things.
@@ -83,3 +83,4 @@ The same bar at 72 px without names in the blocks: the title is the label. Every
 - [Clock ring](https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning/clock-ring.md): The day drawn on a clock face: blocks where they fall, the hand at now.
 - [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
 - [Agenda with free gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/agenda-with-free-gaps.md) in Calendars: A day-by-day list where each free gap is its own row, with a button to fill it.
+- Alternative to [The day in pictures (visual schedule)](https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning/day-in-pictures.md): One picture for each part of the day. The finished one moves away and the next one comes.

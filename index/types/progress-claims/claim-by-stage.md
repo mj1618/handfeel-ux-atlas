@@ -3,7 +3,7 @@
 
 The price is split into stages. Prove that a stage is finished, and claim its fixed sum.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/progress-claims.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/progress-claims.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Homes, small fit-outs and projects with about four to seven clear stages.

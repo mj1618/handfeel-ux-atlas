@@ -3,7 +3,7 @@
 
 A list of what people can book, each with length, price and a switch, beside what customers see.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Salons, clinics, consultants, trades and studios that offer more than one kind of appointment.

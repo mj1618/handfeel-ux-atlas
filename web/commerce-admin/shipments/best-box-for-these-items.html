@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box size suggestion</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); } .ui-page { max-width: 1080px; margin-inline: auto; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; } .panel h2, .panel h3 { margin: 0 0 12px; font-size: var(--fs-16); line-height: var(--lh-16); } .panel p { margin: 0; } .panel[hidden] { display: none; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; } .two[hidden] { display: none; } .two > * { min-width: 0; } .stack { display: grid; gap: 16px; min-width: 0; }
+.sum { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; } .big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.pagehead { display: grid; gap: 4px; } .pagehead h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); overflow-wrap: anywhere; } .pagehead p { margin: 0; color: var(--text-muted); }
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .panel { padding: 16px; } .ui-page { padding-bottom: 40px; } }
+/* ---- this option ---- */
+@media (min-width: 861px) { .two { grid-template-columns: minmax(0, 1fr) 360px; } } .hero { display: grid; gap: 4px; } .hero h2 { margin: 0; font-size: var(--fs-20); line-height: 26px; overflow-wrap: anywhere; } .iso { display: block; width: 100%; height: auto; max-height: 380px; margin-top: 8px; }
+.iso .wall { fill: var(--surface-2); stroke: var(--line-press); } .iso .edge { fill: none; stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 5 4; } .iso text { font: 600 15px var(--font-ui); fill: var(--text); text-anchor: middle; dominant-baseline: central; } .iso .dim { font-weight: 400; font-size: 14px; fill: var(--text-muted); }
+.iso .f { stroke: var(--text); stroke-width: 1.2; stroke-linejoin: round; } .k0 { --k: var(--c1); } .k1 { --k: var(--c2); } .k2 { --k: var(--c3); } .k3 { --k: var(--c4); } .iso .t { fill: color-mix(in oklab, var(--k) 26%, var(--surface)); } .iso .r { fill: color-mix(in oklab, var(--k) 30%, var(--surface)); } .iso .l { fill: color-mix(in oklab, var(--k) 36%, var(--surface)); }
+.order { list-style: none; margin: 0 -8px; padding: 0; } .order button { width: 100%; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: center; padding: 10px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; min-height: 52px; } .order button:hover { background: var(--wash-1); } .order [aria-pressed=true] { background: var(--wash-accent); } .no { width: 28px; height: 28px; border-radius: var(--r-sm); display: grid; place-items: center; font-weight: var(--fw-strong); background: color-mix(in oklab, var(--k) 26%, var(--surface)); border: 1px solid var(--text); }
+.boxes { margin: 0 -20px -20px; } .boxes label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; padding: 12px 20px; border-top: 1px solid var(--line); cursor: pointer; } .boxes label:has(:checked) { background: var(--wash-accent); } .boxes label:hover:not(:has(:checked)):not(.off) { background: var(--wash-1); } .boxes .off { color: var(--text-muted); cursor: default; } .boxes .end { text-align: right; } .boxes small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .boxes b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.side { position: sticky; top: 16px; } .side .ui-btn--block { margin-top: 12px; } .dims { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .meas { display: grid; gap: 12px; max-width: 420px; }
+@media (max-width: 860px) { .side { position: static; } } @media (max-width: 640px) { .boxes { margin: 0 -16px -16px; } .boxes label { padding: 14px 16px; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><header class="pagehead"><h1 id="h1" tabindex="-1"></h1><p id="lead"></p></header>
+<div class="ui-tabs" role="tablist" aria-label="Parcel" id="tabs" hidden></div>
+<div class="two"><div class="stack"><section class="panel" aria-labelledby="bn"><div class="hero"><h2 id="bn"></h2><p id="bs"></p></div><div id="pic"></div></section>
+  <section class="panel" aria-labelledby="ob" id="others"><h2 id="ob">Your boxes</h2><div class="boxes" role="radiogroup" aria-labelledby="ob" id="boxes"></div></section></div>
+  <aside class="stack side"><section class="panel" id="right"></section></aside></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="no" aria-labelledby="nt"><button class="ui-sheet__grip" type="button"></button><form id="nf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="nt">Why does it not fit?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack">
+  <div class="ui-choices" role="radiogroup" aria-labelledby="nt"><label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="size" checked autofocus><span class="ui-choice__text"><span>An item is bigger than written</span><span class="ui-small ui-muted">Corrects the product for every later order</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="pad"><span class="ui-choice__text"><span>It needs padding</span><span class="ui-small ui-muted">2 cm on each side, for this order</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="gone"><span class="ui-choice__text"><span>We have run out of this box</span><span class="ui-small ui-muted">Not suggested again today</span></span></label></div>
+  <div class="ui-stack" id="sz"><div class="ui-field"><label class="ui-label" for="wi">Which item?</label><span class="ui-select"><select id="wi"></select></span></div><div class="dims" id="nd"></div><p class="ui-error" id="ne" hidden></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Suggest again</button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state, cm = (d) => d.join(' × ') + ' cm', kg = (n) => (Math.round(n * 10) / 10).toFixed(1) + ' kg';
+/* Sizes of the packed goods: length, width, height in cm. up: must stand as it is */
+const G = { lamp: { n: 'Desk lamp, brass', d: [33, 12, 14], kg: 1.4 }, wool: { n: 'Wool throw, charcoal', d: [33, 12, 7], kg: 0.9 }, cush: { n: 'Linen cushion cover', d: [25, 20, 2], kg: 0.2 }, dish: { n: 'Dinner set, 16 pieces', d: [32, 28, 24], kg: 8.6, up: 1 } };
+let BOX = [{ n: 'Small', d: [22, 16, 8] }, { n: 'Flat', d: [40, 30, 10] }, { n: 'Medium', d: [35, 25, 15] }, { n: 'Medium deep', d: [40, 30, 20] }, { n: 'Cube', d: [35, 30, 25] }, { n: 'Large', d: [50, 40, 30] }];
+const TWO = S === 'two-boxes', ORDER = TWO ? { no: 4182, who: 'Margaux Oyelaran', l: { dish: 2, wool: 2, lamp: 1, cush: 4 } } : { no: 4179, who: 'Tobias Lindqvist', l: { lamp: 1, wool: 2 } };
+let pad = 0, chosen = null, upto = 0, used = false, P = [], cur = 0, learned = '';
+if (S === 'size-missing') G.wool.d = null;
+const vol = (d) => d[0] * d[1] * d[2], KG = 20, weight = (it) => it.reduce((a, k) => a + G[k].kg, 0) + 0.3;
+/* the same price as on the label page: couriers charge for the space when that is more than the weight */
+const price = (b, it) => Math.round((8.2 + 1.1 * Math.max(weight(it), vol(b.d) / 4000)) * 20) / 20;
+const turns = (g) => { const [a, b, c] = g.d; return g.up ? [[a, b, c], [b, a, c]] : [[a, b, c], [b, a, c], [a, c, b], [c, a, b], [b, c, a], [c, b, a]]; };
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+/* Put the items one after another into the lowest free corner. Try many orders and keep the first that works */
+function pack(items, box) {
+  const B = box.d.map((x) => x - 2 * pad), v = (k) => vol(G[k].d); if (items.reduce((a, k) => a + v(k), 0) > vol(B) || weight(items) > KG) return null; seed = 7;
+  const tries = [[...items].sort((a, b) => v(b) - v(a)), [...items].sort((a, b) => Math.max(...G[b].d) - Math.max(...G[a].d))]; for (let i = 0; i < 60; i++) tries.push([...items].map((k) => [rnd(), k]).sort((a, b) => a[0] - b[0]).map((x) => x[1]));
+  for (const o of tries) { const put = []; let pts = [[0, 0, 0]], ok = true;
+    for (const k of o) { let best = null; for (const p of pts) for (const s of turns(G[k])) { const e = p.map((x, i) => x + s[i]); if (e.some((x, i) => x > B[i] + .01) || put.some((q) => p.every((x, i) => x < q.e[i] - .01 && e[i] > q.p[i] + .01))) continue; if (p[2] > 0) { const held = put.filter((q) => Math.abs(q.e[2] - p[2]) < .01).reduce((a, q) => a + Math.max(0, Math.min(e[0], q.e[0]) - Math.max(p[0], q.p[0])) * Math.max(0, Math.min(e[1], q.e[1]) - Math.max(p[1], q.p[1])), 0); if (held < s[0] * s[1] * .7) continue; } const c = e[2] * 1e4 + e[1] * 100 + e[0]; if (!best || c < best.c) best = { c, k, p, e }; } if (!best) { ok = false; break; } put.push(best); const { p, e } = best; pts.push([e[0], p[1], p[2]], [p[0], e[1], p[2]], [p[0], p[1], e[2]]); }
+    if (ok) return put.sort((a, b) => a.p[2] - b.p[2] || a.p[1] - b.p[1] || a.p[0] - b.p[0]); }
+  return null;
+}
+const whyNot = (items, box) => { if (box.gone) return 'None left today'; const B = box.d.map((x) => x - 2 * pad).sort((a, b) => b - a); for (const k of items) { const d = [...G[k].d].sort((a, b) => b - a), i = d.findIndex((x, j) => x > B[j]); if (i >= 0) return `${G[k].n.split(',')[0]} is ${Math.ceil(d[i] - B[i])} cm too ${['long', 'wide', 'thick'][i]}`; } return weight(items) > KG ? `Over ${KG} kg` : 'Not enough room for everything'; };
+const ranked = () => [...BOX].sort((a, b) => vol(a.d) - vol(b.d)), smallest = (it) => ranked().find((b) => !b.gone && pack(it, b));
+function plan() {
+  const all = Object.entries(ORDER.l).flatMap(([k, n]) => Array(n).fill(k)); if (all.some((k) => !G[k].d)) { P = []; return; }
+  const one = smallest(all); if (one) { P = [{ it: all, b: one }]; } else { P = []; let rest = [...all].sort((a, b) => vol(G[b].d) - vol(G[a].d)); const big = ranked().filter((b) => !b.gone).pop(); while (rest.length && P.length < 6) { const it = []; for (const k of rest) if (pack([...it, k], big)) it.push(k); if (!it.length) break; it.forEach((k) => rest.splice(rest.indexOf(k), 1)); P.push({ it, b: smallest(it) }); } }
+  cur = Math.min(cur, P.length - 1); if (cur < 0) cur = 0; chosen = P[cur]?.b; upto = 0;
+}
+const c30 = Math.cos(Math.PI / 6), iso = (x, y, z) => [(x - y) * c30, (x + y) / 2 - z];
+function picture(box, put, show) {
+  const [L, W, H] = box.d, pts = [iso(L, 0, 0), iso(0, W, 0), iso(L, W, 0), iso(0, 0, H), iso(0, 0, 0)], x0 = iso(0, W, 0)[0], x1 = iso(L, 0, 0)[0], y0 = -H, y1 = (L + W) / 2, s = Math.min(440 / (x1 - x0), 300 / (y1 - y0)), X = (p) => [(p[0] - (x0 + x1) / 2) * s + 280, (p[1] - y0) * s + 14].map((n) => n.toFixed(1)), poly = (a, c) => `<polygon class="${c}" points="${a.map((p) => X(iso(...p)).join()).join(' ')}"/>`, lab = (p, t, c, dx = 0, dy = 0) => { const q = X(iso(...p)); return `<text class="${c}" x="${+q[0] + dx}" y="${+q[1] + dy}">${t}</text>`; };
+  let o = poly([[0, 0, 0], [L, 0, 0], [L, W, 0], [0, W, 0]], 'wall') + poly([[0, 0, 0], [L, 0, 0], [L, 0, H], [0, 0, H]], 'wall') + poly([[0, 0, 0], [0, W, 0], [0, W, H], [0, 0, H]], 'wall');
+  /* back to front: an item waits until everything behind or under it is drawn */
+  const kinds = Object.keys(ORDER.l); let left = put.map((q, i) => ({ ...q, i })).slice(0, show || put.length).map((q) => ({ ...q, p: q.p.map((v) => v + pad), e: q.e.map((v) => v + pad) })); const behind = (a, b) => a.e[0] <= b.p[0] + .01 || a.e[1] <= b.p[1] + .01 || a.e[2] <= b.p[2] + .01;
+  while (left.length) { const q = left.find((b) => left.every((a) => a === b || !behind(a, b) || behind(b, a))) || left[0]; left = left.filter((z) => z !== q); const [a, b, c] = q.p, [d, e, f] = q.e; o += `<g class="k${kinds.indexOf(q.k)}">${poly([[a, b, f], [d, b, f], [d, e, f], [a, e, f]], 'f t')}${poly([[d, b, c], [d, e, c], [d, e, f], [d, b, f]], 'f r')}${poly([[a, e, c], [d, e, c], [d, e, f], [a, e, f]], 'f l')}${Math.min(d - a, e - b) > 6 && !put.some((z, i) => i < (show || put.length) && Math.abs(z.p[2] + pad - f) < .01 && z.p[0] + pad < d - 1 && z.e[0] + pad > a + 1 && z.p[1] + pad < e - 1 && z.e[1] + pad > b + 1) ? lab([(a + d) / 2, (b + e) / 2, f], q.i + 1, '') : f - c < 5 ? '' : lab(put.some((z, i) => i < (show || put.length) && Math.abs(z.p[1] + pad - e) < .01 && z.p[2] + pad < f - 1 && z.e[2] + pad > c + 1) ? [d, (b + e) / 2, (c + f) / 2] : [(a + d) / 2, e, (c + f) / 2], q.i + 1, '')}</g>`; }
+  o += `<path class="edge" d="M${X(iso(0, W, H))}L${X(iso(L, W, H))}L${X(iso(L, 0, H))}M${X(iso(L, W, H))}L${X(iso(L, W, 0))}"/>` + lab([L / 2, W, 0], L + ' cm', 'dim', -14, 20) + lab([L, W / 2, 0], W + ' cm', 'dim', 20, 20) + lab([L, 0, H / 2], H + ' cm', 'dim', 28);
+  return `<svg class="iso" viewBox="0 0 560 345" role="img" aria-label="${box.n} box with ${put.length} items in it">${o}</svg>`;
+}
+const where = (q, box) => { const [L, W] = box.d, a = q.p[2] > 0 ? 'on top' : '', x = q.e[0] - q.p[0] > L * .6 ? '' : q.p[0] < L * .3 ? 'left' : 'right', y = q.e[1] - q.p[1] > W * .6 ? '' : q.p[1] < W * .3 ? 'at the back' : 'at the front', d = G[q.k].d, h = q.e[2] - q.p[2]; const lie = G[q.k].up ? 'upright' : h === Math.min(...d) ? 'flat' : h === Math.max(...d) ? 'standing' : 'on its side'; return [lie[0].toUpperCase() + lie.slice(1), y, x, a].filter(Boolean).join(', '); };
+function draw() {
+  $('lead').textContent = `${ORDER.who} · ${Object.entries(ORDER.l).map(([k, n]) => `${n} ${G[k].n.split(',')[0].toLowerCase()}${n > 1 ? 's' : ''}`).join(', ')}`; $('h1').textContent = `Choose a box for order #${ORDER.no}`;
+  $('tabs').hidden = P.length < 2; if (P.length > 1 && $('tabs').children.length !== P.length) $('tabs').innerHTML = P.map((p, i) => `<button class="ui-tab" role="tab" type="button" data-value="${i}" aria-selected="${i === cur}">Parcel ${i + 1} of ${P.length}</button>`).join('');
+  if (!P.length) { const k = Object.keys(ORDER.l).find((x) => !G[x].d); $('bn').textContent = k ? `${G[k].n} has no size yet` : 'No box is big enough'; $('bs').textContent = k ? 'Measure one of them, once. Then every order with it gets a box.' : 'Use a pallet, or add a larger box to your list.'; $('others').hidden = true; $('pic').innerHTML = k ? `<form class="meas" id="mf" novalidate style="margin-top:16px"><div class="dims">${dimFields('m', ['', '', ''])}</div><p class="ui-error" id="me" hidden></p><button class="ui-btn ui-btn--primary ui-btn--lg" style="justify-self:start">Save size and suggest a box</button></form>` : ''; $('right').innerHTML = `<h2>No suggestion yet</h2><p class="ui-muted">Or choose a box yourself on the label page.</p><button type="button" class="ui-btn ui-btn--block" data-label>Choose it myself</button>`; return; }
+  $('others').hidden = false; const p = P[cur], it = p.it, put = pack(it, chosen), base = price(p.b, it), fill = Math.round(it.reduce((a, k) => a + vol(G[k].d), 0) / vol(chosen.d) * 100), best = chosen === p.b;
+  $('bn').textContent = `${chosen.n} box, ${cm(chosen.d)}`; $('bs').innerHTML = `<b>${ui.money(price(chosen, it))}</b> to send, ${fill}% full. ${best ? 'The smallest of your boxes that holds everything.' : `<b>${ui.money(price(chosen, it) - base)} more</b> than the ${p.b.n.toLowerCase()} box.`}`; if (learned) $('bs').innerHTML += `<br><span class="ui-muted">${esc(learned)}</span>`; $('pic').innerHTML = picture(chosen, put, upto);
+  $('boxes').innerHTML = ranked().map((b) => { const ok = !b.gone && pack(it, b), d = ok ? price(b, it) - base : 0; return `<label class="${ok ? '' : 'off'}"><input class="ui-radio" type="radio" name="b" value="${b.n}" ${b === chosen ? 'checked' : ''} ${ok && !used ? '' : 'disabled'}><span><b>${b.n}</b>${b === p.b ? ' <span class="ui-badge">Best fit</span>' : ''}<small>${cm(b.d)}</small></span><span class="end">${ok ? `<b>${ui.money(price(b, it))}</b><small>${b === p.b ? '' : d > 0 ? '+ ' + ui.money(d) : 'Same price'}</small>` : `<small>${whyNot(it, b)}</small>`}</span></label>`; }).join('');
+  const kinds = Object.keys(ORDER.l);
+  $('right').innerHTML = `<h2>${used ? 'Pack it like this' : 'Pack in this order'}</h2><ol class="order">${put.map((q, i) => `<li><button type="button" data-i="${i + 1}" aria-pressed="${upto === i + 1}"><span class="no k${kinds.indexOf(q.k)}">${i + 1}</span><span class="ui-two ui-two--wrap"><span>${G[q.k].n}</span><small>${where(q, chosen)}</small></span></button></li>`).join('')}</ol>${used ? `<p style="margin-top:12px"><b>${chosen.n} box chosen.</b> The label page has the size and ${kg(weight(it))} filled in.</p><button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-label>Create label</button><button type="button" class="ui-btn ui-btn--block" data-back>Change the box</button>` : `<button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-use>Use the ${chosen.n.toLowerCase()} box</button><button type="button" class="ui-btn ui-btn--lg ui-btn--block" data-no>It does not fit</button>`}`;
+}
+const dimFields = (id, v) => ['Length', 'Width', 'Height'].map((t, i) => `<div class="ui-field"><label class="ui-label" for="${id}${i}">${t}</label><div class="ui-control"><input class="ui-input ui-input--num" id="${id}${i}" inputmode="decimal" value="${v[i]}"><span class="ui-control__affix">cm</span></div></div>`).join('');
+function readDims(id, err) { const v = [0, 1, 2].map((i) => parseFloat($(id + i).value.replace(',', '.'))), i = v.findIndex((x) => !(x > 0 && x <= 200)); [0, 1, 2].forEach((j) => (j === i ? $(id + j).setAttribute('aria-invalid', 'true') : $(id + j).removeAttribute('aria-invalid'))); err.hidden = i < 0; err.innerHTML = i < 0 ? '' : ui.icon('alert', 'sm') + `<span>${v[i] > 200 ? 'Is that in millimetres? Enter centimetres.' : 'Enter ' + ['the length', 'the width', 'the height'][i] + ' in cm.'}</span>`; if (i >= 0) $(id + i).focus(); return i < 0 ? v : null; }
+const go = (msg) => { const to = P[cur]?.b; draw(); $('h1').focus(); ui.settle($('right')); ui.say(to ? `${msg} ${to.n} box suggested` : msg); };
+$('boxes').onchange = (e) => { chosen = BOX.find((b) => b.n === e.target.value); upto = 0; draw(); $('boxes').querySelector(':checked').focus({ focusVisible: false }); };
+$('right').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.i) { upto = upto === +d.i ? 0 : +d.i; draw(); $('right').querySelector(`[data-i="${d.i}"]`).focus({ focusVisible: false }); }
+  if ('use' in d) { used = true; upto = 0; draw(); ui.settle($('right')); $('right').querySelector('[data-label]').focus({ focusVisible: false }); } if ('back' in d) { used = false; draw(); $('right').querySelector('[data-use]').focus({ focusVisible: false }); }
+  if ('label' in d) ui.toast('This opens the label page'); if ('no' in d) openNo(); };
+const openNo = () => { $('nf').reset(); $('wi').innerHTML = [...new Set(P[cur].it)].map((k) => `<option value="${k}">${G[k].n}</option>`).join(''); $('nd').innerHTML = dimFields('n', G[$('wi').value].d); $('sz').hidden = false; $('ne').hidden = true; ui.open('no'); };
+$('wi').onchange = () => { $('nd').innerHTML = dimFields('n', G[$('wi').value].d); $('ne').hidden = true; }; $('nf').addEventListener('change', (e) => { if (e.target.name === 'why') $('sz').hidden = e.target.value !== 'size'; });
+$('nf').onsubmit = (e) => { e.preventDefault(); const why = new FormData($('nf')).get('why'), old = chosen, k = $('wi').value, was = { d: G[k].d, pad, gone: old.gone, learned }; if (why === 'size') { const v = readDims('n', $('ne')); if (!v) return; if (String(v) === String(G[k].d)) { $('ne').hidden = false; $('ne').innerHTML = ui.icon('alert', 'sm') + '<span>This is the size we have already. Change what you measured.</span>'; return $('n0').focus(); } G[k].d = v; learned = `${G[k].n}: size corrected to ${cm(v)} for every later order.`; } if (why === 'pad') { pad = 2; learned = 'With 2 cm of padding on each side.'; } if (why === 'gone') { old.gone = true; learned = `${old.n} boxes: none left today.`; }
+  ui.close('no'); plan(); go(learned); ui.toast(why === 'size' ? 'Size saved with the product' : 'Suggested again', { action: 'Undo', onAction() { G[k].d = was.d; pad = was.pad; old.gone = was.gone; learned = was.learned; plan(); draw(); } }); };
+$('pic').addEventListener('submit', (e) => { e.preventDefault(); const v = readDims('m', $('me')); if (!v) return; const k = Object.keys(ORDER.l).find((x) => !G[x].d); G[k].d = v; learned = `${G[k].n}: size saved as ${cm(v)}.`; plan(); go(learned); });
+$('tabs').addEventListener('ui:change', (e) => { if (!P[cur]) return; Object.assign(P[cur], { chosen, used }); cur = +e.detail.value; chosen = P[cur].chosen || P[cur].b; used = !!P[cur].used; upto = 0; draw(); });
+plan();
+if (S === 'next-size-up') chosen = BOX[3]; if (S === 'corrected') { G.lamp.d = [36, 13, 15]; learned = 'Desk lamp, brass: size corrected to 36 × 13 × 15 cm for every later order.'; plan(); } if (S === 'chosen') used = true;
+draw(); if (S === 'does-not-fit') addEventListener('load', openNo);
+</script>
+</body>
+</html>

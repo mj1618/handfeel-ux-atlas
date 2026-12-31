@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-29">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cash machine and bank branch finder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+* { box-sizing: border-box; } h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; } [hidden] { display: none !important; }
+body { background: var(--surface); } [tabindex="-1"]:focus { outline: none; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; } h2, legend { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 28px 24px 64px; }
+  .map { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-2); }
+  .map svg.town { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .map .sea { fill: color-mix(in oklab, var(--info) 20%, var(--surface)); } .map .river { fill: none; stroke: color-mix(in oklab, var(--info) 20%, var(--surface)); stroke-linecap: round; stroke-linejoin: round; }
+  .map .park { fill: color-mix(in oklab, var(--good) 14%, var(--surface-2)); } .map .road { fill: none; stroke: var(--surface); stroke-linecap: round; stroke-linejoin: round; }
+  .map .lab { position: absolute; transform: translate(-50%, -50%); font-size: 12px; line-height: 16px; color: var(--text); text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface); white-space: nowrap; pointer-events: none; }
+  .pin { position: absolute; width: 30px; height: 30px; margin: -30px 0 0 -15px; display: grid; place-items: center; border: 2px solid var(--surface); border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); background: var(--text); color: var(--surface); font: 600 13px/1 var(--font-ui); padding: 0; }
+  .pin span { transform: rotate(45deg); } button.pin { cursor: pointer; } .pin[aria-pressed="true"], .pin.is-on { background: var(--primary); color: var(--on-primary); z-index: 3; scale: 1.2; }
+  .pin:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; z-index: 4; }
+  .me { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--accent); }
+
+.bar { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 12px; align-items: end; } .bar .ui-field { flex: 0 1 250px; min-width: 0; }
+.want { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; align-items: start; } .two > * { min-width: 0; } .map { height: 520px; position: sticky; top: 16px; }
+.res > li { border-top: 1px solid var(--line); } .shop { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 0 12px; width: 100%; padding: 12px 8px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; align-items: start; } .shop:hover { background: var(--wash-1); } .shop[aria-expanded="true"] { background: var(--wash-accent); } .shop:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.no { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--text); color: var(--surface); font-size: 13px; font-weight: 600; } .shop[aria-expanded="true"] .no { background: var(--primary); color: var(--on-primary); } .is-off .no { background: var(--surface-2); color: var(--text-muted); }
+.shop b { font-weight: var(--fw-strong); } .shop small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .shop .end { text-align: right; } .shop .fee { display: block; font-weight: var(--fw-medium); } .is-off .fee, .is-off b { color: var(--text-muted); } .shop small.no2 { color: var(--bad); }
+.more { padding: 0 8px 16px 48px; background: var(--wash-accent); display: grid; gap: 12px; } .can { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 4px 16px; } .can li { display: flex; gap: 8px; align-items: flex-start; } .can svg { flex: none; margin-top: 2px; } .can .non { color: var(--text-muted); }
+.sub { padding: 16px 8px 6px; font-weight: var(--fw-strong); } .pin.is-off { background: var(--text-muted); z-index: 1; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .map { height: 200px; position: relative; top: 0; order: -1; } } @media (max-width: 640px) { .wrap { padding: 16px 16px 48px; } .bar { gap: 8px; margin-bottom: 10px; } .bar .ui-field { flex: 1 1 140px; } .want { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 4px 16px; scrollbar-width: none; margin-bottom: 12px; } .want .ui-btn { flex: none; } .more { padding-left: 8px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><h1>Cash machines and branches</h1>
+<div class="bar"><div class="ui-field"><label class="ui-label" for="pl">Near</label><div class="ui-control"><i data-ui-icon="map-pin"></i><input class="ui-input" id="pl" autocomplete="off" aria-describedby="pl-e"></div></div><div class="ui-field"><label class="ui-label" for="card">Your card</label><span class="ui-select"><select id="card"><option value="own">Harrow Bank</option><option value="other">Another Australian bank</option><option value="abroad">A bank abroad</option></select></span></div></div><p class="ui-error" id="pl-e" style="margin:-4px 0 12px" hidden></p>
+<div class="want" id="want" role="group" aria-label="What do you need?"></div>
+<div class="two"><section aria-labelledby="t"><h2 id="t" style="padding:0 8px 8px"></h2><ul class="res" id="res"></ul><ul class="res" id="off" aria-label="Not now"></ul></section><div class="map" id="map" role="group" aria-label="Map of the places in the list"></div></div></main>
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], M = (n) => ui.money(n), M0 = (n) => ui.money(n).replace('.00', '');
+/* the same town and places as in the other options of this type; x and y are kilometres east and north of the city centre. It is Tuesday, 4:20 pm. */
+  const PLACES = [['Brunswick', '3056', -.5, 5.5], ['Melbourne', '3000', 0, 0], ['Port Melbourne', '3207', -1.9, -2.6], ['Richmond', '3121', 3.2, -1], ['Doncaster', '3108', 13.5, 2.9], ['Geelong', '3220', -55, -38], ['Mildura', '3500', -260, 400]].map(([name, code, x, y]) => ({ name, code, x, y, full: `${name} ${code}` }));
+
+const h = ui.escape, icon = ui.icon, NOW = 16 + 20 / 60, LABELS = [['Brunswick', .75, 5.5], ['Coburg', .3, 7.35], ['Carlton', .8, 1.75], ['Essendon', -4.5, 6.65], ['Preston', 3.2, 7.45], ['Richmond', 3.3, -1.7], ['Footscray', -5.6, .7], ['City', -.9, -.2]];
+// name, kind, street, x, y, hours today [from, to] or null for day and night, what it does, step-free, fee [own, other, abroad], extra
+const CAN = { out: ['Get cash', 'gives cash'], in: ['Pay cash in', 'takes cash in'], coins: ['Coins', 'takes coins'], desk: ['Talk to someone', 'somebody at a desk'] };
+const PLACE = [
+  { name: 'Harrow Bank, Brunswick', kind: 'Branch', street: '400 Sydney Road', x: -.55, y: 6.1, open: [9.5, 16], next: 'tomorrow, 9:30 am', does: ['in', 'coins', 'desk'], step: true, fee: [0, 0, 0] },
+  { name: 'Harrow Bank, outside', kind: 'Cash machine', street: '400 Sydney Road', x: -.25, y: 5.75, does: ['out', 'in'], step: true, fee: [0, 2.5, 5], notes: '$20 and $50, up to $1,000 a day' },
+  { name: 'Station Street 7-day store', kind: 'Cash machine in a shop', street: '12 Station Street', x: -1.2, y: 5.2, open: [7, 23], does: ['out'], step: false, fee: [2.9, 2.9, 7.5], notes: '$50 only, up to $400 a day' },
+  { name: 'Brunswick Post Office', kind: 'Post office', street: '231 Sydney Road', x: -.5, y: 4.3, open: [9, 17], next: 'tomorrow, 9 am', does: ['out', 'in', 'coins', 'desk'], step: true, fee: [0, 0, null], notes: 'Any notes, up to $2,000 with your ID' },
+  { name: 'Harrow Bank, Coburg', kind: 'Branch', street: '21 Bell Street', x: .3, y: 7.8, open: [9.5, 17], next: 'tomorrow, 9:30 am', does: ['out', 'in', 'coins', 'desk'], step: true, fee: [0, 2.5, 5], notes: '$20, $50 and $100, up to $5,000 at the desk' },
+  { name: 'Lygon Street arcade', kind: 'Cash machine', street: '310 Lygon Street', x: .8, y: 2.2, does: ['out'], step: true, fee: [0, 2.5, 5], notes: '$20 and $50, up to $1,000 a day', broken: 'Out of cash since 2:10 pm' },
+  { name: 'Harrow Bank, Preston', kind: 'Branch', street: '88 High Street', x: 3.2, y: 7.9, open: [9.5, 17], next: 'tomorrow, 9:30 am', does: ['out', 'in', 'desk'], step: false, fee: [0, 2.5, 5], notes: '$20 and $50, up to $5,000 at the desk' },
+  { name: 'Essendon Station', kind: 'Cash machine', street: 'Russell Street', x: -4.5, y: 7.1, does: ['out'], step: true, fee: [0, 2.5, 5], notes: '$20 and $50, up to $1,000 a day' }].map((p, id) => ({ id, ...p }));
+const WANT = [['out', 'Get cash', 'cash'], ['in', 'Pay cash in', 'upload'], ['desk', 'Talk to someone', 'user'], ['step', 'Step-free', 'check'], ['free', 'No fee', 'check']];
+let at, want, card, open, list = [], off = []; const km = (n) => n < 10 ? `${n.toFixed(1)} km` : `${Math.round(n)} km`, far = (p) => Math.hypot(at.x - p.x, at.y - p.y), clock = (t) => { const H = Math.floor(t), m = Math.round((t - H) * 60); return `${H % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${H < 12 ? 'am' : 'pm'}`; };
+const feeOf = (p) => p.fee[{ own: 0, other: 1, abroad: 2 }[card]], isOpen = (p) => !p.open || p.open[0] <= NOW && NOW < p.open[1], left = (p) => p.open ? Math.round((p.open[1] - NOW) * 60) : Infinity;
+const feeText = (p) => { const f = feeOf(p); return !p.does.includes('out') ? '' : f === null ? 'Not with this card' : f ? `${M(f)} fee` : 'No fee'; };
+const when = (p) => !p.open ? 'Day and night' : isOpen(p) ? (left(p) <= 60 ? `Closes in ${left(p)} minutes` : `Open until ${clock(p.open[1])}`) : `Closed, opens ${p.next}`;
+const works = (p) => isOpen(p) && !p.broken && !(want.has('out') && feeOf(p) === null);
+  /* a drawn map of the bay: the view is a centre and how many kilometres fit in the shorter side */
+  const pts = (a) => a.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${-y}`).join('');
+  const TOWN = `<path class="sea" d="${pts([[-90, -52], [-62, -40], [-50, -40], [-34, -26], [-20, -14], [-10, -9], [-7, -6.4], [-5.6, -5.9], [-5.2, -4.4], [-4.6, -3.2], [-3.6, -3.4], [-2.2, -3.5], [-.6, -4.3], [.6, -5.4], [1.2, -7], [2.4, -9], [4, -13], [8, -24], [10, -60], [-90, -90]])}Z"/><path class="park" d="${pts([[-1.8, 4.6], [-.9, 4.8], [-.8, 2.9], [-1.7, 2.8]])}ZM${pts([[1.2, -1.2], [2.2, -1.4], [2, -2.6], [1, -2.4]]).slice(1)}ZM${pts([[5.2, 4.2], [7.6, 4.8], [8, 3.4], [5.6, 2.6]]).slice(1)}Z"/>
+    <path class="river" stroke-width=".32" d="${pts([[20, 6.6], [14, 5.4], [11, 4], [8.4, 3.2], [6.6, 1.8], [5, 1.2], [4.8, -.4], [3.4, -2], [1.6, -.8], [0, -.7], [-1.8, -.4], [-3.4, -.9], [-4.4, -2.2], [-4.4, -3.6]])}"/>
+    <g class="road"><path stroke-width=".26" d="${pts([[-.6, 20], [-.5, 5], [0, 0], [1.4, -5], [4, -10]])}${pts([[3.6, 20], [3.2, 8], [1, 1.6]])}${pts([[-20, 6], [-5.6, 1.4], [0, .6], [6, .2], [20, .8]])}${pts([[-60, -34], [-14, -4], [-6, -2.4], [-2, -2], [3, -3.4], [20, -9]])}${pts([[5.4, 2], [9, 2.6], [20, 3]])}"/><path stroke-width=".12" d="${pts([[-9, 8.2], [0, 8], [12, 7.4]])}${pts([[-9, 5], [4, 5.2], [14, 7]])}${pts([[-5.4, 12], [-4.6, 6], [-3, 2]])}${pts([[6.4, 4], [6.4, -9]])}${pts([[2.6, 2], [2.6, -8]])}${pts([[-6, 1], [-6.2, -5]])}${pts([[10.5, 8], [10.5, -9]])}${pts([[-9, 1], [-9, 9]])}"/></g>`;
+  const makeMap = (el, draw) => { el.insertAdjacentHTML('afterbegin', `<svg class="town" aria-hidden="true">${TOWN}</svg><div class="lay"></div>`); const svg = $('.town', el), lay = $('.lay', el), m = { x: 0, y: 0, span: 16, el, lay, svg };
+    m.at = (x, y) => [(x - m.x) * m.k + el.clientWidth / 2, (m.y - y) * m.k + el.clientHeight / 2]; m.from = (px, py) => [(px - el.clientWidth / 2) / m.k + m.x, m.y - (py - el.clientHeight / 2) / m.k];
+    m.css = (x, y) => { const [l, t] = m.at(x, y); return `left:${l.toFixed(1)}px;top:${t.toFixed(1)}px`; };
+    m.draw = () => { const w = el.clientWidth, hh = el.clientHeight; if (!w || !m.ready) return; m.k = Math.min(w, hh) / m.span; svg.setAttribute('viewBox', `${m.x - w / 2 / m.k} ${-m.y - hh / 2 / m.k} ${w / m.k} ${hh / m.k}`); draw(m); };
+    m.names = () => m.span > 34 ? '' : LABELS.map(([t, x, y]) => `<span class="lab" style="${m.css(x, y)}">${t}</span>`).join('');
+    m.look = (x, y, span) => { Object.assign(m, { x, y, span, ready: true }); m.draw(); }; new ResizeObserver(() => m.draw()).observe(el); return m; };
+
+const pin = (s, i, bad) => `<button class="pin${bad ? ' is-off' : ''}" type="button" data-id="${s.id}" aria-pressed="${s.id === open}" aria-label="${bad ? '' : `${i + 1}, `}${h(s.name)}${bad ? ', not now' : ''}" style="${map.css(s.x, s.y)}"><span>${bad ? '×' : i + 1}</span></button>`;
+const map = makeMap($('#map'), (m) => { m.lay.innerHTML = `${m.names()}${at ? `<span class="me" style="${m.css(at.x, at.y)}"></span>` : ''}${off.map((s) => pin(s, 0, true)).join('')}${list.map((s, i) => pin(s, i)).join('')}`; });
+const fit = () => { const p = [at, ...list, ...off], xs = p.map((s) => s.x), ys = p.map((s) => s.y), X = Math.max(...xs), x = Math.min(...xs), Y = Math.max(...ys), y = Math.min(...ys), e = $('#map'), a = e.clientWidth / e.clientHeight; map.look((X + x) / 2, (Y + y) / 2 + .3, Math.max(4, Y - y, (X - x) / Math.max(1, a)) * 1.5); };
+const row = (s, i, bad) => `<li class="${bad ? 'is-off' : ''}"><button class="shop" type="button" data-id="${s.id}" aria-expanded="${s.id === open}" aria-controls="m${s.id}"><span class="no" aria-hidden="true">${bad ? '×' : i + 1}</span><span><b>${h(s.name)}</b><small>${s.kind}</small><small class="${s.broken ? 'no2' : ''}">${s.broken || when(s)}</small></span><span class="end"><span class="fee">${want.has('out') || want.has('free') || !want.size ? feeText(s) : ''}</span><small class="ui-num">${km(far(s))}</small></span></button>
+  <div class="more" id="m${s.id}"${s.id === open ? '' : ' hidden'}><ul class="can">${[...Object.entries(CAN).map(([k, v]) => [s.does.includes(k), v[1]]), [s.step, 'step-free']].map(([ok, t]) => `<li class="${ok ? '' : 'non'}">${icon(ok ? 'check' : 'x', 'sm')}<span>${ok ? t[0].toUpperCase() + t.slice(1) : t === 'step-free' ? 'Has a step at the door' : { 'gives cash': 'Gives no cash', 'takes cash in': 'Takes no cash in', 'takes coins': 'No coins', 'somebody at a desk': 'Nobody at a desk' }[t]}</span></li>`).join('')}</ul>${s.notes ? `<p>${s.notes}</p>` : ''}<div class="ui-row ui-row--wrap"><span>${s.street}</span><button class="ui-btn ui-btn--sm" data-ui-copy="${s.street}">Copy address</button></div></div></li>`;
+function draw(refit) { const ok = PLACE.filter((p) => far(p) < 30 && [...want].every((w) => w === 'step' ? p.step : w === 'free' ? !p.does.includes('out') || feeOf(p) === 0 : p.does.includes(w))).sort((a, b) => far(a) - far(b)); list = ok.filter(works); off = ok.filter((p) => !works(p)); if (![...list, ...off].some((p) => p.id === open)) open = null;
+  $$('#want button').forEach((b) => b.setAttribute('aria-pressed', want.has(b.dataset.w))); const act = [...want].filter((w) => CAN[w]).map((w) => ({ out: 'get cash', in: 'pay cash in', desk: 'talk to someone' }[w])); const near = [...PLACE].filter((p) => [...want].every((w) => w === 'step' ? p.step : w === 'free' ? feeOf(p) === 0 : p.does.includes(w))).sort((a, b) => far(a) - far(b))[0];
+  $('#t').textContent = list.length ? `${list.length} ${list.length === 1 ? 'place' : 'places'}${act.length ? ` to ${act.join(' and ')}` : ''} now` : ok.length ? 'Nothing is open for that now' : 'Nothing within 30 km';
+  $('#res').innerHTML = list.map((s, i) => row(s, i)).join('') || (ok.length ? '' : `<li style="padding:12px 8px">${near ? `<p>The nearest is ${h(near.name)}, ${km(far(near))} away.</p>` : '<p>No place does all of that. Take one wish away.</p>'}</li>`); $('#off').innerHTML = off.length ? `<li class="sub">Not now</li>${off.map((s) => row(s, 0, true)).join('')}` : ''; $('#map').hidden = !ok.length; if (ok.length) refit ? fit() : map.draw(); }
+$('#want').innerHTML = WANT.map(([w, t]) => `<button class="ui-btn ui-btn--toggle" type="button" data-w="${w}" aria-pressed="false">${t}</button>`).join('');
+$('#want').onclick = (e) => { const b = e.target.closest('[data-w]'); if (!b) return; want.has(b.dataset.w) ? want.delete(b.dataset.w) : want.add(b.dataset.w); draw(true); ui.say($('#t').textContent); };
+$('#card').onchange = (e) => { card = e.target.value; draw(true); ui.say($('#t').textContent); };
+const show = (id, from) => { open = open === id && from === 'list' ? null : id; $$('.shop').forEach((b) => { const on = +b.dataset.id === open; b.setAttribute('aria-expanded', on); document.getElementById(`m${b.dataset.id}`).hidden = !on; }); $$('.pin').forEach((p) => p.setAttribute('aria-pressed', +p.dataset.id === open)); if (from === 'pin') $(`.shop[data-id="${id}"]`).scrollIntoView({ block: 'nearest' }); };
+document.addEventListener('click', (e) => { const p = e.target.closest('.pin'), s = e.target.closest('.shop'); if (p) show(+p.dataset.id, 'pin'); if (s) show(+s.dataset.id, 'list'); });
+const place = (text) => { const t = text.trim().toLowerCase(); return t && (PLACES.find((p) => p.code === t || p.full.toLowerCase() === t || p.name.toLowerCase() === t) || PLACES.find((p) => t.length > 2 && (p.name.toLowerCase().startsWith(t) || p.code.startsWith(t)))); };
+const go = () => { const i = $('#pl'), e = $('#pl-e'), p = place(i.value); if (p) { i.value = p.full; i.removeAttribute('aria-invalid'); e.hidden = true; if (p !== at) { at = p; open = null; draw(true); ui.say($('#t').textContent); } } else { i.setAttribute('aria-invalid', 'true'); e.innerHTML = `${icon('alert', 'sm')}<span>${i.value.trim() ? 'We do not know that place. Try a suburb or a postcode, such as 3056' : 'Type a suburb or a postcode, such as 3056'}</span>`; e.hidden = false; } };
+$('#pl').addEventListener('change', go); $('#pl').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; at = s === 'nothing-near' ? PLACES[6] : PLACES[0]; want = new Set({ 'pay-cash-in': ['in'], 'talk-to-someone': ['desk', 'step'], 'nothing-open': ['desk', 'step'] }[s] || ['out']); card = s === 'card-from-abroad' ? 'abroad' : 'own'; $('#card').value = card; open = s === 'place-open' ? 1 : null; PLACE.forEach((p) => { p.shut ??= p.open; p.open = s === 'nothing-open' && p.shut ? [9.5, 16] : p.shut; }); $('#pl').value = at.full; $('#pl').removeAttribute('aria-invalid'); $('#pl-e').hidden = true; draw(true); });
+})();
+</script>
+</body>
+</html>

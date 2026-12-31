@@ -3,7 +3,7 @@
 
 A timer runs while you are alone. Press I am safe in time, or a person is called with your place.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Home visits, night shifts, work on roofs or in empty buildings, and older people who live alone.

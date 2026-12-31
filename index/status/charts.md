@@ -313,7 +313,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Monte Carlo forecast chart `monte-carlo-forecast-chart` | component | 19 | built | `retirement-planning` | 3 of 3 | Many possible futures, and in how many the money lasts |
 | Multi-chart grid `multi-chart-grid` | layout | 19 | built | `trend-charts` | 1 of 2 | Several charts side by side that share symbol or period |
 | Sensor graph in step with video `sensor-graph-with-video` | component | 19 | built | `media-players` | 1 of 2 | Measured values as lines under a film, with one marker moving through both |
-| Arrival forecast `arrival-forecast` | component | 18 | mapped |  | 0 of 2 | When it will arrive, and how sure that is |
+| Arrival forecast `arrival-forecast` | component | 18 | built | `parcel-tracking` | 1 of 2 | When it will arrive, and how sure that is |
 | Battery level chart `battery-level-chart` | component | 18 | mapped |  | 0 of 2 | Charge through the day and what used it |
 | Blood glucose day chart `blood-glucose-day-chart` | component | 18 | built | `medical-charts` | 3 of 3 | Sugar over the day with target band, meals and doses |
 | Blood pressure chart `blood-pressure-chart` | component | 18 | built | `medical-charts` | 2 of 3 | Upper and lower values over time by zone |
@@ -339,7 +339,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Survival curve `survival-curve` | component | 18 | built | `funnel-retention-charts` | 0 of 2 | Share still alive or working as time passes |
 | Audiogram `audiogram` | component | 17 | built | `medical-charts` | 1 of 1 | Hearing level by pitch for both ears |
 | Chart drawing tools `chart-drawing-tools` | component | 17 | built | `technical-analysis-charts` | 5 of 5 | Draw lines, levels, shapes and notes on a price chart |
-| Competitor price calendar `competitor-price-calendar` | component | 17 | mapped |  | 0 of 3 | Your price among rivals, by day |
+| Competitor price calendar `competitor-price-calendar` | component | 17 | built | `hotel-rates-and-rooms` | 1 of 4 | Your price among rivals, by day |
 | Contour plot `contour-plot` | component | 17 | built | `multivariate-charts` | 2 of 2 | Lines of equal value over two scales |
 | Cumulative distribution curve `cumulative-distribution-curve` | component | 17 | built | `distribution-charts` | 2 of 3 | Share of items at or below each value |
 | ECG viewer `ecg-viewer` | component | 17 | built | `medical-charts` | 2 of 5 | ECG on gridded paper with measuring lines |

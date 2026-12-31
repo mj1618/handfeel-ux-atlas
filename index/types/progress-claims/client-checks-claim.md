@@ -3,7 +3,7 @@
 
 Agree to each line, or pay less for it with a reason. The rest is not held up.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/progress-claims.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/progress-claims.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clients, main contractors and site managers who answer a claim with several lines.

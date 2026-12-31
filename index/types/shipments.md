@@ -4,7 +4,7 @@
 Send goods to a customer or to another shop, in one or more parcels.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-12 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: create shipment, book a label, shipping label, partial fulfilment, split shipment, ship in parts, part shipment, stock transfer, inventory transfer, store transfer, stock move, landed cost at checkout, delivered duty paid, import duties, DDP, DAP, rejected items, partial rejection, refused delivery, refused at delivery, proof of delivery, 3PL, third-party logistics, fulfilment partner, fulfilment service, warehouse partner, outsourced fulfilment, void label, void shipping label, cancel shipping label, label refund, unused labels, refund a label.
+13 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: create shipment, book a label, shipping label, partial fulfilment, split shipment, ship in parts, part shipment, stock transfer, inventory transfer, store transfer, stock move, landed cost at checkout, delivered duty paid, import duties, DDP, DAP, rejected items, partial rejection, refused delivery, refused at delivery, proof of delivery, 3PL, third-party logistics, fulfilment partner, fulfilment service, warehouse partner, outsourced fulfilment, void label, void shipping label, cancel shipping label, label refund, unused labels, refund a label, cartonization, box size suggestion, recommended packaging, box packing, which box fits, bin packing, dimensional weight.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a partner stores and sends your goods: **Outside warehouse (3PL) orders** (`sent-by-an-outside-warehouse`). You see what they took, sent or refused, and where their count differs from yours.
 - If customers check the goods at the door and may refuse some: **Partly refused delivery** (`refused-at-the-door`). Reason and photo are taken on the spot, and bill, credit and stock follow.
 - If labels are bought and then not used: **Cancel a shipping label** (`cancel-a-label`). It shows the days left for each, and makes the right one in the same step.
+- If packers guess the box, and parcels go out half empty: **Box size suggestion** (`best-box-for-these-items`). It takes the smallest box that works, and shows what the next size up would cost.
 
 ## Compare
 
@@ -38,6 +39,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Suggested stock transfers | Yes or no per product | Sales of the last weeks | One per route | Sales history per place | Good |
 | Pay duties now or on delivery | Pay now or at the door | The buyer | None or one | Both kinds of courier service | Good |
 | Partly refused delivery | What was taken, and why not | The customer at the door | One | Phone with a camera | Made for it |
+| Box size suggestion | Yes, or another box | Sizes of goods and boxes | One | Three measurements per product | Good, drawing first |
 
 ## Options
 
@@ -101,6 +103,11 @@ The buyer chooses: pay import charges now, or pay the courier more at the door. 
 Count what the customer takes at the door; the rest gets a reason, a photo and a credit. Best for: Own drivers and deliveries that are checked at the door: furniture, food, building supplies, wholesale. Avoid when: Couriers leave parcels without a check. Then it is a return.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/refused-at-the-door.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/refused-at-the-door.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/refused-at-the-door-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/refused-at-the-door.html)
 
+### 13. Box size suggestion (`best-box-for-these-items`)
+
+It picks the smallest of your boxes that holds the items, and draws how they lie in it. Best for: Shops that pack different mixes of goods into a handful of box sizes, above all when couriers charge for space. Avoid when: Nearly every order goes in the same box, or nobody will ever measure the goods.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/best-box-for-these-items.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/best-box-for-these-items.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/best-box-for-these-items-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/best-box-for-these-items.html)
+
 ## Pitfalls
 
 - Closing the order when one parcel has gone. What is left must stay on a list with a date.
@@ -119,6 +126,8 @@ Count what the customer takes at the door; the rest gets a reason, a photo and a
 - "Handed over" shown as "sent". The partner can still refuse.
 - Cancelling a label and sending the parcel with it anyway. Say that the printed one has to go.
 - Paying for labels that nobody used, because the last day to cancel is shown nowhere.
+- Suggesting a box when a size is missing or nought. Ask for the measurements instead.
+- Asking “does it fit?” without using the answer. A wrong size has to be corrected at the product.
 
 ## Often used with it
 

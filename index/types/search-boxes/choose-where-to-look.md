@@ -3,7 +3,7 @@
 
 Choose where to look, such as Orders or Items, right in the search field.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with several big collections, folders or sites, for people who know which one they want.

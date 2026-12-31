@@ -3,7 +3,7 @@
 
 Scan the receipt, set how many come back, and the money goes back to the card that paid.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any shop with a till. The one to start with.

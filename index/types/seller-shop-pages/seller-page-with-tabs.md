@@ -3,7 +3,7 @@
 
 Cover and name on top; shop, services, reviews and about in tabs below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Large marketplaces with every kind of seller, and shops with a lot of each: goods, reviews, services, story.

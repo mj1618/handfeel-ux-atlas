@@ -3,7 +3,7 @@
 
 Every action with its keys. Press Change, then the new keys, and see at once if they are taken.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tools people use all day by keyboard: mail, help desks, order desks, editors, trading.

@@ -3,7 +3,7 @@
 
 Say once what you avoid, then scan or paste any list and get yes, no or not sure, with the reason.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Allergies, diets and skin care: shopping apps, food shops with many brands, recipe apps.
@@ -90,3 +90,4 @@ Scan and paste share the width on top, then what you avoid, the answer, the list
 - [Ingredient list with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition/ingredient-list-with-reasons.md): Every ingredient with its share, what it is there for and where it comes from.
 - [Menu with an allergen filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/hide-what-i-cannot-eat.md) in Restaurant menus and dish options: Tick what you do not eat once; each dish then says yes, no and why, or yes with a change.
 - [Allergen check for a guest](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/allergen-check-for-a-guest.md) in Dish costs and allergens: Press what the guest must avoid; the dishes sort into yes, only with a change, and no.
+- Alternative to [How long it keeps: cupboard, fridge, freezer](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition/how-long-it-keeps.md): Pick a food and see how long it keeps in cupboard, fridge and freezer, unopened and opened.

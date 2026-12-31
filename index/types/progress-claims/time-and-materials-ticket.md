@@ -3,7 +3,7 @@
 
 Write down hours and materials for extra work, then hand over the phone to sign.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/progress-claims.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/progress-claims.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Extra work that nobody could price beforehand, asked for and done on site.

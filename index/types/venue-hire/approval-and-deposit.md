@@ -3,7 +3,7 @@
 
 Staff check a request, set price and deposit, approve, and see who has not paid.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Venues where a person says yes to each hire and a deposit makes it firm.
@@ -80,4 +80,5 @@ The list fills the screen. A request opens over it, with “All requests” to g
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - [Venue hire enquiry form](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/venue-enquiry-form.md): Describe the event, see a guide price, send the request and wait for a yes.
 - [Bookings list for staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists.md): See all bookings, find one, and deal with what needs an answer.
+- Alternative to [Function diary with held and firm rooms](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/held-or-firm.md): Rooms by hour: firm is solid, held is dashed with a last day, and the second in line waits below.
 - Alternative to [Return check with deposit](https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin/return-check.md) in Running a hire shop: Four yes-or-no checks. The deposit to give back and where the item goes follow from them.

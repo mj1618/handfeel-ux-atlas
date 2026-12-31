@@ -3,7 +3,7 @@
 
 Try the AI on the first screen, then see examples, what it gets wrong, tests and prices.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A product that is mostly an AI, or an AI function sold on its own
@@ -86,3 +86,4 @@ Text left-aligned, box over the full width, examples below each other. Menu entr
 - [Interactive demo landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/interactive-demo-landing-page.md) in Landing pages: The first screen is a working tool you can use without an account.
 - [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
 - [Team chat home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages.md): Open the chat, see what concerns you, and catch up without reading everything.
+- Alternative to [Crypto project website](https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages/coin-or-token-website.md): What the coin is for, live price and supply, who holds it, the plan with what was kept, paper and audits.

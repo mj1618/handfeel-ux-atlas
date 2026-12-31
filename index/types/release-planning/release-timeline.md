@@ -3,7 +3,7 @@
 
 Each version is a bar on a calendar. Open one to see what is in it and whether it will be late.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Product and project leads with a few versions ahead, each with its own content and date.
@@ -78,3 +78,4 @@ Names stand above their bars, the whole range stays in view, and the list below 
 - [Now, next, later roadmap](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/rough-road-map.md) in Gantt charts, roadmaps and goals: Three columns say what comes first, without promising dates. Customers see the same page.
 - [Upcoming changes by deadline](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/upcoming-changes-by-deadline.md) in Changelog and release pages: Only changes you must act on, sorted by the day they stop working, with a checklist.
 - Alternative to [User story map](https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning/user-story-map.md): Steps of a customer across, stories below them, and a line for each version. Drag a story over the line.
+- Alternative to [Release calendar with freeze days](https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning/days-when-nothing-goes-out.md): A month with the days when nothing may go out. A release on such a day needs another date or a yes.

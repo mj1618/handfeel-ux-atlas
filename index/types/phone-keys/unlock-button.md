@@ -73,6 +73,7 @@ Door name and button fill the upper half, the list of doors follows below. Choos
 - watch: The nearest door and one round button; a buzz when it is open.
 - car: A single "Open gate" button that appears within 100 m of the gate.
 - home: The same button on a wall panel beside the door, without the distance rule.
+- Equivalent to [All doors live, with let in, hold open and lock](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-access-control/all-doors-live.md) in Door access control: Every door in a row: its state now, who last went in, and buttons to let in, hold open or lock.
 - Equivalent to [Door unlock schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-access-control/door-unlock-schedule.md) in Door access control: A week of bars shows when a door stands open to all and when it needs a card.
 
 ## Also consider

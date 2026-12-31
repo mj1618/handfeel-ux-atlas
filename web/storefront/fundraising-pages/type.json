@@ -3,7 +3,7 @@
   "name": "Fundraising pages",
   "section": "storefront",
   "job": "See the goal and the story, and back it.",
-  "summary": "Back a project, donate to a goal, sponsor a person or a team, lend, thank the givers, or follow what became of it.",
+  "summary": "Back a project, give to a goal or on a giving day, sponsor a person or team, lend, thank givers, or follow the news.",
   "usefulness": 39,
   "aka": [
     "crowdfunding page",
@@ -32,7 +32,16 @@
     "team totals",
     "team page",
     "charity run teams",
-    "join a team"
+    "join a team",
+    "giving day",
+    "giving day page",
+    "day of giving",
+    "24 hour fundraiser",
+    "telethon page",
+    "matching gifts",
+    "match challenge",
+    "power hour",
+    "fundraising countdown"
   ],
   "tags": [
     "crowdfunding",
@@ -49,7 +58,10 @@
     "thanks",
     "team",
     "leaderboard",
-    "ranking"
+    "ranking",
+    "giving day",
+    "match",
+    "countdown"
   ],
   "decide": [
     {
@@ -91,6 +103,11 @@
       "if": "Groups collect together: a run, a school, colleagues",
       "use": "teams-by-sum",
       "because": "Each gift counts for a person and for the team, and the order brings people back."
+    },
+    {
+      "if": "Everybody is asked on the same day, and somebody doubles the gifts",
+      "use": "one-day-with-a-clock",
+      "because": "The clock and the doubled hour give a true reason to do it now."
     }
   ],
   "compare": {
@@ -157,6 +174,13 @@
         "Teams in order of their sum",
         "Yes, to see their place",
         "Medium: questions about teams"
+      ],
+      "one-day-with-a-clock": [
+        "Thanks, and a doubled gift",
+        "At once",
+        "Total and time left",
+        "For one day, many times",
+        "High: sponsors, groups, a rush"
       ]
     }
   },
@@ -180,7 +204,8 @@
     "An empty bar on the first day. Ask ten friends to give before you share the page.",
     "Rounding 99.6% up to 100%. Round down until it is true.",
     "Moving the end date to make people hurry.",
-    "Showing how much somebody gave when they did not agree to it."
+    "Showing how much somebody gave when they did not agree to it.",
+    "A match that is used up while the page still says “doubled”. Show what is left of it, and stop in the same second."
   ],
   "usedIn": [
     "shop-home-pages",
@@ -194,7 +219,8 @@
     "payment-fields",
     "proof-sections",
     "order-confirmation-pages",
-    "stacked-lists"
+    "stacked-lists",
+    "countdowns"
   ],
   "sources": [
     {
@@ -275,6 +301,22 @@
       "url": "https://www.justgiving.com/for-charities/products/team-pages",
       "publisher": "JustGiving",
       "howUsed": "The sum of the team, the sums of its members, and who raised most.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Match my gift",
+      "url": "https://givingday.cornell.edu/matches",
+      "publisher": "Cornell University",
+      "howUsed": "Matches and challenges as a list with current, starting soon and ending soon. Informed the doubled hours and what follows when one ends.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Giving day software",
+      "url": "https://www.causevox.com/giving-day-software/",
+      "publisher": "CauseVox",
+      "howUsed": "Countdown clock, donation counter, thermometer, leaderboards and matches as the parts of the day.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1086,6 +1128,117 @@
         "first-day"
       ],
       "height": 900,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "one-day-with-a-clock",
+      "name": "Giving day page",
+      "usefulness": 34,
+      "idea": "All giving in 24 hours: a clock, a growing total, an hour of doubled gifts, and groups that compete.",
+      "bestFor": "Schools, universities, clubs and towns that ask everybody on the same day",
+      "avoidWhen": "You have nobody to double gifts and no groups to call people together: use a goal bar for some weeks",
+      "tradeoffs": {
+        "gains": [
+          "A true end makes people give today",
+          "A doubled hour brings people back at a set time",
+          "Counting givers lets small groups win"
+        ],
+        "costs": [
+          "One day needs weeks of preparation",
+          "Quiet once the day is over",
+          "The page has to stand a rush"
+        ]
+      },
+      "seenIn": [
+        "Columbia Giving Day",
+        "Cornell Giving Day",
+        "CauseVox",
+        "Bonterra GiveGab"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading, then the total large at the left and the time left large at the right, with one bar under both",
+          "Band while gifts are doubled: 2×, until when, who pays, how much of their money is left, and its own clock",
+          "Panel Give: three amounts, another amount, the group it counts for, the button with the sum, and under it what the cause gets",
+          "Groups in order, by most givers or by highest sum, with a bar each",
+          "Just given: the last four gifts with name, sum and group"
+        ],
+        "flow": [
+          "See the total and the time left",
+          "Choose an amount and a group",
+          "Read what it becomes: “The bakery gets $100.”",
+          "Press Give $50",
+          "The panel turns into thanks, with the new place of the group and a link to send on"
+        ],
+        "behaviour": [
+          "The clock counts down every second to midnight in the place of the cause",
+          "A gift is doubled only while the hour runs and the sponsor’s money lasts. When only a part is left, the line says how much is doubled",
+          "The first order is by number of givers, because then a small gift counts as much as a large one",
+          "New gifts change sums at once. Lists do not move while the pointer or the focus is in them",
+          "When the doubling ends, the band turns grey and names the next doubled hour",
+          "When the goal is reached early, a second goal takes its place",
+          "After midnight the clock says “It is over”, the order is final and late gifts are still taken"
+        ],
+        "states": [
+          "default: afternoon of the day, gifts are doubled",
+          "before: counts down to the start, takes promises, shows the doubled hours, offers a reminder",
+          "doubling-used-up: the sponsor’s money is gone before the hour is",
+          "gave: thanks, and what the group needs to get ahead",
+          "goal-reached: a second goal with two hours to go",
+          "over: final total and winner"
+        ],
+        "keyboard": [
+          "Tab: amounts, other amount, group, Give, order of the groups",
+          "Arrow keys: from amount to amount",
+          "Enter in the form: gives"
+        ],
+        "phone": "One column: total, clock and bar, then the panel, the doubled hour, the groups. Give is in the first screen.",
+        "a11y": [
+          "The clock is a timer that is not read out every second",
+          "What a gift becomes is announced when the amount changes",
+          "After giving, the focus goes to the thanks"
+        ],
+        "copy": [
+          "“Every gift is doubled until 3 pm”, not “2× match active”",
+          "“9:11:40 left, until midnight”",
+          "“Your $50 became $100.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "countdowns",
+          "how": "A live notification with total and time left on the day"
+        },
+        {
+          "formFactor": "screen",
+          "ref": "",
+          "how": "In the hall: total, clock and the newest names in large letters"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "Three mails: the evening before, at the doubled hour, and two hours before the end"
+        }
+      ],
+      "alternatives": [
+        "teams-by-sum",
+        "goal-bar-donation-page",
+        "countdowns"
+      ],
+      "states": [
+        "default",
+        "before",
+        "doubling-used-up",
+        "gave",
+        "goal-reached",
+        "over"
+      ],
+      "height": 980,
       "width": "full",
       "apps": [
         "any"

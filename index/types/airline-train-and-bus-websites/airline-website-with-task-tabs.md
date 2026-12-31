@@ -3,7 +3,7 @@
 
 One box with three tabs: book a flight, check in, or see if your flight is on time.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Airlines, and coach or ferry lines that sell seats

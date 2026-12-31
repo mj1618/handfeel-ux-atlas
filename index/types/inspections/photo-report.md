@@ -3,7 +3,7 @@
 
 Take many photos first, then sort them by area, draw on them, add a note. The report is ready.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Site visits, progress, damage and handovers, where nobody has a list of checks.

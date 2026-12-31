@@ -3,7 +3,7 @@
 
 Numbered steps, one person each. The next one can answer only when the one before has said yes.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Requests where a later yes depends on an earlier one: budget first, then the director, then finance. Also where the most expensive time should come last.

@@ -3,7 +3,7 @@
 
 Every price change in a table: from when, how much, how long, and at which shop.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Buyers for a business, price claims and checks, and things that change a few times a year

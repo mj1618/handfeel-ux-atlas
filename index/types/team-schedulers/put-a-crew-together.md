@@ -3,7 +3,7 @@
 
 Make a crew from people, a vehicle, a phone and an area, lasting or for some days, with missing skills shown.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Field service, building, utilities and events, where jobs go to a crew and not to one person.

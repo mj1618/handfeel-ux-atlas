@@ -3,7 +3,7 @@
 
 Take a picture of the passport. The fields fill, and the doubtful sign is shown for you to check.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Check-in and booking on a phone when full passport details are needed.
@@ -85,3 +85,4 @@ The camera opens with a frame and takes the picture by itself when it is sharp. 
 - [Fill from a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/fill-from-photo.md) in ID, tax, PIN, expiry date and number plate fields: Take a photo of the paper, then check each number beside its cut-out.
 - [Upload a document and check it beside the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill/upload-and-check.md) in Paste text and fill the form: Drop a PDF or photo. It fills the form, and shows you only the places it could not read well.
 - Alternative to [Hotel online check-in with door code](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/hotel-check-in-with-door-code.md) in Check-in and waiting: A short list of jobs before arrival. When all are done, the room number and door code appear.
+- Alternative to [Arrival card for the border](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/arrival-card-for-the-border.md): One card for all in the booking: where you stay, yes or no to what you bring, then a code to show.

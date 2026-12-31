@@ -3,7 +3,7 @@
 
 Choose days and write why. The owner says yes, no or other days, then deposit, handover and return are clear.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Neighbours, clubs, schools and companies that lend things to each other: tools, cameras, cars, toys, rooms

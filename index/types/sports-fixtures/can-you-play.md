@@ -3,7 +3,7 @@
 
 Each coming game has three buttons, and says how many can play and how many are needed.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Players and parents of any team, choir or shift group that needs a fixed number of people.

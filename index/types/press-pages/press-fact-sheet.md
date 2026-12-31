@@ -3,7 +3,7 @@
 
 One page of dated figures; press any fact to copy it as a finished sentence.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies, schools and authorities whose figures are often quoted, and fact checkers.

@@ -4,7 +4,7 @@
 Decide what a child may do, for how long and with whom, and change it easily.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: parental controls home, child account controls, family controls, family settings, kids mode, content restrictions, screen time, screen time limits, app limits, bedtime, downtime, pocket money, spending limit for a child, child account set-up, family member setup, supervised account, kids account, family centre, family pairing, teen supervision, parent view, ask for more time, routines, homework time, focus time for kids, school time, screen time schedule, device schedule, bedtime schedule, parental consent, parent consent request, guardian consent, verifiable parental consent, ask a parent, under 13 sign-up, ask to buy, purchase approval, COPPA consent, allowance, child money account, kids card, kids debit card, prepaid card for children, chores and rewards.
+12 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: parental controls home, child account controls, family controls, family settings, kids mode, content restrictions, screen time, screen time limits, app limits, bedtime, downtime, pocket money, spending limit for a child, child account set-up, family member setup, supervised account, kids account, family centre, family pairing, teen supervision, parent view, ask for more time, routines, homework time, focus time for kids, school time, screen time schedule, device schedule, bedtime schedule, parental consent, parent consent request, guardian consent, verifiable parental consent, ask a parent, under 13 sign-up, ask to buy, purchase approval, COPPA consent, allowance, child money account, kids card, kids debit card, prepaid card for children, chores and rewards, web filter, website filter, content filter, site blocker, safe browsing for kids, block websites, allowed websites, ask to browse, pause internet, Wi-Fi pause, pause Wi-Fi, router parental controls, family profile on a router, device groups on a router, internet bedtime.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the child is about 13 or older: **Teen account with a family centre** (`teen-family-centre`). Parents see who, never the words, and the teen sees the same page.
 - If children sign up by themselves, or want to buy something: **Parental consent** (`parent-must-agree`). The child is not sent away, and nothing is kept until an adult has agreed.
 - If it is about money, not time: pocket money, chores, a card for shops: **Pocket money and card for a child** (`pocket-money-and-card`). Weekly amount, extra for chores, what the card may do and savings stand on one page, and the child sees the same rules.
+- If the question is which websites open, not for how long: **Web filter with a page to ask** (`websites-by-kind`). Kinds cover sites nobody has heard of, single sites correct them, and the child can ask from the blocked page.
+- If everything of one child should go offline, also the console and the TV: **Pause the internet for one person** (`internet-off-for-one-person`). It works at the router, so nothing has to be installed on any device.
 
 ## Compare
 
@@ -33,7 +35,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Ask for more time | May I, just today? | One press per request | 6 to 15 | A way to ask | Asked ten times a day |
 | Rules by time of day | What works at this hour? | Three ready sets, then exceptions | 5 to 15 | The rules change by themselves | Out of date in the holidays |
 | Teen account with a family centre | Who is my teen talking to? | A look a week | 13 to 17 | Knows exactly what is seen | Ends when the teen says so |
+| Web filter with a page to ask | Which sites may open? | Eight switches, then exceptions | 6 to 15 | A blocked page that explains | Blocks a site for homework |
 | Pocket money and card for a child | What may my child spend? | One set-up, then a yes | 6 to 17 | Own balance, own card | A no at the till |
+| Pause the internet for one person | Can everything stop now? | One press, or set hours | 6 to 15 | No internet, and until when | Mobile data goes on |
 
 ## Options
 
@@ -82,10 +86,20 @@ School, homework, dinner and bedtime each have their own rules, and switch by th
 Parents see who their teen talked to this week, never the words, and the teen sees the same. Best for: Chat, social and gaming products for people from 13 to 17. Avoid when: The child is under 13. Then parents decide on contacts themselves.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/teen-family-centre.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/teen-family-centre.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/teen-family-centre-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/teen-family-centre.html)
 
-### 10. Pocket money and card for a child (`pocket-money-and-card`)
+### 10. Web filter with a page to ask (`websites-by-kind`)
+
+Switch off kinds of websites, allow single ones, or only a list. The blocked page lets the child ask. Best for: Family apps, school devices, routers and browsers for children. Avoid when: The problem is one app or the time spent. Limit the app or the time.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/websites-by-kind.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/websites-by-kind.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/websites-by-kind-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/websites-by-kind.html)
+
+### 11. Pocket money and card for a child (`pocket-money-and-card`)
 
 Weekly pocket money, chores that earn more, what the card may do, and what is saved, on one page. Best for: Family banking, children’s cards, and shops or games where a child spends from its own balance. Avoid when: There is no balance: to allow single purchases, use the request in parental consent.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/pocket-money-and-card.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/pocket-money-and-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/pocket-money-and-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/pocket-money-and-card.html)
+
+### 12. Pause the internet for one person (`internet-off-for-one-person`)
+
+All devices of one person are a group. One press stops them now, until a time, or each night. Best for: Router and internet provider apps, for homes with many kinds of devices. Avoid when: Homework needs the internet on the same tablet. Then limit apps or websites.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/internet-off-for-one-person.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/internet-off-for-one-person.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/previews/internet-off-for-one-person-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/parental-controls/internet-off-for-one-person.html)
 
 ## Pitfalls
 
@@ -100,9 +114,12 @@ Weekly pocket money, chores that earn more, what the card may do, and what is sa
 - A child who cannot see its own limits, and thinks that the tablet is broken.
 - Keeping a child’s details while nobody has agreed yet, or a parent’s address after a no.
 - A card that is refused in a shop without a word. Tell the child and the parent why, in the same minute.
+- A blocked page that looks like a broken one. Say that it is blocked, why, and how to ask.
+- Pausing the Wi-Fi of a phone and calling it offline. It still has mobile data, so say so.
+- A new device that belongs to nobody. No pause reaches it.
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Choices before you enter](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Savings goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md), [Company cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Bank cards: order, lose, share](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-card-help.md), [Apps for children who cannot read yet](https://mj1618.github.io/handfeel-ux-atlas/index/types/apps-for-young-children.md), [Devices on a network](https://mj1618.github.io/handfeel-ux-atlas/index/types/devices-on-a-network.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Choices before you enter](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Savings goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md), [Company cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards.md), [Wi-Fi, VPN and mobile plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Bank cards: order, lose, share](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-card-help.md), [Apps for children who cannot read yet](https://mj1618.github.io/handfeel-ux-atlas/index/types/apps-for-young-children.md), [Devices on a network](https://mj1618.github.io/handfeel-ux-atlas/index/types/devices-on-a-network.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=parental-controls. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.json

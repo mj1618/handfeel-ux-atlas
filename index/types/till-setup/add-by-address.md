@@ -3,7 +3,7 @@
 
 Type the address from the printer’s own slip. The till checks it and says what it found.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Wired receipt printers, kitchen and back office printers, and networks where searching finds nothing.

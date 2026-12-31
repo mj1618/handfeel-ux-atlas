@@ -3,7 +3,7 @@
 
 Switch on what to look for, such as card numbers. Paste a text and see what gets covered.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Notes, tickets, chats and call summaries, where people type numbers that should not be there.
@@ -80,4 +80,4 @@ The try-out comes first, the rules below it. The dialog is a sheet from the bott
 
 - [Field sensitivity labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules/field-sensitivity-labels.md): Every field gets a mark: not personal, personal or sensitive. The mark decides who sees it.
 - [Mail rules, spam and away replies](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules.md): Decide once what happens to mail, and get back what went the wrong way.
-- [Leak alerts and safety checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-leak-alerts.md): Find out that your details, your sharing or your device are no longer safe, and put it right step by step.
+- [Leak alerts and safety checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-leak-alerts.md): Find out that details, sharing or a device are no longer safe, and put it right step by step.

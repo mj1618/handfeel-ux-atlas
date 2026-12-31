@@ -3,7 +3,7 @@
 
 One main slider, then a slider and a mute button for music, voice, alerts and each person.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where sounds overlap: calls, shop tills with music, games, screen readers, control rooms.
@@ -83,5 +83,6 @@ The name and percent stand above the slider, which then has the full width. The 
 - [Playback settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/playback-settings.md): Quality for each network, autoplay, crossfade, volume and speed on one page.
 - [A sound for each event](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/sound-for-each-event.md): One row for each event with its sound and its buzz. Two alike are pointed out.
 - [Joining a call](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md): Get into the right call on time, with working sound and picture, and share the right thing.
+- Alternative to [Sound switch for a website](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/site-sound-on-or-off.md): Moving bars in the corner turn a site’s sound on or off, or it asks once at the entry.
+- Alternative to [Clear speech and softer loud scenes](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/clear-speech-and-softer-bangs.md): Two buttons on the player lift the voices and soften bangs, or come on by themselves at night.
 - Alternative to [Voice and background slider](https://mj1618.github.io/handfeel-ux-atlas/index/types/noise-removal/voice-and-background-balance.md) in Noise removal and splitting a song: Slide left for only the voice, right for only the background, or stop in between.
-- Alternative to [Stem separation mixer](https://mj1618.github.io/handfeel-ux-atlas/index/types/noise-removal/stem-separation-mixer.md) in Noise removal and splitting a song: A song becomes four tracks: voice, drums, bass, the rest. Mute, solo or set each one.

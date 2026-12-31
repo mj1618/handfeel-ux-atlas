@@ -3,7 +3,7 @@
   "name": "Ingredients and nutrition",
   "section": "storefront",
   "job": "See what is in a product, where it comes from and whether it is good for you.",
-  "summary": "Nutrition table, traffic lights, two scores, portion slider, ingredient list and check, origin map, exploded view.",
+  "summary": "Nutrition table, traffic lights, two scores, portions, ingredients, origin, exploded view and how long it keeps.",
   "usefulness": 33,
   "aka": [
     "nutrition facts",
@@ -39,7 +39,15 @@
     "fair trade rating",
     "brand ethics rating",
     "animal welfare rating",
-    "ethical shopping"
+    "ethical shopping",
+    "food storage guide",
+    "shelf life",
+    "shelf life lookup",
+    "keep or toss",
+    "how long does it last",
+    "use by date",
+    "storage instructions",
+    "once opened"
   ],
   "tags": [
     "food",
@@ -48,7 +56,10 @@
     "materials",
     "origin",
     "allergens",
-    "label"
+    "label",
+    "storage",
+    "shelf life",
+    "reminder"
   ],
   "decide": [
     {
@@ -95,6 +106,11 @@
       "if": "People want to buy what is better for workers, climate and animals",
       "use": "people-and-nature-score",
       "because": "Each theme has its own bar and source, so one good point cannot cover a bad one."
+    },
+    {
+      "if": "People have an open pack and ask whether it is still good",
+      "use": "how-long-it-keeps",
+      "because": "It counts from the day it was opened and names the last day."
     }
   ],
   "compare": {
@@ -168,6 +184,13 @@
         "Seconds, more on demand",
         "Makers’ reports and audits",
         "Yes: clothes, cosmetics, wood"
+      ],
+      "how-long-it-keeps": [
+        "Can I still eat it",
+        "Three places with their times",
+        "Seconds",
+        "A storage guide per food",
+        "No"
       ]
     }
   },
@@ -191,7 +214,8 @@
     "Hiding the full list as printed on the pack behind the friendly version.",
     "Saying yes when a word could not be read or can mean two things. That is a not sure.",
     "Marking cocoa butter as milk and buckwheat as wheat. People stop believing the check.",
-    "One green leaf for everything. Show each theme, and who says so."
+    "One green leaf for everything. Show each theme, and who says so.",
+    "A storage time without the place and without “opened”. The same sauce keeps 18 months or four days."
   ],
   "usedIn": [
     "product-pages",
@@ -203,7 +227,8 @@
     "product-galleries",
     "food-menus",
     "recipe-pages",
-    "comparisons"
+    "comparisons",
+    "reminders"
   ],
   "sources": [
     {
@@ -323,6 +348,22 @@
       "url": "https://world.openfoodfacts.org/green-score-methodology",
       "publisher": "Open Food Facts",
       "howUsed": "Bonus for labels and origin, penalty for packaging, and packaging that caps the best grade. Basis for the rule that a weak theme limits the score.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "The Food Keeper",
+      "url": "https://web1.augusta.edu/student-affairs/documents/foodkeeperbrochure.pdf",
+      "publisher": "Food Marketing Institute with Cornell University",
+      "howUsed": "Every time in the demo, and the advice to throw out food that was too warm or looks, smells or feels unusual.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "StillTasty",
+      "url": "https://www.stilltasty.com/",
+      "publisher": "StillTasty",
+      "howUsed": "Search by food, then pantry, fridge and freezer.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1212,6 +1253,124 @@
       "width": "full",
       "apps": [
         "commerce"
+      ]
+    },
+    {
+      "id": "how-long-it-keeps",
+      "name": "How long it keeps: cupboard, fridge, freezer",
+      "usefulness": 34,
+      "idea": "Pick a food and see how long it keeps in cupboard, fridge and freezer, unopened and opened.",
+      "bestFor": "Food shops, recipe apps, meal kits and packs with a code to scan",
+      "avoidWhen": "You sell one product with a date printed on it: write “Eat within 3 days of opening” beside the date",
+      "tradeoffs": {
+        "gains": [
+          "Answers for an open pack, which the printed date does not",
+          "Three places side by side show how to save it",
+          "Ends in a day, not in a number to count from"
+        ],
+        "costs": [
+          "Times are general, not for this very pack",
+          "Needs a source people can trust"
+        ]
+      },
+      "seenIn": [
+        "StillTasty",
+        "The Food Keeper"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Field Food: type or pick",
+          "Grid: columns Cupboard, Fridge, Freezer; rows Unopened and Opened, or one row when it makes no difference. Each cell holds a time or says why there is none",
+          "Below: Opened on, with a date, then the day in large type: “Eat it by Friday 1 January”",
+          "Button Remind me, with the day",
+          "Beside it: throw it out sooner if",
+          "Where the times come from"
+        ],
+        "flow": [
+          "Type the food",
+          "See the times; the most usual case is chosen (opened, in the fridge)",
+          "Press another cell if it is somewhere else",
+          "Give the day it was opened, bought or frozen",
+          "Read the last day, and set a reminder"
+        ],
+        "behaviour": [
+          "The last day counts from the longer time, the line below names the shorter one: “At its best until Thursday”",
+          "Between the two it says “It could go off from now on”",
+          "After it: “Throw it out” in the fridge, “Past its best” in cupboard and freezer",
+          "The label of the date follows the cell: Opened on, Bought on, Frozen on",
+          "Times in hours need no date",
+          "The reminder is one day before for days, three days before for weeks and months",
+          "What the source does not give is “Not in the guide”, never a guess",
+          "A food that is not listed gets no time, only the advice to go by the pack"
+        ],
+        "states": [
+          "default: lasagne, opened, in the fridge",
+          "jar-of-sauce: cupboard until opened, then four days",
+          "one-row-only: eggs, where opening does not matter",
+          "in-the-freezer: counted from the day it was frozen",
+          "past-its-time: the day is over",
+          "reminder-set: with the day, and Take it off",
+          "not-in-the-guide: a food nobody has times for"
+        ],
+        "keyboard": [
+          "Type and arrows in the food field, Enter picks",
+          "Arrow keys: from cell to cell",
+          "The date takes “yesterday”, “22 dec” or the calendar"
+        ],
+        "phone": "The three places stand under each other in each group, with name at the left and time beside it.",
+        "a11y": [
+          "The cells are one group of choices, each read as “Opened, Fridge: 3 to 4 days”",
+          "The day is read out when it changes",
+          "Cells without a time are text, not switched-off buttons"
+        ],
+        "copy": [
+          "“Eat it by Friday 1 January”, not “4 days”",
+          "“Throw it out” for food, not “expired”",
+          "Say when it is only taste: “Past its best”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "reminders",
+          "how": "A scan of the pack opens the food; the reminder is a notification with “Eaten” and “Thrown out”"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "reminders",
+          "how": "“Lasagne: last day is tomorrow”"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“How long does open pasta sauce keep?” gives one sentence"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "On the pack: “Once open, keep in the fridge and eat within 4 days”"
+        }
+      ],
+      "alternatives": [
+        "ingredients-and-nutrition/check-for-what-you-avoid",
+        "reminders",
+        "recipe-pages"
+      ],
+      "states": [
+        "default",
+        "jar-of-sauce",
+        "one-row-only",
+        "in-the-freezer",
+        "past-its-time",
+        "reminder-set",
+        "not-in-the-guide"
+      ],
+      "height": 760,
+      "width": "container",
+      "apps": [
+        "commerce",
+        "health"
       ]
     }
   ]

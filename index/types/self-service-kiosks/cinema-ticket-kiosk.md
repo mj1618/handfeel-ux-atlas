@@ -83,7 +83,7 @@ On a narrow, upright screen the times stand under each film, three in a row, the
 
 ## The same job elsewhere
 
-- phone: The same choice before leaving home, with a code to show at the door. See [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md): Choose which tickets and how many for an event, museum or attraction.
+- phone: The same choice before leaving home, with a code to show at the door. See [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md): Choose which tickets and how many: for an event, a museum, a dinner, or a bus and train ride.
 - kiosk: For trains and buses: the most bought tickets first, no seats. See [Ticket machine home](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/ticket-machine-home/component.json): Three popular tickets with prices, other stations by name, and topping up a travel card. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/ticket-machine-home/)
 - phone: The ticket itself, with nothing to print. See [Ticket with QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets/ticket-with-code.md) in Tickets on the phone: The code fills the ticket, with gate, row and seat below. Press it to fill the screen.
 

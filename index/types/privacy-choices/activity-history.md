@@ -3,7 +3,7 @@
 
 What was recorded, day by day. Delete one entry, a day or a period, or pause it.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. 
 
 - Best for: Search, video, music, shopping, maps, assistants: products that remember what people do and use it for suggestions.
@@ -91,7 +91,7 @@ The time goes to the second line of the entry, and the cross stays at the right 
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
 - Alternative to [Personal data overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/personal-data-overview.md): Every fact kept about you in a row: why, who sees it, and Correct or Delete.
 - Alternative to [History page by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history/history-by-day.md) in Back, forward and history: Everything you opened, one list under a heading per day, with search and removal.
-- Alternative to [Clear history by time span](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history/clear-history.md) in Back, forward and history: Choose the last hour, today, a week or everything, see how many pages go, and clear them.
+- Alternative to [Private session that leaves no history](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/session-without-history.md): Start a private session. The page looks different, and all you did is forgotten when you end it.
 
 ## Tested by agents, not by people
 

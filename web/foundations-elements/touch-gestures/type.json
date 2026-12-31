@@ -2,8 +2,8 @@
   "id": "touch-gestures",
   "name": "Touch gestures",
   "section": "foundations-elements",
-  "job": "Do something by moving a finger, and find out that this is possible.",
-  "summary": "Swipe, hold, pinch and pull, and four ways to show somebody that they exist.",
+  "job": "Do something by moving a finger or the phone itself, and find out that this is possible.",
+  "summary": "Swipe, hold, pinch, pull, shake and tilt, and four ways to show somebody that they exist.",
   "usefulness": 34,
   "aka": [
     "swipe",
@@ -28,7 +28,14 @@
     "hint motion",
     "two-finger undo",
     "finger shortcuts",
-    "gesture list"
+    "gesture list",
+    "shake to undo",
+    "motion input",
+    "tilt to scroll",
+    "gyroscope control",
+    "tilt and shake input",
+    "motion actuation",
+    "device motion"
   ],
   "tags": [
     "touch",
@@ -36,7 +43,10 @@
     "hold",
     "pinch",
     "hint",
-    "phone"
+    "phone",
+    "shake",
+    "tilt",
+    "motion"
   ],
   "decide": [
     {
@@ -78,6 +88,11 @@
       "if": "An editor has five or more finger shortcuts, and people forget them",
       "use": "gesture-list-for-editors",
       "because": "One list shows them all on the real page, and people open it again when they need it."
+    },
+    {
+      "if": "Both hands hold the phone, or a wide picture has to be looked round in",
+      "use": "shake-or-tilt",
+      "because": "No finger covers the picture. Ask before a shake undoes, and keep a button for the same."
     }
   ],
   "compare": {
@@ -144,6 +159,13 @@
         "No, that is the reason",
         "Keys stand in the list",
         "Nobody opens the list"
+      ],
+      "shake-or-tilt": [
+        "The phone itself moves",
+        "Undo, look round, steer",
+        "No, hardly ever found",
+        "The button that does the same",
+        "Goes off on the stairs"
       ]
     }
   },
@@ -156,7 +178,8 @@
     "Drag after holding, to move a row",
     "Swipe down to close a full-screen picture",
     "Dot instead of a hand",
-    "Hint on the first visit, or after the third slow way"
+    "Hint on the first visit, or after the third slow way",
+    "Shake to report a problem, or to shuffle, in place of undo"
   ],
   "pitfalls": [
     "A gesture as the only way to do something. Swipes and pinches need a button too",
@@ -169,7 +192,9 @@
     "A full-screen lesson about five gestures before the first screen",
     "A hint that has to be closed before anything can be done",
     "Letting go after a hold also presses the row",
-    "Blocking the zoom of the page itself"
+    "Blocking the zoom of the page itself",
+    "A shake that undoes without asking: phones are shaken on stairs and in buses",
+    "Movement as the only way, or without a switch to turn it off"
   ],
   "usedIn": [
     "mail-inbox",
@@ -186,7 +211,8 @@
     "product-tours",
     "buttons",
     "pan-and-zoom",
-    "drawing-tools"
+    "drawing-tools",
+    "device-permission-prompts"
   ],
   "sources": [
     {
@@ -242,6 +268,30 @@
       "url": "https://help.procreate.com/procreate/handbook/interface-gestures/gestures",
       "publisher": "Procreate",
       "howUsed": "Two fingers undo, three redo, four hide the tools, draw and hold makes a clean line",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Understanding motion actuation",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/motion-actuation.html",
+      "publisher": "W3C",
+      "howUsed": "Everything done by movement also needs an ordinary control, and movement can be turned off. Examples: shake to undo with a button beside it, tilting pages, panning a photo",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Adjust how iPhone responds to your touch",
+      "url": "https://support.apple.com/en-ae/guide/iphone/iph77bcdd132/15/ios",
+      "publisher": "Apple",
+      "howUsed": "Shake to Undo can be turned off under Accessibility, Touch, for people who shake the phone by accident",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "DeviceMotionEvent: requestPermission()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent/requestPermission_static",
+      "publisher": "MDN",
+      "howUsed": "Permission can only be asked for after a press, and answers granted or denied",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1035,6 +1085,124 @@
       ],
       "height": 620,
       "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "shake-or-tilt",
+      "name": "Shake or tilt the phone",
+      "usefulness": 17,
+      "idea": "Shake the phone and it asks whether to undo. Tilt it to look round in a wide picture.",
+      "bestFor": "Undo while typing on a phone, plans and panoramas, games, reporting a fault in a test version",
+      "avoidWhen": "Anything important without a button, and anything used while walking or driving",
+      "tradeoffs": {
+        "gains": [
+          "No finger covers the picture",
+          "Needs no room on the screen",
+          "Works with gloves and wet hands"
+        ],
+        "costs": [
+          "Hardly anybody finds it",
+          "Goes off by accident",
+          "Some phones ask for permission first",
+          "No use when the phone is fixed to a wheelchair or a stand"
+        ]
+      },
+      "seenIn": [
+        "iPhone Shake to Undo"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Inbox with an Undo button in its bar",
+          "The question over the inbox: Undo archive?, the message it is about, Cancel and Undo",
+          "A wide plan with an arrow button at each side",
+          "Two switches: Shake to undo, Tilt to look round",
+          "On phones that need it, a note with the button Turn on, which asks for permission"
+        ],
+        "flow": [
+          "Archive a message, then shake the phone two or three times",
+          "A short buzz, and the question comes up: Undo archive?",
+          "Undo: the message is back where it was, pale for a second. Cancel: nothing has changed",
+          "Tilt the phone to one side: the plan slides that way; hold it straight and it goes back",
+          "Try it without a phone: drag the drawn phone to and fro by its edge, or press Shake the phone; the slider tilts"
+        ],
+        "behaviour": [
+          "A shake is four turns within one second, each faster than 12 m/s². After that one second of rest",
+          "A shake never undoes by itself, it always asks",
+          "Nothing to undo: nothing happens, no message",
+          "Each shake offers the last thing; after Undo the next shake offers the one before",
+          "How the phone is held at the start counts as straight. 3 degrees to either side do nothing",
+          "25 degrees reach the end of the picture. It glides after the phone and does not tremble",
+          "The arrows move the plan by a quarter and make that place the new straight",
+          "Permission is asked only after a press on Turn on, never when the page opens",
+          "A phone without the sensor shows only the buttons"
+        ],
+        "states": [
+          "Default: one message archived, Undo ready",
+          "Question: Undo archive?",
+          "Nothing to undo",
+          "Tilted: the plan has moved to the right",
+          "Permission: a note says what it is for, with Turn on",
+          "Blocked: the buttons do the same, and where to allow it",
+          "Turned off: both switches off, movement does nothing"
+        ],
+        "keyboard": [
+          "Tab: Undo, the archive buttons, the arrows and the switches",
+          "Enter in the question: Undo; Escape: Cancel",
+          "Arrow keys on the slider: tilt (stands in for the phone)"
+        ],
+        "phone": "Made for it. The inbox comes first, then the plan, then the switches; the note about permission stands on top while it is needed.",
+        "a11y": [
+          "Everything a movement does has a button that is always there",
+          "Both movements can be turned off in the app, and the switch of the system counts too",
+          "The question is an alert dialog: focus goes to Undo and back afterwards",
+          "With reduced motion the plan jumps and does not glide"
+        ],
+        "copy": [
+          "Ask with the thing itself: Undo archive?, and whose message it is",
+          "Say what the permission is for: used for undo and for looking round, and never stored"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Turning the wrist away puts a call or an alarm on silent"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Too large to shake: two or three fingers tap to undo"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "Ctrl+Z, and drag or arrow keys for the picture"
+        },
+        {
+          "formFactor": "gamepad",
+          "ref": "",
+          "how": "Tilting the controller aims or steers, with a button that sets it straight"
+        }
+      ],
+      "alternatives": [
+        "gesture-list-for-editors",
+        "toasts",
+        "panoramas-and-street-view/panorama-viewer"
+      ],
+      "states": [
+        "default",
+        "question",
+        "nothing-to-undo",
+        "tilted",
+        "permission",
+        "blocked",
+        "turned-off"
+      ],
+      "height": 640,
+      "width": "container",
       "apps": [
         "any"
       ]

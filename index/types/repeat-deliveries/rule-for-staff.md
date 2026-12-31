@@ -3,7 +3,7 @@
 
 One rule says which products can repeat, how often and for how much less, with the product page beside it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The side where the shop decides: several products share the same rhythm and discount.
@@ -81,3 +81,4 @@ One column: the form, then the view of the product page. Save stays at the botto
 - [Subscription box page](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/subscription-box-page.md): Choose the size, how often and the first day. The button says what it costs each time.
 - [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
 - [Subscribe, sample, offer, bid, name a price and ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md): Buy in another way than once at the full price, and ask before buying.
+- Alternative to [Weekly box planner: share out the harvest](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/share-out-the-harvest.md): Crops down, box sizes across. Each amount you type is taken off the harvest at once.

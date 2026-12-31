@@ -72,7 +72,7 @@ The plan fills the width, the finishes are a row under it that scrolls sideways,
 
 - tablet: Made for it: finger as brush, client beside you.
 - phone: Plan on top, finishes in a row below.
-- spatial: Point at a real wall and see the colour on it. See [Augmented reality views](https://mj1618.github.io/handfeel-ux-atlas/index/types/augmented-reality.md): Point the phone at the real world and see things, names, lengths or the way in the live picture.
+- spatial: Point at a real wall and see the colour on it. See [Augmented reality views](https://mj1618.github.io/handfeel-ux-atlas/index/types/augmented-reality.md): Point the phone at the real world and see or hear things, names, lengths, help or the way.
 
 ## Also consider
 

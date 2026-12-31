@@ -3,7 +3,7 @@
 
 The next number stands large with one button; the lines for each service are below.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, town halls, clinics, repair and collection counters with several desks.
@@ -79,3 +79,4 @@ The number and its button are on top, the services follow under each other.
 - [Table waitlist](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table/table-waitlist.md): One row per party: how many, minutes waited of those promised, then Text or Seat.
 - [Queue number and now serving screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/queue-number-and-screen.md) in Check-in and waiting: Take a number. A large screen shows which number goes to which desk, and your phone follows.
 - [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- Alternative to [Number stand for table service](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table/number-stand-on-your-table.md): Order at the counter, take any number stand, type its number, and food comes to where you sit.

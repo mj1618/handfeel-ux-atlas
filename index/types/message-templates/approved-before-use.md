@@ -3,7 +3,7 @@
 
 Each text shows waiting, approved or refused, and the old one runs until the new one passes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Businesses that write to customers first through a chat service that checks every text, such as WhatsApp.

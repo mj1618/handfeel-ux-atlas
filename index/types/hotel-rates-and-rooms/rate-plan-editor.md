@@ -3,7 +3,7 @@
 
 A form for price, meals and cancellation, with what the guest reads beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Making or changing one rate with its own conditions

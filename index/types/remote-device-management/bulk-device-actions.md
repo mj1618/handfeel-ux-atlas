@@ -3,7 +3,7 @@
 
 Tick many devices, choose one action, then see for each whether it worked.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: All shop tablets need a restart, an update or a new start
@@ -76,3 +76,5 @@ Each device is a card with its box. The bar at the bottom has the number on top 
 - [Devices grouped by problem](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules/devices-by-problem.md) in Company devices and access rules: Unsafe devices sorted into piles by what is wrong, with one button that fixes each pile.
 - [Device page with remote actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/device-remote-actions.md): One device with a live picture, and beside it Lock, Find, Restart and Erase in plain words.
 - Alternative to [Connected devices list](https://mj1618.github.io/handfeel-ux-atlas/index/types/devices-on-a-network/connected-devices-list.md) in Devices on a network: Every device with its signal, access point and use. Open one for its history or to block it.
+- Alternative to [Run a script on many computers](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/one-script-on-many-computers.md): Pick or write a script, try it on one computer, run it on the rest and read what each answered.
+- Alternative to [Missing updates by device (patch compliance)](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/which-devices-lack-updates.md): Every update with the devices that lack it, by risk or days late. A small group gets it first.

@@ -61,13 +61,14 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - light-dark-switches (dark mode toggle; theme switcher): navbars, segmented-controls, display-density, checkboxes-switches, menus
 - admin-panels (back office; internal tool): data-tables, change-history, table-filters, permissions, team-members, log-explorers, seller-onboarding, confirmations
 - privacy-choices (Privacy settings and data requests; consent management): imports-exports, integrations, change-history, terms-consent, offboarding, team-members, footers, confirmations
-- about-and-version (system information; about this device): help-blocks, multi-step-forms, storage-and-backups, menus, dialogs, long-jobs
-- client-accounts (agency account; reseller console): switchers, team-members, permissions, bulk-actions, calendars, confirmations
+- storage-and-backups (free up space; quota): change-history, action-panels, data-saver, imports-exports, integrations, servers-and-services, confirmations
+- about-and-version (system information; about this device): help-blocks, multi-step-forms, menus, dialogs, long-jobs
+- client-accounts (agency account; reseller console): switchers, team-members, permissions, bulk-actions, calendars, connected-app-access, transactional-emails, confirmations
 - reading-settings (Reading comfort and accessibility reports; text size control): display-density, text-styles, keyboard-focus, status-labels, chart-legends-tooltips, popovers-tooltips
 - visibility-settings (Who can see and reach you; private account): connected-app-access, device-permission-prompts, feed-controls, share-dialogs
-- support-access (Let a helper into your account or; grant login access): permissions, security-settings, connected-app-access
-- data-protection-rules (sensitive fields; PII): permissions, change-history, document-makers, data-leak-alerts
-- device-check-ups (hardware diagnostics; self-test): storage-and-backups, remote-device-management, repair-bookings
+- data-protection-rules (sensitive fields; PII): permissions, change-history, document-makers, data-leak-alerts, claims-and-incidents
+- device-check-ups (hardware diagnostics; self-test): remote-device-management, repair-bookings
+- door-access-control (24-hour entry; unlock schedule): door-check-in, permissions, working-hours, timelines
 
 ## Dashboards
 
@@ -100,7 +101,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - local-business-pages (Small business website; opening hours): navbars, maps, heroes, proof-sections, location-sharing, music-podcast-players, footers
 - case-study-pages (customer story; customers page): proof-sections, calls-to-action, comparisons, plan-pickers
 - free-tool-pages (side product; converter page): checkers-calculators, calls-to-action, imports-exports, share-dialogs, footers
-- solution-pages (industry page; use case): heroes, proof-sections, feature-sections, enquiry-forms, plan-pickers
+- solution-pages (industry page; use case): heroes, proof-sections, feature-sections, enquiry-forms, plan-pickers, live-charts
 - staff-profile-pages (practitioner page; doctor details): proof-sections, small-marks, quick-contact-marks, enquiry-forms
 - download-pages (get the app; installers): quick-contact-marks, code-blocks, app-download-designs, hero-designs, council-websites
 - portfolio-pages (work samples; project gallery): card-grids, footers
@@ -109,6 +110,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - partner-pages (Partner, sponsor and referral; reseller page): proof-sections, calls-to-action, enquiry-forms, advert-slots
 - visit-pages (Plan your visit; visitor information): timetables, maps, quick-contact-marks, journey-planners, hotel-websites, footers
 - school-pages (Course and school websites; online course website): checkers-calculators, chat-widgets, maps, comparisons, footers
+- press-pages (newsroom; media kit): proof-sections, research-repositories
 - quiz-and-campaign-pages (find your type; assessment page): quizzes, calls-to-action, proof-sections, terms-consent, polls, surveys
 - emergency-and-public-works-pages (crisis page; disaster page): council-websites, timelines, address-fields, ways-to-give, maps
 - investor-pages (Investor and annual report; stock page): trend-charts, footers
@@ -140,9 +142,9 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - approvals (approval workflow; sign-off): status-trackers, bulk-actions, triage-queues, rule-builders, permissions, change-history, status-labels, signature-requests
 - projects-screen (Project management; team workspace): list-and-detail, kanban, task-lists, gantt, project-home-pages, comments, avatars, saved-views
 - automation-runs (run history; execution log): automation-builders, integrations, table-filters, change-history, bulk-actions, stat-tiles, long-jobs
-- goals-pages (Goals and project progress; OKR): gantt, kanban, budgets-forecasts, bar-share-charts, stat-tiles
+- goals-pages (Goals and project progress; OKR): gantt, kanban, budgets-forecasts, bar-share-charts, stat-tiles, diagram-editors
 - property-screen (Property: homes, rents and repairs; rental management): list-and-detail, kanban, triage-queues, getting-paid, status-trackers, record-pages, maps, payment-fields
-- project-portfolios (portfolio of projects; programme overview): gantt, hours-reports, table-filters
+- project-portfolios (portfolio of projects; programme overview): gantt, hours-reports, table-filters, prioritise-ideas, proportional-area-charts
 - habit-and-fitness-trackers (health tracker; daily habits): health-diaries, trend-charts, reminders, stat-tiles, number-fields, sliders-and-pads, height-weight-age-fields, parental-controls
 - risk-and-compliance (heat map of risks; likelihood and impact): inspections, change-history, security-settings, asset-registers, versions-suggestions, printed-documents, reminders, digests
 - fleet-vehicles (Company vehicles and fuel; vehicle page): maps, expense-logs, asset-registers, inspections, company-cards, time-tracking, rosters
@@ -232,7 +234,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - campaign-pages (sale landing; seasonal page): promotion-sections, discounts, price-displays, seller-offers
 - recipe-pages (cooking page; cook mode): number-fields, tabs, checkers-calculators, timers-and-stopwatches
 - vehicle-listings (car listing; used cars): table-filters, comparisons, product-galleries, maps, timelines
-- trade-in-and-rental (part exchange; buyback): price-displays, date-ranges, pickup-dropoff, claims-and-incidents, inspections, message-threads
+- trade-in-and-rental (part exchange; buyback): price-displays, date-ranges, pickup-dropoff, claims-and-incidents, inspections, message-threads, repeat-deliveries
 - book-pages (look inside; read sample): product-galleries, calls-to-action, related-products
 - member-perks (Perks for paying members; swag bag): loyalty-cards, plan-pickers, ways-to-give
 - sports-predictions-and-bets (sportsbook; betting site): sports-fixtures, score-keeping, stacked-lists
@@ -274,8 +276,8 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - calendar-sharing (Sharing calendars and booking links; free/busy sharing): booking-forms, working-hours, calendars, rosters, share-dialogs
 - venue-hire (Venue hire, linked bookings and event tickets; hall booking): repeat-rules, ticket-pickers, seat-maps, discounts, food-menus, comparisons
 - online-events (virtual event platform; virtual stage lobby): polls, message-threads
-- phone-keys (Unlocking with your phone; mobile key): maps, device-permission-prompts, payment-fields, small-marks, door-access-control, holiday-rental-hosting
-- travel-agency-admin (travel agent dashboard; tour operator software): pipelines, lead-handling, team-schedulers, traveller-details
+- phone-keys (Unlocking with your phone; mobile key): maps, device-permission-prompts, payment-fields, small-marks, holiday-rental-hosting
+- travel-agency-admin (travel agent dashboard; tour operator software): pipelines, lead-handling, team-schedulers, traveller-details, group-bookings, visit-check-in
 - broadcast-schedules (Schedules for radio, streams and public; programme schedule): event-programme-planning, repeat-rules, video-publishing
 
 ## Shop admin

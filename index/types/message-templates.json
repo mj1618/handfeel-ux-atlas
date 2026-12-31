@@ -3,7 +3,7 @@
  "name": "Message and email templates",
  "section": "settings",
  "job": "Change the words of messages the product sends by itself, without breaking them.",
- "summary": "List of automatic messages, merge fields, live preview, blocks, locked parts, languages, approval, HTML.",
+ "summary": "List of automatic messages, merge fields, preview, blocks, parts by rule with proofs, languages, approval, HTML.",
  "usefulness": 57,
  "aka": [
   "email templates",
@@ -43,7 +43,17 @@
   "template approval",
   "template status",
   "chat templates",
-  "approved message templates"
+  "approved message templates",
+  "conditional paragraphs",
+  "conditional text",
+  "document rules",
+  "customer communications template",
+  "statement composer",
+  "letter template",
+  "test letters",
+  "proof set",
+  "mail merge rules",
+  "if then else field"
  ],
  "tags": [
   "email",
@@ -52,7 +62,10 @@
   "merge fields",
   "preview",
   "translation",
-  "blocks"
+  "blocks",
+  "letters",
+  "rules",
+  "proof"
  ],
  "decide": [
   {
@@ -94,6 +107,11 @@
    "if": "A chat service has to approve each text before you may send it",
    "use": "approved-before-use",
    "because": "Two versions side by side show what customers get now and what still waits."
+  },
+  {
+   "if": "One letter goes to different kinds of customers, and a wrong paragraph would do harm",
+   "use": "parts-shown-by-rule",
+   "because": "Each part has one rule in words, and every kind of letter is approved by eye before it goes out."
   }
  ],
  "compare": {
@@ -160,6 +178,13 @@
     "Refused, or paused later",
     "Office staff",
     "Medium: states and versions"
+   ],
+   "parts-shown-by-rule": [
+    "Words, and who gets them",
+    "Finished letters side by side",
+    "A case nobody tested",
+    "Office staff who write letters",
+    "High: rules, counts and approvals"
    ]
   }
  },
@@ -171,7 +196,10 @@
   "Preview at computer and phone width, also in the other editors",
   "A switch for the logo and the brand colour, for all messages at once",
   "A field with a format, such as the day short or long",
-  "Blocks chosen and typed right in the email, with settings at the side, as in the block editor for campaigns"
+  "Blocks chosen and typed right in the email, with settings at the side, as in the block editor for campaigns",
+  "Two conditions in one rule, joined by “and”",
+  "Other words in place of the part when the rule does not fit",
+  "A second person who approves the test letters"
  ],
  "pitfalls": [
   "“Hi ,” because the first name is empty. Ask for the words instead when the field is put in.",
@@ -186,7 +214,9 @@
   "A changed original with old translations, noticed by a customer first.",
   "Fields offered that this event does not have: a quote has no technician.",
   "A block with a condition that looks lost. Say in the list when it is shown, and in the email that it is not there now.",
-  "Showing a changed chat text as live while the chat service is still checking it."
+  "Showing a changed chat text as live while the chat service is still checking it.",
+  "Approved test letters that still count as approved after the words or a rule have changed.",
+  "A part that none of the test customers gets. Say so, and offer somebody who does."
  ],
  "usedIn": [
   "settings-pages",
@@ -201,7 +231,9 @@
   "message-composers",
   "marketing-emails",
   "text-editors",
-  "message-kinds"
+  "message-kinds",
+  "rule-builders",
+  "approvals"
  ],
  "sources": [
   {
@@ -330,6 +362,22 @@
    "url": "https://www.twilio.com/docs/whatsapp/tutorial/message-template-approvals-statuses",
    "publisher": "Twilio",
    "howUsed": "States with pauses, reasons for refusals, and a new version in place of a changed one. Basis for the old text that runs on.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Inline condition and repeat in Interactive Communications and letters",
+   "url": "https://experienceleague.adobe.com/en/docs/experience-manager-65/content/forms/letters-correspondences/cm-inline-condition",
+   "publisher": "Adobe",
+   "howUsed": "A sentence or paragraph that only certain recipients get, for example those in one country.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Mail merge using an Excel spreadsheet",
+   "url": "https://support.microsoft.com/en-us/office/mail-merge-using-an-excel-spreadsheet-858c7d7f-5cc0-4ba1-9a7b-0a948fa3d7d3",
+   "publisher": "Microsoft",
+   "howUsed": "Looking through the finished letters one by one before they are printed or sent.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -690,7 +738,7 @@
      "as": "alternative"
     },
     {
-     "ref": "text-snippets/mail-merge",
+     "ref": "message-templates/parts-shown-by-rule",
      "as": "alternative"
     }
    ],
@@ -823,7 +871,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "message-templates/parts-shown-by-rule",
+     "as": "alternative"
+    }
+   ],
    "path": "web/settings/message-templates/block-email-builder.html",
    "preview": "web/settings/message-templates/previews/block-email-builder.jpg",
    "previewSize": [
@@ -1296,6 +1349,123 @@
     800
    ],
    "previewPhone": "web/settings/message-templates/previews/approved-before-use-phone.jpg"
+  },
+  {
+   "id": "parts-shown-by-rule",
+   "name": "Letter with parts shown by rule, and test letters",
+   "usefulness": 40,
+   "idea": "Each part says who gets it. Test letters stand side by side and are approved before sending.",
+   "bestFor": "Statements, reminders, contracts and yearly letters that differ by state, kind of customer or payment.",
+   "avoidWhen": "Everybody gets the same words. Then text with fields is enough.",
+   "tradeoffs": {
+    "gains": [
+     "One letter to look after in place of eight",
+     "You see the odd cases as finished letters, not as rules",
+     "A change shows which letters have to be looked at again"
+    ],
+    "costs": [
+     "Test customers have to be chosen well",
+     "Approving five letters takes minutes each time"
+    ]
+   },
+   "seenIn": [
+    "Adobe Experience Manager Forms",
+    "Klaviyo",
+    "Microsoft Word"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title of the letter, how many test letters are approved, and Send to 312 customers",
+     "Left: the parts in order. Each has its words, its rule as a button, and “27 of 312”",
+     "Right: one finished letter for each test customer, with name and what is special about them",
+     "A thin line at the side marks what is there by a rule. The chosen part is marked in every letter that has it",
+     "Under each letter: Approve and Wrong"
+    ],
+    "flow": [
+     "Point at a part: it is marked in the letters that have it, so the others clearly do not",
+     "Press its rule: In every letter, or Only when, with what and which. The box counts customers and test letters while you choose",
+     "Press the words to change them",
+     "Read each letter and press Approve. Wrong keeps it open until something is changed",
+     "When all are approved, Send works"
+    ],
+    "behaviour": [
+     "The rule is written as words: Only in New South Wales, Only when payment is late",
+     "An approval belongs to the finished text. When a change alters that letter, it asks for a new one: “Changed since you approved it”. Letters that stay the same keep theirs",
+     "After each change a message says how many test letters changed, with Undo",
+     "A part that no test customer gets is named on top, with a customer to add who does. Until then Send stays off",
+     "Send, pressed too early, goes to the first letter that is not approved",
+     "A rule that fits nobody at all shows 0 of 312",
+     "Empty fields use the words chosen for them, such as “Hello there”"
+    ],
+    "states": [
+     "default: one of five approved",
+     "changed-after-approval: two have to be looked at again",
+     "part-not-tested: nobody in the test gets one part",
+     "one-is-wrong",
+     "all-approved: Send works",
+     "sent"
+    ],
+    "keyboard": [
+     "Tab: words and rule of each part, then the letters",
+     "Focus on a part marks it in the letters",
+     "Escape closes the rule without a change",
+     "After approving, the focus stays on that button"
+    ],
+    "phone": "Two views: Parts and Test letters. Letters are shown one at a time with back and next. The rule comes up as a sheet.",
+    "a11y": [
+     "The letters are articles named after the customer",
+     "Approved is text and aria-pressed, not only green",
+     "The count in the rule box is a status"
+    ],
+    "copy": [
+     "“Only when payment is late”, not “IF acct.status = 3”",
+     "“Goes into 27 of 312 letters”",
+     "“Changed since you approved it”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Looking through and approving the test letters. Rules are better set at a desk"
+    },
+    {
+     "formFactor": "paper",
+     "ref": "",
+     "how": "The same test letters printed as one set, with a box to sign on each"
+    }
+   ],
+   "alternatives": [
+    "block-email-builder",
+    "edit-beside-a-real-record",
+    "approvals",
+    "rule-builders"
+   ],
+   "states": [
+    "default",
+    "changed-after-approval",
+    "part-not-tested",
+    "one-is-wrong",
+    "all-approved",
+    "sent"
+   ],
+   "height": 1000,
+   "width": "full",
+   "apps": [
+    "any",
+    "accounting",
+    "banking",
+    "health"
+   ],
+   "linkedFrom": [],
+   "path": "web/settings/message-templates/parts-shown-by-rule.html",
+   "preview": "web/settings/message-templates/previews/parts-shown-by-rule.jpg",
+   "previewSize": [
+    737,
+    614
+   ],
+   "previewPhone": "web/settings/message-templates/previews/parts-shown-by-rule-phone.jpg"
   }
  ],
  "created": "2026-12-29",

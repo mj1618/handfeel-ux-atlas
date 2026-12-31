@@ -3,7 +3,7 @@
 
 The list below gets shorter with every letter you type.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: One list on one page: items, customers, invoices, users

@@ -3,7 +3,7 @@
 
 The next weeks by crew. A job can be promised only when nothing is in its way.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Building sites, fit-outs, events and installations where crews depend on each other and meet every week.
@@ -88,3 +88,4 @@ No chart: a list by week, each job with crew, days and what is in the way. The N
 - [Gantt chart with dependencies](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/bars-and-links.md): Tasks as bars on a calendar, joined by lines. Move one and see what it does to the end date.
 - [Weekly date check-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/weekly-date-check.md): Every Monday each person says yes or later to their next dates. The plan stays true without a meeting.
 - [Swimlane board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/rows-by-person.md) in Kanban boards: Statuses across, people down. Drop a card in another row to give it to them.
+- Alternative to [Pull planning board with notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/planned-backward-by-the-trades.md): Start at the end. Each trade adds notes backward for what must be done before it can begin.

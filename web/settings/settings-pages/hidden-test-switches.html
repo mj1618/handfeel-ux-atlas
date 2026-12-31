@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden developer options</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; }
+.top { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px clamp(16px, 4vw, 32px); border-bottom: 1px solid var(--line); } .top b { font-size: var(--fs-16); display: flex; gap: 10px; align-items: center; } .top .gap { flex: 1; }
+.lay { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; max-width: 1040px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 32px) 64px; align-items: start; } .lay > * { min-width: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); padding-bottom: 8px; border-bottom: 1px solid var(--line-press); }
+.main { display: grid; gap: 28px; } .main > * { min-width: 0; } .lead { color: var(--text-muted); margin-top: 4px; }
+.r { display: flex; align-items: center; justify-content: space-between; gap: 6px 24px; min-height: 60px; padding: 10px 0; border-bottom: 1px solid var(--line); } .r > :first-child { flex: 1; min-width: 0; } .r small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .r .ui-select { width: 190px; flex: none; }
+/* The version is a plain row that also takes a press. Only the count gives it away. */
+.ver { width: 100%; font: inherit; color: inherit; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; cursor: default; touch-action: manipulation; user-select: none; -webkit-user-select: none; } .ver:active { background: var(--wash-1); } .ver:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.left { display: inline-block; margin-top: 12px; padding: 8px 14px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-weight: var(--fw-medium); } .left:empty { display: none; }
+.master { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 20px; border-radius: var(--r-lg); background: var(--wash-accent); } .master > div { flex: 1; min-width: 0; } .master b { font-size: var(--fs-16); }
+.menu .ui-nav__item { color: var(--text); } .r .ui-link { padding: 4px 0; } .phone { display: none; }
+.edges .lay *, .edges .top * { outline: 1px dashed color-mix(in oklab, var(--accent) 65%, transparent); outline-offset: -1px; }
+@media (max-width: 760px) { .lay { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 16px; } .menu ul { display: flex; overflow-x: auto; margin-inline: -16px; padding: 4px 16px; } .menu li { flex: none; } h1 { font-size: 22px; line-height: 28px; } .main { gap: 24px; } .r.has-pick { flex-direction: column; align-items: stretch; } .r .ui-select { width: 100%; } .master { padding: 14px 16px; } }
+</style>
+</head>
+<body>
+<header class="top"><b><span class="ui-avatar ui-avatar--square ui-avatar--sm ui-avatar--mark">N</span>Northfield</b><span class="gap"></span><button class="ui-btn ui-btn--sm" id="mark" hidden></button><span class="ui-avatar ui-avatar--2" role="img" aria-label="Emily Carter">EC</span></header>
+<div class="lay"><nav class="menu" aria-label="Settings"><ul class="ui-nav" id="nav"></ul></nav><main class="main" id="main"></main></div>
+<dialog class="ui-dialog" id="warn" aria-labelledby="w-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="w-t">Show developer options?</h2></div><div class="ui-dialog__body ui-stack"><p>They are for people who test or build with Northfield. A wrong switch can make the shop slow or hard to read.</p><p>Orders, stock and customers are not touched. One switch puts everything back.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Show them</button></div></dialog>
+<script>
+{
+  const $ = (id) => document.getElementById(id), I = ui.icon, NEED = 7, HINT = 4;
+  const O = [['Testing', 'pay', 'Test payments', 'Card payments are pretended. No money moves.'], ['Testing', 'net', 'Slow connection', 'Every save waits, as on a bad line.', ['Off', '2 seconds', '10 seconds', 'No connection']], ['Testing', 'day', 'Pretend that today is', 'For sales that start later.', ['The real day', '1 January 2027', '1 July 2027']], ['On the screen', 'edges', 'Show the edges of every part', 'Thin lines around each box.'], ['On the screen', 'keys', 'Show the names of texts', 'Text keys instead of words, for translators.'], ['On the screen', 'log', 'Event log', 'A list of what the page sends and gets.']].map(([g, k, t, d, o]) => ({ g, k, t, d, o, std: o ? o[0] : false }));
+  let on, val, page, count, way, blocked, timer;
+  const changed = () => O.filter((o) => val[o.k] !== o.std), std = () => Object.fromEntries(O.map((o) => [o.k, o.std])), n = (c, a) => `${c} ${a}${c === 1 ? '' : 's'}`;
+  const key = (t) => on && val.keys ? 'settings.' + t.toLowerCase().replace(/[^a-z]+/g, '_') : t;
+  function frame() {
+    const c = changed().length; $('nav').innerHTML = [['General', 'settings'], ['Checkout', 'cart'], ['Shipping', 'truck'], ['Notifications', 'bell'], ['About', 'info'], ...(on ? [['Developer options', 'code']] : [])].map(([t, i]) => `<li><a class="ui-nav__item" href="#x" data-page="${t}"${t === page ? ' aria-current="page"' : ''}>${I(i)}<span>${key(t)}</span></a></li>`).join('');
+    $('mark').hidden = !on; $('mark').innerHTML = `${I('code', 'sm')}${c ? `${c} for testing` : 'Developer'}`; $('mark').setAttribute('aria-label', `Developer options are on, ${c} changed`); document.body.classList.toggle('edges', on && val.edges);
+    const cur = $('nav').querySelector('[aria-current]'), ul = $('nav'); if (cur && ul.scrollWidth > ul.clientWidth) ul.scrollLeft = cur.offsetLeft - 16;
+  }
+  const left = () => { const l = NEED - count; return on || way !== 'press' || count < HINT ? '' : `${l} more ${l === 1 ? 'press' : 'presses'} to show developer options`; };
+  function draw() {
+    frame(); const m = $('main');
+    if (page === 'About') m.innerHTML = `<div><h1 id="h" tabindex="-1">${key('About')}</h1></div><section>
+        ${way === 'press' ? `<button class="r ver" id="ver"><span>Version<small>8.4.2, build 3187</small></span></button><p aria-live="polite" id="live"><span class="left" id="left">${left()}</span></p>` : `<div class="r"><span>Version<small>8.4.2, build 3187</small></span></div>`}
+        <div class="r"><span>Shop number<small>NF-20418</small></span><button class="ui-btn ui-btn--sm" data-ui-copy="NF-20418">Copy</button></div>
+        <div class="r"><span>Updated<small>Monday 21 December 2026</small></span></div><div class="r"><a class="ui-link" href="#x">Terms and licences</a></div>
+        ${way === 'switch' ? `<div class="r"><label for="sw">Developer options<small>${blocked ? 'Turned off for everyone by Daniel Osei, who looks after this shop.' : 'For people who test or build with Northfield.'}</small></label><input class="ui-switch" type="checkbox" role="switch" id="sw" ${on ? 'checked' : ''} ${blocked ? 'disabled' : ''}></div>` : ''}</section>`;
+    else if (page === 'Developer options') { m.innerHTML = `<div><h1 id="h" tabindex="-1">${key('Developer options')}</h1><p class="lead">Only for testing, and only for you. Nobody else in the shop sees them.</p></div>
+        <div class="master"><div><label for="all"><b>Developer options are on</b></label><p class="ui-small" id="sum"></p></div><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="all" checked aria-describedby="sum"></div>
+        ${[...new Set(O.map((o) => o.g))].map((g) => `<section><h2>${key(g)}</h2>${O.filter((o) => o.g === g).map((o) => `<div class="r${o.o ? ' has-pick' : ''}"><label for="o-${o.k}">${key(o.t)}<small>${o.d}</small></label>${o.o ? `<span class="ui-select"><select id="o-${o.k}">${o.o.map((x) => `<option${x === val[o.k] ? ' selected' : ''}>${x}</option>`).join('')}</select></span>` : `<input class="ui-switch" type="checkbox" role="switch" id="o-${o.k}" ${val[o.k] ? 'checked' : ''}>`}</div>`).join('')}</section>`).join('')}`; sum(); }
+    else m.innerHTML = `<div><h1 id="h" tabindex="-1">${key(page)}</h1><p class="lead">The ordinary settings of this topic.</p></div>`;
+  }
+  const sum = () => { const c = changed().length; $('sum').textContent = c ? `${c} changed. Turning this off puts ${c === 1 ? 'it' : 'all ' + c} back and hides the page.` : 'Nothing changed. Turning this off hides the page.'; };
+  const go = (p) => { page = p; count = 0; draw(); $('h').focus({ preventScroll: true }); };
+  function unlock() { on = true; count = 0; ui.toast.clear(); go('Developer options'); ui.settle($('main')); ui.say('Developer options are on'); }
+  function off() { const old = { ...val }, c = changed().length; on = false; val = std(); go('About'); ui.settle($('main')); ui.toast(c ? `Developer options are off. ${n(c, 'change')} put back` : 'Developer options are off', { action: 'Undo', onAction() { on = true; val = old; go('Developer options'); } }); }
+  $('warn').addEventListener('close', () => { if ($('warn').returnValue === 'yes') unlock(); else if ($('sw')) $('sw').checked = on; });
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); const b = e.target.closest('button, [data-page]'); if (!b) return;
+    if (b.dataset.page) go(b.dataset.page); if (b.id === 'mark') go('Developer options');
+    if (b.id === 'ver') { if (on) { $('left').textContent = 'Developer options are already on'; return; } count++; clearTimeout(timer); if (count >= NEED) return unlock(); $('left').textContent = left(); timer = setTimeout(() => { count = 0; if ($('left')) $('left').textContent = ''; }, 5000); } });
+  document.addEventListener('change', (e) => { const id = e.target.id; if (id === 'all') return off(); if (id === 'sw') { if (e.target.checked) ui.open('warn', e.target); else off(); return; }
+    if (id.startsWith('o-')) { const k = id.slice(2), o = O.find((x) => x.k === k); val[k] = o.o ? e.target.value : e.target.checked; if (k === 'keys') { draw(); $(id).focus({ preventScroll: true }); } else { frame(); sum(); } } });
+  document.addEventListener('ui:state', () => { const s = ui.state; ui.toast.clear(); clearTimeout(timer); if ($('warn').open) ui.close('warn'); on = false; val = std(); page = 'About'; count = 0; way = /^switch|^warning|^not-allowed/.test(s) ? 'switch' : 'press'; blocked = s === 'not-allowed';
+    if (s === 'default') count = 4; if (s === 'open' || s === 'changed') { on = true; page = 'Developer options'; } if (s === 'changed') Object.assign(val, { pay: true, edges: true, net: '2 seconds' }); draw();
+    if (s === 'warning-first') { const f = () => setTimeout(() => { $('sw').checked = true; ui.open('warn', $('sw')); }, 60); document.readyState === 'complete' ? f() : addEventListener('load', f, { once: true }); }
+    if (s === 'turned-off') { on = true; Object.assign(val, { pay: true, edges: true }); const f = () => setTimeout(off, 60); document.readyState === 'complete' ? f() : addEventListener('load', f, { once: true }); } });
+}
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 The tile you are on grows, lifts and gets a thick frame.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: TV apps, meeting room screens, consoles, kiosks with a remote
@@ -76,6 +76,7 @@ A phone does not have this focus: people touch the tile. The demo shows the TV a
 - car: A turning knob moves the frame. See [App layout in a car](https://mj1618.github.io/handfeel-ux-atlas/components/car/app-shells-on-car/component.json): Four places on top, four large rows below, and what is playing always at the bottom. Never deeper than two steps. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/app-shells-on-car/)
 - Equivalent to [Hover, pressed and focus states](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-feedback/hover-pressed-and-focus-states.md) in Press, hover and vibration feedback: Things get a little darker when pointed at, more when pressed, and a ring with the keyboard.
 - Equivalent to [Page regions for screen readers (landmarks)](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/page-regions.md): The menu, search and content each have a name, so people can jump between them.
+- Equivalent to [Find the mouse pointer](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/find-the-mouse-pointer.md): Press Ctrl twice and rings close in on the pointer, or shake the mouse and it grows.
 
 ## Also consider
 

@@ -3,7 +3,7 @@
 
 A mark for today on every bar shows which projects have less work done than time gone.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A lead with five to twenty projects that each have an end date and a list of tasks.

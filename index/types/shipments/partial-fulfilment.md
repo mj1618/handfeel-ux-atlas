@@ -3,7 +3,7 @@
 
 Say how many of each go out now. The rest stays on the order with a date.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Orders where something is missing, back orders, and large orders sent as they are made.

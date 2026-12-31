@@ -3,7 +3,7 @@
 
 Search a gate, shop or toilet; see it on its floor with the minutes to walk there.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Large terminals, stations and hospitals
@@ -82,3 +82,4 @@ Search on top, then the map at nearly half the height, then the list or the plac
 - [Airport website, step by step to the gate](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites/airport-website-way-to-the-gate.md): Give your flight number: when to be at the airport, then each step to the gate with its time.
 - [Visitor route by time available](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/visitor-route.md) in Plan your visit pages: Say how much time you have and get a numbered route on the floor plan.
 - [Split list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
+- Alternative to [Airport lounge finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites/lounges-i-may-enter.md): Give your flight, ticket and card: which lounges let you and your guests in, and at what price.

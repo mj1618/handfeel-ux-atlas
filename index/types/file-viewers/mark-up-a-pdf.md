@@ -3,7 +3,7 @@
 
 Highlight, draw, type, stamp and measure on the page, and fill in its form fields.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Papers that come back with remarks or answers: reports, contracts, plans, application forms

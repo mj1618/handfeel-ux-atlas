@@ -3,7 +3,7 @@
 
 Shows what the app can see, change and never touch, and lets you switch off extras.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Extensions and add-ons that read customer, money or company data, and firms that must check them.

@@ -3,7 +3,7 @@
 
 Press a thing and it stands on your real floor in its real size. Drag to move it, press to turn it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/augmented-reality.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/augmented-reality.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Furniture, lamps, plants, machines, exhibition stands: anything where people ask whether it fits and suits.

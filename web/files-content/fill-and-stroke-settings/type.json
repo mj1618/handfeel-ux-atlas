@@ -3,7 +3,7 @@
   "name": "Fill and stroke settings",
   "section": "files-content",
   "job": "Set the colour, pattern and outline of a shape, and of the ones you draw next.",
-  "summary": "Fill with colour, gradient, picture or pattern, stacked fills, line style, defaults, and all colours swapped at once.",
+  "summary": "Colour, gradient, picture or pattern, stacked fills, lines even or tapered, hatching, defaults, all colours swapped.",
   "usefulness": 26,
   "aka": [
     "fill panel",
@@ -32,7 +32,19 @@
     "selection colors",
     "replace colours",
     "colour mapping",
-    "change all colours at once"
+    "change all colours at once",
+    "variable width stroke",
+    "width tool",
+    "width profile",
+    "tapered line",
+    "brush stroke width",
+    "pressure profile",
+    "hatch",
+    "hatching",
+    "hatch pattern",
+    "cross hatching",
+    "section pattern",
+    "material pattern"
   ],
   "tags": [
     "drawing",
@@ -43,7 +55,11 @@
     "dashes",
     "defaults",
     "recolour",
-    "palette"
+    "palette",
+    "width",
+    "taper",
+    "hatch",
+    "construction"
   ],
   "decide": [
     {
@@ -80,6 +96,16 @@
       "if": "A whole icon or diagram should take on other colours",
       "use": "swap-all-colours",
       "because": "All colours stand in one list, and one change reaches every shape. Not tested yet."
+    },
+    {
+      "if": "A line should swell, taper or look drawn by hand",
+      "use": "thicker-along-the-line",
+      "because": "The width is pulled at the line itself and saved for others. Not tested yet."
+    },
+    {
+      "if": "The pattern says what a part is made of, as in plans and sections",
+      "use": "line-pattern-in-an-outline",
+      "because": "One press fills the area between lines, at the scale of the drawing. Not tested yet."
     }
   ],
   "compare": {
@@ -139,6 +165,20 @@
         "Plain colours",
         "High: sees it at once",
         "Good, list below the drawing"
+      ],
+      "thicker-along-the-line": [
+        "Handles on the line, and a panel",
+        "Width at each point",
+        "None, line only",
+        "Medium: needs a hint",
+        "Good, numbers for fine work"
+      ],
+      "line-pattern-in-an-outline": [
+        "Press inside an area",
+        "The area between lines",
+        "Line patterns by material",
+        "High: press and it fills",
+        "Good, drawing stays on top"
       ]
     }
   },
@@ -149,7 +189,8 @@
     "A hairline setting that never gets thicker",
     "Dashes fitted to the corners",
     "A shadow or blur below the same panel",
-    "Different width for each side of a box"
+    "Different width for each side of a box",
+    "A largest gap that is closed without asking"
   ],
   "pitfalls": [
     "Changing the default without saying so. The next shape is a surprise",
@@ -159,7 +200,8 @@
     "Several shapes with different fills shown as if they had the fill of the first",
     "An outline that grows outwards and pushes shapes over their neighbours",
     "One undo step for each point of a slider",
-    "Replacing a colour in the fills and forgetting the lines and texts that have it too"
+    "Replacing a colour in the fills and forgetting the lines and texts that have it too",
+    "Saying only that no closed area was found. Mark the gap and say how wide it is"
   ],
   "usedIn": [
     "diagram-editors",
@@ -172,7 +214,8 @@
     "design-value-fields",
     "shape-editing",
     "drawing-tools",
-    "design-tokens-and-styles"
+    "design-tokens-and-styles",
+    "exact-drawing"
   ],
   "sources": [
     {
@@ -244,6 +287,38 @@
       "url": "https://help.figma.com/hc/en-us/articles/360041003774",
       "publisher": "Figma",
       "howUsed": "All colours of the marked shapes in one list. A change there reaches every shape. Basis for swap-all-colours.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Width tool and stroke profiles",
+      "url": "https://www.peachpit.com/articles/article.aspx?p=2979069",
+      "publisher": "Peachpit",
+      "howUsed": "Width points anywhere on a path, smooth or sharp between them, saved as a profile for another path. Basis for thicker-along-the-line.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Tools: hatch",
+      "url": "https://docs.librecad.org/en/latest/ref/tools.html",
+      "publisher": "LibreCAD",
+      "howUsed": "Fills a closed entity with a chosen pattern or a solid fill. Basis for line-pattern-in-an-outline.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Hatching with open boundaries",
+      "url": "https://onlinehelp.graebert.com/EN/ARESCMD/26/_articles/faq_hatch_boundaries_gaps.htm",
+      "publisher": "Graebert",
+      "howUsed": "A point inside the boundary, a warning when it is open, and a tolerance for gaps. Basis for the open outline.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "HPGAPTOL",
+      "url": "https://help.autodesk.com/cloudhelp/2022/ENU/AutoCAD-LT/files/GUID-E58FDE75-CDB6-4625-83A8-D0BA4CF6A96A.htm",
+      "publisher": "Autodesk",
+      "howUsed": "Largest gap that still counts as closed; none by default.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -919,6 +994,212 @@
         "one-colour-open",
         "two-shapes",
         "text-hard-to-read"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "thicker-along-the-line",
+      "name": "Width tool: line thicker and thinner along its length",
+      "usefulness": 22,
+      "idea": "Pull the line wider or narrower at any point; save the shape as a profile for other lines.",
+      "bestFor": "Illustration, lettering, icons, and maps or flows where a line should swell or run out.",
+      "avoidWhen": "Diagrams with plain connectors. One width for the whole line is clearer.",
+      "tradeoffs": {
+        "gains": [
+          "The line itself is the control: pull where you want it",
+          "Stays one line, so its path can still be edited",
+          "A saved profile gives many lines the same hand"
+        ],
+        "costs": [
+          "Dashes and arrowheads do not go with it",
+          "Nobody finds it without a hint: say it in words"
+        ]
+      },
+      "seenIn": [
+        "Adobe Illustrator",
+        "Figma"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The drawing; the chosen line shows its middle line and its width points",
+          "Each point: a diamond on the line and a round handle at each side, a little outside the edge",
+          "Panel: profiles as small pictures (Even, Thin at the end, Thin at both ends, Thick at both ends, Brush, own ones)",
+          "Widest place: scales the whole line",
+          "The chosen point: width in px, place in %, Each side by itself, Remove",
+          "Save as profile, and Turn around"
+        ],
+        "flow": [
+          "Select a line",
+          "Press anywhere on it and pull away from the middle: a point appears and the line gets wider there",
+          "Drag a side handle for the width, the diamond to move the point along",
+          "Save as profile, give it a name",
+          "Select another line and press the profile: same shape, own width"
+        ],
+        "behaviour": [
+          "Between points the width runs smoothly and is never wider than at the points",
+          "The ends are points too. They can get thinner down to nothing, but not move or be removed",
+          "A point cannot pass its neighbour; 3% of the length stay between them",
+          "Width 0 to 80 px. While dragging, the size stands beside the line",
+          "Both sides move together unless Each side by itself is on",
+          "A profile holds shape only. The line keeps its widest place and its colour",
+          "A press without pulling adds a point with the width that was there",
+          "One undo step per drag"
+        ],
+        "states": [
+          "Even line, only the ends",
+          "One side only",
+          "Saved profile used on a second line",
+          "Nothing selected"
+        ],
+        "keyboard": [
+          "Tab: from point to point",
+          "Up and down: 1 px wider or narrower, with Shift 5",
+          "Left and right: move the point by 1%",
+          "Delete: remove the point",
+          "Escape: let go of the line",
+          "Ctrl or Cmd + Z: undo"
+        ],
+        "phone": "The drawing stays on top while the panel scrolls. Handles keep the size of a finger; the numbers below do the fine work.",
+        "a11y": [
+          "Each point is a slider that says its width and its place",
+          "Everything the handles do can be done with keys or numbers"
+        ],
+        "copy": [
+          "“Widest place”, “Width here”, “Along the line”",
+          "Profile names say the look: “Thin at the end”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The pen sets the width by pressure while drawing; the points stay to correct it"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Profiles as pictures first, handles for one point at a time"
+        }
+      ],
+      "alternatives": [
+        "stroke-settings",
+        "drawing-tools/pen-tool",
+        "shape-editing"
+      ],
+      "states": [
+        "default",
+        "even-line",
+        "one-side",
+        "saved-profile",
+        "nothing-selected"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "line-pattern-in-an-outline",
+      "name": "Hatch: line pattern in an outline",
+      "usefulness": 21,
+      "idea": "Press inside a closed area to fill it with the pattern for brick, concrete or steel.",
+      "bestFor": "Building sections, technical drawings and maps, where the pattern says what something is made of.",
+      "avoidWhen": "Decoration of single shapes. The pattern kind in the fill settings is quicker.",
+      "tradeoffs": {
+        "gains": [
+          "No shape has to be drawn or selected first: the lines around the area are enough",
+          "Spacing is given on paper, so it prints the same at every scale",
+          "An open outline is shown and closed on the spot"
+        ],
+        "costs": [
+          "Finding the area in a crowded drawing takes computing",
+          "Which pattern means which material differs between countries and trades"
+        ]
+      },
+      "seenIn": [
+        "LibreCAD",
+        "AutoCAD",
+        "ARES Commander"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The drawing with its lines; the area under the pointer is tinted",
+          "Pattern: eight pictures with the name of the material",
+          "Angle in degrees, spacing in mm on paper, and what that is on the building",
+          "Leave out shapes that lie inside, when there are any",
+          "Take the pattern out",
+          "Below the drawing the key: every pattern in use, made by itself"
+        ],
+        "flow": [
+          "Choose a pattern",
+          "Press inside an area: it is filled with these settings",
+          "Press a filled area: the panel shows its settings, and changes count at once",
+          "Press inside an open outline: nothing is filled, two circles mark the ends of the gap and the panel gives its size",
+          "Close it and fill, or Show the gap first"
+        ],
+        "behaviour": [
+          "The area is the smallest closed outline around the press",
+          "The last settings count for the next area",
+          "Beside an area with the same lines the new one is turned by 90 degrees, so that two parts can be told apart. The panel says so",
+          "Spacing is measured on paper: 2 mm at 1:20 is 40 mm on the building",
+          "A shape inside, such as a pipe, stays empty until you say otherwise",
+          "The pattern belongs to its outline and follows when the outline changes",
+          "Filling with a gap is refused, never done silently past the gap",
+          "Closing the gap and filling is one undo step"
+        ],
+        "states": [
+          "Nothing filled, with an empty key",
+          "Open outline",
+          "Shape inside left out",
+          "Everything filled: eight areas and their key"
+        ],
+        "keyboard": [
+          "Tab: from area to area",
+          "Enter or Space: fill, or select a filled one",
+          "Delete: take the pattern out",
+          "Escape: let go",
+          "Ctrl or Cmd + Z: undo"
+        ],
+        "phone": "The drawing stays on top and the key scrolls sideways below it. Patterns stand four in a row, the numbers under them.",
+        "a11y": [
+          "Each area is a button with its name and what it is filled with",
+          "The gap is announced in words with its size"
+        ],
+        "copy": [
+          "“This outline is open. There is a gap of 56 mm where the ground meets the wall.”",
+          "“Spacing on paper”, with the real size below"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Press with the pen inside the area; pinch to reach a gap"
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "The key is printed beside the drawing"
+        }
+      ],
+      "alternatives": [
+        "fill-types",
+        "exact-drawing",
+        "cad-viewers"
+      ],
+      "states": [
+        "default",
+        "nothing-filled",
+        "open-outline",
+        "shape-inside",
+        "all-filled"
       ],
       "height": 760,
       "width": "full",

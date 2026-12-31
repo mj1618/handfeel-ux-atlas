@@ -75,5 +75,6 @@ Question and value on one line, scale and sentence below. In the tables the name
 
 - [Stock page with chart first](https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages/stock-page-chart-first.md): A big price and a wide chart. Drag across it to see the change between any two days.
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- Alternative to [Crypto project website](https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages/coin-or-token-website.md) in Solution pages: What the coin is for, live price and supply, who holds it, the plan with what was kept, paper and audits.
 - Alternative to [Key figures with small bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-screeners/key-figures-mini-bars.md) in Stock screeners and company figures: Eight figures under four plain questions, each with ten small bars, one per year.
 - Alternative to [Fund fact sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages/fund-fact-sheet.md): One page on one fund: yearly cost, risk from 1 to 7, results against its index, holdings and countries.

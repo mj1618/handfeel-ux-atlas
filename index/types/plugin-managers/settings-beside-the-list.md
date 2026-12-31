@@ -3,7 +3,7 @@
 
 Plugins at the left, the settings of the chosen one at the right. Changes save by themselves.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Three to thirty plugins with up to about eight settings each.

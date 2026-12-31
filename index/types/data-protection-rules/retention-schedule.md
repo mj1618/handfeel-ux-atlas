@@ -3,7 +3,7 @@
 
 One row per kind of record: keep how long, counted from when, and what happens then.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies that must show an auditor or a customer how long they keep what.
@@ -80,3 +80,4 @@ Each row becomes a block: name and reason on the left, the period big on the rig
 
 - [Disposal review queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules/disposal-review.md): Papers whose time is up wait for a yes: destroy them, or keep them longer with a reason.
 - [Auto-delete settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/auto-delete.md) in Privacy settings and data requests: Choose how long data is kept, and see at once how much of today’s data goes.
+- Alternative to [Legal hold: stop deletion for a case](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules/stop-deletion-for-a-case.md): One entry per case: whose papers, which kinds and dates cannot be deleted, and who knows about it.

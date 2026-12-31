@@ -3,7 +3,7 @@
 
 Take four guided photos; the marks are found and a price range appears.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things whose worth lies in their condition: cameras, watches, furniture, cards, clothes, cars
@@ -70,7 +70,7 @@ Two frames in a row, buttons over the full width. The camera of the phone opens 
 
 ## The same job elsewhere
 
-- phone: The full camera with an outline to fill, one side after the other. See [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something printed and have the form filled in.
+- phone: The full camera with an outline to fill, one side after the other. See [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something and have the form filled in.
 - desktop: A code to scan, so the photos are taken with the phone. See [Upload from phone by QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/upload-from-phone-by-qr-code.md) in File uploads: Scan a code with your phone, take a photo there, and it appears in the form on your computer.
 
 ## Also consider
@@ -78,4 +78,5 @@ Two frames in a row, buttons over the full width. The camera of the phone opens 
 - [Trade-in estimator with condition questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/condition-questions.md): Pick your model, answer two plain questions, and the price is there.
 - [Trade-in by serial number](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/serial-number-lookup.md): Type or scan the serial number, and the exact model is filled in for you.
 - [Photo first, filled in for you](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/photo-first-listing.md) in Selling something: Take a photo. Title, category, text and price are written for you to check.
+- Alternative to [Dealers bid for your car](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/dealers-bid-for-your-car.md) in Selling something: Give plate, photos and faults once. Dealers bid for a day, and you take the best offer or none.
 - Alternative to [Condition photos at pick-up and return](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/photos-before-and-after.md): The same sides are photographed at pick-up and return, and only what is new is asked about.

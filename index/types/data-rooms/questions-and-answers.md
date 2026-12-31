@@ -3,7 +3,7 @@
 
 Each question goes to one expert, is checked, then answered to one bidder or all.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-rooms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-rooms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Deals and tenders where all bidders must get the same facts.

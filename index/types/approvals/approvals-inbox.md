@@ -3,7 +3,7 @@
 
 All requests in a list, the open one beside it. Answer, and the next one opens.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. 
 
 - Best for: Managers and finance people who answer several requests a day, of different kinds: money, leave, access, documents.

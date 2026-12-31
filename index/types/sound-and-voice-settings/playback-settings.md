@@ -3,7 +3,7 @@
 
 Quality for each network, autoplay, crossfade, volume and speed on one page.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Music, video, podcast and course apps.
@@ -74,4 +74,5 @@ The buttons for quality and speed go under their label, over the full width.
 - [Playback speed control](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players/playback-speed.md) in Music and podcast players: Set the speed with buttons or a slider, skip the silence, and it is remembered for each show.
 - [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md): Play sound or film, with controls, captions and a way back to where you stopped.
 - Alternative to [Volume for each source](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/volume-for-each-source.md): One main slider, then a slider and a mute button for music, voice, alerts and each person.
+- Alternative to [Clear speech and softer loud scenes](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/clear-speech-and-softer-bangs.md): Two buttons on the player lift the voices and soften bangs, or come on by themselves at night.
 - Alternative to [Graphic equaliser](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing/graphic-equaliser.md) in Sound editing: Ten sliders from bass to treble. Push one up to make that range louder.

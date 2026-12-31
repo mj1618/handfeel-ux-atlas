@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release calendar with freeze days</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; } [tabindex="-1"]:focus-visible { outline: 0; }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; } .pg p, .ui-dialog p, .ui-popover p { margin: 0; text-wrap: pretty; } .pg ul, .pg ol, .ui-dialog ul { margin: 0; padding: 0; list-style: none; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); } .head > div:first-child { flex: 1 1 260px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; } .head p { color: var(--text-muted); }
+.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; } .is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; padding-top: 6px; } .ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+/* this option */
+.pg { max-width: 1160px; margin-inline: auto; width: 100%; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; align-items: start; } .side { display: grid; gap: 24px; }
+.mon { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; } .mon h2 { flex: 1; }
+.cal { width: 100%; border-collapse: collapse; table-layout: fixed; } .cal th { padding: 0 0 6px 8px; text-align: left; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); } .cal td { height: 84px; padding: 6px; vertical-align: top; border: 1px solid var(--line); } .cal td > .d { font-size: var(--fs-13); line-height: 20px; padding: 0 2px; font-variant-numeric: tabular-nums; } .cal .oth { color: var(--text-muted); }
+.cal .now > .d { display: inline-block; min-width: 20px; padding: 0 4px; border-radius: 10px; background: var(--text); color: var(--surface); text-align: center; }
+.cal .wk { background: var(--surface-2); } .cal .ice { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--text) 13%, var(--surface)) 0 5px, var(--surface-2) 5px 10px); } .cal .ice > .d { background: var(--surface); border-radius: 4px; } .cal .ice.now > .d { background: var(--text); border-radius: 10px; }
+.why { display: block; margin-top: 4px; padding: 1px 4px; border-radius: 4px; background: var(--surface); font-size: var(--fs-12); line-height: 16px; width: fit-content; max-width: 100%; }
+.rel { display: block; width: 100%; margin-top: 4px; padding: 4px 6px; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-13); line-height: 16px; text-align: left; cursor: pointer; } .rel b { display: block; } .rel[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .rel.bad { border-color: var(--bad); color: var(--bad); } .rel.bad[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--bad); }
+.key { display: flex; flex-wrap: wrap; gap: 6px 20px; padding-top: 10px; } .key span { display: flex; align-items: center; gap: 8px; } .key i { width: 20px; height: 14px; border: 1px solid var(--line); }
+.card { display: grid; gap: 14px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; } .fr { border-top: 1px solid var(--line-press); } .fr li { padding: 10px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; } .fr b { font-weight: var(--fw-strong); }
+.one { max-width: 720px; display: grid; gap: 20px; } .one .ui-list__row { padding-inline: 0; }
+@media (max-width: 920px) { .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+@media (max-width: 640px) { .cal td { height: 60px; padding: 3px; } .cal th { padding-left: 4px; } .why { display: none; } .rel { padding: 4px 2px; text-align: center; min-height: 32px; } .rel span { display: none; } .acts .ui-btn { flex: 1 1 100%; } .head .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page pg">
+  <div id="cv"><header class="head"><div><h1 id="t"></h1><p id="s"></p></div><button class="ui-btn" data-ui-dialog="add"><i data-ui-icon="plus"></i>Add days</button></header>
+  <div class="two" style="margin-top:24px">
+    <section aria-labelledby="mh"><div class="mon"><h2 class="h" id="mh" aria-live="polite"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Month before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Next month"><i data-ui-icon="chevron-right"></i></button></div><table class="cal" id="cal" aria-labelledby="mh"></table>
+    <div class="key fine" aria-hidden="true"><span><i style="background:repeating-linear-gradient(135deg, color-mix(in oklab, var(--text) 13%, var(--surface)) 0 5px, var(--surface-2) 5px 10px)"></i>Nothing goes out</span><span><i style="background:var(--surface-2)"></i>Never Friday to Sunday</span></div></section>
+    <div class="side"><section class="card" id="one" aria-label="Chosen release"></section><section><h2 class="h" style="margin-bottom:8px">Days when nothing goes out</h2><ul class="fr" id="fr"></ul></section></div>
+  </div></div>
+  <div id="rv" hidden></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" data-ui-strict aria-labelledby="askt"><form id="askf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="askt">Ask for an exception</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p id="askw"></p>
+  <div class="ui-field"><label class="ui-label" for="a1">Why can it not wait?</label><textarea class="ui-textarea" id="a1" rows="2" autofocus aria-describedby="a1e"></textarea><p class="ui-error" id="a1e" hidden><i data-ui-icon="alert sm"></i><span>Write one sentence. Ines decides by it.</span></p></div>
+  <div class="ui-field"><label class="ui-label" for="a2">If it goes wrong, how do we get back?</label><textarea class="ui-textarea" id="a2" rows="2">Back to 4.8 in 6 minutes, tried on 22 December.</textarea></div>
+  </div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Ask Ines</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="add" data-ui-strict aria-labelledby="addt"><form id="addf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="addt">Add days when nothing goes out</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body">
+  <div class="ui-field"><label class="ui-label" for="n1">Name</label><input class="ui-input" id="n1" autofocus placeholder="Such as Summer sale" aria-describedby="n1e"><p class="ui-error" id="n1e" hidden><i data-ui-icon="alert sm"></i><span>Give it a name that people see in the calendar.</span></p></div>
+  <div class="ui-field"><label class="ui-label" for="n2">Days</label><div class="ui-control" data-ui-date="range" id="n2b"><input class="ui-input" id="n2" data-min="2026-12-28" data-value="2027-02-15/2027-02-17"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+  <div class="ui-field"><label class="ui-label" for="n3">Why</label><input class="ui-input" id="n3" placeholder="Everybody who is blocked reads this"></div>
+  </div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add days</button></div></form></dialog>
+<script>
+{
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = ui.date, TODAY = D.iso(D.today()), at = (s) => D.fromIso(s);
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, gap = (a, b) => Math.round((at(b) - at(a)) / 864e5), plus = (s, n) => D.iso(D.addDays(at(s), n));
+const day = (s) => `${at(s).getDate()} ${D.MONTHS[at(s).getMonth()].slice(0, 3)}`, wday = (s) => `${D.DAYS[at(s).getDay()].slice(0, 3)} ${day(s)}`, long = (s) => `${D.DAYS[at(s).getDay()]} ${at(s).getDate()} ${D.MONTHS[at(s).getMonth()]}`;
+// draw again and keep the focus on the same control
+const put = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.dataset.k; el.innerHTML = html; if (k) $(`[data-k="${CSS.escape(k)}"]`, el)?.focus({ preventScroll: true }); };
+
+const F = [{ n: 'Year-end sale', a: '2026-12-24', b: '2027-01-04', y: 'Three times as many orders, and half the team is away.' }, { n: 'Stocktake', a: '2027-01-29', b: '2027-02-01', y: 'The warehouse counts, and stock figures must not move.' }, { n: 'Easter', a: '2027-03-25', b: '2027-03-29', y: 'Nobody could help if something breaks.' }];
+const V = [{ v: '4.9', n: 'Guest checkout', d: '2026-12-30' }, { v: '5.0', n: 'Faster ordering', d: '2027-01-27' }, { v: '5.1', n: 'Gifts and delivery days', d: '2027-03-24' }, { v: '5.2', n: 'Stores and swaps', d: '2027-05-12' }];
+if (state === 'no-freeze') F.shift(); if (state === 'asked') V[0].ask = 'Card payments fail for guests, about 40 orders a day.'; if (state === 'allowed') { V[0].ask = 'Card payments fail for guests, about 40 orders a day.'; V[0].ok = 1; }
+let on = 0, m = at('2026-12-01'), view = state === 'release-blocked' ? 'rel' : 'cal', draft = '';
+const ice = (d) => F.find((f) => d >= f.a && d <= f.b), wk = (d) => [5, 6, 0].includes(at(d).getDay()), shut = (d) => ice(d) || wk(d), free = (d) => { while (shut(d)) d = plus(d, 1); return d; }, clash = (r) => shut(r.d) && !r.ok, span = (f) => f.a === f.b ? wday(f.a) : `${wday(f.a)} to ${wday(f.b)}`;
+const why = (d) => ice(d) ? `${ice(d).n}. ${ice(d).y}` : 'Nothing goes out on Friday, Saturday or Sunday.';
+function card(r) {
+  const c = clash(r), nx = free(plus(r.d, 1)), top = `<div><h2 class="h">${r.v} ${r.n}</h2>`;
+  if (r.ok && shut(r.d)) return `${top}<p>Goes out ${long(r.d)}, as an exception.</p></div><div class="ui-alert ui-alert--good">${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Ines Duarte said yes</p><p>Only for ${r.v}, only on ${wday(r.d)}. Malik watches the orders until 6 pm.</p></div></div>`;
+  if (r.ask) return `${top}<p>Planned for ${long(r.d)}, in the ${ice(r.d).n.toLowerCase()}.</p></div><p><span class="ui-status ui-status--part">Ines Duarte was asked today, 9:12 am</span></p><p class="fine">“${h(r.ask)}” Without a yes by Tuesday, 5 pm, it moves to ${wday(nx)}.</p><div class="acts"><button class="ui-btn" data-k="move" data-do="move">Move to ${wday(nx)} now</button><button class="ui-btn ui-btn--ghost" data-do="back">Take the question back</button></div>`;
+  if (c) return `${top}<p class="is-bad">Planned for ${long(r.d)}, when nothing goes out.</p></div><p class="fine">${why(r.d)}</p><div class="acts"><button class="ui-btn ui-btn--primary" data-k="move" data-do="move">Move to ${wday(nx)}</button>${ice(r.d) ? '<button class="ui-btn" data-ui-dialog="ask" data-k="ask">Ask for an exception</button>' : ''}</div>`;
+  return `${top}<p>Goes out ${long(r.d)}.</p></div><div class="ui-field"><label class="ui-label" for="rd">Another day</label><div class="ui-control" data-ui-date id="rdb"><input class="ui-input" id="rd" data-value="${r.d}" data-min="${TODAY}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div><p class="ui-error" id="rde" hidden></p></div>`;
+}
+function draw() {
+  $('#cv').hidden = view !== 'cal'; $('#rv').hidden = view === 'cal'; const now = ice(TODAY), r = V[on]; document.title = 'Release calendar with freeze days';
+  if (view === 'rel') { const c = clash(r), f = ice(r.d) || now; put($('#rv'), `<div class="one"><div><button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="cal" style="margin-left:-8px">${icon('arrow-left', 'sm')}Release calendar</button></div>${now && !r.ok ? `<div class="ui-alert ui-alert--warn">${icon('calendar')}<div class="ui-alert__body"><p class="ui-alert__title">Nothing goes out until ${long(free(now.b))}</p><p>${now.n}: ${now.y}</p></div></div>` : ''}<header class="head"><div><h1>${r.v} ${r.n}</h1><p>All 7 checks say yes. ${r.ok ? `Allowed on ${long(r.d)} by Ines Duarte.` : ''}</p></div></header><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg"${now && !r.ok ? ' disabled' : ''} data-do="out">Release ${r.v}</button>${now && !r.ok && !r.ask ? `<button class="ui-btn ui-btn--lg" data-ui-dialog="ask" data-k="ask">Ask for an exception</button>` : ''}</div><p class="fine">${r.ask && !r.ok ? 'Ines Duarte was asked today, 9:12 am. The button works when she says yes.' : now && !r.ok ? 'Repairs of an outage may go out at any time. Everything else waits, or needs a yes from Ines Duarte.' : ''}</p></div>`); return; }
+  $('#t').textContent = now ? `Nothing goes out until ${long(free(now.b))}` : `Next out: ${V[0].v}, ${long(V[0].d)}`;
+  $('#s').textContent = now ? `${now.n}: ${now.y[0].toLowerCase() + now.y.slice(1)} Repairs of an outage may still go out.` : `The next days without releases: ${F[0].n}, ${span(F[0])}.`;
+  $('#mh').textContent = `${D.MONTHS[m.getMonth()]} ${m.getFullYear()}`; $('#prev').disabled = m.getFullYear() === 2026 && m.getMonth() === 11;
+  const s = D.addDays(m, -((m.getDay() + 6) % 7)), last = D.addDays(D.addMonths(m, 1), -1), weeks = Math.ceil((Math.round((last - s) / 864e5) + 1) / 7);
+  put($('#cal'), `<thead><tr>${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => `<th scope="col">${d}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: weeks }, (_, w) => `<tr>${Array.from({ length: 7 }, (_, i) => { const x = D.addDays(s, w * 7 + i), d = D.iso(x), f = ice(d), first = f && (d === f.a || !i || (d === D.iso(m))), rs = V.filter((r) => r.d === d); return `<td class="${f ? 'ice' : wk(d) ? 'wk' : ''}${d === TODAY ? ' now' : ''}${x.getMonth() !== m.getMonth() ? ' oth' : ''}"><span class="d">${x.getDate()}</span>${f ? `<span class="ui-sr">, nothing goes out, ${f.n}</span>` : ''}${first ? `<span class="why" aria-hidden="true">${f.n}</span>` : ''}${rs.map((r) => `<button class="rel${clash(r) && !r.ask ? ' bad' : ''}" data-k="r${r.v}" data-i="${V.indexOf(r)}" aria-pressed="${r === V[on]}" aria-label="${r.v} ${r.n}, ${long(d)}${clash(r) ? ', in days when nothing goes out' : ''}"><b>${r.v}</b><span>${r.ok ? 'Allowed' : r.ask ? 'Asked' : r.n}</span></button>`).join('')}</td>`; }).join('')}</tr>`).join('')}</tbody>`);
+  put($('#one'), card(r) + `<div><button class="ui-btn ui-btn--link" data-do="open" data-k="open">Open ${r.v}</button></div>`); $('#rdb')?.addEventListener('ui:change', pick);
+  $('#fr').innerHTML = F.map((f) => `<li><b>${h(f.n)}</b><span>${span(f)}</span><span class="fine">${h(f.y)}</span></li>`).join('') + '<li><b>Every week</b><span>Friday to Sunday</span><span class="fine">Nobody should repair things on a weekend.</span></li>';
+}
+const see = (d) => { m = at(d); m.setDate(1); };
+function go(r, d) { const old = { ...r }; r.d = d; delete r.ask; delete r.ok; see(d); draw(); ui.toast(`${r.v} now goes out ${wday(d)}`, { action: 'Undo', onAction() { Object.assign(r, old); see(r.d); draw(); } }); }
+function pick(e) { const d = e.detail.value, r = V[on], er = $('#rde'), inp = $('#rd'); if (!d || d === r.d) { er.hidden = true; return; } const f = shut(d); er.hidden = !f; f ? inp.setAttribute('aria-invalid', 'true') : inp.removeAttribute('aria-invalid'); if (f) { er.innerHTML = `${icon('alert', 'sm')}<span>${wday(d)}: ${why(d)} The next free day is ${wday(free(d))}.</span>`; return; } go(r, d); }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-do], [data-i]'); if (!b) return; const r = V[on];
+  if (b.dataset.i) { on = +b.dataset.i; draw(); return; } const w = b.dataset.do;
+  if (w === 'move') { go(r, free(plus(r.d, 1))); $('[data-k="open"]').focus({ preventScroll: true }); } if (w === 'back') { delete r.ask; draw(); $('[data-k="ask"]')?.focus(); } if (w === 'open') { view = 'rel'; draw(); $('#rv button').focus(); } if (w === 'cal') { view = 'cal'; draw(); $('[data-k="open"]').focus(); } if (w === 'out') ui.toast(`${r.v} is going out now`, { kind: 'good' }); });
+$('#prev').onclick = () => { m = D.addMonths(m, -1); draw(); if ($('#prev').disabled) $('#next').focus(); }; $('#next').onclick = () => { m = D.addMonths(m, 1); draw(); };
+$('#ask').addEventListener('ui:open', () => { const r = V[on]; $('#askw').textContent = `${r.v} ${r.n} would go out on ${long(r.d)}, in the ${(ice(r.d) || F[0]).n.toLowerCase()}. Ines Duarte decides.`; $('#a1').value = r.ask || ''; $('#a1e').hidden = true; $('#a1').removeAttribute('aria-invalid'); });
+$('#askf').onsubmit = (e) => { e.preventDefault(); const t = $('#a1').value.trim(); if (!t) { $('#a1e').hidden = false; $('#a1').setAttribute('aria-invalid', 'true'); $('#a1').focus(); return; } V[on].ask = t; ui.close('ask'); draw(); ui.toast('Ines was asked. She sees both answers.'); };
+$('#addf').onsubmit = (e) => { e.preventDefault(); const n = $('#n1').value.trim(), v = $('#n2b').uiValue; $('#n1e').hidden = !!n; if (!n) { $('#n1').setAttribute('aria-invalid', 'true'); $('#n1').focus(); return; } if (!v) { $('#n2').focus(); return; } const [a, b] = v.split('/'); F.push({ n, a, b, y: $('#n3').value.trim() }); F.sort((x, y) => x.a.localeCompare(y.a)); ui.close('add'); e.target.reset(); $('#n1').removeAttribute('aria-invalid'); see(a); draw(); const c = V.filter((r) => r.d >= a && r.d <= b); ui.toast(c.length ? `Added. ${c.map((r) => r.v).join(' and ')} ${c.length > 1 ? 'fall' : 'falls'} on these days` : 'Days added. No release falls on them'); if (c.length) { on = V.indexOf(c[0]); draw(); } };
+draw();
+}
+</script>
+</body>
+</html>

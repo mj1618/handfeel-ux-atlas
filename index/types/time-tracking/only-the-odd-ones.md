@@ -3,7 +3,7 @@
 
 For the approver: one press for all weeks that match the plan, a closer look at the rest.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
 Rebuild it with the product's own components. 
 
 - Best for: Team leads and payroll with ten or more timesheets a week and a plan to compare with.

@@ -3,7 +3,7 @@
 
 Each room of the booking site on the left, your matching room at the right. Open ones come first.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Connecting a booking site, and after a site has renamed something

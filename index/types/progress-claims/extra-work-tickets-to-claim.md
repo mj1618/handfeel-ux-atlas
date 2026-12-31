@@ -3,7 +3,7 @@
 
 Signed tickets that are not billed yet stand on top, ready to add to the next claim.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/progress-claims.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/progress-claims.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Offices that collect tickets from several crews before the monthly claim.

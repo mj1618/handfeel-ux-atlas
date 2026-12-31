@@ -90,7 +90,7 @@ The tabs become a strip that scrolls sideways and is cut in the middle of a word
 - [Tabbed record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
 - Alternative to [Project timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/project-timeline-portal.md): All steps from start to finish, with dates, photos, today, and what each step needs.
 - Alternative to [Retainer hours left](https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports/bought-hours-left.md) in Hours reports and unbilled work: Hours bought for the month: how many are left, the day they run out, and what moves on.
-- Alternative to [Family portal of a care home](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/news-for-the-family.md): Relatives read news and book visits; the resident decides who sees what, one person pays.
+- Alternative to [Residents association website](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/house-we-share.md) in School, club and community websites: Works in the building are marked on a drawing. After sign-in: your flat with dues, votes, papers, repairs.
 
 ## Tested by agents, not by people
 

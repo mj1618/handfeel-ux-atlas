@@ -3,7 +3,7 @@
 
 A lens follows the pointer and enlarges what is under it, pictures too. The page stays as it is.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Scans, labels, maps, plans, old documents and dense tables, and readers with weak sight.
@@ -84,3 +84,4 @@ The lens is as wide as nearly the whole screen and has a handle below it to drag
 - [Text size buttons (A− and A+)](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/text-size-buttons.md): A small A and a large A. Press until the text is right.
 - [Reading menu with sliders (Aa)](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/reading-menu.md): One Aa button opens size, line spacing, line length, letters and page colour.
 - [Zoom into the live screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/giving-a-talk/zoom-into-the-live-screen.md) in Practise, give and hand out a talk: Double-click a spot and it fills the screen; move the mouse to look around.
+- Alternative to [Reading mask and line guide](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/one-line-at-a-time.md): A line under the text, a window with dark around it, or a tint keeps your eye on its line.

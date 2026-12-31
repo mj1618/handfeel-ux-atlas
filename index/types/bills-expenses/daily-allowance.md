@@ -3,7 +3,7 @@
 
 Give place, days and hours, tick the meals you were given, and see the sum for each day.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies and public bodies that pay travellers a fixed sum a day.

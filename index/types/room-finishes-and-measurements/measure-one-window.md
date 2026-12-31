@@ -72,7 +72,7 @@ Made for it: drawing on top, question and field below, both buttons above the nu
 - phone: The same steps, drawing above the field.
 - tablet: Drawing beside the field.
 - voice: Asks for each reading and repeats it.
-- spatial: Measure by pointing at both corners. See [Augmented reality views](https://mj1618.github.io/handfeel-ux-atlas/index/types/augmented-reality.md): Point the phone at the real world and see things, names, lengths or the way in the live picture.
+- spatial: Measure by pointing at both corners. See [Augmented reality views](https://mj1618.github.io/handfeel-ux-atlas/index/types/augmented-reality.md): Point the phone at the real world and see or hear things, names, lengths, help or the way.
 
 ## Also consider
 

@@ -3,7 +3,7 @@
 
 One base price on top. Every other plan follows it by a rule, and all prices move together.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hotels with four or more plans, and prices that change with the season
@@ -77,3 +77,4 @@ One room type at a time, chosen above the table. The rule opens as a sheet from 
 - [Rate plan editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms/rate-plan-editor.md): A form for price, meals and cancellation, with what the guest reads beside it.
 - [Bulk rate change with preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms/bulk-rate-change.md): Say how much, which dates, days and rooms. A calendar shows every new price before you save.
 - [Rates and rooms by channel](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/rates-and-rooms-by-channel.md) in Hosting a holiday rental: Kinds of room down, days across: rooms left on top, below it the price on each website.
+- Alternative to [Rate shopper: rivals’ prices by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms/rival-prices-by-day.md): Your price for each night beside the hotels you follow. Nights far off are marked, with a new price and why.

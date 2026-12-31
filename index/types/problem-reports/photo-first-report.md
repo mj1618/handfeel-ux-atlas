@@ -69,7 +69,7 @@ The camera is upright, 3 to 4, with the shutter in reach of the thumb. After tha
 
 ## The same job elsewhere
 
-- phone: This is its home: the camera opens from the home screen or a share sheet. See [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something printed and have the form filled in.
+- phone: This is its home: the camera opens from the home screen or a share sheet. See [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something and have the form filled in.
 - watch: Only the way of the report: Fixed, with the crew's photo.
 - desktop: Drop a photo. The place is asked, because it was not taken here. See [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add or send files, see that they arrived, and fix the ones that did not.
 
@@ -77,6 +77,6 @@ The camera is upright, 3 to 4, with the shutter in reach of the thumb. After tha
 
 - [Report form, type first](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports/type-first-report.md): Choose what is wrong from six tiles, then only say where it is.
 - [QR code on the thing](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports/scan-code-report.md): Scan the label on a broken lift or printer. The page already knows which one it is.
-- [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something printed and have the form filled in.
+- [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something and have the form filled in.
 - [ID photo capture](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/id-photo-capture.md) in Identity verification (ID and selfie): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
 - Alternative to [Pin on a map, reported nearby](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports/map-first-report.md): Press the spot on a map and see what others reported there before you write.

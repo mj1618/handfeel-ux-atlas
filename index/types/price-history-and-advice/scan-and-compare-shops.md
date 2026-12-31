@@ -3,7 +3,7 @@
 
 Hold the phone over the barcode and see what the same thing costs elsewhere, delivery included.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Somebody standing in a shop with the thing in their hand: electronics, toys, tools, books, household goods.
@@ -83,5 +83,6 @@ The camera takes the upper half. After a find it gets smaller and the answer com
 
 - [Price history chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/price-history-chart.md): A line shows what it cost over a year, with the lowest price marked and an alert below.
 - [Low, typical or high scale](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/low-typical-high-scale.md): A three-part scale says whether today's price is low, typical or high for this thing.
-- [Store finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders.md): Find a shop that sells it within reach, and keep one as your own shop.
-- [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something printed and have the form filled in.
+- [Store finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders.md): Find a place within reach that has or does what you need, and keep one as your own.
+- [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something and have the form filled in.
+- Alternative to [Price match request](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/ask-the-shop-to-match.md): Paste the link of a lower price, see each rule checked, and get the new price or a clear no.

@@ -3,7 +3,7 @@
 
 All finger shortcuts on one sheet: press one to see it, then try it on the page.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Drawing, photo, map and design apps with five or more finger shortcuts
@@ -76,3 +76,4 @@ The page stays at the top while the list scrolls below it. Keys are left out.
 - [Animated hand hint](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures/animated-hand-hint.md): A drawn hand makes the movement on the real thing, then it is your turn.
 - [Keyboard shortcut list](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/shortcut-sheet.md) in Tooltips and popovers: Press ? and a window lists every keyboard shortcut, with a search field on top.
 - [Keyboard shortcut settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/keyboard-shortcuts.md) in Settings pages: Every action with its keys. Press Change, then the new keys, and see at once if they are taken.
+- Alternative to [Shake or tilt the phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures/shake-or-tilt.md): Shake the phone and it asks whether to undo. Tilt it to look round in a wide picture.

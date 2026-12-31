@@ -3,7 +3,7 @@
 
 The leads’ own words on one page: what needs your decision first, what is fine in one line.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Steering groups and owners who look in once a week and have to decide things.

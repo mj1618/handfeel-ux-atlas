@@ -3,7 +3,7 @@
  "name": "Salon, spa and treatment bookings",
  "section": "calendar-booking",
  "job": "Book a visit with several treatments or people, and use visits you have already paid for.",
- "summary": "Several services in one visit, for two or a group; packs, credits and series; health questions and skin tests.",
+ "summary": "Several services in one visit, for two or a group; packs, credits, series, yearly plans; health questions, skin tests.",
  "usefulness": 27,
  "aka": [
   "multi-service booking",
@@ -36,7 +36,15 @@
   "allergy test before colour",
   "health questionnaire before treatment",
   "client consultation",
-  "intake form for a salon"
+  "intake form for a salon",
+  "wellness plan",
+  "pet health plan",
+  "pet membership",
+  "yearly care plan",
+  "care plan with included services",
+  "plan usage",
+  "services left",
+  "treatment plan"
  ],
  "tags": [
   "booking",
@@ -46,7 +54,9 @@
   "credits",
   "membership",
   "health questions",
-  "patch test"
+  "patch test",
+  "yearly plan",
+  "pets"
  ],
  "decide": [
   {
@@ -93,6 +103,11 @@
    "if": "A treatment can harm somebody, such as hair colour, lash tint or a peel",
    "use": "health-questions-and-patch-test",
    "because": "The answers decide if the visit can happen, and the skin test is booked with it, early enough."
+  },
+  {
+   "if": "Clients pay for a year of different services, such as a health plan for a pet",
+   "use": "yearly-plan-used-and-left",
+   "because": "Each service has its own count, so nothing is forgotten before the year ends."
   }
  ],
  "compare": {
@@ -166,6 +181,13 @@
     "One person",
     "To pay after",
     "Answers given without thinking"
+   ],
+   "yearly-plan-used-and-left": [
+    "The next service of the plan",
+    "Nothing, it is a balance",
+    "One person or animal",
+    "Paid monthly, extras cost more",
+    "Services left when it ends"
    ]
   }
  },
@@ -182,7 +204,8 @@
   "Every week, every 2 or every 4 weeks",
   "A drawing of the face or body to mark a place",
   "A signature under the answers",
-  "The stylist notes the result of the test: calm, red, not done"
+  "The stylist notes the result of the test: calm, red, not done",
+  "A yearly plan that starts again by itself, or only when asked"
  ],
  "pitfalls": [
   "Selling two services as two bookings. People end up with an hour between them.",
@@ -199,7 +222,8 @@
   "Expired visits with no way to ask.",
   "A health form by email after the booking. Half of the clients come without an answer or a test.",
   "Asking everything again at every visit. Show the old answers and ask what has changed.",
-  "“Patch test required” without a time to book it."
+  "“Patch test required” without a time to book it.",
+  "A yearly plan that shows one total. Eight left can mean six nail trims and no health check, so count each service."
  ],
  "usedIn": [
   "booking-screen",
@@ -335,6 +359,30 @@
    "url": "https://www.nhs.uk/conditions/hair-dye-reactions/",
    "publisher": "NHS",
    "howUsed": "Earlier reactions to hair dye or black henna raise the risk; strand test at least 48 hours before",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Wellness Plans: Enrollment and Item Usage",
+   "url": "https://help.shepherd.vet/en/articles/13521792-wellness-plans-enrollment-and-item-usage",
+   "publisher": "Shepherd",
+   "howUsed": "Services of a plan come off during the visit at no cost, and what was used stays in the history. Basis for the view at the desk.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Meet Shepherd Wellness Plans",
+   "url": "https://www.shepherd.vet/blog/meet-shepherd-wellness-plans-predictable-revenue-cleaner-workflows/",
+   "publisher": "Shepherd",
+   "howUsed": "Used against remaining services, and renewal by itself. Basis for the list with counts.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "5 ways Provet Cloud Health Plans help your practice",
+   "url": "https://www.provet.com/blog/5-ways-provet-cloud-health-plans-help-your-veterinary-practice-and-patients-thrive",
+   "publisher": "Provet Cloud",
+   "howUsed": "Plans for animals with an overview for the practice. Confirms the kind of plan.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -575,6 +623,10 @@
     {
      "ref": "treatment-bookings/use-a-prepaid-visit",
      "as": "alternative"
+    },
+    {
+     "ref": "treatment-bookings/yearly-plan-used-and-left",
+     "as": "alternative"
     }
    ],
    "path": "web/calendar-booking/treatment-bookings/visit-pack-balance.html",
@@ -797,7 +849,12 @@
    "apps": [
     "booking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "treatment-bookings/yearly-plan-used-and-left",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/treatment-bookings/book-the-whole-series.html",
    "preview": "web/calendar-booking/treatment-bookings/previews/book-the-whole-series.jpg",
    "previewSize": [
@@ -1132,6 +1189,123 @@
    "previewPhone": "web/calendar-booking/treatment-bookings/previews/book-for-two-phone.jpg"
   },
   {
+   "id": "yearly-plan-used-and-left",
+   "name": "Yearly plan: used and left",
+   "usefulness": 31,
+   "origin": "sourced",
+   "idea": "Each service of the year with its own count: used, booked, left, and when the next one is due.",
+   "bestFor": "Vets, dentists, skin clinics and salons that sell a year of different services for a monthly price.",
+   "avoidWhen": "All visits are the same. A pack with one number is enough.",
+   "tradeoffs": {
+    "gains": [
+     "Shows which service is left, not only how many",
+     "The next due service is one press away",
+     "Staff take services off during the visit, so the count is right"
+    ],
+    "costs": [
+     "Long when the plan has many services",
+     "People compare what they used with what they paid"
+    ]
+   },
+   "seenIn": [
+    "Shepherd",
+    "Provet Cloud"
+   ],
+   "spec": {
+    "anatomy": [
+     "A tab for each animal or person",
+     "How many are left and until when",
+     "The next due service as the main button",
+     "A row for each service: dots, number left, next date, Book",
+     "History with date and name inside each row",
+     "Worth so far against paid so far",
+     "Do not renew"
+    ],
+    "flow": [
+     "See what is left and what is due.",
+     "Book it from its row, or one visit for all.",
+     "At the visit, staff tick what was done.",
+     "The count goes down and extras go on the bill.",
+     "A month before the end, use up the rest or stop the plan."
+    ],
+    "behaviour": [
+     "A booked service is no longer counted as left, and comes back when it is cancelled.",
+     "When a service is used up, Book shows the price of one more.",
+     "In the last weeks every open row shows the last day.",
+     "At the desk only what is not in the plan costs money.",
+     "Booking and payment are only shown; nothing is sent."
+    ],
+    "states": [
+     "Default: 8 of 15 left, dental clean due",
+     "Ends soon: 34 days, one visit for all",
+     "None left of one: six nail trims used",
+     "All used: when the plan starts again",
+     "At the desk: ticks and what is to pay",
+     "For a person: a skin plan"
+    ],
+    "keyboard": [
+     "Left and Right arrows change between the animals",
+     "Enter opens the history of a row",
+     "Space ticks a service at the desk"
+    ],
+    "phone": "Each service is a block: name and number left on top, dots and next date below, Book on the right.",
+    "a11y": [
+     "The dots are read as numbers used, booked and left",
+     "Used, booked and left differ in form, not only in colour",
+     "Bookings are read out with their date"
+    ],
+    "copy": [
+     "\"8 of 15 services left\"",
+     "\"All used. One more: $85.50\"",
+     "\"The plan ends in 34 days\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "paper card",
+     "ref": "",
+     "how": "A card with one row for each service, stamped at the desk"
+    },
+    {
+     "formFactor": "text message",
+     "ref": "",
+     "how": "Once a season: what is due and a link to book it"
+    },
+    {
+     "formFactor": "reception screen",
+     "ref": "",
+     "how": "Services left stand beside the name when somebody checks in"
+    }
+   ],
+   "alternatives": [
+    "visit-pack-balance",
+    "monthly-membership-credits",
+    "book-the-whole-series"
+   ],
+   "states": [
+    "default",
+    "ends-soon",
+    "none-left-of-one",
+    "all-used",
+    "at-the-desk",
+    "for-a-person"
+   ],
+   "height": 880,
+   "width": "full",
+   "apps": [
+    "booking",
+    "health"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/treatment-bookings/yearly-plan-used-and-left.html",
+   "preview": "web/calendar-booking/treatment-bookings/previews/yearly-plan-used-and-left.jpg",
+   "previewSize": [
+    1200,
+    880
+   ],
+   "previewPhone": "web/calendar-booking/treatment-bookings/previews/yearly-plan-used-and-left-phone.jpg"
+  },
+  {
    "id": "monthly-membership-credits",
    "name": "Monthly membership with credits",
    "usefulness": 30,
@@ -1232,7 +1406,12 @@
    "apps": [
     "booking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "treatment-bookings/yearly-plan-used-and-left",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/treatment-bookings/monthly-membership-credits.html",
    "preview": "web/calendar-booking/treatment-bookings/previews/monthly-membership-credits.jpg",
    "previewSize": [

@@ -3,7 +3,7 @@
 
 What you have left for sport, learning and travel to work, and a claim that takes from it.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies that give each person a fixed sum a year for some kinds of private spending.

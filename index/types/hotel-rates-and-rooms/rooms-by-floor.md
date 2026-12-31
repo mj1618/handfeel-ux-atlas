@@ -3,7 +3,7 @@
 
 Every room number on its floor, coloured by type. Choose doors, then give them a type.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hotels with 30 to 300 rooms, a new floor, or rooms that change type after building work

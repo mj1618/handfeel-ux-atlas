@@ -3,7 +3,7 @@
 
 Pick your model, answer two plain questions, and the price is there.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones, laptops, cameras, instruments, bikes and cars: things with a known model and a price list
@@ -81,6 +81,6 @@ One column. The price and the button stick to the bottom of the screen, so the a
 - [Trade-in from photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/photo-trade-in.md): Take four guided photos; the marks are found and a price range appears.
 - [Trade-in off the new price](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/trade-in-off-the-price.md): On the product page, say what your old one is, and the new price drops at once.
 - [Match the catalogue](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/match-the-catalogue.md) in Selling something: Find the exact product by name or barcode, then add only its condition and your price.
+- Alternative to [Dealers bid for your car](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/dealers-bid-for-your-car.md) in Selling something: Give plate, photos and faults once. Dealers bid for a day, and you take the best offer or none.
 - Alternative to [Repair or replace](https://mj1618.github.io/handfeel-ux-atlas/index/types/repair-bookings/repair-or-replace.md) in Repair bookings: Age, repair price and new price give the cost for each year, and one clear answer.
 - Alternative to [Two prices: sell fast or earn more](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/sell-fast-or-earn-more.md) in Price history and price advice: Choose between a lower price that sells in days and a higher one that takes weeks.
-- Alternative to [Condition checklist by part](https://mj1618.github.io/handfeel-ux-atlas/index/types/damage-diagrams/condition-checklist.md) in Damage diagrams: Every part gets an answer: good, marked or broken, then works, faulty or not tested.

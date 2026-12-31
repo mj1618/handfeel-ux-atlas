@@ -311,7 +311,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Text that slides to show the rest `moving-long-text` | element | 20 | built | `text-styles` | 1 of 2 | Text too long for its space moves past, with a pause |
 | Value with tolerance `tolerance-field` | component | 20 | built | `number-fields` | 1 of 2 | A target with how far off is still fine |
 | Pattern lock `pattern-lock` | component | 18 | reviewed | `pattern-unlock-grid` | 0 of 2 | Draw a line through dots to unlock |
-| Reading aid above characters `ruby-text` | element | 18 | mapped |  | 0 of 2 | Shows how characters sound |
+| Reading aid above characters `ruby-text` | element | 18 | built | `text-styles` | 1 of 2 | Shows how characters sound |
 | Morphing label `morphing-label` (for show) | element | 16 | mapped |  | 0 of 2 | Only the letters that differ move when a word changes |
 | Path or area field `path-or-area-field` | component | 16 | mapped |  | 0 of 3 | Answer a form question with a path or boundary, tapped on a map or recorded while walking it |
 | Stretchy selection marker `stretchy-selection` (for show) | element | 16 | mapped |  | 0 of 2 | The marker flows and stretches to the newly chosen part |

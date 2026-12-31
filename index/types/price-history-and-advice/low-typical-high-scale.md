@@ -3,7 +3,7 @@
 
 A three-part scale says whether today's price is low, typical or high for this thing.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Product and flight pages where most people want the verdict and not the chart, and lists where it shrinks to one word

@@ -3,7 +3,7 @@
 
 Something looks old: clear the copy of one address, one kind of copies, or all of them.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, websites and apps that keep copies to be fast, where an old one sometimes stays on the screen.

@@ -3,7 +3,7 @@
 
 A table of risks, the biggest first, with a small chance and harm matrix that filters it.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any team that has to keep a list of risks: projects, small companies, safety, IT.

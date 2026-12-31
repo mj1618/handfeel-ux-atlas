@@ -3,7 +3,7 @@
 
 Nothing is hidden: every match is marked, and arrows jump from one to the next.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Long documents, price lists, contracts, logs and policies

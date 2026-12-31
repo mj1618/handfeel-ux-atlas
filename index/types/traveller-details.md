@@ -4,7 +4,7 @@
 Name places and people the way a carrier needs them, without mistakes that cost money.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-13 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: airport picker, airport autocomplete, where to field, airport or city picker, autosuggest place field, station picker, passenger details, passenger details form, guest details, travel booking form, lead guest, travel companions, passport scan, event checkout, ticket booking, ticket purchase, buy tickets, special assistance, passenger assistance, wheelchair request, accessibility support for a trip, travel assistance request, assistance request form, pet travel booking, add a pet to a booking, travel with a pet, animal in cabin, dog on a plane, pet carrier size check, pet request, infant booking, lap infant, infant on lap, bassinet request, travel with a baby, add an infant to a booking, baby cot request, flying with a baby.
+15 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: airport picker, airport autocomplete, where to field, airport or city picker, autosuggest place field, station picker, passenger details, passenger details form, guest details, travel booking form, lead guest, travel companions, passport scan, event checkout, ticket booking, ticket purchase, buy tickets, special assistance, passenger assistance, wheelchair request, accessibility support for a trip, travel assistance request, assistance request form, pet travel booking, add a pet to a booking, travel with a pet, animal in cabin, dog on a plane, pet carrier size check, pet request, infant booking, lap infant, infant on lap, bassinet request, travel with a baby, add an infant to a booking, baby cot request, flying with a baby, unaccompanied minor, unaccompanied minor form, child flying alone, solo child travel, minor travelling alone, handover form, arrival card, landing card, traveller declaration, border declaration, customs declaration for travellers, entry form.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -22,6 +22,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the event is free: **Free ticket in one step** (`free-ticket-in-one-step`). No basket, card or clock. Name, email, done.
 - If somebody wants to bring a dog, a cat or a bird: **Take an animal along** (`take-an-animal-along`). Size and weight answer first, and a request is never mistaken for a place.
 - If somebody travels with a baby under 2: **Travel with a baby** (`travel-with-a-baby`). The age on the day of each flight decides between lap and seat, and the cot is shown as a request.
+- If a child flies without an adult: **Child travelling alone** (`child-travelling-alone`). The age decides at once, and nobody can book before it is clear who brings and who collects.
+- If people need an entry form for the country they fly to: **Arrival card for the border** (`arrival-card-for-the-border`). The booking fills in most of it. What is left is where they stay and what is in the bags.
 
 ## Compare
 
@@ -40,6 +42,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Special assistance request | Help at each place | None, only ticks | Needing help on the way | Yes | A place that never answers |
 | Take an animal along | Animal, weight, carrier | Four numbers | Saying what fits, and why | Yes | Taking a request for a place |
 | Travel with a baby | Birth date, lap or seat, cot | Birth date and weight | Lap or seat, flight by flight | Yes | Second birthday during the trip |
+| Child travelling alone | Birth date, two adults, flights | About 6 | Clear handover of a child | Yes, long | Nobody there to collect |
+| Arrival card for the border | Stay, and what is in bags | 2, then yes or no | One card for the family | Best there | Sent too early or forgotten |
 
 ## Options
 
@@ -108,6 +112,16 @@ Weight and carrier size decide between cabin, hold or not at all; then price, pa
 The birth date says for each flight: lap or own seat. Then cot, pram and food, and what is confirmed. Best for: Airlines, coaches and trains where the smallest travel without a seat. Avoid when: Babies are free and need nothing, as on local trains. One line in the passenger list is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/travel-with-a-baby.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/travel-with-a-baby.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/travel-with-a-baby-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/travel-with-a-baby.html)
 
+### 14. Child travelling alone (`child-travelling-alone`)
+
+Age decides if a child may fly alone; then who brings, who collects, the fee and a paper to sign. Best for: Airlines, trains and coaches that look after children between two adults. Avoid when: An adult or an older brother or sister sits beside the child.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/child-travelling-alone.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/child-travelling-alone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/child-travelling-alone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/child-travelling-alone.html)
+
+### 15. Arrival card for the border (`arrival-card-for-the-border`)
+
+One card for all in the booking: where you stay, yes or no to what you bring, then a code to show. Best for: Airlines, ferries, travel apps and border offices, in the last days before a trip. Avoid when: The country asks for a visa or for papers that somebody has to check first.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/arrival-card-for-the-border.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/arrival-card-for-the-border.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/arrival-card-for-the-border-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/arrival-card-for-the-border.html)
+
 ## Pitfalls
 
 - A place that was typed but not chosen, and is taken for something else. Choose the only match, or ask.
@@ -125,6 +139,8 @@ The birth date says for each flight: lap or own seat. Then cot, pram and food, a
 - One field “Special needs” at the end. Nobody knows what to write, and nobody confirms it.
 - Asking “Is it a baby?” instead of the birth date. Who is 1 on the way out can be 2 on the way back.
 - A cot shown as booked while it is only asked for.
+- Letting somebody pay for a child alone before it is known who collects, with a phone number.
+- An arrival card that is only found at the airport. Say when it opens, and send a reminder then.
 
 ## Often used with it
 

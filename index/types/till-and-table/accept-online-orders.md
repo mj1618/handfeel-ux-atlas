@@ -3,7 +3,7 @@
 
 Orders from all apps ring in one list until you accept, set the time or say no.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cafes, restaurants and shops that sell through delivery apps and their own page.

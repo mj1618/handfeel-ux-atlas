@@ -87,6 +87,6 @@ Three tabs: Design, Preview, In the stores. The preview fills the screen. The tw
 
 ## Also consider
 
-- [App pages and install prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md): Find an app, judge it before you install it, get it onto your device, and start its jobs from there.
+- [App pages and install prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md): Find an app, judge it, get it onto your device or use a part of it at once, and look after its page as its maker.
 - [Theme settings with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/theme-settings-live-preview.md): Colours, fonts and header at the left, your real website at the right. It changes as you choose.
 - [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md): Make a web page without code, and put it online.

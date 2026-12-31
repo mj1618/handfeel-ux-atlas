@@ -3,7 +3,7 @@
 
 All files first, the readme below, and one button that holds every way to get the code.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A place where code is kept and people read, copy or change it.
@@ -79,3 +79,4 @@ What it is and the newest version come first, then files with name and age only,
 - [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
 - Alternative to [Code file page with file tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation/code-file-page.md) in Find your way in code: One file at its own address: tree beside it, last change on top, and lines you can link to.
 - Alternative to [Open in a workspace from the project page](https://mj1618.github.io/handfeel-ux-atlas/index/types/cloud-workspaces/open-from-project.md) in Cloud workspaces and remote machines: One button on the project page. It continues your workspace, or makes one when there is none.
+- Alternative to [Repository insights: contributors and traffic](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages/who-works-on-it-and-who-visits.md): Two halves: who made the changes, week by week, and how many people visit and from where.

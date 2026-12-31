@@ -3,7 +3,7 @@
 
 A line shows what it cost over a year, with the lowest price marked and an alert below.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Electronics, tools, travel and other things whose price moves often, for people who like to judge for themselves

@@ -2,8 +2,8 @@
   "id": "travel-agency-admin",
   "name": "Travel agency trips and enquiries",
   "section": "calendar-booking",
-  "job": "Turn a traveller's enquiry into a planned trip with a price, and keep all trips in view.",
-  "summary": "Agent dashboard, enquiry inbox, day-by-day itinerary builder, costing sheet, proposal to accept, guide schedule.",
+  "job": "Turn a traveller’s enquiry into a planned trip with a price, run it on the day, and keep all trips in view.",
+  "summary": "Agent dashboard, enquiries, itinerary, costing, proposal, departure list with rooms, guide schedule and day sheet.",
   "usefulness": 22,
   "aka": [
     "travel agent dashboard",
@@ -16,7 +16,17 @@
     "travel CRM",
     "tour guides list",
     "guide rota",
-    "trip costing"
+    "trip costing",
+    "tour departure list",
+    "tour departure manifest",
+    "passenger list",
+    "passenger manifest",
+    "traveller manifest",
+    "rooming list for tours",
+    "tour guide day sheet",
+    "guide manifest",
+    "tour run sheet",
+    "pick-up list"
   ],
   "tags": [
     "travel",
@@ -24,7 +34,11 @@
     "itinerary",
     "proposal",
     "margin",
-    "guides"
+    "guides",
+    "manifest",
+    "rooming list",
+    "pick-ups",
+    "offline"
   ],
   "decide": [
     {
@@ -56,6 +70,16 @@
       "if": "You run tours with your own guides",
       "use": "tour-guide-schedule",
       "because": "Tours without a guide stand on top; one press shows who is free and speaks the language."
+    },
+    {
+      "if": "A group leaves on a date, and hotel, bus and guide each need a list",
+      "use": "one-departure-with-everybody",
+      "because": "Rooms, food and papers are kept once, and every list is made from the same rows."
+    },
+    {
+      "if": "A guide is out with the group and has one hand free",
+      "use": "day-sheet-for-the-guide",
+      "because": "Pick-ups in order, a tick for each person on board, and it works without signal."
     }
   ],
   "compare": {
@@ -115,6 +139,22 @@
         "Only the guide",
         "Good, as a list",
         "Medium to high"
+      ],
+      "one-departure-with-everybody": [
+        "Who travels, what is missing",
+        "Operations, before leaving",
+        "No",
+        "Rooms and lists",
+        "Good, grouped by room",
+        "Medium to high"
+      ],
+      "day-sheet-for-the-guide": [
+        "Who is not here yet",
+        "The guide, on the day",
+        "No",
+        "Only who is on board",
+        "Made for it",
+        "Medium: must work offline"
       ]
     }
   },
@@ -125,7 +165,9 @@
     "Guides rated by travellers: show the rating in the list of free guides",
     "Commission in place of markup when the supplier sets the price",
     "Vehicles and drivers as more rows in the guide schedule",
-    "Proposal as a PDF as well, for people who want to print it"
+    "Proposal as a PDF as well, for people who want to print it",
+    "Flights with landing times in the bus list",
+    "A copy of the day sheet on paper"
   ],
   "pitfalls": [
     "Mixing up markup and margin. 25% on top of the cost is a margin of 20% of the price. Name both, and show the margin in money.",
@@ -135,7 +177,10 @@
     "Asking a traveller five questions one email at a time. Collect what is missing and ask once.",
     "A dashboard of totals and charts with nothing to do. Put the late payment and the tour without a guide first.",
     "Listing guides without saying why somebody cannot do it: busy, on holiday, or another language.",
-    "Offers without an end date. Rooms are held for a few days only."
+    "Offers without an end date. Rooms are held for a few days only.",
+    "Sending everybody the whole list. The hotel needs no phone numbers, the bus company no diets.",
+    "A room changed after the hotel has the list, and nobody notices. Say what changed and offer to send it again.",
+    "A day sheet that loads only with signal. Keep it all on the phone."
   ],
   "usedIn": [
     "pipelines",
@@ -147,7 +192,9 @@
     "quotes",
     "my-bookings-pages",
     "team-schedulers",
-    "traveller-details"
+    "traveller-details",
+    "group-bookings",
+    "visit-check-in"
   ],
   "sources": [
     {
@@ -211,6 +258,38 @@
       "accessed": "2026-12-31",
       "verified": true,
       "product": "Palisis"
+    },
+    {
+      "title": "Using Fieldbook to organise passengers and staff on a tour departure",
+      "url": "https://intercom.help/fieldbook-helpcentre/en/articles/10382825-using-fieldbook-to-organise-passengers-staff-on-a-tour-departure",
+      "publisher": "Fieldbook",
+      "howUsed": "Food, passport and contacts for each person, rooms given out, rooming lists for suppliers, notes for the guide. Basis for one-departure-with-everybody.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to build the perfect passenger manifest",
+      "url": "https://www.rezdy.com/academy-blog/creating-perfect-manifest-tours/",
+      "publisher": "Rezdy",
+      "howUsed": "What belongs on the list: names, papers, pick-up time, hotel and room, food, emergency contact. Used for both lists.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Smarter scheduling, better service: optimize your manifest",
+      "url": "https://fareharbor.com/blog/smarter-scheduling-better-service-optimize-your-manifest-in-minutes",
+      "publisher": "FareHarbor",
+      "howUsed": "Check guests in on a phone, mark who did not come, a short list of pick-ups for drivers, print for guides who prefer paper. Used for day-sheet-for-the-guide.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Bókun app",
+      "url": "https://apps.apple.com/us/app/bokun/id1500788456",
+      "publisher": "Bókun",
+      "howUsed": "Works offline and sends the changes when there is a connection. Used for day-sheet-for-the-guide.",
+      "accessed": "2026-12-31",
+      "verified": true
     }
   ],
   "variants": [
@@ -790,6 +869,232 @@
         "all-staffed"
       ],
       "height": 640,
+      "width": "full",
+      "apps": [
+        "booking"
+      ]
+    },
+    {
+      "id": "one-departure-with-everybody",
+      "name": "Tour departure list with rooms and papers",
+      "usefulness": 26,
+      "idea": "Everybody on one departure by room, with food and papers. Lists for hotel, bus and guide come from it.",
+      "bestFor": "Group tours of 6 to 50 people with shared rooms and several suppliers",
+      "avoidWhen": "One family travels alone, or it is a day trip without rooms",
+      "tradeoffs": {
+        "gains": [
+          "A change is made once and is in every list",
+          "Missing papers stand on top, with one button to ask",
+          "Each supplier gets only what they need"
+        ],
+        "costs": [
+          "Wide table; needs a clear order on small screens",
+          "Lists already sent have to be sent again after a change"
+        ]
+      },
+      "seenIn": [
+        "Fieldbook: passengers on a departure and rooming lists",
+        "Rezdy: passenger manifest",
+        "FareHarbor: manifest"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Tour and dates as the title, below it people, rooms, guide and when it leaves",
+          "What is missing: “2 papers missing”, names, “Ask both”",
+          "Switch: Everybody, Hotel, Bus, Guide",
+          "Everybody: grouped by room, with name, food, passport, insurance, pick-up and phone",
+          "Hotel: rooms with kind, names, food at breakfast, notes, and the sum of rooms. Bus: each stop with time, number of people, names and one phone number. Guide: people in the order of pick-up with room, food, note and phone",
+          "Above each list: what they get and what they do not get, sent or not, Print and Send"
+        ],
+        "flow": [
+          "Read what is missing and press Ask both. The box says “asked today”",
+          "Press a room, choose who moves, choose a free bed or a room of their own",
+          "Open Hotel, read it as the hotel will, press Send to the hotel",
+          "After a later change the list says what changed; press Send again"
+        ],
+        "behaviour": [
+          "All lists are made from the same rows and cannot be edited apart",
+          "Only rooms with a free bed are offered, with who sleeps there. A room of one’s own shows its price",
+          "A twin with one person left becomes “Twin for one”",
+          "A room change marks hotel and guide lists that were sent. The bus list is not touched",
+          "Hotels never get phone numbers or papers, the bus company never gets food or rooms",
+          "Asking goes by email and text message; Undo for ten seconds"
+        ],
+        "states": [
+          "default: two papers missing",
+          "papers-asked",
+          "all-papers-here",
+          "hotel-list, bus-list, guide-list",
+          "changed-after-sending: someone moved after the hotel had the list"
+        ],
+        "keyboard": [
+          "Tab: Ask, switch, each room",
+          "Enter on a room: menu with the people, then the rooms, arrow keys inside",
+          "Escape closes the menu"
+        ],
+        "phone": "Room as a small heading, below it the names with only what is special: food, or a missing paper. Lists show one person or room below the other.",
+        "a11y": [
+          "Real tables with column heads",
+          "Missing and here are words for screen readers, not only signs",
+          "After a move the focus is on the new room"
+        ],
+        "copy": [
+          "“Changed since you sent it: Ruth Abara is in room 9”",
+          "“Does not get: phone numbers, passports”",
+          "“Twin for one”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Rooms and names, and the missing papers with one button."
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "Each list on one page to print; the look of the screen, without the buttons."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "At the hotel desk: the hotel list with a tick for each key handed out."
+        }
+      ],
+      "alternatives": [
+        "day-sheet-for-the-guide",
+        "group-bookings/rooms-held-for-a-group",
+        "tour-guide-schedule"
+      ],
+      "states": [
+        "default",
+        "papers-asked",
+        "all-papers-here",
+        "hotel-list",
+        "bus-list",
+        "guide-list",
+        "changed-after-sending"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "booking",
+        "crm"
+      ]
+    },
+    {
+      "id": "day-sheet-for-the-guide",
+      "name": "Tour guide day sheet",
+      "usefulness": 19,
+      "idea": "One day on the guide’s phone: pick-ups in order, a tick for who is on board, tickets, food, numbers to ring.",
+      "bestFor": "Guides and drivers who collect people at several places",
+      "avoidWhen": "The office plans who goes where: use the guide schedule",
+      "tradeoffs": {
+        "gains": [
+          "How many are on board is always the largest thing",
+          "Nobody is left behind without a question",
+          "Works in a tunnel or on a mountain"
+        ],
+        "costs": [
+          "The office sees ticks late when there is no signal",
+          "Only one day at a time"
+        ]
+      },
+      "seenIn": [
+        "FareHarbor: manifest on a phone with check-in and no-shows",
+        "Bókun app: offline mode",
+        "Rezdy: manifest for drivers and guides"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Tour, day, date and people; a line that says “Sent to the office” or “No signal. 3 changes wait here”",
+          "Fixed at the top: “8 of 14 on board”, a bar, and the time of the next stop",
+          "The day in order: pick-ups with time, place and “2 of 5”, then sights, meals and rooms. One is open",
+          "An open pick-up: a large tick for each person with room, food and note, and a phone button for who is not here",
+          "Under the names one wide button",
+          "Food of the group, and numbers to ring: driver, office, hotel, restaurant"
+        ],
+        "flow": [
+          "The next stop is open. Tick people as they get on",
+          "All here: “All here, drive on” is filled; press it and the next stop opens",
+          "Somebody missing: “Leave, 1 not here” first asks, with Ring Jan and Leave without Jan",
+          "Later: open the sight to show the ticket code, the lunch to read who eats what, the hotel to hand out rooms"
+        ],
+        "behaviour": [
+          "Each tick is kept on the phone at once and sent when there is signal",
+          "The bar counts people who come today. Who is left behind is taken off and the office gets a message",
+          "Leaving can be undone for ten seconds; a person who turns up later can still be ticked",
+          "Phone numbers are shown only for people who are not on board",
+          "After leaving, nothing on the list takes a press for half a second, so a double press does not open the next thing",
+          "The whole sheet, with the ticket code, is loaded the evening before"
+        ],
+        "states": [
+          "default: first stop done, two of five at the second",
+          "start-of-the-day",
+          "somebody-missing: the question",
+          "left-without-one",
+          "no-signal: changes wait",
+          "all-on-board",
+          "lunch: who eats what",
+          "ticket: the code in large"
+        ],
+        "keyboard": [
+          "Tab: stops, people, phone buttons",
+          "Space on a person: on board or not",
+          "Enter on a stop: open or close"
+        ],
+        "phone": "This is the phone version. On a wide screen food and numbers stand beside the day.",
+        "a11y": [
+          "The whole row is the tick box, at least 56 px high",
+          "On board is announced after each tick",
+          "The state of the connection is words, not only a sign"
+        ],
+        "copy": [
+          "“Leave without Jan” and not “Mark as no-show”",
+          "“All here, drive on”",
+          "“Not coming today, the office knows”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "This option is made for the phone."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "“2 not here yet”, their names, and a tick for each."
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "One page with boxes to tick, for days without a battery."
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "For the driver: only the next stop, its time and how many people."
+        }
+      ],
+      "alternatives": [
+        "one-departure-with-everybody",
+        "tour-guide-schedule",
+        "job-sheets/step-by-step-visit"
+      ],
+      "states": [
+        "default",
+        "start-of-the-day",
+        "somebody-missing",
+        "left-without-one",
+        "no-signal",
+        "all-on-board",
+        "lunch",
+        "ticket"
+      ],
+      "height": 800,
       "width": "full",
       "apps": [
         "booking"

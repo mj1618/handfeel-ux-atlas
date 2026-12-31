@@ -4,7 +4,7 @@
 See when your team plays and how it ended, say who can come, and get the team ready for the game.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-12 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: fixture list, fixtures, match schedule, fixtures and results, game schedule, scores list, results, live scores, matchday, league table, standings, round by round, team schedule, season schedule, team availability, player availability, who can play, who is coming, squad reply, game attendance reply, rsvp for games, availability grid, attendance poll, team manager, head to head, h2h, head-to-head record, past meetings, team comparison, previous meetings, rivalry record, line-up, lineup builder, formation, team sheet, starting eleven, squad picker, tactics board, team line-up on a pitch, medal count, medal tally, runner tracking, live race tracker, marathon tracker, athlete tracking, my teams, favourite teams, team news feed, follow a team, youth team home, snack duty, lifts to the game, carpool for games.
+13 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: fixture list, fixtures, match schedule, fixtures and results, game schedule, scores list, results, live scores, matchday, league table, standings, round by round, team schedule, season schedule, team availability, player availability, who can play, who is coming, squad reply, game attendance reply, rsvp for games, availability grid, attendance poll, team manager, head to head, h2h, head-to-head record, past meetings, team comparison, previous meetings, rivalry record, line-up, lineup builder, formation, team sheet, starting eleven, squad picker, tactics board, team line-up on a pitch, medal count, medal tally, runner tracking, live race tracker, marathon tracker, athlete tracking, my teams, favourite teams, team news feed, follow a team, youth team home, snack duty, lifts to the game, carpool for games, race results, race results with splits, splits table, timing table, live timing, race live timing, gap to leader, finish times, lap times, marathon results.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If children play, and parents drive, bring and help: **Team page for parents** (`team-page-for-parents`). Time, shirt, jobs and free seats are on one page, each taken with one press.
 - If many people race along a course and families wait beside it: **Race on the course** (`race-on-the-course`). It says when each runner passes the place where you stand.
 - If countries, schools or houses collect medals over many events: **Medal table** (`medal-table`). One table for all sports, with the rule for the order in view.
+- If people finished a race against the clock and look for their own time: **Race results with splits and gaps** (`results-with-gaps`). Place, splits and gap stand in one table, and your own line stays in view.
 
 ## Compare
 
@@ -36,6 +37,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Past meetings of two teams (head to head) | Fans, club pages | Who won more often | Newest first, chart by year | All games of two teams | Good |
 | Remind those who have not answered | Coach, team manager | Who has not answered? | Those without an answer | One game | Very good |
 | Team page for parents | Parents | When to be there, with what? | Time, place, jobs, lifts | The next one | Very good |
+| Race results with splits and gaps | Runners, friends, race pages | Which place, how far behind? | Finish time, or last point passed | One race, everybody in it | Very good, splits open below |
 | Race on the course | Families, friends at the course | When do they pass me? | Next to pass you first | One race | Very good, map on top |
 | Medal table | Everybody, news pages | Who won most? | Gold, all medals or points | All events of the games | Very good |
 
@@ -91,12 +93,17 @@ Only people without an answer, all ticked; one press reminds them and answers co
 The next game for families: when to be there, which shirt, who brings what, and free seats in cars. Best for: Children’s teams, school trips and clubs where parents drive and help. Avoid when: Adults play and come on their own.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/team-page-for-parents.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/sports-fixtures/previews/team-page-for-parents.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/sports-fixtures/previews/team-page-for-parents-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/sports-fixtures/team-page-for-parents.html)
 
-### 11. Race on the course (`race-on-the-course`)
+### 11. Race results with splits and gaps (`results-with-gaps`)
+
+One row for each runner: place, time at each point, finish, gap to the first. Your own line stays in view. Best for: Runs, triathlons, cycling, ski and swimming races, from a school race to a city marathon. Avoid when: Two sides play each other, or families want to know where a runner is right now.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/results-with-gaps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/sports-fixtures/previews/results-with-gaps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/sports-fixtures/previews/results-with-gaps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/sports-fixtures/results-with-gaps.html)
+
+### 12. Race on the course (`race-on-the-course`)
 
 Runners you follow are dots on the course, each with the last measured time and when they pass you. Best for: Marathons, cycling, triathlon, regattas: many people on one long way, and families beside it. Avoid when: Two teams meet on one field, or the course is a short lap.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/race-on-the-course.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/sports-fixtures/previews/race-on-the-course.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/sports-fixtures/previews/race-on-the-course-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/sports-fixtures/race-on-the-course.html)
 
-### 12. Medal table (`medal-table`)
+### 13. Medal table (`medal-table`)
 
 Countries by gold, or by all medals: the order changes with the rule, and a country opens to show who won. Best for: Games with many sports: Olympic style events, school sports days, company games. Avoid when: One sport with a league: use the league table.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/medal-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/sports-fixtures/previews/medal-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/sports-fixtures/previews/medal-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/sports-fixtures/medal-table.html)
@@ -115,6 +122,8 @@ Countries by gold, or by all medals: the order changes with the rule, and a coun
 - An estimated place of a runner that looks measured. Say which is which, and stop the dot when a point has not seen them.
 - Kick-off without the time to be there. Families need the earlier one.
 - A medal table that does not say by what it is sorted.
+- Live places that mix runners at 10 km with runners at 15 km without saying who was seen where.
+- A results table that shows the first 50 and leaves everybody else to search for themselves.
 
 ## Often used with it
 

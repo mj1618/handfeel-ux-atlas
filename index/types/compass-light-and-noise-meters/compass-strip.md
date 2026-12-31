@@ -79,5 +79,5 @@ The same over the full height. 43° fit at 390 px instead of 91° at 1280, so mo
 
 - [Compass bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps/compass-bar.md) in Game maps and waypoints: A strip at the top with N, E, S and W that slides as you turn. The goal hangs on it with its distance.
 - [Arrow to a place](https://mj1618.github.io/handfeel-ux-atlas/index/types/compass-light-and-noise-meters/arrow-to-a-place.md): One large arrow: turn until it points up, then walk. It says how far it still is.
-- [Augmented reality views](https://mj1618.github.io/handfeel-ux-atlas/index/types/augmented-reality.md): Point the phone at the real world and see things, names, lengths or the way in the live picture.
+- [Augmented reality views](https://mj1618.github.io/handfeel-ux-atlas/index/types/augmented-reality.md): Point the phone at the real world and see or hear things, names, lengths, help or the way.
 - [Compass dial](https://mj1618.github.io/handfeel-ux-atlas/index/types/compass-light-and-noise-meters/compass-dial.md): The card turns under a fixed mark; read the direction as one large number.

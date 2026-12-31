@@ -3,7 +3,7 @@
 
 Tick several small jobs and see the hours fill one visit with its price. Then pick a day.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Handymen, garden help, computer help, moving help: many small jobs paid by time

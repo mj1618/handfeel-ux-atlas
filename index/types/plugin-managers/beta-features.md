@@ -3,7 +3,7 @@
 
 Unfinished functions with a switch, what is still missing, and a button to give feedback.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that ship often and want honest answers from people who chose to try.

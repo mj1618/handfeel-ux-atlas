@@ -3,7 +3,7 @@
 
 For one column, each role gets the full value, a part like the last 4 digits, or nothing.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bank accounts, birth dates, phone numbers, pay and prices in a table that many roles open.

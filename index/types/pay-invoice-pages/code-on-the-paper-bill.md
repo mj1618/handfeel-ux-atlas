@@ -3,7 +3,7 @@
 
 Scan the code on the printed bill, and your own bank app opens with everything filled in.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bills that arrive by post or are handed over: trades, clinics, councils, clubs. Countries where bank apps read a common payment code.

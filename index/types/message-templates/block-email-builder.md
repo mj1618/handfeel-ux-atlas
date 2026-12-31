@@ -3,7 +3,7 @@
 
 Build the email from a list of blocks: drag them, open one to change it, see it on computer or phone.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Automatic emails that need more than text: details of a booking or order, a button, a picture, a notice for some customers.
@@ -97,3 +97,4 @@ Two views with a switch: Blocks, and See it, which is the phone width by itself.
 - [HTML template editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/html-template-editor.md): Write HTML with variables and conditions, with the finished email beside it and errors by line.
 - [Locked layout with editable parts](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/only-the-changeable-parts.md): Shows the finished email; only the three parts with a dashed line can be typed in.
 - [Block editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/block-editor.md) in Text and block editors: Every paragraph, list point and picture is a block you can add with /, move or change.
+- Alternative to [Letter with parts shown by rule, and test letters](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/parts-shown-by-rule.md): Each part says who gets it. Test letters stand side by side and are approved before sending.

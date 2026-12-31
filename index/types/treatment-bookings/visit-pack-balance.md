@@ -3,7 +3,7 @@
 
 How many visits are left and until when, with a mark for each visit used, booked and left.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Salons, massage, physio and studios that sell 5, 10 or 20 visits at a lower price.
@@ -82,3 +82,4 @@ The buttons are as wide as the screen, and the marks stand in two rows of five.
 - [Loyalty and membership cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards.md): Show a card or coupon at the till and see what it gives.
 - [Book a series of visits at once](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings/book-the-whole-series.md): Choose the first visit and the rhythm. All dates appear, and only those that clash need a change.
 - Alternative to [Pay with a prepaid visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings/use-a-prepaid-visit.md): The last step of booking offers the visits you have paid for first, and says what is left after.
+- Alternative to [Yearly plan: used and left](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings/yearly-plan-used-and-left.md): Each service of the year with its own count: used, booked, left, and when the next one is due.

@@ -357,21 +357,21 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Crew call sheet `crew-call-sheet` | screen | 18 | built | `event-programme-planning` | 1 of 3 | Who works where, from when, and who to call |
 | Economic calendar `economic-calendar` | component | 18 | mapped |  | 0 of 2 | Figures due today with forecast, last and real value |
 | Free slots at a lower price `free-slots-at-a-lower-price` | flow | 18 | mapped |  | 0 of 0 | Fill empty hours with last-minute prices |
-| Function room diary `function-diary` | screen | 18 | mapped |  | 0 of 2 | Event rooms by hour, held or firm |
+| Function room diary `function-diary` | screen | 18 | built | `venue-hire` | 1 of 2 | Event rooms by hour, held or firm |
 | Random group maker `group-maker` | component | 18 | mapped |  | 0 of 3 | Splits people into groups or picks one |
-| Project network diagram `pert-chart` | component | 18 | mapped |  | 0 of 3 | Tasks as linked boxes with slack |
+| Project network diagram `pert-chart` | component | 18 | built | `gantt` | 1 of 4 | Tasks as linked boxes with slack |
 | Planting calendar `planting-calendar` | component | 18 | mapped |  | 0 of 3 | When to sow, plant and pick in your climate |
-| Portfolio bubble chart `portfolio-bubble` | component | 18 | mapped |  | 0 of 1 | Projects by value, risk and cost |
-| Review batches `review-batches` | screen | 18 | mapped |  | 0 of 1 | Sets of documents given to reviewers with progress |
+| Portfolio bubble chart `portfolio-bubble` | component | 18 | built | `project-portfolios` | 1 of 1 | Projects by value, risk and cost |
+| Review batches `review-batches` | screen | 18 | built | `triage-queues` | 1 of 1 | Sets of documents given to reviewers with progress |
 | Move a guest to another room `room-move` | flow | 18 | mapped |  | 0 of 3 | Change or swap rooms during a stay, with price, keys and cleaning set right |
-| Waiter sections `server-sections` | component | 18 | mapped |  | 0 of 2 | Which waiter has which tables, with even load |
+| Waiter sections `server-sections` | component | 18 | built | `till-and-table` | 1 of 2 | Which waiter has which tables, with even load |
 | Watched folder `watched-folder` | component | 18 | built | `imports-exports` | 1 of 3 | Take in every new file that lands in a folder, by set rules |
-| Birthdays and gift ideas `birthday-reminders` | screen | 17 | mapped |  | 0 of 2 | Who is next and what to give |
+| Birthdays and gift ideas `birthday-reminders` | screen | 17 | built | `reminders` | 1 of 2 | Who is next and what to give |
 | Challenge with friends `friends-challenge` | screen | 17 | built | `workout-plans` | 1 of 3 | A shared goal with days left and ranks |
-| Lab worklist `lab-worklist` | screen | 17 | mapped |  | 0 of 1 | Tests due by bench, rush first |
+| Lab worklist `lab-worklist` | screen | 17 | built | `triage-queues` | 1 of 1 | Tests due by bench, rush first |
 | Routine player `routine-player` | screen | 17 | built | `apps-for-young-children` | 3 of 3 | Leads through a chain of steps with time for each |
 | Shot and asset tracker `shot-tracker` | screen | 17 | built | `storyboards-and-shot-lists` | 1 of 2 | Scenes or assets by stage with people and pictures |
-| Strategy map `strategy-map` | screen | 17 | mapped |  | 0 of 3 | Goals linked by cause across money, customers, process and people |
+| Strategy map `strategy-map` | screen | 17 | built | `goals-pages` | 1 of 4 | Goals linked by cause across money, customers, process and people |
 | Bakery production sheet `bake-plan` | screen | 15 | mapped |  | 0 of 2 | Doughs, trays and oven times for the night |
 | Run a tool on many inputs `batch-run-table` | component | 15 | mapped |  | 0 of 2 | A table with one row per run: inputs, settings and output, filled down and started together |
 | Bed grid for shared rooms `bed-map` | component | 15 | mapped |  | 0 of 2 | Who sleeps in which bed on which night |

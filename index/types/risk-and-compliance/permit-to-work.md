@@ -3,7 +3,7 @@
 
 One risky job: tick the conditions on the spot, two people sign, a clock runs, then sign off that all is safe.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Welding, work in tanks, on roofs or on live power: jobs that are allowed only for some hours.
@@ -88,3 +88,4 @@ Made for the phone at the place: buttons in full width, the two signatures under
 - [One check at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/one-check-at-a-time.md) in Inspections and safety checklists: One question fills the screen with three large buttons; Pass moves on by itself.
 - [Approvals one after another](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/in-a-set-order.md) in Approvals: Numbered steps, one person each. The next one can answer only when the one before has said yes.
 - [Service report with customer signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets/customer-sign-off.md) in Job sheets: A clean report for the customer: what was done, photos, price, and a box to sign beside it.
+- Alternative to [Job hazard analysis, step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/job-steps-with-dangers.md): The job in steps, each with its dangers, what is done against them, the risk before and after. The crew signs.

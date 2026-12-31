@@ -3,7 +3,7 @@
   "name": "Gantt charts, roadmaps and goals",
   "section": "projects",
   "job": "Plan work over weeks and months, see what a change does, and tell people honestly where it stands.",
-  "summary": "Bars with links, lanes by team, zoom, roadmap, next weeks by crew, workload, goals, first plan, hill, weekly check.",
+  "summary": "Bars with links, by team, zoom, network, pull plan, roadmap, crews, workload, goals, first plan, hill, weekly check.",
   "usefulness": 50,
   "aka": [
     "gantt chart",
@@ -48,7 +48,27 @@
     "pull planning",
     "percent plan complete",
     "PPC",
-    "constraint log"
+    "constraint log",
+    "PERT chart",
+    "PERT",
+    "project network diagram",
+    "network diagram",
+    "activity network",
+    "activity on node",
+    "precedence diagram",
+    "critical path method",
+    "CPM",
+    "slack",
+    "float",
+    "three-point estimate",
+    "pull planning board",
+    "pull plan",
+    "phase planning",
+    "sticky note schedule",
+    "reverse planning",
+    "backward planning",
+    "backwards planning",
+    "planning wall"
   ],
   "tags": [
     "planning",
@@ -60,7 +80,11 @@
     "progress",
     "baseline",
     "construction",
-    "crews"
+    "crews",
+    "network",
+    "critical path",
+    "trades",
+    "sticky notes"
   ],
   "decide": [
     {
@@ -112,6 +136,16 @@
       "if": "A small team does something new and dates are guesses",
       "use": "hill-chart",
       "because": "It tells what is unsolved from what only takes time."
+    },
+    {
+      "if": "You need to know which tasks may slip and which may not",
+      "use": "boxes-with-spare-days",
+      "because": "Each box shows its spare days, and the path without any is thick."
+    },
+    {
+      "if": "Several trades agree together how to reach a fixed day",
+      "use": "planned-backward-by-the-trades",
+      "because": "They plan backward from the end, and what nobody has thought of shows up as missing."
     }
   ],
   "compare": {
@@ -203,6 +237,22 @@
         "Seven crews, six weeks",
         "List by week",
         "Medium to high"
+      ],
+      "boxes-with-spare-days": [
+        "Which delay hurts?",
+        "Days, and what waits for what",
+        "To the day, or a range",
+        "About 30 boxes",
+        "A list, no drawing",
+        "High"
+      ],
+      "planned-backward-by-the-trades": [
+        "What must happen before that?",
+        "Notes, and what each needs",
+        "To the day, counted backward",
+        "About 25 notes",
+        "Notes below each other",
+        "High"
       ]
     }
   },
@@ -237,7 +287,9 @@
     "A fit button without a way back to the scale and place before.",
     "Saving the first plan again after every delay, so that nothing ever looks late.",
     "Promising a job that waits for something. Let people promise only what has nothing in the way.",
-    "Using the share of kept promises to blame a crew. Then only easy jobs get promised."
+    "Using the share of kept promises to blame a crew. Then only easy jobs get promised.",
+    "A network whose days are changed but whose thick path is not worked out again",
+    "Planning forward from today when the end is fixed. The missing days are then found at the end"
   ],
   "usedIn": [
     "projects-screen",
@@ -262,7 +314,8 @@
     "canvas-editors",
     "reschedule-a-plan",
     "change-history",
-    "job-sheets"
+    "job-sheets",
+    "diagram-editors"
   ],
   "sources": [
     {
@@ -481,6 +534,30 @@
       "url": "https://en.wikipedia.org/wiki/Lean_construction",
       "publisher": "Wikipedia",
       "howUsed": "Origin of the Last Planner method",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Critical path method",
+      "url": "https://en.wikipedia.org/wiki/Critical_path_method",
+      "publisher": "Wikipedia",
+      "howUsed": "Earliest and latest days, spare days and the longest path",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Program evaluation and review technique",
+      "url": "https://en.wikipedia.org/wiki/Program_evaluation_and_review_technique",
+      "publisher": "Wikipedia",
+      "howUsed": "Three guesses for each task and how they are combined",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Pull planning in construction",
+      "url": "https://www.procore.com/library/pull-planning",
+      "publisher": "Procore",
+      "howUsed": "The end as a diamond, coloured notes for each trade, and working backward",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1578,6 +1655,215 @@
         "projects",
         "property",
         "content"
+      ]
+    },
+    {
+      "id": "planned-backward-by-the-trades",
+      "name": "Pull planning board with notes",
+      "usefulness": 32,
+      "idea": "Start at the end. Each trade adds notes backward for what must be done before it can begin.",
+      "bestFor": "Building sites and events, where several firms agree on the order together, some weeks ahead.",
+      "avoidWhen": "One person plans alone, or the work has no fixed end.",
+      "tradeoffs": {
+        "gains": [
+          "The people who do the work say what they need, so gaps show up",
+          "Works like the wall with sticky notes that crews know",
+          "A plan that is too long is found on the first day"
+        ],
+        "costs": [
+          "Needs everybody at one time",
+          "Dates follow from the order and are rough",
+          "Shows no hours and no costs"
+        ]
+      },
+      "seenIn": [
+        "Procore",
+        "Last Planner boards on building sites"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Head: the end and its day, \"Planned from there back to today\", how many things are to sort out, and Add a note",
+          "To sort out: a missing job, a trade needed twice at once, or a plan that is too long, each with a button that fixes it",
+          "Board: the end as a diamond on the right, notes in columns back to the first job, joined by lines",
+          "Note: trade by colour and word, job, days, dates, what it comes after and what it still needs",
+          "Trades with their number of notes. Press one to see only its notes"
+        ],
+        "flow": [
+          "Set the end and its day",
+          "Ask: what has to be finished right before? Put up that note",
+          "The trade says what it needs first. If no note does that yet, it is listed as missing",
+          "Go on until the first job needs nothing",
+          "Sort out what is listed: add the missing note, put two jobs after one another, or shorten the longest chain"
+        ],
+        "behaviour": [
+          "Dates are counted backward from the end in working days, so every job starts as late as it can",
+          "Something needed without a note stays in red on the note and in the list",
+          "The same trade on two notes at once is listed as a clash",
+          "A first job that would have to start before today means the plan is too long, and says by how many days",
+          "Drag a note onto another to put it before that one",
+          "Every change can be undone"
+        ],
+        "states": [
+          "Default: three things to sort out",
+          "Too long: the longest chain is marked",
+          "It fits: nothing to sort out",
+          "Add a note",
+          "First notes: only the last jobs are there",
+          "Only the end: the diamond and one question"
+        ],
+        "keyboard": [
+          "Tab goes through the list, then the notes",
+          "Enter opens a note",
+          "In what it needs: arrow keys and Enter choose, Escape closes only the list"
+        ],
+        "phone": "The notes stand below each other from the end to the start, each with what it comes after. Buttons replace dragging.",
+        "a11y": [
+          "The trade is written on the note, never only a colour",
+          "A note reads as one sentence with days and what it needs",
+          "The number of things to sort out is announced after each change"
+        ],
+        "copy": [
+          "\"Nobody has a note for…\" instead of missing predecessor",
+          "\"The plan is 2 days too long\"",
+          "Trades by the names used on site"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "wall screen",
+          "ref": "",
+          "how": "The board in the site office, notes moved by touch"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "Sticky notes on a wall, one colour for each trade"
+        }
+      ],
+      "alternatives": [
+        "next-weeks-by-crew",
+        "boxes-with-spare-days",
+        "bars-and-links",
+        "kanban"
+      ],
+      "states": [
+        "default",
+        "too-long",
+        "it-fits",
+        "add-a-note",
+        "first-notes",
+        "only-the-end"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "boxes-with-spare-days",
+      "name": "Project network with critical path (PERT)",
+      "usefulness": 31,
+      "idea": "Tasks are boxes with earliest and latest days. The thick path is the one with no spare day.",
+      "bestFor": "Projects with many tasks that wait for each other, when the question is which delay hurts.",
+      "avoidWhen": "People ask what runs this week. Bars on a calendar show that better.",
+      "tradeoffs": {
+        "gains": [
+          "Shows which tasks may slip, and by how many days",
+          "The path that sets the end is seen without calculating",
+          "Three guesses give an honest range instead of one date"
+        ],
+        "costs": [
+          "Length and overlap in time cannot be seen",
+          "Wide, and hard to print beyond about 30 tasks",
+          "Only as good as the waits-for links"
+        ]
+      },
+      "seenIn": [
+        "PERT charts, first used for the Polaris submarines"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Head: the earliest end as a sentence, compared with the promised day, and One guess or Three guesses",
+          "Key to a box: earliest start, days, earliest end above; latest start, spare, latest end below",
+          "Boxes from left to right, joined by arrows. The path without spare days is thick",
+          "Panel for a chosen task: its days, what it waits for, what waits for it",
+          "Undo all changes, once something was changed"
+        ],
+        "flow": [
+          "Read the sentence on top, then follow the thick path",
+          "Press a task: its box and its links stand out, the panel opens",
+          "Change the days. All dates, the thick path and the sentence follow at once",
+          "Add or take away something it waits for",
+          "Switch to Three guesses to see between which days the end lies"
+        ],
+        "behaviour": [
+          "Earliest days are counted forward from the first task, latest days backward from the end",
+          "Spare = latest start minus earliest start. No spare means it is on the thick path",
+          "Working days only",
+          "With three guesses the days used are (best + 4 x likely + worst) / 6, and the range is where the end lies two times in three",
+          "A link that would close a circle is refused, with the two tasks named",
+          "Nothing is shared until it is saved"
+        ],
+        "states": [
+          "Default",
+          "Task open",
+          "Three guesses: the end as a range",
+          "Too late: the end is after the promised day",
+          "The path moves: another chain is now the longest",
+          "Circle: the link is refused",
+          "No links yet: every task could start today"
+        ],
+        "keyboard": [
+          "Tab walks through the boxes from left to right",
+          "Enter opens a task, Escape closes the panel and returns to its box",
+          "Arrow keys change the days in the field"
+        ],
+        "phone": "No drawing. A list in order of start, tasks without spare days marked, and the task panel as a sheet from below.",
+        "a11y": [
+          "A box reads as a sentence: name, days, earliest and latest, spare",
+          "The thick path is also said in words, not only by line and colour",
+          "The new end is announced after each change"
+        ],
+        "copy": [
+          "\"spare\" instead of slack or float",
+          "\"waits for\" instead of predecessor",
+          "\"The thick path has no spare day.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A list of tasks in order, with their spare days"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "The network on a large sheet, with the key in a corner"
+        }
+      ],
+      "alternatives": [
+        "bars-and-links",
+        "planned-backward-by-the-trades",
+        "diagram-editors",
+        "reschedule-a-plan"
+      ],
+      "states": [
+        "default",
+        "task-open",
+        "three-guesses",
+        "too-late",
+        "path-moves",
+        "circle",
+        "no-lines"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     },
     {

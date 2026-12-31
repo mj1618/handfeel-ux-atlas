@@ -3,7 +3,7 @@
 
 The next release in large type, then all coming ones by date, with email and calendar.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/official-statistics.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/official-statistics.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Offices with many releases, and readers who wait for a figure: reporters, banks, researchers.
@@ -77,3 +77,4 @@ The panel stacks, buttons below the date. Rows keep the date at the left.
 - [Statistics release page](https://mj1618.github.io/handfeel-ux-atlas/index/types/official-statistics/statistics-release-page.md): Three findings in large type first, then charts, tables, the data and the next release date.
 - [Financial calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages/financial-calendar.md) in Investor and annual report pages: The next date is the headline, with what happens that day and one press to put it in your calendar.
 - [Event listing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages.md): Find an event to go to, on a day that suits you and near enough.
+- Alternative to [When bookings open, with a reminder](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/when-bookings-open.md) in Travel search forms: Give a date and see if it can be booked, or on which day it opens. One press sets a reminder for that morning.

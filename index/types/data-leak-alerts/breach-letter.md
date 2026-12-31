@@ -3,7 +3,7 @@
 
 A plain email or letter: what happened, what was taken, what was not, and what to do.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-leak-alerts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-leak-alerts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A company that lost customer data and has to tell the people it concerns.
@@ -75,3 +75,4 @@ One column with small margins. The two lists stand below each other.
 
 - [Leaked data alert with steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-leak-alerts/leak-with-steps.md): One leak on one page: what leaked, and three steps to do now, one open at a time.
 - [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.
+- Alternative to [Data breach steps with a 72-hour clock](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-leak-alerts/whom-to-tell-and-time-left.md): Facts, how bad it is, whom to tell: each with the time left, a ready message and a record.

@@ -3,7 +3,7 @@
 
 One rule as a form and as text, side by side. Kept test cases must pass before it saves.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cloud and developer products, large companies, rules with conditions such as up to $200 or only own customers.

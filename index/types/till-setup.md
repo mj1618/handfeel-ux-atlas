@@ -4,7 +4,7 @@
 Get a till, its printer and its card reader working, and decide what it prints, asks and shows on its buttons.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 32 of 100, which is how likely a normal product needs this. Also called: point of sale settings, POS settings, register setup, receipt settings, add a printer, receipt printer, label printer, thermal printer setup, printer settings, printers and scanners settings, card reader pairing, fingerprint and card reader setup, print queue, hardware setup, point-of-sale receipt printing setup, till layout designer, till button layout, POS button grid, quick keys editor, quick keys, smart grid editor, POS screen layout, menu pages by time of day.
+9 options, most useful first. Usefulness 32 of 100, which is how likely a normal product needs this. Also called: point of sale settings, POS settings, register setup, receipt settings, add a printer, receipt printer, label printer, thermal printer setup, printer settings, printers and scanners settings, card reader pairing, fingerprint and card reader setup, print queue, hardware setup, point-of-sale receipt printing setup, till layout designer, till button layout, POS button grid, quick keys editor, quick keys, smart grid editor, POS screen layout, menu pages by time of day, tip settings, tipping settings, gratuity settings, tip presets, suggested tip setup, smart tip amounts, tip pooling.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a second till or a new shop should work like the first: **Copy settings from another till** (`copy-from-till`). Only the differences are shown, and nothing is set twice by hand.
 - If the printer is wired, on another part of the network, or not found: **Add a printer by IP address** (`add-by-address`). It works where searching cannot reach. Offer it as the way out of the search.
 - If staff sell by pressing products and look for them too long: **Till button layout editor** (`drag-buttons-into-place`). What sells most becomes large and near, and the morning page opens by itself.
+- If buyers can leave a tip on the card screen: **Tip settings with a preview** (`tip-amounts`). You choose the three offers beside the screen the buyer will see.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Till button layout editor | Arrange the product buttons | What sells most | Undo before saving | Each season or new menu | High: dragging with fixed places |
 | Test print with help | Get a bad print right | What the paper looks like | One fix at a time | Setup and bad days | Low, plus good advice |
 | Pair a card reader with a code | Connect one card reader | A code on its screen | Reader shows a new code | Once per reader | Medium: codes that expire |
+| Tip settings with a preview | Decide what tips are offered | Nothing technical | Discard before saving | Once, then rarely | Low, sharing out: medium |
 | Copy settings from another till | Set up the next till | Which till is right | Undo | With each new till | Medium: compare and undo |
 | Add a printer by IP address | Add a printer not found | Its network address | Says which part is wrong | Rarely | Medium: clear network errors |
 
@@ -63,12 +65,17 @@ New idea, not seen in a product yet. Print a test, press the picture that looks 
 The card reader shows a 6-digit code. Type it on the till, and the two belong together. Best for: Card readers and displays with their own screen and their own Wi-Fi. Avoid when: The reader has no screen: find it over Bluetooth, or type the serial number from its back.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup/pair-with-code.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/till-setup/previews/pair-with-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/till-setup/previews/pair-with-code-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/till-setup/pair-with-code.html)
 
-### 7. Copy settings from another till (`copy-from-till`)
+### 7. Tip settings with a preview (`tip-amounts`)
+
+Set the three tips buyers are offered, what small sales show, and see their screen beside it. Best for: Cafes, salons, taxis and other services that take cards on a screen the buyer sees. Avoid when: Tips are not usual where you sell, or a law or agreement already says how it is done.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup/tip-amounts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/till-setup/previews/tip-amounts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/till-setup/previews/tip-amounts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/till-setup/tip-amounts.html)
+
+### 8. Copy settings from another till (`copy-from-till`)
 
 Choose a till to copy from. Only what differs is listed, now and after, ready to tick. Best for: A new till, a second shop, or one till that has drifted from the others. Avoid when: All tills must always be the same. Then set them once for the shop, with no copies.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup/copy-from-till.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/till-setup/previews/copy-from-till.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/till-setup/previews/copy-from-till-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/till-setup/copy-from-till.html)
 
-### 8. Add a printer by IP address (`add-by-address`)
+### 9. Add a printer by IP address (`add-by-address`)
 
 Type the address from the printer’s own slip. The till checks it and says what it found. Best for: Wired receipt printers, kitchen and back office printers, and networks where searching finds nothing. Avoid when: The printer turns up by itself. Never make this the first thing people see.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup/add-by-address.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/till-setup/previews/add-by-address.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/till-setup/previews/add-by-address-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/till-setup/add-by-address.html)
@@ -83,9 +90,12 @@ Type the address from the printer’s own slip. The till checks it and says what
 - Letting copied settings overwrite what belongs to the hardware there, such as the paper width.
 - Closing every gap by itself when a till button is taken off. Hands know where a button is, so the others stay.
 - A page that changes by the clock in the middle of a sale. Wait until the sale is paid.
+- Choosing a tip for the buyer, or making No tip small. Give it the same size.
+- Percentages on a $4 coffee. Show amounts for small sales.
+- Sharing tips out before checking the rules where you are. Who may get them differs from place to place.
 
 ## Often used with it
 
-[Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Checkout, payment and return rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules.md), [Open restaurant bills](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills.md), [Barcode and label printing](https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing.md), [Restaurant orders by seat and course](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-orders-and-courses.md), [Second-hand and one-of-a-kind stock](https://mj1618.github.io/handfeel-ux-atlas/index/types/second-hand-shop-stock.md)
+[Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Gifts, tips and other basket choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Checkout, payment and return rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules.md), [Open restaurant bills](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills.md), [Barcode and label printing](https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing.md), [Restaurant orders by seat and course](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-orders-and-courses.md), [Second-hand and one-of-a-kind stock](https://mj1618.github.io/handfeel-ux-atlas/index/types/second-hand-shop-stock.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=till-setup. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup.json

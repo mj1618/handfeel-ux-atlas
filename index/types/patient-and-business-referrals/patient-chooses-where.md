@@ -81,5 +81,5 @@ First the list, then the hospital as a page of its own with All hospitals on top
 
 - [Send a referral](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-and-business-referrals/send-a-referral.md): Choose a clinic by its first free day, write the question, tick what goes along, send.
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
-- [Store finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders.md): Find a shop that sells it within reach, and keep one as your own shop.
+- [Store finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders.md): Find a place within reach that has or does what you need, and keep one as your own.
 - [Referral reply link, no account](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-and-business-referrals/referral-reply-link.md): The other side opens a link from the email and answers one question. No account.

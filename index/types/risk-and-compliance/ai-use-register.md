@@ -3,7 +3,7 @@
 
 Each AI with its purpose, whom it affects, risk, last test and owner, and a plain page for the public.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies and public offices that use several AI systems and want to know, and show, what they do.
@@ -82,3 +82,4 @@ Each AI is a card: name and purpose, who it affects, risk, owner and last test. 
 - [Made with AI label](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/made-with-ai-label.md) in AI answers and sources: A small label says what AI made. Press it for what it used, when, and who checked it.
 - [Record of personal data: what, why, how long](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/what-personal-data-and-why.md): A row for each purpose: whose data, where kept, who gets it, until when. What is missing is red.
 - [Register of laws and duties](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/laws-that-apply.md): Every law that applies to you: why it does, who looks after it, the proof, and what changes next.
+- Alternative to [Privacy impact assessment](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/before-data-is-used-in-a-new-way.md): Five yes or no questions decide if a full check is needed. Answers raise risks, each needs a measure.

@@ -3,7 +3,7 @@
  "name": "Official statistics and public spending pages",
  "section": "marketing",
  "job": "Look up what official figures say about the country, your area or public spending.",
- "summary": "Statistics release, release calendar, area profile, comparing two places, and three budget explorers.",
+ "summary": "Statistics release and calendar, area profile, two places compared, three budget explorers, payments by supplier.",
  "usefulness": 20,
  "aka": [
   "statistical bulletin",
@@ -20,7 +20,13 @@
   "open budget",
   "spending transparency page",
   "public spending",
-  "where your taxes go"
+  "where your taxes go",
+  "open spending table",
+  "payments by supplier",
+  "payments over a limit",
+  "spending over 500",
+  "supplier payments",
+  "spend data"
  ],
  "tags": [
   "government",
@@ -29,7 +35,9 @@
   "census",
   "treemap",
   "sankey",
-  "ranking"
+  "ranking",
+  "suppliers",
+  "transparency"
  ],
  "decide": [
   {
@@ -66,6 +74,11 @@
    "if": "Reporters, councillors or staff look for one line",
    "use": "budget-table",
    "because": "Exact figures, a search and last year beside this year."
+  },
+  {
+   "if": "People ask which firm got money, and for what",
+   "use": "payments-by-supplier",
+   "because": "It lists the single payments, which the budget pages never reach."
   }
  ],
  "compare": {
@@ -133,6 +146,14 @@
     "Best: search",
     "Good, last year is hidden",
     "Low"
+   ],
+   "payments-by-supplier": [
+    "Who was paid, for what?",
+    "A search, then the largest firms",
+    "Best: every single payment",
+    "Best: firm or purpose",
+    "Good, a list of payments",
+    "Medium, monthly data"
    ]
   }
  },
@@ -154,7 +175,8 @@
   "Calling a high figure good. More unemployment is higher, not better",
   "Percent and percentage points mixed up. From 23% to 41% is 18 points",
   "Boxes or bands that do not add up to the total",
-  "A chart with no table or file behind it"
+  "A chart with no table or file behind it",
+  "A list of payments as twelve PDF files, one for each month. Nobody can add up what one firm got"
  ],
  "usedIn": [
   "council-websites"
@@ -165,7 +187,8 @@
   "relationship-charts",
   "data-maps",
   "data-catalogues",
-  "public-consultations"
+  "public-consultations",
+  "bills-expenses"
  ],
  "sources": [
   {
@@ -205,6 +228,22 @@
    "url": "https://www.publicsource.org/pittsburgh-budget-explorer-2027-explained/",
    "publisher": "PublicSource",
    "howUsed": "Tables that can be searched and sorted, and a Sankey diagram from funding sources to uses. Basis for budget-bands and budget-table.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Spending over £500",
+   "url": "https://www.bristol.gov.uk/council/council-spending-and-performance/spending-over-500",
+   "publisher": "Bristol City Council",
+   "howUsed": "Fields of each payment: supplier, amount without tax, description, department, date and number. Names of private people are left out, files are CSV.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Council expenditure",
+   "url": "https://www.wandsworth.gov.uk/the-council/how-the-council-works/council-finances/council-expenditure/",
+   "publisher": "Wandsworth Council",
+   "howUsed": "A new list every month as CSV and PDF, with every supplier paid more than £500.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -637,7 +676,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "travel-search-forms/when-bookings-open",
+     "as": "alternative"
+    }
+   ],
    "path": "web/marketing/official-statistics/release-calendar.html",
    "preview": "web/marketing/official-statistics/previews/release-calendar.jpg",
    "previewSize": [
@@ -747,6 +791,10 @@
    "linkedFrom": [
     {
      "ref": "official-statistics/budget-bands",
+     "as": "alternative"
+    },
+    {
+     "ref": "official-statistics/payments-by-supplier",
      "as": "alternative"
     }
    ],
@@ -963,6 +1011,123 @@
     800
    ],
    "previewPhone": "web/marketing/official-statistics/previews/budget-bands-phone.jpg"
+  },
+  {
+   "id": "payments-by-supplier",
+   "name": "Public payments by supplier",
+   "usefulness": 15,
+   "idea": "Search a firm or a purpose, see what it was paid in all, then every payment with date and office.",
+   "bestFor": "Reporters, residents and rival firms who ask what one supplier got.",
+   "avoidWhen": "People want to know what the budget is spent on as a whole.",
+   "tradeoffs": {
+    "gains": [
+     "Answers for one firm in one search",
+     "Shows single payments with date, office and purpose",
+     "Every view can be taken along as a file"
+    ],
+    "costs": [
+     "Needs clean supplier names and new data every month",
+     "Says nothing about how large a payment is in the budget"
+    ]
+   },
+   "seenIn": [
+    "Bristol City Council (monthly files)",
+    "Wandsworth Council (monthly files)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title as a question, then what is in the list: from which amount and which months",
+     "Search for a firm or a purpose, a menu for the office, a menu for the month",
+     "One line with the sum, the number of payments and of suppliers in view",
+     "Switch: by supplier or every payment. Download CSV",
+     "By supplier: name, what for, number of payments, total",
+     "Every payment: date, supplier, what for, office, amount",
+     "Below: what is not in the list, whose names are left out, when the next month comes"
+    ],
+    "flow": [
+     "Type a firm: the list and the sum follow at each key",
+     "Press the firm: its own page with the total, its place among all suppliers, five months as bars and all payments",
+     "Press a payment: invoice number, day, part of the budget and a way to ask about it",
+     "All suppliers goes back to the same search and the same row"
+    ],
+    "behaviour": [
+     "Suppliers are sorted by total, payments by date with the newest first",
+     "A search looks in names and purposes. When only a purpose fits, the total counts only those payments",
+     "Private people stand under one line, Private person, name withheld. Their payments count, and they have no rank",
+     "Money that came back is a payment with a minus sign",
+     "25 payments at a time, then Show 25 more",
+     "The file holds exactly what is in view, with the invoice number and the amount without tax"
+    ],
+    "states": [
+     "All suppliers",
+     "A search with hits marked",
+     "Every payment",
+     "One supplier",
+     "One payment open",
+     "Nothing found: repeats the word, says that small payments are not in the list, offers Show all payments"
+    ],
+    "keyboard": [
+     "/: go to the search",
+     "Enter on a firm: open it",
+     "Enter or Space on a payment: open or close it",
+     "Escape on a supplier: back to the list, with the focus on that firm"
+    ],
+    "phone": "Search over the full width, the two menus beside each other below. A supplier is a name with its total; a payment shows purpose and amount first, then firm, office and date in small text.",
+    "a11y": [
+     "Sum and number of hits are read out after each search",
+     "The list of suppliers is a real table",
+     "A payment is a button that says open or closed"
+    ],
+    "copy": [
+     "Title: Who does the council pay?",
+     "Say the limit in the first line: Every payment over $5,000",
+     "12 payments from July to November 2026. 6th largest of 19 named suppliers"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same search; each payment is a short card"
+    },
+    {
+     "formFactor": "spreadsheet",
+     "ref": "",
+     "how": "One row per payment with date, supplier, purpose, office, invoice and amount"
+    },
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "One supplier per page, with its total on top"
+    }
+   ],
+   "alternatives": [
+    "budget-table",
+    "bills-expenses",
+    "data-catalogues"
+   ],
+   "states": [
+    "default",
+    "search",
+    "every-payment",
+    "supplier",
+    "payment-open",
+    "none"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/marketing/official-statistics/payments-by-supplier.html",
+   "preview": "web/marketing/official-statistics/previews/payments-by-supplier.jpg",
+   "previewSize": [
+    1020,
+    680
+   ],
+   "previewPhone": "web/marketing/official-statistics/previews/payments-by-supplier-phone.jpg"
   }
  ],
  "created": "2026-12-31",

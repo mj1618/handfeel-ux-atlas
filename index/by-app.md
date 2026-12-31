@@ -11,7 +11,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Accounting: invoices, bills, bank, reports
 
 - Screens: approvals, accounting-screen, transaction-history-pages, bank-overview-pages, pay-runs, automation-runs, stock-dashboards, working-with-suppliers
-- Parts: invoice-editors, chart-of-accounts, tax-returns, closing-the-books, correct-transactions, recurring-journals, group-accounts, supplier-returns
+- Parts: invoice-editors, bills-expenses, chart-of-accounts, tax-returns, closing-the-books, correct-transactions, recurring-journals, progress-claims
 
 ## CRM: contacts, deals, quotes
 
@@ -30,8 +30,8 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Booking: appointments, reservations, calendars
 
-- Screens: local-business-pages, page-builders, point-of-sale, rewards-referrals, availability-results-pages, booking-reports, phone-keys, travel-agency-admin
-- Parts: travel-search-forms, seat-maps, traveller-details, court-and-equipment-booking, guest-check-in, treatment-bookings, hotel-housekeeping-and-guests, exhibiting-at-fairs
+- Screens: local-business-pages, point-of-sale, rewards-referrals, availability-results-pages, venue-hire, booking-reports, phone-keys, travel-agency-admin
+- Parts: travel-search-forms, ticket-pickers, traveller-details, court-and-equipment-booking, guest-check-in, treatment-bookings, hotel-housekeeping-and-guests, exhibiting-at-fairs
 
 ## Banking: accounts, payments, cards
 
@@ -71,4 +71,4 @@ For somebody starting a product. These types have options made for that kind of 
 ## Logistics: shipments, routes, warehouse
 
 - Screens: order-handling, stock-dashboards, logistics-screen, working-with-suppliers, production-orders, expiring-and-blocked-stock, equipment-status, product-passports-and-authenticity
-- Parts: stock-control, purchase-requests, inspections, sending-parcels, parcel-tracking, freight-shipping, driving-trip-history, production-planning
+- Parts: stock-control, purchase-requests, inspections, parcel-tracking, sending-parcels, freight-shipping, driving-trip-history, production-planning

@@ -3,7 +3,7 @@
 
 Choose how often they come, see each visit of the year, and pay one price a month.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pool, tree, lawn, boiler and window firms that live from regular visits.
@@ -80,3 +80,4 @@ The twelve months stand in two rows of six. Price and button stay at the bottom.
 - [Gardener website: jobs for this season](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/jobs-for-this-season.md): What needs doing this month, each job with its price and last sensible date. Add some and pick a day.
 - [Cleaning website: price by rooms and how often](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/price-by-rooms.md): Set bedrooms, bathrooms, how often and extras. The price changes with each press, then pick a day.
 - [Pause a subscription](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/pause-subscription.md) in Subscription changes: pause, renew, restore, refund: Choose how long to stop paying, and see each date and what still works before you do.
+- Alternative to [Alarm and security website: build your package](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/alarm-by-doors-and-windows.md): Count floors, doors and windows. A plan fills with sensors, with one price now and one per month.

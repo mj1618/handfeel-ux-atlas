@@ -3,8 +3,8 @@
 
 Decide who may see and do what, and check that it is right.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: permissions/which-records-each-role-sees, permissions/things-people-rights, permissions/copy-access-from-a-colleague, permissions/can-this-person-do-this, permissions/own-rules-for-one-room, permissions/full-part-or-hidden, permissions/policy-as-text-with-tests, permissions/owner-group-everyone.
-16 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: access control, RBAC, role-based access, role editor, custom roles, permission matrix, user rights, user permissions, staff permissions, access levels, impersonation, view as, login as user, AI agent permissions, access certification, permission grid, access rights, role management, temporary access, just-in-time access, JIT access, time-limited role, access expiry, elevated access, privileged access, record visibility, sharing rules, row-level security, data scope, who sees which rows, policy simulator, effective permissions, access checker, who can do what, channel permissions, permission overrides, private channel, file permissions, chmod calculator, rwx, grant access wizard, grant wizard, give access, add access, bulk permissions, database rights, grant privileges, share with many people, copy user permissions, copy access, mirror access, clone user rights, same access as, compare access of two people, compare user permissions, column masking, data masking, column-level security, field-level security, hide personal data, last four digits, access policy editor, IAM policy, policy as code, JSON policy, attribute-based access control, ABAC, policy tests.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: permissions/which-records-each-role-sees, permissions/things-people-rights, permissions/copy-access-from-a-colleague, permissions/can-this-person-do-this, permissions/own-rules-for-one-room, permissions/full-part-or-hidden, permissions/policy-as-text-with-tests, permissions/emergency-access-with-a-reason, permissions/owner-group-everyone.
+17 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: access control, RBAC, role-based access, role editor, custom roles, permission matrix, user rights, user permissions, staff permissions, access levels, impersonation, view as, login as user, AI agent permissions, access certification, permission grid, access rights, role management, temporary access, just-in-time access, JIT access, time-limited role, access expiry, elevated access, privileged access, record visibility, sharing rules, row-level security, data scope, who sees which rows, policy simulator, effective permissions, access checker, who can do what, channel permissions, permission overrides, private channel, file permissions, chmod calculator, rwx, grant access wizard, grant wizard, give access, add access, bulk permissions, database rights, grant privileges, share with many people, copy user permissions, copy access, mirror access, clone user rights, same access as, compare access of two people, compare user permissions, column masking, data masking, column-level security, field-level security, hide personal data, last four digits, access policy editor, IAM policy, policy as code, JSON policy, attribute-based access control, ABAC, policy tests, break glass, break the glass, emergency access, emergency override, glass breaking, emergency admin account, urgent access, dual approval.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -25,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a manager asks for “the same as Tom” for somebody new: **Copy access from a colleague** (`copy-access-from-a-colleague`). It shows what Tom really has, and leaves out what is risky or forgotten.
 - If many roles open the same table, but not all may read the bank account or birth date: **Full, part or hidden values per role (column masking)** (`full-part-or-hidden`). Each role gets as much of the value as the work needs, and you see it beside the choice.
 - If rights depend on conditions, such as up to $200 and only own customers: **Access policy as form and text, with tests** (`policy-as-text-with-tests`). A rule can say it, as form or text, and the tests stop a slip before it counts.
+- If somebody must get in now, and nobody who could give access can be reached: **Emergency access with a reason (break glass)** (`emergency-access-with-a-reason`). A written reason takes the place of the yes. The owner is told at once and looks at every step afterwards.
 
 ## Compare
 
@@ -45,6 +46,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Full, part or hidden values per role (column masking) | One column of a table | One per role | High: the value beside it | By role only | One look, for one column | Good: roles, then table | Value leaks through a filter |
 | Access review | Who still needs access | One per odd case | High: reason and button | Removes old ones | Only the odd cases | Good | Keep all without reading |
 | Access policy as form and text, with tests | Rules with conditions | Who, what, which, only if | Low, helped by the form | Yes, any condition | Try one person | Works, long | Case without a test |
+| Emergency access with a reason (break glass) | Getting in when nobody answers | One reason, then one review | High: says what happens | Is the exception, 30 minutes | Not shown | Good: one column | Becomes a habit |
 | File permissions editor (chmod calculator) | One file or folder | Nine ticks or a code | Low, helped by the sentences | Only through the group | By class, not by name | Good | Open to everybody by 777 |
 
 ## Options
@@ -124,7 +126,12 @@ Every few months, keep or remove access, with the odd cases listed first. Best f
 One rule as a form and as text, side by side. Kept test cases must pass before it saves. Best for: Cloud and developer products, large companies, rules with conditions such as up to $200 or only own customers. Avoid when: A team of ten. Ready roles say the same without a language to learn.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/policy-as-text-with-tests.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/policy-as-text-with-tests.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/policy-as-text-with-tests-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/policy-as-text-with-tests.html)
 
-### 16. File permissions editor (chmod calculator) (`owner-group-everyone`)
+### 16. Emergency access with a reason (break glass) (`emergency-access-with-a-reason`)
+
+Write why and you are in at once for 30 minutes. The owner is told now and checks each step later. Best for: Health records, payments, servers and other things that cannot wait until an owner is awake. Avoid when: The need can be planned, or somebody can say yes within minutes. Use temporary access.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/emergency-access-with-a-reason.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/emergency-access-with-a-reason.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/emergency-access-with-a-reason-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/emergency-access-with-a-reason.html)
+
+### 17. File permissions editor (chmod calculator) (`owner-group-everyone`)
 
 Tick read, change and run for owner, group and everybody. The code 640 follows, and the other way round. Best for: Hosting panels, file managers for servers, deployment tools and developer help pages. Avoid when: People share files by name. Use a share dialog.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/owner-group-everyone.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/owner-group-everyone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/previews/owner-group-everyone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/permissions/owner-group-everyone.html)
@@ -152,6 +159,8 @@ Tick read, change and run for owner, group and everybody. The code 640 follows, 
 - Copying a colleague’s access without a look. Rights from old projects spread from person to person.
 - Hiding a value on the page and leaving it in the export, the search or the filter.
 - A policy text that the form cannot read, silently thrown away. Keep it and say which line.
+- Emergency access that nobody looks at afterwards. It turns into the normal way in.
+- Making people wait for a yes in an emergency. Let them in, and ask for a second person only for what cannot be put back.
 
 ## Test results
 

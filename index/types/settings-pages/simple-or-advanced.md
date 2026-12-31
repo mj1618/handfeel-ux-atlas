@@ -3,7 +3,7 @@
 
 One switch for the whole product: a few settings with safe values, or everything.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with many settings that are used by beginners and by experts, such as routers, shops, printers and accounting.
@@ -82,3 +82,4 @@ The switch is as wide as the page, right under the title. Each field stands unde
 - [Searchable settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/find-the-setting.md): Type a word, see matching settings with their values, and jump to the right row.
 - [Settings presets: ready sets to start from](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/ready-sets-to-start-from.md): Choose a ready set, see which settings it changes, adjust a few, and keep it as your own set.
 - [Changed setting with reset](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults/changed-setting-reset.md) in Numbering, currency and unit settings: A dot marks what was changed. Under it stands the default, with Reset beside it.
+- Alternative to [Hidden developer options](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/hidden-test-switches.md): Press the version seven times, or accept a warning, and a page of test switches appears.

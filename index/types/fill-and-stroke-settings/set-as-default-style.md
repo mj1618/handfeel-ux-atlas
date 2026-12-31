@@ -3,7 +3,7 @@
 
 Make one shape look right, press one button, and every new shape starts like it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Slides and diagrams, where people style first and think about defaults later.

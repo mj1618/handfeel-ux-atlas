@@ -3,8 +3,8 @@
 
 Record how long work took, correct it easily, and get it approved.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: time-tracking/check-in-at-the-place, time-tracking/work-in-rounds, time-tracking/join-or-cut-entries.
-10 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: timesheet, time sheet, timer, time clock, punch clock, clock in, clock out, hours log, work log, log work, attendance, time entry, billable hours, timesheet approval, pomodoro timer, pomodoro, tomato timer, focus timer, focus session, study timer, split time entry, merge time entries, combine entries, split entry, check in, check-in at a place, visit check-in, site check-in, GPS check-in, location check-in, geofence clock-in, QR code check-in, I am here.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: time-tracking/check-in-at-the-place, time-tracking/work-in-rounds, time-tracking/join-or-cut-entries, time-tracking/volunteer-hours-to-confirm.
+11 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: timesheet, time sheet, timer, time clock, punch clock, clock in, clock out, hours log, work log, log work, attendance, time entry, billable hours, timesheet approval, pomodoro timer, pomodoro, tomato timer, focus timer, focus session, study timer, split time entry, merge time entries, combine entries, split entry, check in, check-in at a place, visit check-in, site check-in, GPS check-in, location check-in, geofence clock-in, QR code check-in, I am here, volunteer hours, volunteer hours log, service hours, community service hours, hours served, volunteer log, proof of hours, verification letter.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people find it hard to start, or forget to take breaks: **Work in timed rounds** (`work-in-rounds`). One task, a clock that counts down, then a rest. Finished rounds are logged by themselves.
 - If recorded entries are right in sum but wrong in shape: **Join or cut entries** (`join-or-cut-entries`). Two pieces of one job become one, and a long one is cut where the work changed.
 - If people work at customers or on sites, and are paid or billed per visit: **Check in at a place (GPS or QR code)** (`check-in-at-the-place`). One press at the place saves time and proof, on the phone they already have.
+- If people give time without pay and need proof of it: **Volunteer hours, confirmed by the lead** (`volunteer-hours-to-confirm`). Somebody who was there says yes, and the letter for school or work is ready.
 
 ## Compare
 
@@ -34,6 +35,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Timesheet exceptions review | The approver | Plan against recorded | One press plus the cases | Shown as a case | Compared side by side | This is the approval | Good, one column |
 | Work in timed rounds | One person at a desk | Finished rounds | One press per round | Only the round is lost | Yes | Not here | Very good, made for it |
 | Join or cut entries | Each person, or the office | Entries that exist | None, only for repairs | Long entry cut at the gap | Yes, to five minutes | Before sending; take back after | Cut in a sheet, no bar |
+| Volunteer hours, confirmed by the lead | Volunteer and lead | Typed after the visit | One line per visit | The hours are missing | No, only lengths | A named person says yes | Good, one card each |
 
 ## Options
 
@@ -87,6 +89,11 @@ A clock counts down 25 minutes of work on one task, then a short rest, and notes
 Tick two entries to join them; press a bar to cut it there, or cut out a quiet gap. Best for: Anyone whose time is recorded by a timer, a clock or a device, and who tidies it before sending. Avoid when: People type only lengths, without start and end. Then changing two numbers is quicker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/join-or-cut-entries.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/previews/join-or-cut-entries.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/previews/join-or-cut-entries-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/join-or-cut-entries.html)
 
+### 11. Volunteer hours, confirmed by the lead (`volunteer-hours-to-confirm`)
+
+Volunteers add hours afterwards and name who saw it. That person says yes, and the total becomes a letter. Best for: Clubs, charities and schools, where people give time and need proof of it for school or work. Avoid when: Hours lead to pay or an invoice: use a timesheet with approval.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/volunteer-hours-to-confirm.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/previews/volunteer-hours-to-confirm.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/previews/volunteer-hours-to-confirm-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/time-tracking/volunteer-hours-to-confirm.html)
+
 ## Pitfalls
 
 - Accepting only one way to write a length. 7:30, 7.5, 7h 30m and 90m are all normal.
@@ -101,6 +108,7 @@ Tick two entries to join them; press a bar to cut it there, or cut out a quiet g
 - Locked weeks that give no name to ask.
 - Joining two entries and counting the gap between them without asking.
 - Drawing the ring too small. Location is often off by more than 50 m, and people at the door are refused.
+- A letter with hours that nobody has confirmed. Count only the confirmed ones, and say how many are missing.
 
 ## Test results
 
@@ -133,6 +141,6 @@ Goals:
 
 ## Often used with it
 
-[Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md), [Pay runs and payslips](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Sharing your location](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Form and survey responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md), [Hours reports and unbilled work](https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports.md), [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md)
+[Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md), [Pay runs and payslips](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Sharing your location](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md), [Classes, guest lists and helpers](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Form and survey responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md), [Hours reports and unbilled work](https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports.md), [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=time-tracking. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.json

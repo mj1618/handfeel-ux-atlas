@@ -3,7 +3,7 @@
 
 Choose how long data is kept, and see at once how much of today’s data goes.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. 
 
 - Best for: Data that piles up: activity, messages, recordings, logs. Also for administrators who set how long a whole team’s data is kept.
@@ -86,7 +86,7 @@ Cards below each other. A row becomes: name, number, bars over the full width, s
 - [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
 - Alternative to [Blank out a person but keep the records](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/blank-out-a-person.md): See what is blanked out, what stays and who takes over. Then the name becomes a code for good.
 - Alternative to [Suggested clean-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/suggested-clean-up.md) in Storage, backups and deletion: Groups that are safe to remove, already ticked. One button frees the space.
-- Alternative to [Records retention schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules/retention-schedule.md) in Personal data rules for a company: One row per kind of record: keep how long, counted from when, and what happens then.
+- Alternative to [Private session that leaves no history](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/session-without-history.md): Start a private session. The page looks different, and all you did is forgotten when you end it.
 
 ## Tested by agents, not by people
 

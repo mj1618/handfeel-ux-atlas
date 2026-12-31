@@ -3,7 +3,7 @@
   "name": "Release planning",
   "section": "projects",
   "job": "Decide what goes into the next version, how big it is, when it comes out and whether it is ready.",
-  "summary": "Story map, planning poker, estimates without a meeting, T-shirt sizes, release timeline and train, go or no-go.",
+  "summary": "Story map, estimates in four ways, release timeline, train and freeze calendar, go or no-go, stage gates.",
   "usefulness": 27,
   "aka": [
     "story mapping",
@@ -28,7 +28,17 @@
     "launch checklist",
     "stage gate",
     "phase gate",
-    "gate review"
+    "gate review",
+    "release freeze",
+    "code freeze",
+    "deploy freeze",
+    "change freeze",
+    "freeze days",
+    "change calendar",
+    "change window",
+    "blackout window",
+    "freeze banner",
+    "emergency change"
   ],
   "tags": [
     "release",
@@ -78,6 +88,11 @@
       "if": "You decide whether an idea gets money for its next stage",
       "use": "stage-gate-scorecard",
       "because": "Must-haves stop it at once, points compare the rest, and the line was set before."
+    },
+    {
+      "if": "There are days when nothing may go out, such as a sale or the holidays",
+      "use": "days-when-nothing-goes-out",
+      "because": "The stop, its reason and the way to an exception stand where the dates are planned."
     }
   ],
   "compare": {
@@ -144,6 +159,13 @@
         "10 minutes each",
         "Points and one decision",
         "Points hide a serious no"
+      ],
+      "days-when-nothing-goes-out": [
+        "May it go out that day?",
+        "Release lead, one decider",
+        "Seconds",
+        "Dates around stopped days",
+        "Exceptions become the rule"
       ]
     }
   },
@@ -170,7 +192,8 @@
     "Checks without a name. \"QA\" does not answer, Ines does.",
     "\"Go with conditions\" without a date and a person for each condition.",
     "A scorecard where high points make up for a failed must-have.",
-    "A decision that is recorded nowhere: who, when and why."
+    "A decision that is recorded nowhere: who, when and why.",
+    "A freeze that stands only in a message from last month. Show it in the calendar and beside the release button, with its end."
   ],
   "usedIn": [
     "projects-screen",
@@ -184,7 +207,9 @@
     "task-lists",
     "approvals",
     "changelog-pages",
-    "risk-and-compliance"
+    "risk-and-compliance",
+    "calendars",
+    "status-pages"
   ],
   "sources": [
     {
@@ -264,6 +289,30 @@
       "url": "https://umbrex.com/resources/rd-playbooks/the-stage-gate-and-development-governance-playbook/establishing-gate-criteria-and-evidence-standards/",
       "publisher": "Umbrex",
       "howUsed": "Minimum criteria and judged criteria are kept apart, and strength in one must not make up for a critical gap in another. Basis for must-haves that stop the sum.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Releases: prevent unintentional releases by setting a deploy freeze",
+      "url": "https://docs.gitlab.com/user/project/releases/",
+      "publisher": "GitLab",
+      "howUsed": "A stop has a start, an end and a time zone; several count together, and deploy jobs fail during it. Basis for days-when-nothing-goes-out.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Scheduling maintenance and blackout windows",
+      "url": "https://support.freshservice.com/en/support/solutions/articles/50000001010-scheduling-maintenance-blackout-windows",
+      "publisher": "Freshservice",
+      "howUsed": "Blackout windows show on the change calendar with name and duration, and can repeat.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Change freeze",
+      "url": "https://uit.stanford.edu/service/changemgt/freeze",
+      "publisher": "Stanford University IT",
+      "howUsed": "An exception asks why it cannot wait, what changes and what the impact is; repairs in a major incident need no exception.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1069,6 +1118,112 @@
       "width": "full",
       "apps": [
         "projects"
+      ]
+    },
+    {
+      "id": "days-when-nothing-goes-out",
+      "name": "Release calendar with freeze days",
+      "usefulness": 33,
+      "idea": "A month with the days when nothing may go out. A release on such a day needs another date or a yes.",
+      "bestFor": "Teams that stop releases before a sale, at the end of the year or during holidays, and have several planned.",
+      "avoidWhen": "You release many times a day with a quick way back, and nobody minds the calendar.",
+      "tradeoffs": {
+        "gains": [
+          "Everybody sees when and why it stops",
+          "A clash shows weeks before the day",
+          "The way to an exception is written down"
+        ],
+        "costs": [
+          "Only helps if the release button respects it",
+          "Work piles up behind a long stop"
+        ]
+      },
+      "seenIn": [
+        "GitLab",
+        "Freshservice",
+        "Stanford University IT"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Headline: “Nothing goes out until Tuesday 5 January”, with the reason under it",
+          "Month from Monday to Sunday. Hatched days: nothing goes out, with the name of the stop. Grey days: Friday to Sunday, every week",
+          "Releases as small cards on their day; red when they fall on a stopped day",
+          "Beside it: the chosen release with its day and what can be done",
+          "List of all stops: name, days, reason",
+          "Button “Add days”"
+        ],
+        "flow": [
+          "Read until when nothing goes out",
+          "See the red release, and why it cannot go",
+          "Move it to the next free day with one press, or ask for an exception",
+          "The question has two parts: why it cannot wait, and how to get back if it goes wrong",
+          "One named person says yes or no; a yes counts for this release and this day only",
+          "On the page of the release the button is off while a stop is on, with the reason above it and the same way to ask"
+        ],
+        "behaviour": [
+          "The next free day skips stops and the weekly rule",
+          "A date typed or picked on a stopped day is not taken; the message names the stop and the next free day",
+          "A request without an answer by the evening before moves the release by itself",
+          "Moving can be undone",
+          "New stops are checked against planned releases at once, and the first clash is opened",
+          "Repairs of an outage may always go out; they are told afterwards",
+          "Stops may touch or overlap: the longest one counts"
+        ],
+        "states": [
+          "Default: in a stop, one release clashes",
+          "Asked: who was asked, when, and what happens without an answer",
+          "Allowed: who said yes, for which day, who watches",
+          "Release blocked: page of the release with the banner and the button off",
+          "No freeze: the headline names the next release"
+        ],
+        "keyboard": [
+          "Tab: month buttons, releases in the month, the chosen release, the list",
+          "Enter: choose a release, press a button",
+          "Escape: close a dialog"
+        ],
+        "phone": "The month keeps its grid with only the version number on a day; the chosen release and the list follow below.",
+        "a11y": [
+          "The month is a table with day names as headings; stopped days say so in words",
+          "A release is a button with name, date and “in days when nothing goes out”",
+          "Hatching and words carry the meaning, not colour alone",
+          "The month is announced when it changes"
+        ],
+        "copy": [
+          "“Nothing goes out until ...” instead of “Freeze active”",
+          "Every stop has a reason that a customer would understand",
+          "“Ask for an exception”, with the name of the person who decides"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Month with version numbers, the chosen release under it"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "A line in the terminal or in the build: nothing goes out until Tuesday, and whom to ask"
+        }
+      ],
+      "alternatives": [
+        "release-planning/release-train",
+        "release-planning/release-timeline",
+        "calendars"
+      ],
+      "states": [
+        "default",
+        "asked",
+        "allowed",
+        "release-blocked",
+        "no-freeze"
+      ],
+      "height": 780,
+      "width": "full",
+      "apps": [
+        "projects",
+        "any"
       ]
     }
   ],

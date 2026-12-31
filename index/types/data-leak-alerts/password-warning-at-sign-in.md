@@ -3,7 +3,7 @@
 
 Right after signing in with a leaked password, choose a new one before you go on.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-leak-alerts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-leak-alerts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product with passwords. It reaches people who never open a security page.

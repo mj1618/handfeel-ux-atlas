@@ -3,7 +3,7 @@
 
 One bar for spent, promised and still to come, then every phase or person as a row.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Projects with a fixed amount to spend, several kinds of cost and one person who answers for it.

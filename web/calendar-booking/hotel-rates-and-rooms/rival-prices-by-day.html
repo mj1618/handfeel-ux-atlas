@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rate shopper: your price among the hotels you follow, night by night</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } p, h1, h2, ul { margin: 0; } [hidden] { display: none !important; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 24px 32px 40px; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+.top { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 16px; margin-bottom: 16px; } .top > div:first-child { margin-right: auto; min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 8px; } .bar .ui-segment { justify-self: start; } .bar b { font-weight: var(--fw-strong); } .bar .go { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 40px; align-items: start; } .split > * { min-width: 0; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } th { padding: 8px 8px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); color: var(--text-muted); text-align: right; vertical-align: bottom; } th:first-child, td:first-child { text-align: left; } th:nth-child(4), td:nth-child(4) { text-align: left; padding-left: 16px; }
+td { padding: 0 8px; height: 40px; border-top: 1px solid var(--line); text-align: right; } td:nth-child(n+5) { color: var(--text-muted); } tbody tr { cursor: pointer; } tbody tr:hover { background: var(--wash-1); } tbody tr.on { background: var(--wash-accent); }
+.night { padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; white-space: nowrap; } .night small { display: block; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); white-space: normal; } td.me { font-weight: var(--fw-strong); } td.me s { font-weight: 400; font-size: var(--fs-13); color: var(--text-muted); margin-right: 6px; } .sold { font-size: var(--fs-13); }
+.near { color: var(--text-muted); white-space: nowrap; }
+.pan { display: grid; gap: 16px; } .pan h2 { font-size: var(--fs-20); line-height: var(--lh-20); } .side { position: sticky; top: 24px; padding-left: 32px; border-left: 1px solid var(--line); }
+.why { padding: 0; list-style: none; display: grid; gap: 6px; } .why li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; } .why .ui-icon { margin-top: 2px; color: var(--text-muted); }
+.lad { padding: 0; list-style: none; font-variant-numeric: tabular-nums; } .lad li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 8px; border-radius: var(--r-md); color: var(--text-muted); } .lad li.me { background: var(--wash-accent); color: var(--text); font-weight: var(--fw-strong); }
+.set { display: grid; gap: 8px; } .set .ui-control { max-width: 140px; }
+.ln { position: relative; margin-top: 12px; } .ln svg { display: block; width: 100%; height: 340px; overflow: visible; } .ln .hit { position: absolute; top: 0; bottom: 0; padding: 0; border: 0; background: none; cursor: pointer; border-radius: var(--r-md); } .ln .hit:hover { background: var(--wash-1); } .ln .hit.on { background: color-mix(in oklab, var(--accent) 10%, transparent); }
+.key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 8px; font-size: var(--fs-13); color: var(--text-muted); } .key span { display: inline-flex; align-items: center; gap: 6px; } .key i { width: 18px; height: 0; border-top: 3px solid var(--accent); } .key i.m { border-top: 2px dashed var(--text-muted); } .key i.b { height: 12px; border: 0; background: var(--wash-3); border-radius: 2px; }
+.foot { margin-top: 16px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+@media (max-width: 960px) { .wrap { padding: 16px 16px 40px; } h1 { font-size: var(--fs-20); } .split { grid-template-columns: minmax(0, 1fr); } .side { display: none; } .top .ui-select, .top .ui-btn { width: auto; } .bar .go { margin-left: 0; width: 100%; } .bar .go b { margin-right: auto; } }
+@media (max-width: 760px) { thead { display: none; } table, tbody { display: block; } tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 8px; border-top: 1px solid var(--line); min-height: 60px; align-items: center; } td { display: block; height: auto; border: 0; padding: 0; } td:first-child { grid-row: 1 / 3; } td:nth-child(3), td:nth-child(n+5) { display: none; } td:nth-child(4) { padding: 0; text-align: right; } td.me { font-size: var(--fs-16); } .ln svg { height: 260px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><div><h1 id="h" aria-live="polite"></h1><p class="ui-muted" id="hs"></p></div><span class="ui-select"><select id="kind" aria-label="Room type"><option value="0">Queen</option><option value="1">Twin</option><option value="2">Family</option><option value="3">Suite</option></select></span><button class="ui-btn" type="button" id="all"></button></div>
+  <div class="ui-alert ui-alert--warn" id="old" hidden style="margin-bottom:16px"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">No new prices from Station Hotel since Friday</p><p>It is left out of the middle until they come again.</p></div></div>
+  <div class="split"><section aria-label="Prices by night">
+    <div class="bar"><span class="ui-segment" role="group" aria-label="View" id="view"><button type="button" data-value="table" aria-pressed="true">Table</button><button type="button" data-value="lines" aria-pressed="false">Lines</button></span><div class="go"><b id="span"></b><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="pv" aria-label="Two weeks earlier"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="nx" aria-label="Two weeks later"><i data-ui-icon="chevron-right"></i></button></div></div>
+    <div id="tb"></div><div id="ln" hidden></div>
+    <p class="foot">Lowest price for two people for one night, without breakfast, free to cancel. Read today at 6:10 am.</p></section>
+    <aside class="side" aria-label="Chosen night"><div class="pan" id="pan"></div></aside></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="Chosen night"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body"><div class="pan" id="pan2"></div></div></dialog>
+<script>
+const $ = id => document.getElementById(id), D = ui.date, iso = d => D.iso(d), at = s => D.fromIso(s), add = (s, n) => iso(D.addDays(at(s), n)), dow = s => at(s).getDay(), usd = n => '$' + Math.round(n).toLocaleString('en'), many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+/* the hotel of this type: four kinds of room, the same prices as in the bulk change */
+const KIND = [['Queen', 189], ['Twin', 179], ['Family', 259], ['Suite', 349]], LOW = 120, TODAY = '2026-12-28', LAST = '2027-01-24', DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], HAND = { '0|2027-01-22': 260, '0|2027-01-23': 260, '1|2027-01-23': 240 };
+const RIVAL = [['Quayside Hotel', 1.03], ['Station Hotel', .91], ['Marlow House', 1.08], ['Harbour Court', .97]];
+/* how much the neighbours move on special nights, and why; the last figure is how many of our 40 rooms are still free */
+const EVENT = { '2026-12-31': [1.62, 'New Year’s Eve', 6], '2027-01-05': [.76, 'After the holidays', 31], '2027-01-06': [.77, 'After the holidays', 33], '2027-01-09': [1.24, 'Harbour Food Fair opens', 9], '2027-01-16': [1.22, 'Harbour Food Fair', 11], '2027-01-22': [1.17, 'Harbour Food Fair', 12], '2027-01-23': [1.2, 'Harbour Food Fair, last weekend', 8] };
+const SOLD = new Set(['1|2026-12-31', '0|2027-01-09', '3|2027-01-23']);
+let kind, view, from, sel, mine, seen, gone;
+const key = s => `${kind}|${s}`, we = s => [5, 6].includes(dow(s)), was = s => HAND[key(s)] ?? Math.round(KIND[kind][1] * (we(s) ? 1.15 : 1) * (s === '2026-12-31' ? 1.4 : 1)), price = s => mine[key(s)] ?? was(s);
+const rival = (h, s) => gone.has(h) ? null : SOLD.has(`${h}|${s}`) || ui.state === 'nobody-left' && s === '2026-12-31' && h !== 2 ? 0 : Math.round(KIND[kind][1] * RIVAL[h][1] * (we(s) ? 1.16 : 1) * (ui.state === 'all-fine' ? 1 : EVENT[s]?.[0] ?? 1) * (1 + ((h * 7 + at(s).getDate() * 3) % 5 - 2) / 100));
+const others = s => RIVAL.map((_, h) => rival(h, s)).filter(Boolean).sort((a, b) => a - b), mid = s => { const o = others(s), n = o.length; return n < 2 ? 0 : n % 2 ? o[(n - 1) / 2] : (o[n / 2 - 1] + o[n / 2]) / 2; };
+const off = (s, p = price(s)) => mid(s) ? Math.round((p / mid(s) - 1) * 100) : 0, look = s => Math.abs(off(s)) >= 13 && !seen.has(key(s)), advice = s => Math.max(LOW, Math.round((mid(s) * .98 + 1) / 10) * 10 - 1);
+const said = s => !mid(s) ? 'Too few prices' : off(s) === 0 ? 'In the middle' : `${Math.abs(off(s))}% ${off(s) < 0 ? 'under' : 'over'}`, name = (s, l) => `${l ? D.DAYS[dow(s)] : DN[dow(s)]} ${D.text(at(s), false)}`;
+const every = () => { const o = []; for (let s = TODAY; s <= LAST; s = add(s, 1)) o.push(s); return o; }, nights = () => every().filter(s => s >= from).slice(0, 14);
+const word = s => off(s) < 0 ? 'too cheap' : 'too dear';
+function table() {
+  const f = document.activeElement?.closest?.('#tb [data-s]')?.dataset.s;
+  $('tb').innerHTML = `<table><thead><tr><th scope="col">Night</th><th scope="col">You</th><th scope="col">Middle of the others</th><th scope="col">You are</th>${RIVAL.map(([n]) => `<th scope="col">${n}</th>`).join('')}</tr></thead><tbody>${nights().map(s => { const p = price(s), w = was(s), l = look(s); return `<tr data-s="${s}" class="${s === sel ? 'on' : ''}"><td><button class="night" type="button" data-s="${s}" aria-pressed="${s === sel}">${name(s)}${EVENT[s] && ui.state !== 'all-fine' ? `<small>${EVENT[s][1]}</small>` : ''}</button></td><td class="me">${p !== w ? `<s>${usd(w)}</s>` : ''}${usd(p)}</td><td>${mid(s) ? usd(mid(s)) : '–'}</td><td>${l ? `<span class="ui-badge ui-badge--warn">${said(s)}</span>` : `<span class="near">${said(s)}</span>`}</td>${RIVAL.map((_, h) => { const r = rival(h, s); return `<td>${r === null ? '<span class="sold">Not read</span>' : r ? usd(r) : '<span class="sold">Sold out</span>'}</td>`; }).join('')}</tr>`; }).join('')}</tbody></table>`;
+  if (f) $('tb').querySelector(`button[data-s="${f}"]`)?.focus();
+}
+function lines() {
+  const f = document.activeElement?.closest?.('#ln [data-s]')?.dataset.s, N = nights(), W = Math.max(280, $('ln').clientWidth), H = innerWidth <= 760 ? 260 : 340, L = 44, B = 40, vals = N.flatMap(s => [price(s), ...others(s)]), hi = Math.ceil(Math.max(...vals) / 50) * 50, lo = Math.floor(Math.min(...vals) / 50) * 50, st = (W - L) / N.length, x = i => L + st * (i + .5), y = v => 10 + (H - B - 10) * (1 - (v - lo) / (hi - lo)), step = hi - lo > 200 ? 100 : 50, tight = st < 40;
+  const ok = N.map((s, i) => [s, i]).filter(([s]) => others(s).length), band = `M${ok.map(([s, i]) => `${x(i)} ${y(others(s).at(-1))}`).join('L')}L${[...ok].reverse().map(([s, i]) => `${x(i)} ${y(others(s)[0])}`).join('L')}Z`, m = ok.filter(([s]) => mid(s));
+  let g = ''; for (let v = lo; v <= hi; v += step) g += `<line class="ui-chart__grid" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">$${v}</text>`;
+  $('ln').innerHTML = `<div class="ln"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px" aria-hidden="true">${g}<path d="${band}" style="fill:var(--wash-3)"/><path d="M${m.map(([s, i]) => `${x(i)} ${y(mid(s))}`).join('L')}" fill="none" style="stroke:var(--text-muted);stroke-width:2;stroke-dasharray:5 4"/><path d="M${N.map((s, i) => `${x(i)} ${y(price(s))}`).join('L')}" fill="none" style="stroke:var(--accent);stroke-width:3;stroke-linejoin:round"/>${N.map((s, i) => `<circle cx="${x(i)}" cy="${y(price(s))}" r="${look(s) ? 7 : 3.5}" style="fill:${look(s) ? 'var(--surface)' : 'var(--accent)'};stroke:${look(s) ? 'var(--warn)' : 'var(--accent)'};stroke-width:${look(s) ? 3 : 0}"/>${tight && i % 2 ? '' : `<text class="ui-chart__tick" x="${x(i)}" y="${H - 20}" text-anchor="middle">${DN[dow(s)]}</text><text class="ui-chart__tick" x="${x(i)}" y="${H - 4}" text-anchor="middle">${at(s).getDate()}</text>`}`).join('')}</svg>${N.map((s, i) => `<button type="button" class="hit ${s === sel ? 'on' : ''}" data-s="${s}" aria-pressed="${s === sel}" style="left:${L + st * i}px;width:${st}px" aria-label="${name(s, 1)}, you ${usd(price(s))}, the others ${usd(mid(s))}, ${said(s)}"></button>`).join('')}</div><div class="key"><span><i></i>You</span><span><i class="m"></i>Middle of the others</span><span><i class="b"></i>Cheapest to dearest</span></div>`;
+  if (f) $('ln').querySelector(`[data-s="${f}"]`)?.focus();
+}
+const ladder = (s, p) => [...RIVAL.map(([n], h) => [n, rival(h, s)]).filter(r => r[1]), ['You', p, 1]].sort((a, b) => b[1] - a[1]).map(([n, v, me]) => `<li class="${me ? 'me' : ''}"><span>${n}</span><span>${usd(v)}</span></li>`).join('');
+function panel() {
+  const el = innerWidth <= 960 ? $('pan2') : $('pan'), s = sel, l = look(s), p = price(s), a = l ? advice(s) : p, ev = ui.state !== 'all-fine' && EVENT[s], done = mine[key(s)], full = RIVAL.filter((_, h) => rival(h, s) === 0).length, i = (n, t) => `<li>${ui.icon(n, 'sm')}<span>${t}</span></li>`; (el.id === 'pan' ? $('pan2') : $('pan')).innerHTML = '';
+  el.innerHTML = `<div><p class="ui-muted">${name(s, 1)}, ${KIND[kind][0]}</p><h2>${done ? `Now ${usd(p)}` : !mid(s) ? 'Too few prices to compare' : l ? `${off(s) < 0 ? 'Raise' : 'Lower'} to ${usd(a)}` : seen.has(key(s)) ? `Left at ${usd(p)}` : 'Nothing to do'}</h2></div>
+    <ul class="why">${ev ? i('calendar', ev[1]) : ''}${mid(s) ? i(off(s) < 0 ? 'trend-down' : 'trend-up', done ? `${said(s)}${off(s) ? ' the middle of the others' : ''}, was ${usd(was(s))}` : off(s) ? `${usd(p)} is ${said(s)} the middle of the others, ${usd(mid(s))}` : `${usd(p)} is the middle of the others`) : i('info', `Only ${many(others(s).length, 'hotel')} still has rooms. Decide by your own bookings.`)}${full ? i('lock', `${full} of ${RIVAL.length} ${full === 1 ? 'is' : 'are'} sold out`) : ''}${ev ? i('key', `${ev[2]} of your 40 rooms are still free`) : ''}</ul>
+    <ul class="lad" id="lad" aria-label="From dearest to cheapest">${ladder(s, l ? a : p)}</ul>
+    <form class="set" novalidate><div class="ui-field"><label class="ui-label" for="np">Your price</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="np" inputmode="numeric" autocomplete="off" value="${l ? a : p}" aria-describedby="np-e"></div><p class="ui-error" id="np-e" hidden><i>${ui.icon('alert', 'sm')}</i><span></span></p></div><button class="ui-btn ui-btn--primary ui-btn--block" id="save"></button>${l ? `<button class="ui-btn ui-btn--block" type="button" id="leave">Leave it at ${usd(p)}</button>` : ''}</form>`;
+  field();
+}
+const read = () => { const t = $('np').value.replace(/[$,\s]/g, ''); return /^\d+(\.\d+)?$/.test(t) ? Math.round(+t) : NaN; };
+function field() { const v = read(), e = Number.isNaN(v) ? 'Write a number, such as 249' : v < LOW ? `${usd(LOW)} is your lowest price` : ''; $('np-e').hidden = !e; $('np-e').lastElementChild.textContent = e; $('np').setAttribute('aria-invalid', !!e); if (!e) $('lad').innerHTML = ladder(sel, v); $('save').textContent = e ? 'Set the price' : v === price(sel) ? `Stays ${usd(v)}` : `Set to ${usd(v)}`; $('save').setAttribute('aria-disabled', !!e || v === price(sel)); }
+function draw() {
+  const N = every().filter(look), low = N.filter(s => off(s) < 0).length; $('h').textContent = N.length ? `${many(N.length, 'night')} to look at` : 'Your prices fit in'; $('hs').textContent = N.length ? [low && `${low} too cheap`, N.length - low && `${N.length - low} too dear`].filter(Boolean).join(', ') + ', next 4 weeks' : 'No night is far from the others in the next 4 weeks'; $('all').hidden = !N.length; $('all').textContent = N.length === 1 ? 'Set the advised price' : `Set all ${N.length} advised prices`;
+  const v = nights(); $('span').textContent = `${D.text(at(v[0]), false)} to ${D.text(at(v.at(-1)), false)}`; $('pv').disabled = from <= TODAY; $('nx').disabled = add(from, 14) > LAST; $('tb').hidden = view !== 'table'; $('ln').hidden = view !== 'lines'; $('view').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === view)); $('kind').value = kind; $('old').hidden = !gone.size; view === 'table' ? table() : lines(); panel();
+}
+function change(text, fn) { const m = { ...mine }, n = new Set(seen); fn(); $('sheet').open && ui.close('sheet'); draw(); ui.toast(text, { kind: 'good', ms: 10000, action: 'Undo', onAction() { mine = m; seen = n; draw(); } }); }
+const pick = e => { const s = e.target.closest('[data-s]')?.dataset.s; if (!s) return; sel = s; draw(); if (innerWidth <= 960) ui.open('sheet'); };
+$('tb').addEventListener('click', pick); $('ln').addEventListener('click', pick);
+for (const id of ['tb', 'ln']) $(id).addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key], s = e.target.dataset?.s; if (!d || !s) return; e.preventDefault(); const n = add(s, d); if (nights().includes(n)) { sel = n; draw(); $(id).querySelector(`button[data-s="${n}"]`).focus(); } });
+$('view').addEventListener('ui:change', e => { view = e.detail.value; draw(); }); $('kind').onchange = e => { kind = +e.target.value; draw(); }; const step = n => { from = add(from, n); sel = nights().find(look) ?? from; draw(); }; $('pv').onclick = () => step(-14); $('nx').onclick = () => step(14);
+$('all').onclick = () => { const N = every().filter(look); change(`${many(N.length, 'price')} set`, () => N.forEach(s => { mine[key(s)] = advice(s); })); };
+document.addEventListener('input', e => { if (e.target.id === 'np') field(); });
+document.addEventListener('submit', e => { e.preventDefault(); if ($('save').getAttribute('aria-disabled') === 'true') return; const s = sel, v = read(); change(`${name(s)} is now ${usd(v)}`, () => { mine[key(s)] = v; seen.add(key(s)); }); });
+document.addEventListener('click', e => { if (e.target.closest('#leave')) { const s = sel; change(`${name(s)} stays at ${usd(price(s))}`, () => seen.add(key(s))); } });
+let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; const had = $('np')?.value; draw(); if (had && $('np')) { $('np').value = had; field(); } } });
+document.addEventListener('ui:state', () => { const s = ui.state; kind = 0; view = s === 'lines' ? 'lines' : 'table'; from = TODAY; mine = {}; seen = new Set(); gone = new Set(s === 'one-not-read' ? [1] : []); sel = s === 'nobody-left' ? '2026-12-31' : s === 'too-dear' ? '2027-01-05' : s === 'price-set' ? '2027-01-09' : '2026-12-31'; if (s === 'price-set') { mine['0|2027-01-09'] = 259; seen.add('0|2027-01-09'); } draw(); });
+</script>
+</body>
+</html>

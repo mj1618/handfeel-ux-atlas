@@ -3,7 +3,7 @@
 
 Must-haves are yes or no. The rest gets points, and a line shows if it is enough to go on.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Ideas and projects that ask for money or people at each stage.

@@ -3,7 +3,7 @@
 
 See what is blanked out, what stays and who takes over. Then the name becomes a code for good.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Colleagues who left and customers who ask to be forgotten, where orders, invoices or hours must still add up.

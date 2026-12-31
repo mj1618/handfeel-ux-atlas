@@ -3,7 +3,7 @@
 
 Press the first and the last day; taken days are crossed out and the total appears.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things rented for an event or a trip: cameras, costumes, tools, vans, tents, rooms
@@ -79,5 +79,5 @@ The calendar fills the width with days 44 px high. Total and button stand right 
 - [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
 - [Court and equipment booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md): Reserve a court, machine or tool that many people share, or see which one is free right now.
 - Alternative to [Car hire website with cars and prices first](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-hire-and-taxi-websites/cars-with-prices-first.md) in Car hire and taxi websites: All cars with their price a day, week or month. Press one, choose free days, reserve.
+- Alternative to [Rent and swap: a few things at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/swap-what-you-have-at-home.md): Pay monthly for five places. Choose the next pieces, and send back, keep or buy what you have.
 - Alternative to [Ask to borrow from a person](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/ask-to-borrow.md): Choose days and write why. The owner says yes, no or other days, then deposit, handover and return are clear.
-- Alternative to [Pick-up and return compared](https://mj1618.github.io/handfeel-ux-atlas/index/types/damage-diagrams/pick-up-and-return.md) in Damage diagrams: Old marks are grey, new ones red, each with the photo from pick-up beside today’s.

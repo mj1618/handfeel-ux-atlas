@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificate details and chain</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.pg { max-width: 1040px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; overflow-wrap: anywhere; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+[tabindex="-1"]:focus { outline: 0; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-4); align-items: end; } .top > div { min-width: 0; } .top .ui-field { width: 280px; max-width: 100%; }
+.ans { display: flex; gap: var(--sp-4); align-items: start; padding: var(--sp-5) var(--sp-6); border-radius: var(--r-lg); background: var(--surface-2); } .ans > .ui-icon { flex: none; width: 28px; height: 28px; margin-top: 2px; color: var(--bad); } .ans.is-ok > .ui-icon { color: var(--good); } .ans > div { display: grid; gap: var(--sp-2); min-width: 0; } .ans h2 { font-size: var(--fs-20); line-height: 28px; } .ans .acts { margin-top: var(--sp-2); }
+.two { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; display: grid; gap: var(--sp-3); }
+.chain { list-style: none; padding: 0; } .chain li { position: relative; padding-bottom: 28px; } .chain li:last-child { padding-bottom: 0; }
+.chain li:not(:last-child)::after { content: ""; position: absolute; left: 27px; bottom: 0; height: 28px; border-left: 2px solid var(--text-muted); } .chain li.cut::after { border-left: 2px dashed var(--bad); }
+.chain button { width: 100%; min-height: 64px; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px 12px; align-items: start; padding: 10px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .chain button:hover { background: var(--wash-1); } .chain button[aria-pressed="true"] { background: var(--wash-accent); border-color: var(--accent); }
+.chain .is-bad button { border-style: dashed; border-color: var(--bad); } .chain .ui-icon { margin-top: 1px; color: var(--text-muted); } .chain .is-bad .ui-icon { color: var(--bad); } .chain b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .chain small { grid-column: 2; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .chain .is-bad small { color: var(--text); }
+.ui-dl--rows dd { overflow-wrap: anywhere; } .ui-dl--rows .ui-mono { font-size: var(--fs-13); } pre { margin: 0; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } } @media (max-width: 640px) { .ans { padding: var(--sp-4); gap: var(--sp-3); } .top .ui-field { width: 100%; } .ans .acts .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="top"><div><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Certificates</a></li></ol></nav><h1 id="t"></h1></div><div class="ui-field"><label class="ui-label" for="pick">Address</label><span class="ui-select"><select id="pick"></select></span></div></header>
+  <section id="ans" aria-live="polite"></section>
+  <div class="two"><section aria-labelledby="ch"><h2 id="ch">Chain of trust</h2><ol class="chain" id="chain"></ol></section>
+  <section aria-labelledby="fh" id="facts"></section></div>
+</main>
+<script>
+/* The addresses of the other options, harrowstreet.example. It is Monday 28 December 2026. Issuers, numbers and keys are invented. */
+const $ = (id) => document.getElementById(id), D = ui.date, today = D.today(), DOM = 'harrowstreet.example';
+const day = (n) => { const d = D.addDays(today, n); return `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; }, many = (n) => `${n} ${n === 1 ? 'day' : 'days'}`;
+const MID = { Opentrust: ['Opentrust Server R4', 1460, 'Opentrust Root 1', 6900], Certs: ['Certs Server E2', 610, 'Certs Root X', 3300], Tidedesk: ['Certs Server E1', 610, 'Certs Root X', 3300] };
+const START = () => ({
+  staging: { name: `staging.${DOM}`, by: 'Opentrust', left: 23, fault: 'gap' }, main: { name: DOM, by: 'Certs', left: 47, also: [`www.${DOM}`] },
+  help: { name: `help.${DOM}`, by: 'Tidedesk', left: 61, fault: 'name', cn: '*.tidedesk.example', also: ['tidedesk.example'] },
+  ...(ui.state === 'ended' ? { old: { name: `old.${DOM}`, by: 'Opentrust', left: -2, fault: 'ended' } } : {}), ...(ui.state === 'self-signed' ? { printer: { name: `printer.${DOM}`, by: '', left: 3200, len: 3650, fault: 'self' } } : {}) });
+let all, at, link, busy, timer;
+/* One certificate says who it is for, who signed it, from and until when. The top one is on the visitor's device. */
+function links(c) { const own = { role: c.fault === 'self' ? 'Signed by itself' : 'Your address', name: c.cn || c.name, by: c.by ? MID[c.by][0] : c.name, left: c.left, len: c.len || 90, names: [c.cn || c.name, ...(c.also || [])], key: 'ECDSA, 256 bit', sig: 'SHA-256 with ECDSA', leaf: true, bad: c.fault && c.fault !== 'gap' };
+  if (!c.by) return [own]; const [m, ml, r, rl] = MID[c.by];
+  return [{ role: 'Known to every browser', name: r, by: `${r} (itself)`, left: rl, len: 9130, key: 'RSA, 4096 bit', sig: 'SHA-256 with RSA' }, { role: 'In the middle, signs the one below', name: m, by: r, left: ml, len: 1825, key: 'ECDSA, 384 bit', sig: 'SHA-256 with RSA', gap: c.fault === 'gap', bad: c.fault === 'gap' }, own]; }
+const hex = (s, n) => { let h = 7; return Array.from({ length: n }, (_, i) => { h = (h * 33 + s.charCodeAt(i % s.length) + i * 17) >>> 0; return ((h >>> 5) & 255).toString(16).padStart(2, '0').toUpperCase(); }).join(':'); };
+const pem = (s) => { const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'; let h = 11; const l = () => Array.from({ length: 48 }, (_, i) => { h = (h * 31 + s.charCodeAt(i % s.length) + i) >>> 0; return A[(h >>> 7) & 63]; }).join(''); return `-----BEGIN CERTIFICATE-----\n${[l(), l(), l(), l()].join('\n')}\n-----END CERTIFICATE-----`; };
+const SAY = {
+  gap: (c) => ['One link is missing', `Your server does not send <b>${MID[c.by][0]}</b>, the certificate in the middle. Some browsers find it by themselves. Older phones, mail programs and payment services show a warning or refuse.`, 'Add the missing link'],
+  name: (c) => ['The certificate is for another name', `Visitors ask for ${c.name} and get a certificate for ${c.cn}. Every browser warns them. Tidedesk has to add your address.`, 'Copy a message to Tidedesk'],
+  ended: (c) => [`It ended ${many(-c.left)} ago`, `Since ${day(c.left)} every browser shows a warning in place of the page.`, 'Renew now'],
+  self: (c) => ['Nobody else vouches for it', 'It is signed by itself. That encrypts the connection, but browsers cannot tell who is at the other end, and warn.', 'Get a trusted one'],
+  ok: (c) => ['This certificate is fine', `All links are there, it fits the address, and it is good for ${many(c.left)} more.`, ''] };
+function draw(keep) {
+  const f = keep && document.activeElement?.dataset?.link, c = all[at], L = links(c), s = SAY[c.fault || 'ok'](c); if (link == null || !L[link]) link = L.length - 1;
+  $('t').textContent = c.name;
+  $('ans').innerHTML = `<div class="ans ${c.fault ? '' : 'is-ok'}">${ui.icon(c.fault ? 'x-circle' : 'check-circle')}<div><h2 id="say" tabindex="-1">${s[0]}</h2><p>${s[1]}</p><div class="acts">${s[2] ? `<button class="ui-btn ui-btn--primary" id="fix" ${busy === 'fix' ? 'aria-busy="true"' : ''}>${s[2]}</button>` : ''}<button class="ui-btn" id="again" ${busy === 'again' ? 'aria-busy="true"' : ''}>Check again</button></div></div></div>`;
+  $('chain').innerHTML = L.map((x, i) => `<li class="${x.bad ? 'is-bad' : ''} ${x.gap || L[i + 1]?.gap ? 'cut' : ''}"><button aria-pressed="${i === link}" data-link="${i}">${ui.icon(x.gap ? 'x-circle' : x.bad ? 'alert' : i === 0 && L.length > 1 ? 'shield' : x.leaf ? 'globe' : 'link')}<b>${x.name}</b><small>${x.gap ? 'Missing: your server does not send it' : x.bad ? { name: 'Not the address visitors ask for', ended: `Ended on ${day(x.left)}`, self: 'Signed by itself' }[c.fault] : x.role}</small></button></li>`).join('');
+  const x = L[link], from = x.left - x.len;
+  $('facts').innerHTML = `<h2 id="fh">${x.name}</h2><dl class="ui-dl ui-dl--rows"><div><dt>For</dt><dd>${x.leaf ? x.name : 'Signing other certificates'}</dd></div><div><dt>Signed by</dt><dd>${x.by}</dd></div><div><dt>Valid until</dt><dd><b>${day(x.left)}</b><br><span class="q">${x.left < 0 ? `Ended ${many(-x.left)} ago` : x.left > 700 ? `about ${Math.round(x.left / 365)} years left` : `${many(x.left)} left`}</span></dd></div><div><dt>Valid from</dt><dd>${day(from)}</dd></div>${x.names ? `<div><dt>Covers</dt><dd>${x.names.join('<br>')}</dd></div>` : ''}</dl>
+  <div class="ui-accordion"><details id="tech" ${tech ? 'open' : ''}><summary>Technical details</summary><dl class="ui-dl ui-dl--rows"><div><dt>Key</dt><dd>${x.key}</dd></div><div><dt>Signature</dt><dd>${x.sig}</dd></div><div><dt>Serial number</dt><dd class="ui-mono">${hex(x.name, 10)}</dd></div><div><dt>Fingerprint, SHA-256</dt><dd class="ui-mono">${hex(x.name + 'f', 32)}<br><button class="ui-btn ui-btn--sm" style="margin-top:8px" data-ui-copy="${hex(x.name + 'f', 32)}">Copy fingerprint</button></dd></div></dl></details><details><summary>Certificate as text (PEM)</summary><div class="ui-code"><div class="ui-code__head">${x.name}<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="#pem">Copy</button></div><pre id="pem" tabindex="0"><code>${pem(x.name)}</code></pre></div></details></div>`;
+  $('tech').ontoggle = (e) => { tech = e.target.open; };
+  if (f != null) document.querySelector(`[data-link="${f}"]`)?.focus();
+}
+let tech = false;
+const picks = () => { $('pick').innerHTML = Object.entries(all).map(([k, c]) => `<option value="${k}" ${k === at ? 'selected' : ''}>${c.name}</option>`).join(''); };
+$('pick').onchange = (e) => { clearTimeout(timer); busy = null; at = e.target.value; link = null; draw(); };
+$('chain').onclick = (e) => { const b = e.target.closest('[data-link]'); if (b) { link = +b.dataset.link; draw(true); } };
+$('ans').onclick = (e) => { const b = e.target.closest('button'), c = all[at]; if (!b || busy) return;
+  if (b.id === 'fix' && c.fault === 'name') { navigator.clipboard?.writeText(`Please add ${c.name} to your certificate. At the moment it only covers ${c.cn}.`).catch(() => {}); b.className = 'ui-btn ui-btn--done'; b.textContent = 'Message copied'; setTimeout(() => { if (all[at] === c && !busy) draw(); }, 2400); return; }
+  busy = b.id; b.setAttribute('aria-busy', 'true');
+  timer = setTimeout(() => { const was = busy; busy = null; if (was === 'fix') { const f = c.fault; if (f !== 'gap') { c.left = 90; c.len = 90; c.by = 'Certs'; } c.fault = ''; link = null; draw(); $('say').focus(); ui.toast(f === 'gap' ? 'The server now sends all links' : `Renewed. It is good until ${day(90)}`, { kind: 'good' }); } else { draw(); $('again').focus(); ui.toast(c.fault ? 'Checked just now. Nothing has changed' : 'Checked just now. Still fine'); } }, 1100); };
+document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); busy = null; all = START(); link = s === 'link-open' ? 1 : null; tech = s === 'technical'; at = { 'all-fine': 'main', technical: 'main', 'wrong-name': 'help', ended: 'old', 'self-signed': 'printer' }[s] || 'staging'; picks(); draw(); });
+</script>
+</body>
+</html>

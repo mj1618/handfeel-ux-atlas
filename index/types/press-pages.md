@@ -4,7 +4,7 @@
 Give a journalist facts, pictures and a person to call.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: press page, newsroom, online newsroom, media kit, press kit, press room, press releases, media centre, news article page, media enquiries, press office, brand assets, in the news, as seen in, press kit builder, press kit maker, press kit editor, media kit builder.
+9 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: press page, newsroom, online newsroom, media kit, press kit, press room, press releases, media centre, news article page, media enquiries, press office, brand assets, in the news, as seen in, press kit builder, press kit maker, press kit editor, media kit builder, embargo, embargoed until, press embargo, embargo notice, embargo mark, hold until, delayed access, thesis embargo.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you want customers, partners or staff to see what others write: **Press coverage list** (`press-coverage`). Other people’s words are believed more than your own.
 - If writers keep asking for the same figures: **Company fact sheet** (`press-fact-sheet`). Every figure has its date and is copied as a finished sentence.
 - If you look after the kit yourself, and it goes out of date: **Press kit builder** (`put-the-press-kit-together`). It lists missing captions and old figures, and publishes only what is finished. What readers see is the press kit page.
+- If some journalists get the news days before everybody else: **Embargo until a set day and hour** (`embargo-until-a-set-hour`). They promise first, see the hour in their own time, and the page opens for all by itself.
 
 ## Compare
 
@@ -29,6 +30,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Press coverage list | Quotes from others | Trust of customers and staff | With every story | None | Not the point | Medium: links die |
 | Press contacts by topic | Topics, then a person | Interviews and urgent questions | When people change | None | It is the page | Low, but must be right |
 | Company fact sheet | Four figures | Checking facts | Each quarter | One printed page | At the end | Medium: dates must be true |
+| Embargo until a set day and hour | The hour, and a promise | Early reading before a set hour | Once: it opens by itself | Text and picture, marked; figures later | Beside the text | Low: one hour to set |
 | Press kit builder | What is still to fix | Making and renewing the kit | A few times a year | None, it makes the kit | Shown to check it | Low: it tells you what |
 
 ## Options
@@ -68,7 +70,12 @@ Say what your story is about and get the right person, with phone and email. Bes
 One page of dated figures; press any fact to copy it as a finished sentence. Best for: Companies, schools and authorities whose figures are often quoted, and fact checkers. Avoid when: You have no figures you want to publish, or nobody will keep them true.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages/press-fact-sheet.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/press-pages/previews/press-fact-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/press-pages/previews/press-fact-sheet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/press-pages/press-fact-sheet.html)
 
-### 8. Press kit builder (`put-the-press-kit-together`)
+### 8. Embargo until a set day and hour (`embargo-until-a-set-hour`)
+
+Chosen journalists promise to wait, then read early. A bar counts to the hour, and it opens for all. Best for: News that takes days to report well: studies, products, results, reports. Avoid when: The news is small or already known. Publish the press release at once.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages/embargo-until-a-set-hour.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/press-pages/previews/embargo-until-a-set-hour.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/press-pages/previews/embargo-until-a-set-hour-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/press-pages/embargo-until-a-set-hour.html)
+
+### 9. Press kit builder (`put-the-press-kit-together`)
 
 Tick pictures, facts and quotes, fix what is missing or out of date, and publish them as one kit. Best for: The person who looks after press pages, among other work, a few times a year. Avoid when: The kit never changes, or a journalist is the reader: they need the finished page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages/put-the-press-kit-together.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/press-pages/previews/put-the-press-kit-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/press-pages/previews/put-the-press-kit-together-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/press-pages/put-the-press-kit-together.html)
@@ -85,9 +92,10 @@ Tick pictures, facts and quotes, fix what is missing or out of date, and publish
 - Correcting a release without saying so. Others have already printed the first version.
 - Putting customer support and press on the same number.
 - A kit where nobody sees that a figure is two years old, until it is in the paper.
+- An embargo in the time of the sender only. Readers in another country publish hours too early.
 
 ## Often used with it
 
-[About pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Partner, sponsor and referral pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md), [Council and government websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md), [Investor and annual report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages.md), [Band, video game and esports websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md), [Influencer and press outreach](https://mj1618.github.io/handfeel-ux-atlas/index/types/influencer-and-press-outreach.md)
+[About pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Research repositories and rights statements](https://mj1618.github.io/handfeel-ux-atlas/index/types/research-repositories.md), [Partner, sponsor and referral pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md), [Council and government websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md), [Investor and annual report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages.md), [Band, video game and esports websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md), [Influencer and press outreach](https://mj1618.github.io/handfeel-ux-atlas/index/types/influencer-and-press-outreach.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=press-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages.json

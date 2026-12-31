@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shake or tilt the phone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); overflow-x: hidden; }
+  main { margin-inline: auto; padding: 32px 24px; max-width: 1080px; display: grid; grid-template-columns: 300px 300px minmax(0, 1fr); gap: 24px 48px; align-items: start; }
+  .cell { min-width: 0; } .cell > h2 { margin: 0 0 20px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .cell:nth-of-type(-n+2) > h2 { text-align: center; }
+  .note { margin: 10px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .hold { position: relative; perspective: 900px; } .phone { position: relative; padding: 12px 10px; border-radius: 34px; background: var(--strong); cursor: grab; touch-action: none; } .phone:active { cursor: grabbing; }
+  .screen { position: relative; height: 430px; border-radius: 24px; overflow: hidden; background: var(--surface); cursor: default; }
+  .arcs { position: absolute; inset: 0 -26px; width: calc(100% + 52px); height: 100%; color: var(--text-muted); pointer-events: none; visibility: hidden; } .arcs path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; } .shook .arcs { visibility: visible; }
+  .shaking .phone { animation: sh .5s linear; } @keyframes sh { 0%, 100% { transform: none; } 15%, 55% { transform: translateX(-14px) rotate(-3deg); } 35%, 75% { transform: translateX(14px) rotate(3deg); } }
+  .top { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 4px 8px 4px 16px; border-bottom: 1px solid var(--line); }
+  .list { margin: 0; padding: 0; list-style: none; } .list li { display: flex; align-items: center; gap: 8px; min-height: 64px; padding: 6px 4px 6px 16px; border-bottom: 1px solid var(--line); } .list div { flex: 1; min-width: 0; } .list b, .list span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .list b { font-weight: var(--fw-strong); } .list span { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .list li.back { background: var(--wash-accent); transition: background 1.2s; }
+  .none { margin: 0; padding: 48px 16px; text-align: center; color: var(--text-muted); }
+  .shade { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; background: var(--scrim); } .shade[hidden] { display: none; } .ask { width: 100%; max-width: 300px; padding: 20px 16px 16px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); text-align: center; } .ask h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .ask p { margin: 4px 0 16px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .ask div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .do { display: grid; justify-items: center; gap: 8px; margin-top: 20px; } .do .ui-range { width: 100%; } .do label { width: 100%; }
+  .plan { position: absolute; inset: 0; overflow: hidden; background: var(--surface-2); touch-action: pan-y; cursor: grab; } .plan svg { position: absolute; top: 0; left: 0; height: 100%; width: auto; max-width: none; } .plan .room { fill: var(--surface); stroke: var(--text); stroke-width: 3; } .plan .desk { fill: var(--surface-2); stroke: var(--line-press); stroke-width: 2; } .plan text { fill: var(--text); font: 600 19px var(--font-ui); text-anchor: middle; }
+  .sides { position: absolute; inset: auto 10px 10px; display: flex; justify-content: space-between; } .sides .ui-btn { background: var(--surface-float); }
+  .set { display: grid; gap: 20px; } .set .ui-alert .ui-btn { margin-top: 8px; }
+  @media (prefers-reduced-motion: reduce) { .shaking .phone { animation: none; } .list li.back { transition: none; } }
+  @media (max-width: 1023px) { main { grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center; } .set { grid-column: 1 / -1; } .set:has(.ui-alert) { order: -1; } }
+  @media (max-width: 719px) { main { padding: 16px 16px 48px; grid-template-columns: minmax(0, 340px); gap: 32px; } .arcs { inset: 0 -10px; width: calc(100% + 20px); } .phone { max-width: 300px; margin: 0 auto; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+  <h1 class="ui-sr">Shake or tilt the phone</h1>
+  <section class="cell"><h2>Shake to undo</h2>
+    <div class="hold" id="hold"><svg class="arcs" viewBox="0 0 352 454" preserveAspectRatio="none" aria-hidden="true"><path d="M16 150q-10 77 0 154M4 175q-7 52 0 104M336 150q10 77 0 154M348 175q7 52 0 104"/></svg>
+      <div class="phone" id="phone"><div class="screen"><div id="app"><div class="top"><b>Inbox</b><button class="ui-btn ui-btn--ghost" id="undo" type="button"><i data-ui-icon="undo"></i>Undo</button></div><ul class="list" id="list"></ul></div>
+        <div class="shade" id="shade" hidden><div class="ask" role="alertdialog" aria-modal="true" aria-labelledby="q" aria-describedby="qq"><h3 id="q">Undo archive?</h3><p id="qq"></p><div><button class="ui-btn" id="no" type="button">Cancel</button><button class="ui-btn ui-btn--primary" id="yes" type="button">Undo</button></div></div></div></div></div></div>
+    <div class="do"><button class="ui-btn" id="shake" type="button">Shake the phone</button><p class="note" id="said" role="status" style="margin:0;text-align:center"></p></div>
+  </section>
+  <section class="cell"><h2>Tilt to look round</h2>
+    <div class="hold"><div class="phone" id="phone2" style="cursor:default"><div class="screen"><div class="plan" id="plan"></div><div class="sides"><button class="ui-btn ui-btn--icon" id="left" type="button" aria-label="Look left"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" id="right" type="button" aria-label="Look right"><i data-ui-icon="chevron-right"></i></button></div></div></div></div>
+    <div class="do"><label class="ui-label" for="tilt">Tilt the phone</label><input class="ui-range" type="range" id="tilt" min="-30" max="30" step="1" value="0"></div>
+  </section>
+  <section class="cell set"><fieldset class="ui-choices"><legend>Moving the phone</legend>
+      <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="s1" checked><span class="ui-choice__text"><span>Shake to undo</span><span class="ui-small ui-muted">Asks before it undoes</span></span></label>
+      <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="s2" checked><span class="ui-choice__text"><span>Tilt to look round</span><span class="ui-small ui-muted">The two arrows do the same</span></span></label></fieldset>
+    <div id="perm"></div></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (id) => document.getElementById(id), list = $('list'), hold = $('hold'), shade = $('shade'), tilt = $('tilt'), plan = $('plan');
+const MAIL = [['Priya Raghunathan', 'Could you send invoice INV-2046 to our accounts team as well?'], ['Malik Osei', 'We can take the delivery on Friday from 7 am.'], ['Hannah Lindqvist-Abernathy', 'Thanks, the second quote works for us.'], ['Duc Tran', 'One box of order 4182 arrived open.'], ['Rosa Delgado', 'I booked the long table for twelve on Thursday.'], ['Ines Carvalho', 'The new price list is in the shared folder.']].map(([who, text], i) => ({ i, who, text }));
+let gone = [], said = 0; // archived messages, last one at the end
+const say = (t) => { $('said').textContent = t; clearTimeout(said); if (t) said = setTimeout(() => { $('said').textContent = ''; }, 4000); };
+function draw(back) { const here = MAIL.filter((m) => !gone.includes(m)); list.innerHTML = here.map((m) => `<li data-i="${m.i}"${m === back ? ' class="back"' : ''}><div><b>${m.who}</b><span>${m.text}</span></div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Archive ${m.who}"><i data-ui-icon="archive"></i></button></li>`).join('') || '<li class="none" style="justify-content:center">Inbox is empty</li>'; $('undo').disabled = !gone.length; if (back) requestAnimationFrame(() => requestAnimationFrame(() => list.querySelector('.back')?.classList.remove('back'))); }
+list.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const li = b.closest('li'), at = [...list.children].indexOf(li); gone.push(MAIL[li.dataset.i]); draw(); (list.children[Math.min(at, list.children.length - 1)]?.querySelector('button') || $('undo')).focus({ preventScroll: true }); ui.settle(list); };
+const bring = () => { const m = gone.pop(); if (!m) return; draw(m); ui.say(`${m.who} is back in the inbox`); };
+$('undo').onclick = () => { bring(); if ($('undo').disabled) list.querySelector('button').focus({ preventScroll: true }); };
+/* ---- a shake never undoes by itself: it asks ---- */
+let from = null;
+function shaken() {
+  if (!shade.hidden) return; hold.classList.add('shook'); setTimeout(() => { if (shade.hidden) hold.classList.remove('shook'); }, 700);
+  if (!$('s1').checked) return say('Shake to undo is off. Nothing happens.'); if (!gone.length) return say('Nothing to undo, so nothing happens.');
+  say(''); if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(15); from = document.activeElement; $('qq').textContent = `The message from ${gone.at(-1).who} goes back to the inbox.`; shade.hidden = false; $('app').inert = true; $('yes').focus({ preventScroll: true }); ui.settle(shade);
+}
+const close = (undo) => { shade.hidden = true; $('app').inert = false; hold.classList.remove('shook'); if (undo) bring(); (from && from !== document.body && !from.disabled ? from : $('shake')).focus({ preventScroll: true }); };
+$('yes').onclick = () => close(true); $('no').onclick = () => close(false);
+shade.onkeydown = (e) => { if (e.key === 'Escape') close(false); if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === $('yes') ? $('no') : $('yes')).focus(); } };
+$('shake').onclick = () => { hold.classList.remove('shaking'); void hold.offsetWidth; hold.classList.add('shaking'); setTimeout(() => { hold.classList.remove('shaking'); shaken(); }, hf.reducedMotion ? 0 : 500); };
+/* the same test for the mouse and for the sensor: three turns to and fro within a second, then a pause of a second */
+const meter = () => { let last = 0, turns = [], rest = 0; return (side, t) => { if (!side || side === last || t < rest) return false; last = side; turns = turns.filter((k) => t - k < 1000); turns.push(t); if (turns.length < 4) return false; turns = []; rest = t + 1000; return true; }; };
+/* with a mouse: take the phone by its edge and shake it */
+let g = null; const phone = $('phone'); phone.addEventListener('pointerdown', (e) => { if (e.target !== phone || e.button) return; phone.setPointerCapture(e.pointerId); g = { x: e.clientX, y: e.clientY, was: e.clientX, m: meter() }; });
+phone.addEventListener('pointermove', (e) => { if (!g) return; const lim = (v) => Math.max(-60, Math.min(60, v)); phone.style.transform = `translate(${lim(e.clientX - g.x)}px, ${lim(e.clientY - g.y) / 2}px) rotate(${lim(e.clientX - g.x) / 14}deg)`; const d = e.clientX - g.was; if (Math.abs(d) > 24) { g.was = e.clientX; if (g.m(Math.sign(d), e.timeStamp)) { drop(); shaken(); } } });
+const drop = () => { g = null; phone.style.transform = ''; }; phone.addEventListener('pointerup', drop); phone.addEventListener('pointercancel', drop);
+/* ---- tilting moves a wide plan. How the phone was held at the start counts as straight, and 3 degrees either way do nothing ---- */
+const rooms = [['Reception', 10, 10, 250, 190], ['Sales', 10, 210, 250, 220], ['Meeting room 1', 270, 10, 220, 150], ['Kitchen', 500, 10, 200, 150], ['Accounts', 270, 240, 210, 190], ['Support', 490, 240, 210, 190], ['Meeting room 2', 710, 10, 230, 190], ['Warehouse', 710, 210, 480, 220], ['Loading dock', 950, 10, 240, 190]];
+plan.innerHTML = `<svg viewBox="0 0 1200 440" role="img" aria-label="Plan of level 2, from Reception on the left to the Loading dock on the right">${rooms.map(([n, x, y, w, h]) => `<rect class="room" x="${x}" y="${y}" width="${w}" height="${h}"/>${n === 'Kitchen' || /Meet/.test(n) ? `<rect class="desk" x="${x + w / 2 - 50}" y="${y + h - 66}" width="100" height="40" rx="8"/>` : [0, 1, 2].map((i) => `<rect class="desk" x="${x + 24 + i * (w - 48) / 3}" y="${y + h - 74}" width="${(w - 48) / 3 - 12}" height="44" rx="4"/>`).join('')}<text x="${x + w / 2}" y="${y + 54}">${n}</text>`).join('')}</svg>`;
+let pos = .32, base = .32, want = .32, raf = 0; const svg = plan.firstChild, wide = () => Math.max(0, svg.getBoundingClientRect().width - plan.clientWidth), clamp = (v) => Math.max(0, Math.min(1, v));
+const paint = () => { svg.style.left = `${-pos * wide()}px`; $('left').disabled = want <= 0; $('right').disabled = want >= 1; };
+function go(v, now) { want = clamp(v); cancelAnimationFrame(raf); if (now || hf.reducedMotion) { pos = want; return paint(); } (function f() { pos += (want - pos) * .18; if (Math.abs(want - pos) < .002) pos = want; paint(); if (pos !== want) raf = requestAnimationFrame(f); })(); }
+const lean = (a) => { if (!$('s2').checked) return; const d = Math.sign(a) * Math.max(0, Math.abs(a) - 3); go(d < 0 ? base + d / 22 * base : base + d / 22 * (1 - base)); };
+tilt.oninput = () => { const a = +tilt.value; $('phone2').style.transform = `rotateY(${a}deg)`; tilt.setAttribute('aria-valuetext', a ? `${Math.abs(a)} degrees to the ${a < 0 ? 'left' : 'right'}` : 'Straight'); lean(a); };
+const step = (d) => { go(want + d); base = want; if (+tilt.value) { tilt.value = 0; $('phone2').style.transform = ''; ui.enhance?.(tilt.parentElement); } }; $('left').onclick = () => step(-.25); $('right').onclick = () => step(.25);
+let p = null; plan.addEventListener('pointerdown', (e) => { if (e.button) return; plan.setPointerCapture(e.pointerId); p = { x: e.clientX, at: pos }; }); plan.addEventListener('pointermove', (e) => { if (p) go(p.at - (e.clientX - p.x) / wide(), true); }); for (const t of ['pointerup', 'pointercancel']) plan.addEventListener(t, () => { if (p) base = want; p = null; });
+addEventListener('resize', paint);
+/* ---- a real phone: some ask first, and only after a press ---- */
+const needs = typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function', m = meter(); let zero = null;
+const listen = () => { addEventListener('devicemotion', (e) => { const a = e.acceleration?.x; if (a && Math.abs(a) > 12 && m(Math.sign(a), e.timeStamp)) shaken(); }); addEventListener('deviceorientation', (e) => { if (e.gamma === null) return; zero ??= e.gamma; lean(Math.max(-30, Math.min(30, e.gamma - zero))); }); };
+const BLOCKED = '<div class="ui-alert"><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">Your phone blocks movement for this site</p><p>Undo and the two arrows do the same. You can allow it in the settings of the browser.</p></div></div>';
+function ask() { $('perm').innerHTML = '<div class="ui-alert"><i data-ui-icon="mobile"></i><div class="ui-alert__body"><p class="ui-alert__title">Let this site feel movement?</p><p>Your phone asks once. It is used for undo and for looking round, and never stored.</p><button class="ui-btn" type="button" id="allow">Turn on</button></div></div>'; $('allow').onclick = async () => { let r = 'granted'; try { if (needs) r = await DeviceMotionEvent.requestPermission(); } catch { r = 'denied'; } if (r === 'granted') { if (needs) listen(); $('perm').innerHTML = ''; ui.toast('Shake and tilt are on'); $('s1').focus({ preventScroll: true }); } else $('perm').innerHTML = BLOCKED; }; }
+if (needs && matchMedia('(pointer: coarse)').matches) ask(); else if (typeof DeviceMotionEvent !== 'undefined') listen();
+const s = ui.state; gone = s === 'nothing-to-undo' ? [] : [MAIL[0]]; draw(); paint(); addEventListener('load', paint);
+if (s === 'question' || (s === 'default' && hf.preview)) shaken(); if (s === 'nothing-to-undo') shaken();
+if (s === 'tilted') { tilt.value = 22; tilt.oninput(); } if (s === 'permission') ask(); if (s === 'blocked') $('perm').innerHTML = BLOCKED;
+if (s === 'turned-off') { $('s1').checked = $('s2').checked = false; }
+</script>
+</body>
+</html>

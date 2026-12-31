@@ -3,7 +3,7 @@
 
 Type how much of each line is done so far. What was claimed before and retention come off by themselves.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/progress-claims.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/progress-claims.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Monthly claims under a contract with a price for each line of work.
@@ -82,4 +82,5 @@ Each line is a card: name and this claim on top, the field below with “60% bef
 - [Stage payments](https://mj1618.github.io/handfeel-ux-atlas/index/types/progress-claims/claim-by-stage.md): The price is split into stages. Prove that a stage is finished, and claim its fixed sum.
 - [Client checks the claim line by line](https://mj1618.github.io/handfeel-ux-atlas/index/types/progress-claims/client-checks-claim.md): Agree to each line, or pay less for it with a reason. The rest is not held up.
 - [Job cost report](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/job-cost-report.md) in Job costing and estimates: Per trade: budget, spent, committed, still to buy and forecast, and how far over or under.
+- Alternative to [Retention held and when it is due](https://mj1618.github.io/handfeel-ux-atlas/index/types/progress-claims/money-held-back-and-when-due.md): Each job with its two halves of retention: due at handover, due after the fault period, or blocked.
 - Alternative to [Extra work tickets to claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/progress-claims/extra-work-tickets-to-claim.md): Signed tickets that are not billed yet stand on top, ready to add to the next claim.

@@ -3,7 +3,7 @@
 
 Three amounts side by side, each with its fee, share of sales and time to pay back.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/business-funding.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/business-funding.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, payment and booking tools that know the business’s sales and can make a ready offer

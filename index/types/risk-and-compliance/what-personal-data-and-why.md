@@ -3,7 +3,7 @@
 
 A row for each purpose: whose data, where kept, who gets it, until when. What is missing is red.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every company that keeps data about customers or staff and must be able to show a record of it.
@@ -84,3 +84,4 @@ Each purpose is a card with whose data, what and how long; where it is kept and 
 - [Data request desk](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/data-request-desk.md) in Privacy settings and data requests: Staff side: requests sorted by legal date, each with identity check, search and reply.
 - [Register of laws and duties](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/laws-that-apply.md): Every law that applies to you: why it does, who looks after it, the proof, and what changes next.
 - [Register of AI in use](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/ai-use-register.md): Each AI with its purpose, whom it affects, risk, last test and owner, and a plain page for the public.
+- Alternative to [Privacy impact assessment](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/before-data-is-used-in-a-new-way.md): Five yes or no questions decide if a full check is needed. Answers raise risks, each needs a measure.

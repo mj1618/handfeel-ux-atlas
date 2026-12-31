@@ -3,7 +3,7 @@
 
 Say how often you will come. A line shows from which visit the pass is cheaper.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Zoos, pools, museums, fairs and gyms with single tickets, visit cards and season passes.

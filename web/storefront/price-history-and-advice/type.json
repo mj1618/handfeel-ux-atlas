@@ -3,7 +3,7 @@
   "name": "Price history and price advice",
   "section": "storefront",
   "job": "Find out whether a price is fair, before you buy something or put it up for sale.",
-  "summary": "Price chart, low to high scale, scan and compare shops, buy or wait, and four ways to help sellers set a price.",
+  "summary": "Price chart, low to high scale, compare shops, buy or wait, price match, and four ways to help sellers set a price.",
   "usefulness": 30,
   "aka": [
     "price tracker",
@@ -31,7 +31,15 @@
     "compare shops",
     "price comparison",
     "EAN",
-    "UPC"
+    "UPC",
+    "price match",
+    "price match request",
+    "price match guarantee",
+    "price guarantee claim",
+    "price promise",
+    "price beat",
+    "lowest price guarantee",
+    "found it cheaper"
   ],
   "tags": [
     "price",
@@ -43,7 +51,8 @@
     "comparison",
     "barcode",
     "camera",
-    "shops"
+    "shops",
+    "price match"
   ],
   "decide": [
     {
@@ -90,6 +99,11 @@
       "if": "People stand in a shop with the thing in their hand",
       "use": "scan-and-compare-shops",
       "because": "They hold the camera over the barcode, and the shops come in order of the total."
+    },
+    {
+      "if": "Your shop matches prices, and somebody has found a lower one",
+      "use": "ask-the-shop-to-match",
+      "because": "They get a yes or a no at once, and stay."
     }
   ],
   "compare": {
@@ -173,6 +187,14 @@
         "Yes, every shop’s total",
         "Prices of many shops",
         "Made for it"
+      ],
+      "ask-the-shop-to-match": [
+        "Buyers",
+        "Do I get that price here?",
+        "One look",
+        "Yes, rule by rule",
+        "Link, readable page",
+        "Very good"
       ]
     }
   },
@@ -194,7 +216,8 @@
     "Percentages to one decimal for a guess. Say \"about 3 times in 10\".",
     "Urging: \"only today\", red clocks. Advice that pushes is not believed the second time.",
     "Leaving out delivery or fees, so that the lowest price is not the lowest sum.",
-    "Stopping a seller from asking more than the range. Tell them, and let them."
+    "Stopping a seller from asking more than the range. Tell them, and let them.",
+    "A price match form that answers in three days. By then it is bought elsewhere."
   ],
   "usedIn": [
     "product-pages",
@@ -210,7 +233,9 @@
     "number-fields",
     "trade-in-and-rental",
     "camera-capture",
-    "store-finders"
+    "store-finders",
+    "seller-offers",
+    "returns-refunds"
   ],
   "sources": [
     {
@@ -299,6 +324,22 @@
       "url": "https://apps.apple.com/us/app/shopsavvy-shopping-assistant/id338828953",
       "publisher": "Apple App Store",
       "howUsed": "Scan a barcode and see prices online and nearby, lowest first, with no paid places. Basis for scan-and-compare-shops.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "SaveTheSale",
+      "url": "https://apps.shopify.com/savethesale",
+      "publisher": "SaveTheSale on the Shopify App Store",
+      "howUsed": "The shopper gives link and price, the page is checked live, and the rules of the shop decide.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "What is price matching?",
+      "url": "https://www.shopify.com/blog/what-is-price-matching",
+      "publisher": "Shopify",
+      "howUsed": "The usual conditions: identical product, in stock, and written proof of the price.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1244,6 +1285,121 @@
         "no-camera"
       ],
       "height": 760,
+      "width": "container",
+      "apps": [
+        "commerce"
+      ]
+    },
+    {
+      "id": "ask-the-shop-to-match",
+      "name": "Price match request",
+      "usefulness": 30,
+      "idea": "Paste the link of a lower price, see each rule checked, and get the new price or a clear no.",
+      "bestFor": "Shops that promise to match prices, before and after buying",
+      "avoidWhen": "You do not match prices, or every price is agreed one by one: use seller-offers",
+      "tradeoffs": {
+        "gains": [
+          "An answer in seconds, while the wish to buy is there",
+          "The rules explain themselves",
+          "A no has a reason and a way on"
+        ],
+        "costs": [
+          "Costs margin",
+          "Pages of other shops have to be readable",
+          "Somebody must look at photos"
+        ]
+      },
+      "seenIn": [
+        "SaveTheSale",
+        "Price match forms of electronics and homeware shops"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The product with your price",
+          "Field Link to the lower price, and Check the price; below it I saw it in a shop, which opens a field for a photo",
+          "Before a check: the four rules",
+          "After it: the new price in large type, what it saves, how long it holds, Add to basket for that price",
+          "Under it the four rules with what was found there: same thing, new and sold by the shop, in stock, lower with delivery"
+        ],
+        "flow": [
+          "Paste the link; the check starts by itself",
+          "Watch the rules being ticked one after the other",
+          "Yes: add it to the basket at the new price",
+          "No: read which rule failed, try another link",
+          "Page cannot be read, or a photo: a person answers by a set hour"
+        ],
+        "behaviour": [
+          "Compared is what people pay in all, with delivery on both sides",
+          "The check stops at the first rule that is not met. The later ones say “Not looked at”",
+          "Exact match only: model, colour, pack",
+          "The new price holds until the same time tomorrow and only for this customer",
+          "A page that cannot be opened is not a no: type the price and a person looks",
+          "While a person looks, the thing is put aside",
+          "After buying the same form pays back the difference, for 14 days",
+          "The shop’s own address and text that is no address are caught at the field"
+        ],
+        "states": [
+          "default: matched, new price",
+          "start: the rules before a link is given",
+          "checking: two rules done, the third running",
+          "not-matched: used, from a private seller",
+          "already-lower: dearer there once delivery is added",
+          "photo: the field for a label or leaflet",
+          "page-not-readable: type the price",
+          "a-person-looks: answer by 5 pm",
+          "after-buying: money back"
+        ],
+        "keyboard": [
+          "Enter in the field: checks",
+          "Tab: link, Check, I saw it in a shop, then the answer"
+        ],
+        "phone": "Button under the field, full width. A photo comes straight from the camera.",
+        "a11y": [
+          "The answer is read out when it is there",
+          "Each rule says “met” or “not met” in words",
+          "An error stands at the field and gives an example"
+        ],
+        "copy": [
+          "“No, we cannot match this one”, then the reason in one sentence",
+          "“You already have the lower price”",
+          "“$23 less, the same as at Soundpost”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "camera-capture",
+          "how": "In the shop: hold the camera over the label of the other one"
+        },
+        {
+          "formFactor": "counter",
+          "ref": "",
+          "how": "The person at the till opens the same check with the customer’s link"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "Paste the link into the chat; the answer has the same four rules"
+        }
+      ],
+      "alternatives": [
+        "price-history-and-advice/scan-and-compare-shops",
+        "seller-offers",
+        "returns-refunds"
+      ],
+      "states": [
+        "default",
+        "start",
+        "checking",
+        "not-matched",
+        "already-lower",
+        "photo",
+        "page-not-readable",
+        "a-person-looks",
+        "after-buying"
+      ],
+      "height": 820,
       "width": "container",
       "apps": [
         "commerce"

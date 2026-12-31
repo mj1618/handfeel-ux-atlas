@@ -3,7 +3,7 @@
 
 Each use of your data has a Yes and a No, with what is stored and for how long.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. 
 
 - Best for: Any site or product with statistics, adverts, suggestions or marketing emails. It is where the footer link and the cookie banner lead.

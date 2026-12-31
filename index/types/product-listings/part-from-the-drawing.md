@@ -3,7 +3,7 @@
 
 Enter the plate, press the part in a drawing of your car, and see each maker whose part fits.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Spares for cars, bikes, mowers and machines, when people can see the part but do not know its name.

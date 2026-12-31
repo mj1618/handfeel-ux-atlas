@@ -3,7 +3,7 @@
 
 What couples and parents usually ask for, how many, and what you have not decided yet.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who make a wedding or baby list for the first time.

@@ -4,7 +4,7 @@
 Choose what you hear: how songs and films play, which voice reads to you, and which sound means what.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: playback settings, audio settings, video quality, autoplay setting, crossfade, data saver, voice picker, text to speech settings, speech rate, voice library, narrator voice, ringtone picker, notification sound, vibration pattern, custom vibration, sound settings, volume mixer, volume per app, app volume, volume per person, user volume, output chooser, speaker test, test tone, mute one app, voice cloning, voice clone, personal voice, create your voice, custom voice, record samples, synthetic voice, AI voice of yourself, voice training.
+14 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: playback settings, audio settings, video quality, autoplay setting, crossfade, data saver, voice picker, text to speech settings, speech rate, voice library, narrator voice, ringtone picker, notification sound, vibration pattern, custom vibration, sound settings, volume mixer, volume per app, app volume, volume per person, user volume, output chooser, speaker test, test tone, mute one app, voice cloning, voice clone, personal voice, create your voice, custom voice, record samples, synthetic voice, AI voice of yourself, voice training, night mode, night sound, night mode audio, speech enhancement, dialogue boost, clear voice, dynamic range compression, quiet explosions, hearing aid app, hearing aid control, hearing device controls, left right volume, balance, noise filter, sound toggle, mute button for a website, background music switch, enter with sound, autoplay music, pronunciation dictionary, pronunciation editor, custom lexicon, phonetic spelling, say a name.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If phones are on silent, or people cannot hear: **Record your own vibration** (`record-a-vibration`). A rhythm you tapped yourself is recognised in the pocket.
 - If several things make sound at once: music, a voice, alerts, people in a call: **Volume for each source** (`volume-for-each-source`). Each gets its own slider, so the music can go down without losing the alert.
 - If somebody wants texts read in their own voice, or in the voice of a person who agrees: **Make a voice from your own** (`make-a-voice-from-your-own`). They read a few lines, hear the result, and decide who may use it.
+- If people cannot follow the voices in a film, or watch while others sleep: **Clear speech and softer loud scenes** (`clear-speech-and-softer-bangs`). Voices go up and bangs come down inside one film. The volume key can only do both at once.
+- If a website has music or sounds of its own: **Sound switch for a website** (`site-sound-on-or-off`). It stays silent until somebody says yes, and the switch is always in the same corner.
+- If the voice gets a name or a brand wrong: **Teach the voice how to say a name** (`how-to-say-a-name`). One word is put right for every text. Another voice would only get other names wrong.
+- If people wear a device in each ear, such as hearing aids: **Left and right ear, together or apart** (`left-and-right-ear`). Each side has its level, and a link moves both without losing the difference.
 
 ## Compare
 
@@ -30,10 +34,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Voice list with samples to play | Who reads to you | Play button in each row | Ten to hundreds | One to hear | Good | Medium |
 | A sound for each event | A sound for each event | Play button in each row | Three to ten events | Two | Good, two buttons a row | Medium |
 | Speaking speed with a test sentence | How fast and how high | A sentence, or your own | Two sliders | One move | Good | Medium |
+| Sound switch for a website | Sound or silence on a website | Press it | On or off | One | Good, always in view | Low |
 | Voice cards by mood | How the assistant sounds | Press a card | Up to nine | One | Good, two columns | Low |
+| Clear speech and softer loud scenes | Voices against bangs in a film | One scene, as filmed or changed | Two, in three or four steps | One, on the player | Good | High: needs a voice track |
 | Playback settings for one show | How one show plays | In the next episode | Four per show | Two | Good, list then show | Medium |
+| Teach the voice how to say a name | How one word is said | Before and after, in a sentence | One entry per word | Type, hear, save | Good | Medium |
 | Make a voice from your own | A voice made from yours | It says a sentence you type | One, your own | About 3 minutes | Good, held like a call | High, needs a voice model |
 | Record your own vibration | Your own rhythm | Feel it again | One you make | Tap, then save | Best here | Medium, in an app |
+| Left and right ear, together or apart | How loud each ear is | Test sound, left and right | Two levels, four places | One move | Best here | High: talks to the device |
 
 ## Options
 
@@ -67,25 +75,45 @@ One row for each event with its sound and its buzz. Two alike are pointed out. B
 Move the slider while a sentence is read. The word being said is marked. Best for: Read aloud, screen readers, assistants, navigation and language learning. Avoid when: People listen to recorded talk. Then set the speed in the player.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/speaking-speed.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/previews/speaking-speed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/previews/speaking-speed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/speaking-speed.html)
 
-### 7. Voice cards by mood (`voice-cards-by-mood`)
+### 7. Sound switch for a website (`site-sound-on-or-off`)
+
+Moving bars in the corner turn a site’s sound on or off, or it asks once at the entry. Best for: Sites with music or the sound of a place: hotels, museums, games, films, stories told by scrolling. Avoid when: Shops, forms and tools. Leave the sound out.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/site-sound-on-or-off.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/previews/site-sound-on-or-off.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/previews/site-sound-on-or-off-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/site-sound-on-or-off.html)
+
+### 8. Voice cards by mood (`voice-cards-by-mood`)
 
 Six cards such as Calm, Warm and Brisk. Press one and it speaks. Best for: Assistants, companions, guided exercises and phone greetings. Avoid when: People look for a language, an accent or a certain voice.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/voice-cards-by-mood.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/previews/voice-cards-by-mood.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/previews/voice-cards-by-mood-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/voice-cards-by-mood.html)
 
-### 8. Playback settings for one show (`settings-for-one-show`)
+### 9. Clear speech and softer loud scenes (`clear-speech-and-softer-bangs`)
+
+Two buttons on the player lift the voices and soften bangs, or come on by themselves at night. Best for: Films and series, on a TV, a soundbar, a tablet or in a player of your own. Avoid when: Music, and talks with one voice. There is nothing to set apart.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/clear-speech-and-softer-bangs.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/previews/clear-speech-and-softer-bangs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/previews/clear-speech-and-softer-bangs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/clear-speech-and-softer-bangs.html)
+
+### 10. Playback settings for one show (`settings-for-one-show`)
 
 Speed, skipped intro and silence for this show only. The way back is beside each. Best for: Podcasts, series, courses and audiobooks that people follow for months. Avoid when: People play something new every time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/settings-for-one-show.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/previews/settings-for-one-show.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/previews/settings-for-one-show-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/settings-for-one-show.html)
 
-### 9. Make a voice from your own (`make-a-voice-from-your-own`)
+### 11. Teach the voice how to say a name (`how-to-say-a-name`)
+
+Type a name as it sounds, or say it yourself; the voice then says it so in every text. Best for: Products that read out names, places and brands: phone menus, reminders, audio articles, assistants. Avoid when: A voice that reads only your own fixed texts. Put the word right in the text itself.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/how-to-say-a-name.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/previews/how-to-say-a-name.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/previews/how-to-say-a-name-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/how-to-say-a-name.html)
+
+### 12. Make a voice from your own (`make-a-voice-from-your-own`)
 
 Agree first, read eight lines aloud or upload a recording, listen, then say who may use the voice. Best for: Reading aloud, phone messages and videos in the voice of one person who wants that, and people who may lose their voice. Avoid when: A ready voice would do, or the person whose voice it is cannot say yes themselves.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/make-a-voice-from-your-own.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/previews/make-a-voice-from-your-own.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/previews/make-a-voice-from-your-own-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/make-a-voice-from-your-own.html)
 
-### 10. Record your own vibration (`record-a-vibration`)
+### 13. Record your own vibration (`record-a-vibration`)
 
 Tap a rhythm on a large field, feel it again, and save it under a name. Best for: Phone and watch apps for people on silent, in noise, or who do not hear. Avoid when: Your product runs on computers, or in a browser that cannot vibrate.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/record-a-vibration.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/previews/record-a-vibration.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/previews/record-a-vibration-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/record-a-vibration.html)
+
+### 14. Left and right ear, together or apart (`left-and-right-ear`)
+
+A tall slider for each ear, a link that moves both, and a place that sets the noise filter. Best for: Apps for hearing aids, earbuds with hearing help, and headsets worn all day. Avoid when: Ordinary headphones. One volume and a small balance setting are enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/left-and-right-ear.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/previews/left-and-right-ear.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/previews/left-and-right-ear-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/sound-and-voice-settings/left-and-right-ear.html)
 
 ## Pitfalls
 
@@ -100,9 +128,14 @@ Tap a rhythm on a large field, feel it again, and save it under a name. Best for
 - Only a sound for something urgent. Give it a buzz and words as well.
 - Ten sounds that differ by a shade. People tell four or five apart.
 - One volume for everything. People turn down the music and miss the alarm.
+- Lifting the voices by lifting everything. Then the next bang is louder too.
+- A site that starts to play by itself. Browsers stop it, and people close the page.
+- A sound switch that is only a drawing. Write Sound on or Sound off beside it.
+- Linked ears that jump to the same level and lose the setting of a hearing specialist.
+- Asking for phonetic signs from people who only want their name said right.
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Reading comfort and accessibility reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md), [AI assistant setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md), [Speaking instead of typing](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields.md), [Joining a call](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md), [Voice rooms](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Press, hover and vibration feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-feedback.md), [Sound editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing.md), [Call forwarding and unknown callers](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-forwarding-and-blocking.md), [Pen and drawing tablet settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tablet-settings.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Reading comfort and accessibility reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md), [AI assistant setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md), [Speaking instead of typing](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields.md), [Joining a call](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md), [Voice rooms](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Video titles and caption styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions.md), [Videos inside a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages.md), [Press, hover and vibration feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-feedback.md), [Sound editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing.md), [Augmented reality views](https://mj1618.github.io/handfeel-ux-atlas/index/types/augmented-reality.md), [Call forwarding and unknown callers](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-forwarding-and-blocking.md), [Pen and drawing tablet settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tablet-settings.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=sound-and-voice-settings. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings.json

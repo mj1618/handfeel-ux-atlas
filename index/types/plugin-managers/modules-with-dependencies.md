@@ -3,7 +3,7 @@
 
 Press a switch and see which other modules must go on or off with it, before it happens.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: ERP, accounting and shop systems with ten or more modules that build on each other.
@@ -78,3 +78,4 @@ Same list. The mark “Goes off too” moves under the name, and the buttons are
 - [Feature cards with switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers/feature-switch-cards.md): One card per part of the product with a switch. The menu at the side changes as you press.
 - [Fields that depend on other fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields.md): Fill or limit one field from the answer in another, so nobody types or picks it twice.
 - [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete, cancel or close something without losing the wrong thing.
+- Alternative to [Install a shared set-up part by part](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers/check-a-bundle-part-by-part.md): See all parts of a bundle, allow the risky ones one by one, and fill in missing keys first.

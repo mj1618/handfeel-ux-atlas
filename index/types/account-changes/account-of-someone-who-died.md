@@ -3,7 +3,7 @@
 
 A relative reports the death once, adds papers, says what should happen, and follows it with one named person.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, wallets, insurers, mail, photos and social products: accounts that hold money or memories.
@@ -90,3 +90,4 @@ One column. The named person stands under the form with a number to press. Files
 - [Tell everyone about a change](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes/tell-everyone-about-a-change.md): Type your new address once, tick who should know, and see what each place did with it.
 - [Delete account flow](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/leaving.md) in Profile and account security: See what is deleted and what stays, confirm, then have 30 days to come back.
 - [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md): See who somebody is, decide whether to trust them, and follow or contact them.
+- Alternative to [Legacy contact: who gets my account](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes/who-gets-my-account.md): Name a person, tick what they may see, and choose: after your death, or after months without use.

@@ -3,7 +3,7 @@
 
 A picture shows where the numbers stand on the old part, and those numbers find what fits.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tyres, filters, belts, batteries and other spares whose size is printed on the old part.
@@ -79,3 +79,4 @@ The drawing first, then the lists in two columns, then the results as rows.
 - [Product list with specs](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/rows-with-facts.md): One product per row, the same facts in columns. Tick a few to compare them.
 - [Product finder quiz](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/help-me-choose.md): Three questions in plain words, then three products, each with its reasons.
 - Alternative to [Car parts from a drawing of your car](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/part-from-the-drawing.md): Enter the plate, press the part in a drawing of your car, and see each maker whose part fits.
+- Alternative to [Parametric search](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/narrow-by-measured-values.md): Lists of values stand side by side; pick several in each, and the others shrink to what is left.

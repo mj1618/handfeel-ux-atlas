@@ -77,4 +77,4 @@ Folios below each other, guest first; the bar stays at the bottom; dialogs are s
 ## Also consider
 
 - [Split by kind of cost](https://mj1618.github.io/handfeel-ux-atlas/index/types/split-billing/split-by-kind-of-cost.md): One row per kind of cost with a choice of who pays: one, the other, or half each.
-- [Till and table service](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md): Refund at the counter, take in online orders, serve tables, and take the next person in line.
+- [Till and table service](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md): Refund at the counter, take in online orders, serve tables and share them out, and take the next person in line.

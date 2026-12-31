@@ -3,7 +3,7 @@
 
 Pick the browser you used before, tick what to bring, and start with everything in place.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: First start of a browser, mail app, password manager or notes app that replaces another
@@ -80,3 +80,4 @@ Cards below each other. A phone cannot read another browser: there it offers a f
 
 - [Import from another app](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/import-from-another-app.md) in Imports and exports: Connect your old app and tick what should come over: customers, orders, notes.
 - [Settings sync across devices](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes/settings-sync.md): One switch: what you change here changes on your other devices too.
+- Alternative to [Bring posts and followers to another network](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes/bring-followers-to-another-network.md): See which people you follow are already here, follow them in one go, and let your old profile point to the new one.

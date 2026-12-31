@@ -3,7 +3,7 @@
 
 Choose guests, evening and time of a set menu, add drinks and diets, and pay it all now.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Set menus, chef’s tables, wine dinners and festival dinners with few seats.

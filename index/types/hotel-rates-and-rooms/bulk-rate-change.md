@@ -3,7 +3,7 @@
 
 Say how much, which dates, days and rooms. A calendar shows every new price before you save.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Raising or lowering prices for weekends, holidays or a season
@@ -80,3 +80,4 @@ Form first, calendar under it. The button with the count stays at the foot of th
 - [Rates and rooms by channel](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/rates-and-rooms-by-channel.md) in Hosting a holiday rental: Kinds of room down, days across: rooms left on top, below it the price on each website.
 - [Linked rate plans (derived rates)](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms/linked-rate-plans.md): One base price on top. Every other plan follows it by a rule, and all prices move together.
 - Alternative to [Hotel key figures: occupancy, rate and pick-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports/hotel-key-figures.md) in Booking and ticket sales reports: The coming nights: how full, at what rate, income per room, against last year, and what was added in 7 days.
+- Alternative to [Rate shopper: rivals’ prices by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms/rival-prices-by-day.md): Your price for each night beside the hotels you follow. Nights far off are marked, with a new price and why.

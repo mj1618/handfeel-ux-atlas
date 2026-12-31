@@ -3,7 +3,7 @@
 
 Spending as boxes sized by amount; press one to see what is inside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/official-statistics.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/official-statistics.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Residents and staff who want to see quickly what the money goes on.

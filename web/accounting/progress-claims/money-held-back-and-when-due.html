@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retention held and when it is due</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; } p { text-wrap: pretty; } h1:focus, h2:focus { outline: 0; } [hidden] { display: none !important; }
+  .page { max-width: 1040px; margin-inline: auto; gap: 24px; } .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.015em; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; }
+  .g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1.05fr); gap: 0 32px; } .hd { padding-bottom: 8px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .job { border-bottom: 1px solid var(--line); padding: 16px 0; } .job > .g > * { min-width: 0; }
+  .job h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .job small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .half { display: grid; gap: 2px; align-content: start; } .half b { font-size: var(--fs-16); line-height: 24px; font-variant-numeric: tabular-nums; } .half .ui-btn { justify-self: start; margin-top: 8px; } .half .late { color: var(--bad); font-weight: var(--fw-medium); } .half.is-far b, .half.is-paid b { font-weight: var(--fw-regular); } .half .k { display: none; }
+  .open { margin-top: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 16px 20px; display: grid; gap: 12px; } .open h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .open li { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; justify-content: space-between; padding: 6px 0; border-top: 1px solid var(--line); min-height: 44px; } .open li > .ui-choice { flex: 1 1 260px; }
+  .foot { color: var(--text-muted); font-size: var(--fs-13); } .paper { width: 100%; padding: 24px; } .paper p + p { margin-top: 12px; } .paper table { width: 100%; margin-top: 16px; border-collapse: collapse; } .paper :is(th, td) { padding: 6px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; } .paper td { text-align: right; font-variant-numeric: tabular-nums; }
+  @media (max-width: 720px) { .hd { display: none; } .job:first-of-type { border-top: 1px solid var(--line-press); } .job > .g { grid-template-columns: minmax(0, 1fr); gap: 12px; } .half { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; } .half .k { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); grid-column: 1 / -1; } .half b { grid-column: 2; grid-row: 2; } .half p { grid-column: 1; } .half .ui-btn { grid-column: 1 / -1; justify-self: stretch; } .open { padding: 14px 16px; } .top .ui-segment { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">Retention</h1></div></header>
+  <div class="top"><div><p class="ui-muted" id="bt"></p><p class="big" id="big" aria-live="polite"></p><p id="rest"></p></div><span class="ui-segment" role="group" aria-label="Whose money" id="side"><button aria-pressed="true" data-value="us">Held from us</button><button aria-pressed="false" data-value="them">Held by us</button></span></div>
+  <section id="list" aria-label="Jobs"></section>
+  <p class="foot">Example data. How much is held, and for how long, stands in your contract, and some places set limits by law.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-labelledby="dt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="db" style="background:var(--bg)"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="dgo"></button></div></dialog>
+<script>
+{
+  const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, TODAY = '2026-12-28', money = (n) => ui.money(n);
+  const day = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()]}${iso > '2027-03' || iso < '2026-06' ? ` ${d.getFullYear()}` : ''}`; }, ago = (iso) => Math.round((D.fromIso(TODAY) - D.fromIso(iso)) / 864e5);
+  /* h: the two halves. c amount, on: day it is due, st: '' open, asked, paid. todo: what has to be done first */
+  const US = () => [
+    { id: 'bell', job: 'Bellbird Primary School library', who: 'Bellbird Primary School', of: '5% of $184,000.00', h: [{ c: 4600, on: '2026-12-11', st: '', todo: [] }, { c: 4600, on: '2027-12-11', st: '', todo: [] }] },
+    { id: 'quay', job: 'Quay Street lobby', who: 'Harrow Property Group', of: '5% of $126,000.00', h: [{ c: 3150, on: '2025-12-19', st: 'paid', at: '2026-01-22' }, { c: 3150, on: '2026-12-19', st: '', todo: [{ t: 'Door closer on level 2 sticks', s: 'Reported 3 December', d: false }, { t: 'Cracked tile at the entrance', s: 'Reported 9 December', d: false }, { t: 'Loose handrail, stair B', s: 'Fixed 11 December, photo added', d: true }] }] },
+    { id: 'harb', job: 'Harbour Cleaning depot', who: 'Harbour Cleaning', of: '5% of $79,200.00', h: [{ c: 1980, on: '2026-12-04', st: 'asked', at: '2026-12-14', pay: '2027-01-11' }, { c: 1980, on: '2027-12-04', st: '', todo: [] }] },
+    { id: 'marl', job: 'Marlow Dental fit-out', who: 'Joanne Marlow', of: '5% of $109,030.00 claimed so far, grows with each claim', h: [{ c: 2725.75, on: '2027-02-26', st: '', plan: true, todo: [] }, { c: 2725.75, on: '2028-02-26', st: '', plan: true, todo: [] }] }];
+  const THEM = () => [
+    { id: 'volt', job: 'Coburg Electrical', who: 'Bellbird Primary School library', of: '5% of $36,800.00', h: [{ c: 920, on: '2026-12-11', st: '', todo: [] }, { c: 920, on: '2027-12-11', st: '', todo: [] }] },
+    { id: 'tile', job: 'Santoro Tiling', who: 'Quay Street lobby', of: '5% of $21,600.00', h: [{ c: 540, on: '2025-12-19', st: 'paid', at: '2026-01-29' }, { c: 540, on: '2026-12-19', st: '', todo: [{ t: 'Cracked tile at the entrance', s: 'Santoro comes on 6 January', d: false }] }] },
+    { id: 'pipe', job: 'Meridian Plumbing and Gas Fitting Services', who: 'Marlow Dental fit-out', of: '5% of $23,600.00 billed so far', h: [{ c: 590, on: '2027-02-26', st: '', plan: true, todo: [] }, { c: 590, on: '2028-02-26', st: '', plan: true, todo: [] }] }];
+  let data, side, open, cur; const jobs = () => data[side], left = (x) => (x.todo || []).filter((t) => !t.d).length, due = (x) => !x.st && x.on <= TODAY, ready = (x) => due(x) && !left(x), sum = (f) => jobs().flatMap((j) => j.h).filter(f).reduce((a, x) => a + x.c, 0);
+  const rank = (j) => Math.min(...j.h.map((x) => ready(x) ? 0 : due(x) ? 1 : x.st === 'asked' ? 2 : x.st ? 9 : 3));
+  const NAME = ['First half, at handover', 'Second half, after the fault period'];
+  function half(j, i) { const x = j.h[i], us = side === 'us', n = left(x), l = ago(x.on), K = `<span class="k">${NAME[i]}</span>`, id = `${j.id}-${i}`;
+    if (x.st === 'paid') return `<div class="half is-paid">${K}<b>${money(x.c)}</b><p class="ui-muted">Paid ${day(x.at)}</p></div>`;
+    if (x.st === 'asked') return `<div class="half">${K}<b>${money(x.c)}</b><p>Claimed ${day(x.at)}<small>They pay by ${day(x.pay)}</small></p></div>`;
+    if (!due(x)) return `<div class="half is-far">${K}<b>${money(x.c)}</b><p class="ui-muted">Due ${day(x.on)}${x.plan ? '<small>If handover is on 26 February</small>' : ''}</p></div>`;
+    return `<div class="half">${K}<b>${money(x.c)}</b><p>${n ? `<span class="late">${n} fault${n > 1 ? 's' : ''} open</span>` : 'Nothing in the way'}<small>Due since ${day(x.on)}, ${l} day${l === 1 ? '' : 's'}</small></p>${n ? `<button class="ui-btn ui-btn--sm" data-open="${id}" aria-expanded="${open === id}">${open === id ? 'Hide the faults' : `See the fault${n > 1 ? 's' : ''}`}</button>` : `<button class="ui-btn ui-btn--sm${us && jobs().flatMap((q) => q.h).find(ready) === x ? ' ui-btn--primary' : ''}" data-claim="${id}">${us ? 'Claim' : 'Release'} ${money(x.c)}</button>`}</div>`; }
+  function box(j) { const i = j.h.findIndex((x, n) => open === `${j.id}-${n}`); if (i < 0) return ''; const x = j.h[i]; return `<div class="open"><h3>${left(x) ? `Fix these, then ${side === 'us' ? 'claim' : 'release'} ${money(x.c)}` : 'All faults are fixed'}</h3><ul>${x.todo.map((t, n) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-t="${n}" data-h="${j.id}-${i}"${t.d ? ' checked' : ''}><span class="ui-choice__text"><span>${esc(t.t)}</span><span class="ui-small ui-muted">${esc(t.s)}</span></span></label></li>`).join('')}</ul><p class="ui-small ui-muted">${side === 'us' ? `Tick what is fixed. ${esc(j.who)} gets the list with the claim.` : 'Tick what they have fixed. They are told when the last one is done.'}</p></div>`; }
+  function draw() { const now = sum(ready), held = sum((x) => x.st !== 'paid'), stop = sum((x) => due(x) && left(x)), us = side === 'us'; $('bt').textContent = us ? 'You can claim now' : 'You have to release now'; $('big').textContent = money(now); $('rest').innerHTML = `of <span class="ui-num">${money(held)}</span> held ${us ? 'from you' : 'by you'}${stop ? `. <span class="ui-num">${money(stop)}</span> more waits for faults to be fixed` : ''}`;
+    $('list').innerHTML = !jobs().length ? '<div class="ui-empty"><i data-ui-art="money"></i><h3>Nothing is held back</h3><p>Retention from your claims turns up here by itself, with the day each half is due.</p></div>' : `<div class="g hd"><span>${us ? 'Job and client' : 'Firm and job'}</span><span>${NAME[0]}</span><span>${NAME[1]}</span></div>${[...jobs()].sort((a, b) => rank(a) - rank(b)).map((j) => `<article class="job"><div class="g"><div><h2>${esc(j.job)}</h2><small>${esc(j.who)}</small><small>${j.of}</small></div>${half(j, 0)}${half(j, 1)}</div>${box(j)}</article>`).join('')}`; }
+  const find = (k) => { const [id, i] = k.split('-'), j = jobs().find((q) => q.id === id); return { j, i: +i, x: j.h[i] }; };
+  function ask(k, from) { cur = find(k); const { j, i, x } = cur, us = side === 'us', gst = Math.round(x.c * 10) / 100; $('dt').textContent = us ? `Claim from ${j.who}` : `Release to ${j.job}`; $('dgo').textContent = us ? 'Send the claim' : `Release ${money(x.c)}`;
+    $('db').innerHTML = `<article class="ui-paper paper"><p><b>${us ? 'Release of retention' : 'Retention released'}, ${esc(us ? j.job : j.who)}</b></p><p>${i ? `The fault period ended on ${day(x.on)}${x.todo.length ? `, and all ${x.todo.length} faults on the list are fixed` : ' and no faults are open'}.` : `The work was handed over on ${day(x.on)}. The handover paper is attached.`} ${us ? 'Please pay' : 'We pay you'} the ${i ? 'second' : 'first'} half of the retention by 25 January.</p><table><tbody><tr><th>${i ? 'Second' : 'First'} half of the retention</th><td>${money(x.c)}</td></tr><tr><th>GST 10%</th><td>${money(gst)}</td></tr><tr><th><b>${us ? 'To pay' : 'We pay'}</b></th><td><b>${money(x.c + gst)}</b></td></tr></tbody></table></article>`; ui.open('dlg', from); }
+  $('dgo').onclick = () => { const { j, x } = cur, was = { ...x }, us = side === 'us'; ui.close('dlg'); Object.assign(x, us ? { st: 'asked', at: TODAY, pay: '2027-01-25' } : { st: 'paid', at: TODAY }); open = ''; draw(); $('h').focus({ preventScroll: true }); ui.settle($('list')); ui.toast(us ? `Claim sent to ${j.who}` : `${money(x.c)} goes out with the next payment`, { kind: 'good', action: 'Undo', onAction() { delete x.pay; Object.assign(x, was); draw(); } }); };
+  $('list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.open) { open = open === b.dataset.open ? '' : b.dataset.open; draw(); document.querySelector(`[data-open="${b.dataset.open}"]`).focus(); } if (b.dataset.claim) ask(b.dataset.claim, b); });
+  $('list').addEventListener('change', (e) => { const { h, t } = e.target.dataset; if (!h) return; const { x } = find(h), f = x.todo[t]; f.d = e.target.checked; f.was ??= f.s; f.s = f.d && !f.was.startsWith('Fixed') ? 'Fixed today' : f.was.startsWith('Fixed') && !f.d ? 'Open again' : f.was; draw(); document.querySelector(`[data-h="${h}"][data-t="${t}"]`).focus({ preventScroll: true }); if (!left(x)) ui.say(`All fixed. ${money(x.c)} is ready`); });
+  $('side').addEventListener('ui:change', (e) => { side = e.detail.value; open = ''; draw(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; data = { us: US(), them: THEM() }; side = s === 'held-by-us' ? 'them' : 'us'; open = s === 'faults-open' || s === 'faults-fixed' ? 'quay-1' : ''; if (s === 'faults-fixed') data.us[1].h[1].todo.forEach((t) => { if (!t.d) { t.d = true; t.was = t.s; t.s = 'Fixed today'; } }); if (s === 'claimed') Object.assign(data.us[0].h[0], { st: 'asked', at: TODAY, pay: '2027-01-25' }); if (s === 'nothing-held') data.us = [];
+    $('side').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === side)); draw(); if (s === 'claim') addEventListener('load', () => ask('bell-0', document.querySelector('[data-claim]')), { once: true }); });
+}
+</script>
+</body>
+</html>

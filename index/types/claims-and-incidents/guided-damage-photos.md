@@ -79,7 +79,7 @@ The place it is made for. The list becomes a strip of small pictures over the ca
 ## Also consider
 
 - [Insurance claim, step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/insurance-claim-step-by-step.md): First asks if everyone is safe, then one short question per screen, up to a claim number.
-- [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something printed and have the form filled in.
+- [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something and have the form filled in.
 - [Document checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/document-checklist.md) in File uploads: A list of the documents you need, each with its own upload button and status.
 - Alternative to [Photos in, a price back](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/price-from-photos.md) in Enquiry and quote request forms: Three photos and a few ticks go in. The price comes back pinned to the photos, item by item.
 - Alternative to [Condition photos at pick-up and return](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/photos-before-and-after.md) in Trade-in and rental: The same sides are photographed at pick-up and return, and only what is new is asked about.

@@ -4,7 +4,7 @@
  "section": "storefront",
  "usefulness": 70,
  "job": "Look up one past order: where it is, what it cost, and what can still be done.",
- "summary": "One order for the shopper: status first, by parcel, item actions, receipt, timeline or guest lookup.",
+ "summary": "One order for the shopper: status, parcels, item actions, receipt, timeline, guest lookup, or a car order.",
  "aka": [
   "order details",
   "order page",
@@ -14,7 +14,15 @@
   "single order view",
   "order summary",
   "purchase details",
-  "order tracking page"
+  "order tracking page",
+  "vehicle order tracker",
+  "car order tracking",
+  "new car order",
+  "car delivery appointment",
+  "handover checklist",
+  "pre-delivery inspection",
+  "pre-delivery tasks",
+  "made to order tracking"
  ],
  "tags": [
   "order",
@@ -22,7 +30,10 @@
   "returns",
   "reorder",
   "invoice",
-  "delivery"
+  "delivery",
+  "car",
+  "handover",
+  "made to order"
  ],
  "decide": [
   {
@@ -54,6 +65,11 @@
    "if": "People can order without an account",
    "use": "guest-order-lookup",
    "because": "Order number, email and a code open the order, with private details hidden."
+  },
+  {
+   "if": "Buyers wait weeks for a large thing and have to do things meanwhile",
+   "use": "from-order-to-handover",
+   "because": "It shows stage, tasks with dates and the handover on one page."
   }
  ],
  "compare": {
@@ -113,6 +129,14 @@
     "From the delivery entry",
     "Money filter, invoice button",
     "High: every event is stored"
+   ],
+   "from-order-to-handover": [
+    "Weeks left and the stage",
+    "A stage, then a day",
+    "Not made for it",
+    "No",
+    "Invoice at the end",
+    "High: factory, ship, dealer"
    ]
   }
  },
@@ -135,7 +159,8 @@
   "An expected day that silently changes. Say the old day, the new one and the reason.",
   "Showing \"no tracking\" as if nothing was sent when the courier's service did not answer.",
   "Buying again at an old price or a product that is gone without saying so.",
-  "Showing a full address to anybody who has an order number."
+  "Showing a full address to anybody who has an order number.",
+  "A firm day for something that is still on a ship. Give a week, and the day when it has arrived."
  ],
  "usedIn": [
   "customer-account-pages",
@@ -148,7 +173,8 @@
   "order-confirmation-pages",
   "transactional-emails",
   "timelines",
-  "extra-checks"
+  "extra-checks",
+  "vehicle-listings"
  ],
  "sources": [
   {
@@ -205,6 +231,22 @@
    "publisher": "Microsoft",
    "howUsed": "A form with order number and email opens the order. Address and card digits are hidden unless the shop decides otherwise. Basis for guest-order-lookup.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "How to buy a Polestar: ordering and delivery",
+   "url": "https://www.polestar.com/au/how-to-buy-a-polestar/ordering-and-delivery",
+   "publisher": "Polestar",
+   "howUsed": "Own configuration or a ready-made car sooner; finance and insurance; a specialist who explains the car at the handover; tracking in the account.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Porsche Track Your Dream",
+   "url": "https://ask.porsche.com/gb/en-GB/track-your-dream/",
+   "publisher": "Porsche",
+   "howUsed": "The order is followed from the day it is placed to the delivery, with pictures from production.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -918,7 +960,12 @@
    "apps": [
     "commerce"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "order-detail-pages/from-order-to-handover",
+     "as": "alternative"
+    }
+   ],
    "path": "web/storefront/order-detail-pages/order-timeline-with-messages.html",
    "preview": "web/storefront/order-detail-pages/previews/order-timeline-with-messages.jpg",
    "previewSize": [
@@ -926,6 +973,135 @@
     765
    ],
    "previewPhone": "web/storefront/order-detail-pages/previews/order-timeline-with-messages-phone.jpg"
+  },
+  {
+   "id": "from-order-to-handover",
+   "name": "Car order tracker, up to the handover",
+   "usefulness": 48,
+   "idea": "Weeks from order to keys: the stage, what you still have to do, news, then booking the handover.",
+   "bestFor": "Cars, kitchens, caravans, boats and other large things that are made after the order",
+   "avoidWhen": "The thing leaves a warehouse within days: people only want the arrival day",
+   "tradeoffs": {
+    "gains": [
+     "One page for both sides: what we do, what you do",
+     "Tasks have dates, so nothing stops the handover",
+     "Faults are written down before the keys change hands"
+    ],
+    "costs": [
+     "Months of news to write",
+     "Needs data from factory, ship and dealer",
+     "Too much for a small order"
+    ]
+   },
+   "seenIn": [
+    "Polestar",
+    "Porsche Track Your Dream",
+    "Tesla"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Heading with the time left in words, below it the days between which the handover will be, beside it the car",
+     "Five stages with their dates: Ordered, Being built, On the ship, At our centre, Handover",
+     "For you to do: open tasks by date, each with a button; finished ones below with a tick and Change",
+     "News, newest first; what was ordered; one named person to write to",
+     "When the car is there: days, times, at the centre or at home, and one button that says the day",
+     "At the handover: numbered drawing and five things to look at, each Fine or Something is wrong"
+    ],
+    "flow": [
+     "Read when it comes and which stage it is at",
+     "Do the first task: old car, number plate, insurance, the rest of the money",
+     "Get news at each stage",
+     "When it has arrived, choose a day and a time",
+     "Walk round the car, mark what is wrong, take the keys",
+     "The page becomes the record: list, invoice, repairs"
+    ],
+    "behaviour": [
+     "The date is a week at first and becomes a day only when the car has arrived",
+     "Tasks are in order of their date. Only the first has a filled button",
+     "A task that cannot be done yet says from when, and has no button",
+     "A delay changes heading and stages at once, gives the reason, and offers a car on loan or the way out",
+     "A car that is already built skips the factory and the ship: the same page, but handover within days",
+     "Booking opens when the car is washed and registered, not before",
+     "The keys can be taken only after all five parts were looked at. What is marked is repaired free and listed on the page",
+     "Moving the handover is free until the evening before"
+    ],
+    "states": [
+     "default: being built, four things to do",
+     "a-week-late: new days, the reason, a car on loan",
+     "ready-made-car: here already, handover this week",
+     "choose-the-handover: days, times and place",
+     "booked: when, with whom, what to bring",
+     "walk-round: five parts to look at, one with a fault",
+     "handed-over: the record and the repair"
+    ],
+    "keyboard": [
+     "Tab: tasks, then news and person",
+     "Arrow keys: from day to day and time to time",
+     "Enter in a task: saves it and goes to the next"
+    ],
+    "phone": "The car on top, then heading and stages with only the present one named. Tasks open as sheets. The walk round is made for the phone in the hand.",
+    "a11y": [
+     "The stages are an ordered list, the present one is marked as current",
+     "After saving, the focus goes to the next open task",
+     "The numbers in the drawing are the numbers in the list"
+    ],
+    "copy": [
+     "“Your car comes in about 5 weeks”",
+     "“By 10 January” at each task",
+     "“Do not take it today” stands beside “Take the keys”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "status-trackers-on-phone",
+     "how": "A notification at each stage and one day before each task is due"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "One mail per stage, with the one thing to do next"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "status-trackers-on-watch",
+     "how": "On the day: time, address and the way there"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The person at the centre goes through the same list with the buyer, both sign"
+    }
+   ],
+   "alternatives": [
+    "order-detail-pages/order-timeline-with-messages",
+    "status-trackers",
+    "vehicle-listings"
+   ],
+   "states": [
+    "default",
+    "a-week-late",
+    "ready-made-car",
+    "choose-the-handover",
+    "booked",
+    "walk-round",
+    "handed-over"
+   ],
+   "height": 940,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "logistics"
+   ],
+   "linkedFrom": [],
+   "path": "web/storefront/order-detail-pages/from-order-to-handover.html",
+   "preview": "web/storefront/order-detail-pages/previews/from-order-to-handover.jpg",
+   "previewSize": [
+    1020,
+    799
+   ],
+   "previewPhone": "web/storefront/order-detail-pages/previews/from-order-to-handover-phone.jpg"
   }
  ],
  "created": "2026-12-28",

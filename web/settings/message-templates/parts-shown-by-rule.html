@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter with parts shown by rule</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.pg { max-width: 1240px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; overflow-wrap: anywhere; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+[tabindex="-1"]:focus { outline: 0; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-3) var(--sp-5); align-items: end; } .head > div { min-width: 0; }
+.two { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: var(--sp-8); align-items: start; } .two > * { min-width: 0; display: grid; gap: var(--sp-3); } .two .h { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 32px; }
+.blk { list-style: none; padding: 0; display: grid; gap: var(--sp-2); } .blk li { border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 12px; display: grid; gap: 6px; } .blk li.is-on { border-color: var(--accent); background: var(--wash-accent); } .blk .w { border: 0; background: none; padding: 0; min-height: 24px; color: var(--text); font: inherit; text-align: left; cursor: pointer; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .blk .w:hover { text-decoration: underline; }
+.r { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 8px; } .r .ui-btn { max-width: 100%; } .r .has { color: var(--accent); }
+.set { display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: var(--sp-5) var(--sp-4); } .let { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; } .let header { display: grid; gap: 0; } .let header b { overflow-wrap: anywhere; }
+.pap { border: 1px solid var(--line); border-radius: 4px; padding: var(--sp-4); font-size: var(--fs-13); line-height: 19px; display: grid; gap: 10px; min-height: 320px; align-content: start; flex: 1 0 auto; } .pap p { overflow-wrap: anywhere; } .pap .rule { border-left: 2px solid var(--line-press); margin-left: -12px; padding-left: 10px; } .pap .hit { background: var(--wash-accent); border-left-color: var(--accent); }
+.let .acts .ui-btn { flex: 1 1 auto; } .is-yes { color: color-mix(in oklab, var(--good) 80%, var(--text)) !important; } .pop { width: 320px; } .pop .ui-stack > * { min-width: 0; } .nav { display: none; } .sw { display: none; }
+@media (max-width: 960px) { .two { grid-template-columns: minmax(0, 1fr); } .sw { display: inline-flex; justify-self: start; } .side2 { display: none !important; } .is-let .side1 { display: none; } .is-let .side2 { display: grid !important; } }
+@media (max-width: 640px) { .set { grid-template-columns: minmax(0, 1fr); } .let { display: none; } .let.is-at { display: flex; } .nav { display: flex; } .head .ui-btn { width: 100%; } .head > .acts { width: 100%; } .blk .w { min-height: 44px; } .pap { min-height: 0; } }
+</style>
+</head>
+<body>
+<main class="pg" id="pg">
+  <header class="head"><div><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Messages</a></li></ol></nav><h1>Yearly service letter</h1><p class="ui-muted" id="lead" role="status"></p></div><div class="acts"><button class="ui-btn ui-btn--primary" id="send"></button></div></header>
+  <div id="note"></div>
+  <span class="ui-segment sw" role="group" aria-label="View" id="sw"><button aria-pressed="true" data-value="parts">Parts</button><button aria-pressed="false" data-value="let">Test letters</button></span>
+  <div class="two"><section class="side1" aria-labelledby="ph"><div class="h"><h2 id="ph">Parts of the letter</h2></div><ol class="blk" id="blk"></ol></section>
+  <section class="side2" aria-labelledby="sh"><div class="h"><h2 id="sh">Test letters</h2><span class="nav ui-row"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Letter before"><i data-ui-icon="chevron-left"></i></button><span class="ui-num" id="pos"></span><button class="ui-btn ui-btn--icon" id="nxt" aria-label="Next letter"><i data-ui-icon="chevron-right"></i></button></span></div><div class="set" id="set"></div></section></div>
+</main>
+<div class="ui-popover ui-popover--sheet pop" id="rule" popover aria-labelledby="rh"><div class="ui-stack"><h3 id="rh">Show this part</h3><div class="ui-choices" role="radiogroup" aria-label="Show this part"><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="all"><span>In every letter</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="if"><span>Only when</span></label></div><div class="ui-stack ui-stack--sm" id="cond"><span class="ui-select"><select id="f" aria-label="What"></select></span><span class="ui-select"><select id="v" aria-label="Is"></select></span></div><p class="q" id="cnt" role="status"></p><button class="ui-btn ui-btn--primary" id="set-r">Set the rule</button></div></div>
+<dialog class="ui-dialog" id="words"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Change the words</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="tx">Text</label><textarea class="ui-textarea" id="tx" rows="5" autofocus aria-describedby="tx-h"></textarea><p class="ui-help" id="tx-h">Fields: {First name}, {Day}, {Amount}, {Service}</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="save">Save words</button></div></dialog>
+<script>
+/* Coburn Heating and Cooling, 312 customers, with the test customers of the other options. */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const F = { state: ['State', { VIC: 'Victoria', NSW: 'New South Wales' }], pay: ['Payment', { late: 'Late', ok: 'Nothing owing' }], kind: ['Customer', { home: 'Household', biz: 'Business' }], mail: ['Email address', { yes: 'We have one', no: 'We have none' }] };
+/* How many of the 312 customers each answer fits */
+const N = { state: { VIC: 268, NSW: 44 }, pay: { late: 27, ok: 285 }, kind: { home: 249, biz: 63 }, mail: { yes: 298, no: 14 } };
+const PEOPLE = [{ id: 'priya', n: 'Priya Raghunathan', first: 'Priya', state: 'VIC', pay: 'ok', kind: 'home', mail: 'yes', Day: 'Wednesday 20 January', Service: 'heater', a: '12 Gilbert Street, Coburn VIC' }, { id: 'bakery', n: 'Harrow Street Bakery', first: '', state: 'VIC', pay: 'late', kind: 'biz', mail: 'yes', Amount: '$318.40', Day: 'Thursday 21 January', Service: 'cool room', a: '88 Harrow Street, Brunswick VIC' },
+  { id: 'max', n: 'Maximiliano Oyelaran-Featherstone', first: 'Maximiliano', state: 'NSW', pay: 'ok', kind: 'home', mail: 'yes', Day: 'Friday 22 January', Service: 'ducted heating unit', a: 'Unit 14, 203 Riverina Highway, Albury NSW' }, { id: 'tom', n: 'Tom Reyes', first: 'Tom', state: 'VIC', pay: 'late', kind: 'home', mail: 'yes', Amount: '$95.00', Day: 'Friday 22 January', Service: 'thermostat', a: '5 Loch Street, Coburn VIC' }];
+const SPARE = { id: 'edith', n: 'Edith Kowalczyk', first: 'Edith', state: 'VIC', pay: 'ok', kind: 'home', mail: 'no', Day: 'Monday 18 January', Service: 'gas heater', a: '31 Moreland Road, Coburn VIC' };
+const START = () => [{ id: 1, t: 'Hello {First name},' }, { id: 2, t: 'It is time for the yearly service of your {Service}. We have kept {Day} for you.' }, { id: 3, t: 'There is still {Amount} open from last year. Please pay it before we come.', r: ['pay', 'late'] }, { id: 4, t: 'From January our Albury team looks after you. Call them on 02 5550 0144.', r: ['state', 'NSW'] }, { id: 5, t: 'We can come before you open or after you close. Tell us which suits you.', r: ['kind', 'biz'] }, { id: 6, t: 'With no email address you get your report by post. To get it sooner, call us with one.', r: ['mail', 'no'] }, { id: 7, t: 'Kind regards,\nCoburn Heating and Cooling, 03 5550 0177' }];
+let B, T, ok, bad, on, edit, at, sent, busy;
+const shows = (b, p) => !b.r || p[b.r[0]] === b.r[1], count = (r) => r ? N[r[0]][r[1]] : 312, SAY = { VIC: 'Only in Victoria', NSW: 'Only in New South Wales', late: 'Only when payment is late', ok: 'Only when nothing is owing', home: 'Only for households', biz: 'Only for businesses', yes: 'Only with an email address', no: 'Only without an email address' }, label = (r) => r ? SAY[r[1]] : 'In every letter';
+const fill = (t, p) => esc(t).replace(/\{([^}]*)\}/g, (all, k) => k === 'First name' ? esc(p.first || 'there') : k === 'Amount' ? p.Amount || '$0.00' : p[k] ? esc(p[k]) : `<mark>${all}</mark>`).replace(/\n/g, '<br>');
+const sheet = (p) => B.filter((b) => shows(b, p)).map((b) => fill(b.t, p)).join('|');
+const lost = () => B.filter((b) => !T.some((p) => shows(b, p)));
+function draw(focus) {
+  const good = T.filter((p) => ok[p.id] === sheet(p)).length, wrong = T.filter((p) => bad[p.id]).length, gap = lost();
+  $('lead').textContent = sent ? 'Sent to 312 customers just now.' : `${good} of ${T.length} test letters approved. Goes to 312 customers.`;
+  $('send').textContent = sent ? 'Sent' : 'Send to 312 customers'; $('send').className = `ui-btn ${sent ? 'ui-btn--done' : 'ui-btn--primary'}`; $('send').setAttribute('aria-disabled', good < T.length || gap.length > 0 || sent ? 'true' : 'false'); if (busy) $('send').setAttribute('aria-busy', 'true'); else $('send').removeAttribute('aria-busy');
+  $('note').hidden = !gap.length; $('note').innerHTML = gap.length ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Nobody in the test gets ${gap.length === 1 ? 'one part' : `${gap.length} parts`}</p><p>“${esc(gap[0].t.slice(0, 44))}…” ${count(gap[0].r) ? `goes to ${count(gap[0].r)} customers, and you have not seen it in a letter.` : 'goes to nobody at all.'}</p></div>${gap[0].r[0] === 'mail' && !T.includes(SPARE) ? '<button class="ui-btn ui-btn--sm" id="more">Add Edith Kowalczyk</button>' : ''}</div>` : '';
+  $('blk').innerHTML = B.map((b) => `<li class="${on === b.id ? 'is-on' : ''}" data-b="${b.id}"><button class="w" data-words aria-label="Change the words: ${esc(b.t)}">${esc(b.t)}</button><div class="r"><button class="ui-btn ui-btn--sm ui-btn--wrap" data-rule data-ui-popover="rule">${b.r ? ui.icon('filter', 'sm') : ''}${label(b.r)}</button><span class="q">${count(b.r)} of 312</span></div></li>`).join('');
+  at = Math.min(at, T.length - 1); $('pos').textContent = `${at + 1} of ${T.length}`;
+  $('set').innerHTML = T.map((p, i) => { const s = sheet(p), y = ok[p.id] === s, old = ok[p.id] && !y; return `<article class="let ${i === at ? 'is-at' : ''}" aria-label="Letter to ${esc(p.n)}"><header><b>${esc(p.n)}</b><span class="q">${F.state[1][p.state]}, ${F.kind[1][p.kind].toLowerCase()}${p.pay === 'late' ? ', payment late' : ''}${p.mail === 'no' ? ', no email address' : ''}</span></header><div class="pap"><p class="q">${esc(p.n)}<br>${esc(p.a)}</p>${B.filter((b) => shows(b, p)).map((b) => `<p class="${b.r ? 'rule' : ''} ${on === b.id ? 'hit' : ''}">${fill(b.t, p)}</p>`).join('')}</div>${old ? `<p class="ui-small"><b>Changed since you approved it.</b></p>` : bad[p.id] ? `<p class="ui-small"><b>You marked this one as wrong.</b> Change a part or its rule.</p>` : ''}<div class="acts"><button class="ui-btn ${y ? 'ui-btn--done is-yes' : ''}" data-ok="${p.id}" aria-pressed="${y}" aria-label="${y ? 'Approved' : 'Approve'}: ${esc(p.n)}">${y ? ui.icon('check') : ''}${y ? 'Approved' : old ? 'Approve again' : 'Approve'}</button><button class="ui-btn" data-bad="${p.id}" aria-pressed="${!!bad[p.id]}" aria-label="Something is wrong: ${esc(p.n)}">Wrong</button></div></article>`; }).join('');
+  if (focus) document.querySelector(focus)?.focus({ preventScroll: true }); }
+const part = (e) => B.find((b) => b.id === +e.closest('[data-b]').dataset.b);
+$('blk').addEventListener('click', (e) => { const w = e.target.closest('[data-words]'), r = e.target.closest('[data-rule]'); if (!w && !r) return; edit = part(e.target); mark(edit.id);
+  if (w) { $('tx').value = edit.t; ui.open('words', w); return; }
+  const c = edit.r || ['state', 'VIC']; document.querySelector(`#rule [value="${edit.r ? 'if' : 'all'}"]`).checked = true; $('f').innerHTML = Object.entries(F).map(([k, x]) => `<option value="${k}" ${k === c[0] ? 'selected' : ''}>${x[0]}</option>`).join(''); vals(c[1]); });
+/* Marks the part in list and letters without drawing the buttons again, so a press is never lost. */
+function mark(id) { on = id; document.querySelectorAll('.blk li').forEach((l) => l.classList.toggle('is-on', +l.dataset.b === id)); document.querySelectorAll('.let').forEach((l, i) => { const v = B.filter((b) => shows(b, T[i])); l.querySelectorAll('.pap p:not(.q)').forEach((x, j) => x.classList.toggle('hit', v[j].id === id)); }); }
+$('blk').addEventListener('focusin', (e) => { const l = e.target.closest('[data-b]'); if (l) mark(+l.dataset.b); }); $('blk').addEventListener('pointerover', (e) => { const l = e.target.closest('[data-b]'); if (l && on !== +l.dataset.b) mark(+l.dataset.b); });
+function vals(v) { $('v').innerHTML = Object.entries(F[$('f').value][1]).map(([k, t]) => `<option value="${k}" ${k === v ? 'selected' : ''}>is: ${t}</option>`).join(''); tell(); }
+const now = () => document.querySelector('#rule [value="if"]').checked ? [$('f').value, $('v').value] : null;
+function tell() { const r = now(); $('cond').hidden = !r; $('cnt').textContent = `Goes into ${count(r)} of 312 letters, and ${T.filter((p) => shows({ r }, p)).length} of ${T.length} test letters.`; }
+$('rule').onchange = (e) => { if (e.target.id === 'f') vals(); else tell(); };
+const change = (set, words, foc) => { const was = B.map((b) => ({ ...b })), wb = { ...bad }, n = T.map(sheet); Object.assign(edit, set); const m = T.filter((p, i) => sheet(p) !== n[i]); m.forEach((p) => delete bad[p.id]); draw(foc); ui.toast(`${words}. ${m.length ? `${m.length} test ${m.length === 1 ? 'letter' : 'letters'} changed` : 'No test letter changed'}`, { action: 'Undo', onAction() { B = was; bad = wb; draw(); } }); };
+$('set-r').onclick = () => { const r = now(); ui.hide($('rule')); change({ r }, r ? 'Rule set' : 'Shown in every letter', `[data-b="${edit.id}"] [data-rule]`); };
+$('words').addEventListener('close', () => { if ($('words').returnValue === 'save' && $('tx').value.trim() && $('tx').value !== edit.t) change({ t: $('tx').value.trim() }, 'Words saved', `[data-b="${edit.id}"] [data-words]`); });
+$('set').onclick = (e) => { const y = e.target.closest('[data-ok]'), x = e.target.closest('[data-bad]'); if (y) { const p = T.find((q) => q.id === y.dataset.ok); if (ok[p.id] === sheet(p)) delete ok[p.id]; else { ok[p.id] = sheet(p); delete bad[p.id]; } draw(`[data-ok="${p.id}"]`); } if (x) { const id = x.dataset.bad; bad[id] = !bad[id]; delete ok[id]; draw(`[data-bad="${id}"]`); } };
+$('note').onclick = (e) => { if (e.target.closest('#more')) { T.push(SPARE); at = T.length - 1; draw('[data-ok="edith"]'); document.querySelector('[data-ok="edith"]').scrollIntoView({ block: 'nearest' }); } };
+$('prev').onclick = () => { at = (at + T.length - 1) % T.length; draw(); }; $('nxt').onclick = () => { at = (at + 1) % T.length; draw(); };
+$('send').onclick = () => { if (busy || sent) return; if ($('send').getAttribute('aria-disabled') === 'true') { const p = T.find((q) => ok[q.id] !== sheet(q)); if (p) { at = T.indexOf(p); tab('let'); draw(`[data-ok="${p.id}"]`); } ui.toast(p ? `First look at the letter to ${p.n}` : 'One part is in no test letter yet'); return; } busy = true; draw(); setTimeout(() => { busy = false; sent = true; draw(); ui.toast('312 letters are on their way', { kind: 'good' }); }, 1200); };
+const tab = (v) => { $('pg').classList.toggle('is-let', v === 'let'); document.querySelectorAll('#sw button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); }; $('sw').addEventListener('ui:change', (e) => tab(e.detail.value));
+document.addEventListener('ui:state', () => { const s = ui.state; B = START(); T = [...PEOPLE]; ok = {}; bad = {}; on = 3; at = 0; sent = busy = false; const yes = (...a) => a.forEach((id) => { ok[id] = sheet(T.find((p) => p.id === id)); });
+  if (s !== 'part-not-tested') T.push(SPARE); if (s === 'default') yes('priya'); if (['all-approved', 'sent'].includes(s)) yes(...T.map((p) => p.id)); sent = s === 'sent'; if (s === 'changed-after-approval') { yes(...T.map((p) => p.id)); B[2].t = 'Last year’s invoice of {Amount} is still open. You can pay it when we come.'; } if (s === 'one-is-wrong') { yes('priya'); bad.bakery = true; at = 1; }
+  tab(['changed-after-approval', 'one-is-wrong', 'all-approved', 'sent'].includes(s) ? 'let' : 'parts'); if (s === 'changed-after-approval') at = 1; draw(); });
+</script>
+</body>
+</html>

@@ -77,6 +77,7 @@ Full width, one under the other or as a row to swipe. The eye has a 44 px target
 - voice: "You can spend 2,418 dollars. 143 more are on their way out." Only after a voice or phone check.
 - car: Never on the screen of a car.
 - email: No balance in a mail, only a link.
+- Equivalent to [Overdraft limit with its cost](https://mj1618.github.io/handfeel-ux-atlas/index/types/credit-limits-and-instalments/overdraft-limit-with-cost.md) in Credit limits, overdrafts and card instalments: Slide the limit and see what 7 days at that sum cost. Set warnings, or turn it off.
 
 ## Also consider
 

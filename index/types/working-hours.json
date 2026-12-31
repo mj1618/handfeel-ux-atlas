@@ -3,7 +3,7 @@
  "name": "Opening hours and booking rules",
  "section": "calendar-booking",
  "job": "Let a business say when it is open and when people can book.",
- "summary": "Weekly hours, special days, services, booking rules, shifts, parts for each visit, and why a time is not offered.",
+ "summary": "Weekly hours, special days, services, rules, shifts, parts for each visit, lesson times, and why a time is not offered.",
  "usefulness": 58,
  "aka": [
   "availability settings",
@@ -33,7 +33,14 @@
   "slots by appointment type",
   "overbooking rule",
   "protected slots",
-  "same-day slots"
+  "same-day slots",
+  "bell schedule",
+  "bell times",
+  "period times",
+  "lesson times",
+  "school day timetable",
+  "day types",
+  "class periods"
  ],
  "tags": [
   "booking",
@@ -44,7 +51,9 @@
   "shifts",
   "settings",
   "services",
-  "templates"
+  "templates",
+  "school",
+  "lessons"
  ],
  "decide": [
   {
@@ -91,6 +100,11 @@
    "if": "Parts of the day are kept for certain visits",
    "use": "slots-by-visit-type",
    "because": "Urgent and first visits keep their place, and it opens by itself."
+  },
+  {
+   "if": "A whole school or course follows the same bells, and some days are shorter",
+   "use": "lesson-times-by-kind-of-day",
+   "because": "You set each kind of day once and give it to dates. Later bells move along."
   }
  ],
  "compare": {
@@ -174,6 +188,14 @@
     "One person at a time",
     "Good: day, then settings",
     "High: types, opening, extra people"
+   ],
+   "lesson-times-by-kind-of-day": [
+    "Kinds of day and a calendar",
+    "One kind for all",
+    "In steps of 5 minutes",
+    "One plan for the school",
+    "Good: bells, then calendar",
+    "Medium: moving bells, single dates"
    ]
   }
  },
@@ -185,7 +207,8 @@
   "A switch instead of a checkbox for open and closed, when every change is saved at once",
   "A \"Close for the rest of today\" button on the home page, which adds a special day for today",
   "Holidays that repeat every year, and a list of public holidays by country and state",
-  "Saving at once with Undo instead of a save bar, when nothing public depends on the hours"
+  "Saving at once with Undo instead of a save bar, when nothing public depends on the hours",
+  "Bells by length of each lesson, or by start and end"
  ],
  "pitfalls": [
   "Moving or cancelling visits without a word when hours get shorter. Name them, and say that they stay booked.",
@@ -198,7 +221,8 @@
   "Two owners for the same hours: the clinic and each person. Say that both must be open.",
   "A drag grid as the only way. Keys and typed times have to do the same.",
   "Opening hours that do not reach the booking page, the website footer or the reminder emails.",
-  "A longer service that also stretches the visits already booked, so that they run into each other. Keep them as they were booked, and say so."
+  "A longer service that also stretches the visits already booked, so that they run into each other. Keep them as they were booked, and say so.",
+  "Making one lesson longer without moving the ones after it, or without saying that school now ends after the bus."
  ],
  "usedIn": [
   "booking-screen",
@@ -411,6 +435,22 @@
    "url": "https://support.accurx.com/en/articles/768482-self-book-how-to-set-up-new-slot-types-in-emis",
    "publisher": "Accurx",
    "howUsed": "Slots of a certain type that patients can book themselves.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Set up your bell schedule",
+   "url": "https://support.minga.io/en/articles/13622775-set-up-your-bell-schedule-in-minga",
+   "publisher": "Minga",
+   "howUsed": "Schedules belong to weekdays, and a calendar gives single dates another one or none. Basis for lesson-times-by-kind-of-day.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Define your school’s bell schedules",
+   "url": "https://sdt.myeducation.gov.bc.ca/aspen/help/Content/Master_Schedule/Define_Your_School_s_Bell_Schedules.htm",
+   "publisher": "MyEducation BC",
+   "howUsed": "Several bell schedules with a start and a length for each period, and a copy as a start. Basis for lengths and for a new kind of day.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1512,7 +1552,12 @@
     "booking",
     "education"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "working-hours/lesson-times-by-kind-of-day",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/working-hours/slots-by-visit-type.html",
    "preview": "web/calendar-booking/working-hours/previews/slots-by-visit-type.jpg",
    "previewSize": [
@@ -1641,6 +1686,123 @@
     506
    ],
    "previewPhone": "web/calendar-booking/working-hours/previews/typed-hours-phone.jpg"
+  },
+  {
+   "id": "lesson-times-by-kind-of-day",
+   "name": "Lesson times by kind of day",
+   "usefulness": 32,
+   "origin": "sourced",
+   "idea": "Set the bells once for a normal, short or exam day, then give each date in the calendar one kind.",
+   "bestFor": "Schools, courses and camps where everybody follows the same bells.",
+   "avoidWhen": "Each person has their own hours. Use weekly hours or shifts.",
+   "tradeoffs": {
+    "gains": [
+     "One longer lesson moves all later bells",
+     "Special days need one press on a date",
+     "Shows the old time beside each moved bell"
+    ],
+    "costs": [
+     "Two things to learn: kinds and dates",
+     "One plan for all; years with other bells need their own"
+    ]
+   },
+   "seenIn": [
+    "Minga",
+    "Aspen"
+   ],
+   "spec": {
+    "anatomy": [
+     "A tab for each kind of day with its number of dates",
+     "First bell, and all lessons 5 minutes longer or shorter",
+     "List of bells: start, name, length, take out",
+     "End of school with the time of the buses",
+     "Month with the kind on each date",
+     "The usual kind under each weekday",
+     "Undo and Save, with what has changed"
+    ],
+    "flow": [
+     "Choose a kind of day.",
+     "Change a length, the first bell or all lessons at once.",
+     "See which bells moved, and if school still ends before the bus.",
+     "Press a weekday for its usual kind, or a date for that day only.",
+     "Save, or undo everything."
+    ],
+    "behaviour": [
+     "Every later bell moves with a change, and the old time stays beside it until saving.",
+     "When school ends too late for the buses, the last row says so and offers an earlier start.",
+     "A date with another kind than usual says changed.",
+     "A new kind starts as a copy of the open one.",
+     "Dates of the open kind have a frame in the calendar.",
+     "Saving is only shown; nothing is sent."
+    ],
+    "states": [
+     "Default: a normal day, 13 dates in February",
+     "Lesson longer: seven bells moved",
+     "After the bus: school ends too late",
+     "Short day: every Friday",
+     "Exam day: two dates",
+     "Date changed: one Thursday is short"
+    ],
+    "keyboard": [
+     "Left and Right arrows change the kind of day",
+     "Enter on plus or minus can be pressed again and again",
+     "Arrow keys move in the menu of a date, Escape closes it"
+    ],
+    "phone": "First the bells, then the calendar. Undo and Save stay at the lower edge. Taking a lesson out is left to a larger screen.",
+    "a11y": [
+     "Plus and minus name the lesson and the new length",
+     "Each date says its kind, and if it was changed",
+     "The kinds have words on every date, not only a colour"
+    ],
+    "copy": [
+     "\"was 10:00\"",
+     "\"7 bells moved on 13 normal days in February\"",
+     "\"Buses leave at 3:00 pm, children need 5 min to walk there\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "paper by the door",
+     "ref": "",
+     "how": "One card for each kind of day, and the kind for tomorrow on top"
+    },
+    {
+     "formFactor": "spreadsheet",
+     "ref": "",
+     "how": "One sheet for each kind, and a column with the kind for each date"
+    },
+    {
+     "formFactor": "bell system",
+     "ref": "",
+     "how": "The same plan rings the bells by itself"
+    }
+   ],
+   "alternatives": [
+    "days-that-differ",
+    "rows-per-day",
+    "slots-by-visit-type"
+   ],
+   "states": [
+    "default",
+    "lesson-longer",
+    "after-the-bus",
+    "short-day",
+    "exam-day",
+    "date-changed"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "education"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/working-hours/lesson-times-by-kind-of-day.html",
+   "preview": "web/calendar-booking/working-hours/previews/lesson-times-by-kind-of-day.jpg",
+   "previewSize": [
+    1020,
+    697
+   ],
+   "previewPhone": "web/calendar-booking/working-hours/previews/lesson-times-by-kind-of-day-phone.jpg"
   }
  ],
  "created": "2026-12-28",

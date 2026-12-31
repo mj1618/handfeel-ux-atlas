@@ -4,7 +4,7 @@
 Get cash for the business now, see what it really costs, and follow how it is paid back.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 22 of 100, which is how likely a normal product needs this. Also called: merchant cash advance, capital offer, embedded lending offer, factoring, invoice discounting, revenue based financing, business loan offer, working capital.
+7 options, most useful first. Usefulness 22 of 100, which is how likely a normal product needs this. Also called: merchant cash advance, capital offer, embedded lending offer, factoring, invoice discounting, revenue based financing, business loan offer, working capital, line of credit, credit line, revolving credit, revolving credit draw, drawdown request, draw request, overdraft line draw, portfolio line of credit, revolver.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,12 +15,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the business sells on invoice and wants to turn several into cash: **Select invoices to finance** (`select-invoices-to-finance`). Each invoice shows its own fee, so the cheap ones get picked
 - If somebody is looking at one large invoice that is not due yet: **Get one invoice paid now** (`get-one-invoice-paid-now`). Waiting for free stands beside paying for speed
 - If you have a cash forecast and people do not know which way to choose: **Compare ways to cover a cash gap** (`compare-ways-to-cover-a-gap`). It starts from the shortfall and shows the free ways first
+- If cash is short now and then, and the sum is different each time: **Draw on a line of credit** (`draw-from-a-credit-line`). They take only what they need, pay for those days, and the limit is there again afterwards
 
 ## Compare
 
 | Option | Starts from | Seen first | Cost shown as | Paid back by | Decisions to make |
 |---|---|---|---|---|---|
 | Choose one of a few amounts | An offer from the lender | Three amounts | Fee, then yearly rate | A share of daily sales | One of three |
+| Draw on a line of credit | A limit that stays open | What is free to draw | Interest a day, in money | Monthly, or at any time | How much, and until when |
 | Amount slider with share of sales | The amount you need | Amount and its cost | Fee and yearly rate, live | A share you choose | Amount and share |
 | Repayment progress | Money already received | What is left | Fixed, already agreed | Daily, or extra at any time | Pay extra or not |
 | Select invoices to finance | A list of open invoices | Cash you get today | Fee per invoice | The customers | Which invoices |
@@ -34,27 +36,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 Three amounts side by side, each with its fee, share of sales and time to pay back. Best for: Shops, payment and booking tools that know the business’s sales and can make a ready offer. Avoid when: People need an exact amount, or the lender can only approve after papers are sent in.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-funding/choose-an-offer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-funding/previews/choose-an-offer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-funding/previews/choose-an-offer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-funding/choose-an-offer.html)
 
-### 2. Amount slider with share of sales (`amount-slider`)
+### 2. Draw on a line of credit (`draw-from-a-credit-line`)
+
+A limit stays open. Take any part of it, see what a day costs, pay back, and draw again. Best for: Businesses whose cash goes up and down, and who need money for days or weeks, more than once. Avoid when: The money is for one large thing over years: a loan with fixed payments costs less and ends.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-funding/draw-from-a-credit-line.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-funding/previews/draw-from-a-credit-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-funding/previews/draw-from-a-credit-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-funding/draw-from-a-credit-line.html)
+
+### 3. Amount slider with share of sales (`amount-slider`)
 
 Slide to the amount you need, pick a share of sales, and watch cost and end date change. Best for: Lenders whose fee changes with the amount and the speed of paying back. Avoid when: There are only two or three fixed products: sliders then promise a choice that is not there.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-funding/amount-slider.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-funding/previews/amount-slider.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-funding/previews/amount-slider-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-funding/amount-slider.html)
 
-### 3. Repayment progress (`repayment-progress`)
+### 4. Repayment progress (`repayment-progress`)
 
 What is left in one large figure, a bar, and what each day’s sales have paid back. Best for: Everybody who has taken an advance; the page they come back to. Avoid when: Payments are fixed and monthly: a loan page with the next due date fits better.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-funding/repayment-progress.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-funding/previews/repayment-progress.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-funding/previews/repayment-progress-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-funding/repayment-progress.html)
 
-### 4. Select invoices to finance (`select-invoices-to-finance`)
+### 5. Select invoices to finance (`select-invoices-to-finance`)
 
 Tick open invoices, or say how much you need, and see the cash you get today. Best for: Businesses with many open invoices to other businesses. Avoid when: They bill one or two customers: put the offer on the invoice itself.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-funding/select-invoices-to-finance.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-funding/previews/select-invoices-to-finance.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-funding/previews/select-invoices-to-finance-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-funding/select-invoices-to-finance.html)
 
-### 5. Get one invoice paid now (`get-one-invoice-paid-now`)
+### 6. Get one invoice paid now (`get-one-invoice-paid-now`)
 
 On the invoice: wait for the full sum, or get a little less today. Best for: Freelancers and small firms with one large invoice open. Avoid when: Money is short every month: a page that shows all the ways is more honest.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-funding/get-one-invoice-paid-now.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-funding/previews/get-one-invoice-paid-now.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-funding/previews/get-one-invoice-paid-now-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-funding/get-one-invoice-paid-now.html)
 
-### 6. Compare ways to cover a cash gap (`compare-ways-to-cover-a-gap`)
+### 7. Compare ways to cover a cash gap (`compare-ways-to-cover-a-gap`)
 
 New idea, not seen in a product yet. Shows the day the money runs out and lists the ways to cover it, free ones first. Best for: Accounting tools and banks that already have a forecast of the balance. Avoid when: There is no forecast, or it is too rough to name a day.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-funding/compare-ways-to-cover-a-gap.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-funding/previews/compare-ways-to-cover-a-gap.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-funding/previews/compare-ways-to-cover-a-gap-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/business-funding/compare-ways-to-cover-a-gap.html)
@@ -67,6 +74,7 @@ New idea, not seen in a product yet. Shows the day the money runs out and lists 
 - Leaving out what happens when sales stop or a customer does not pay
 - Showing “up to $35,000” to somebody who cannot get it
 - Invoices that cannot be financed vanish without a reason
+- A credit line that shows only what is free. Show what is in use and what it costs each day
 
 ## Often used with it
 

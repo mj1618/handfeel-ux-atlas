@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading mask and line guide</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); overflow-x: hidden; } h1, h2, p, ol { margin: 0; }
+.tools { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; min-height: 60px; padding: 8px 32px; background: var(--surface); border-bottom: 1px solid var(--line); } .tools > * { flex: none; } .hint { color: var(--text-muted); font-size: var(--fs-13); margin-left: auto; }
+.set { display: flex; align-items: center; gap: 8px; } .set[hidden] { display: none; } .set > span:first-child { color: var(--text-muted); font-size: var(--fs-13); }
+.sw { width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 1px solid var(--line-field); background: color-mix(in oklab, var(--c) 55%, var(--surface)); cursor: pointer; } .sw[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; } .sw:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#sheet.is-tint .ui-link { color: var(--text); } #sheet { position: relative; min-height: calc(100dvh - 61px); } #sheet.is-tint { background: color-mix(in oklab, var(--c) 16%, var(--surface)); }
+.art { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 40px 32px 25vh; font-size: 18px; line-height: 1.75; } .art > * + p { margin-top: .8em; } .art h1 { font: 600 28px/1.3 var(--font-ui); } .art h2 { font: 600 20px/1.4 var(--font-ui); margin: 1.4em 0 .4em; } .art ol { padding-left: 1.4em; }
+/* The parts of the guide lie in the page and never take a press. */
+.g { position: absolute; left: 0; right: 0; pointer-events: none; } .g[hidden] { display: none; } #bar { z-index: 2; height: 6px; border-radius: 3px; background: var(--accent); left: 50%; right: auto; width: min(680px, 100% - 24px); transform: translateX(-50%); } #band { z-index: 0; background: color-mix(in oklab, var(--c) 38%, var(--surface)); }
+.shade { z-index: 2; background: color-mix(in oklab, var(--shade) 90%, transparent); } :root { --shade: oklch(0.2 0.01 250); }
+#grip { position: absolute; z-index: 3; right: 0; width: 44px; height: 48px; display: grid; place-items: center; border: 0; padding: 0; border-radius: 14px 0 0 14px; background: var(--primary); color: var(--on-primary); touch-action: none; } #grip[hidden] { display: none; }
+.step { position: fixed; z-index: 31; left: 0; right: 0; bottom: 0; display: none; gap: 8px; padding: 10px 16px; background: var(--surface); border-top: 1px solid var(--line); } .step .ui-btn { flex: 1; } .is-touch .step { display: flex; } .is-touch .step[hidden] { display: none; } .is-touch .art { padding-bottom: 60vh; padding-right: 52px; }
+@media (max-width: 760px) { .is-touch .art { padding-right: 52px; } .tools { padding: 8px 16px; } .hint { flex: 1 1 100%; margin: 0; } .art { padding: 20px 16px 60vh; font-size: 17px; line-height: 1.7; } .art h1 { font-size: 24px; } #shape { order: 2; flex: 1 1 100%; } #shape button { flex: 1; } .set { order: 3; } .hint { order: 4; } }
+</style>
+</head>
+<body>
+<div class="tools" role="toolbar" aria-label="Reading guide"><button class="ui-btn ui-btn--toggle" id="on" aria-pressed="false" aria-keyshortcuts="R"><i data-ui-icon="eye"></i>Reading guide</button><span class="ui-segment" role="group" aria-label="Shape" id="shape"><button data-value="bar" aria-pressed="false">Line under</button><button data-value="window" aria-pressed="true">Window</button><button data-value="tint" aria-pressed="false">Tint</button></span><span class="set" id="set-n"><span>Lines</span><span class="ui-segment" role="group" aria-label="Lines in view" id="lines"><button data-value="1" aria-pressed="false">1</button><button data-value="3" aria-pressed="true">3</button><button data-value="5" aria-pressed="false">5</button></span></span><span class="set" id="set-c" role="group" aria-label="Colour"></span><span class="hint" id="hint" role="status"></span></div>
+<div id="sheet"><div class="g" id="band"></div><main class="art" id="art"><h1>Returns and refunds</h1>
+<p>You have 30 days to send something back, and it does not matter why. Keep the box if you can. If you threw it away, any strong box will do.</p>
+<p>Put the return label on top, take the parcel to a post office, and ask for the receipt. We pay for the postage inside Australia.</p>
+<h2>When you get your money</h2>
+<p>We check the parcel within two working days of its arrival. The refund then goes to the card or account you paid with. Most banks show it after three to five days.</p>
+<p>Paid with a gift card? The amount goes back on the same card, so please keep it until the refund is there. <a class="ui-link" href="#x">Check a gift card</a></p>
+<h2>What cannot come back</h2>
+<ol><li>Gift cards</li><li>Things we made to your measure</li><li>Open food, unless something is wrong with it</li></ol></main>
+<div class="g shade" id="up"></div><div class="g shade" id="down"></div><div class="g" id="bar"></div><div id="grip" aria-hidden="true" hidden><i data-ui-icon="grip"></i></div></div>
+<div class="step" id="step" data-ui-foot><button class="ui-btn ui-btn--lg" id="prev"><i data-ui-icon="arrow-up"></i>Line up</button><button class="ui-btn ui-btn--lg" id="next"><i data-ui-icon="arrow-down"></i>Line down</button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), S = ui.state, sheet = $('sheet'), art = $('art'), COL = [['Yellow', 'oklch(0.87 0.17 95)'], ['Peach', 'oklch(0.8 0.13 55)'], ['Green', 'oklch(0.82 0.14 150)'], ['Blue', 'oklch(0.78 0.11 235)'], ['Rose', 'oklch(0.78 0.12 0)']];
+  let on = S !== 'off', shape = S === 'line-under' ? 'bar' : S === 'tint' ? 'tint' : 'window', n = S === 'one-line' ? 1 : 3, col = 0, L = [], at = 4, held = S === 'held', touch = matchMedia('(pointer: coarse)').matches || innerWidth < 640, y0 = 0, keyed = -1e4, drag = false;
+  $('set-c').innerHTML = '<span>Colour</span>' + COL.map(([t, c], i) => `<button class="sw" data-c="${i}" style="--c:${c}" aria-label="${t}"></button>`).join('');
+  /* The guide locks to the real lines of the text, so it never stands between two. They are measured again when the width or the letters change. */
+  function measure() { const o = sheet.getBoundingClientRect().top; L = []; art.querySelectorAll('h1, h2, p, li').forEach((b) => { const r = document.createRange(); r.selectNodeContents(b); const lh = parseFloat(getComputedStyle(b).lineHeight), rows = []; [...r.getClientRects()].forEach((q) => { const m = q.top + q.height / 2 - o; const e = rows.find((x) => Math.abs(x - m) < lh / 2); if (e === undefined && q.width) rows.push(m); }); rows.forEach((m) => L.push([m - lh / 2, m + lh / 2])); }); L.sort((a, b) => a[0] - b[0]); at = Math.min(at, L.length - 1); }
+  const near = (y) => { const p = y - sheet.getBoundingClientRect().top; let b = 0; L.forEach((l, i) => { if (Math.abs((l[0] + l[1]) / 2 - p) < Math.abs((L[b][0] + L[b][1]) / 2 - p)) b = i; }); return b; };
+  function place() {
+    const h = (n - 1) / 2, a = L[Math.max(0, at - h)][0] - 4, b = L[Math.min(L.length - 1, at + h)][1] + 4, is = (s) => on && shape === s; ['up', 'down'].forEach((i) => { $(i).hidden = !is('window'); }); $('bar').hidden = !is('bar'); $('band').hidden = !is('tint'); sheet.classList.toggle('is-tint', is('tint'));
+    $('up').style.cssText = `top:0;height:${a}px`; $('down').style.cssText = `top:${b}px;bottom:0`; $('bar').style.top = L[at][1] - 3 + 'px'; $('band').style.cssText = `top:${a}px;height:${b - a}px`;
+    $('grip').hidden = !on || !touch; $('grip').style.top = (L[at][0] + L[at][1]) / 2 - 24 + 'px'; $('prev').setAttribute('aria-disabled', String(!at)); $('next').setAttribute('aria-disabled', String(at === L.length - 1));
+  }
+  const press = (g, v) => $(g).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.value ?? b.dataset.c) === String(v))));
+  function draw() {
+    document.body.classList.toggle('is-touch', touch); $('on').setAttribute('aria-pressed', String(on)); press('shape', shape); press('lines', n); press('set-c', col); $('set-n').hidden = shape === 'bar'; $('set-c').hidden = shape !== 'tint'; $('step').hidden = !on; sheet.style.setProperty('--c', COL[col][1]);
+    $('hint').textContent = !on ? (touch ? '' : 'R turns it on') : touch ? 'Scroll, or press a line' : held ? 'Held here. Press the text to let go' : 'Follows the mouse. Press the text to hold it. ↑ ↓ line by line'; measure(); place();
+  }
+  const set = (f) => { f(); draw(); };
+  function to(i, scroll) { i = Math.min(L.length - 1, Math.max(0, i)); at = i; place(); if (!scroll) return; const top = $('art').getBoundingClientRect().top + L[at][0], H = innerHeight; y0 = Math.min(H * .7, Math.max(H * .3, top)); if (Math.abs(y0 - top) > 1) { keyed = performance.now(); scrollBy({ top: top - y0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }
+  $('on').onclick = () => set(() => { on = !on; held = false; }); $('shape').addEventListener('ui:change', (e) => set(() => { shape = e.detail.value; on = true; })); $('lines').addEventListener('ui:change', (e) => set(() => { n = +e.detail.value; on = true; })); $('set-c').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) set(() => { col = +b.dataset.c; on = true; }); });
+  $('prev').onclick = () => to(at - 1, 1); $('next').onclick = () => to(at + 1, 1);
+  addEventListener('pointermove', (e) => { if (!on) return; if (drag) { y0 = e.clientY; at = near(y0); return place(); } if (e.pointerType === 'touch' || !(e.movementX || e.movementY)) return; if (touch) set(() => { touch = false; }); if (held || e.target.closest?.('.tools')) return; y0 = e.clientY; at = near(y0); place(); });
+  addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch' && !touch) set(() => { touch = true; }); });
+  $('grip').addEventListener('pointerdown', (e) => { drag = true; $('grip').setPointerCapture(e.pointerId); }); ['pointerup', 'pointercancel'].forEach((t) => addEventListener(t, () => { drag = false; }));
+  sheet.addEventListener('click', (e) => { if (e.target.closest('a')) { e.preventDefault(); return ui.toast('The gift card page opens here'); } if (!on || e.target.closest('#grip') || String(getSelection())) return; y0 = e.clientY; at = near(y0); if (!touch) held = !held; draw(); });
+  /* When the page scrolls, the guide keeps its place in the window and the text moves through it. */
+  addEventListener('scroll', () => { if (!on || held || performance.now() - keyed < 700) return; at = near(y0); place(); }, { passive: true });
+  addEventListener('resize', draw);
+  addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'Escape' && on) return set(() => { on = false; }); if (e.key.toLowerCase() === 'r') return set(() => { on = !on; held = false; }); const d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (on && d) { e.preventDefault(); to(at + d, 1); } });
+  measure(); at = Math.min(4, L.length - 1); draw(); y0 = sheet.getBoundingClientRect().top + L[at][0] + 10; addEventListener('load', () => { draw(); y0 = sheet.getBoundingClientRect().top + L[at][0] + 10; });
+})();
+</script>
+</body>
+</html>

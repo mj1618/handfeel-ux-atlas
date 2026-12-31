@@ -3,7 +3,7 @@
 
 A drawn hand makes the movement on the real thing, then it is your turn.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two or three gestures the product cannot do without, on the first visit

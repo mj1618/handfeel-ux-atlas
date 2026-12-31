@@ -3,7 +3,7 @@
 
 One card per question. Open a card, write the answers and mark the right one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One quiz written by one person: staff checks, lessons, product knowledge.
@@ -87,3 +87,4 @@ The same list in one column. "Right answer" stands under the answer. Preview fil
 - [Question bank with random draw](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/question-bank.md): All questions by topic. Say how many each person gets from each topic.
 - [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md): Let someone make a form, or add fields to records, without help and without losing answers.
 - Alternative to [Flashcards from your notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/cards-from-notes.md): Cards with a front and a back: type them in rows, paste a list, or mark the answers in a text.
+- Alternative to [Exam accommodations by student](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/more-time-for-one-student.md): Give one student more time, large text or breaks once. Every test follows, and you see it as they will.

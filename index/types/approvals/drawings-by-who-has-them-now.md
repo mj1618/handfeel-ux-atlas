@@ -3,7 +3,7 @@
 
 Every paper of a building job under the person who holds it now, and a stamp on each drawing.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Building and fit-out jobs, engineering and shopfitting, where several firms send papers to each other.

@@ -3,7 +3,7 @@
 
 All clients in one table: what is wrong in each, on top, with the button that fixes it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agencies, bookkeepers, IT firms and head offices that start the day with “who needs me?”
@@ -81,4 +81,5 @@ Each client is a card: name, what is wrong, what happens next, button at the rig
 - [Switcher with All workspaces](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/all-or-one.md) in Account and workspace switchers: Start with all companies in one list, or pick one to narrow the same page.
 - [Same problem, many clients](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts/same-problem-together.md): One block per problem with every client that has it, and one button that fixes them all.
 - Alternative to [Deadline grid by client](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts/deadline-grid.md): Clients down, jobs across. Each cell has the due date and what holds it up. Tick several, run one job.
+- Alternative to [Confirm that we work together](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts/both-sides-say-yes.md): You say that you work together and what you may do. The client says yes or no, and only then the link shows.
 - Alternative to [One bill split by client](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts/one-bill-split.md): The one bill you pay, shared out: what each client costs you and what they pay.

@@ -656,13 +656,13 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Crowd control for comments `crowd-control` | component | 18 | built | `content-moderation` | 1 of 3 | Folds away or holds comments from people who are not yet trusted in a community |
 | Custom emoji manager `custom-emoji-manager` | screen | 18 | built | `emoji-icon-pickers` | 1 of 3 | Upload, name and remove a group's own small pictures, with places left |
 | Match screen and first line `dating-match` | component | 18 | built | `dating-apps` | 3 of 3 | Celebrate a mutual yes and start the talk |
-| Embargo notice `embargo` | component | 18 | mapped |  | 0 of 5 | Says that something may not be read, used or published before a set day and hour |
+| Embargo notice `embargo` | component | 18 | built | `press-pages` | 1 of 5 | Says that something may not be read, used or published before a set day and hour |
 | Announce to rooms at home `family-announcement` | component | 18 | mapped |  | 0 of 0 | One spoken or written note to every speaker |
 | Fan vote `fan-vote` | flow | 18 | built | `polls` | 1 of 1 | Pick one, share |
 | Interpreter on demand `interpreter-on-demand` | screen | 18 | built | `translators` | 1 of 2 | Bring a human interpreter into a call within a minute |
 | Large attachment as a link `large-attachment-link` | component | 18 | built | `message-composers` | 1 of 4 | A file too big for mail goes up to the cloud and a link is sent, with rights set |
 | Technical details of a media file `media-information` | component | 18 | built | `media-players` | 1 of 3 | Shows codec, size, frame rate, sound tracks and live dropped frames |
-| Bring posts and followers over `move-from-other-network` | flow | 18 | mapped |  | 0 of 3 | Change network without starting from nothing |
+| Bring posts and followers over `move-from-other-network` | flow | 18 | built | `account-changes` | 1 of 3 | Change network without starting from nothing |
 | Name pronunciation `name-pronunciation-recording` | component | 18 | built | `personal-details-fields` | 1 of 4 | Hear or record how a person says their own name |
 | People nearby `people-nearby` | screen | 18 | built | `dating-apps` | 2 of 4 | See who is around and open to contact |
 | Nudge a person `poke` | element | 18 | mapped |  | 0 of 0 | Get attention without words |
@@ -670,7 +670,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Random item button `random-article` | element | 18 | built | `single-job-buttons` | 1 of 1 | Open something by chance |
 | Scripture reader `scripture-reader` | screen | 18 | built | `book-and-comic-readers` | 4 of 4 | Read by book, chapter and verse |
 | Starter pack of people `starter-pack-of-people` | page | 18 | built | `add-friends` | 1 of 2 | A shared list of people and feeds a newcomer can follow in one press |
-| Verse and poem text `verse-and-poem-text` | component | 18 | mapped |  | 0 of 0 | Keeps line breaks as written |
+| Verse and poem text `verse-and-poem-text` | component | 18 | built | `text-styles` | 1 of 1 | Keeps line breaks as written |
 | Working-out pad `working-out-pad` | component | 18 | built | `practice-exercises` | 1 of 2 | Show how you got the answer |
 | AI likeness alert `ai-likeness-alert` | flow | 17 | built | `stolen-content-and-likeness` | 2 of 2 | Prove who you are once, then review AI-made videos that may show your face and report them |
 | Chord sheet `chord-sheet` | screen | 17 | mapped |  | 0 of 2 | Words and chords that move and change key |

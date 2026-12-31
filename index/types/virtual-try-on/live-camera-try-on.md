@@ -75,7 +75,7 @@ The camera fills the width at the top, frames scroll sideways right under it, th
 
 ## Also consider
 
-- [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something printed and have the form filled in.
+- [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something and have the form filled in.
 - [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md): See a product from all sides before buying it.
 - [Shade compare](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-try-on/shade-compare.md): The same face up to four times, each in another lipstick, foundation or hair colour.
 - Alternative to [Glasses with prescription lenses](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers/glasses-with-your-measures.md) in Personalised products: Type your prescription or take a photo of it. Lenses that do not suit it are crossed out, with the reason.

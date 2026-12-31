@@ -3,7 +3,7 @@
 
 Editors’ stories on top, then categories and charts. Install right from the list.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A store with more than about fifty apps, plug-ins or templates and somebody who writes about them.

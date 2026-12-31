@@ -3,7 +3,7 @@
 
 Trailer, “Runs well on this computer”, editions with add-ons, and reviews by hours played.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Game shops, and heavy programs for film, music or 3D with several editions.

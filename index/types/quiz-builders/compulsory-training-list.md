@@ -3,7 +3,7 @@
 
 Who must do which training until when, the late ones first, with a Remind button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Whoever has to make sure that everybody does their training: HR, safety, team leaders.

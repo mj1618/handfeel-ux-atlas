@@ -81,5 +81,5 @@ Made for the phone: full height, the card is a sheet at the bottom and the thing
 
 - [Object detection boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results/object-detection-boxes.md): Boxes with names lie over the photo. A list beside it counts each kind.
 - [Camera search](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-shopping/camera-search.md) in AI shopping and picture search: Point the camera; a dot appears on everything it knows. Press one to see it in the shop.
-- [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something printed and have the form filled in.
+- [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something and have the form filled in.
 - [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md): Get a yes from the browser for something the task needs, and carry on well after a no.

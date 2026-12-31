@@ -3,7 +3,7 @@
 
 Choose repair, change or remove, tick the data you want to keep, and see at the end what is left.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plugins and programs that hold something of value: reviews, records, photos, long settings.

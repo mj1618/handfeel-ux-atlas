@@ -3,7 +3,7 @@
 
 Clock in at the address, tick the tasks, let the client sign, clock out.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Home care, support work and cleaning with a fixed list of tasks for each client.
@@ -88,3 +88,4 @@ Map first, then the tasks. The place and the large button stay at the bottom in 
 - [Clock-in reminder on arrival](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in/arrival-reminder.md): The phone noticed when you came. Confirm the time with one press, also later.
 - Alternative to [Daily care log with pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/daily-care-round.md) in Patient records and visit notes: Large pictures for night, washing, meals, drinks and mood: one press each, and gaps are marked.
 - Alternative to [Lone worker timer: safe, or an alarm goes](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in/safe-or-alarm-timer.md): A timer runs while you are alone. Press I am safe in time, or a person is called with your place.
+- Alternative to [Support visit note, private, with next visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in/private-note-and-next-visit.md): Write how the person is, choose who may read it, and set the next visit. Those not seen for long are on top.

@@ -3,7 +3,7 @@
 
 Eight dots mark the edge; drag them into place and the ruler in the photo gives the size.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wound-and-therapy-records.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wound-and-therapy-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that want the same size whoever measures.

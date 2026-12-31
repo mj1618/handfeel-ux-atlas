@@ -4,7 +4,7 @@
 Judge whether a ready-made piece of code is worth using, and get the right version.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 28 of 100, which is how likely a normal product needs this. Also called: npm page, library page, package info, package registry, GitHub card, repo card, GitHub repo page, star button, star count, GitHub stars, release page, GitHub release, version notes, downloads by version, version history, dependency page, embed repo, gist, dependency update, dependency update pull request, update bot, breaking changes, outdated packages, upgrade assistant, version bump, grouped updates.
+9 options, most useful first. Usefulness 28 of 100, which is how likely a normal product needs this. Also called: npm page, library page, package info, package registry, GitHub card, repo card, GitHub repo page, star button, star count, GitHub stars, release page, GitHub release, version notes, downloads by version, version history, dependency page, embed repo, gist, dependency update, dependency update pull request, update bot, breaking changes, outdated packages, upgrade assistant, version bump, grouped updates, repository insights, contributors page, contributor graph, project traffic, referring sites, commit activity, bus factor.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people are tied to an older version, or a version went wrong: **Version list with downloads** (`versions-list`). Every version says if it is still safe, and copies its own command.
 - If several packages do the same job: **Compare packages side by side** (`compare-packages`). The one bad sign stands out in a row of good ones.
 - If a project already uses packages, and new versions keep coming: **Update with what may break** (`update-with-what-may-break`). It names the lines that would break and takes harmless updates together. Not tested yet.
+- If you look after the project and ask who does the work and where people come from: **Repository insights: contributors and traffic** (`who-works-on-it-and-who-visits`). People and sources can be pressed, and the weeks show their part. Not tested yet.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Star button with count | Do others like it? | A star and a number | One line | None | Low, needs sign-in |
 | Version list with downloads | Which version can I use? | Newest version, then older | A long page | Copy a fixed version | Medium: state per version |
 | Compare packages side by side | Which one of these? | Warnings in the columns | A wide page | None: choose first | High: same facts for all |
+| Repository insights: contributors and traffic | Who works on it, who comes? | Two findings over weekly bars | A page | None: for the owner | Medium: count and keep visits |
 
 ## Options
 
@@ -73,6 +75,11 @@ All versions by main number, each with its state, its downloads and its own Copy
 Up to three packages in columns, with a warning where one falls short. Best for: Choosing between packages that do the same job. Avoid when: One package is already chosen, or the packages do different things.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages/compare-packages.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-package-pages/previews/compare-packages.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-package-pages/previews/compare-packages-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-package-pages/compare-packages.html)
 
+### 9. Repository insights: contributors and traffic (`who-works-on-it-and-who-visits`)
+
+Two halves: who made the changes, week by week, and how many people visit and from where. Best for: Owners who want to know if the work hangs on one person, if it slows down, and which mention brought people. Avoid when: Strangers choosing a package. Give them the signs of health on the package page.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages/who-works-on-it-and-who-visits.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-package-pages/previews/who-works-on-it-and-who-visits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-package-pages/previews/who-works-on-it-and-who-visits-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-package-pages/who-works-on-it-and-who-visits.html)
+
 ## Pitfalls
 
 - Showing downloads or stars as proof of quality. They show how known something is, so put age, open problems and security beside them.
@@ -85,9 +92,10 @@ Up to three packages in columns, with a warning where one falls short. Best for:
 - A star number that shows 0 because it could not be loaded. Leave the number out.
 - The dollar sign or line breaks inside a command that gets copied.
 - An update that only says “major version”. Say which of its changes touch this project.
+- A ranking of people by number of changes only. Show reviews and answers too, or those who help most look idle.
 
 ## Often used with it
 
-[Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Download pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md), [App pages and install prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Security weak spots](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Pull requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests.md), [Find your way in code](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation.md), [Cloud workspaces and remote machines](https://mj1618.github.io/handfeel-ux-atlas/index/types/cloud-workspaces.md), [Setting up a project on your computer](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-development-setup.md)
+[Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Download pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md), [App pages and install prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Security weak spots](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Pull requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests.md), [Analytics screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md), [Find your way in code](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation.md), [Cloud workspaces and remote machines](https://mj1618.github.io/handfeel-ux-atlas/index/types/cloud-workspaces.md), [Setting up a project on your computer](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-development-setup.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=code-package-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages.json

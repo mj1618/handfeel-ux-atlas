@@ -74,4 +74,4 @@ The camera opens at once. Photo above, fields below, wide button.
 ## Also consider
 
 - [Insurance claim, step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/insurance-claim-step-by-step.md) in Claims, disputes and incident reports: First asks if everyone is safe, then one short question per screen, up to a claim number.
-- [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something printed and have the form filled in.
+- [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something and have the form filled in.

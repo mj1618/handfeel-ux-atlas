@@ -76,7 +76,7 @@ Made for it: small picture beside the name, sizes in two rows of three, a full-w
 
 - kiosk: Customers look up sizes themselves and call staff.
 - tablet: Picture beside the sizes, to show the customer another colour.
-- customer's phone: The product page shows which shop has the size. See [Store finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders.md): Find a shop that sells it within reach, and keep one as your own shop.
+- customer's phone: The product page shows which shop has the size. See [Store finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders.md): Find a place within reach that has or does what you need, and keep one as your own.
 
 ## Also consider
 

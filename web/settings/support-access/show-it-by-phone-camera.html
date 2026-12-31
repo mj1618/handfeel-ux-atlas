@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show the problem by phone camera</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, p, ul) { margin: 0; padding: 0; } :where(ul) { list-style: none; }
+main { max-width: 1040px; margin-inline: auto; padding: 24px 32px; display: grid; grid-template-columns: 296px minmax(0, 1fr); gap: 20px 48px; align-items: start; }
+h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: 10px; } #who { display: none; }
+.phone { position: relative; border: 8px solid var(--strong); border-radius: 36px; overflow: hidden; background: var(--strong); color: var(--on-strong); height: 580px; display: grid; }
+.live { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; }
+.live[hidden], .page[hidden] { display: none; }
+.live .topline { display: flex; align-items: center; gap: 8px; padding: 14px 16px 10px; font-weight: 600; font-size: var(--fs-13); } .topline i { width: 9px; height: 9px; border-radius: 50%; background: var(--bad); box-shadow: 0 0 0 2px var(--on-strong); }
+.cam { position: relative; min-height: 0; overflow: hidden; touch-action: none; background: var(--strong); } .cam svg.v { display: block; width: 100%; height: 100%; }
+.live .cam { cursor: grab; } .cam:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.said { padding: 12px 16px; min-height: 64px; display: grid; align-content: center; } .said b { font-size: var(--fs-13); } 
+.live .foot { display: grid; } .live .foot .ui-row { padding: 0 12px 14px; } .live .foot .ui-btn { flex: 1; } .live .foot .ui-btn { background: transparent; color: inherit; border-color: color-mix(in oklab, var(--on-strong) 45%, var(--strong)); } .live .foot .ui-btn.is-end, .live .foot .ui-btn[aria-pressed="true"] { background: var(--on-strong); color: var(--strong); } .live .foot :focus-visible { outline-color: var(--on-strong); }
+.tag { position: absolute; left: 10px; top: 10px; padding: 3px 10px; border-radius: 999px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); font-weight: 600; }
+.off { position: absolute; padding: 8px 12px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: var(--fs-13); font-weight: 600; top: 50%; } .off.is-left { left: 8px; } .off.is-right { right: 8px; }
+.page { background: var(--surface); color: var(--text); padding: 28px 20px 20px; display: grid; align-content: space-between; gap: 20px; } .page h3 { margin: 0; font-size: 20px; line-height: 28px; } .page ul { display: grid; gap: 12px; margin-top: 18px; } .page li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; }
+.desk { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) 220px; }
+.desk .cam { height: 480px; cursor: crosshair; } .desk .cam.is-still { cursor: default; } .aim { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border: 2px solid var(--on-strong); outline: 2px solid var(--strong); border-radius: 50%; pointer-events: none; } .desk .cam:not(:focus-visible) .aim { display: none; }
+.tools { display: grid; align-content: start; gap: 8px; padding: 16px; border-left: 1px solid var(--line); } .tools .ui-btn { justify-content: flex-start; } .tools p { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); margin-bottom: 4px; }
+.shots { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; min-height: 92px; padding: 12px 16px; border-top: 1px solid var(--line); } .shots svg { width: 52px; height: 68px; border-radius: 6px; display: block; } .shots ul { display: flex; gap: 8px; }
+.empty { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; padding: 24px; text-align: center; background: var(--surface-2); color: var(--text); }
+.mk { stroke: var(--accent); fill: none; } .mk .hd { fill: var(--accent); stroke: var(--surface); } .mk .rim { stroke: var(--surface); }
+@media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); padding: 12px 16px 24px; gap: 12px; } #who { display: flex; } #who button { flex: 1; } main[data-side="phone"] .deskside, main[data-side="desk"] .phoneside { display: none; } main h2 { display: none; } .phone { height: 660px; max-width: 420px; width: 100%; margin-inline: auto; } .desk { grid-template-columns: minmax(0, 1fr); } .desk .cam { height: 420px; } .tools { border-left: 0; border-top: 1px solid var(--line); grid-template-columns: 1fr 1fr; } .tools p { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main data-side="phone">
+  <span class="ui-segment" role="group" aria-label="Whose screen" id="who"><button aria-pressed="true" data-value="phone">Your phone</button><button aria-pressed="false" data-value="desk">Tom’s screen</button></span>
+  <section class="phoneside" aria-labelledby="h1"><h2 id="h1">Your phone</h2><div class="phone">
+    <div class="page" id="page" hidden></div>
+    <div class="live" id="live"><p class="topline"><i></i><span id="pt">Tom Becker sees this</span></p><div class="cam" id="pc" tabindex="0" role="img"></div><div class="foot"><p class="said" id="said" role="status"></p><div class="ui-row"><button class="ui-btn" type="button" id="light" aria-pressed="false"><i data-ui-icon="bulb"></i>Light</button><button class="ui-btn is-end" type="button" id="end">End</button></div></div></div>
+  </div></section>
+  <section class="deskside" aria-labelledby="h2"><h2 id="h2">What Tom sees at Tallybook</h2><div class="desk">
+    <div class="cam" id="dc" tabindex="0" role="application" aria-label="Customer’s camera. Arrow keys move the ring, Enter puts an arrow there"></div>
+    <div class="tools"><p id="hint">Press on the picture to put an arrow there</p><button class="ui-btn" type="button" id="freeze" aria-pressed="false"><i data-ui-icon="pause"></i><span>Freeze</span></button><button class="ui-btn" type="button" id="torch" aria-pressed="false"><i data-ui-icon="bulb"></i><span>Switch light on</span></button><button class="ui-btn" type="button" id="clear"><i data-ui-icon="undo"></i>Take arrow away</button><button class="ui-btn ui-btn--primary" type="button" id="save"><i data-ui-icon="image"></i>Save picture</button></div>
+    <div class="shots" id="shots" aria-live="polite"></div>
+  </div></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), { icon } = ui, calm = matchMedia('(prefers-reduced-motion: reduce)');
+/* The thing: an internet box on a shelf under the counter, with one cable half out. All in the units of the room, 1200 by 900. */
+const c = (a, p, b = '--surface') => `color-mix(in oklab, var(${a}) ${p}%, var(${b}))`, port = (x, k, out) => `<rect x="${x}" y="470" width="66" height="54" rx="6" fill="var(--strong)"/>${k ? `<path d="M${x + 33} ${out ? 566 : 520}C${x + 33} 700 ${x + 10 + k} 700 ${x + k} 900" fill="none" stroke="${c(out ? '--c2' : '--c1', 80)}" stroke-width="22"/><rect x="${x + 13}" y="${out ? 528 : 486}" width="40" height="56" rx="6" fill="${c('--text', 30)}"/>` : ''}`;
+const ROOM = `<rect width="1200" height="900" fill="${c('--text-muted', 38)}"/><path d="M0 610h1200v290H0z" fill="${c('--text-muted', 60)}"/><path d="M0 610h1200v14H0z" fill="${c('--text', 60)}"/><path d="M0 120h1200" stroke="${c('--text-muted', 55)}" stroke-width="6"/>
+<rect x="60" y="330" width="180" height="280" rx="10" fill="${c('--accent-2', 45)}"/><rect x="84" y="370" width="132" height="60" fill="var(--surface)"/><path d="M100 390h90M100 408h60" stroke="${c('--text', 60)}" stroke-width="6"/>
+<path d="M330 330V170M890 330V170" stroke="var(--strong)" stroke-width="18" stroke-linecap="round"/><rect x="290" y="320" width="640" height="290" rx="26" fill="${c('--text', 10)}"/><rect x="290" y="320" width="640" height="110" rx="26" fill="${c('--text', 18)}"/>
+<g><circle cx="350" cy="376" r="12" fill="var(--good)"/><circle cx="400" cy="376" r="12" fill="var(--good)"/><circle cx="450" cy="376" r="12" fill="var(--bad)"/><circle cx="500" cy="376" r="12" fill="${c('--text', 45)}"/></g><text x="600" y="388" font-size="34" font-weight="600" fill="var(--text)">Internet box</text>
+${port(340, -40)}${port(440, 0)}${port(540, 30, true)}${port(640)}<circle cx="830" cy="497" r="26" fill="var(--strong)"/><path d="M830 520c0 150 90 200 170 380" fill="none" stroke="var(--strong)" stroke-width="16"/>${[1, 2, 3, 4].map((n) => `<text x="${273 + n * 100}" y="462" font-size="22" text-anchor="middle" fill="var(--text)">${n}</text>`).join('')}
+<rect x="980" y="430" width="160" height="180" rx="8" fill="${c('--c3', 40)}"/><path d="M980 470h160" stroke="var(--surface)" stroke-width="8"/>`;
+/* The camera looks at a part of the room. Arrows are kept in room units, so they stay on the thing. */
+let cam, mark, frozen, light, shots, ended, aim, drift = 0, was = 0, dragging = false; const W = 430, asp = (el) => el.clientHeight / Math.max(1, el.clientWidth);
+const HOLE = `<g class="mk" data-mk></g>`, frame = (id) => `<svg class="v" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ROOM}<rect class="dark" width="1200" height="900" fill="var(--strong)" opacity=".42"/>${HOLE}</svg>`;
+const arrow = (m) => m ? `<path class="rim" stroke-width="20" stroke-linecap="round" d="M${m.x + 88} ${m.y + 112}L${m.x + 30} ${m.y + 38}"/><path stroke-width="12" stroke-linecap="round" d="M${m.x + 88} ${m.y + 112}L${m.x + 30} ${m.y + 38}"/><path class="hd" stroke-width="4" d="M${m.x + 6} ${m.y + 8}l54 22-36 30z"/>` : '';
+for (const id of ['pc', 'dc']) $(id).innerHTML = `${frame()}<span class="tag" hidden>Frozen picture</span><span class="off" hidden></span>${id === 'dc' ? '<span class="aim"></span><div class="empty" hidden></div>' : ''}`;
+const box = (el, k = cam) => { const w = W, h = w * 1.33; const s = Math.max(el.clientWidth / w, el.clientHeight / h); return { x: k.x - el.clientWidth / s / 2, y: k.y - el.clientHeight / s / 2, s }; };
+const now = () => { const d = frozen || calm.matches || dragging || hf?.paused ? was : was = drift; return frozen ? frozen : { x: cam.x + 26 * Math.sin(d / 1500), y: cam.y + 16 * Math.sin(d / 1100 + 1) }; };
+const see = () => { if (!cam) return; const k = now(); for (const id of ['pc', 'dc']) { const el = $(id); if (!el.clientWidth) continue; $(id).querySelector('svg').setAttribute('viewBox', `${(k.x - W / 2).toFixed(1)} ${(k.y - W * .665).toFixed(1)} ${W} ${(W * 1.33).toFixed(1)}`); const o = el.querySelector('.off'), b = box(el, k), away = !mark ? 0 : mark.x < b.x ? -1 : mark.x > b.x + el.clientWidth / b.s ? 1 : 0; o.hidden = !away; if (away) { o.className = `off ${away < 0 ? 'is-left' : 'is-right'}`; const t = away < 0 ? '← Arrow is here' : 'Arrow is here →'; if (o.textContent !== t) o.textContent = t; } } };
+let t0 = 0; const loop = (t) => { if (t - t0 < 200) drift += t - t0; t0 = t; if (cam && !ended) see(); requestAnimationFrame(loop); };
+const draw = () => { document.querySelectorAll('[data-mk]').forEach((g) => g.innerHTML = arrow(mark)); document.querySelectorAll('.dark').forEach((d) => d.setAttribute('opacity', light ? 0 : .42)); document.querySelectorAll('.tag').forEach((x) => x.hidden = !frozen);
+  $('freeze').setAttribute('aria-pressed', !!frozen); $('freeze').querySelector('span').textContent = frozen ? 'Go on live' : 'Freeze'; $('torch').setAttribute('aria-pressed', light); $('torch').querySelector('span').textContent = light ? 'Switch light off' : 'Switch light on'; $('light').setAttribute('aria-pressed', light); $('clear').disabled = !mark || off(); for (const k of ['freeze', 'torch', 'save']) $(k).disabled = off();
+  $('dc').classList.toggle('is-still', off()); $('pc').setAttribute('aria-label', `Your camera: the internet box${mark ? ', with an arrow from Tom' : ''}. Drag or use the arrow keys to film another part`); $('hint').textContent = off() ? 'You can draw as soon as the camera is on' : mark ? 'The arrow stays on the thing when the phone moves' : 'Press on the picture to put an arrow there';
+  $('shots').innerHTML = `<div><b>Case 4417</b><p class="ui-small ui-muted">${shots.length ? `${shots.length} ${shots.length === 1 ? 'picture' : 'pictures'} saved` : 'No pictures yet'}</p></div><ul>${shots.map((s, i) => `<li><svg viewBox="${s.k.x - W / 2} ${s.k.y - W * .665} ${W} ${W * 1.33}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Picture ${i + 1}">${ROOM}${s.l ? '' : '<rect width="1200" height="900" fill="var(--strong)" opacity=".42"/>'}<g class="mk">${arrow(s.m)}</g></svg></li>`).join('')}</ul>`; see(); };
+const off = () => $('live').hidden, tell = (t) => { $('said').textContent = t; };
+/* The page behind the link: before, when the camera is not allowed, and after */
+const PAGE = { link: ['Show Tom the problem', ['video', 'Tom sees what your camera sees, nothing else on your phone'], ['mic', 'You go on talking on the phone. This has no sound'], ['x-circle', 'You can end it at any time'], 'Open the camera'], blocked: ['The camera is not allowed', ['settings', 'Open the settings of your browser and allow the camera for this page'], ['image', 'Or take a photo and send that'], 'Try again', 'Send a photo'], ended: ['Tom sees nothing any more', ['image', ''], ['chat', 'A copy is in your email, with what you did'], 'Show something else'] };
+const page = (k) => { const p = PAGE[k], li = p.slice(1).filter(Array.isArray), bs = p.slice(1).filter((x) => !Array.isArray(x)); if (k === 'ended') li[0][1] = shots.length ? `Tallybook keeps ${shots.length} ${shots.length === 1 ? 'picture' : 'pictures'} with your case 4417` : 'No pictures were kept'; $('page').innerHTML = `<div><h3 tabindex="-1">${p[0]}</h3><ul>${li.map(([i, t]) => `<li>${icon(i)}<span>${t}</span></li>`).join('')}</ul></div><div class="ui-stack ui-stack--sm">${bs.map((b, i) => `<button class="ui-btn ui-btn--xl ui-btn--block ${i ? '' : 'ui-btn--primary'}" type="button" data-go="${i ? 'photo' : 'cam'}">${b}</button>`).join('')}</div>`; $('page').hidden = false; $('live').hidden = true; ended = true; const e = $('dc').querySelector('.empty'); e.hidden = false; e.innerHTML = { link: '<b>Link sent to 0491 570 006</b><span class="ui-muted">Waiting for Priya to open the camera</span>', blocked: '<b>Priya’s phone does not allow the camera</b><span class="ui-muted">Ask for a photo instead</span>', ended: '<b>Priya has ended it</b><span class="ui-muted">Your pictures are in the case</span>' }[k]; draw(); };
+const live = () => { $('page').hidden = true; $('live').hidden = false; ended = false; $('dc').querySelector('.empty').hidden = true; draw(); };
+$('page').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (!b) return; if (b.dataset.go === 'photo') { shots.push({ k: { x: 600, y: 480 }, m: null, l: true }); draw(); return ui.toast('Photo sent to Tom', { kind: 'good' }); } mark = null; frozen = null; light = false; live(); tell('Tom: Thank you. Hold it a little closer to the box.'); $('pc').focus(); });
+$('end').onclick = () => { page('ended'); $('page').querySelector('h3').focus(); };
+const point = (x, y) => { const el = $('dc'), b = box(el, now()); mark = { x: Math.round(b.x + x / b.s), y: Math.round(b.y + y / b.s) }; const hit = mark.x > 530 && mark.x < 620 && mark.y > 460 && mark.y < 640; tell(hit ? 'Tom: This cable is half out. Push it in until it clicks.' : 'Tom: Look here, please.'); draw(); };
+$('dc').addEventListener('click', (e) => { if (off()) return; const r = $('dc').getBoundingClientRect(); point(e.clientX - r.left, e.clientY - r.top); });
+const ring = () => { const a = $('dc').querySelector('.aim'); a.style.left = aim.x + '%'; a.style.top = aim.y + '%'; };
+$('dc').addEventListener('keydown', (e) => { const s = { ArrowLeft: [-4, 0], ArrowRight: [4, 0], ArrowUp: [0, -4], ArrowDown: [0, 4] }[e.key]; if (s) { e.preventDefault(); aim.x = Math.min(98, Math.max(2, aim.x + s[0])); aim.y = Math.min(98, Math.max(2, aim.y + s[1])); ring(); } if ((e.key === 'Enter' || e.key === ' ') && !off()) { e.preventDefault(); point(aim.x / 100 * $('dc').clientWidth, aim.y / 100 * $('dc').clientHeight); } });
+const go = (dx, dy) => { cam.x = Math.max(260, Math.min(940, cam.x + dx)); cam.y = Math.max(320, Math.min(600, cam.y + dy)); if (calm.matches) see(); };
+$('pc').addEventListener('keydown', (e) => { const s = { ArrowLeft: [-30, 0], ArrowRight: [30, 0], ArrowUp: [0, -30], ArrowDown: [0, 30] }[e.key]; if (s) { e.preventDefault(); go(...s); } });
+let px, py; $('pc').addEventListener('pointerdown', (e) => { if (frozen) return tell('The picture is frozen. Tom is looking at it.'); dragging = true; px = e.clientX; py = e.clientY; $('pc').setPointerCapture(e.pointerId); }); $('pc').addEventListener('pointermove', (e) => { if (!dragging) return; const s = box($('pc')).s; go((px - e.clientX) / s, (py - e.clientY) / s); px = e.clientX; py = e.clientY; see(); }); for (const t of ['pointerup', 'pointercancel']) $('pc').addEventListener(t, () => dragging = false);
+$('freeze').onclick = () => { frozen = frozen ? null : now(); tell(frozen ? 'Tom has frozen the picture. You can put your arm down.' : 'Tom: Live again.'); draw(); }; $('clear').onclick = () => { mark = null; tell(''); draw(); $('dc').focus(); };
+const lamp = (by) => { light = !light; if (by) tell(light ? 'Tom switched your light on.' : 'Tom switched your light off.'); draw(); }; $('torch').onclick = () => lamp(true); $('light').onclick = () => lamp(false);
+$('save').onclick = () => { shots.push({ k: { ...now() }, m: mark && { ...mark }, l: light }); draw(); ui.toast('Picture saved to case 4417', { kind: 'good' }); };
+$('who').addEventListener('ui:change', (e) => { document.querySelector('main').dataset.side = e.detail.value; see(); });
+document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state; cam = { x: 590, y: 480 }; mark = null; frozen = null; light = false; shots = []; aim = { x: 50, y: 50 }; ring();
+  if (s === 'link' || s === 'blocked') return page(s); if (s === 'ended') { shots = [{ k: { x: 590, y: 480 }, m: { x: 575, y: 545 }, l: true }]; return page('ended'); }
+  mark = { x: 578, y: 548 }; if (s === 'light-and-frozen') { light = true; frozen = { x: 600, y: 490 }; } if (s === 'arrow-out-of-view') cam.x = 930; live(); tell(frozen ? 'Tom has frozen the picture. You can put your arm down.' : 'Tom: This cable is half out. Push it in until it clicks.'); }));
+requestAnimationFrame(loop); addEventListener('resize', see);
+</script>
+</body>
+</html>

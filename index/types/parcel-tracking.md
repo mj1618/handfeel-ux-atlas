@@ -4,7 +4,7 @@
 See where all your parcels are, and get hold of one that did not reach you.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: package tracker app, multi-carrier tracking, parcel tracker, track my parcels, sorry we missed you, failed delivery message, redelivery request, missed delivery card, delivered but not received, missing parcel report, stolen parcel, porch theft claim, missing mail search, lost parcel.
+8 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: package tracker app, multi-carrier tracking, parcel tracker, track my parcels, sorry we missed you, failed delivery message, redelivery request, missed delivery card, delivered but not received, missing parcel report, stolen parcel, porch theft claim, missing mail search, lost parcel, arrival forecast, arrival prediction, estimated delivery date, delivery estimate, delivery window, ETA, delivery confidence.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,12 +16,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the parcel already waits in a shop or locker: **Missed delivery: collect it with a code** (`missed-delivery-collect-with-code`). Last day, code, opening hours and the way on one screen.
 - If you deliver or sell, and may take the report yourself: **Delivered but not here: look, then report** (`delivered-but-not-here`). Most turn up close by, so photo and places come before the report.
 - If the carrier takes claims only from whoever paid for sending: **Missing parcel: only the sender can search** (`only-the-sender-can-search`). Says so at once and hands over a message with every fact in it.
+- If the arrival day is uncertain, and people plan around it: **Delivery estimate with a range of days** (`day-range-and-how-sure`). A range with its chance is honest, and it narrows as the parcel moves.
 
 ## Compare
 
 | Option | Question it answers | Eye lands on | Fewest presses | What you must supply | Main risk |
 |---|---|---|---|---|---|
 | All my parcels, by arrival | What comes when? | What needs you today | 0 | Status from every carrier | Old news looks new |
+| Delivery estimate with a range of days | How sure is the day? | The range of days | 0 | History of many parcels | Looks less certain than rivals |
 | Missed delivery: pick a new day | When will you come again? | Four days | 1 | Free days, cut-off time | Missed a second time |
 | Missed delivery: collect it with a code | Where and until when? | Last day and code | 0 | Code, true opening hours | Going there too early |
 | Delivered but not here: look, then report | Where can it be? | Photo and four places | 2 | Photo, a search team | Reported too early |
@@ -36,32 +38,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 Parcels from every carrier in one list, in the order you get them. Best for: Tracker apps, shop accounts, and offices that receive many parcels. Avoid when: Customers wait for one parcel at a time: show that one with status-trackers.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking/all-my-parcels.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/previews/all-my-parcels.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/previews/all-my-parcels-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/all-my-parcels.html)
 
-### 2. Missed delivery: pick a new day (`missed-delivery-new-day`)
+### 2. Delivery estimate with a range of days (`day-range-and-how-sure`)
+
+A range of days in place of one, how sure it is, and how it gets narrower with every scan. Best for: Parcels from abroad, shops with many carriers, and anything needed by a certain day. Avoid when: The van is on its way: show the hour. Or you have too few parcels to know.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking/day-range-and-how-sure.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/previews/day-range-and-how-sure.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/previews/day-range-and-how-sure-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/day-range-and-how-sure.html)
+
+### 3. Missed delivery: pick a new day (`missed-delivery-new-day`)
 
 “We missed you”: choose day, time and what to do if nobody opens again. Best for: Carriers and shops with their own vans, large things, and parcels that need a signature. Avoid when: The parcel is already at a shop: show missed-delivery-collect-with-code.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking/missed-delivery-new-day.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/previews/missed-delivery-new-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/previews/missed-delivery-new-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/missed-delivery-new-day.html)
 
-### 3. Missed delivery: collect it with a code (`missed-delivery-collect-with-code`)
+### 4. Missed delivery: collect it with a code (`missed-delivery-collect-with-code`)
 
 The last day, a large code to show, opening hours and the way there on one screen. Best for: Carriers that leave missed parcels at a shop, post office or locker. Avoid when: The parcel is still on the van and people can choose a new day.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking/missed-delivery-collect-with-code.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/previews/missed-delivery-collect-with-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/previews/missed-delivery-collect-with-code-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/missed-delivery-collect-with-code.html)
 
-### 4. Delivered but not here: look, then report (`delivered-but-not-here`)
+### 5. Delivered but not here: look, then report (`delivered-but-not-here`)
 
 The driver’s photo and four places to look, then one button to report it missing. Best for: Carriers and shops with their own delivery that can search and pay. Avoid when: Only the sender may open a case with your carrier.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking/delivered-but-not-here.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/previews/delivered-but-not-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/previews/delivered-but-not-here-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/delivered-but-not-here.html)
 
-### 5. Add parcels from mail, a scan or a paste (`add-from-mail-scan-or-paste`)
+### 6. Add parcels from mail, a scan or a paste (`add-from-mail-scan-or-paste`)
 
 Paste any text with a number, scan the label, or add what was found in your mail. Best for: Tracker apps and accounts that follow parcels from other shops. Avoid when: All parcels come from your own shop: list them without asking.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking/add-from-mail-scan-or-paste.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/previews/add-from-mail-scan-or-paste.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/previews/add-from-mail-scan-or-paste-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/add-from-mail-scan-or-paste.html)
 
-### 6. Parcels on a map (`parcels-on-a-map`)
+### 7. Parcels on a map (`parcels-on-a-map`)
 
 Every parcel is a numbered pin; press a pin or its row to see where it is and how far. Best for: Several pick-ups in one area, small businesses, and the last hour before the van. Avoid when: People only want to know the day: a list says it faster.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking/parcels-on-a-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/previews/parcels-on-a-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/previews/parcels-on-a-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/parcels-on-a-map.html)
 
-### 7. Missing parcel: only the sender can search (`only-the-sender-can-search`)
+### 8. Missing parcel: only the sender can search (`only-the-sender-can-search`)
 
 Says that the shop has to act, hands you a finished message, then shows whose turn it is. Best for: Carriers and tracker apps where claims are taken only from the sender. Avoid when: You are the shop, or your carrier takes reports from the receiver.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking/only-the-sender-can-search.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/previews/only-the-sender-can-search.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/previews/only-the-sender-can-search-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/parcel-tracking/only-the-sender-can-search.html)
@@ -78,9 +85,10 @@ Says that the shop has to act, hands you a finished message, then shows whose tu
 - Sending people to the carrier when only the shop can start a search.
 - A report that ends in silence. Say by which day they hear from you.
 - Asking people to pick the carrier when the number already tells it.
+- One day, shown as certain, that moves every morning. Show a range until it is certain.
 
 ## Often used with it
 
-[Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Order detail pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md), [Sending and redirecting parcels](https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels.md), [Pick-up points and drop-off](https://mj1618.github.io/handfeel-ux-atlas/index/types/pickup-dropoff.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Stock and delivery date messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md), [Checking people in at the door](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md), [Private messages, calls and addresses](https://mj1618.github.io/handfeel-ux-atlas/index/types/private-messaging.md), [Ordering printed things](https://mj1618.github.io/handfeel-ux-atlas/index/types/print-orders.md), [Repair bookings](https://mj1618.github.io/handfeel-ux-atlas/index/types/repair-bookings.md), [Product passports and proof that it is real](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-passports-and-authenticity.md)
+[Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Order detail pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md), [Sending and redirecting parcels](https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels.md), [Pick-up points and drop-off](https://mj1618.github.io/handfeel-ux-atlas/index/types/pickup-dropoff.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Stock and delivery date messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Checking people in at the door](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md), [Private messages, calls and addresses](https://mj1618.github.io/handfeel-ux-atlas/index/types/private-messaging.md), [Ordering printed things](https://mj1618.github.io/handfeel-ux-atlas/index/types/print-orders.md), [Repair bookings](https://mj1618.github.io/handfeel-ux-atlas/index/types/repair-bookings.md), [Product passports and proof that it is real](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-passports-and-authenticity.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=parcel-tracking. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking.json

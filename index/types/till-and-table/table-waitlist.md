@@ -3,7 +3,7 @@
 
 One row per party: how many, minutes waited of those promised, then Text or Seat.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Restaurants, barbers and clinics where walk-ins wait for a place that fits them.
@@ -79,5 +79,6 @@ Two lines per party: people, name and minutes; then the buttons. Nothing is hidd
 - [Service desk with call next](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table/call-next-desk.md): The next number stands large with one button; the lines for each service are below.
 - [My place in the queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/queue-status-page.md) in Check-in and waiting: A page with your place, the minutes left and when to be back. A text comes when you are next.
 - [Table plan with open bills](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/table-plan-with-open-bills.md) in Point of sale and till screens: Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
+- Alternative to [Waiter sections on the room plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table/tables-for-each-waiter.md): Colour tables on the room plan for each waiter, and see the guests of each add up.
 - Alternative to [Live restaurant dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/daily-operations-dashboards/live-restaurant-dashboard.md) in Clinic and restaurant dashboards: Seats taken now, guests by half hour against your seats, sales so far and the longest wait.
 - Alternative to [Waiting now dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/daily-operations-dashboards/waiting-now-dashboard.md) in Clinic and restaurant dashboards: Each doctor’s queue as a row of minutes, the longest wait first, and who is free to help.

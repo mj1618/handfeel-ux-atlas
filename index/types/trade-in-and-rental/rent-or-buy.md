@@ -3,7 +3,7 @@
 
 Two cards, rent by the month or buy, and from which month buying is cheaper.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Costly things people may want for months: electronics, furniture, instruments, machines, prams
@@ -78,3 +78,4 @@ The two cards stay beside each other. The rest follows in one column.
 - [Rental length buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/rental-length-buttons.md): Choose one day, three days, a week or a month; the return day is worked out.
 - [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans or lengths, see the full price and choose or change one.
 - Alternative to [Rental calendar on the product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/rental-calendar.md): Press the first and the last day; taken days are crossed out and the total appears.
+- Alternative to [Rent and swap: a few things at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/swap-what-you-have-at-home.md): Pay monthly for five places. Choose the next pieces, and send back, keep or buy what you have.

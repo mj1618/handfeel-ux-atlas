@@ -3,7 +3,7 @@
   "name": "Storage, backups and deletion",
   "section": "settings",
   "job": "See what takes space, choose where files are kept, get an earlier state back, or remove it for good.",
-  "summary": "What takes space, where files are kept, the cache, photo backup, backups and restore, and deleting it all.",
+  "summary": "What takes space, where files are kept, the cache, photo backup, backups of one or all systems, restore, deletion.",
   "usefulness": 49,
   "aka": [
     "storage settings",
@@ -48,7 +48,15 @@
     "database dump",
     "partial backup",
     "manual backup",
-    "export everything"
+    "export everything",
+    "backup jobs",
+    "backup job status",
+    "backup monitoring",
+    "backup status board",
+    "backup dashboard",
+    "did last night’s backup work",
+    "unprotected systems",
+    "backup report"
   ],
   "tags": [
     "admin",
@@ -58,7 +66,10 @@
     "phone",
     "cache",
     "bucket",
-    "export"
+    "export",
+    "jobs",
+    "monitoring",
+    "IT"
   ],
   "decide": [
     {
@@ -115,6 +126,11 @@
       "if": "Somebody wants a copy by hand before a move or a risky change, and not of everything",
       "use": "choose-parts-and-format",
       "because": "They tick the parts, and see size, time and what would be missing before it starts."
+    },
+    {
+      "if": "One person looks after the backups of many systems",
+      "use": "last-good-copy-of-every-system",
+      "because": "Failures come first, a square per day shows the pattern, and systems without any backup are named."
     }
   ],
   "compare": {
@@ -214,6 +230,14 @@
         "No",
         "Good",
         "Medium: links between parts"
+      ],
+      "last-good-copy-of-every-system": [
+        "Did last night’s backups work?",
+        "One system",
+        "Not needed: only looks",
+        "No",
+        "Fair, seven days",
+        "Medium: collect every job"
       ]
     }
   },
@@ -227,7 +251,10 @@
     "A code by email in addition to typing the name",
     "Clear the cache of one device, of one store or of the whole site",
     "A saved choice of parts for the next backup by hand",
-    "More kinds of place: a network drive or a cloud drive"
+    "More kinds of place: a network drive or a cloud drive",
+    "Seven, fourteen or thirty days of squares",
+    "Squares in one row, or a calendar per system",
+    "A morning email with the same list, only when something is wrong"
   ],
   "pitfalls": [
     "Promising free space when files only moved to the bin.",
@@ -245,7 +272,9 @@
     "“Clear cache” beside “Delete data” with the same red button. One is harmless, the other is not.",
     "Clearing everything because one picture looked old. Offer the one address first.",
     "Saving a new storage place without trying it. Write, read and delete a small file first.",
-    "A backup without the customers its orders point to."
+    "A backup without the customers its orders point to.",
+    "A list of failed jobs that leaves out the systems nobody ever planned.",
+    "A green mark for a job that ended, though the copy is a fraction of its usual size."
   ],
   "usedIn": [
     "settings-pages",
@@ -263,7 +292,9 @@
     "settings-pages",
     "imports-exports",
     "integrations",
-    "export-presets"
+    "export-presets",
+    "servers-and-services",
+    "status-pages"
   ],
   "sources": [
     {
@@ -425,6 +456,30 @@
       "url": "https://wordpress.org/documentation/article/tools-export-screen/",
       "publisher": "WordPress",
       "howUsed": "Choose all content or one kind, narrow it down, then download one file.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Protected VMs report",
+      "url": "https://helpcenter.veeam.com/docs/one/userguide/protected_vms.html",
+      "publisher": "Veeam",
+      "howUsed": "Protected and unprotected machines, state and age of the last backup. A machine with an old copy counts as unprotected. Basis for last-good-copy-of-every-system.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "View protectable resources",
+      "url": "https://learn.microsoft.com/en-us/azure/business-continuity-center/tutorial-view-protectable-resources",
+      "publisher": "Microsoft Learn",
+      "howUsed": "A view of the resources that are not protected by any solution, to start with.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Graphical user interface",
+      "url": "https://pbs.proxmox.com/docs/gui.html",
+      "publisher": "Proxmox Backup",
+      "howUsed": "The dashboard sums up running and past tasks, and the task history has several filters.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1604,6 +1659,114 @@
         "done"
       ],
       "height": 820,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "last-good-copy-of-every-system",
+      "name": "Backup jobs of all systems",
+      "usefulness": 36,
+      "idea": "A row for every system with a square per day, failures first, and those without a backup named.",
+      "bestFor": "IT people, agencies and hosting firms who look after five to a few hundred systems.",
+      "avoidWhen": "One product with one backup. The list of backups says more.",
+      "tradeoffs": {
+        "gains": [
+          "Ten seconds in the morning are enough",
+          "A pattern shows: always on Sundays, for three nights",
+          "Finds the system that nobody planned a backup for"
+        ],
+        "costs": [
+          "All backup programs have to report to one place",
+          "Finding systems without a backup needs a list of all systems",
+          "Says that a copy was made, not that it can be restored, unless it is tried out"
+        ]
+      },
+      "seenIn": [
+        "Veeam ONE (protected VMs)",
+        "Azure Resiliency (resources without protection)",
+        "Proxmox Backup Server (tasks)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title and one sentence: “2 failed last night. 2 systems have no backup at all.”",
+          "Figures that are filters: All systems, Failed, Look at it, No backup, Good",
+          "One row per system: name and rhythm, last good copy, fourteen squares, size, one button",
+          "A system without a backup has the same row, with a dashed box that says what would be lost, and “Set up”",
+          "A key for the four kinds of square"
+        ],
+        "flow": [
+          "Open it: failures stand at the top, the longest first",
+          "Press “Why?”: a small panel with the reason in plain words and “Try again now”",
+          "The last square turns, then green, and the sentence at the top changes",
+          "Press any square: that night, its time, its size",
+          "Press “Set up”: every night from now on, and the first copy starts at once"
+        ],
+        "behaviour": [
+          "Order: failed, no backup, running, look at it, good. Within failed the one with the most failures in a row",
+          "“Last good” is the last copy that can be used, not the last try",
+          "A copy that is much smaller than the usual size is not good. It gets “Look at it”, with both sizes",
+          "White squares: no run was planned. They are not a failure",
+          "Several runs in a day make one square: the worst one counts",
+          "If a run fails again for the same reason, the row stays and says so",
+          "“It is fine” makes a strange copy a good one, with the name of who said so in the log",
+          "A new system on the network turns up under “No backup” by itself"
+        ],
+        "states": [
+          "default: two failed, two without, one strange",
+          "why-it-failed: the reason, open",
+          "all-good: every system has a copy",
+          "no-backup-only: the filter",
+          "nothing-yet: no jobs at all, three systems named"
+        ],
+        "keyboard": [
+          "Tab: one stop per row of squares",
+          "Left and right: the day before and after. Up and down: the same day of the next system",
+          "Enter: open that night. Escape: close"
+        ],
+        "phone": "Seven days instead of fourteen, under the name and as wide as the screen. The panel comes up from the bottom.",
+        "a11y": [
+          "Each square is a button that says day and result",
+          "Failed has a cross and strange an exclamation mark, so colour is not needed",
+          "The sentence at the top is read out when it changes"
+        ],
+        "copy": [
+          "The reason first, then the number: “The backup disk is full: 12 GB free, 640 GB needed.”",
+          "“No backup at all”, not “unprotected”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "At 7 am, only when something failed or has no copy: the rows, each with one button"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A notification after the second failure in a row, which opens the row"
+        },
+        {
+          "formFactor": "large screen",
+          "ref": "",
+          "how": "On the wall of the IT room: only the failed rows, large, or one green sentence"
+        }
+      ],
+      "alternatives": [
+        "backup-list-and-restore",
+        "servers-and-services",
+        "status-pages"
+      ],
+      "states": [
+        "default",
+        "why-it-failed",
+        "all-good",
+        "no-backup-only",
+        "nothing-yet"
+      ],
+      "height": 1020,
       "width": "full",
       "apps": [
         "any"

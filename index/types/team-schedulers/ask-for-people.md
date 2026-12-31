@@ -3,7 +3,7 @@
 
 A project asks for a skill and some weeks, not a name; the team lead answers with somebody free.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agencies, workshops, IT and consulting, where teams lend people to projects.
@@ -87,3 +87,4 @@ The form comes first, the list below. For the team lead a request opens in place
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - [Days off shown in the plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/days-off-in-the-plan.md): Leave and holidays are hatched in the planning grid, and giving work to somebody who is away asks first.
 - Alternative to [Put a crew together](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/put-a-crew-together.md): Make a crew from people, a vehicle, a phone and an area, lasting or for some days, with missing skills shown.
+- Alternative to [Hand a job to a partner firm](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/partner-crews-beside-your-own.md): Crews of partner firms stand in the same list as your own people, with free time, price and what you keep.

@@ -3,7 +3,7 @@
 
 Put your name on a gift so nobody else buys it, then buy it in any shop.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Birthdays, new homes, families, and weddings with gifts from many shops.
@@ -77,3 +77,4 @@ The button stands under the text of each row. The window is a sheet.
 - [Gift registry by category](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries/gift-registry-by-category.md): Gifts as cards under Kitchen, Table and Bedroom; taken ones turn grey and go last.
 - [Shared shortlist with votes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages/shared-shortlist.md) in Saved items and wish list pages: Several people say yes or no and comment on each item until one is chosen.
 - [Categories, tags and statuses](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-lists.md): Keep the words that everybody sorts and works by few, clear and in order.
+- Alternative to [Gifts received and thank-you list](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries/received-and-thanked.md): Who gave what: send it now, later or swap it for credit, write a thank-you, and tick it off.

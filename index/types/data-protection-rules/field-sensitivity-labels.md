@@ -3,7 +3,7 @@
 
 Every field gets a mark: not personal, personal or sensitive. The mark decides who sees it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product that stores customers or staff, above all when customers can add their own fields.

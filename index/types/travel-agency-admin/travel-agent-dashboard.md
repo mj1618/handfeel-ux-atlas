@@ -3,7 +3,7 @@
 
 What cannot wait today as a list with one button each, then trips away now and guides.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-agency-admin.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-agency-admin.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agencies and tour companies with several open trips at once

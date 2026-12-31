@@ -3,7 +3,7 @@
 
 The project you ignored longest is on top. Look, press Reviewed, and it comes back later.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People with 10 to 60 projects or lists, some of which go quiet for weeks.

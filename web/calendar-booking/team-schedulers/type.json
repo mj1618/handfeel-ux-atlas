@@ -3,7 +3,7 @@
   "name": "Team and resource planners",
   "section": "calendar-booking",
   "job": "Decide who, or which room, vehicle or machine, takes each piece of work and when, without booking anybody twice",
-  "summary": "Plan work for people, crews, rooms, vehicles or machines: who is free, who is asked for, what is too much or late.",
+  "summary": "Plan work for people, crews, partner firms, rooms, vehicles or machines: who is free, what is too much or late.",
   "usefulness": 57,
   "aka": [
     "staff scheduler",
@@ -67,7 +67,15 @@
     "field team set-up",
     "temporary crew",
     "crew management",
-    "team builder for field service"
+    "team builder for field service",
+    "subcontract a job",
+    "subcontract a trip",
+    "farm out a job",
+    "dispatch across fleets",
+    "hand a job to a partner",
+    "partner dispatch",
+    "outsourced jobs",
+    "subcontractor scheduling"
   ],
   "tags": [
     "calendar",
@@ -86,7 +94,9 @@
     "requests",
     "skills",
     "crews",
-    "vehicles"
+    "vehicles",
+    "partners",
+    "subcontractors"
   ],
   "decide": [
     {
@@ -153,6 +163,11 @@
       "if": "Two or more people go out together, with one van and one phone",
       "use": "put-a-crew-together",
       "because": "The crew is made once, jobs go to it, and missing skills show before the first job."
+    },
+    {
+      "if": "You are full or lack a skill, and firms you know can take the job",
+      "use": "partner-crews-beside-your-own",
+      "because": "Their crews stand in the same list as your people, with time, price and what you keep."
     }
   ],
   "compare": {
@@ -268,6 +283,14 @@
         "Names the missing skill, who has it",
         "Good: cards, sheets to add",
         "Medium: people, skills, dates"
+      ],
+      "partner-crews-beside-your-own": [
+        "Own people and partners together",
+        "Soonest first, own or partner",
+        "One job, 10 to 30 crews",
+        "Says no: next best on top",
+        "Very good: list, then sheet",
+        "Medium: partners’ free times, answers"
       ]
     }
   },
@@ -281,7 +304,9 @@
     "Travel or cleaning time as a paler end on each bar",
     "Skill badges on people, or only the note “Not trained for this” while a job is chosen",
     "A density switch for large teams that leaves one line per bar",
-    "A day and week switch that keeps the same people and filters"
+    "A day and week switch that keeps the same people and filters",
+    "Partners only after your own people, as a second group",
+    "A fixed price list for each partner, or a price asked for each job"
   ],
   "pitfalls": [
     "Dragging as the only way. The same move has to work with a form, with keys and with a finger.",
@@ -297,7 +322,9 @@
     "Names cut to “Safety ins…” three times over. Put what differs first, usually the customer.",
     "Fixed differences between time zones. Clocks change on different days, so work it out for the day of the meeting.",
     "A production plan that moves jobs without saying which orders get late.",
-    "A request that nobody answers. Show its state to the one who asked, and let them take it back."
+    "A request that nobody answers. Show its state to the one who asked, and let them take it back.",
+    "Sending a partner the customer’s phone number and your price without asking. Say what they will see before it goes.",
+    "A job handed over that looks done. Until the partner says yes it is still yours."
   ],
   "usedIn": [
     "booking-screen",
@@ -314,7 +341,8 @@
     "maps",
     "event-editors/find-a-time-for-all",
     "calendar-parts",
-    "production-orders"
+    "production-orders",
+    "working-with-suppliers"
   ],
   "sources": [
     {
@@ -537,6 +565,14 @@
       "url": "https://docs.oracle.com/en/industries/energy-water/network-management-system/2601/nms-users-guide/NMS/04_WT_CrewMgmt.05.3.html",
       "publisher": "Oracle",
       "howUsed": "A crew with people, vehicles, phone, type and control zone; temporary crews are deleted when they are no longer active. Basis for put-a-crew-together.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Subcontracting",
+      "url": "https://docs.tobicloud.com/en_US/configurations/subcontracting",
+      "publisher": "Tobi Cloud",
+      "howUsed": "The list of suggested drivers holds those of your own fleet and of the partner fleet, soonest first. Basis for partner-crews-beside-your-own.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -2228,6 +2264,112 @@
         "support",
         "property",
         "any"
+      ]
+    },
+    {
+      "id": "partner-crews-beside-your-own",
+      "name": "Hand a job to a partner firm",
+      "usefulness": 36,
+      "idea": "Crews of partner firms stand in the same list as your own people, with free time, price and what you keep.",
+      "bestFor": "Garages, trades, transport and cleaning firms that pass work on when they are full",
+      "avoidWhen": "You ask several firms for a price first, or never give work away",
+      "tradeoffs": {
+        "gains": [
+          "One list answers “who is soonest”, own or not",
+          "You see what is left for you before you ask",
+          "It is plain what the partner gets to know"
+        ],
+        "costs": [
+          "Partners have to share their free times",
+          "A yes takes minutes, so the plan has a state in between"
+        ]
+      },
+      "seenIn": [
+        "Tobi Cloud: drivers of a subcontracted fleet in the suggestion list"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Left: “4 to give out”, a row for each job with customer, length, deadline or its state",
+          "Right: the job in one line, switch Everybody, Own people, Partners",
+          "A row for each who can do it: name, for partners the firm with the label Partner, crew, distance and record; the time; “No extra cost” or “$118, you keep $47”; Assign or Hand over",
+          "Closed line “5 cannot take it”, with a reason for each",
+          "Hand-over dialog: highest price, answer by, what the customer pays and what you keep, and “What they may see”",
+          "After sending: four steps from handed over to their bill, their phone number and “Take it back”"
+        ],
+        "flow": [
+          "Choose a job, read the first row",
+          "Own person: Assign puts it in the plan at once",
+          "Partner: Hand over opens the dialog. Check price, time and what they see, press “Ask Eastside”",
+          "The job says “Eastside asked, answer by 10 am”",
+          "Yes: the job says so with the time. No: the job is back in your list, with their reason, and the next best on top"
+        ],
+        "behaviour": [
+          "Soonest first. At the same time your own people come before partners",
+          "Shown is the first gap long enough for the job, after everything given out here",
+          "The car and the fault are always shared. First name is on, phone number and customer price are off to begin with",
+          "The highest price cannot be under the partner’s list price. If it is above what the customer pays it says “You lose”",
+          "No answer in time counts as no; the partner is told that it is off",
+          "A partner whose insurance has ended cannot be chosen; the reason says since when",
+          "Undo for ten seconds after each step, and Take it back until the work starts"
+        ],
+        "states": [
+          "default: a job with two partner crews and one of your own",
+          "handing-over: the dialog",
+          "asked, said-yes, said-no, no-answer",
+          "no-partner: partners only, none can do it",
+          "nobody: neither own people nor partners"
+        ],
+        "keyboard": [
+          "Tab: jobs, switch, rows",
+          "Enter on a job: its list",
+          "Escape: closes the dialog and keeps nothing"
+        ],
+        "phone": "Jobs first; a press opens the job with a way back. Hand over is a wide button in each row, the dialog comes up as a sheet.",
+        "a11y": [
+          "“Partner” is a word, not only a square picture",
+          "Focus goes to the job’s heading after each step",
+          "The partner’s answer is announced"
+        ],
+        "copy": [
+          "“$118, you keep $47”",
+          "“Eastside asked, answer by 10 am”",
+          "“Off: they ring you instead”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same list, and the partner’s yes or no as a notification."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "For the partner: “Charging fault, 11 am, $118” with Yes and No."
+        }
+      ],
+      "alternatives": [
+        "suggested-people-and-times",
+        "ask-for-people",
+        "working-with-suppliers/send-a-job-to-a-trade",
+        "subcontractor-bids/invite-by-trade"
+      ],
+      "states": [
+        "default",
+        "handing-over",
+        "asked",
+        "said-yes",
+        "said-no",
+        "no-answer",
+        "no-partner",
+        "nobody"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "booking",
+        "projects"
       ]
     }
   ],

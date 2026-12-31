@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer hours, confirmed by the lead</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; } [tabindex="-1"]:focus-visible { outline: 0; }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; } .pg p, .ui-dialog p, .ui-popover p { margin: 0; text-wrap: pretty; } .pg ul, .pg ol, .ui-dialog ul { margin: 0; padding: 0; list-style: none; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); } .head > div:first-child { flex: 1 1 260px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; } .head p { color: var(--text-muted); }
+.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; } .is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; padding-top: 6px; } .ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+/* this option */
+.pg { max-width: 880px; margin-inline: auto; width: 100%; } .as { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sum { display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: end; padding-bottom: 20px; border-bottom: 1px solid var(--line-press); } .sum b { display: block; font: var(--fw-strong) 32px/40px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .sum .wait b { color: var(--text-muted); } .sum .ui-btn { margin-left: auto; }
+.e { display: grid; grid-template-columns: 64px minmax(0, 1fr) 56px 224px; gap: 4px 20px; align-items: center; min-height: 64px; padding: 10px 0; border-bottom: 1px solid var(--line); } .e .dt { color: var(--text-muted); font-variant-numeric: tabular-nums; } .e .hr { text-align: right; font-size: var(--fs-16); line-height: 24px; font-variant-numeric: tabular-nums; } .e small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .e .acts { display: flex; gap: 8px; justify-content: flex-end; } .e .no { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .e .no .ui-input { flex: 1 1 220px; min-width: 0; } .no p { flex: 1 1 220px; }
+.new { display: grid; grid-template-columns: minmax(0, 1fr) 150px 88px 190px; gap: 16px; padding: 16px 0 20px; border-bottom: 1px solid var(--line); } .new .end { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; } .new .ui-error { grid-column: 1 / -1; }
+.ui-paper { display: grid; gap: 16px; max-width: none; } .ui-paper table { width: 100%; border-collapse: collapse; } .ui-paper td, .ui-paper th { padding: 6px 0; border-bottom: 1px solid var(--line); text-align: left; font-variant-numeric: tabular-nums; } .ui-paper td:last-child, .ui-paper th:last-child { text-align: right; } .sg { font: italic 400 24px/32px Georgia, serif; }
+@media (max-width: 720px) { .e { grid-template-columns: minmax(0, 1fr) auto; } .e .dt { grid-area: 1 / 1; } .e .hr { grid-area: 1 / 2; grid-row: 1 / 3; align-self: center; } .e .wh { grid-column: 1; } .e .stt, .e .acts, .e .no { grid-column: 1 / -1; justify-content: flex-start; } .new { grid-template-columns: 1fr 1fr; } .new > :first-child, .new > :nth-child(4) { grid-column: 1 / -1; } .sum .ui-btn { margin-left: 0; flex: 1 1 100%; } .head .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page pg">
+  <div class="as"><span class="fine">See it as</span><span class="ui-segment" role="group" aria-label="See it as" id="as"><button aria-pressed="true" data-value="me">Ruby, volunteer</button><button aria-pressed="false" data-value="lead">Malik, lead</button></span></div>
+  <header class="head"><div><h1 id="t"></h1><p id="s"></p></div><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>Add hours</button></header>
+  <div class="sum" id="sum"></div>
+  <form class="new" id="new" novalidate hidden>
+    <div class="ui-field"><label class="ui-label" for="w">What did you do?</label><input class="ui-input" id="w" autocomplete="off" placeholder="Such as: packed food boxes"></div>
+    <div class="ui-field"><label class="ui-label" for="d">Day</label><div class="ui-control" data-ui-date id="db"><input class="ui-input" id="d" data-value="2026-12-27" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div class="ui-field"><label class="ui-label" for="n">Hours</label><input class="ui-input ui-input--num" id="n" placeholder="2:30" autocomplete="off"></div>
+    <div class="ui-field"><label class="ui-label" for="o">Who saw it?</label><span class="ui-select"><select id="o"><option>Malik Osei</option><option>Grace Lin</option></select></span></div>
+    <p class="ui-error" id="ne" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p><div class="end"><button class="ui-btn ui-btn--primary" id="send">Send to Malik</button><button class="ui-btn" type="button" id="no">Cancel</button></div></form>
+  <ul id="list"></ul>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3></h3><p></p></div>
+</main>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="letter" aria-labelledby="lt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="lt">Letter about your hours</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field" style="max-width:260px"><label class="ui-label" for="per">Period</label><span class="ui-select"><select id="per"><option value="2026-07-01">July to December 2026</option><option value="2026-12-01">December 2026</option></select></span></div><article class="ui-paper" id="paper"></article></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Close</button><button class="ui-btn ui-btn--primary" id="print"><i data-ui-icon="printer"></i>Print or save as PDF</button></div></dialog>
+<script>
+{
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = ui.date, TODAY = D.iso(D.today()), at = (s) => D.fromIso(s);
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, gap = (a, b) => Math.round((at(b) - at(a)) / 864e5), plus = (s, n) => D.iso(D.addDays(at(s), n));
+const day = (s) => `${at(s).getDate()} ${D.MONTHS[at(s).getMonth()].slice(0, 3)}`, wday = (s) => `${D.DAYS[at(s).getDay()].slice(0, 3)} ${day(s)}`, long = (s) => `${D.DAYS[at(s).getDay()]} ${at(s).getDate()} ${D.MONTHS[at(s).getMonth()]}`;
+// draw again and keep the focus on the same control
+const put = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.dataset.k; el.innerHTML = html; if (k) $(`[data-k="${CSS.escape(k)}"]`, el)?.focus({ preventScroll: true }); };
+
+const len = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+/* 2:30, 2.5, 2,5, 2h 30m, 90m; not understood: NaN */
+const read = (t) => { t = t.trim().toLowerCase().replace(',', '.'); let m; if ((m = t.match(/^(\d{1,2}):([0-5]\d)$/))) return +m[1] * 60 + +m[2]; if ((m = t.match(/^(\d{0,2}(?:\.\d+)?)$/)) && m[1]) return Math.round(+m[1] * 60); if ((m = t.match(/^(?:(\d+(?:\.\d+)?)\s*h(?:ours?)?)?\s*(?:(\d+)\s*m(?:in)?)?$/)) && (m[1] || m[2])) return Math.round(+(m[1] || 0) * 60 + +(m[2] || 0)); return NaN; };
+/* k: ok, wait, no */
+let E = [['2026-12-27', 'Packed food boxes', 180, 'Malik Osei', 'wait'], ['2026-12-23', 'Sorted donations before the holidays', 150, 'Malik Osei', 'wait'], ['2026-12-19', 'Served lunch', 240, 'Malik Osei', 'no', 'We closed at 2 pm that day, so it was 3 hours.'], ['2026-12-12', 'Served lunch', 210, 'Malik Osei', 'ok', '14 Dec'], ['2026-12-05', 'Drove boxes to families in the eastern suburbs', 270, 'Grace Lin', 'ok', '6 Dec'], ['2026-11-21', 'Packed food boxes', 180, 'Malik Osei', 'ok', '23 Nov'], ['2026-11-07', 'Showed two new volunteers around', 90, 'Grace Lin', 'ok', '7 Nov'], ['2026-10-17', 'Served lunch', 240, 'Malik Osei', 'ok', '18 Oct']].map(([d, w, m, o, k, x], i) => ({ id: i, d, w, m, o, k, x }));
+if (state === 'empty') E = []; if (state === 'all-confirmed' || state === 'letter') E.forEach((e) => { if (e.k !== 'ok') { if (e.k === 'no') e.m = 180; e.k = 'ok'; e.x = '28 Dec'; } });
+let who = state === 'lead' ? 'lead' : 'me', form = state === 'add', fix = null, no = null; const sum = (k) => E.reduce((s, e) => s + (e.k === k ? e.m : 0), 0), first = (n) => n.split(' ')[0];
+const line = (e, right, under = '') => `<li class="e"><span class="dt">${day(e.d)}</span><span class="wh">${h(e.w)}${who === 'lead' ? '<small>Ruby Nguyen</small>' : ''}</span><span class="hr">${len(e.m)}</span>${right}${under}</li>`;
+function draw() {
+  const me = who === 'me', W = E.filter((e) => e.k === 'wait' && (me || e.o === 'Malik Osei')), N = E.filter((e) => e.k === 'no'); $$('#as button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === who));
+  $('#t').textContent = me ? 'Your volunteer hours' : W.length ? `Ruby asks you to confirm ${many(W.length, 'visit')}` : 'Nothing to confirm';
+  $('#s').textContent = me ? 'Harbour Community Kitchen. Add them afterwards, and the person who saw it says yes.' : W.length ? 'Say yes to what you saw yourself.' : 'You get a message when somebody adds hours with your name.';
+  $('#add').hidden = !me || form; $('#new').hidden = !me || !form; $('#sum').hidden = !me || !E.length;
+  put($('#sum'), `<div><b>${len(sum('ok'))}</b>confirmed since July</div>${W.length ? `<div class="wait"><b>${len(sum('wait'))}</b>waiting for a yes</div>` : ''}<button class="ui-btn" data-ui-dialog="letter" data-k="let"${sum('ok') ? '' : ' disabled'}>${icon('file')}Letter for school or work</button>`);
+  const L = me ? [...N, ...E.filter((e) => e.k !== 'no').sort((a, b) => b.d.localeCompare(a.d))] : W;
+  put($('#list'), L.map((e) => !me ? line(e, `<span class="acts"><button class="ui-btn ui-btn--sm" data-yes="${e.id}" data-k="y${e.id}" aria-label="Yes, ${h(e.w)}, ${len(e.m)}">${icon('check', 'sm')}Yes</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-no="${e.id}" data-k="n${e.id}" aria-expanded="${no === e.id}">Not right</button></span>`, no === e.id ? `<form class="no" data-say="${e.id}"><input class="ui-input" data-k="say" aria-label="What is not right?" placeholder="What is not right? Ruby reads this"><button class="ui-btn ui-btn--lg">Send back</button></form>` : '')
+    : e.k === 'no' ? line(e, `<span class="stt"><span class="ui-badge ui-badge--warn">Not right yet</span></span>`, fix === e.id ? `<form class="no" data-fix="${e.id}"><input class="ui-input ui-input--num" data-k="fx" style="flex:0 1 96px" value="${len(e.m)}" aria-label="Hours"><button class="ui-btn ui-btn--lg">Send again</button></form>` : `<div class="no"><p class="fine">${first(e.o)}: “${h(e.x)}”</p><button class="ui-btn ui-btn--sm" data-edit="${e.id}" data-k="f${e.id}">Correct it</button></div>`)
+      : line(e, `<span class="stt">${e.k === 'ok' ? `<span class="ui-status ui-status--done">${first(e.o)} said yes, ${e.x}</span>` : `<span class="ui-status ui-status--part">Waiting for ${first(e.o)}</span>`}</span>`)).join(''));
+  $('#none').hidden = !!L.length || form; $('#none h3').textContent = me ? 'No hours yet' : 'All done'; $('#none p').textContent = me ? 'After your next visit, write down what you did and who saw it.' : 'Ruby has the answer already.';
+}
+const show = (id) => E.find((e) => e.id === +id);
+$('#as').addEventListener('ui:change', (e) => { who = e.detail.value; no = fix = null; draw(); });
+$('#add').onclick = () => { form = true; draw(); $('#w').focus(); }; $('#no').onclick = () => { form = false; draw(); $('#add').focus(); }; $('#o').onchange = () => { $('#send').textContent = `Send to ${first($('#o').value)}`; };
+$('#new').onsubmit = (e) => { e.preventDefault(); const w = $('#w').value.trim(), m = read($('#n').value), d = $('#db').uiValue, bad = (t, el) => { $('#ne').hidden = false; $('#ne span').textContent = t; $$('#new [aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid')); el.setAttribute('aria-invalid', 'true'); el.focus(); }; if (!w) return bad('Say in a few words what you did.', $('#w')); if (!d) return bad('Choose the day.', $('#d')); if (d > TODAY) return bad('Add hours after you have been there.', $('#d')); if (!(m > 0 && m <= 960)) return bad('Write the hours like 2:30 or 2.5.', $('#n'));
+  const x = { id: Math.max(-1, ...E.map((y) => y.id)) + 1, d, w, m, o: $('#o').value, k: 'wait' }; E.push(x); form = false; $('#ne').hidden = true; $$('#new [aria-invalid]').forEach((y) => y.removeAttribute('aria-invalid')); $('#w').value = $('#n').value = ''; draw(); $('#add').focus(); ui.toast(`${len(m)} sent to ${first(x.o)}`, { action: 'Undo', onAction() { E = E.filter((y) => y !== x); draw(); } }); };
+$('#list').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const { yes, no: n, edit } = b.dataset;
+  if (yes) { const x = show(yes); x.k = 'ok'; x.x = '28 Dec'; no = null; draw(); ($('#list [data-yes]') || $('#as button[aria-pressed="true"]')).focus(); ui.settle($('#list')); ui.toast(`${len(x.m)} confirmed for Ruby`, { action: 'Undo', onAction() { x.k = 'wait'; draw(); } }); }
+  if (n) { no = no === +n ? null : +n; draw(); $('[data-say] input')?.focus(); } if (edit) { fix = +edit; draw(); $('[data-fix] input').select(); } };
+$('#list').addEventListener('submit', (e) => { e.preventDefault(); const f = e.target, i = $('input', f), bad = () => { i.setAttribute('aria-invalid', 'true'); i.focus(); ui.say('Fill this in'); }; if (f.dataset.say) { if (!i.value.trim()) return bad(); const x = show(f.dataset.say); x.k = 'no'; x.x = i.value.trim(); no = null; draw(); ($('#list [data-yes]') || $('#as button[aria-pressed="true"]')).focus(); ui.toast('Sent back to Ruby with your note'); } else { const m = read(i.value), x = show(f.dataset.fix); if (!(m > 0)) return bad(); x.m = m; x.k = 'wait'; fix = null; draw(); $('#add').focus(); ui.toast(`${len(m)} sent to ${first(x.o)} again`); } });
+function paper() { const a = $('#per').value, L = E.filter((e) => e.k === 'ok' && e.d >= a).sort((x, y) => x.d.localeCompare(y.d)), s = L.reduce((n, e) => n + e.m, 0), w = sum('wait'); $('#paper').innerHTML = `<div><b>Harbour Community Kitchen</b><br>12 Quay Street<br>28 December 2026</div><p>Ruby Nguyen has given <b>${len(s)} hours</b> as a volunteer between ${day(a)} and 28 December 2026. Each visit was confirmed by the person who was in charge that day.</p><table><thead><tr><th>Day</th><th>Work</th><th>Hours</th></tr></thead><tbody>${L.map((e) => `<tr><td style="white-space:nowrap;padding-right:16px">${day(e.d)}</td><td>${h(e.w)}</td><td>${len(e.m)}</td></tr>`).join('')}<tr><th></th><th>Together</th><th>${len(s)}</th></tr></tbody></table><div><span class="sg">Malik Osei</span><br>Malik Osei, volunteer lead, malik@harbourkitchen.example</div>${w ? `<p class="ui-noprint fine">${len(w)} hours still wait for a yes and are not in the letter.</p>` : ''}`; }
+$('#letter').addEventListener('ui:open', paper); $('#per').onchange = paper; $('#print').onclick = () => print();
+draw(); if (state === 'letter') addEventListener('load', () => ui.open('letter')); if (form) $('#w').focus();
+}
+</script>
+</body>
+</html>

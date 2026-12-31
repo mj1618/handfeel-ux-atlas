@@ -3,7 +3,7 @@
 
 Slide to the amount you need, pick a share of sales, and watch cost and end date change.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/business-funding.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/business-funding.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lenders whose fee changes with the amount and the speed of paying back
@@ -73,3 +73,4 @@ One column: amount, share, sales, then the cost and the button.
 
 - [Choose one of a few amounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-funding/choose-an-offer.md): Three amounts side by side, each with its fee, share of sales and time to pay back.
 - [Loan page with extra payments](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/loan-servicing-page.md) in Loans, card debt and credit scores: What is left, the next payment and the rate, with Pay extra and what it would change.
+- Alternative to [Draw on a line of credit](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-funding/draw-from-a-credit-line.md): A limit stays open. Take any part of it, see what a day costs, pay back, and draw again.

@@ -3,7 +3,7 @@
 
 Say what each part of a half day is for: which visit, from when it opens, and how many extra people.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics and offices that must keep room for urgent and first visits.
@@ -85,3 +85,4 @@ The half day on top, the panel under it. Times are set in lists, and the save ba
 - [Bookable services](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/bookable-services.md): A list of what people can book, each with length, price and a switch, beside what customers see.
 - [Booking rules with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/rules-with-preview.md): Change notice, gaps or limits and see at once which times patients lose or gain.
 - [Weekly hours form](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/rows-per-day.md): Seven rows with opening and closing times, breaks, and copy to other days.
+- Alternative to [Lesson times by kind of day](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/lesson-times-by-kind-of-day.md): Set the bells once for a normal, short or exam day, then give each date in the calendar one kind.

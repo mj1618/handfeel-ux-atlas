@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waiter sections on the room plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 220px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.okhead { display: flex; gap: 10px; } .okhead .ui-icon { color: var(--good); flex: none; margin-top: 6px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+@media (pointer: coarse), (max-width: 860px) { .mouse { display: none; } } .s1 { --w: var(--c1); } .s2 { --w: var(--c2); } .s3 { --w: var(--c3); } .s4 { --w: var(--c4); } .s5 { --w: var(--c5); }
+.both { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-6) var(--sp-8); align-items: start; } .both > * { min-width: 0; }
+.room { position: relative; height: 560px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); } .room .in { position: absolute; inset: 14px; }
+.tb { position: absolute; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 8px 10px; border: 2px solid var(--w, var(--line-press)); border-radius: var(--r-md); background: color-mix(in oklab, var(--w, var(--surface)) 24%, var(--surface)); color: var(--text); font: inherit; text-align: left; cursor: pointer; overflow: hidden; user-select: none; } .tb:hover { background: color-mix(in oklab, var(--w, var(--text)) 34%, var(--surface)); } .tb:not([class*=" s"]) { border-style: dashed; background: var(--surface); }
+.tb .top { display: flex; justify-content: space-between; width: 100%; gap: 4px; align-items: baseline; } .tb b { font-size: var(--fs-20); line-height: 24px; } .tb .g { font-size: var(--fs-13); line-height: 18px; } .tb .i { font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-strong); }
+.zone { position: absolute; border: 1px dashed var(--line-press); border-radius: var(--r-lg); display: flex; align-items: flex-end; padding: 6px 10px; font-size: var(--fs-13); color: var(--text-muted); pointer-events: none; } .zone.bar { background: var(--wash-2); border: 0; align-items: center; }
+.team { display: grid; gap: 0; border-top: 1px solid var(--line); } .wt { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-bottom: 1px solid var(--line); } .pick { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: center; padding: var(--sp-3) var(--sp-2); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); } .pick:hover { background: var(--wash-1); } .pick[aria-pressed=true] { background: var(--wash-accent); }
+.sw { grid-row: span 2; width: 40px; height: 40px; border-radius: var(--r-md); border: 2px solid var(--w); background: color-mix(in oklab, var(--w) 24%, var(--surface)); display: grid; place-items: center; font-weight: var(--fw-strong); } .pick .nm { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .pick .ct { font-size: var(--fs-20); line-height: 24px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .pick .ln { grid-column: 2 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 62px; gap: var(--sp-2); align-items: center; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .pick .ln span:last-child { text-align: right; }
+.load { height: 8px; border-radius: 4px; background: var(--wash-2); position: relative; } .load i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--text-muted); } .load u { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); }
+.even { display: grid; gap: var(--sp-3); } .even p { margin: 0; } .even strong { font-size: var(--fs-16); line-height: 24px; }
+.act { display: grid; gap: var(--sp-2); } #st { min-height: 21px; }
+@media (max-width: 860px) { .both { grid-template-columns: minmax(0, 1fr); } .room { height: 460px; } .room .in { inset: 8px; } .tb { padding: 5px 6px; } .tb .g span { display: none; } .tb .top { flex-direction: column; gap: 0; } .tb b { font-size: var(--fs-16); line-height: 20px; } .even { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } .wrap { padding-bottom: 150px; } .act { position: fixed; inset: auto 0 0; z-index: 4; background: var(--surface); border-top: 1px solid var(--line-press); padding: var(--sp-3) var(--sp-4); grid-template-columns: auto minmax(0, 1fr); }
+  .side { order: -1; } .both { gap: var(--sp-4); } .team { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); border: 0; gap: 6px; } .wt { border: 0; grid-template-columns: minmax(0, 1fr); } .pick { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: 8px 2px; border: 1px solid var(--line-press); } .pick[aria-pressed=true] { border-color: var(--accent); } .sw { width: 32px; height: 32px; } .pick .nm { font-size: var(--fs-13); line-height: 18px; } .pick .ln { display: none; } .wt .ui-btn { justify-self: center; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1">Waiter sections</h1><p class="p ui-muted">Lunch, Monday 28 December. Choose a waiter, then press<span class="mouse"> or drag over</span> tables.</p></div><span class="ui-segment" role="group" aria-label="Count guests" id="when"><button type="button" aria-pressed="true" data-value="now">Here now</button><button type="button" aria-pressed="false" data-value="booked">Booked</button></span></header>
+  <div class="both"><section aria-label="Room plan" class="ui-stack ui-stack--sm"><div class="room"><div class="in" id="room"></div></div><p class="quiet" id="st" role="status"></p></section>
+  <aside class="ui-stack ui-stack--lg side" aria-label="Waiters"><div class="team" id="team"></div><div class="even" id="even"></div><div class="act" data-ui-foot><button class="ui-btn ui-btn--lg" type="button" id="undo" disabled><i data-ui-icon="undo"></i>Undo</button><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="save"></button></div></aside></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-do="home"><i data-ui-icon="logout"></i><span>Goes home: share out the tables</span></button><button class="ui-menu__item" data-do="clear"><i data-ui-icon="x"></i><span>Take all tables away</span></button></div>
+<script>
+/* ---- the same people and data in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state, money = ui.money;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`, sum = (a, f) => a.reduce((t, x) => t + f(x), 0), cents = (n) => Math.round(n * 100) / 100;
+/* Harrow Street: a homeware shop with a cafe. The till, the tables and the counter belong to the same place. */
+const SHOP = 'Harrow Street', TABLE = 12;
+/* Draw again without losing the keyboard's place: pressable things carry data-k. */
+function paint(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) (el.querySelector(`[data-k="${CSS.escape(k)}"]:not(:disabled)`) || el.querySelector(`[data-k="${CSS.escape(k)}"]`)?.parentElement.querySelector('button:not(:disabled)'))?.focus({ preventScroll: true });
+}
+/* ---- this option ---- */
+/* id: x and y on the plan in percent, seats, guests now, guests booked for this lunch, waiter */
+const T = [[1, 0, 0, 2, 2, 2, 'M'], [2, 20.5, 0, 2, 0, 2, 'M'], [3, 41, 0, 4, 3, 4, 'P'], [4, 61.5, 0, 4, 4, 4, 'J'], [5, 0, 27, 2, 2, 0, 'M'], [6, 20.5, 27, 6, 5, 6, 'P'], [7, 41, 27, 4, 0, 4, 'P'], [8, 61.5, 27, 4, 4, 2, 'J'], [9, 0, 54, 8, 7, 8, 'P'], [10, 20.5, 54, 2, 2, 2, 'P'], [11, 41, 54, 4, 0, 3, 'J'], [12, 61.5, 54, 4, 3, 4, 'J'], [13, 84, 2, 4, 2, 4, 'T'], [14, 84, 25, 4, 4, 4, 'T'], [15, 84, 48, 6, 0, 5, 'T'], [16, 84, 71, 4, 0, 0, 'T']].map(([id, x, y, seats, now, booked, w]) => ({ id, x, y, seats, now, booked, w }));
+let W = [{ k: 'J', n: 'Jonas', c: 1 }, { k: 'M', n: 'Mai', c: 2 }, { k: 'P', n: 'Priya', c: 3 }, { k: 'T', n: 'Tom', c: 4 }], by = 'now', at = 'M', past = [], tgt;
+if (S === 'before-service') { by = 'booked'; T.forEach((t) => { t.w = ''; t.now = 0; }); at = 'J'; }
+if (S === 'table-with-nobody') T.forEach((t) => { if (t.id === 9 || t.id === 10) t.w = ''; });
+const who = (k) => W.find((w) => w.k === k), of = (k) => T.filter((t) => t.w === k), load = (k) => sum(of(k), (t) => t[by]), snap = () => ({ t: T.map((t) => t.w), w: [...W], at }), key = () => T.map((t) => t.w).join();
+let saved = snap().t, note = '';
+$('room').innerHTML = '<span class="zone" style="left:81.500%;top:0;width:18.500%;height:100%">Garden</span><span class="zone bar" style="left:0;top:82%;width:78%;height:18%">Kitchen and bar</span>'.replace(/\.500/g, '.5') + T.map((t) => `<button type="button" class="tb" data-t="${t.id}" style="left:${t.x}%;top:${t.y}%;width:${t.x > 80 ? 13.5 : 17}%;height:${t.x > 80 ? 20 : 22}%"></button>`).join('');
+function draw() {
+  for (const t of T) { const b = $('room').querySelector(`[data-t="${t.id}"]`), w = who(t.w), g = t[by]; b.className = `tb ${w ? 's' + w.c : ''}`; b.innerHTML = `<span class="top"><b>${t.id}</b><span class="i">${w ? w.n.slice(0, 2) : '?'}</span></span><span class="g">${g || (by === 'now' ? 'Free' : '0')}${g ? `<span> ${g === 1 ? 'guest' : 'guests'}</span>` : by === 'now' ? '' : '<span> booked</span>'}</span>`; b.setAttribute('aria-label', `Table ${t.id}, seats ${t.seats}, ${count(g, 'guest')} ${by === 'now' ? 'now' : 'booked'}, ${w ? w.n : 'nobody'}`); }
+  const total = sum(T, (t) => t[by]), avg = total / W.length, top = Math.max(1, ...W.map((w) => load(w.k)), avg);
+  $('team').style.setProperty('--n', W.length);
+  paint($('team'), W.map((w) => { const n = load(w.k), c = of(w.k).length; return `<div class="wt s${w.c}"><button type="button" class="pick" aria-pressed="${at === w.k}" data-w="${w.k}" data-k="w${w.k}" aria-label="${w.n}, ${count(c, 'table')}, ${count(n, 'guest')}"><span class="sw">${w.n.slice(0, 2)}</span><span class="nm">${w.n}</span><span class="ct">${n}</span><span class="ln"><span class="load"><i style="width:${n / top * 100}%"></i><u style="left:${Math.min(99, avg / top * 100)}%"></u></span><span>${count(c, 'table')}</span></span></button><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" data-m="${w.k}" data-k="m${w.k}" aria-label="More for ${w.n}">${icon('more')}</button></div>`; }).join(''));
+  const s = [...W].sort((a, b) => load(b.k) - load(a.k)), hi = s[0], lo = s[s.length - 1], gap = load(hi.k) - load(lo.k), none = T.filter((t) => !t.w), even = !none.length && gap <= 4;
+  paint($('even'), `<p><strong>${none.length ? (none.length === T.length ? 'No table has a waiter yet' : `${none.length === 1 ? 'Table' : 'Tables'} ${none.map((t) => t.id).join(', ').replace(/, (\d+)$/, ' and $1')} ${none.length === 1 ? 'has' : 'have'} nobody`) : even ? 'Shared evenly' : `${hi.n} has ${load(hi.k)} guests, ${lo.n} ${load(lo.k)}`}</strong><br><span class="ui-small ui-muted">${count(total, 'guest')} ${by === 'now' ? 'here now' : 'booked'}, about ${Math.round(avg)} for each waiter</span></p>${even ? '' : `<button type="button" class="ui-btn ui-btn--lg" data-share data-k="share">Share evenly</button>`}`);
+  const ch = new Set(); T.forEach((t, i) => { if (t.w !== saved[i]) { ch.add(t.w); ch.add(saved[i]); } }); ch.delete(''); const n = ch.size; $('save').disabled = !n; $('save').textContent = n ? `Save and tell ${count(n, 'waiter')}` : 'Saved'; $('undo').disabled = !past.length; $('st').textContent = note;
+}
+const back = () => { const p = past.pop(); if (!p) return; W = p.w; T.forEach((t, i) => { t.w = p.t[i]; }); at = p.at; note = 'Undone'; draw(); };
+function give(t, k, paintOnly) { if (t.w === k && paintOnly) return; if (!paintOnly) past.push(snap()); const old = who(t.w); t.w = t.w === k ? '' : k; note = !t.w ? `Nobody has table ${t.id} now` : `Table ${t.id} goes ${old ? `from ${old.n} ` : ''}to ${who(k).n}${t.now && old ? ', with its open bill' : ''}`; draw(); }
+/* As few tables as possible change hands, and a waiter only gets tables next to his own */
+const cost = () => sum(W, (w) => load(w.k) ** 2 + of(w.k).length ** 2 * .3), near = (t, k) => { const o = of(k); return !o.length || o.some((u) => u !== t && Math.abs(u.x - t.x) < 24 && Math.abs(u.y - t.y) < 30); };
+const PATH = [1, 5, 9, 10, 6, 2, 3, 7, 11, 12, 8, 4, 13, 14, 15, 16];
+function share() {
+  if (T.filter((t) => !t.w).length > T.length / 2) { /* nobody has much yet: cut a walk through the room into equal pieces */
+    const L = PATH.map((id) => T.find((t) => t.id === id)), k = W.length, c = (a, b) => sum(L.slice(a, b), (t) => t[by]) ** 2 + (b - a) ** 2 * .3, memo = {}; const best = (i, m) => { if (m === 1) return [c(i, L.length), [L.length]]; const id = i + '-' + m; if (memo[id]) return memo[id]; let r = [Infinity]; for (let j = i + 1; j <= L.length - m + 1; j++) { const s = best(j, m - 1), v = c(i, j) + s[0]; if (v < r[0]) r = [v, [j, ...s[1]]]; } return memo[id] = r; };
+    let a = 0; best(0, k)[1].forEach((b, i) => { L.slice(a, b).forEach((t) => { t.w = W[i].k; }); a = b; }); return; }
+  for (const t of T.filter((x) => !x.w).sort((a, b) => b[by] - a[by])) { const can = W.filter((w) => near(t, w.k)); t.w = (can.length ? can : W).reduce((a, b) => (load(b.k) < load(a.k) ? b : a)).k; }
+  for (let i = 0; i < 30; i++) { let best = cost() - .5, m = null; for (const t of T) { const was = t.w; for (const w of W) if (w.k !== was && near(t, w.k)) { t.w = w.k; const c = cost(); if (c < best) { best = c; m = [t, w.k]; } } t.w = was; } if (!m) break; m[0].w = m[1]; }
+}
+const shared = (say) => { const a = key().split(','); share(); const n = T.filter((t, i) => t.w !== a[i]).length; note = say || (n ? `${count(n, 'table')} ${n === 1 ? 'changes' : 'change'} hands` : 'This is as even as it gets with tables side by side'); draw(); };
+let down = null, painted = false;
+$('room').addEventListener('pointerdown', (e) => { painted = false; const b = e.target.closest('[data-t]'); if (b && e.pointerType === 'mouse' && !e.button) down = +b.dataset.t; });
+addEventListener('pointermove', (e) => { if (!down) return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-t]'), id = b && +b.dataset.t; if (!id || (id === down && !painted)) return; if (!painted) { painted = true; past.push(snap()); give(T.find((t) => t.id === down), at, true); } give(T.find((t) => t.id === id), at, true); });
+addEventListener('pointerup', () => { down = null; }); addEventListener('pointercancel', () => { down = null; });
+$('room').onclick = (e) => { if (painted) { painted = false; return; } const b = e.target.closest('[data-t]'); if (b) give(T.find((t) => t.id === +b.dataset.t), at); };
+$('team').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.m) { tgt = b.dataset.m; return; } at = b.dataset.w; note = `Press the tables that ${who(at).n} takes`; draw(); };
+$('even').onclick = (e) => { if (e.target.closest('[data-share]')) { past.push(snap()); shared(); $('undo').focus({ focusVisible: false }); } };
+$('more').onclick = (e) => { const b = e.target.closest('[data-do]'); if (!b) return; ui.hide($('more')); const w = who(tgt), n = of(tgt).length; if (b.dataset.do === 'home' && W.length === 1) return ui.toast(`${w.n} is the only waiter left`); past.push(snap()); of(tgt).forEach((t) => { t.w = ''; }); if (b.dataset.do === 'home') { W = W.filter((x) => x !== w); if (at === w.k) at = W[0].k; shared(`${w.n} goes home. ${count(n, 'table')} shared out among ${W.map((x) => x.n).join(', ')}`); } else { note = `${w.n} has no tables now`; draw(); } };
+$('when').addEventListener('ui:change', (e) => { by = e.detail.value; note = ''; draw(); });
+$('undo').onclick = back; $('save').onclick = () => { const n = $('save').textContent.replace('Save and tell ', ''); saved = snap().t; past = []; note = ''; draw(); ui.toast(`Saved. ${n} ${n === '1 waiter' ? 'sees' : 'see'} the new tables on the phone`, { kind: 'good' }); };
+addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z')) { e.preventDefault(); back(); } });
+if (S === 'before-service') queueMicrotask(() => $('when').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'booked')));
+if (S === 'shared-evenly') { past.push(snap()); shared(); } else if (S === 'one-goes-home') { past.push(snap()); of('T').forEach((t) => { t.w = ''; }); W = W.filter((w) => w.k !== 'T'); shared('Tom goes home. 4 tables shared out among Jonas, Mai, Priya'); } else draw();
+</script>
+</body>
+</html>

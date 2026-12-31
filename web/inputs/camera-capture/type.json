@@ -2,8 +2,8 @@
   "id": "camera-capture",
   "name": "Camera scanners",
   "section": "inputs",
-  "job": "Point the camera at something printed and have the form filled in.",
-  "summary": "Six ways: ID document, text into a field, business card, text in a photo, check the text, meter reading.",
+  "job": "Point the camera at something and have the form filled in.",
+  "summary": "Seven ways: ID, text into a field, business card, text in a photo, check the text, count things, meter reading.",
   "usefulness": 38,
   "aka": [
     "ID card scanner",
@@ -26,14 +26,22 @@
     "OCR correction",
     "proofread scanned text",
     "scanned text review",
-    "check recognised text"
+    "check recognised text",
+    "count by camera",
+    "object counter",
+    "counting app",
+    "count items in photo",
+    "photo counter",
+    "pill counter",
+    "pipe counter"
   ],
   "tags": [
     "camera",
     "OCR",
     "scan",
     "forms",
-    "phone"
+    "phone",
+    "count"
   ],
   "decide": [
     {
@@ -65,6 +73,11 @@
       "if": "A whole page was read, and the words must be right before you keep them",
       "use": "check-the-read-text",
       "because": "It leads from one doubtful word to the next, each beside its picture. Nobody has to compare every line."
+    },
+    {
+      "if": "Somebody has to count many equal things: pipes, boxes, tablets, seedlings",
+      "use": "count-things-in-a-photo",
+      "because": "Every one gets a dot, so a missed one is seen at once and added with one press."
     }
   ],
   "compare": {
@@ -117,6 +130,13 @@
         "Marks the word, shows the cut-out",
         "Yes, best there",
         "High: position of each word"
+      ],
+      "count-things-in-a-photo": [
+        "One number",
+        "You",
+        "Press to add or remove dots",
+        "Yes, from a photo",
+        "High: trained for each thing"
       ]
     }
   },
@@ -128,7 +148,9 @@
     "Which fields the form holds",
     "Reading aloud what was found",
     "Several cards one after the other",
-    "Text translated on the spot"
+    "Text translated on the spot",
+    "Numbers in place of dots when counting",
+    "Several photos added up when not everything fits in one"
   ],
   "pitfalls": [
     "The camera opens before anybody pressed anything, so people refuse it",
@@ -140,14 +162,16 @@
     "A light that blinds a glossy card",
     "A scan overwrites what somebody already typed",
     "The frame cuts off the edges of the document",
-    "Read text without the picture beside it: nobody can tell a wrong figure from a right one"
+    "Read text without the picture beside it: nobody can tell a wrong figure from a right one",
+    "A count without marks on the photo: nobody can see what was missed"
   ],
   "usedIn": [
     "identity-checks",
     "customer-profiles",
     "personal-details-fields",
     "bills-expenses",
-    "asset-registers"
+    "asset-registers",
+    "stock-control"
   ],
   "goesWith": [
     "uploads",
@@ -155,7 +179,8 @@
     "id-number-fields",
     "device-permission-prompts",
     "text-fields",
-    "file-viewers"
+    "file-viewers",
+    "stock-control"
   ],
   "sources": [
     {
@@ -243,6 +268,14 @@
       "url": "https://screensdesign.com/articles/mobile-ocr-text-review-correction-ux/",
       "publisher": "ScreensDesign",
       "howUsed": "How phone scanners switch between picture and text, and why a correction must stay tied to its place.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Correct Errors in Your Count",
+      "url": "https://countthings.com/en/guides/0006",
+      "publisher": "CountThings from Photos",
+      "howUsed": "A marker on each thing; add and delete by tapping, zoom for small ones, the total follows, then save",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -909,6 +942,127 @@
       "apps": [
         "property",
         "logistics"
+      ]
+    },
+    {
+      "id": "count-things-in-a-photo",
+      "name": "Count things in a photo",
+      "usefulness": 20,
+      "idea": "Every pipe in the photo gets a dot. Press to add a missed one or take a wrong one away.",
+      "bestFor": "Goods coming in, stock counts, building sites, pharmacies, nurseries",
+      "avoidWhen": "Things lie behind each other, or each has a barcode that has to be read anyway",
+      "tradeoffs": {
+        "gains": [
+          "Seconds in place of minutes, and no losing count",
+          "Mistakes can be seen and put right",
+          "The photo with its dots is proof for the supplier"
+        ],
+        "costs": [
+          "Only counts what the photo shows",
+          "Has to be trained for each kind of thing",
+          "A number looks right even when it is one off"
+        ]
+      },
+      "seenIn": [
+        "CountThings from Photos"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The photo, large, with a yellow dot on each thing that was counted",
+          "Below it Undo, Take again, smaller and larger",
+          "A field with the total in large figures",
+          "One line that compares it with the delivery note",
+          "Save count"
+        ],
+        "flow": [
+          "Take a photo from the front. The dots appear and the total stands in the field",
+          "Read the line: 1 fewer than on the delivery note, which says 48",
+          "Look for a pipe without a dot and press it. Press a dot that is on something else",
+          "The total follows each press. The line says The same as on the delivery note",
+          "Press Save count. The photo is kept with its dots"
+        ],
+        "behaviour": [
+          "One press does both: on a dot it goes, elsewhere one comes. No switching between add and delete",
+          "A new dot jumps to the middle of the round thing under the finger",
+          "A finger may miss a dot by 16 px, but never takes the neighbour: the nearest counts",
+          "A drag is no press: after 8 px it moves the larger picture",
+          "Larger: up to 4 times, with the buttons, two fingers, or Ctrl and the wheel",
+          "Undo goes back dot by dot",
+          "The total can be typed over. Then the line says You typed 50. The photo has 47 dots, with Use 47",
+          "A new press on the photo counts again by dots",
+          "A difference is no error: it can be saved, and the delivery is marked short or over",
+          "No pipes found or a blurred photo: the field stays empty, never 0"
+        ],
+        "states": [
+          "Default: 47 dots, two pipes missed, a lamp counted by mistake",
+          "Corrected: the same as on the delivery note",
+          "Larger: a dark corner close up",
+          "Typed another number",
+          "Nothing found: how to stand, or type it",
+          "Blurred: take it again, or type it",
+          "Saved: photo kept as proof"
+        ],
+        "keyboard": [
+          "Arrow keys on the photo: move a ring, with Shift in small steps",
+          "Enter or Space: adds or takes away the dot in the ring",
+          "+ and -: larger and smaller",
+          "Ctrl or Command and Z: undo",
+          "Enter in the field: saves"
+        ],
+        "phone": "Photo over the full width, then the field and the button. Two fingers make it larger, which small things need.",
+        "a11y": [
+          "The ring says whether it is on a dot",
+          "Every change says the new total",
+          "The dot has a dark edge, so it is seen on light and dark things",
+          "The total is an ordinary number field, so nobody needs the photo"
+        ],
+        "copy": [
+          "Say the difference in words: 1 fewer than on the delivery note",
+          "Name the thing: Steel pipes counted, not Objects detected"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "This is a job for the phone"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same with a larger photo; better for tablets and seeds"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "Choose a photo that somebody sent and correct it with the mouse"
+        },
+        {
+          "formFactor": "spatial",
+          "ref": "",
+          "how": "Dots stand on the real things while you walk round the pile"
+        }
+      ],
+      "alternatives": [
+        "meter-reading-scanner",
+        "stock-control",
+        "number-fields"
+      ],
+      "states": [
+        "default",
+        "corrected",
+        "larger",
+        "typed-another-number",
+        "nothing-found",
+        "blurred",
+        "saved"
+      ],
+      "height": 640,
+      "width": "container",
+      "apps": [
+        "logistics",
+        "commerce"
       ]
     }
   ]

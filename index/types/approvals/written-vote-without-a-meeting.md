@@ -3,7 +3,7 @@
 
 The exact words on paper. Vote for, against or abstain, sign with your name, and see the shares add up.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Boards, owners of a company, housing associations and clubs that must decide between two meetings.

@@ -3,7 +3,7 @@
 
 Your own Install button, or the sign in the address bar, opens the browser's small dialog.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Web apps people use often on Chrome, Edge or Android, where the browser can install.
@@ -74,4 +74,4 @@ The dialog comes up as a sheet. After installing, the icon is on the home screen
 - [Download button for this device](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/this-device-button.md) in Download pages: One big button already names your system; other devices stand below.
 - Alternative to [App icon shortcuts](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings/actions-on-the-app-icon.md): Hold or right-click the app’s icon and start a job, or go back to a recent thing.
 - Alternative to [App window without browser bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps/own-window-no-bars.md) in Web apps without the browser around them: The site opens like a program: only a title bar, with Back, Reload and Copy link in the page.
-- Alternative to [Open with this app](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-file-access/open-with-this-app.md) in Open and save files on your own computer: Double-click or right-click a file on your computer and it opens in your installed web app.
+- Alternative to [App card from a code, without installing](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings/small-part-without-installing.md): Scan a code and a card from below opens just that one task; the whole app is offered afterwards.

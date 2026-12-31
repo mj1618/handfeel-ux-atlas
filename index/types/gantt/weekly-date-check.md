@@ -3,7 +3,7 @@
 
 Every Monday each person says yes or later to their next dates. The plan stays true without a meeting.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. In every plan we looked at a wrong date looks as sure as a right one, and somebody has to chase people for news. Here the plan asks: at most five questions, one press each, and only dates that are near. Who says "later" sees the effect on others first, and the lead decides. Closest things: reminders by automation, stand-up bots that ask for text, and status updates on goals. It could fail when people press yes without thinking, or when a later date is punished.

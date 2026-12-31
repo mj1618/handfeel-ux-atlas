@@ -3,7 +3,7 @@
 
 Seven sizes and weights for a whole product, each with one job.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every screen of an application
@@ -84,3 +84,4 @@ The same sizes. Page title 22 to 24 px. Do not make text smaller to fit: let it 
 - [Long reading text](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/long-reading-text.md): Larger text, more space between lines and a narrow column for reading.
 - [Stat with comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
 - [Grouped description list](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
+- Alternative to [Poem and verse text](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/lines-kept-as-written.md): Every line ends where the writer ended it. A line that is too long goes on below, set in.

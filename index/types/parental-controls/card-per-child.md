@@ -3,7 +3,7 @@
 
 One card for each child: time left today, what they ask for, Pause, and their limits.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first page of any family or parental control area.
@@ -82,4 +82,5 @@ Cards stand below each other, the request on top. On the limits page each contro
 - [Teen account with a family centre](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/teen-family-centre.md): Parents see who their teen talked to this week, never the words, and the teen sees the same.
 - [Profile picker (who is watching?)](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/profile-picker.md) in Choices before you enter: Pick your face at the start. Some ask for a PIN, and a child’s cannot be left.
 - Alternative to [Ask for more time](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/ask-for-more-time.md): The child asks for 15, 30 or 60 minutes with a reason; the parent answers with one press.
+- Alternative to [Pause the internet for one person](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/internet-off-for-one-person.md): All devices of one person are a group. One press stops them now, until a time, or each night.
 - Alternative to [Limits and spending by person](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-card-help/spending-by-person.md) in Bank cards: order, lose, share: Everyone with a card, what they spent and what is left. Press one to change the limit or freeze.

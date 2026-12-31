@@ -3,7 +3,7 @@
   "name": "File viewers, galleries and players",
   "section": "files-content",
   "job": "Let someone look closely at a picture, document or recording without downloading it.",
-  "summary": "Photos, huge pictures, galleries, PDFs to read, mark and arrange, drawings, medical scans, books, sheets, sound.",
+  "summary": "Photos, huge pictures, galleries, PDFs to read, mark and arrange, drawings, scans, books, places kept, sheets, sound.",
   "usefulness": 62,
   "aka": [
     "lightbox",
@@ -94,7 +94,15 @@
     "whole slide viewer",
     "microscope slide viewer",
     "digital pathology",
-    "zoomable picture"
+    "zoomable picture",
+    "furthest page sync",
+    "sync to furthest page read",
+    "continue on another device",
+    "resume reading",
+    "reading position sync",
+    "page sync",
+    "continue where you left off",
+    "sync conflict of places"
   ],
   "tags": [
     "photos",
@@ -136,7 +144,10 @@
     "tiles",
     "microscope",
     "overview",
-    "scale bar"
+    "scale bar",
+    "sync",
+    "devices",
+    "resume"
   ],
   "decide": [
     {
@@ -218,6 +229,11 @@
       "if": "One picture is so large that it cannot be loaded whole: a slide, a map, a painting",
       "use": "zoom-into-a-huge-picture",
       "because": "Only the part in view is fetched, and the overview shows where you are. Not tested yet."
+    },
+    {
+      "if": "People go on with a long document on another device, and the two places differ",
+      "use": "further-on-another-device",
+      "because": "They see both places and choose, instead of being moved. Not tested yet."
     }
   ],
   "compare": {
@@ -357,6 +373,14 @@
         "No, needs the window",
         "Good: pinch and overview",
         "High, or a library"
+      ],
+      "further-on-another-device": [
+        "One text, two reading places",
+        "One press to the other place",
+        "None: first lines only",
+        "No, asks over it",
+        "Very good, as a sheet",
+        "Medium: places on the server"
       ]
     }
   },
@@ -389,7 +413,8 @@
     "A mark so dark that nobody can read the page, or only in a margin that is cut off in a second.",
     "Opening an old version of a plan without saying so.",
     "A detail that opens on its sheet with no way back to the same spot on the plan.",
-    "A huge picture without an overview. After three zooms nobody knows where they are."
+    "A huge picture without an overview. After three zooms nobody knows where they are.",
+    "Jumping to the furthest page by itself. Somebody who only leafed ahead, or a child with the tablet, moves everybody."
   ],
   "usedIn": [
     "file-managers",
@@ -762,6 +787,30 @@
       "url": "https://qupath.readthedocs.io/en/stable/docs/starting/first_steps.html",
       "publisher": "QuPath",
       "howUsed": "Magnification in the toolbar, a scale bar that follows it, and an overview to move around.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Syncing issues with books read by Alexa",
+      "url": "https://digprjsurvey.amazon.com/csad/help/node/GDNJ68Z4KQE9VRRT",
+      "publisher": "Amazon",
+      "howUsed": "The most recent page and the furthest page are different things. Basis for the two labels in further-on-another-device.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "4 fixes for Kindle books not syncing between devices",
+      "url": "https://www.guidingtech.com/fix-kindle-books-not-syncing-between-devices/",
+      "publisher": "Guiding Tech",
+      "howUsed": "“Sync to furthest page read” as a command in the book. Basis for further-on-another-device.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Progress sync",
+      "url": "https://github.com/koreader/koreader/wiki/Progress-sync",
+      "publisher": "KOReader",
+      "howUsed": "Reading progress across devices, by itself or by hand, and only for exactly the same file.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -2689,6 +2738,118 @@
         "slow-connection",
         "no-connection",
         "no-marks"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "further-on-another-device",
+      "name": "Go to the furthest page read on another device",
+      "usefulness": 29,
+      "idea": "Two devices are on different pages: both places are shown side by side, and you go there or stay.",
+      "bestFor": "Books, manuals, long PDFs, courses and recordings that people go on with on another device.",
+      "avoidWhen": "Short documents, or files that several people open with one account: their places would mix.",
+      "tradeoffs": {
+        "gains": [
+          "Both places can be recognised by their words, so nobody leafs around to find out",
+          "Never jumps by itself, and one press brings you back",
+          "Tells apart where you were last and where you were furthest"
+        ],
+        "costs": [
+          "A question before reading starts",
+          "Needs an account and a connection"
+        ]
+      },
+      "seenIn": [
+        "Kindle",
+        "KOReader"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The document, open at the place of this device",
+          "A question over it: “You read further on your phone”",
+          "One card per place, in page order: device, page, day and time, chapter, the first lines there, and its button",
+          "The recommended place has a frame and the filled button",
+          "A rule for next time: Ask me, Go where I read last, Stay on this device’s page",
+          "At the foot a small device mark on the page slider, and “Phone: page 6”, which opens the question again"
+        ],
+        "flow": [
+          "Open the document. If another device is on a page you cannot see, the question comes",
+          "Go to page 6: the document is there, and the top says “Now as on your phone” with Back to page 3",
+          "Stay on page 3: nothing moves, the other place stays at the foot",
+          "Turn three pages: the way back goes, because you have settled"
+        ],
+        "behaviour": [
+          "A place is a word in the text, not a page number, so it survives another screen and text size. The page number is worked out for this screen",
+          "It asks only when the other place is not on the pages in view, and once for each move of the other device",
+          "The recommended place is where the person read last, not the furthest: leafing ahead weeks ago should not win. When they differ, the cards say Read last and Furthest",
+          "If the other device is further back, the heading says “You read last on your phone”",
+          "Escape or a press outside means stay",
+          "No connection: it says that the other device may be further, and asks after connecting",
+          "The buttons keep the page numbers they promise: messages never change the height of the text"
+        ],
+        "states": [
+          "Two devices",
+          "Three devices",
+          "Leafed ahead: last and furthest are different places",
+          "Jumped, with the way back",
+          "Same page: no question",
+          "No connection"
+        ],
+        "keyboard": [
+          "Enter: go to the recommended place",
+          "Tab: to the other places and the rule",
+          "Escape: stay",
+          "Left, right, Space: turn pages"
+        ],
+        "phone": "The question is a sheet from below with the places under each other and two lines of text each. The other device is named at the foot.",
+        "a11y": [
+          "The dialog has the finding as its name, and each card is a group with the name of its device",
+          "The focus starts on the recommended button and goes to the text afterwards; the new page is announced"
+        ],
+        "copy": [
+          "“You read further on your phone”, not “Sync conflict”",
+          "Buttons name the page: “Go to page 6”, “Stay on page 3”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A sheet with both places"
+        },
+        {
+          "formFactor": "eink",
+          "ref": "",
+          "how": "The same question in two buttons, without excerpts"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“You were in chapter 3 last night. Shall I go on there?”"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "For films: “Go on at 41 min” or “From the beginning”"
+        }
+      ],
+      "alternatives": [
+        "book-reader",
+        "paper-with-pages",
+        "sync-presence"
+      ],
+      "states": [
+        "default",
+        "three-devices",
+        "leafed-ahead",
+        "jumped",
+        "same-page",
+        "no-connection"
       ],
       "height": 760,
       "width": "full",

@@ -3,7 +3,7 @@
 
 Old and new number, who is told, and a code; chats, groups and profile stay.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Chat, delivery, taxi and payment apps where the phone number is how people sign in and are found.
@@ -86,5 +86,5 @@ One column, the note as others see it below the form. The code is filled in from
 - [Merge two accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes/merge-two-accounts.md): Both accounts side by side: pick which detail stays, and see what adds up and what ends.
 - [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md): Let someone keep their own details, look and sign-in right and safe.
 - Alternative to [Change the country of an account](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes/move-to-another-country.md): Say why, clear what blocks the move, see what stays behind, then enter a new address and card.
+- Alternative to [Move to a new phone or computer](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes/move-to-a-new-device.md): Old and new side by side show the same code. Tick what comes along, copy, and check what is missing.
 - Alternative to [Start, stop or move a utility service](https://mj1618.github.io/handfeel-ux-atlas/index/types/switching-providers/start-stop-or-move-service.md) in Switch or move energy, internet and phone: One form for three needs. A bar shows days paid twice or missing between two homes.
-- Alternative to [Keep your phone number (number transfer)](https://mj1618.github.io/handfeel-ux-atlas/index/types/switching-providers/keep-your-number.md) in Switch or move energy, internet and phone: Give the number, the code from the old provider and the day it moves.

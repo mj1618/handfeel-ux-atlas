@@ -4,7 +4,7 @@
 Hand many confidential papers to outsiders in a fixed order, and control and see who reads what.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: virtual data room, VDR, deal room, data room index, due diligence room, investor data room, document pack, bundle builder, court bundle, closing binder, rights-protected viewer, view-only document, dynamic watermark, confidential document sharing.
+9 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: virtual data room, VDR, deal room, data room index, due diligence room, investor data room, document pack, bundle builder, court bundle, closing binder, rights-protected viewer, view-only document, dynamic watermark, confidential document sharing, page heat map, page-by-page analytics, document analytics, pitch deck analytics, reader drop-off, transmittal, document transmittal, transmittal register, proof of delivery for documents, acknowledgement of receipt, document control.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If outsiders will ask many questions about the papers: **Data room questions and answers** (`questions-and-answers`). Each question gets one owner, a check, and one answer for all bidders.
 - If the papers must leave as one numbered file: **Document bundle builder** (`document-bundle-builder`). Numbers and the contents page follow the order by themselves.
 - If a paper may be read but must not be kept: **Protected document viewer with watermark** (`protected-document-viewer`). The reader’s name lies across every page, and copies have to be asked for.
+- If one paper matters most, and you want to know which page held or lost them: **Page heat map by reader** (`time-on-each-page`). The report stops at folders; this shows each page. Not tested yet.
+- If you must prove later who got which version, and when: **Transmittal: proof of what was sent** (`proof-of-what-was-sent`). Each sending has a number, is locked, and collects receipts. Not tested yet.
 
 ## Compare
 
@@ -28,6 +30,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Who saw what report | The owner of the room | Who reads what? | Any, by folder | Who reads most | Folders under each group |
 | Data room questions and answers | Both sides | Who answers this? | Any | The next open question | List, then one question |
 | Document grid data room | Investors, boards | What do I read first? | 5 to 30 | First pages as pictures | Two columns |
+| Page heat map by reader | The owner of the room | Which page held them? | One at a time | The darkest page | Pages down, readers across |
+| Transmittal: proof of what was sent | Sender, then receiver | Who has which version? | 1 to about 50 per sending | What was sent, who confirmed | Receipts first, papers as cards |
 
 ## Options
 
@@ -66,6 +70,16 @@ Each question goes to one expert, is checked, then answered to one bidder or all
 First pages as pictures under a few headings; each says if you have read it. Best for: Fundraising, board papers and tenders with 5 to 30 papers. Avoid when: People quote papers by number, or there are more than about 30.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-rooms/document-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/data-rooms/previews/document-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/data-rooms/previews/document-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/data-rooms/document-grid.html)
 
+### 8. Page heat map by reader (`time-on-each-page`)
+
+Pages of one paper across, readers down, darker for longer: see what held them and where they stopped. Best for: Sellers and founders who want to know which clause or slide to talk about in the next call. Avoid when: You need the whole room at once, or papers of one or two pages. Use the report by group and folder.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-rooms/time-on-each-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/data-rooms/previews/time-on-each-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/data-rooms/previews/time-on-each-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/data-rooms/time-on-each-page.html)
+
+### 9. Transmittal: proof of what was sent (`proof-of-what-was-sent`)
+
+One numbered sending: which papers in which version, to whom, why, and who confirmed receipt. Best for: Building plans, contracts and tenders, where work from an old version is expensive and somebody asks later who had what. Avoid when: People only need to read. A share link or the room itself is less work.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-rooms/proof-of-what-was-sent.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/data-rooms/previews/proof-of-what-was-sent.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/data-rooms/previews/proof-of-what-was-sent-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/data-rooms/proof-of-what-was-sent.html)
+
 ## Pitfalls
 
 - Renumbering after people have started to quote numbers: keep them and add 4A
@@ -74,9 +88,10 @@ First pages as pictures under a few headings; each says if you have read it. Bes
 - Hiding a folder but leaving its name in search, in the index file or in a gap of the numbers
 - Publishing an answer with the name of the bidder who asked
 - Counting an open tab as reading: stop the clock after 2 minutes without a move
+- Changing a sending after it went out. Then it proves nothing: send a new one
 
 ## Often used with it
 
-[Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md), [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Compare files and folders](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-comparison.md), [CAD viewers with measuring](https://mj1618.github.io/handfeel-ux-atlas/index/types/cad-viewers.md), [Document requests and binders](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-request-lists.md), [Document review and text coding](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-and-document-tagging.md)
+[Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md), [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Compare files and folders](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-comparison.md), [CAD viewers with measuring](https://mj1618.github.io/handfeel-ux-atlas/index/types/cad-viewers.md), [Document requests and binders](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-request-lists.md), [Document review and text coding](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-and-document-tagging.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=data-rooms. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-rooms.json

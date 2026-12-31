@@ -3,7 +3,7 @@
 
 Take a photo of your room and press a wall. The wall takes the colour, the shadows stay.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Paint, wallpaper and flooring, once people are down to a few colours
@@ -78,4 +78,5 @@ The photo stays on top, tools directly under it, then swatches. The camera opens
 - [Sample room visualiser](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/sample-room-visualiser.md): Pick a ready room and press a paint, floor or fabric to see it there at once.
 - [Live camera preview (AR)](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/live-camera-preview.md): Point your phone at the room: the sofa stands there at real size, or the wall takes a colour.
 - [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md): Make a photo, or several, fit for its place without leaving the app.
+- Alternative to [Material board for a room](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/materials-side-by-side.md): Real-looking samples of floor, paint, cloth, wood and stone lie side by side, each tied to its place in the room.
 - Alternative to [Paint match from the camera](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/colour-from-the-camera.md) in Colour pickers: Point the camera at a wall or cloth and get the nearest real paints, and how close they are.

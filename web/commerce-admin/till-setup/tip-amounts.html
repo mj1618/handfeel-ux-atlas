@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tip settings with a preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: var(--page, 760px); margin-inline: auto; width: 100%; } .page > * { min-width: 0; }
+p, h1, h2, h3, ul, ol { margin: 0; } p { text-wrap: pretty; } ul.bare, ol.bare { list-style: none; padding: 0; }
+[tabindex="-1"]:focus { outline: none; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pic { display: block; } .pic .ln { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .pic .bd { fill: var(--surface-2); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; } .pic .pp { fill: var(--surface); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
+@media (max-width: 640px) { .acts > .ui-btn { min-height: 44px; } }
+/* ---- this option ---- */
+.page { --page: 1080px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px 64px; align-items: start; } .cols > * { min-width: 0; }
+.set { display: grid; gap: 32px; margin: 0; padding: 0; border: 0; min-width: 0; } .set section { display: grid; gap: 16px; } .set section[hidden] { display: none; } .set h2 { font-size: var(--fs-16); line-height: 24px; } .set .ui-segment { justify-self: start; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 420px; } .under { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .under .ui-control { width: 104px; }
+.side { position: sticky; top: 24px; display: grid; gap: 12px; } .side .ui-segment { justify-self: center; }
+.scr { border: 10px solid var(--strong); border-radius: 22px; background: var(--surface); padding: 24px 20px; display: grid; gap: 16px; align-content: center; min-height: 440px; text-align: center; } .scr .q { font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); } .scr .due { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.tips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .tips button { min-height: 72px; } .tip { border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; cursor: pointer; padding: 6px 4px; display: grid; align-content: center; justify-items: center; min-height: 52px; font-variant-numeric: tabular-nums; } .tip:hover { background: var(--wash-1); } .tip[aria-pressed=true] { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .tip b { font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); } .tip small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .rest { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+.to { text-align: center; } .new { animation: new 1.2s var(--ease-out); } @keyframes new { from { background: color-mix(in oklab, var(--accent) 24%, transparent); } }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .side { order: -1; position: sticky; top: 0; z-index: 3; background: var(--surface); padding: 8px 0 12px; border-bottom: 1px solid var(--line); gap: 8px; } .scr { min-height: 0; padding: 10px 12px; gap: 8px; border-width: 6px; border-radius: 16px; } .scr .q { font-size: var(--fs-14); line-height: 20px; } .scr .due { font-size: var(--fs-20); line-height: 26px; } .tips button { min-height: 52px; } .tip { min-height: 44px; } .tip b { font-size: var(--fs-16); line-height: 22px; } .to { font-size: var(--fs-13); line-height: 18px; } html { scroll-padding-top: 330px; } }
+@media (prefers-reduced-motion: reduce) { .new { animation: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Tips</h1></div><p class="ui-pagehead__lead">What buyers see on the card screen before they pay.</p></header>
+  <div class="ui-alert" id="note" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p>Only a manager can change tips. Ask Imogen Hale.</p></div></div>
+  <div class="cols"><form id="f" novalidate><fieldset class="set" id="set"><legend class="ui-sr">Tip settings</legend>
+    <section><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="ask" name="ask"><span class="ui-choice__text"><span><b>Ask for a tip</b></span><span class="ui-small ui-muted">Before the card is tapped</span></span></label>
+      <fieldset class="ui-choices" id="tills"><legend>On these tills</legend><label class="ui-choice"><input class="ui-check" type="checkbox" name="front"><span>Front counter</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" name="back"><span>Back counter</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" name="gift"><span>Gift desk</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" name="stall"><span>Market stall</span></label></fieldset></section>
+    <section data-on aria-labelledby="h1"><h2 id="h1">Three suggestions</h2><span class="ui-segment" role="group" aria-label="Suggest" id="kind"><button type="button" aria-pressed="true" data-value="pc">Percentages</button><button type="button" aria-pressed="false" data-value="usd">Amounts</button></span><div class="three" id="big"></div><p class="ui-error" id="big-e" hidden></p>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" name="own"><span class="ui-choice__text"><span>Buyers can type another amount</span><span class="ui-small ui-muted">“No tip” is always there, in the same size</span></span></label></section>
+    <section data-on aria-labelledby="h2" id="smallsec"><h2 id="h2">Small sales</h2><label class="ui-choice"><input class="ui-check" type="checkbox" name="small"><span class="ui-choice__text"><span>Show amounts instead of percentages</span><span class="ui-small ui-muted" id="why"></span></span></label><div id="smallbox" class="ui-stack"><div class="under"><label for="lim">For sales under</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="lim" name="lim" inputmode="decimal"></div></div><div class="three" id="sm"></div></div><p class="ui-error" id="sm-e" hidden></p></section>
+    <section data-on aria-labelledby="h3"><h2 id="h3">Who gets the money</h2><div class="ui-choices" role="radiogroup" aria-labelledby="h3"><label class="ui-choice"><input class="ui-radio" type="radio" name="to" value="one"><span class="ui-choice__text"><span>The person who served</span><span class="ui-small ui-muted">Goes by the PIN of the sale</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="to" value="hours"><span class="ui-choice__text"><span>Everyone on shift, by hours worked</span><span class="ui-small ui-muted">Shared out when the day is closed</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="to" value="same"><span class="ui-choice__text"><span>Everyone on shift, the same for each</span><span class="ui-small ui-muted">Shared out when the day is closed</span></span></label></div></section>
+    </fieldset><div class="ui-savebar" id="bar" hidden><p id="bar-t">Changes not saved</p><button class="ui-btn" type="button" id="undo">Discard</button><button class="ui-btn ui-btn--primary">Save</button></div></form>
+    <aside class="side" aria-label="The buyer’s screen"><span class="ui-segment" role="group" aria-label="Show a sale of" id="sale"><button type="button" aria-pressed="true" data-value="64">$64.00 sale</button><button type="button" aria-pressed="false" data-value="6.5">$6.50 sale</button></span><div class="scr" id="scr"></div><p class="ui-small ui-muted to" id="to" role="status"></p></aside></div>
+</main>
+<script>
+/* The same shop in every option: Alder & Finch Homewares, an invented shop in Fitzroy with four tills:
+   Front counter, Back counter, Gift desk and Market stall. It is Monday 28 December, 9:10 am. Makers and models are invented. */
+const $ = (id) => document.getElementById(id);
+const esc = ui.escape, icon = ui.icon;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const land = (el) => { el.tabIndex = -1; el.focus(); }; /* after a step the focus goes to the new title, never to a button that does something */
+
+/* ---- this option ---- */
+const form = $('f'), el = form.elements, money = ui.money, P3 = [0, 1, 2], flash = (x) => { x.classList.remove('new'); void x.offsetWidth; x.classList.add('new'); };
+const DEF = { ask: true, front: true, back: true, gift: false, stall: true, own: true, small: true, lim: '10', to: 'hours', kind: 'pc', pc0: '10', pc1: '15', pc2: '20', usd0: '2', usd1: '5', usd2: '8', sm0: '1', sm1: '2', sm2: '3' };
+let saved = { ...DEF }, v = { ...DEF }, sale = 64, pick = null;
+if (ui.state === 'not-asked') saved = { ...DEF, ask: false }; if (ui.state === 'amounts') saved = { ...DEF, kind: 'usd' };
+const num = (t) => { const s = String(t).replace(/[$%\s]/g, '').replace(',', '.'); return /^\d+(\.\d{1,2})?$|^\.\d{1,2}$/.test(s) ? +s : NaN; };
+const boxes = (k) => P3.map((i) => `<div class="ui-control">${k === 'pc' ? '' : '<span class="ui-control__affix">$</span>'}<input class="ui-input ui-input--num" name="${k}${i}" inputmode="decimal" aria-label="${k === 'sm' ? 'Small sales, amount' : 'Suggestion'} ${i + 1}">${k === 'pc' ? '<span class="ui-control__affix">%</span>' : ''}</div>`).join('');
+$('sm').innerHTML = boxes('sm');
+const isSmall = () => v.kind === 'pc' && v.small && sale < num(v.lim), three = () => (isSmall() ? 'sm' : v.kind), tipOf = (k, n) => (k === 'pc' ? Math.round(sale * n) / 100 : n);
+function trouble(k) { const a = P3.map((i) => num(v[k + i])), i = a.findIndex((x) => !(x > 0)); if (i >= 0) return [i, `Enter a number above 0. “No tip” is on the screen already.`]; if (k === 'pc' && a.some((x) => x > 100)) return [a.findIndex((x) => x > 100), 'A tip can be 100% at most.']; if (new Set(a).size < 3) return [a.findIndex((x, j) => a.indexOf(x) !== j), 'Two are the same. Make each one different.']; return null; }
+function screen(light) {
+  const s = $('scr'); if (!v.ask) { s.innerHTML = `<p class="ui-muted">Total</p><p class="due">${money(sale)}</p><p class="q">Tap your card</p>`; $('to').textContent = 'Buyers go straight to paying.'; return; }
+  const k = three(), a = P3.map((i) => num(v[k + i])).map((n) => (n > 0 ? n : null)), tip = pick === null ? null : pick === 'none' ? 0 : pick === 'own' ? null : a[pick] && tipOf(k, a[pick]);
+  s.innerHTML = `<p class="due">${money(sale + (tip || 0))}</p><p class="q">${tip ? `With a tip of ${money(tip)}` : 'Would you like to leave a tip?'}</p><div class="tips">${a.map((n, i) => `<button type="button" class="tip" data-p="${i}" aria-pressed="${pick === i}">${n === null ? '<b>–</b>' : k === 'pc' ? `<b>${n}%</b><small>${money(tipOf(k, n))}</small>` : `<b>${n % 1 ? money(n) : '$' + n}</b>`}</button>`).join('')}</div><div class="rest">${v.own ? `<button type="button" class="tip" data-p="own" aria-pressed="${pick === 'own'}">Other amount</button>` : ''}<button type="button" class="tip" data-p="none" aria-pressed="${pick === 'none'}">No tip</button></div>`;
+  if (light && light.startsWith(k)) flash(s.querySelector(`[data-p="${light.slice(-1)}"]`));
+  const ex = tip || tipOf(k, a[1] || 0), who = { one: 'goes to Priya, who served', hours: 'is shared by hours worked: Priya 6, Malik 4', same: 'is shared by Priya and Malik, half each' }[v.to]; $('to').textContent = pick === 'own' ? 'Opens a number pad for the buyer.' : pick === 'none' ? 'The buyer goes on to pay. Nobody sees a second question.' : `A tip of ${money(ex)} ${who}.`;
+}
+const read = () => { for (const e of form.elements) if (e.name && (e.type !== 'radio' || e.checked)) v[e.name] = e.type === 'checkbox' ? e.checked : e.value; };
+const dirty = () => Object.keys(v).some((k) => v[k] !== saved[k]);
+function sync(light) {
+  const off = !v.ask; document.querySelectorAll('[data-on]').forEach((x) => { x.hidden = off; }); $('tills').hidden = off; $('smallsec').hidden = off || v.kind === 'usd'; $('smallbox').hidden = !v.small; const pc = num(v.pc0); $('why').textContent = pc > 0 ? `${pc}% of a $4.00 sale is only ${money(4 * pc / 100)}` : 'A percentage of a small sale is only cents';
+  $('bar').hidden = locked || !dirty(); screen(light);
+}
+const locked = ui.state === 'no-permission';
+function errors() { let bad = null; for (const [k, box] of [[v.kind, 'big-e'], ['sm', 'sm-e']]) { const on = v.ask && (k !== 'sm' || (v.small && v.kind === 'pc')), t = on && trouble(k), lim = k === 'sm' && on && !t && !(num(v.lim) > 0), p = $(box); P3.forEach((i) => el[k + i]?.toggleAttribute('aria-invalid', false)); if (k === 'sm') $('lim').removeAttribute('aria-invalid'); const m = t ? t[1] : lim ? 'Enter where small sales end, such as 10.' : ''; p.hidden = !m; p.innerHTML = m ? icon('alert', 'sm') + `<span>${m}</span>` : ''; const x = t ? el[k + t[0]] : lim ? $('lim') : null; if (x) { x.setAttribute('aria-invalid', 'true'); bad ||= x; } } return bad; }
+function fill() { v = { ...saved }; $('big').innerHTML = boxes(v.kind); $('kind').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v.kind)); for (const e of form.elements) if (e.name) { if (e.type === 'checkbox') e.checked = v[e.name]; else if (e.type === 'radio') e.checked = v[e.name] === e.value; else e.value = v[e.name]; } $('set').disabled = locked; $('note').hidden = !locked; pick = null; errors(); sync(); }
+form.addEventListener('input', (e) => { read(); pick = null; if (e.target.name?.startsWith('sm') || e.target.name === 'lim') show(Math.min(6.5, (num(v.lim) || 10) - .01)); else if (/^pc/.test(e.target.name)) show(64); sync(e.target.name); });
+form.addEventListener('change', (e) => { if (e.target.type === 'text') setTimeout(errors, 250); });
+const show = (n) => { sale = n < 10 ? 6.5 : 64; $('sale').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === sale)); };
+$('sale').addEventListener('ui:change', (e) => { sale = +e.detail.value; pick = null; screen(); });
+$('kind').addEventListener('ui:change', (e) => { v.kind = e.detail.value; $('big').innerHTML = boxes(v.kind); P3.forEach((i) => { el[v.kind + i].value = v[v.kind + i]; }); pick = null; errors(); sync(); });
+$('scr').onclick = (e) => { const b = e.target.closest('[data-p]'); if (!b) return; const p = b.dataset.p, n = /\d/.test(p) ? +p : p; pick = pick === n ? null : n; screen(); $('scr').querySelector(`[data-p="${p}"]`).focus({ focusVisible: false }); };
+form.onsubmit = (e) => { e.preventDefault(); read(); if (v.ask && !['front', 'back', 'gift', 'stall'].some((k) => v[k])) { ui.toast('Choose at least one till, or switch tips off', { kind: 'warn' }); return el.front.focus(); } const bad = errors(); if (bad) return bad.focus(); if (v.ask) for (const k of [v.kind, 'sm']) { const a = P3.map((i) => v[k + i]).sort((x, y) => num(x) - num(y)); P3.forEach((i) => { v[k + i] = a[i]; if (el[k + i]) el[k + i].value = a[i]; }); } saved = { ...v }; sync(); ui.toast(v.ask ? 'Saved. The tills use it from the next sale' : 'Saved. Buyers are not asked any more', { kind: 'good' }); $('ask').focus({ focusVisible: false }); };
+$('undo').onclick = () => { fill(); $('ask').focus(); ui.say('Changes discarded'); };
+fill(); if (ui.state === 'small-sale') { show(6.5); screen(); } if (ui.state === 'two-the-same') { el.pc1.value = '10'; read(); sync(); errors(); }
+</script>
+</body>
+</html>

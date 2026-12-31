@@ -75,4 +75,4 @@ The large ticket button fills the width of the box. Each date is date, town and 
 
 - [Artist page with top songs and albums](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries/artist-page.md): The name, the five best-known songs to press, then the newest release and all albums.
 - [Dates list for a repeating event](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/dates-list-for-a-repeating-event.md) in Event pages: One description and a row for every date, each with places left and its own button.
-- [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md): Choose which tickets and how many for an event, museum or attraction.
+- [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md): Choose which tickets and how many: for an event, a museum, a dinner, or a bus and train ride.

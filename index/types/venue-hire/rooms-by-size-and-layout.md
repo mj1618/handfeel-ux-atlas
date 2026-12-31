@@ -3,7 +3,7 @@
 
 A table of rooms and seating plans says how many fit; press a number to see the floor plan.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Venue pages of hotels, conference centres, libraries, halls and offices with more than one room

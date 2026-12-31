@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picture schedule</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, p, ul, ol { margin: 0; } h1:focus { outline: 0; }
+.pg { max-width: 1160px; margin-inline: auto; padding: 24px 32px 32px; display: grid; gap: 24px; align-content: start; min-height: 100vh; box-sizing: border-box; overflow-wrap: anywhere; } .pg > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; } .top h1 { flex: 1 1 200px; font: 600 var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+.pic { display: block; width: 100%; height: auto; } .pic .a { fill: color-mix(in oklab, var(--c1) 55%, var(--surface)); } .pic .b { fill: color-mix(in oklab, var(--c2) 62%, var(--surface)); } .pic .c { fill: color-mix(in oklab, var(--c3) 55%, var(--surface)); } .pic .w { fill: var(--surface); } .pic :is(path, circle, rect, ellipse) { stroke: var(--text); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; } .pic .n { fill: none; }
+.card { display: grid; gap: 8px; justify-items: center; align-content: start; border: 2px solid var(--line-press); border-radius: 16px; background: var(--surface); color: var(--text); font: inherit; font-weight: 600; text-align: center; min-width: 0; position: relative; }
+.stage { display: grid; gap: 24px; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); align-items: start; } .stage.two { grid-template-columns: repeat(2, minmax(0, 380px)); justify-content: center; gap: 48px; } .stage.three { grid-template-columns: repeat(3, minmax(0, 320px)); justify-content: center; }
+.col { display: grid; gap: 12px; min-width: 0; align-content: start; } .tag { font-size: var(--fs-20); line-height: 28px; font-weight: 600; text-align: center; } .col .q { color: var(--text-muted); }
+.big { padding: 20px 20px 16px; font-size: 24px; line-height: 32px; } .big .pic { max-width: 260px; } .now .big { border: 4px solid var(--accent); touch-action: none; cursor: grab; } .big.go { cursor: grabbing; z-index: 5; box-shadow: var(--shadow); }
+.done { min-height: 56px; font-size: var(--fs-16); } .rest { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; } .rest .card { padding: 12px 10px 10px; font-size: var(--fs-16); line-height: 22px; height: 100%; box-sizing: border-box; align-content: start; } .rest .pic { max-width: 104px; } .rest li:first-child .card { border-color: var(--text); }
+.lbl { font-size: var(--fs-16); line-height: 28px; font-weight: 600; } .new { font-size: var(--fs-13); line-height: 18px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: color-mix(in oklab, var(--warn) 14%, var(--surface)); color: var(--warn); }
+.foot { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; border-top: 1px solid var(--line-press); padding-top: 16px; } .pocket { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1 1 320px; min-height: 76px; border: 2px dashed var(--line-field); border-radius: 16px; padding: 8px 16px; box-sizing: border-box; min-width: 0; } .pocket.over { border-color: var(--accent); background: var(--wash-accent); } .pocket b { margin-right: 8px; } .pocket button { width: 52px; height: 52px; padding: 4px; border: 1px solid var(--line-press); border-radius: 10px; background: var(--surface); cursor: pointer; }
+.stars { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; } .stars > svg { width: 34px; height: 34px; } .stars > svg path { stroke: var(--text); stroke-width: 1.6; stroke-linejoin: round; fill: none; } .stars .on path { fill: color-mix(in oklab, var(--c3) 70%, var(--surface)); } .stars .prize { width: 64px; margin-left: 8px; } .stars .prize.off { filter: grayscale(1); }
+.end { text-align: center; display: grid; gap: 16px; justify-items: center; padding: 32px 0; } .end .pic { width: 180px; } .end h2 { font-size: 24px; line-height: 32px; }
+.edit { list-style: none; padding: 0; display: grid; } .edit li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); } .edit .b { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; } .set { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; } .add { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .add button { padding: 8px 4px; font-size: var(--fs-13); line-height: 18px; font-weight: 500; gap: 4px; cursor: pointer; border-width: 1px; border-radius: var(--r-lg); } .add button:hover { background: var(--wash-1); } .add .pic { max-width: 56px; } .side { display: grid; gap: 16px; }
+@keyframes in { from { transform: translateX(24px); } } .fresh { animation: in var(--dur-3) var(--ease-out); } @media (prefers-reduced-motion: reduce) { .fresh { animation: none; } }
+@media (max-width: 760px) { .now .big { touch-action: pan-y; } .pg { padding: 16px 16px 24px; gap: 16px; } .top h1 { font-size: 22px; } .top .ui-segment { order: 3; flex: 1 1 100%; } .top .ui-segment button { flex: 1; padding-inline: 6px; } .stage { grid-template-columns: minmax(0, 1fr); gap: 16px; } .stage.two { grid-template-columns: minmax(0, 1fr); } .stage.three { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 12px; } .stage.three .now { grid-column: 1 / -1; } .big { padding: 12px; } .now .big .pic { max-width: 190px; } .two .col:not(.now) .pic { max-width: 120px; } .three .col:not(.now) .big { font-size: 18px; line-height: 24px; } .tag { font-size: 18px; line-height: 24px; } .rest { grid-template-columns: minmax(0, 1fr); gap: 8px; } .rest .card { grid-template-columns: 64px minmax(0, 1fr); justify-items: start; align-items: center; text-align: left; padding: 8px 12px; column-gap: 16px; } .rest .new { grid-column: 2; } .set { grid-template-columns: minmax(0, 1fr); gap: 24px; } .edit li { grid-template-columns: 48px minmax(0, 1fr); } .edit .b { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="top"><h1 id="h" tabindex="-1">Mia’s Monday</h1><span class="ui-segment" role="group" aria-label="How many pictures" id="how"><button aria-pressed="true" data-value="day">Whole day</button><button aria-pressed="false" data-value="three">Three</button><button aria-pressed="false" data-value="two">First, then</button></span><button class="ui-btn" id="ed">Change the day</button></header>
+  <div id="out"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), S = ui.state, I = ui.icon;
+/* Drawn for this demo, 100 by 100: body shapes with one thick line */
+const ART = {
+  dress: ['Get dressed', '<path class="a" d="M35 18 14 32l9 17 9-5v39h36V44l9 5 9-17-21-14c-4 9-26 9-30 0z"/>'],
+  breakfast: ['Breakfast', '<path class="w" d="M12 48h76c0 24-16 36-38 36S12 72 12 48z"/><path class="c" d="M20 48c4-14 16-10 20-16 8-8 16 2 22 2 8 0 12 6 18 14z"/><path class="n" d="m66 40 18-26"/>'],
+  teeth: ['Brush teeth', '<rect class="b" x="10" y="54" width="80" height="13" rx="6"/><path class="w" d="M56 54V34h30v20z"/><path class="n" d="M64 34v20m7-20v20m7-20v20"/><path class="a" d="M58 26c4-10 12-2 14-10 4 8 12 2 12 10z"/>'],
+  play: ['Play', '<rect class="a" x="14" y="54" width="32" height="32" rx="3"/><rect class="b" x="52" y="54" width="32" height="32" rx="3"/><path class="c" d="m49 16 19 32H30z"/>'],
+  swim: ['Swimming', '<circle class="c" cx="72" cy="40" r="11"/><path class="w" d="M14 60 34 26l18-4 4 10-15 4 19 26z"/><path class="a" d="M8 62c8-8 14-8 21 0s14 8 21 0 14-8 21 0 14 8 21 0v24H8z"/>'],
+  library: ['Library', '<path class="b" d="M50 28C38 18 24 18 10 22v56c14-4 28-4 40 6z"/><path class="w" d="M50 28c12-10 26-10 40-6v56c-14-4-28-4-40 6z"/><path class="n" d="M60 40c7-3 13-3 20-2M60 54c7-3 13-3 20-2"/>'],
+  lunch: ['Lunch', '<path class="c" d="M12 38c0-26 76-26 76 0z"/><path class="b" d="M10 46c8 10 14 0 20 8s14-6 20 0 12 6 20 0 12 6 20-8z"/><path class="c" d="M12 64h76c0 14-6 20-16 20H28c-10 0-16-6-16-20z"/>'],
+  rest: ['Quiet time', '<path class="a" d="M12 56V30h30v26"/><path class="w" d="M18 44c0-10 22-10 22 0v10H18z"/><path class="b" d="M8 54h84v20H8z"/><path class="n" d="M14 74v10m72-10v10"/><path class="n" d="M58 20h16L58 38h16"/>'],
+  park: ['Park', '<path class="w" d="M44 52h12v36H44z"/><path class="b" d="M50 10c14 0 20 10 18 18 14 2 16 24 0 28H32c-16-4-14-26 0-28-2-8 4-18 18-18z"/>'],
+  dinner: ['Dinner', '<circle class="w" cx="50" cy="52" r="28"/><circle class="b" cx="50" cy="52" r="15"/><path class="n" d="M10 22v18c0 8 8 8 8 0V22m-4 24v36M88 22c-8 6-8 24 0 28v32"/>'],
+  bath: ['Bath', '<circle class="w" cx="34" cy="34" r="8"/><circle class="w" cx="52" cy="26" r="11"/><circle class="w" cx="66" cy="38" r="7"/><path class="a" d="M10 48h80c0 22-8 30-20 30H30c-12 0-20-8-20-30z"/><path class="n" d="m28 78-4 10m48-10 4 10"/>'],
+  story: ['Bedtime story', '<path class="c" d="M62 12a22 22 0 1 0 22 30A20 20 0 0 1 62 12z"/><path class="b" d="M50 66c-12-8-24-8-38-4v24c14-4 26-4 38 4 12-8 24-8 38-4V62c-14-4-26-4-38 4z"/><path class="n" d="M50 66v24"/>'],
+  tablet: ['Tablet', '<rect class="w" x="22" y="10" width="56" height="80" rx="8"/><rect class="a" x="30" y="20" width="40" height="54" rx="2"/><path class="c" d="m44 36 16 11-16 11z"/>'] };
+const pic = (k) => `<svg class="pic" viewBox="0 0 100 100" aria-hidden="true">${ART[k][1]}</svg>`, word = (k) => ART[k][0];
+let seq = 0; const c = (k, changed) => ({ k, id: ++seq, changed });
+let done = ['dress', 'breakfast', 'teeth'].map((k) => c(k)), todo = ['play', 'swim', 'lunch', 'rest', 'park', 'dinner', 'bath', 'story'].map((k) => c(k)), how = 'day', edit = false, stars = true, prize = 'tablet', fresh = false;
+if (S === 'first-then') how = 'two'; if (S === 'three-pictures') how = 'three'; if (S === 'change-the-day') edit = true; if (S === 'different-today') todo[1] = c('library', 'swim');
+if (S === 'stars-full') { done = [...done, ...todo.splice(0, 2)]; } if (S === 'all-done') { done = [...done, ...todo]; todo = []; }
+if (S === 'nothing-planned') { done = []; todo = []; }
+const GOAL = 5, got = () => Math.min(GOAL, done.length);
+const star = (on) => `<svg viewBox="0 0 24 24" class="${on ? 'on' : ''}" aria-hidden="true"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>`;
+const flag = (x) => x.changed ? '<span class="new">Different today</span>' : '';
+const big = (x, tag, now) => `<section class="col ${now ? 'now' : ''}" aria-label="${tag}"><p class="tag ${now ? '' : 'q'}">${tag}</p>${x ? `<div class="card big ${fresh ? 'fresh' : ''}" ${now ? 'id="now"' : ''}>${pic(x.k)}<span>${word(x.k)}</span>${flag(x)}</div>` : '<div class="card big"><span class="ui-muted">Nothing more</span></div>'}${now ? `<button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block done" id="fin">${I('check')}Finished</button>` : ''}</section>`;
+const foot = () => `<div class="foot"><div class="pocket" id="pocket" role="group" aria-label="Finished"><b>Finished</b>${done.map((x) => `<button type="button" data-back="${x.id}" aria-label="${word(x.k)}: take it back" data-ui-tip="Take back">${pic(x.k)}</button>`).join('') || '<span class="ui-muted">Finished pictures go in here</span>'}</div>${stars ? `<div class="stars" role="img" aria-label="${got()} of ${GOAL} stars, then ${word(prize)}">${Array.from({ length: GOAL }, (_, i) => star(i < got())).join('')}<span class="prize ${got() < GOAL ? 'off' : ''}">${pic(prize)}</span></div>` : ''}</div>`;
+function draw(focus) {
+  $('ed').textContent = edit ? 'Done changing' : 'Change the day'; $('ed').classList.toggle('ui-btn--primary', edit); $('how').hidden = edit; document.querySelectorAll('#how button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === how));
+  const el = $('out');
+  if (edit) el.innerHTML = `<div class="set"><section><h2 class="ui-heading">What comes next</h2>${todo.length ? `<ol class="edit">${todo.map((x, i) => `<li>${pic(x.k)}<span><b>${word(x.k)}</b><br>${flag(x)}</span><span class="b"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-up="${i}" id="up${x.id}" ${i ? '' : 'disabled'} aria-label="${word(x.k)} earlier">${I('arrow-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-down="${i}" id="dn${x.id}" ${i < todo.length - 1 ? '' : 'disabled'} aria-label="${word(x.k)} later">${I('arrow-down')}</button><span class="ui-select ui-select--sm"><select data-swap="${i}" id="sw${x.id}" aria-label="Something else instead of ${word(x.k)}"><option value="">Swap</option>${Object.keys(ART).filter((k) => k !== x.k).map((k) => `<option value="${k}">${word(k)}</option>`).join('')}</select></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-off="${i}" aria-label="Take ${word(x.k)} out">${I('trash')}</button></span></li>`).join('')}</ol>` : '<p class="ui-muted">Nothing planned. Press a picture to add it.</p>'}</section>
+    <div class="side"><section><h2 class="ui-heading">Add a picture</h2><div class="add">${Object.keys(ART).map((k) => `<button class="card" type="button" data-add="${k}" id="ad-${k}">${pic(k)}<span>${word(k)}</span></button>`).join('')}</div></section><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="st" ${stars ? 'checked' : ''}><span>A star for each picture</span></label>${stars ? `<div class="ui-field"><label class="ui-label" for="pz">After five stars</label><span class="ui-select"><select id="pz">${Object.keys(ART).map((k) => `<option value="${k}" ${k === prize ? 'selected' : ''}>${word(k)}</option>`).join('')}</select></span></div>` : ''}</div></div>`;
+  else if (!todo.length) el.innerHTML = `<div class="end">${pic(done.length ? 'story' : 'play')}<h2 id="end" tabindex="-1">${done.length ? 'Everything is finished' : 'Nothing is planned yet'}</h2>${done.length ? '' : '<button class="ui-btn ui-btn--primary" data-plan>Choose pictures</button>'}</div>${done.length ? foot() : ''}`;
+  else { const [a, b, d] = todo; el.innerHTML = (how === 'two' ? `<div class="stage two">${big(a, 'First', 1)}${big(b, 'Then')}</div>` : how === 'three' ? `<div class="stage three">${big(a, 'Now', 1)}${big(b, 'Next')}${big(d, 'Later')}</div>` : `<div class="stage">${big(a, 'Now', 1)}<section class="col" aria-label="After that"><p class="lbl">Next</p><ol class="rest">${todo.slice(1).map((x) => `<li><div class="card">${pic(x.k)}<span>${word(x.k)}</span>${flag(x)}</div></li>`).join('')}</ol></section></div>`) + `<div style="height:24px"></div>${foot()}`; }
+  fresh = false; if (focus) (($(focus) && !$(focus).disabled && $(focus)) || $('end') || $('h')).focus({ preventScroll: true });
+}
+function finish() { const x = todo.shift(), before = done.length; done.push(x); fresh = true; draw('fin'); if ($('fin')) ui.settle($('fin'), 900); ui.say(`${word(x.k)} is finished. ${todo[0] ? `Now ${word(todo[0].k)}.` : 'Everything is finished.'}`); if (stars && before + 1 === GOAL) ui.toast(`Five stars: ${word(prize).toLowerCase()} time`, { kind: 'good' }); }
+$('out').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const { dataset: d } = b;
+  if (b.id === 'fin') finish();
+  if (d.back) { const i = done.findIndex((x) => x.id === +d.back); todo.unshift(...done.splice(i, 1)); draw('fin'); }
+  const mv = (i, j) => { const [x] = todo.splice(i, 1); todo.splice(j, 0, x); draw(j < i ? (j ? `up${x.id}` : `dn${x.id}`) : (j < todo.length - 1 ? `dn${x.id}` : `up${x.id}`)); };
+  if (d.up) mv(+d.up, d.up - 1); if (d.down) mv(+d.down, +d.down + 1);
+  if (d.off) { const i = +d.off, [x] = todo.splice(i, 1); draw('h'); ui.toast(`${word(x.k)} is out`, { action: 'Undo', onAction() { todo.splice(i, 0, x); draw(); } }); }
+  if (d.add) { todo.push(c(d.add)); draw(b.id); ui.toast(`${word(d.add)} is last now`); } if ('plan' in d) { edit = true; draw('h'); }
+});
+$('out').addEventListener('change', (e) => { const t = e.target; if (t.dataset.swap && t.value) { const i = +t.dataset.swap, x = todo[i]; todo[i] = { ...c(t.value, x.k), id: x.id }; draw(`sw${x.id}`); } if (t.id === 'st') { stars = t.checked; draw('st'); } if (t.id === 'pz') prize = t.value; });
+$('how').addEventListener('ui:change', (e) => { how = e.detail.value; draw(); }); $('ed').onclick = () => { edit = !edit; draw(); };
+/* Drag the picture of now into the pocket, with mouse, pen or finger */
+let g = null; $('out').addEventListener('pointerdown', (e) => { const n = e.target.closest('#now'); if (!n || e.button) return; g = { n, x: e.clientX, y: e.clientY }; n.setPointerCapture(e.pointerId); });
+const over = (e) => { const r = $('pocket').getBoundingClientRect(); return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top - 24 && e.clientY < r.bottom + 24; };
+$('out').addEventListener('pointermove', (e) => { if (!g) return; const x = e.clientX - g.x, y = e.clientY - g.y; if (Math.hypot(x, y) < 6 && !g.on) return; g.on = 1; g.n.classList.add('go'); g.n.style.transform = `translate(${x}px, ${y}px)`; $('pocket').classList.toggle('over', over(e)); });
+const drop = (e) => { if (!g) return; const n = g; g = null; n.n.classList.remove('go'); n.n.style.transform = ''; $('pocket').classList.remove('over'); if (n.on && e.type === 'pointerup' && over(e)) finish(); };
+$('out').addEventListener('pointerup', drop); $('out').addEventListener('pointercancel', drop);
+draw();
+</script>
+</body>
+</html>

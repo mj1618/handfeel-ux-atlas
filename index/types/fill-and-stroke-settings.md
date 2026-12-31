@@ -4,7 +4,7 @@
 Set the colour, pattern and outline of a shape, and of the ones you draw next.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: fill panel, fill settings, paint list, paint panel, multiple fills, stroke settings, stroke panel, border settings, outline settings, line weight, line style, dashes, caps and joins, line ends, arrowheads, set as default style, default shape, tool defaults, current style, style bar, recolour artwork, recolor artwork, selection colours, selection colors, replace colours, colour mapping, change all colours at once.
+9 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: fill panel, fill settings, paint list, paint panel, multiple fills, stroke settings, stroke panel, border settings, outline settings, line weight, line style, dashes, caps and joins, line ends, arrowheads, set as default style, default shape, tool defaults, current style, style bar, recolour artwork, recolor artwork, selection colours, selection colors, replace colours, colour mapping, change all colours at once, variable width stroke, width tool, width profile, tapered line, brush stroke width, pressure profile, hatch, hatching, hatch pattern, cross hatching, section pattern, material pattern.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people draw many shapes in a row that should match: **Style for new shapes with nothing selected** (`style-for-new-shapes`). They set the style first and then only draw.
 - If people make one shape right and want the rest like it: **Set as default style** (`set-as-default-style`). One press on a finished shape, and nothing changes by accident.
 - If a whole icon or diagram should take on other colours: **Swap all colours of a drawing** (`swap-all-colours`). All colours stand in one list, and one change reaches every shape. Not tested yet.
+- If a line should swell, taper or look drawn by hand: **Width tool: line thicker and thinner along its length** (`thicker-along-the-line`). The width is pulled at the line itself and saved for others. Not tested yet.
+- If the pattern says what a part is made of, as in plans and sections: **Hatch: line pattern in an outline** (`line-pattern-in-an-outline`). One press fills the area between lines, at the scale of the drawing. Not tested yet.
 
 ## Compare
 
@@ -28,6 +30,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Swap all colours of a drawing | A list beside the drawing | Every place with that colour | Plain colours | High: sees it at once | Good, list below the drawing |
 | Set as default style | A button on a finished shape | What is drawn next | As the shape has it | High: says what it does | Good |
 | Stack of fills | Panel at the side | One layer of paint | All, on top of each other | Medium: order matters | Usable, long when open |
+| Width tool: line thicker and thinner along its length | Handles on the line, and a panel | Width at each point | None, line only | Medium: needs a hint | Good, numbers for fine work |
+| Hatch: line pattern in an outline | Press inside an area | The area between lines | Line patterns by material | High: press and it fills | Good, drawing stays on top |
 
 ## Options
 
@@ -66,6 +70,16 @@ Make one shape look right, press one button, and every new shape starts like it.
 A shape has a list of fills. Drag to reorder them, hide one, or set how much shows through. Best for: Design tools for screens, posters and brands, where a surface is built in layers. Avoid when: People make simple diagrams: a list of one fill only adds steps.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings/fill-stack.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/fill-and-stroke-settings/previews/fill-stack.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/fill-and-stroke-settings/previews/fill-stack-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/fill-and-stroke-settings/fill-stack.html)
 
+### 8. Width tool: line thicker and thinner along its length (`thicker-along-the-line`)
+
+Pull the line wider or narrower at any point; save the shape as a profile for other lines. Best for: Illustration, lettering, icons, and maps or flows where a line should swell or run out. Avoid when: Diagrams with plain connectors. One width for the whole line is clearer.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings/thicker-along-the-line.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/fill-and-stroke-settings/previews/thicker-along-the-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/fill-and-stroke-settings/previews/thicker-along-the-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/fill-and-stroke-settings/thicker-along-the-line.html)
+
+### 9. Hatch: line pattern in an outline (`line-pattern-in-an-outline`)
+
+Press inside a closed area to fill it with the pattern for brick, concrete or steel. Best for: Building sections, technical drawings and maps, where the pattern says what something is made of. Avoid when: Decoration of single shapes. The pattern kind in the fill settings is quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings/line-pattern-in-an-outline.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/fill-and-stroke-settings/previews/line-pattern-in-an-outline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/fill-and-stroke-settings/previews/line-pattern-in-an-outline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/fill-and-stroke-settings/line-pattern-in-an-outline.html)
+
 ## Pitfalls
 
 - Changing the default without saying so. The next shape is a surprise
@@ -76,9 +90,10 @@ A shape has a list of fills. Drag to reorder them, hide one, or set how much sho
 - An outline that grows outwards and pushes shapes over their neighbours
 - One undo step for each point of a slider
 - Replacing a colour in the fills and forgetting the lines and texts that have it too
+- Saying only that no closed area was found. Mark the gap and say how wide it is
 
 ## Often used with it
 
-[Diagram editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md), [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Colour pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md), [Fields for design values](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields.md), [Shape editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md), [Pen and brush tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md), [Design tokens, shared styles and components](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-tokens-and-styles.md)
+[Diagram editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md), [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Colour pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md), [Fields for design values](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields.md), [Shape editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md), [Pen and brush tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md), [Design tokens, shared styles and components](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-tokens-and-styles.md), [Exact drawing and geometry](https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=fill-and-stroke-settings. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings.json

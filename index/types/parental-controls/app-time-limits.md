@@ -3,7 +3,7 @@
 
 All apps with today’s use; for each one choose minutes a day, always allowed or blocked.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Children with a device of their own, where one or two apps take all the time.
@@ -74,5 +74,5 @@ The rule button is narrower and leaves out “a day”. The menu comes up from t
 - [Daily screen time limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/daily-time-limits.md): A bar for each day of the week; drag it up or down. School days move together.
 - [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
 - Alternative to [Rules by time of day](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/rules-by-time-of-day.md): School, homework, dinner and bedtime each have their own rules, and switch by themselves through the week.
+- Alternative to [Web filter with a page to ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/websites-by-kind.md): Switch off kinds of websites, allow single ones, or only a list. The blocked page lets the child ask.
 - Alternative to [Kiosk mode setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/kiosk-mode-setup.md) in Company devices looked after from afar: Pick the one app, a PIN to get out and for how long. The tablet beside it shows the result.
-- Alternative to [Close distracting apps for a time (app blocker)](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/apps-closed-for-a-time.md) in Habit and fitness trackers: Chosen apps stay closed until a set time, and getting back in is slow on purpose.

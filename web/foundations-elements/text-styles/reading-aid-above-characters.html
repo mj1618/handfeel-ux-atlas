@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading aid above characters</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-6); align-items: start; } .demo > * { min-width: 0; }
+  .top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .top p { margin: 0; }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .ui-card { padding: var(--sp-6) var(--sp-6) var(--sp-5); }
+  .text { margin: 0; font-size: 1.75rem; line-height: 2.15; } .text[lang=ja] { word-break: auto-phrase; font-family: "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", sans-serif; } .text[lang^=zh] { font-family: "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+  .w { border-radius: var(--r-sm); cursor: pointer; white-space: nowrap; } .w:hover, .w[aria-expanded=true] { background: var(--wash-accent); }
+  /* the sign keeps its place when it is hidden, so no line moves when it comes */
+  ruby { ruby-align: center; } rt { font-size: max(12px, .45em); line-height: 1.2; color: var(--text-muted); font-weight: var(--fw-regular); user-select: none; -webkit-user-select: none; visibility: hidden; } [lang^=zh] rt { font-family: var(--font-ui); padding-inline: 2px; } .w.is-on rt { visibility: visible; } .w[aria-expanded=true] rt { color: var(--text); }
+  .mean { margin: var(--sp-4) 0 0; padding-top: var(--sp-4); border-top: 1px solid var(--line); color: var(--text-muted); }
+  .word { display: grid; gap: var(--sp-3); min-width: 200px; } .word p { margin: 0; } .word b { font-size: var(--fs-20); line-height: 28px; } .word .ui-choice { min-height: 32px; }
+  @media (max-width: 860px) { .demo { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .ui-card { padding: var(--sp-4); } .text { font-size: 1.625rem; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="demo">
+  <h1 class="ui-sr">Reading aid above characters</h1>
+  <div class="top"><span class="ui-segment" role="group" aria-label="Show how it sounds" id="seg"><button aria-pressed="true" data-value="all">All words</button><button aria-pressed="false" data-value="hard">Hard words</button><button aria-pressed="false" data-value="press">On a press</button></span><p class="ui-small ui-muted" id="tip" role="status"></p></div>
+  <section><h2 class="cap">Japanese with furigana</h2><div class="ui-card"><p class="text" lang="ja" id="ja"></p><p class="mean">We send invoices at the end of the month. Please pay within thirty days. If anything is unclear, please call the accounts team.</p></div></section>
+  <section><h2 class="cap">Chinese with pinyin</h2><div class="ui-card"><p class="text" lang="zh-Hans" id="zh"></p><p class="mean">Invoices are sent at the end of each month. Please pay within thirty days. If you have questions, please call the accounts team.</p></div></section>
+</main>
+<div class="ui-popover" id="pop" popover role="dialog" aria-label="Word"><div class="word"><div><b id="how"></b><p id="what"></p></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="know"><span>I know this word</span></label></div></div>
+<!-- handfeel:component:end -->
+<script>
+const $ = (id) => document.getElementById(id), seg = $('seg'), pop = $('pop'), know = $('know');
+/* a word: [characters with their sound, meaning, hard?]. Plain text between words needs no sound */
+const TEXT = {
+  ja: [['請せい求きゅう書しょ', 'invoice', 1], 'は', ['月げつ末まつ', 'end of the month', 1], 'に', ['送おく:ります', 'send'], '。お', ['支し払はら:い', 'payment', 1], 'は', ['三さん十じゅう日にち', 'thirty days'], ['以い内ない', 'within', 1], 'にお', ['願ねが:い', 'request'], 'します。ご', ['不ふ明めい:な', 'unclear', 1], ['点てん', 'point'], 'は、', ['経けい理り部ぶ', 'accounts team', 1], 'までお', ['電でん話わ', 'telephone'], 'ください。'],
+  zh: [['发fā票piào', 'invoice', 1], ['每měi月yuè', 'every month'], ['月yuè底dǐ', 'end of the month', 1], ['寄jì出chū', 'send out', 1], '。', ['请qǐng', 'please'], ['在zài', 'in, at'], ['三sān十shí天tiān', 'thirty days'], ['内nèi', 'within'], ['付fù款kuǎn', 'pay', 1], '。', ['如rú有yǒu', 'if there are'], ['疑yí问wèn', 'questions', 1], '，', ['请qǐng', 'please'], ['致zhì电diàn', 'call', 1], ['财cái务wù部bù', 'accounts team', 1], '。'] };
+const TIP = { all: 'Press a word for its meaning.', hard: 'Words you know stay plain. Press any word to see how it sounds.', press: 'Press a word to see how it sounds.' };
+let mode = 'all', open = null; const words = [];
+/* one character, one sound: split where the next Han character starts. What follows ":" is written as it sounds */
+const parts = (s) => { const [han, tail = ''] = s.split(':'); return { pairs: [...han.matchAll(/(\p{Script=Han})([^\p{Script=Han}]+)/gu)].map((m) => [m[1], m[2]]), tail }; };
+for (const id of ['ja', 'zh']) for (const t of TEXT[id]) {
+  if (typeof t === 'string') { $(id).append(t); continue; }
+  const { pairs, tail } = parts(t[0]), el = document.createElement('span'), w = { el, id, sound: pairs.map((p) => p[1]).join('') + tail, mean: t[1], hard: !!t[2] };
+  el.className = 'w'; el.setAttribute('role', 'button'); el.setAttribute('aria-haspopup', 'dialog'); el.setAttribute('aria-expanded', 'false'); el.tabIndex = -1; el.innerHTML = pairs.map(([c, r]) => `<ruby>${c}<rp>(</rp><rt>${r}</rt><rp>)</rp></ruby>`).join('') + tail; words.push(w); $(id).append(el);
+}
+const of = (el) => words.find((w) => w.el === el), first = (id) => words.find((w) => w.id === id).el; first('ja').tabIndex = first('zh').tabIndex = 0;
+const paint = () => { for (const w of words) w.el.classList.toggle('is-on', w === open || mode === 'all' || (mode === 'hard' && w.hard)); if ($('tip').textContent !== TIP[mode]) $('tip').textContent = TIP[mode]; };
+const step = (el) => { const w = of(el); words.forEach((q) => { if (q.id === w.id) q.el.tabIndex = q === w ? 0 : -1; }); };
+function show(el) { const w = of(el); step(el); open = w; $('how').textContent = w.sound; $('how').lang = $(w.id).lang; $('what').textContent = w.mean; know.checked = !w.hard; el.setAttribute('aria-expanded', 'true'); paint(); ui.show(pop, el, { align: 'start' }); }
+pop.addEventListener('toggle', (e) => { if (e.newState !== 'closed' || !open) return; const el = open.el; el.setAttribute('aria-expanded', 'false'); open = null; paint(); if (document.activeElement === document.body || pop.contains(document.activeElement)) el.focus({ preventScroll: true }); });
+know.onchange = () => { if (!open) return; const t = open; words.filter((w) => w.id === t.id && w.sound === t.sound).forEach((w) => { w.hard = !know.checked; }); paint(); };
+for (const id of ['ja', 'zh']) {
+  $(id).onclick = (e) => { const el = e.target.closest('.w'); if (!el || getSelection().toString()) return; if (open?.el === el) ui.hide(pop); else { el.focus({ preventScroll: true }); show(el); } };
+  $(id).onkeydown = (e) => { const el = e.target.closest('.w'); if (!el) return; const own = words.filter((w) => w.id === id), i = own.indexOf(of(el)), to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: own.length - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); const n = own[Math.max(0, Math.min(own.length - 1, to))].el; if (open) ui.hide(pop); step(n); n.focus(); } if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(el); know.focus({ preventScroll: true }); } };
+}
+const pick = (m) => { mode = m; seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === m)); paint(); };
+seg.addEventListener('ui:change', (e) => { mode = e.detail.value; paint(); });
+const s = ui.state; pick(s === 'hard-words' ? 'hard' : s === 'on-a-press' || s === 'word-open' ? 'press' : 'all');
+if (s === 'word-open') addEventListener('load', () => show(first('ja')));
+</script>
+</body>
+</html>

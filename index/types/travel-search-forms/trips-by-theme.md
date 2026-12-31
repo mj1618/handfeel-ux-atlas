@@ -3,7 +3,7 @@
 
 Choose walking, food or with children, a month and a budget, and see ready trips with dates.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Travel agencies and tour operators that sell ready trips with fixed departures.

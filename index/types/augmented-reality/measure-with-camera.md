@@ -3,7 +3,7 @@
 
 Point the dot at one end and press, point it at the other end and press: the length stands on the line.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/augmented-reality.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/augmented-reality.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A quick answer to does it fit: parcels, shelves, pictures, removal lists, a first quote for a job.

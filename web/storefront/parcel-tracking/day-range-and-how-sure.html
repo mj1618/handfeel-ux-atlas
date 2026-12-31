@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery estimate with a range of days</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; } p, li { text-wrap: pretty; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+.wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: var(--sp-8); box-sizing: border-box; } .g { display: grid; gap: var(--gap, 16px); align-content: start; } .g > * { min-width: 0; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.muted { color: var(--text-muted); } .sm { font-size: var(--fs-13); line-height: 19px; } .st { font-weight: var(--fw-strong); } .n { font-variant-numeric: tabular-nums; } .badt { color: var(--bad); }
+h1 { font: var(--fw-strong) var(--fs-32)/40px var(--font-display); letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; } .h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.ok { display: grid; gap: 4px; padding: 16px; border-radius: var(--r-md); background: color-mix(in oklab, var(--good) 10%, var(--surface)); } .ok .ui-btn { justify-self: start; margin-top: 8px; }
+.pick { position: relative; display: grid; gap: 2px; align-content: center; min-height: 48px; padding: 8px 12px; box-sizing: border-box; border: 1px solid var(--line-press); border-radius: var(--r-md); } .pick > input { appearance: none; position: absolute; inset: -1px; margin: 0; border-radius: inherit; cursor: pointer; } .pick:hover { background: var(--wash-1); } .pick:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .pick > input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 859px) { .wrap { padding-inline: 16px; } h1 { font-size: 26px; line-height: 33px; } }
+/* this option */
+main { --gap: 28px; max-width: 728px; padding-block: 36px 56px; } .big { font: var(--fw-strong) var(--fs-32)/40px var(--font-display); letter-spacing: -.02em; }
+.days { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; align-items: end; height: 132px; } .days i { display: block; border-radius: 4px 4px 0 0; background: var(--wash-3); min-height: 3px; } .days i.in { background: var(--accent); } .axis { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; border-top: 1px solid var(--line-press); } .axis span { text-align: center; padding-top: 6px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; min-width: 0; } .axis .in { color: var(--text); font-weight: var(--fw-strong); }
+.dates li, .hist li { display: grid; gap: 2px 16px; padding: 12px 0; border-top: 1px solid var(--line); } .dates li { grid-template-columns: minmax(0, 1fr) auto; } .dates .when { text-align: end; font-weight: var(--fw-strong); } .dates .sm { grid-column: 1 / -1; }
+.hist button { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 2px 20px; align-items: center; width: 100%; padding: 10px 8px; border: 0; border-top: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: start; cursor: pointer; } .hist button:hover { background: var(--wash-1); } .hist button[aria-pressed=true] { background: var(--wash-accent); } .hist button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .hist li { display: block; padding: 0; border: 0; } .lane { position: relative; height: 24px; } .lane i { position: absolute; top: 9px; height: 6px; border-radius: 3px; background: var(--accent); } .lane b { position: absolute; top: 0; white-space: nowrap; font-size: var(--fs-12); line-height: 24px; font-weight: 400; color: var(--text-muted); }
+.need { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; padding: 16px; border-radius: var(--r-md); background: var(--surface-2); } .need .ui-field { flex: 0 1 200px; } .need p { flex: 1 1 220px; }
+@media (max-width: 640px) { main { --gap: 24px; padding-block: 20px 40px; } .big { font-size: 26px; line-height: 33px; } .days { height: 104px; } .days, .axis { gap: 2px; } .hist button { grid-template-columns: minmax(0, 1fr); } .axis span i { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap g">
+  <header class="g" style="--gap:4px"><p class="muted">Phone case from Kitlane</p><h1 class="big" id="h" tabindex="-1"></h1><p id="sure"></p></header>
+  <figure class="g" style="--gap:0" id="fig"><div class="days" id="bars" aria-hidden="true"></div><div class="axis" id="axis" aria-hidden="true"></div><figcaption class="ui-sr" id="cap"></figcaption></figure>
+  <ul class="dates" id="dates"></ul>
+  <div class="need" id="need"><div class="ui-field"><label class="ui-label" for="by">I need it by</label><div class="ui-control" data-ui-date id="nb"><input class="ui-input" id="by" data-value="2027-01-08" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><p id="odds" aria-live="polite"></p></div>
+  <section id="hs"><h2 class="h3" style="margin-bottom:8px">How the estimate has changed</h2><ol class="hist" id="hist"></ol></section>
+  <p class="sm muted" id="foot"></p>
+</main>
+<script>
+(() => {
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], D = ui.date, day = (iso) => D.fromIso(iso), add = (iso, n) => D.iso(D.addDays(day(iso), n));
+const S = (iso) => { const d = day(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; }, L = (iso) => { const d = day(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const range = (a, b) => a === b ? L(a) : a.slice(0, 7) === b.slice(0, 7) ? `${D.DAYS[day(a).getDay()]} ${day(a).getDate()} to ${L(b)}` : `${L(a)} to ${L(b)}`;
+/* out of 100 parcels on the same way: how many came on which day. No deliveries on Sundays and on 1 January. */
+const AT = {
+  sent: { t: 'Sent by Kitlane', d: 'Mon 14 Dec', p: { '2026-12-30': 3, '2026-12-31': 5, '2027-01-02': 5, '2027-01-04': 9, '2027-01-05': 11, '2027-01-06': 13, '2027-01-07': 13, '2027-01-08': 11, '2027-01-09': 9, '2027-01-11': 8, '2027-01-12': 6, '2027-01-13': 4, '2027-01-14': 3 } },
+  sea: { t: 'Landed in Port Ansley', d: 'Mon 21 Dec', p: { '2026-12-31': 2, '2027-01-02': 3, '2027-01-04': 8, '2027-01-05': 14, '2027-01-06': 19, '2027-01-07': 19, '2027-01-08': 14, '2027-01-09': 9, '2027-01-11': 7, '2027-01-12': 3, '2027-01-13': 2 } },
+  customs: { t: 'Reached customs', d: 'Wed 23 Dec', p: { '2027-01-04': 1, '2027-01-05': 4, '2027-01-06': 22, '2027-01-07': 35, '2027-01-08': 23, '2027-01-09': 10, '2027-01-11': 3, '2027-01-12': 2 } },
+  cleared: { t: 'Through customs, at the Ansley centre', d: 'Tue 5 Jan', p: { '2027-01-06': 4, '2027-01-07': 92, '2027-01-08': 4 } },
+  held: { t: 'Customs asked Kitlane for a paper', d: 'Today, 9:05 am', p: { '2027-01-06': 3, '2027-01-07': 7, '2027-01-08': 12, '2027-01-09': 14, '2027-01-11': 21, '2027-01-12': 18, '2027-01-13': 13, '2027-01-14': 8, '2027-01-15': 4 } } };
+/* the fewest days in a row that hold at least 9 of 10 parcels */
+const band = (p) => { const k = Object.keys(p); let best; k.forEach((_, i) => { let c = 0; for (let j = i; j < k.length; j++) { c += p[k[j]]; if (c >= 90) { if (!best || j - i < best[2] || (j - i === best[2] && c > best[3])) best = [k[i], k[j], j - i, c]; break; } } }); return best; };
+let keys, sel, mode;
+const words = (c, few, one) => few ? 'A rough guess, because few parcels take this way' : `${c >= 97 ? 'Nearly certain' : 'Fairly sure'}: ${Math.floor(c / 10) || 1} in 10 parcels like yours came on ${one ? 'this day' : 'these days'}`;
+const odds = () => { const iso = $('#nb').uiValue || '2027-01-08', p = AT[sel].p, c = Object.keys(p).filter((k) => k <= iso).reduce((a, k) => a + p[k], 0); if ($('#by').getAttribute('aria-invalid') === 'true') { $('#odds').textContent = ''; return; } const n = Math.floor(c / 10); $('#odds').innerHTML = `<b class="st">${c === 0 ? 'It will not be there by then' : c >= 97 ? 'You can count on it' : c < 5 ? 'Very unlikely' : `${n || 1} in 10 that it is there by ${S(iso)}`}</b><br><span class="sm muted">${c >= 90 ? 'No need to do anything.' : c >= 60 ? 'Likely, but have a second plan.' : 'Buy one nearby if you cannot wait.'}</span>`; };
+const draw = () => { const past = sel !== keys.at(-1), a = AT[sel], [x, y, , c] = band(a.p), done = mode === 'delivered', van = mode === 'on-the-van';
+  $('#h').textContent = done ? 'Delivered on Thursday 7 January' : van ? 'Today, 1 to 4 pm' : past ? `On ${a.d.replace(/^\w+ /, '')} we said ${range(x, y)}` : range(x, y);
+  $('#sure').textContent = done ? 'That is the day we thought most likely since 23 December.' : van ? 'Nearly certain. The van has 14 stops before you.' : words(c, mode === 'few-parcels', x === y) + '.';
+  const from = '2026-12-30', n = 17, days = Array.from({ length: n }, (_, i) => add(from, i)), top = Math.max(...Object.values(a.p)); $('#fig').style.setProperty('--n', n); $('#fig').hidden = van;
+  $('#bars').innerHTML = days.map((d) => `<i class="${d >= x && d <= y && a.p[d] ? 'in' : ''}" style="height:${a.p[d] ? Math.max(4, a.p[d] / top * 100) : 0}%"></i>`).join(''); $('#axis').innerHTML = days.map((d) => `<span class="${d >= x && d <= y ? 'in' : ''}">${'SMTWTFS'[day(d).getDay()]}<br>${day(d).getDate()}</span>`).join(''); $('#cap').textContent = `Chance per day: ${Object.entries(a.p).map(([d, v]) => `${S(d)} ${v} percent`).join(', ')}`;
+  const early = Object.keys(a.p).filter((k) => k <= '2027-01-04').reduce((q, k) => q + a.p[k], 0), best = Object.entries(a.p).sort((q, w) => w[1] - q[1])[0][0]; $('#dates').innerHTML = done ? `<li><span>City Post had said</span><span class="when">Mon 4 Jan</span></li>` : van ? '<li><span>City Post says</span><span class="when">Today</span></li>' : `<li><span>Most likely day</span><span class="when">${S(best)}</span></li><li><span>City Post says</span><span class="when">${mode === 'customs-asks' ? 'No date' : 'Mon 4 Jan'}</span><span class="sm muted">${mode === 'customs-asks' ? 'They took their date away this morning.' : 'Not changed since 14 December. ' + (early < 5 ? 'Hardly any parcel like yours came that early.' : `${Math.floor(early / 10)} in 10 parcels like yours came by then.`)}</span></li>`;
+  $('#need').hidden = done || van; if (!done && !van) odds();
+  $('#hs').hidden = keys.length < 2; const pos = (d) => (day(d) - day(from)) / 864e5 / n * 100; $('#hist').innerHTML = [...keys].reverse().map((k) => { const [p, q] = band(AT[k].p), l = pos(p), w = pos(add(q, 1)) - l, right = l + w > 62; return `<li><button aria-pressed="${k === sel}" data-k="${k}"><span class="ui-two ui-two--wrap"><span>${AT[k].t}</span><small>${AT[k].d}</small></span><span class="lane"><i style="left:${l}%;width:${w}%"></i><b style="${right ? `right:${100 - l + 2}%` : `left:${l + w + 2}%`}">${p === q ? '' : `${S(p).slice(4)} to `}${S(q).slice(4)}</b></span></button></li>`; }).join('');
+  $('#foot').textContent = mode === 'few-parcels' ? 'Worked out from 23 parcels on the same way. We look again at every scan.' : 'Worked out from 1,840 parcels on the same way in the last 90 days. We look again at every scan.'; };
+$('#hist').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; sel = b.dataset.k; draw(); $(`[data-k="${sel}"]`).focus(); }); $('#nb').addEventListener('ui:change', odds);
+document.addEventListener('ui:state', () => { mode = ui.state; keys = { 'just-sent': ['sent'], 'few-parcels': ['sent'], 'nearly-there': ['sent', 'sea', 'customs', 'cleared'], 'on-the-van': ['sent', 'sea', 'customs', 'cleared'], delivered: ['sent', 'sea', 'customs', 'cleared'], 'customs-asks': ['sent', 'sea', 'customs', 'held'] }[mode] || ['sent', 'sea', 'customs']; sel = keys.at(-1); draw(); addEventListener('load', () => setTimeout(odds)); });
+})();
+</script>
+</body>
+</html>

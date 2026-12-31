@@ -3,7 +3,7 @@
 
 Pick a group, tick its doors, set its hours, add its people.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-access-control.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-access-control.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Offices, clubs, schools and shared workspaces with a few kinds of people and any number of doors.

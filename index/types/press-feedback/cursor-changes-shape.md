@@ -77,4 +77,5 @@ No pointer at all. The grip, the line and the reason have to be seen without it,
 
 - [Hover, pressed and focus states](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-feedback/hover-pressed-and-focus-states.md): Things get a little darker when pointed at, more when pressed, and a ring with the keyboard.
 - [Disabled button with reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/says-why-not-ready.md) in Buttons: Greyed out, with the reason and what to do about it right below.
-- [Touch gestures](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures.md): Do something by moving a finger, and find out that this is possible.
+- [Touch gestures](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures.md): Do something by moving a finger or the phone itself, and find out that this is possible.
+- Alternative to [Find the mouse pointer](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/find-the-mouse-pointer.md) in Focus rings and keyboard focus: Press Ctrl twice and rings close in on the pointer, or shake the mouse and it grows.
