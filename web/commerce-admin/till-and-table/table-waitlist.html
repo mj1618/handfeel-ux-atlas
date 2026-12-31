@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table waitlist</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 220px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.okhead { display: flex; gap: 10px; } .okhead .ui-icon { color: var(--good); flex: none; margin-top: 6px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .rows li { display: grid; grid-template-columns: 52px minmax(0, 1fr) 190px 250px; gap: var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); min-height: 76px; }
+.pp { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-press); display: grid; place-items: center; font-size: var(--fs-20); font-weight: var(--fw-strong); } .rows b { font-size: var(--fs-16); line-height: 22px; overflow-wrap: anywhere; }
+.w { display: grid; gap: 6px; } .w span b { font-variant-numeric: tabular-nums; } .meter { height: 6px; border-radius: 3px; background: var(--wash-2); overflow: hidden; } .meter i { display: block; height: 100%; background: var(--text-muted); border-radius: 3px; } .late .meter i { background: var(--bad); } .late .w b { color: var(--bad); }
+.rows .acts { justify-content: flex-end; flex-wrap: nowrap; } .told { background: var(--wash-accent); box-shadow: 0 0 0 8px var(--wash-accent); clip-path: inset(0 -8px); }
+.sizes { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; } .sizes button { min-height: 48px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: none; font: inherit; font-size: var(--fs-16); font-weight: var(--fw-strong); color: inherit; cursor: pointer; padding: 0; } .sizes button:hover { background: var(--wash-1); } .sizes [aria-pressed=true] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+@media (max-width: 860px) { .rows li { grid-template-columns: 48px minmax(0, 1fr) 120px; } .rows .acts { grid-column: 2 / -1; justify-content: flex-start; } }
+@media (max-width: 640px) { .sizes { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="h"></h1><p class="p ui-muted" id="sub"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="add"><i data-ui-icon="plus"></i>Add guests</button></header>
+  <ul class="rows" id="rows"></ul><div id="empty" hidden class="ui-empty"><h3>Nobody is waiting</h3><p>Seat walk-ins straight away. When the tables are full, add them here.</p></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ed" aria-labelledby="et"><button class="ui-sheet__grip" type="button"></button><form id="f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="et">Add guests</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><span class="ui-label" id="sl">How many?</span><div class="sizes" role="group" aria-labelledby="sl" id="sz"></div></div><div class="ui-alert ui-alert--info"><i data-ui-icon="clock"></i><div class="ui-alert__body"><p class="ui-alert__title" id="qt" role="status"></p></div></div><div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" autocomplete="off" aria-describedby="ne"><p class="ui-error" id="ne" hidden>Needed to call them</p></div><div class="ui-field"><label class="ui-label" for="ph">Mobile <span class="ui-label__hint">For the text when the table is ready</span></label><input class="ui-input" id="ph" type="tel" autocomplete="off"></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="sv"></button></div></form></dialog>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-do="gone"><i data-ui-icon="x"></i><span>They left</span></button><button class="ui-menu__item" data-do="late"><i data-ui-icon="clock"></i><span>Promise 10 minutes more</span></button><button class="ui-menu__item" data-do="top"><i data-ui-icon="arrow-up"></i><span>Move to the top</span></button></div>
+<script>
+/* ---- the same people and data in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state, money = ui.money;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`, sum = (a, f) => a.reduce((t, x) => t + f(x), 0), cents = (n) => Math.round(n * 100) / 100;
+/* Harrow Street: a homeware shop with a cafe. The till, the tables and the counter belong to the same place. */
+const SHOP = 'Harrow Street', TABLE = 12;
+/* Draw again without losing the keyboard's place: pressable things carry data-k. */
+function paint(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) (el.querySelector(`[data-k="${CSS.escape(k)}"]:not(:disabled)`) || el.querySelector(`[data-k="${CSS.escape(k)}"]`)?.parentElement.querySelector('button:not(:disabled)'))?.focus({ preventScroll: true });
+}
+/* ---- this option ---- */
+/* w: minutes waited, q: minutes promised, t: minutes since the text went out */
+let L = S === 'nobody-waiting' ? [] : [{ id: 1, n: 'Oyelaran', p: 4, w: 32, q: 25, ph: 1, wish: 'High chair' }, { id: 2, n: 'Bram', p: 2, w: 21, q: 25, ph: 1, t: 2 }, { id: 3, n: 'Lindqvist-Ferreira', p: 6, w: 18, q: 45, ph: 1, wish: 'Outside if possible' }, { id: 4, n: 'Rosa', p: 2, w: 6, q: 20, ph: 0 }], tgt, size = 2, uid = 9;
+if (S === 'busy') L.push(...['Imani', 'Castellanos', 'Wu', 'Adeyemi', 'Petrov', 'Nakamura', 'Lee', 'Haddad'].map((n, i) => ({ id: 20 + i, n, p: [2, 3, 4, 2, 5, 2, 4, 8][i], w: 5 - Math.min(5, i), q: 30 + i * 5, ph: 1 })));
+if (S === 'did-not-come') L[1].t = 11;
+const FREE = [['T4', 2], ['T9', 4]], fits = (g) => FREE.find((t) => t[1] >= g.p && t[1] <= g.p + 2), quote = (p) => Math.round((L.filter((g) => Math.abs(g.p - p) < 3).length * 8 + (p > 4 ? 20 : 10)) / 5) * 5;
+function draw() {
+  $('h').textContent = L.length ? `${count(L.length, 'party', 'parties')} waiting` : 'Waitlist'; const f = L.filter((g) => !g.t && fits(g)); $('sub').textContent = `Free now: ${FREE.map(([t, n]) => `${t} for ${n}`).join(', ') || 'no table'}`;
+  $('rows').hidden = !L.length; $('empty').hidden = !!L.length;
+  paint($('rows'), L.map((g) => { const over = g.w > g.q, told = g.t !== undefined, late = told && g.t >= 10; return `<li class="${over && !told ? 'late' : ''} ${told ? 'told' : ''}"><span class="pp" role="img" aria-label="${g.p} people">${g.p}</span><span class="ui-two ui-two--wrap"><b>${esc(g.n)}</b><small>${[g.wish, g.ph ? '' : 'No mobile: call the name'].filter(Boolean).join('. ') || '&nbsp;'}</small></span><span class="w">${told ? `<span><b>Text sent</b> ${g.t ? g.t + ' min ago' : 'just now'}</span>` : `<span><b>${g.w}</b> of ${g.q} min</span><span class="meter"><i style="width:${Math.min(100, g.w / g.q * 100)}%"></i></span>`}</span><span class="acts">${told ? late ? `<button class="ui-btn ui-btn--lg" data-act="gone" data-id="${g.id}" data-k="g${g.id}">Did not come</button>` : '' : g.ph ? `<button class="ui-btn ui-btn--lg" data-act="text" data-id="${g.id}" data-k="t${g.id}">Text: table ready</button>` : ''}<button class="ui-btn ui-btn--lg" data-act="seat" data-id="${g.id}" data-k="s${g.id}">Seat</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" data-ui-menu="more" data-ui-align="end" data-id="${g.id}" data-k="m${g.id}" aria-label="More for ${esc(g.n)}">${icon('more')}</button></span></li>`; }).join(''));
+}
+const snap = () => { const a = L.map((g) => ({ ...g })), f = FREE.map((x) => [...x]); return () => { L = a; FREE.splice(0, 9, ...f); draw(); }; }, take = (g) => { L = L.filter((x) => x !== g); draw(); $('add').focus(); ui.settle($('rows')); };
+$('rows').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const g = L.find((x) => x.id === +b.dataset.id), back = snap(); tgt = g; const a = b.dataset.act;
+  if (a === 'text') { g.t = 0; draw(); ui.toast(`Text sent to ${g.n}: your table is ready, please come within 10 minutes`, { action: 'Undo', onAction: back }); }
+  if (a === 'seat') { const t = fits(g); if (t) FREE.splice(FREE.indexOf(t), 1); take(g); ui.toast(t ? `${g.n} sits at ${t[0]}` : `${g.n} is seated. No free table fits ${g.p}: check the plan`, { action: 'Undo', onAction: back }); }
+  if (a === 'gone') { take(g); ui.toast(`${g.n} taken off the list`, { action: 'Undo', onAction: back }); } };
+$('more').onclick = (e) => { const b = e.target.closest('[data-do]'); if (!b) return; ui.hide($('more')); const g = tgt, back = snap(), d = b.dataset.do; if (d === 'gone') { take(g); return ui.toast(`${g.n} taken off the list`, { action: 'Undo', onAction: back }); } if (d === 'late') { g.q += 10; draw(); ui.toast(g.ph ? `${g.n} gets a text: 10 minutes more` : `Tell ${g.n}: 10 minutes more`, { action: 'Undo', onAction: back }); } else { L = [g, ...L.filter((x) => x !== g)]; draw(); ui.toast(`${g.n} is first now`, { action: 'Undo', onAction: back }); } };
+const pick = () => { paint($('sz'), [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `<button type="button" aria-pressed="${n === size}" data-n="${n}" data-k="z${n}">${n}${n === 8 ? '+' : ''}</button>`).join('')); const q = quote(size); $('qt').textContent = `Say: about ${q} minutes`; $('sv').textContent = `Add, ${q} minutes`; };
+$('sz').onclick = (e) => { const b = e.target.closest('button'); if (b) { size = +b.dataset.n; pick(); } };
+$('add').onclick = () => { size = 2; $('f').reset(); $('ne').hidden = true; $('nm').removeAttribute('aria-invalid'); pick(); ui.open('ed'); $('sz').querySelector('[aria-pressed=true]').focus(); }; $('nm').oninput = () => { $('ne').hidden = true; $('nm').removeAttribute('aria-invalid'); };
+$('f').onsubmit = (e) => { e.preventDefault(); const n = $('nm').value.trim(); if (!n) { $('ne').hidden = false; $('nm').setAttribute('aria-invalid', 'true'); return $('nm').focus(); } const back = snap(); L.push({ id: ++uid, n, p: size, w: 0, q: quote(size), ph: $('ph').value.trim() ? 1 : 0 }); ui.close('ed'); draw(); ui.toast(`${n} is number ${L.length}`, { action: 'Undo', onAction: back }); };
+draw(); if (S === 'adding') addEventListener('load', () => $('add').click());
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roll back dialog with the differences</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .ui-page { width: 100%; margin-inline: auto; max-width: 860px; gap: 20px; }
+  .live { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 24px; align-items: center; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 18px 20px; } .live h1 { font-size: var(--fs-20); line-height: 28px; } .live .err { color: var(--bad); font-weight: var(--fw-medium); }
+  #roll { width: 760px; max-width: calc(100vw - 32px); } #roll .ui-dialog__body { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 28px; } .pick { border: 0; margin: 0; padding: 0; min-width: 0; } .pick legend, .d h3 { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-weight: var(--fw-regular); padding: 0; margin-bottom: 6px; }
+  .d { display: grid; gap: 18px; align-content: start; min-height: 300px; } .d ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; } .d li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; } .d li .ui-icon { margin-top: 0; } .d .no { color: var(--text-muted); } .d .out .ui-icon { color: var(--bad); }
+  @media (max-width: 640px) { #roll { width: 100%; max-width: none; } #roll .ui-dialog__body { grid-template-columns: minmax(0, 1fr); gap: 18px; } .live { grid-template-columns: minmax(0, 1fr); } .pick .ui-choices { display: grid; grid-template-columns: 1fr 1fr; } .d { min-height: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><section class="live"><div><p class="ui-muted">Counter, live now</p><h1 id="v" tabindex="-1"></h1><p id="vs"></p></div><button class="ui-btn ui-btn--lg" data-ui-dialog="roll" id="rb">Roll back</button></section></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="roll" data-ui-strict><div class="ui-dialog__head"><h2 class="ui-dialog__title">Go back to which version?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><fieldset class="pick"><legend>Live before</legend><div class="ui-choices" id="pk"></div></fieldset><div class="d" id="d" aria-live="polite"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="go"></button></div></dialog>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const D = [['4.18', 'Delivery cost before the address is complete', 'today, 9:08 am'], ['4.17', 'Gift cards can be used in parts', '23 Dec'], ['4.16', 'Faster product pictures on phones', '22 Dec'], ['4.15', 'Christmas opening hours', '18 Dec'], ['4.14', 'Orders moved to the new table', '16 Dec']];
+  let live, sel, sure, t, bad;
+  const ix = (v) => D.findIndex((x) => x[0] === v);
+  function head() { const x = D[ix(live)]; $('v').textContent = `${x[0]}: ${x[1]}`; $('vs').className = bad ? 'err' : 'ui-muted'; $('vs').textContent = bad ? '43 customers could not pay since 9:08 am' : 'Rolled back from 4.18 just now, by you. New versions wait.'; $('rb').textContent = live === '4.18' ? 'Roll back' : 'Change version'; }
+  function pick() { $('pk').innerHTML = D.filter((x) => x[0] !== live).map((x) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="v" value="${x[0]}"${sel === x[0] ? ' checked' : ''}><span class="ui-choice__text"><b>${x[0]}</b><span class="ui-small ui-muted">${x[2]}</span></span></label>`).join(''); }
+  function diff() { const a = ix(live), b = ix(sel), fwd = b < a, out = fwd ? D.slice(b, a) : D.slice(a, b), gift = !fwd && b > 1;
+    $('d').innerHTML = `<div class="${fwd ? '' : 'out'}"><h3>${fwd ? 'Comes back' : 'Goes away'}</h3><ul>${out.map((x) => `<li>${ui.icon(fwd ? 'plus' : 'minus')}<span>${x[1]}</span></li>`).join('')}</ul></div><div><h3>Stays as it is</h3><ul class="no"><li>${ui.icon('check')}<span>All orders, customers and payments</span></li><li>${ui.icon('check')}<span>Everybody stays signed in</span></li></ul></div>${gift ? `<div class="ui-alert ui-alert--warn"><div class="ui-alert__body"><p class="ui-alert__title">6 gift cards are used in part</p><p>${sel} does not know that. Their remaining $184.00 cannot be spent until you go forward again.</p><label class="ui-choice" style="margin-top:8px"><input class="ui-check" type="checkbox" id="ok"><span>Go back anyway</span></label></div></div>` : ''}`; sure = !gift; $('go').textContent = `${fwd ? 'Go forward' : 'Roll back'} to ${sel}`; $('go').disabled = !sure; }
+  $('pk').onchange = (e) => { sel = e.target.value; diff(); }; $('d').onchange = (e) => { sure = e.target.checked; $('go').disabled = !sure; };
+  $('roll').addEventListener('ui:open', () => { sel = live === '4.18' ? '4.17' : '4.18'; pick(); diff(); $('pk').querySelector('input:checked').focus({ preventScroll: true }); });
+  $('go').onclick = () => { if (!sure) return; $('go').setAttribute('aria-busy', 'true'); $('pk').querySelectorAll('input').forEach((i) => { i.disabled = true; }); t = setTimeout(() => { live = sel; bad = live === '4.18'; $('go').removeAttribute('aria-busy'); ui.close('roll'); head(); ui.toast(`${live} is live`, { kind: 'good' }); setTimeout(() => $('v').focus({ preventScroll: true }), 30); }, 1300); };
+  document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(t); live = s === 'rolled-back' ? '4.17' : '4.18'; bad = s !== 'rolled-back'; head(); if (s !== 'rolled-back') setTimeout(() => { if (!$('roll').open) ui.open('roll', $('rb')); if (s === 'data-warning') { sel = '4.15'; pick(); diff(); } }, 40); });
+</script>
+</body>
+</html>

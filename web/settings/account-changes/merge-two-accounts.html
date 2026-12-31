@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge two accounts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1:focus, h2:focus { outline: none; }
+  .ui-textarea { field-sizing: content; }
+  .page { max-width: 860px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); }
+  .page h1 { font-size: 28px; line-height: 1.2; margin: 0 0 var(--sp-2); } .page h1 + p { margin: 0 0 var(--sp-6); }
+  .pick { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .r { display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr); border: 0; padding: 0; margin: 0; min-width: 0; align-items: stretch; }
+  .r + .r { border-top: 1px solid var(--line); }
+  .r > * { padding: var(--sp-3) var(--sp-4); } .r > .k { float: left; font-weight: var(--fw-medium); }
+  .r .ui-choice { border-left: 1px solid var(--line); overflow-wrap: anywhere; margin: 0; align-items: flex-start; } .r .ui-choice:has(:checked) { background: var(--wash-accent); }
+  .r .ui-choice span { min-width: 0; } .hd b { display: block; overflow-wrap: anywhere; } .hd > * + * { border-left: 1px solid var(--line); }
+  .both { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-8); margin: var(--sp-8) 0; } .both h2 { font-size: var(--fs-16); margin: 0 0 var(--sp-2); } .both .ui-dl--rows dd { text-align: right; }
+  .small { display: none; } .code { max-width: 420px; } .code .ui-field + .ui-field { margin-top: var(--sp-5); }
+  .code .ui-btn--primary { margin-top: var(--sp-5); }
+  @media (max-width: 639px) { .page { padding: var(--sp-4); } .page h1 { font-size: 24px; }   .r.hd { display: none; } .r { display: block; padding: var(--sp-3) 0; } .r > .k { float: none; padding-bottom: var(--sp-1); } .r .ui-choice { border: 0; width: 100%; } .small { display: block; } .r[aria-label="Main email"] .small { display: none; } .both { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); margin: var(--sp-6) 0; } #merge { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="page" data-ui-when="default confirm">
+  <h1 id="h">Merge two accounts</h1><p class="ui-muted">Five details differ. Choose what stays.</p>
+  <form class="pick" id="pick" aria-label="What stays"></form>
+  <div class="both"><section><h2>Added together</h2><dl class="ui-dl ui-dl--rows"><div><dt>Invoices</dt><dd class="ui-num">214 + 9 = <b>223</b></dd></div><div><dt>Customers</dt><dd class="ui-num">61 + 12 = <b>69</b></dd></div></dl><p class="ui-help">4 customers were in both.</p></section>
+  <section><h2>Ends today</h2><dl class="ui-dl ui-dl--rows" id="ends"></dl><p class="ui-help">Both emails still sign you in.</p></section></div>
+  <button class="ui-btn ui-btn--primary ui-btn--lg" id="merge">Merge accounts</button>
+</main>
+<main class="page" data-ui-when="prove" hidden>
+  <h1 id="vh">Merge another account into this one</h1><p class="ui-muted">You are signed in as priya@pellrowe.example.</p>
+  <form class="code" id="pf" novalidate><div class="ui-field"><label class="ui-label" for="mail">Email of the other account</label><input class="ui-input ui-input--xl" id="mail" type="email" autocomplete="off"></div>
+  <div class="ui-field" id="cw" hidden><label class="ui-label" for="code">Code we sent there</label><input class="ui-input ui-input--code ui-input--xl" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" aria-describedby="demo"><p class="ui-help" id="demo">In this demo: 730158</p></div>
+  <button class="ui-btn ui-btn--primary ui-btn--lg" id="pgo">Send code</button></form>
+</main>
+<main class="page" data-ui-when="not-allowed" hidden><h1>This account cannot be merged yet</h1><p class="ui-muted">Two other people work in studio@pellrowe.example.</p><p>Only its owner, Tomasz Wilk, can merge it. We can ask him for you.</p><div class="ui-row ui-row--wrap" style="margin-top:var(--sp-6)"><button class="ui-btn ui-btn--primary" id="ask">Ask Tomasz</button><button class="ui-btn" id="other">Use another account</button></div></main>
+<main class="page" data-ui-when="merged" hidden><h1 id="mh">Merged into one account</h1><p id="mt"></p>
+  <dl class="ui-dl ui-dl--rows" id="res" style="max-width:520px"></dl><div class="ui-row ui-row--wrap" style="margin-top:var(--sp-6)"><button class="ui-btn ui-btn--primary" id="goin">Go to my invoices</button><button class="ui-btn" id="undo">Undo the merge</button><span class="ui-small ui-muted">Until 27 January</span></div></main>
+<dialog class="ui-dialog" id="sure"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Merge these two accounts?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p id="st"></p><p>You can undo this until 27 January.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not yet</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Merge accounts</button></div></dialog>
+<script>
+  {
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
+    // Shows or clears the message under one field, without touching what was typed
+    const fault = (input, text) => {
+      const box = input.closest('.ui-field') || input.parentElement
+      let p = box.querySelector(':scope > .ui-error')
+      if (!text) { p?.remove(); input.removeAttribute('aria-invalid'); if (input.dataset.desc !== undefined) input.setAttribute('aria-describedby', input.dataset.desc); return false }
+      if (!p) { p = document.createElement('p'); p.className = 'ui-error'; p.id = input.id + '-err'; box.append(p) }
+      p.innerHTML = ui.icon('alert', 'sm') + '<span>' + ui.escape(text) + '</span>'
+      if (input.dataset.desc === undefined) input.dataset.desc = input.getAttribute('aria-describedby') || ''
+      input.setAttribute('aria-describedby', (input.dataset.desc + ' ' + p.id).trim())
+      input.setAttribute('aria-invalid', 'true'); return true
+    }
+    // Opens another view of the same page and moves the focus to its heading
+    const go = (state, head) => { ui.setState(state); scrollTo(0, 0); const h = $(head); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); ui.settle(h.closest('[data-ui-when]') || h) } }
+    // Runs once the kit has set up the pickers
+    const ready = fn => document.addEventListener('ui:state', () => queueMicrotask(fn), { once: true })
+
+  const el = id => document.getElementById(id)
+  const A = 'priya@pellrowe.example', B = 'priya.r@mailbox.example'
+  const F = [['name', 'Business name', 'Pellrowe Studio', 'Priya R Design', 0], ['mail', 'Main email', A, B, 0], ['phone', 'Phone', '0491 570 156', '0491 570 737', 1], ['addr', 'Address', '18 Station Street, Fairlea', '4 Mill Lane, Redcliff', 1], ['plan', 'Plan', 'Studio, $49 a month', 'Solo, $19 a month', 0]]
+  $('#pick').innerHTML = `<div class="r hd"><span></span><div><b>${A}</b><span class="ui-small ui-muted">Since 2021 · you are here</span></div><div><b>${B}</b><span class="ui-small ui-muted">Since 2025</span></div></div>` + F.map(([id, n, a, b, on]) => `<div class="r" role="radiogroup" aria-label="${n}"><div class="k">${n}</div>${[a, b].map((v, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${id}" value="${i}" ${on === i ? 'checked' : ''}><span class="ui-choice__text"><span>${v}</span><span class="ui-small ui-muted small">${i ? B : A}</span></span></label>`).join('')}</div>`).join('')
+  const got = id => +$(`[name=${id}]:checked`).value, text = id => F.find(f => f[0] === id)[2 + got(id)]
+  const ends = () => { const solo = got('plan') === 0; $('#ends').innerHTML = `<div><dt>${solo ? 'Solo plan' : 'Studio plan'}</dt><dd class="ui-num">${solo ? '$11.40' : '$29.40'} back</dd></div><div><dt>Other account</dt><dd>Closes</dd></div>` }
+  $('#pick').onchange = ends; ends(); $('#pick').addEventListener('submit', e => e.preventDefault())
+  const sure = () => { $('#st').textContent = `${text('name')} keeps all 223 invoices and 69 customers, on the ${text('plan').split(',')[0]} plan. The other account closes.`; ui.open('sure', $('#merge')) }
+  $('#merge').onclick = sure
+  const res = () => { $('#mt').textContent = '223 invoices and 69 customers are here. Both email addresses sign you in.'; $('#res').innerHTML = F.map(f => `<div><dt>${f[1]}</dt><dd style="overflow-wrap:anywhere">${text(f[0])}</dd></div>`).join('') }
+  $('#sure').addEventListener('close', () => { if ($('#sure').returnValue !== 'yes') return; res(); go('merged', '#mh') })
+  $('#undo').onclick = () => { go('default', '#h'); ui.toast('Two accounts again, as they were before') }
+  $('#goin').onclick = () => ui.toast('Opens your 223 invoices')
+  $('#pf').addEventListener('submit', e => {
+    e.preventDefault(); const m = el('mail').value.trim().toLowerCase()
+    if ($('#cw').hidden) {
+      if (fault(el('mail'), !/^\S+@\S+\.\S+$/.test(m) ? 'Write the whole address, such as name@mailbox.example' : m === A ? 'That is the account you are in' : '')) return el('mail').focus()
+      if (m.startsWith('studio@')) return go('not-allowed', '[data-ui-when=not-allowed] h1')
+      $('#cw').hidden = false; $('#pgo').textContent = 'Compare the accounts'; el('code').focus(); return
+    }
+    if (fault(el('code'), el('code').value.replace(/\D/g, '') === '730158' ? '' : 'That is not the code. Look for the newest email.')) return el('code').select()
+    go('default', '#h')
+  })
+  el('mail').oninput = () => { fault(el('mail')); $('#cw').hidden = true; $('#pgo').textContent = 'Send code' }; el('code').oninput = () => fault(el('code'))
+  $('#ask').onclick = e => { e.currentTarget.className = 'ui-btn ui-btn--done'; e.currentTarget.textContent = 'Asked Tomasz'; e.currentTarget.setAttribute('aria-disabled', 'true') }
+  $('#other').onclick = () => { go('prove', '#vh'); el('mail').focus() }
+  if (ui.state === 'confirm') ready(sure); if (ui.state === 'merged') res()
+  }
+</script>
+</body>
+</html>

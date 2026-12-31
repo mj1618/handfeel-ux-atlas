@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask support to restore an account</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 32px; border-bottom: 1px solid var(--line); } .top > span:first-child { display: flex; align-items: center; gap: 10px; min-width: 0; }
+main { max-width: 760px; margin-inline: auto; padding: 48px 32px 72px; } main > *, main > section > * { min-width: 0; }
+h1 { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; } h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; max-width: 60ch; } .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: 16px; } .stack > * { min-width: 0; } .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.rows > li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px 0; border-top: 1px solid var(--line); } .rows > li:last-child { border-bottom: 1px solid var(--line); } .rows > li > div:first-child { flex: 1 1 240px; min-width: 0; } .rows b { font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .top { padding: 10px 16px; } main { padding: 28px 16px 56px; } }
+/* This option */
+main { max-width: 600px; } form { margin-top: 24px; gap: 24px; } legend, .ui-label { font-size: var(--fs-14); font-weight: var(--fw-medium); } legend { margin-bottom: 8px; padding: 0; }
+.ui-timeline { margin-top: 28px; } .add { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); } .got { margin-top: 20px; } .got li { display: flex; gap: 10px; padding: 6px 0; } .got .ui-icon { flex: none; color: var(--good); } .got .no .ui-icon { color: var(--text-muted); }
+</style>
+</head>
+<body>
+<header class="top"><span><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span><b class="ui-truncate">Harrow support</b></span></header>
+<main>
+  <section data-view="form"><h1 tabindex="-1">Ask us to restore your account</h1><p class="lead">For accounts you can no longer sign in to. A person checks it and replies by Wednesday.</p>
+    <form class="stack" id="form" novalidate>
+      <div class="ui-field"><label class="ui-label" for="old">Email or business name of the closed account</label><input class="ui-input" id="old" value="Raman Interiors" aria-describedby="oe"><p class="ui-error" id="oe" hidden><i data-ui-icon="alert sm"></i><span>Enter the email or the business name</span></p></div>
+      <fieldset class="ui-choices"><legend>Who closed it?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="me" checked><span>I did</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="other"><span>Somebody else on my team</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="none"><span>I do not know</span></label></fieldset>
+      <div class="ui-field"><label class="ui-label" for="proof">Something from the account that shows it is yours</label><input class="ui-input" id="proof" placeholder="INV-1041" aria-describedby="ph pe"><p class="ui-help" id="ph">An invoice number, or the last 4 digits of the card you paid with.</p><p class="ui-error" id="pe" hidden><i data-ui-icon="alert sm"></i><span>Enter an invoice number such as INV-1041, or 4 digits</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="mail">Where we reply</label><input class="ui-input" id="mail" type="email" autocomplete="email" value="priya@raman.example" aria-describedby="me"><p class="ui-error" id="me" hidden><i data-ui-icon="alert sm"></i><span>Enter an email address such as priya@raman.example</span></p></div>
+      <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send request</button></div></form></section>
+  <section data-view="sent" hidden><h1 tabindex="-1" id="st"></h1><p class="lead" id="sl"></p><ol class="ui-timeline" id="line"></ol>
+    <ul class="got" id="got" hidden><li><i data-ui-icon="check"></i><span>48 invoices and 19 customers</span></li><li><i data-ui-icon="check"></i><span>Your sign-in, with a new password</span></li><li class="no"><i data-ui-icon="x"></i><span>Photos on invoices could not be brought back</span></li></ul>
+    <div class="acts got" id="act"></div>
+    <form class="add stack" id="more"><div class="ui-field"><label class="ui-label" for="note">Add something to your request</label><textarea class="ui-textarea" id="note" rows="2"></textarea></div><div class="acts"><button class="ui-btn">Add note</button></div></form><p class="q got" id="notes" hidden></p></section>
+</main>
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, M = (n) => ui.money(n), M0 = (n) => ui.money(n).replace('.00', '');
+  /** Shows one view and hides its neighbours. With focus, the heading is read out and the new buttons rest for half a second. */
+  const view = (name, focus = true) => { $$('[data-view]').forEach((v) => { v.hidden = v.dataset.view !== name; }); if (!focus) return; const v = $(`[data-view="${name}"]`); scrollTo(0, 0); $('h1', v)?.focus({ preventScroll: true }); ui.settle(v); };
+
+  let mail = 'priya@raman.example';
+  const steps = (a, b, c) => { $('#line').innerHTML = [a, b, c].map(([s, t, d]) => `<li class="${s}">${s === 'is-now' ? `<b>${t}</b>` : `<span>${t}</span>`}${d ? `<time>${d}</time>` : ''}</li>`).join(''); };
+  function sent(s) {
+    const back = s === 'restored', no = s === 'cannot-restore', other = $('[name=who]:checked').value === 'other'; $('#got').hidden = !back; $('#more').hidden = back || no; $('#act').innerHTML = back ? '<button class="ui-btn ui-btn--primary ui-btn--lg" id="pw">Choose a new password</button>' : no ? '<button class="ui-btn ui-btn--primary ui-btn--lg" id="fresh">Create a new account</button>' : '';
+    $('#st').textContent = back ? 'Your account is back' : no ? 'We could not restore this account' : 'We reply by Wednesday 30 December';
+    $('#sl').textContent = back ? 'Restored by Tom at Harrow support, today at 9:20 am.' : no ? 'It was closed 14 months ago. We delete the data after 12 months, so there is nothing left to bring back.' : `To ${mail}. Request 20418.`;
+    if (back) steps(['is-done', 'Request received', 'Mon 21 Dec, 2:05 pm'], ['is-done', 'Checked that it is yours', 'Tue 22 Dec, 11:40 am'], ['is-done', 'Account restored', 'Today, 9:20 am']);
+    else if (no) steps(['is-done', 'Request received', 'Mon 21 Dec, 2:05 pm'], ['is-done', 'Checked that it is yours', 'Tue 22 Dec, 11:40 am'], ['is-done', 'Closed, data already deleted', 'Today, 9:20 am']);
+    else steps(['is-done', 'Request received', 'Today, 10:12 am'], ['is-now', 'We check that it is yours', other ? 'We also ask the person who closed it' : 'By Tuesday'], ['is-next', 'Your account is restored', 'By Wednesday, if the data is still there']);
+  }
+  const say = (f, e, bad) => { $(e).hidden = !bad; $(f).setAttribute('aria-invalid', bad); return bad; };
+  const okProof = () => /^(inv[- ]?\d{3,}|\d{4})$/i.test($('#proof').value.trim()), okMail = () => /^\S+@\S+\.\S+$/.test($('#mail').value.trim());
+  $('#proof').addEventListener('change', () => { if (okProof()) say('#proof', '#pe', false); }); $('#mail').addEventListener('change', () => say('#mail', '#me', !okMail()));
+  $('#form').addEventListener('submit', (e) => { e.preventDefault(); const bad = [say('#old', '#oe', !$('#old').value.trim()) && '#old', say('#proof', '#pe', !okProof()) && '#proof', say('#mail', '#me', !okMail()) && '#mail'].find(Boolean); if (bad) return $(bad).focus();
+    const b = $('#send'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); mail = $('#mail').value.trim(); sent(); view('sent'); }, 600); });
+  $('#more').addEventListener('submit', (e) => { e.preventDefault(); const t = $('#note').value.trim(); if (!t) return $('#note').focus(); $('#notes').hidden = false; $('#notes').textContent = `You added: ${t}`; $('#note').value = ''; ui.toast('Added to request 20418', { kind: 'good' }); });
+  $('#act').onclick = (e) => { if (e.target.closest('button')) ui.toast(e.target.closest('button').id === 'pw' ? 'The new password is chosen here' : 'Sign-up opens here'); };
+  document.addEventListener('ui:state', () => { const s = ui.state; if (s !== 'default') sent(s); view(s === 'default' ? 'form' : 'sent', false); $('#notes').hidden = true; });
+})();
+</script>
+</body>
+</html>

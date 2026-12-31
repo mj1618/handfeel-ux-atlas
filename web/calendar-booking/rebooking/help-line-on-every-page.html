@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form with phone and paper on every page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+  .ui-page { width: 100%; margin-inline: auto; max-width: 640px; gap: 24px; }
+  .way { border-top: 1px solid var(--line); padding-top: 18px; display: grid; gap: 4px; } .way.loud { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 16px; } .way .tel { font-weight: var(--fw-strong); font-size: var(--fs-16); white-space: nowrap; font-variant-numeric: tabular-nums; } .way .code { font-variant-numeric: tabular-nums; }
+  .way .more { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 4px; }
+  .ui-paper { padding: 32px; display: grid; gap: 18px; } .ui-paper dl { margin: 0; display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 0 16px; } .ui-paper dt, .ui-paper dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--line); } .ui-paper dt { color: var(--text-muted); } .ui-paper dd.no { border-bottom: 1px solid var(--text); } .sig { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; padding-top: 36px; } .sig span { border-top: 1px solid var(--text); padding-top: 4px; font-size: var(--fs-13); }
+  @media (max-width: 520px) { .ui-paper { padding: 18px; } .ui-paper dl { grid-template-columns: minmax(0, 1fr); } .ui-paper dt { border: 0; padding-bottom: 0; } .ui-paper dd { padding-top: 2px; min-height: 22px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div id="form" class="ui-stack ui-stack--lg"><header class="ui-stack ui-stack--sm"><p class="ui-muted" id="st"></p><h1 id="h" tabindex="-1"></h1></header><form class="ui-stack ui-stack--lg" id="f" novalidate><div id="fields" class="ui-stack ui-stack--lg"></div><div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--lg" id="next"></button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" id="prev">Back</button></div></form>
+    <aside class="way" id="way" aria-label="Other ways to claim"><p id="w-t"></p><p>Say <b class="code">4821</b> and we see what you have filled in.</p><div class="more"><button class="ui-btn ui-btn--link" type="button" id="pr">Print it and sign on paper</button><button class="ui-btn ui-btn--link" type="button" id="cb">Call me back</button></div></aside></div>
+  <div id="paper" class="ui-stack ui-stack--lg" hidden><header class="ui-stack ui-stack--sm"><h1 tabindex="-1" id="p-h">Print, sign and post</h1><p class="ui-muted">Your answers are filled in. Write the rest by hand.</p></header><div class="ui-row ui-row--wrap ui-noprint"><button class="ui-btn ui-btn--primary ui-btn--lg" onclick="window.print()"><i data-ui-icon="printer"></i>Print 1 page</button><button class="ui-btn ui-btn--lg" id="on">Go on online</button></div><article class="ui-paper" id="sheet"></article></div>
+  <div id="sent" class="ui-stack ui-stack--sm" hidden><h1 tabindex="-1" id="s-h">Your claim is in</h1><p>We answer by Mon 4 Jan, by email. Your number is <b>4821</b>.</p><p class="ui-muted">Something to add? Call 1300 975 707.</p></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id); let at, V, bad;
+  const S = [['Which flight was it?', [['code', 'Booking code', '6 letters and digits, in your booking email', 'Write the 6 letters and digits, such as K7PQ4M', (v) => /^[a-z0-9]{6}$/i.test(v)], ['name', 'Name on the booking', '', 'Write the name as it is on the booking', (v) => v.length > 1]]], ['What did you pay for?', [['what', 'What was it?', 'Hotel, meals, taxi', 'Say what you paid for', (v) => v.length > 2], ['sum', 'How much in all?', 'Dollars and cents', 'Write an amount, such as 184.50', (v) => +v.replace(/[$, ]/g, '') > 0]]], ['Where do we send the money?', [['bsb', 'BSB', '6 digits', 'A BSB has 6 digits', (v) => v.replace(/\D/g, '').length === 6], ['acc', 'Account number', '6 to 9 digits', 'Write 6 to 9 digits', (v) => /^\d{6,9}$/.test(v.replace(/\D/g, ''))]]]];
+  const all = S.flatMap((s) => s[1]);
+  function way(loud) { $('way').classList.toggle('loud', loud); $('w-t').innerHTML = `${loud ? '<b>Rather do this by phone?</b> We fill it in with you. ' : 'Rather by phone? '}<a class="ui-link tel" href="tel:1300975707">1300 975 707</a>, until 8 pm`; }
+  function page(focus) { const s = S[at]; $('st').textContent = `Claim costs from a cancelled flight, step ${at + 1} of 3`; $('h').textContent = s[0]; $('prev').hidden = !at; $('next').textContent = at === 2 ? 'Send claim' : 'Next';
+    $('fields').innerHTML = s[1].map((q) => `<div class="ui-field"><label class="ui-label" for="q-${q[0]}">${q[1]}</label><input class="ui-input ui-input--xl" id="q-${q[0]}" data-q="${q[0]}" autocomplete="off"${/bsb|acc/.test(q[0]) ? ' inputmode="numeric"' : q[0] === 'sum' ? ' inputmode="decimal"' : ''} aria-describedby="${q[2] ? `h-${q[0]} ` : ''}e-${q[0]}">${q[2] ? `<p class="ui-help" id="h-${q[0]}">${q[2]}</p>` : ''}<p class="ui-error" id="e-${q[0]}" hidden>${ui.icon('alert', 'sm')}<span>${q[3]}</span></p></div>`).join(''); s[1].forEach((q) => { $('q-' + q[0]).value = V[q[0]] || ''; }); way(bad > 1); if (focus) $('h').focus({ preventScroll: true }); }
+  function check() { let first; S[at][1].forEach((q) => { const i = $('q-' + q[0]), ok = q[4](i.value.trim()); i.toggleAttribute('aria-invalid', false); if (!ok) i.setAttribute('aria-invalid', 'true'); $('e-' + q[0]).hidden = ok; if (!ok && !first) first = i; }); if (first) { bad++; way(bad > 1); first.focus(); } return !first; }
+  function only(id, h) { ['form', 'paper', 'sent'].forEach((x) => { $(x).hidden = x !== id; }); if (h) { $(h).focus({ preventScroll: true }); ui.settle($(id)); } }
+  $('f').oninput = (e) => { V[e.target.dataset.q] = e.target.value; if (e.target.getAttribute('aria-invalid')) { const q = all.find((x) => x[0] === e.target.dataset.q); if (q[4](e.target.value.trim())) { e.target.removeAttribute('aria-invalid'); $('e-' + q[0]).hidden = true; } } };
+  $('f').onsubmit = (e) => { e.preventDefault(); if (!check()) return; bad = 0; if (at === 2) only('sent', 's-h'); else { at++; page(1); } };
+  $('prev').onclick = () => { at--; page(1); };
+  function paper(focus) { $('sheet').innerHTML = `<div class="ui-spread"><h2 class="ui-title">Claim for costs</h2><b>Claim 4821</b></div><dl>${all.map((q) => `<dt>${q[1]}</dt><dd class="${V[q[0]] ? '' : 'no'}">${q[0] === 'sum' && V.sum ? '$' : ''}${ui.escape((V[q[0]] || '').replace(q[0] === 'sum' ? '$' : '', ''))}${V[q[0]] ? '' : '<span class="ui-sr">Empty, write by hand</span>'}</dd>`).join('')}</dl><div class="sig"><span>Signature</span><span>Date</span></div><p>Post this page with copies of your receipts to <b>Corella Air Claims, Locked Bag 412, Melbourne VIC 8001</b>. We answer in 4 weeks.</p>`; only('paper', focus && 'p-h'); }
+  $('pr').onclick = () => paper(1); $('on').onclick = () => { only('form', 'h'); };
+  $('cb').onclick = () => { const b = $('cb'); if (b.getAttribute('aria-disabled')) return; b.textContent = 'We call you in about 10 minutes'; b.setAttribute('aria-disabled', 'true'); ui.say('We call you in about 10 minutes'); };
+  document.addEventListener('ui:state', () => { const s = ui.state; at = 0; V = {}; bad = 0; $('cb').textContent = 'Call me back'; $('cb').removeAttribute('aria-disabled'); if (s !== 'default' && s !== 'stuck') { V = { code: 'K7PQ4M', name: 'Daniel Okafor' }; at = 1; } if (s === 'print-and-sign') { V.what = 'Hotel for one night, taxi to the hotel and back'; V.sum = '184.50'; } if (s === 'stuck') V = { code: 'K7PQ', name: 'Daniel Okafor' }; only('form'); page(); if (s === 'stuck') { bad = 1; check(); } if (s === 'print-and-sign') paper(); if (s === 'sent') only('sent'); });
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings sync across devices</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1:focus, h2:focus { outline: none; }
+  .ui-textarea { field-sizing: content; }
+  .page { max-width: 1000px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: var(--sp-12); align-items: start; }
+  .page h1 { font-size: 28px; line-height: 1.2; margin: 0; } .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); }
+  .st { margin: var(--sp-1) 0 var(--sp-6); } .row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--line); cursor: pointer; }
+  .dev { display: flex; align-items: flex-end; gap: var(--sp-5); margin-bottom: var(--sp-5); } figure { margin: 0; min-width: 0; } figcaption { margin-top: var(--sp-2); text-align: center; }
+  /* The drawn screens show Light and Dark, whatever theme the page has */
+  .scr { border: 1px solid var(--line-press); border-radius: 12px; padding: 14px; background: oklch(0.99 0 0); color: oklch(0.3 0 0); transition: background-color var(--dur-3), color var(--dur-3); display: grid; align-content: start; gap: 10px; }
+  .scr.dark { background: oklch(0.24 0 0); color: oklch(0.92 0 0); }
+  .scr i { display: block; height: 8px; border-radius: 4px; background: currentColor; opacity: .28; } .scr i:first-child { width: 45%; height: 12px; opacity: .8; } .scr i:nth-child(3) { width: 82%; } .scr i:nth-child(4) { width: 64%; }
+  .scr.close { gap: 5px; } .lap { flex: 1; } .lap .scr { height: 180px; } .pho { width: 96px; } .pho .scr { height: 170px; border-radius: 18px; padding: 18px 10px; }
+  .try { display: grid; gap: var(--sp-3); } .try > div { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; }
+  .meet { max-width: 720px; display: block; } .meet h1 { margin-bottom: var(--sp-2); } .pick { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); margin: var(--sp-6) 0; }
+  .r { display: grid; grid-template-columns: 130px minmax(0, 1fr) minmax(0, 1fr); } .r + .r { border-top: 1px solid var(--line); } .r > * { padding: var(--sp-3) var(--sp-4); } .r > * + * { border-left: 1px solid var(--line); } .r .ui-choice:has(:checked) { background: var(--wash-accent); } .hd .ui-btn { margin-top: var(--sp-2); }
+  @media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); gap: var(--sp-8); } .page h1 { font-size: 24px; } }
+  @media (max-width: 639px) { .r { grid-template-columns: 1fr 1fr; } .r > .k { grid-column: 1 / -1; padding-bottom: 0; border: 0; } .r > .k + * { border-left: 0; } .hd .k { display: none; } #start { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="page" data-ui-when="default offline off">
+  <section><div class="top"><h1 id="h">Settings sync</h1><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="on" aria-label="Settings sync" checked></div><p class="ui-muted st" id="st" role="status"></p><div id="what"></div></section>
+  <section aria-label="Your devices"><div class="dev"><figure class="lap"><div class="scr" id="lap" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><figcaption class="ui-small ui-muted">This laptop</figcaption></figure><figure class="pho"><div class="scr" id="pho" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><figcaption class="ui-small ui-muted">Your phone</figcaption></figure></div>
+    <div class="try"><div><span>Theme here</span><span class="ui-segment" role="group" aria-label="Theme on this laptop" id="theme"><button type="button" data-value="light" aria-pressed="true">Light</button><button type="button" data-value="dark" aria-pressed="false">Dark</button></span></div><div><span>Row height here</span><span class="ui-segment" role="group" aria-label="Row height on this laptop" id="rows"><button type="button" data-value="roomy" aria-pressed="true">Roomy</button><button type="button" data-value="close" aria-pressed="false">Close</button></span></div></div></section>
+</main>
+<main class="page meet" data-ui-when="first-time" hidden><h1 id="ch">This laptop is set up differently</h1><p class="ui-muted">Choose what all your devices should use.</p><div class="pick" id="pick"></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="start">Start syncing</button></main>
+<script>
+  {
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
+    // Shows or clears the message under one field, without touching what was typed
+    const fault = (input, text) => {
+      const box = input.closest('.ui-field') || input.parentElement
+      let p = box.querySelector(':scope > .ui-error')
+      if (!text) { p?.remove(); input.removeAttribute('aria-invalid'); if (input.dataset.desc !== undefined) input.setAttribute('aria-describedby', input.dataset.desc); return false }
+      if (!p) { p = document.createElement('p'); p.className = 'ui-error'; p.id = input.id + '-err'; box.append(p) }
+      p.innerHTML = ui.icon('alert', 'sm') + '<span>' + ui.escape(text) + '</span>'
+      if (input.dataset.desc === undefined) input.dataset.desc = input.getAttribute('aria-describedby') || ''
+      input.setAttribute('aria-describedby', (input.dataset.desc + ' ' + p.id).trim())
+      input.setAttribute('aria-invalid', 'true'); return true
+    }
+    // Opens another view of the same page and moves the focus to its heading
+    const go = (state, head) => { ui.setState(state); scrollTo(0, 0); const h = $(head); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); ui.settle(h.closest('[data-ui-when]') || h) } }
+    // Runs once the kit has set up the pickers
+    const ready = fn => document.addEventListener('ui:state', () => queueMicrotask(fn), { once: true })
+
+  const el = id => document.getElementById(id), KIND = [['look', 'Theme', true], ['rows', 'Row height', true], ['keys', 'Keyboard shortcuts', true], ['bell', 'Notifications', false]]
+  let lap = { look: 'light', rows: 'roomy' }, pho = { look: 'light', rows: 'roomy' }, timer, offline = ui.state === 'offline', wait = offline ? 1 : 0
+  $('#what').innerHTML = KIND.map(([id, n, on]) => `<label class="row"><span class="ui-choice__text"><span>${n}</span>${on ? '' : '<span class="ui-small ui-muted">Each device keeps its own</span>'}</span><input class="ui-switch" type="checkbox" role="switch" data-id="${id}" ${on ? 'checked' : ''}></label>`).join('')
+  const paint = () => { [['lap', lap], ['pho', pho]].forEach(([id, d]) => { el(id).classList.toggle('dark', d.look === 'dark'); el(id).classList.toggle('close', d.rows === 'close') }); $$('#theme button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === lap.look)); $$('#rows button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === lap.rows)) }
+  const syncs = id => el('on').checked && $(`[data-id=${id}]`).checked
+  const say = t => { $('#st').textContent = t }
+  const status = () => { $$('#what input').forEach(i => { i.disabled = !el('on').checked }); say(!el('on').checked ? 'Off. This laptop keeps its settings to itself.' : offline ? wait ? `Offline. ${wait} change${wait > 1 ? 's' : ''} waiting on this laptop.` : 'Offline. Changes wait on this laptop.' : 'All devices are up to date') }
+  const push = id => {
+    if (!syncs(id)) return; if (offline) { wait++; return status() }
+    say('Sending to your phone'); clearTimeout(timer); timer = setTimeout(() => { ['look', 'rows'].forEach(k => { if (syncs(k)) pho[k] = lap[k] }); paint(); status() }, 700)
+  }
+  $('#theme').addEventListener('ui:change', e => { lap.look = e.detail.value; paint(); push('look') }); $('#rows').addEventListener('ui:change', e => { lap.rows = e.detail.value; paint(); push('rows') })
+  $('#what').onchange = e => { const id = e.target.dataset.id; if (e.target.checked && lap[id] && lap[id] !== pho[id]) push(id); else status() }
+  el('on').onchange = () => { clearTimeout(timer); if (el('on').checked && (lap.look !== pho.look || lap.rows !== pho.rows)) { meet(); go('first-time', '#ch') } else status() }
+  // Turning it on while the two sides differ: ask, never overwrite in silence
+  const NAMES = { light: 'Light', dark: 'Dark', roomy: 'Roomy', close: 'Close' }
+  const meet = () => { const d = [['look', 'Theme'], ['rows', 'Row height']].filter(([k]) => lap[k] !== pho[k]); $('#pick').innerHTML = `<div class="r hd"><span class="k"></span><div><b>This laptop</b><br><button class="ui-btn ui-btn--sm" type="button" data-all="0">Use all</button></div><div><b>Your account</b><br><button class="ui-btn ui-btn--sm" type="button" data-all="1">Use all</button></div></div>` + d.map(([k, n]) => `<div class="r" role="radiogroup" aria-label="${n}"><span class="k">${n}</span>${[lap, pho].map((s, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${k}" value="${s[k]}" ${i ? 'checked' : ''}><span>${NAMES[s[k]]}</span></label>`).join('')}</div>`).join('') }
+  $('#pick').onclick = e => { const b = e.target.closest('[data-all]'); if (b) $$('#pick [role=radiogroup]').forEach(g => { $$('input', g)[b.dataset.all].checked = true }) }
+  $('#start').onclick = () => { $$('#pick input:checked').forEach(i => { lap[i.name] = pho[i.name] = i.value }); el('on').checked = true; paint(); status(); go('default', '#h'); ui.toast('All devices are the same now') }
+  if (ui.state === 'offline') lap.look = 'dark'; if (ui.state === 'off') el('on').checked = false
+  if (ui.state === 'first-time') { pho = { look: 'dark', rows: 'close' }; meet() }
+  paint(); status()
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service desk with call next</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 220px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.okhead { display: flex; gap: 10px; } .okhead .ui-icon { color: var(--good); flex: none; margin-top: 6px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.now { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4) var(--sp-8); align-items: center; padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .now .no { font-size: 56px; line-height: 60px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .now .who { font-size: var(--fs-20); line-height: 28px; margin: 0; } .now .acts { justify-content: flex-end; }
+.now .ui-btn--xl { min-width: 220px; }
+.qs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; } .q h2 { display: flex; justify-content: space-between; gap: var(--sp-2); } .q > .quiet { padding-bottom: var(--sp-2); } .q ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .q li button { width: 100%; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: var(--sp-2); align-items: center; min-height: 52px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .q li button:hover { background: var(--wash-1); } .q li b { font-variant-numeric: tabular-nums; } .q .long { color: var(--bad); font-weight: var(--fw-strong); }
+@media (max-width: 860px) { .now { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .now .acts { justify-content: stretch; } .now .ui-btn--xl { flex: 1 1 100%; } .qs { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .wrap { padding-bottom: 180px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1">Service desk</h1><p class="p ui-muted" id="sub"></p></div><span class="ui-row"><label class="ui-small ui-muted" for="desk">You are at</label><span class="ui-select"><select id="desk"><option>Desk 2</option><option>Desk 1</option><option>Desk 3</option></select></span></span></header>
+  <section class="now" id="now" aria-live="polite"></section>
+  <div class="qs" id="qs"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="pm" popover></div>
+<script>
+/* ---- the same people and data in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state, money = ui.money;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`, sum = (a, f) => a.reduce((t, x) => t + f(x), 0), cents = (n) => Math.round(n * 100) / 100;
+/* Harrow Street: a homeware shop with a cafe. The till, the tables and the counter belong to the same place. */
+const SHOP = 'Harrow Street', TABLE = 12;
+/* Draw again without losing the keyboard's place: pressable things carry data-k. */
+function paint(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) (el.querySelector(`[data-k="${CSS.escape(k)}"]:not(:disabled)`) || el.querySelector(`[data-k="${CSS.escape(k)}"]`)?.parentElement.querySelector('button:not(:disabled)'))?.focus({ preventScroll: true });
+}
+/* ---- this option ---- */
+const Q = [['r', 'Returns', 'Priya and you', 10], ['c', 'Collect an order', 'Everybody', 5], ['a', 'Kitchen advice', 'Only Tomas, desk 3', 20]], NAME = Object.fromEntries(Q.map((q) => [q[0], q[1]]));
+let W = S === 'nobody-waiting' ? [] : [[47, 'Aisha Rahman', 'c', 12], [48, 'Bram Achterberg', 'r', 9], [49, 'Number only', 'r', 7], [50, 'Ines Carvalho', 'c', 4], [51, 'Lindqvist-Ferreira', 'a', 26], [52, 'Rosa Adeyemi', 'r', 3], [53, 'Number only', 'c', 1]].map(([no, who, q, w]) => ({ no, who, q, w })), cur = null, my = ['r', 'c'], tgt, missed = [];
+if (S === 'only-advice-left') W = W.filter((x) => x.q === 'a');
+const goal = (x) => Q.find((q) => q[0] === x.q)[3], mine = () => W.filter((x) => my.includes(x.q)).sort((a, b) => (b.w - goal(b)) - (a.w - goal(a)))[0];
+function draw() {
+  const nx = mine(); $('sub').textContent = W.length ? `${count(W.length, 'person', 'people')} waiting, the longest ${Math.max(...W.map((x) => x.w))} minutes` : 'Nobody is waiting';
+  paint($('now'), cur ? `<div><span class="ui-muted">${cur.here ? 'With you now' : `Called to ${$('desk').value}`}</span><div class="no">${cur.no}</div><p class="who">${cur.who}, ${NAME[cur.q].toLowerCase()}</p></div><div class="acts">${cur.here ? `<button class="ui-btn ui-btn--primary ui-btn--xl" data-a="done" data-k="main">${nx ? `Done, call ${nx.no}` : 'Done'}</button><button class="ui-btn ui-btn--xl" data-a="pause" data-k="pause">Done, no next</button>` : `<button class="ui-btn ui-btn--primary ui-btn--xl" data-a="here" data-k="main">They are here</button><button class="ui-btn ui-btn--xl" data-a="again" data-k="again">Call again</button><button class="ui-btn ui-btn--xl" data-a="miss" data-k="miss">Did not come</button>`}</div>`
+    : nx ? `<div><span class="ui-muted">Next for you</span><div class="no">${nx.no}</div><p class="who">${nx.who}, ${NAME[nx.q].toLowerCase()}. Waiting ${count(nx.w, 'minute')}</p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" data-a="call" data-k="main">Call ${nx.no}</button></div>`
+      : `<div><p class="who ui-strong">Nobody is waiting for you</p><p class="p ui-muted">${W.length ? `${count(W.length, 'person is', 'people are')} waiting for kitchen advice, which is Tomas at desk 3.` : 'The next number comes here by itself.'}</p></div>${W.length ? '<div class="acts"><button class="ui-btn ui-btn--xl" data-a="help" data-k="main">Help with advice</button></div>' : ''}`);
+  paint($('qs'), Q.map(([id, name, by, g]) => { const l = W.filter((x) => x.q === id).sort((a, b) => b.w - a.w); return `<section class="q"><h2 class="h2">${name}<span class="ui-num ui-muted">${l.length}</span></h2><p class="quiet">${by}</p><ol>${l.map((x) => `<li><button type="button" data-no="${x.no}" data-k="p${x.no}" aria-haspopup="menu"><b>${x.no}</b><span class="ui-truncate">${x.who}</span><span class="ui-num ${x.w > g ? 'long' : ''}">${x.w} min</span></button></li>`).join('') || '<li class="p ui-muted" style="padding:14px 8px">Nobody</li>'}</ol></section>`; }).join('') + (missed.length ? `<section class="q"><h2 class="h2">Did not come</h2><p class="quiet">Kept for 15 minutes</p><ol>${missed.map((x) => `<li><button type="button" data-back="${x.no}" data-k="b${x.no}"><b>${x.no}</b><span class="ui-truncate">${x.who}</span><span>Put back</span></button></li>`).join('')}</ol></section>` : ''));
+}
+const call = (x) => { W = W.filter((y) => y !== x); cur = { ...x }; draw(); ui.say(`${x.no} called to ${$('desk').value}`); ui.settle($('now')); };
+const foc = () => $('now').querySelector('[data-k=main]')?.focus({ preventScroll: true });
+$('now').onclick = (e) => { const a = e.target.closest('button')?.dataset.a; if (!a) return; if (a === 'call') { call(mine()); foc(); } if (a === 'here') { cur.here = true; draw(); ui.settle($('now')); foc(); } if (a === 'again') ui.toast(`${cur.no} called again on the screen and by text`);
+  if (a === 'miss') { const x = cur; missed.push(x); cur = null; draw(); ui.settle($('now')); foc(); ui.toast(`${x.no} did not come. The number is kept for 15 minutes`, { replace: true }); }
+  if (a === 'done') { cur = null; const n = mine(); n ? call(n) : draw(); foc(); } if (a === 'pause') { cur = null; draw(); ui.settle($('now')); foc(); } if (a === 'help') { my = ['r', 'c', 'a']; draw(); foc(); } };
+$('qs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.back) { const x = missed.find((y) => y.no === +b.dataset.back); missed = missed.filter((y) => y !== x); delete x.here; W.push(x); draw(); return ui.toast(`${x.no} is back in line, first in ${NAME[x.q].toLowerCase()}`, { replace: true }); }
+  tgt = W.find((x) => x.no === +b.dataset.no); $('pm').innerHTML = `<div class="ui-menu__label">${tgt.no}, ${tgt.who}</div><button class="ui-menu__item" data-d="call" ${cur ? 'disabled' : ''}>${icon('bell')}<span>${cur ? 'Finish with ' + cur.no + ' first' : 'Call now, out of turn'}</span></button>${Q.filter((q) => q[0] !== tgt.q).map((q) => `<button class="ui-menu__item" data-d="${q[0]}">${icon('arrow-right')}<span>Move to ${q[1].toLowerCase()}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-d="left">${icon('x')}<span>They left</span></button>`; ui.show($('pm'), b); };
+$('pm').onclick = (e) => { const d = e.target.closest('[data-d]')?.dataset.d; if (!d) return; ui.hide($('pm')); const x = tgt, was = x.q, all = W; if (d === 'call') { call(x); return foc(); } if (d === 'left') { W = W.filter((y) => y !== x); draw(); return ui.toast(`${x.no} taken out`, { action: 'Undo', onAction() { W = all; draw(); } }); } x.q = d; draw(); ui.toast(`${x.no} moved to ${NAME[d].toLowerCase()}, keeps ${count(x.w, 'minute')} of waiting`, { action: 'Undo', onAction() { x.q = was; draw(); } }); };
+$('desk').onchange = draw; if (S === 'called') call(mine()); if (S === 'serving') { call(mine()); cur.here = true; } if (S === 'did-not-come') { call(mine()); missed.push(cur); cur = null; } draw();
+</script>
+</body>
+</html>

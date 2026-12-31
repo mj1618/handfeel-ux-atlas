@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refund dates on a line</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; }
+  .ui-page { width: 100%; margin-inline: auto; max-width: 820px; gap: 28px; }
+  #seg { justify-self: start; align-self: flex-start; } .ans { display: grid; gap: 4px; } .ans h1 { font-size: var(--fs-32); line-height: 40px; font-variant-numeric: tabular-nums; } .ans p { font-size: var(--fs-16); line-height: 24px; }
+  .tl { --at: 0; display: grid; gap: 8px; } .tl.one { padding-top: 34px; position: relative; }
+  .bar { position: relative; display: grid; height: 40px; border-radius: var(--r-md); } .seg { display: grid; place-items: center; min-width: 0; font-weight: var(--fw-medium); font-size: var(--fs-13); overflow: hidden; white-space: nowrap; border: 1px solid var(--line-field); border-left-width: 0; } .seg:first-child { border-left-width: 1px; border-radius: var(--r-md) 0 0 var(--r-md); } .seg:last-child { border-radius: 0 var(--r-md) var(--r-md) 0; } .seg:only-child { border-radius: var(--r-md); }
+  .all { background: color-mix(in oklab, var(--good) 22%, var(--surface)); } .some { background: color-mix(in oklab, var(--warn) 20%, var(--surface)); } .nil { background: var(--surface-2); }
+  input.when { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .pin { position: absolute; top: -34px; bottom: -4px; left: calc(var(--at) * 1%); width: 2px; background: var(--text); pointer-events: none; } .pin span { position: absolute; bottom: calc(100% - 28px); left: 0; transform: translateX(calc(var(--at) * -1%)); background: var(--strong); color: var(--on-strong); border-radius: var(--r-sm); padding: 3px 8px; font-size: var(--fs-13); line-height: 20px; white-space: nowrap; } .bar:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .ticks { position: relative; height: 20px; font-size: var(--fs-13); color: var(--text-muted); } .ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; } .ticks span:first-child { transform: none; } .ticks span:last-child { transform: translateX(-100%); }
+  .rules { display: grid; gap: 0; } .rules div { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 8px; border-top: 1px solid var(--line); } .rules div:last-child { border-bottom: 1px solid var(--line); } .rules div.on { background: var(--wash-1); font-weight: var(--fw-strong); } .rules i { width: 14px; height: 14px; border: 1px solid var(--line-field); border-radius: 4px; } .rules b { font-variant-numeric: tabular-nums; }
+  .rate { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 20px; align-items: center; padding: 12px 0; } .rate .ui-num { font-weight: var(--fw-strong); } #rates .ticks { margin-left: 190px; }
+  @media (max-width: 640px) { .rate { grid-template-columns: minmax(0, 1fr); } #rates .ticks { margin-left: 0; } .ans h1 { font-size: var(--fs-24); line-height: 32px; } .seg { font-size: var(--fs-12); } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <span class="ui-segment" role="group" aria-label="View" id="seg"><button data-value="one" aria-pressed="true">My booking</button><button data-value="rates" aria-pressed="false">Compare rates</button></span>
+  <div id="one" class="ui-stack ui-stack--lg">
+    <div class="ans" aria-live="polite"><h1 id="big"></h1><p id="why"></p></div>
+    <div class="tl one" id="tl"><div class="bar" id="bar"></div><div class="ticks" id="ticks"></div></div>
+    <div class="rules" id="rules"></div>
+    <div><button class="ui-btn ui-btn--danger-quiet" data-ui-dialog="ask" id="cx">Cancel booking</button></div>
+  </div>
+  <div id="rates" hidden></div>
+  <div id="gone" class="ans" hidden><h1 tabindex="-1" id="g-t"></h1><p>Marlin House, Fri 15 to Tue 19 Jan is cancelled. The money goes to the card ending 4471 within 7 days.</p></div>
+</main>
+<dialog class="ui-dialog" id="ask"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Cancel Marlin House today?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p id="a-b"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep booking</button><button class="ui-btn ui-btn--danger" data-ui-close="yes" id="a-go"></button></div></dialog>
+<script>
+  const $ = (id) => document.getElementById(id), D = ui.date, N = 22; let t0, at, now, rate = 'flex';
+  const R = { flex: { n: 'Flexible', p: 840, s: [[0, 11, 'all', 840], [11, 18, 'some', 630], [18, 22, 'nil', 0]] }, semi: { n: 'Standard', p: 786, s: [[0, 4, 'all', 786], [4, 18, 'some', 393], [18, 22, 'nil', 0]] }, saver: { n: 'Saver', p: 714, s: [[0, 22, 'nil', 0]] } };
+  const T = { all: 'All back', some: 'Part back', nil: 'Nothing back' };
+  t0 = D.fromIso('2026-12-28'); const day = (n) => { const x = D.addDays(t0, n); return `${D.DAYS[x.getDay()].slice(0, 3)} ${x.getDate()} ${D.MONTHS[x.getMonth()].slice(0, 3)}`; };
+  const segAt = (n) => R[rate].s.find((s) => n >= s[0] && n < s[1]) || R[rate].s.at(-1);
+  const segs = (r) => r.s.map((s) => `<span class="seg ${s[2]}">${s[2] === 'some' ? ui.money(s[3]).replace('.00', '') + ' back' : s[2] === 'nil' && s[1] - s[0] < 6 ? 'Nothing' : T[s[2]]}</span>`).join(''), cols = (r) => `grid-template-columns:${r.s.map((s) => `minmax(0, ${s[1] - s[0]}fr)`).join(' ')}`;
+  const ticks = `<span style="left:0">28 Dec</span><span style="left:${11 / N * 100}%">8 Jan</span><span style="left:${18 / N * 100}%">15 Jan</span><span style="left:100%">19 Jan</span>`;
+  function build() {
+    const r = R[rate]; $('bar').style.cssText = cols(r); $('bar').innerHTML = segs(r) + `<input class="when" type="range" min="0" max="21" step="1" value="${at}" aria-label="Day you cancel"><div class="pin"><span></span></div>`; $('ticks').innerHTML = ticks;
+    $('rules').innerHTML = [['all', 'Until Fri 8 Jan, 6 pm', '$840.00 back'], ['some', 'Until Fri 15 Jan, 2 pm', '$630.00 back'], ['nil', 'From check-in', 'Nothing back']].map((x) => `<div data-s="${x[0]}"><i class="${x[0]}"></i><span>${x[1]}</span><b>${x[2]}</b></div>`).join(''); move();
+  }
+  function move() { const s = segAt(at), i = $('bar').querySelector('input'); $('tl').style.setProperty('--at', at / N * 100); $('bar').querySelector('.pin span').textContent = at === now ? 'Today' : day(at); i.setAttribute('aria-valuetext', `${day(at)}, ${s[3] ? ui.money(s[3]) + ' back' : 'nothing back'}`);
+    $('big').textContent = s[3] ? `${ui.money(s[3])} back` : 'Nothing back'; $('why').textContent = `if you cancel ${at === now ? 'today' : 'on ' + day(at)}. ${s[2] === 'all' ? 'That is all you paid.' : s[2] === 'some' ? 'You pay for the first night, $210.00.' : 'You pay for all 4 nights.'}`;
+    document.querySelectorAll('#rules div').forEach((d) => d.classList.toggle('on', d.dataset.s === s[2]));
+    const k = segAt(now); $('a-b').innerHTML = k[3] ? `You get <b>${ui.money(k[3])}</b> back of the $840.00 you paid. Rooms on these dates may cost more if you book again.` : 'You get nothing back.'; $('a-go').textContent = k[3] ? `Cancel, get ${ui.money(k[3])} back` : 'Cancel, get nothing back'; }
+  $('rates').innerHTML = `<h1 class="ui-title" style="margin-bottom:12px">What you get back, by rate</h1>` + Object.values(R).map((r) => `<div class="rate"><div><b>${r.n}</b> <span class="ui-num">${ui.money(r.p)}</span><p class="ui-small ui-muted">${r.s[0][2] === 'all' ? 'Free until ' + day(r.s[0][1]) : 'Never free'}</p></div><div class="bar" style="${cols(r)}" role="img" aria-label="${r.n}: ${r.s.map((s) => `${day(s[0])} to ${day(s[1])}, ${s[3] ? ui.money(s[3]) + ' back' : 'nothing back'}`).join('; ')}">${segs(r)}</div></div>`).join('') + `<div class="ticks">${ticks}</div>`;
+  $('bar').addEventListener('input', (e) => { at = Math.max(now, +e.target.value); e.target.value = at; move(); });
+  $('bar').addEventListener('change', () => move());
+  function view(v) { $('one').hidden = v !== 'one'; $('rates').hidden = v !== 'rates'; $('gone').hidden = v !== 'gone'; $('seg').hidden = v === 'gone'; document.querySelectorAll('#seg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); }
+  $('seg').addEventListener('ui:change', (e) => view(e.detail.value));
+  $('ask').addEventListener('close', () => { if ($('ask').returnValue !== 'yes') return; const k = segAt(now); $('g-t').textContent = k[3] ? `${ui.money(k[3])} is on its way back` : 'Your booking is cancelled'; view('gone'); $('g-t').focus({ preventScroll: true }); });
+  document.addEventListener('ui:state', () => { const s = ui.state; now = at = s === 'free-time-over' ? 13 : 0; if (s === 'later-day') at = 14; build(); view(s === 'compare-rates' ? 'rates' : 'one'); });
+</script>
+</body>
+</html>

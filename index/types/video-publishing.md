@@ -81,6 +81,6 @@ Copy an address and a key into your streaming software, wait for the picture, go
 
 ## Often used with it
 
-[Live stream pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages.md), [Video and audio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md)
+[Live stream pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages.md), [Video and audio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=video-publishing. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.json

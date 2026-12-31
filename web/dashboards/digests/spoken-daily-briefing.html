@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily briefing: spoken</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.w { max-width: 680px; margin: 0 auto; padding: 32px 24px 48px; display: grid; gap: 24px; } .w > * { min-width: 0; }
+.pl { display: grid; gap: 16px; padding: 20px 24px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); position: sticky; top: 12px; z-index: 1; }
+.pl .r { display: flex; align-items: center; gap: 12px; } .pl .r .ui-two { flex: 1; min-width: 0; } .pl .r .ui-two span { font-size: 16px; font-weight: 600; }
+.play { width: 56px; height: 56px; border-radius: 50%; flex: none; padding: 0; } .play .ui-icon { width: 24px; height: 24px; }
+.tm { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); } .pl .ui-range { width: 100%; }
+.tx { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; } .tx li { padding: 14px 16px; border-radius: var(--r-lg); scroll-margin: 200px 0 40px; } .tx li.on { background: var(--wash-accent); }
+.tx .h { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; width: 100%; padding: 2px 0; border: 0; background: none; font: inherit; font-size: 16px; font-weight: 600; color: var(--text); text-align: left; cursor: pointer; } .tx .h:hover span:first-child { text-decoration: underline; } .tx .h:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; } .tx .h .ui-num { font-weight: 400; font-size: 13px; color: var(--text-muted); }
+.tx p { margin: 4px 0 0; line-height: 1.6; } .tx mark { background: color-mix(in oklab, var(--accent) 24%, var(--surface)); color: inherit; border-radius: 3px; font-weight: inherit; text-decoration: none; box-shadow: none; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+@media (max-width: 480px) { .w { padding: 16px 16px 32px; } .pl { padding: 16px; top: 0; } .pl .r { gap: 6px; } .pl .r .ui-two { order: -1; flex-basis: 100%; } .pl .r { flex-wrap: wrap; } .rate { margin-left: auto; } .tx li { padding: 12px; margin: 0 -12px; } }
+</style>
+</head>
+<body>
+<main class="w">
+  <section class="pl" aria-label="Player"><div class="r"><button class="ui-btn ui-btn--primary play" id="play" aria-label="Play"></button><span class="ui-two"><span id="t"></span><small id="sub"></small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" data-ui-tip="Story before"><i data-ui-icon="chevrons-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" data-ui-tip="Next story"><i data-ui-icon="chevrons-right"></i></button><button class="ui-btn rate ui-num" id="rate" aria-label="Speed 1 times">1×</button></div>
+    <div><input class="ui-range" type="range" id="seek" min="0" step="1" value="0" aria-label="Place in the briefing"><div class="tm"><span class="ui-num" id="a"></span><span class="ui-num" id="b"></span></div></div></section>
+  <ol class="tx" id="tx" aria-label="What is said"></ol>
+</main>
+<script>
+const $ = id => document.getElementById(id), S = ui.state
+const N = [['Pickup', 'Last pickup of the year', ['Good morning. It is Monday 28 December, and there are five things to know.', 'The last courier pickup of the year is on Thursday at noon.', 'Seven orders are not packed yet.']], ['Stock', 'Blue bowl sold out', ['The blue stoneware bowl is sold out.', 'Thirty-one people asked to hear when it is back, and Kiln and Co delivers in nine days.']], ['Returns', 'Linen throw comes back', ['Nine customers sent back the linen throw last week.', 'They say it is darker than in the photo.']], ['Costs', 'Card fees go up', ['Card fees go up on the first of February, from 1.6 to 1.75 percent.', 'With your usual sales that is about ninety dollars more a month.']], ['Sales', 'Best Sunday this year', ['Yesterday was your best Sunday this year, with four thousand one hundred and twenty dollars from thirty-one orders.', 'That is everything. The next briefing comes tomorrow at seven.']]]
+// Every sentence is one step. A device voice reads it when there is one; without it a clock moves the text along.
+let at = 0; const L = N.flatMap((n, i) => n[2].map(s => { const d = Math.max(2, s.split(' ').length / 2.6), o = { i, s, d, at }; at += d; return o })), T = at
+const start = i => L.find(l => l.i === i).at, mm = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60) % 60).padStart(2, '0')}`
+$('tx').innerHTML = N.map((n, i) => `<li data-i="${i}"><button class="h" type="button"><span>${n[1]}</span><span class="ui-num">${mm(start(i))}</span></button><p>${L.map((l, x) => l.i === i ? `<span data-l="${x}">${l.s}</span>` : '').filter(Boolean).join(' ')}</p></li>`).join('')
+$('seek').max = Math.round(T); let pos = 0, on = false, rate = 1, line = -1, last = 0, voice = null, tok = 0, follow = true
+const syn = window.speechSynthesis, voices = () => { voice = syn?.getVoices().find(v => v.localService && /^en/i.test(v.lang)) || null }; voices(); syn?.addEventListener?.('voiceschanged', voices)
+const cur = () => { let x = L.findIndex(l => pos < l.at + l.d - 1e-6); return x < 0 ? L.length - 1 : x }
+function draw(jump) {
+  const x = cur(), l = L[x], done = pos >= T - .01; $('play').innerHTML = ui.icon(on ? 'pause' : done ? 'refresh' : 'play'); $('play').setAttribute('aria-label', on ? 'Pause' : done ? 'Play again' : 'Play')
+  const t = pos === 0 && !on ? `Your morning in ${Math.round(T / 10) * 10} seconds` : done ? 'That is everything for today' : N[l.i][1]; if ($('t').textContent !== t) $('t').textContent = t
+  $('sub').textContent = pos === 0 && !on ? 'Monday 28 December, 5 stories' : done ? 'Next briefing tomorrow at 7 am' : `Story ${l.i + 1} of 5`
+  if (document.activeElement !== $('seek') || on) { $('seek').value = Math.round(pos); $('seek').dispatchEvent(new Event('ui:sync')) } $('seek').setAttribute('aria-valuetext', `${mm(pos)} of ${mm(T)}`); $('a').textContent = mm(pos); $('b').textContent = '-' + mm(T - pos)
+  if (x !== line || jump) { line = x; document.querySelectorAll('#tx li').forEach(n => n.classList.toggle('on', (on || pos > 0) && !done && +n.dataset.i === l.i)); document.querySelectorAll('[data-l]').forEach(n => { const m = +n.dataset.l === x && (on || pos > 0) && !done; if (m !== !!n.querySelector('mark')) n.innerHTML = m ? `<mark>${L[x].s}</mark>` : L[n.dataset.l].s })
+    if (on && follow) { const li = document.querySelector('#tx li.on'), r = li?.getBoundingClientRect(); if (r && (r.bottom > innerHeight || r.top < 180)) li.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) } } }
+function speak() { const my = ++tok; syn?.cancel(); if (!voice || !on) return; const x = cur(), u = new SpeechSynthesisUtterance(L[x].s); u.voice = voice; u.rate = rate; u.onend = () => { if (my !== tok || !on) return; pos = L[x].at + L[x].d; if (x === L.length - 1) { on = false; pos = T } else speak(); draw() }; u.onerror = e => { if (my === tok && !['canceled', 'interrupted'].includes(e.error)) voice = null }; syn.speak(u) }
+function tick(t) { if (!on) return; const d = Math.min(.25, (t - last) / 1000) * rate; last = t; const l = L[cur()]; pos = voice ? Math.min(pos + d, l.at + l.d - .05) : pos + d; if (pos >= T) { pos = T; on = false } draw(); if (on) requestAnimationFrame(tick) }
+function set(v) { on = v; if (on && pos >= T - .01) pos = 0; if (on) { last = performance.now(); requestAnimationFrame(tick); speak() } else { tok++; syn?.cancel() } draw(true) }
+const jump = (p, play) => { pos = Math.max(0, Math.min(T, p)); if (pos >= T) on = false; if (play && !on) set(true); else { speak(); draw(true) } }
+$('play').onclick = () => set(!on); $('prev').onclick = () => { const i = L[cur()].i; jump(pos - start(i) > 3 || !i ? start(i) : start(i - 1)) }; $('next').onclick = () => { const i = L[cur()].i; jump(i === 4 ? T : start(i + 1)) }
+$('rate').onclick = () => { rate = { 1: 1.25, 1.25: 1.5, 1.5: 1 }[rate]; $('rate').textContent = rate + '×'; $('rate').setAttribute('aria-label', `Speed ${rate} times`); speak() }
+$('seek').addEventListener('input', () => { const v = +$('seek').value; jump(v) })
+$('tx').onclick = e => { const b = e.target.closest('.h'); if (b) jump(start(+b.closest('li').dataset.i), true) }
+addEventListener('keydown', e => { if (e.key === ' ' && !e.target.closest('button, input')) { e.preventDefault(); set(!on) } }); addEventListener('pagehide', () => syn?.cancel()); window.hf?.on?.('pause', p => { if (p !== false && on) set(false) })
+if (S === 'halfway') { pos = start(2) + 1; line = -1 } if (S === 'finished') pos = T
+draw(true)
+</script>
+</body>
+</html>

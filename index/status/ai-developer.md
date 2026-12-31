@@ -121,7 +121,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Build log `build-log` | component | 35 | reviewed | `log-explorers` | 1 of 3 | Read a run as it happens and find the line that failed |
 | File tree with states `code-file-tree` | component | 35 | reviewed | `trees-reordering` | 1 of 3 | Find a file and see which ones changed |
 | Preview with code `component-preview-code` | component | 35 | mapped |  | 0 of 3 | Live example and its code in one frame |
-| Deploy a project `deploy-project` | flow | 35 | mapped |  | 0 of 2 | From source to a live address |
+| Deploy a project `deploy-project` | flow | 35 | built | `releases` | 2 of 2 | From source to a live address |
 | Several agents side by side `parallel-agents` | component | 35 | built | `agent-controls` | 4 of 4 | Compare or watch agents that work at the same time |
 | Private data check before sending `private-data-check` | component | 35 | built | `prompt-checks` | 3 of 3 | Find names and numbers before they reach an AI |
 | Prompt enhancer `prompt-enhancer` | element | 35 | built | `prompt-checks` | 2 of 2 | Turn a rough request into a better one before sending |
@@ -149,7 +149,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Query written from a question `query-from-words` | component | 34 | built | `code-editors` | 2 of 4 | Say it in words, check the query and why |
 | Repository page `repository-page` | page | 34 | reviewed | `project-home-pages` | 0 of 2 | What a project is, its files and its last changes |
 | Request inspector `request-log` | screen | 34 | reviewed | `log-explorers` | 1 of 2 | One call: what was sent, what came back, how long |
-| Roll back `rollback` | flow | 34 | mapped |  | 0 of 2 | Return to an earlier version fast and safely |
+| Roll back `rollback` | flow | 34 | built | `releases` | 2 of 2 | Return to an earlier version fast and safely |
 | Search across files `search-across-files` | screen | 34 | mapped |  | 0 of 3 | Find each place in a project and change them safely |
 | Stack trace `stack-trace` | component | 34 | reviewed | `log-explorers` | 0 of 2 | Find the own line that led to the fault |
 | Sync connection setup `sync-connection-setup` | flow | 34 | built | `integrations` | 1 of 1 | Choose both ends, tables and how often |

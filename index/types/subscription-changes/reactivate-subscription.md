@@ -80,3 +80,4 @@ The price card comes first, the list of what is here under it.
 - [Auto-renew switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/auto-renew-switch.md): A switch beside each subscription, with a sentence that says when it renews or ends.
 - [Pricing cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
 - [Trial ended page](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status/trial-ended-page.md) in Trial status and trial end: Everything stays readable; choose a plan, move to the free one or download your data.
+- Alternative to [Read-only account](https://mj1618.github.io/handfeel-ux-atlas/index/types/coming-back/read-only-account.md) in Coming back after a while: The plan has ended, but everything can still be read and downloaded. Only changes are locked.

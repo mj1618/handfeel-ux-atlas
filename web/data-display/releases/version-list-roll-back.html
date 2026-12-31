@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Version list with a Roll back button on each</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+  .ui-page { width: 100%; margin-inline: auto; max-width: 860px; gap: 22px; }
+  .vs { list-style: none; margin: 0; padding: 0; } .v { display: grid; grid-template-columns: 56px minmax(0, 1fr) 150px; gap: 4px 16px; align-items: center; padding: 14px 12px; border-top: 1px solid var(--line); min-height: 44px; } .v:last-child { border-bottom: 1px solid var(--line); } .v > b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .v .e { justify-self: end; text-align: right; } .v.now { background: var(--wash-accent); border-radius: var(--r-md); border-color: transparent; } .v.now + .v { border-top-color: transparent; } .v .why { font-size: var(--fs-13); color: var(--text-muted); }
+  .v .err { color: var(--bad); font-weight: var(--fw-medium); display: flex; gap: 6px; align-items: center; margin-top: 4px; }
+  @media (max-width: 640px) { .v { grid-template-columns: 44px minmax(0, 1fr); padding: 14px 8px; gap: 8px 10px; align-items: start; } .v .e { grid-column: 2; justify-self: start; text-align: left; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-spread"><h1>Versions of Counter</h1><span class="ui-muted" id="who" aria-live="polite"></span></header>
+  <div id="hold" hidden class="ui-alert ui-alert--info"><i data-ui-icon="pause"></i><div class="ui-alert__body"><p class="ui-alert__title">New versions wait</p><p>4.19 is ready, but does not go live by itself after a rollback.</p></div><button class="ui-btn ui-btn--sm" id="free">Let them through</button></div>
+  <ol class="vs" id="vs"></ol>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const D = [['4.18', 'Delivery cost shown before the address is complete', 'Malik, today, 9:08 am'], ['4.17', 'Gift cards can be used in parts', 'Imogen, 23 Dec, 3:42 pm'], ['4.16', 'Faster product pictures on phones', 'Priya, 22 Dec, 11:05 am'], ['4.15', 'Christmas opening hours on every shop page', 'Tom, 18 Dec, 9:31 am'], ['4.14', 'Orders moved to the new table', 'Imogen, 16 Dec, 2:20 pm'], ['4.13', 'New sizes for linen', 'Malik, 11 Dec, 10:12 am', 'Cannot go back: orders are stored in a new way since 4.14']];
+  let live, busy, bad, fail, t, was;
+  function draw() { $('vs').innerHTML = D.map(([v, m, w, no]) => `<li class="v${v === live ? ' now' : ''}"><b>${v}</b><div><p>${m}</p><p class="why">${w}</p>${v === live && bad ? `<p class="err">${ui.icon('alert', 'sm')}43 customers could not pay since then</p>` : ''}${fail === v ? `<p class="err">${ui.icon('alert', 'sm')}${v} did not start. ${live} is still live</p>` : ''}</div><div class="e">${v === live ? '<span class="ui-badge ui-badge--good">Live now</span>' : no ? `<span class="why">${no}</span>` : `<button class="ui-btn" data-v="${v}"${busy ? (busy === v ? ' aria-busy="true"' : ' disabled') : ''} aria-label="${+v.slice(2) > +live.slice(2) ? 'Go forward to' : 'Roll back to'} ${v}">${+v.slice(2) > +live.slice(2) ? 'Go forward' : fail === v ? 'Try again' : 'Roll back'}</button>`}</div></li>`).join(''); }
+  function go(v, undo) { busy = v; fail = ''; draw(); clearTimeout(t); t = setTimeout(() => { was = live; live = v; busy = ''; bad = false; const back = +v.slice(2) < 18; $('hold').hidden = !back; $('who').textContent = `${v} live since just now, by you`; draw(); if (undo) ui.toast(`Back on ${v}`, { kind: 'good' }); else ui.toast(`${v} is live`, { kind: 'good', action: `Back to ${was}`, ms: 10000, onAction: () => go(was, 1) }); const b = document.querySelector(`[data-v="${was}"]`); if (b) b.focus({ preventScroll: true }); ui.settle($('vs')); }, 1300); }
+  $('vs').onclick = (e) => { const b = e.target.closest('[data-v]'); if (b && !busy) go(b.dataset.v); };
+  $('free').onclick = () => { $('hold').hidden = true; ui.toast('4.19 goes live in about 2 minutes', { kind: 'good', action: 'Stop', onAction() { $('hold').hidden = false; } }); };
+  document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(t); live = s === 'rolled-back' ? '4.17' : '4.18'; bad = s !== 'rolled-back'; busy = s === 'rolling-back' ? '4.17' : ''; fail = s === 'did-not-start' ? '4.17' : ''; $('hold').hidden = s !== 'rolled-back'; $('who').textContent = s === 'rolled-back' ? '4.17 live since 9:41 am, by you' : ''; draw(); });
+</script>
+</body>
+</html>

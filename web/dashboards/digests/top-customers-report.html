@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer report: top customers in a ranked table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.w { max-width: 1120px; margin: 0 auto; padding: 32px 24px 48px; display: grid; gap: 20px; } .w > * { min-width: 0; }
+.hd { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; } .hd h1 { margin: 0; } .hd .ui-row { flex-wrap: wrap; }
+.lead { margin: 0; font-size: 16px; } .lead b { font-weight: 600; }
+#body .ui-link { min-height: 24px; } .rk { width: 44px; color: var(--text-muted); } .tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; } .tools .ui-control { flex: 1 1 240px; max-width: 340px; }
+.quiet { color: var(--warn); font-weight: 500; } .phsort, .ph { display: none; }
+@media (max-width: 700px) { .w { padding: 16px 16px 32px; } .ph { display: inline; } .phsort { display: block; flex: 1 1 100%; } .tools .ui-control { max-width: none; flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main class="w">
+  <header class="hd"><h1 class="ui-title">Top customers</h1><div class="ui-row"><span class="ui-select"><select id="per" aria-label="Period"><option value="12">Last 12 months</option><option value="3">Last 3 months</option><option value="0">All time</option></select></span><button class="ui-btn" id="csv" type="button"><i data-ui-icon="download"></i>Export</button></div></header>
+  <p class="lead" id="lead"></p>
+  <div class="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Find a customer" aria-label="Find a customer"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <span class="ui-select phsort"><select id="phs" aria-label="Sort by"><option value="sum">Most spent</option><option value="n">Most orders</option><option value="last">Last order</option><option value="avg">Highest average order</option></select></span>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="q"><span>Only those gone quiet</span></label></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div>
+  <p class="ui-muted" id="none" hidden></p>
+  <div><button class="ui-btn" id="more" type="button">Show more</button></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="cust"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="c-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--lg" id="c-b"></div></dialog>
+<script>
+const $ = id => document.getElementById(id), D = ui.date, T = D.today()
+const names = 'Bellbird Primary School Parents and Friends Association|Priya Raghunathan|Okafor and Daughters|Margaux Oyelaran|Tom Lindqvist|Harbour Bakery|Ailsa McKinnon|Studio Pellrowe|Daniel Achterberg|Mei-Ling Zhao|Rosa Benedetti|The Corner Table|Hugo Marchetti|Fatima Al-Sayed|Greta Holm|Jonas Weidmann|Nadia Petrov|Quay Street Hotel|Sam O\'Donnell|Ines Carvalho|Leo Tran|Beatrix van der Meulen|Arjun Mehta|Clara Nyström|Oscar Bright|Yuki Tanabe|Hannah Fitzgerald|Noor Rahman|Elliot Marsh|Vera Kowalska|Ben Aldridge|Sofia Lund|Theo Papadakis|Amara Nwosu|Jack Whitlam|Lucia Ferrante|Will Prescott|Dana Hirsch|Milo Janssen|Eva Castellano'.split('|')
+let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647
+// every: usual days between orders; quiet when the last order is more than twice that ago
+const ALL = names.map((name, i) => { const big = 1 / (1 + i * .16), n = Math.max(2, Math.round(24 * big + rnd() * 5)), avg = 78 + rnd() * 190 * (i % 6 === 0 ? 1.7 : 1), every = Math.round(330 / n), quiet = i === 3 || i === 8 || (i > 10 && rnd() < .16), ago = quiet ? Math.round(every * (2.4 + rnd() * 2)) + 20 : Math.max(0, Math.round(rnd() * every * 1.3)); return { name, mail: name.toLowerCase().normalize('NFD').replace(/[^a-z ]/g, '').split(' ').slice(0, 2).join('.') + '@mail.example', n, avg, every, ago, quiet, f3: Math.max(ago < 91 ? 1 : 0, Math.round((Math.max(0, 91 - ago)) / every)) } })
+const TOTAL = { 12: [486300, 1284], 3: [168900, 612], 0: [1312700, 3907] }
+let per = '12', by = 'sum', dir = -1, shown = 10
+const view = () => ALL.map(c => { const n = per === '3' ? c.f3 : per === '0' ? Math.round(c.n * 2.4) : c.n; return { ...c, n, sum: Math.round(n * c.avg * 100) / 100 } }).filter(c => c.n)
+const COL = [['name', 'Customer'], ['n', 'Orders'], ['avg', 'Average order'], ['sum', 'Spent'], ['last', 'Last order']]
+const val = (c, k) => k === 'last' ? -c.ago : c[k], ago = d => d === 0 ? 'Today' : d === 1 ? 'Yesterday' : d < 60 ? d + ' days ago' : Math.round(d / 30) + ' months ago'
+function head() { $('head').innerHTML = '<th class="is-num rk"><span class="ui-sr">Place</span></th>' + COL.map(([k, l]) => `<th class="${['name', 'last'].includes(k) ? '' : 'is-num'}" aria-sort="${by === k ? (dir < 0 ? 'descending' : 'ascending') : 'none'}"><button class="ui-sort" type="button" data-k="${k}">${l}${ui.icon('arrow-down')}</button></th>`).join('') }
+function rowsNow() { const v = view(), rank = new Map([...v].sort((a, b) => b.sum - a.sum).map((c, i) => [c.name, i + 1])), q = $('find').value.trim()
+  return v.filter(c => (!q || ui.matches(c.name + ' ' + c.mail, q)) && (!$('q').checked || c.quiet)).sort((a, b) => dir * (by === 'name' ? a.name.localeCompare(b.name) : val(a, by) - val(b, by)) || b.sum - a.sum).map(c => ({ ...c, rank: rank.get(c.name) })) }
+function draw() {
+  const v = view(), top = [...v].sort((a, b) => b.sum - a.sum).slice(0, 10).reduce((s, c) => s + c.sum, 0), [t, n] = TOTAL[per], r = rowsNow()
+  $('lead').innerHTML = `<b>10 of your ${n.toLocaleString('en-AU')} customers bring ${Math.round(top / t * 100)}% of sales.</b> That is ${ui.money(top).replace(/\.\d\d$/, '')} of ${ui.money(t).replace(/\.\d\d$/, '')}.`
+  $('body').innerHTML = r.slice(0, shown).map(c => `<tr><td class="is-num rk">${c.rank}</td><td data-m="title"><button class="ui-link ui-link--quiet" type="button" data-c="${ui.escape(c.name)}" style="text-align:left">${ui.mark(c.name, $('find').value)}</button></td><td class="is-num" data-m="meta">${c.n}<span class="ph"> orders</span></td><td class="is-num">${ui.money(c.avg)}</td><td class="is-num" data-m="end">${ui.money(c.sum)}</td><td data-m="status">${c.quiet ? `<span class="quiet">${ago(c.ago)}</span> <span class="ui-small ui-muted">usually every ${c.every} days</span>` : ago(c.ago)}</td></tr>`).join('')
+  $('more').hidden = r.length <= shown; $('more').textContent = `Show ${Math.min(10, r.length - shown)} more`; $('none').hidden = !!r.length; document.querySelector('.ui-tablewrap').hidden = !r.length
+  $('none').textContent = $('find').value ? `Nobody in the top ${v.length} matches "${$('find').value}".` : 'Nobody has gone quiet in this period.'
+}
+$('head').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; if (by === k) dir = -dir; else { by = k; dir = k === 'name' ? 1 : -1 } $('phs').value = by; head(); draw(); $('head').querySelector(`[data-k=${k}]`).focus() }
+$('phs').onchange = () => { by = $('phs').value; dir = -1; head(); draw() }
+$('per').onchange = () => { per = $('per').value; shown = 10; draw() }; $('find').oninput = () => { shown = 10; draw() }; $('q').onchange = () => { shown = 10; draw() }
+$('more').onclick = () => { const at = shown; shown += 10; draw(); $('body').rows[at]?.querySelector('button').focus() }
+$('csv').onclick = () => { const r = rowsNow(), day = d => D.iso(D.addDays(T, -d)); const q = s => `"${String(s).replace(/"/g, '""')}"`; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([['Place,Customer,Email,Orders,Average order,Spent,Last order', ...r.map(c => [c.rank, q(c.name), c.mail, c.n, c.avg.toFixed(2), c.sum.toFixed(2), day(c.ago)].join(','))].join('\n')], { type: 'text/csv' })); a.download = 'top-customers.csv'; a.click(); ui.toast(`${r.length} customers exported, in this order`) }
+$('body').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const c = view().find(c => c.name === b.dataset.c); $('c-t').textContent = c.name
+  $('c-b').innerHTML = `<dl class="ui-dl ui-dl--rows"><div><dt>Email</dt><dd>${c.mail}</dd></div><div><dt>Spent</dt><dd class="ui-num">${ui.money(c.sum)}</dd></div><div><dt>Orders</dt><dd>${c.n}, one every ${c.every} days</dd></div><div><dt>Last order</dt><dd>${D.text(D.addDays(T, -c.ago))}</dd></div></dl>${c.quiet ? `<p style="margin:0">Usually orders every ${c.every} days. It has been ${c.ago}.</p>` : ''}`; ui.open('cust', b) }
+if (ui.state === 'gone-quiet') { $('q').checked = true } if (ui.state === 'nobody-found') $('find').value = 'zelda'
+head(); draw()
+</script>
+</body>
+</html>

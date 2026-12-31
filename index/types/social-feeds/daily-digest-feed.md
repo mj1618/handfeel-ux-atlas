@@ -83,6 +83,7 @@ The list of days becomes two buttons on top, "Day before" and "Day after". The l
 - [While you were away summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
 - [AI summary inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/summary-first.md) in Inbox pages: A page of things to do and to know, each linked to its message.
 - [Compact headline feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/compact-headline-feed.md): One text line per post with votes and answers, about 22 on a screen.
+- Alternative to [Daily briefing with an end](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests/daily-briefing-cards.md) in Digests and briefings: Five things for today, one card at a time. After the last one you are done.
 
 ## Tested by agents, not by people
 

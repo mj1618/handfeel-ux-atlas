@@ -51,22 +51,22 @@ For somebody starting a product. These types have options made for that kind of 
 ## Content: articles, pages, media
 
 - Screens: social-feeds, content-screen, page-builders, site-settings, draft-previews, streaming-homes, recipe-pages, quiz-and-campaign-pages
-- Parts: text-editors, share-dialogs, comments, content-moderation, gantt, video-galleries, music-podcast-players, seo-tools
+- Parts: text-editors, share-dialogs, comments, content-moderation, gantt, video-galleries, design-editors, music-podcast-players
 
 ## Health: patients, records, appointments
 
 - Screens: slot-pickers, booking-screen, staff-booking-lists, people-directories, patient-forms, health-topic-pages, health-screen, health-record-pages
-- Parts: patient-records, booking-extras, queues-check-in, health-diaries, quizzes, vaccinations-allergies, patient-lists, habit-and-fitness-trackers
+- Parts: patient-records, booking-extras, queues-check-in, health-diaries, prescriptions, vaccinations-allergies, patient-lists, habit-and-fitness-trackers
 
 ## Education: courses, lessons, students
 
 - Screens: slot-pickers, directory-pages, social-feeds, page-builders, education-screen, course-home-pages, forum-home-pages, lesson-pages
-- Parts: text-editors, content-moderation, campaigns, hiring, quizzes, video-galleries, course-builders, door-check-in
+- Parts: content-moderation, campaigns, hiring, quizzes, video-galleries, course-builders, design-editors, door-check-in
 
 ## Property: listings, tenants, viewings
 
 - Screens: approvals, quotes, saved-items-pages, client-portal-pages, map-search-pages, listing-detail-pages, review-management, property-screen
-- Parts: getting-paid, bills-expenses, pipelines, file-viewers, gantt, map-parts, inspections, job-sheets
+- Parts: getting-paid, bills-expenses, pipelines, gantt, map-parts, inspections, job-sheets, model-and-plan-viewers
 
 ## Logistics: shipments, routes, warehouse
 

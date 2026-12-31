@@ -72,9 +72,11 @@ Your number comes first, the screen of the waiting area below it.
 - phone: The number as a live page. See [My place in the queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/queue-status-page.md): A page with your place, the minutes left and when to be back. A text comes when you are next.
 - watch: The number and a tap when it is called.
 - kiosk: Gives out the number on paper. See [Check-in at a stand on site](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/check-in-kiosk.md): Large buttons at the entrance. Type your birth date and one letter, and it says where to sit.
+- Equivalent to [Service desk with call next](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table/call-next-desk.md) in Till and table service: The next number stands large with one button; the lines for each service are below.
 
 ## Also consider
 
 - [My place in the queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/queue-status-page.md): A page with your place, the minutes left and when to be back. A text comes when you are next.
 - [Check-in at a stand on site](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/check-in-kiosk.md): Large buttons at the entrance. Type your birth date and one letter, and it says where to sit.
 - Alternative to [Walk-in waitlist with quoted times](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in/walk-in-waitlist.md) in Checking guests in: Press how many people: it says what time to quote. When a table is ready, one press texts them.
+- Alternative to [Waitlist sign-up at the stand](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table/waitlist-sign-up-stand.md) in Till and table service: A tablet at the door asks how many you are, shows the wait and texts you when it is your turn.

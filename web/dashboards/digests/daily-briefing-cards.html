@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily briefing: cards with an end</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; } body { overflow-x: hidden; }
+.w { max-width: 620px; min-height: 100vh; margin: 0 auto; padding: 32px 24px; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 20px; box-sizing: border-box; }
+.hd { display: grid; gap: 12px; } .hd > div { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; } .hd > .dots[hidden] { display: none; } .hd h1 { margin: 0; font-size: 16px; }
+.hd > .dots { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; } .dots i { height: 4px; border-radius: 2px; background: color-mix(in oklab, var(--text) 16%, var(--bg)); } .dots i.on { background: var(--accent); }
+.st { align-self: start; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: 32px; min-height: 380px; display: flex; flex-direction: column; gap: 16px; touch-action: pan-y; box-sizing: border-box; } .st h2 { margin: 0; font-size: 24px; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; } .st h2:focus { outline: 0; } .st p { margin: 0; font-size: 16px; line-height: 1.55; }
+.st .act { margin-top: 8px; } .st .ft { margin-top: auto; display: flex; gap: 8px; align-items: center; padding-top: 16px; } .ft .sp { flex: 1; }
+.st.go { animation: in var(--dur-2) var(--ease-out); } @keyframes in { from { transform: translateX(calc(var(--d, 1) * 24px)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .st.go { animation: none; } }
+@media (max-width: 480px) { .w { padding: 16px; } .st { padding: 20px; align-self: stretch; } .st h2 { font-size: 22px; } }
+</style>
+</head>
+<body>
+<main class="w"><div class="hd"><div><h1>Monday 28 December</h1><span class="ui-muted ui-num" id="n" role="status"></span></div><div class="dots" id="dots" aria-hidden="true"></div></div><section class="st" id="st" aria-label="Briefing"></section></main>
+<script>
+const $ = id => document.getElementById(id)
+const N = [
+  { k: 'Delivery', h: 'The last pickup of the year is Thursday at noon', p: 'After that the courier comes again on Monday 4 January. 7 orders are not packed yet.', a: 'Print 7 labels', d: '7 labels sent to the printer' },
+  { k: 'Stock', h: 'The blue stoneware bowl is sold out', p: '31 people asked to hear when it is back. Kiln & Co delivers in 9 days if you order today.', a: 'Order 60 bowls, $1,140', d: 'Order for 60 bowls saved as a draft' },
+  { k: 'Returns', h: 'The linen throw looks darker than in its photo', p: '9 customers sent it back last week and said so. Two of them left one star.', a: 'Change the photo', d: 'Added to your tasks for today' },
+  { k: 'Costs', h: 'Card fees go up on 1 February', p: 'From 1.60% to 1.75%. With your usual sales that is about $90 more a month.' },
+  { k: 'Sales', h: 'Yesterday was your best Sunday this year', p: '$4,120 from 31 orders. The gift boxes sold best, at half price.' }]
+let i = ui.state === 'last' ? 4 : 0, saved = new Set(ui.state === 'finished' ? [3] : []), did = {}, quiet = ui.state === 'nothing-new'
+if (ui.state === 'finished') i = 5
+function draw(dir) {
+  const n = N[i], end = i >= N.length, s = $('st'); s.classList.remove('go'); s.style.setProperty('--d', dir || 1); if (dir) { void s.offsetWidth; s.classList.add('go') }
+  $('n').textContent = quiet ? '' : end ? 'Done' : `${i + 1} of ${N.length}`; $('dots').hidden = quiet; $('dots').innerHTML = N.map((_, x) => `<i class="${x <= i ? 'on' : ''}"></i>`).join('')
+  s.innerHTML = quiet ? '<h2 tabindex="-1">Nothing new since yesterday</h2><p>Orders, stock and deliveries are all as they should be. The next briefing comes tomorrow at 7 am.</p>'
+    : end ? `<h2 tabindex="-1">That is everything for today</h2><p>The next briefing comes tomorrow at 7 am.</p>${saved.size ? `<div><h3 class="ui-heading" style="margin:8px 0">For later</h3><ul class="ui-list ui-list--flush">${[...saved].map(x => `<li><button class="ui-list__row" type="button" data-go="${x}" style="width:100%;text-align:left"><span class="ui-list__main">${N[x].h}</span><i data-ui-icon="chevron-right sm"></i></button></li>`).join('')}</ul></div>` : ''}<div class="ft"><button class="ui-btn" data-go="0">Read it again</button></div>`
+    : `<span class="ui-muted">${n.k}</span><h2 tabindex="-1">${n.h}</h2><p>${n.p}</p>${n.a ? `<div class="act">${did[i] ? `<span class="ui-btn ui-btn--done">${ui.icon('check')}${n.d}</span>` : `<button class="ui-btn" data-act>${n.a}</button>`}</div>` : ''}
+      <div class="ft"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-go="${i - 1}" aria-label="Back" ${i ? '' : 'hidden'}><i data-ui-icon="arrow-left"></i></button><button class="ui-btn ui-btn--ghost" data-save aria-pressed="${saved.has(i)}">${ui.icon('bookmark')}<span>${saved.has(i) ? 'Kept for later' : 'Keep for later'}</span></button><span class="sp"></span><button class="ui-btn ui-btn--primary ui-btn--lg" data-go="${i + 1}" data-next>${i === N.length - 1 ? 'Finish' : 'Next'}</button></div>`
+}
+function go(x, keep) { if (quiet || x < 0 || x > N.length) return; const d = x < i ? -1 : 1; i = x; draw(d); const b = keep && $('st').querySelector('[data-next]'); (b || $('st').querySelector('h2')).focus({ preventScroll: true }); ui.say(i < N.length ? `${i + 1} of ${N.length}: ${N[i].h}` : 'That is everything for today') }
+$('st').onclick = e => { const g = e.target.closest('[data-go]'), a = e.target.closest('[data-act]'), v = e.target.closest('[data-save]')
+  if (g) go(+g.dataset.go, 'next' in g.dataset); if (a) { did[i] = 1; a.outerHTML = `<span class="ui-btn ui-btn--done" role="status">${ui.icon('check')}${N[i].d}</span>`; $('st').querySelector('[data-next]').focus() }
+  if (v) { saved.has(i) ? saved.delete(i) : saved.add(i); v.setAttribute('aria-pressed', saved.has(i)); v.querySelector('span').textContent = saved.has(i) ? 'Kept for later' : 'Keep for later' } }
+addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'ArrowRight') go(i + 1, true); if (e.key === 'ArrowLeft') go(i - 1, true) })
+let x0 = null, y0; $('st').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY }, { passive: true }); $('st').addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) go(i + (dx < 0 ? 1 : -1)) })
+draw()
+</script>
+</body>
+</html>

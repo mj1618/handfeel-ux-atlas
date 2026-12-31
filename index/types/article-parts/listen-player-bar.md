@@ -78,6 +78,7 @@ Play button 56 px. The small bar has 8 px to each edge, above the system’s own
 - tv: Goes on in the background with a picture.
 - voice: "Read me the article about late invoices".
 - tablet: Same as on a desktop.
+- Equivalent to [Spoken daily briefing](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests/spoken-daily-briefing.md) in Digests and briefings: Press play and hear the day in under a minute. The text moves along.
 
 ## Also consider
 

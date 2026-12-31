@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reuse an earlier job post</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1:focus, h2:focus { outline: none; }
+  .ui-textarea { field-sizing: content; }
+  .page { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-5); } .head h1 { margin: 0 auto 0 0; }
+  .cols { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: var(--sp-8); align-items: start; }
+  .old .ui-list__row { width: 100%; text-align: left; }
+  .old .ui-control { margin-bottom: var(--sp-2); }
+  .new { border-left: 1px solid var(--line); padding-left: var(--sp-8); min-height: 560px; }
+  .new h2 { font-size: var(--fs-24); line-height: 1.2; margin: 0; } .new .lead { margin: var(--sp-1) 0 var(--sp-6); }
+  .new h3 { font-size: var(--fs-16); margin: 0 0 var(--sp-3); } .same { margin-top: var(--sp-8); }
+  .ui-dl--rows dd { text-align: left; overflow-wrap: anywhere; } .same .ui-dl--rows > div { align-items: start; }
+  .same .ui-input, .same .ui-textarea { width: 100%; }
+  .act { margin-top: var(--sp-6); display: flex; align-items: center; gap: var(--sp-3); } .act p { margin: 0; }
+  .backb { display: none; }
+  @media (max-width: 859px) {
+    .page { padding: var(--sp-4) var(--sp-4) 96px; } .cols { grid-template-columns: minmax(0, 1fr); } .new { border: 0; padding: 0; min-height: 0; }
+    .page:not(.is-open) .new, .page.is-open .old, .page.is-open .head { display: none; } .backb { display: inline-flex; margin-bottom: var(--sp-3); }
+    .act { position: fixed; inset: auto 0 0; margin: 0; padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); z-index: 2; } .act .ui-btn { flex: none; } .act p { order: -1; margin-right: auto; }
+  }
+  .out { max-width: 600px; margin: 0 auto; padding: var(--sp-16) var(--sp-6); } .out h1 { font-size: var(--fs-24); margin: 0 0 var(--sp-2); }
+</style>
+</head>
+<body>
+<main class="page" id="page" data-ui-when="default errors none-found">
+  <header class="head"><h1 class="ui-title" id="h">Post a job again</h1><button class="ui-btn" id="blank"><i data-ui-icon="plus"></i>Blank job</button></header>
+  <div class="cols">
+    <section class="old" aria-label="Earlier jobs"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find an earlier job" placeholder="Find an earlier job"></div><ul class="ui-list" id="list"></ul><div id="none" class="ui-empty" hidden><h3>No earlier job matches</h3><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show all</button></div></div></section>
+    <section class="new" aria-label="The new post">
+      <button class="ui-btn ui-btn--ghost backb" id="back"><i data-ui-icon="arrow-left"></i>Earlier jobs</button>
+      <h2 id="t"></h2><p class="ui-muted lead" id="lead"></p>
+      <h3>Needs a new answer</h3>
+      <div class="ui-fields" id="fresh">
+        <div class="ui-field is-half"><label class="ui-label" for="closes">Apply by <span class="ui-label__hint" id="closes-was"></span></label><div class="ui-control" data-ui-date id="cbox"><input class="ui-input" id="closes" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+        <div class="ui-field is-half"><label class="ui-label" for="starts">Starts <span class="ui-label__hint" id="starts-was"></span></label><div class="ui-control" data-ui-date id="sbox"><input class="ui-input" id="starts" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+        <div class="ui-field is-half" id="cf"><label class="ui-label" for="contact">Questions go to</label><span class="ui-select"><select id="contact"></select></span><p class="ui-help" id="contact-h"></p></div>
+      </div>
+      <div class="same"><h3>Same as last time</h3><dl class="ui-dl ui-dl--rows" id="same"></dl></div>
+      <div class="act" data-ui-foot><button class="ui-btn ui-btn--primary" id="publish">Publish job</button><p class="ui-muted ui-small" id="left" role="status"></p></div>
+    </section>
+  </div>
+</main>
+<main class="out" data-ui-when="published" hidden><h1 id="ph"></h1><p id="pt"></p><div class="ui-row ui-row--wrap" style="margin-top:var(--sp-6)"><button class="ui-btn" id="again">Post another</button><button class="ui-btn ui-btn--danger-quiet" id="down">Take it down</button></div></main>
+<script>
+  {
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
+    // Shows or clears the message under one field, without touching what was typed
+    const fault = (input, text) => {
+      const box = input.closest('.ui-field') || input.parentElement
+      let p = box.querySelector(':scope > .ui-error')
+      if (!text) { p?.remove(); input.removeAttribute('aria-invalid'); if (input.dataset.desc !== undefined) input.setAttribute('aria-describedby', input.dataset.desc); return false }
+      if (!p) { p = document.createElement('p'); p.className = 'ui-error'; p.id = input.id + '-err'; box.append(p) }
+      p.innerHTML = ui.icon('alert', 'sm') + '<span>' + ui.escape(text) + '</span>'
+      if (input.dataset.desc === undefined) input.dataset.desc = input.getAttribute('aria-describedby') || ''
+      input.setAttribute('aria-describedby', (input.dataset.desc + ' ' + p.id).trim())
+      input.setAttribute('aria-invalid', 'true'); return true
+    }
+    // Opens another view of the same page and moves the focus to its heading
+    const go = (state, head) => { ui.setState(state); scrollTo(0, 0); const h = $(head); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); ui.settle(h.closest('[data-ui-when]') || h) } }
+    // Runs once the kit has set up the pickers
+    const ready = fn => document.addEventListener('ui:state', () => queueMicrotask(fn), { once: true })
+
+  document.documentElement.style.setProperty('--bar-bottom', '72px')
+  const JOBS = [
+    { t: 'Practice nurse', on: '3 Feb 2026', res: 'Filled in 19 days', c: '3 Mar', s: '16 Mar', who: 'Marcus Oduya', gone: true, pay: '$44.00 to $49.50 an hour', hrs: '24 a week', at: 'Fairlea clinic', text: 'See your own patients: wounds, vaccinations, blood tests. Call people back with their results. Look after the treatment room with one other nurse.', on2: 'Our careers page, Fairlea Town Jobs' },
+    { t: 'Receptionist', on: '12 Aug 2026', res: 'Filled in 11 days', c: '30 Aug', s: '7 Sep', who: 'Imogen Kerr', pay: '$31.00 an hour', hrs: '30 a week', at: 'Harbour Road clinic', text: 'Welcome patients and book visits. Answer the phone. Take payments.', on2: 'Our careers page, Fairlea Town Jobs' },
+    { t: 'Physiotherapist', on: '4 May 2026', res: 'Filled in 46 days', c: '1 Jun', s: '1 Jul', who: 'Imogen Kerr', pay: '$48.00 to $56.00 an hour', hrs: '38 a week', at: 'Redcliff clinic', text: 'See your own patients. Write treatment plans. Run a small exercise group on Thursdays.', on2: 'Our careers page, National job site ($180)' },
+    { t: 'Dental assistant for the children’s clinic at Harbour Road', on: '18 Nov 2025', res: 'Not filled', c: '16 Dec', s: '12 Jan', who: 'Marcus Oduya', gone: true, pay: '$32.50 an hour', hrs: '20 a week', at: 'Harbour Road clinic', text: 'Prepare rooms and instruments. Help children feel at ease. Take X-rays.', on2: 'Our careers page' },
+    { t: 'Evening cleaner', on: '2 Oct 2025', res: 'Filled in 6 days', c: '16 Oct', s: '20 Oct', who: 'Imogen Kerr', pay: '$29.80 an hour', hrs: '12 a week', at: 'Fairlea clinic', text: 'Clean the treatment rooms every evening. Refill soap, towels and gloves.', on2: 'Our careers page, Fairlea Town Jobs' }]
+  const el = id => document.getElementById(id); let cur = 0
+  const wide = matchMedia('(min-width: 860px)')
+  const list = () => {
+    const q = el('q').value, hit = JOBS.map((j, i) => [j, i]).filter(([j]) => ui.matches(j.t, q))
+    $('#list').innerHTML = hit.map(([j, i]) => `<li><button class="ui-list__row ui-list__row--link" data-i="${i}" ${i === cur ? 'aria-current="true"' : ''}><span class="ui-two ui-two--wrap"><span>${ui.mark(j.t, q)}</span><small>${j.on} · ${j.res}</small></span></button></li>`).join('')
+    $('#none').hidden = !!hit.length
+  }
+  const left = () => { const n = [$('#cbox').uiValue, $('#sbox').uiValue, el('contact').value].filter(v => !v).length; $('#left').textContent = n ? `${n} new answer${n > 1 ? 's' : ''} needed` : 'Ready to publish'; return n }
+  const ROWS = [['at', 'Place'], ['hrs', 'Hours'], ['pay', 'Pay'], ['text', 'Text'], ['on2', 'Shows on']]
+  const row = (k, name) => `<dt>${name}</dt><dd>${ui.escape(JOBS[cur][k + '_n'] ?? JOBS[cur][k])}</dd><button class="ui-btn ui-btn--sm" data-edit="${k}" aria-label="Change ${name.toLowerCase()}">Change</button>`
+  const open = i => {
+    cur = i; const j = JOBS[i]; ROWS.forEach(([k]) => delete j[k + '_n'])
+    $('#t').textContent = j.t; $('#lead').textContent = `From ${j.on}. ${j.res}.`
+    $('#closes-was').textContent = `was ${j.c}`; $('#starts-was').textContent = `was ${j.s}`
+    $('#cbox').uiSet(''); $('#sbox').uiSet(''); ['closes', 'starts', 'contact'].forEach(id => fault(el(id)))
+    el('contact').innerHTML = (j.gone ? '<option value="">Choose a person</option>' : '') + '<option>Imogen Kerr</option><option>Priya Raghunathan</option><option>Tomasz Wilk</option>'
+    $('#contact-h').textContent = j.gone ? `${j.who} left in June.` : ''; $('#cf').hidden = !j.gone
+    $('#same').innerHTML = ROWS.map(([k, n]) => `<div data-row="${k}">${row(k, n)}</div>`).join('')
+    list(); left()
+  }
+  $('#list').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; open(+b.dataset.i); $('#page').classList.add('is-open'); if (!wide.matches) { scrollTo(0, 0); $('#t').tabIndex = -1; $('#t').focus() } else $(`[data-i="${cur}"]`).focus() }
+  el('q').oninput = list; $('#clear').onclick = () => { ui.write(el('q'), ''); list(); el('q').focus() }
+  $('#back').onclick = () => { $('#page').classList.remove('is-open'); $(`[data-i="${cur}"]`)?.focus() }
+  $('#same').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return; const r = b.closest('[data-row]'), k = r.dataset.row, name = ROWS.find(x => x[0] === k)[1]
+    if (b.dataset.edit) {
+      const v = JOBS[cur][k + '_n'] ?? JOBS[cur][k]
+      r.innerHTML = `<dt><label for="ed-${k}">${name}</label></dt><dd>${k === 'text' ? `<textarea class="ui-textarea" id="ed-${k}" rows="4"></textarea>` : `<input class="ui-input" id="ed-${k}">`}</dd><button class="ui-btn ui-btn--sm" data-ok="${k}" aria-label="Done with ${name.toLowerCase()}">Done</button>`
+      const f = el('ed-' + k); f.value = v; f.focus()
+    } else { const v = el('ed-' + k).value.trim(); if (v) JOBS[cur][k + '_n'] = v; r.innerHTML = row(k, name); r.querySelector('button').focus() }
+  }
+  $('#same').addEventListener('keydown', e => { if (!e.target.matches('.ui-input, .ui-textarea')) return; const r = e.target.closest('[data-row]'); if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); r.querySelector('[data-ok]').click() } if (e.key === 'Escape') { e.preventDefault(); e.target.value = ''; r.querySelector('[data-ok]').click() } })
+  $('#fresh').addEventListener('ui:change', () => { left(); if ($('#cbox').uiValue) fault(el('closes')); if ($('#sbox').uiValue) fault(el('starts')) }); el('contact').onchange = () => { fault(el('contact')); left() }
+  const check = () => { const a = [[el('closes'), !$('#cbox').uiValue, 'Choose the last day to apply'], [el('starts'), !$('#sbox').uiValue, 'Choose the first day of work'], [el('contact'), !el('contact').value, 'Choose who answers questions']]; if ($('#cbox').uiValue && $('#sbox').uiValue && $('#sbox').uiValue <= $('#cbox').uiValue) { a[1][1] = true; a[1][2] = 'Must be after the last day to apply' } const bad = a.filter(([f, no, m]) => fault(f, no ? m : '')); return bad[0]?.[0] }
+  const done = () => { $('#ph').textContent = `${JOBS[cur].t} is published`; const v = $('#cbox').uiValue || '2027-01-24'; $('#pt').textContent = `Shows on ${(JOBS[cur].on2_n ?? JOBS[cur].on2).replace(/ \(.*\)/, '').replace(/^Our/, 'our')} until ${ui.date.text(ui.date.fromIso(v))}. The post from ${JOBS[cur].on} stays as it was.` }
+  $('#publish').onclick = () => { $$('[data-ok]').forEach(b => b.click()); const f = check(); if (f) return f.focus(); done(); go('published', '#ph') }
+  $('#again').onclick = () => { open(cur); $('#page').classList.remove('is-open'); go('default', '#h') }
+  $('#down').onclick = () => { $('#page').classList.add('is-open'); go('default', '#t'); ui.toast('Taken down. Your answers are kept.') }
+  $('#blank').onclick = () => ui.toast('Opens the empty job post form')
+  ready(() => { open(0); if (ui.state === 'errors') { $('#page').classList.add('is-open'); check() } if (ui.state === 'none-found') { el('q').value = 'gardener'; list() } if (ui.state === 'published') done() })
+  }
+</script>
+</body>
+</html>

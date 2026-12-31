@@ -80,3 +80,4 @@ The design is on top. The panel is a strip at the bottom with three tabs, Colour
 - [Text colour menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/text-colour-menu.md) in Colour pickers: A toolbar button puts on the last colour. Its arrow opens brand and standard colours.
 - [Brand check](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits/brand-check.md): Marks what does not fit the brand in a design, and fixes each with one press.
 - [Four font styles as cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/style-cards.md) in Font pickers: Four ready looks with big sample letters. Press one and the whole document changes.
+- Alternative to [Asset library panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/asset-library-panel.md) in Design editor tools: Search ready-made and own pictures, icons and shapes at the side, and drag them in.

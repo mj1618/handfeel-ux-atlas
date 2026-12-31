@@ -85,3 +85,4 @@ The text is 16 px and stands above the chart. A figure is lit by touch. The tabl
 - [Chart with a headline finding](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards/finding-as-title.md) in Chart cards: The title says what the chart shows, and the bar it talks about has the colour.
 - [Chart and table switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards/chart-or-table.md) in Chart cards: A switch shows the same data as a chart, as rows, or both at once.
 - [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.
+- Alternative to [Chart in an article](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests/chart-in-article.md) in Digests and briefings: A chart inside the text with title, key, note and source. Point at it for the figures.

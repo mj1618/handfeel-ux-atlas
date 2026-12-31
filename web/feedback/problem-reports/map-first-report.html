@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a problem: pin on a map, then describe</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; }
+.w { display: grid; grid-template-columns: minmax(0, 1fr) 380px; min-height: 100vh; }
+.map { position: relative; overflow: hidden; background: color-mix(in oklab, var(--text) 5%, var(--surface)); touch-action: manipulation; }
+.map > svg.streets { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
+.map .land { fill: color-mix(in oklab, var(--text) 7%, var(--surface)); } .map .park { fill: color-mix(in oklab, var(--good) 22%, var(--surface)); } .map .road { stroke: var(--surface); fill: none; stroke-width: 18; }
+.map text { fill: var(--text-muted); font: 500 10px var(--font-ui); }
+.pin { position: absolute; transform: translate(-50%, -100%); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--text); cursor: pointer; }
+.pin span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50% 50% 50% 4px; rotate: -45deg; background: var(--surface); border: 1.5px solid var(--text-muted); box-shadow: var(--shadow); } .pin span > * { rotate: 45deg; font-size: 13px; font-weight: 600; font-style: normal; }
+.pin[aria-pressed="true"] span { border-color: var(--accent); box-shadow: 0 0 0 3px var(--wash-accent); }
+.pin--me { cursor: grab; z-index: 2; touch-action: none; } .pin--me span { width: 36px; height: 36px; background: var(--primary); border-color: var(--on-primary); color: var(--on-primary); }
+.pin:focus-visible { outline: 0; } .pin:focus-visible span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.side { padding: 24px; border-left: 1px solid var(--line); display: grid; gap: 20px; align-content: start; background: var(--surface); }
+.side > section { display: grid; gap: 20px; } .side > section[hidden] { display: none; }
+.near { list-style: none; margin: 0; padding: 0; display: grid; } .near li { display: grid; gap: 10px; padding: 14px 0; border-top: 1px solid var(--line); } .near .top { display: flex; gap: 12px; }
+.near .n { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--text-muted); font-size: 13px; font-weight: 600; }
+.where { display: flex; gap: 8px; align-items: center; } .where b { flex: 1; min-width: 0; }
+@media (max-width: 860px) { .w { grid-template-columns: minmax(0, 1fr); grid-template-rows: 46vh auto; } .map { min-height: 300px; } .side { border-left: 0; border-top: 1px solid var(--line); padding: 20px 16px 32px; } }
+</style>
+</head>
+<body>
+<main class="w">
+  <div class="map" id="map" role="group" aria-label="Map of the town centre">
+    <svg class="streets" viewBox="0 0 600 440" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <button class="pin pin--me" id="me" type="button" hidden aria-label="Your pin. Move it with the arrow keys."><span><i data-ui-icon="plus sm"></i></span></button>
+  </div>
+  <div class="side">
+    <section id="s-start">
+      <div class="ui-stack ui-stack--sm"><h1 class="ui-title">Where is the problem?</h1><p class="ui-muted">Press the spot on the map, or type a street.</p></div>
+      <div class="ui-combo" data-ui-combo id="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find-in" aria-label="Street or place" placeholder="Street or place"></div><div class="ui-listbox" role="listbox" aria-label="Places">
+        <div class="ui-option" role="option" data-value="232,212"><span>38 High Street</span></div><div class="ui-option" role="option" data-value="500,92"><span>86 Station Street</span></div><div class="ui-option" role="option" data-value="410,270"><span>Victoria Park</span></div><div class="ui-option" role="option" data-value="60,332"><span>12 Mill Lane</span></div></div></div>
+      <button class="ui-btn" id="here" type="button"><i data-ui-icon="pin"></i>Use my location</button>
+    </section>
+    <section id="s-near" hidden>
+      <div class="where"><i data-ui-icon="map-pin"></i><b class="addr"></b><button class="ui-btn ui-btn--ghost ui-btn--sm move" type="button">Move</button></div>
+      <div><h1 class="ui-title" id="near-t" tabindex="-1">Is it one of these?</h1><ul class="near" id="near" style="margin-top:12px"></ul></div>
+      <button class="ui-btn ui-btn--primary" id="new" type="button">No, it is a new problem</button>
+    </section>
+    <section id="s-say" hidden>
+      <div class="where"><i data-ui-icon="map-pin"></i><b class="addr"></b><button class="ui-btn ui-btn--ghost ui-btn--sm move" type="button">Move</button></div>
+      <form id="form" class="ui-stack ui-stack--lg" novalidate>
+        <div class="ui-field"><label class="ui-label" for="kind">What is wrong?</label><span class="ui-select"><select id="kind" aria-describedby="kind-e"><option value="">Choose</option><option>Pothole or road damage</option><option>Street light out</option><option>Dumped rubbish</option><option>Fallen tree or branch</option><option>Something else</option></select></span><p class="ui-error" id="kind-e" hidden><i data-ui-icon="alert sm"></i><span>Choose what fits best</span></p></div>
+        <div class="ui-field"><label class="ui-label" for="say">Anything we should know? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="say" rows="3"></textarea><p class="ui-help">Everybody can read this on the map.</p></div>
+        <label class="ui-drop ui-drop--sm" id="drop"><i data-ui-icon="image"></i><b id="ph">Add a photo</b><input type="file" accept="image/*" aria-label="Add a photo"></label>
+        <button class="ui-btn ui-btn--primary" id="send">Send report</button>
+      </form>
+    </section>
+    <section id="s-done" hidden>
+      <div class="ui-stack ui-stack--sm"><div><span class="ui-badge ui-badge--good" id="d-badge">Sent</span></div><h1 class="ui-title" id="d-t" tabindex="-1"></h1><p class="ui-muted" id="d-l"></p></div>
+      <ol class="ui-timeline" id="line"></ol>
+      <button class="ui-btn" id="again" type="button">Report another problem</button>
+    </section>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id), W = 600, H = 440
+const HS = { 'Station Street': 90, 'High Street': 210, 'Mill Lane': 330 }, VS = { 'Park Road': 150, 'Church Street': 330, 'Queen Street': 490 }
+document.querySelector('.streets').innerHTML = `<rect class="land" width="600" height="440"/><rect class="park" x="339" y="219" width="142" height="102"/>`
+  + Object.values(HS).map(y => `<path class="road" d="M0 ${y}H600"/>`).join('') + Object.values(VS).map(x => `<path class="road" d="M${x} 0V440"/>`).join('')
+const label = (t, x, y, r) => { const s = document.createElement('span'); s.textContent = t; s.className = 'ui-small' + (t === 'Victoria Park' ? '' : ' ui-muted'); s.style.cssText = `position:absolute;left:${x / 6}%;top:${y / 4.4}%;transform:translate(-50%,-50%)${r ? ' rotate(-90deg)' : ''};pointer-events:none;white-space:nowrap`; $('map').append(s) }
+label('Station Street', 240, 90); label('High Street', 415, 210); label('Mill Lane', 240, 330); label('Park Road', 150, 150, 1); label('Church Street', 330, 150, 1); label('Queen Street', 490, 395, 1); label('Victoria Park', 410, 285)
+const REPORTS = [
+  { x: 215, y: 208, t: 'Pothole or road damage', p: '34 High Street', s: 'Repair booked for Wednesday 30 December', by: 3 },
+  { x: 262, y: 214, t: 'Street light out', p: '44 High Street', s: 'Waiting for a part', by: 1 },
+  { x: 440, y: 250, t: 'Fallen tree or branch', p: 'Victoria Park', s: 'Reported yesterday', by: 1 },
+  { x: 90, y: 92, t: 'Dumped rubbish', p: '18 Station Street', s: 'Reported on 23 December', by: 2 }]
+REPORTS.forEach((r, i) => { const b = document.createElement('button'); b.className = 'pin'; b.type = 'button'; b.dataset.i = i; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', `${r.t}, ${r.p}. ${r.s}`); b.style.cssText = `left:${r.x / 6}%;top:${r.y / 4.4}%`; b.innerHTML = `<span><i>${i + 1}</i></span>`; $('map').append(b) })
+let at = null
+const show = v => { for (const n of ['start', 'near', 'say', 'done']) $('s-' + n).hidden = n !== v }
+function address({ x, y }) {
+  if (x > 339 && x < 481 && y > 219 && y < 321) return 'Victoria Park'
+  const near = o => Object.entries(o).map(([n, v]) => [n, Math.abs(v - (o === HS ? y : x))]).sort((a, b) => a[1] - b[1])[0]
+  const h = near(HS), v = near(VS)
+  return h[1] <= v[1] ? `${Math.max(1, Math.round(x / 12) * 2)} ${h[0]}` : `${Math.max(1, Math.round(y / 12) * 2 + 1)} ${v[0]}`
+}
+function drop(x, y, focus) {
+  at = { x: Math.min(590, Math.max(10, x)), y: Math.min(430, Math.max(40, y)) }
+  $('me').hidden = false; $('me').style.left = at.x / 6 + '%'; $('me').style.top = at.y / 4.4 + '%'
+  const a = address(at); document.querySelectorAll('.addr').forEach(n => n.textContent = a)
+  const near = REPORTS.map((r, i) => ({ ...r, i, d: Math.round(Math.hypot(r.x - at.x, r.y - at.y) / 5) * 5 })).filter(r => r.d <= 60).sort((a, b) => a.d - b.d)
+  document.querySelectorAll('.pin[data-i]').forEach(b => b.setAttribute('aria-pressed', near.some(r => r.i == b.dataset.i)))
+  $('near').innerHTML = near.map(r => `<li><div class="top"><span class="n">${r.i + 1}</span><span class="ui-two ui-two--wrap"><span>${r.t}</span><small>${r.p}, ${r.d < 10 ? 'right here' : 'about ' + r.d + ' m away'}</small><small>${r.s}</small></span></div><button class="ui-btn ui-btn--sm" type="button" data-same="${r.i}">Yes, tell me when it is fixed</button></li>`).join('')
+  show(near.length ? 'near' : 'say'); ui.say(a + (near.length ? `, ${near.length} reported nearby` : ''))
+  if (focus) near.length ? $('near-t').focus() : $('kind').focus()
+}
+const point = e => { const b = $('map').getBoundingClientRect(); return [(e.clientX - b.left) / b.width * W, (e.clientY - b.top) / b.height * H] }
+document.querySelector('.streets').onclick = e => { if ($('s-done').hidden) drop(...point(e)) }
+$('map').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b && $('s-done').hidden) { const r = REPORTS[b.dataset.i]; drop(r.x + 1, r.y + 1) } })
+$('me').onpointerdown = e => { if (!$('s-done').hidden) return; $('me').setPointerCapture(e.pointerId); const move = v => { const [x, y] = point(v); $('me').style.left = x / 6 + '%'; $('me').style.top = (y + 14) / 4.4 + '%'; at = { x, y: y + 14, moved: 1 } }; $('me').onpointermove = move; $('me').onpointerup = () => { $('me').onpointermove = null; if (at.moved) drop(at.x, at.y) } }
+$('me').onkeydown = e => { const k = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key]; if (k && $('s-done').hidden) { e.preventDefault(); drop(at.x + k[0], at.y + k[1]) } }
+$('find').addEventListener('ui:change', e => { if (e.detail.value) drop(...e.detail.value.split(',').map(Number), true) })
+$('here').onclick = () => { $('here').setAttribute('aria-busy', 'true'); setTimeout(() => { $('here').removeAttribute('aria-busy'); drop(232, 212, true) }, 600) }
+document.querySelectorAll('.move').forEach(b => b.onclick = () => { $('me').focus(); ui.toast('Drag the pin, press another spot or use the arrow keys') })
+$('new').onclick = () => { show('say'); ui.settle($('s-say')); $('kind').focus() }
+$('drop').addEventListener('ui:files', e => { if (e.detail.files[0]) $('ph').textContent = e.detail.files[0].name })
+const step = (c, a, b) => `<li class="${c}"><span>${a}</span><time>${b}</time></li>`
+function done(same) {
+  const r = REPORTS[same], t = r ? r.t : $('kind').value
+  $('d-badge').textContent = r ? 'Following' : 'Sent'; $('d-t').textContent = `${t}, ${r ? r.p : address(at)}`
+  $('d-l').textContent = r ? `${r.by + 1} people now follow this. You hear when it is fixed.` : 'Somebody looks at it by Thursday 31 December.'
+  $('line').innerHTML = r ? step('is-done', 'Reported', 'Wed 23 Dec') + step('is-now', r.s, '') + step('is-next', 'Fixed', '') : step('is-now', 'Reported by you', 'Today, 8:42 am') + step('is-next', 'We look at it', 'by Thu 31 Dec') + step('is-next', 'Fixed', '')
+  show('done'); ui.settle($('s-done')); $('d-t').focus()
+}
+$('near').onclick = e => { const b = e.target.closest('[data-same]'); if (b) done(+b.dataset.same) }
+$('form').onsubmit = e => { e.preventDefault(); const no = !$('kind').value; $('kind-e').hidden = !no; $('kind').setAttribute('aria-invalid', no); if (no) return $('kind').focus(); $('send').setAttribute('aria-busy', 'true'); setTimeout(() => { $('send').removeAttribute('aria-busy'); done() }, 600) }
+$('kind').onchange = () => { if ($('kind').value) { $('kind-e').hidden = true; $('kind').removeAttribute('aria-invalid') } }
+$('again').onclick = () => { $('form').reset(); $('ph').textContent = 'Add a photo'; $('find').uiSet(''); $('me').hidden = true; document.querySelectorAll('.pin[data-i]').forEach(b => b.setAttribute('aria-pressed', 'false')); show('start'); $('find-in').focus() }
+if (ui.state === 'nearby') drop(232, 212); else if (ui.state === 'describe') drop(520, 330); else if (ui.state === 'sent') { drop(520, 330); $('kind').value = 'Street light out'; done() }
+</script>
+</body>
+</html>

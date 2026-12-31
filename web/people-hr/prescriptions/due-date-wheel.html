@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Due date calculator with wheel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.warnline { display: flex; gap: 6px; margin: 4px 0 0; color: var(--bad); font-weight: var(--fw-medium); } .warnline .ui-icon { flex: none; margin-top: 1px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 1000px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: var(--sp-12); align-items: center; }
+.left { display: grid; gap: var(--sp-6); } .ans { display: grid; gap: 2px; } .ans b { font-size: 36px; line-height: 44px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .ans p { font-size: var(--fs-16); line-height: 24px; margin: 0; }
+.fields { display: grid; gap: var(--sp-4); max-width: 420px; } .ui-segment { width: fit-content; max-width: 100%; }
+.wheel { width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; display: block; } .disc { cursor: grab; outline: 0; } .disc:active { cursor: grabbing; } .disc:focus-visible .rim { stroke: var(--accent); stroke-width: 4; }
+.wheel text { font-size: 12px; fill: var(--text); } .wheel .m { font-weight: 600; font-size: 13px; } .wheel .q { fill: var(--text-muted); font-size: 11px; }
+.tick { stroke: var(--line-press); } .tick.l { stroke: var(--text-muted); }
+.keys { display: grid; gap: 0; } .keys div { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 10px 0; border-top: 1px solid var(--line); } .keys dt { min-width: 0; } .keys dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; } .keys .past { color: var(--text-muted); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .wheel { max-width: 420px; margin: 0 auto; } .ans b { font-size: 30px; line-height: 38px; } }
+#note:empty { display: none; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="h1">Due date calculator</h1>
+  <div class="two"><div class="left">
+    <div class="fields"><span class="ui-segment" role="group" aria-label="Count from" id="by"><button aria-pressed="true" data-value="period">Last period</button><button aria-pressed="false" data-value="scan">Scan</button><button aria-pressed="false" data-value="ivf">IVF transfer</button></span>
+      <div class="ui-field"><label class="ui-label" for="d" id="d-l"></label><div class="ui-control" data-ui-date id="db"><input class="ui-input" id="d" data-max="2026-12-28" data-min="2026-02-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+      <div class="ui-row" id="scan" style="gap:var(--sp-3);align-items:flex-end" hidden><div class="ui-field"><label class="ui-label" for="sw">Weeks on the scan</label><input class="ui-input ui-input--num" id="sw" inputmode="numeric" value="12"></div><div class="ui-field"><label class="ui-label" for="sd">Days</label><input class="ui-input ui-input--num" id="sd" inputmode="numeric" value="5"></div></div></div>
+    <div class="ans" role="status" id="ans"></div><div id="note"></div>
+    <dl class="keys" id="keys" style="margin:0"></dl>
+  </div>
+  <svg class="wheel" viewBox="0 0 440 440" id="wheel"><g id="cal"></g><g class="disc" id="disc" role="slider" tabindex="0" aria-label="Turn the wheel to the first day of the last period"></g><g id="mid" pointer-events="none"></g></svg></div>
+</main>
+<script>
+/* ---- the same people and data in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state;
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const day = (d) => `${d.getDate()} ${MON(d)}`, full = (d) => `${day(d)} ${d.getFullYear()}`, wday = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${day(d)}`;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const between = (a, b) => Math.round((b - a) / 864e5);
+/* Priya's due date is 14 May 2027, so today she is 20 weeks and 3 days pregnant. */
+const WHO = { name: 'Priya Raghunathan', first: 'Priya', born: '3 Mar 1992', age: 34, allergy: 'Penicillin' }, DOCTOR = 'Dr Malik Osei', MIDWIFE = 'Hannah Lindqvist', CLINIC = 'Harbour Family Practice';
+const LMP = D.fromIso('2026-08-07'), DUE = D.addDays(LMP, 280), TODAY = D.today();
+/* Draw again without losing the keyboard's place: pressable things carry data-k. */
+function paint(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) el.querySelector(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true });
+}
+/* ---- this option ---- */
+const C = 220, YEAR = 365, JAN = D.fromIso('2026-07-01'), polar = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [C + r * Math.cos(a), C + r * Math.sin(a)].map((n) => +n.toFixed(1)); };
+const ang = (d) => between(JAN, d) / YEAR * 360, line = (deg, a, b, c = 'tick') => { const [x, y] = polar(deg, a), [u, v] = polar(deg, b); return `<line class="${c}" x1="${x}" y1="${y}" x2="${u}" y2="${v}"/>`; };
+const words = (deg, r, t, c = '') => { const [x, y] = polar(deg, r), f = ((deg % 360) + 360) % 360, turn = f > 90 && f < 270 ? deg + 180 : deg; return `<text class="${c}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" transform="rotate(${turn.toFixed(1)} ${x} ${y})">${t}</text>`; };
+const arc = (a, b, r1, r2, fill) => { const [x1, y1] = polar(a, r2), [x2, y2] = polar(b, r2), [x3, y3] = polar(b, r1), [x4, y4] = polar(a, r1), big = b - a > 180 ? 1 : 0; return `<path d="M${x1} ${y1} A${r2} ${r2} 0 ${big} 1 ${x2} ${y2} L${x3} ${y3} A${r1} ${r1} 0 ${big} 0 ${x4} ${y4}Z" fill="${fill}"/>`; };
+let by = S === 'from-a-scan' || S === 'scan-moves-the-date' ? 'scan' : 'period', lmp = LMP, period = LMP, scanLmp = LMP;
+/* Outer ring: a year of dates, standing still. */
+$('cal').innerHTML = `<circle cx="${C}" cy="${C}" r="214" fill="var(--surface)" stroke="var(--line-press)"/>` + Array.from({ length: 12 }, (_, m) => { const a = new Date(2026, 6 + m, 1), b = new Date(2026, 7 + m, 1), n = between(a, b); return line(ang(a), 170, 214, 'tick l') + words((ang(a) + ang(b)) / 2, 202, MON(a), 'm') + Array.from({ length: n - 1 }, (_, i) => line(ang(D.addDays(a, i + 1)), (i + 1) % 10 === 0 && i < 28 ? 176 : 180, 186)).join('') + [10, 20].map((x) => words(ang(D.addDays(a, x)), 170 + 21, '', 'q')).join(''); }).join('');
+/* Inner disc: weeks 0 to 40, turned so that week 0 stands at the first day of the last period. */
+const step = 7 / YEAR * 360;
+$('disc').innerHTML = `<circle class="rim" cx="${C}" cy="${C}" r="166" fill="var(--surface-2)" stroke="var(--line-press)"/>${arc(0, 13 * step, 104, 164, 'color-mix(in oklab, var(--accent) 10%, var(--surface))')}${arc(13 * step, 28 * step, 104, 164, 'color-mix(in oklab, var(--accent) 18%, var(--surface))')}${arc(28 * step, 40 * step, 104, 164, 'color-mix(in oklab, var(--accent) 27%, var(--surface))')}` + Array.from({ length: 41 }, (_, i) => line(i * step, i % 4 ? 156 : 150, 164, 'tick l') + (i % 4 === 0 && i && i < 40 ? words(i * step, 139, i) : '')).join('') + [0, 280 / YEAR * 360].map((a, i) => { const [x, y] = polar(a, 185), [u, v] = polar(a - 4, 163), [s, t] = polar(a + 4, 163); return `<path d="M${x} ${y} L${u} ${v} L${s} ${t}Z" fill="var(--primary)"/>` + words(a + (i ? 6 : -6), 128, i ? 'Due' : 'Last period', 'm'); }).join('') + words(6.5 * step, 116, 'weeks 1 to 13', 'q');
+function draw(fromWheel) {
+  const due = D.addDays(lmp, 280), days = between(lmp, TODAY), wk = Math.floor(days / 7), ok = days >= 0 && days <= 301;
+  $('disc').setAttribute('transform', `rotate(${ang(lmp).toFixed(2)} ${C} ${C})`); $('disc').setAttribute('aria-valuenow', between(JAN, lmp)); $('disc').setAttribute('aria-valuemin', -123); $('disc').setAttribute('aria-valuemax', between(JAN, TODAY)); $('disc').setAttribute('aria-valuetext', `Last period ${full(lmp)}, due ${full(due)}`);
+  $('ans').innerHTML = `<span class="ui-muted">Due</span><b>${D.DAYS[due.getDay()]} ${day(due)} ${due.getFullYear()}</b><p>${ok ? `Today: ${count(wk, 'week')} and ${count(days % 7, 'day')}` : 'More than 43 weeks ago. Check the date.'}</p>`;
+  const [tx, ty] = polar(ang(TODAY), 214), [ux, uy] = polar(ang(TODAY), 100); $('mid').innerHTML = `<line x1="${tx}" y1="${ty}" x2="${ux}" y2="${uy}" stroke="var(--bad)" stroke-width="2"/><circle cx="${C}" cy="${C}" r="100" fill="var(--surface)" stroke="var(--line-press)"/><text x="${C}" y="${C - 14}" text-anchor="middle" style="font-size:13px;fill:var(--bad)">Today</text><text x="${C}" y="${C + 16}" text-anchor="middle" style="font-size:28px;font-weight:600">${ok ? `${wk}w ${days % 7}d` : '–'}</text>`;
+  $('keys').innerHTML = [['12-week scan', 77, 97], ['20-week scan', 126, 146], ['Baby can come any day', 259, 294]].map(([n, a, b]) => `<div class="${between(TODAY, D.addDays(lmp, b)) < 0 ? 'past' : ''}"><dt>${n}</dt><dd>${day(D.addDays(lmp, a))} to ${day(D.addDays(lmp, b))}</dd></div>`).join('');
+  if (fromWheel) $('db').uiSet(D.iso(by === 'ivf' ? D.addDays(lmp, 19) : lmp));
+  const diff = Math.abs(between(period, scanLmp)), says = day(D.addDays(scanLmp, 280)); $('note').innerHTML = by === 'scan' ? `<div class="ui-alert">${icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">${diff > 7 ? 'The scan moves the due date' : diff ? 'The due date stays' : 'Both ways give the same date'}</p><p>${diff > 7 ? `By the last period it was ${day(D.addDays(period, 280))}. ${diff} days apart: the first scan decides.` : diff ? `The scan says ${says}, only ${count(diff, 'day')} away. It moves the date from 8 days on.` : `${says} by the scan and by the last period.`}</p></div></div>` : '';
+}
+const LABEL = { period: 'First day of the last period', scan: 'Day of the scan', ivf: 'Day of the transfer, 5-day embryo' };
+const read = () => { const v = $('db').uiValue; if (!v) return; const d = D.fromIso(v), n = (id, m) => Math.min(m, Math.max(0, parseInt($(id).value, 10) || 0)); if (by === 'scan') scanLmp = D.addDays(d, -(n('sw', 22) * 7 + n('sd', 6))); /* the first scan moves the date only when it is more than 7 days away */ lmp = by === 'scan' ? Math.abs(between(period, scanLmp)) > 7 ? scanLmp : period : by === 'ivf' ? D.addDays(d, -19) : d; if (by === 'period') period = lmp; draw(); };
+function mode(v, d) { by = v; $('by').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); $('d-l').textContent = LABEL[v]; $('scan').hidden = v !== 'scan'; $('db').uiSet(d || { period: D.iso(period), scan: '2026-11-04', ivf: D.iso(D.addDays(period, 19)) }[v]); read(); }
+$('by').addEventListener('ui:change', (e) => mode(e.detail.value)); $('db').addEventListener('ui:change', read); $('sw').oninput = $('sd').oninput = read;
+/* Turning the disc sets the date, one day at a time. */
+const angleAt = (e) => { const b = $('wheel').getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2) * 180 / Math.PI; };
+const turnTo = (d) => { if (by === 'scan') mode('period'); lmp = d > TODAY ? TODAY : d < D.addDays(TODAY, -301) ? D.addDays(TODAY, -301) : d; period = lmp; draw(true); };
+let from = null; $('disc').addEventListener('pointerdown', (e) => { from = { a: angleAt(e), sum: 0, d: lmp }; $('disc').setPointerCapture(e.pointerId); });
+$('disc').addEventListener('pointermove', (e) => { if (!from) return; const a = angleAt(e); let k = a - from.a; if (k > 180) k -= 360; if (k < -180) k += 360; from.a = a; from.sum += k; turnTo(D.addDays(from.d, Math.round(from.sum / 360 * YEAR))); });
+for (const t of ['pointerup', 'pointercancel']) $('disc').addEventListener(t, () => { from = null; });
+$('disc').onkeydown = (e) => { const n = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 7, PageDown: -7 }[e.key]; if (n) { e.preventDefault(); turnTo(D.addDays(lmp, n)); } };
+document.addEventListener('DOMContentLoaded', () => { if (S === 'scan-moves-the-date') $('sd').value = '1', $('sw').value = '11'; if (S === 'from-a-scan') $('sd').value = '1'; mode(by); if (S === 'ivf-transfer') mode('ivf'); });
+</script>
+</body>
+</html>

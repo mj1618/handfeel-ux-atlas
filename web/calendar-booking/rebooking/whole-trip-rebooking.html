@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change the whole trip at once</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+  .ui-page { width: 100%; margin-inline: auto; gap: 24px; max-width: 860px; padding-bottom: 20px; }
+  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .plans .ui-choice b { font-size: var(--fs-16); } .plans .amt { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+  .part { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 2px 14px; padding: 12px 0; border-top: 1px solid var(--line); } .part:last-child { border-bottom: 1px solid var(--line); } .parts { list-style: none; margin: 0; padding: 0; } .part > .ui-icon, .part > .ui-spinner { margin-top: 2px; color: var(--text-muted); } .part .w { text-align: right; font-variant-numeric: tabular-nums; } .part s { color: var(--text-muted); } .part p { overflow-wrap: anywhere; } .part.bad .w { color: var(--bad); font-weight: var(--fw-medium); }
+  .part .fix { grid-column: 2 / -1; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .foot { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); padding: 14px 0; display: flex; gap: 12px 20px; align-items: center; } .foot > div { flex: 1; min-width: 0; } .foot b { font-size: var(--fs-16); } .foot[hidden] { display: none; }
+  @media (max-width: 640px) { .plans { grid-template-columns: minmax(0, 1fr); gap: 8px; } .foot { flex-wrap: wrap; } .foot > div { flex-basis: 100%; } .foot .ui-btn { flex: 1; } .part { gap: 2px 10px; } .part s { display: block; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-stack ui-stack--sm"><h1 id="h" tabindex="-1"></h1><p class="ui-muted" id="sub"></p></header>
+  <div class="plans" id="plans" role="radiogroup" aria-label="What to do with the trip"></div>
+  <section class="ui-stack ui-stack--sm"><h2 class="ui-heading" id="ph"></h2><ul class="parts" id="parts" aria-live="polite"></ul></section>
+  <div class="foot" id="foot" data-ui-foot><div id="sum"></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const X = [['arrow-right', 'Flight to Brisbane', 'Fri 15 Jan, 8:10 am'], ['building', 'Marlin House, double room', 'Fri 15 to Tue 19 Jan, 4 nights'], ['key', 'Hire car, small', 'Fri 15 to Tue 19 Jan, 10 am'], ['map-pin', 'City tour with Priya', 'Sat 16 Jan, 10 am'], ['arrow-left', 'Flight home', 'Tue 19 Jan, 5:30 pm']];
+  const PL = { short: { n: 'Arrive a day later', d: 'Same way home, 3 nights', p: [['Sat 16 Jan, 7:05 am', 0], ['Sat 16 to Tue 19 Jan, 3 nights', 210], ['Sat 16 to Tue 19 Jan, 10 am', 64], null, null] },
+    move: { n: 'Move all by a day', d: 'Home on Wed 20 Jan, 4 nights', p: [['Sat 16 Jan, 7:05 am', 0], ['Sat 16 to Wed 20 Jan, 4 nights', 0], ['Sat 16 to Wed 20 Jan, 10 am', 0], ['Sun 17 Jan, 10 am', 0], ['Wed 20 Jan, 5:30 pm', 0]] },
+    off: { n: 'Cancel the trip', d: 'Everything can still be cancelled free', p: [['', 228], ['', 840], ['', 256], ['', 320], ['', 228]] } };
+  let plan, st, run = 0;
+  const back = (k) => PL[k].p.reduce((a, x) => a + (x ? x[1] : 0), 0), num = () => PL[plan].p.filter(Boolean).length;
+  function plans() { $('plans').innerHTML = Object.entries(PL).map(([k, p]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="p" value="${k}"${k === plan ? ' checked' : ''}><span class="ui-choice__text"><b>${p.n}</b><span class="ui-small ui-muted">${p.d}</span><span class="amt">${back(k) ? ui.money(back(k)) + ' back' : 'No extra cost'}</span></span></label>`).join(''); }
+  function parts() {
+    const p = PL[plan], off = plan === 'off'; $('ph').textContent = st.some(Boolean) ? 'Your bookings' : off ? 'What gets cancelled' : 'What changes';
+    $('parts').innerHTML = X.map((x, i) => { const c = p.p[i], s = st[i], old = !c ? x[2] : `<s>${x[2]}</s>`;
+      const w = !c ? '<span class="ui-muted">Stays</span>' : s === 'wait' ? '<span class="ui-muted">Waiting</span>' : s === 'run' ? '<span class="ui-muted">Asking</span>' : s === 'ok' ? (off ? 'Cancelled' : 'Changed') : s === 'bad' ? 'Not changed' : c[1] ? ui.money(c[1]) + ' back' : 'No extra cost';
+      const ic = s === 'run' ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Working"></span>' : s === 'ok' ? ui.icon('check') : s === 'bad' ? ui.icon('alert') : ui.icon(x[0]);
+      return `<li class="part${s === 'bad' ? ' bad' : ''}">${ic}<div><p class="ui-strong">${x[1]}</p><p>${s === 'bad' ? `${x[2]}. The hire firm has no small car on Sat 16 Jan.` : old}${c && c[0] && s !== 'bad' ? ` <span>${c[0]}</span>` : ''}</p></div><div class="w">${w}</div>${s === 'bad' ? '<div class="fix"><button class="ui-btn ui-btn--sm" data-fix="big">Take a medium car, same price</button><button class="ui-btn ui-btn--sm" data-fix="out">Cancel the car, $256 back</button></div>' : ''}</li>`; }).join('');
+  }
+  function foot() { const n = num(), b = back(plan); $('sum').innerHTML = `<b>${b ? ui.money(b) + ' back' : 'Nothing to pay'}</b><br><span class="ui-small ui-muted">${plan === 'off' ? 'To the card ending 4471, within 7 days' : `${n} of 5 bookings change together`}</span>`; $('go').textContent = plan === 'off' ? 'Cancel all 5 bookings' : `Change ${n} bookings`; $('go').className = `ui-btn ui-btn--lg ui-btn--${plan === 'off' ? 'danger' : 'primary'}`; }
+  function title(t, s) { $('h').textContent = t; $('sub').textContent = s; }
+  function phase(k) { const open = k === 'choose'; $('plans').hidden = !open; $('plans').style.display = open ? '' : 'none'; $('foot').hidden = !open;
+    if (open) title('Your flight on Fri 15 Jan is cancelled', 'The next one with two seats is Sat 16 Jan, 7:05 am. Four other bookings hang on it.');
+    if (k === 'run') title(plan === 'off' ? 'Cancelling your trip' : 'Changing your trip', 'About 10 seconds. You can close this page, we email you the result.');
+    if (k === 'bad') title('One booking still needs you', 'The rest of the trip is changed. Your car is still booked from Fri 15 Jan.');
+    if (k === 'done') title(plan === 'off' ? 'Your trip is cancelled' : 'Your trip now starts on Sat 16 Jan', back(plan) ? `${ui.money(back(plan))} goes back to the card ending 4471 within 7 days.` : 'You paid nothing extra. The new times are in your email.'); }
+  const draw = () => { plans(); parts(); foot(); };
+  function step(i, me) { if (me !== run) return; if (i >= 5) { const bad = st.includes('bad'); phase(bad ? 'bad' : 'done'); $('h').focus({ preventScroll: true }); return; } if (!PL[plan].p[i]) return step(i + 1, me); st[i] = 'run'; parts(); setTimeout(() => { if (me !== run) return; st[i] = plan === 'move' && i === 2 ? 'bad' : 'ok'; parts(); step(i + 1, me); }, 650); }
+  $('plans').onchange = (e) => { plan = e.target.value; parts(); foot(); };
+  $('go').onclick = () => { st = PL[plan].p.map((x) => x ? 'wait' : ''); phase('run'); parts(); $('h').focus({ preventScroll: true }); step(0, ++run); };
+  $('parts').onclick = (e) => { const b = e.target.closest('[data-fix]'); if (!b) return; st[2] = 'ok'; const out = b.dataset.fix === 'out'; parts(); const w = $('parts').children[2]; if (out) { w.querySelector('.w').textContent = 'Cancelled'; w.querySelector('p:last-child').innerHTML = `<s>${X[2][2]}</s> $256.00 back`; } else w.querySelector('p:last-child').innerHTML = '<s>Small car, Fri 15 Jan</s> Medium car, Sat 16 to Wed 20 Jan'; phase('done'); if (out) $('sub').textContent = '$256.00 for the car goes back to the card ending 4471 within 7 days.'; $('h').focus({ preventScroll: true }); };
+  document.addEventListener('ui:state', () => { run++; const s = ui.state; plan = s === 'cancel-trip' ? 'off' : s === 'one-failed' ? 'move' : 'short'; st = ['', '', '', '', ''];
+    if (s === 'changing') { st = ['ok', 'run', 'wait', '', '']; } if (s === 'one-failed') st = ['ok', 'ok', 'bad', 'ok', 'ok']; if (s === 'changed') st = ['ok', 'ok', 'ok', '', ''];
+    phase(s === 'changing' ? 'run' : s === 'one-failed' ? 'bad' : s === 'changed' ? 'done' : 'choose'); draw(); });
+</script>
+</body>
+</html>

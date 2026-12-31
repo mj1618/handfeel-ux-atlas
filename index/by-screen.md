@@ -172,6 +172,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - campaign-pages (sale landing; seasonal page): promotion-sections, discounts, price-displays, countdowns
 - recipe-pages (cooking page; cook mode): number-fields, tabs
 - vehicle-listings (car listing; used cars): table-filters, comparisons, product-galleries, maps
+- trade-in-and-rental (part exchange; buyback): price-displays, date-ranges, selling-forms, pickup-dropoff
 
 ## CRM and support
 

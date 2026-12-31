@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup steps that can each be skipped</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 32px; border-bottom: 1px solid var(--line); } .top > span:first-child { display: flex; align-items: center; gap: 10px; min-width: 0; }
+main { max-width: 760px; margin-inline: auto; padding: 48px 32px 72px; } main > *, main > section > * { min-width: 0; }
+h1 { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; } h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; max-width: 60ch; } .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: 16px; } .stack > * { min-width: 0; } .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.rows > li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px 0; border-top: 1px solid var(--line); } .rows > li:last-child { border-bottom: 1px solid var(--line); } .rows > li > div:first-child { flex: 1 1 240px; min-width: 0; } .rows b { font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .top { padding: 10px 16px; } main { padding: 28px 16px 56px; } }
+/* This option */
+main { max-width: 600px; } .ui-steps { margin-bottom: 40px; } .part { margin-top: 24px; } .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 28px; } .nav .skip { margin-left: auto; } .cost { margin-top: 12px; text-align: right; }
+.end { margin-top: 24px; } .end .ui-icon { color: var(--good); } .end .st { display: flex; gap: 6px; align-items: center; }
+@media (max-width: 640px) { .nav { display: grid; } .nav .ui-btn { width: 100%; min-height: 48px; } .nav .skip { margin: 0; } .nav #back { order: 3; } .cost { text-align: left; } .ui-steps { margin-bottom: 28px; } }
+</style>
+</head>
+<body>
+<header class="top"><span><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span><b>Harrow</b></span><span class="ui-avatar ui-avatar--1" role="img" aria-label="Priya Raman">PR</span></header>
+<main>
+  <section data-view="step">
+    <ol class="ui-steps" id="steps"></ol>
+    <h1 tabindex="-1" id="t"></h1><p class="lead" id="l"></p>
+    <form id="form" novalidate>
+      <div class="part ui-fields" data-s="0"><div class="ui-field"><label class="ui-label" for="biz">Business name</label><input class="ui-input ui-input--xl" id="biz" value="Raman Interiors" autocomplete="organization" aria-describedby="be"><p class="ui-error" id="be" hidden><i data-ui-icon="alert sm"></i><span>Enter the name your customers know</span></p></div></div>
+      <div class="part ui-fields" data-s="1" hidden><div class="ui-field is-half"><label class="ui-label" for="bsb">BSB</label><input class="ui-input ui-input--xl" id="bsb" inputmode="numeric" placeholder="063-000" aria-describedby="ke"></div><div class="ui-field is-half"><label class="ui-label" for="acc">Account number</label><input class="ui-input ui-input--xl" id="acc" inputmode="numeric" placeholder="1234 5678" aria-describedby="ke"></div><p class="ui-error" id="ke" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="part ui-fields" data-s="2" hidden><div class="ui-field"><label class="ui-label" for="colour">Logo</label><label class="ui-drop"><i data-ui-icon="upload"></i><b id="fn">Drop your logo here</b><span>or choose a file, PNG or SVG</span><input type="file" id="colour" accept="image/*" aria-label="Choose a logo"></label></div></div>
+      <div class="part ui-fields" data-s="3" hidden><div class="ui-field"><label class="ui-label" for="who">Email of a colleague</label><input class="ui-input ui-input--xl" id="who" type="email" placeholder="malik@raman.example" aria-describedby="we"><p class="ui-error" id="we" hidden><i data-ui-icon="alert sm"></i><span>Enter an email address, or skip this step</span></p></div></div>
+      <div class="nav"><button class="ui-btn ui-btn--primary ui-btn--lg" id="next">Continue</button><button class="ui-btn ui-btn--lg" type="button" id="back">Back</button><button class="ui-btn ui-btn--lg skip" type="button" id="skip">Skip for now</button></div><p class="q cost" id="cost"></p></form></section>
+  <section data-view="end" hidden><h1 tabindex="-1" id="et"></h1><p class="lead" id="el"></p><ul class="rows end" id="rows"></ul><div class="nav"><button class="ui-btn ui-btn--primary ui-btn--lg" id="done">Go to invoices</button></div><p class="q" style="margin-top:12px">What you skipped waits under Settings, Set up.</p></section>
+</main>
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, M = (n) => ui.money(n), M0 = (n) => ui.money(n).replace('.00', '');
+  /** Shows one view and hides its neighbours. With focus, the heading is read out and the new buttons rest for half a second. */
+  const view = (name, focus = true) => { $$('[data-view]').forEach((v) => { v.hidden = v.dataset.view !== name; }); if (!focus) return; const v = $(`[data-view="${name}"]`); scrollTo(0, 0); $('h1', v)?.focus({ preventScroll: true }); ui.settle(v); };
+
+  const S = [{ n: 'Business', t: 'What is your business called?', l: 'It goes at the top of every invoice.', c: 'This is the only step you cannot skip.' },
+    { n: 'Bank account', t: 'Where should customers pay you?', l: 'Printed on every invoice.', c: 'Until then, invoices show no account to pay into.', add: 'Invoices show no account to pay into' },
+    { n: 'Logo', t: 'Add your logo', l: 'Shown on invoices and emails.', c: 'Until then, your business name stands there.', add: 'Your business name stands there' },
+    { n: 'Team', t: 'Invite somebody?', l: 'They can write and send invoices with you.', c: 'You can invite people whenever you like.', add: 'You work here alone' }];
+  let at, st, only;
+  function draw(focus = true) {
+    const s = S[at]; $('#steps').innerHTML = S.map((x, i) => `<li${i === at ? ' aria-current="step"' : st[i] === 'done' ? ' class="is-done"' : ''}>${x.n}${st[i] === 'skipped' && i !== at ? ' <span class="ui-sr">skipped</span>' : ''}</li>`).join(''); $('#steps').hidden = only;
+    $('#t').textContent = s.t; $('#l').textContent = s.l; $('#cost').textContent = s.c; $('#skip').hidden = at === 0; $('#back').hidden = at === 0 && !only; $('#next').textContent = only ? 'Save' : 'Continue'; $('#skip').textContent = only ? 'Not now' : 'Skip for now'; if (only) $('#back').hidden = true;
+    $$('[data-s]').forEach((p) => { p.hidden = +p.dataset.s !== at; }); view('step', focus);
+  }
+  function end(focus = true) {
+    const left = S.filter((_, i) => st[i] !== 'done').length; $('#et').textContent = left ? 'You can send invoices now' : 'Everything is set up'; $('#el').textContent = left ? `${left} ${left === 1 ? 'thing' : 'things'} to add when you have ${left === 1 ? 'it' : 'them'} at hand.` : 'You can change any of it in Settings.';
+    $('#rows').innerHTML = S.map((x, i) => `<li><div><b>${x.n}</b>${st[i] === 'done' ? '' : `<p class="q">${x.add}</p>`}</div>${st[i] === 'done' ? `<span class="st">${ui.icon('check', 'sm')}Done</span>` : `<button class="ui-btn" data-add="${i}" aria-label="Add ${x.n.toLowerCase()}">Add</button>`}</li>`).join(''); view('end', focus);
+  }
+  const on = () => { if (only || at === S.length - 1) { only = false; return end(); } at++; draw(); };
+  const err = (id, input, text) => { const e = $(id); e.hidden = !text; if (text) { $('span', e).textContent = text; $(input).focus(); } $(input).setAttribute('aria-invalid', !!text); return !!text; };
+  const digits = (s) => $(s).value.replace(/\D/g, '');
+  $('#form').addEventListener('submit', (e) => { e.preventDefault();
+    if (at === 0 && err('#be', '#biz', $('#biz').value.trim() ? '' : 'Enter the name your customers know')) return;
+    if (at === 1) { $('#acc').setAttribute('aria-invalid', false); if (err('#ke', '#bsb', digits('#bsb').length === 6 ? '' : 'A BSB has 6 digits, such as 063-000. Not at hand? Skip this step.')) return; if (err('#ke', '#acc', digits('#acc').length >= 6 ? '' : 'An account number has 6 to 9 digits.')) return; }
+    if (at === 2 && !$('#colour').files.length) return $('#skip').focus(), ui.toast('No logo chosen yet. Choose one, or skip');
+    if (at === 3 && err('#we', '#who', /^\S+@\S+\.\S+$/.test($('#who').value.trim()) ? '' : 'Enter an email address, or skip this step')) return;
+    st[at] = 'done'; on(); });
+  $('#skip').onclick = () => { if (st[at] !== 'done') st[at] = 'skipped'; ['#ke', '#we'].forEach((x) => { $(x).hidden = true; }); on(); };
+  $('#back').onclick = () => { at--; draw(); }; $('#colour').addEventListener('change', (e) => { $('#fn').textContent = e.target.files[0]?.name ?? 'Drop your logo here'; });
+  $('.ui-drop').addEventListener('ui:files', (e) => { const f = e.detail.files?.[0]; if (f) $('#fn').textContent = f.name; });
+  $('#rows').onclick = (e) => { const b = e.target.closest('[data-add]'); if (b) { at = +b.dataset.add; only = true; draw(); } }; $('#done').onclick = () => ui.toast('Your invoices open here');
+  document.addEventListener('ui:state', () => { only = false; const s = ui.state; st = s === 'required-step' ? [] : ['done']; at = s === 'required-step' ? 0 : 1; if (s === 'all-skipped') { st = ['done', 'skipped', 'skipped', 'skipped']; end(false); } else draw(false); });
+})();
+</script>
+</body>
+</html>

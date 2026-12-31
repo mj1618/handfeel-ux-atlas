@@ -86,3 +86,4 @@ The form this was made for: one question fills the screen, the photo button open
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Review and submit step](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
 - [Quote request form on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/quote-request-form.md): All details on one page, and beside it what you get back for them: questions, a range or a price.
+- Alternative to [Job request with photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting/job-request-with-photos.md) in Posting a job: Say what needs doing, add photos, a place and a time, and ask for offers.

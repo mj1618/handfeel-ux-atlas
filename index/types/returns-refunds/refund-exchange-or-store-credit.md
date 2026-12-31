@@ -86,7 +86,7 @@ The cards stack. The chosen one shows all its lines, the others only amount and 
 - [Radio cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
 - [Item-by-item refund](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/item-by-item-refund.md): Set how many of each item come back, and the refund adds itself up beside them.
 - Alternative to [Gift card manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts/gift-cards.md) in Discounts and gift cards: Find a card by its last 4 characters and see its balance and every change to it.
-- Alternative to [Message the customer](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes/message-the-customer.md) in Payment disputes and chargebacks: A chat with the customer beside the bank deadline, ending in a letter that withdraws the dispute.
+- Alternative to [Refund with a receipt at the till](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table/refund-with-receipt.md) in Till and table service: Scan the receipt, set how many come back, and the money goes back to the card that paid.
 
 ## Tested by agents, not by people
 

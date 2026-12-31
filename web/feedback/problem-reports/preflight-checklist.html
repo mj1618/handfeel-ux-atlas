@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checks before going on: preflight checklist</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.w { max-width: 720px; margin: 0 auto; padding: 32px 24px 48px; display: grid; gap: 24px; }
+.w header { display: flex; gap: 16px; align-items: start; justify-content: space-between; flex-wrap: wrap; } .w header > div { flex: 1 1 280px; min-width: 0; }
+.checks { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); } .checks li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--line); align-items: start; }
+.checks .ic { display: grid; place-items: center; height: 22px; } .ic.bad { color: var(--bad); } .ic.warn { color: var(--warn); } .ic.good { color: var(--good); } .ic.off { color: var(--text-muted); }
+.checks b { font-weight: 600; line-height: 22px; } .checks .is-ok b { font-weight: 400; } .checks .is-ok .d, .checks .d { color: var(--text-muted); font-size: 13px; } .checks .fix { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-top: 8px; } .fix .ui-field { flex: 0 1 220px; min-width: 0; }
+.checks li > .ui-btn { margin-top: -3px; }
+@media (max-width: 480px) { .w { padding: 20px 16px 32px; } #go { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="w">
+  <header><div class="ui-stack ui-stack--sm"><h1 class="ui-title" id="t"></h1><p class="ui-muted">Outdoor dining permit for Harbour Bakery</p></div><button class="ui-btn" id="all" type="button"><i data-ui-icon="refresh"></i>Check again</button></header>
+  <ul class="checks" id="list" aria-label="Checks"></ul>
+  <div class="ui-stack ui-stack--sm"><div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go" type="button" aria-describedby="why">Lodge application</button></div><p class="ui-muted" id="why" role="status"></p></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), S = ui.state
+// st: bad stops, warn may be skipped, ok, run, off = could not be checked
+const C = [
+  { id: 'ins', n: 'Insurance covers the whole permit', bad: 'Insurance ends too early', d: 'It ends on 15 January. The permit runs to 31 December 2027.', ok: 'Until 31 December 2027', st: 'bad' },
+  { id: 'plan', n: 'Site plan', bad: 'Site plan is missing', d: 'A drawing or photo that shows where the tables stand.', ok: 'Added', st: 'bad' },
+  { id: 'nb', n: 'Letter from the neighbours', bad: 'No letter from the neighbours', d: 'You can lodge without it. It then takes about 10 days longer.', ok: 'Added', st: 'warn' },
+  { id: 'abn', n: 'Business number is active', d: 'We could not reach the business register. Your number may be fine.', bad: 'Business number not checked', ok: 'Harbour Bakery, registered 2014', st: 'ok' },
+  { id: 'path', n: 'Footpath stays wide enough', ok: '6 tables leave 1.6 m', st: 'ok' },
+  { id: 'mail', n: 'Email confirmed', ok: 'office@harbourbakery.example', st: 'ok' },
+  { id: 'fee', n: 'Fee', ok: '$186.00, taken when you lodge', st: 'ok' }]
+const by = id => C.find(c => c.id === id)
+if (S === 'ready') C.forEach(c => { c.st = 'ok' }); if (S === 'not-reached') { C.forEach(c => c.st = 'ok'); by('abn').st = 'off' }
+if (S === 'checking') C.forEach((c, i) => { if (i > 2) c.st = 'run' })
+const IC = { bad: ['x-circle', 'Stops you'], warn: ['alert', 'Can wait'], ok: ['check', 'Fine'], off: ['info', 'Not checked'], run: ['', 'Checking'], skip: ['minus', 'Skipped'] }
+function row(c) {
+  const [i, w] = IC[c.st], open = c.st === 'bad' || c.st === 'warn'
+  const fix = c.st === 'bad' && c.id === 'ins' ? '<div class="fix"><div class="ui-field"><label class="ui-label" for="until">New cover ends</label><div class="ui-control" data-ui-date><input class="ui-input" id="until" placeholder="31/12/27"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><button class="ui-btn ui-btn--lg" type="button" data-do="ins">Save and check</button></div>'
+    : c.st === 'bad' || (c.st === 'warn' && c.id === 'nb') ? `<div class="fix"><label class="ui-btn" style="position:relative"><i data-ui-icon="upload"></i>${c.id === 'plan' ? 'Add site plan' : 'Add letter'}<input type="file" data-file="${c.id}" aria-label="${c.id === 'plan' ? 'Add site plan' : 'Add letter'}" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%"></label>${c.st === 'warn' ? '<button class="ui-btn ui-btn--ghost" type="button" data-do="skip">Lodge without it</button>' : ''}</div>`
+    : c.st === 'off' ? '<div class="fix"><button class="ui-btn" type="button" data-do="abn">Try again</button></div>' : c.st === 'skip' ? '<div class="fix" style="margin-top:0"><button class="ui-btn ui-btn--link" type="button" data-do="unskip">Add it after all</button></div>' : ''
+  return `<span class="ic ${c.st === 'ok' ? 'good' : c.st === 'bad' ? 'bad' : c.st === 'warn' ? 'warn' : 'off'}">${c.st === 'run' ? '<span class="ui-spinner ui-spinner--sm"></span>' : ui.icon(i)}<span class="ui-sr">${w}: </span></span><div><b>${open || c.st === 'off' ? c.bad : c.n}</b><div class="d">${c.st === 'run' ? 'Checking' : open || c.st === 'off' ? c.d : c.st === 'skip' ? 'You lodge without it, about 10 days longer' : c.ok}</div></div>${fix}`
+}
+$('list').innerHTML = C.map(c => `<li id="c-${c.id}" class="is-${c.st}">${row(c)}</li>`).join('')
+const one = c => { const li = $('c-' + c.id); li.className = 'is-' + c.st; li.innerHTML = row(c) }
+function sum() {
+  const n = s => C.filter(c => c.st === s).length, bad = n('bad'), warn = n('warn'), off = n('off'), run = n('run')
+  $('t').textContent = run ? 'Checking your application' : bad ? `${bad} ${bad > 1 ? 'things' : 'thing'} to put right first` : off ? 'One check did not finish' : 'Ready to lodge'
+  $('why').textContent = run ? '' : bad ? `Works when ${bad > 1 ? 'both are' : 'this is'} right.` : off ? 'Try the check again. Nothing is wrong with your answers.' : warn ? 'Without the neighbours\' letter it takes about 10 days longer.' : 'You get an answer by Monday 18 January.'
+  $('go').setAttribute('aria-disabled', !!(run || bad || off)); $('all').toggleAttribute('hidden', !!run)
+}
+function test(c, to, focus = true) { c.st = 'run'; one(c); sum(); setTimeout(() => { c.st = to; one(c); sum(); ui.say(to === 'ok' ? c.n + ': fine' : c.bad); if (focus) { const next = document.querySelector('.is-bad :is(input, button), .is-warn :is(input, button)') || $('go'); if (document.activeElement === document.body) next.focus({ preventScroll: true }) } }, 900) }
+$('list').onclick = e => { const b = e.target.closest('[data-do]'); if (!b) return; const d = b.dataset.do
+  if (d === 'ins') { const v = $('until').closest('[data-ui-date]').uiValue; if (!v) return $('until').focus(); const c = by('ins'); if (v >= '2027-12-31') { c.ok = 'Until ' + ui.date.text(ui.date.fromIso(v)); test(c, 'ok') } else { c.d = `${ui.date.text(ui.date.fromIso(v))} is still before the permit ends on 31 December 2027.`; test(c, 'bad') } }
+  if (d === 'abn') test(by('abn'), 'ok')
+  if (d === 'skip' || d === 'unskip') { by('nb').st = d === 'skip' ? 'skip' : 'warn'; one(by('nb')); sum(); $('c-nb').querySelector('button, input').focus() } }
+$('list').addEventListener('change', e => { const id = e.target.dataset.file; if (id && e.target.files[0]) { by(id).ok = e.target.files[0].name; test(by(id), 'ok') } })
+$('all').onclick = () => { const was = C.map(c => c.st); C.forEach(c => { c.st = 'run'; one(c) }); sum(); C.forEach((c, i) => setTimeout(() => { c.st = was[i] === 'off' ? 'ok' : was[i]; one(c); sum(); if (i === C.length - 1) $('all').focus() }, 250 + i * 140)) }
+$('go').onclick = () => { const f = C.find(c => ['bad', 'off'].includes(c.st)); if (f) return $('c-' + f.id).querySelector('.fix :is(input, button)').focus(); if (C.some(c => c.st === 'run') || $('go').classList.contains('ui-btn--done')) return
+  $('go').setAttribute('aria-busy', 'true'); setTimeout(() => { const g = $('go'); g.removeAttribute('aria-busy'); g.className = 'ui-btn ui-btn--done ui-btn--lg'; g.setAttribute('aria-disabled', 'true'); g.innerHTML = ui.icon('check') + 'Lodged'; $('t').textContent = 'Application lodged'; $('why').textContent = 'You get an answer by Monday 18 January. The number is 7731.'; $('all').hidden = true; document.querySelectorAll('.fix').forEach(f => f.remove()) }, 800) }
+if (S === 'checking') setTimeout(() => C.forEach((c, i) => { if (c.st === 'run') setTimeout(() => { c.st = 'ok'; one(c); sum() }, (i - 2) * 600) }), 2500)
+sum()
+</script>
+</body>
+</html>

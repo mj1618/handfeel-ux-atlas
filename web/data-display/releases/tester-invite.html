@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invite testers by email or link</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+  .ui-page { width: 100%; margin-inline: auto; max-width: 760px; gap: 26px; }
+  .add { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; } .add .ui-help, .add .ui-error { grid-column: 1 / -1; margin: 0; }
+  .lnk { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; border-block: 1px solid var(--line); padding: 14px 0; } .lnk code { font-family: var(--font-mono); overflow-wrap: anywhere; }
+  .ts { list-style: none; margin: 0; padding: 0; } .ts li { display: grid; grid-template-columns: minmax(0, 1fr) 190px 40px; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); min-height: 44px; } .ts li:last-child { border-bottom: 1px solid var(--line); }
+  @media (max-width: 640px) { .ts li { grid-template-columns: minmax(0, 1fr) 40px; gap: 2px 8px; } .ts li > :nth-child(2) { grid-row: 2; } .ts li > :nth-child(3) { grid-row: 1 / 3; grid-column: 2; } .add { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-spread"><div class="ui-stack ui-stack--sm"><h1>Test Counter 5.0 with a few</h1><p class="ui-muted" id="sub"></p></div><button class="ui-btn" id="end">End test</button></header>
+  <div id="over" class="ui-alert ui-alert--info" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">The test is over</p><p>Everybody is back on 4.18. What they wrote is kept.</p></div><button class="ui-btn ui-btn--sm" id="again">Open it again</button></div>
+  <section id="inv" class="ui-stack">
+    <form class="add" id="f" novalidate><div class="ui-field"><label class="ui-label" for="em">Email addresses</label><textarea class="ui-textarea" id="em" rows="1" style="min-height:var(--h-lg);field-sizing:content" placeholder="name@shop.example, one or many" aria-describedby="em-e em-h"></textarea></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send invitation</button><p class="ui-error" id="em-e" hidden><i data-ui-icon="alert sm"></i><span id="em-t"></span></p><p class="ui-help" id="em-h">They get a link to 5.0 and can go back to 4.18 at any time.</p></form>
+    <div class="lnk"><div><p class="ui-strong" id="l-n">Or share a link</p><p id="l-t"></p></div><div class="ui-row"><button class="ui-btn" id="cp" data-ui-copy="counter.example/try/k7m4p2">Copy link</button><input class="ui-switch" type="checkbox" role="switch" id="sw" aria-labelledby="l-n"></div></div>
+  </section>
+  <section class="ui-stack ui-stack--sm"><h2 class="ui-heading" id="tn"></h2><ul class="ts" id="ts"></ul></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="m" popover><button class="ui-menu__item" data-m="again"><i data-ui-icon="send"></i><span>Send again</span></button><button class="ui-menu__item" data-m="read"><i data-ui-icon="chat"></i><span>Read feedback</span></button><button class="ui-menu__item ui-menu__item--danger" data-m="out"><i data-ui-icon="x"></i><span>Take out of the test</span></button></div>
+<script>
+  const $ = (id) => document.getElementById(id), MAX = 25; let T, link, over, cur;
+  const base = () => [['Priya Raghunathan', 'priya@pellrowe.example', 'fb', '3 remarks', 'warn'], ['Tom Whitfield', 'tom@whitfieldandsons.example', 'use', 'Used it today'], ['Rosa Lindqvist', 'rosa@lindqvistceramics.example', 'use', 'Used it on 24 Dec'], ['Margaux Oyelaran', 'margaux@oyelaran.example', 'in', 'Joined, not used yet'], ['', 'kitchen@bellbird.example', 'sent', 'Invited 21 Dec, no answer'], ['', 'bartholomew.featherstonehaugh@longnamehardware.example', 'bad', 'Email came back']];
+  const free = () => MAX - T.length;
+  function draw() { $('sub').textContent = over ? '6 people took part, 14 to 28 December' : `Ends Tue 26 Jan. ${T.length} of ${MAX} places taken`; $('over').hidden = !over; $('inv').hidden = over; $('end').hidden = over;
+    $('tn').textContent = 'Testers'; $('l-t').innerHTML = link ? `<code>counter.example/try/k7m4p2</code><br><span class="ui-small ui-muted">Anybody with it can join until ${free() ? `the ${free()} free places are gone` : 'a place is free'}</span>` : '<span class="ui-muted">Off. Nobody can join by link</span>'; $('sw').checked = link; $('cp').hidden = !link;
+    const full = !free(); $('send').disabled = full; $('em').disabled = full; $('em-h').textContent = full ? 'All 25 places are taken. Take somebody out first.' : 'They get a link to 5.0 and can go back to 4.18 at any time.';
+    $('ts').innerHTML = T.length ? T.map((x, i) => `<li><span class="ui-two"><span>${ui.escape(x[0] || x[1])}</span>${x[0] ? `<small>${ui.escape(x[1])}</small>` : ''}</span><span>${x[2] === 'bad' ? `<span class="ui-badge ui-badge--bad">${x[3]}</span>` : x[2] === 'fb' ? `<b>${x[3]}</b>` : `<span class="${x[2] === 'sent' ? 'ui-muted' : ''}">${x[3]}</span>`}</span>${over ? '<span></span>' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-i="${i}" data-ui-menu="m" data-ui-align="end" aria-label="More for ${ui.escape(x[0] || x[1])}">${ui.icon('more')}</button>`}</li>`).join('') : '<li style="display:block">Nobody yet. Five shops you know well are a good start.</li>'; }
+  const fault = (t) => { $('em-e').hidden = !t; $('em-t').textContent = t || ''; t ? $('em').setAttribute('aria-invalid', 'true') : $('em').removeAttribute('aria-invalid'); };
+  $('f').onsubmit = (e) => { e.preventDefault(); const L = [...new Set($('em').value.split(/[\s,;]+/).filter(Boolean).map((x) => x.toLowerCase()))], bad = L.filter((x) => !/^[^@]+@[^@]+\.[^@.]+$/.test(x)), had = L.filter((x) => T.some((t) => t[1] === x)), add = L.filter((x) => !bad.includes(x) && !had.includes(x));
+    if (!L.length) { fault('Write at least one email address'); $('em').focus(); return; } if (bad.length) { fault(`Check ${bad.join(', ')}. Nothing was sent yet`); $('em').focus(); return; } if (!add.length) { fault(had.length === 1 ? `${had[0]} is already in the test` : 'All of them are already in the test'); $('em').focus(); return; } if (add.length > free()) { fault(`Only ${free()} places are left, you wrote ${add.length}`); $('em').focus(); return; }
+    T.unshift(...add.map((x) => ['', x, 'sent', 'Invited just now'])); $('em').value = ''; fault(); draw(); ui.toast(add.length === 1 ? `Invitation sent to ${add[0]}` : `${add.length} invitations sent`, { kind: 'good' }); $('em').focus(); };
+  $('em').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('f').requestSubmit(); } }); $('em').oninput = () => fault();
+  $('sw').onchange = (e) => { link = e.target.checked; draw(); };
+  $('ts').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; cur = +b.dataset.i; const k = T[cur][2]; $('m').querySelector('[data-m=again]').hidden = !/sent|bad/.test(k); $('m').querySelector('[data-m=read]').hidden = k !== 'fb'; }, true);
+  $('m').onclick = (e) => { const b = e.target.closest('[data-m]'); if (!b) return; ui.hide($('m')); const x = T[cur], who = x[0] || x[1]; if (b.dataset.m === 'again') { x[2] = 'sent'; x[3] = 'Invited just now'; draw(); ui.toast(`Sent again to ${who}`); } if (b.dataset.m === 'read') ui.toast(`Opens what ${who} wrote`); if (b.dataset.m === 'out') { const i = cur; T.splice(i, 1); draw(); ui.toast(`${who} is out of the test and back on 4.18`, { action: 'Undo', onAction() { T.splice(i, 0, x); draw(); } }); } };
+  $('end').onclick = () => { over = true; draw(); $('again').focus(); ui.toast('The test is over', { action: 'Undo', onAction() { over = false; draw(); } }); }; $('again').onclick = () => { over = false; draw(); $('end').focus(); };
+  document.addEventListener('ui:state', () => { const s = ui.state; T = s === 'nobody-yet' ? [] : base(); link = s !== 'nobody-yet'; over = s === 'test-over'; fault(); $('em').value = ''; if (s === 'full') while (T.length < MAX) T.push(['', `shop${T.length}@market.example`, 'use', 'Used it this week']); draw(); if (s === 'wrong-address') { $('em').value = 'anna@corner.example, ben@corner'; fault('Check ben@corner. Nothing was sent yet'); } });
+</script>
+</body>
+</html>

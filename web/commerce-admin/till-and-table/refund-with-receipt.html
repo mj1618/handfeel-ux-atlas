@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refund with a receipt at the till</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 220px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.okhead { display: flex; gap: 10px; } .okhead .ui-icon { color: var(--good); flex: none; margin-top: 6px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.find { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: end; }
+.sale { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-10); align-items: start; }
+.its { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .its li { display: grid; grid-template-columns: minmax(0, 1fr) auto 84px; gap: var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); min-height: 68px; } .its .amt { text-align: right; } .its .is-on b { font-weight: var(--fw-strong); }
+.st { display: inline-grid; grid-template-columns: 44px 56px 44px; align-items: center; border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: clip; } .st button { height: 44px; border: 0; background: none; color: inherit; cursor: pointer; display: grid; place-items: center; } .st button:hover:not(:disabled) { background: var(--wash-1); } .st button:disabled { color: var(--line-field); cursor: default; } .st button:focus-visible { outline-offset: -2px; } .st span { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; } .st .on { font-weight: var(--fw-strong); }
+.pay { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); position: sticky; top: var(--sp-5); } .pay .sum { font-size: 36px; line-height: 42px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.done { max-width: 560px; display: grid; gap: var(--sp-4); }
+#list button { width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } #list button:hover { background: var(--wash-1); }
+@media (max-width: 860px) { .sale { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pay { position: static; } }
+@media (max-width: 640px) { .its li { grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-3); } .its .st, .its .no { grid-column: 1; grid-row: 2; justify-self: start; } .its .amt { grid-column: 2; grid-row: 1; align-self: start; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="v-find" hidden>
+  <h1 class="h1" tabindex="-1">Refund</h1>
+  <div class="find"><div class="ui-field"><label class="ui-label" for="q">Scan the receipt, or type to search</label><div class="ui-control ui-control--xl"><i data-ui-icon="barcode"></i><input class="ui-input ui-input--xl" id="q" type="search" placeholder="Receipt number, last 4 of the card, name" autocomplete="off"></div></div><button class="ui-btn ui-btn--xl" id="scan">Scan now</button></div>
+  <section><h2 class="h2" id="lh" style="padding-bottom:var(--sp-2)">Latest sales</h2><div class="ui-card"><ul class="ui-list" id="list"></ul></div><div id="none" hidden class="ui-stack"><p class="p" id="nt"></p><div><button class="ui-btn" id="nr">Refund without a receipt</button></div></div></section>
+</main>
+<main class="wrap" id="v-sale">
+  <header class="head"><div><h1 class="h1" tabindex="-1" id="st">What is coming back?</h1><p class="p ui-muted" id="ss"></p></div><button class="ui-btn" id="other"><i data-ui-icon="arrow-left"></i>Another sale</button></header>
+  <div id="late"></div>
+  <div class="sale"><div class="ui-stack"><ul class="its" id="its"></ul><div><button class="ui-btn ui-btn--sm" id="all">Everything</button></div></div>
+    <aside class="pay"><div role="status"><span class="ui-muted">Refund</span><div class="sum" id="sum"></div></div>
+      <div class="ui-field"><label class="ui-label" for="why">Why</label><span class="ui-select"><select id="why"><option>Changed their mind</option><option>Damaged</option><option>Wrong item</option></select></span></div>
+      <div id="to" class="p"></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go"></button></aside></div>
+</main>
+<main class="wrap" id="v-done" hidden><div class="done"><h1 class="h1 okhead" tabindex="-1" id="dh"></h1><p class="p" id="dp"></p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="next">Next customer</button><button class="ui-btn ui-btn--lg" id="print">Print receipt</button><button class="ui-btn ui-btn--lg" id="mail">Email receipt</button></div></div></main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="mgr" aria-labelledby="mt"><button class="ui-sheet__grip" type="button"></button><form id="mf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mt">Manager code</h2></div><div class="ui-dialog__body ui-stack"><p class="p" id="mw"></p><div class="ui-field"><label class="ui-label" for="pin">Code <span class="ui-label__hint">Any 4 digits here</span></label><input class="ui-input ui-input--code" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" autofocus><p class="ui-error" id="pe" hidden>Type 4 digits</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Go back</button><button class="ui-btn ui-btn--primary">Allow refund</button></div></form></dialog>
+<script>
+/* ---- the same people and data in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state, money = ui.money;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`, sum = (a, f) => a.reduce((t, x) => t + f(x), 0), cents = (n) => Math.round(n * 100) / 100;
+/* Harrow Street: a homeware shop with a cafe. The till, the tables and the counter belong to the same place. */
+const SHOP = 'Harrow Street', TABLE = 12;
+/* Draw again without losing the keyboard's place: pressable things carry data-k. */
+function paint(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) (el.querySelector(`[data-k="${CSS.escape(k)}"]:not(:disabled)`) || el.querySelector(`[data-k="${CSS.escape(k)}"]`)?.parentElement.querySelector('button:not(:disabled)'))?.focus({ preventScroll: true });
+}
+/* ---- this option ---- */
+/* price is what one piece cost after the discount; back is what came back before */
+const SALES = [
+  { no: '4182', who: 'Margaux Oyelaran', at: 'Sat 19 Dec, 2:14 pm', card: 'Visa 4471', items: [['Linen tea towel, set of 3', 34, 2, 0], ['Stoneware mug', 28, 4, 1], ['Beeswax candle, large', 42, 1, 0], ['Opened spice jar, smoked paprika', 9.5, 1, 0, 'Food cannot come back']] },
+  { no: '4217', who: 'No name', at: 'Today, 11:32 am', card: 'Cash', items: [['Cast iron pan, 26 cm', 89, 1, 0], ['Oak chopping board', 54, 1, 0]] },
+  { no: '4209', who: 'Bram Achterberg', at: 'Yesterday, 4:05 pm', card: 'Mastercard 0092', items: [['Wool throw, charcoal', 149, 1, 0]] },
+  { no: '3871', who: 'Ines Carvalho', at: 'Mon 26 Oct, 1:20 pm', card: 'Visa 6620', old: 63, items: [['Glass carafe', 38, 1, 0], ['Tumbler', 12, 6, 0]] }];
+let sale = SALES[0], n = [], approved = false;
+const view = (id) => { for (const v of ['v-find', 'v-sale', 'v-done']) $(v).hidden = v !== id; scrollTo(0, 0); };
+function list() { const q = $('q').value.trim(), hits = SALES.filter((s) => ui.matches(`${s.no} ${s.who} ${s.card} ${s.items.map((i) => i[0]).join(' ')}`, q)); $('lh').textContent = q ? `${count(hits.length, 'sale')} found` : 'Latest sales'; $('list').parentElement.hidden = !hits.length; $('none').hidden = !!hits.length; $('nt').textContent = `No sale fits “${q}”. Try the last 4 digits of the card.`;
+  $('list').innerHTML = hits.map((s) => `<li><button type="button" class="ui-list__row" data-no="${s.no}"><span class="ui-two ui-two--wrap"><span>${ui.mark(s.who, q)}, ${ui.mark(s.card, q)}</span><small>#${ui.mark(s.no, q)}, ${s.at}. ${s.items.map((i) => i[0]).slice(0, 2).join(', ')}</small></span><span class="ui-list__end ui-num">${money(sum(s.items, (i) => i[1] * i[2]))}</span></button></li>`).join(''); }
+function open(s) { sale = s; n = s.items.map(() => 0); approved = false; if (s.items.length === 1) n[0] = 1; draw(); view('v-sale'); }
+const total = () => cents(sum(sale.items, (x) => n[sale.items.indexOf(x)] * x[1])), cash = () => sale.card === 'Cash';
+function draw() {
+  $('ss').textContent = `Sale #${sale.no}, ${sale.at}, ${sale.who}`;
+  $('late').innerHTML = sale.old && !approved ? `<div class="ui-alert ui-alert--warn">${icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">Bought ${sale.old} days ago</p><p>Refunds run for 30 days. A manager can allow it.</p></div></div>` : ''; $('late').hidden = !$('late').innerHTML;
+  paint($('its'), sale.items.map(([name, price, q, back, no], i) => { const left = q - back; return `<li class="${n[i] ? 'is-on' : ''}"><span class="ui-two ui-two--wrap"><b class="ui-num" style="white-space:normal;font-weight:${n[i] ? 600 : 400}">${name}</b><small>${money(price)} each, bought ${q}${back ? `, ${back} came back already` : ''}</small></span>${no ? `<span class="quiet no">${no}</span>` : `<span class="st" role="group" aria-label="How many ${name} come back"><button type="button" data-d="-1" data-i="${i}" data-k="m${i}" aria-label="One fewer" ${n[i] ? '' : 'disabled'}>${icon('minus', 'sm')}</button><span class="${n[i] ? 'on' : ''}">${n[i]} of ${left}</span><button type="button" data-d="1" data-i="${i}" data-k="p${i}" aria-label="One more" ${n[i] < left ? '' : 'disabled'}>${icon('plus', 'sm')}</button></span>`}<span class="amt ui-num">${n[i] ? money(n[i] * price) : ''}</span></li>`; }).join(''));
+  const t = total(), full = sale.items.every((x, i) => x[4] || n[i] === x[2] - x[3]); $('sum').textContent = money(t); $('all').textContent = full ? 'Nothing' : 'Everything'; $('all').dataset.f = full ? 1 : ''; $('go').disabled = !t;
+  $('to').innerHTML = cash() ? 'In cash from the drawer, as it was paid.' : `Back to ${sale.card}, the card it was paid with. 3 to 5 days.`; $('go').textContent = !t ? 'Choose what comes back' : cash() ? `Give ${money(t)} in cash` : `Refund ${money(t)}`;
+}
+$('its').onclick = (e) => { const b = e.target.closest('button'); if (b) { n[b.dataset.i] += +b.dataset.d; draw(); } };
+$('all').onclick = () => { const f = $('all').dataset.f; n = sale.items.map((x) => f || x[4] ? 0 : x[2] - x[3]); draw(); };
+$('q').oninput = list; $('list').onclick = (e) => { const b = e.target.closest('button'); if (b) { open(SALES.find((s) => s.no === b.dataset.no)); $('st').focus(); ui.settle($('v-sale')); } };
+$('q').onkeydown = (e) => { if (e.key === 'Enter') { const b = $('list').querySelectorAll('button'); if (b.length === 1 && $('q').value.trim()) b[0].click(); } };
+$('scan').onclick = () => { ui.toast('Receipt #4182 scanned'); open(SALES[0]); $('st').focus(); };
+$('other').onclick = () => { $('q').value = ''; list(); view('v-find'); $('q').focus(); };
+$('nr').onclick = () => ui.toast('Opens the refund without a receipt: scan the item instead');
+let broken = S === 'refund-failed';
+const send = () => { if ($('go').getAttribute('aria-busy')) return; $('go').setAttribute('aria-busy', 'true'); setTimeout(() => { $('go').removeAttribute('aria-busy'); if (broken) { broken = false; $('late').hidden = false; $('late').innerHTML = `<div class="ui-alert ui-alert--bad" role="alert">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The bank did not answer. No money has moved</p><p>Press Refund again. It is never paid twice.</p></div></div>`; scrollTo(0, 0); return; } done(); }, 700); };
+function done() { const t = total(); $('dh').innerHTML = `${icon('check-circle')}<span>${cash() ? `Give ${money(t)} from the drawer` : `${money(t)} is on its way to ${sale.card}`}</span>`; $('dp').textContent = `${sale.items.filter((x, i) => n[i]).map((x) => `${n[sale.items.indexOf(x)]} × ${x[0]}`).join(', ')}. ${cash() ? 'The drawer is open.' : 'It arrives in 3 to 5 days.'} ${$('why').value === 'Damaged' ? 'Put them in the damaged box.' : 'Put them back on the shelf.'}`; sale.items.forEach((x, i) => { x[3] += n[i]; }); view('v-done'); $('dh').focus(); ui.settle($('v-done')); }
+$('go').onclick = () => { if (sale.old && !approved) { $('mw').textContent = `${money(total())} back, ${sale.old} days after the sale.`; $('pin').value = ''; $('pe').hidden = true; return ui.open('mgr'); } send(); };
+$('mf').onsubmit = (e) => { e.preventDefault(); const ok = /^\d{4}$/.test($('pin').value); $('pe').hidden = ok; if (!ok) return $('pin').focus(); approved = true; ui.close('mgr'); draw(); send(); };
+$('next').onclick = () => { $('q').value = ''; list(); view('v-find'); $('q').focus(); }; $('print').onclick = () => ui.toast('Refund receipt printing'); $('mail').onclick = () => ui.toast(sale.who === 'No name' ? 'No email on this sale. Print it instead.' : `Receipt sent to ${sale.who}`);
+list(); open(SALES[S === 'over-30-days' ? 3 : S === 'paid-in-cash' ? 1 : 0]);
+if (S === 'default' || S === 'refund-failed' || S === 'refunded') { n = [1, 1, 0, 0]; draw(); } if (S === 'over-30-days') { n = [1, 0]; draw(); } if (S === 'paid-in-cash') { n = [1, 0]; draw(); }
+if (S === 'find-the-sale') view('v-find'); if (S === 'nothing-found') { $('q').value = '8830'; list(); view('v-find'); } if (S === 'refunded') done(); if (S === 'refund-failed') send();
+</script>
+</body>
+</html>

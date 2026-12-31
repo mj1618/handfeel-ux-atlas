@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embedded chart from another service</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.w { max-width: 720px; margin: 0 auto; padding: 32px 24px 56px; } .w > p { font-size: 17px; line-height: 1.65; margin: 0 0 20px; } .w h1 { font-size: 24px; line-height: 1.25; margin: 0 0 16px; text-wrap: balance; }
+figure.fig { margin: 28px 0; min-width: 0; } .fr { position: relative; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); padding: 20px; min-width: 0; } .fr h2 { margin: 0; font-size: 16px; line-height: 1.4; } .fr .sub { margin: 2px 0 14px; color: var(--text-muted); font-size: 13px; }
+.bars { display: grid; gap: 8px; margin: 0; } .bars > div { display: grid; grid-template-columns: 96px minmax(0, 1fr) 40px; gap: 10px; align-items: center; } .bars dt { font-size: 13px; } .bars dd { margin: 0; } .bars .b { display: block; height: 22px; border-radius: 3px; background: color-mix(in oklab, var(--text) 26%, var(--surface)); } .live .bars .b { background: var(--c1); transition: width var(--dur-3) var(--ease-out); } .bars .v { text-align: right; }
+.ask { display: flex; gap: 12px 16px; align-items: center; flex-wrap: wrap; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); } .ask p { margin: 0; flex: 1 1 220px; font-size: 13px; color: var(--text-muted); }
+figcaption { margin-top: 8px; font-size: 13px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; }
+.wr { display: grid; gap: 16px; } .wr[hidden] { display: none; }
+@media (max-width: 480px) { .w { padding: 16px 16px 40px; } .w > p { font-size: 16px; } .fr { padding: 16px; } .bars > div { grid-template-columns: 78px minmax(0, 1fr) 36px; } .ask .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="w"><h1 id="h">Which parcels arrive in time?</h1><p id="p1">Whoever ordered in the last week before Christmas had to be lucky. In the capitals most parcels still came in time. In the country, only every second one did.</p>
+  <div class="wr" id="wr" hidden><div class="ui-field"><label class="ui-label" for="link">Link to a chart, map or video</label><input class="ui-input" id="link" type="url" inputmode="url" placeholder="https://" aria-describedby="link-h link-e"><p class="ui-help" id="link-h">Paste https://chartwell.example/c/parcels to try it.</p><p class="ui-error" id="link-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+  <figure class="fig" id="fig"><div class="fr" id="fr"></div><figcaption><span>Chart: <a class="ui-link" href="#chartwell">Chartwell</a>, data from Parcel Watch</span><button class="ui-link" id="off" type="button" hidden>Stop loading charts by themselves</button></figcaption></figure>
+  <p id="p2">Shops can do something about it: say the last safe day to order beside the button, for the place where the parcel goes.</p></main>
+<script>
+const $ = id => document.getElementById(id), S = ui.state
+const D = { 2026: [['Capitals', 88], ['Large towns', 74], ['Small towns', 61], ['Country', 49]], 2024: [['Capitals', 81], ['Large towns', 63], ['Small towns', 48], ['Country', 37]] }
+const bars = y => `<dl class="bars">${D[y].map(([n, v]) => `<div><dt>${n}</dt><dd><span class="b" style="width:${v}%"></span></dd><dd class="v ui-num">${v}%</dd></div>`).join('')}</dl>`
+const head = '<h2>Parcels that arrived by 24 December</h2><p class="sub">Ordered from 14 to 18 December</p>'
+let always = false, tries = 0
+function still(msg) { $('fr').className = 'fr'; $('fr').innerHTML = `${head}${bars(2026)}<div class="ask" id="ask">${msg ? `<p role="status"><b>The live chart did not answer.</b> This picture of it is from 27 December.</p><button class="ui-btn" type="button" data-load>Try again</button>` : '<p>This is a picture. The live chart lets you compare years, and tells Chartwell your IP address.</p><button class="ui-btn ui-btn--primary" type="button" data-load>Load live chart</button>'}</div>` }
+function live(focus) { $('fr').className = 'fr live'; $('fr').innerHTML = `<div class="ui-spread" style="align-items:start;margin-bottom:12px"><div>${head}</div><span class="ui-segment" role="group" aria-label="Year" id="yr"><button aria-pressed="false" data-value="2024">2024</button><button aria-pressed="true" data-value="2026">2026</button></span></div><div id="lb">${bars(2026)}</div>${always ? '' : '<div class="ask"><label class="ui-choice"><input class="ui-check" type="checkbox" id="al"><span>Always load Chartwell charts here</span></label></div>'}`; if (focus) $('yr').querySelector('[aria-pressed=true]').focus() }
+$('fr').addEventListener('click', e => { const b = e.target.closest('[data-load]'); if (!b || b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { if (S === 'no-answer' && !tries++) { b.removeAttribute('aria-busy'); return ui.toast('Still no answer from Chartwell', { kind: 'warn' }) } live(true); ui.say('Live chart loaded') }, 900) })
+$('fr').addEventListener('ui:change', e => { if (e.target.closest('#yr')) { document.querySelectorAll('#lb .b').forEach((b, i) => { const v = D[e.detail.value][i][1]; b.style.width = v + '%'; b.closest('div').querySelector('.v').textContent = v + '%' }) } })
+$('fr').addEventListener('change', e => { if (e.target.id === 'al') { always = e.target.checked; $('off').hidden = !always } })
+$('off').onclick = () => { always = false; $('off').hidden = true; still(); ui.toast('Charts are pictures again until you load them') }
+// the writer's side: a pasted link becomes the chart
+function check() { const v = $('link').value.trim(), err = t => { $('link-e').hidden = !t; $('link-e').querySelector('span').textContent = t || ''; $('link').setAttribute('aria-invalid', !!t) }
+  if (!v) { err(); $('fig').hidden = true; return } let u; try { u = new URL(v) } catch { $('fig').hidden = true; return err('Paste the whole link, with https:// in front') }
+  if (u.hostname !== 'chartwell.example') { $('fig').hidden = true; return err(`Charts from ${u.hostname} cannot be shown here. Add it as a normal link, or upload a picture.`) } err(); $('fig').hidden = false; still(); ui.say('Chart found. Readers see this picture first.') }
+$('link').addEventListener('paste', () => setTimeout(check)); $('link').addEventListener('change', check); $('link').addEventListener('keydown', e => { if (e.key === 'Enter') check() })
+if (S === 'paste-a-link') { $('wr').hidden = false; $('p2').hidden = true; $('fig').hidden = true }
+S === 'loaded' ? live() : still(S === 'no-answer')
+</script>
+</body>
+</html>

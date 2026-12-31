@@ -81,3 +81,4 @@ A press opens the photos of the phone. Dragging works with one finger inside the
 - [Image slots with crop](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/image-slots-with-crop.md) in File uploads: Named places show which photos you need; crop, swap or replace each in place.
 - [Focal point with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/focal-point.md) in Image editors: Put one point on what matters. Every shape of the photo is shown beside it.
 - [Profile picture upload](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/profile-picture-upload.md): The round picture with Change and Remove; a chosen photo is positioned in a circle.
+- Alternative to [Sticker from your own photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers/sticker-from-your-photo.md) in Contact, GIF and sticker pickers: Pick a photo, press the person or thing to keep, and it becomes your sticker.

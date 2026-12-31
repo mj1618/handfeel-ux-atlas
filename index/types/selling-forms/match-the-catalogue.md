@@ -80,3 +80,4 @@ Matches in one column. The scan button opens the camera. Conditions two by two.
 - [Photo first, filled in for you](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/photo-first-listing.md): Take a photo. Title, category, text and price are written for you to check.
 - [Sell an item form](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/sell-an-item-form.md): One page with photos, title, condition, price and delivery, and the buyer's view beside it.
 - [Search with autosuggest](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
+- Alternative to [Trade-in estimator with condition questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/condition-questions.md) in Trade-in and rental: Pick your model, answer two plain questions, and the price is there.

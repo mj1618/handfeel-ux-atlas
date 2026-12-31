@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free cancellation until: a line by the price</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .ui-page { width: 100%; margin-inline: auto; max-width: 880px; gap: 36px; padding-block: 36px; }
+  .big { display: grid; justify-items: center; gap: 4px; text-align: center; } .big b { font-size: var(--fs-32); line-height: 40px; font-variant-numeric: tabular-nums; } .big .line { font-size: var(--fs-20); line-height: 28px; }
+  .line { font: inherit; background: none; border: 0; padding: 6px 0; color: inherit; cursor: pointer; text-align: left; border-radius: var(--r-sm); display: inline-flex; gap: 6px; align-items: flex-start; } .line .u { text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 4px; } .line:hover .u { text-decoration-color: currentColor; } .line .ui-icon { flex: none; } .big .line .ui-icon { margin-top: 4px; } .line .u { min-width: 0; } .line.g .ui-icon { color: var(--good); } .line.w, .line.w .ui-icon { color: var(--warn); }
+  .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 28px 32px; } .forms h3 { font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); margin-bottom: 6px; } .forms b { font-size: var(--fs-16); }
+  .steps { list-style: none; margin: 0; padding: 0; min-width: min(300px, 80vw); } .steps li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 0 0 16px 22px; } .steps li:last-child { padding-bottom: 0; } .steps li::before { content: ""; position: absolute; left: 0; top: 5px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line-field); box-sizing: border-box; background: var(--surface-float); z-index: 1; } .steps li.on::before { background: var(--text); border-color: var(--text); } .steps li:not(:last-child)::after { content: ""; position: absolute; left: 4px; top: 8px; bottom: -6px; width: 2px; background: var(--line); } .steps b { font-variant-numeric: tabular-nums; white-space: nowrap; } .steps small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .steps .past { color: var(--text-muted); }
+  .ui-popover { max-width: 380px; } .ui-popover h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: 14px; } .ui-popover .n { margin-top: 14px; }
+  @media (max-width: 640px) { .line { min-height: 44px; padding: 10px 0; } .ui-page { padding-block: 24px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <section class="big"><span class="ui-muted">Marlin House, 4 nights from Fri 15 Jan</span><b>$840.00</b><div id="main"></div></section>
+  <section class="forms" id="forms" aria-label="Other forms of the line"></section>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover><h2 id="p-t"></h2><ol class="steps" id="p-s"></ol><p class="ui-small ui-muted n" id="p-n"></p></div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const F = {
+    free: { c: 'Free for a while', cls: 'g', ic: 'check', t: 'Free cancellation until Fri 8 Jan, 6 pm', s: [[1, 'Until Fri 8 Jan, 6 pm', '$0.00', 'You get all $840.00 back'], [0, 'After that', '$210.00', 'The first night'], [0, 'From Fri 15 Jan, 2 pm', '$840.00', 'Check-in, nothing back']] },
+    soon: { c: 'Ends today', cls: 'w', ic: 'clock', t: 'Free cancellation ends today, 6 pm', s: [[1, 'Until today, 6 pm', '$0.00', '3 hours left'], [0, 'After that', '$210.00', 'The first night'], [0, 'From Mon 4 Jan, 2 pm', '$840.00', 'Check-in, nothing back']] },
+    part: { c: 'Never quite free', cls: '', ic: 'info', t: 'Cancel for $30.00 until Thu 14 Jan', s: [[1, 'Until Thu 14 Jan, 8 pm', '$30.00', 'Booking fee, you get $810.00 back'], [0, 'After that', '$840.00', 'Nothing back']] },
+    over: { c: 'Free time is over', cls: '', ic: 'info', t: 'Cancelling now costs $210.00', s: [[2, 'Until Fri 25 Dec, 6 pm', '$0.00', 'Over'], [1, 'Now', '$210.00', 'The first night, you get $630.00 back'], [0, 'From Fri 1 Jan, 2 pm', '$840.00', 'Check-in, nothing back']] },
+    none: { c: 'Cheapest rate', cls: '', ic: 'info', t: 'No money back if you cancel', s: [[1, 'From the moment you book', '$714.00', 'Nothing back']], n: 'You can change the name on the booking for free.' },
+    trial: { c: 'Appointment, no payment yet', cls: 'g', ic: 'check', t: 'Pay nothing today, cancel free until 24 hours before', s: [[1, 'Until Thu 14 Jan, 10 am', '$0.00', '24 hours before'], [0, 'After that, or if you do not come', '$45.00', 'Half the price']] } };
+  const btn = (k) => `<button class="line ${F[k].cls}" data-k="${k}" aria-haspopup="dialog">${ui.icon(F[k].ic)}<span class="u">${F[k].t}</span></button>`;
+  function open(b) { const f = F[b.dataset.k]; $('p-t').textContent = 'What it costs to cancel'; $('p-s').innerHTML = f.s.map((x) => `<li class="${x[0] === 1 ? 'on' : x[0] === 2 ? 'past' : ''}"><span>${x[1]}<small>${x[3]}</small></span><b>${x[2]}</b></li>`).join(''); $('p-n').textContent = f.n || (b.dataset.k === 'trial' ? 'Times in Brisbane, where the appointment is.' : 'Times in Brisbane, where the hotel is.'); ui.show($('pop'), b); }
+  document.addEventListener('click', (e) => { const b = e.target.closest('.line'); if (b) open(b); });
+  document.addEventListener('ui:state', () => { const s = ui.state, k = { default: 'free', details: 'free', 'ends-today': 'soon', 'free-time-over': 'over', 'no-refund': 'none' }[s] || 'free'; ui.hide($('pop'));
+    document.querySelector('.big b').textContent = k === 'none' ? '$714.00' : '$840.00'; document.querySelector('.big > span').textContent = `Marlin House, 4 nights from ${k === 'soon' ? 'Mon 4 Jan' : k === 'over' ? 'Fri 1 Jan' : 'Fri 15 Jan'}`;
+    $('main').innerHTML = btn(k); $('forms').innerHTML = Object.keys(F).filter((x) => x !== k).map((x) => `<div><h3>${F[x].c}</h3>${btn(x)}</div>`).join(''); if (s === 'details') setTimeout(() => open($('main').querySelector('button')), 60); });
+</script>
+</body>
+</html>

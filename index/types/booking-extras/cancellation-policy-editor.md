@@ -83,3 +83,4 @@ One column. Each step puts its part under the time. What clients see comes after
 - [Booking rules with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/rules-with-preview.md) in Opening hours and booking rules: Change notice, gaps or limits and see at once which times patients lose or gain.
 - [Bookable services](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/bookable-services.md) in Opening hours and booking rules: A list of what people can book, each with length, price and a switch, beside what customers see.
 - [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
+- Alternative to [Refund dates on a line](https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking/cancellation-timeline.md) in Changed trips and cancelling: A bar of dates shows when all, part or nothing comes back. Slide to any day.

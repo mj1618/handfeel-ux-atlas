@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continue or start over</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 32px; border-bottom: 1px solid var(--line); } .top > span:first-child { display: flex; align-items: center; gap: 10px; min-width: 0; }
+main { max-width: 760px; margin-inline: auto; padding: 48px 32px 72px; } main > *, main > section > * { min-width: 0; }
+h1 { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; } h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; max-width: 60ch; } .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: 16px; } .stack > * { min-width: 0; } .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.rows > li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px 0; border-top: 1px solid var(--line); } .rows > li:last-child { border-bottom: 1px solid var(--line); } .rows > li > div:first-child { flex: 1 1 240px; min-width: 0; } .rows b { font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .top { padding: 10px 16px; } main { padding: 28px 16px 56px; } }
+/* This option */
+main { max-width: 640px; } .saved { margin-top: 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; } .saved .sum { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); }
+.prog { margin-top: 14px; } .ui-progress { width: 100%; margin-bottom: 6px; } .go { margin-top: 20px; } .note { margin-top: 12px; }
+.ln { display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 4px 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); } .ln:last-of-type { border-bottom: 1px solid var(--line); } .ln .old { grid-column: 1 / -1; } .ln.is-now { background: var(--wash-accent); margin-inline: -12px; padding-inline: 12px; border-radius: var(--r-md); border-color: transparent; }
+.total { display: flex; justify-content: space-between; gap: 12px; padding: 16px 0 24px; font-weight: var(--fw-strong); }
+</style>
+</head>
+<body>
+<header class="top"><span><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span><b class="ui-truncate">Raman Interiors</b></span><span class="ui-avatar ui-avatar--1" role="img" aria-label="Priya Raman">PR</span></header>
+<main>
+  <section data-view="ask">
+    <h1 tabindex="-1">Continue your quote for Okafor Legal?</h1><p class="lead">You left it on 12 August. Nothing was sent.</p>
+    <div class="saved"><p class="sum ui-num">$18,400</p><div class="prog"><progress class="ui-progress" max="6" value="4" aria-label="4 of 6 lines have a price"></progress><p class="q">4 of 6 lines have a price. Next: Lighting</p></div></div>
+    <p class="note q" id="changed"><b class="ui-strong">2 supplier prices have changed since.</b> You choose the old or the new one.</p>
+    <div class="acts go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="cont">Continue at Lighting</button><button class="ui-btn ui-btn--lg" id="over">Start over</button></div>
+    <p class="q note">Starting over keeps this one in Drafts.</p>
+  </section>
+  <section data-view="gone" hidden>
+    <h1 tabindex="-1">Your August quote is no longer saved</h1><p class="lead">Unsent quotes are kept for 90 days. The one for Okafor Legal was removed on 10 November.</p>
+    <div class="acts go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="copy">Copy your last sent quote</button><button class="ui-btn ui-btn--lg" id="blank">Start with a blank one</button></div><p class="q note">The last one sent: Harbour Dental, waiting room, $9,200, 6 lines.</p>
+  </section>
+  <section data-view="edit" hidden>
+    <h1 tabindex="-1" id="title"></h1><p class="lead" id="sub"></p>
+    <form id="lines" style="margin-top:20px"></form><p class="total"><span>Total</span><span class="ui-num" id="sum"></span></p>
+    <div class="acts"><button class="ui-btn ui-btn--primary" id="send">Send quote</button><button class="ui-btn" id="later">Save and close</button></div><p class="ui-error" id="err" hidden style="margin-top:12px"></p>
+  </section>
+</main>
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, M = (n) => ui.money(n), M0 = (n) => ui.money(n).replace('.00', '');
+  /** Shows one view and hides its neighbours. With focus, the heading is read out and the new buttons rest for half a second. */
+  const view = (name, focus = true) => { $$('[data-view]').forEach((v) => { v.hidden = v.dataset.view !== name; }); if (!focus) return; const v = $(`[data-view="${name}"]`); scrollTo(0, 0); $('h1', v)?.focus({ preventScroll: true }); ui.settle(v); };
+
+  const OKAFOR = [['Reception desk, oak', 4200], ['Carpet tiles, 60 m²', 5400, 5880], ['Meeting table and 10 chairs', 6100, 6420], ['Painting', 2700], ['Lighting', ''], ['Delivery and fitting', '']];
+  let lines, now, fresh, plain;
+  const val = (t) => { const n = parseFloat(String(t).replace(/[^\d.]/g, '')); return isNaN(n) ? null : n; };
+  const total = () => { $('#sum').textContent = M($$('#lines input[data-p]').reduce((s, i) => s + (val(i.value) ?? 0), 0)); };
+  function edit(title, sub, list, at) {
+    lines = list; $('#title').textContent = title; $('#sub').textContent = sub; $('#err').hidden = true;
+    $('#lines').innerHTML = lines.map(([n, p, q], i) => `<div class="ln${i === at ? ' is-now' : ''}">${n === '' ? `<input class="ui-input" aria-label="What, line ${i + 1}" placeholder="What it is">` : `<label for="p${i}">${n}</label>`}<div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" data-p id="p${i}" inputmode="decimal" value="${p === '' ? '' : p.toLocaleString('en-AU')}" aria-label="Price, ${n || 'line ' + (i + 1)}"></div>${q && !plain ? `<p class="old q" data-c="${i}">The supplier now charges more: ${M0(q)}. <button type="button" class="ui-link" data-use="${i}">Use ${M0(q)}</button></p>` : ''}</div>`).join('');
+    total(); view('edit'); const f = at === undefined ? $('#lines input') : $('#p' + at); f.focus({ preventScroll: true }); f.closest('.ln').scrollIntoView({ block: 'center' });
+  }
+  const cont = () => edit('Quote for Okafor Legal', 'You were at Lighting. Everything above it is as you left it.', OKAFOR, 4);
+  const blank = () => edit('New quote', 'Lines and prices start empty.', [['', ''], ['', ''], ['', '']]);
+  $('#lines').addEventListener('input', () => { $$('[data-c]').forEach((c) => { c.hidden = val($('#p' + c.dataset.c).value) === lines[c.dataset.c][2]; }); total(); }); /* also after Ctrl+Z */ $('#lines').addEventListener('submit', (e) => e.preventDefault());
+  $('#lines').addEventListener('change', (e) => { const n = e.target.matches('[data-p]') && val(e.target.value); if (n) { ui.write(e.target, n.toLocaleString('en-AU')); total(); } });
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.use) { const i = +b.dataset.use, f = $('#p' + i), was = f.value; ui.write(f, lines[i][2].toLocaleString('en-AU')); $(`[data-c="${i}"]`).hidden = true; total(); f.focus(); ui.toast('New price used', { action: 'Undo', onAction() { ui.write(f, was); $(`[data-c="${i}"]`).hidden = false; total(); } }); }
+    if (b.id === 'cont') cont(); if (b.id === 'blank') blank();
+    if (b.id === 'over') { blank(); ui.toast('The August quote is in Drafts', { action: 'Open it', ms: 10000, onAction: cont }); }
+    if (b.id === 'copy') { plain = true; edit('New quote, copied from Harbour Dental', 'Change what is different. The sent quote stays as it is.', [['Waiting room chairs', 2600], ['Reception desk', 3100], ['Vinyl floor, 24 m²', 1680], ['Painting', 940], ['Lighting', 520], ['Delivery and fitting', 360]], 0); }
+    if (b.id === 'send') { const f = $$('#lines input[data-p]').find((i) => val(i.value) === null); $('#err').hidden = !f; if (f) { $('#err').innerHTML = ui.icon('alert', 'sm') + `<span>Add a price for ${f.getAttribute('aria-label').replace('Price, ', '')}</span>`; f.focus(); } else { view('ask', false); start(); ui.toast('Quote sent, ' + $('#sum').textContent, { kind: 'good' }); } }
+    if (b.id === 'later') { start(); view(ui.state === 'removed-after-90-days' ? 'gone' : 'ask'); ui.toast('Saved. It opens at the same line next time'); }
+  });
+  function start() { plain = ui.state === 'no-price-changes'; $('#changed').hidden = plain; }
+  document.addEventListener('ui:state', () => { start(); view(ui.state === 'removed-after-90-days' ? 'gone' : 'ask', false); if (ui.state === 'continued') queueMicrotask(() => { cont(); document.activeElement.blur(); scrollTo(0, 0); }); });
+})();
+</script>
+</body>
+</html>

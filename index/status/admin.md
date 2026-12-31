@@ -209,10 +209,10 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Sample data switch `demo-data` | component | 34 | mapped |  | 0 of 2 | Fill with examples and take them out again |
 | Forwarding address `inbound-email` | component | 34 | mapped |  | 0 of 2 | A mail address that turns messages into records |
 | Rules by customer type and item type `loan-rules-matrix` | screen | 34 | mapped |  | 0 of 2 | Sets limits, periods and fees for each pair of customer and item type |
-| Merge two accounts `merge-accounts` | flow | 34 | mapped |  | 0 of 2 | One person or company has two accounts: join them |
+| Merge two accounts `merge-accounts` | flow | 34 | built | `account-changes` | 1 of 2 | One person or company has two accounts: join them |
 | Service accounts `service-accounts` | page | 34 | built | `developer-apps` | 2 of 2 | Accounts for programs instead of people |
 | Settings presets `settings-presets` | component | 34 | mapped |  | 0 of 3 | Start from a ready set and change a little |
-| Export and import of settings `settings-transfer` | flow | 34 | mapped |  | 0 of 4 | Move a set-up to another account or device |
+| Export and import of settings `settings-transfer` | flow | 34 | built | `account-changes` | 4 of 4 | Move a set-up to another account or device |
 | Two-person approval `two-person-approval` | component | 34 | built | `setting-changes` | 2 of 2 | Needs a second person |
 | Unit switch `unit-switch` | element | 34 | mapped |  | 0 of 3 | Show the same figures in other units or currency |
 | Conditional access rules `conditional-access` | page | 33 | mapped |  | 0 of 3 | If this person, device and place, then allow, ask more or block |

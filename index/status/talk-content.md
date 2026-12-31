@@ -281,7 +281,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Blocked remote images notice `blocked-remote-images` | component | 37 | built | `embeds` | 2 of 3 | Outside pictures in a mail stay off until the reader allows them |
 | Recordings list `call-recordings-list` | page | 37 | built | `call-recordings` | 2 of 2 | Find past calls and meetings by words, people or day |
 | Creator content list with figures `creator-studio` | screen | 37 | built | `social-dashboards` | 1 of 1 | All your posts or videos with views and state |
-| Daily briefing `daily-briefing` | screen | 37 | mapped |  | 0 of 2 | A finished set of news you can get through |
+| Daily briefing `daily-briefing` | screen | 37 | built | `digests` | 2 of 2 | A finished set of news you can get through |
 | Documentation version switch `docs-version-switch` | component | 37 | built | `content-freshness` | 1 of 2 | Read the text for the version you use |
 | Press to load outside content `embed-consent` | component | 37 | built | `embeds` | 2 of 2 | Ask before another company's content is loaded |
 | Tune what you are shown `feed-tuning` | component | 37 | built | `feed-controls` | 2 of 5 | Say less of this, or see why it was chosen |

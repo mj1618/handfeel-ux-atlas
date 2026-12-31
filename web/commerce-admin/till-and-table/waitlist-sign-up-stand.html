@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waitlist sign-up at the stand</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 220px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.okhead { display: flex; gap: 10px; } .okhead .ui-icon { color: var(--good); flex: none; margin-top: 6px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+body { min-height: 100vh; } .wrap { max-width: 760px; padding-top: var(--sp-8); gap: var(--sp-8); } .ask { margin: 0; font-size: 36px; line-height: 44px; font-weight: var(--fw-strong); letter-spacing: -.02em; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); } .grid button { min-height: 104px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: none; font: inherit; font-size: 32px; font-weight: var(--fw-strong); color: inherit; cursor: pointer; } .grid button:hover, .pad button:hover, .two button:hover { background: var(--wash-1); } .grid button:active { background: var(--wash-3); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); } .two button { min-height: 120px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: none; font: inherit; color: inherit; cursor: pointer; display: grid; place-content: center; gap: 4px; padding: var(--sp-3); } .two b { font-size: var(--fs-24); line-height: 30px; } .two span { color: var(--text-muted); font-size: var(--fs-16); }
+.phone { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-10); align-items: start; } .num { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; min-height: 58px; border-bottom: 2px solid var(--line-field); display: flex; align-items: center; white-space: nowrap; } .num.is-bad { border-color: var(--bad); } .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-2); } .pad button { min-height: 68px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: none; font: inherit; font-size: var(--fs-24); font-weight: var(--fw-medium); color: inherit; cursor: pointer; display: grid; place-items: center; }
+.big { font-size: 72px; line-height: 80px; font-weight: var(--fw-strong); letter-spacing: -.03em; margin: 0; } .lead { font-size: var(--fs-20); line-height: 28px; margin: 0; } .left { display: grid; gap: var(--sp-5); justify-items: start; }
+@media (max-width: 700px) { .ask { font-size: 28px; line-height: 36px; } .grid button { min-height: 76px; font-size: 26px; } .phone { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pad button { min-height: 56px; } .two button { min-height: 100px; } .wrap { gap: var(--sp-6); } .num { font-size: 26px; } .big { font-size: 56px; line-height: 64px; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="m"></main>
+<script>
+/* ---- the same people and data in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state, money = ui.money;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`, sum = (a, f) => a.reduce((t, x) => t + f(x), 0), cents = (n) => Math.round(n * 100) / 100;
+/* Harrow Street: a homeware shop with a cafe. The till, the tables and the counter belong to the same place. */
+const SHOP = 'Harrow Street', TABLE = 12;
+/* Draw again without losing the keyboard's place: pressable things carry data-k. */
+function paint(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) (el.querySelector(`[data-k="${CSS.escape(k)}"]:not(:disabled)`) || el.querySelector(`[data-k="${CSS.escape(k)}"]`)?.parentElement.querySelector('button:not(:disabled)'))?.focus({ preventScroll: true });
+}
+/* ---- this option ---- */
+const AHEAD = 4; let step = 'size', n = 0, place = '', num = '', bad = false, timer;
+const wait = (out) => S === 'table-free' ? 0 : (n > 4 ? 45 : 25) + (out ? 15 : 0), fmt = (s) => [s.slice(0, 4), s.slice(4, 7), s.slice(7)].filter(Boolean).join(' ');
+const backB = `<button class="ui-btn ui-btn--xl ui-btn--ghost" style="justify-self:start" data-a="back" data-k="back">${icon('arrow-left')}Back</button>`;
+const V = {
+  size: () => `<div><h1 class="ask" tabindex="-1">How many are you?</h1><p class="lead ui-muted">Put your name down for a table at ${SHOP} Cafe</p></div><div class="grid">${[1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<button data-n="${i}" data-k="n${i}">${i}${i === 8 ? '+' : ''}</button>`).join('')}</div>`,
+  where: () => `<h1 class="ask" tabindex="-1">Inside or outside?</h1><div class="two">${[['Inside', 0], ['Outside', 1]].map(([t, o]) => `<button data-p="${t}" data-k="${t}"><b>${t}</b><span>about ${wait(o)} min</span></button>`).join('')}</div>${backB}`,
+  phone: () => `<div class="phone"><div class="left"><h1 class="ask" tabindex="-1">Where can we text you?</h1><p class="lead">About <b>${wait(place === 'Outside')} minutes</b> for ${n}, ${place.toLowerCase()}. You can walk around the shop.</p><div style="width:100%"><div class="num ${bad ? 'is-bad' : ''}" id="num" role="status" aria-label="Mobile number">${fmt(num) || '<span class="ui-muted">04</span>'}</div>${bad ? `<p class="ui-error">${icon('alert', 'sm')}<span>A mobile number has 10 digits</span></p>` : ''}</div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-a="join" data-k="join">Put me on the list</button><button class="ui-btn ui-btn--xl ui-btn--ghost" data-a="nophone" data-k="np">I have no mobile</button></div><div class="pad" role="group" aria-label="Number pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, 'x'].map((d) => d === '' ? '<span></span>' : `<button data-d="${d}" data-k="d${d}" ${d === 'x' ? 'aria-label="Delete the last digit"' : ''}>${d === 'x' ? icon('arrow-left') : d}</button>`).join('')}</div></div>${backB}`,
+  done: () => `<div class="left"><p class="lead ui-muted">You are number</p><p class="big">${AHEAD + 1}</p><h1 class="ask" tabindex="-1">${num ? `We text ${fmt(num)} when your table is ready` : 'Stay near: we call “number 5”'}</h1><p class="lead">In about ${wait(place === 'Outside')} minutes. Then you have 10 minutes to come back.</p><button class="ui-btn ui-btn--xl" data-a="fresh" data-k="ok">Done</button><p class="quiet" id="cd" aria-hidden="true"></p></div>`,
+  free: () => `<div class="left"><h1 class="ask" tabindex="-1">There is a table for ${n} now</h1><p class="lead">No need to wait. Jonas takes you there.</p><button class="ui-btn ui-btn--primary ui-btn--xl" data-a="fresh" data-k="ok">Good</button></div>`,
+  full: () => `<div class="left"><h1 class="ask" tabindex="-1">The list is full for today</h1><p class="lead">The kitchen closes at 2:30 pm and we could not seat you before that. Coffee to take away is at the counter.</p></div>` };
+function draw(focus) { paint($('m'), V[step]()); if (focus) { $('m').querySelector('h1').focus(); scrollTo(0, 0); ui.settle($('m'), 350); } clearInterval(timer); if (step === 'done') { let s = 20; timer = setInterval(() => { s -= 1; if ($('cd')) $('cd').textContent = `This screen clears in ${s} s`; if (s <= 0) fresh(); }, 1000); } }
+const fresh = () => { step = 'size'; n = 0; num = ''; place = ''; bad = false; draw(true); };
+$('m').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const { n: k, p, d, a } = b.dataset;
+  if (k) { n = +k; step = S === 'table-free' ? 'free' : 'where'; return draw(true); } if (p) { place = p; step = 'phone'; return draw(true); } if (d) { num = d === 'x' ? num.slice(0, -1) : (num + d).slice(0, 10); bad = false; return draw(); }
+  if (a === 'back') { step = step === 'phone' ? 'where' : 'size'; draw(true); } if (a === 'join') { bad = num.length !== 10; if (!bad) step = 'done'; draw(!bad); } if (a === 'nophone') { num = ''; step = 'done'; draw(true); } if (a === 'fresh') fresh(); };
+document.addEventListener('keydown', (e) => { if (step !== 'phone' || e.metaKey || e.ctrlKey) return; if (/^\d$/.test(e.key)) { num = (num + e.key).slice(0, 10); bad = false; draw(); } if (e.key === 'Backspace') { num = num.slice(0, -1); draw(); } });
+if (['inside-or-outside', 'phone-number', 'on-the-list'].includes(S)) n = 2; if (S === 'inside-or-outside') step = 'where'; if (S === 'phone-number') { step = 'phone'; place = 'Inside'; num = '0491570'; } if (S === 'on-the-list') { step = 'done'; place = 'Inside'; num = '0491570156'; } if (S === 'table-free') { n = 2; step = 'free'; } if (S === 'list-full') step = 'full'; draw();
+</script>
+</body>
+</html>

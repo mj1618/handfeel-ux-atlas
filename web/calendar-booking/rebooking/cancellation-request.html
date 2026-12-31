@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancellation request: agree or refuse</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+  .ui-page { width: 100%; margin-inline: auto; max-width: 600px; gap: 22px; }
+  .say { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; } .say q { quotes: none; font-size: var(--fs-16); line-height: 24px; } .say .ui-avatar { grid-row: 1 / 3; }
+  .clock { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; background: var(--surface-2); border-radius: var(--r-md); } .clock .ui-icon { flex: none; margin-top: 1px; } .clock b { font-variant-numeric: tabular-nums; }
+  .btns { display: grid; gap: 8px; } .foot { display: flex; gap: 8px; flex-wrap: wrap; }
+  @media (max-width: 480px) { .foot .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="app"></main>
+<script>
+  const $ = (id) => document.getElementById(id), tour = 'City tour in Brisbane, Sat 16 Jan, 10 am. You paid $320.00.';
+  let why = '', msg = '';
+  const hd = (t, s = tour) => `<header class="ui-stack ui-stack--sm"><h1 tabindex="-1">${t}</h1><p class="ui-muted">${s}</p></header>`;
+  const clock = (b, s) => `<div class="clock">${ui.icon('clock')}<p><b>${b}</b><br>${s}</p></div>`;
+  const reasons = (name, L, sel) => `<div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Reason" id="${name}">${L.map((x) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${name}" value="${x[0]}"${sel === x[0] ? ' checked' : ''}><span class="ui-choice__text"><span>${x[0]}</span><span class="ui-small ui-muted">${x[1]}</span></span></label>`).join('')}</div><p class="ui-error" id="r-e" hidden>${ui.icon('alert', 'sm')}<span>Choose a reason</span></p>`;
+  const V = {
+    asked: () => `${hd('Priya asks to cancel your city tour')}<div class="say"><span class="ui-avatar ui-avatar--5">PR</span><b>Her reason: you no longer need the tour</b><q>Hi Daniel, I hear your flight was moved, so I think we should cancel.</q></div>${clock('Answer by Wed 30 Dec, 2:14 pm', 'No answer counts as yes: the tour is cancelled and you get $320.00 back.')}<div class="btns"><button class="ui-btn ui-btn--primary ui-btn--xl" data-go="agreed">Agree, get $320.00 back</button><button class="ui-btn ui-btn--lg" data-go="wrong">Agree, but the reason is wrong</button><button class="ui-btn ui-btn--lg" data-go="refused">Keep the tour</button></div>`,
+    wrong: () => `${hd('What is the real reason?', 'You agree to cancel and get $320.00 back either way. Priya sees your answer.')}${reasons('real', [['Priya cannot come', 'Counts as cancelled by the guide'], ['We both changed our minds', 'Counts for neither of you'], ['Something else', 'We ask Priya and tell you by email']], why)}<div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" data-sub="real">Cancel the tour with this reason</button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-go="asked">Back</button></div>`,
+    agreed: () => `${hd('The tour is cancelled', '$320.00 goes back to the card ending 4471 within 7 days.')}<dl class="ui-dl ui-dl--rows"><div><dt>Agreed</dt><dd>Just now, by both of you</dd></div><div><dt>Reason</dt><dd>${ui.escape(why || 'You no longer need the tour')}</dd></div></dl><div><button class="ui-btn" onclick="ui.toast('Opens other tours on 16 January')">Find another tour</button></div>`,
+    refused: () => `${hd('Your tour is still on', 'Sat 16 Jan, 10 am, with Priya Raghunathan. We told her that you want to keep it.')}<p>Priya can still cancel by herself. Then it counts as cancelled by the guide, and you get $320.00 back.</p><div class="foot"><button class="ui-btn" onclick="ui.toast('Opens your messages with Priya')">Message Priya</button><button class="ui-btn" data-go="ask">Ask to cancel yourself</button></div>`,
+    ask: () => `${hd('Ask Priya to cancel the tour')}${reasons('mine', [['My flight was moved', 'You ask for all $320.00 back'], ['I no longer need it', 'You ask for all $320.00 back'], ['Something went wrong with Priya', 'Goes to our team as well']], why)}<div class="ui-field"><label class="ui-label" for="m">Message to Priya <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="m" rows="3">${ui.escape(msg)}</textarea></div><p class="ui-small ui-muted">She has 2 days. If she says no, you can still cancel by the rules and get $160.00 back.</p><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" data-sub="mine">Send request</button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-go="on">Keep the tour</button></div>`,
+    sent: () => `${hd('Waiting for Priya to answer')}${clock('Priya has until Wed 30 Dec, 2:14 pm', 'No answer counts as yes: the tour is cancelled and you get $320.00 back.')}<dl class="ui-dl ui-dl--rows"><div><dt>Your reason</dt><dd>${ui.escape(why || 'My flight was moved')}</dd></div>${msg ? `<div><dt>Message</dt><dd>${ui.escape(msg)}</dd></div>` : ''}<div><dt>The tour</dt><dd>Still on until she answers</dd></div></dl><div><button class="ui-btn ui-btn--lg" data-go="withdrawn">Withdraw request</button></div>`,
+    withdrawn: () => `${hd('Your tour is still on', 'You withdrew your request. We told Priya.')}<div class="foot"><button class="ui-btn" data-go="ask">Ask to cancel again</button></div>`,
+    on: () => `${hd('Your tour is on', 'Sat 16 Jan, 10 am, with Priya Raghunathan. You paid $320.00.')}<div class="foot"><button class="ui-btn" data-go="ask">Ask to cancel</button></div>`,
+    timed: () => `${hd('The tour was cancelled on 30 December', 'You did not answer in 2 days, which counts as yes. $320.00 went back to the card ending 4471.')}<p>Not what you wanted? Tell us by Wed 6 Jan and we ask Priya if the time is still free.</p><div class="foot"><button class="ui-btn ui-btn--primary" onclick="ui.toast('We ask Priya and email you by tomorrow', { kind: 'good' })">I still want the tour</button><button class="ui-btn" onclick="ui.toast('Opens the form to correct the reason')">The reason is wrong</button></div>` };
+  function show(v) { $('app').innerHTML = V[v](); }
+  function go(v) { if (v === 'asked') why = ''; show(v); $('app').querySelector('h1').focus({ preventScroll: true }); ui.settle($('app')); }
+  $('app').onclick = (e) => { const g = e.target.closest('[data-go]'), s = e.target.closest('[data-sub]'); if (g) { if (g.dataset.go === 'ask') why = msg = ''; go(g.dataset.go); }
+    if (s) { const c = $('app').querySelector('input:checked'); if (!c) { $('r-e').hidden = false; $('app').querySelector('input').focus(); return; } why = c.value; if ($('m')) msg = $('m').value.trim(); go(s.dataset.sub === 'real' ? 'agreed' : 'sent'); } };
+  $('app').onchange = () => { if ($('r-e')) $('r-e').hidden = true; };
+  document.addEventListener('ui:state', () => { why = msg = ''; const s = ui.state; if (s === 'request-sent') { why = 'My flight was moved'; msg = 'We only land at 8:15 that morning. Sorry about this.'; } show({ default: 'asked', 'wrong-reason': 'wrong', 'both-agreed': 'agreed', 'kept': 'refused', 'ask-to-cancel': 'ask', 'request-sent': 'sent', 'no-answer': 'timed' }[s]); });
+</script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prescription form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.warnline { display: flex; gap: 6px; margin: 4px 0 0; color: var(--bad); font-weight: var(--fw-medium); } .warnline .ui-icon { flex: none; margin-top: 1px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-10); align-items: start; }
+.fields { display: grid; gap: var(--sp-5); }
+.row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
+.drug { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); align-items: end; }
+.label { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-3); position: sticky; top: var(--sp-5); }
+.label h2 { margin: 0; font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .label .sig { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+.favs { display: grid; gap: var(--sp-2); } .favs ul { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; } .favs button.ui-list__row { width: 100%; text-align: left; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; } .favs button:hover { background: var(--wash-1); }
+.done { max-width: 560px; display: grid; gap: var(--sp-4); } .done h1 { display: flex; gap: 10px; } .done h1 .ui-icon { color: var(--good); margin-top: 6px; flex: none; }
+#stop:empty { display: none; }
+.ui-segment { display: flex; width: fit-content; max-width: 100%; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .label { position: static; } }
+@media (max-width: 640px) { .row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .row > :first-child { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="write">
+  <header class="head"><div><h1 class="h1" tabindex="-1" id="h">New prescription</h1><p class="p" id="who"></p><p class="warnline" id="al"></p></div></header>
+  <div class="two">
+    <form class="fields" id="f" novalidate>
+      <div class="drug"><div class="ui-field"><label class="ui-label" for="drug">Medicine</label>
+        <div class="ui-combo" data-ui-combo id="drug-c"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="drug" placeholder="Name of the medicine"></div><div class="ui-listbox" role="listbox" aria-label="Medicines" id="drug-l"></div></div></div>
+        <button class="ui-btn ui-btn--lg ui-btn--icon ui-btn--toggle" type="button" id="star" aria-pressed="true" data-ui-tip="Keep as a favourite"><i data-ui-icon="star"></i></button></div>
+      <section class="favs" id="favs" hidden><h2 class="ui-label">Your favourites</h2><ul class="ui-list" id="favl"></ul></section>
+      <div id="stop" role="alert"></div>
+      <div class="fields" id="rest">
+        <div class="ui-field"><span class="ui-label" id="mg-l">Strength</span><span class="ui-segment" role="group" aria-labelledby="mg-l" id="mg"></span></div>
+        <div class="row">
+          <div class="ui-field"><label class="ui-label" for="freq">How often</label><span class="ui-select"><select id="freq"></select></span></div>
+          <div class="ui-field"><label class="ui-label" for="dose">Each time</label><div class="ui-control"><input class="ui-input ui-input--num" id="dose" inputmode="numeric"><span class="ui-control__affix" id="unit"></span></div></div>
+          <div class="ui-field"><label class="ui-label" for="days">For</label><div class="ui-control"><input class="ui-input ui-input--num" id="days" inputmode="numeric"><span class="ui-control__affix">days</span></div></div>
+        </div>
+        <div class="row">
+          <div class="ui-field"><label class="ui-label" for="phar">Pharmacy</label><span class="ui-select"><select id="phar"></select></span></div>
+          <div class="ui-field"><label class="ui-label" for="qty">Quantity</label><input class="ui-input ui-input--num" id="qty" inputmode="numeric" aria-describedby="qty-h"></div>
+          <div class="ui-field"><label class="ui-label" for="rep">Repeats</label><span class="ui-select"><select id="rep"><option value="0">None</option><option>1</option><option>2</option><option>5</option></select></span></div>
+        </div>
+        <p class="quiet" id="qty-h" role="status"></p>
+      </div>
+    </form>
+    <aside class="label" aria-label="What the label will say"><p class="quiet">On the label</p><div id="lab"></div><div id="err" role="alert"></div>
+      <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="sign">Sign and send</button></aside>
+  </div>
+</main>
+<main class="wrap" id="sent" hidden><div class="done"><h1 class="h1" tabindex="-1" id="sent-h"></h1><p class="p" id="sent-p"></p><div class="acts"><button class="ui-btn ui-btn--primary" id="more">Write another</button><button class="ui-btn" id="cancel">Cancel this prescription</button></div></div></main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="pin" aria-labelledby="pin-t"><button class="ui-sheet__grip" type="button"></button><form id="pf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pin-t">Sign as Dr Malik Osei</h2></div><div class="ui-dialog__body ui-stack"><div id="pin-s"></div>
+  <div class="ui-field"><label class="ui-label" for="code">Signing code <span class="ui-label__hint">Any 4 digits here</span></label><input class="ui-input ui-input--code" id="code" inputmode="numeric" maxlength="4" autocomplete="off" autofocus aria-describedby="code-e"><p class="ui-error" id="code-e" hidden><i data-ui-icon="alert sm"></i><span>Type your 4 digits</span></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Go back</button><button class="ui-btn ui-btn--primary" id="send">Sign and send</button></div></form></dialog>
+<script>
+/* ---- the same people and data in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state;
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const day = (d) => `${d.getDate()} ${MON(d)}`, full = (d) => `${day(d)} ${d.getFullYear()}`, wday = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${day(d)}`;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const between = (a, b) => Math.round((b - a) / 864e5);
+/* Priya's due date is 14 May 2027, so today she is 20 weeks and 3 days pregnant. */
+const WHO = { name: 'Priya Raghunathan', first: 'Priya', born: '3 Mar 1992', age: 34, allergy: 'Penicillin' }, DOCTOR = 'Dr Malik Osei', MIDWIFE = 'Hannah Lindqvist', CLINIC = 'Harbour Family Practice';
+const LMP = D.fromIso('2026-08-07'), DUE = D.addDays(LMP, 280), TODAY = D.today();
+/* Draw again without losing the keyboard's place: pressable things carry data-k. */
+function paint(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) el.querySelector(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true });
+}
+const FREQ = [[1, 'Once a day', 'once a day', 'od daily qd mane'], [2, '2 times a day', '2 times a day', 'bd bid'], [3, '3 times a day', '3 times a day', 'tds tid'], [4, '4 times a day', '4 times a day', 'qds qid'], [1, 'At bedtime', 'at bedtime', 'nocte qhs'], [0, 'When needed', 'when needed', 'prn']];
+/* A teaching list. A real product takes medicines, limits and warnings from a licensed drug database. */
+const DRUGS = [
+  { id: 'cefalexin', name: 'Cefalexin', form: 'capsule', mg: ['250 mg', '500 mg'], use: ['500 mg', 1, 1, 7], for: 'Urinary infection', fav: true },
+  { id: 'nitrofurantoin', name: 'Nitrofurantoin', form: 'capsule', mg: ['50 mg', '100 mg'], use: ['100 mg', 1, 1, 5], for: 'Urinary infection', fav: true, tip: 'Take with food.' },
+  { id: 'ferrous-fumarate', name: 'Ferrous fumarate', form: 'tablet', mg: ['210 mg', '322 mg'], use: ['210 mg', 1, 0, 28], for: 'Low iron', fav: true, tip: 'Take with water or orange juice, not with tea.' },
+  { id: 'metoclopramide', name: 'Metoclopramide', form: 'tablet', mg: ['10 mg'], use: ['10 mg', 1, 2, 5], for: 'Nausea', fav: true },
+  { id: 'paracetamol', name: 'Paracetamol', form: 'tablet', mg: ['500 mg'], use: ['500 mg', 2, 3, 3], for: 'Pain or fever', tip: 'Not more than 8 tablets in 24 hours.' },
+  { id: 'folic-acid', name: 'Folic acid', form: 'tablet', mg: ['400 mcg', '5 mg'], use: ['400 mcg', 1, 0, 28], for: 'Supplement' },
+  { id: 'amoxicillin', name: 'Amoxicillin', form: 'capsule', mg: ['250 mg', '500 mg'], use: ['500 mg', 1, 2, 7], for: 'Infection', stop: ['Priya is allergic to penicillin', 'Amoxicillin is a penicillin. In February 2025 she had a rash and a swollen face.', 'cefalexin'] },
+  { id: 'ibuprofen', name: 'Ibuprofen', form: 'tablet', mg: ['200 mg', '400 mg'], use: ['200 mg', 1, 2, 3], for: 'Pain', stop: ['Not from week 20 of pregnancy', 'Priya is 20 weeks and 3 days. It can harm the baby’s kidneys.', 'paracetamol'] }];
+const DRUG = Object.fromEntries(DRUGS.map((d) => [d.id, d])), PHARMACIES = ['Harbour Pharmacy, 200 m away', 'Quay Street Chemist', 'Northside Hospital Pharmacy'];
+const usual = (d) => ({ drug: d.id, mg: d.use[0], dose: d.use[1], freq: d.use[2], days: d.use[3] });
+const need = (r) => FREQ[r.freq][0] ? r.dose * FREQ[r.freq][0] * r.days : r.dose * 4 * r.days;
+const units = (n, d) => count(n, d.form);
+const sig = (r) => { const d = DRUG[r.drug]; return `Take ${units(r.dose, d)} ${FREQ[r.freq][2]}${FREQ[r.freq][0] ? '' : ', up to 4 times a day,'} for ${count(r.days, 'day')}.`; };
+/* ---- this option ---- */
+let r = null, own = false, over = '', favs = DRUGS.filter((d) => d.fav).map((d) => d.id);
+const num = (id) => { const v = $(id).value.trim(); return /^\d+$/.test(v) && +v > 0 ? +v : 0; };
+$('who').textContent = `${WHO.name}, ${WHO.age}, 20 weeks pregnant`;
+$('al').innerHTML = `${icon('alert')}<span>Allergic to penicillin</span>`;
+$('freq').innerHTML = FREQ.map((f, i) => `<option value="${i}">${f[1]}</option>`).join('');
+$('phar').innerHTML = PHARMACIES.map((p) => `<option>${p}</option>`).join('');
+$('drug-l').innerHTML = DRUGS.map((d) => `<div class="ui-option" role="option" data-value="${d.id}" data-label="${d.name}"><span class="ui-option__text">${d.name}</span><span class="ui-option__end">${d.for}</span></div>`).join('');
+function drawFavs() { paint($('favl'), favs.map((id) => { const d = DRUG[id]; return `<li><button type="button" class="ui-list__row" data-fav="${id}"><span class="ui-two ui-two--wrap"><span>${d.name} ${d.use[0]}</span><small>${sig(usual(d))}</small></span><span class="ui-list__end ui-small ui-muted">${d.for}</span></button></li>`; }).join('') || '<li class="ui-list__row ui-muted">None yet. Press the star beside a medicine.</li>'); }
+function choose(id, focus) {
+  r = usual(DRUG[id]); own = false; over = ''; const d = DRUG[id]; $('drug-c').uiSet(id);
+  $('mg').innerHTML = d.mg.map((m) => `<button type="button" aria-pressed="${m === r.mg}" data-value="${m}">${m}</button>`).join('');
+  $('freq').value = r.freq; $('dose').value = r.dose; $('days').value = r.days; $('rep').value = '0'; tell(); if (focus) $('mg').querySelector('[aria-pressed=true]').focus();
+}
+function tell() {
+  const d = r && DRUG[r.drug], stopped = d?.stop && !over;
+  $('favs').hidden = !!r; $('rest').hidden = !r || !!stopped; $('star').hidden = !r;
+  if (!r) { drawFavs(); $('lab').innerHTML = '<p class="p ui-muted">Choose a medicine first.</p>'; $('sign').disabled = true; $('stop').innerHTML = ''; return; }
+  $('star').setAttribute('aria-pressed', favs.includes(r.drug)); $('unit').textContent = d.form + (r.dose === 1 ? '' : 's');
+  if (!own) $('qty').value = r.dose && r.days ? need(r) : '';
+  const q = num('qty'), short = own && q && q !== need(r);
+  $('qty-h').textContent = r.dose && r.days ? own ? short ? `The directions need ${need(r)}. You chose ${q}.` : '' : `Quantity: ${r.dose} × ${FREQ[r.freq][0] || 4} a day × ${r.days} days = ${need(r)}` : 'Fill in how many and for how long.';
+  const key = stopped ? r.drug : ''; if ($('stop').dataset.for !== key) { $('stop').dataset.for = key; $('stop').innerHTML = stopped ? `<div class="ui-alert ui-alert--bad">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${d.stop[0]}</p><p>${d.stop[1]}</p><div class="acts" style="padding-top:var(--sp-3)"><button type="button" class="ui-btn ui-btn--primary" data-alt="${d.stop[2]}">Use ${DRUG[d.stop[2]].name.toLowerCase()} instead</button><button type="button" class="ui-btn" data-over>Prescribe anyway</button></div></div></div>` : ''; }
+  const ok = r.dose && r.days && q && !stopped; $('sign').disabled = !ok;
+  $('lab').innerHTML = `<h2>${d.name} ${r.mg}</h2>` + (stopped ? '<p class="sig ui-muted">Nothing to send yet.</p>' : `<p class="sig">${r.dose && r.days ? sig(r) : '…'}${d.tip ? ' ' + d.tip : ''}</p><p class="quiet" style="padding-top:var(--sp-2)">${q ? units(q, d) : ''}, ${+$('rep').value ? count(+$('rep').value, 'repeat') : 'no repeats'}<br>${esc($('phar').value)}${over ? `<br>Reason: ${esc(over)}` : ''}</p>`);
+}
+$('drug-c').addEventListener('ui:change', (e) => { if (e.detail.value && DRUG[e.detail.value]) choose(e.detail.value); });
+$('drug').addEventListener('input', () => { if (!$('drug').value) { r = null; tell(); } });
+$('favs').onclick = (e) => { const b = e.target.closest('[data-fav]'); if (b) choose(b.dataset.fav, true); };
+$('mg').addEventListener('ui:change', (e) => { r.mg = e.detail.value; tell(); });
+$('freq').onchange = () => { r.freq = +$('freq').value; tell(); };
+$('dose').oninput = () => { r.dose = num('dose'); tell(); }; $('days').oninput = () => { r.days = num('days'); tell(); };
+$('qty').oninput = () => { own = !!$('qty').value.trim(); tell(); }; $('qty').onblur = () => { if (!$('qty').value.trim()) { own = false; tell(); } };
+$('phar').onchange = $('rep').onchange = tell;
+$('f').onsubmit = (e) => e.preventDefault();
+$('star').onclick = () => { const on = favs.includes(r.drug); favs = on ? favs.filter((x) => x !== r.drug) : [r.drug, ...favs]; tell(); ui.toast(on ? 'Taken off your favourites' : `${DRUG[r.drug].name} is a favourite now`); };
+$('stop').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.alt) return choose(b.dataset.alt, true);
+  if ('over' in b.dataset) { $('stop').querySelector('.ui-alert__body').insertAdjacentHTML('beforeend', '<div class="ui-field" style="padding-top:var(--sp-3)"><label class="ui-label" for="why">Why is it right for her?</label><div class="drug"><input class="ui-input" id="why"><button type="button" class="ui-btn ui-btn--lg" data-why>Continue</button></div><p class="ui-error" id="why-e" hidden>Give a reason. It stays in her record.</p></div>'); b.remove(); $('why').focus(); }
+  if ('why' in b.dataset) { const w = $('why').value.trim(); $('why-e').hidden = !!w; if (w) { over = w; tell(); $('mg').querySelector('button').focus(); } else $('why').focus(); } };
+$('sign').onclick = () => { if ($('err').firstChild) return finish(); $('pin-s').innerHTML = `<p class="p ui-strong">${DRUG[r.drug].name} ${r.mg}, ${units(num('qty'), DRUG[r.drug])}</p><p class="p">${sig(r)}</p><p class="quiet">For ${WHO.name}, to ${esc($('phar').value.split(',')[0])}</p>`; $('code').value = ''; $('code-e').hidden = true; ui.open('pin'); };
+function finish() { ui.close('pin'); $('err').innerHTML = ''; $('sign').textContent = 'Sign and send'; $('write').hidden = true; $('sent').hidden = false; const d = DRUG[r.drug]; $('sent-h').innerHTML = `${icon('check-circle')}<span>Sent to ${esc($('phar').value.split(',')[0])}</span>`; $('sent-p').textContent = `${d.name} ${r.mg}, ${units(num('qty') || need(r), d)}, for ${WHO.name}. The pharmacy has not opened it yet.`; $('cancel').hidden = false; $('sent-h').focus(); ui.settle($('sent')); }
+let fail = S === 'could-not-send';
+$('pf').onsubmit = (e) => { e.preventDefault(); if ($('send').ariaBusy === 'true') return; const ok = /^\d{4}$/.test($('code').value); $('code-e').hidden = ok; if (!ok) return $('code').focus(); $('send').ariaBusy = 'true';
+  setTimeout(() => { $('send').ariaBusy = null; if (!fail) return finish(); fail = false; broke(); }, 700); };
+const start = () => { r = null; own = false; $('drug-c').uiSet(''); $('drug').value = ''; $('sent').hidden = true; $('write').hidden = false; tell(); };
+$('more').onclick = () => { start(); $('drug').focus(); };
+$('cancel').onclick = () => { $('sent-h').innerHTML = `${icon('x-circle')}<span>Cancelled before it was collected</span>`; $('sent-p').textContent = 'The pharmacy has been told. It stays in Priya’s record as cancelled.'; $('cancel').hidden = true; $('sent-h').focus(); };
+function broke() { ui.close('pin'); $('err').innerHTML = `<div class="ui-alert ui-alert--bad">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Signed, but not sent</p><p>Harbour Pharmacy did not answer.</p></div></div>`; $('sign').textContent = 'Send again'; $('sign').focus(); }
+document.addEventListener('DOMContentLoaded', () => { if (S === 'favourites') return start(); choose(S === 'allergy' ? 'amoxicillin' : 'cefalexin'); if (S === 'sent') finish(); if (S === 'could-not-send') { fail = false; broke(); } });
+if (S === 'signing') addEventListener('load', () => $('sign').click());
+</script>
+</body>
+</html>

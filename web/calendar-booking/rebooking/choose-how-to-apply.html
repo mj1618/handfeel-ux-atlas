@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose how to apply: online, phone, post or in person</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+  .ui-page { width: 100%; margin-inline: auto; max-width: 720px; gap: 24px; }
+  .way { border: 1px solid var(--line-press); border-bottom-width: 0; } .way:first-child { border-radius: var(--r-lg) var(--r-lg) 0 0; } .way:last-child { border-radius: 0 0 var(--r-lg) var(--r-lg); border-bottom-width: 1px; } .way:has(input:checked) { background: var(--wash-1); }
+  .way > label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; padding: 14px 16px; min-height: 60px; cursor: pointer; } .way b { font-size: var(--fs-16); } .way .t { text-align: right; } .way .t small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .way:has(:focus-visible) > label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: var(--r-lg); }
+  .in { padding: 0 16px 18px 48px; display: grid; gap: 14px; justify-items: start; } .num { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .num a { color: inherit; text-decoration-color: var(--line-field); text-underline-offset: 5px; }
+  address { font-style: normal; } .in ul { margin: 0; padding-left: 18px; }
+  @media (max-width: 640px) { .in { padding-left: 16px; } .in .ui-btn { width: 100%; } .way > label { gap: 2px 10px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-stack ui-stack--sm"><h1>Claim costs from a cancelled flight</h1><p class="ui-muted">Hotel, meals and taxis you paid because of it. Free, whichever way you choose.</p></header>
+  <div role="radiogroup" aria-label="How do you want to claim?" id="ways"></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id); let open = 'online', shut = false, called = '';
+  const W = { online: ['Online', '10 minutes', 'Answer in 5 days'], phone: ['By phone', '25 minutes', 'Answer in 5 days'], post: ['By post', 'Print or pick up a form', 'Answer in 4 weeks'], desk: ['In person', 'Airport desk, with help', 'Answer in 5 days'] };
+  const need = '<div><p class="ui-strong">Have ready</p><ul><li>Your booking code, 6 letters and digits</li><li>Receipts for what you paid</li><li>Your bank account number</li></ul></div>';
+  const B = {
+    online: () => `${need}<button class="ui-btn ui-btn--primary ui-btn--lg" onclick="ui.toast('Opens the first page of the form')">Start online</button>`,
+    phone: () => `<div><p class="num"><a href="tel:1300975707">1300 975 707</a></p><p>${shut ? '<b>Closed now.</b> Opens tomorrow at 7 am' : '<b>Open now</b> until 8 pm. About 4 minutes to wait'}</p></div>${called ? `<p class="ui-status ui-status--done">${called}</p>` : `<button class="ui-btn ${shut ? 'ui-btn--primary ' : ''}ui-btn--lg" id="cb">Call me ${shut ? 'tomorrow at 7 am' : 'back instead'}</button>`}<p class="ui-small ui-muted">We fill in the form with you. Interpreters are free, just say your language. Deaf or hard of hearing: text 0491 570 156.</p>`,
+    post: () => `<button class="ui-btn ui-btn--primary ui-btn--lg" onclick="ui.toast('Claim form.pdf saved')">${ui.icon("download")}Form to print, 2 pages</button><button class="ui-btn ui-btn--lg" onclick="ui.toast('The form arrives in 3 to 5 days', { kind: 'good' })">Post me the form</button><div><p class="ui-strong">Send it to</p><address>Corella Air Claims<br>Locked Bag 412<br>Melbourne VIC 8001</address></div><p class="ui-small ui-muted">Send copies of receipts, not the originals.</p>`,
+    desk: () => `<div><p class="ui-strong">Melbourne Airport, Terminal 3</p><p>Desk beside check-in row F. Every day, 5 am to 9 pm</p></div><p>Bring your receipts. We copy them and fill in the form with you.</p><button class="ui-btn ui-btn--lg" onclick="ui.toast('Opens the map')">Show on map</button>` };
+  function draw() { $('ways').innerHTML = Object.entries(W).map(([k, w]) => `<div class="way"><label><input class="ui-radio ui-radio--lg" type="radio" name="w" value="${k}"${open === k ? ' checked' : ''}><b>${w[0]}</b><span class="t">${w[2]}<small>${w[1]}</small></span></label><div class="in" data-in="${k}"${open === k ? '' : ' hidden'}>${B[k]()}</div></div>`).join(''); }
+  $('ways').onchange = (e) => { open = e.target.value; document.querySelectorAll('[data-in]').forEach((d) => { d.hidden = d.dataset.in !== open; }); };
+  $('ways').onclick = (e) => { if (e.target.closest('#cb')) { called = shut ? 'We call you tomorrow at 7 am' : 'We call you in about 10 minutes'; const p = document.querySelector('[data-in=phone]'); p.innerHTML = B.phone(); ui.say(called); } };
+  document.addEventListener('ui:state', () => { const s = ui.state; called = ''; shut = s === 'phone-closed'; open = { phone: 'phone', 'phone-closed': 'phone', post: 'post', 'in-person': 'desk' }[s] || 'online'; draw(); });
+</script>
+</body>
+</html>

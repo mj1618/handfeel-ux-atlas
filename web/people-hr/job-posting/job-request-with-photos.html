@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job request with photos</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1:focus, h2:focus { outline: none; }
+  .ui-textarea { field-sizing: content; }
+  .page { max-width: 680px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); }
+  .page h1 { font-size: 28px; line-height: 1.2; margin: 0 0 var(--sp-6); }
+  form > .q { margin-bottom: var(--sp-8); }
+  .q > h2, .q > legend { font-size: var(--fs-16); font-weight: var(--fw-strong); margin: 0 0 var(--sp-3); padding: 0; }
+  fieldset.q { border: 0; padding: 0; margin-inline: 0; min-width: 0; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: var(--sp-3); list-style: none; margin: 0; padding: 0; }
+  .shot { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-md); overflow: hidden; background: var(--surface-2); }
+  .shot svg.pic, .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shot .ui-btn { position: absolute; top: 6px; right: 6px; background: var(--surface); }
+  .more .ui-drop { height: 100%; min-height: 99px; padding: var(--sp-2); }
+  .when { display: grid; gap: var(--sp-3); } .when .ui-segment { justify-self: start; max-width: 100%; }
+  .send { display: flex; align-items: center; gap: var(--sp-4); } .send p { margin: 0; }
+  .out { max-width: 600px; margin: 0 auto; padding: var(--sp-12) var(--sp-6); } .out h1 { font-size: 28px; line-height: 1.2; margin: 0 0 var(--sp-2); }
+  .card { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); margin: var(--sp-6) 0; } .card h2 { font-size: var(--fs-16); margin: 0 0 var(--sp-1); } .card p { margin: 0 0 var(--sp-3); overflow-wrap: anywhere; }
+  .card .shots { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); margin-top: var(--sp-4); }
+  @media (max-width: 639px) { .page { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .page h1, .out h1 { font-size: 24px; } .send { flex-direction: column; align-items: stretch; } .shots { grid-template-columns: 1fr 1fr; } .out { padding: var(--sp-6) var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="page" data-ui-when="default empty errors">
+  <h1 id="h">What needs doing?</h1>
+  <form id="form" novalidate>
+    <div class="q ui-fields">
+      <div class="ui-field"><label class="ui-label" for="what">The job in a few words</label><input class="ui-input" id="what" value="Fix a leaking tap in treatment room 2" autocomplete="off"></div>
+      <div class="ui-field"><label class="ui-label" for="more">What should they know? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="more" rows="3">Drips from the base, about a cup an hour. We put a bowl under it. The valve under the sink still turns.</textarea></div>
+    </div>
+    <section class="q"><h2>Photos</h2><ul class="shots" id="shots"></ul><p class="ui-help" id="ph-h" role="status"></p></section>
+    <section class="q"><h2>Where</h2><div class="ui-fields">
+      <div class="ui-field is-half"><label class="ui-label" for="site">Place</label><span class="ui-select"><select id="site"><option value="Fairlea">Fairlea clinic, 18 Station Street</option><option value="Redcliff">Redcliff clinic, 4 Mill Lane</option><option value="Harbour Road">Harbour Road clinic, 220 Harbour Road</option></select></span></div>
+      <div class="ui-field is-half"><label class="ui-label" for="in">Getting in <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="in" value="Ask for Priya at the front desk"></div></div></section>
+    <fieldset class="q"><legend>When</legend><div class="when">
+      <span class="ui-segment" role="group" aria-label="When" id="when"><button type="button" aria-pressed="false" data-value="soon">As soon as possible</button><button type="button" aria-pressed="true" data-value="day">On a day</button><button type="button" aria-pressed="false" data-value="any">Any time</button></span>
+      <div class="ui-fields" id="dayrow"><div class="ui-field is-half"><label class="ui-label" for="day">Day</label><div class="ui-control" data-ui-date id="daybox"><input class="ui-input" id="day" data-value="2026-12-30" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+      <div class="ui-field is-half"><label class="ui-label" for="time">Time</label><span class="ui-select"><select id="time"><option>Morning, 7 to 12</option><option>Afternoon, 12 to 5</option><option>After 5 pm</option><option>Any time that day</option></select></span></div></div>
+    </div></fieldset>
+    <div class="q ui-field" style="max-width:260px"><label class="ui-label" for="budget">Budget <span class="ui-label__hint">Optional</span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="budget" inputmode="decimal"></div></div>
+    <div class="send"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Ask for offers</button><p class="ui-small ui-muted" id="who"></p></div>
+  </form>
+</main>
+<main class="out" data-ui-when="sent" hidden>
+  <h1 id="sh">Sent to 6 plumbers</h1><p>First offers usually come within 2 hours. We text you when one arrives.</p>
+  <div class="card"><h2 id="s-what"></h2><p class="ui-muted" id="s-when"></p><p id="s-more"></p><ul class="shots" id="s-shots"></ul></div>
+  <div class="ui-row ui-row--wrap"><button class="ui-btn" id="edit">Change the job</button><button class="ui-btn ui-btn--danger-quiet" id="cancel">Cancel the job</button></div>
+</main>
+<script>
+  {
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
+    // Shows or clears the message under one field, without touching what was typed
+    const fault = (input, text) => {
+      const box = input.closest('.ui-field') || input.parentElement
+      let p = box.querySelector(':scope > .ui-error')
+      if (!text) { p?.remove(); input.removeAttribute('aria-invalid'); if (input.dataset.desc !== undefined) input.setAttribute('aria-describedby', input.dataset.desc); return false }
+      if (!p) { p = document.createElement('p'); p.className = 'ui-error'; p.id = input.id + '-err'; box.append(p) }
+      p.innerHTML = ui.icon('alert', 'sm') + '<span>' + ui.escape(text) + '</span>'
+      if (input.dataset.desc === undefined) input.dataset.desc = input.getAttribute('aria-describedby') || ''
+      input.setAttribute('aria-describedby', (input.dataset.desc + ' ' + p.id).trim())
+      input.setAttribute('aria-invalid', 'true'); return true
+    }
+    // Opens another view of the same page and moves the focus to its heading
+    const go = (state, head) => { ui.setState(state); scrollTo(0, 0); const h = $(head); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); ui.settle(h.closest('[data-ui-when]') || h) } }
+    // Runs once the kit has set up the pickers
+    const ready = fn => document.addEventListener('ui:state', () => queueMicrotask(fn), { once: true })
+
+  const el = id => document.getElementById(id), val = id => el(id).value.trim()
+  // Two drawn stand-ins for photos of the tap; photos you add yourself are shown as they are
+  const tap = near => `<svg class="pic" viewBox="0 0 160 120" role="img" aria-label="${near ? 'Water at the base of the tap' : 'The sink with the leaking tap'}" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" style="fill:color-mix(in oklab,var(--info) 9%,var(--surface-2))"/><g style="stroke:color-mix(in oklab,var(--text) 14%,var(--surface));stroke-width:1.5">${[24, 48].map(y => `<path d="M0 ${y}H160"/>`).join('')}${[20, 60, 100, 140].map(x => `<path d="M${x} 0V72"/>`).join('')}</g><g transform="${near ? 'translate(-52 -56) scale(1.75)' : ''}"><path d="M14 74H146V84Q146 116 116 116H44Q14 116 14 84Z" style="fill:var(--surface)"/><ellipse cx="80" cy="88" rx="46" ry="8" style="fill:color-mix(in oklab,var(--text) 14%,var(--surface))"/><path d="M74 78V46Q74 32 88 32H98Q108 32 108 44V52H99V46Q99 42 95 42H90Q85 42 85 48V78Z" style="fill:color-mix(in oklab,var(--text) 48%,var(--surface))"/><path d="M66 28H92" style="stroke:color-mix(in oklab,var(--text) 60%,var(--surface));stroke-width:6;stroke-linecap:round"/><ellipse cx="80" cy="79" rx="${near ? 22 : 15}" ry="4" style="fill:color-mix(in oklab,var(--info) 55%,var(--surface))"/><path d="M98 80q-4 7 0 9q4-2 0-9" style="fill:color-mix(in oklab,var(--info) 70%,var(--surface))"/></g></svg>`
+  let shots = [{ n: 'The sink', html: tap(false) }, { n: 'Close up of the base', html: tap(true) }], mode = 'day'
+  const MAX = 8
+  const drawShots = () => {
+    $('#shots').innerHTML = shots.map((s, i) => `<li class="shot">${s.html}<button class="ui-btn ui-btn--sm ui-btn--icon" type="button" data-x="${i}" aria-label="Remove photo: ${ui.escape(s.n)}">${ui.icon('x', 'sm')}</button></li>`).join('') + (shots.length < MAX ? `<li class="more"><label class="ui-drop">${ui.icon('image')}<b>Add photos</b><input type="file" accept="image/*" multiple aria-label="Add photos"></label></li>` : '')
+  }
+  $('#shots').addEventListener('ui:files', e => {
+    const all = [...e.detail.files], pics = all.filter(f => f.type.startsWith('image/')), room = pics.slice(0, MAX - shots.length)
+    room.forEach(f => shots.push({ n: f.name, html: `<img src="${URL.createObjectURL(f)}" alt="${ui.escape(f.name)}">` })); drawShots()
+    $('#ph-h').textContent = all.length > pics.length ? 'Only photos can be added here.' : pics.length > room.length ? `${MAX} photos at most. The first ${room.length} were added.` : room.length ? `${room.length} added` : ''; $('#shots input')?.focus()
+  })
+  $('#shots').onclick = e => { const b = e.target.closest('[data-x]'); if (!b) return; const i = +b.dataset.x, [s] = shots.splice(i, 1); drawShots(); ($$('#shots [data-x]')[Math.max(0, i - 1)] || $('#shots input')).focus(); ui.toast('Photo removed', { action: 'Undo', onAction() { shots.splice(i, 0, s); drawShots() } }) }
+  const setWhen = v => { mode = v; $$('#when button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === v)); $('#dayrow').hidden = v !== 'day'; who() }
+  const who = () => { $('#who').textContent = `Goes to 6 plumbers near ${val('site')}. They see your street only after you choose one.` }
+  $('#when').addEventListener('ui:change', e => setWhen(e.detail.value)); el('site').onchange = who
+  const whenText = () => { if (mode === 'soon') return 'As soon as possible'; if (mode === 'any') return 'Any time'; const v = $('#daybox').uiValue || '2026-12-30'; return `${ui.date.text(ui.date.fromIso(v))}, ${val('time').toLowerCase()}` }
+  const check = () => { const a = fault(el('what'), val('what').length > 3 ? '' : 'Say what needs doing, such as Fix a leaking tap'), b = mode === 'day' && ($('#daybox').uiValue ? el('day').getAttribute('aria-invalid') : fault(el('day'), 'Choose a day, or press Any time')); return a ? el('what') : b ? el('day') : null }
+  const sent = () => { $('#s-what').textContent = val('what'); $('#s-when').textContent = `${val('site')} clinic · ${whenText()}${val('budget') ? ' · up to $' + val('budget') : ''}`; $('#s-more').textContent = val('more'); $('#s-more').hidden = !val('more'); $('#s-shots').innerHTML = shots.map(s => `<li class="shot">${s.html}</li>`).join('') }
+  $('#form').addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') && e.target.id === 'what') fault(e.target) }); $('#daybox').addEventListener('ui:change', () => { if ($('#daybox').uiValue) fault(el('day')) })
+  $('#form').addEventListener('submit', e => { e.preventDefault(); const f = check(); if (f) return f.focus(); const b = $('#send'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); sent(); go('sent', '#sh') }, 600) })
+  $('#edit').onclick = () => go('default', '#h')
+  $('#cancel').onclick = () => { go('default', '#h'); ui.toast('Cancelled. The plumbers were told.', { action: 'Send again', onAction() { sent(); go('sent', '#sh') } }) }
+  if (ui.state === 'empty' || ui.state === 'errors') { ['what', 'more', 'in'].forEach(i => { el(i).value = '' }); shots = [] }
+  drawShots(); who(); if (ui.state === 'sent') ready(sent)
+  if (ui.state === 'errors') ready(() => { $('#daybox').uiSet(''); check() }); if (ui.state === 'empty') setWhen('soon')
+  }
+</script>
+</body>
+</html>

@@ -226,9 +226,9 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Show and hide toggle `visibility-toggle` | element | 40 | built | `single-job-buttons` | 1 of 3 | Keeps a thing but takes it out of view |
 | Picture with hotspots `image-hotspots` | component | 39 | built | `product-zoom` | 3 of 9 | Points on a picture that open details |
 | Ranking question `ranking-question` | component | 39 | reviewed | `choice-lists` | 1 of 4 | Put things in order of liking |
-| Pick from my contacts `contact-picker` | component | 38 | mapped |  | 0 of 2 | Choose people from the phone's address book without sharing it all |
+| Pick from my contacts `contact-picker` | component | 38 | built | `people-and-gif-pickers` | 3 of 3 | Choose people from the phone's address book without sharing it all |
 | Cycle button `cycle-button` | element | 38 | reviewed | `segmented-controls` | 1 of 1 | One button that moves to the next value with each press |
-| GIF and sticker picker `gif-picker` | component | 38 | mapped |  | 0 of 5 | Find a moving picture or sticker to send |
+| GIF and sticker picker `gif-picker` | component | 38 | built | `people-and-gif-pickers` | 4 of 5 | Find a moving picture or sticker to send |
 | Grade or score label `grade-label` | element | 38 | built | `text-marks` | 1 of 3 | A letter or number that sums up quality or risk |
 | Picture magnifier `image-magnifier` | component | 38 | built | `product-zoom` | 1 of 4 | Enlarges the part under the pointer |
 | Inline code `inline-code` | element | 38 | built | `text-marks` | 1 of 2 | A bit of code or a file name in a sentence |
@@ -243,7 +243,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Mixed value field `mixed-value-field` | component | 36 | built | `side-panels` | 1 of 2 | Shows that the chosen things differ, and changes them all |
 | Region and city picker `region-picker` | component | 36 | reviewed | `selects` | 1 of 7 | Pick region, city and district, each from the one before |
 | Fill in the blanks `sentence-field` | component | 36 | reviewed | `table-filters` `rule-builders` | 3 of 4 | Answer inside a sentence |
-| Text from a photo `text-from-camera` | component | 36 | mapped |  | 0 of 3 | Read printed text into a field with the camera |
+| Text from a photo `text-from-camera` | component | 36 | built | `camera-capture` | 4 of 4 | Read printed text into a field with the camera |
 | Bank picker `bank-picker` | component | 34 | built | `connect-and-verify` | 1 of 2 | Find your bank before you connect or pay |
 | Country flag `flag` | element | 34 | mapped |  | 0 of 2 | A small flag for a country, never for a language |
 | Lock toggle `lock-toggle` | element | 34 | mapped |  | 0 of 2 | Stops a thing from being moved or changed |

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antenatal record timeline</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.warnline { display: flex; gap: 6px; margin: 4px 0 0; color: var(--bad); font-weight: var(--fw-medium); } .warnline .ui-icon { flex: none; margin-top: 1px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 900px; } .facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: var(--sp-3) var(--sp-10); margin: 0; } .facts dt { color: var(--text-muted); font-size: var(--fs-13); } .facts dd { margin: 0; font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; }
+.tl { list-style: none; margin: 0; padding: 0; } .tl > li { display: grid; grid-template-columns: 74px 20px minmax(0, 1fr); gap: 0 var(--sp-4); } .tl .wk { text-align: right; padding-top: 14px; } .tl .wk b { display: block; font-size: var(--fs-16); line-height: 22px; white-space: nowrap; } .tl .wk small { color: var(--text-muted); font-size: var(--fs-12); white-space: nowrap; }
+.rail { position: relative; } .rail::before { content: ''; position: absolute; left: 9px; top: 0; bottom: 0; width: 2px; background: var(--line-press); } .rail::after { content: ''; position: absolute; left: 4px; top: 18px; width: 12px; height: 12px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 4px var(--surface); } .next .rail::before { background: repeating-linear-gradient(var(--line-press) 0 4px, transparent 4px 8px); } .next .rail::after { background: var(--surface); border: 2px solid var(--line-field); width: 8px; height: 8px; }
+.tl > li:first-child .rail::before { top: 20px; } .tl > li:last-child .rail::before { bottom: calc(100% - 20px); }
+.visit { padding: 14px 0 var(--sp-3); display: grid; gap: var(--sp-2); min-width: 0; } .visit h2 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .who { font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); margin-left: var(--sp-2); }
+.m { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); margin: 0; } .m dt { font-size: var(--fs-12); color: var(--text-muted); } .m dd { margin: 0; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; } .m .hi dd { color: var(--bad); font-weight: var(--fw-strong); }
+.today { display: grid; grid-template-columns: 74px 20px minmax(0, 1fr); gap: var(--sp-4); align-items: center; color: var(--accent); font-weight: var(--fw-strong); } .tl > li.today .rail::after { display: none; } .today .bar { height: 2px; background: var(--accent); grid-column: 2 / -1; } .today .rail { display: none; } .today .wk { padding: 8px 0; }
+.f3 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+@media (max-width: 640px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3) var(--sp-4); } .tl > li, .today { grid-template-columns: 54px 20px minmax(0, 1fr); gap: 0 var(--sp-3); } .tl .wk b { font-size: var(--fs-14); } }
+#flag:empty { display: none; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1">Priya Raghunathan</h1><p class="p ui-muted">Pregnancy record, first baby</p></div><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>Add visit</button></header>
+  <dl class="facts"><div><dt>Today</dt><dd>20 weeks 3 days</dd></div><div><dt>Due</dt><dd>14 May 2027</dd></div><div><dt>Blood group</dt><dd>O negative</dd></div><div><dt>Allergy</dt><dd style="color:var(--bad)">Penicillin</dd></div></dl>
+  <div id="flag" role="alert"></div>
+  <ol class="tl" id="tl"></ol>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ed" data-ui-strict aria-labelledby="ed-t"><button class="ui-sheet__grip" type="button"></button><form id="f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ed-t">Visit today, 20 weeks 3 days</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="f3"><div class="ui-field"><label class="ui-label" for="bp">Blood pressure</label><input class="ui-input" id="bp" placeholder="118/72" autocomplete="off" autofocus aria-describedby="bp-h"></div><div class="ui-field"><label class="ui-label" for="bump">Bump</label><div class="ui-control"><input class="ui-input ui-input--num" id="bump" inputmode="decimal"><span class="ui-control__affix">cm</span></div></div></div><p class="ui-help" id="bp-h" role="status"></p>
+    <div class="f3"><div class="ui-field"><label class="ui-label" for="hr">Baby’s heart</label><div class="ui-control"><input class="ui-input ui-input--num" id="hr" inputmode="numeric"><span class="ui-control__affix">a minute</span></div></div><div class="ui-field"><label class="ui-label" for="ur">Urine</label><span class="ui-select"><select id="ur"><option>Clear</option><option>Protein +</option><option>Protein ++</option><option>Not tested</option></select></span></div></div>
+    <div class="ui-field"><label class="ui-label" for="nt">Note <span class="ui-label__hint">Priya reads this too</span></label><textarea class="ui-textarea" id="nt" rows="2"></textarea></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save visit</button></div></form></dialog>
+<script>
+/* ---- the same people and data in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state;
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const day = (d) => `${d.getDate()} ${MON(d)}`, full = (d) => `${day(d)} ${d.getFullYear()}`, wday = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${day(d)}`;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const between = (a, b) => Math.round((b - a) / 864e5);
+/* Priya's due date is 14 May 2027, so today she is 20 weeks and 3 days pregnant. */
+const WHO = { name: 'Priya Raghunathan', first: 'Priya', born: '3 Mar 1992', age: 34, allergy: 'Penicillin' }, DOCTOR = 'Dr Malik Osei', MIDWIFE = 'Hannah Lindqvist', CLINIC = 'Harbour Family Practice';
+const LMP = D.fromIso('2026-08-07'), DUE = D.addDays(LMP, 280), TODAY = D.today();
+/* Draw again without losing the keyboard's place: pressable things carry data-k. */
+function paint(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) el.querySelector(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true });
+}
+/* ---- this option ---- */
+const wkOf = (iso) => { const n = between(LMP, D.fromIso(iso)); return [Math.floor(n / 7), n % 7]; };
+let done = [
+  { d: '2026-10-05', t: 'First visit', by: MIDWIFE, bp: '112/70', ur: 'Clear', note: 'Folic acid since September. Bloods taken.', bmi: 'Iron 118' },
+  { d: '2026-11-04', t: '12-week scan', by: 'Northside Hospital', scan: true, m: [['Head to bottom', '62 mm'], ['Heart', '158 a minute']], note: 'One baby. The due date stays 14 May.' },
+  { d: '2026-12-02', t: 'Midwife visit', by: MIDWIFE, bp: '114/72', ur: 'Clear', hr: '150', note: 'Iron is low at 98. Priya chooses between tablets and an infusion.' }];
+const next = [{ d: '2026-12-30', t: '20-week scan', at: '10:20 am, Northside Hospital' }, { d: '2027-01-29', t: 'Midwife visit', at: '2:00 pm, bump and blood pressure' }, { d: '2027-02-19', t: 'Week 28: anti-D injection and bloods', at: 'Because her blood group is O negative' }, { d: '2027-04-16', t: 'Week 36: birth plan', at: 'Not booked yet', book: true }];
+if (S === 'first-visit-only') done = done.slice(0, 1);
+const high = (bp) => { const m = /^(\d{2,3})\s*\/\s*(\d{2,3})$/.exec(bp || ''); return m && (+m[1] >= 140 || +m[2] >= 90); };
+if (S === 'high-blood-pressure') done.push({ d: '2026-12-28', t: 'Midwife visit', by: MIDWIFE, bp: '146/94', ur: 'Protein +', hr: '148', bump: '20', note: 'Headache since yesterday.' });
+function draw() {
+  const row = (x, isNext) => { const [w, d] = wkOf(x.d), dt = D.fromIso(x.d); const m = x.m || [x.bp && ['Blood pressure', x.bp, high(x.bp)], x.bump && ['Bump', `${x.bump} cm`], x.hr && ['Baby’s heart', `${x.hr} a minute`], x.ur && ['Urine', x.ur, x.ur.includes('+')]].filter(Boolean);
+    return `<li class="${isNext ? 'next' : ''}"><div class="wk"><b>${w}w ${d}d</b><small>${day(dt)}</small></div><div class="rail"></div><div class="visit"><h2>${x.t}${isNext ? '' : `<span class="who">${x.by}</span>`}</h2>${isNext ? `<p class="p ui-muted">${x.at}</p>${x.book ? '<div><button class="ui-btn ui-btn--sm" data-book data-k="book">Book it</button></div>' : ''}` : `${m.length ? `<dl class="m">${m.map(([a, b, h]) => `<div class="${h ? 'hi' : ''}"><dt>${a}</dt><dd>${esc(b)}${h ? ', high' : ''}</dd></div>`).join('')}</dl>` : ''}${x.note ? `<p class="p">${esc(x.note)}</p>` : ''}${x.scan ? '<div><button class="ui-btn ui-btn--sm" data-scan data-k="scan">Open the report</button></div>' : ''}`}</div></li>`; };
+  const last = done.findLast((x) => x.bp), hi = last && high(last.bp);
+  $('flag').innerHTML = hi ? `<div class="ui-alert ui-alert--bad">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Blood pressure ${esc(last.bp)}${last.ur?.includes('+') ? ' with protein in the urine' : ''}</p><p>Measure again after 15 minutes. If it stays, send her to the maternity unit today.</p></div><a class="ui-btn ui-btn--sm" href="tel:0255501234">Call the unit</a></div>` : '';
+  paint($('tl'), done.map((x) => row(x)).join('') + `<li class="today" aria-label="Today"><div class="wk"><b>Today</b></div><div class="bar"></div></li>` + next.map((x) => row(x, true)).join(''));
+}
+$('add').onclick = () => { $('f').reset(); $('bp').removeAttribute('aria-invalid'); $('bp-h').textContent = ''; ui.open('ed'); };
+$('bp').onblur = () => { const v = $('bp').value.trim(), ok = !v || /^\d{2,3}\s*\/\s*\d{2,3}$/.test(v); $('bp').toggleAttribute('aria-invalid', false); if (!ok) $('bp').setAttribute('aria-invalid', 'true'); $('bp-h').textContent = !ok ? 'Write it as two numbers, such as 118/72' : high(v) ? 'High: from 140 over 90. Measure again.' : ''; };
+$('f').onsubmit = (e) => { e.preventDefault(); $('bp').onblur(); const bp = $('bp').value.trim(); if (!bp) $('bp-h').textContent = 'Blood pressure is needed at every visit'; if (!bp || $('bp').getAttribute('aria-invalid')) return $('bp').focus(); const x = { d: '2026-12-28', t: 'Midwife visit', by: MIDWIFE, bp: bp.replace(/\s/g, ''), bump: $('bump').value.trim(), hr: $('hr').value.trim(), ur: $('ur').value, note: $('nt').value.trim() }; done.push(x); ui.close('ed'); draw(); ui.toast('Visit saved', { action: 'Undo', onAction() { done = done.filter((y) => y !== x); draw(); } }); };
+$('tl').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if ('book' in b.dataset) { Object.assign(next[3], { at: 'Fri 16 Apr, 9:40 am', book: false }); draw(); ui.toast('Booked for 16 April, 9:40 am', { action: 'Undo', onAction() { Object.assign(next[3], { at: 'Not booked yet', book: true }); draw(); } }); } else ui.toast('Scan report: one baby, 62 mm, heart 158 a minute, nothing unusual'); };
+draw(); if (S === 'adding-a-visit') addEventListener('load', () => $('add').click());
+</script>
+</body>
+</html>

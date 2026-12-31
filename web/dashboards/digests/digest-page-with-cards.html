@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly digest as a page with cards</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.w { max-width: 1040px; margin: 0 auto; padding: 32px 24px 48px; display: grid; gap: 28px; } .w > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; } .per { display: flex; align-items: center; gap: 4px; } .per h1 { margin: 0; min-width: 0; font-size: 20px; }
+.lead { margin: 0; font-size: 24px; line-height: 1.35; font-weight: 600; max-width: 30em; letter-spacing: -0.01em; text-wrap: balance; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: 20px; display: grid; gap: 16px; align-content: start; min-width: 0; } .card h2 { margin: 0; font-size: 16px; line-height: 1.4; } .card .hd { display: flex; gap: 8px; justify-content: space-between; align-items: start; } .card .hd .ui-btn { margin: -6px -8px 0 0; } .card p { margin: 0; }
+.vs { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; margin: 0; font-size: 13px; } .vs dt { color: var(--text-muted); } .vs dd { margin: 0; } .vs .bar { height: 14px; border-radius: 3px; background: color-mix(in oklab, var(--text) 20%, var(--surface)); } .vs .now { background: var(--accent); } .vs .n { text-align: right; } .vs .is-now { color: var(--text); font-weight: 600; }
+.more { justify-self: start; }
+@media (max-width: 720px) { .w { padding: 16px 16px 32px; gap: 20px; } .cards { grid-template-columns: minmax(0, 1fr); } .lead { font-size: 20px; } .card { padding: 16px; } .per { order: 2; width: 100%; justify-content: space-between; } }
+</style>
+</head>
+<body>
+<main class="w">
+  <div class="top"><div class="per"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Before"><i data-ui-icon="chevron-left"></i></button><h1 id="t" aria-live="polite"></h1><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="After"><i data-ui-icon="chevron-right"></i></button></div>
+    <span class="ui-segment" role="group" aria-label="Period" id="seg"><button aria-pressed="true" data-value="w">Week</button><button aria-pressed="false" data-value="m">Month</button></span></div>
+  <p class="lead" id="lead"></p>
+  <div class="cards" id="cards"></div>
+  <p class="ui-muted" id="foot" style="margin:0"></p>
+</main>
+<div class="ui-menu" id="cm" popover><button class="ui-menu__item" data-do="hide"><i data-ui-icon="eye-off"></i><span>Do not tell me about this</span></button><button class="ui-menu__item" data-do="copy"><i data-ui-icon="copy"></i><span>Copy as text</span></button></div>
+<script>
+const $ = id => document.getElementById(id), m = n => '$' + n.toLocaleString('en-AU')
+// kind, headline, why, before, now, format
+const D = { w: [
+  { t: '14 to 20 December', by: 'week before', s: 'The busiest week of the year: 171 orders, and 6 of 10 were gifts.', c: [['sales', 'Sales rose by a quarter', 'Gift boxes sold twice as often as in any other week.', 17550, 21940, m], ['new', 'More new customers than ever', '26 came from the gift guide in the newsletter.', 41, 74], ['post', 'Orders left a day later', 'On Thursday the courier did not come.', '1.2', '2.3', ' days']] },
+  { t: '21 to 27 December', by: 'week before', s: 'Sales fell after Christmas, as every year. Returns need a look.', c: [['back', 'Returns more than doubled', '9 of 14 are the linen throw. People say it is darker than in the photo.', 6, 14], ['stock', 'The blue stoneware bowl is sold out', 'Gone since Wednesday. 31 people asked to hear when it is back.', 0, 31, ' waiting'], ['sales', 'Sales down 16%, up 15% on last Christmas', 'Sunday was the best day, with 31 orders.', 21940, 18460, m], ['new', '58 orders came from new customers', 'That is 4 in 10 orders, about the same share as the week before.', 74, 58]] }],
+ m: [
+  { t: 'October', by: 'month before', s: 'A good October, helped by the new autumn colours.', c: [['sales', 'Sales up 18%', 'The rust and ochre throws made a third of it.', 52000, 61300, m], ['back', 'More returns, mostly boards', 'The oak board broke on the way 11 times.', 18, 29]] },
+  { t: 'November', by: 'month before', s: 'The best month so far, and fewer things came back.', c: [['sales', 'Sales up 18%', '27 November alone brought $9,120, the best day ever.', 61300, 72450, m], ['back', 'Fewer returns', 'The oak board arrives whole since the new box.', 29, 24], ['mail', 'The newsletter reached more people', '212 signed up at the checkout.', 1840, 2052]] }] }
+let k = ui.state === 'month' ? 'm' : 'w', i = 1, hidden = new Set(ui.state === 'quiet' ? ['back', 'stock', 'sales', 'new'] : []), cur
+const kinds = { sales: 'sales', back: 'returns', stock: 'stock', new: 'new customers', post: 'delivery', mail: 'the newsletter' }
+function draw() { const d = D[k][i]; $('t').textContent = d.t; $('lead').textContent = d.s; $('prev').setAttribute('aria-disabled', i === 0); $('next').setAttribute('aria-disabled', i === D[k].length - 1)
+  const c = d.c.filter(x => !hidden.has(x[0]))
+  $('cards').innerHTML = c.map(([id, h, why, a, b, f]) => { const mx = Math.max(+a, +b), fm = v => typeof f === 'function' ? f(v) : v.toLocaleString('en-AU') + (f || ''); return `<article class="card" data-k="${id}"><div class="hd"><h2>${h}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="cm" data-ui-align="end" aria-label="More about: ${h}"><i data-ui-icon="more"></i></button></div>
+    <dl class="vs"><dt>${d.t.split(' to ')[0] === d.t ? 'Month' : 'Week'} before</dt><dd><div class="bar" style="width:${Math.max(1, a / mx * 100)}%"></div></dd><dd class="n ui-num">${fm(a)}</dd><dt class="is-now">${d.t.includes(' to ') ? 'This week' : 'This month'}</dt><dd><div class="bar now" style="width:${Math.max(1, b / mx * 100)}%"></div></dd><dd class="n ui-num is-now">${fm(b)}</dd></dl><p>${why}</p></article>` }).join('') || `<div class="ui-empty" style="grid-column:1/-1"><h3>Nothing changed much</h3><p>Everything you follow stayed close to the ${d.by}.</p></div>`
+  const h = [...hidden].filter(x => d.c.some(c => c[0] === x)); $('foot').innerHTML = `Only what changed more than usual is here.${h.length ? ` You hid ${h.map(x => kinds[x]).join(', ')}. <button class="ui-link" id="back">Show again</button>` : ''}` }
+$('prev').onclick = () => { if (i) { i--; draw() } }; $('next').onclick = () => { if (i < D[k].length - 1) { i++; draw() } }
+$('seg').addEventListener('ui:change', e => { k = e.detail.value; i = D[k].length - 1; draw() })
+$('foot').onclick = e => { if (e.target.id === 'back') { hidden.clear(); draw() } }
+$('cards').addEventListener('click', e => { const b = e.target.closest('[data-ui-menu]'); if (b) cur = b.closest('.card').dataset.k }, true)
+$('cm').onclick = e => { const b = e.target.closest('[data-do]'); if (!b) return; const card = document.querySelector(`.card[data-k="${cur}"]`)
+  if (b.dataset.do === 'copy') { navigator.clipboard?.writeText(`${card.querySelector('h2').textContent}. ${card.querySelector('p').textContent}`).catch(() => {}); return ui.toast('Copied') }
+  const kd = cur; hidden.add(kd); draw(); (document.querySelector('.card .ui-btn') || $('prev')).focus(); ui.toast(`You no longer hear about ${kinds[kd]}`, { action: 'Undo', onAction() { hidden.delete(kd); draw() } }) }
+if (k === 'm') document.querySelectorAll('#seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === 'm'))
+if (ui.state === 'week-before') i = 0
+draw()
+</script>
+</body>
+</html>

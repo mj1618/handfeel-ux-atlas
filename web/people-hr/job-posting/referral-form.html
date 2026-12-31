@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referral form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1:focus, h2:focus { outline: none; }
+  .ui-textarea { field-sizing: content; }
+  .page { max-width: 720px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); }
+  .pt { display: flex; align-items: center; gap: var(--sp-4); padding-bottom: var(--sp-5); border-bottom: 1px solid var(--line); margin-bottom: var(--sp-6); }
+  .pt h1 { font-size: var(--fs-24); line-height: 1.2; margin: 0; } .pt p { margin: 2px 0 0; }
+  .q { border: 0; padding: 0; margin: 0 0 var(--sp-6); min-width: 0; } .q > legend { font-size: var(--fs-14); font-weight: var(--fw-medium); padding: 0; margin-bottom: var(--sp-2); }
+  .urg .ui-choice__text { flex: 1; } .urg time { margin-left: auto; }
+  .urg .ui-choice { width: 100%; }
+  .call { margin-top: var(--sp-3); }
+  .paper { width: 100%; } .paper .ui-badge { margin-left: auto; }
+  .out { max-width: 600px; margin: 0 auto; padding: var(--sp-12) var(--sp-6); } .out h1 { font-size: var(--fs-24); margin: 0 0 var(--sp-2); } .out .ui-timeline { margin: var(--sp-6) 0; }
+  @media (max-width: 639px) { .page { padding: var(--sp-4); } .out { padding: var(--sp-6) var(--sp-4); } #send { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="page" data-ui-when="default urgent missing">
+  <header class="pt"><span class="ui-avatar ui-avatar--xl ui-avatar--3">AM</span><div><h1 id="h">Refer Ailsa McKinnon</h1><p class="ui-muted">Born 14 March 1968 · 0491 570 156</p></div></header>
+  <form id="form" novalidate>
+    <div class="ui-fields q">
+      <div class="ui-field"><label class="ui-label" for="svc">Refer to</label><span class="ui-select"><select id="svc"><option value="knee">Knee clinic, Redcliff Hospital</option><option value="physio">Physiotherapy, Harbour Road</option><option value="skin">Skin specialist, Dr Tomasz Wilk</option></select></span><p class="ui-help" id="svc-h"></p></div>
+      <div class="ui-field"><label class="ui-label" for="why">Reason</label><textarea class="ui-textarea" id="why" rows="3">Right knee pain for 5 months, worse on stairs. Swelling since November. Pain tablets and 6 weeks of exercises did not help.</textarea></div>
+      <div class="ui-field"><label class="ui-label" for="ask">What do you want from them?</label><span class="ui-select"><select id="ask"><option>Find out what it is, and suggest treatment</option><option>Take over the treatment</option><option>Advice for me only</option></select></span></div>
+    </div>
+    <fieldset class="q"><legend>How soon</legend><div class="ui-choices ui-choices--list urg" id="urg">
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="u" value="routine" checked><span>Routine</span><time class="ui-small ui-muted">within 6 weeks</time></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="u" value="soon"><span>Soon</span><time class="ui-small ui-muted">within 2 weeks</time></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="u" value="urgent"><span>Urgent</span><time class="ui-small ui-muted">within 2 days</time></label></div>
+      <div class="call" id="call" hidden><div class="ui-field"><label class="ui-label" for="cannot">Why it cannot wait</label><input class="ui-input" id="cannot" autocomplete="off" aria-describedby="cannot-h"><p class="ui-help" id="cannot-h"></p></div></div></fieldset>
+    <fieldset class="q"><legend>Send with it</legend><div class="ui-choices ui-choices--list" id="papers"></div><p class="ui-error" id="need" hidden></p></fieldset>
+    <div class="q ui-field"><label class="ui-choice"><input class="ui-check" type="checkbox" id="agree"><span>Ailsa agrees that these go to them</span></label></div>
+    <button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send referral</button>
+  </form>
+</main>
+<main class="out" data-ui-when="sent" hidden>
+  <h1 id="sh">Referral sent</h1><p id="st"></p>
+  <ol class="ui-timeline" id="tl"></ol>
+  <div class="ui-row ui-row--wrap"><button class="ui-btn" id="letter"><i data-ui-icon="printer"></i>Print letter</button><button class="ui-btn ui-btn--danger-quiet" id="back">Withdraw</button></div>
+</main>
+<script>
+  {
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
+    // Shows or clears the message under one field, without touching what was typed
+    const fault = (input, text) => {
+      const box = input.closest('.ui-field') || input.parentElement
+      let p = box.querySelector(':scope > .ui-error')
+      if (!text) { p?.remove(); input.removeAttribute('aria-invalid'); if (input.dataset.desc !== undefined) input.setAttribute('aria-describedby', input.dataset.desc); return false }
+      if (!p) { p = document.createElement('p'); p.className = 'ui-error'; p.id = input.id + '-err'; box.append(p) }
+      p.innerHTML = ui.icon('alert', 'sm') + '<span>' + ui.escape(text) + '</span>'
+      if (input.dataset.desc === undefined) input.dataset.desc = input.getAttribute('aria-describedby') || ''
+      input.setAttribute('aria-describedby', (input.dataset.desc + ' ' + p.id).trim())
+      input.setAttribute('aria-invalid', 'true'); return true
+    }
+    // Opens another view of the same page and moves the focus to its heading
+    const go = (state, head) => { ui.setState(state); scrollTo(0, 0); const h = $(head); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); ui.settle(h.closest('[data-ui-when]') || h) } }
+    // Runs once the kit has set up the pickers
+    const ready = fn => document.addEventListener('ui:state', () => queueMicrotask(fn), { once: true })
+
+  const el = id => document.getElementById(id), val = id => el(id).value.trim()
+  const SVC = { knee: { n: 'Knee clinic', next: 'Next free visit: 19 January', need: 'xray', needText: 'The knee clinic needs a knee X-ray', phone: '03 5550 0142' }, physio: { n: 'Physiotherapy', next: 'Next free visit: 5 January', phone: '03 5550 0117' }, skin: { n: 'Dr Tomasz Wilk', next: 'Next free visit: 2 February', phone: '03 5550 0163' } }
+  const PAPERS = [['xray', 'X-ray, right knee', '9 Dec 2026', true], ['blood', 'Blood test', '2 Dec 2026', true], ['meds', 'Medicines and allergies', 'Up to date', true], ['notes', 'Notes of the last 3 visits', 'Aug to Dec 2026', false]]
+  $('#papers').innerHTML = PAPERS.map(([id, n, d, on]) => `<label class="ui-choice paper"><input class="ui-check" type="checkbox" value="${id}" ${on ? 'checked' : ''}><span class="ui-choice__text"><span>${n}</span><span class="ui-small ui-muted">${d}</span></span><span class="ui-badge" data-need="${id}" hidden>They need this</span></label>`).join('')
+  const svc = () => SVC[val('svc')], urg = () => $('#urg input:checked').value
+  const need = bad => { const miss = svc().need && !$(`#papers [value=${svc().need}]`).checked; $('#need').hidden = !(bad && miss); if (bad && miss) $('#need').innerHTML = ui.icon('alert', 'sm') + `<span>${svc().needText}. Without it they send the referral back.</span>`; return miss }
+  const draw = () => { $('#svc-h').textContent = svc().next; $$('[data-need]').forEach(b => { b.hidden = b.dataset.need !== svc().need }); $('#call').hidden = urg() !== 'urgent'; $('#cannot-h').textContent = `Also call them on ${svc().phone}. In danger now? Call 000.` }
+  el('svc').onchange = () => { draw(); need(!$('#need').hidden) }; $('#papers').onchange = () => need(!$('#need').hidden)
+  $('#urg').onchange = () => { draw(); if (urg() === 'urgent') ui.say('Say why it cannot wait, and call them.') }
+  $('#form').addEventListener('input', e => { if (e.target.getAttribute('aria-invalid')) fault(e.target) })
+  const check = () => {
+    const bad = []
+    if (fault(el('why'), val('why').length > 9 ? '' : 'Write what is wrong and what you tried')) bad.push(el('why'))
+    if (urg() === 'urgent' && fault(el('cannot'), val('cannot') ? '' : 'Write why it cannot wait')) bad.push(el('cannot'))
+    if (need(true)) bad.push($('#papers input')); if (fault(el('agree'), el('agree').checked ? '' : 'Ask Ailsa first')) bad.push(el('agree'))
+    return bad[0]
+  }
+  const sent = () => {
+    const u = { routine: 'within 6 weeks', soon: 'within 2 weeks', urgent: 'within 2 days' }[urg()], ans = urg() === 'urgent' ? 'today' : 'by Wed 30 Dec'
+    $('#st').textContent = `${svc().n} answers ${ans}. If not, this comes back to your tasks.`
+    $('#tl').innerHTML = `<li class="is-now"><b>Sent to ${svc().n}</b><time>Today, 2:41 pm</time></li><li class="is-next"><span>They accept</span><time>${ans}</time></li><li class="is-next"><span>Ailsa gets a visit</span><time>${u}</time></li><li class="is-next"><span>Their report comes to you</span></li>`
+  }
+  $('#form').addEventListener('submit', e => { e.preventDefault(); const f = check(); if (f) return f.focus(); const b = $('#send'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); sent(); go('sent', '#sh') }, 600) })
+  $('#back').onclick = () => { go('default', '#h'); ui.toast('Referral withdrawn. The form is kept.', { action: 'Send again', onAction() { sent(); go('sent', '#sh') } }) }
+  $('#letter').onclick = () => ui.toast('The letter opens for printing')
+  if (ui.state === 'urgent') { $('#urg [value=urgent]').checked = true }
+  if (ui.state === 'missing') { $('#papers [value=xray]').checked = false }
+  draw(); if (ui.state === 'missing') check(); if (ui.state === 'sent') sent()
+  }
+</script>
+</body>
+</html>

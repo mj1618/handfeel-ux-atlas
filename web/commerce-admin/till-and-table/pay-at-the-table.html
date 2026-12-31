@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay and split the bill at the table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 220px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.okhead { display: flex; gap: 10px; } .okhead .ui-icon { color: var(--good); flex: none; margin-top: 6px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 880px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-10); align-items: start; }
+.bill { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .bill li { border-bottom: 1px solid var(--line); } .bill .r { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 48px; padding: 6px 0; } .bill label.r { grid-template-columns: auto minmax(0, 1fr) auto; cursor: pointer; } .bill label.r:hover { background: var(--wash-1); } .bill .gone { color: var(--text-muted); } .bill .gone .ui-num { text-decoration: line-through; }
+.big { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; margin: 0; }
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); } .how button, .tips button { min-height: 52px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: none; font: inherit; font-weight: var(--fw-medium); color: inherit; cursor: pointer; padding: 4px; } .how button:hover, .tips button:hover { background: var(--wash-1); } .how [aria-pressed=true], .tips [aria-pressed=true] { background: var(--wash-accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); } .tips small { display: block; color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-12); }
+.pay { display: grid; gap: var(--sp-5); } .ppl { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); } .ppl .ui-stepper { width: 150px; }
+.done { max-width: 480px; display: grid; gap: var(--sp-4); }
+.go { display: grid; gap: var(--sp-2); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .two > .pay { order: -1; } .go { position: fixed; inset: auto 0 0; z-index: 4; background: var(--surface); border-top: 1px solid var(--line-press); padding: var(--sp-3) var(--sp-4); } .go .quiet { display: none; } #v-bill { padding-bottom: 140px; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="v-bill">
+  <div class="two"><section class="ui-stack"><h2 class="ui-title">Table 12</h2><ul class="bill" id="bill"></ul><dl class="ui-totals" id="tot"></dl></section>
+  <section class="pay"><div><h1 class="p ui-muted" id="lab" style="font-weight:400;font-size:var(--fs-16)">To pay</h1><p class="big" id="big" role="status"></p><p class="quiet" id="sub"></p></div>
+    <div class="how" role="group" aria-label="How to pay" id="how"><button aria-pressed="true" data-v="all">All of it</button><button aria-pressed="false" data-v="equal">Split equally</button><button aria-pressed="false" data-v="mine">Only mine</button></div>
+    <div class="ppl" id="ppl" hidden><span id="pl">How many people?</span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="ppln" type="number" min="2" max="12" value="3" aria-labelledby="pl"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div>
+    <p class="p" id="pickh" hidden>Tick what you had in the bill.</p>
+    <div class="ui-stack ui-stack--sm"><span class="ui-label" id="tl">Tip</span><div class="tips" role="group" aria-labelledby="tl" id="tips"></div></div>
+    <div class="go" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go"></button><p class="quiet" style="text-align:center">Card or phone wallet. No account needed.</p></div></section></div>
+</main>
+<main class="wrap" id="v-done" hidden><div class="done"><h1 class="h1 okhead" tabindex="-1" id="dh"></h1><p class="p" id="dp"></p><form class="ui-field" id="rf"><label class="ui-label" for="em">Receipt by email <span class="ui-label__hint">Optional</span></label><div class="ui-row"><input class="ui-input" id="em" type="email" placeholder="you@mail.example" style="flex:1"><button class="ui-btn ui-btn--lg" id="rs">Send</button></div></form><div id="rest"></div></div></main>
+<main class="wrap" id="v-none" hidden><div class="done"><h1 class="h1">Nothing to pay at table 12</h1><p class="p">The bill is empty or already paid. If you have eaten here, ask a waiter: you may be at another table number.</p><div><button class="ui-btn ui-btn--primary" id="again">Look again</button></div></div></main>
+<script>
+/* ---- the same people and data in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state, money = ui.money;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`, sum = (a, f) => a.reduce((t, x) => t + f(x), 0), cents = (n) => Math.round(n * 100) / 100;
+/* Harrow Street: a homeware shop with a cafe. The till, the tables and the counter belong to the same place. */
+const SHOP = 'Harrow Street', TABLE = 12;
+/* Draw again without losing the keyboard's place: pressable things carry data-k. */
+function paint(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) (el.querySelector(`[data-k="${CSS.escape(k)}"]:not(:disabled)`) || el.querySelector(`[data-k="${CSS.escape(k)}"]`)?.parentElement.querySelector('button:not(:disabled)'))?.focus({ preventScroll: true });
+}
+/* ---- this option ---- */
+let items = [['Flat white', 5], ['Flat white', 5], ['Orange juice, pressed', 8], ['Eggs on sourdough', 18.5], ['Mushrooms on toast', 21], ['Buttermilk pancakes', 19], ['Toasted granola', 14.5]].map(([name, p], id) => ({ id, name, p })), how = 'all', tip = 0, mine = new Set(), log = [], shares = 0;
+if (S === 'partly-paid' || S === 'others-have-paid') { items[3].by = items[0].by = 'Sam'; log.push(['Sam', 23.5]); }
+if (S === 'only-mine') { how = 'mine'; mine = new Set([1, 4]); } if (S === 'split-equally') how = 'equal';
+const all = () => sum(items, (x) => x.p), left = () => cents(all() - sum(log, (l) => l[1])), ppl = () => Math.max(2, Math.min(12, parseInt($('ppln').value, 10) || 2));
+/* Equal parts in whole cents: whoever pays last takes the cents that are left over. */
+const part = () => how === 'all' ? left() : how === 'mine' ? cents(sum(items.filter((x) => mine.has(x.id)), (x) => x.p)) : shares ? shares === 1 ? left() : Math.floor(left() / shares * 100) / 100 : Math.floor(left() / ppl() * 100) / 100, tipOf = (t) => cents(part() * t / 100);
+function draw() {
+  const pick = how === 'mine', pt = part(), pay = cents(pt + tipOf(tip));
+  paint($('bill'), items.map((x) => `<li>${pick && !x.by ? `<label class="r"><input class="ui-check ui-check--lg" type="checkbox" data-k="i${x.id}" data-id="${x.id}" ${mine.has(x.id) ? 'checked' : ''}><span>${x.name}</span><span class="ui-num">${money(x.p)}</span></label>` : `<div class="r ${x.by ? 'gone' : ''}"><span>${x.name}${x.by ? `, paid by ${x.by}` : ''}</span><span class="ui-num">${money(x.p)}</span></div>`}</li>`).join(''));
+  $('tot').innerHTML = `<dt>Total, tax included</dt><dd>${money(all())}</dd>${log.map(([w, a]) => `<dt>${w} paid</dt><dd>${money(-a)}</dd>`).join('')}${log.length ? `<div class="ui-totals__sum"><dt>Still open</dt><dd>${money(left())}</dd></div>` : ''}`;
+  $('how').querySelectorAll('button').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.v === how); }); $('how').children[0].textContent = log.length ? 'All that is left' : 'All of it'; $('how').children[2].hidden = !!log.some((l) => l[2]); $('how').children[1].hidden = false;
+  $('ppl').hidden = how !== 'equal' || !!shares; $('pickh').hidden = !pick; $('lab').textContent = how === 'all' ? 'To pay' : 'Your part'; $('big').textContent = money(pay);
+  $('sub').textContent = how === 'equal' ? shares ? `${count(shares, 'part')} of ${money(left())} still open` : `${money(left())} between ${ppl()}. Each pays on their own phone.` : tip ? `${money(tipOf(tip))} of it is the tip` : log.length ? `${log[0][0]} has paid ${money(log[0][1])} already` : '';
+  paint($('tips'), [0, 5, 10, 15].map((t) => `<button type="button" aria-pressed="${t === tip}" data-t="${t}" data-k="t${t}">${t ? `${t}%<small>${money(tipOf(t))}</small>` : 'No tip'}</button>`).join(''));
+  $('go').disabled = !pt; $('go').textContent = pt ? `Pay ${money(pay)}` : 'Tick what you had';
+}
+$('how').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; how = b.dataset.v; shares = 0; draw(); if (how === 'mine' && matchMedia('(max-width: 860px)').matches) $('bill').scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+$('ppln').addEventListener('input', draw); $('ppln').addEventListener('change', draw); $('bill').onchange = (e) => { const id = +e.target.dataset.id; e.target.checked ? mine.add(id) : mine.delete(id); draw(); };
+$('tips').onclick = (e) => { const b = e.target.closest('button'); if (b) { tip = +b.dataset.t; draw(); } };
+const view = (id) => { for (const v of ['v-bill', 'v-done', 'v-none']) $(v).hidden = v !== id; scrollTo(0, 0); };
+let decline = S === 'card-declined';
+function pay() {
+  const p = part(), t = tipOf(tip); if (how === 'mine') { items.forEach((x) => { if (mine.has(x.id)) x.by = 'you'; }); mine.clear(); } const parts = how === 'equal' ? (shares || ppl()) - 1 : 0; log.push(['You', p, how === 'equal']); const rest = left();
+  $('dh').innerHTML = `${icon('check-circle')}<span>You paid ${money(cents(p + t))}</span>`; $('dp').textContent = rest > 0 ? `${money(rest)} is still open at table 12. Your part is done, so you can go.` : 'Table 12 is paid. The staff can see it, so you can go.';
+  $('rest').innerHTML = rest > 0 ? '<button class="ui-btn" id="more">Pay for somebody else too</button>' : ''; if (rest > 0) $('more').onclick = () => { shares = parts; how = parts ? 'equal' : 'all'; tip = 0; draw(); view('v-bill'); }; view('v-done'); $('dh').focus(); ui.settle($('v-done'));
+}
+$('go').onclick = () => { if ($('go').getAttribute('aria-busy')) return; $('go').setAttribute('aria-busy', 'true'); setTimeout(() => { $('go').removeAttribute('aria-busy'); if (decline) { refused(); return; } pay(); }, 800); };
+const refused = () => { decline = false; $('no')?.remove(); $('go').parentElement.insertAdjacentHTML('afterbegin', `<div class="ui-alert ui-alert--bad" id="no" role="alert">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Your bank said no. Nothing was taken</p><p>Try another card, or ask to pay at the counter.</p></div></div>`); };
+$('rf').onsubmit = (e) => { e.preventDefault(); if (!/^\S+@\S+\.\S+$/.test($('em').value)) return $('em').focus(); $('rs').className = 'ui-btn ui-btn--lg ui-btn--done'; $('rs').innerHTML = icon('check') + 'Sent'; }; $('again').onclick = () => { view('v-bill'); draw(); };
+draw(); if (S === 'paid') pay(); if (S === 'nothing-to-pay') view('v-none'); if (S === 'card-declined') refused();
+</script>
+</body>
+</html>

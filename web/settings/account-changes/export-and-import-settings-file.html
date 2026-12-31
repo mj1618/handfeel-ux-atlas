@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export and import settings with a file</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1:focus, h2:focus { outline: none; }
+  .ui-textarea { field-sizing: content; }
+  .page { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); }
+  .page h1 { font-size: 28px; line-height: 1.2; margin: 0 0 var(--sp-6); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-10); } .two h2 { font-size: var(--fs-20); margin: 0 0 var(--sp-1); } .two h2 + p { margin: 0 0 var(--sp-4); min-height: 40px; }
+  .two .ui-btn { margin-top: var(--sp-5); } .two .ui-btn--link { margin-top: var(--sp-2); }
+  .grp { margin-top: var(--sp-6); border-top: 1px solid var(--line); padding-top: var(--sp-4); } .grp > .ui-choice { font-weight: var(--fw-strong); }
+  .d { display: grid; grid-template-columns: 180px minmax(0, 220px) 16px minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-2) 0 var(--sp-2) 28px; align-items: start; overflow-wrap: anywhere; } .d s { color: var(--text-muted); } .grp.off .d b { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .d span { color: var(--text-muted); } .foot { margin-top: var(--sp-8); display: flex; gap: var(--sp-3); flex-wrap: wrap; }
+  .sub { margin: calc(var(--sp-6) * -1 + var(--sp-2)) 0 0; overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .page { padding: var(--sp-4); } .page h1 { font-size: 24px; } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .two h2 + p { min-height: 0; } .d { grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr); gap: 2px var(--sp-2); } .d span { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="page" data-ui-when="default wrong-file same-already">
+  <h1 id="h">Move your settings</h1>
+  <div class="two">
+    <section><h2>Export</h2><p class="ui-muted">A file to keep, or to use in another account.</p>
+      <div class="ui-choices ui-choices--list" id="parts"></div><p class="ui-help">Passwords and keys are never in the file.</p>
+      <button class="ui-btn ui-btn--primary" id="save"><i data-ui-icon="download"></i>Export settings</button></section>
+    <section><h2>Import</h2><p class="ui-muted">You see every change before it is made.</p>
+      <label class="ui-drop" id="drop"><i data-ui-icon="upload"></i><b>Drop a settings file here</b><span>or choose one</span><input type="file" id="file" accept=".json,application/json" aria-label="Choose a settings file"></label><div id="msg" role="status"></div>
+      <button class="ui-btn ui-btn--link" id="sample">Try it with an example file</button></section>
+  </div>
+</main>
+<main class="page" data-ui-when="file-read" hidden><h1 id="rh"></h1><p class="ui-muted sub" id="rs"></p><div id="diff"></div><div class="foot" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg" id="apply"></button><button class="ui-btn ui-btn--lg" id="cancel">Cancel</button></div></main>
+<main class="page" data-ui-when="imported" hidden><h1 id="ih"></h1><p>Your settings from before are kept for 30 days.</p><div class="foot"><button class="ui-btn ui-btn--primary" id="back">Done</button><button class="ui-btn" id="undo"><i data-ui-icon="undo"></i>Put the old ones back</button></div></main>
+<script>
+  {
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
+    // Shows or clears the message under one field, without touching what was typed
+    const fault = (input, text) => {
+      const box = input.closest('.ui-field') || input.parentElement
+      let p = box.querySelector(':scope > .ui-error')
+      if (!text) { p?.remove(); input.removeAttribute('aria-invalid'); if (input.dataset.desc !== undefined) input.setAttribute('aria-describedby', input.dataset.desc); return false }
+      if (!p) { p = document.createElement('p'); p.className = 'ui-error'; p.id = input.id + '-err'; box.append(p) }
+      p.innerHTML = ui.icon('alert', 'sm') + '<span>' + ui.escape(text) + '</span>'
+      if (input.dataset.desc === undefined) input.dataset.desc = input.getAttribute('aria-describedby') || ''
+      input.setAttribute('aria-describedby', (input.dataset.desc + ' ' + p.id).trim())
+      input.setAttribute('aria-invalid', 'true'); return true
+    }
+    // Opens another view of the same page and moves the focus to its heading
+    const go = (state, head) => { ui.setState(state); scrollTo(0, 0); const h = $(head); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); ui.settle(h.closest('[data-ui-when]') || h) } }
+    // Runs once the kit has set up the pickers
+    const ready = fn => document.addEventListener('ui:state', () => queueMicrotask(fn), { once: true })
+
+  const OLD = { Invoices: { 'Payment terms': '14 days', 'Number starts with': 'INV-', 'Note at the bottom': 'Thank you for your business.' }, Reminders: { 'First reminder': '3 days after the due date', 'Sent from': 'accounts@pellrowe.example' }, Look: { Theme: 'Light', 'Date format': '28 Dec 2026' } }
+  const SAMPLE = { app: 'countwell-settings', version: 3, from: 'Priya R Design', made: '2026-12-12', settings: { Invoices: { 'Payment terms': '30 days', 'Number starts with': 'PR-', 'Note at the bottom': 'Thank you for your business.' }, Reminders: { 'First reminder': 'On the due date', 'Sent from': 'accounts@pellrowe.example' }, Look: { Theme: 'Dark', 'Date format': '28 Dec 2026' } } }
+  const copy = o => JSON.parse(JSON.stringify(o)); let now = copy(OLD), before = null, file = null, off = new Set()
+  $('#parts').innerHTML = Object.entries(OLD).map(([g, v]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${g}" checked><span class="ui-choice__text"><span>${g}</span><span class="ui-small ui-muted">${Object.keys(v).join(', ')}</span></span></label>`).join('')
+  $('#parts').onchange = () => note('')
+  const note = (t, el = $('#msg')) => { el.innerHTML = t ? `<p class="ui-error" style="margin-top:var(--sp-3)">${ui.icon('alert', 'sm')}<span>${t}</span></p>` : ''; $('#drop').classList.toggle('is-bad', !!t) }
+  $('#save').onclick = () => {
+    const on = $$('#parts input:checked').map(i => i.value); if (!on.length) { ui.toast('Tick at least one part first', { kind: 'warn' }); return $('#parts input').focus() }
+    const data = { app: SAMPLE.app, version: 3, from: 'Pellrowe Studio', made: ui.date.iso(ui.date.today()), settings: Object.fromEntries(on.map(g => [g, now[g]])) }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })); a.download = 'pellrowe-studio-settings.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+    ui.toast('Exported: pellrowe-studio-settings.json')
+  }
+  const diffs = () => Object.entries(file.settings).map(([g, v]) => [g, Object.entries(v).filter(([k, x]) => now[g] && k in now[g] && now[g][k] !== x)]).filter(([, d]) => d.length)
+  const count = () => diffs().filter(([g]) => !off.has(g)).reduce((s, [, d]) => s + d.length, 0)
+  const btn = () => { const n = count(); $('#apply').textContent = n === 1 ? 'Make 1 change' : `Make ${n} changes`; $('#apply').disabled = !n }
+  const review = () => {
+    const all = diffs().reduce((s, [, d]) => s + d.length, 0); $('#rh').textContent = `This file changes ${all} setting${all > 1 ? 's' : ''}`; $('#rs').textContent = `From ${file.from}, ${ui.date.text(ui.date.fromIso(file.made))}`
+    $('#diff').innerHTML = diffs().map(([g, d]) => `<section class="grp"><label class="ui-choice"><input class="ui-check" type="checkbox" value="${g}" checked><span>${g}</span></label>${d.map(([k, x]) => `<div class="d"><span>${ui.escape(k)}</span><s>${ui.escape(now[g][k])}</s>${ui.icon('arrow-right', 'sm')}<b>${ui.escape(x)}</b></div>`).join('')}</section>`).join(''); btn()
+  }
+  const take = data => {
+    if (data?.app !== SAMPLE.app || !data.settings) return note('This is not a settings file. Export one first, then choose it here.')
+    file = { from: 'another account', made: '2026-12-28', ...data }; off = new Set(); note('')
+    if (!diffs().length) return same(); review(); go('file-read', '#rh')
+  }
+  const same = () => { $('#msg').innerHTML = `<div class="ui-alert ui-alert--good" style="margin-top:var(--sp-3)">${ui.icon('check-circle')}<div class="ui-alert__body"><p>You already have all settings from this file. Nothing to change.</p></div></div>` }
+  const read = f => { if (f) f.text().then(t => { let d; try { d = JSON.parse(t) } catch {} take(d) }) }
+  $('#drop').addEventListener('ui:files', e => read(e.detail.files[0]))
+  $('#sample').onclick = () => take(copy(SAMPLE))
+  $('#diff').onchange = e => { e.target.checked ? off.delete(e.target.value) : off.add(e.target.value); e.target.closest('.grp').classList.toggle('off', !e.target.checked); btn() }
+  const done = n => { $('#ih').textContent = `${n} setting${n > 1 ? 's' : ''} changed` }
+  $('#apply').onclick = () => { const n = count(); before = copy(now); diffs().forEach(([g, d]) => { if (!off.has(g)) d.forEach(([k, x]) => { now[g][k] = x }) }); done(n); go('imported', '#ih') }
+  $('#cancel').onclick = () => go('default', '#h'); $('#back').onclick = () => { note(''); go('default', '#h') }
+  $('#undo').onclick = () => { now = before || copy(OLD); note(''); go('default', '#h'); ui.toast('Your old settings are back') }
+  if (ui.state === 'wrong-file') take({}); if (ui.state === 'same-already') same()
+  if (ui.state === 'file-read') { file = copy(SAMPLE); review() } if (ui.state === 'imported') { done(4); before = copy(OLD) }
+  }
+</script>
+</body>
+</html>

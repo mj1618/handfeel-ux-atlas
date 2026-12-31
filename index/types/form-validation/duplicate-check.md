@@ -105,7 +105,7 @@ The box stands under the field that brought the match and stays there as long as
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/beside-each-field.md): The message appears under a field when you leave it, and goes once it is right.
 - Alternative to [New patient form at the front desk](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/front-desk-registration.md) in Patient registration and requests: One page with everything, and a list of what is needed now and what can follow.
 - Alternative to [Match check before adding a patient](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/match-before-adding.md) in Patient records and visit notes: As you type a new patient, records of the same person show side by side.
-- Alternative to [Similar tasks while typing](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-tasks/similar-while-typing.md) in Linked, parent and duplicate tasks: Type a title and see tasks like it. Add your note to one instead of making a second.
+- Alternative to [Pin on a map, reported nearby](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports/map-first-report.md) in Reporting a problem and putting it right: Press the spot on a map and see what others reported there before you write.
 
 ## Tested by agents, not by people
 

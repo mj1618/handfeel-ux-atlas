@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treatment plan consent</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.warnline { display: flex; gap: 6px; margin: 4px 0 0; color: var(--bad); font-weight: var(--fw-medium); } .warnline .ui-icon { flex: none; margin-top: 1px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
+.way { position: relative; display: grid; gap: var(--sp-4); align-content: start; padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; }
+.way:hover { background: var(--wash-1); } .way:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .way:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.way .top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px var(--sp-3); align-items: center; } .way .top b { font-size: var(--fs-16); line-height: 22px; } .way .top small { grid-column: 2; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.fig { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: var(--sp-3); align-items: center; } .fig b { font-size: var(--fs-20); line-height: 26px; display: block; white-space: nowrap; } .fig span { line-height: 20px; }
+.dots { display: grid; grid-template-columns: repeat(10, 7px); gap: 2px; } .dots i { width: 7px; height: 7px; border-radius: 50%; background: color-mix(in oklab, var(--text) 16%, var(--surface)); } .dots .g { background: var(--accent); } .dots .b { background: var(--warn); }
+.rare { border-top: 1px solid var(--line); padding-top: var(--sp-3); }
+.low { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; padding-top: var(--sp-6); border-top: 1px solid var(--line); }
+.low section { display: grid; gap: var(--sp-4); }
+.qa { display: grid; gap: var(--sp-1); } .qa + .qa { border-top: 1px solid var(--line); padding-top: var(--sp-4); }
+.signed { max-width: 620px; display: grid; gap: var(--sp-4); } .signed h1 { display: flex; gap: 10px; } .signed h1 .ui-icon { color: var(--good); flex: none; margin-top: 6px; }
+@media (max-width: 860px) { .ways, .low { grid-template-columns: minmax(0, 1fr); } .way { padding: var(--sp-4); } .low { gap: var(--sp-6); } }
+</style>
+</head>
+<body>
+<main class="wrap" id="read">
+  <header><h1 class="h1" tabindex="-1">Your iron is low. What would you like to do?</h1><p class="p ui-muted" style="padding-top:4px">For Priya Raghunathan, from Dr Malik Osei. Nothing is decided until you sign.</p></header>
+  <div class="ways" role="radiogroup" aria-label="Your choices" id="ways"></div>
+  <div class="low">
+    <section><h2 class="h2">Your questions</h2><div id="qs" class="ui-stack"></div>
+      <form id="qf" class="ui-field"><label class="ui-label" for="ask">Ask Dr Osei</label><textarea class="ui-textarea" id="ask" rows="2"></textarea><div><button class="ui-btn">Send question</button></div></form></section>
+    <section id="sg"><h2 class="h2" id="sg-h"></h2><div id="wait" role="status"></div>
+      <form id="sf" novalidate class="ui-stack"><label class="ui-choice"><input class="ui-check" type="checkbox" id="ok" aria-describedby="ok-e"><span id="ok-t"></span></label><p class="ui-error" id="ok-e" hidden>Tick this first, or ask a question.</p>
+        <div class="ui-field"><label class="ui-label" for="nm">Type your full name to sign</label><input class="ui-input" id="nm" autocomplete="off" aria-describedby="nm-e"><p class="ui-error" id="nm-e" hidden></p></div>
+        <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--wrap" id="go"></button><button class="ui-btn ui-btn--lg" type="button" id="later">Decide later</button></div></form></section>
+  </div>
+</main>
+<main class="wrap" id="end" hidden><div class="signed"><h1 class="h1" tabindex="-1" id="end-h"></h1><p class="p" id="end-p"></p><div class="acts"><button class="ui-btn" id="copy"><i data-ui-icon="download"></i>Download your copy</button><button class="ui-btn" id="undo">Change my mind</button></div></div></main>
+<script>
+/* ---- the same people and data in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state;
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const day = (d) => `${d.getDate()} ${MON(d)}`, full = (d) => `${day(d)} ${d.getFullYear()}`, wday = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${day(d)}`;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const between = (a, b) => Math.round((b - a) / 864e5);
+/* Priya's due date is 14 May 2027, so today she is 20 weeks and 3 days pregnant. */
+const WHO = { name: 'Priya Raghunathan', first: 'Priya', born: '3 Mar 1992', age: 34, allergy: 'Penicillin' }, DOCTOR = 'Dr Malik Osei', MIDWIFE = 'Hannah Lindqvist', CLINIC = 'Harbour Family Practice';
+const LMP = D.fromIso('2026-08-07'), DUE = D.addDays(LMP, 280), TODAY = D.today();
+/* Draw again without losing the keyboard's place: pressable things carry data-k. */
+function paint(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) el.querySelector(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true });
+}
+/* ---- this option ---- */
+/* Figures as whole numbers out of the same 100 people, so the three can be compared. Invented for this demo. */
+const WAYS = [
+  { id: 'infusion', name: 'Iron infusion', by: 'Dr Osei suggests this. Tuesday 5 January, 1 hour', good: 80, bad: 10, badText: 'have a headache or feel sick for a day', rare: 'Rare: a brown stain on the arm (1 in 100), a severe allergic reaction (fewer than 1 in 1,000). A nurse stays with you.', sum: 'an iron infusion on Tuesday 5 January', go: 'Sign for the infusion' },
+  { id: 'tablets', name: 'Iron tablets', by: 'One a day at home for 3 months', good: 45, bad: 30, badText: 'have a sore stomach or constipation', rare: 'You can change to the infusion at any time.', sum: 'iron tablets for 3 months', go: 'Sign for the tablets' },
+  { id: 'none', name: 'No treatment now', by: 'Blood test again in 4 weeks', good: 10, bad: 60, badText: 'feel more tired as the baby grows', rare: 'Very low iron raises the chance of an early birth and of needing blood.', sum: 'no treatment now and a blood test in 4 weeks', go: 'Sign for no treatment now' }];
+let way = S === 'chosen' ? 'infusion' : '', qs = [{ q: 'Does the infusion harm the baby?', a: 'No harm has been seen from week 13 on. You are in week 20, so this is a good time.' }];
+if (S === 'question-waiting') qs.push({ q: 'Can I drive home afterwards?' });
+const W = () => WAYS.find((w) => w.id === way), dots = (n, c, t) => `<span class="dots" role="img" aria-label="${n} of 100 people">${Array.from({ length: 100 }, (_, i) => `<i class="${i < n ? c : ''}"></i>`).join('')}</span><span><b>${n} of 100</b>${t}</span>`;
+$('ways').innerHTML = WAYS.map((w) => `<label class="way"><span class="top"><input class="ui-radio" type="radio" name="w" value="${w.id}" ${w.id === way ? 'checked' : ''}><b>${w.name}</b><small>${w.by}</small></span><span class="fig">${dots(w.good, 'g', 'have enough iron after 6 weeks')}</span><span class="fig">${dots(w.bad, 'b', w.badText)}</span><span class="quiet rare">${w.rare}</span></label>`).join('');
+function tell() { const w = W(), open = qs.some((x) => !x.a); $('sf').hidden = !w; $('sg-h').textContent = w ? `You choose: ${w.name.toLowerCase()}` : 'Sign for your choice'; if (!w) { $('go').disabled = true; } $('ok-t').textContent = 'I have read this, and my questions are answered. I can change my mind at any time.'; $('go').textContent = w ? w.go : 'Sign'; $('go').disabled = open; $('ok').disabled = open; $('nm').disabled = open;
+  $('wait').innerHTML = open ? `<div class="ui-alert ui-alert--info">${icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">Wait for your answer before you sign</p><p>Dr Osei answers by tomorrow evening. We will text you.</p></div></div>` : w ? '' : '<p class="p ui-muted">Choose one of the three above first.</p>';
+  $('qs').innerHTML = qs.map((x, i) => `<div class="qa"><p class="p ui-strong">${esc(x.q)}</p>${x.a ? `<p class="p">${x.a}</p><p class="quiet">Dr Malik Osei, ${i ? 'just now' : 'today, 9:20 am'}</p>` : `<p class="quiet">Sent. No answer yet. <button type="button" class="ui-btn ui-btn--link" data-back="${i}">Take it back</button></p>`}</div>`).join(''); }
+$('ways').onchange = (e) => { way = e.target.value; $('ok').checked = false; tell(); };
+$('qf').onsubmit = (e) => { e.preventDefault(); const v = $('ask').value.trim(); if (!v) return $('ask').focus(); qs.push({ q: v }); $('ask').value = ''; tell(); $('ask').focus(); ui.toast('Question sent to Dr Osei'); };
+$('qs').onclick = (e) => { const b = e.target.closest('[data-back]'); if (b) { qs.splice(+b.dataset.back, 1); tell(); $('ask').focus(); } };
+const bad = (id, t) => { $(id + '-e').hidden = !t; if (t && id === 'nm') $('nm-e').textContent = t; t ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid'); };
+$('ok').onchange = () => bad('ok', ''); $('nm').oninput = () => bad('nm', '');
+$('sf').onsubmit = (e) => { e.preventDefault(); const n = $('nm').value.trim(); bad('ok', $('ok').checked ? '' : 'x'); bad('nm', n.split(/\s+/).length > 1 ? '' : 'Type your first and last name'); if (!$('ok').checked) return $('ok').focus(); if ($('nm').hasAttribute('aria-invalid')) return $('nm').focus(); finish(n); };
+function finish(n) { $('read').hidden = true; $('end').hidden = false; $('end-h').innerHTML = `${icon('check-circle')}<span>You signed for ${W().sum}</span>`; $('end-p').textContent = `Signed by ${n} on 28 December 2026 at 2:41 pm. Dr Osei has it now. ${way === 'infusion' ? 'You can still say no on the day, also after it has started.' : 'You can change this at any time.'}`; $('undo').hidden = false; $('end-h').focus(); scrollTo(0, 0); ui.settle($('end')); }
+let later = false;
+$('undo').onclick = () => { $('end').hidden = true; $('read').hidden = false; $('ok').checked = false; tell(); $('read').querySelector('h1').focus(); $('copy').hidden = false; $('undo').textContent = 'Change my mind'; if (!later) ui.toast('Your signature is withdrawn. Dr Osei has been told.'); later = false; };
+$('copy').onclick = () => ui.toast('Consent-iron.pdf is ready in your downloads');
+$('later').onclick = () => { $('read').hidden = true; $('end').hidden = false; $('end-h').textContent = 'Nothing is signed'; $('end-p').textContent = 'The place on 5 January is kept for you until Sunday 3 January. We will remind you on Saturday.'; $('undo').textContent = 'Back to my choices'; later = true; $('copy').hidden = true; $('end-h').focus(); };
+if (S === 'no-treatment-chosen') { way = 'none'; document.querySelector('[value=none]').checked = true; }
+tell(); if (S === 'signed') { way = 'infusion'; document.querySelector('[value=infusion]').checked = true; tell(); finish(WHO.name); }
+</script>
+</body>
+</html>

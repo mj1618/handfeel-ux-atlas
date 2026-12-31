@@ -71,6 +71,7 @@ Both photos stay side by side, small. The button comes right after them, before 
 
 - phone: The same page, opened from the email or the notice, with the camera one press away.
 - voice: A person on the phone reads the same reason and books another way.
+- Equivalent to [Fix returned answers only](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports/returned-answers-only.md) in Reporting a problem and putting it right: Only the answers that were refused are open again. The rest is done.
 
 ## Also consider
 

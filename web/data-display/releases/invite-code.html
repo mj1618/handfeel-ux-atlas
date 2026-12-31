@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get in with an invite code or an invite link</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+  .ui-page { width: 100%; margin-inline: auto; max-width: 420px; gap: 22px; padding-block: 48px; } form { display: grid; gap: 20px; }
+  #code { font-family: var(--font-mono); font-size: var(--fs-24); letter-spacing: .08em; height: 60px; text-align: center; text-transform: uppercase; }
+  .where { display: grid; gap: 6px; background: var(--surface-2); border-radius: var(--r-md); padding: 14px; } .from { display: flex; gap: 14px; align-items: center; } .ls { display: flex; gap: 4px 20px; flex-wrap: wrap; }
+  .ui-page ul { margin: 0; padding-left: 18px; }
+  @media (max-width: 480px) { .ui-page { padding-block: 28px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="app"></main>
+<script>
+  const $ = (id) => document.getElementById(id); let err = '';
+  const E = { short: 'The code has 8 letters and digits', unknown: 'We do not know this code. Look for O and 0, or I and 1', used: 'This code was used on 21 Dec by im***@harrow.example', old: 'This code ended on 20 Dec' };
+  const CODES = { TESTUSED: 'used', TESTLATE: 'old', HARR0W50: '' };
+  const clean = (v) => v.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8), fmt = (v) => v.length > 4 ? v.slice(0, 4) + '-' + v.slice(4) : v;
+  const V = {
+    code: () => `<header class="ui-stack ui-stack--sm"><h1 tabindex="-1">Enter your invite code</h1><p class="ui-muted">Counter 5.0 is in testing and open by invitation.</p></header><form id="f" novalidate><div class="ui-field"><label class="ui-label" for="code">Invite code</label><input class="ui-input" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-h e"><p class="ui-help" id="code-h">8 letters and digits, such as ABCD-1234</p><p class="ui-error" id="e" hidden>${ui.icon('alert', 'sm')}<span id="e-t"></span></p><div id="more" hidden></div></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">Continue</button></form><div class="ls"><button class="ui-btn ui-btn--link" data-ui-toggle="where" aria-expanded="false">Where is my code?</button><button class="ui-btn ui-btn--link" data-ask>I have no code</button></div><div class="where" id="where" hidden><p>In the email “Try Counter 5.0” from hello@counter.example, below the blue button.</p><p>Or in the letter, top right. Capitals and the dash do not matter.</p></div>`,
+    link: () => `<div class="from"><span class="ui-avatar ui-avatar--xl ui-avatar--2">IK</span><p>Imogen Kerr from Harrow Street invites you</p></div><header class="ui-stack ui-stack--sm"><h1 tabindex="-1">Try Counter 5.0 before everybody else</h1><p>The new till for your shop. Free until 26 Jan, and your shop goes on with 4.18 as before.</p></header><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-in>Join the test</button><p class="ui-small ui-muted">For priya@pellrowe.example. <button class="ui-link" data-other>Not you?</button></p>`,
+    deadlink: () => `<header class="ui-stack ui-stack--sm"><h1 tabindex="-1">This invitation ended on 20 Dec</h1><p>Imogen Kerr sent it. She can send you a new one.</p></header><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-again>Ask Imogen for a new one</button><div><button class="ui-btn ui-btn--link" data-other>I have a code</button></div>`,
+    ok: () => `<header class="ui-stack ui-stack--sm"><h1 tabindex="-1">You are in</h1><p>Counter 5.0 is yours to try until Tue 26 Jan.</p></header><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" onclick="ui.toast('Opens the test version')">Open Counter 5.0</button><p class="ui-small ui-muted">Something wrong? Press Feedback at the top of any page.</p>` };
+  function show(v, focus) { $('app').innerHTML = V[v](); if (focus) { $('app').querySelector('h1').focus({ preventScroll: true }); ui.settle($('app')); } }
+  function fault(k) { err = k; const i = $('code'); $('e').hidden = !k; k ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); $('more').hidden = !(k === 'used' || k === 'old'); if (!k) return; $('e-t').textContent = E[k]; $('more').innerHTML = `<button class="ui-btn" type="button" data-again style="margin-top:8px">Ask for a new code</button>`; }
+  $('app').addEventListener('input', (e) => { const i = e.target; if (i.id !== 'code' || e.inputType === 'historyUndo' || e.inputType === 'historyRedo') return; const n = clean(i.value.slice(0, i.selectionStart)).length, v = fmt(clean(i.value)); if (v !== i.value) { ui.write(i, v); const c = n > 4 ? n + 1 : n; i.setSelectionRange(c, c); } if (err) fault(''); });
+  $('app').addEventListener('submit', (e) => { e.preventDefault(); const v = clean($('code').value); if (v.length < 8) { fault('short'); $('code').focus(); return; } $('go').setAttribute('aria-busy', 'true'); setTimeout(() => { if (!$('go')) return; $('go').removeAttribute('aria-busy'); const k = v in CODES ? CODES[v] : /^(.)\1+$/.test(v) || v.startsWith('NO') ? 'unknown' : ''; if (k) { fault(k); $('code').focus(); } else show('ok', 1); }, 600); });
+  $('app').addEventListener('click', (e) => { const c = (s) => e.target.closest(s); if (c('[data-in]')) show('ok', 1); if (c('[data-other]')) show('code', 1); if (c('[data-ask]')) ui.toast('Opens the form to ask for a place'); if (c('[data-again]')) { const b = c('[data-again]'); if (b.getAttribute('aria-disabled')) return; b.classList.add('ui-btn--done'); b.innerHTML = ui.icon('check') + 'Asked. You get an email'; b.setAttribute('aria-disabled', 'true'); ui.say('Asked'); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; err = ''; show({ 'from-link': 'link', 'link-ended': 'deadlink', in: 'ok' }[s] || 'code'); if (s === 'unknown-code') { $('code').value = 'NORR-0W5O'; fault('unknown'); } if (s === 'used-code') { $('code').value = 'TEST-USED'; fault('used'); } });
+</script>
+</body>
+</html>

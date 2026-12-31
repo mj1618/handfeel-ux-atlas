@@ -89,6 +89,7 @@ One column. Quantity and amount go under the name, reason takes the full width. 
 - [Order detail page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/order-detail-page.md) in Orders and dispatch: One order on one page, with the next step in a box on top.
 - Alternative to [Edit order with invoice choice](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/change-goods-after-the-sale.md) in Orders and dispatch: Add or take off items after the sale, and choose the old invoice or a new one.
 - Alternative to [Refund, exchange or store credit](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/refund-exchange-or-store-credit.md): Three cards side by side show what each way out gives, when, and what it costs.
+- Alternative to [Refund with a receipt at the till](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table/refund-with-receipt.md) in Till and table service: Scan the receipt, set how many come back, and the money goes back to the card that paid.
 
 ## Tested by agents, not by people
 

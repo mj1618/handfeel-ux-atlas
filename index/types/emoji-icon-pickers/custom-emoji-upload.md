@@ -75,9 +75,11 @@ One column: picture and name first, the look below. Camera and photo library ope
 - phone: Hold a person or thing in a photo to make a sticker of it.
 - tablet: Draw it with the pen.
 - desktop: Paste a picture into the picker.
+- Equivalent to [Sticker from your own photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers/sticker-from-your-photo.md) in Contact, GIF and sticker pickers: Pick a photo, press the person or thing to keep, and it becomes your sticker.
 
 ## Also consider
 
 - [File upload button](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/file-upload-button.md) in File uploads: Press "Choose file"; the file and its actions take the button's place.
 - [Crop, rotate and resize](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/crop-rotate-resize.md) in Image editors: Drag a frame over the photo, turn it straight, and save it at the size you need.
 - [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md): Show who somebody is, and let people get to them.
+- Alternative to [Sticker picker with packs](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers/sticker-packs.md) in Contact, GIF and sticker pickers: Swipe through your packs and press a sticker to send it; the plus adds more packs.

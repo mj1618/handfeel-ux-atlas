@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change flight: list with price difference</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+  .ui-page { width: 100%; margin-inline: auto; gap: 20px; max-width: 800px; padding-bottom: 20px; }
+  .days { display: grid; grid-template-columns: repeat(7, minmax(92px, 1fr)); gap: 6px; overflow-x: auto; padding: 3px; margin: -3px; scrollbar-width: none; }
+  .day { font: inherit; color: inherit; background: none; border: 1px solid var(--line); border-radius: var(--r-md); padding: 8px 4px; min-height: 60px; display: grid; gap: 2px; text-align: center; cursor: pointer; } .day:hover { background: var(--wash-1); } .day b { white-space: nowrap; font-weight: var(--fw-medium); } .day span { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .day[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); }
+  .flights { border: 0; margin: 0; padding: 0; min-width: 0; } .fl { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 12px; border-bottom: 1px solid var(--line); cursor: pointer; } .fl:first-of-type { border-top: 1px solid var(--line); } .fl:hover { background: var(--wash-1); } .fl:has(:checked) { background: var(--wash-accent); } .fl:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .fl b { font-size: var(--fs-16); line-height: 24px; font-variant-numeric: tabular-nums; } .fl small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .fl .d { text-align: right; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .fl .d small { font-weight: var(--fw-regular); }
+  .foot { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); padding: 14px 0; display: flex; gap: 12px 20px; align-items: center; } .foot > div { flex: 1; min-width: 0; } .foot b { font-size: var(--fs-16); }
+  .done h1 { margin-bottom: 8px; } .done { display: grid; gap: 20px; }
+  @media (max-width: 640px) { .foot { flex-wrap: wrap; } .foot > div { flex-basis: 100%; } .foot .ui-btn { flex: 1; } .fl { padding: 12px 6px; gap: 4px 12px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div id="pick" class="ui-stack ui-stack--lg">
+    <header class="ui-stack ui-stack--sm"><h1>Change your flight to Brisbane</h1><p class="ui-muted" id="now"></p></header>
+    <div id="msg" aria-live="polite" hidden></div>
+    <div class="days" id="days" role="group" aria-label="Day"></div>
+    <fieldset class="flights" id="list"><legend class="ui-sr">Flight</legend></fieldset>
+    <div><button class="ui-btn ui-btn--link" id="out" type="button"></button></div>
+    <div class="foot" data-ui-foot><div id="sum" aria-live="polite"></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Choose a flight</button></div>
+  </div>
+  <div id="done" class="done" hidden></div>
+</main>
+<dialog class="ui-dialog" id="cancel"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Cancel this flight?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="c-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep the flight</button><button class="ui-btn ui-btn--danger" data-ui-close="yes" id="c-go"></button></div></dialog>
+<script>
+  const $ = (id) => document.getElementById(id), D = ui.date, day0 = D.fromIso('2027-01-15');
+  const T = [['6:05 am', '7:15 am', 408, 2.17, 0], ['10:45 am', '11:55 am', 416, 2.17, 0], ['12:20 pm', '4:10 pm', 730, 4.83, 1], ['1:20 pm', '2:30 pm', 420, 2.17, 0], ['5:40 pm', '6:50 pm', 428, 2.17, 0]];
+  const P = { 12: [-14, 0, -14, 0, 0], 13: [-14, 0, -14, 0, 19], 14: [0, 19, 0, 19, 46], 15: [0, 38, -14, 19, 58], 16: [], 17: [38, 58, 19, 58, 74], 18: [0, 19, 0, 0, 38] };
+  let day = 15, sel = null, gone = '', free = false;
+  const word = (n) => n > 0 ? `+${ui.money(n * 2)}` : n < 0 ? `${ui.money(-n * 2)} back` : 'No extra cost';
+  const diff = (d, i) => free ? 0 : P[d][i];
+  const name = (d) => { const x = D.addDays(day0, d - 15); return `${D.DAYS[x.getDay()].slice(0, 3)} ${d} Jan`; };
+  function days() {
+    $('days').innerHTML = Object.keys(P).map((d) => { const a = P[d], low = a.length ? (free ? 0 : Math.min(...a)) : null; return `<button class="day" data-d="${d}" aria-pressed="${+d === day}"><b>${name(+d)}</b><span>${low === null ? 'Full' : low > 0 ? 'from +$' + low * 2 : low < 0 ? '$' + -low * 2 + ' back' : 'Same price'}</span></button>`; }).join('');
+  }
+  function list() {
+    const L = P[day];
+    $('list').innerHTML = '<legend class="ui-sr">Flights on ' + name(day) + '</legend>' + (L.length ? T.map((t, i) => { const off = gone === day + '-' + i; return off ? '' : `<label class="fl"><input class="ui-radio ui-radio--lg" type="radio" name="f" value="${i}"${sel === i ? ' checked' : ''}><span><b>${t[0]} to ${t[1]}</b><small>${t[4] ? 'One change in Sydney' : 'Direct'}, ${Math.floor(t[3])} h ${Math.round(t[3] % 1 * 60)} min</small></span><span class="d">${word(diff(day, i))}${i === 0 && day === 15 ? '<small>2 seats left</small>' : ''}</span></label>`; }).join('') : `<div class="ui-empty"><h3>No two seats together on ${name(day)}</h3><p>The next day with seats is Sun 17 Jan.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-next>Show Sun 17 Jan</button></div></div>`);
+  }
+  function sum() {
+    const b = $('go'); b.removeAttribute('aria-busy');
+    if (sel === null) { $('sum').innerHTML = '<span class="ui-muted">Prices are for both of you, compared with what you paid</span>'; b.textContent = 'Choose a flight'; b.disabled = true; return; }
+    const n = diff(day, sel) * 2, t = T[sel]; b.disabled = false;
+    $('sum').innerHTML = `<b>${name(day)}, ${t[0]}</b><br><span class="ui-small ui-muted">${n > 0 ? `You pay ${ui.money(n)} now, to the card ending 4471` : n < 0 ? `${ui.money(-n)} goes back to the card ending 4471` : 'Nothing to pay'}</span>`;
+    b.textContent = n > 0 ? `Pay ${ui.money(n)} and change` : 'Change flight';
+  }
+  const draw = () => { days(); list(); sum(); };
+  const alertBox = (kind, title, text) => { $('msg').hidden = !title; $('msg').innerHTML = title ? `<div class="ui-alert ui-alert--${kind}">${ui.icon(kind === 'bad' ? 'x-circle' : 'alert')}<div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p></div></div>` : ''; };
+  $('days').onclick = (e) => { const b = e.target.closest('[data-d]'); if (b) { day = +b.dataset.d; sel = null; draw(); $('days').querySelector('[aria-pressed=true]').focus(); } };
+  $('list').onchange = (e) => { sel = +e.target.value; sum(); };
+  $('list').onclick = (e) => { if (e.target.closest('[data-next]')) { day = 17; draw(); $('days').querySelector('[aria-pressed=true]').focus(); } };
+  function done(title, text, btn) { $('pick').hidden = true; $('done').hidden = false; $('done').innerHTML = `<div class="ui-stack ui-stack--sm"><h1 tabindex="-1">${title}</h1><p>${text}</p></div><div>${btn}</div>`; $('done').querySelector('h1').focus({ preventScroll: true }); ui.settle($('done')); }
+  function changed() { const n = diff(day, sel) * 2, t = T[sel]; done(`You now fly on ${name(day)} at ${t[0]}`, `CO ${t[2]} to Brisbane, arriving ${t[1]}. ${n > 0 ? `${ui.money(n)} paid. ` : n < 0 ? `${ui.money(-n)} goes back to your card within 7 days. ` : ''}New boarding passes are in your email. Your flight home on 19 Jan has not changed.`, `<button class="ui-btn" onclick="ui.setState('default')">Change it again</button>`); }
+  $('go').onclick = () => { $('go').setAttribute('aria-busy', 'true'); setTimeout(() => { if (day === 15 && sel === 0 && !gone) { gone = '15-0'; sel = null; alertBox('warn', 'The 6:05 am has just filled up', 'Nothing was paid and you still have your old flight. Choose another one.'); draw(); $('list').querySelector('input').focus(); } else changed(); }, 700); };
+  $('out').onclick = () => { $('c-b').innerHTML = free ? '<p>You get <b>$228.00</b> back for both of you, all you paid for this flight, within 7 days.</p>' : '<p>You get <b>$168.00</b> back for both of you: $228.00 paid, less $30.00 each. It takes up to 7 days.</p>'; $('c-go').textContent = `Cancel, get $${free ? 228 : 168} back`; ui.open('cancel', $('out')); };
+  $('cancel').addEventListener('close', () => { if ($('cancel').returnValue === 'yes') done('Your flight is cancelled', `$${free ? 228 : 168}.00 goes back to the card ending 4471 within 7 days. Your flight home on 19 Jan stays booked.`, `<button class="ui-btn" onclick="ui.setState('default')">Back to the start</button>`); });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; day = s === 'full-day' ? 16 : 15; sel = null; gone = ''; free = s === 'airline-cancelled'; $('pick').hidden = false; $('done').hidden = true; alertBox();
+    $('now').textContent = `${free ? 'Was' : 'Now'}: Fri 15 Jan, 8:10 am to 9:20 am. 2 people`; $('out').textContent = free ? 'Do not fly, get $228 back' : 'Do not fly, get $168 back';
+    if (free) alertBox('bad', 'Your 8:10 am flight is cancelled', 'Choose any flight from 12 to 18 January. It costs nothing extra.');
+    if (s === 'chosen' || s === 'changed') sel = 1; if (s === 'seat-gone') { gone = '15-0'; alertBox('warn', 'The 6:05 am has just filled up', 'Nothing was paid and you still have your old flight. Choose another one.'); }
+    draw(); if (s === 'changed') changed();
+  });
+</script>
+</body>
+</html>

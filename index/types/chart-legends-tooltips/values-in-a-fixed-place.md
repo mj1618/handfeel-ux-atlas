@@ -72,3 +72,4 @@ Month in one row, figures two by two below it. Slide along the chart with a thum
 - [Shared tooltip with crosshair](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/one-box-all-series.md): A vertical line follows the pointer and one box lists every value of that month.
 - [Big number with chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards/figure-over-the-chart.md) in Chart cards: The total and its change stand large on top, with buttons for the period.
 - Alternative to [Chart tooltip](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/tooltip-at-the-point.md): Point at a line and a small box over the point gives the month, name and value.
+- Alternative to [Chart in an article](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests/chart-in-article.md) in Digests and briefings: A chart inside the text with title, key, note and source. Point at it for the figures.

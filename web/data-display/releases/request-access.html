@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask for early access with a few questions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+  .ui-page { width: 100%; margin-inline: auto; max-width: 480px; gap: 24px; padding-block: 36px; } form { display: grid; gap: 20px; }
+  .code { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; border: 1px solid var(--line-press); border-radius: var(--r-md); padding: 14px 16px; } .code b { font: var(--fw-strong) var(--fs-24)/32px var(--font-mono); letter-spacing: .06em; }
+  @media (max-width: 480px) { .ui-page { padding-block: 24px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="app"></main>
+<script>
+  const $ = (id) => document.getElementById(id); let A;
+  const V = {
+    ask: () => `<header class="ui-stack ui-stack--sm"><h1 tabindex="-1">Ask to try Counter 5.0</h1><p class="ui-muted">We let in 20 shops a week and answer everybody by Fri 8 Jan.</p></header><form id="f" novalidate><div class="ui-field"><label class="ui-label" for="em">Work email</label><input class="ui-input ui-input--xl" id="em" type="email" autocomplete="email" aria-describedby="em-e"><p class="ui-error" id="em-e" hidden>${ui.icon('alert', 'sm')}<span>Write an address such as name@shop.example</span></p></div><fieldset class="ui-choices" aria-describedby="k-e"><legend>How many tills do you have?</legend>${['One', '2 to 5', 'More than 5'].map((x) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="k" value="${x}"><span>${x}</span></label>`).join('')}<p class="ui-error" id="k-e" hidden>${ui.icon('alert', 'sm')}<span>Choose one</span></p></fieldset><div class="ui-field"><label class="ui-label" for="why">What should it do better than your till today? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="why" rows="3"></textarea></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block">Ask for access</button></form><div><button class="ui-btn ui-btn--link" onclick="ui.toast('Opens the code field')">I have an invite code</button></div>`,
+    wait: () => `<header class="ui-stack ui-stack--sm"><h1 tabindex="-1">You hear from us by Fri 8 Jan</h1><p>We write to <b>${ui.escape(A.em)}</b>, also if the answer is no.</p></header><dl class="ui-dl ui-dl--rows"><div><dt>Asked</dt><dd>Today, 28 Dec</dd></div><div><dt>Tills</dt><dd>${ui.escape(A.k)}</dd></div></dl><div class="ui-row ui-row--wrap"><button class="ui-btn" data-v="ask">Change my answers</button><button class="ui-btn ui-btn--ghost" data-v="gone">Take me off the list</button></div>`,
+    in: () => `<header class="ui-stack ui-stack--sm"><h1 tabindex="-1">You can try Counter 5.0</h1><p>Your place is kept until Tue 12 Jan.</p></header><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" onclick="ui.toast('Opens the test version')">Start now</button><div class="code"><span><span class="ui-muted">Code for another device</span><br><b>PELL-R0W3</b></span><button class="ui-btn" data-ui-copy="PELL-R0W3">Copy</button></div>`,
+    no: () => `<header class="ui-stack ui-stack--sm"><h1 tabindex="-1">Not in this round</h1><p>The test only runs in shops with 5 tills or fewer. Counter 5.0 opens for everybody in March.</p></header><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="tell">Tell me in March</button>`,
+    gone: () => `<header class="ui-stack ui-stack--sm"><h1 tabindex="-1">You are off the list</h1><p>We deleted your answers.</p></header><div><button class="ui-btn" data-v="new">Ask again</button></div>` };
+  function show(v, focus) { if (v === 'new') { A = { em: '', k: '', why: '' }; v = 'ask'; } if (v === 'gone') A = { em: '', k: '', why: '' }; $('app').innerHTML = V[v](); if (v === 'ask') { $('em').value = A.em; $('why').value = A.why; document.querySelectorAll('[name=k]').forEach((i) => { i.checked = i.value === A.k; }); } if (focus) { $('app').querySelector('h1').focus({ preventScroll: true }); ui.settle($('app')); } }
+  const okMail = () => /^[^@\s]+@[^@\s]+\.[^@\s.]+$/.test($('em').value.trim());
+  $('app').addEventListener('submit', (e) => { e.preventDefault(); const k = $('app').querySelector('[name=k]:checked'), m = okMail(); $('em-e').hidden = m; m ? $('em').removeAttribute('aria-invalid') : $('em').setAttribute('aria-invalid', 'true'); $('k-e').hidden = !!k; if (!m) { $('em').focus(); return; } if (!k) { $('app').querySelector('[name=k]').focus(); return; } A = { em: $('em').value.trim(), k: k.value, why: $('why').value }; show(k.value === 'More than 5' ? 'no' : 'wait', 1); });
+  $('app').addEventListener('input', (e) => { if (e.target.id === 'em' && !$('em-e').hidden && okMail()) { $('em-e').hidden = true; $('em').removeAttribute('aria-invalid'); } if (e.target.name === 'k') $('k-e').hidden = true; });
+  $('app').addEventListener('click', (e) => { const v = e.target.closest('[data-v]'); if (v) show(v.dataset.v, 1); const t = e.target.closest('#tell'); if (t && !t.getAttribute('aria-disabled')) { t.classList.add('ui-btn--done'); t.innerHTML = ui.icon('check') + 'We write to you in March'; t.setAttribute('aria-disabled', 'true'); ui.say('We write to you in March'); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; A = s === 'waiting' ? { em: 'priya@pellrowe.example', k: '2 to 5', why: '' } : { em: '', k: '', why: '' }; show({ default: 'ask', waiting: 'wait', 'let-in': 'in', 'not-this-time': 'no' }[s]); });
+</script>
+</body>
+</html>

@@ -86,6 +86,7 @@ The strip scrolls sideways with the third tile cut off, so it is clear that ther
 - [Duplicate with leftover check](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/duplicate-with-leftover-check.md): Copy your last project and get a list of what still belongs to the old customer.
 - [Recent and starred](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/recent-and-starred.md) in App home pages: Shows the last thing you had open, then what you starred, then everything recent.
 - [Simple list with search and filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
+- Alternative to [New document dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/new-document-dialog.md) in Design editor tools: Pick a ready size by its use, type your own, or start from a copied picture or template.
 
 ## Tested by agents, not by people
 

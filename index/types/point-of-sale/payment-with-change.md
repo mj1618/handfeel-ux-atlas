@@ -95,7 +95,7 @@ One column in the same order, notes two by two. Once a part is paid, the list of
 - [Product tiles with cart](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/product-tiles-with-cart.md): Press a product tile to add it; the cart grows beside the tiles, with Pay and the total below.
 - Alternative to [Amount keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/amount-keypad.md): Type each price on a large number pad and charge the sum; no product list needed.
 - Alternative to [Table plan with open bills](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/table-plan-with-open-bills.md): Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
-- Alternative to [Cash drawer closing](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/cash-drawer-closing.md): Count notes and coins, then see if the drawer is short or over, and what goes to the bank.
+- Alternative to [Pay and split the bill at the table](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table/pay-at-the-table.md) in Till and table service: Scan the code on the bill and pay all of it, an equal part or only what you had.
 
 ## Tested by agents, not by people
 

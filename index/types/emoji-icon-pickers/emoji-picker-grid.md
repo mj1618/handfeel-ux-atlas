@@ -81,3 +81,5 @@ A sheet from the bottom, 44 px cells, still eight in a row. The keyboard of the 
 - [Emoji autocomplete (:colon:)](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/emoji-autocomplete.md): Type a colon and a few letters. Pick from the list at the text cursor with Enter.
 - [Quick reaction bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/quick-reactions.md): Five common emoji appear on the message. One press reacts, the plus opens all.
 - [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
+- Alternative to [GIF picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers/gif-picker.md) in Contact, GIF and sticker pickers: Popular GIFs first, search by feeling, and the chosen one waits in your message.
+- Alternative to [Emoji, GIF and sticker tray](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers/emoji-gif-sticker-tray.md) in Contact, GIF and sticker pickers: One button opens three tabs, and one search looks through all of them.

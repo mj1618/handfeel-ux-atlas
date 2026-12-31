@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import from another browser</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1:focus, h2:focus { outline: none; }
+  .ui-textarea { field-sizing: content; }
+  .page { max-width: 640px; margin: 0 auto; padding: var(--sp-10) var(--sp-6); }
+  .page h1 { font-size: 28px; line-height: 1.2; margin: 0 0 var(--sp-6); } .page h2 { font-size: var(--fs-16); margin: var(--sp-6) 0 var(--sp-3); }
+  .from { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); } .from .ui-choice--card { margin: 0; }
+  .what .ui-choice { width: 100%; } .what .ui-num { margin-left: auto; padding-left: var(--sp-3); }
+  .foot { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-6); }
+  .run { display: grid; gap: var(--sp-5); margin-top: var(--sp-2); } .run > div { display: grid; grid-template-columns: 1fr auto; gap: var(--sp-2) var(--sp-3); } .run progress { grid-column: 1 / -1; }
+  .res .ui-list__row { align-items: center; } .ui-alert { margin-top: var(--sp-4); }
+  @media (max-width: 639px) { .page { padding: var(--sp-5) var(--sp-4); } .page h1 { font-size: 24px; } .from { grid-template-columns: minmax(0, 1fr); } .foot .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="page" data-ui-when="default other-is-open">
+  <h1 id="h">Bring your things from another browser</h1>
+  <div class="from" role="radiogroup" aria-label="From" id="from"></div>
+  <h2>What to bring</h2><div class="ui-choices ui-choices--list what" id="what"></div>
+  <div id="msg" role="status"></div>
+  <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button><button class="ui-btn ui-btn--lg" id="fromfile">Use a file</button></div>
+  <input type="file" id="file" accept=".html,.csv" hidden aria-label="Bookmarks or passwords file">
+</main>
+<main class="page" data-ui-when="importing" hidden><h1 id="rh">Importing from Harbor</h1><div class="run" id="run"></div><div class="foot"><button class="ui-btn ui-btn--lg" id="stop">Stop</button></div></main>
+<main class="page" data-ui-when="done" hidden><h1 id="dh">Everything is here</h1><ul class="ui-list ui-list--flush res" id="res"></ul><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="open">Start browsing</button><button class="ui-btn ui-btn--lg" id="undo">Remove what came in</button></div></main>
+<main class="page" data-ui-when="none-found" hidden><h1>No other browser on this computer</h1><p>In your old browser, export bookmarks as a file. Then choose that file here.</p><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="file2">Choose file</button><button class="ui-btn ui-btn--lg" id="skip">Not now</button></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="pw"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">3 passwords differ</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="pwb"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close="ok">Save</button></div></dialog>
+<script>
+  {
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
+    // Shows or clears the message under one field, without touching what was typed
+    const fault = (input, text) => {
+      const box = input.closest('.ui-field') || input.parentElement
+      let p = box.querySelector(':scope > .ui-error')
+      if (!text) { p?.remove(); input.removeAttribute('aria-invalid'); if (input.dataset.desc !== undefined) input.setAttribute('aria-describedby', input.dataset.desc); return false }
+      if (!p) { p = document.createElement('p'); p.className = 'ui-error'; p.id = input.id + '-err'; box.append(p) }
+      p.innerHTML = ui.icon('alert', 'sm') + '<span>' + ui.escape(text) + '</span>'
+      if (input.dataset.desc === undefined) input.dataset.desc = input.getAttribute('aria-describedby') || ''
+      input.setAttribute('aria-describedby', (input.dataset.desc + ' ' + p.id).trim())
+      input.setAttribute('aria-invalid', 'true'); return true
+    }
+    // Opens another view of the same page and moves the focus to its heading
+    const go = (state, head) => { ui.setState(state); scrollTo(0, 0); const h = $(head); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); ui.settle(h.closest('[data-ui-when]') || h) } }
+    // Runs once the kit has set up the pickers
+    const ready = fn => document.addEventListener('ui:state', () => queueMicrotask(fn), { once: true })
+
+  const BR = { harbor: ['Harbor', 'Used today', { marks: 312, pass: 86, hist: 4120, tabs: 9 }], lantern: ['Lantern', 'Used in October', { marks: 47, pass: 12, hist: 630, tabs: 0 }], compass: ['Compass', 'Used in 2024', { marks: 18, pass: 0, hist: 95, tabs: 0 }] }
+  const W = { marks: ['Bookmarks', true], pass: ['Passwords', true], hist: ['History', false], tabs: ['Open tabs', true] }
+  let from = 'harbor', want = new Set(['marks', 'pass', 'tabs']), timer = 0, locked = ui.state === 'other-is-open', fixed = false
+  const num = n => n.toLocaleString('en-AU'), items = () => Object.keys(W).filter(k => want.has(k) && BR[from][2][k])
+  $('#from').innerHTML = Object.entries(BR).map(([id, [n, u]]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="from" value="${id}" ${id === from ? 'checked' : ''}><span class="ui-choice__text"><b>${n}</b><span class="ui-small ui-muted">${u}</span></span></label>`).join('')
+  const draw = () => { const c = BR[from][2]; $('#what').innerHTML = Object.entries(W).map(([k, [n]]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${k}" ${want.has(k) && c[k] ? 'checked' : ''} ${c[k] ? '' : 'disabled'}><span>${n}</span><span class="ui-num ui-muted">${c[k] ? num(c[k]) : 'None'}</span></label>`).join(''); btn() }
+  const btn = () => { $('#go').textContent = `Import from ${BR[from][0]}` }
+  $('#from').onchange = e => { from = e.target.value; locked = false; $('#msg').innerHTML = ''; draw() }
+  $('#what').onchange = e => { e.target.checked ? want.add(e.target.value) : want.delete(e.target.value); $('#msg').innerHTML = '' }
+  const lock = () => { $('#msg').innerHTML = `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Close ${BR[from][0]} first</p><p>It keeps its passwords locked while it is open.</p></div></div>`; $('#go').textContent = 'Closed it, try again' }
+  const res = () => {
+    const b = BR[from], t = { marks: `In the folder “From ${b[0]}”`, pass: from === 'harbor' ? fixed ? '3 that differed are settled' : '3 differ from yours. Yours were kept' : 'Added to your passwords', hist: 'Shows up when you type an address', tabs: 'Open behind this one' }
+    $('#res').innerHTML = items().map(k => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${num(b[2][k])} ${W[k][0].toLowerCase()}</span><small>${t[k]}</small></span><span class="ui-list__end">${k === 'pass' && from === 'harbor' && !fixed ? '<button class="ui-btn" id="cmp">Compare</button>' : ''}</span></li>`).join('')
+  }
+  const bars = f => { $('#rh').textContent = `Importing from ${BR[from][0]}`; $('#run').innerHTML = items().map((k, i) => `<div><span>${W[k][0]}</span><span class="ui-num ui-muted"></span><progress class="ui-progress" max="100" value="0" aria-label="${W[k][0]}"></progress></div>`).join(''); step(f) }
+  const step = f => { const it = items(); $$('#run > div').forEach((d, i) => { const p = Math.max(0, Math.min(1, f * it.length - i)), n = BR[from][2][it[i]]; $('progress', d).value = p * 100; $('.ui-num', d).textContent = p === 1 ? num(n) : p ? `${num(Math.round(n * p))} of ${num(n)}` : 'Waiting' }) }
+  const run = () => { let f = 0; bars(0); go('importing', '#rh'); timer = setInterval(() => { f += .05; step(Math.min(1, f)); if (f >= 1.1) { clearInterval(timer); fixed = false; res(); go('done', '#dh') } }, 90) }
+  $('#go').onclick = () => { if (!items().length) { $('#msg').innerHTML = `<p class="ui-error" style="margin-top:var(--sp-3)">${ui.icon('alert', 'sm')}<span>Tick at least one thing to bring</span></p>`; return $('#what input:not(:disabled)').focus() } if (locked) { locked = false } $('#msg').innerHTML = ''; btn(); run() }
+  $('#stop').onclick = () => { clearInterval(timer); go('default', '#h'); ui.toast('Stopped. Nothing was kept.') }
+  $('#undo').onclick = () => { go('default', '#h'); ui.toast(`Removed again. ${BR[from][0]} still has everything.`) }
+  $('#open').onclick = $('#skip').onclick = () => ui.toast('Opens a new tab')
+  $('#fromfile').onclick = $('#file2').onclick = () => $('#file').click()
+  $('#file').onchange = () => { const f = $('#file').files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const n = (r.result.match(/<a\s/gi) || []).length || Math.max(0, r.result.trim().split('\n').length - 1); ui.toast(n ? `${num(n)} ${/\.csv$/i.test(f.name) ? 'passwords' : 'bookmarks'} imported from ${f.name}` : 'Nothing to import in this file', { kind: n ? 'good' : 'warn' }) }; r.readAsText(f); $('#file').value = '' }
+  $('#pwb').innerHTML = [['parcels.example', 'Changed Nov 2026', 'Changed 2023'], ['townlibrary.example', 'Changed 2024', 'Changed Dec 2026'], ['studio-supplies.example', 'Changed 2025', 'Changed 2022']].map(([s, a, b], i) => `<fieldset class="ui-choices" style="margin-bottom:var(--sp-5)"><legend>${s}</legend>${[['Keep the one here', a], ['Take the one from Harbor', b]].map(([t, d], j) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="p${i}" ${j ? '' : 'checked'}><span class="ui-choice__text"><span>${t}</span><span class="ui-small ui-muted">${d}</span></span></label>`).join('')}</fieldset>`).join('')
+  $('#res').onclick = e => { if (e.target.closest('#cmp')) ui.open('pw', e.target.closest('#cmp')) }
+  $('#pw').addEventListener('close', () => { if ($('#pw').returnValue === 'ok') { fixed = true; res(); $('#open').focus() } })
+  draw(); if (ui.state === 'other-is-open') lock(); if (ui.state === 'importing') bars(.55); if (ui.state === 'done') res()
+  }
+</script>
+</body>
+</html>

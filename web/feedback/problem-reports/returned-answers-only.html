@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correct and send again: only the returned answers open</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.w { max-width: 680px; margin: 0 auto; padding: 32px 24px 48px; display: grid; gap: 24px; } .w > * { min-width: 0; } .w > [hidden] { display: none; }
+.fix { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); min-width: 0; } .fix h2 { margin: 0; font-size: 16px; line-height: 1.4; } .fix > div { min-width: 0; }
+.fix .head { display: flex; gap: 12px; align-items: start; justify-content: space-between; } .fix .head .ui-badge { flex: none; }
+.why { margin: 0; } .was { margin: 0; color: var(--text-muted); font-size: 13px; }
+.fine summary { cursor: pointer; padding: 12px 0; font-weight: 500; } .fine { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.up { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .up .ui-truncate { max-width: 100%; }
+@media (max-width: 480px) { .w { padding: 20px 16px 32px; } .fix { padding: 16px; } #send { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="w">
+  <header class="ui-stack ui-stack--sm"><h1 class="ui-title" id="t" tabindex="-1">Change 2 answers and send it again</h1><p class="ui-muted" id="lead">Outdoor dining permit for Harbour Bakery. Send it by Thursday 14 January.</p></header>
+  <form id="form" class="ui-stack ui-stack--lg" novalidate>
+    <section class="fix" id="f-tables" aria-labelledby="h1"><div class="head"><h2 id="h1">How many tables will stand outside?</h2><span class="st"></span></div>
+      <p class="why">8 tables leave 1.1 m of footpath. Prams and wheelchairs need 1.5 m, so 6 tables fit.</p>
+      <div class="ui-field"><label class="ui-label" for="tables">Tables</label><div class="ui-stepper" style="width:fit-content"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="tables" type="number" min="1" max="20" value="8" aria-describedby="tables-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div><p class="ui-error" id="tables-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <p class="was">You sent: 8</p></section>
+    <section class="fix" id="f-paper" aria-labelledby="h2"><div class="head"><h2 id="h2">Insurance certificate</h2><span class="st"></span></div>
+      <p class="why">Yours ends on 15 January. It has to cover the whole permit, 1 February to 31 December 2027.</p>
+      <div class="ui-field"><label class="ui-drop ui-drop--sm" id="drop"><i data-ui-icon="upload"></i><b>Add the new certificate</b><span>PDF or photo</span><input type="file" id="file" aria-label="Add the new certificate" aria-describedby="paper-e"></label>
+        <div class="up" id="up" hidden><i data-ui-icon="file"></i><span class="ui-truncate" id="fname"></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="rm">Remove</button></div><p class="ui-error" id="paper-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <p class="was">You sent: insurance-2026.pdf</p></section>
+    <div class="ui-field"><button class="ui-btn ui-btn--ghost" type="button" data-ui-toggle="word" style="justify-self:start">I think an answer was right</button><div id="word" hidden><label class="ui-label" for="msg" style="margin:8px 0">Tell the council why</label><textarea class="ui-textarea" id="msg" rows="3"></textarea><p class="ui-help">With a reason here you can send an answer unchanged.</p></div></div>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send again</button><span class="ui-muted" id="left" role="status"></span></div>
+  </form>
+  <section id="sent" class="ui-stack" hidden><ol class="ui-timeline"><li class="is-done"><span>Sent the first time</span><time>Mon 14 Dec</time></li><li class="is-done"><span>Returned with 2 notes</span><time>Tue 22 Dec</time></li><li class="is-done"><span id="what"></span><time>Today, 8:42 am</time></li><li class="is-now"><span>The council checks these 2 answers</span><time>by Mon 4 Jan</time></li></ol></section>
+  <details class="fine"><summary>9 answers are fine</summary><dl class="ui-dl ui-dl--rows"><div><dt>Business</dt><dd>Harbour Bakery</dd></div><div><dt>Address</dt><dd>38 High Street</dd></div><div><dt>Permit from</dt><dd>1 February 2027</dd></div><div><dt>Permit to</dt><dd>31 December 2027</dd></div><div><dt>Hours outside</dt><dd>7 am to 4 pm</dd></div><div><dt>Umbrellas</dt><dd>3, with weights</dd></div><div><dt>Alcohol</dt><dd>No</dd></div><div><dt>Contact</dt><dd>Malik Osei</dd></div><div><dt>Phone</dt><dd>5550 0186</dd></div></dl></details>
+</main>
+<script>
+const $ = id => document.getElementById(id); let file = ''
+const tablesOk = () => +$('tables').value >= 1 && +$('tables').value <= 6, why = () => $('msg').value.trim().length > 0
+const badge = ok => `<span class="ui-badge ${ok ? 'ui-badge--good' : 'ui-badge--warn'}">${ok ? 'Changed' : 'To change'}</span>`
+function draw() {
+  $('f-tables').querySelector('.st').innerHTML = badge(tablesOk()); $('f-paper').querySelector('.st').innerHTML = badge(!!file)
+  const n = !tablesOk() + !file; const s = n === 2 ? '' : n ? '1 answer left' : 'Both are changed'; if ($('left').textContent !== s) $('left').textContent = s
+}
+const err = (id, text) => { $(id + '-e').hidden = !text; $(id + '-e').querySelector('span').textContent = text || ''; const f = id === 'paper' ? $('file') : $(id); f.setAttribute('aria-invalid', !!text) }
+$('tables').addEventListener('input', () => { draw(); if (tablesOk()) err('tables') })
+$('tables').addEventListener('change', () => { const n = +$('tables').value; err('tables', n === 7 ? '7 tables leave 1.3 m of footpath. 6 fit.' : ''); draw() })
+const add = n => { file = n; $('fname').textContent = n; $('up').hidden = false; $('drop').hidden = true; err('paper'); draw() }
+$('drop').addEventListener('ui:files', e => { if (e.detail.files[0]) { add(e.detail.files[0].name); $('rm').focus() } })
+$('rm').onclick = () => { file = ''; $('up').hidden = true; $('drop').hidden = false; $('file').focus(); draw() }
+$('form').onsubmit = e => { e.preventDefault()
+  if (!why()) { if (!tablesOk()) err('tables', 'Choose 6 or fewer, or tell the council why below'); if (!file) err('paper', 'Add the new certificate'); if (!tablesOk()) return $('tables').focus(); if (!file) return $('file').focus() }
+  $('send').setAttribute('aria-busy', 'true'); setTimeout(() => sent(true), 700) }
+function sent(focus) { const c = [tablesOk() && `${$('tables').value} tables`, file && 'a new certificate', why() && 'a message'].filter(Boolean); $('form').hidden = true; $('sent').hidden = false; $('t').textContent = 'Sent again'; $('lead').textContent = 'The council looks only at the 2 returned answers, so it is quicker this time.'; $('what').textContent = 'Sent again with ' + c.join(' and '); document.querySelector('.fine summary').textContent = '9 answers stay as they were'; if (focus) $('t').focus() }
+if (ui.state === 'one-changed') $('tables').value = 6
+if (ui.state === 'sent') { $('tables').value = 6; file = 'x'; sent() }
+draw()
+</script>
+</body>
+</html>

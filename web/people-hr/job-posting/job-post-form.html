@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job post form with live advert</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1:focus, h2:focus { outline: none; }
+  .ui-textarea { field-sizing: content; }
+  .page { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: var(--sp-10); align-items: start; margin-top: var(--sp-6); }
+  .part + .part { margin-top: var(--sp-8); }
+  .part > h2 { font-size: var(--fs-16); font-weight: var(--fw-strong); margin: 0 0 var(--sp-3); }
+  .side { position: sticky; top: var(--sp-6); }
+  .side > p { margin: 0 0 var(--sp-2); }
+  .advert { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-6); background: var(--surface); overflow-wrap: anywhere; }
+  .advert h2 { font-size: var(--fs-24); line-height: 1.2; margin: 0 0 var(--sp-1); }
+  .advert h3 { font-size: var(--fs-14); margin: var(--sp-4) 0 var(--sp-1); }
+  .advert ul { margin: 0; padding-left: 1.2em; } .advert li { margin: 2px 0; }
+  .advert .ui-dl { margin-top: var(--sp-4); }
+  .place { display: flex; align-items: flex-start; gap: var(--sp-3); }
+  .place .ui-num { margin-left: auto; padding-left: var(--sp-3); }
+  .place .ui-choice { flex: 1; }
+  .bar { position: sticky; bottom: 0; z-index: 2; background: var(--surface); border-top: 1px solid var(--line); }
+  .bar > div { max-width: 1160px; margin: 0 auto; padding: var(--sp-3) var(--sp-8); display: flex; align-items: center; gap: var(--sp-3); }
+  .bar p { margin: 0 auto 0 0; min-width: 0; }
+  .see { display: none; }
+  .out { max-width: 640px; margin: 0 auto; padding: var(--sp-12) var(--sp-8); }
+  .out h1 { font-size: var(--fs-24); margin: 0 0 var(--sp-2); }
+  .out .ui-list { margin: var(--sp-6) 0; }
+  @media (max-width: 859px) {
+    .page { padding: var(--sp-4); } .cols { grid-template-columns: minmax(0, 1fr); } .side { display: none; } .see { display: inline-flex; }
+    .bar > div { padding: var(--sp-3) var(--sp-4); } .out { padding: var(--sp-6) var(--sp-4); }
+  }
+</style>
+</head>
+<body>
+<div data-ui-when="default empty errors">
+  <main class="page">
+    <h1 class="ui-title" id="h">Post a job</h1>
+    <div class="cols">
+      <form id="form" novalidate>
+        <section class="part"><h2>The job</h2><div class="ui-fields">
+          <div class="ui-field"><label class="ui-label" for="title">Job title</label><input class="ui-input" id="title" value="Practice nurse" autocomplete="off"></div>
+          <div class="ui-field is-half"><label class="ui-label" for="place">Place</label><span class="ui-select"><select id="place"><option>Fairlea clinic</option><option>Redcliff clinic</option><option>Harbour Road clinic</option></select></span></div>
+          <div class="ui-field is-half"><label class="ui-label" for="hours">Hours a week</label><input class="ui-input" id="hours" inputmode="decimal" value="24"></div>
+          <div class="ui-field is-half is-keep"><label class="ui-label" for="from">Pay from</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="from" inputmode="decimal" value="44.00"></div></div>
+          <div class="ui-field is-half is-keep"><label class="ui-label" for="to">Pay to</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="to" inputmode="decimal" value="49.50"><span class="ui-control__affix">an hour</span></div></div>
+        </div></section>
+        <section class="part"><h2>The advert</h2><div class="ui-fields">
+          <div class="ui-field"><label class="ui-label" for="do">What you do</label><textarea class="ui-textarea" id="do" rows="4" aria-describedby="do-h">See your own patients: wounds, vaccinations, blood tests
+Call people back with their results
+Look after the treatment room with one other nurse</textarea><p class="ui-help" id="do-h">One line for each point.</p></div>
+          <div class="ui-field"><label class="ui-label" for="need">What you need</label><textarea class="ui-textarea" id="need" rows="3">Registered nurse
+One year in a clinic or on a ward</textarea></div>
+        </div></section>
+        <section class="part"><h2>Where it shows</h2>
+          <div class="ui-choices ui-choices--list" id="places"></div>
+          <div class="ui-fields" style="margin-top:var(--sp-5)"><div class="ui-field is-half"><label class="ui-label" for="until">Shows until</label><div class="ui-control" data-ui-date id="untilbox"><input class="ui-input" id="until" data-value="2027-01-24" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>
+        </section>
+      </form>
+      <aside class="side" aria-label="The advert"><p class="ui-small ui-muted">What applicants see</p><div class="advert" id="live"></div></aside>
+    </div>
+  </main>
+  <div class="bar" data-ui-foot><div><p id="cost"></p><button class="ui-btn see" id="see" type="button">See advert</button><button class="ui-btn ui-btn--primary" type="button" id="publish">Publish job</button></div></div>
+</div>
+<main class="out" data-ui-when="published" hidden>
+  <h1 id="ph">Practice nurse is published</h1>
+  <p class="ui-muted" id="pl"></p>
+  <ul class="ui-list ui-list--flush" id="live-places"></ul>
+  <div class="ui-row ui-row--wrap"><button class="ui-btn" id="see2">See advert</button><button class="ui-btn" id="edit">Edit</button><button class="ui-btn ui-btn--danger-quiet" id="down">Take it down</button></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="adv" aria-label="The advert"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">What applicants see</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="advert" id="live2"></div></div></dialog>
+<script>
+  {
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
+    // Shows or clears the message under one field, without touching what was typed
+    const fault = (input, text) => {
+      const box = input.closest('.ui-field') || input.parentElement
+      let p = box.querySelector(':scope > .ui-error')
+      if (!text) { p?.remove(); input.removeAttribute('aria-invalid'); if (input.dataset.desc !== undefined) input.setAttribute('aria-describedby', input.dataset.desc); return false }
+      if (!p) { p = document.createElement('p'); p.className = 'ui-error'; p.id = input.id + '-err'; box.append(p) }
+      p.innerHTML = ui.icon('alert', 'sm') + '<span>' + ui.escape(text) + '</span>'
+      if (input.dataset.desc === undefined) input.dataset.desc = input.getAttribute('aria-describedby') || ''
+      input.setAttribute('aria-describedby', (input.dataset.desc + ' ' + p.id).trim())
+      input.setAttribute('aria-invalid', 'true'); return true
+    }
+    // Opens another view of the same page and moves the focus to its heading
+    const go = (state, head) => { ui.setState(state); scrollTo(0, 0); const h = $(head); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); ui.settle(h.closest('[data-ui-when]') || h) } }
+    // Runs once the kit has set up the pickers
+    const ready = fn => document.addEventListener('ui:state', () => queueMicrotask(fn), { once: true })
+
+  document.documentElement.style.setProperty('--bar-bottom', '72px')
+  const PLACES = [['own', 'Our careers page', 'Live at once', 0, true], ['town', 'Fairlea Town Jobs', 'Up to 2 hours', 0, true], ['nat', 'National job site', 'Up to 2 hours, on top of the list for 7 days', 180, true], ['nurse', 'Nurses’ association board', 'Checked by a person, 1 working day', 95, false]]
+  $('#places').innerHTML = PLACES.map(([id, name, when, cost, on]) => `<label class="ui-choice place"><input class="ui-check ui-check--lg" type="checkbox" value="${id}" ${on ? 'checked' : ''}><span class="ui-choice__text"><span>${name}</span><span class="ui-small ui-muted">${when}</span></span><span class="ui-num">${cost ? '$' + cost : 'Free'}</span></label>`).join('')
+  const el = id => document.getElementById(id), val = id => el(id).value.trim()
+  const num = id => { const n = parseFloat(val(id).replace(/[$,\s]/g, '')); return isNaN(n) ? null : n }
+  const chosen = () => PLACES.filter(p => $(`#places [value=${p[0]}]`).checked), total = () => chosen().reduce((s, p) => s + p[3], 0)
+  const until = () => { const v = $('#untilbox').uiValue ?? '2027-01-24'; return v ? ui.date.text(ui.date.fromIso(v)) : '' }
+  const lines = id => val(id).split('\n').map(s => s.trim()).filter(Boolean)
+  const pay = () => { const a = num('from'), b = num('to'); return a && b && a !== b ? `${ui.money(a)} to ${ui.money(b)} an hour` : a || b ? `${ui.money(a || b)} an hour` : '' }
+  const gap = t => `<span class="ui-muted">${t}</span>`
+  const draw = () => {
+    const list = (h, id) => lines(id).length ? `<h3>${h}</h3><ul>${lines(id).map(l => `<li>${ui.escape(l)}</li>`).join('')}</ul>` : ''
+    const html = `<h2>${val('title') ? ui.escape(val('title')) : gap('Job title')}</h2><div class="ui-muted">Elmfield Clinic, ${ui.escape(val('place').replace(' clinic', ''))}</div>
+      <dl class="ui-dl ui-dl--start"><dt>Pay</dt><dd>${pay() || gap('Not stated')}</dd><dt>Hours</dt><dd>${val('hours') ? ui.escape(val('hours')) + ' a week' : gap('Not stated')}</dd><dt>Apply by</dt><dd>${until() || gap('No date')}</dd></dl>${list('What you do', 'do')}${list('What you need', 'need')}`
+    $('#live').innerHTML = html; $('#live2').innerHTML = html
+    const n = chosen().length
+    $('#cost').innerHTML = `<b class="ui-num">${total() ? '$' + total() : 'Free'}</b> <span class="ui-muted">${n === 1 ? '1 place' : n + ' places'}</span>`
+  }
+  $('#form').addEventListener('input', e => { if (e.target.getAttribute('aria-invalid')) fault(e.target); if (e.target.type === 'checkbox') noPlace(false); draw() })
+  $('#form').addEventListener('ui:change', draw); $('#form').addEventListener('submit', e => e.preventDefault())
+  const noPlace = on => { let p = el('noplace'); if (!on) return p?.remove(); if (!p) { p = document.createElement('p'); p.id = 'noplace'; p.className = 'ui-error'; p.innerHTML = ui.icon('alert', 'sm') + '<span>Choose at least one place</span>'; $('#places').after(p) } }
+  const check = () => {
+    const bad = []
+    if (fault(el('title'), val('title') ? '' : 'Write the job title, such as Practice nurse')) bad.push(el('title'))
+    if (fault(el('hours'), num('hours') > 0 && num('hours') <= 60 ? '' : 'Write the hours as a number, such as 24')) bad.push(el('hours'))
+    if (fault(el('from'), num('from') ? '' : 'Write what it pays')) bad.push(el('from'))
+    if (fault(el('to'), num('to') && num('from') > num('to') ? 'Must be more than the lowest pay' : '')) bad.push(el('to'))
+    if (fault(el('do'), lines('do').length ? '' : 'Write at least one thing the person does')) bad.push(el('do'))
+    if (el('until').getAttribute('aria-invalid')) bad.push(el('until'))
+    noPlace(!chosen().length); if (!chosen().length) bad.push($('#places input'))
+    return bad
+  }
+  const published = () => {
+    $('#ph').textContent = `${val('title') || 'The job'} is published`; $('#pl').textContent = `It shows until ${until()}. Applications go to your Jobs inbox.`
+    $('#live-places').innerHTML = chosen().map(p => `<li class="ui-list__row"><span class="ui-two"><span>${p[1]}</span><small>${p[0] === 'own' ? 'Anyone can see it now' : p[2].split(',')[p[0] === 'nurse' ? 1 : 0].trim().replace(/^./, c => c.toUpperCase())}</small></span><span class="ui-list__end"><span class="ui-status ${p[0] === 'own' ? 'ui-status--done' : 'ui-status--part'}">${p[0] === 'own' ? 'Live' : 'On its way'}</span></span></li>`).join('')
+  }
+  $('#publish').onclick = e => {
+    const bad = check(); if (bad.length) { bad[0].focus(); return }
+    const b = e.currentTarget; b.setAttribute('aria-busy', 'true')
+    setTimeout(() => { b.removeAttribute('aria-busy'); published(); go('published', '#ph') }, 600)
+  }
+  $('#see').onclick = () => ui.open('adv', $('#see')); $('#see2').onclick = () => ui.open('adv', $('#see2'))
+  $('#edit').onclick = () => go('default', '#h')
+  $('#down').onclick = () => { go('default', '#h'); ui.toast('Taken down everywhere. The draft is kept.', { action: 'Publish again', onAction() { published(); go('published', '#ph') } }) }
+  ready(() => {
+    if (ui.state === 'empty' || ui.state === 'errors') { ['title', 'hours', 'from', 'to', 'do', 'need'].forEach(id => { el(id).value = '' }); $$('#places input').forEach((c, i) => { c.checked = i === 0 }) }
+    if (ui.state === 'errors') { el('title').value = 'Practice nurse'; check() }
+    draw(); if (ui.state === 'published') published()
+  })
+  }
+</script>
+</body>
+</html>

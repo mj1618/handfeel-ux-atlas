@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select text in a photo</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); padding: 32px 24px; } [hidden] { display: none !important; }
+  .two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px 40px; align-items: start; max-width: 1040px; margin: 0 auto; } .two > * { min-width: 0; }
+  .form { display: grid; gap: 16px; min-width: 0; } .form > * { min-width: 0; }
+  /* The camera: a dark frame with the live picture on top and its buttons below. White and black in every theme, as on a phone. */
+  .cam { --lens: #fff; --dark: #14181a; --hit: #ffd84d; --ok: #63e09a; display: grid; border-radius: var(--r-lg); overflow: hidden; background: var(--dark); color: var(--lens); min-width: 0; }
+  .cam__view { position: relative; aspect-ratio: 4 / 3; overflow: hidden; } .cam__scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .cam__tip { position: absolute; inset: 10px 10px auto; width: fit-content; max-width: calc(100% - 20px); margin: 0 auto; padding: 4px 12px; border-radius: 99px; background: color-mix(in oklab, var(--dark) 86%, transparent); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); text-align: center; pointer-events: none; }
+  .cam__bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 10px 12px; min-height: 76px; } .cam__bar > :last-child { justify-self: end; } .cam__bar > :first-child { justify-self: start; }
+  .cam .ui-btn--ghost { color: var(--lens); } .cam .ui-btn--ghost:hover, .cam .ui-btn--ghost[aria-pressed="true"] { background: color-mix(in oklab, var(--lens) 18%, transparent); } .cam :focus-visible { outline: 3px solid var(--lens); outline-offset: 2px; }
+  .fire { width: 56px; height: 56px; padding: 0; border: 3px solid var(--lens); border-radius: 50%; background: radial-gradient(circle, var(--lens) 0 58%, transparent 60%); cursor: pointer; } .fire:active { scale: .93; }
+  .flash::after { content: ""; position: absolute; inset: 0; background: var(--lens); animation: fl .3s ease-out forwards; pointer-events: none; } @keyframes fl { to { opacity: 0; } }
+  .off { display: grid; place-content: center; justify-items: center; gap: 12px; aspect-ratio: 4 / 3; padding: 16px; text-align: center; border: 1px dashed var(--line-field); border-radius: var(--r-lg); } .off p { margin: 0; max-width: 34ch; text-wrap: balance; } .off > svg:first-child { color: var(--text-muted); }
+  .crop { display: block; width: 100%; max-width: 260px; height: auto; border: 1px solid var(--line); border-radius: var(--r-sm); background: #eee; }
+  .came { animation: came 1.2s ease-out; } @keyframes came { from { background-color: color-mix(in oklab, var(--accent) 22%, var(--surface)); } }
+  @media (max-width: 859px) { .two { grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 560px; } } @media (max-width: 639px) { body { padding: 16px; } }
+  @media (prefers-reduced-motion: reduce) { .came, .flash::after { animation: none; } .flash::after { opacity: 0; } }
+  .photo { position: relative; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 3; background: linear-gradient(100deg, #9fb8bd, #cddcdc 46%, #87a3a8); container-type: inline-size; } .photo > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sheet { position: absolute; left: 12%; top: 7%; width: 76%; height: 86%; padding: 5cqw 6cqw; background: #fdfcf7; color: #22282b; box-shadow: 0 1.500cqw 4cqw #0004; rotate: -1.600deg; font-family: Georgia, "Times New Roman", serif; font-size: 3.700cqw; line-height: 1.500; } .sheet::before { content: ""; position: absolute; left: 38%; top: -2.500cqw; width: 24%; height: 5cqw; background: #e9dba6cc; }
+  .sheet h2 { margin: 0 0 2.400cqw; font: 700 6.200cqw/1.150 Georgia, serif; } .sheet p { margin: 0 0 2.200cqw; } .sheet ::selection { background: #f7c948; color: #111; } .sheet *, .sheet { user-select: text; -webkit-user-select: text; cursor: text; }
+  .sheet .it { border-radius: 3px; cursor: pointer; text-decoration: underline; text-decoration-color: #b06a00; text-decoration-thickness: 2px; text-underline-offset: 3px; } .sheet .it:hover, .sheet .it[aria-expanded="true"] { background: #f7c94866; } .sheet .it:focus-visible { outline: 2px solid #1b5fae; outline-offset: 2px; }
+  .is-plain .sheet { filter: blur(1.100cqw); } .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } #plain { min-height: 300px; font-size: var(--fs-16); line-height: 24px; } #note { min-height: 190px; }
+  .bar { display: flex; padding: 4px; } .none { position: absolute; inset: auto 12px 12px; width: fit-content; margin: 0 auto; } .chair { aspect-ratio: 4 / 3; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="two">
+  <h1 class="ui-sr">Select text in a photo</h1>
+  <div><div class="photo" id="photo"></div><textarea class="ui-textarea" id="plain" aria-label="Text in the photo" hidden></textarea>
+    <div class="acts" id="acts"><button class="ui-btn" type="button" id="all">Copy all text</button><button class="ui-btn ui-btn--ghost" type="button" id="swap" aria-pressed="false">Show as plain text</button></div></div>
+  <div class="ui-field"><label class="ui-label" for="note">Note for Harbour Bakery</label><textarea class="ui-textarea" id="note" placeholder="Select something in the photo, or type"></textarea><p class="ui-help" id="tip">Drag across the words, or press an underlined one.</p></div>
+</main>
+<div class="ui-popover ui-popover--flush" id="bar" popover="manual" role="toolbar" aria-label="Selected text"><div class="bar"><button class="ui-btn ui-btn--ghost" type="button" data-add>Add to note</button><button class="ui-btn ui-btn--ghost" type="button" data-copy>Copy</button></div></div>
+<div class="ui-menu ui-menu--sheet" id="menu" popover></div>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const svg = (d, c = '') => `<svg class="ui-icon ${c}" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const CAM = svg('<path d="M3 6.5h3L7.5 4h5L14 6.5h3v9.5H3z"/><circle cx="10" cy="11" r="3"/>'), LIGHT = svg('<path d="M6 3h8l-1.5 5.5V17h-5V8.500zM6.800 6h6.400M10 10.500v2"/>'), SCAN = svg('<path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4M6.500 8h7M6.500 11.500h5"/>');
+const still = () => hf.reducedMotion || hf.paused, T = 'font-family="ui-sans-serif,system-ui,Helvetica,Arial,sans-serif"', M = 'font-family="ui-monospace,Menlo,Consolas,monospace"';
+/* This page asks for no camera: what the lens sees is drawn. A real one puts a video element in the same place. */
+const blocked = (again) => { const d = document.createElement('div'); d.className = 'off'; d.innerHTML = `${ui.icon('lock')}<b>Your browser blocks the camera</b><p class="ui-small ui-muted">Allow it beside the web address, then try again. Or type it in.</p><button class="ui-btn" type="button">Try again</button>`; $('button', d).onclick = again; return d; };
+/* A hand is never quite still */
+function sway(el, on = () => true) { const t0 = performance.now(); (function f(t) { if (!el.isConnected) return; if (!still() && on()) el.style.translate = `${Math.sin((t - t0) / 1300) * .5}% ${Math.sin((t - t0) / 900) * .5}%`; requestAnimationFrame(f); })(t0); }
+const openMenu = (m, by) => { ui.show(m, by); ($('[aria-checked=true]', m) || $('.ui-menu__item', m)).focus({ preventScroll: true }); m.ontoggle = (e) => { if (e.newState === 'closed' && by.isConnected && (document.activeElement === document.body || m.contains(document.activeElement))) by.focus({ preventScroll: true }); }; };
+/* A notice behind a glass door. Things a computer knows are underlined: a date, a phone number, an email address, a street. */
+const it = (k, t, v = t) => `<span class="it" role="button" tabindex="0" data-k="${k}" data-v="${v}" aria-haspopup="menu" aria-expanded="false">${t}</span>`;
+const NOTICE = `<h2>Holiday hours</h2><p>We close on ${it('date', 'Thursday 31 December', '2026-12-31')} at 1 pm and open again on ${it('date', 'Monday 4 January', '2027-01-04')}.</p><p>Bread orders for January by email: ${it('mail', 'orders@harbour-bakery.example')} or call ${it('phone', '0491 570 158')}.</p><p>Deliveries to the back door, ${it('place', '14 Jetty Road')}.</p>`;
+const photo = $('#photo'), note = $('#note'), bar = $('#bar'), menu = $('#menu'), plain = $('#plain'); let on, picked = '';
+const full = () => $$('h2, p', photo).map((p) => p.textContent).join('\n');
+function draw() { photo.innerHTML = `<svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" fill-opacity=".25" d="M40 0h70L20 300h-70zM340 0h24L270 300h-24z"/><path fill="#4b3a2c" d="M0 0h400v7H0zM0 293h400v7H0zM0 0h8v300H0zM392 0h8v300h-8z"/></svg><div class="sheet">${NOTICE}</div>`; }
+const add = (t) => { const v = note.value; ui.write(note, v ? `${v.replace(/\s+$/, '')}\n${t}` : t); hide(); getSelection().removeAllRanges(); note.focus({ preventScroll: true }); ui.say('Added to the note'); };
+const copy = async (t, b) => { try { await navigator.clipboard.writeText(t); } catch { /* the clipboard is closed to this frame */ } hide(); ui.toast(t.length > 40 ? 'Text copied' : `Copied ${t}`); b?.focus?.(); };
+const hide = () => { if (bar.matches(':popover-open')) ui.hide(bar); };
+/* When the finger or the mouse lets go of a selection, the two things to do with it stand above it */
+function offer() { const s = getSelection(), t = s.toString().replace(/\s*\n+\s*/g, '\n').trim(); if (!t || !s.rangeCount || !photo.contains(s.anchorNode) || !photo.contains(s.focusNode)) return hide(); picked = t; const r = s.getRangeAt(0).getBoundingClientRect(); ui.show(bar, photo, { at: { x: r.left + r.width / 2 - 90, y: r.bottom + 6 }, manual: true }); }
+document.addEventListener('pointerup', (e) => { if (!bar.contains(e.target)) setTimeout(offer); }); document.addEventListener('keyup', (e) => { if (e.shiftKey || e.key === 'Shift') offer(); if (e.key === 'Escape') { hide(); getSelection().removeAllRanges(); } }); bar.addEventListener('pointerdown', (e) => e.preventDefault());
+$('[data-add]').onclick = () => add(picked); $('[data-copy]').onclick = () => copy(picked);
+const DO = { date: ['calendar', 'Add to calendar', 'Added to your calendar'], phone: ['user', 'Save as contact phone', 'Phone saved for Harbour Bakery'], mail: ['mail', 'Write an email', 'A new email is open'], place: ['map-pin', 'Show on the map', 'The map is open'] };
+function choose(b) { if (getSelection().toString().trim()) return; on = b; const [icon, text] = DO[b.dataset.k]; menu.setAttribute('aria-label', b.textContent); menu.innerHTML = `<div class="ui-menu__label">${b.textContent}</div><button class="ui-menu__item" data-d="add">${ui.icon('plus')}<span>Add to note</span></button><button class="ui-menu__item" data-d="copy">${ui.icon('copy')}<span>Copy</span></button><button class="ui-menu__item" data-d="do">${ui.icon(icon)}<span>${text}</span></button>`; b.setAttribute('aria-expanded', true); openMenu(menu, b); }
+menu.addEventListener('toggle', (e) => { if (e.newState === 'closed') on?.setAttribute('aria-expanded', false); });
+menu.onclick = (e) => { const d = e.target.closest('[data-d]')?.dataset.d; if (!d) return; ui.hide(menu); const t = on.textContent; if (d === 'add') add(t); else if (d === 'copy') copy(t, on); else ui.toast(DO[on.dataset.k][2]); };
+photo.onclick = (e) => { const b = e.target.closest('.it'); if (b) choose(b); }; photo.onkeydown = (e) => { const b = e.target.closest('.it'); if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); getSelection().removeAllRanges(); choose(b); } };
+$('#all').onclick = (e) => copy(plain.hidden ? full() : plain.value, e.currentTarget);
+function asText(v, focus) { const b = $('#swap'); photo.hidden = v; plain.hidden = !v; if (v && !plain.value) plain.value = full(); b.textContent = v ? 'Show the photo' : 'Show as plain text'; hide(); $('#tip').textContent = v ? 'Correct what was read wrong, then copy it.' : 'Drag across the words, or press an underlined one.'; if (focus && v) plain.focus(); }
+$('#swap').onclick = () => asText(plain.hidden, true); $('#swap').removeAttribute('aria-pressed');
+draw(); const s = ui.state;
+if (s === 'plain-text') asText(true); if (s === 'no-text-found') { photo.innerHTML = `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo of a bread shelf"><path fill="#d8c7ac" d="M0 0h400v300H0z"/><path fill="#8d6238" d="M0 128h400v14H0zM0 252h400v14H0z"/><g fill="#c98a4b"><ellipse cx="80" cy="104" rx="52" ry="26"/><ellipse cx="200" cy="102" rx="50" ry="28"/><ellipse cx="320" cy="104" rx="52" ry="26"/><ellipse cx="130" cy="226" rx="64" ry="28"/><ellipse cx="280" cy="226" rx="64" ry="28"/></g><g stroke="#f1d3a4" stroke-width="5" stroke-linecap="round"><path d="M56 96l12 14M76 92l12 16M98 94l10 14M176 92l12 16M198 90l12 16M298 94l12 14M320 92l12 16M100 214l14 18M126 210l14 20M250 214l14 18M278 210l14 20"/></g></svg>`; $('#acts').innerHTML = `<button class="ui-btn" type="button" id="other">${CAM}Choose another photo</button>`; $('#tip').textContent = 'No text found in this photo.'; $('#tip').classList.add('ui-strong'); $('#other').onclick = () => { location.search = ''; }; }
+function pick(a, b) { const r = document.createRange(), p = $$('.sheet p', photo)[0]; r.setStart(p.firstChild, a); r.setEnd(p.children[0].firstChild, b); getSelection().removeAllRanges(); getSelection().addRange(r); }
+if (s === 'selected' || (s === 'default' && hf.preview)) requestAnimationFrame(() => { pick(0, 20); offer(); });
+</script>
+</body>
+</html>

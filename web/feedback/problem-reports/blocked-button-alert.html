@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checks before going on: alert that fixes itself</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.w { max-width: 560px; margin: 0 auto; padding: 40px 24px; display: grid; gap: 24px; } .w > * { min-width: 0; }
+.box { border: 1px solid color-mix(in oklab, var(--bad) 45%, var(--surface)); border-radius: var(--r-lg); background: color-mix(in oklab, var(--bad) 6%, var(--surface)); } .box[data-ok] { border-color: color-mix(in oklab, var(--good) 45%, var(--surface)); background: color-mix(in oklab, var(--good) 7%, var(--surface)); }
+.box h2 { margin: 0; padding: 14px 16px; font-size: 16px; display: flex; gap: 10px; align-items: center; } .box h2 .ui-icon { color: var(--bad); flex: none; } .box[data-ok] h2 .ui-icon { color: var(--good); } .box h2:focus { outline: 0; }
+.box ul { list-style: none; margin: 0; padding: 0; } .box li { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; padding: 12px 16px; border-top: 1px solid var(--line); } .box li > div { flex: 1 1 240px; min-width: 0; } .box li p { margin: 0; } .box li.ok { color: var(--text-muted); } .box li.ok .ui-icon { color: var(--good); }
+@media (max-width: 480px) { .w { padding: 20px 16px 32px; } #go, .box li .ui-btn { width: 100%; } .box li.ok > span { flex: none; } }
+</style>
+</head>
+<body>
+<main class="w">
+  <h1 class="ui-title">Outdoor dining permit</h1>
+  <dl class="ui-dl ui-dl--rows"><div><dt>Business</dt><dd>Harbour Bakery</dd></div><div><dt>Tables outside</dt><dd>6</dd></div><div><dt>Starts</dt><dd id="start">21 December 2026</dd></div><div><dt>Fee</dt><dd class="ui-num" id="fee">$180.00</dd></div></dl>
+  <section class="box" id="box" aria-labelledby="bt" hidden><h2 id="bt" tabindex="-1"></h2><ul id="list"></ul></section>
+  <button class="ui-btn ui-btn--primary ui-btn--lg" id="go" type="button">Lodge application</button>
+</main>
+<script>
+const $ = id => document.getElementById(id)
+const P = {
+  start: { t: 'The start date has passed', d: 'The next free start is Monday 4 January.', b: 'Start on 4 January', ok: 'Starts on 4 January 2027', fix() { $('start').textContent = '4 January 2027' } },
+  fee: { t: 'The fee went up this week', d: 'It is $186.00 now, not $180.00.', b: 'Use $186.00', ok: 'Fee is $186.00', fix() { $('fee').textContent = '$186.00' } },
+  mail: { t: 'Your email is not confirmed', d: 'Press the link we sent to office@harbourbakery.example, then come back.', b: 'I pressed it', ok: 'Email confirmed', slow: 1 } }
+let tried = 0
+function row(k, st) { const p = P[k]; return st === 'ok' ? `<span class="ui-row">${ui.icon('check')}<span>${p.ok}</span></span>` : `<div><p class="ui-strong">${p.t}</p><p>${p.d}</p></div><button class="ui-btn" type="button" data-fix="${k}">${p.b}</button>` }
+function head() { const n = Object.values(P).filter(p => !p.done).length; $('box').toggleAttribute('data-ok', !n); $('bt').innerHTML = n ? `${ui.icon('alert')}<span>${n === 1 ? 'One thing is' : n + ' things are'} in the way</span>` : `${ui.icon('check-circle')}<span>Everything is right now</span>`; return n }
+function block(focus) { $('box').hidden = false; $('list').innerHTML = Object.keys(P).map(k => `<li data-k="${k}" class="${P[k].done ? 'ok' : ''}">${row(k, P[k].done && 'ok')}</li>`).join(''); head(); if (focus) $('bt').focus() }
+$('list').onclick = e => { const b = e.target.closest('[data-fix]'); if (!b || b.getAttribute('aria-busy')) return; const k = b.dataset.fix, p = P[k]; b.setAttribute('aria-busy', 'true')
+  setTimeout(() => { const li = b.closest('li'); if (p.slow && !tried++) { p.d = 'Not confirmed yet. Press the link in the email, then try again.'; p.b = 'Try again'; li.innerHTML = row(k); li.querySelector('button').insertAdjacentHTML('beforebegin', ''); li.querySelector('button').focus(); return ui.say(p.d) }
+    p.done = true; p.fix?.(); li.className = 'ok'; li.innerHTML = row(k, 'ok'); const n = head(); ui.say(p.ok + (n ? '' : '. Everything is right now')); ui.settle($('go')); const next = li.parentNode.querySelector('[data-fix]'); (n && next ? next : $('go')).focus({ preventScroll: true }) }, p.slow ? 900 : 350) }
+$('go').onclick = () => { if ($('go').classList.contains('ui-btn--done')) return; const g = $('go'); g.setAttribute('aria-busy', 'true'); setTimeout(() => { g.removeAttribute('aria-busy'); if (Object.values(P).some(p => !p.done)) return block(true)
+  g.className = 'ui-btn ui-btn--done ui-btn--lg'; g.setAttribute('aria-disabled', 'true'); g.innerHTML = ui.icon('check') + 'Lodged'; $('box').hidden = true; g.insertAdjacentHTML('afterend', '<p class="ui-muted" role="status">You get an answer by Monday 18 January. The number is 7731.</p>') }, 700) }
+if (ui.state === 'one-left') { for (const k of ['start', 'fee']) { P[k].done = true; P[k].fix() } } if (ui.state === 'all-right') { for (const k in P) { P[k].done = true; P[k].fix?.() } }
+if (ui.state !== 'not-pressed') block()
+</script>
+</body>
+</html>

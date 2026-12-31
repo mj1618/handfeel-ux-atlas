@@ -76,4 +76,5 @@ The faces run over the full width at the top. The calendar follows, then pattern
 - [Mood meter with feeling words](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/mood-meter.md): Feelings on a field: right is pleasant, up is high energy; press the word that fits.
 - [Faces scale](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/faces-scale.md): Five faces from awful to great with a word below each; press the one that fits.
 - [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md): Show how far goals and projects are, what they cost, and what is in danger.
+- Alternative to [Symptom log with chips and strength](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/symptom-chips.md) in Prescriptions and treatment: Press what you feel, then say how strong; the last seven days stand beside it as dots.
 - Alternative to [Habit tracker with a week of ticks](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/habit-tracker.md) in Habit and fitness trackers: A row per habit with the last 7 days; press the large circle to tick today.

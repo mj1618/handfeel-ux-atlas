@@ -79,6 +79,7 @@ Every page fills the screen: picture on top, words below, dots above the buttons
 - tv: Left and right on the remote, OK for Next, Back to leave.
 - watch: None. Say it on the phone; the watch opens with the first useful screen.
 - car: None: nothing to read while driving.
+- Equivalent to [Skip all, find it in Help](https://mj1618.github.io/handfeel-ux-atlas/index/types/coming-back/skip-all-help-menu.md) in Coming back after a while: One press skips the whole introduction. It waits in the Help menu until you want it.
 
 ## Also consider
 

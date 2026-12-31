@@ -70,6 +70,7 @@ The card fills the width. All buttons are 48 px high, and Save contact is in rea
 - watch: A card with the code only, one press from the watch face.
 - print: The paper card, with the same address printed small.
 - voice: “Call Helen from Marlow and Finch”.
+- Equivalent to [Business card scanner](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture/business-card-scanner.md) in Camera scanners: Take a photo of the card; name, phone and email go into the right contact fields.
 
 ## Also consider
 

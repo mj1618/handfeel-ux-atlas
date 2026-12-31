@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order at the table by QR code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 220px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.okhead { display: flex; gap: 10px; } .okhead .ui-icon { color: var(--good); flex: none; margin-top: 6px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { padding-top: 0; } .bar { position: sticky; top: 0; z-index: 3; background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } .bar b { font-size: var(--fs-20); line-height: 26px; display: block; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-10); align-items: start; } .menu { display: grid; gap: var(--sp-8); } .menu h2 { font-size: var(--fs-20); line-height: 26px; padding-bottom: var(--sp-2); }
+.dish { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; padding: var(--sp-4) 0; border-top: 1px solid var(--line); min-height: 76px; } .dish b { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-medium); display: block; } .dish .pr { font-variant-numeric: tabular-nums; } .dish.out b { color: var(--text-muted); }
+.st { display: inline-grid; grid-template-columns: 44px 32px 44px; align-items: center; border: 1px solid var(--line-press); border-radius: 99px; overflow: clip; } .st.one { grid-template-columns: 44px; } .st button { height: 44px; border: 0; background: none; color: inherit; cursor: pointer; display: grid; place-items: center; } .st button:hover { background: var(--wash-1); } .st button:focus-visible { outline-offset: -3px; border-radius: 99px; } .st span { text-align: center; font-weight: var(--fw-strong); }
+.tab { position: sticky; top: 84px; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); } .tab ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); } .tab li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--sp-2); } .tab .h { display: flex; justify-content: space-between; gap: var(--sp-3); align-items: baseline; } .tab .sum { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: var(--sp-3); font-size: var(--fs-16); font-weight: var(--fw-strong); }
+.foot { display: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } #side { display: none; } .foot { display: block; position: fixed; inset: auto 0 0; z-index: 4; background: var(--surface); border-top: 1px solid var(--line-press); padding: var(--sp-3) var(--sp-4); } .foot .ui-btn { justify-content: space-between; } .foot[hidden] { display: none; } .sheet .tab { border: 0; padding: 0; position: static; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="bar"><div><b>Table 12</b><span class="quiet">Harrow Street Cafe</span></div><button class="ui-btn ui-btn--lg" id="call"><i data-ui-icon="bell"></i>Call a waiter</button></header>
+  <div id="msg" role="status"></div>
+  <div class="two"><div class="menu" id="menu"></div><aside id="side" aria-label="Your order"></aside></div>
+</main>
+<div class="foot" id="foot" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="show"></button></div>
+<dialog class="ui-dialog ui-dialog--sheet sheet" id="sh" aria-label="Your order"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body" id="shb"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="cd" aria-labelledby="ct"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ct">What do you need?</h2></div><div class="ui-dialog__body ui-stack ui-stack--sm" id="needs"></div></dialog>
+<script>
+/* ---- the same people and data in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state, money = ui.money;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`, sum = (a, f) => a.reduce((t, x) => t + f(x), 0), cents = (n) => Math.round(n * 100) / 100;
+/* Harrow Street: a homeware shop with a cafe. The till, the tables and the counter belong to the same place. */
+const SHOP = 'Harrow Street', TABLE = 12;
+/* Draw again without losing the keyboard's place: pressable things carry data-k. */
+function paint(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) (el.querySelector(`[data-k="${CSS.escape(k)}"]:not(:disabled)`) || el.querySelector(`[data-k="${CSS.escape(k)}"]`)?.parentElement.querySelector('button:not(:disabled)'))?.focus({ preventScroll: true });
+}
+/* ---- this option ---- */
+const MENU = [['Breakfast', [['eggs', 'Eggs on sourdough', 18.5, 'Two eggs your way, relish'], ['mush', 'Mushrooms on toast', 21, 'Goat’s cheese, thyme. Vegetarian'], ['pan', 'Buttermilk pancakes', 19, 'Berries, maple syrup'], ['gran', 'Toasted granola', 14.5, 'Yoghurt, poached pear']]], ['Drinks', [['flat', 'Flat white', 5, ''], ['choc', 'Hot chocolate', 5.5, ''], ['oj', 'Orange juice, pressed', 8, ''], ['tea', 'Pot of tea', 5.5, 'Black, green or mint']]]];
+const DISH = Object.fromEntries(MENU.flatMap((g) => g[1]).map((d) => [d[0], d])), OUT = S === 'sold-out' ? ['pan'] : [];
+let cart = {}, rounds = [], kitchen = S !== 'kitchen-closed';
+if (S === 'default' || S === 'sold-out') { cart = S === 'default' ? { mush: 1, flat: 2 } : { flat: 1 }; }
+if (S === 'tab-open' || S === 'waiter-called') rounds = [{ at: '10:42 am', who: 'You', state: 'At your table', items: { flat: 2, oj: 1 } }, { at: '10:55 am', who: 'Sam', state: 'In the kitchen', items: { eggs: 1, mush: 1 } }];
+const price = (o) => sum(Object.entries(o), ([id, n]) => DISH[id][2] * n), n = () => sum(Object.values(cart), (x) => x), tab = () => sum(rounds, (r) => price(r.items));
+const stepper = (id, at) => `<span class="st ${cart[id] ? '' : 'one'}" role="group" aria-label="${DISH[id][1]}">${cart[id] ? `<button type="button" data-d="-1" data-id="${id}" data-k="${at}m${id}" aria-label="One fewer">${icon('minus', 'sm')}</button><span>${cart[id]}</span>` : ''}<button type="button" data-d="1" data-id="${id}" data-k="${at}p${id}" aria-label="Add ${DISH[id][1]}">${icon('plus', 'sm')}</button></span>`;
+const lines = (o) => `<ul>${Object.entries(o).map(([id, c]) => `<li><span class="ui-num">${c}×</span><span>${DISH[id][1]}</span><span class="ui-num">${money(DISH[id][2] * c)}</span></li>`).join('')}</ul>`;
+const panel = (at) => `<div class="tab">${n() ? `<h2 class="ui-title">Your order</h2><ul>${Object.keys(cart).map((id) => `<li style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><span class="ui-two ui-two--wrap"><span>${DISH[id][1]}</span><small class="ui-num">${money(DISH[id][2] * cart[id])}</small></span>${stepper(id, at)}</li>`).join('')}</ul><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-send data-k="${at}send">Send to the kitchen, ${money(price(cart))}</button><p class="quiet">Nothing to pay yet. It goes on the tab for table 12.</p>` : rounds.length ? '' : '<h2 class="ui-title">Your order</h2><p class="p ui-muted">Press + beside a dish. You can order again at any time and pay at the end.</p>'}
+  ${rounds.length ? `<div><h2 class="h2">On the tab</h2></div>${[...rounds].reverse().map((r) => `<div class="ui-stack ui-stack--sm"><div class="h"><span class="ui-small ui-muted">${r.who}, ${r.at}</span><span class="ui-status ${r.state === 'At your table' ? 'ui-status--done' : 'ui-status--part'}">${r.state}</span></div>${lines(r.items)}</div>`).join('')}<div class="sum"><span>Tab so far</span><span class="ui-num">${money(tab())}</span></div><button class="ui-btn ${n() ? '' : 'ui-btn--primary'} ui-btn--xl ui-btn--block" data-pay data-k="${at}pay">Pay and go</button>` : ''}</div>`;
+function draw() {
+  paint($('menu'), MENU.map(([g, ds], i) => `<section><h2 class="h2">${g}</h2>${!i && !kitchen ? '<p class="p ui-muted" style="padding-bottom:var(--sp-3)">The kitchen closed at 2:30 pm. Drinks go on until 4.</p>' : ''}${ds.map(([id, name, p, d]) => { const out = OUT.includes(id) || (!i && !kitchen); return `<div class="dish ${out ? 'out' : ''}"><div><b>${name}</b>${d ? `<span class="quiet" style="display:block">${d}</span>` : ''}<span class="pr">${money(p)}</span></div>${out ? `<span class="ui-muted">${OUT.includes(id) ? 'Sold out' : 'Closed'}</span>` : stepper(id, 'a')}</div>`; }).join('')}</section>`).join(''));
+  paint($('side'), panel('b')); paint($('shb'), panel('c'));
+  const c = n(); $('foot').hidden = !c && !rounds.length; $('show').className = `ui-btn ${c ? 'ui-btn--primary' : ''} ui-btn--xl ui-btn--block`; $('show').innerHTML = c ? `<span>View order, ${count(c, 'item')}</span><span class="ui-num">${money(price(cart))}</span>` : `<span>Your tab</span><span class="ui-num">${money(tab())}</span>`; document.documentElement.style.setProperty('--bar-bottom', $('foot').hidden ? '0px' : '76px');
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.d) { const id = b.dataset.id; cart[id] = Math.min(20, (cart[id] || 0) + +b.dataset.d); if (cart[id] <= 0) delete cart[id]; draw(); ui.say(`${DISH[id][1]}: ${cart[id] || 0}`); if (!n() && !rounds.length && $('sh').open) ui.close('sh'); }
+  if ('send' in b.dataset) { const r = { at: '11:04 am', who: 'You', state: 'Sent', items: cart }; rounds.push(r); cart = {}; if ($('sh').open) ui.close('sh'); draw(); const t = ui.toast('Sent to the kitchen', { action: 'Undo', ms: 8000, onAction() { rounds = rounds.filter((x) => x !== r); cart = r.items; draw(); } }); setTimeout(() => { if (r.state === 'Sent' && rounds.includes(r)) { r.state = 'In the kitchen'; draw(); } }, 8000); }
+  if ('pay' in b.dataset) { if ($('sh').open) ui.close('sh'); $('msg').innerHTML = `<div class="ui-alert ">${icon('receipt')}<div class="ui-alert__body"><p class="ui-alert__title">The bill of ${money(tab())} is ready</p><p>Card or phone wallet. Then you can go.</p></div><button class="ui-btn ui-btn--primary" id="pg">Pay ${money(tab())}</button></div>`; $('pg').onclick = () => { $('msg').innerHTML = `<div class="ui-alert ui-alert--good">${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Paid ${money(tab())}. Thank you, you can go</p><p>The staff see that table 12 is paid.</p></div></div>`; rounds = []; draw(); }; $('msg').scrollIntoView({ block: 'center' }); } });
+$('show').onclick = () => ui.open('sh');
+$('needs').innerHTML = ['Water, please', 'Cutlery or napkins', 'I have a question', 'Something is wrong'].map((t) => `<button class="ui-btn ui-btn--xl ui-btn--block" data-need="${t}">${t}</button>`).join('');
+const called = (t) => { $('msg').innerHTML = `<div class="ui-alert ui-alert--info">${icon('bell')}<div class="ui-alert__body"><p class="ui-alert__title">Jonas is on the way</p><p>He knows: ${t.toLowerCase()}. Called 1 minute ago.</p></div><button class="ui-btn ui-btn--sm" id="nc">Not needed now</button></div>`; $('call').disabled = true; $('nc').onclick = () => { $('msg').innerHTML = ''; $('call').disabled = false; $('call').focus(); }; };
+$('call').onclick = () => ui.open('cd'); $('needs').onclick = (e) => { const b = e.target.closest('[data-need]'); if (b) { ui.close('cd'); called(b.dataset.need); } };
+draw(); if (S === 'waiter-called') called('Water, please');
+</script>
+</body>
+</html>

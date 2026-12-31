@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referral link for the patient</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1:focus, h2:focus { outline: none; }
+  .ui-textarea { field-sizing: content; }
+  .page { max-width: 1000px; margin: 0 auto; padding: var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-12); align-items: start; }
+  .page h1 { font-size: var(--fs-24); line-height: 1.2; margin: 0 0 var(--sp-6); }
+  .left .ui-field, .left .ui-choices { margin-bottom: var(--sp-5); }
+  .link { display: flex; gap: var(--sp-2); } .link .ui-input { flex: 1; min-width: 0; }
+  .phone { border: 1px solid var(--line-press); border-radius: 32px; padding: var(--sp-5) var(--sp-4); min-height: 440px; background: var(--surface); display: flex; flex-direction: column; }
+  .phone h2 { font-size: var(--fs-14); text-align: center; margin: 0 0 var(--sp-5); }
+  .bubble { background: var(--surface-2); border-radius: 18px 18px 18px 4px; padding: var(--sp-3) var(--sp-4); max-width: 92%; overflow-wrap: anywhere; white-space: pre-wrap; margin: 0; }
+  .bubble .ui-link { display: inline-block; padding: 4px 0; font-weight: var(--fw-medium); }
+  .cap { margin: 0 0 var(--sp-2); }
+  .slot { width: 100%; justify-content: space-between; } .slots { display: grid; gap: var(--sp-2); } .phone h3 { font-size: 20px; line-height: 1.25; margin: 0 0 var(--sp-1); }
+  .foot { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .state { margin: 0 0 var(--sp-6); }
+  @media (max-width: 859px) { .page { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); gap: var(--sp-8); } .phone { min-height: 0; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="left">
+    <h1 id="h">Send Ailsa a link to book</h1>
+    <div data-ui-when="default no-phone">
+      <div class="ui-field"><label class="ui-label" for="svc">Refer to</label><span class="ui-select"><select id="svc"><option value="0">Physiotherapy, Harbour Road</option><option value="1">Dietitian, Fairlea</option><option value="2">Eye test, any place nearby</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="why">Why, in her words</label><input class="ui-input" id="why" maxlength="80" value="to get your knee moving again"></div>
+      <div class="ui-choices" role="radiogroup" aria-label="Send by" id="by">
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="by" value="text" checked><span class="ui-choice__text"><span>Text message</span><span class="ui-small ui-muted" id="tel">0491 570 156</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="by" value="email"><span class="ui-choice__text"><span>Email</span><span class="ui-small ui-muted">ailsa.mckinnon@mailbox.example</span></span></label></div>
+      <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send link</button><button class="ui-btn ui-btn--lg" data-ui-copy="https://elmfield.example/r/k7m2" id="copy"><i data-ui-icon="copy"></i>Copy link</button></div>
+      <p class="ui-help" style="margin-top:var(--sp-3)">Works for 30 days. It shows nothing from her record.</p>
+    </div>
+    <div data-ui-when="sent opened booked not-booked" hidden>
+      <div id="late" hidden class="state"><p><b>Not booked after 7 days.</b> She opened the link on Mon 21 Dec.</p><button class="ui-btn ui-btn--primary" id="remind">Send a reminder</button></div>
+      <ol class="ui-timeline state" id="tl"></ol>
+      <div class="foot"><button class="ui-btn ui-btn--danger-quiet" id="stop">Stop the link</button></div>
+    </div>
+  </div>
+  <aside aria-label="What Ailsa sees"><p class="ui-small ui-muted cap">What Ailsa sees. Press the link to try it.</p>
+    <div class="phone"><div id="msg"><h2>Elmfield Clinic</h2><p class="bubble" id="bubble"></p></div>
+      <div id="site" hidden><h3 id="s-h"></h3><p class="ui-muted" id="s-p"></p><div class="slots" id="slots"></div><p style="margin-top:var(--sp-4)"><button class="ui-btn ui-btn--ghost" id="tomsg"><i data-ui-icon="arrow-left"></i>Message</button></p></div></div></aside>
+</main>
+<script>
+  {
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
+    // Shows or clears the message under one field, without touching what was typed
+    const fault = (input, text) => {
+      const box = input.closest('.ui-field') || input.parentElement
+      let p = box.querySelector(':scope > .ui-error')
+      if (!text) { p?.remove(); input.removeAttribute('aria-invalid'); if (input.dataset.desc !== undefined) input.setAttribute('aria-describedby', input.dataset.desc); return false }
+      if (!p) { p = document.createElement('p'); p.className = 'ui-error'; p.id = input.id + '-err'; box.append(p) }
+      p.innerHTML = ui.icon('alert', 'sm') + '<span>' + ui.escape(text) + '</span>'
+      if (input.dataset.desc === undefined) input.dataset.desc = input.getAttribute('aria-describedby') || ''
+      input.setAttribute('aria-describedby', (input.dataset.desc + ' ' + p.id).trim())
+      input.setAttribute('aria-invalid', 'true'); return true
+    }
+    // Opens another view of the same page and moves the focus to its heading
+    const go = (state, head) => { ui.setState(state); scrollTo(0, 0); const h = $(head); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); ui.settle(h.closest('[data-ui-when]') || h) } }
+    // Runs once the kit has set up the pickers
+    const ready = fn => document.addEventListener('ui:state', () => queueMicrotask(fn), { once: true })
+
+  const el = id => document.getElementById(id), val = id => el(id).value.trim()
+  const SVC = [['Physiotherapy', 'Harbour Road', ['Tue 5 Jan, 9:20 am', 'Tue 5 Jan, 2:00 pm', 'Thu 7 Jan, 11:40 am']], ['Dietitian', 'Fairlea', ['Mon 11 Jan, 10:00 am', 'Wed 13 Jan, 3:30 pm']], ['Eye test', 'the place nearest to you', ['Mon 4 Jan, 8:40 am', 'Sat 9 Jan, 10:20 am', 'Sat 9 Jan, 1:00 pm']]]
+  let slot = '', live = false
+  const svc = () => SVC[val('svc')], by = () => $('#by input:checked').value
+  const msg = () => { $('#bubble').innerHTML = `Hello Ailsa, Priya at Elmfield Clinic suggests ${ui.escape(svc()[0].toLowerCase())}${val('why') ? ' ' + ui.escape(val('why')) : ''}.\n\nChoose a time that suits you:\n<button class="ui-link" id="tap">elmfield.example/r/k7m2</button>` }
+  const tl = () => {
+    const s = ui.state, on = s === 'sent' ? 1 : s === 'opened' || s === 'not-booked' ? 2 : 3, li = (n, t, w) => `<li class="${on > n ? 'is-done' : on === n ? 'is-now' : 'is-next'}">${on === n ? `<b>${t}</b>` : `<span>${t}</span>`}${on >= n && w ? `<time>${w}</time>` : ''}</li>`
+    const day = s === 'not-booked' ? 'Mon 21 Dec' : 'Today'
+    $('#tl').innerHTML = li(1, `Sent by ${by() === 'text' ? 'text' : 'email'}`, `${day}, 2:41 pm`) + li(2, 'Opened', s === 'not-booked' ? 'Mon 21 Dec, 6:12 pm' : 'Today, 2:43 pm') + li(3, on === 3 ? `Booked: ${svc()[0]}, ${slot || svc()[2][0]}` : 'Booked', 'Today, 2:44 pm')
+    $('#late').hidden = s !== 'not-booked'; if (s === 'not-booked') $('#late p').innerHTML = '<b>Not booked after 7 days.</b> She opened the link on Mon 21 Dec.'
+    $('#h').textContent = { sent: 'Link sent to Ailsa', opened: 'Ailsa opened the link', booked: 'Ailsa has booked', 'not-booked': 'Ailsa has not booked yet' }[s] || 'Send Ailsa a link to book'; $('#stop').hidden = s === 'booked'
+  }
+  const to = s => { ui.setState(s); tl(); ui.say($('#h').textContent) }
+  const page = on => { $('#msg').hidden = on; $('#site').hidden = !on }
+  const slots = () => { $('#s-h').textContent = slot ? 'You are booked' : `Book ${svc()[0].toLowerCase()}`; $('#s-p').textContent = slot ? `${slot}, ${svc()[1]}` : svc()[1].replace(/^./, c => c.toUpperCase()); $('#slots').innerHTML = slot ? '' : svc()[2].map(t => `<button class="ui-btn ui-btn--lg slot" data-t="${t}">${t}${ui.icon('chevron-right', 'sm')}</button>`).join('') }
+  el('svc').onchange = () => { msg(); slots(); page(false) }; el('why').oninput = msg; $('#by').onchange = msg
+  $('#send').onclick = e => { const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); live = true; slot = ''; slots(); page(false); to('sent'); $('#h').tabIndex = -1; $('#h').focus(); ui.settle($('.left')) }, 600) }
+  $('#bubble').onclick = e => { if (e.target.id !== 'tap') return; slots(); page(true); if (ui.state === 'sent') to('opened'); ($('#slots button') || $('#tomsg')).focus(); ui.settle($('#slots')) }
+  $('#slots').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; if (!live) return ui.toast('Only a preview. Send the link first.'); slot = b.dataset.t; slots(); to('booked'); $('#tomsg').focus() }
+  $('#tomsg').onclick = () => { page(false); $('#tap').focus() }
+  $('#remind').onclick = () => { to('sent'); $('#tl time').textContent = 'Reminder sent today, 2:41 pm'; ui.toast('Reminder sent') }
+  $('#stop').onclick = () => { const was = ui.state; live = false; to('default'); page(false); $('#h').tabIndex = -1; $('#h').focus(); ui.toast('The link no longer works', { action: 'Undo', onAction() { live = true; to(was) } }) }
+  if (ui.state === 'no-phone') { $('#by [value=text]').disabled = true; $('#by [value=email]').checked = true; $('#tel').textContent = 'No mobile number in her record' }
+  if (ui.state !== 'default' && ui.state !== 'no-phone') { live = true; if (ui.state === 'booked') slot = SVC[0][2][0]; tl() }
+  msg(); slots(); if (ui.state === 'booked') page(true)
+  }
+</script>
+</body>
+</html>

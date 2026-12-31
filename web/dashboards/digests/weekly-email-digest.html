@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly digest by email</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.w { max-width: 640px; margin: 0 auto; padding: 32px 24px 48px; } .w > * { min-width: 0; }
+.meta { display: flex; gap: 12px; align-items: center; margin-bottom: 20px; } .meta .ui-two { flex: 1; min-width: 0; }
+.mail { padding: 32px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); display: grid; gap: 28px; } .mail > * { min-width: 0; }
+.big { font-size: 40px; line-height: 1.1; font-weight: 600; margin: 0; letter-spacing: -0.02em; } .mail h1 { margin: 0; font-size: 16px; font-weight: 600; }
+.cmp { margin: 8px 0 0; }
+.days { width: 100%; border-collapse: collapse; table-layout: fixed; } .days td { padding: 0 3px; vertical-align: bottom; text-align: center; } .days i { display: block; border-radius: 3px 3px 0 0; background: color-mix(in oklab, var(--text) 22%, var(--surface)); } .days .top i { background: var(--accent); } .days tr + tr td { padding-top: 6px; font-size: 13px; color: var(--text-muted); } .days .v { font-size: 13px; padding-bottom: 4px; font-weight: 600; }
+.news { list-style: none; margin: 0; padding: 0; } .news li { padding: 16px 0; border-top: 1px solid var(--line); } .news h2 { margin: 0 0 4px; font-size: 16px; line-height: 1.4; } .news p { margin: 0; } .news .ui-link { display: inline-block; margin-top: 4px; padding: 3px 0; }
+.end { padding: 20px 4px 0; font-size: 13px; color: var(--text-muted); }
+@media (max-width: 480px) { .w { padding: 16px 12px 32px; } .mail { padding: 20px 16px; } .big { font-size: 34px; } }
+</style>
+</head>
+<body>
+<main class="w">
+  <div class="meta"><span class="ui-avatar ui-avatar--square ui-avatar--mark">H</span><span class="ui-two"><span id="subj"></span><small>Harrow Homewares, today at 8:00 am</small></span></div>
+  <article class="mail" id="mail"></article>
+  <p class="end" id="end"></p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="set"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Summary by email</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg"><div class="ui-choices" role="radiogroup" aria-label="How often"><label class="ui-choice"><input class="ui-radio" type="radio" name="f" value="week" checked><span class="ui-choice__text"><span>Every Monday</span><span class="ui-small ui-muted">The week before, at 8 am</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="f" value="month"><span class="ui-choice__text"><span>Once a month</span><span class="ui-small ui-muted">The month before, on the 1st at 8 am</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="f" value="none"><span>Never</span></label></div>
+  <label class="ui-choice"><input class="ui-check" type="checkbox" id="quiet"><span>Skip it when little has changed</span></label></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="save">Save</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--drawer" id="page"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="p-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="p-b"></div></dialog>
+<script>
+const $ = id => document.getElementById(id)
+const rows = r => `<ul class="ui-list ui-list--flush">${r.map(([a, b, c]) => `<li class="ui-list__row"><span class="ui-two ui-list__main"><span>${a}</span><small>${b}</small></span><span class="ui-list__end ui-num">${c}</span></li>`).join('')}</ul>`
+const PAGES = {
+  bowl: ['Blue stoneware bowl', '<p>Sold out since Wednesday 23 December. Kiln & Co delivers in 9 days.</p>' + rows([['Waiting for it', 'Asked for an email', '31'], ['Sold in December', 'Best seller', '94'], ['Last order from Kiln & Co', '12 November', '60']])],
+  back: ['14 returns last week', rows([['Linen throw, sand', '"Darker than in the photo"', '9'], ['Oak serving board', 'Arrived damaged', '3'], ['Wool cushion', 'Changed their mind', '2']])],
+  neu: ['58 first orders', rows([['Gift guide in the newsletter', 'Sent on 14 December', '26'], ['Search', '', '19'], ['A friend\'s link', '', '13']])],
+  week: ['Week of 21 to 27 December', rows([['Sales', '$21,940 the week before', '$18,460'], ['Orders', '171 the week before', '142'], ['Average order', '$128.30 the week before', '$130.00'], ['Returns', '6 the week before', '14']])],
+  month: ['November', rows([['Sales', '$61,300 in October', '$72,450'], ['Orders', '488 in October', '561'], ['Returns', '29 in October', '24']])] }
+const M = {
+  week: { subj: 'Your week: sales down after Christmas, as last year', h: 'Sales, 21 to 27 December', big: '$18,460', cmp: '16% less than the week before. 15% more than the same week last year.',
+    bars: [['Mon', 3480], ['Tue', 3120], ['Wed', 2640], ['Thu', 1690], ['Fri', 610], ['Sat', 2800], ['Sun', 4120]], btn: 'See the whole week', page: 'week',
+    news: [['The blue stoneware bowl is sold out', '31 people asked to hear when it is back.', 'See the bowl', 'bowl'], ['Returns more than doubled, from 6 to 14', '9 of them are the linen throw. People say it is darker than in the photo.', 'See the returns', 'back'], ['58 of 142 orders came from new customers', 'About half of them from the gift guide.', 'See where from', 'neu']] },
+  month: { subj: 'Your November: the best month so far', h: 'Sales in November', big: '$72,450', cmp: '18% more than in October. 11% more than last November.', bars: [['Jun', 41], ['Jul', 44], ['Aug', 47], ['Sep', 52], ['Oct', 61.3], ['Nov', 72.45]].map(([a, b]) => [a, b * 1000]), btn: 'See all of November', page: 'month',
+    news: [['27 November was your best day ever', '$9,120 from 71 orders, on the day of the sale.', 'See the month', 'month'], ['Returns went down, from 29 to 24', 'The oak board no longer arrives broken since the new box.', 'See the month', 'month']] },
+  quiet: { subj: 'Your week: nothing unusual', h: 'Sales, 16 to 22 November', big: '$15,870', cmp: 'About the same as the week before, and as last year.', btn: 'See the whole week', page: 'week', news: [] } }
+function draw(k) { const m = M[k], max = Math.max(...(m.bars || [[0, 1]]).map(b => b[1])); $('subj').textContent = m.subj
+  $('mail').innerHTML = `<div><h1>${m.h}</h1><p class="big ui-num" style="margin-top:8px">${m.big}</p><p class="cmp">${m.cmp}</p></div>${m.bars ? `<table class="days"><caption class="ui-sr">Sales by ${k === 'week' ? 'day' : 'month'}</caption><tr>${m.bars.map(b => `<td ${b[1] === max ? 'class="top"' : ''}>${b[1] === max ? `<div class="v">$${(b[1] / 1000).toFixed(1)}k</div>` : ''}<i style="height:${Math.max(4, Math.round(b[1] / max * 84))}px"></i><span class="ui-sr">${ui.money(b[1])}</span></td>`).join('')}</tr><tr>${m.bars.map(b => `<td>${b[0]}</td>`).join('')}</tr></table>` : ''}
+  ${m.news.length ? `<ul class="news">${m.news.map(n => `<li><h2>${n[0]}</h2><p>${n[1]}</p><a class="ui-link" href="#${n[3]}">${n[2]}</a></li>`).join('')}</ul>` : '<p style="margin:0">No product, page or customer group changed more than usual.</p>'}<div><a class="ui-btn ui-btn--primary ui-btn--lg" href="#${m.page}">${m.btn}</a></div>` }
+let freq = 'week'
+function end(t) { $('end').innerHTML = `${t || `You get this ${freq === 'week' ? 'every Monday' : 'on the 1st of each month'}.`} <button class="ui-link" type="button" data-ui-dialog="set">${freq === 'none' ? 'Start it again' : 'Change or stop'}</button>` }
+document.addEventListener('click', e => { const a = e.target.closest('#mail a'); if (!a) return; e.preventDefault(); const [t, b] = PAGES[a.hash.slice(1)]; $('p-t').textContent = t; $('p-b').innerHTML = b; ui.open('page', a) })
+$('set').addEventListener('ui:open', () => document.querySelector(`[name=f][value=${freq}]`).checked = true)
+$('save').onclick = () => { freq = document.querySelector('[name=f]:checked').value; ui.close('set'); end(freq === 'none' ? 'Stopped. This was the last one.' : `Saved. ${freq === 'week' ? 'The next one comes on Monday 4 January' : 'The next one comes on Friday 1 January'}${$('quiet').checked ? ', if enough has changed' : ''}.`); ui.say($('end').textContent); setTimeout(() => $('end').querySelector('button').focus()) }
+if (ui.state === 'monthly') freq = 'month'; if (ui.state === 'stopped') freq = 'none'
+draw(ui.state === 'monthly' ? 'month' : ui.state === 'quiet' ? 'quiet' : 'week'); end(ui.state === 'stopped' ? 'Stopped. This was the last one.' : '')
+</script>
+</body>
+</html>

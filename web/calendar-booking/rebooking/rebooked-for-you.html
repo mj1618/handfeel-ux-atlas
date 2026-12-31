@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New flight already booked, with a refund instead</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+  .ui-page { width: 100%; margin-inline: auto; gap: 24px; max-width: 640px; }
+  .new { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 24px; display: grid; gap: 20px; } .new h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-medium); }
+  .leg { display: grid; grid-template-columns: auto minmax(24px, 1fr) auto; gap: 0 16px; align-items: center; } .leg b { font-size: var(--fs-32); line-height: 40px; font-variant-numeric: tabular-nums; white-space: nowrap; } .leg i { border-top: 2px solid var(--line-press); } .leg span { grid-row: 2; color: var(--text-muted); } .leg span:last-child { grid-column: 3; text-align: right; }
+  .btns { display: grid; gap: 8px; } .btns .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .alt { list-style: none; margin: 0; padding: 0; } .alt li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); } .alt li:last-child { border-bottom: 1px solid var(--line); } .alt b { font-variant-numeric: tabular-nums; }
+  @media (max-width: 480px) { .new { padding: 16px; } .leg b { font-size: var(--fs-24); line-height: 32px; } .leg { gap: 0 10px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="app" aria-live="polite"></main>
+<script>
+  const $ = (id) => document.getElementById(id), A = [['Fri 15 Jan, 1:20 pm', 'Direct, arrives 2:30 pm', '1:20 pm', '2:30 pm', 'Fri 15 Jan', '5 h 10 min later than planned'], ['Fri 15 Jan, 5:40 pm', 'Direct, arrives 6:50 pm', '5:40 pm', '6:50 pm', 'Fri 15 Jan', '9 h 30 min later than planned'], ['Thu 14 Jan, 7:30 pm', 'Direct, arrives 8:40 pm. The evening before', '7:30 pm', '8:40 pm', 'Thu 14 Jan', 'The evening before']];
+  const first = { t: '10:45 am', a: '11:55 am', d: 'Fri 15 Jan', l: '2 h 35 min later than planned' };
+  let f, both;
+  const leg = (x) => `<div class="leg"><b>${x.t}</b><i></i><b>${x.a}</b><span>Melbourne</span><span>Brisbane</span></div>`;
+  const hd = (t, s) => `<header class="ui-stack ui-stack--sm"><h1 tabindex="-1">${t}</h1><p class="ui-muted">${s}</p></header>`;
+  const old = 'Fri 15 Jan, 8:10 am. The aircraft needs a repair.';
+  const V = {
+    main: () => `${hd('Your flight to Brisbane is cancelled', old)}<section class="new"><h2>You have seats on this one instead, ${f.d}</h2>${leg(f)}<p>${f.l}. Both of you, seats 14A and 14B, no extra cost.</p><div class="btns"><button class="ui-btn ui-btn--primary ui-btn--xl" data-go="kept">Keep the ${f.t}</button><div class="two"><button class="ui-btn ui-btn--lg" data-go="others">Other flights</button><button class="ui-btn ui-btn--lg" data-go="refund">Money back</button></div></div></section><p class="ui-small ui-muted">If you do nothing, you keep these seats. You can change or get your money back until Thu 14 Jan, 8 pm.</p>`,
+    others: () => `${hd('Other flights with two seats', 'No extra cost. Your seats on the ' + f.t + ' stay yours until you choose.')}<ul class="alt">${A.map((x, i) => `<li><span class="ui-two ui-two--wrap"><b>${x[0]}</b><small>${x[1]}</small></span><button class="ui-btn" data-take="${i}" aria-label="Take ${x[0]}">Take this</button></li>`).join('')}</ul><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--ghost" data-go="main">${ui.icon('arrow-left', 'sm')}Back</button><button class="ui-btn ui-btn--ghost" onclick="ui.toast('Opens the full list of days and flights')">All days and flights</button></div>`,
+    refund: () => `${hd('Get your money back', 'To the card ending 4471, within 7 days.')}<div class="ui-choices ui-choices--list" role="radiogroup" aria-label="What to cancel"><label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="1"${both ? ' checked' : ''}><span class="ui-choice__text"><span>Both flights: <b>$456.00</b></span><span class="ui-small ui-muted">Also gives up the flight home on Tue 19 Jan</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="0"${both ? '' : ' checked'}><span class="ui-choice__text"><span>Only the cancelled one: <b>$228.00</b></span><span class="ui-small ui-muted">You still fly home on Tue 19 Jan</span></span></label></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" data-go="refunded" id="rb"></button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-go="main">Back</button></div><p class="ui-small ui-muted">This gives up your seats on the ${f.t}. It cannot be undone.</p>`,
+    kept: () => `${hd(`You fly at ${f.t}`, `${f.d}, Melbourne to Brisbane, seats 14A and 14B.`)}<section class="new">${leg(f)}<p>New boarding passes are in your email. The old ones no longer work.</p></section><div><button class="ui-btn" data-go="main">Change my answer</button></div>`,
+    refunded: () => `${hd(`${both ? '$456.00' : '$228.00'} is on its way back`, 'To the card ending 4471, by Mon 4 Jan. We emailed you the receipt.')}<p>${both ? 'Both flights are cancelled.' : 'You still fly home on Tue 19 Jan, 5:30 pm.'}</p><div><button class="ui-btn" onclick="ui.toast('Opens the claim form')">Claim other costs</button></div>`,
+    none: () => `${hd('Your flight to Brisbane is cancelled', old)}<section class="new"><h2>We found no other seats for two between 14 and 16 January</h2><p>Get all your money back, or let us look for you. We call within 2 hours.</p><div class="btns"><button class="ui-btn ui-btn--primary ui-btn--xl" data-go="refund">Get $456 back</button><button class="ui-btn ui-btn--lg" id="call">Call me with other ways</button></div></section>` };
+  function show(v, focus) { $('app').innerHTML = V[v](); amount(); if (focus) { $('app').querySelector('h1').focus({ preventScroll: true }); ui.settle($('app')); } }
+  const amount = () => { if ($('rb')) $('rb').textContent = `Get ${both ? '$456.00' : '$228.00'} back`; };
+  $('app').onclick = (e) => { const g = e.target.closest('[data-go]'), t = e.target.closest('[data-take]');
+    if (g) show(g.dataset.go === 'main' && f.none ? 'none' : g.dataset.go, 1); if (t) { const x = A[t.dataset.take]; f = { t: x[2], a: x[3], d: x[4], l: x[5] }; show('kept', 1); }
+    if (e.target.closest('#call')) { const b = e.target.closest('#call'); b.className = 'ui-btn ui-btn--lg ui-btn--done'; b.innerHTML = ui.icon('check') + 'We call you by 4:30 pm'; b.setAttribute('aria-disabled', 'true'); } };
+  $('app').onchange = (e) => { both = e.target.value === '1'; amount(); };
+  document.addEventListener('ui:state', () => { f = { ...first }; both = true; if (ui.state === 'no-seats') f.none = true; show({ default: 'main', 'other-flights': 'others', refund: 'refund', kept: 'kept', refunded: 'refunded', 'no-seats': 'none' }[ui.state]); });
+</script>
+</body>
+</html>

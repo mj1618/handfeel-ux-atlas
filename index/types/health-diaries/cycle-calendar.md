@@ -80,3 +80,4 @@ Calendar first, the log for the chosen day directly below. Pressing a day brings
 - [Cycle ring](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/cycle-ring.md): The cycle is a ring with a mark for today; the middle says how many days to your period.
 - [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md): See what is on which day, find a gap, and move things.
 - [Annotated line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/with-what-happened.md) in Line charts and trends: Notes above the line mark what happened; press one to compare before and after.
+- Alternative to [Pregnancy week by week](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/pregnancy-week-by-week.md) in Prescriptions and treatment: Swipe through the weeks: how big the baby is, what changes and what to arrange now.

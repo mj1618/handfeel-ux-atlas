@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pain body map</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.warnline { display: flex; gap: 6px; margin: 4px 0 0; color: var(--bad); font-weight: var(--fw-medium); } .warnline .ui-icon { flex: none; margin-top: 1px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-10); align-items: start; }
+.maps { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); } .map { margin: 0; text-align: center; } .map figcaption { display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-13); max-width: 250px; margin: 0 auto; } .map figcaption b { color: var(--text); }
+.map svg { width: 100%; max-width: 290px; height: auto; max-height: min(600px, 74vh); display: block; margin: 0 auto; touch-action: manipulation; }
+.z { fill: color-mix(in oklab, var(--text) 9%, var(--surface)); stroke: var(--surface); stroke-width: 2; cursor: pointer; outline: 0; } .z:hover { fill: color-mix(in oklab, var(--text) 20%, var(--surface)); } .z.p1 { fill: color-mix(in oklab, var(--bad) 14%, var(--surface)); } .z.p2 { fill: color-mix(in oklab, var(--bad) 31%, var(--surface)); } .z.p3 { fill: var(--bad); } .z.is-on { stroke: var(--text); stroke-width: 2.5; } .z:focus-visible { stroke: var(--accent); stroke-width: 4; }
+.is-old .z { cursor: default; }
+.num { font-weight: 600; font-size: 13px; fill: var(--text); text-anchor: middle; pointer-events: none; } .num.w { fill: var(--surface); }
+.side { display: grid; gap: var(--sp-5); } .big { display: flex; align-items: baseline; justify-content: space-between; } .big b { font-size: var(--fs-32); line-height: 40px; font-variant-numeric: tabular-nums; }
+.ends { display: flex; justify-content: space-between; } .kinds { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.spots { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .spots button { width: 100%; display: flex; justify-content: space-between; gap: var(--sp-3); padding: 10px 8px; min-height: 44px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .spots button:hover { background: var(--wash-1); } .spots [aria-current] { background: var(--wash-accent); }
+.days { overflow-x: auto; } .face { display: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .map svg { max-height: 440px; } }
+@media (max-width: 640px) { .face { display: flex; width: fit-content; margin: 0 auto; } .maps { grid-template-columns: minmax(0, 1fr); } .maps [hidden] { display: none; } .map svg { max-height: 400px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="h">Where does it hurt?</h1><p class="p ui-muted" id="sub">Press the place, then say how strong it is.</p></div><span class="ui-segment" id="days" role="group" aria-label="Day"></span></header>
+  <div class="two">
+    <div class="ui-stack"><span class="ui-segment face" role="group" aria-label="Side" id="face"><button aria-pressed="false" data-value="front">Front</button><button aria-pressed="true" data-value="back">Back</button></span><div class="maps" id="maps"></div></div>
+    <aside class="side" id="side"></aside>
+  </div>
+</main>
+<script>
+/* ---- the same people and data in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state;
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const day = (d) => `${d.getDate()} ${MON(d)}`, full = (d) => `${day(d)} ${d.getFullYear()}`, wday = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${day(d)}`;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const between = (a, b) => Math.round((b - a) / 864e5);
+/* Priya's due date is 14 May 2027, so today she is 20 weeks and 3 days pregnant. */
+const WHO = { name: 'Priya Raghunathan', first: 'Priya', born: '3 Mar 1992', age: 34, allergy: 'Penicillin' }, DOCTOR = 'Dr Malik Osei', MIDWIFE = 'Hannah Lindqvist', CLINIC = 'Harbour Family Practice';
+const LMP = D.fromIso('2026-08-07'), DUE = D.addDays(LMP, 280), TODAY = D.today();
+/* Draw again without losing the keyboard's place: pressable things carry data-k. */
+function paint(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) el.querySelector(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true });
+}
+/* ---- this option ---- */
+/* One half of the figure; the other half is mirrored. Parts: id, name, outline, where the number stands. */
+const HALF = [['shoulder', 'shoulder', 'M96 92 C78 92 62 98 56 116 L58 134 L84 134 L96 120 Z', 76, 118], ['upper-arm', 'upper arm', 'M58 136 L83 136 L78 188 L52 188 Z', 67, 166], ['forearm', 'forearm', 'M51 190 L77 190 L68 246 L44 246 Z', 60, 222], ['hand', 'hand', 'M43 248 L67 248 C68 270 62 282 52 282 C40 282 38 266 43 248 Z', 54, 268], ['thigh', 'thigh', 'M80 268 L118 268 L117 356 L88 356 C82 326 78 300 80 268 Z', 100, 316], ['knee', 'knee', 'M88 358 L117 358 L116 392 L90 392 Z', 103, 380], ['lower-leg', 'lower leg', 'M90 394 L116 394 L113 474 L97 474 C90 446 87 420 90 394 Z', 103, 434], ['foot', 'foot', 'M97 476 L113 476 L114 500 L86 502 C84 494 92 486 97 476 Z', 102, 494]];
+const HEAD = [['head', 'Head', 'M120 12 C142 12 150 30 148 48 C146 66 134 76 120 76 C106 76 94 66 92 48 C90 30 98 12 120 12 Z', 120, 48], ['neck', 'Neck', 'M106 70 L134 70 L136 93 L104 93 Z', 120, 84]];
+const TRUNK = { front: [['chest', 'Chest', 'M98 94 L142 94 L156 122 L153 164 L87 164 L84 122 Z', 120, 134], ['belly', 'Belly', 'M87 166 L153 166 C160 190 160 208 156 226 L84 226 C80 208 80 190 87 166 Z', 120, 200], ['pelvis', 'Groin and pelvis', 'M84 228 L156 228 L160 266 L80 266 Z', 120, 252]],
+  back: [['upper-back', 'Upper back', 'M98 94 L142 94 L156 122 L152 164 L88 164 L84 122 Z', 120, 134], ['lower-back', 'Lower back', 'M88 166 L152 166 L155 214 L85 214 Z', 120, 194], ['hip-l', 'Left hip', 'M85 216 L119 216 L119 266 L80 266 Z', 101, 246], ['hip-r', 'Right hip', 'M121 216 L155 216 L160 266 L121 266 Z', 139, 246]] };
+/* Seen from the front her right side is on the left of the picture, and from the back it is the other way round. */
+const PARTS = Object.fromEntries(['front', 'back'].map((f) => [f, [HEAD[1], HEAD[0], ...TRUNK[f], ...HALF.flatMap(([id, n, d, x, y]) => [0, 1].map((m) => { const left = (f === 'front') === !!m; return [`${id}-${left ? 'l' : 'r'}`, `${left ? 'Left' : 'Right'} ${n}`, d, x, y, m]; }))].map((p) => ({ id: `${f}:${p[0]}`, name: p[1] + (['head', 'neck'].includes(p[0]) || HALF.some((h) => p[0].startsWith(h[0])) ? f === 'back' ? ', back' : '' : ''), d: p[2], x: p[5] ? 240 - p[3] : p[3], y: p[4], m: p[5] }))]));
+const ALL = Object.fromEntries([...PARTS.front, ...PARTS.back].map((p) => [p.id, p])), KINDS = ['Aching', 'Sharp', 'Burning', 'Throbbing', 'Tingling'];
+let days = [{ d: D.addDays(TODAY, -2), v: { 'back:lower-back': { n: 3, k: ['Aching'] } } }, { d: D.addDays(TODAY, -1), v: { 'back:lower-back': { n: 5, k: ['Aching'] }, 'front:head': { n: 2, k: ['Throbbing'] } } }, { d: TODAY, v: S === 'nothing-yet' ? {} : { 'back:lower-back': { n: 6, k: ['Aching'] }, 'back:hip-r': { n: 3, k: ['Sharp'] } } }];
+let at = S === 'an-earlier-day' ? 1 : 2, on = S === 'nothing-yet' ? '' : 'back:lower-back', face = 'back', rove = { front: 'front:head', back: 'back:head' };
+const V = () => days[at].v, now = () => at === 2, lvl = (n) => n > 6 ? 3 : n > 3 ? 2 : 1, wordy = (n) => n === 10 ? 'The worst I can imagine' : n > 6 ? 'I cannot do much' : n > 3 ? 'It gets in the way' : 'I notice it';
+$('days').innerHTML = days.map((d, i) => `<button type="button" data-value="${i}" aria-pressed="${i === at}">${['Saturday', 'Yesterday', 'Today'][i]}</button>`).join('');
+$('maps').innerHTML = ['front', 'back'].map((f) => `<figure class="map" data-f="${f}"><figcaption><span>${f === 'front' ? 'Right' : 'Left'}</span><b>${f === 'front' ? 'Front' : 'Back'}</b><span>${f === 'front' ? 'Left' : 'Right'}</span></figcaption><svg viewBox="30 4 180 506" role="group" aria-label="Body from the ${f}">${PARTS[f].map((p) => `<path class="z" d="${p.d}" ${p.m ? 'transform="matrix(-1 0 0 1 240 0)"' : ''} role="button" data-id="${p.id}"/>`).join('')}<g class="nums"></g></svg></figure>`).join('');
+const zone = (id) => document.querySelector(`.z[data-id="${id}"]`);
+function marks() {
+  document.querySelectorAll('.z').forEach((z) => { const id = z.dataset.id, v = V()[id]; z.setAttribute('class', `z ${v ? 'p' + lvl(v.n) : ''} ${id === on ? 'is-on' : ''}`); z.setAttribute('aria-pressed', !!v); z.setAttribute('aria-label', `${ALL[id].name}${v ? `, ${v.n} of 10` : ''}`); z.setAttribute('tabindex', Object.values(rove).includes(id) ? 0 : -1); });
+  document.querySelectorAll('.map').forEach((m) => { const f = m.dataset.f; m.hidden = matchMedia('(max-width: 640px)').matches && f !== face; m.classList.toggle('is-old', !now()); m.querySelector('.nums').innerHTML = Object.keys(V()).filter((id) => id.startsWith(f)).map((id) => `<text class="num ${V()[id].n > 6 ? 'w' : ''}" x="${ALL[id].x}" y="${ALL[id].y + 4}">${V()[id].n}</text>`).join(''); });
+}
+function side() {
+  const ids = Object.keys(V()).sort((a, b) => V()[b].n - V()[a].n), v = V()[on], spots = ids.length ? `<section><h2 class="h2" style="padding-bottom:var(--sp-2)">${now() ? 'Today' : wday(days[at].d)}</h2><ul class="spots">${ids.map((id) => `<li><button type="button" data-go="${id}" data-k="go${id}" ${id === on && now() ? 'aria-current="true"' : ''}><span class="ui-two ui-two--wrap"><span>${ALL[id].name}</span><small id="k-${id.replace(':', '-')}">${V()[id].k.join(', ') || 'Kind not said'}</small></span><b class="ui-num" id="n-${id.replace(':', '-')}">${V()[id].n} of 10</b></button></li>`).join('')}</ul></section>` : '';
+  paint($('side'), !now() ? spots + '<p class="quiet">An earlier day can be read, not changed.</p>' : (v ? `<section class="ui-stack"><div><div class="big"><h2 class="ui-title">${ALL[on].name}</h2><b id="big">${v.n}</b></div><p class="quiet" id="wd">${wordy(v.n)}</p></div><div><input class="ui-range" type="range" id="lev" data-k="lev" min="1" max="10" value="${v.n}" aria-label="How strong, 1 to 10" aria-valuetext="${v.n}, ${wordy(v.n)}"><div class="ends quiet"><span>1 Hardly there</span><span>10 Worst</span></div></div><div class="kinds" role="group" aria-label="What it feels like">${KINDS.map((k) => `<button type="button" class="ui-btn ui-btn--toggle" aria-pressed="${v.k.includes(k)}" data-kind="${k}" data-k="k${k}">${k}</button>`).join('')}</div><div><button type="button" class="ui-btn ui-btn--ghost" data-rm data-k="rm">${icon('x', 'sm')}No pain here</button></div></section>` : `<p class="p ui-muted">${ids.length ? 'Press another place, or one of these.' : 'Nothing marked today. If nothing hurts, that is worth saving too.'}</p>${ids.length ? '' : '<div><button class="ui-btn" data-fine data-k="fine">Nothing hurts today</button></div>'}`) + spots);
+}
+const draw = () => { if (!now()) on = ''; else if (!V()[on]) on = Object.keys(V())[0] || ''; $('sub').textContent = now() ? 'Press the place, then say how strong it is.' : 'This is what you marked that day.'; marks(); side(); };
+function press(id) { if (!now()) return ui.toast('Choose Today to mark a place'); if (!V()[id]) V()[id] = { n: 4, k: [] }; on = id; const f = id.split(':')[0]; rove[f] = id; face = f; draw(); ui.say(`${ALL[id].name}, ${V()[id].n} of 10`); }
+$('maps').onclick = (e) => { const z = e.target.closest('.z'); if (z) press(z.dataset.id); };
+/* Arrow keys go to the nearest part in that direction. */
+$('maps').onkeydown = (e) => { const z = e.target.closest('.z'); if (!z) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); return press(z.dataset.id); } const a = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!a) return; e.preventDefault(); const p = ALL[z.dataset.id], f = p.id.split(':')[0];
+  const best = PARTS[f].filter((q) => q !== p).map((q) => { const dx = q.x - p.x, dy = q.y - p.y, go = dx * a[0] + dy * a[1], off = Math.abs(dx * a[1]) + Math.abs(dy * a[0]); return [go > 4 ? go + off * 2 : Infinity, q]; }).sort((x, y) => x[0] - y[0])[0]; if (best[0] < Infinity) { rove[f] = best[1].id; marks(); zone(best[1].id).focus(); } };
+$('side').addEventListener('input', (e) => { if (e.target.id !== 'lev') return; const v = V()[on]; v.n = +e.target.value; $('big').textContent = v.n; $('wd').textContent = wordy(v.n); e.target.setAttribute('aria-valuetext', `${v.n}, ${wordy(v.n)}`); $('n-' + on.replace(':', '-')).textContent = `${v.n} of 10`; marks(); });
+$('side').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.go) { on = b.dataset.go; face = on.split(':')[0]; $('face').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.value === face)); return draw(); } const v = V()[on];
+  if (b.dataset.kind) { v.k = v.k.includes(b.dataset.kind) ? v.k.filter((k) => k !== b.dataset.kind) : [...v.k, b.dataset.kind]; return side(); }
+  if ('fine' in b.dataset) { b.className = 'ui-btn ui-btn--done'; b.innerHTML = icon('check') + 'Saved: nothing hurts today'; b.setAttribute('aria-disabled', 'true'); return; }
+  if ('rm' in b.dataset) { const id = on, old = V()[id]; delete V()[id]; draw(); zone(id).focus?.(); ui.toast(`${ALL[id].name} taken off`, { action: 'Undo', onAction() { V()[id] = old; on = id; draw(); } }); } });
+$('days').addEventListener('ui:change', (e) => { at = +e.detail.value; draw(); }); $('face').addEventListener('ui:change', (e) => { face = e.detail.value; marks(); }); addEventListener('resize', marks);
+draw();
+</script>
+</body>
+</html>

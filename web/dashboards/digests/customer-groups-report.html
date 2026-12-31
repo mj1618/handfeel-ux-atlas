@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer report: new, returning and groups</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.w { max-width: 1120px; margin: 0 auto; padding: 32px 24px 48px; display: grid; gap: 28px; } .w > * { min-width: 0; } .w h1, .w h2 { margin: 0; }
+.nr { display: grid; gap: 10px; } .split { display: flex; gap: 3px; height: 44px; } .split span { display: flex; align-items: center; padding: 0 14px; min-width: 0; font-weight: 600; white-space: nowrap; } .split .a { background: var(--c1); border-radius: 6px 0 0 6px; } .split .b { background: color-mix(in oklab, var(--text) 14%, var(--bg)); border-radius: 0 6px 6px 0; }
+.nr dl { display: flex; justify-content: space-between; gap: 16px; margin: 0; } .nr dt { font-weight: 600; } .nr dl > div { min-width: 0; } .nr dd { margin: 0; white-space: normal; color: var(--text-muted); } .nr div:last-child { text-align: right; } .key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; } .key.a { background: var(--c1); } .key.b { background: color-mix(in oklab, var(--text) 30%, var(--bg)); }
+.g { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; align-items: start; }
+.gs { display: grid; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.gb { display: grid; grid-template-columns: minmax(0, 1.5fr) 80px minmax(90px, 1fr); gap: 4px 16px; align-items: center; padding: 12px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .gb:hover { background: var(--wash-1); } .gb[aria-selected="true"] { background: var(--wash-accent); } .gb:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .gb b { display: block; font-weight: 600; } .gb small { font-size: 13px; color: var(--text-muted); } .gb .n { text-align: right; }
+.gh { display: grid; grid-template-columns: minmax(0, 1.5fr) 80px minmax(90px, 1fr); gap: 16px; padding: 0 12px 8px; font-size: 13px; color: var(--text-muted); } .gh span:nth-child(2) { text-align: right; }
+.sh { display: grid; grid-template-columns: minmax(0, 1fr) 40px; gap: 8px; align-items: center; } .sh i { height: 10px; border-radius: 3px; background: color-mix(in oklab, var(--text) 26%, var(--bg)); min-width: 3px; }
+.dt { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: 20px; display: grid; gap: 14px; } .dt p { margin: 0; } .dt h3 { margin: 0; font-size: 16px; }
+@media (max-width: 860px) { .g { grid-template-columns: minmax(0, 1fr); gap: 20px; } .w { padding: 16px 16px 32px; gap: 24px; } .gb, .gh { grid-template-columns: minmax(0, 1.5fr) 48px minmax(72px, .8fr); gap: 4px 12px; } .gb { padding: 12px 8px; } .gh { padding: 0 8px 8px; } .dt { padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="w">
+  <section class="nr" aria-labelledby="t"><div class="ui-spread"><h1 class="ui-title" id="t"></h1><span class="ui-select"><select id="per" aria-label="Month"><option value="12">December so far</option><option value="11">November</option><option value="10">October</option></select></span></div>
+    <div class="split" id="split" aria-hidden="true"></div><dl id="nr"></dl></section>
+  <section><h2 class="ui-title" style="margin-bottom:12px">Customers in groups</h2>
+    <div class="g"><div><div class="gh" aria-hidden="true"><span>Group</span><span>People</span><span>Share of sales</span></div><div class="gs" role="tablist" aria-label="Customer groups" aria-orientation="vertical" id="gs"></div></div><div class="dt" id="dt" role="tabpanel" tabindex="0"></div></div></section>
+</main>
+<dialog class="ui-dialog" id="mail"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="m-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="m-s">Subject</label><input class="ui-input" id="m-s"></div><div class="ui-field"><label class="ui-label" for="m-b">Message</label><textarea class="ui-textarea" id="m-b" rows="5"></textarea></div><p class="ui-help" id="m-h"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="m-go">Save as draft</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), nf = n => n.toLocaleString('en-AU')
+const P = { 12: ['December', 71400, 26, 214, 338, '31% in November'], 11: ['November', 72450, 31, 226, 335, '24% in October'], 10: ['October', 61300, 24, 161, 327, '22% in September'] }
+const G = [
+  { id: 'best', n: 'Best', r: '10 or more orders a year', c: 71, s: 38, d: 4, p: [['Priya Raghunathan', '21 orders', '8 days ago'], ['Okafor and Daughters', '21 orders', '10 days ago'], ['Harbour Bakery', '17 orders', '2 days ago']], a: 'Thank them', sub: 'First look at the spring colours', b: 'You are one of our best customers, so you see the spring colours a week before everybody else.' },
+  { id: 'regular', n: 'Regular', r: '3 to 9 orders a year', c: 342, s: 35, d: 12, p: [['Sam O\'Donnell', '9 orders', '41 days ago'], ['Nina Sørensen', '6 orders', '20 days ago'], ['Paul Okonkwo', '5 orders', '5 days ago']], a: 'Write to them', sub: 'Something new for your table', b: 'New bowls and plates that go with what you have.' },
+  { id: 'new', n: 'New', r: 'First order in the last 60 days', c: 186, s: 14, d: 31, p: [['Ingrid Dahl', 'First order', '4 days ago'], ['Marcus Bell', 'First order', '6 days ago'], ['Zoe Hartmann', 'First order', '9 days ago']], a: 'Invite them back', sub: 'How do you like it?', b: 'If something is not right, just reply. If you like it, here is what goes with it.' },
+  { id: 'slip', n: 'Slipping away', r: 'Used to order often, now quiet', c: 148, s: 9, d: 22, warn: 1, p: [['Daniel Achterberg', '12 orders', '3 months ago'], ['Hugo Marchetti', '10 orders', '5 months ago'], ['Robin Sayer', '8 orders', '4 months ago']], a: 'Win them back', sub: 'It has been a while', b: 'We have not heard from you for some time. Your next order ships free until the end of January.' },
+  { id: 'gone', n: 'Gone', r: 'No order for a year', c: 537, s: 4, d: -6, p: [['Kit Lawson', '1 order', '14 months ago'], ['Petra Vogel', '2 orders', '16 months ago'], ['Dev Anand', '1 order', '19 months ago']], a: 'Write once more', sub: 'Shall we stay in touch?', b: 'If you would rather not hear from us, do nothing and this is our last email.' }]
+let sel = ui.state === 'slipping' ? 'slip' : 'best'
+function month() { const [m, s, share, a, b, was] = P[$('per').value]; $('t').textContent = `New customers bring ${share}% of sales`; $('split').innerHTML = `<span class="a" style="flex:${share}"></span><span class="b" style="flex:${100 - share}"></span>`
+  $('nr').innerHTML = `<div><dt><i class="key a"></i>New</dt><dd class="ui-num">${ui.money(Math.round(s * share / 100)).replace('.00', '')} from ${a} people</dd><dd>${was}</dd></div><div><dt><i class="key b"></i>Returning</dt><dd class="ui-num">${ui.money(Math.round(s * (100 - share) / 100)).replace('.00', '')} from ${b} people</dd></div>` }
+$('gs').innerHTML = G.map(g => `<button class="gb" type="button" role="tab" id="t-${g.id}" aria-controls="dt" data-g="${g.id}"><span><b>${g.n}</b><small>${g.r}</small></span><span class="n ui-num">${g.c}</span><span class="sh"><i style="width:${g.s / 38 * 100}%"></i><span class="ui-num">${g.s}%</span></span></button>`).join('')
+function group() { const g = G.find(x => x.id === sel); document.querySelectorAll('.gb').forEach(b => { const on = b.dataset.g === sel; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1 }); $('dt').setAttribute('aria-labelledby', 't-' + sel)
+  $('dt').innerHTML = `<h3>${g.n}: ${g.c} people</h3><p class="${g.warn ? '' : 'ui-muted'}">${g.warn ? `<span class="ui-badge ui-badge--warn">${g.d} more than a month ago</span>` : `${Math.abs(g.d)} ${g.d < 0 ? 'fewer' : 'more'} than a month ago`}</p><ul class="ui-list ui-list--flush">${g.p.map(p => `<li class="ui-list__row"><span class="ui-two ui-list__main"><span>${p[0]}</span><small>${p[1]}</small></span><span class="ui-list__end ui-small ui-muted">${p[2]}</span></li>`).join('')}</ul><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" type="button" data-mail>${g.a}</button><button class="ui-btn" type="button" data-all>Export all ${g.c}</button></div>` }
+$('gs').onclick = e => { const b = e.target.closest('.gb'); if (b) { sel = b.dataset.g; group(); if (innerWidth <= 860) $('dt').scrollIntoView({ block: 'nearest' }) } }
+$('gs').onkeydown = e => { const i = G.findIndex(g => g.id === sel), n = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: G.length - 1 }[e.key]; if (n === undefined) return; e.preventDefault(); sel = G[(n + G.length) % G.length].id; group(); $('t-' + sel).focus() }
+$('dt').onclick = e => { const g = G.find(x => x.id === sel); if (e.target.closest('[data-mail]')) { $('m-t').textContent = `Email to ${g.c} people`; $('m-s').value = g.sub; $('m-b').value = g.b; $('m-h').textContent = `Goes to the group "${g.n}". Nothing is sent yet.`; ui.open('mail', e.target) }
+  if (e.target.closest('[data-all]')) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['Customer,Orders,Last order\n' + g.p.map(p => p.join(',')).join('\n')], { type: 'text/csv' })); a.download = g.id + '-customers.csv'; a.click(); ui.toast(`Group "${g.n}" exported`) } }
+$('m-go').onclick = () => { ui.close('mail'); ui.toast('Saved in Drafts. Nothing has been sent.', { kind: 'good' }) }
+$('per').onchange = month; if (ui.state === 'november') $('per').value = '11'
+month(); group()
+</script>
+</body>
+</html>

@@ -79,6 +79,7 @@ Same order. Avatars are left out and the role select is narrower, so name and em
 - [Invite people with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
 - [Table lookup dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/table-lookup.md) in Search and pick fields: A Browse button opens a searchable table with columns and filters.
 - Alternative to [Transfer list](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/two-lists.md): Available on the left, selected on the right; move items across and put them in order.
+- Alternative to [Pick several contacts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers/pick-several-contacts.md) in Contact, GIF and sticker pickers: Tick people, choose which number to use for each, and add them all at once.
 
 ## Tested by agents, not by people
 

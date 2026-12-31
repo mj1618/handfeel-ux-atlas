@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ID document scanner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); padding: 32px 24px; } [hidden] { display: none !important; }
+  .two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px 40px; align-items: start; max-width: 1040px; margin: 0 auto; } .two > * { min-width: 0; }
+  .form { display: grid; gap: 16px; min-width: 0; } .form > * { min-width: 0; }
+  /* The camera: a dark frame with the live picture on top and its buttons below. White and black in every theme, as on a phone. */
+  .cam { --lens: #fff; --dark: #14181a; --hit: #ffd84d; --ok: #63e09a; display: grid; border-radius: var(--r-lg); overflow: hidden; background: var(--dark); color: var(--lens); min-width: 0; }
+  .cam__view { position: relative; aspect-ratio: 4 / 3; overflow: hidden; } .cam__scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .cam__tip { position: absolute; inset: 10px 10px auto; width: fit-content; max-width: calc(100% - 20px); margin: 0 auto; padding: 4px 12px; border-radius: 99px; background: color-mix(in oklab, var(--dark) 86%, transparent); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); text-align: center; pointer-events: none; }
+  .cam__bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 10px 12px; min-height: 76px; } .cam__bar > :last-child { justify-self: end; } .cam__bar > :first-child { justify-self: start; }
+  .cam .ui-btn--ghost { color: var(--lens); } .cam .ui-btn--ghost:hover, .cam .ui-btn--ghost[aria-pressed="true"] { background: color-mix(in oklab, var(--lens) 18%, transparent); } .cam :focus-visible { outline: 3px solid var(--lens); outline-offset: 2px; }
+  .fire { width: 56px; height: 56px; padding: 0; border: 3px solid var(--lens); border-radius: 50%; background: radial-gradient(circle, var(--lens) 0 58%, transparent 60%); cursor: pointer; } .fire:active { scale: .93; }
+  .flash::after { content: ""; position: absolute; inset: 0; background: var(--lens); animation: fl .3s ease-out forwards; pointer-events: none; } @keyframes fl { to { opacity: 0; } }
+  .off { display: grid; place-content: center; justify-items: center; gap: 12px; aspect-ratio: 4 / 3; padding: 16px; text-align: center; border: 1px dashed var(--line-field); border-radius: var(--r-lg); } .off p { margin: 0; max-width: 34ch; text-wrap: balance; } .off > svg:first-child { color: var(--text-muted); }
+  .crop { display: block; width: 100%; max-width: 260px; height: auto; border: 1px solid var(--line); border-radius: var(--r-sm); background: #eee; }
+  .came { animation: came 1.2s ease-out; } @keyframes came { from { background-color: color-mix(in oklab, var(--accent) 22%, var(--surface)); } }
+  @media (max-width: 859px) { .two { grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 560px; } } @media (max-width: 639px) { body { padding: 16px; } }
+  @media (prefers-reduced-motion: reduce) { .came, .flash::after { animation: none; } .flash::after { opacity: 0; } }
+  .kind { margin-bottom: 12px; display: flex; } .kind .ui-segment { max-width: 100%; } .off svg.card { width: 132px; height: auto; margin-bottom: 4px; }
+  .doc { transition: transform .5s var(--ease-out), filter .4s; transform-origin: 200px 150px; }
+  .aim { position: absolute; left: 7.5%; top: 14.33%; width: 85%; height: 71.33%; border: 3px solid var(--lens); border-radius: 14px; box-shadow: 0 0 0 600px color-mix(in oklab, var(--dark) 56%, transparent); pointer-events: none; transition: border-color .2s; } .is-good .aim { border-color: var(--ok); }
+  .cam__tip.is-bad { background: var(--hit); color: var(--dark); }
+  .steps { font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; } .pair > * { min-width: 0; } .form .ui-btn { justify-self: start; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .shots svg { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); } .shots.is-one { grid-template-columns: 1fr; } .again { margin-top: 12px; }
+  @media (max-width: 639px) { .kind .ui-segment { width: 100%; } .kind button { flex: 1; } .form > .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="two">
+  <h1 class="ui-sr">ID document scanner</h1>
+  <div><div class="kind"><span class="ui-segment" id="kind" role="group" aria-label="Which document"><button type="button" aria-pressed="true" data-value="licence">Driver licence</button><button type="button" aria-pressed="false" data-value="passport">Passport</button></span></div><div id="left"></div></div>
+  <form class="form" id="form" novalidate>
+    <div class="ui-field"><label class="ui-label" for="name">Full name</label><input class="ui-input" id="name" autocomplete="off"></div>
+    <div class="pair"><div class="ui-field"><label class="ui-label" for="born">Date of birth</label><input class="ui-input" id="born" autocomplete="off" placeholder="DD/MM/YYYY"></div>
+    <div class="ui-field"><label class="ui-label" for="ends">Expires</label><input class="ui-input" id="ends" autocomplete="off" placeholder="DD/MM/YYYY"></div></div>
+    <p class="ui-error" id="ends-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+    <div class="ui-field"><label class="ui-label" for="no" id="no-l">Licence number</label><input class="ui-input" id="no" autocomplete="off"><div id="proof" hidden></div></div>
+    <div class="ui-field"><label class="ui-label" for="extra" id="extra-l">Address</label><input class="ui-input" id="extra" autocomplete="off"></div>
+    <button class="ui-btn ui-btn--lg" id="save">Save details</button>
+    <p class="ui-help" id="after" role="status"></p>
+  </form>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const svg = (d, c = '') => `<svg class="ui-icon ${c}" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const CAM = svg('<path d="M3 6.5h3L7.5 4h5L14 6.5h3v9.5H3z"/><circle cx="10" cy="11" r="3"/>'), LIGHT = svg('<path d="M6 3h8l-1.5 5.5V17h-5V8.500zM6.800 6h6.400M10 10.500v2"/>'), SCAN = svg('<path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4M6.500 8h7M6.500 11.500h5"/>');
+const still = () => hf.reducedMotion || hf.paused, T = 'font-family="ui-sans-serif,system-ui,Helvetica,Arial,sans-serif"', M = 'font-family="ui-monospace,Menlo,Consolas,monospace"';
+/* This page asks for no camera: what the lens sees is drawn. A real one puts a video element in the same place. */
+const blocked = (again) => { const d = document.createElement('div'); d.className = 'off'; d.innerHTML = `${ui.icon('lock')}<b>Your browser blocks the camera</b><p class="ui-small ui-muted">Allow it beside the web address, then try again. Or type it in.</p><button class="ui-btn" type="button">Try again</button>`; $('button', d).onclick = again; return d; };
+/* A hand is never quite still */
+function sway(el, on = () => true) { const t0 = performance.now(); (function f(t) { if (!el.isConnected) return; if (!still() && on()) el.style.translate = `${Math.sin((t - t0) / 1300) * .5}% ${Math.sin((t - t0) / 900) * .5}%`; requestAnimationFrame(f); })(t0); }
+/* Invented documents, 340 by 214 */
+const wave = (c) => Array.from({ length: 9 }, (_, i) => `<path d="M-10 ${20 + i * 24}q45-22 90 0t90 0 90 0 90 0" fill="none" stroke="${c}" stroke-width="1"/>`).join('');
+const face = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path fill="#cfdcd9" d="M0 0h80v100H0z"/><path fill="#2a201d" d="M16 46Q14 12 40 12t24 34l4 34H12z"/><path fill="#a8704f" d="M33 58h14v20H33z"/><path fill="#355f70" d="M4 100q2-26 36-26t36 26z"/><ellipse cx="40" cy="43" rx="17" ry="21" fill="#b87d59"/><path fill="#2a201d" d="M22 40q2-22 20-20 16 0 17 20-10-2-15-13-6 11-22 13z"/><circle cx="33" cy="44" r="1.800"/><circle cx="47" cy="44" r="1.800"/><path fill="none" stroke="#7d4a32" stroke-width="1.800" stroke-linecap="round" d="M34 54h12"/></g>`;
+const small = (x, y, a, b, s = 11) => `<text x="${x}" y="${y}" font-size="6.500" fill="#4d6b73">${a}</text><text x="${x}" y="${y + s + 1}" font-size="${s}" font-weight="600" fill="#172a30">${b}</text>`;
+const plate = (bg, inner) => `<g ${T}><rect width="340" height="214" rx="12" fill="${bg}"/><svg width="340" height="214" viewBox="0 0 340 214">${inner}</svg><rect x=".5" y=".5" width="339" height="213" rx="11.500" fill="none" stroke="#00000026"/></g>`;
+const DOC = {
+  licence: { front: (ends = '14 AUG 2029') => plate('#dcebe7', `${wave('#b7d3cc')}<path fill="#1f5c66" d="M0 0h340v34H0z"/><text x="16" y="23" font-size="15" font-weight="700" fill="#fff">DRIVER LICENCE</text><text x="324" y="22" font-size="9" text-anchor="end" fill="#d5ebe6">Southern Territory</text>${face(16, 48, 1.050)}${small(114, 56, 'NAME', 'PRIYA RAGHUNATHAN', 14)}${small(114, 90, 'DATE OF BIRTH', '09 MAR 1991')}${small(214, 90, 'EXPIRES', ends)}${small(114, 124, 'LICENCE NUMBER', '081 473 652', 13)}${small(214, 124, 'CLASS', 'C')}<path d="M118 190q10-22 18-6t12-4 10 6 14-12 8 12 20-6" fill="none" stroke="#1b2f4d" stroke-width="1.500"/><text x="16" y="200" font-size="7" fill="#4d6b73">Sample document</text>`),
+    back: () => plate('#e6efec', `${wave('#c6dad5')}<path fill="#2b3336" d="M0 18h340v30H0z"/>${small(16, 72, 'ADDRESS', '14 JETTY ROAD', 13)}<text x="16" y="102" font-size="13" font-weight="600" fill="#172a30">HARROW BAY 6160</text>${small(16, 124, 'CONDITIONS', 'NONE')}<g fill="#20282b">${Array.from({ length: 46 }, (_, i) => `<path d="M${190 + i * 2.900} 72h${1 + (i * 7 % 3) * .7}v58h-3z"/>`).join('')}</g><text x="16" y="200" font-size="7" fill="#4d6b73">Sample document</text>`) },
+  passport: { front: () => plate('#f1e7dc', `${wave('#dfcdb9')}<text x="16" y="24" font-size="12" font-weight="700" fill="#5b2c36">PASSPORT</text><text x="324" y="24" font-size="8" text-anchor="end" fill="#5b2c36">Republic of Ostrava Bay</text>${face(16, 36, 1.080)}${small(118, 46, 'SURNAME', 'RAGHUNATHAN', 12)}${small(118, 74, 'GIVEN NAMES', 'PRIYA', 12)}${small(118, 102, 'DATE OF BIRTH', '09 MAR 1991')}${small(226, 102, 'EXPIRES', '02 NOV 2031')}${small(226, 46, 'PASSPORT NO.', 'K4081736', 12)}${small(226, 74, 'NATIONALITY', 'OSTRAVAN')}<path fill="#fff" fill-opacity=".7" d="M0 158h340v56H0z"/><g ${M} font-size="11.300" fill="#222"><text x="14" y="179" textLength="312">P&lt;OSBRAGHUNATHAN&lt;&lt;PRIYA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</text><text x="14" y="198" textLength="312">K4081736&lt;2OSB9103094F3111026&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;04</text></g>`) },
+};
+const READ = { licence: { front: { name: 'Priya Raghunathan', born: '09/03/1991', ends: '14/08/2029', no: '081 473 652' }, back: { extra: '14 Jetty Road, Harrow Bay 6160' } }, passport: { front: { name: 'Priya Raghunathan', born: '09/03/1991', ends: '02/11/2031', no: 'K4081736', extra: 'Ostravan' } } };
+const POSE = { far: 'translate(10px,8px) rotate(-5deg) scale(.62)', blur: 'rotate(2deg) scale(.96)', glare: 'rotate(-1deg) scale(.98)', good: 'none' }, SAY = { far: 'Move closer', blur: 'Hold still', glare: 'Too shiny. Tilt it a little', good: 'Hold still' };
+let kind = 'licence', side = 'front', q = 'far', run = 0, old = false;
+const left = $('#left'), fields = ['name', 'born', 'ends', 'no', 'extra'].map((i) => document.getElementById(i));
+const word = () => (kind === 'passport' ? 'photo page' : side), two = () => kind === 'licence', wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const doc = (s = side) => DOC[kind][s](old ? '03 MAR 2026' : undefined);
+function idle(focus) {
+  run++; left.innerHTML = `<div class="off"><svg class="card" viewBox="0 0 132 84" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="2" width="128" height="80" rx="8"/><circle cx="34" cy="34" r="10"/><path d="M16 64q2-16 18-16t18 16M68 28h46M68 42h34M68 56h40"/></svg><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="open">${CAM}Scan ${kind === 'passport' ? 'passport' : 'licence'}</button><p class="ui-small ui-muted">It fills in the form. The photo is not kept.</p></div>`;
+  $('#open').onclick = () => camera(); if (focus) $('#open').focus();
+}
+function pose(k, text) { q = k; const v = $('.cam'); if (!v) return; v.classList.toggle('is-good', k === 'good'); const d = $('.doc', v); d.style.transform = POSE[k]; d.style.filter = k === 'blur' ? 'blur(2.200px)' : ''; $('.shine', v).style.opacity = k === 'glare' ? 1 : 0; const t = $('.cam__tip', v); t.textContent = text || SAY[k]; t.classList.toggle('is-bad', k === 'glare'); }
+/* stay: which quality to stop at. Without it the picture gets better by itself and is taken when it is good. */
+async function camera(s = 'front', stay, quiet) {
+  const me = ++run; side = s;
+  left.innerHTML = `<div class="cam"><div class="cam__view"><svg class="cam__scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Camera picture: ${kind}, ${word()}"><path fill="#8c6a4c" d="M0 0h400v300H0z"/><g fill="none" stroke="#7b5b40" stroke-width="2"><path d="M-10 40q120 14 210-4t210 6M-10 120q90-12 200 4t220-6M-10 205q120 12 220-6t200 8M-10 275q90-10 200 2t220-4"/></g><g class="doc"><g transform="translate(30 43)">${doc()}<path class="shine" opacity="0" fill="#fff" fill-opacity=".92" d="M100 0h90l-70 214H30z" style="transition:opacity .3s"/></g></g></svg><div class="aim"></div><div class="cam__tip" role="status"></div></div>
+    <div class="cam__bar"><button class="ui-btn ui-btn--ghost" type="button" data-stop>Cancel</button><button class="fire" type="button" aria-label="Take the photo"></button><span class="steps">${two() ? `${s === 'front' ? 1 : 2} of 2` : ''}</span></div></div>`;
+  sway($('.doc'), () => q === 'far' || q === 'blur'); $('.fire').onclick = () => (q === 'good' ? snap() : pose(q, q === 'far' ? 'Too small to read. Move closer' : q === 'glare' ? 'The light hides your details. Tilt it' : 'Blurred. Hold still')); $('[data-stop]').onclick = () => idle(true);
+  if (!quiet) $('.fire').focus({ preventScroll: true });
+  pose(stay || 'far', stay ? '' : kind === 'passport' ? 'Fit the photo page in the frame' : s === 'front' ? 'Fit the front in the frame' : 'Now the back');
+  if (stay) return; const step = async (ms, f) => { await wait(ms); if (me === run) f(); };
+  await step(1500, () => pose('blur')); await step(900, () => pose('good')); await step(1000, () => snap());
+}
+async function snap() {
+  const me = ++run, was = side; $('.cam__view').classList.add('flash'); fill(READ[kind][was]);
+  if (was === 'front' && two()) { ui.say('Front taken. Now the back'); $('.cam__tip').textContent = 'Got it. Turn it over'; await wait(500); if (me !== run) return; const d = $('.doc'); d.style.transition = 'transform .25s ease-in'; d.style.transform = 'scaleX(0)'; await wait(500); if (me === run) camera('back'); } else { await wait(320); if (me === run) taken(true); }
+}
+function taken(focus) { left.innerHTML = `<div class="shots${two() ? '' : ' is-one'}">${(two() ? ['front', 'back'] : ['front']).map((s) => `<svg viewBox="0 0 340 214" role="img" aria-label="Photo of the ${s}">${doc(s)}</svg>`).join('')}</div><button class="ui-btn again" type="button">${CAM}Scan again</button>`; $('.again').onclick = () => { clear(); camera(); }; saved(false); $('#save').classList.add('ui-btn--primary'); ui.say('Details filled in. Check them, then save.'); if (focus) $('#name').focus({ preventScroll: true }); }
+function fill(v) {
+  Object.entries(v).forEach(([k, t], i) => { const el = document.getElementById(k); if (k === 'ends' && old) t = '03/03/2026'; setTimeout(() => { el.value = t; el.classList.remove('came'); void el.offsetWidth; el.classList.add('came'); if (k === 'ends') dated(); }, still() ? 0 : i * 90); });
+  if (v.no && kind === 'licence') { const p = $('#proof'); p.hidden = false; p.innerHTML = `<p class="ui-help" style="margin-bottom:6px">Hard to read. Is it the same as here?</p><svg class="crop" viewBox="108 116 100 26" role="img" aria-label="Cut-out of the licence number">${doc('front')}</svg>`; }
+}
+function dated() { const [d, m, y] = $('#ends').value.split('/').map(Number), e = $('#ends-e'), t = y && new Date(y, m - 1, d), late = t && t < ui.date.today(); e.hidden = !late; $('#ends').setAttribute('aria-invalid', !!late); $('#ends').setAttribute('aria-describedby', 'ends-e'); if (late) $('span', e).textContent = `Expired on ${ui.date.text(t)}. Ask for another document.`; return !late; }
+function clear() { fields.forEach((f) => { f.value = ''; f.removeAttribute('aria-invalid'); }); $('#proof').hidden = $('#ends-e').hidden = true; $('#after').textContent = ''; saved(false); }
+const saved = (on) => { const b = $('#save'); b.classList.toggle('ui-btn--done', on); b.classList.toggle('ui-btn--primary', !on && !!$('#name').value && !$('.cam') && !$('#open')); b.innerHTML = on ? `${ui.icon('check')}Saved` : 'Save details'; };
+const labels = () => { $('#no-l').textContent = kind === 'licence' ? 'Licence number' : 'Passport number'; $('#extra-l').textContent = kind === 'licence' ? 'Address' : 'Nationality'; };
+$('#kind').addEventListener('ui:change', (e) => { kind = e.detail.value; const on = $('.cam'); clear(); labels(); on ? camera('front', '', true) : idle(); });
+$('#ends').addEventListener('change', dated); $('#no').addEventListener('input', () => { $('#proof').hidden = true; }); $('#form').addEventListener('input', () => { saved(false); $('#after').textContent = ''; });
+$('#form').onsubmit = (e) => { e.preventDefault(); const gap = fields.find((f) => !f.value.trim()); if (gap) { $('#after').textContent = `Scan the document, or type the ${$(`label[for=${gap.id}]`).textContent.toLowerCase()}.`; gap.focus(); return; } if (!dated()) return $('#ends').focus(); saved(true); $('#proof').hidden = true; $('#after').textContent = 'The photo is deleted. Only these details are kept.'; run++; if (!$('.off')) idle(); };
+const s = ui.state;
+if (s === 'default' && hf.preview) { camera('front', 'good', true); fill(READ.licence.front); $('#proof').hidden = true; } else if (s === 'back-of-the-card') { fill(READ.licence.front); camera('back', 'far', true); pose('far', 'Now the back'); } else if (s === 'glare') camera('front', 'glare', true); else if (s === 'check-details') { fill(READ.licence.front); fill(READ.licence.back); taken(); } else if (s === 'expired') { old = true; fill(READ.licence.front); fill(READ.licence.back); taken(); } else if (s === 'passport') { $('[data-value=passport]').click(); camera('front', 'good', true); } else if (s === 'camera-blocked') left.replaceChildren(blocked(() => camera())); else idle();
+</script>
+</body>
+</html>

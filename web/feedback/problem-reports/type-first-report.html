@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a problem: type first, then place</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.w { max-width: 680px; margin: 0 auto; padding: 32px 24px 48px; display: grid; gap: 24px; }
+.w > div { display: grid; gap: 24px; } .w > div[hidden] { display: none; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.tile { display: grid; gap: 10px; align-content: center; justify-items: start; min-height: 104px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; }
+.tile:hover { border-color: var(--text-muted); background: var(--wash-1); } .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tile .ui-icon { width: 24px; height: 24px; }
+.picked { display: flex; align-items: center; gap: 12px; padding: 10px 8px 10px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); } .picked b { flex: 1; min-width: 0; }
+.place { display: flex; gap: 8px; } .place .ui-combo { flex: 1; min-width: 0; }
+.w .ui-form { max-width: none; } .photo { display: flex; align-items: center; gap: 12px; }
+@media (max-width: 480px) { .w { padding: 20px 16px 40px; } .tiles { grid-template-columns: 1fr 1fr; } .tile { min-height: 92px; padding: 12px; } .place { flex-wrap: wrap; } .place .ui-combo { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main class="w">
+  <div id="v-type">
+    <h1 class="ui-title" id="q">What is wrong?</h1>
+    <div class="tiles" id="tiles" role="group" aria-labelledby="q"></div>
+    <p class="ui-muted">Is somebody in danger? <a class="ui-link" href="#call">Call 000</a></p>
+  </div>
+  <div id="v-form" hidden>
+    <h1 class="ui-title">Report a problem</h1>
+    <div class="picked"><span id="p-icon"></span><b id="p-name"></b><button class="ui-btn ui-btn--ghost" type="button" id="change">Change</button></div>
+    <form class="ui-form" id="form" novalidate>
+      <div class="ui-fields">
+        <div class="ui-field"><label class="ui-label" for="where" id="where-l">Where is it?</label>
+          <div class="place"><div class="ui-combo" data-ui-combo data-ui-create="Use “{}”" id="combo"><div class="ui-control"><i data-ui-icon="map-pin"></i><input class="ui-input" id="where" placeholder="Street and number" autocomplete="off" aria-describedby="where-e"></div>
+            <div class="ui-listbox" role="listbox" aria-label="Addresses"></div></div>
+            <button class="ui-btn ui-btn--lg" type="button" id="here">Use my location</button></div>
+          <p class="ui-error" id="where-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+        <div id="extra" class="ui-field"></div>
+        <div class="ui-field"><span class="ui-label" id="ph-l">Photo <span class="ui-label__hint">Optional</span></span>
+          <label class="ui-drop ui-drop--sm" id="drop"><i data-ui-icon="image"></i><b>Add a photo</b><span>It helps us bring the right tools</span><input type="file" accept="image/*" aria-label="Add a photo"></label>
+          <div class="photo" id="photo" hidden><i data-ui-icon="image"></i><span class="ui-truncate" id="ph-n"></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="ph-x">Remove</button></div></div>
+        <div class="ui-field"><label class="ui-label" for="mail">Email <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="mail" type="email" autocomplete="email" aria-describedby="mail-h mail-e"><p class="ui-help" id="mail-h">We write when it is fixed. Nobody else sees it.</p><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span>Write it like name@company.example</span></p></div>
+      </div>
+      <div class="ui-form__actions"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send report</button></div>
+    </form>
+  </div>
+  <div id="v-sent" hidden>
+    <header class="ui-stack ui-stack--sm"><span id="s-badge"></span><h1 class="ui-title" id="s-title" tabindex="-1"></h1><p class="ui-muted" id="s-lead"></p></header>
+    <ol class="ui-timeline" id="line"></ol>
+    <div class="ui-row ui-row--wrap"><span class="ui-muted">Report <span class="ui-num">48213</span></span><button class="ui-btn ui-btn--sm" data-ui-copy="Report 48213">Copy number</button><button class="ui-btn ui-btn--ghost ui-btn--sm" id="again">Report something else</button></div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id), D = ui.date
+const svg = d => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">${d}</svg>`
+const TYPES = {
+  pothole: { name: 'Pothole or road damage', icon: svg('<path d="M6 3 3 17M14 3l3 14M10 4v2.5M10 9v2.5M10 14v2.5"/>'), done: 'Hole filled', ask: ['How wide is it?', ['Like a dinner plate', 'Like a car tyre', 'Wider than a car tyre']] },
+  light: { name: 'Street light out', icon: ui.icon('bulb'), done: 'Light replaced', ask: ['What does it do?', ['It is off at night', 'It flickers', 'It is on all day', 'The pole is damaged']] },
+  bin: { name: 'Bin not collected', icon: ui.icon('trash'), done: 'Bin emptied', where: 'Which address?', ask: ['Which bin?', ['General waste', 'Recycling', 'Garden waste']], day: true },
+  rubbish: { name: 'Dumped rubbish', icon: ui.icon('box'), done: 'Rubbish taken away', ask: ['How much is it?', ['Fits in a bag', 'Fits in a car', 'Needs a truck']] },
+  tree: { name: 'Fallen tree or branch', icon: svg('<circle cx="10" cy="7.5" r="5"/><path d="M10 17.5V9M10 12l2.5-2.5"/>'), done: 'Branch cleared', ask: ['Is it in the way?', ['No', 'It blocks the footpath', 'It blocks the road']] },
+  other: { name: 'Something else', icon: ui.icon('more'), done: 'Fixed', text: true } }
+const PLACES = ['14 Station Street', '38 High Street', '52 High Street', '7 Mill Lane', '21 Park Road', 'Victoria Park, main gate', 'Central Library, 2 Queen Street']
+$('tiles').innerHTML = Object.entries(TYPES).map(([k, t]) => `<button class="tile" type="button" data-type="${k}">${t.icon}<span>${t.name}</span></button>`).join('')
+document.querySelector('#combo .ui-listbox').innerHTML = PLACES.map(p => `<div class="ui-option" role="option" data-value="${p}"><span class="ui-option__text">${p}</span></div>`).join('')
+let type = 'pothole', place = '', photo = ''
+const view = v => { for (const n of ['type', 'form', 'sent']) $('v-' + n).hidden = n !== v }
+const err = (id, text) => { $(id + '-e').hidden = !text; if (text) $(id + '-e').querySelector('span').textContent = text; $(id).setAttribute('aria-invalid', !!text) }
+function pick(k, focus) {
+  type = k; const t = TYPES[k]
+  $('p-icon').innerHTML = t.icon; $('p-name').textContent = t.name; $('where-l').textContent = t.where || 'Where is it?'
+  $('extra').innerHTML = t.text
+    ? '<label class="ui-label" for="say">What is wrong?</label><textarea class="ui-textarea" id="say" rows="3" aria-describedby="say-e"></textarea><p class="ui-error" id="say-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>'
+    : `<fieldset class="ui-choices"><legend>${t.ask[0]} <span class="ui-label__hint">Optional</span></legend>${t.ask[1].map((a, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="ask" value="${a}"><span>${a}</span></label>`).join('')}</fieldset>`
+      + (t.day ? '<fieldset class="ui-choices" style="margin-top:20px"><legend>When was it due?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="day" value="old" checked><span>Before today</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="day" value="today"><span>Today</span></label></fieldset><div id="wait" role="status"></div>' : '')
+  view('form'); if (focus) { ui.settle($('v-form')); $('where').focus() }
+}
+$('tiles').onclick = e => { const b = e.target.closest('.tile'); if (b) pick(b.dataset.type, true) }
+$('change').onclick = () => { view('type'); document.querySelector(`[data-type="${type}"]`).focus() }
+$('extra').addEventListener('change', e => { if (e.target.name === 'day') $('wait').innerHTML = e.target.value === 'today' ? '<div class="ui-alert ui-alert--info" style="margin-top:12px"><i data-ui-icon="clock"></i><div class="ui-alert__body"><p class="ui-alert__title">The truck may still come</p><p>It is out until 6 pm. Leave the bin on the street and report it tomorrow if it is still full.</p></div></div>' : '' ; $('send').disabled = e.target.value === 'today' && e.target.name === 'day' })
+let typed = '' // what was typed counts too, also when nothing was picked from the list
+$('where').addEventListener('input', () => typed = $('where').value.trim())
+$('combo').addEventListener('focusout', () => setTimeout(() => { if (typed && !$('where').value && !$('combo').uiValue) { $('where').value = typed; err('where') } }))
+$('combo').addEventListener('ui:change', e => { place = e.detail.value || ''; if (place) { typed = ''; err('where') } })
+$('here').onclick = () => { const b = $('here'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); $('combo').uiSet('14 Station Street'); place = '14 Station Street'; err('where'); ui.say('14 Station Street') }, 600) }
+$('drop').addEventListener('ui:files', e => { const f = e.detail.files[0]; if (!f) return; photo = f.name; $('ph-n').textContent = f.name; $('photo').hidden = false; $('drop').hidden = true })
+$('ph-x').onclick = () => { photo = ''; $('photo').hidden = true; $('drop').hidden = false; $('drop').querySelector('input').focus() }
+$('mail').addEventListener('change', () => err('mail', $('mail').value && !/^\S+@\S+\.\S+$/.test($('mail').value) ? 'Write it like name@company.example' : ''))
+$('form').onsubmit = e => {
+  e.preventDefault(); place = $('combo').uiValue || $('where').value.trim() || typed
+  err('where', place ? '' : 'Write the street, or press Use my location'); if (!place) return $('where').focus()
+  if (type === 'other') { err('say', $('say').value.trim() ? '' : 'Say in a few words what is wrong'); if (!$('say').value.trim()) return $('say').focus() }
+  if ($('mail').getAttribute('aria-invalid') === 'true') return $('mail').focus()
+  $('send').setAttribute('aria-busy', 'true'); setTimeout(() => { $('send').removeAttribute('aria-busy'); sent(false, true) }, 700)
+}
+function sent(fixed, focus) {
+  const t = TYPES[type], mail = $('mail').value
+  $('s-badge').innerHTML = `<span class="ui-badge ui-badge--good">${fixed ? 'Fixed' : 'Sent'}</span>`
+  $('s-title').textContent = `${t.name}, ${place}`
+  $('s-lead').textContent = fixed ? 'Fixed on Wednesday 30 December, two days after you told us.' : 'Somebody looks at it by Thursday 31 December.' + (mail ? ` We write to ${mail}.` : '')
+  const step = (c, a, b) => `<li class="${c}"><span>${a}</span><time>${b}</time></li>`
+  $('line').innerHTML = fixed
+    ? step('is-done', 'Reported by you', 'Mon 28 Dec, 8:42 am') + step('is-done', 'Looked at, repair booked', 'Tue 29 Dec, 10:15 am') + step('is-done', t.done, 'Wed 30 Dec, 2:20 pm')
+    : step('is-now', 'Reported by you', 'Today, 8:42 am') + step('is-next', 'We look at it', 'by Thu 31 Dec') + step('is-next', 'Repair booked', 'You see the day here') + step('is-next', t.done, '')
+  if (fixed) $('again').textContent = 'It is not fixed'; else $('again').textContent = 'Report something else'
+  view('sent'); if (focus) { ui.settle($('v-sent')); $('s-title').focus() }
+}
+$('again').onclick = () => { if ($('again').textContent === 'It is not fixed') { $('again').remove(); $('s-badge').innerHTML = '<span class="ui-badge ui-badge--warn">Open again</span>'; $('s-lead').textContent = 'Thank you. Somebody comes back and looks at it by Monday 4 January.'; $('line').insertAdjacentHTML('beforeend', '<li class="is-now"><span>Opened again by you</span><time>Just now</time></li>') } else { $('form').reset(); $('combo').uiSet(''); place = typed = ''; view('type'); $('tiles').firstChild.focus() } }
+queueMicrotask(() => { if (ui.state === 'default') return; pick('pothole'); addEventListener('load', () => { if (ui.state !== 'details') { place = '14 Station Street'; sent(ui.state === 'fixed') } }) })
+</script>
+</body>
+</html>

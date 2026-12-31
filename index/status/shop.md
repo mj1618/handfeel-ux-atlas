@@ -182,7 +182,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | If something is out of stock choice `substitutions` | component | 40 | built | `basket-extras` | 2 of 3 | Say what to send instead, or nothing |
 | Allergen and diet filter `allergen-filter` | component | 39 | built | `food-menus` | 2 of 4 | Hide or mark what you cannot eat |
 | Shop by brand list `brand-list` | section | 39 | built | `seller-offers` | 2 of 4 | Find a brand among many |
-| Cancellation policy line `cancellation-policy` | component | 39 | mapped |  | 0 of 3 | Until when it is free, then what it costs |
+| Cancellation policy line `cancellation-policy` | component | 39 | built | `rebooking` | 2 of 3 | Until when it is free, then what it costs |
 | Fits my model check `compatibility-check` | component | 39 | reviewed | `product-listings` `related-products` | 2 of 5 | Tell what you own and see only parts that fit |
 | Change an order after buying `edit-placed-order` | flow | 39 | reviewed | `order-confirmation-pages` | 1 of 2 | Address, size or number changed before packing |
 | Crowdfunding page `fundraising-page` | page | 39 | built | `fundraising-pages` | 6 of 6 | A goal, how far it is, the story and a way to back it |
@@ -197,7 +197,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Wholesale shop `wholesale-shop` | page | 39 | reviewed | `checkouts` `product-listings` `order-history-pages` | 3 of 4 | A shop for trade buyers: own prices, packs, terms |
 | AI shopping helper `ai-shopping-helper` | component | 38 | built | `ai-shopping` | 2 of 2 | Find, compare and buy by talking |
 | All costs shown at the start `fees-up-front` | section | 38 | built | `costs-and-fees` | 1 of 1 | Tells all costs before a task begins |
-| Order and pay at the table `order-at-table` | flow | 38 | mapped |  | 0 of 4 | Scan, order, pay without waiting for staff |
+| Order and pay at the table `order-at-table` | flow | 38 | built | `till-and-table` | 2 of 4 | Scan, order, pay without waiting for staff |
 | Pickup point and locker picker `pickup-point` | component | 38 | built | `pickup-dropoff` | 3 of 4 | Choose a shop, locker or counter near you |
 | Ask the seller `seller-chat` | component | 38 | built | `seller-offers` | 2 of 4 | Talk about one item with the item on top |
 | Trip planner `trip-planner` | screen | 38 | built | `journey-planners` | 4 of 9 | Put places into days and see if it works |
@@ -237,7 +237,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Tours and activities list `tour-list` | page | 37 | reviewed | `event-discovery-pages` | 2 of 3 | Find something to do at a place |
 | Size and colour order grid `variant-order-table` | component | 37 | reviewed | `product-pages` | 1 of 3 | Order many versions of one product at once |
 | Waiting room and queue position `waiting-room` | page | 37 | built | `queues-check-in` | 3 of 8 | Holds people when it is busy and shows their place; only the kiosk number screen exists |
-| Cancellation both sides agree to `agreed-cancellation` | flow | 36 | mapped |  | 0 of 4 | One side asks to cancel with a reason, the other accepts or refuses before a deadline |
+| Cancellation both sides agree to `agreed-cancellation` | flow | 36 | built | `rebooking` | 1 of 4 | One side asks to cancel with a reason, the other accepts or refuses before a deadline |
 | Duties and import taxes at checkout `duties-at-checkout` | component | 36 | built | `shipments` | 2 of 3 | Shows and collects import charges before a buyer abroad pays |
 | Nightly price and availability calendar `host-calendar` | screen | 36 | built | `holiday-rental-hosting` | 4 of 5 | Open, close and price each night of a rented place |
 | Price drop alert `price-alert` | component | 36 | reviewed | `saved-items-pages` | 1 of 7 | Get told when it is cheaper |
@@ -249,8 +249,8 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Flight status tracker `flight-status` | component | 35 | built | `flight-and-ride-status` | 6 of 6 | On time or late, gate, belt, where the plane is |
 | My store picker `my-store-picker` | component | 35 | built | `store-finders` | 2 of 3 | Choose the shop whose stock, prices and hours you see |
 | Pay with points `points-at-checkout` | component | 35 | built | `rewards-referrals` | 1 of 3 | Use points for all or part of the price |
-| Rent a product `product-rental` | flow | 35 | mapped |  | 0 of 4 | Hire a thing by day, with dates, deposit and return |
-| Rebook after a cancellation `rebooking` | flow | 35 | mapped, brief ready |  | 0 of 4 | New options when a trip is cancelled |
+| Rent a product `product-rental` | flow | 35 | built | `trade-in-and-rental` | 3 of 4 | Hire a thing by day, with dates, deposit and return |
+| Rebook after a cancellation `rebooking` | flow | 35 | built | `rebooking` | 3 of 4 | New options when a trip is cancelled |
 | Return rules settings `return-rules-settings` | screen | 35 | built | `checkout-and-return-rules` | 2 of 2 | Sets how long, for what goods and at what fee people may return |
 | Sales channels and product feeds `sales-channels` | screen | 35 | built | `integrations` | 1 of 3 | Sell the same goods on marketplaces and see errors |
 | Self-checkout `self-checkout` | screen | 35 | mapped |  | 0 of 3 | Buyers scan and pay alone |
@@ -267,7 +267,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | 360-degree product view `product-spin` | component | 34 | built | `product-zoom` | 1 of 3 | Turn a product around by dragging |
 | Move stock between places `stock-transfer` | flow | 34 | built | `shipments` | 3 of 3 | Send goods from one shop or store to another and check them in |
 | Ticket scanning at the door `ticket-scanning` | screen | 34 | built | `guest-check-in` | 3 of 10 | Let people in fast: valid, already used or wrong day, by colour and sound |
-| Trade-in estimate `trade-in` | flow | 34 | mapped |  | 0 of 7 | What your old one is worth against a new one |
+| Trade-in estimate `trade-in` | flow | 34 | built | `trade-in-and-rental` | 4 of 7 | What your old one is worth against a new one |
 | Baggage allowance checker `baggage-allowance-checker` | section | 33 | built | `fare-choices` | 1 of 5 | Size, weight and number of bags for a ticket, and the cost of more |
 | Buyer protection notice `buyer-protection` | component | 33 | built | `shop-promises` | 1 of 2 | Tells what is covered if a purchase goes wrong |
 | Car hire booking `car-hire-booking` | flow | 33 | mapped |  | 0 of 3 | Place, times, extras, driver, deposit |

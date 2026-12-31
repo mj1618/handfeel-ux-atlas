@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tell everyone about a change of address</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1:focus, h2:focus { outline: none; }
+  .ui-textarea { field-sizing: content; }
+  .page { max-width: 720px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); }
+  .page h1 { font-size: 28px; line-height: 1.2; margin: 0 0 var(--sp-5); } .page h2 { font-size: var(--fs-16); margin: var(--sp-8) 0 var(--sp-3); }
+  .kind { margin-bottom: var(--sp-6); }
+  .who .ui-choice { width: 100%; } .who .end { margin-left: auto; padding-left: var(--sp-3); text-align: right; flex: none; max-width: 45%; }
+  .self { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } .self .ui-two { flex: 1; min-width: 0; }
+  .act { margin-top: var(--sp-6); }
+  .done .ui-list__row { align-items: center; }
+  @media (max-width: 639px) { .page { padding: var(--sp-4); } .page h1 { font-size: 24px; } #tell { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="page" data-ui-when="default new-name nobody-chosen">
+  <h1 id="h">Tell everyone about a change</h1>
+  <div class="ui-segment kind" role="group" aria-label="What has changed" id="kind"><button type="button" data-value="address" aria-pressed="true">Address</button><button type="button" data-value="name" aria-pressed="false">Name</button><button type="button" data-value="phone" aria-pressed="false">Phone</button></div>
+  <form id="form" novalidate>
+    <div class="ui-fields" data-k="address"><div class="ui-field"><label class="ui-label" for="street">New address</label><input class="ui-input" id="street" value="4 Mill Lane" autocomplete="off"></div><div class="ui-field is-half"><label class="ui-label" for="town">Town</label><input class="ui-input" id="town" value="Redcliff" autocomplete="off"></div><div class="ui-field is-half is-keep"><label class="ui-label" for="pc">Postcode</label><input class="ui-input" id="pc" value="3214" inputmode="numeric" autocomplete="off"></div></div>
+    <div class="ui-fields" data-k="name" hidden><div class="ui-field is-half"><label class="ui-label" for="first">First name</label><input class="ui-input" id="first" value="Priya"></div><div class="ui-field is-half"><label class="ui-label" for="last">New last name</label><input class="ui-input" id="last" value="Raghunathan-Wilk"></div></div>
+    <div class="ui-fields" data-k="phone" hidden><div class="ui-field is-half"><label class="ui-label" for="tel">New phone number</label><input class="ui-input" id="tel" type="tel" value="0491 570 737"></div></div>
+    <div class="ui-field" style="max-width:220px;margin-top:var(--sp-5)"><label class="ui-label" for="from">From</label><div class="ui-control" data-ui-date id="fbox"><input class="ui-input" id="from" data-value="2027-01-04"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <h2>Who to tell</h2><div class="ui-choices ui-choices--list who" id="who"></div><p class="ui-error" id="none" hidden></p>
+    <div id="self"></div>
+    <button class="ui-btn ui-btn--primary ui-btn--lg act" id="tell"></button>
+  </form>
+</main>
+<main class="page" data-ui-when="told" hidden><h1 id="th"></h1><p id="tt" role="status"></p><ul class="ui-list ui-list--flush done" id="res"></ul><button class="ui-btn act" id="another">Tell them something else</button></main>
+<input type="file" id="proof" accept="image/*,.pdf" hidden aria-label="Photo of the paper">
+<script>
+  {
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
+    // Shows or clears the message under one field, without touching what was typed
+    const fault = (input, text) => {
+      const box = input.closest('.ui-field') || input.parentElement
+      let p = box.querySelector(':scope > .ui-error')
+      if (!text) { p?.remove(); input.removeAttribute('aria-invalid'); if (input.dataset.desc !== undefined) input.setAttribute('aria-describedby', input.dataset.desc); return false }
+      if (!p) { p = document.createElement('p'); p.className = 'ui-error'; p.id = input.id + '-err'; box.append(p) }
+      p.innerHTML = ui.icon('alert', 'sm') + '<span>' + ui.escape(text) + '</span>'
+      if (input.dataset.desc === undefined) input.dataset.desc = input.getAttribute('aria-describedby') || ''
+      input.setAttribute('aria-describedby', (input.dataset.desc + ' ' + p.id).trim())
+      input.setAttribute('aria-invalid', 'true'); return true
+    }
+    // Opens another view of the same page and moves the focus to its heading
+    const go = (state, head) => { ui.setState(state); scrollTo(0, 0); const h = $(head); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); ui.settle(h.closest('[data-ui-when]') || h) } }
+    // Runs once the kit has set up the pickers
+    const ready = fn => document.addEventListener('ui:state', () => queueMicrotask(fn), { once: true })
+
+  const el = id => document.getElementById(id)
+  // what each place does with a change: [name, how long, proof it asks for]
+  const ORG = { tax: ['Tax office', 'Changes at once'], lic: ['Driver licence', 'New card in 10 days', { address: '', name: 'marriage certificate' }], vote: ['Electoral roll', 'Up to 5 days', { address: 'rental contract or a bill', name: 'marriage certificate' }], health: ['Health insurance', 'Up to 2 days'], power: ['Electricity', 'Changes at once'], lib: ['Library', 'Changes at once'] }
+  const FOR = { address: ['tax', 'lic', 'vote', 'health', 'power', 'lib'], name: ['tax', 'lic', 'vote', 'health'], phone: ['tax', 'health', 'power', 'lib'] }
+  let kind = 'address', off = new Set(['lib']), proof = {}, waiting = null
+  const list = () => FOR[kind].filter(id => !off.has(id)), needs = id => ORG[id][2]?.[kind] || ''
+  const draw = () => {
+    $$('#kind button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === kind)); $$('[data-k]').forEach(d => { d.hidden = d.dataset.k !== kind })
+    $('#who').innerHTML = FOR[kind].map(id => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${id}" ${off.has(id) ? '' : 'checked'}><span>${ORG[id][0]}</span><span class="end ui-small ui-muted">${needs(id) ? 'Asks for a paper' : ORG[id][1]}</span></label>`).join('')
+    $('#self').innerHTML = `<div class="self"><span class="ui-two ui-two--wrap"><span>Bank</span><small>Only takes this from you</small></span><button class="ui-btn ui-btn--sm" type="button" id="bank">Open bank ${ui.icon('external', 'sm')}</button></div>`
+    btn()
+  }
+  const btn = () => { const n = list().length; $('#tell').textContent = n === 1 ? 'Tell 1 place' : `Tell ${n} places`; if (n) $('#none').hidden = true }
+  const nobody = () => { $('#none').hidden = false; $('#none').innerHTML = ui.icon('alert', 'sm') + '<span>Tick at least one</span>' }
+  $('#kind').addEventListener('ui:change', e => { kind = e.detail.value; draw() })
+  $('#who').onchange = e => { e.target.checked ? off.delete(e.target.value) : off.add(e.target.value); btn() }
+  $('#self').onclick = e => { if (e.target.closest('#bank')) ui.toast('Opens your bank in a new tab') }
+  const what = () => kind === 'address' ? `${el('street').value.trim()}, ${el('town').value.trim()} ${el('pc').value.trim()}` : kind === 'name' ? `${el('first').value.trim()} ${el('last').value.trim()}` : el('tel').value.trim()
+  const res = () => {
+    const ids = [...list()].sort((a, b) => !!(needs(b) && !proof[b]) - !!(needs(a) && !proof[a])), open = ids.filter(id => needs(id) && !proof[id]).length
+    $('#th').textContent = open ? `${ids.length} told. ${open === 1 ? '1 needs' : open + ' need'} a paper` : `All ${ids.length} told`
+    const d = $('#fbox').uiValue || '2027-01-04'; $('#tt').textContent = `${what()}, from ${ui.date.text(ui.date.fromIso(d))}.`
+    $('#res').innerHTML = ids.map(id => { const [n, w] = ORG[id], p = needs(id), now = w === 'Changes at once'
+      return `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${n}</span><small>${p && !proof[id] ? `Send a photo of your ${p}` : now ? 'They have it' : id === 'lic' ? 'They post a new card within 10 days' : `They confirm in ${w.toLowerCase().replace('up to ', '')}`}</small></span><span class="ui-list__end">${p && !proof[id] ? `<button class="ui-btn" data-p="${id}" aria-label="Add photo for ${n}">Add photo</button>` : `<span class="ui-status ${now ? 'ui-status--done' : 'ui-status--part'}">${now ? 'Changed' : 'Told'}</span>`}</span></li>` }).join('')
+  }
+  $('#form').addEventListener('input', e => { if (e.target.getAttribute('aria-invalid')) fault(e.target) })
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault()
+    const ask = { address: [['street', 'Write the street and number'], ['town', 'Write the town'], ['pc', 'Write the postcode']], name: [['first', 'Write your first name'], ['last', 'Write your new last name']], phone: [['tel', 'Write the new number']] }[kind]
+    const bad = ask.filter(([id, m]) => fault(el(id), el(id).value.trim() ? '' : m)); if (bad.length) return el(bad[0][0]).focus()
+    if (!$('#fbox').uiValue) { fault(el('from'), 'Choose a day'); return el('from').focus() }
+    if (!list().length) { nobody(); return $('#who input').focus() }
+    const b = $('#tell'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); res(); go('told', '#th') }, 700)
+  })
+  $('#res').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { waiting = b.dataset.p; el('proof').value = ''; el('proof').click() } }
+  el('proof').onchange = () => { if (!el('proof').files.length || !waiting) return; const id = waiting; proof[id] = true; res(); ($('#res [data-p]') || $('#another')).focus(); ui.toast(`Photo sent to ${ORG[id][0]}`) }
+  $('#another').onclick = () => { proof = {}; go('default', '#h') }
+  ready(() => { if (ui.state === 'new-name') kind = 'name'; if (ui.state === 'nobody-chosen') { off = new Set(Object.keys(ORG)) } draw(); if (ui.state === 'nobody-chosen') nobody(); if (ui.state === 'told') res() })
+  }
+</script>
+</body>
+</html>

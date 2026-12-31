@@ -103,7 +103,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Shared item activity `shared-item-activity` | component | 40 | built | `share-dialogs` | 1 of 1 | Who is here, what changed, manage access |
 | Swipe to dismiss `swipe-to-dismiss` | element | 40 | built | `toasts` | 1 of 2 | Slide a notice away to close it |
 | Unsupported browser notice `unsupported-browser` | component | 40 | built | `error-pages` | 1 of 5 | This browser or device cannot do it, and what to use |
-| Checks before going on `preflight-checks` | component | 39 | mapped |  | 0 of 3 | Lists what must be right first and tests it again in place |
+| Checks before going on `preflight-checks` | component | 39 | built | `problem-reports` | 2 of 3 | Lists what must be right first and tests it again in place |
 | Warning text `warning-text` | element | 39 | reviewed | `inline-messages` | 0 of 2 | One strong line about a serious consequence |
 | Splash and loading screen `launch-screen` | screen | 38 | reviewed | `loading` | 1 of 8 | First moment while the app starts |
 | Rate the app prompt `rate-app` | component | 38 | built | `ratings` | 0 of 3 | Asks for a public rating at a good moment |

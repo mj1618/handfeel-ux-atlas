@@ -78,3 +78,4 @@ Made for it. Answers fill the width, one page fits the screen without scrolling.
 - [Consent form with signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/consent-and-sign.md): Read what is done and what can go wrong, tick what is true, and sign beside it.
 - [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- Alternative to [Treatment plan consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/treatment-plan-consent.md) in Prescriptions and treatment: Compare the treatments as 100 dots each, ask your question, then sign for the one you choose.

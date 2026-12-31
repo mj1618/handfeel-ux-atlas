@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a problem: QR code on the thing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.w { max-width: 1000px; margin: 0 auto; padding: 40px 24px; display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 56px; align-items: start; }
+.sticker { display: grid; gap: 12px; justify-items: center; padding: 24px 20px; border: 2px solid var(--text); border-radius: 16px; background: var(--surface); text-align: center; } .sticker b { font-size: 20px; line-height: 1.2; } .sticker svg.qr { width: 172px; height: 172px; background: oklch(1 0 0); padding: 10px; border-radius: 4px; box-sizing: content-box; } .sticker p { margin: 0; }
+.page { display: grid; gap: 24px; min-width: 0; } .page > * { min-width: 0; }
+.faults { display: grid; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; } .faults legend { padding: 0; margin-bottom: 12px; font-size: 16px; font-weight: 600; }
+.faults .ui-choice--card { align-items: center; min-height: 52px; font-weight: 500; }
+@media (max-width: 860px) { .w { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 16px 16px 32px; } .sticker { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; text-align: left; padding: 10px 12px; border-width: 1px; border-radius: var(--r-lg); column-gap: 14px; row-gap: 0; } .sticker svg.qr { width: 44px; height: 44px; padding: 4px; grid-row: span 2; } .sticker b { font-size: 14px; align-self: end; } .sticker p { align-self: start; } }
+</style>
+</head>
+<body>
+<main class="w">
+  <aside class="sticker" aria-label="The label on the lift"><svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges" role="img" aria-label="QR code"></svg><b>Not working? Scan me</b><p class="ui-muted ui-num">Lift 2, code LI-0214</p></aside>
+  <div class="page">
+    <header><h1 class="ui-title">Lift 2</h1><p class="ui-muted">Central Library, ground floor to level 3</p></header>
+    <section id="known" class="ui-stack" hidden><div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">We know: the doors do not close</p><p>Reported yesterday at 4:10 pm. The engineer comes on Wednesday 30 December.</p></div></div>
+      <form class="ui-stack" id="tell" novalidate><div class="ui-field"><label class="ui-label" for="mail">Tell me when it works again</label><input class="ui-input" id="mail" type="email" autocomplete="email" placeholder="name@company.example" aria-describedby="mail-e"><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span>Write it like name@company.example</span></p></div>
+      <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary">Tell me</button><button class="ui-btn" type="button" id="other">Report something else</button></div></form></section>
+    <form id="form" class="page" novalidate>
+      <fieldset class="faults" id="faults"><legend>What is wrong with it?</legend></fieldset>
+      <div id="more" class="ui-stack" hidden><div class="ui-field"><label class="ui-label" for="say"><span id="say-l">Anything to add?</span> <span class="ui-label__hint" id="say-o">Optional</span></label><textarea class="ui-textarea" id="say" rows="2" aria-describedby="say-e"></textarea><p class="ui-error" id="say-e" hidden><i data-ui-icon="alert sm"></i><span>Say in a few words what is wrong</span></p></div></div>
+      <button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send report</button>
+      <p class="ui-error" id="none" hidden><i data-ui-icon="alert sm"></i><span>Choose what is wrong first</span></p>
+      <p class="ui-muted">Somebody stuck inside? <a class="ui-link" href="#call">Call 5550 0142</a> now.</p>
+    </form>
+    <section id="done" class="ui-stack ui-stack--lg" hidden><div class="ui-stack ui-stack--sm"><div><span class="ui-badge ui-badge--good" id="d-b">Sent</span></div><h2 class="ui-title" id="d-t" tabindex="-1"></h2><p class="ui-muted" id="d-l"></p></div>
+      <p class="ui-muted">Scan the code again at any time to see how far it is.</p></section>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id)
+const F = ['It does not come', 'The doors do not close', 'A button does not work', 'It is dirty', 'Something else']
+$('faults').insertAdjacentHTML('beforeend', F.map(f => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="f" value="${f}"><span>${f}</span></label>`).join(''))
+{ let n = 7, d = ''; const eye = (x, y) => { d += `M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5zM${x + 2} ${y + 2}h3v3h-3z` }; eye(0, 0); eye(14, 0); eye(0, 14)
+  for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) { n = (n * 73 + 41) % 1009; if ((x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12)) continue; if (n % 9 < 4) d += `M${x} ${y}h1v1h-1z` }
+  document.querySelector('.qr').innerHTML = `<path fill="oklch(0.15 0 0)" fill-rule="evenodd" d="${d}"/>` }
+const fault = () => document.querySelector('[name=f]:checked')?.value
+$('faults').onchange = () => { $('more').hidden = false; $('none').hidden = true; const o = fault() === 'Something else'; $('say-l').textContent = o ? 'What is wrong?' : 'Anything to add?'; $('say-o').hidden = o; $('say-e').hidden = true; $('say').removeAttribute('aria-invalid') }
+$('form').onsubmit = e => { e.preventDefault(); const f = fault(); $('none').hidden = !!f; if (!f) return document.querySelector('[name=f]').focus()
+  const need = f === 'Something else' && !$('say').value.trim(); $('say-e').hidden = !need; $('say').setAttribute('aria-invalid', need); if (need) return $('say').focus()
+  $('send').setAttribute('aria-busy', 'true'); setTimeout(() => done(f === 'Something else' ? $('say').value.trim() : f), 600) }
+function done(what, tell) { $('send').removeAttribute('aria-busy'); $('form').hidden = $('known').hidden = true; $('done').hidden = false
+  $('d-b').textContent = tell ? 'Noted' : 'Sent'; $('d-t').textContent = tell ? `We write to ${what}` : what; $('d-l').textContent = tell ? 'One email when the lift works again, then we delete the address.' : 'The building team has it. An engineer looks at the lift by tomorrow, 12 pm.'; if (what && document.readyState === 'complete') $('d-t').focus() }
+$('tell').onsubmit = e => { e.preventDefault(); const v = $('mail').value.trim(), bad = !/^\S+@\S+\.\S+$/.test(v); $('mail-e').hidden = !bad; $('mail').setAttribute('aria-invalid', bad); bad ? $('mail').focus() : done(v, true) }
+$('other').onclick = () => { $('known').hidden = true; $('form').hidden = false; ui.settle($('form')); document.querySelector('[name=f]').focus() }
+if (ui.state === 'known') { $('known').hidden = false; $('form').hidden = true } else if (ui.state === 'sent') done('The doors do not close')
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick one contact</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); padding: 32px 24px; } [hidden] { display: none !important; }
+  .panel { display: flex; flex-direction: column; min-width: 0; height: 540px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); overflow: hidden; }
+  .panel__top { display: grid; gap: 10px; padding: 14px 16px 10px; } .panel__top h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .panel__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -4px -6px -4px 0; }
+  .panel__mid { position: relative; flex: 1; min-height: 0; display: flex; border-top: 1px solid var(--line); } .panel .ui-listbox { flex: 1; min-width: 0; height: 100%; max-height: none; overflow-y: auto; padding: 0 8px 8px; margin: 0; border: 0; box-shadow: none; border-radius: 0; background: none; scroll-padding-top: 28px; }
+  .panel .ui-listbox__label { position: sticky; top: 0; z-index: 1; padding: 6px 8px 2px; background: var(--surface-float); } .panel .ui-option { min-height: 48px; } .panel .ui-option[aria-disabled="true"] { cursor: default; color: var(--text-muted); }
+  .num { margin-left: 44px; } .panel .num.ui-option { min-height: 40px; } .num b { font-weight: var(--fw-medium); } .num .ui-option__text { font-variant-numeric: tabular-nums; }
+  .rail { display: flex; flex-direction: column; justify-content: center; flex: none; width: 26px; padding: 4px 0; } .rail button { flex: 0 1 19px; min-height: 0; padding: 0; border: 0; background: none; color: var(--accent); font: var(--fw-medium) var(--fs-12)/1 var(--font-ui); cursor: pointer; border-radius: 3px; } .rail button:hover { background: var(--wash-2); }
+  .panel__foot { display: flex; align-items: center; gap: 8px 12px; padding: 12px 16px; border-top: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); } .panel__foot p { margin: 0; flex: 1; min-width: 0; }
+  .none { display: grid; gap: 4px; padding: 56px 16px; text-align: center; width: 100%; align-content: start; } .none p { margin: 0; overflow-wrap: anywhere; }
+  .box { flex: none; width: 20px; height: 20px; border: 1.5px solid var(--line-field); border-radius: 5px; display: grid; place-items: center; color: transparent; } .box.is-round { border-radius: 50%; } [aria-selected="true"] > .box { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .box .ui-icon { width: 14px; height: 14px; }
+  @media (max-width: 639px) { body { padding: 16px; } .panel { height: 520px; } .panel .num.ui-option { min-height: 44px; } .rail { width: 30px; } }
+  .side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 24px 48px; max-width: 860px; margin: 0 auto; align-items: start; } .side > * { min-width: 0; } .form { display: grid; gap: 16px; } .form .ui-btn { justify-self: start; }
+  @media (max-width: 859px) { .side { grid-template-columns: minmax(0, 1fr); max-width: 460px; gap: 12px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="side">
+  <h1 class="ui-sr">Pick one contact</h1>
+  <form class="form" onsubmit="return false"><div class="ui-field"><label class="ui-label" for="name">Who collects the order?</label><input class="ui-input" id="name" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="tel">Mobile</label><input class="ui-input" id="tel" type="tel" autocomplete="off"></div>
+    <button class="ui-btn" type="button" id="open" aria-expanded="false" aria-controls="panel"><i data-ui-icon="user"></i><span>Choose from contacts</span></button></form>
+  <section class="panel" id="panel" aria-labelledby="t" hidden><div class="panel__top"><div class="panel__row"><h2 id="t">Choose a contact</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="shut" aria-label="Close"><i data-ui-icon="x"></i></button></div><div id="s"></div></div><div class="panel__mid"><div class="ui-listbox" id="list" role="listbox" aria-label="Contacts"></div></div><div class="panel__foot"><i data-ui-icon="lock sm"></i><p>Only the person you choose is shared.</p></div></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+/* The address book of the phone: name | company | phones | email. All invented, numbers from the range kept free for films. */
+const PEOPLE = `Aisha Bello|Bello Interiors|Mobile 0491 570 006|aisha@bello.example;Alexandra Papadopoulos-Whitmore|Harrowstreet Property|Mobile 0491 570 156,Work (03) 5550 1180|alexandra@harrowstreet.example;Ben Tran||Mobile 0491 570 157|ben.tran@mail.example;Carla Mendes|Harbour Bakery|Mobile 0491 570 158,Work (03) 5550 4410|carla@harbour-bakery.example;Chen Wei|Northgate Freight|Mobile 0491 570 159|wei@northgate.example;Daniel Okafor|Okafor & Daughters|Mobile 0491 570 110,Work (03) 5550 4821|daniel@okafor-daughters.example;Dental clinic||Work (03) 5550 7300|;Elena Rossi|Rossi Coffee|Mobile 0491 570 313|elena@rossi.example;Fatima Zahra|Pellrowe|Mobile 0491 570 737|fatima@pellrowe.example;George Hill||Mobile 0491 571 266|george@mail.example;Hannah Lindqvist|Pellrowe|Mobile 0491 571 491|hannah@pellrowe.example;Imogen Kerr|Pellrowe|Mobile 0491 571 804|imogen@pellrowe.example;Jonas Weber|Weber Joinery|Mobile 0491 572 549,Work (03) 5550 6612|jonas@weber.example;Kiri Tamahana||Mobile 0491 572 665|kiri@mail.example;Liam O’Brien|O’Brien Electrical|Mobile 0491 572 983|liam@obrien.example;Malik Osei|Pellrowe|Mobile 0491 573 770,Work (03) 5550 2094,Home (03) 5550 8816|malik@pellrowe.example;Mum||Mobile 0491 573 087,Home (03) 5550 8110|;Noor Haddad|Haddad Foods||noor@haddad.example;Priya Raghunathan|Pellrowe|Mobile 0491 574 118|priya@pellrowe.example;Rosa Jimenez||Mobile 0491 574 632|rosa@mail.example;Sam Whitlock|Whitlock Studio|Mobile 0491 575 254|sam@whitlock.example;Tomas Novak|Northgate Freight|Mobile 0491 575 789|tomas@northgate.example;Yuki Tanaka|Tanaka Ceramics|Mobile 0491 576 398|yuki@tanaka.example;Zoe Marsh||Mobile 0491 576 801|zoe@mail.example`.split(';').map((x, id) => { const [name, org, ph, mail] = x.split('|'); return { id, name, org, mail, phones: ph ? ph.split(',').map((p) => { const [, kind, no] = p.match(/^(\w+) (.+)$/); return { kind, no }; }) : [] }; });
+const ini = (n) => n.split(/[ -]/).filter(Boolean).slice(0, 2).map((x) => x[0]).join('').toUpperCase(), face = (p, c = '') => `<span class="ui-avatar ${c} ui-avatar--${p.id % 6 + 1}" aria-hidden="true">${ini(p.name)}</span>`;
+/* A search finds names, companies and numbers. Names that start with the words come first. */
+const find = (q) => { q = q.trim(); if (!q) return PEOPLE; const d = q.replace(/\D/g, ''), low = q.toLowerCase(), rank = (p) => (p.name.toLowerCase().startsWith(low) ? 0 : ` ${p.name.toLowerCase()}`.includes(` ${low}`) ? 1 : 2); return PEOPLE.filter((p) => ui.matches(`${p.name} ${p.org}`, q) || (d.length > 2 && p.phones.some((n) => n.no.replace(/\D/g, '').includes(d)))).sort((a, b) => rank(a) - rank(b) || a.id - b.id); };
+/* Rows under their letters. While you search there are no letters. */
+const rows = (list, q, row) => { let was = ''; return list.map((p) => { const l = p.name[0].toUpperCase(), h = !q.trim() && l !== was ? `<div class="ui-listbox__label" data-l="${l}">${l}</div>` : ''; was = l; return h + row(p, q); }).join(''); };
+const rail = () => `<div class="rail" aria-hidden="true">${[...new Set(PEOPLE.map((p) => p.name[0].toUpperCase()))].map((l) => `<button type="button" tabindex="-1" data-go="${l}">${l}</button>`).join('')}</div>`;
+const railOn = (el, list) => { const go = (e) => { const b = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-go]'); if (b) list.scrollTop = $(`[data-l="${b.dataset.go}"]`, list).nextElementSibling.offsetTop - 28; }; el.style.touchAction = 'none'; el.onpointerdown = (e) => { e.preventDefault(); go(e); el.onpointermove = go; }; window.addEventListener('pointerup', () => { el.onpointermove = null; }); };
+const nobody = (q) => `<div class="none"><p><b>Nobody called “${ui.escape(q)}”</b></p><p class="ui-small ui-muted">Try the last name, the company or part of the number.</p></div>`;
+const search = (id, label = 'Search contacts') => `<div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="${id}" placeholder="${label}" aria-label="${label}" role="combobox" aria-expanded="true" aria-controls="list" aria-autocomplete="list" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>`;
+const panel = $('#panel'), list = $('#list'), open = $('#open'); let wide = null;
+$('#s').innerHTML = search('q'); const q = $('#q'); list.insertAdjacentHTML('afterend', rail()); const letters = $('.rail'); railOn(letters, list);
+const row = (p, t) => { const n = p.phones.length, sub = n > 1 ? `${n} numbers` : n ? '' : 'No phone number'; return `<div class="ui-option" role="option" aria-selected="false" id="p${p.id}" data-p="${p.id}" ${n ? '' : 'aria-disabled="true"'}>${face(p)}<span class="ui-two"><span>${ui.mark(p.name, t)}</span>${p.org ? `<small>${ui.mark(p.org, t)}</small>` : ''}</span>${sub ? `<span class="ui-option__end">${sub}</span>` : ''}</div>${wide === p.id ? p.phones.map((x, i) => `<div class="ui-option num" role="option" aria-selected="false" id="p${p.id}-${i}" data-p="${p.id}" data-i="${i}"><span class="ui-option__text"><b>${x.kind}</b> ${x.no}</span></div>`).join('') : ''}`; };
+function draw(keep) { const top = list.scrollTop, hits = find(q.value); list.innerHTML = hits.length ? rows(hits, q.value, row) : nobody(q.value); letters.hidden = !!q.value.trim(); nav.refresh(); list.scrollTop = keep ? top : 0; }
+/* One number: done. More than one: the row opens and asks which. */
+const nav = ui.listbox(q, list, { first: false, pick(o) { const p = PEOPLE[o.dataset.p]; if (!p.phones.length) return; if (o.dataset.i !== undefined || p.phones.length === 1) return take(p, p.phones[+o.dataset.i || 0]); wide = wide === p.id ? null : p.id; draw(true); const next = $(`#p${p.id}${wide === null ? '' : '-0'}`); nav.set(next); $(`#p${p.id}-${p.phones.length - 1}`)?.scrollIntoView({ block: 'nearest' }); ui.say(wide === null ? '' : `${p.phones.length} numbers. Choose one.`); } });
+function take(p, n) { ui.write($('#name'), p.name); ui.write($('#tel'), n.no); show(false); $('span', open).textContent = 'Choose someone else'; $('#name').focus({ preventScroll: true }); ui.settle($('.form')); ui.say(`${p.name}, ${n.kind} ${n.no}`); }
+function show(on, focus = true) { panel.hidden = !on; open.setAttribute('aria-expanded', on); if (on) { q.value = ''; $('[data-ui-clear]', panel).hidden = true; wide = null; draw(); if (focus) q.focus({ preventScroll: true }); } }
+open.onclick = () => show(panel.hidden); $('#shut').onclick = () => { show(false); open.focus(); }; q.oninput = () => { wide = null; draw(); if (q.value) nav.set($('.ui-option', list)); };
+panel.onkeydown = (e) => { if (e.key !== 'Escape') return; e.preventDefault(); if (q.value) { q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); } else { show(false); open.focus(); } };
+const s = ui.state, type = (t) => { q.value = t; $('[data-ui-clear]', panel).hidden = false; draw(); nav.set($('.ui-option', list)); };
+if (s !== 'closed' && s !== 'chosen') show(true, false); if (s === 'which-number') { wide = 5; draw(); list.scrollTop = $('#p3').offsetTop - 30; nav.set($('#p5-0')); } if (s === 'searching') type('nor'); if (s === 'nobody-found') type('Bernhard'); if (s === 'chosen') { $('#name').value = 'Daniel Okafor'; $('#tel').value = '0491 570 110'; $('span', open).textContent = 'Choose someone else'; }
+</script>
+</body>
+</html>

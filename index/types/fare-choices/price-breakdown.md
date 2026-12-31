@@ -74,3 +74,4 @@ Name on top, price at the left, Choose at the right, the parts below over the fu
 - [Total price switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/total-price-switch.md): One switch shows every price with fees and bags, and sorts the list by it.
 - [Fare comparison columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/fare-comparison-columns.md): Light, Standard and Flex side by side, with the same rows in each. Choose a column.
 - [Travel and availability results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md): Choose a flight, train or room by time, price and what is included.
+- Alternative to ["Free cancellation until" line](https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking/free-cancellation-line.md) in Changed trips and cancelling: One line by the price says until when it is free. Press it for the steps after that.

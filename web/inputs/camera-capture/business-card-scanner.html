@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business card scanner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); padding: 32px 24px; } [hidden] { display: none !important; }
+  .two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px 40px; align-items: start; max-width: 1040px; margin: 0 auto; } .two > * { min-width: 0; }
+  .form { display: grid; gap: 16px; min-width: 0; } .form > * { min-width: 0; }
+  /* The camera: a dark frame with the live picture on top and its buttons below. White and black in every theme, as on a phone. */
+  .cam { --lens: #fff; --dark: #14181a; --hit: #ffd84d; --ok: #63e09a; display: grid; border-radius: var(--r-lg); overflow: hidden; background: var(--dark); color: var(--lens); min-width: 0; }
+  .cam__view { position: relative; aspect-ratio: 4 / 3; overflow: hidden; } .cam__scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .cam__tip { position: absolute; inset: 10px 10px auto; width: fit-content; max-width: calc(100% - 20px); margin: 0 auto; padding: 4px 12px; border-radius: 99px; background: color-mix(in oklab, var(--dark) 86%, transparent); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); text-align: center; pointer-events: none; }
+  .cam__bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 10px 12px; min-height: 76px; } .cam__bar > :last-child { justify-self: end; } .cam__bar > :first-child { justify-self: start; }
+  .cam .ui-btn--ghost { color: var(--lens); } .cam .ui-btn--ghost:hover, .cam .ui-btn--ghost[aria-pressed="true"] { background: color-mix(in oklab, var(--lens) 18%, transparent); } .cam :focus-visible { outline: 3px solid var(--lens); outline-offset: 2px; }
+  .fire { width: 56px; height: 56px; padding: 0; border: 3px solid var(--lens); border-radius: 50%; background: radial-gradient(circle, var(--lens) 0 58%, transparent 60%); cursor: pointer; } .fire:active { scale: .93; }
+  .flash::after { content: ""; position: absolute; inset: 0; background: var(--lens); animation: fl .3s ease-out forwards; pointer-events: none; } @keyframes fl { to { opacity: 0; } }
+  .off { display: grid; place-content: center; justify-items: center; gap: 12px; aspect-ratio: 4 / 3; padding: 16px; text-align: center; border: 1px dashed var(--line-field); border-radius: var(--r-lg); } .off p { margin: 0; max-width: 34ch; text-wrap: balance; } .off > svg:first-child { color: var(--text-muted); }
+  .crop { display: block; width: 100%; max-width: 260px; height: auto; border: 1px solid var(--line); border-radius: var(--r-sm); background: #eee; }
+  .came { animation: came 1.2s ease-out; } @keyframes came { from { background-color: color-mix(in oklab, var(--accent) 22%, var(--surface)); } }
+  @media (max-width: 859px) { .two { grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 560px; } } @media (max-width: 639px) { body { padding: 16px; } }
+  @media (prefers-reduced-motion: reduce) { .came, .flash::after { animation: none; } .flash::after { opacity: 0; } }
+  .card { position: relative; } .card > svg { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+  .line { position: absolute; padding: 0; border: 1.5px solid transparent; border-radius: 5px; background: none; cursor: pointer; --hit: #2f6fd6; } .line:hover, .line:focus-visible, .line[aria-expanded="true"] { border-color: var(--hit); background: color-mix(in oklab, var(--hit) 14%, transparent); outline: 0; } .line.is-on { border: 2.5px solid var(--hit); background: color-mix(in oklab, var(--hit) 16%, transparent); }
+  .line.is-free { border: 1.5px dashed #a35a00; } .below { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-top: 10px; } .below p { margin: 0; flex: 1 1 200px; }
+  .aim { position: absolute; left: 9%; top: 17%; width: 82%; height: 65%; border: 3px solid var(--lens); border-radius: 12px; pointer-events: none; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; } .pair > * { min-width: 0; } .foot { display: flex; flex-wrap: wrap; gap: 8px; } .is-new { color: var(--text); font-weight: var(--fw-strong); }
+  @media (max-width: 639px) { .foot .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="two">
+  <h1 class="ui-sr">Business card scanner</h1>
+  <div id="left"></div>
+  <form class="form" id="form" novalidate>
+    <div class="ui-alert ui-alert--info" id="dup" hidden><i data-ui-icon="user"></i><div class="ui-alert__body"><p class="ui-alert__title">Daniel Okafor is already a contact</p><p>The card adds a job title and an office phone.</p></div></div>
+    <div id="fields" class="form"></div>
+    <div class="foot" id="foot"><button class="ui-btn ui-btn--lg" id="save">Save contact</button><button class="ui-btn ui-btn--lg" id="apart" type="button" hidden>Save as new</button></div>
+  </form>
+</main>
+<div class="ui-menu ui-menu--sheet" id="menu" popover aria-label="What is this?"></div>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const svg = (d, c = '') => `<svg class="ui-icon ${c}" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const CAM = svg('<path d="M3 6.5h3L7.5 4h5L14 6.5h3v9.5H3z"/><circle cx="10" cy="11" r="3"/>'), LIGHT = svg('<path d="M6 3h8l-1.5 5.5V17h-5V8.500zM6.800 6h6.400M10 10.500v2"/>'), SCAN = svg('<path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4M6.500 8h7M6.500 11.500h5"/>');
+const still = () => hf.reducedMotion || hf.paused, T = 'font-family="ui-sans-serif,system-ui,Helvetica,Arial,sans-serif"', M = 'font-family="ui-monospace,Menlo,Consolas,monospace"';
+/* This page asks for no camera: what the lens sees is drawn. A real one puts a video element in the same place. */
+const blocked = (again) => { const d = document.createElement('div'); d.className = 'off'; d.innerHTML = `${ui.icon('lock')}<b>Your browser blocks the camera</b><p class="ui-small ui-muted">Allow it beside the web address, then try again. Or type it in.</p><button class="ui-btn" type="button">Try again</button>`; $('button', d).onclick = again; return d; };
+/* A hand is never quite still */
+function sway(el, on = () => true) { const t0 = performance.now(); (function f(t) { if (!el.isConnected) return; if (!still() && on()) el.style.translate = `${Math.sin((t - t0) / 1300) * .5}% ${Math.sin((t - t0) / 900) * .5}%`; requestAnimationFrame(f); })(t0); }
+const openMenu = (m, by) => { ui.show(m, by); ($('[aria-checked=true]', m) || $('.ui-menu__item', m)).focus({ preventScroll: true }); m.ontoggle = (e) => { if (e.newState === 'closed' && by.isConnected && (document.activeElement === document.body || m.contains(document.activeElement))) by.focus({ preventScroll: true }); }; };
+/* An invented card, 340 by 200: where each line stands, what it says, which field it belongs to */
+const LINES = [
+  { t: 'Okafor & Daughters Wholesale', x: 22, y: 18, w: 208, h: 20, s: 13.500, b: 1, f: 'company', c: '#9c3f2c' }, { t: 'Daniel Okafor', x: 22, y: 64, w: 140, h: 26, s: 19, b: 1, f: 'name' }, { t: 'Purchasing Manager', x: 22, y: 90, w: 120, h: 17, s: 11.500, f: 'title' },
+  { t: 'M 0491 570 157', v: '0491 570 157', x: 22, y: 122, w: 100, h: 16, s: 11, f: 'mobile' }, { t: 'T (03) 5550 4821', v: '(03) 5550 4821', x: 22, y: 139, w: 100, h: 16, s: 11, f: 'office' }, { t: 'daniel@okafor-daughters.example', x: 146, y: 122, w: 172, h: 16, s: 10.500, f: 'email' }, { t: '22 Mill Lane, Harrow Bay 6160', x: 146, y: 139, w: 160, h: 16, s: 10.500, f: 'address' }, { t: 'Trade Fair 2026, stand 14', x: 146, y: 168, w: 134, h: 15, s: 10, f: '' },
+];
+const F = { name: ['Name', 'user'], title: ['Job title'], company: ['Company'], mobile: ['Mobile'], office: ['Office phone'], email: ['Email'], address: ['Address'], note: ['Note'] };
+const CARD = `<g ${T}><rect width="340" height="200" rx="6" fill="#fdfbf5"/><path fill="#9c3f2c" d="M0 0h6v200H0z"/><path fill="#ecd9c6" d="M262 34q26-18 52 0v54h-52z"/><path fill="none" stroke="#9c3f2c" stroke-width="2.500" d="M274 78q14-34 28 0M288 78V52M276 60q12 4 24 0"/>${LINES.map((l) => `<text x="${l.x}" y="${l.y + l.h * .74}" font-size="${l.s}" font-weight="${l.b ? 700 : 400}" fill="${l.c || '#262b2e'}" textLength="${l.w}" lengthAdjust="spacingAndGlyphs">${ui.escape(l.t)}</text>`).join('')}</g>`;
+const BLUR = '<g style="filter:blur(3.500px)">', left = $('#left'), input = (k) => $(`#f-${k}`), menu = $('#menu'); let known = false, bad = false, on;
+const row = (k) => `<div class="ui-field" data-k="${k}"${k === 'note' ? ' hidden' : ''}><label class="ui-label" for="f-${k}">${F[k][0]}</label><input class="ui-input" id="f-${k}" autocomplete="off"></div>`;
+$('#fields').innerHTML = `${row('name')}<div class="pair">${row('title')}${row('company')}${row('mobile')}${row('office')}</div>${row('email')}${row('address')}${row('note')}`;
+function camera(quiet) {
+  left.innerHTML = `<div class="cam"><div class="cam__view"><svg class="cam__scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Camera picture: a business card on a table"><path fill="#5f7480" d="M0 0h400v300H0z"/><path fill="#6c828e" d="M0 0h400v110L0 170z"/><circle cx="386" cy="26" r="46" fill="#f3efe6"/><circle cx="386" cy="26" r="34" fill="#4b2f20"/><g class="doc"><g transform="translate(34 62) rotate(-3 170 100) scale(.96)"><rect x="3" y="6" width="340" height="200" rx="6" fill="#0003"/>${bad ? BLUR : '<g>'}${CARD}</g></g></g></svg><div class="aim"></div><div class="cam__tip" role="status">Fit the card in the frame</div></div>
+    <div class="cam__bar"><button class="ui-btn ui-btn--ghost" type="button" data-light aria-pressed="false">${LIGHT}Light</button><button class="fire" type="button" aria-label="Take the photo"></button><span></span></div></div>`;
+  sway($('.doc')); $('[data-light]').onclick = (e) => { const b = e.currentTarget, v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v); $('.cam__scene').style.filter = v ? 'brightness(1.12)' : ''; };
+  $('.fire').onclick = () => { $('.cam__view').classList.add('flash'); if (bad) { $('.cam__tip').textContent = 'Blurred. Hold still and take it again'; ui.say('Blurred. Hold still and take it again'); bad = false; setTimeout(() => { const v = $('.cam__view'); if (v) { v.classList.remove('flash'); $('.doc g g').style.filter = ''; } }, 1200); return; } $('.fire').disabled = true; setTimeout(() => read(true), 320); }; if (!quiet) $('.fire').focus({ preventScroll: true });
+}
+function read(focus) {
+  const free = LINES.filter((l) => !l.f);
+  left.innerHTML = `<div class="card"><svg viewBox="0 0 340 200" role="img" aria-label="The card, straightened">${CARD}</svg>${LINES.map((l, i) => `<button class="line" type="button" data-i="${i}" aria-haspopup="menu" aria-expanded="false" style="left:${(l.x - 4) / 3.400}%;top:${l.y / 2}%;width:${(l.w + 8) / 3.400}%;height:${l.h / 2}%"></button>`).join('')}</div><div class="below"><p class="ui-help" id="hint"></p><button class="ui-btn" type="button" id="next">${CAM}Next card</button></div>`;
+  $('#next').onclick = () => { LINES.forEach((l, i) => { l.f = FIRST[i]; }); Object.keys(F).forEach((k) => { input(k).value = ''; }); $('[data-k=note]').hidden = true; camera(); done(false); match(); };
+  Object.keys(F).forEach((k, i) => { const l = LINES.find((x) => x.f === k); if (l) { input(k).value = l.v || l.t; input(k).classList.add('came'); } }); names(); match(); if (focus) { input('name').focus({ preventScroll: true }); ui.say(`Card read. ${free.length} line not used.`); }
+}
+const FIRST = LINES.map((l) => l.f);
+function names() { $$('.line').forEach((b) => { const l = LINES[b.dataset.i]; b.classList.toggle('is-free', !l.f); b.setAttribute('aria-label', `${l.t}: ${l.f ? F[l.f][0] : 'not used'}`); }); const n = LINES.filter((l) => !l.f).length; if ($('#hint')) $('#hint').textContent = n ? 'One line is not used. Press a line to say what it is.' : 'Wrong place? Press a line to move it.'; }
+function light(k) { $$('.line').forEach((b) => b.classList.toggle('is-on', !!k && LINES[b.dataset.i].f === k)); }
+function match() { if (!$('#save').classList.contains('ui-btn--done')) $('#save').classList.toggle('ui-btn--primary', !!$('.card')); $('#dup').hidden = !known; $('#apart').hidden = !known; $('#save').textContent = known ? 'Update Daniel' : 'Save contact'; $$('[data-k=title] label, [data-k=office] label').forEach((l) => { $('.ui-label__hint', l)?.remove(); if (known) l.insertAdjacentHTML('beforeend', '<span class="ui-label__hint is-new">New</span>'); }); }
+function done(text) { const b = $('#save'); b.classList.toggle('ui-btn--done', !!text); b.classList.toggle('ui-btn--primary', !text && !$('.cam')); if (text) { b.innerHTML = `${ui.icon('check')}${text}`; $('#apart').hidden = $('#dup').hidden = true; ui.say(text); } }
+/* Press a line on the card, then say what it is. If the field was taken, the two change places. */
+left.addEventListener('click', (e) => { const b = e.target.closest('.line'); if (!b) return; on = b; const l = LINES[b.dataset.i]; menu.innerHTML = `<div class="ui-menu__label">This line is the</div>${[...Object.keys(F), ''].map((k) => `${k ? '' : '<div class="ui-menu__sep"></div>'}<button class="ui-menu__item" role="menuitemradio" aria-checked="${l.f === k}" data-to="${k}">${ui.icon('check')}<span>${k ? F[k][0] : 'Not used'}</span></button>`).join('')}`; b.setAttribute('aria-expanded', true); openMenu(menu, b); });
+menu.addEventListener('toggle', (e) => { if (e.newState === 'closed') on?.setAttribute('aria-expanded', false); });
+menu.addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (!b) return; const l = LINES[on.dataset.i], to = b.dataset.to, was = l.f, other = to && LINES.find((x) => x.f === to); ui.hide(menu); if (to === was) return; if (other) other.f = was; l.f = to; for (const k of [was, to]) if (k) { const x = LINES.find((y) => y.f === k); input(k).value = x ? x.v || x.t : ''; $(`[data-k=${k}]`).hidden = k === 'note' && !x; } names(); done(false); match(); const k = to || was; input(k).focus({ preventScroll: true }); light(k); });
+$('#form').addEventListener('focusin', (e) => light(e.target.closest('[data-k]')?.dataset.k)); $('#form').addEventListener('focusout', () => light()); left.addEventListener('pointerover', (e) => { const b = e.target.closest('.line'); $$('[data-k]').forEach((f) => { $('input', f).style.boxShadow = b && LINES[b.dataset.i].f === f.dataset.k ? 'inset 0 0 0 2px var(--accent)' : ''; }); });
+$('#form').addEventListener('input', () => { if ($('#save').classList.contains('ui-btn--done')) { done(false); match(); } });
+$('#form').onsubmit = (e) => { e.preventDefault(); if (!input('name').value.trim()) { input('name').focus(); ui.toast('Take a photo of the card, or type a name'); return; } if (!$('#save').classList.contains('ui-btn--done')) done(known ? 'Daniel updated' : 'Contact saved'); }; $('#apart').onclick = () => done('Contact saved');
+const s = ui.state; if (s === 'camera-open' || (s === 'default' && !hf.preview)) camera(true); else if (s === 'blurred') { bad = true; camera(true); $('.cam__tip').textContent = 'Blurred. Hold still'; } else { known = s === 'already-a-contact'; read(); if (s === 'default' || s === 'card-read') light('mobile'); }
+</script>
+</body>
+</html>

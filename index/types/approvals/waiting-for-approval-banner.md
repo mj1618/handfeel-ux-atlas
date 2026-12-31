@@ -92,3 +92,4 @@ The box stands first under the title. Its two buttons share a row below the word
 - [Default on no response](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/silence-means.md): The question says what happens, and when, if nobody answers in time.
 - [Approvals inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approvals-inbox.md): All requests in a list, the open one beside it. Answer, and the next one opens.
 - Alternative to [Approvals one after another](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/in-a-set-order.md): Numbered steps, one person each. The next one can answer only when the one before has said yes.
+- Alternative to [Preflight checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports/preflight-checklist.md) in Reporting a problem and putting it right: Every check is listed with its result. Fix what failed right there and it is tested again.

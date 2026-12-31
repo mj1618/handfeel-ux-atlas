@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correct and send again: notes beside the answers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.w { max-width: 1040px; margin: 0 auto; padding: 32px 24px 24px; }
+.w header { margin-bottom: 24px; }
+.r { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 8px 32px; padding: 14px 0; align-items: start; } .r > * { min-width: 0; }
+.note { display: grid; gap: 8px; padding: 12px 14px; border-radius: var(--r-lg); border: 1px solid color-mix(in oklab, var(--warn) 45%, var(--surface)); background: color-mix(in oklab, var(--warn) 9%, var(--surface)); scroll-margin: 90px; } .note p { margin: 0; } .note.is-ok { background: var(--surface); border-color: var(--line); }
+.note .who { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; } .note:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bar { position: sticky; bottom: 0; display: flex; gap: 8px; align-items: center; padding: 12px 0; margin-top: 16px; background: var(--bg); border-top: 1px solid var(--line); } .bar p { margin: 0; flex: 1; min-width: 0; }
+.reply { display: grid; gap: 8px; }
+@media (max-width: 860px) { .r { grid-template-columns: minmax(0, 1fr); } .w { padding: 20px 16px 0; } .bar { flex-wrap: wrap; } .bar p { flex-basis: 40%; } }
+</style>
+</head>
+<body>
+<main class="w">
+  <header class="ui-stack ui-stack--sm"><h1 class="ui-title" id="t" tabindex="-1">3 notes on your application</h1><p class="ui-muted" id="lead">Outdoor dining permit. Change the answer beside each note, or reply to it.</p></header>
+  <form id="form" novalidate></form>
+  <div class="bar" id="bar" data-ui-foot><p id="left" role="status"></p><button class="ui-btn ui-btn--icon" type="button" id="prev" data-ui-tip="Note before"><i data-ui-icon="arrow-up"></i></button><button class="ui-btn ui-btn--icon" type="button" id="next" data-ui-tip="Next note"><i data-ui-icon="arrow-down"></i></button><button class="ui-btn ui-btn--primary" type="submit" form="form" id="send">Send again</button></div>
+</main>
+<script>
+const $ = id => document.getElementById(id)
+const Q = [
+  { id: 'biz', l: 'Business name', v: 'Harbour Bakery and Café', note: 'The business register says "Harbour Bakery". Is the café part of it?' },
+  { id: 'adr', l: 'Address', v: '38 High Street' },
+  { id: 'tab', l: 'Tables outside', v: '8', num: 1, note: '8 tables leave 1.1 m of footpath. Prams and wheelchairs need 1.5 m, so 6 tables fit.' },
+  { id: 'hrs', l: 'Hours outside', v: '7 am to 4 pm' },
+  { id: 'umb', l: 'Umbrellas', v: '3, with weights' },
+  { id: 'ins', l: 'Insurance covers you until', v: '2027-01-15', date: 1, note: 'It has to cover the whole permit, up to 31 December 2027.' },
+  { id: 'who', l: 'Contact', v: 'Malik Osei' }]
+$('form').innerHTML = Q.map(q => `<div class="r"><div class="ui-field"><label class="ui-label" for="${q.id}">${q.l}</label>${q.date ? `<div class="ui-control" data-ui-date><input class="ui-input" id="${q.id}" data-value="${q.v}" ${q.note ? `aria-describedby="n-${q.id}"` : ''}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div>` : `<input class="ui-input" id="${q.id}" value="${q.v}" ${q.num ? 'inputmode="numeric"' : ''} ${q.note ? `aria-describedby="n-${q.id}"` : ''}>`}</div>${q.note ? `
+  <aside class="note" id="n-${q.id}" tabindex="-1" aria-label="Note on ${q.l.toLowerCase()}"><div class="who"><b>Asha Verma, council</b><span class="st"></span></div><p>${q.note}</p>
+  <div class="said" hidden></div><div class="reply" hidden><textarea class="ui-textarea" rows="2" aria-label="Your reply"></textarea><div class="ui-row"><button class="ui-btn ui-btn--sm" type="button" data-do="save">Add reply</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-do="cancel">Cancel</button></div></div>
+  <div class="open"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-do="reply" style="margin-left:-8px">Reply instead</button></div></aside>` : ''}</div>`).join('')
+const N = Q.filter(q => q.note), nice = q => q.date ? '15 January 2027' : q.v
+const now = q => q.date ? ($(q.id).closest('[data-ui-date]').uiValue ?? q.v) : $(q.id).value.trim()
+function draw() {
+  let left = 0
+  for (const q of N) { const n = $('n-' + q.id), v = now(q), changed = v !== '' && v !== q.v, ok = changed || q.reply; left += !ok
+    n.classList.toggle('is-ok', !!ok); const s = changed ? 'Changed' : q.reply ? 'Replied' : 'Open'; const st = n.querySelector('.st'); if (st.textContent !== s) st.textContent = s
+    const said = n.querySelector('.said'); said.hidden = !ok; said.innerHTML = (changed ? `<p class="ui-small ui-muted">Before: ${ui.escape(nice(q))}</p>` : '') + (q.reply ? `<p><b>You:</b> ${ui.escape(q.reply)}</p>` : '')
+    n.querySelector('.open').hidden = !!q.reply || changed || !n.querySelector('.reply').hidden }
+  const s = left ? `${left} of 3 notes open` : 'All notes answered'; if ($('left').textContent !== s) $('left').textContent = s
+  return left
+}
+$('form').addEventListener('input', e => { if (!e.target.closest('.reply')) draw() }); $('form').addEventListener('ui:change', () => setTimeout(draw)); $('form').addEventListener('change', () => setTimeout(draw))
+$('form').onclick = e => { const b = e.target.closest('[data-do]'); if (!b) return; const n = b.closest('.note'), q = N.find(q => 'n-' + q.id === n.id), r = n.querySelector('.reply'), t = r.querySelector('textarea')
+  if (b.dataset.do === 'reply') { r.hidden = false; draw(); t.focus() } else { if (b.dataset.do === 'save') { if (!t.value.trim()) return t.focus(); q.reply = t.value.trim() } r.hidden = true; draw(); q.reply ? n.focus() : n.querySelector('[data-do=reply]').focus() } }
+let at = -1
+const go = d => { at = (at + d + N.length) % N.length; const n = $('n-' + N[at].id); n.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $(N[at].id).focus({ preventScroll: true }) }
+$('next').onclick = () => go(1); $('prev').onclick = () => { if (at < 0) at = 0; go(-1) }
+$('form').onsubmit = e => { e.preventDefault(); if (draw()) { at = N.findIndex(q => !$('n-' + q.id).classList.contains('is-ok')) - 1; go(1); return ui.toast('Answer this note first', { kind: 'warn' }) }
+  $('send').setAttribute('aria-busy', 'true'); setTimeout(() => sent(true), 700) }
+function sent(focus) { $('t').textContent = 'Sent again'; $('lead').textContent = 'Asha Verma looks at your changes by Monday 4 January. Your notes and answers stay here.'; $('bar').hidden = true; document.querySelectorAll('.open').forEach(n => n.hidden = true); document.querySelectorAll('#form input, #form .ui-control button').forEach(i => i.type === 'button' || i.tagName === 'BUTTON' ? i.hidden = true : i.readOnly = true); if (focus) { $('t').focus(); scrollTo(0, 0) } }
+addEventListener('load', () => { if (ui.state !== 'default') { $('tab').value = '6'; N[0].reply = 'Yes, same owner, same rooms.' } if (ui.state === 'sent') $('ins').closest('[data-ui-date]').uiSet('2027-12-31'); draw(); if (ui.state === 'sent') { sent() } })
+draw()
+</script>
+</body>
+</html>

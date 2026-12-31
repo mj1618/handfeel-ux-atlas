@@ -79,3 +79,4 @@ One column. The stage you have reached stays at the top in two lines with what t
 - [Guided job description](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/guided-job-description.md): One question per step with sizes and photos, then the whole text to check before it goes.
 - [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
 - [Request a quote page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
+- Alternative to [Job request with photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting/job-request-with-photos.md) in Posting a job: Say what needs doing, add photos, a place and a time, and ask for offers.

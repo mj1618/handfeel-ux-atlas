@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refund without a receipt</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 220px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.okhead { display: flex; gap: 10px; } .okhead .ui-icon { color: var(--good); flex: none; margin-top: 6px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 900px; } .card { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: var(--sp-5); align-items: center; padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); } .card svg.pic { width: 120px; height: 90px; background: var(--surface-2); border-radius: var(--r-md); } .card b { font-size: var(--fs-20); line-height: 26px; } .card .was { text-align: right; } .card .was b { font-size: var(--fs-24); font-variant-numeric: tabular-nums; }
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); } .ways button { display: grid; gap: 4px; justify-items: start; align-content: start; text-align: left; padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: none; font: inherit; color: inherit; cursor: pointer; min-height: 96px; } .ways button:hover { background: var(--wash-1); } .ways b { font-weight: var(--fw-strong); } .ways small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.sec { display: grid; gap: var(--sp-3); } .credit { display: grid; gap: var(--sp-4); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); max-width: 560px; }
+.done { max-width: 560px; display: grid; gap: var(--sp-4); } .code { font: 600 28px/36px var(--font-mono); letter-spacing: .06em; border: 1px dashed var(--line-field); border-radius: var(--r-lg); padding: var(--sp-4) var(--sp-5); width: fit-content; max-width: 100%; }
+.big { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); margin: 0; }
+@media (max-width: 640px) { .card { grid-template-columns: 72px minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-4); } .card svg.pic { width: 72px; height: 60px; } .card .was { grid-column: 2; text-align: left; } .card b { font-size: var(--fs-16); } .ways { grid-template-columns: minmax(0, 1fr); } .ways button { min-height: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="v-item" hidden><h1 class="h1" tabindex="-1">Refund without a receipt</h1><div class="ui-field"><label class="ui-label" for="it">Scan the item, or type its name</label><div class="ui-combo" data-ui-combo id="ic"><div class="ui-control ui-control--xl"><i data-ui-icon="barcode"></i><input class="ui-input ui-input--xl" id="it" placeholder="Barcode or name"></div><div class="ui-listbox" role="listbox" aria-label="Products" id="il"></div></div></div></main>
+<main class="wrap" id="v-main"><header class="head"><div><h1 class="h1" tabindex="-1" id="mh">Refund without a receipt</h1></div><button class="ui-btn" id="again">Another item</button></header>
+  <div class="card" id="card"></div>
+  <section class="sec" id="ask"><h2 class="big">1. Look for the sale</h2><div class="ways"><button type="button" data-w="card"><b>Tap their card</b><small>Finds what was paid with it. Charges nothing.</small></button><button type="button" data-w="mail"><b>Phone or email</b><small>If they have an account or got the receipt by email</small></button><button type="button" data-w="day"><b>Roughly when</b><small id="ago"></small></button></div><div id="look" role="status"></div></section>
+  <section class="credit" id="cr"><div><h2 class="big" id="crh"></h2><p class="p ui-muted" id="crp"></p></div><form id="cf" novalidate class="ui-stack"><div class="two"><div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" autocomplete="off" aria-describedby="ne"><p class="ui-error" id="ne" hidden>Needed when there is no receipt</p></div><div class="ui-field"><label class="ui-label" for="wy">Why</label><span class="ui-select"><select id="wy"><option>Gift</option><option>Changed their mind</option><option>Damaged</option></select></span></div></div><div><button class="ui-btn ui-btn--lg" id="give"></button></div></form></section>
+</main>
+<main class="wrap" id="v-done" hidden><div class="done"><h1 class="h1 okhead" tabindex="-1" id="dh"></h1><div class="code" id="code"></div><p class="p" id="dp"></p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="next">Next customer</button><button class="ui-btn ui-btn--lg" id="print">Print</button></div></div></main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="mgr" aria-labelledby="mt"><button class="ui-sheet__grip" type="button"></button><form id="mf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mt">Manager code</h2></div><div class="ui-dialog__body ui-stack"><p class="p" id="mw"></p><div class="ui-field"><label class="ui-label" for="pin">Code <span class="ui-label__hint">Any 4 digits here</span></label><input class="ui-input ui-input--code" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" autofocus><p class="ui-error" id="pe" hidden>Type 4 digits</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Go back</button><button class="ui-btn ui-btn--primary">Allow</button></div></form></dialog>
+<script>
+/* ---- the same people and data in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state, money = ui.money;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`, sum = (a, f) => a.reduce((t, x) => t + f(x), 0), cents = (n) => Math.round(n * 100) / 100;
+/* Harrow Street: a homeware shop with a cafe. The till, the tables and the counter belong to the same place. */
+const SHOP = 'Harrow Street', TABLE = 12;
+/* Draw again without losing the keyboard's place: pressable things carry data-k. */
+function paint(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) (el.querySelector(`[data-k="${CSS.escape(k)}"]:not(:disabled)`) || el.querySelector(`[data-k="${CSS.escape(k)}"]`)?.parentElement.querySelector('button:not(:disabled)'))?.focus({ preventScroll: true });
+}
+/* ---- this option ---- */
+/* now: price today. low: lowest price in the last 90 days, the most that is given without a sale. */
+const GOODS = [{ id: 'mug', name: 'Stoneware mug, sand', now: 32, low: 28, sold: '6 sold in the last 30 days', pic: '<path d="M42 28h44v34a12 12 0 0 1-12 12H54a12 12 0 0 1-12-12Z"/><path d="M86 36h6a10 10 0 0 1 0 20h-6" fill="none" stroke-width="5"/>' }, { id: 'throw', name: 'Wool throw, charcoal', now: 149, low: 119, sold: '2 sold in the last 30 days', pic: '<path d="M30 24h60v44H30Z"/><path d="M34 68v8M44 68v8M54 68v8M64 68v8M74 68v8M84 68v8M30 38h60M30 52h60" fill="none" stroke-width="3"/>' }, { id: 'lamp', name: 'Paper lamp, round', now: 65, low: 65, gone: true, sold: 'Not sold here since March 2025', pic: '<circle cx="60" cy="42" r="24"/><path d="M60 66v12M46 78h28" fill="none" stroke-width="4"/>' }];
+let g = GOODS[0], allowed = false, found = null;
+const view = (id) => { for (const v of ['v-item', 'v-main', 'v-done']) $(v).hidden = v !== id; scrollTo(0, 0); };
+$('il').innerHTML = GOODS.map((x) => `<div class="ui-option" role="option" data-value="${x.id}"><span class="ui-option__text">${x.name}</span><span class="ui-option__end">${money(x.now)}</span></div>`).join('');
+function draw() {
+  $('card').innerHTML = `<svg class="pic" viewBox="0 0 120 90" aria-hidden="true" style="fill:color-mix(in oklab, var(--text) 26%, var(--surface));stroke:color-mix(in oklab, var(--text) 60%, var(--surface))">${g.pic}</svg><span><b>${g.name}</b><span class="quiet" style="display:block">${g.sold}</span></span><span class="was"><span class="quiet">Costs now</span><b style="display:block">${money(g.now)}</b></span>`;
+  $('ago').textContent = g.id === 'mug' ? '6 sales of this mug in 30 days' : 'Sales of this item, by day'; $('look').innerHTML = '';
+  $('ask').hidden = $('cr').hidden = !!g.gone; $('v-main').querySelector('.gone')?.remove(); if (g.gone) $('card').insertAdjacentHTML('afterend', `<div class="ui-alert ui-alert--warn gone">${icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">No refund: too long since we sold it</p><p>Lamps like this were last sold in March 2025. With a receipt it can still be refunded from the sale.</p></div></div>`);
+  $('crh').textContent = `2. No sale found? Give ${money(g.low)} store credit`; $('crp').textContent = g.low < g.now ? 'The lowest price in the last 90 days. Never cash.' : 'Its price for the last 90 days. Never cash.'; $('give').textContent = `Give ${money(g.low)} store credit`; allowed = false; found = null;
+}
+const FOUND = { mug: ['#4182', 'Sat 19 Dec', 28, 'Visa 4471', 'Margaux Oyelaran'], throw: ['#4209', 'Yesterday', 149, 'Mastercard 0092', 'Bram Achterberg'] };
+function look(w) {
+  if (w === 'card') { $('look').innerHTML = `<div class="ui-alert"><span class="ui-spinner" role="img" aria-label="Waiting"></span><div class="ui-alert__body"><p class="ui-alert__title">Ask them to tap the card on the reader</p></div></div>`; setTimeout(hit, 1100); }
+  if (w === 'mail') { $('look').innerHTML = '<form id="lf" class="ui-field" style="max-width:420px"><label class="ui-label" for="lm">Phone or email</label><div class="ui-row"><input class="ui-input" id="lm" value="" placeholder="margaux@mail.example" style="flex:1"><button class="ui-btn ui-btn--lg">Find</button></div></form>'; $('lm').focus(); $('lf').onsubmit = (e) => { e.preventDefault(); /marg|bram/i.test($('lm').value) ? hit() : miss(); }; }
+  if (w === 'day') { const f = FOUND[g.id]; $('look').innerHTML = `<div class="ui-card"><ul class="ui-list"><li class="ui-list__row"><span class="ui-two"><span>${f[1]}, ${f[3]}</span><small>${f[0]}, 2:14 pm</small></span><span class="ui-list__end"><button class="ui-btn ui-btn--sm" data-hit>This one</button></span></li><li class="ui-list__row"><span class="ui-two"><span>Mon 14 Dec, Cash</span><small>#4102, 10:41 am</small></span><span class="ui-list__end"><button class="ui-btn ui-btn--sm" data-hit>This one</button></span></li></ul></div>`; }
+}
+const miss = () => { $('look').innerHTML = `<div class="ui-alert">${icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">No sale of this item found that way</p><p>Try their card, or give store credit below.</p></div></div>`; };
+function hit() { found = FOUND[g.id]; $('look').innerHTML = `<div class="ui-alert ui-alert--good">${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Found: ${found[1]}, ${money(found[2])}, ${found[3]}</p><p>${found[4]}, sale ${found[0]}. The full price goes back to that card.</p><button class="ui-btn ui-btn--primary ui-btn--lg" data-full style="margin-top:var(--sp-3)">Refund ${money(found[2])} to ${found[3]}</button></div></div>`; $('cr').hidden = true; $('look').querySelector('[data-full]').focus({ preventScroll: true }); ui.settle($('look')); }
+$('ask').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.w) { $('cr').hidden = false; look(b.dataset.w); } if ('hit' in b.dataset) hit(); if ('full' in b.dataset) done(true); };
+function done(full) { $('dh').innerHTML = `${icon('check-circle')}<span>${full ? `${money(found[2])} is on its way to ${found[3]}` : `${money(g.low)} store credit for ${esc($('nm').value.trim() || 'Rosa Adeyemi')}`}</span>`; $('code').hidden = !!full; $('code').textContent = 'HS 7K2M 94'; $('dp').textContent = full ? `Sale ${found[0]}. It arrives in 3 to 5 days.` : 'Works in the shop and online, and has no end date. Print it or let them take a photo.'; $('print').textContent = full ? 'Print receipt' : 'Print the code'; view('v-done'); $('dh').focus(); ui.settle($('v-done')); }
+$('nm').oninput = () => { $('ne').hidden = true; $('nm').removeAttribute('aria-invalid'); };
+$('cf').onsubmit = (e) => { e.preventDefault(); if (!$('nm').value.trim()) { $('ne').hidden = false; $('nm').setAttribute('aria-invalid', 'true'); return $('nm').focus(); } if (g.low > 50 && !allowed) { $('mw').textContent = `${money(g.low)} without a receipt. Over $50 a manager has to allow it.`; $('pin').value = ''; $('pe').hidden = true; return ui.open('mgr'); } done(); };
+$('mf').onsubmit = (e) => { e.preventDefault(); const ok = /^\d{4}$/.test($('pin').value); $('pe').hidden = ok; if (!ok) return $('pin').focus(); allowed = true; ui.close('mgr'); done(); };
+$('ic').addEventListener('ui:change', (e) => { const x = GOODS.find((y) => y.id === e.detail.value); if (x) { g = x; draw(); view('v-main'); $('mh').focus(); } });
+const start = () => { $('ic').uiSet(''); $('nm').value = ''; view('v-item'); $('it').focus(); }; $('again').onclick = $('next').onclick = start; $('print').onclick = () => ui.toast('Printing');
+if (S === 'over-50-dollars') g = GOODS[1]; if (S === 'not-sold-lately') g = GOODS[2]; draw();
+document.addEventListener('DOMContentLoaded', () => { if (S === 'sale-found') hit(); if (S === 'credit-given') done(); if (S === 'scan-the-item') view('v-item'); if (S === 'over-50-dollars') { $('nm').value = 'Rosa Adeyemi'; } });
+if (S === 'over-50-dollars') addEventListener('load', () => $('give').click());
+</script>
+</body>
+</html>

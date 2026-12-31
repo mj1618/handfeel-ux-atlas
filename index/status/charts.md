@@ -113,10 +113,10 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Live chart `live-chart` | component | 39 | built | `live-charts` | 3 of 3 | A chart that moves on as new data comes |
 | Radar chart `radar-chart` | component | 39 | built | `relationship-charts` | 1 of 3 | Several scores of one or a few things on one round shape |
 | Stock dashboard `stock-dashboard` | page | 39 | built | `stock-dashboards` | 5 of 5 | Stock in, out and left, and what runs low |
-| Weekly or monthly digest `weekly-or-monthly-digest` | page | 39 | mapped |  | 1 of 3 | What changed this week or month, on a page or by mail |
+| Weekly or monthly digest `weekly-or-monthly-digest` | page | 39 | built | `digests` | 3 of 3 | What changed this week or month, on a page or by mail |
 | Click heat map `click-heat-map` | screen | 38 | built | `session-replays` | 4 of 4 | Where people press, look and scroll on a page |
 | Chart crosshair `chart-crosshair` | element | 37 | built | `chart-legends-tooltips` | 1 of 2 | Lines that follow the pointer to both axes |
-| Chart in an article `chart-in-an-article` | section | 37 | mapped |  | 0 of 3 | A picture of data with title, key, note and source inside text |
+| Chart in an article `chart-in-an-article` | section | 37 | built | `digests` | 2 of 3 | A picture of data with title, key, note and source inside text |
 | Compare groups side by side `compare-groups-side-by-side` | section | 37 | built | `slope-and-dumbbell-charts` | 3 of 3 | Two or more groups of people or shops against each other on the same measures |
 | Daily sales summary `daily-sales-summary` | screen | 37 | built | `subscription-metrics` | 2 of 2 | End of day: sales, tax, tips, refunds, cash |
 | Dashboard states for new accounts `dashboard-states-for-new-accounts` | component | 37 | reviewed | `empty-states` | 1 of 4 | What a dashboard shows before there is any data |
@@ -132,7 +132,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Attendance dashboard `attendance-dashboard` | page | 36 | built | `attendance` | 3 of 3 | Who is in, late or away, today and by month |
 | Auto-refresh control `auto-refresh-control` | element | 36 | built | `live-charts` | 2 of 4 | How often to load again, or pause |
 | Colour scale key `colour-scale-key` | element | 36 | mapped |  | 0 of 3 | Read a value from a shade |
-| Customer report `customer-report` | page | 36 | mapped |  | 0 of 3 | Buyers by orders, spend and last visit |
+| Customer report `customer-report` | page | 36 | built | `digests` | 2 of 3 | Buyers by orders, spend and last visit |
 | Live shop view `live-visitors` | screen | 36 | built | `live-charts` | 2 of 2 | Who is in the shop now, carts and orders on a map or globe |
 | Quadrant chart `quadrant-chart` | component | 36 | built | `pattern-charts` | 1 of 3 | Place items in four named boxes by two scales |
 | Query builder `query-builder` | screen | 36 | reviewed | `report-builders` | 1 of 5 | Ask a database step by step without code |

@@ -86,3 +86,4 @@ One column in the same order: greeting, three figures beside each other, Needs y
 - [My work today](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/my-work-today.md): Lists your late tasks, today’s tasks and your meetings in the order of the day.
 - [Widget home](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/widget-home.md): Shows short blocks for tasks, meetings, updates and recent items that you can rearrange.
 - [Task-first dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
+- Alternative to [Daily briefing with an end](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests/daily-briefing-cards.md) in Digests and briefings: Five things for today, one card at a time. After the last one you are done.

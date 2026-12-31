@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart in an article</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.w { max-width: 720px; margin: 0 auto; padding: 32px 24px 56px; } .w > p { font-size: 17px; line-height: 1.65; margin: 0 0 20px; } .w h1 { font-size: 24px; line-height: 1.25; margin: 0 0 16px; text-wrap: balance; }
+figure.fig { margin: 32px 0; padding: 20px 0 14px; border-top: 2px solid var(--text); border-bottom: 1px solid var(--line); min-width: 0; } .fig h2 { margin: 0; font-size: 20px; line-height: 1.3; text-wrap: balance; } .fig .sub { margin: 4px 0 14px; color: var(--text-muted); }
+.fig svg.c { width: 100%; height: auto; display: block; overflow: visible; touch-action: pan-y; } .c text { font: 13px var(--font-ui); fill: var(--text-muted); } .c .lb { font-weight: 600; font-size: 14px; } .c .l { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; } .c .g { stroke: var(--line); } .c .new { stroke: var(--c1); } .c .old { stroke: color-mix(in oklab, var(--text) 45%, var(--bg)); } .c .fnew { fill: color-mix(in oklab, var(--c1) 80%, var(--text)); } .c .dot { stroke: var(--bg); stroke-width: 2; } .c .cur { stroke: var(--text-muted); stroke-dasharray: 3 3; } .c:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 2px; }
+.read { min-height: 24px; margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 2px 18px; } .read b { font-weight: 600; } .read i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 6px; } .read .kn { background: var(--c1); } .read .ko { background: color-mix(in oklab, var(--text) 45%, var(--bg)); }
+.nt { margin: 14px 0 0; font-size: 13px; color: var(--text-muted); line-height: 1.5; } .ft { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--text-muted); } .ft .ui-link { display: inline-block; padding: 4px 0; } .ft .ui-btn:first-child { margin-left: -8px; }
+@media (max-width: 480px) { .w { padding: 16px 16px 40px; } .w > p { font-size: 16px; } figure.fig { margin: 24px 0; } }
+</style>
+</head>
+<body>
+<main class="w"><h1>Christmas shopping now starts in November</h1><p>Small shops used to have their busiest days in the middle of December. This year the rush came two weeks earlier, and the last days before Christmas were quieter.</p>
+  <figure class="fig" aria-labelledby="ft fs"><h2 id="ft">The busiest week is now two weeks earlier</h2><p class="sub" id="fs">Online orders per day in 180 small shops, on average</p>
+    <p class="read" id="read"></p><div id="plot"></div><div id="table" hidden></div>
+    <p class="nt">Note: weeks start on Monday. The last week ends on 27 December.</p>
+    <div class="ft"><span>Source: <a class="ui-link" href="#source">Shop Barometer 2026</a></span><span class="ui-row" id="tools"><button class="ui-btn ui-btn--ghost ui-btn--sm" id="tb" type="button" aria-pressed="false">Show as table</button><button class="ui-btn ui-btn--ghost ui-btn--sm" id="dl" type="button">Download data</button></span></div></figure>
+  <p>One reason is delivery. Many people were burnt by late parcels in 2024, and now order while there is still time to send something back.</p><p>For shops this means that gift stock has to be on the shelf by the middle of November, not at the start of December.</p></main>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, still = S === 'still-picture'
+const W = ['2 Nov', '9 Nov', '16 Nov', '23 Nov', '30 Nov', '7 Dec', '14 Dec', '21 Dec'], A = [62, 66, 74, 88, 104, 131, 158, 71], B = [64, 72, 91, 139, 161, 142, 118, 69]
+let at = -1, X, w
+function plot() { w = Math.round(Math.min(672, $('plot').clientWidth || 672)); const h = w < 500 ? 250 : 300, l = 30, r = 14, t = 26, b = 26, max = 180; X = i => l + (w - l - r) * i / 7; const Y = v => t + (h - t - b) * (1 - v / max), path = a => a.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('')
+  const ticks = w < 500 ? [0, 3, 6] : [0, 1, 2, 3, 4, 5, 6, 7]
+  $('plot').innerHTML = `<svg class="c" viewBox="0 0 ${w} ${h}" ${still ? 'role="img"' : 'tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="7" aria-valuenow="4"'} aria-label="Line chart. 2026 peaks at 161 orders a day in the week of 30 November. 2024 peaked at 158 in the week of 14 December.">${[0, 60, 120, 180].map(v => `<path class="g" d="M${l} ${Y(v)}H${w - r}"/><text x="0" y="${Y(v) + 4}">${v}</text>`).join('')}${ticks.map(i => `<text x="${X(i)}" y="${h - 4}" text-anchor="${i === 7 ? 'end' : i ? 'middle' : 'start'}">${W[i]}</text>`).join('')}
+    <path class="l old" d="${path(A)}"/><path class="l new" d="${path(B)}"/><text class="lb fnew" x="${X(4)}" y="${Y(161) - 12}" text-anchor="middle">2026${still ? ': 161' : ''}</text><text class="lb" x="${X(6)}" y="${Y(158) - 12}" text-anchor="middle">2024${still ? ': 158' : ''}</text>
+    <g id="cur" hidden><path class="cur"/><circle class="dot old" r="6" fill="color-mix(in oklab, var(--text) 45%, var(--bg))"/><circle class="dot" r="6" fill="var(--c1)"/></g></svg>`
+  $('plot').Y = Y; $('plot').h = h; mark() }
+function mark() { const c = $('cur'), on = at >= 0 && !still; c.toggleAttribute('hidden', !on); c.style.display = on ? '' : 'none'; const i = on ? at : 4
+  if (on) { const [p, o, n] = c.children, Y = $('plot').Y; p.setAttribute('d', `M${X(at)} 20V${$('plot').h - 26}`); for (const [e, v] of [[o, A[at]], [n, B[at]]]) { e.setAttribute('cx', X(at)); e.setAttribute('cy', Y(v)) } const s = $('plot').firstChild; s.setAttribute('aria-valuenow', at); s.setAttribute('aria-valuetext', `Week of ${W[at]}: ${B[at]} in 2026, ${A[at]} in 2024`) }
+  $('read').innerHTML = on ? `<span>Week of ${W[i]}</span><span class="ui-num"><i class="kn"></i>2026 <b>${B[i]}</b></span><span class="ui-num"><i class="ko"></i>2024 <b>${A[i]}</b></span>` : `<span><i class="kn"></i>2026</span><span><i class="ko"></i>2024</span>${still ? '' : `<span class="ui-muted ui-small">${matchMedia('(hover: hover)').matches ? 'Point at' : 'Touch'} a week for its figures</span>`}` }
+const pt = e => { const b = $('plot').getBoundingClientRect(), x = (e.clientX - b.left) / b.width * w; const n = Math.max(0, Math.min(7, Math.round((x - X(0)) / (X(7) - X(0)) * 7))); if (n !== at) { at = n; mark() } }
+if (!still) { $('plot').addEventListener('pointermove', pt); $('plot').addEventListener('pointerdown', pt); $('plot').addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && document.activeElement !== $('plot').firstChild) { at = -1; mark() } })
+  $('plot').addEventListener('keydown', e => { const n = { ArrowRight: at + 1, ArrowUp: at + 1, ArrowLeft: at < 0 ? 7 : at - 1, ArrowDown: at < 0 ? 7 : at - 1, Home: 0, End: 7 }[e.key]; if (e.key === 'Escape') { at = -1; return mark() } if (n === undefined) return; e.preventDefault(); at = Math.max(0, Math.min(7, n)); mark() }) }
+$('table').innerHTML = `<table class="ui-table ui-table--compact"><thead><tr><th>Week of</th><th class="is-num">2026</th><th class="is-num">2024</th></tr></thead><tbody>${W.map((x, i) => `<tr><td>${x}</td><td class="is-num">${B[i]}</td><td class="is-num">${A[i]}</td></tr>`).join('')}</tbody></table>`
+function table(on) { $('table').hidden = !on; $('plot').hidden = $('read').hidden = on; $('tb').setAttribute('aria-pressed', on); $('tb').textContent = on ? 'Show as chart' : 'Show as table'; if (!on) plot() }
+$('tb').onclick = () => table($('table').hidden)
+$('dl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['Week of,2026,2024\n' + W.map((x, i) => [x, B[i], A[i]].join(',')).join('\n')], { type: 'text/csv' })); a.download = 'orders-per-day.csv'; a.click(); ui.toast('Data downloaded as orders-per-day.csv') }
+if (still) $('tools').remove(); if (S === 'week-chosen') at = 3
+plot(); if (S === 'as-table') table(true); let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!$('plot').hidden) plot() }, 100) })
+</script>
+</body>
+</html>

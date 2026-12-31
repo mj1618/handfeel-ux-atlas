@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy settings from another workspace</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1:focus, h2:focus { outline: none; }
+  .ui-textarea { field-sizing: content; }
+  .page { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); }
+  .page h1 { font-size: 28px; line-height: 1.2; margin: 0 0 var(--sp-6); }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-8); }
+  .three fieldset { border: 0; padding: 0; margin: 0; min-width: 0; } .three legend { font-size: var(--fs-16); font-weight: var(--fw-strong); padding: 0; margin-bottom: var(--sp-3); }
+  .sum { margin-top: var(--sp-8); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .sum h2 { font-size: var(--fs-16); margin: 0 0 var(--sp-3); }
+  .sum ul { margin: 0 0 var(--sp-5); padding: 0; list-style: none; display: grid; gap: var(--sp-2); }
+  .out { max-width: 640px; } .out .ui-list { margin: var(--sp-5) 0; }
+  @media (max-width: 760px) { .page { padding: var(--sp-4); } .page h1 { font-size: 24px; } .three { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } #copy { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="page" data-ui-when="default nothing-chosen">
+  <h1 id="h">Copy settings between workspaces</h1>
+  <div class="three"><fieldset><legend>From</legend><div class="ui-choices ui-choices--list" id="from"></div></fieldset><fieldset><legend>Copy</legend><div class="ui-choices ui-choices--list" id="what"></div></fieldset><fieldset><legend>To</legend><div class="ui-choices ui-choices--list" id="to"></div></fieldset></div>
+  <section class="sum"><h2 id="sh"></h2><ul id="list"></ul><p class="ui-error" id="err" hidden></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="copy"></button></section>
+</main>
+<main class="page out" data-ui-when="copied" hidden><h1 id="dh"></h1><p id="dt"></p><ul class="ui-list ui-list--flush" id="dl"></ul><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="ok">Done</button><button class="ui-btn" id="undo"><i data-ui-icon="undo"></i>Put the old settings back</button></div></main>
+<script>
+  {
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
+    // Shows or clears the message under one field, without touching what was typed
+    const fault = (input, text) => {
+      const box = input.closest('.ui-field') || input.parentElement
+      let p = box.querySelector(':scope > .ui-error')
+      if (!text) { p?.remove(); input.removeAttribute('aria-invalid'); if (input.dataset.desc !== undefined) input.setAttribute('aria-describedby', input.dataset.desc); return false }
+      if (!p) { p = document.createElement('p'); p.className = 'ui-error'; p.id = input.id + '-err'; box.append(p) }
+      p.innerHTML = ui.icon('alert', 'sm') + '<span>' + ui.escape(text) + '</span>'
+      if (input.dataset.desc === undefined) input.dataset.desc = input.getAttribute('aria-describedby') || ''
+      input.setAttribute('aria-describedby', (input.dataset.desc + ' ' + p.id).trim())
+      input.setAttribute('aria-invalid', 'true'); return true
+    }
+    // Opens another view of the same page and moves the focus to its heading
+    const go = (state, head) => { ui.setState(state); scrollTo(0, 0); const h = $(head); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); ui.settle(h.closest('[data-ui-when]') || h) } }
+    // Runs once the kit has set up the pickers
+    const ready = fn => document.addEventListener('ui:state', () => queueMicrotask(fn), { once: true })
+
+  const WS = { studio: ['Pellrowe Studio', '24 people'], events: ['Pellrowe Events', '6 people'], print: ['Pellrowe Print and Signs', '11 people'], north: ['Northside Partners', 'You are a member']}
+  const PART = { tax: ['Tax rates', '3 rates'], look: ['Invoice layout', 'Logo, colours, footer'], remind: ['Reminders', '4 emails'], roles: ['Roles', '5 roles'] }
+  const HAS = { studio: { tax: '3 tax rates', look: 'its invoice layout', remind: '4 reminders', roles: '5 roles' }, events: { tax: '2 tax rates', look: 'its invoice layout', remind: '', roles: '3 roles' }, print: { tax: '1 tax rate', look: 'its invoice layout', remind: '2 reminders', roles: '3 roles' } }
+  let from = 'studio', what = new Set(['tax', 'look']), to = new Set(['events', 'print'])
+  const row = (type, name, id, [t, s], on, no) => `<label class="ui-choice"><input class="ui-${type}" type="${type === 'check' ? 'checkbox' : 'radio'}" name="${name}" value="${id}" ${on ? 'checked' : ''} ${no ? 'disabled' : ''}><span class="ui-choice__text"><span>${t}</span><span class="ui-small ui-muted">${s}</span></span></label>`
+  const drawTo = () => { $('#to').innerHTML = Object.entries(WS).filter(([id]) => id !== from).map(([id, w]) => row('check', 'to', id, id === 'north' ? [w[0], 'Only its owner can change it'] : w, to.has(id), id === 'north')).join('') }
+  $('#from').innerHTML = Object.entries(WS).filter(([id]) => id !== 'north').map(([id, w]) => row('radio', 'from', id, w, id === from)).join('')
+  $('#what').innerHTML = Object.entries(PART).map(([id, p]) => row('check', 'what', id, p, what.has(id))).join('')
+  const targets = () => [...to].filter(id => id !== from), and = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1)
+  const effect = id => { const lose = [...what].filter(p => HAS[id][p]).map(p => HAS[id][p]), add = [...what].filter(p => !HAS[id][p]).map(p => PART[p][0].toLowerCase()); return [lose.length ? `loses ${and(lose)}` : '', add.length ? `gets ${and(add)} for the first time` : ''].filter(Boolean).join(' and ') }
+  const draw = () => {
+    const t = targets(), full = t.length && what.size; $('#sh').textContent = full ? 'What gets replaced' : 'Choose what to copy, and where to'
+    $('#list').innerHTML = full ? t.map(id => `<li><b>${WS[id][0]}</b> ${effect(id)}</li>`).join('') : ''
+    $('#copy').textContent = t.length > 1 ? `Copy to ${t.length} workspaces` : t.length ? `Copy to ${WS[t[0]][0]}` : 'Copy'; if (full) $('#err').hidden = true
+  }
+  $('#from').onchange = e => { from = e.target.value; if (to.has(from)) to.delete(from); drawTo(); draw() }
+  $('#what').onchange = e => { e.target.checked ? what.add(e.target.value) : what.delete(e.target.value); draw() }
+  $('#to').onchange = e => { e.target.checked ? to.add(e.target.value) : to.delete(e.target.value); draw() }
+  const bad = () => { const m = !what.size ? 'Tick what to copy' : !targets().length ? 'Tick at least one workspace under To' : ''; $('#err').hidden = !m; $('#err').innerHTML = ui.icon('alert', 'sm') + `<span>${m}</span>`; return m && (!what.size ? $('#what input') : $('#to input')) }
+  const done = () => { const t = targets(); $('#dh').textContent = `Copied to ${t.length === 1 ? WS[t[0]][0] : t.length + ' workspaces'}`; $('#dt').textContent = `${and([...what].map(p => PART[p][0]))} from ${WS[from][0]}. Later changes there are not copied.`; $('#dl').innerHTML = t.map(id => `<li class="ui-list__row"><span>${WS[id][0]}</span><span class="ui-list__end"><span class="ui-status ui-status--done">Copied</span></span></li>`).join('') }
+  $('#copy').onclick = e => { const f = bad(); if (f) return f.focus(); const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); done(); go('copied', '#dh') }, 700) }
+  $('#ok').onclick = () => go('default', '#h'); $('#undo').onclick = () => { go('default', '#h'); ui.toast('Every workspace has its old settings back') }
+  if (ui.state === 'nothing-chosen') { what.clear(); to.clear(); $$('#what input').forEach(i => { i.checked = false }) }
+  drawTo(); draw(); if (ui.state === 'nothing-chosen') bad(); if (ui.state === 'copied') done()
+  }
+</script>
+</body>
+</html>

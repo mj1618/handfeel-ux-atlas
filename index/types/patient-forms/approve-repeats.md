@@ -79,3 +79,4 @@ Rows stack, with the three buttons in one line under them.
 - [Approvals inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
 - [Repeat prescription request](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/repeat-prescription.md): Shows how many days each medicine lasts, ticks what runs out, and orders it.
 - Alternative to [Medication list](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/medication-list.md) in Patient records and visit notes: One row per medicine: dose, how to take it, why, since when and from whom.
+- Alternative to [Prescription form](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/prescription-form.md) in Prescriptions and treatment: Choose the medicine, strength, dose and days; the label beside it shows what the patient reads.

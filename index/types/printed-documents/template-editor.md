@@ -91,6 +91,7 @@ Settings first, then the four invoices, which scroll sideways, then the page, wh
 - [Invoice PDF](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/invoice-pdf.md): Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
 - [Invoice form with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/form-beside-the-paper.md) in Invoice editors: Fill in a short form on the left and watch the finished invoice on the right.
 - [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md): Make a web page without code, and put it online.
+- Alternative to [On-canvas text editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/on-canvas-text-editing.md) in Design editor tools: Press a text in the picture and type right there: on one line, or in a box that wraps.
 
 ## Tested by agents, not by people
 

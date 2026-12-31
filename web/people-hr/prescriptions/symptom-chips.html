@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symptom log with chips and strength</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.warnline { display: flex; gap: 6px; margin: 4px 0 0; color: var(--bad); font-weight: var(--fw-medium); } .warnline .ui-icon { flex: none; margin-top: 1px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 1040px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-10); align-items: start; }
+.main { display: grid; gap: var(--sp-6); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .chips button, .str button { min-height: 40px; padding: 4px 16px; border: 1px solid var(--line-press); border-radius: 99px; background: none; font: inherit; color: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; } .chips button:hover, .str button:hover { background: var(--wash-1); }
+.chips [aria-pressed=true] { background: var(--wash-accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: var(--fw-medium); }
+.log { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .log li { padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 116px minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-4); align-items: center; } .log b { overflow-wrap: anywhere; }
+.str { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } .str button { border-radius: 0; justify-content: center; margin-left: -1px; padding: 4px 6px; } .str button:first-child { border-radius: var(--r-md) 0 0 var(--r-md); margin: 0; } .str button:last-child { border-radius: 0 var(--r-md) var(--r-md) 0; } .str button:focus-visible { z-index: 1; position: relative; }
+.str [aria-pressed=true] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); font-weight: var(--fw-medium); }
+.when { white-space: nowrap; }
+.wk { border-collapse: collapse; width: 100%; } .wk th { font-weight: var(--fw-regular); font-size: var(--fs-12); color: var(--text-muted); text-align: center; padding: 0 0 6px; } .wk tbody th { text-align: left; font-size: var(--fs-13); color: var(--text); padding: 0 8px 0 0; } .wk td { height: 32px; text-align: center; padding: 0; } .wk i { display: inline-block; border-radius: 50%; background: var(--accent); vertical-align: middle; } .wk .z { width: 3px; height: 3px; background: var(--line-press); } .wk .s1 { width: 8px; height: 8px; } .wk .s2 { width: 13px; height: 13px; } .wk .s3 { width: 18px; height: 18px; } .wk .s4 { width: 24px; height: 24px; }
+.wk :is(td, th):last-child { background: var(--wash-1); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } }
+@media (max-width: 640px) { .chips button, .str button { min-height: 44px; } .log li { grid-template-columns: minmax(0, 1fr) auto; } .str { grid-column: 1 / -1; grid-row: 2; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="h1">How do you feel today, Priya?</h1>
+  <div class="two"><div class="main">
+    <div class="chips" id="chips" role="group" aria-label="Symptoms"></div>
+    <div id="urgent" role="alert"></div>
+    <section id="logs" hidden><h2 class="h2" style="padding-bottom:var(--sp-3)">How strong is it?</h2><ul class="log" id="log"></ul></section>
+    <form id="sf" class="ui-field"><label class="ui-label" for="say">Or say it in your own words</label><div class="ui-row"><input class="ui-input" id="say" placeholder="bad headache since 2 pm" autocomplete="off" aria-describedby="say-h" style="flex:1"><button class="ui-btn ui-btn--lg">Add</button></div><p class="ui-help" id="say-h" role="status">Saved as you press. Your midwife sees it at your next visit.</p></form>
+  </div>
+  <aside><div class="ui-heading" style="padding-bottom:var(--sp-3)"><h2>Last 7 days</h2><button class="ui-btn ui-btn--sm" id="send">Send to midwife</button></div><div id="week"></div></aside></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="when" popover></div>
+<script>
+/* ---- the same people and data in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state;
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const day = (d) => `${d.getDate()} ${MON(d)}`, full = (d) => `${day(d)} ${d.getFullYear()}`, wday = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${day(d)}`;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const between = (a, b) => Math.round((b - a) / 864e5);
+/* Priya's due date is 14 May 2027, so today she is 20 weeks and 3 days pregnant. */
+const WHO = { name: 'Priya Raghunathan', first: 'Priya', born: '3 Mar 1992', age: 34, allergy: 'Penicillin' }, DOCTOR = 'Dr Malik Osei', MIDWIFE = 'Hannah Lindqvist', CLINIC = 'Harbour Family Practice';
+const LMP = D.fromIso('2026-08-07'), DUE = D.addDays(LMP, 280), TODAY = D.today();
+/* Draw again without losing the keyboard's place: pressable things carry data-k. */
+function paint(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) el.querySelector(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true });
+}
+/* ---- this option ---- */
+const LIST = ['Nausea', 'Tired', 'Back pain', 'Headache', 'Heartburn', 'Swollen feet', 'Cramps', 'Dizzy', 'Trouble sleeping', 'Blurred sight'], WORDS = ['', 'Mild', 'Moderate', 'Strong', 'Worst ever'];
+const TIMES = ['Now', 'This morning', 'At noon', 'Last night', 'All day'], ALSO = { sick: 'Nausea', exhausted: 'Tired', backache: 'Back pain', vision: 'Blurred sight', sleep: 'Trouble sleeping', swelling: 'Swollen feet', feet: 'Swollen feet', migraine: 'Headache' };
+let past = { Nausea: [2, 3, 2, 2, 1, 1], Tired: [3, 2, 3, 2, 2, 3], 'Back pain': [0, 0, 1, 1, 2, 2], Headache: [0, 0, 0, 0, 0, 1] }, today = {}, target = null;
+if (S === 'default') today = { 'Back pain': { s: 2, at: 'This morning' }, Tired: { s: 3, at: 'All day' } };
+if (S === 'call-now') today = { Headache: { s: 3, at: 'Now' }, 'Blurred sight': { s: 2, at: 'Now' } };
+if (S === 'first-day') past = {};
+const snap = () => { const c = structuredClone(today); return () => { today = c; draw(); }; };
+function draw() {
+  const names = Object.keys(today), danger = today['Blurred sight'] || today.Headache?.s >= 3;
+  paint($('chips'), [...LIST, ...names.filter((n) => !LIST.includes(n))].map((n) => `<button type="button" aria-pressed="${!!today[n]}" data-k="${esc(n)}">${today[n] ? icon('check', 'sm') : ''}${esc(n)}</button>`).join(''));
+  $('logs').hidden = !names.length;
+  paint($('log'), names.map((n) => `<li><b>${esc(n)}</b><span class="str" role="group" aria-label="How strong is it: ${esc(n)}">${[1, 2, 3, 4].map((s) => `<button type="button" aria-pressed="${today[n].s === s}" data-n="${esc(n)}" data-s="${s}" data-k="${esc(n)}${s}">${WORDS[s]}</button>`).join('')}</span><button type="button" class="ui-btn ui-btn--ghost when" data-w="${esc(n)}" data-k="w${esc(n)}" aria-haspopup="menu" aria-label="When: ${esc(today[n].at)}">${esc(today[n].at)}${icon('chevron-down', 'sm')}</button></li>`).join(''));
+  const key = danger ? 'y' : ''; if ($('urgent').dataset.on !== key) { $('urgent').dataset.on = key; $('urgent').innerHTML = danger ? `<div class="ui-alert ui-alert--bad">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Call the maternity unit now</p><p>A strong headache or blurred sight after week 20 can mean high blood pressure. Do not wait for your visit.</p><a class="ui-btn ui-btn--primary" style="margin-top:var(--sp-3)" href="tel:0255501234">${icon('phone')}Call 02 5550 1234</a></div></div>` : ''; }
+  const rows = [...new Set([...Object.keys(past), ...names])], dd = [6, 5, 4, 3, 2, 1, 0].map((n) => D.addDays(TODAY, -n));
+  $('week').innerHTML = rows.length ? `<table class="wk"><thead><tr><td></td>${dd.map((d, i) => `<th scope="col">${i === 6 ? 'Today' : D.DAYS[d.getDay()].slice(0, 2)}</th>`).join('')}</tr></thead><tbody>${rows.map((n) => `<tr><th scope="row">${esc(n)}</th>${[...(past[n] || [0, 0, 0, 0, 0, 0]), today[n]?.s || 0].map((s) => `<td><i class="${s ? 's' + s : 'z'}"></i><span class="ui-sr">${s ? WORDS[s] : 'None'}</span></td>`).join('')}</tr>`).join('')}</tbody></table><p class="quiet" style="padding-top:var(--sp-2)">A larger dot means stronger.</p>` : '<p class="p ui-muted">This fills up as you log. A few days are enough to see a pattern.</p>';
+  $('send').hidden = !rows.length;
+}
+$('chips').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const n = b.dataset.k, back = snap(); if (today[n]) { delete today[n]; ui.toast(`${n} taken off today`, { action: 'Undo', onAction: back }); } else today[n] = { s: 1, at: 'Now' }; draw(); };
+$('log').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.s) { today[b.dataset.n].s = +b.dataset.s; return draw(); } target = b.dataset.w; $('when').innerHTML = TIMES.map((t) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${today[target].at === t}" data-t="${t}">${icon('check')}<span>${t}</span></button>`).join(''); ui.show($('when'), b); };
+$('when').onclick = (e) => { const b = e.target.closest('[data-t]'); if (!b) return; today[target].at = b.dataset.t; ui.hide($('when')); draw(); $('log').querySelector(`[data-w="${CSS.escape(target)}"]`).focus(); };
+/* Finds a known symptom, a strength word and a time. What is not known is kept as typed. */
+$('sf').onsubmit = (e) => { e.preventDefault(); const t = $('say').value.trim(), l = t.toLowerCase(); if (!t) return $('say').focus();
+  const at = l.match(/\b(?:since|from|at)\s+(\d{1,2}(?::\d\d)?\s*(?:am|pm)?)/), time = at ? `Since ${at[1]}` : /last night/.test(l) ? 'Last night' : /morning/.test(l) ? 'This morning' : /all day/.test(l) ? 'All day' : 'Now', s = /worst|unbearable/.test(l) ? 4 : /\b(bad|strong|severe|terrible|very)\b/.test(l) ? 3 : /\b(mild|little|slight|bit)\b/.test(l) ? 1 : 2;
+  const found = [...new Set([...LIST.filter((n) => l.includes(n.toLowerCase())), ...Object.keys(ALSO).filter((k) => l.includes(k)).map((k) => ALSO[k])])], names = found.length ? found : [t[0].toUpperCase() + t.slice(1, 40)], back = snap();
+  names.forEach((n) => { today[n] = { s, at: time }; }); $('say').value = ''; draw(); ui.toast(`Added: ${names.join(', ')}. ${WORDS[s]}, ${time.toLowerCase()}`, { action: 'Undo', onAction: back }); $('say').focus(); };
+$('send').onclick = () => { $('send').className = 'ui-btn ui-btn--sm ui-btn--done'; $('send').setAttribute('aria-disabled', 'true'); $('send').innerHTML = icon('check') + 'Sent'; ui.toast(`${MIDWIFE} gets these 7 days`); };
+draw();
+</script>
+</body>
+</html>

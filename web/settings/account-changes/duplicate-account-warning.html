@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duplicate account warning at sign-in</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1:focus, h2:focus { outline: none; }
+  .ui-textarea { field-sizing: content; }
+  body { min-height: 100vh; display: grid; place-items: center; }
+  .box { width: 100%; max-width: 520px; padding: var(--sp-8) var(--sp-6); }
+  .box h1 { font-size: 28px; line-height: 1.2; margin: 0 0 var(--sp-3); } .box h1 + p { margin: 0 0 var(--sp-6); }
+  .acc { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); margin: 0 0 var(--sp-6); padding: 0; list-style: none; }
+  .acc li { padding: var(--sp-4) var(--sp-5); display: flex; gap: var(--sp-4); align-items: center; } .acc li + li { border-top: 1px solid var(--line); }
+  .acc .t { min-width: 0; overflow-wrap: anywhere; } .acc b { display: block; font-size: var(--fs-16); }
+  .go { display: flex; flex-wrap: wrap; gap: var(--sp-3); } .other { margin: var(--sp-5) 0 0; }
+  .code { max-width: 220px; } .code + .go { margin-top: var(--sp-5); }
+  @media (max-width: 639px) { body { place-items: start center; } .box { padding: var(--sp-6) var(--sp-4); } .box h1 { font-size: 24px; } .go { display: grid; } .go .ui-btn { min-height: 48px; } }
+</style>
+</head>
+<body>
+<main class="box" data-ui-when="default">
+  <h1 id="h">You already have an account</h1><p>You signed in a new way, so we started a second, empty one. Join them and everything is in one place.</p>
+  <ul class="acc"><li><i data-ui-icon="user"></i><span class="t"><b>p•••a@pellrowe.example</b><span class="ui-muted">214 invoices · last used Fri 18 Dec</span></span></li><li><i data-ui-icon="user-plus"></i><span class="t"><b>priya.r@mailbox.example</b><span class="ui-muted">Empty · started just now</span></span></li></ul>
+  <div class="go"><button class="ui-btn ui-btn--primary ui-btn--xl" id="join">Join them</button><button class="ui-btn ui-btn--xl" id="keep">Keep both</button></div>
+  <p class="other"><button class="ui-btn ui-btn--link" id="notme">The first one is not mine</button></p>
+</main>
+<main class="box" data-ui-when="code wrong-code" hidden>
+  <h1 id="ch">Show that it is yours</h1><p>We sent a code to p•••a@pellrowe.example.</p>
+  <form id="cf" novalidate><div class="ui-field code"><label class="ui-label" for="code">6-digit code</label><input class="ui-input ui-input--code ui-input--xl" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" aria-describedby="demo"><p class="ui-help" id="demo">In this demo: 482913</p></div>
+  <div class="go"><button class="ui-btn ui-btn--primary ui-btn--xl" id="ok">Join accounts</button><button class="ui-btn ui-btn--xl" type="button" id="cback">Back</button></div></form>
+  <p class="other"><button class="ui-btn ui-btn--link" id="again">Send a new code</button></p>
+</main>
+<main class="box" data-ui-when="joined" hidden>
+  <h1 id="jh">Now it is one account</h1><p>Your 214 invoices are here. From now on both of these sign you in:</p>
+  <ul class="acc"><li><i data-ui-icon="lock"></i><span class="t"><b>priya@pellrowe.example</b><span class="ui-muted">Password</span></span></li><li><i data-ui-icon="mail"></i><span class="t"><b>priya.r@mailbox.example</b><span class="ui-muted">Continue with Mailbox</span></span></li></ul>
+  <div class="go"><button class="ui-btn ui-btn--primary ui-btn--xl" id="open">Go to my invoices</button></div>
+  <p class="other ui-muted">Not what you wanted? <button class="ui-link" id="split">Split them again</button> until 11 January.</p>
+</main>
+<main class="box" data-ui-when="kept-apart" hidden>
+  <h1 id="kh">The accounts stay apart</h1><p id="kt">You are in the new, empty one. To see your 214 invoices, sign in with p•••a@pellrowe.example.</p>
+  <div class="go"><button class="ui-btn ui-btn--primary ui-btn--xl" id="cont">Continue with the empty one</button><button class="ui-btn ui-btn--xl" id="rejoin">Join them after all</button></div>
+</main>
+<script>
+  {
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
+    // Shows or clears the message under one field, without touching what was typed
+    const fault = (input, text) => {
+      const box = input.closest('.ui-field') || input.parentElement
+      let p = box.querySelector(':scope > .ui-error')
+      if (!text) { p?.remove(); input.removeAttribute('aria-invalid'); if (input.dataset.desc !== undefined) input.setAttribute('aria-describedby', input.dataset.desc); return false }
+      if (!p) { p = document.createElement('p'); p.className = 'ui-error'; p.id = input.id + '-err'; box.append(p) }
+      p.innerHTML = ui.icon('alert', 'sm') + '<span>' + ui.escape(text) + '</span>'
+      if (input.dataset.desc === undefined) input.dataset.desc = input.getAttribute('aria-describedby') || ''
+      input.setAttribute('aria-describedby', (input.dataset.desc + ' ' + p.id).trim())
+      input.setAttribute('aria-invalid', 'true'); return true
+    }
+    // Opens another view of the same page and moves the focus to its heading
+    const go = (state, head) => { ui.setState(state); scrollTo(0, 0); const h = $(head); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); ui.settle(h.closest('[data-ui-when]') || h) } }
+    // Runs once the kit has set up the pickers
+    const ready = fn => document.addEventListener('ui:state', () => queueMicrotask(fn), { once: true })
+
+  const el = id => document.getElementById(id); let tries = 5, sent = '482913'
+  const code = () => { el('code').value = ''; fault(el('code')); tries = 5; go('code', '#ch'); el('code').focus() }
+  $('#join').onclick = code; $('#rejoin').onclick = () => go('default', '#h'); $('#cback').onclick = () => go('default', '#h')
+  const wrong = () => { tries--; fault(el('code'), tries > 0 ? `That is not the code. ${tries} tries left.` : 'Too many tries. Send a new code.') }
+  $('#cf').addEventListener('submit', e => {
+    e.preventDefault(); const v = el('code').value.replace(/\D/g, '')
+    if (v.length !== 6) { fault(el('code'), 'The code has 6 digits'); return el('code').focus() }
+    if (tries < 1 || v !== sent) { wrong(); el('code').select(); return }
+    const b = $('#ok'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); go('joined', '#jh') }, 700)
+  })
+  el('code').oninput = () => fault(el('code'))
+  $('#again').onclick = () => { tries = 5; sent = sent === '482913' ? '605174' : '482913'; $('#demo').textContent = 'In this demo: ' + sent; el('code').value = ''; fault(el('code')); el('code').focus(); ui.toast('New code sent. The old one no longer works.') }
+  const apart = mine => { $('#kt').textContent = mine ? 'You are in the new, empty one. To see your 214 invoices, sign in with p•••a@pellrowe.example.' : 'We told the owner of the other account that somebody asked. You are in your own, empty one.'; $('#rejoin').hidden = !mine; go('kept-apart', '#kh') }
+  $('#keep').onclick = () => apart(true); $('#notme').onclick = () => apart(false)
+  $('#split').onclick = () => { go('default', '#h'); ui.toast('Split again. Nothing was lost.') }
+  $('#open').onclick = () => ui.toast('Opens your 214 invoices'); $('#cont').onclick = () => ui.toast('Opens the empty account')
+  if (ui.state === 'wrong-code') { el('code').value = '482931'; wrong() }
+  }
+</script>
+</body>
+</html>

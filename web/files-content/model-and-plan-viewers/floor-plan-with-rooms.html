@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floor plan with rooms</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.page { box-sizing: border-box; height: 100vh; height: 100dvh; min-height: 560px; display: grid; grid-template-columns: minmax(0, 1fr) 400px; } .left { display: flex; flex-direction: column; min-width: 0; padding: 20px 32px 28px; gap: 20px; } .left .ui-segment { align-self: flex-start; }
+.box { flex: 1; min-height: 0; display: grid; place-items: center; container-type: size; } .sheet { position: relative; width: min(100cqw, 100cqh * 1.6); aspect-ratio: 820 / 520; }
+.plan { display: block; width: 100%; height: 100%; } .plan .floor { fill: var(--surface); } .plan .floor.is-out { fill: var(--surface-2); } .plan .things * { fill: var(--surface); stroke: color-mix(in srgb, var(--text) 26%, transparent); stroke-width: 1.5; } .plan .walls line { stroke: var(--text); stroke-width: 8; stroke-linecap: square; } .plan .walls .rail { stroke-width: 2; } .plan .gaps .cut { stroke: var(--surface); stroke-width: 9; } .plan .gaps .pane, .plan .gaps .leaf { fill: none; stroke: var(--text); stroke-width: 1.5; } .plan .gaps .leaf { stroke: var(--text-muted); }
+.plan .floor.is-on { fill: color-mix(in oklab, var(--accent) 17%, var(--surface)); }
+.room { position: absolute; box-sizing: border-box; padding: 0; border: 0; background: none; color: var(--text); font: inherit; cursor: pointer; border-radius: 2px; display: grid; place-content: center; justify-items: center; } .room:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); } .room:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; z-index: 2; }
+.room span { display: grid; padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--surface) 90%, transparent); font-size: 14px; line-height: 18px; font-weight: 600; text-align: center; } .room small { font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums; } .room[aria-pressed=true] span { background: var(--primary); color: var(--on-primary); }
+.eye { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 1; } .eye svg { position: absolute; left: -46px; top: -46px; width: 92px; height: 92px; overflow: visible; } .eye path { fill: var(--accent); fill-opacity: .3; } .eye circle { fill: var(--primary); stroke: var(--surface); stroke-width: 2.5; }
+.side { border-left: 1px solid var(--line); display: flex; flex-direction: column; overflow: auto; } .shot { position: relative; aspect-ratio: 4 / 3; background: linear-gradient(#cfe3f0, #e9f1f4 60%); flex: none; overflow: hidden; } .shot canvas { width: 100%; height: 100%; display: block; } .shot .none { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; background: var(--surface-2); color: var(--text-muted); } .shot .none[hidden] { display: none; }
+.turn { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 4px; padding: 2px; border-radius: var(--r-md); background: var(--surface-float); } .turn[hidden] { display: none; } .turn span { min-width: 44px; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+.say { padding: 20px 24px 24px; } .say h1 { margin: 0; } .say p { margin: 6px 0 0; } .say .big { font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .page { height: auto; min-height: 100vh; grid-template-columns: 1fr; align-content: start; } .left { padding: 12px 12px 8px; gap: 10px; } .left .ui-segment { align-self: stretch; } .left .ui-segment button { flex: 1; } .box { container-type: inline-size; } .sheet { width: 100cqw; } .side { border: 0; } .say { padding: 14px 16px 20px; } .room span { padding: 0 3px; font-size: 12px; line-height: 14px; } .room small { font-size: 12px; } .shot { aspect-ratio: 3 / 2; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="left"><span class="ui-segment" role="group" aria-label="Floor" id="floors"></span><div class="box"><div class="sheet" id="sheet"></div></div></section>
+  <section class="side" aria-live="polite"><div class="shot" id="shot"><canvas id="c" role="img"></canvas><div class="none" id="none" hidden><i data-ui-icon="image"></i>No photo of this room</div><div class="turn" id="turn"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Photo before"><i data-ui-icon="chevron-left"></i></button><span id="n"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Next photo"><i data-ui-icon="chevron-right"></i></button></div></div>
+    <div class="say"><h1 class="ui-title" id="name"></h1><p class="big" id="size"></p><p id="about"></p></div></section>
+</main>
+<script>
+/* ---- a small 3D engine: rounded boxes and cylinders in metres, one sun with soft shadows. Your product would load a glTF file instead ---- */
+function space3d(canvas) {
+  const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, preserveDrawingBuffer: true }); if (!gl) return null;
+  const VS = `#version 300 es
+  in vec3 p; in vec3 n; uniform mat4 M, V, S; out vec3 vN, vP, vL; out vec4 vS;
+  void main(){ vec4 w = M * vec4(p, 1.); vP = w.xyz; vL = p; vN = mat3(M) * n; vS = S * w; gl_Position = V * w; }`;
+  const FS = `#version 300 es
+  precision highp float; precision highp sampler2DShadow; in vec3 vN, vP, vL; in vec4 vS; uniform vec3 C, L, E, sky, low, sun, G; uniform float A, grain, gloss, glow, soft; uniform int mode, R; uniform sampler2DShadow D; out vec4 o;
+  float h(vec2 q){ return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }
+  float nz(vec2 q){ vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+  float lit(vec3 N){ vec3 q = vS.xyz / vS.w * .5 + .5; if (q.x < 0. || q.x > 1. || q.y < 0. || q.y > 1. || q.z > 1.) return 1.; float b = (.0004 + .0016 * (1. - max(dot(N, L), 0.))) * max(1., soft * .5), s = 0.; for (int x = -R; x <= R; x++) for (int y = -R; y <= R; y++) s += texture(D, vec3(q.xy + vec2(x, y) * soft * 3. / float(R) / 2048., q.z - b)); return s / float((2 * R + 1) * (2 * R + 1)); }
+  void main(){ vec3 N = normalize(vN); if (mode == 1) { o = vec4(1); return; }
+    if (mode == 2) { float a = (1. - lit(N)) * A * smoothstep(3.2, .8, length(vP.xz)); o = vec4(0, 0, 0, a); return; }
+    vec3 c = C; if (grain > 0.) { float g = nz(vec2(vL.x * 1.6, vL.z * 34. + nz(vL.xz * vec2(1.4, 5.)) * 5.)) * .65 + nz(vec2(vL.x * 9., vL.z * 160.)) * .35; c *= 1. - grain * g; }
+    float d = max(dot(N, L), 0.) * lit(N); vec3 H = normalize(L + normalize(E - vP)); vec3 k = c * (mix(low, sky, N.y * .5 + .5) * (1. + .09 * N.x - .06 * N.z) + sun * d) + gloss * pow(max(dot(N, H), 0.), 40.) * d;
+    k = mix(pow(k, vec3(1. / 2.2)), G, glow); o = vec4(k * A, A); }`;
+  const prog = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(x)); gl.attachShader(prog, x); }
+  gl.bindAttribLocation(prog, 0, 'p'); gl.bindAttribLocation(prog, 1, 'n'); gl.linkProgram(prog); gl.useProgram(prog);
+  const U = {}; for (let i = 0; i < gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS); i++) { const a = gl.getActiveUniform(prog, i); U[a.name] = gl.getUniformLocation(prog, a.name); }
+  const SM = 2048, tex = gl.createTexture(), fb = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, SM, SM, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  const info = gl.getExtension('WEBGL_debug_renderer_info'), slow = /swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); /* no graphics chip: fewer samples */
+  /* shapes */
+  const cache = new Map(), sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a) => { const l = Math.hypot(...a) || 1; return a.map((v) => v / l); };
+  function box([w, h, d], r) {
+    const H = [w / 2, h / 2, d / 2], v = [], n = [], ix = []; r = Math.min(r, ...H); const st = [0, 0.29, 0.62, 1];
+    for (let a = 0; a < 3; a++) for (const s of [-1, 1]) { const u = (a + 1) % 3, q = (a + 2) % 3, t = (m) => r < 0.0006 ? [-H[m], H[m]] : [...st.map((k) => -H[m] + r * k), ...st.map((k) => H[m] - r * (1 - k))], tu = t(u), tq = t(q), at = v.length / 3;
+      for (const x of tu) for (const y of tq) { const p = []; p[a] = s * H[a]; p[u] = x; p[q] = y; if (r < 0.0006) { const m = [0, 0, 0]; m[a] = s; v.push(...p); n.push(...m); } else { const c = p.map((k, i) => Math.max(-(H[i] - r), Math.min(H[i] - r, k))), m = unit(sub(p, c)); v.push(...c.map((k, i) => k + m[i] * r)); n.push(...m); } }
+      const Q = tq.length; for (let i = 0; i < tu.length - 1; i++) for (let j = 0; j < Q - 1; j++) { const k = at + i * Q + j, f = s > 0 ? [k, k + Q, k + 1, k + 1, k + Q, k + Q + 1] : [k, k + 1, k + Q, k + 1, k + Q + 1, k + Q]; ix.push(...f); } }
+    return { v, n, ix };
+  }
+  function cyl([d1, h, d2], ax) {
+    const v = [], n = [], ix = [], N = 40, a = d1 / 2, b = (d2 || d1) / 2, turn = (p) => ax === 'x' ? [p[1], -p[0], p[2]] : ax === 'z' ? [p[0], -p[2], p[1]] : p, sl = (b - a) / h;
+    for (let i = 0; i <= N; i++) { const t = i / N * Math.PI * 2, c = Math.cos(t), s = Math.sin(t), m = unit([c, sl, s]); v.push(...turn([a * c, h / 2, a * s]), ...turn([b * c, -h / 2, b * s])); n.push(...turn(m), ...turn(m)); if (i < N) { const k = i * 2; ix.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); } }
+    for (const [y, r, m] of [[h / 2, a, 1], [-h / 2, b, -1]]) { const at = v.length / 3; v.push(...turn([0, y, 0])); n.push(...turn([0, m, 0])); for (let i = 0; i <= N; i++) { const t = i / N * Math.PI * 2; v.push(...turn([r * Math.cos(t), y, r * Math.sin(t)])); n.push(...turn([0, m, 0])); if (i < N) ix.push(at, ...(m > 0 ? [at + i + 2, at + i + 1] : [at + i + 1, at + i + 2])); } }
+    return { v, n, ix };
+  }
+  function mesh(o) {
+    const key = [o.cyl ? 'c' + (o.ax || 'y') : 'b', ...o.size.map((v) => v.toFixed(4)), o.r ?? 0.006].join(); if (cache.has(key)) return cache.get(key);
+    if (cache.size > 400) { for (const m of cache.values()) { gl.deleteVertexArray(m.vao); m.b.forEach((b) => gl.deleteBuffer(b)); } cache.clear(); }
+    const g = o.cyl ? cyl(o.size, o.ax) : box(o.size, o.r ?? 0.006), vao = gl.createVertexArray(); gl.bindVertexArray(vao); const b = [gl.createBuffer(), gl.createBuffer(), gl.createBuffer()];
+    [g.v, g.n].forEach((a, i) => { gl.bindBuffer(gl.ARRAY_BUFFER, b[i]); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a), gl.STATIC_DRAW); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 0, 0); }); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b[2]); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(g.ix), gl.STATIC_DRAW);
+    const m = { vao, b, count: g.ix.length }; cache.set(key, m); return m;
+  }
+  /* cameras */
+  const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; };
+  const look = (e, t, up = [0, 1, 0]) => { const z = unit(sub(e, t)), x = unit(cross(up, z)), y = cross(z, x); return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]); };
+  const persp = (f, a, n, r) => { const t = 1 / Math.tan(f / 2); return new Float32Array([t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (r + n) / (n - r), -1, 0, 0, 2 * r * n / (n - r), 0]); };
+  const ortho = (s, n, f) => new Float32Array([1 / s, 0, 0, 0, 0, 1 / s, 0, 0, 0, 0, -2 / (f - n), 0, 0, 0, -(f + n) / (f - n), 1]);
+  const place = (o) => { const c = Math.cos(o.turn || 0), s = Math.sin(o.turn || 0), ct = Math.cos(o.tilt || 0), st = Math.sin(o.tilt || 0); return new Float32Array([c, 0, -s, 0, s * st, ct, c * st, 0, s * ct, -st, c * ct, 0, ...o.at, 1]); };
+  const T = { gl, eye: [0, 0, 0], vp: null, items: [] };
+  /* o: { items, eye, target, fov, light, span (half the width the shadows cover), ground (0 to 1), sky, low, sun, accent, soft } */
+  T.draw = (o) => {
+    const dpr = Math.min(slow ? 1 : 2, devicePixelRatio || 1), cw = o.w || canvas.clientWidth, ch = o.h || canvas.clientHeight, W = Math.max(1, Math.round(cw * dpr)), H = Math.max(1, Math.round(ch * dpr)); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    const L = unit(o.light || [0.45, 1, 0.55]), t = o.shadowAt || [0, 0.3, 0], sp = o.span || 2, S = mul(ortho(sp, 0.1, 24), look(t.map((v, i) => v + L[i] * 10), t, Math.abs(L[1]) > 0.98 ? [0, 0, 1] : [0, 1, 0]));
+    T.vp = mul(persp((o.fov || 32) * Math.PI / 180, W / H, o.near || 0.05, 60), look(o.eye, o.target)); T.eye = o.eye; T.target = o.target; T.cw = cw; T.ch = ch; T.items = o.items;
+    gl.useProgram(prog); gl.enable(gl.DEPTH_TEST); gl.uniformMatrix4fv(U.S, false, S); const draw = (it) => { const m = mesh(it); gl.uniformMatrix4fv(U.M, false, place(it)); gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0); };
+    if (T.shadowOf !== o.items || T.shadowKey !== S.join()) { T.shadowOf = o.items; T.shadowKey = S.join(); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, SM, SM); gl.clear(gl.DEPTH_BUFFER_BIT); gl.uniform1i(U.mode, 1); gl.uniformMatrix4fv(U.V, false, S); gl.disable(gl.BLEND); for (const it of o.items) if (!it.noShadow && (it.a ?? 1) > 0.5) draw(it); }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindTexture(gl.TEXTURE_2D, tex); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.uniformMatrix4fv(U.V, false, T.vp);
+    gl.uniform3fv(U.L, L); gl.uniform3fv(U.E, o.eye); gl.uniform3fv(U.sky, o.sky || [0.62, 0.64, 0.68]); gl.uniform3fv(U.low, o.low || [0.3, 0.29, 0.28]); gl.uniform3fv(U.sun, o.sun || [0.62, 0.6, 0.56]); gl.uniform3fv(U.G, o.accent || [0, 0.4, 0.6]); gl.uniform1f(U.soft, o.soft || 1.6); gl.uniform1i(U.R, slow ? 2 : 3); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    const mid = (it) => Math.hypot(...sub(it.at, o.eye)), solid = o.items.filter((i) => (i.a ?? 1) >= 1).sort((a, b) => mid(a) - mid(b)), glass = o.items.filter((i) => (i.a ?? 1) < 1 && (i.a ?? 1) > 0.01).sort((a, b) => mid(b) - mid(a));
+    const paint = (it) => { gl.uniform1i(U.mode, 0); gl.uniform3fv(U.C, it.c); gl.uniform1f(U.A, it.a ?? 1); gl.uniform1f(U.grain, it.grain || 0); gl.uniform1f(U.gloss, it.gloss || 0); gl.uniform1f(U.glow, it.glow || 0); draw(it); };
+    solid.forEach(paint); if (o.ground) { gl.uniform1i(U.mode, 2); gl.uniform1f(U.A, o.ground); gl.depthMask(false); draw({ at: [0, -0.001, 0], size: [8, 0.0002, 8], r: 0 }); gl.depthMask(true); } gl.depthMask(false); glass.forEach(paint); gl.depthMask(true);
+  };
+  /* a point in the room to a point on the screen, and back to the thing under the pointer */
+  T.project = ([x, y, z]) => { const m = T.vp, w = m[3] * x + m[7] * y + m[11] * z + m[15]; return { x: ((m[0] * x + m[4] * y + m[8] * z + m[12]) / w * 0.5 + 0.5) * T.cw, y: (0.5 - (m[1] * x + m[5] * y + m[9] * z + m[13]) / w * 0.5) * T.ch, front: w > 0 }; };
+  T.hit = (from, dir, skip) => { let best = null; for (const it of T.items) { if (skip && skip(it) || (it.a ?? 1) < 0.3) continue; const c = Math.cos(-(it.turn || 0)), s = Math.sin(-(it.turn || 0)), r = (v) => [c * v[0] + s * v[2], v[1], -s * v[0] + c * v[2]], e = r(sub(from, it.at)), d = r(dir), sz = it.cyl ? (it.ax === 'x' ? [it.size[1], it.size[0], it.size[0]] : it.ax === 'z' ? [it.size[0], it.size[0], it.size[1]] : [it.size[0], it.size[1], it.size[0]]) : it.size; let a = -1e9, b = 1e9; for (let i = 0; i < 3; i++) { const p = (-sz[i] / 2 - e[i]) / d[i], q = (sz[i] / 2 - e[i]) / d[i]; a = Math.max(a, Math.min(p, q)); b = Math.min(b, Math.max(p, q)); } if (a <= b && b > 0 && a > 0.0001 && (!best || a < best.t)) best = { t: a, it }; } return best; };
+  T.ray = (px, py, fov) => { const f = unit(sub(T.target, T.eye)), x = unit(cross(f, [0, 1, 0])), y = cross(x, f), k = Math.tan((fov || 32) * Math.PI / 360), u = (px / T.cw * 2 - 1) * k * T.cw / T.ch, v = (1 - py / T.ch * 2) * k; return unit(f.map((q, i) => q + x[i] * u + y[i] * v)); };
+  return T;
+}
+/* the office, in metres: x to the right, y down the page. Plan, room pictures and walk all come from this one list */
+const FLOORS = [
+  { id: 'ground', name: 'Ground floor', W: 16, D: 10, rooms: [
+    { id: 'office', name: 'Open office', x: 5.4, y: 0, w: 10.6, d: 6.4, about: 'Ten desks, room for 12. Windows on two sides.', cams: [[6, 5.9, 11.8, 1.6], [15.4, 0.6, 8.4, 5]] },
+    { id: 'meeting', name: 'Meeting room', x: 0, y: 0, w: 5.4, d: 3.6, about: 'Seats 6. Screen on the wall.', cams: [[5, 3.25, 1.9, 1], [0.4, 0.45, 3.6, 2.4]] },
+    { id: 'reception', name: 'Reception', x: 0, y: 5.4, w: 5.4, d: 4.6, about: 'Front door, desk and a sofa for guests.', cams: [[0.45, 5.9, 3.6, 8.6], [4.9, 9.5, 1.6, 7]] },
+    { id: 'kitchen', name: 'Kitchen', x: 5.4, y: 6.4, w: 5.6, d: 3.6, about: 'Fridge, dishwasher, table for 4.', cams: [[10.6, 6.85, 6.9, 9], [5.85, 9.5, 9.4, 7.4]] },
+    { id: 'store', name: 'Store room', x: 11, y: 6.4, w: 5, d: 3.6, about: 'Shelves on two walls. No window.', cams: [[11.45, 9.5, 14.6, 7.4]] },
+    { id: 'booth', name: 'Phone booth', x: 0, y: 3.6, w: 2.4, d: 1.8, about: 'For one person, with a door that shuts out noise.', cams: [[2.1, 5.1, 0.6, 4.1]] },
+    { id: 'toilet', name: 'Toilet', x: 2.4, y: 3.6, w: 3, d: 1.8, about: 'Step-free, with a grab rail.', cams: [] }],
+    walls: [[0, 0, 16, 0], [16, 0, 16, 10], [0, 10, 16, 10], [0, 0, 0, 10], [5.4, 0, 5.4, 10], [0, 3.6, 5.4, 3.6], [0, 5.4, 5.4, 5.4], [2.4, 3.6, 2.4, 5.4], [5.4, 6.4, 16, 6.4], [11, 6.4, 11, 10]],
+    gaps: [['door', 5.4, 2.4, 0.9, 'v', 1], ['door', 5.4, 5.5, 0.9, 'v', 1], ['door', 0.9, 5.4, 0.9, 'h', -1], ['door', 3.6, 5.4, 0.9, 'h', -1], ['door', 7.2, 6.4, 1.6, 'h', 0], ['door', 12.2, 6.4, 0.9, 'h', 1], ['door', 1.9, 10, 1.4, 'h', -1], ['win', 0.9, 0, 3.6, 'h'], ['win', 6.4, 0, 2.4, 'h'], ['win', 9.6, 0, 2.4, 'h'], ['win', 12.8, 0, 2.4, 'h'], ['win', 16, 1.2, 3.8, 'v'], ['win', 0, 6.3, 2.6, 'v'], ['win', 6.6, 10, 3.2, 'h']],
+    things: [['desk', 7.6, 1.5], ['desk', 7.6, 2.3, 2], ['desk', 10.6, 1.5], ['desk', 10.6, 2.3, 2], ['desk', 13.6, 1.5], ['desk', 13.6, 2.3, 2], ['desk', 9.6, 4.6], ['desk', 9.6, 5.4, 2], ['desk', 12.6, 4.6], ['desk', 12.6, 5.4, 2], ['plant', 15.4, 5.8], ['plant', 5.9, 0.6], ['table', 2.3, 1.75, 0, 2.6, 1.1], ['screen', 0.12, 1.75, 1], ['counter', 3.6, 6.9, 0, 2, 0.6], ['sofa', 0.62, 8.2, 1], ['low', 1.75, 8.2], ['plant', 0.6, 9.5], ['kitchen', 8.2, 9.66, 0, 5, 0.62], ['table', 8.4, 7.9, 0, 1.8, 0.8], ['shelf', 13.6, 9.78, 0, 4.2, 0.4], ['shelf', 15.78, 8, 1, 2.6, 0.4], ['seat', 0.62, 4.5, 1], ['desk1', 0.28, 4.5, 1], ['wc', 2.8, 4.1], ['basin', 4.9, 3.85]] },
+  { id: 'first', name: 'First floor', W: 16, D: 10, rooms: [
+    { id: 'studio', name: 'Studio', x: 0, y: 0, w: 9, d: 5.6, about: 'Four desks now, room for 8, and a sofa corner.', cams: [[8.5, 5.15, 3, 1.2], [0.5, 0.5, 6, 4]] },
+    { id: 'board', name: 'Boardroom', x: 9, y: 0, w: 7, d: 5.6, about: 'Seats 10. Opens on to the terrace.', cams: [[9.5, 5.1, 13.6, 1.6], [15.5, 0.5, 11, 4]] },
+    { id: 'terrace', name: 'Terrace', x: 9, y: 5.6, w: 7, d: 4.4, out: true, about: 'Faces south. Shared with nobody.', cams: [[9.6, 9.5, 14, 6.6]] },
+    { id: 'private', name: 'Private office', x: 4, y: 5.6, w: 5, d: 4.4, about: 'One large desk, shelves and a window to the south.', cams: [[8.55, 6.05, 5.2, 9]] },
+    { id: 'landing', name: 'Landing', x: 0, y: 5.6, w: 4, d: 4.4, about: 'Stairs down to the reception.', cams: [[3.5, 6.05, 1, 9.2]] }],
+    walls: [[0, 0, 16, 0], [16, 0, 16, 5.6], [0, 10, 9, 10], [0, 0, 0, 10], [9, 0, 9, 10], [0, 5.6, 16, 5.6], [4, 5.6, 4, 10]], rail: [[16, 5.6, 16, 10], [9, 10, 16, 10]],
+    gaps: [['door', 2.4, 5.6, 0.9, 'h', -1], ['door', 4, 6.2, 0.9, 'v', 1], ['door', 9, 4.2, 0.9, 'v', 1], ['glass', 11, 5.6, 3, 'h'], ['win', 1.2, 0, 2.8, 'h'], ['win', 5, 0, 2.8, 'h'], ['win', 10.4, 0, 4.2, 'h'], ['win', 16, 1.2, 3, 'v'], ['win', 0, 1.6, 2.6, 'v'], ['win', 5, 10, 2.8, 'h']],
+    things: [['desk', 2.6, 1.5], ['desk', 2.6, 2.3, 2], ['desk', 5.4, 1.5], ['desk', 5.4, 2.3, 2], ['sofa', 6.6, 4.95, 2], ['low', 6.6, 3.95], ['plant', 0.5, 5.1], ['table', 12.6, 2.6, 0, 3.8, 1.3], ['screen', 9.12, 2, 1], ['plant', 15.4, 5.1], ['desk', 6.6, 8.2], ['shelf', 8.78, 7.8, 1, 2.6, 0.4], ['plant', 4.5, 9.5], ['stairs', 1.2, 8.4], ['low', 12.6, 7.6], ['bench', 12.6, 8.5, 2], ['bench', 12.6, 6.8], ['plant', 15.4, 9.4], ['plant', 15.4, 6.2]] }];
+const FOOT = { desk: [1.6, 0.8], desk1: [0.9, 0.44], seat: [0.5, 0.5], plant: [0.44, 0.44], low: [0.9, 0.6], sofa: [2, 0.86], screen: [1.5, 0.08], bench: [1.6, 0.45], wc: [0.4, 0.66], basin: [0.6, 0.45], stairs: [1.2, 3] };
+const footOf = ([k, x, y, t = 0, w, d]) => { const [a, b] = w ? [w, d] : FOOT[k]; return { k, x, y, t, w: a, d: b, bw: t % 2 ? b : a, bd: t % 2 ? a : b }; };
+const chairsAt = (f) => { if (f.k === 'desk') return [[f.x, f.y + (f.t === 2 ? 0.62 : -0.62), f.t === 2 ? 2 : 0]]; if (f.k !== 'table') return []; const n = Math.max(1, Math.round(f.w / 0.75)), out = []; for (let i = 0; i < n; i++) for (const s of [-1, 1]) out.push([f.x + (i - (n - 1) / 2) * (f.w / n), f.y + s * (f.d / 2 + 0.18), s > 0 ? 2 : 0]); return out; };
+/* the plan as a drawing: 1 metre is 50 units */
+function planSvg(F, o = {}) {
+  const S = 50, r = (n) => +(n * S).toFixed(1), t = 0.16, line = (g) => { const [k, x, y, L, dir, sw] = g, h = dir === 'h', x2 = h ? x + L : x, y2 = h ? y : y + L; let s = `<line class="cut" x1="${r(x)}" y1="${r(y)}" x2="${r(x2)}" y2="${r(y2)}"/>`; if (k !== 'door') s += `<rect class="pane" x="${r(h ? x : x - t / 2)}" y="${r(h ? y - t / 2 : y)}" width="${r(h ? L : t)}" height="${r(h ? t : L)}"/><line class="pane" x1="${r(x)}" y1="${r(y)}" x2="${r(x2)}" y2="${r(y2)}"/>`; else if (sw) { const leaves = L > 1.2 ? [[0, 1, L / 2], [L, -1, L / 2]] : [[0, 1, L]]; for (const [a, d, l] of leaves) s += h ? `<path class="leaf" d="M${r(x + a)} ${r(y)}v${r(sw * l)}A${r(l)} ${r(l)} 0 0 ${sw * d > 0 ? 0 : 1} ${r(x + a + d * l)} ${r(y)}"/>` : `<path class="leaf" d="M${r(x)} ${r(y + a)}h${r(sw * l)}A${r(l)} ${r(l)} 0 0 ${sw * d > 0 ? 1 : 0} ${r(x)} ${r(y + a + d * l)}"/>`; } return s; };
+  const thing = (a) => { const f = footOf(a), R = (x, y, w, d, q = 3) => `<rect x="${r(x - w / 2)}" y="${r(y - d / 2)}" width="${r(w)}" height="${r(d)}" rx="${q}"/>`; let s = chairsAt(f).map(([x, y]) => R(x, y, 0.44, 0.42, 7)).join(''); if (f.k === 'plant') return `<circle cx="${r(f.x)}" cy="${r(f.y)}" r="${r(0.24)}"/><circle cx="${r(f.x)}" cy="${r(f.y)}" r="${r(0.1)}"/>`; if (f.k === 'stairs') { s += R(f.x, f.y, f.bw, f.bd, 0); for (let i = 1; i < 11; i++) s += `<line x1="${r(f.x - f.bw / 2)}" x2="${r(f.x + f.bw / 2)}" y1="${r(f.y - f.bd / 2 + i * f.bd / 11)}" y2="${r(f.y - f.bd / 2 + i * f.bd / 11)}"/>`; return s; } s += R(f.x, f.y, f.bw, f.bd, f.k === 'wc' ? 10 : 3); if (f.k === 'sofa') s += f.t % 2 ? R(f.x + 0.12, f.y, f.bw - 0.24, f.bd - 0.36) : R(f.x, f.y - 0.12, f.bw - 0.36, f.bd - 0.24); return s; };
+  return `<g class="floors">${F.rooms.map((q) => `<rect class="floor${q.out ? ' is-out' : ''}" data-floor="${q.id}" x="${r(q.x)}" y="${r(q.y)}" width="${r(q.w)}" height="${r(q.d)}"/>`).join('')}</g><g class="things">${o.bare ? '' : F.things.map(thing).join('')}</g><g class="walls">${F.walls.map(([a, b, c, d]) => `<line x1="${r(a)}" y1="${r(b)}" x2="${r(c)}" y2="${r(d)}"/>`).join('')}${(F.rail || []).map(([a, b, c, d]) => `<line class="rail" x1="${r(a)}" y1="${r(b)}" x2="${r(c)}" y2="${r(d)}"/>`).join('')}</g><g class="gaps">${F.gaps.map(line).join('')}</g>`;
+}
+/* the same office in 3D: walls with their openings, floors, ceilings and furniture */
+function interior(F) {
+  const P = [], H = 2.7, T = 0.12, add = (at, size, c, m) => P.push({ at, size, c, r: 0, ...m }), white = [0.82, 0.81, 0.785], wood = [0.60, 0.42, 0.25], dark = [0.05, 0.052, 0.058], steel = [0.45, 0.46, 0.48], felt = [0.10, 0.17, 0.20], green = [0.07, 0.17, 0.06];
+  for (const q of F.rooms) { const c = q.out ? [0.42, 0.40, 0.37] : ['kitchen', 'toilet', 'store'].includes(q.id) ? [0.46, 0.45, 0.43] : wood; add([q.x + q.w / 2, -0.03, q.y + q.d / 2], [q.w, 0.06, q.d], c, { grain: c === wood ? 0.3 : 0 }); if (!q.out) add([q.x + q.w / 2, H + 0.05, q.y + q.d / 2], [q.w, 0.1, q.d], [0.9, 0.9, 0.89]); }
+  add([F.W / 2, -0.2, F.D / 2], [60, 0.1, 60], [0.30, 0.36, 0.24], { noShadow: true });
+  for (const [x1, y1, x2, y2] of F.walls) { const h = y1 === y2, a = h ? x1 : y1, b = h ? x2 : y2, k = h ? y1 : x1, seg = (p, q, lo, hi, c = white, m) => { if (q - p < 0.01) return; const L = q - p, mid = (p + q) / 2; add(h ? [mid, (lo + hi) / 2, k] : [k, (lo + hi) / 2, mid], h ? [L, hi - lo, m?.t || T] : [m?.t || T, hi - lo, L], c, m); };
+    const cuts = F.gaps.filter((g) => (g[4] === 'h') === h && Math.abs((h ? g[2] : g[1]) - k) < 0.01 && (h ? g[1] : g[2]) >= a - 0.01 && (h ? g[1] : g[2]) < b).sort((p, q) => (h ? p[1] - q[1] : p[2] - q[2])); let at = a - T / 2;
+    for (const g of cuts) { const s = h ? g[1] : g[2], e = s + g[3], door = g[0] === 'door'; seg(at, s, 0, H); at = e; const lo = g[0] === 'win' ? 0.85 : 0.02, hi = door ? 2.1 : 2.3; seg(s, e, hi, H); if (g[0] === 'win') seg(s, e, 0, lo); if (!door) { const n = Math.max(1, Math.round(g[3] / 1.2)); for (let i = 0; i <= n; i++) { const c = s + g[3] * i / n; seg(Math.max(s, c - 0.025), Math.min(e, c + 0.025), lo, hi, dark, { t: 0.06 }); } seg(s, e, lo, lo + 0.05, dark, { t: 0.07 }); seg(s, e, hi - 0.05, hi, dark, { t: 0.07 }); } else for (const c of [s, e]) seg(c - 0.025, c + 0.025, 0, hi, [0.9, 0.9, 0.89], { t: T + 0.03 }); }
+    seg(at, b + T / 2, 0, H); }
+  for (const [x1, y1, x2, y2] of F.rail || []) { const h = y1 === y2, L = h ? x2 - x1 : y2 - y1, m = [(x1 + x2) / 2, (y1 + y2) / 2]; add([m[0], 1.05, m[1]], h ? [L, 0.05, 0.06] : [0.06, 0.05, L], dark); for (let i = 0; i <= L; i += 0.14) add([h ? x1 + i : x1, 0.52, h ? y1 : y1 + i], [0.018, 1.04, 0.018], dark); }
+  const soft = (x, z, w, d) => { add([x, 0.003, z], [w + 0.24, 0.002, d + 0.24], [0, 0, 0], { a: 0.06, noShadow: true }); add([x, 0.006, z], [w + 0.06, 0.002, d + 0.06], [0, 0, 0], { a: 0.1, noShadow: true }); };
+  const chair = (x, z, t) => { const s = t === 2 ? -1 : 1; soft(x, z, 0.42, 0.42); add([x, 0.45, z], [0.46, 0.06, 0.44], felt, { r: 0.028 }); add([x, 0.72, z - s * 0.21], [0.44, 0.4, 0.05], felt, { r: 0.024 }); for (const a of [-0.19, 0.19]) for (const b of [-0.17, 0.17]) add([x + a, 0.21, z + b], [0.024, 0.42, 0.024], dark); };
+  for (const a of F.things) { const f = footOf(a), { x, y: z, t, bw, bd } = f, legs = (h) => { for (const i of [-1, 1]) for (const j of [-1, 1]) add([x + i * (bw / 2 - 0.07), h / 2, z + j * (bd / 2 - 0.07)], [0.045, h, 0.045], dark); }; if (!['screen', 'plant'].includes(f.k)) soft(x, z, bw, bd); chairsAt(f).forEach((c) => chair(...c));
+    if (['desk', 'desk1', 'table'].includes(f.k)) { add([x, 0.73, z], [bw, 0.03, bd], f.k === 'desk' ? [0.80, 0.80, 0.78] : [0.44, 0.27, 0.14], { r: 0.006, grain: f.k === 'desk' ? 0 : 0.4, gloss: 0.04 }); legs(0.715); if (f.k === 'desk') { const s = t === 2 ? -1 : 1; add([x, 1.02, z + s * 0.26], [0.62, 0.36, 0.022], dark, { r: 0.008, gloss: 0.3 }); add([x, 0.79, z + s * 0.28], [0.05, 0.14, 0.03], steel); add([x, 0.753, z + s * 0.27], [0.22, 0.012, 0.16], steel, { r: 0.004 }); add([x, 0.756, z - s * 0.12], [0.42, 0.014, 0.13], [0.86, 0.86, 0.85], { r: 0.005 }); } }
+    if (f.k === 'low' || f.k === 'bench') { add([x, 0.4, z], [bw, 0.04, bd], [0.44, 0.27, 0.14], { r: 0.008, grain: 0.4 }); legs(0.39); } if (f.k === 'seat') { add([x + 0.3, 0.24, z], [0.4, 0.48, 0.4], felt, { r: 0.03 }); }
+    if (f.k === 'sofa') { const v = [0.36, 0.17, 0.10], b = t === 1 ? [-1, 0] : t === 2 ? [0, 1] : [0, -1]; add([x, 0.26, z], [bw, 0.3, bd], v, { r: 0.04 }); add([x + b[0] * (bw / 2 - 0.1), 0.56, z + b[1] * (bd / 2 - 0.1)], b[0] ? [0.2, 0.5, bd] : [bw, 0.5, 0.2], v, { r: 0.06 }); for (const s of [-1, 1]) add(b[0] ? [x, 0.42, z + s * (bd / 2 - 0.09)] : [x + s * (bw / 2 - 0.09), 0.42, z], b[0] ? [bw, 0.36, 0.18] : [0.18, 0.36, bd], v, { r: 0.05 }); }
+    if (f.k === 'plant') { soft(x, z, 0.32, 0.32); add([x, 0.2, z], [0.38, 0.4, 0.28], [0.74, 0.73, 0.70], { cyl: true }); for (let i = 0; i < 30; i++) { const w = i * 2.4, q = 0.02 + (i % 6) * 0.032; add([x + Math.sin(w) * q * 1.6, 0.66 + (i % 7) * 0.075, z + Math.cos(w) * q * 1.6], [0.075, 0.46, 0.012], green.map((c) => c * (0.7 + (i % 5) * 0.22)), { r: 0.006, turn: w, tilt: 0.12 + q * 2.6 }); } }
+    if (f.k === 'screen') { add([x, 1.45, z], t ? [0.05, 0.86, 1.5] : [1.5, 0.86, 0.05], dark, { r: 0.01, gloss: 0.4 }); } if (f.k === 'counter') { add([x, 0.55, z], [bw, 1.1, bd], [0.44, 0.27, 0.14], { r: 0.01, grain: 0.35 }); add([x, 1.12, z], [bw + 0.06, 0.04, bd + 0.06], [0.85, 0.85, 0.83], { r: 0.008 }); }
+    if (f.k === 'kitchen') { add([x, 0.44, z], [bw, 0.88, bd], [0.16, 0.24, 0.24], { r: 0.004 }); add([x, 0.9, z - 0.01], [bw, 0.04, bd + 0.02], [0.72, 0.70, 0.67], { r: 0.006, gloss: 0.1 }); for (let i = 1; i < 8; i++) add([x - bw / 2 + i * bw / 8, 0.44, z - bd / 2 - 0.001], [0.008, 0.86, 0.006], [0.05, 0.08, 0.08]); add([x + bw / 2 - 0.36, 0.95, z], [0.68, 1.9, bd + 0.02], [0.75, 0.76, 0.77], { r: 0.012, gloss: 0.15 }); add([x - 1.1, 1.06, z + 0.12], [0.03, 0.28, 0.03], steel, { cyl: true }); add([x - 1.1, 1.2, z + 0.02], [0.028, 0.22, 0.028], steel, { cyl: true, ax: 'z' }); }
+    if (f.k === 'shelf') { for (let h = 0; h < 5; h++) { add([x, 0.1 + h * 0.46, z], [bw, 0.03, bd], [0.44, 0.27, 0.14], { grain: 0.35 }); if (h < 4) for (let i = 0; i < Math.max(bw, bd) / 0.62 - 0.6; i++) { if ((i * 7 + h * 3) % 5 === 1) continue; const e = -Math.max(bw, bd) / 2 + 0.36 + i * 0.62, hh = 0.2 + ((i * 5 + h * 2) % 4) * 0.05; add([bw > bd ? x + e : x, 0.115 + h * 0.46 + hh / 2, bw > bd ? z : z + e], bw > bd ? [0.42, hh, 0.3] : [0.3, hh, 0.42], [[0.62, 0.46, 0.30], [0.72, 0.71, 0.68], [0.20, 0.28, 0.32]][(i + h) % 3], { r: 0.006 }); } } for (const s of [-1, 1]) for (const i of [-1, 0, 1]) add(bw > bd ? [x + i * (bw / 2 - 0.02), 0.98, z + s * (bd / 2 - 0.02)] : [x + s * (bw / 2 - 0.02), 0.98, z + i * (bd / 2 - 0.02)], [0.035, 1.96, 0.035], dark); }
+    if (f.k === 'stairs') for (let i = 0; i < 9; i++) add([x, 0.05 + i * 0.09, z - bd / 2 + 0.16 + i * 0.33], [bw, 0.1 + i * 0.18, 0.33], [0.72, 0.71, 0.69]); if (f.k === 'wc') { add([x, 0.22, z], [0.38, 0.44, 0.56], [0.88, 0.88, 0.87], { r: 0.08 }); } if (f.k === 'basin') add([x, 0.8, z], [bw, 0.16, bd], [0.88, 0.88, 0.87], { r: 0.04 }); }
+  return P;
+}
+const DAY = { light: [0.72, 0.62, 0.55], sun: [1.5, 1.36, 1.1], sky: [0.84, 0.84, 0.83], low: [0.74, 0.715, 0.68], soft: 1.4, span: 10.5 };
+const stand = (T, F, items, cam, o = {}) => T.draw({ items, eye: [cam[0], 1.5, cam[1]], target: [cam[2], cam[4] ?? 1.02, cam[3]], fov: 62, shadowAt: [F.W / 2, 0, F.D / 2], ...DAY, ...o });
+const $ = (s) => document.querySelector(s), T = space3d($('#c')), solid = {}; let F = FLOORS[0], on = F.rooms[0], shot = 0; const X = (x) => (x * 50 + 10) / 8.2, Y = (y) => (y * 50 + 10) / 5.2, last = {};
+$('#floors').innerHTML = FLOORS.map((f, i) => `<button data-value="${f.id}" aria-pressed="${!i}">${f.name}</button>`).join('');
+const m2 = (q) => Math.round(q.w * q.d) + ' m²', num = (n) => n.toFixed(1);
+function floor(f) {
+  F = f; for (const b of $('#floors').children) b.setAttribute('aria-pressed', b.dataset.value === f.id);
+  $('#sheet').innerHTML = `<svg class="plan" viewBox="-10 -10 820 520" aria-hidden="true">${planSvg(f)}</svg>` + f.rooms.map((q) => `<button class="room" data-room="${q.id}" aria-pressed="false" aria-label="${q.name}, ${m2(q)}" style="left:${X(q.x)}%;top:${Y(q.y)}%;width:${q.w * 50 / 8.2}%;height:${q.d * 50 / 5.2}%"><span>${q.name}<small>${m2(q)}</small></span></button>`).join('') + '<div class="eye" id="eye"><svg viewBox="-46 -46 92 92" aria-hidden="true"><path d="M0 0L38 -24A45 45 0 0 1 38 24Z"/><circle r="7"/></svg></div>';
+  pick(last[f.id] || f.rooms[0]);
+}
+function pick(q, n = 0) {
+  on = q; shot = n; last[F.id] = q; for (const b of document.querySelectorAll('.room')) b.setAttribute('aria-pressed', b.dataset.room === q.id); for (const r of document.querySelectorAll('.floor')) r.classList.toggle('is-on', r.dataset.floor === q.id);
+  $('#name').textContent = q.name; $('#size').textContent = `${num(q.w)} × ${num(q.d)} m, ${m2(q)}`; $('#about').textContent = q.about; draw();
+}
+function draw() {
+  const k = T && on.cams[shot], c = $('#c'); $('#none').hidden = !!k; $('#turn').hidden = !k || on.cams.length < 2; $('#eye').hidden = !k; c.setAttribute('aria-label', k ? `Photo of the ${on.name.toLowerCase()}, ${shot + 1} of ${on.cams.length}` : ''); if (!k) return;
+  $('#n').textContent = `${shot + 1} of ${on.cams.length}`; $('#eye').style.cssText = `left:${X(k[0])}%;top:${Y(k[1])}%;transform:rotate(${Math.atan2(k[3] - k[1], k[2] - k[0])}rad)`; stand(T, F, solid[F.id] ||= interior(F), k);
+}
+$('#floors').addEventListener('ui:change', (e) => floor(FLOORS.find((f) => f.id === e.detail.value)));
+$('#sheet').addEventListener('click', (e) => { const b = e.target.closest('.room'); if (b) pick(F.rooms.find((q) => q.id === b.dataset.room)); });
+$('#sheet').addEventListener('keydown', (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], b = e.target.closest('.room'); if (!d || !b) return; e.preventDefault(); const a = F.rooms.find((q) => q.id === b.dataset.room), mid = (q) => [q.x + q.w / 2, q.y + q.d / 2], [x, y] = mid(a); const best = F.rooms.filter((q) => q !== a).map((q) => { const [u, w] = mid(q), f = (u - x) * d[0] + (w - y) * d[1], s = Math.abs((u - x) * d[1]) + Math.abs((w - y) * d[0]); return [f > 0.3 ? f + s * 2 : 1e9, q]; }).sort((p, q) => p[0] - q[0])[0]; if (best[0] < 1e9) { $(`.room[data-room="${best[1].id}"]`).focus(); pick(best[1]); } });
+const flip = (n) => { shot = (shot + n + on.cams.length) % on.cams.length; draw(); }; $('#prev').onclick = () => flip(-1); $('#next').onclick = () => flip(1); new ResizeObserver(draw).observe($('#shot'));
+if (ui.state === 'first-floor') floor(FLOORS[1]); else floor(F); if (ui.state === 'no-photo') pick(F.rooms.find((q) => q.id === 'toilet')); if (ui.state === 'second-photo') pick(F.rooms.find((q) => q.id === 'reception'), 1);
+</script>
+</body>
+</html>

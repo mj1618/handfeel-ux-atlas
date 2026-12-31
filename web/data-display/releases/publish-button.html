@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publish button with changes since last time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface-2); } h1, h2, p { margin: 0; }
+  .bar { display: flex; gap: 12px; align-items: center; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; } .bar > b { flex: 1; min-width: 0; } .bar .s { color: var(--text-muted); font-size: var(--fs-13); }
+  .site { max-width: 760px; margin: 28px auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 56px 48px 72px; min-height: 420px; } .site input, .site textarea { font: inherit; color: inherit; background: none; border: 1px dashed transparent; border-radius: var(--r-sm); width: 100%; padding: 4px 6px; margin-left: -7px; box-sizing: border-box; resize: none; display: block; field-sizing: content; } .site input:hover, .site textarea:hover { border-color: var(--line-field); } .site input:focus, .site textarea:focus { outline: 2px solid var(--accent); } .site .h { font-size: var(--fs-32); line-height: 42px; font-weight: var(--fw-strong); } .site .p { font-size: var(--fs-16); line-height: 26px; max-width: 480px; margin-top: 12px; }
+  #pop { width: 360px; max-width: calc(100vw - 24px); box-sizing: border-box; } .in { display: grid; gap: 16px; } .in h2 { font-size: var(--fs-16); line-height: 24px; } .in .a { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .in ul { margin: 0; padding: 0; list-style: none; } .in li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); align-items: center; } .in li:last-child { border-bottom: 1px solid var(--line); }
+  @media (max-width: 640px) { #pop { width: 100%; max-width: none; } .site { margin: 12px; padding: 28px 20px 40px; } .site .h { font-size: var(--fs-24); line-height: 32px; } .bar .s { display: none; } }
+</style>
+</head>
+<body>
+<header class="bar"><b class="ui-truncate">Counter start page</b><span class="s" id="saved">Draft saved</span><button class="ui-btn ui-btn--primary" id="pub" aria-haspopup="dialog">Publish</button></header>
+<main class="site"><label class="ui-sr" for="t1">Headline</label><textarea class="h" id="t1" rows="1"></textarea><label class="ui-sr" for="t2">Text</label><textarea class="p" id="t2" rows="2"></textarea></main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-label="Publish"><div class="in" id="in" aria-live="polite"></div></div>
+<script>
+  const $ = (id) => document.getElementById(id), adr = 'counter.pages.example';
+  let live, ch, st, err, timer, last, prev, out = [];
+  const L = { t1: 'Headline', t2: 'Text under it' };
+  function draw() {
+    const n = ch.length, b = $('pub'); b.textContent = st === 'first' ? 'Publish' : n ? 'Publish' : 'Published'; b.className = `ui-btn ${n || st === 'first' ? 'ui-btn--primary' : ''}`;
+    $('in').innerHTML = st === 'busy' ? `<h2>Publishing</h2><progress class="ui-progress" max="100" value="60" aria-label="Publishing"></progress><p class="ui-muted">About 10 seconds. The old page stays up until then.</p>`
+      : st === 'done' ? `<div><h2>Your changes are live</h2><p class="a">${adr}</p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-a="open">Open page</button><button class="ui-btn" data-ui-copy="${adr}">Copy address</button></div><div><button class="ui-btn ui-btn--ghost" data-a="back">${ui.icon('undo', 'sm')}Back to the page before</button></div>`
+      : st === 'first' ? `<h2>Put this page on the web</h2><div class="ui-field"><label class="ui-label" for="ad">Address</label><div class="ui-control"><input class="ui-input" id="ad" value="counter" autocomplete="off"><span class="ui-control__addon ui-control__addon--end">.pages.example</span></div><p class="ui-help">Anybody with the address can see it.</p></div><button class="ui-btn ui-btn--primary ui-btn--lg" data-a="go">Publish</button>`
+      : `<div><h2>${n ? `${n} change${n > 1 ? 's' : ''} not live yet` : 'Everything is live'}</h2><p class="ui-small ui-muted">${last}</p></div>${err ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">1 link goes nowhere</p><p>“Prices” in the menu. You can publish anyway.</p></div><button class="ui-btn ui-btn--sm" data-a="fix">Fix</button></div>` : ''}${n ? `<ul>${ch.map((c, i) => `<li><span class="ui-truncate">${c[0]}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-un="${i}" aria-label="Undo ${c[0]}">Undo</button></li>`).join('')}</ul><button class="ui-btn ui-btn--primary ui-btn--lg" data-a="go">Publish to ${adr.split('.')[0]}.pages.example</button>` : `<div class="ui-row ui-row--wrap"><button class="ui-btn" data-a="open">Open page</button><button class="ui-btn ui-btn--danger-quiet" data-a="off">Take offline</button></div>`}`;
+  }
+  const open = () => { if (!$('pop').matches(':popover-open')) ui.show($('pop'), $('pub'), { align: 'end' }); };
+  $('pub').onclick = () => { if ($('pop').matches(':popover-open')) { ui.hide($('pop')); return; } if (st === 'done') st = ''; draw(); open(); };
+  $('in').addEventListener('click', (e) => { const a = e.target.closest('[data-a]'), u = e.target.closest('[data-un]');
+    if (u) { const c = ch.splice(+u.dataset.un, 1)[0]; if (c[1]) $(c[1]).value = live[c[1]]; draw(); ui.say(`${c[0]} undone`); const f = $('in').querySelector('button'); if (f) f.focus(); }
+    if (!a) return; const k = a.dataset.a;
+    if (k === 'go') { prev = { ...live }; out = ch.filter((c) => !c[1]); st = 'busy'; draw(); $('in').tabIndex = -1; $('in').focus({ preventScroll: true }); clearTimeout(timer); timer = setTimeout(() => { live = { t1: $('t1').value, t2: $('t2').value }; ch = []; err = false; last = 'Published just now by you'; st = 'done'; draw(); }, 1400); }
+    if (k === 'open') ui.toast('Opens the page in a new tab'); if (k === 'fix') { err = false; draw(); ui.toast('“Prices” now goes to the price page', { kind: 'good' }); $('in').querySelector('button').focus(); }
+    if (k === 'back') { const now = { ...live }; live = { ...prev }; st = ''; last = 'Went back just now, by you'; ch = out.slice(); diff(); draw(); ui.toast('The page before is live again. Your draft is kept', { action: 'Undo', onAction() { live = now; ch = []; last = 'Published just now by you'; diff(); draw(); } }); $('in').querySelector('button').focus(); }
+    if (k === 'off') { ui.hide($('pop')); st = 'first'; draw(); ui.toast('The page is offline', { action: 'Undo', onAction() { st = ''; draw(); } }); } });
+  function diff() { ch = ch.filter((c) => !c[1]); ['t1', 't2'].forEach((k) => { if ($(k).value !== live[k]) ch.push([L[k], k]); }); }
+  ['t1', 't2'].forEach((k) => { $(k).addEventListener('input', () => { if (st === 'done') st = ''; diff(); $('saved').textContent = 'Saving'; clearTimeout(window.sv); window.sv = setTimeout(() => { $('saved').textContent = 'Draft saved'; }, 500); draw(); }); });
+  document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); out = [['New picture of the till']]; err = s === 'broken-link'; st = s === 'first-time' ? 'first' : s === 'just-published' ? 'done' : ''; last = 'Live since yesterday, 4:12 pm, by Imogen'; live = { t1: 'The till that works offline', t2: 'Take orders and cards, even when the internet is down.' }; prev = { ...live };
+    $('t1').value = 'The till for busy shops'; $('t2').value = live.t2; if (s === 'nothing-to-publish') $('t1').value = live.t1; ch = s === 'default' || s === 'broken-link' ? [['New picture of the till'], ['Prices added to the menu']] : []; if (s === 'just-published') live.t1 = $('t1').value; if (s !== 'first-time') diff(); draw(); setTimeout(() => { if (!$('pop').matches(':popover-open')) { open(); } }, 60); });
+</script>
+</body>
+</html>
